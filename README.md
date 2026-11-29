@@ -5,7 +5,7 @@ combinatorial, and spectral theory of the Černý conjecture, with **zero `sorry
 **zero `native_decide`**, and **only the standard Lean axioms**
 (`propext`, `Classical.choice`, `Quot.sound`).
 
-## Module Structure (13 Modules + Root)
+## Module Structure (22 Modules + Root)
 
 | # | File | Main Content | Status |
 |---|------|--------------|--------|
@@ -21,8 +21,17 @@ combinatorial, and spectral theory of the Černý conjecture, with **zero `sorry
 | 9 | `Cerny/BalancedPermutations.lean` | Permutation-balanced automata family (`prime_order_balanced_cerny`, `coprime_step_balanced_cerny`) | Built |
 | 10 | `Cerny/CircularDubuc.lean` | Field-generic annular cancellation and `finrank` lemmas over any `[Field 𝕜]` | Built |
 | 11 | `Cerny/OneClusterAnnular.lean` | Full composite one-cluster theorem (`one_cluster_cerny_bound`) and Dubuc's circular theorem (`dubuc_circular_bound`) | Built |
-| 12 | `Cerny/Counterexamples.lean` | 5 verified counterexamples on the *two-cluster* frontier via bitmask certificates and `decide` | Built |
-| — | `Cerny.lean` | Root module importing all 13 modules | Built |
+| 12 | `Cerny/AmortizedBalanced.lean` | Amortized balanced bounds for orders 4 and 6 | Built |
+| 13 | `Cerny/UniversalBalanced.lean` | Universal noncomplementary bounds and extensibility criteria | Built |
+| 14 | `Cerny/BalancedFamilies.lean` | Cyclotomic balanced families and prime-order decompositions | Built |
+| 15 | `Cerny/PreimageBlocking.lean` | Preimage blocking and tight excess estimates | Built |
+| 16 | `Cerny/PreimageOrbitGrowth.lean` | Preimage-orbit growth and the order-6 theorem for $n \ge 9$ | Built |
+| 17 | `Cerny/OrderSixCore.lean` | Complete unconditional order-6 proof for $n = 7$ | Built |
+| 18 | `Cerny/OrderSixN8Parts.lean` | Four atomic partition lemmas for the final order-6 case $n = 8$ | Built |
+| 19 | `Cerny/OrderSixAllN.lean` | Complete $n = 8$ closure and `order_six_balanced_cerny_all_n` | Built |
+| 20 | `Cerny/Counterexamples.lean` | 5 verified counterexamples on the *two-cluster* frontier via bitmask certificates and `decide` | Built |
+| 21 | `Cerny/AxiomCheck.lean` | Axiom audit of 62 main theorems | Built |
+| — | `Cerny.lean` | Root module importing all modules | Built |
 
 ## Main Verified Theorems
 
@@ -46,6 +55,9 @@ combinatorial, and spectral theory of the Černý conjecture, with **zero `sorry
 - `Cerny.Counterexamples.balanced_16_counterexample`
 - `Cerny.Counterexamples.balanced_16_step2_counterexample`
 - `Cerny.Counterexamples.multi_cluster_trees_counterexample`
+- `Cerny.OrderSixCore.order_six_n7_complete`
+- `Cerny.OrderSixAllN.order_six_n8_complete`
+- `Cerny.OrderSixAllN.order_six_balanced_cerny_all_n`
 
 ## Building
 
