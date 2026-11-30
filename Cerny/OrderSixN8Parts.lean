@@ -11,6 +11,7 @@ import Cerny.BalancedFamilies
 import Cerny.PreimageBlocking
 import Cerny.PreimageOrbitGrowth
 import Cerny.OrderSixCore
+import Cerny.FourAtomPartition
 
 /-!
 # The Four 4-Atom Partition Lemmas for Order 6 at `n = 8`
@@ -31,6 +32,7 @@ namespace Cerny.OrderSixN8Parts
 open BalancedPermutations KrylovEulerian Cerny.AmortizedBalanced
 open Cerny.UniversalBalanced Cerny.BalancedFamilies
 open Cerny.PreimageBlocking Cerny.PreimageOrbitGrowth Cerny.OrderSixCore
+open Cerny.FourAtomPartition Cerny.FourAtomPartition.PureSign
 
 section Helpers
 
@@ -261,64 +263,38 @@ lemma n8_partition_I_cap (A : Aut Q α) {a : α}
     rw [hsum_atom] at h0 h1 h2
     simp only [hsum_Ra, haA0, haP0, haP1, haP2] at h1 h2
     exact ⟨h0, h1, h2⟩
-  -- Pure-sign dichotomy: if NOT pure-sign on `A₀`, at most 4 subsets survive (contradicting `|Bad 0| = 7`)!
-  have hpure : (0 < z ∧ x0 ≤ 0 ∧ x1 ≤ 0 ∧ x2 ≤ 0) ∨ (z < 0 ∧ 0 ≤ x0 ∧ 0 ≤ x1 ∧ 0 ≤ x2) := by
-    by_contra hnp
-    let mkS : Bool × Bool × Bool × Bool → Finset Q := fun t =>
-      (if t.1 then A₀ else ∅) ∪ (if t.2.1 then P₀ else ∅) ∪
-      (if t.2.2.1 then P₁ else ∅) ∪ (if t.2.2.2 then P₂ else ∅)
-    let good : Finset (Bool × Bool × Bool × Bool) :=
-      if 0 < z then {(false, false, false, false), (true, true, true, true),
-        (false, true, true, false), (false, true, false, true),
-        (false, false, true, true), (false, true, true, true)}
-      else if z < 0 then {(false, false, false, false), (true, true, true, true),
-        (true, false, false, false), (true, true, false, false),
-        (true, false, true, false), (true, false, false, true)}
-      else {(false, false, false, false), (true, true, true, true),
-        (true, false, false, false), (false, true, true, true)}
-    have hsub : Bad 0 ⊆ good.image mkS := by
-      intro S hS
-      obtain ⟨b0, b1, b2, b3, rfl⟩ := hBad0_atom S hS
-      obtain ⟨h0, h1, h2⟩ := hshift b0 b1 b2 b3 hS
-      -- Empty and full unions are included in `good`; the remaining cases are excluded by the shift inequalities.
-      exact Finset.mem_image.mpr ⟨(b0, b1, b2, b3), by
-        dsimp only [good]
-        by_cases hzp : 0 < z
-        · simp only [hzp, ↓reduceIte, Finset.mem_insert, Finset.mem_singleton]
-          have hx : 0 < x0 ∨ 0 < x1 ∨ 0 < x2 := by
-            by_contra ha; push_neg at ha
-            apply hnp
-            left
-            exact ⟨hzp, ha.1, ha.2.1, ha.2.2⟩
-          cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;>
-            simp [mkS] at h0 h1 h2 ⊢ <;>
-            first | simp | (exfalso; rcases hx with h | h | h <;> linarith)
-        · by_cases hzn : z < 0
-          · simp only [hzp, hzn, ↓reduceIte, Finset.mem_insert, Finset.mem_singleton]
-            have hx : x0 < 0 ∨ x1 < 0 ∨ x2 < 0 := by
-              by_contra ha; push_neg at ha
-              apply hnp
-              right
-              exact ⟨hzn, ha.1, ha.2.1, ha.2.2⟩
-            cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;>
-              simp [mkS] at h0 h1 h2 ⊢ <;>
-              first | simp | (exfalso; rcases hx with h | h | h <;> linarith)
-          · have hz0 : z = 0 := by linarith
-            simp only [hzp, hzn, ↓reduceIte, Finset.mem_insert, Finset.mem_singleton]
-            have hx : x0 ≠ 0 ∨ x1 ≠ 0 ∨ x2 ≠ 0 := by
-              rcases hw_ne with h | h | h | h
-              · exact absurd hz0 h
-              · exact Or.inl h
-              · exact Or.inr (Or.inl h)
-              · exact Or.inr (Or.inr h)
-            cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;>
-              simp [mkS] at h0 h1 h2 ⊢ <;>
-              first | simp | (exfalso; rcases hx with h | h | h <;>
-                                rcases lt_or_gt_of_ne h with h' | h' <;> linarith)⟩
-    -- Wait: to avoid needing `S ≠ ∅` / `S ≠ univ`, check the clean version below!
-    have hle := le_trans (Finset.card_le_card hsub) Finset.card_image_le
-    have hg6 : good.card ≤ 6 := by dsimp only [good]; split_ifs <;> decide
-    omega
+  -- Pure-sign dichotomy via the generic four-atom mask lemma.
+  have hpure : (0 < z ∧ x0 ≤ 0 ∧ x1 ≤ 0 ∧ x2 ≤ 0) ∨
+      (z < 0 ∧ 0 ≤ x0 ∧ 0 ≤ x1 ∧ 0 ≤ x2) := by
+    let P : FourAtomPartition Q :=
+      FourAtomPartition.ofUnion A₀ P₀ P₁ P₂
+        (Finset.card_pos.mp (by omega)) (Finset.card_pos.mp (by omega))
+        (Finset.card_pos.mp (by omega)) (Finset.card_pos.mp (by omega))
+        hdisj01 hdisj02 hdisj03 hdisj12 hdisj13 hdisj23 hcov
+    have hPa0 : P.atom 0 = A₀ := rfl
+    have hPa1 : P.atom 1 = P₀ := rfl
+    have hPa2 : P.atom 2 = P₁ := rfl
+    have hPa3 : P.atom 3 = P₂ := rfl
+    have hPc : ∀ r : Fin 4, (P.atom r).card = 2 := by
+      intro r
+      fin_cases r
+      · exact hA0_c
+      · exact hP0_c
+      · exact hP1_c
+      · exact hP2_c
+    refine (pure_sign_cyclicX_iff z x0 x1 x2).mp ?_
+    refine pure_sign_of_bad0_masks P (Bad 0) hBad0_7 hBad0_ge2 hBad0_lt8 ?_
+      z (cyclicX x0 x1 x2) (sum_cyclicX z x0 x1 x2 htot0) (cyclicX_ne hw_ne)
+      hPc (mkMask_toMask P) ?_
+    · intro S hS
+      obtain ⟨b0, b1, b2, b3, hEq⟩ := hBad0_atom S hS
+      refine ⟨b0, b1, b2, b3, ?_⟩
+      simpa [boolUnion, hPa0, hPa1, hPa2, hPa3] using hEq
+    · intro b0 b1 b2 b3 hS
+      have hS' : boolUnion P b0 b1 b2 b3 ∈ Bad 0 := by
+        simpa [boolUnion, hPa0, hPa1, hPa2, hPa3] using hS
+      obtain ⟨h0, h1, h2⟩ := hshift b0 b1 b2 b3 hS'
+      exact cyclicGood_toMask_of_shifts z x0 x1 x2 b0 b1 b2 b3 h0 h1 h2
   -- Now in BOTH pure-sign cases, every `S ∈ Bad 0` has `S.card ∈ {2, 4, 6}`, and ONE of `{2, 6}` has `cnt ≤ 1`!
   -- And `|Bad 2| ≤ 1` guarantees at most ONE of the other two cardinalities has `c = 3`, so `∑ c(T i) ≤ 1 + 3 + 2 = 6`!
   have hcard_atom : ∀ (b0 b1 b2 b3 : Bool),
@@ -468,9 +444,9 @@ section PartitionIIb
 variable {Q α : Type*} [Fintype Q] [DecidableEq Q]
 
 /-- **Partition IIb (`{q₆}, {q₇}, P_i, P_j ∪ P_k`):**
-A generator `ρ A w ∈ M₀` (`|w| ≤ 4`) with `R[a] (ρ A w) ∉ M₀` produces opposite nonzero sums
-`(0, 0, ±α, ∓α)` on `w ++ [a]` (len `≤ 5`) and `w ++ [a, a]` (len `≤ 6`), forcing every
-`S ∈ Bad 0` to be orthogonal to `M₀ ⊔ span {R[a] (ρ A w)}` (dim `≥ 5`), contradicting `|Bad 0| = 7`! -/
+A generator `ρ A w ∈ M₀` (`|w| ≤ 4`) with `R[a] (ρ A w) ∉ M₀` has `α := ∑_{P_i} ρ A w ≠ 0`.
+The words `w ++ [a]` and `w ++ [a, a]` then give opposite nonzero sums on `P_j`, so `P_j`
+and its complement cannot both be absent from the seven-member complement-free family `Bad 0`. -/
 lemma n8_partition_IIb_contra [Nonempty Q] (A : Aut Q α) {a : α}
     (hbij : Function.Bijective (fun q => A.step q a))
     (hn8 : Fintype.card Q = 8)
@@ -493,205 +469,187 @@ lemma n8_partition_IIb_contra [Nonempty Q] (A : Aut Q α) {a : α}
     (w : List α) (hw_len : w.length ≤ 4) (hw_M₀ : ρ A w ∈ M₀)
     (hRa_not : R A [a] (ρ A w) ∉ M₀) : False := by
   classical
-  -- Helper: `∑_{X} R[a] v = ∑_{a⁻¹ X} v`
-  have hsum_Ra := sum_R_preimage A (a := a)
+  have hP1_ne : P₁.Nonempty := by
+    by_contra hemp
+    rw [Finset.not_nonempty_iff_eq_empty] at hemp
+    have hP2_e : P₂ = ∅ := by
+      have hbij_c : (A.preimage P₂ [a]).card = P₂.card := by
+        refine Finset.card_bij (fun q _ => A.step q a) (fun q hq => by simpa [Aut.mem_preimage] using hq)
+          (fun _ _ _ _ h => hbij.1 h) (fun r hr => by obtain ⟨q, hq⟩ := hbij.2 r; exact ⟨q, by simp [Aut.mem_preimage, hq, hr], hq⟩)
+      exact Finset.card_eq_zero.mp (by rw [← hbij_c, haP2, hemp, Finset.card_empty])
+    have hP0_e : P₀ = ∅ := by rw [← haP1, hemp, Aut.preimage_empty]
+    rw [hemp, hP2_e, hP0_e] at hcov
+    have hc := congrArg Finset.card hcov
+    simp only [Finset.union_empty, Finset.card_univ, hn8, Finset.card_pair hdisj_q] at hc
+    omega
+  have hP0_ne : P₀.Nonempty := by
+    obtain ⟨p, hp⟩ := hP1_ne
+    obtain ⟨q, hq⟩ := hbij.2 p
+    exact ⟨q, haP1 ▸ (Aut.mem_preimage A).mpr (by simpa [hq] using hp)⟩
+  let P : FourAtomPartition Q := FourAtomPartition.ofUnion {q₆} {q₇} P₀ (P₁ ∪ P₂)
+    (by simp) (by simp) hP0_ne (by simp [hP1_ne])
+    (Finset.disjoint_singleton.mpr hdisj_q)
+    (Finset.disjoint_singleton_left.mpr hq6_0)
+    (Finset.disjoint_singleton_left.mpr (by simp [hq6_1, hq6_2]))
+    (Finset.disjoint_singleton_left.mpr hq7_0)
+    (Finset.disjoint_singleton_left.mpr (by simp [hq7_1, hq7_2]))
+    (Finset.disjoint_union_right.mpr ⟨hdisj12, hdisj13⟩)
+    (by simpa [Finset.union_assoc] using hcov)
+  have hspan : Submodule.span ℚ (Set.range (fun r => ind (P.atom r))) = perpSubspace M₀ := by
+    apply P.ind_span_eq
+    · have h := finrank_perpSubspace_le M₀
+      omega
+    · intro r
+      fin_cases r
+      · exact hA_M₀.1
+      · exact hA_M₀.2.1
+      · exact hA_M₀.2.2.1
+      · exact hA_M₀.2.2.2
+  have hF_atom : ∀ S ∈ Bad0, ∃ m : Finset (Fin 4), m.Nonempty ∧ m ≠ Finset.univ ∧ S = P.mkS m := by
+    intro S hS
+    obtain ⟨m, hm⟩ := (P.ind_mem_span_iff S).mp (by rw [hspan]; exact hBad0_M₀ S hS)
+    refine ⟨m, ?_, ?_, hm⟩
+    · have hSne : S.Nonempty := Finset.card_pos.mp (by have := (hBad0_prop S hS).1; omega)
+      exact (P.mkS_nonempty_iff m).mp (hm ▸ hSne)
+    · intro hmu
+      have hSuniv : S = Finset.univ := by rw [hm, hmu, P.mkS_univ]
+      have := (hBad0_prop S hS).2
+      rw [hSuniv, Finset.card_univ, hn8] at this
+      omega
   have hdot_eq : ∀ (X : Finset Q) (v : Q → ℚ), ∑ q : Q, v q * indQ X q = ∑ q ∈ X, v q := fun X v => by
     calc ∑ q : Q, v q * indQ X q
         = ∑ q : Q, if q ∈ X then v q else 0 :=
           Finset.sum_congr rfl fun q _ => by by_cases hq : q ∈ X <;> simp [indQ, hq]
       _ = ∑ q ∈ Finset.univ.filter (fun q => q ∈ X), v q := (Finset.sum_filter _ _).symm
       _ = ∑ q ∈ X, v q := by congr 1; ext q; simp
-  -- Since `ρ A w ∈ M₀`, its sums on `{q₆}`, `{q₇}`, `P₀`, and `P₁ ∪ P₂` are all `0`!
   have hq6_0' : ρ A w q₆ = 0 := by
-    have := hA_M₀.1 (ρ A w) hw_M₀; rw [hdot_eq, Finset.sum_singleton] at this; exact this
+    have h := hA_M₀.1 (ρ A w) hw_M₀
+    rw [hdot_eq, Finset.sum_singleton] at h
+    exact h
   have hq7_0' : ρ A w q₇ = 0 := by
-    have := hA_M₀.2.1 (ρ A w) hw_M₀; rw [hdot_eq, Finset.sum_singleton] at this; exact this
+    have h := hA_M₀.2.1 (ρ A w) hw_M₀
+    rw [hdot_eq, Finset.sum_singleton] at h
+    exact h
   have hP0_0' : ∑ q ∈ P₀, ρ A w q = 0 := by
-    have := hA_M₀.2.2.1 (ρ A w) hw_M₀; rwa [hdot_eq] at this
+    have h := hA_M₀.2.2.1 (ρ A w) hw_M₀
+    rwa [hdot_eq] at h
   have hP12_0' : ∑ q ∈ P₁, ρ A w q + ∑ q ∈ P₂, ρ A w q = 0 := by
-    have := hA_M₀.2.2.2 (ρ A w) hw_M₀; rw [hdot_eq, Finset.sum_union hdisj23] at this; exact this
-  -- On `R A [a] (ρ A w)` and `R A [a] (R A [a] (ρ A w))`, sums on `{q₆}` and `{q₇}` are STILL `0`!
-  have hRq_0 : ∀ (v : Q → ℚ), v q₆ = 0 → v q₇ = 0 → R A [a] v q₆ = 0 ∧ R A [a] v q₇ = 0 := by
+    have h := hA_M₀.2.2.2 (ρ A w) hw_M₀
+    rw [hdot_eq, Finset.sum_union hdisj23] at h
+    exact h
+  have hRq_0 : ∀ v : Q → ℚ, v q₆ = 0 → v q₇ = 0 → R A [a] v q₆ = 0 ∧ R A [a] v q₇ = 0 := by
     intro v hv6 hv7
     have hpre_sub : ∀ q ∈ ({q₆, q₇} : Finset Q), A.preimage {q} [a] ⊆ {q₆, q₇} := by
       intro q hq x hx
-      rw [← ha_q, Aut.mem_preimage]; rw [Aut.mem_preimage, Finset.mem_singleton] at hx
+      rw [← ha_q, Aut.mem_preimage]
+      rw [Aut.mem_preimage, Finset.mem_singleton] at hx
       rw [hx]; exact hq
     constructor
-    · rw [← Finset.sum_singleton (f := R A [a] v), hsum_Ra]
+    · rw [← Finset.sum_singleton (f := R A [a] v), sum_R_preimage]
       refine Finset.sum_eq_zero fun x hx => ?_
       have hx' := hpre_sub q₆ (by simp) hx
       simp only [Finset.mem_insert, Finset.mem_singleton] at hx'
       rcases hx' with rfl | rfl <;> assumption
-    · rw [← Finset.sum_singleton (f := R A [a] v), hsum_Ra]
+    · rw [← Finset.sum_singleton (f := R A [a] v), sum_R_preimage]
       refine Finset.sum_eq_zero fun x hx => ?_
       have hx' := hpre_sub q₇ (by simp) hx
       simp only [Finset.mem_insert, Finset.mem_singleton] at hx'
       rcases hx' with rfl | rfl <;> assumption
   have hRa_q := hRq_0 (ρ A w) hq6_0' hq7_0'
-  have hRa2_q := hRq_0 (R A [a] (ρ A w)) hRa_q.1 hRa_q.2
-  -- Show `R[a] (ρ A w) + R[a²] (ρ A w)` is orthogonal to `perpSubspace M₀`, hence every `S ∈ Bad0`
-  -- has `∑_S R[a] (ρ A w) + ∑_S R[a²] (ρ A w) = 0`!
-  have hsum_opp : ∀ f ∈ perpSubspace M₀,
-      ∑ q : Q, (R A [a] (ρ A w) + R A [a] (R A [a] (ρ A w))) q * f q = 0 := by
-    -- Notice `perpSubspace M₀ = span {indQ {q₆}, indQ {q₇}, indQ P₀, indQ (P₁ ∪ P₂)}` (both dim 4)!
-    let basis : Fin 4 → (Q → ℚ) := fun i =>
-      if i.1 = 0 then indQ {q₆} else if i.1 = 1 then indQ {q₇}
-      else if i.1 = 2 then indQ P₀ else indQ (P₁ ∪ P₂)
-    have hspan_le : Submodule.span ℚ (Set.range basis) ≤ perpSubspace M₀ := by
-      rw [Submodule.span_le]; rintro _ ⟨i, rfl⟩
-      fin_cases i
-      · exact hA_M₀.1
-      · exact hA_M₀.2.1
-      · exact hA_M₀.2.2.1
-      · exact hA_M₀.2.2.2
-    -- Prove `indQ S ∈ perpSubspace M₀` for `S ∈ Bad0` directly via `four_atoms`? Even faster:
-    -- `R[a](ρ w) + R[a²](ρ w)` has sum `0` on `{q₆}`, `{q₇}`, `P₀`, and `P₁ ∪ P₂`!
-    -- Wait: we need `basis` linearly independent (`P₀` and `P₁ ∪ P₂` nonempty!).
-    -- Even better: `S ∈ Bad0` has `indQ S ∈ span (range basis)` because `basis` has dim 4 = dim (perpSubspace M₀)`!
-    -- Let's check `P₀` and `P₁ ∪ P₂` are nonempty from `hBad0_7` (actually we can pass `P₀.Nonempty`, `P₁.Nonempty`
-    -- OR deduce it from `R A [a] (ρ A w) ∉ M₀`!).
-    -- Actually `R[a] (ρ A w) ∉ M₀` ALREADY gives `α := ∑_{P₁} ρ A w ≠ 0` so `P₁, P₂` are nonempty, and `P₀ = a⁻¹ P₁`!
-    have hP1_ne : P₁.Nonempty := by
-      by_contra hemp; rw [Finset.not_nonempty_iff_eq_empty] at hemp
-      have hP2_e : P₂ = ∅ := by
-        have := congrArg (fun X => A.preimage X [a]) (by rw [haP2] : A.preimage P₂ [a] = P₁)
-        rw [hemp] at haP2; rw [← Finset.card_eq_zero]
-        have hbij_c : (A.preimage P₂ [a]).card = P₂.card := by
-          refine Finset.card_bij (fun q _ => A.step q a) (fun q hq => by simpa [Aut.mem_preimage] using hq)
-            (fun _ _ _ _ h => hbij.1 h) (fun r hr => by obtain ⟨q, hq⟩ := hbij.2 r; exact ⟨q, by simp [Aut.mem_preimage, hq, hr], hq⟩)
-        rw [← hbij_c, haP2]; simp
-      have hP0_e : P₀ = ∅ := by rw [← haP1, hemp, Aut.preimage_empty]
-      rw [hemp, hP2_e, hP0_e] at hcov
-      have := congrArg Finset.card hcov; simp only [Finset.union_empty, Finset.card_univ, hn8] at this
-      have := Finset.card_pair hdisj_q; omega
-    have hP0_ne : P₀.Nonempty := by
-      obtain ⟨p, hp⟩ := hP1_ne; obtain ⟨q, hq⟩ := hbij.2 p
-      exact ⟨q, haP1 ▸ (Aut.mem_preimage A).mpr (by simpa [hq] using hp)⟩
-    have hli : LinearIndependent ℚ basis := by
-      obtain ⟨p0, hp0⟩ := hP0_ne; obtain ⟨p1, hp1⟩ := hP1_ne
-      rw [Fintype.linearIndependent_iff]; intro c hc i
-      have hne0 : p0 ≠ q₆ := fun h => hq6_0 (h ▸ hp0)
-      have hne1 : p0 ≠ q₇ := fun h => hq7_0 (h ▸ hp0)
-      have hne2 : p0 ∉ P₁ ∪ P₂ := by
-        rw [Finset.mem_union]; rintro (h | h)
-        · exact Finset.disjoint_left.mp hdisj12 hp0 h
-        · exact Finset.disjoint_left.mp hdisj13 hp0 h
-      have h1ne0 : p1 ≠ q₆ := fun h => hq6_1 (h ▸ hp1)
-      have h1ne1 : p1 ≠ q₇ := fun h => hq7_1 (h ▸ hp1)
-      have h1ne2 : p1 ∉ P₀ := fun h => Finset.disjoint_left.mp hdisj12 h hp1
-      have hq6_12 : q₆ ∉ P₁ ∪ P₂ := by simp [hq6_1, hq6_2]
-      have hq7_12 : q₇ ∉ P₁ ∪ P₂ := by simp [hq7_1, hq7_2]
-      fin_cases i
-      · have e := congrFun hc q₆; rw [Finset.sum_apply, Fin.sum_univ_four] at e
-        simp [basis, indQ, hdisj_q, hq6_0, hq6_12] at e; exact e
-      · have e := congrFun hc q₇; rw [Finset.sum_apply, Fin.sum_univ_four] at e
-        simp [basis, indQ, hdisj_q.symm, hq7_0, hq7_12] at e; exact e
-      · have e := congrFun hc p0; rw [Finset.sum_apply, Fin.sum_univ_four] at e
-        simp [basis, indQ, hne0, hne1, hp0, hne2] at e; exact e
-      · have e := congrFun hc p1; rw [Finset.sum_apply, Fin.sum_univ_four] at e
-        simp [basis, indQ, h1ne0, h1ne1, h1ne2, hp1] at e; exact e
-    have hspan_eq : Submodule.span ℚ (Set.range basis) = perpSubspace M₀ := by
-      apply Submodule.eq_of_le_of_finrank_eq hspan_le
-      have h1 := finrank_span_eq_card hli; rw [Fintype.card_fin] at h1
-      have h2 := finrank_perpSubspace_le M₀; have h3 := Submodule.finrank_mono hspan_le
+  let α := ∑ q ∈ P₁, ρ A w q
+  have hα_ne : α ≠ 0 := by
+    intro hα0
+    have hatom : ∀ r : Fin 4, ∑ q ∈ P.atom r, R A [a] (ρ A w) q = 0 := by
+      intro r
+      fin_cases r
+      · change ∑ q ∈ ({q₆} : Finset Q), R A [a] (ρ A w) q = 0
+        simpa using hRa_q.1
+      · change ∑ q ∈ ({q₇} : Finset Q), R A [a] (ρ A w) q = 0
+        simpa using hRa_q.2
+      · change ∑ q ∈ P₀, R A [a] (ρ A w) q = 0
+        rw [sum_R_preimage, haP0]
+        have hP2 : ∑ q ∈ P₂, ρ A w q = -α := by linarith [hP12_0']
+        rw [hP2, hα0, neg_zero]
+      · change ∑ q ∈ P₁ ∪ P₂, R A [a] (ρ A w) q = 0
+        rw [Finset.sum_union hdisj23, sum_R_preimage, sum_R_preimage, haP1, haP2]
+        rw [hP0_0']
+        change 0 + α = 0
+        rw [hα0]
+        simp
+    have hdim_perp : Module.finrank ℚ (perpSubspace M₀) = 4 := by
+      rw [← hspan]
+      have hli := P.ind_linearIndependent
+      have h := finrank_span_eq_card hli
+      simpa using h
+    have hpp : perpSubspace (perpSubspace M₀) = M₀ := by
+      have hle : M₀ ≤ perpSubspace (perpSubspace M₀) := by
+        intro x hx f hf
+        have h0 := hf x hx
+        calc ∑ q : Q, f q * x q = ∑ q : Q, x q * f q := Finset.sum_congr rfl fun q _ => mul_comm _ _
+          _ = 0 := h0
+      symm
+      apply Submodule.eq_of_le_of_finrank_eq hle
+      have h1 := finrank_perpSubspace_le (perpSubspace M₀)
+      have h2 := Submodule.finrank_mono hle
       omega
-    intro f hf
-    rw [← hspan_eq] at hf
-    induction hf using Submodule.span_induction with
-    | mem g hg =>
-      rcases hg with ⟨i, rfl⟩
-      fin_cases i
-      · change ∑ q : Q, (R A [a] (ρ A w) + R A [a] (R A [a] (ρ A w))) q * indQ {q₆} q = 0
-        rw [hdot_eq, Finset.sum_singleton]; simp [hRa_q.1, hRa2_q.1]
-      · change ∑ q : Q, (R A [a] (ρ A w) + R A [a] (R A [a] (ρ A w))) q * indQ {q₇} q = 0
-        rw [hdot_eq, Finset.sum_singleton]; simp [hRa_q.2, hRa2_q.2]
-      · change ∑ q : Q, (R A [a] (ρ A w) + R A [a] (R A [a] (ρ A w))) q * indQ P₀ q = 0
-        rw [hdot_eq]
-        simp only [Pi.add_apply]
-        rw [Finset.sum_add_distrib, hsum_Ra, hsum_Ra, haP0, hsum_Ra, haP2]
-        linarith [hP12_0']
-      · change ∑ q : Q, (R A [a] (ρ A w) + R A [a] (R A [a] (ρ A w))) q * indQ (P₁ ∪ P₂) q = 0
-        rw [hdot_eq]
-        simp only [Pi.add_apply]
-        rw [Finset.sum_add_distrib, Finset.sum_union hdisj23, Finset.sum_union hdisj23]
-        have hRa_P1 : ∑ q ∈ P₁, R A [a] (ρ A w) q = 0 := by
-          rw [hsum_Ra, haP1, hP0_0']
-        have hRa_P2 : ∑ q ∈ P₂, R A [a] (ρ A w) q = ∑ q ∈ P₁, ρ A w q := by
-          rw [hsum_Ra, haP2]
-        have hRa2_P1 : ∑ q ∈ P₁, R A [a] (R A [a] (ρ A w)) q = ∑ q ∈ P₂, ρ A w q := by
-          rw [hsum_Ra, haP1, hsum_Ra, haP0]
-        have hRa2_P2 : ∑ q ∈ P₂, R A [a] (R A [a] (ρ A w)) q = ∑ q ∈ P₀, ρ A w q := by
-          rw [hsum_Ra, haP2, hsum_Ra, haP1]
-        linarith [hP0_0', hP12_0', hRa_P1, hRa_P2, hRa2_P1, hRa2_P2]
-    | zero => simp
-    | add g₁ g₂ _ _ ih1 ih2 =>
-      calc ∑ q : Q, (R A [a] (ρ A w) + R A [a] (R A [a] (ρ A w))) q * (g₁ + g₂) q
-          = (∑ q : Q, (R A [a] (ρ A w) + R A [a] (R A [a] (ρ A w))) q * g₁ q) +
-              (∑ q : Q, (R A [a] (ρ A w) + R A [a] (R A [a] (ρ A w))) q * g₂ q) := by
-            rw [← Finset.sum_add_distrib]
-            refine Finset.sum_congr rfl fun q _ => ?_
-            simp only [Pi.add_apply]
-            ring
-        _ = 0 := by rw [ih1, ih2, add_zero]
-    | smul r g _ ih =>
-      calc ∑ q : Q, (R A [a] (ρ A w) + R A [a] (R A [a] (ρ A w))) q * (r • g) q
-          = r * ∑ q : Q, (R A [a] (ρ A w) + R A [a] (R A [a] (ρ A w))) q * g q := by
-            rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun q _ => by simp; ring
-        _ = 0 := by rw [ih, mul_zero]
-  -- Every `S ∈ Bad0` satisfies `∑_S R[a] (ρ A w) ≤ 0` and `∑_S R[a²] (ρ A w) ≤ 0`,
-  -- whose sum is `0`, so `∑_S R[a] (ρ A w) = 0`!
-  let M₁ := M₀ ⊔ Submodule.span ℚ {R A [a] (ρ A w)}
-  have hM₁_gt : M₀ < M₁ := lt_of_le_of_ne le_sup_left (fun hEq =>
-    hRa_not (hEq ▸ Submodule.mem_sup_right (Submodule.subset_span (Set.mem_singleton _))))
-  have hM₁_dim : 5 ≤ Module.finrank ℚ M₁ := by
-    have := Submodule.finrank_lt_finrank_of_lt hM₁_gt; omega
-  have hdp3 : Module.finrank ℚ (perpSubspace M₁) ≤ 3 := by
-    have := finrank_perpSubspace_le M₁; omega
-  have h1_M₁ : (fun _ : Q => (1 : ℚ)) ∈ perpSubspace M₁ := by
-    intro x hx; rcases Submodule.mem_sup.mp hx with ⟨x₁, hx₁, x₂, hx₂, rfl⟩
-    have h1 := h1_M₀ x₁ hx₁
-    obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.mp hx₂
-    have h2 : ∑ q : Q, R A [a] (ρ A w) q = 0 := by
-      have := sum_ρ_subset A (w ++ [a]) Finset.univ
-      rw [Aut.preimage_univ, sub_self, show [a] = List.replicate 1 a from rfl,
-        ← ρ_append_replicate_a A hbij w 1] at this
-      exact this
-    simp only [Pi.add_apply, add_mul, mul_one, Finset.sum_add_distrib, Pi.smul_apply, smul_eq_mul,
-      ← Finset.mul_sum, h2, mul_zero, add_zero]
-    simpa using h1
-  have hBad0_M₁ : ∀ S ∈ Bad0, indQ S ∈ perpSubspace M₁ := by
-    intro S hS x hx
-    rcases Submodule.mem_sup.mp hx with ⟨x₁, hx₁, x₂, hx₂, rfl⟩
-    have h1 := hBad0_M₀ S hS x₁ hx₁
-    obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.mp hx₂
-    have hle1 := sum_ρ_le_zero_of_Bad0 A Bad0 hBad0_no hS (w := w ++ [a]) (by simp; omega)
-    have hle2 := sum_ρ_le_zero_of_Bad0 A Bad0 hBad0_no hS (w := w ++ [a, a]) (by simp; omega)
-    rw [show ρ A (w ++ [a]) = R A [a] (ρ A w) from (ρ_append_replicate_a A hbij w 1).symm] at hle1
-    have hρ2 : ρ A (w ++ [a, a]) = R A [a] (R A [a] (ρ A w)) := by
-      have := (ρ_append_replicate_a A hbij w 2).symm
-      rw [show List.replicate 2 a = [a] ++ [a] from rfl, R_append, LinearMap.comp_apply] at this
-      exact this
-    rw [hρ2] at hle2
-    have hadd0 := hsum_opp (indQ S) (hBad0_M₀ S hS)
-    rw [hdot_eq] at hadd0
-    simp only [Pi.add_apply, Finset.sum_add_distrib] at hadd0
-    have hEq0 : ∑ q ∈ S, R A [a] (ρ A w) q = 0 := by linarith
-    have hsecond : ∑ q : Q, (r • R A [a] (ρ A w)) q * indQ S q = 0 := by
-      calc ∑ q : Q, (r • R A [a] (ρ A w)) q * indQ S q
-          = r * ∑ q : Q, R A [a] (ρ A w) q * indQ S q := by
-            rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun q _ => by simp; ring
-        _ = 0 := by rw [hdot_eq, hEq0, mul_zero]
-    calc ∑ q : Q, (x₁ + r • R A [a] (ρ A w)) q * indQ S q
-        = (∑ q : Q, x₁ q * indQ S q) + ∑ q : Q, (r • R A [a] (ρ A w)) q * indQ S q := by
-          rw [← Finset.sum_add_distrib]
-          refine Finset.sum_congr rfl fun q _ => ?_
-          simp only [Pi.add_apply]
-          ring
-      _ = 0 := by rw [h1, hsecond, add_zero]
-  have hle3 := card_noncomp_01_le_pow (perpSubspace M₁) (by decide : 1 ≤ 3) hdp3 h1_M₁ Bad0
-    (fun S hS => by have := hBad0_prop S hS; exact ⟨this.1, by omega⟩) hBad0_M₁ hBad0_nc
-  omega
+    have hRperp : R A [a] (ρ A w) ∈ perpSubspace (perpSubspace M₀) := by
+      intro f hf
+      rw [← hspan] at hf
+      induction hf using Submodule.span_induction with
+      | mem g hg =>
+        rcases hg with ⟨r, rfl⟩
+        calc ∑ q : Q, ind (P.atom r) q * R A [a] (ρ A w) q
+            = ∑ q : Q, R A [a] (ρ A w) q * indQ (P.atom r) q :=
+              Finset.sum_congr rfl fun q _ => mul_comm _ _
+          _ = ∑ q ∈ P.atom r, R A [a] (ρ A w) q :=
+            hdot_eq (P.atom r) (R A [a] (ρ A w))
+          _ = 0 := hatom r
+      | zero => simp
+      | add g₁ g₂ _ _ ih1 ih2 =>
+        calc ∑ q : Q, (g₁ + g₂) q * R A [a] (ρ A w) q
+            = (∑ q : Q, g₁ q * R A [a] (ρ A w) q) +
+                (∑ q : Q, g₂ q * R A [a] (ρ A w) q) := by
+              rw [← Finset.sum_add_distrib]
+              refine Finset.sum_congr rfl fun q _ => ?_
+              simp only [Pi.add_apply]
+              ring
+          _ = 0 := by rw [ih1, ih2, add_zero]
+      | smul c g _ ih =>
+        calc ∑ q : Q, (c • g) q * R A [a] (ρ A w) q
+            = c * ∑ q : Q, g q * R A [a] (ρ A w) q := by
+              rw [Finset.mul_sum]
+              refine Finset.sum_congr rfl fun q _ => by simp; ring
+          _ = 0 := by rw [ih, mul_zero]
+    exact hRa_not (hpp ▸ hRperp)
+  have hρ1 : ρ A (w ++ [a]) = R A [a] (ρ A w) := (ρ_append_replicate_a A hbij w 1).symm
+  have hρ2 : ρ A (w ++ [a, a]) = R A [a] (R A [a] (ρ A w)) := by
+    have h := (ρ_append_replicate_a A hbij w 2).symm
+    rw [show List.replicate 2 a = [a] ++ [a] from rfl, R_append, LinearMap.comp_apply] at h
+    exact h
+  have hsum_f : ∑ q ∈ P₀, ρ A (w ++ [a]) q = -α := by
+    rw [hρ1, sum_R_preimage, haP0]
+    have hP2 : ∑ q ∈ P₂, ρ A w q = -α := by linarith [hP12_0']
+    exact hP2
+  have hsum_g : ∑ q ∈ P₀, ρ A (w ++ [a, a]) q = α := by
+    rw [hρ2, sum_R_preimage, sum_R_preimage, haP0, haP2]
+  let m : Finset (Fin 4) := boolMask false false true false
+  have hmX : P.mkS m = P₀ := by
+    change P.mkS (boolMask false false true false) = P₀
+    rw [P.mkS_boolMask]
+    simp only [Bool.false_eq_true, ↓reduceIte, Finset.empty_union, Finset.union_empty]
+    rfl
+  have hfg : (∑ q ∈ P.mkS m, ρ A (w ++ [a]) q) *
+      (∑ q ∈ P.mkS m, ρ A (w ++ [a, a]) q) < 0 := by
+    rw [hmX, hsum_f, hsum_g]
+    rcases lt_or_gt_of_ne hα_ne with hα | hα <;> nlinarith
+  exact P.bad0_contra_of_opposite_signs Bad0 hBad0_7 hBad0_nc hF_atom
+    (m := m) (by decide) (by decide)
+    (ρ A (w ++ [a])) (ρ A (w ++ [a, a]))
+    (fun S hS => sum_ρ_le_zero_of_Bad0 A Bad0 hBad0_no hS (w := w ++ [a]) (by simp; omega))
+    (fun S hS => sum_ρ_le_zero_of_Bad0 A Bad0 hBad0_no hS (w := w ++ [a, a]) (by simp; omega))
+    (by have h := sum_ρ_subset A (w ++ [a]) Finset.univ; rw [Aut.preimage_univ, sub_self] at h; exact h)
+    (by have h := sum_ρ_subset A (w ++ [a, a]) Finset.univ; rw [Aut.preimage_univ, sub_self] at h; exact h)
+    hfg
 
 end PartitionIIb
 
@@ -745,6 +703,27 @@ lemma n8_partition_IIa_cap [Nonempty Q] (A : Aut Q α) (hsync : A.IsSync) {a : �
   classical
   have hbij := hbal.1
   have hsum_Ra := sum_R_preimage A (a := a)
+  let P : FourAtomPartition Q := FourAtomPartition.ofUnion {q₆} {q₇} E₀ E₁
+    (by simp) (by simp) (Finset.card_pos.mp (by omega)) (Finset.card_pos.mp (by omega))
+    (Finset.disjoint_singleton.mpr hq_ne)
+    (Finset.disjoint_singleton_left.mpr hq6_0)
+    (Finset.disjoint_singleton_left.mpr hq6_1)
+    (Finset.disjoint_singleton_left.mpr hq7_0)
+    (Finset.disjoint_singleton_left.mpr hq7_1)
+    hE_disj (by simpa [Finset.union_assoc] using hcov)
+  have hF_atom : ∀ S ∈ Bad 0, ∃ m : Finset (Fin 4),
+      m.Nonempty ∧ m ≠ Finset.univ ∧ S = P.mkS m := by
+    intro S hS
+    obtain ⟨b0, b1, b2, b3, hEq⟩ := hBad0_atom S hS
+    obtain ⟨m, hm⟩ := P.exists_mask_of_bool_atom ⟨b0, b1, b2, b3, hEq⟩
+    refine ⟨m, ?_, ?_, hm⟩
+    · exact (P.mkS_nonempty_iff m).mp
+        (hm ▸ Finset.card_pos.mp (by have := hBad0_ge2 S hS; omega))
+    · intro hmu
+      have hSuniv : S = Finset.univ := by rw [hm, hmu, P.mkS_univ]
+      have := hBad0_lt8 S hS
+      rw [hSuniv, Finset.card_univ, hn8] at this
+      omega
   have hcard_atom : ∀ b0 b1 b2 b3 : Bool,
       ((if b0 then ({q₆} : Finset Q) else ∅) ∪ (if b1 then {q₇} else ∅) ∪
        (if b2 then E₀ else ∅) ∪ (if b3 then E₁ else ∅)).card =
@@ -776,144 +755,21 @@ lemma n8_partition_IIa_cap [Nonempty Q] (A : Aut Q α) (hsync : A.IsSync) {a : �
         · exact Or.inr (Or.inl (Finset.mem_singleton.mp h))
       · exact Or.inr (Or.inr (Or.inl h))
     · exact Or.inr (Or.inr (Or.inr h))
-  have hmem_ite : ∀ (b : Bool) (A : Finset Q) (q : Q),
-      q ∈ (if b then A else ∅) ↔ b = true ∧ q ∈ A := by
-    intro b A q
-    cases b <;> simp
   have hBad0_pair_mem : ∀ X : Finset Q,
       (∃ b0 b1 b2 b3 : Bool, X = (if b0 then ({q₆} : Finset Q) else ∅) ∪ (if b1 then {q₇} else ∅) ∪
         (if b2 then E₀ else ∅) ∪ (if b3 then E₁ else ∅)) →
       1 ≤ X.card → X.card < 8 → X ∈ Bad 0 ∨ Finset.univ \ X ∈ Bad 0 := by
     intro X hX hX1 hX8
-    by_contra hneither; push_neg at hneither
-    -- Then `Bad 0` has at most 6 elements (missing the pair `{X, univ \ X}`), contradicting `|Bad 0| = 7`!
-    let mkS : Bool × Bool × Bool × Bool → Finset Q := fun t =>
-      (if t.1 then ({q₆} : Finset Q) else ∅) ∪ (if t.2.1 then {q₇} else ∅) ∪
-      (if t.2.2.1 then E₀ else ∅) ∪ (if t.2.2.2 then E₁ else ∅)
-    let all16 := (Finset.univ : Finset (Bool × Bool × Bool × Bool)).image mkS
-    have hall_le : all16.card ≤ 16 := by
-      calc all16.card ≤ (Finset.univ : Finset (Bool × Bool × Bool × Bool)).card :=
-            Finset.card_image_le
-        _ = 16 := by decide
-    let G := Bad 0 ∪ (Bad 0).image (fun S => Finset.univ \ S) ∪ {∅, Finset.univ, X, Finset.univ \ X}
-    have hcompl_atom : ∀ t : Bool × Bool × Bool × Bool,
-        Finset.univ \ mkS t = mkS (!t.1, !t.2.1, !t.2.2.1, !t.2.2.2) := by
-      rintro ⟨b0, b1, b2, b3⟩
-      ext q
-      simp only [mkS, Finset.mem_sdiff, Finset.mem_univ, true_and, Finset.mem_union,
-        hmem_ite, Finset.mem_singleton]
-      rcases hqcov q with rfl | rfl | h0 | h1
-      · simp [hq_ne, hq6_0, hq6_1]
-      · simp [hq_ne.symm, hq7_0, hq7_1]
-      · have hne6 : q ≠ q₆ := fun h => hq6_0 (h ▸ h0)
-        have hne7 : q ≠ q₇ := fun h => hq7_0 (h ▸ h0)
-        simp [hne6, hne7, h0, Finset.disjoint_left.mp hE_disj h0]
-      · have hne6 : q ≠ q₆ := fun h => hq6_1 (h ▸ h1)
-        have hne7 : q ≠ q₇ := fun h => hq7_1 (h ▸ h1)
-        simp [hne6, hne7, h1, Finset.disjoint_left.mp hE_disj.symm h1]
-    have hX_mem : X ∈ all16 := by
-      rcases hX with ⟨b0, b1, b2, b3, hEq⟩
-      have hEq' : X = mkS (b0, b1, b2, b3) := hEq
-      rw [hEq']
-      exact Finset.mem_image.mpr ⟨(b0, b1, b2, b3), Finset.mem_univ _, rfl⟩
-    have hXc_mem : Finset.univ \ X ∈ all16 := by
-      rcases hX with ⟨b0, b1, b2, b3, hEq⟩
-      have hEq' : X = mkS (b0, b1, b2, b3) := hEq
-      rw [hEq', hcompl_atom]
-      exact Finset.mem_image.mpr ⟨(!b0, !b1, !b2, !b3), Finset.mem_univ _, rfl⟩
-    have huniv_mem : Finset.univ ∈ all16 := by
-      refine Finset.mem_image.mpr ⟨(true, true, true, true), Finset.mem_univ _, ?_⟩
-      ext q
-      simp only [mkS, ↓reduceIte, Finset.mem_union, Finset.mem_singleton,
-        Finset.mem_univ, iff_true]
-      rcases hqcov q with h | h | h | h <;> simp [h]
-    have hG_sub : G ⊆ all16 := by
-      intro S hS
-      simp only [G, Finset.mem_union, Finset.mem_image, Finset.mem_insert, Finset.mem_singleton] at hS
-      rcases hS with (h | ⟨S', hS', rfl⟩) | (rfl | rfl | rfl | rfl)
-      · rcases hBad0_atom S h with ⟨b0, b1, b2, b3, hEq⟩
-        have hEq' : S = mkS (b0, b1, b2, b3) := hEq
-        rw [hEq']
-        exact Finset.mem_image.mpr ⟨(b0, b1, b2, b3), Finset.mem_univ _, rfl⟩
-      · rcases hBad0_atom S' hS' with ⟨b0, b1, b2, b3, hEq⟩
-        have hEq' : S' = mkS (b0, b1, b2, b3) := hEq
-        rw [hEq', hcompl_atom]
-        exact Finset.mem_image.mpr ⟨(!b0, !b1, !b2, !b3), Finset.mem_univ _, rfl⟩
-      · exact Finset.mem_image.mpr ⟨(false, false, false, false), Finset.mem_univ _, by simp [mkS]⟩
-      · exact huniv_mem
-      · exact hX_mem
-      · exact hXc_mem
-    have hdisj1 : Disjoint (Bad 0) ((Bad 0).image (fun S => Finset.univ \ S)) := by
-      rw [Finset.disjoint_left]; intro S h1 h2
-      rcases Finset.mem_image.mp h2 with ⟨S', hS', rfl⟩; exact hBad0_nc S' hS' h1
-    have hdisj2 : Disjoint (Bad 0 ∪ (Bad 0).image (fun S => Finset.univ \ S))
-        {∅, Finset.univ, X, Finset.univ \ X} := by
-      rw [Finset.disjoint_left]; intro S h1 h2
-      simp only [Finset.mem_insert, Finset.mem_singleton] at h2
-      have hpropS : 1 ≤ S.card ∧ S.card < 8 := by
-        rcases Finset.mem_union.mp h1 with h | h
-        · exact ⟨by have := hBad0_ge2 S h; omega, hBad0_lt8 S h⟩
-        · rcases Finset.mem_image.mp h with ⟨S', hS', rfl⟩
-          have h1' := hBad0_ge2 S' hS'; have h2' := hBad0_lt8 S' hS'
-          have hadd : (Finset.univ \ S').card + S'.card = 8 := by
-            rw [← hn8]; rw [← Finset.card_union_of_disjoint Finset.sdiff_disjoint]
-            congr 1; ext q; simp
-          omega
-      rcases h2 with h2 | h2 | hSX | hSXc
-      · rw [h2] at hpropS
-        simp at hpropS
-      · rw [h2] at hpropS
-        rw [Finset.card_univ, hn8] at hpropS
-        omega
-      · rw [hSX] at h1
-        rcases Finset.mem_union.mp h1 with h | h
-        · exact hneither.1 h
-        · rcases Finset.mem_image.mp h with ⟨S', hS', hEq⟩
-          have hS'eq : S' = Finset.univ \ X := by
-            have := congrArg (fun Z => Finset.univ \ Z) hEq
-            simpa [Finset.sdiff_sdiff_eq_self (Finset.subset_univ _)] using this
-          exact hneither.2 (hS'eq ▸ hS')
-      · rw [hSXc] at h1
-        rcases Finset.mem_union.mp h1 with h | h
-        · exact hneither.2 h
-        · rcases Finset.mem_image.mp h with ⟨S', hS', hEq⟩
-          have hS'eq : S' = X := by
-            have := congrArg (fun Z => Finset.univ \ Z) hEq
-            simpa [Finset.sdiff_sdiff_eq_self (Finset.subset_univ _)] using this
-          exact hneither.1 (hS'eq ▸ hS')
-    have hc4 : ({∅, Finset.univ, X, Finset.univ \ X} : Finset (Finset Q)).card = 4 := by
-      have hXc1 : 1 ≤ (Finset.univ \ X).card ∧ (Finset.univ \ X).card < 8 := by
-        have hadd : (Finset.univ \ X).card + X.card = 8 := by
-          rw [← hn8, ← Finset.card_union_of_disjoint Finset.sdiff_disjoint]
-          congr 1; ext q; simp
-        omega
-      have hX_ne_Xc : X ≠ Finset.univ \ X := by
-        intro hEq; obtain ⟨q, hq⟩ := Finset.card_pos.mp hX1
-        have : q ∈ Finset.univ \ X := hEq ▸ hq; exact (Finset.mem_sdiff.mp this).2 hq
-      have hne_empty_univ : (∅ : Finset Q) ≠ Finset.univ := by
-        intro h
-        have := congrArg Finset.card h
-        simp [hn8] at this
-      have hne_empty_X : (∅ : Finset Q) ≠ X := by
-        intro h; rw [← h] at hX1; simp at hX1
-      have hne_empty_Xc : (∅ : Finset Q) ≠ Finset.univ \ X := by
-        intro h; rw [← h] at hXc1; simp at hXc1
-      have hne_univ_X : Finset.univ ≠ X := by
-        intro h; rw [← h, Finset.card_univ, hn8] at hX8; omega
-      have hne_univ_Xc : Finset.univ ≠ Finset.univ \ X := by
-        intro h; rw [← h, Finset.card_univ, hn8] at hXc1; omega
-      rw [Finset.card_insert_of_notMem (by simp [hne_empty_univ, hne_empty_X, hne_empty_Xc]),
-        Finset.card_insert_of_notMem (by simp [hne_univ_X, hne_univ_Xc]),
-        Finset.card_pair hX_ne_Xc]
-    have hFc_card : ((Bad 0).image (fun S => Finset.univ \ S)).card = 7 := by
-      rw [Finset.card_image_of_injective _ (fun S₁ S₂ h => by
-        have := congrArg (fun Z => Finset.univ \ Z) h
-        simpa [Finset.sdiff_sdiff_eq_self (Finset.subset_univ _)] using this), hBad0_7]
-    have hG_card : G.card = 18 := by
-      dsimp only [G]
-      rw [Finset.card_union_of_disjoint hdisj2, Finset.card_union_of_disjoint hdisj1,
-        hBad0_7, hFc_card, hc4]
-    have := Finset.card_le_card hG_sub; omega
+    obtain ⟨m, hm⟩ := P.exists_mask_of_bool_atom hX
+    have hmne : m.Nonempty :=
+      (P.mkS_nonempty_iff m).mp (hm ▸ Finset.card_pos.mp (by omega))
+    have hmuniv : m ≠ Finset.univ := by
+      intro hmu
+      have hXuniv : X = Finset.univ := by rw [hm, hmu, P.mkS_univ]
+      rw [hXuniv, Finset.card_univ, hn8] at hX8
+      omega
+    simpa [hm, P.compl_mkS] using
+      P.bad0_mem_or_compl_mem (Bad 0) hBad0_7 hBad0_nc hF_atom hmne hmuniv
   -- Split by `ha_q`: cycle type `(6, 2)` vs `(6, 1, 1)`!
   rcases ha_q with ⟨hq6_fix, hq7_fix⟩ | ⟨hq6_swap, hq7_swap⟩
   · -- **Cycle type `(6, 1, 1)`:** `a` fixes `q₆, q₇` and swaps `E₀ ↔ E₁`!
@@ -1390,11 +1246,7 @@ lemma n8_partition_IIa_cap [Nonempty Q] (A : Aut Q α) (hsync : A.IsSync) {a : �
           rw [h]; dsimp only [c_of, cap]; rw [Fin.sum_univ_three]; simp [hnb1, hnb2]; split_ifs <;> omega)
       have hsum_cap : ∑ k ∈ ({3, 4, 6, 7} : Finset ℕ), cap k = 6 := by decide
       rw [hsum_cap] at hle; change ∑ i : Fin s, c_of i + 2 ≤ 8; omega
-  · -- **Cycle type `(6, 2)`:** `a` swaps `{q₆} ∪ E₀` with its own complement `{q₇} ∪ E₁`,
-    -- and `{q₆} ∪ E₁` with its own complement `{q₇} ∪ E₀`!
-    -- By `hL6_sep`, some `w` of length `≤ 6` has nonzero dot product with one of `{q₆}∪E₀, {q₆}∪E₁`;
-    -- then `w` (len `≤ 6`) and `w ++ [a]` (len `≤ 7`) have opposite signs on that pair,
-    -- kicking BOTH members out of `Bad 0`, contradicting `hBad0_pair_mem`!
+  · -- **Cycle type `(6, 2)`:** the two size-four unions are sent to their complements.
     exfalso
     let S₁ : Finset Q := {q₆} ∪ E₀
     let S₂ : Finset Q := {q₆} ∪ E₁
@@ -1412,63 +1264,94 @@ lemma n8_partition_IIa_cap [Nonempty Q] (A : Aut Q α) (hsync : A.IsSync) {a : �
       intro hEq
       have hm : q₆ ∈ Finset.univ \ S₂ := hEq ▸ Finset.mem_union_left _ (Finset.mem_singleton_self q₆)
       exact (Finset.mem_sdiff.mp hm).2 (Finset.mem_union_left _ (Finset.mem_singleton_self q₆))
-    obtain ⟨w6, hw6_len, hne6⟩ := hL6_sep S₁ S₂ hS1_ne_S2 hS1_ne_cS2 (by omega) (by omega) (by omega) (by omega)
-    have hkill_swap : ∀ (X : Finset Q),
-        (∃ b0 b1 b2 b3 : Bool, X = (if b0 then ({q₆} : Finset Q) else ∅) ∪ (if b1 then {q₇} else ∅) ∪
-          (if b2 then E₀ else ∅) ∪ (if b3 then E₁ else ∅)) →
-        X.card = 4 → A.preimage X [a] = Finset.univ \ X → ∑ q ∈ X, ρ A w6 q ≠ 0 → False := by
-      intro X hX hXc haX hneX
-      have htot := sum_ρ_subset A w6 Finset.univ; rw [Aut.preimage_univ, sub_self] at htot
-      have hcompl_sum : ∑ q ∈ Finset.univ \ X, ρ A w6 q = -(∑ q ∈ X, ρ A w6 q) := by
-        have hsp : ∑ q ∈ Finset.univ \ X, ρ A w6 q + ∑ q ∈ X, ρ A w6 q = 0 := by
-          rw [← Finset.sum_union Finset.sdiff_disjoint]; convert htot; ext q; simp
-        linarith
-      have hRa_X : ∑ q ∈ X, ρ A (w6 ++ [a]) q = -(∑ q ∈ X, ρ A w6 q) := by
-        rw [show ρ A (w6 ++ [a]) = R A [a] (ρ A w6) from (ρ_append_replicate_a A hbij w6 1).symm,
-          hsum_Ra, haX, hcompl_sum]
-      have hRa_Xc : ∑ q ∈ Finset.univ \ X, ρ A (w6 ++ [a]) q = ∑ q ∈ X, ρ A w6 q := by
-        have htot_a := sum_ρ_subset A (w6 ++ [a]) Finset.univ; rw [Aut.preimage_univ, sub_self] at htot_a
-        have hsp : ∑ q ∈ Finset.univ \ X, ρ A (w6 ++ [a]) q + ∑ q ∈ X, ρ A (w6 ++ [a]) q = 0 := by
-          rw [← Finset.sum_union Finset.sdiff_disjoint]; convert htot_a; ext q; simp
-        linarith
-      rcases hBad0_pair_mem X hX (by omega) (by omega) with hmem | hmem
-      · have h1 := sum_ρ_le_zero_of_Bad0 A (Bad 0) hBad0_no hmem (by omega : w6.length ≤ 7)
-        have h2 := sum_ρ_le_zero_of_Bad0 A (Bad 0) hBad0_no hmem (w := w6 ++ [a]) (by simp; omega)
-        exact hneX (by linarith)
-      · have h1 := sum_ρ_le_zero_of_Bad0 A (Bad 0) hBad0_no hmem (by omega : w6.length ≤ 7)
-        have h2 := sum_ρ_le_zero_of_Bad0 A (Bad 0) hBad0_no hmem (w := w6 ++ [a]) (by simp; omega)
-        exact hneX (by linarith)
+    obtain ⟨w, hw_len, hne⟩ := hL6_sep S₁ S₂ hS1_ne_S2 hS1_ne_cS2
+      (by omega) (by omega) (by omega) (by omega)
+    have hρ1 : ρ A (w ++ [a]) = R A [a] (ρ A w) :=
+      (ρ_append_replicate_a A hbij w 1).symm
+    have htotal : ∑ q : Q, ρ A w q = 0 := by
+      have h := sum_ρ_subset A w Finset.univ
+      rwa [Aut.preimage_univ, sub_self] at h
+    have htotal_a : ∑ q : Q, ρ A (w ++ [a]) q = 0 := by
+      have h := sum_ρ_subset A (w ++ [a]) Finset.univ
+      rwa [Aut.preimage_univ, sub_self] at h
+    have hsum_comp : ∀ X : Finset Q,
+        ∑ q ∈ Finset.univ \ X, ρ A w q = -(∑ q ∈ X, ρ A w q) := by
+      intro X
+      have hsp : ∑ q ∈ Finset.univ \ X, ρ A w q + ∑ q ∈ X, ρ A w q = 0 := by
+        rw [← Finset.sum_union Finset.sdiff_disjoint]
+        simpa [Finset.sdiff_union_self_eq_union] using htotal
+      linarith
+    have hkill : ∀ (m : Finset (Fin 4)) (X : Finset Q), P.mkS m = X →
+        A.preimage X [a] = Finset.univ \ X → m.Nonempty → m ≠ Finset.univ →
+        (∑ q ∈ X, ρ A w q) ≠ 0 → False := by
+      intro m X hmX hpre hm hmu hneX
+      have hsum_a : ∑ q ∈ X, ρ A (w ++ [a]) q = -(∑ q ∈ X, ρ A w q) := by
+        rw [hρ1, sum_R_preimage, hpre, hsum_comp]
+      have hfg : (∑ q ∈ P.mkS m, ρ A w q) *
+          (∑ q ∈ P.mkS m, ρ A (w ++ [a]) q) < 0 := by
+        rw [hmX, hsum_a]
+        rcases lt_or_gt_of_ne hneX with h | h <;> nlinarith
+      exact P.bad0_contra_of_opposite_signs (Bad 0) hBad0_7 hBad0_nc hF_atom
+        (m := m) hm hmu (ρ A w) (ρ A (w ++ [a]))
+        (fun S hS => sum_ρ_le_zero_of_Bad0 A (Bad 0) hBad0_no hS (by omega))
+        (fun S hS => sum_ρ_le_zero_of_Bad0 A (Bad 0) hBad0_no hS
+          (w := w ++ [a]) (by simp; omega))
+        htotal htotal_a hfg
+    let m₁ : Finset (Fin 4) := boolMask true false true false
+    let m₂ : Finset (Fin 4) := boolMask true false false true
+    have hm₁ : P.mkS m₁ = S₁ := by
+      change P.mkS (boolMask true false true false) = _
+      rw [P.mkS_boolMask]
+      simp only [Bool.false_eq_true, ↓reduceIte, Finset.empty_union, Finset.union_empty]
+      rfl
+    have hm₂ : P.mkS m₂ = S₂ := by
+      change P.mkS (boolMask true false false true) = _
+      rw [P.mkS_boolMask]
+      simp only [Bool.false_eq_true, ↓reduceIte, Finset.empty_union, Finset.union_empty]
+      rfl
     have ha_S1 : A.preimage S₁ [a] = Finset.univ \ S₁ := by
-      ext q; simp only [S₁, Aut.mem_preimage, Aut.eval_singleton, Finset.mem_union, Finset.mem_singleton,
-        Finset.mem_sdiff, Finset.mem_univ, true_and]
-      have hstepE0 : A.step q a ∈ E₀ ↔ q ∈ E₁ := by rw [← haE0]; simp [Aut.mem_preimage]
-      have hstep6 : A.step q a = q₆ ↔ q = q₇ := ⟨fun h => hbij.1 (h.trans hq7_swap.symm), fun h => h ▸ hq7_swap⟩
-      rw [hstep6, hstepE0]
+      ext q
+      have hstepE0 : A.step q a ∈ E₀ ↔ q ∈ E₁ := by
+        rw [← haE0]; simp [Aut.mem_preimage]
+      simp only [S₁, Aut.mem_preimage, Aut.eval_singleton, Finset.mem_union,
+        Finset.mem_singleton, Finset.mem_sdiff, Finset.mem_univ, true_and]
+      have h6iff : A.step q a = q₆ ↔ q = q₇ := by
+        constructor
+        · intro h; exact hbij.1 (h.trans hq7_swap.symm)
+        · intro h; rw [h]; exact hq7_swap
+      rw [h6iff, hstepE0]
       rcases hqcov q with rfl | rfl | h0 | h1
       · simp [hq_ne, hq6_0, hq6_1]
       · simp [hq_ne.symm, hq7_0]
-      · have hne6 : q ≠ q₆ := fun h => hq6_0 (h ▸ h0)
-        have hne7 : q ≠ q₇ := fun h => hq7_0 (h ▸ h0)
-        simp [hne6, hne7, h0, Finset.disjoint_left.mp hE_disj h0]
+      · have hne7 : q ≠ q₇ := fun h => hq7_0 (h ▸ h0)
+        have hnE1 : q ∉ E₁ := Finset.disjoint_left.mp hE_disj h0
+        simp [h0, hne7, hnE1]
       · have hne6 : q ≠ q₆ := fun h => hq6_1 (h ▸ h1)
-        simp [hne6, h1, Finset.disjoint_left.mp hE_disj.symm h1]
+        simp [h1, hne6, Finset.disjoint_left.mp hE_disj.symm h1]
     have ha_S2 : A.preimage S₂ [a] = Finset.univ \ S₂ := by
-      ext q; simp only [S₂, Aut.mem_preimage, Aut.eval_singleton, Finset.mem_union, Finset.mem_singleton,
-        Finset.mem_sdiff, Finset.mem_univ, true_and]
-      have hstepE1 : A.step q a ∈ E₁ ↔ q ∈ E₀ := by rw [← haE1]; simp [Aut.mem_preimage]
-      have hstep6 : A.step q a = q₆ ↔ q = q₇ := ⟨fun h => hbij.1 (h.trans hq7_swap.symm), fun h => h ▸ hq7_swap⟩
-      rw [hstep6, hstepE1]
+      ext q
+      have hstepE1 : A.step q a ∈ E₁ ↔ q ∈ E₀ := by
+        rw [← haE1]; simp [Aut.mem_preimage]
+      simp only [S₂, Aut.mem_preimage, Aut.eval_singleton, Finset.mem_union,
+        Finset.mem_singleton, Finset.mem_sdiff, Finset.mem_univ, true_and]
+      have h6iff : A.step q a = q₆ ↔ q = q₇ := by
+        constructor
+        · intro h; exact hbij.1 (h.trans hq7_swap.symm)
+        · intro h; rw [h]; exact hq7_swap
+      rw [h6iff, hstepE1]
       rcases hqcov q with rfl | rfl | h0 | h1
       · simp [hq_ne, hq6_0, hq6_1]
       · simp [hq_ne.symm, hq7_1]
       · have hne6 : q ≠ q₆ := fun h => hq6_0 (h ▸ h0)
-        simp [hne6, h0, Finset.disjoint_left.mp hE_disj h0]
-      · have hne6 : q ≠ q₆ := fun h => hq6_1 (h ▸ h1)
-        have hne7 : q ≠ q₇ := fun h => hq7_1 (h ▸ h1)
-        simp [hne6, hne7, h1, Finset.disjoint_left.mp hE_disj.symm h1]
-    rcases hne6 with h1 | h2
-    · exact hkill_swap S₁ ⟨true, false, true, false, by simp [S₁]⟩ hS1_c ha_S1 h1
-    · exact hkill_swap S₂ ⟨true, false, false, true, by simp [S₂]⟩ hS2_c ha_S2 h2
+        have hne7 : q ≠ q₇ := fun h => hq7_0 (h ▸ h0)
+        have hnE1 : q ∉ E₁ := Finset.disjoint_left.mp hE_disj h0
+        simp [h0, hne6, hne7, hnE1]
+      · have hne7 : q ≠ q₇ := fun h => hq7_1 (h ▸ h1)
+        have hnE0 : q ∉ E₀ := Finset.disjoint_left.mp hE_disj.symm h1
+        simp [h1, hne7, hnE0]
+    rcases hne with h | h
+    · exact hkill m₁ _ hm₁ ha_S1 (by decide) (by decide) h
+    · exact hkill m₂ _ hm₂ ha_S2 (by decide) (by decide) h
 
 end PartitionIIa
 
@@ -1961,6 +1844,34 @@ lemma n8_partition_III_cap [Nonempty Q] (A : Aut Q α) (hsync : A.IsSync) {a : �
     -- `R[a²] (ρ A w)` (len `≤ 6`) has `+β` on `A₁ = insert q₇ P₀`, while `R[a³] (ρ A w)` (len `≤ 7`)
     -- has `-β` on `A₁`, so NEITHER `A₁` NOR `Q \ A₁` can lie in `Bad 0`, contradicting `|Bad 0| = 7`!
     exfalso
+    let P : FourAtomPartition Q := FourAtomPartition.ofUnion {q₆} (insert q₇ P₀) P₁ P₂
+      (by simp) (by simp)
+      (Finset.card_pos.mp (by omega : 0 < P₁.card))
+      (Finset.card_pos.mp (by omega : 0 < P₂.card))
+      (Finset.disjoint_singleton_left.mpr (by simp [hq_ne, hq6_0]))
+      (Finset.disjoint_singleton_left.mpr hq6_1)
+      (Finset.disjoint_singleton_left.mpr hq6_2)
+      (Finset.disjoint_insert_left.mpr ⟨hq7_1, hdisj12⟩)
+      (Finset.disjoint_insert_left.mpr ⟨hq7_2, hdisj13⟩)
+      hdisj23
+      (by
+        ext q
+        have hq : q ∈ ({q₆, q₇} : Finset Q) ∪ P₀ ∪ P₁ ∪ P₂ := by rw [hcov]; simp
+        simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton, or_assoc] at hq ⊢
+        exact ⟨by simp, fun _ => hq⟩)
+    have hF_atom : ∀ S ∈ Bad 0,
+        ∃ m : Finset (Fin 4), m.Nonempty ∧ m ≠ Finset.univ ∧ S = P.mkS m := by
+      intro S hS
+      obtain ⟨b0, b1, b2, b3, hEq⟩ := hBad0_atom S hS
+      obtain ⟨m, hm⟩ := P.exists_mask_of_bool_atom ⟨b0, b1, b2, b3, hEq⟩
+      refine ⟨m, ?_, ?_, hm⟩
+      · exact (P.mkS_nonempty_iff m).mp
+          (hm ▸ Finset.card_pos.mp (by have := hBad0_ge2 S hS; omega))
+      · intro hmu
+        have hSuniv : S = Finset.univ := by rw [hm, hmu, P.mkS_univ]
+        have := hBad0_lt8 S hS
+        rw [hSuniv, Finset.card_univ, hn8] at this
+        omega
     have hpre_q6 : A.preimage {q₆} [a] = {q₇} := by
       ext q; simp only [Aut.mem_preimage, Finset.mem_singleton, Aut.eval_singleton]
       exact ⟨fun h => hbij.1 (h.trans hq7_swap.symm), fun h => by simpa [h] using hq7_swap⟩
@@ -1982,100 +1893,33 @@ lemma n8_partition_III_cap [Nonempty Q] (A : Aut Q α) (hsync : A.IsSync) {a : �
         rw [← Finset.sum_singleton (f := R A [a] _), hsum_Ra, hpre_q7,
           hsum_Ra, hpre_q6, hsum_Ra, hpre_q7, Finset.sum_singleton, hq6_0']
       rw [h1, hsum_Ra, haP0, hsum_Ra, haP2, hsum_Ra, haP1, hP0_eq, zero_add]
-    have hA1_not : A₁ ∉ Bad 0 := fun hB => by
-      have h1 := sum_ρ_le_zero_of_Bad0 A (Bad 0) hBad0_no hB (w := w ++ [a, a]) (by simp; omega)
-      have h2 := sum_ρ_le_zero_of_Bad0 A (Bad 0) hBad0_no hB (w := w ++ [a, a, a]) (by simp; omega)
-      rw [hA1_2] at h1; rw [hA1_3] at h2; exact hβ_ne (by linarith)
-    have hA1c_not : Finset.univ \ A₁ ∉ Bad 0 := fun hB => by
-      have h1 := sum_ρ_le_zero_of_Bad0 A (Bad 0) hBad0_no hB (w := w ++ [a, a]) (by simp; omega)
-      have h2 := sum_ρ_le_zero_of_Bad0 A (Bad 0) hBad0_no hB (w := w ++ [a, a, a]) (by simp; omega)
-      have ht2 := sum_ρ_subset A (w ++ [a, a]) Finset.univ; rw [Aut.preimage_univ, sub_self] at ht2
-      have ht3 := sum_ρ_subset A (w ++ [a, a, a]) Finset.univ; rw [Aut.preimage_univ, sub_self] at ht3
-      have hs2 : ∑ q ∈ Finset.univ \ A₁, ρ A (w ++ [a, a]) q + ∑ q ∈ A₁, ρ A (w ++ [a, a]) q = 0 := by
-        rw [← Finset.sum_union Finset.sdiff_disjoint]; convert ht2; ext q; simp
-      have hs3 : ∑ q ∈ Finset.univ \ A₁, ρ A (w ++ [a, a, a]) q + ∑ q ∈ A₁, ρ A (w ++ [a, a, a]) q = 0 := by
-        rw [← Finset.sum_union Finset.sdiff_disjoint]; convert ht3; ext q; simp
-      rw [hA1_2] at hs2; rw [hA1_3] at hs3; exact hβ_ne (by linarith)
-    -- `Bad 0` is missing the pair `{A₁, Q \ A₁}`, contradicting `|Bad 0| = 7`!
-    let mkS : Bool × Bool × Bool × Bool → Finset Q := fun t =>
-      (if t.1 then ({q₆} : Finset Q) else ∅) ∪ (if t.2.1 then insert q₇ P₀ else ∅) ∪
-      (if t.2.2.1 then P₁ else ∅) ∪ (if t.2.2.2 then P₂ else ∅)
-    let good : Finset (Bool × Bool × Bool × Bool) :=
-      (Finset.univ : Finset (Bool × Bool × Bool × Bool)).filter
-        (fun t => t ≠ (false, false, false, false) ∧ t ≠ (true, true, true, true) ∧
-          t ≠ (false, true, false, false) ∧ t ≠ (true, false, true, true))
-    have hgood_12 : good.card = 12 := by decide
-    have hG_sub : Bad 0 ∪ (Bad 0).image (fun S => Finset.univ \ S) ⊆ good.image mkS := by
-      have hcompl_mk : ∀ t : Bool × Bool × Bool × Bool, Finset.univ \ mkS t = mkS (!t.1, !t.2.1, !t.2.2.1, !t.2.2.2) := by
-        rintro ⟨b0, b1, b2, b3⟩
-        ext q
-        simp only [mkS, Finset.mem_sdiff, Finset.mem_univ, true_and, Finset.mem_union,
-          Finset.mem_insert, Finset.mem_singleton]
-        have hqcov : q = q₆ ∨ q = q₇ ∨ q ∈ P₀ ∨ q ∈ P₁ ∨ q ∈ P₂ := by
-          have hm : q ∈ ({q₆, q₇} : Finset Q) ∪ P₀ ∪ P₁ ∪ P₂ := by rw [hcov]; exact Finset.mem_univ q
-          rcases Finset.mem_union.mp hm with h | h
-          · rcases Finset.mem_union.mp h with h | h
-            · rcases Finset.mem_union.mp h with h | h
-              · rcases Finset.mem_insert.mp h with h | h
-                · exact Or.inl h
-                · exact Or.inr (Or.inl (Finset.mem_singleton.mp h))
-              · exact Or.inr (Or.inr (Or.inl h))
-            · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
-          · exact Or.inr (Or.inr (Or.inr (Or.inr h)))
-        rcases hqcov with rfl | rfl | h0 | h1 | h2
-        · cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;>
-            simp [hq_ne, hq6_0, hq6_1, hq6_2]
-        · cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;>
-            simp [hq_ne.symm, hq7_0, hq7_1, hq7_2]
-        · have hne6 : q ≠ q₆ := fun h => hq6_0 (h ▸ h0)
-          have hne7 : q ≠ q₇ := fun h => hq7_0 (h ▸ h0)
-          cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;>
-            simp [hne6, hne7, h0, Finset.disjoint_left.mp hdisj12 h0,
-              Finset.disjoint_left.mp hdisj13 h0]
-        · have hne6 : q ≠ q₆ := fun h => hq6_1 (h ▸ h1)
-          have hne7 : q ≠ q₇ := fun h => hq7_1 (h ▸ h1)
-          cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;>
-            simp [hne6, hne7, h1, Finset.disjoint_left.mp hdisj12.symm h1,
-              Finset.disjoint_left.mp hdisj23 h1]
-        · have hne6 : q ≠ q₆ := fun h => hq6_2 (h ▸ h2)
-          have hne7 : q ≠ q₇ := fun h => hq7_2 (h ▸ h2)
-          cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;>
-            simp [hne6, hne7, h2, Finset.disjoint_left.mp hdisj13.symm h2,
-              Finset.disjoint_left.mp hdisj23.symm h2]
-      have hmk_bad : ∀ S ∈ Bad 0, ∃ t ∈ good, mkS t = S := by
-        intro S hS; obtain ⟨b0, b1, b2, b3, hEq⟩ := hBad0_atom S hS
-        refine ⟨(b0, b1, b2, b3), Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_, ?_, ?_, ?_⟩, hEq.symm⟩
-        · intro h; simp at h; rw [h.1, h.2.1, h.2.2.1, h.2.2.2] at hEq
-          have := hBad0_ge2 S hS; rw [hEq] at this; simp at this
-        · intro h; simp at h; rw [h.1, h.2.1, h.2.2.1, h.2.2.2] at hEq
-          have := hcard_atom true true true true; rw [← hEq] at this
-          simp only [↓reduceIte] at this
-          have := hBad0_lt8 S hS; omega
-        · intro h; simp at h; rw [h.1, h.2.1, h.2.2.1, h.2.2.2] at hEq
-          apply hA1_not; convert hS using 1; rw [hEq]; simp [A₁]
-        · intro h; simp at h; rw [h.1, h.2.1, h.2.2.1, h.2.2.2] at hEq
-          apply hA1c_not; have hc := hcompl_mk (false, true, false, false)
-          have hA1eq : mkS (false, true, false, false) = A₁ := by simp [mkS, A₁]
-          rw [hA1eq] at hc; rw [hc]; convert hS using 1; rw [hEq]; rfl
-      intro S hS
-      rcases Finset.mem_union.mp hS with h | h
-      · obtain ⟨t, ht, rfl⟩ := hmk_bad S h; exact Finset.mem_image_of_mem mkS ht
-      · rcases Finset.mem_image.mp h with ⟨S', hS', rfl⟩
-        obtain ⟨t, ht, hteq⟩ := hmk_bad S' hS'
-        rw [← hteq, hcompl_mk t]
-        refine Finset.mem_image_of_mem mkS (Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩)
-        have htm := (Finset.mem_filter.mp ht).2
-        rcases t with ⟨b0, b1, b2, b3⟩
-        cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;> simp at htm ⊢
-    have hdisj : Disjoint (Bad 0) ((Bad 0).image (fun S => Finset.univ \ S)) := by
-      rw [Finset.disjoint_left]; intro S h1 h2
-      rcases Finset.mem_image.mp h2 with ⟨S', hS', rfl⟩; exact hBad0_nc S' hS' h1
-    have hc14 : (Bad 0 ∪ (Bad 0).image (fun S => Finset.univ \ S)).card = 14 := by
-      rw [Finset.card_union_of_disjoint hdisj, Finset.card_image_of_injective _ (fun S₁ S₂ h => by
-        have := congrArg (fun Z => Finset.univ \ Z) h
-        simpa [Finset.sdiff_sdiff_eq_self (Finset.subset_univ _)] using this), hBad0_7]
-    have hle := le_trans (Finset.card_le_card hG_sub) Finset.card_image_le
-    omega
+    let m : Finset (Fin 4) := boolMask false true false false
+    have hmX : P.mkS m = A₁ := by
+      change P.mkS (boolMask false true false false) = insert q₇ P₀
+      rw [P.mkS_boolMask]
+      simp only [Bool.false_eq_true, ↓reduceIte,
+        Finset.empty_union, Finset.union_empty]
+      rfl
+    have hfg : (∑ q ∈ P.mkS m, ρ A (w ++ [a, a]) q) *
+        (∑ q ∈ P.mkS m, ρ A (w ++ [a, a, a]) q) < 0 := by
+      rw [hmX, hA1_2, hA1_3]
+      rcases lt_or_gt_of_ne hβ_ne with h | h <;> nlinarith
+    exact P.bad0_contra_of_opposite_signs (Bad 0) hBad0_7 hBad0_nc hF_atom
+      (m := m) (by decide) (by decide)
+      (ρ A (w ++ [a, a])) (ρ A (w ++ [a, a, a]))
+      (fun S hS => sum_ρ_le_zero_of_Bad0 A (Bad 0) hBad0_no hS
+        (w := w ++ [a, a]) (by simp; omega))
+      (fun S hS => sum_ρ_le_zero_of_Bad0 A (Bad 0) hBad0_no hS
+        (w := w ++ [a, a, a]) (by simp; omega))
+      (by
+        have h := sum_ρ_subset A (w ++ [a, a]) Finset.univ
+        rw [Aut.preimage_univ, sub_self] at h
+        exact h)
+      (by
+        have h := sum_ρ_subset A (w ++ [a, a, a]) Finset.univ
+        rw [Aut.preimage_univ, sub_self] at h
+        exact h)
+      hfg
 
 end PartitionIII
 

@@ -16,6 +16,7 @@ import Cerny.BalancedFamilies
 import Cerny.PreimageBlocking
 import Cerny.PreimageOrbitGrowth
 import Cerny.OrderSixCore
+import Cerny.FourAtomPartition
 import Cerny.OrderSixN8Parts
 import Cerny.OrderSixAllN
 import Cerny.Counterexamples
