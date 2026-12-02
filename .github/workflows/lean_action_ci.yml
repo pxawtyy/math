@@ -26,11 +26,11 @@ jobs:
           path: docs/
       - name: Audit axioms of main theorems
         run: |
-          lake env lean Cerny/AxiomCheck.lean > axiom-report.txt
+          lake env lean Cerny/Cerny/AxiomCheck.lean > axiom-report.txt
           cat axiom-report.txt
           actual="$(grep -c 'depends on axioms:' axiom-report.txt)"
-          if [ "$actual" -ne 62 ]; then
-            echo "::error::Expected 62 audited theorems, found $actual"
+          if [ "$actual" -ne 109 ]; then
+            echo "::error::Expected 109 audited theorems, found $actual"
             exit 1
           fi
           flat="$(tr '\n' ' ' < axiom-report.txt | tr -s ' ')"
