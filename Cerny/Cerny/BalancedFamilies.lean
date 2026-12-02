@@ -42,7 +42,7 @@ private lemma poly_eval_sum {ι : Type*} (s : Finset ι) (f : ι → Polynomial 
     (∑ i ∈ s, f i).eval x = ∑ i ∈ s, (f i).eval x :=
   map_sum (Polynomial.evalRingHom x) f s
 
-private lemma K₀'_inf_ker_aeval_inv {Q α : Type*} [Fintype Q] [DecidableEq Q]
+lemma K₀'_inf_ker_aeval_inv {Q α : Type*} [Fintype Q] [DecidableEq Q]
     (A : Aut Q α) {a : α} (hbij : Function.Bijective (fun q => A.step q a))
     (F : Polynomial ℚ) :
     ∀ x ∈ K₀' A a ⊓ LinearMap.ker (Polynomial.aeval (R A [a]) F),

@@ -26,15 +26,15 @@ jobs:
           path: docs/
       - name: Audit axioms of main theorems
         run: |
-          lake env lean Cerny/AxiomCheck.lean > axiom-report.txt
+          lake env lean Cerny/Cerny/AxiomCheck.lean > axiom-report.txt
           cat axiom-report.txt
           actual="$(grep -c 'depends on axioms:' axiom-report.txt)"
-          if [ "$actual" -ne 62 ]; then
-            echo "::error::Expected 62 audited theorems, found $actual"
+          if [ "$actual" -ne 109 ]; then
+            echo "::error::Expected 109 audited theorems, found $actual"
             exit 1
           fi
           flat="$(tr '\n' ' ' < axiom-report.txt | tr -s ' ')"
-          allowed="$(printf '%s' "$flat" | { grep -oF 'depends on axioms: [propext, Classical.choice, Quot.sound]' || true; } | wc -l)"
+          allowed="$(printf '%s' "$flat" | { grep -oE 'depends on axioms: \[(propext(, Classical.choice)?(, Quot.sound)?|Classical.choice(, Quot.sound)?|Quot.sound)\]' || true; } | wc -l)"
           if [ "$allowed" -ne "$actual" ]; then
             echo "::error::Unexpected axioms detected in main theorems"
             exit 1

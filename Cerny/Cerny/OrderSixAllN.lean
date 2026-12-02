@@ -8,7 +8,6 @@ import Cerny.BalancedPermutations
 import Cerny.AmortizedBalanced
 import Cerny.UniversalBalanced
 import Cerny.BalancedFamilies
-import Cerny.PreimageBlocking
 import Cerny.PreimageOrbitGrowth
 import Cerny.OrderSixCore
 import Cerny.OrderSixN8Parts
@@ -33,7 +32,7 @@ namespace Cerny.OrderSixAllN
 
 open BalancedPermutations KrylovEulerian Cerny.AmortizedBalanced
 open Cerny.UniversalBalanced Cerny.BalancedFamilies
-open Cerny.PreimageBlocking Cerny.PreimageOrbitGrowth
+open Cerny.PreimageOrbitGrowth
 open Cerny.OrderSixCore Cerny.OrderSixN8Parts
 
 section LengthSpanHelpers

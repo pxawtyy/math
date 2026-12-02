@@ -9,7 +9,6 @@ import Cerny.BalancedPermutations
 import Cerny.AmortizedBalanced
 import Cerny.UniversalBalanced
 import Cerny.BalancedFamilies
-import Cerny.PreimageBlocking
 import Cerny.PreimageOrbitGrowth
 
 set_option maxHeartbeats 20000000
@@ -23,7 +22,7 @@ namespace Cerny.OrderSixCore
 
 open BalancedPermutations KrylovEulerian Cerny.AmortizedBalanced
 open Cerny.UniversalBalanced Cerny.BalancedFamilies
-open Cerny.PreimageBlocking Cerny.PreimageOrbitGrowth
+open Cerny.PreimageOrbitGrowth
 
 /-! ### 1. Flexible Cardinality-Stratified Orbit-Growth Assembly -/
 

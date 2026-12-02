@@ -374,4 +374,97 @@ theorem multi_cluster_trees_counterexample :
   rw [← Aut.preimage_append, hpre2]
   exact h
 
+/-- Sparse distance certificate theorem: only checks `pot` on the finite list `active`
+of reachable bitmasks (since `pot m = 0` outside `active` satisfies `pot m ≤ _ + 1` trivially). -/
+theorem cert_bound_sparse {n d k : ℕ} (A : Aut (Fin n) Bool) (maskC : ℕ)
+    (active : List ℕ) (pot : ℕ → ℕ)
+    (hzero : ∀ m : ℕ, m ∉ active → pot m = 0)
+    (hstep : ∀ m ∈ active, ∀ σ : Bool,
+      pot m ≤ pot (preMask n (fun q => A.step q σ) m) + 1)
+    (hpop : ∀ m ∈ active, popMask n maskC m ≤ k)
+    (T₀ : Finset (Fin n))
+    (hstart : d + 1 ≤ pot (toMask T₀)) :
+    ∀ w : List Bool, w.length ≤ d → popMask n maskC (toMask (A.preimage T₀ w)) ≤ k := by
+  have hstep_all : ∀ (m : ℕ) (σ : Bool),
+      pot m ≤ pot (preMask n (fun q => A.step q σ) m) + 1 := by
+    intro m σ
+    by_cases hm : m ∈ active
+    · exact hstep m hm σ
+    · rw [hzero m hm]; exact Nat.zero_le _
+  have hind : ∀ (w : List Bool) (S : Finset (Fin n)),
+      pot (toMask S) ≤ pot (toMask (A.preimage S w)) + w.length := by
+    intro w
+    induction w with
+    | nil =>
+      intro S
+      have hnil : A.preimage S [] = S := by ext q; rw [Aut.mem_preimage]; simp [Aut.eval]
+      rw [hnil]; exact Nat.le_add_right _ _
+    | cons σ rest ih =>
+      intro S
+      have h1 := ih S
+      have h2 := hstep_all (toMask (A.preimage S rest)) σ
+      rw [show A.preimage S (σ :: rest) = A.preimage (A.preimage S rest) [σ] from
+            (Aut.preimage_append A S rest [σ]).symm,
+          toMask_preimage A (A.preimage S rest) σ]
+      simp only [List.length_cons]
+      omega
+  intro w hw
+  have hle := hind w T₀
+  have hpos : 0 < pot (toMask (A.preimage T₀ w)) := by omega
+  have hmem : toMask (A.preimage T₀ w) ∈ active := by
+    by_contra hnot
+    have := hzero _ hnot; omega
+  exact hpop _ hmem
+
+-- Counterexample 6: Rank n - 1, balanced (2, 8) (order 8, K₀' = V₈), n = 10, minimum extension = 12 = n + 2!
+-- Breaks the n + 1 barrier of ex2, ex3, ex4 and demonstrates that sum_k max_{|S|=k} c(S) = 9 > n - 2 = 8.
+def ex6_aut : Aut (Fin 10) Bool :=
+  mkAut 10 ![1, 0, 3, 4, 5, 6, 7, 8, 9, 2] ![1, 4, 2, 3, 5, 0, 2, 7, 9, 8]
+
+def ex6_syncWord : List Bool :=
+  [true, false, true, false, true, false, false, false, false, true,
+   false, false, true, true, false, true, false, true, false, false,
+   true, false, false, true, false, false, true, false, false, true,
+   false, false, true, true, true, false, false, true, false, false, true]
+
+def ex6_active : List ℕ :=
+  [1, 2, 3, 4, 5, 8, 9, 10, 16, 17, 18, 20, 24, 32, 33, 34, 36, 40, 48,
+   65, 66, 68, 72, 80, 129, 130, 136, 144, 160, 257, 272, 514, 544]
+
+def ex6_pot : ℕ → ℕ
+  | 1 => 3 | 2 => 2 | 3 => 1 | 4 => 1 | 5 => 1 | 8 => 2 | 9 => 1 | 10 => 2
+  | 16 => 3 | 17 => 3 | 18 => 2 | 20 => 1 | 24 => 1 | 32 => 4 | 33 => 3 | 34 => 4
+  | 36 => 1 | 40 => 2 | 48 => 2 | 65 => 5 | 66 => 4 | 68 => 11 | 72 => 2 | 80 => 3
+  | 129 => 5 | 130 => 6 | 136 => 12 | 144 => 3 | 160 => 4 | 257 => 7 | 272 => 9
+  | 514 => 8 | 544 => 10
+  | _ => 0
+
+lemma ex6_pot_zero (m : ℕ) (hm : m ∉ ex6_active) : ex6_pot m = 0 := by
+  unfold ex6_pot
+  split <;> simp_all [ex6_active]
+
+lemma ex6_sync : ex6_aut.IsSyncWord ex6_syncWord := by
+  rw [Aut.isSyncWord_iff_exists_eval_eq]
+  exact ⟨ex6_aut.eval 0 ex6_syncWord, by decide⟩
+
+lemma ex6_cert_step : ∀ m ∈ ex6_active, ∀ σ : Bool,
+    ex6_pot m ≤ ex6_pot (preMask 10 (fun q => ex6_aut.step q σ) m) + 1 := by decide
+
+lemma ex6_cert_pop : ∀ m ∈ ex6_active, popMask 10 1023 m ≤ 2 := by decide
+
+theorem balanced_28_ext12_counterexample :
+    ex6_aut.IsSync ∧ ex6_syncWord.length = 41 ∧
+      (ex6_aut.image Finset.univ [true]).card = 9 ∧
+      (ex6_aut.preimage ({0, 1} : Finset (Fin 10)) [true]).card = 2 ∧
+      (ex6_aut.preimage ({2, 3, 4, 5, 6, 7, 8, 9} : Finset (Fin 10)) [true]).card = 8 ∧
+      ∀ w : List Bool, w.length ≤ 11 →
+        (ex6_aut.preimage ({3, 7} : Finset (Fin 10)) w).card ≤ 2 := by
+  refine ⟨⟨ex6_syncWord, ex6_sync⟩, rfl, by decide, by decide, by decide, fun w hw => ?_⟩
+  have hmaskU : toMask (Finset.univ : Finset (Fin 10)) = 1023 := by decide
+  have hmaskT : toMask ({3, 7} : Finset (Fin 10)) = 136 := by decide
+  have h := cert_bound_sparse ex6_aut 1023 ex6_active ex6_pot ex6_pot_zero
+    ex6_cert_step ex6_cert_pop ({3, 7} : Finset (Fin 10)) (by rw [hmaskT]; decide) w hw
+  rw [← hmaskU, popMask_toMask, Finset.inter_univ] at h
+  exact h
+
 end Cerny.Counterexamples
