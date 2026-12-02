@@ -5,7 +5,7 @@ combinatorial, and spectral theory of the Černý conjecture, with **zero `sorry
 **zero `native_decide`**, and **only the standard Lean axioms**
 (`propext`, `Classical.choice`, `Quot.sound`).
 
-## Module Structure (22 Modules + Root)
+## Module Structure (34 Modules + Root)
 
 | # | File | Main Content | Status |
 |---|------|--------------|--------|
@@ -21,17 +21,29 @@ combinatorial, and spectral theory of the Černý conjecture, with **zero `sorry
 | 9 | `Cerny/BalancedPermutations.lean` | Permutation-balanced automata family (`prime_order_balanced_cerny`, `coprime_step_balanced_cerny`) | Built |
 | 10 | `Cerny/CircularDubuc.lean` | Field-generic annular cancellation and `finrank` lemmas over any `[Field 𝕜]` | Built |
 | 11 | `Cerny/OneClusterAnnular.lean` | Full composite one-cluster theorem (`one_cluster_cerny_bound`) and Dubuc's circular theorem (`dubuc_circular_bound`) | Built |
-| 12 | `Cerny/AmortizedBalanced.lean` | Amortized balanced bounds for orders 4 and 6 | Built |
+| 12 | `Cerny/AmortizedBalanced.lean` | Amortized balanced bounds for orders 4 and 6 (excess-one master theorems) | Built |
 | 13 | `Cerny/UniversalBalanced.lean` | Universal noncomplementary bounds and extensibility criteria | Built |
 | 14 | `Cerny/BalancedFamilies.lean` | Cyclotomic balanced families and prime-order decompositions | Built |
-| 15 | `Cerny/PreimageBlocking.lean` | Preimage blocking and tight excess estimates | Built |
-| 16 | `Cerny/PreimageOrbitGrowth.lean` | Preimage-orbit growth and the order-6 theorem for $n \ge 9$ | Built |
-| 17 | `Cerny/OrderSixCore.lean` | Complete unconditional order-6 proof for $n = 7$ | Built |
+| 15 | `Cerny/PreimageOrbitGrowth.lean` | Preimage-orbit growth, $2^{e+1}+1$ / $3\cdot 2^e$ bounds, and the order-6 theorem for $n \ge 9$ | Built |
+| 16 | `Cerny/OrderSixCore.lean` | Complete unconditional order-6 proof for $n = 7$ | Built |
+| 17 | `Cerny/FourAtomPartition.lean` | Reusable four-atom partitions, indicator algebra, and complement-free-family lemmas | Built |
 | 18 | `Cerny/OrderSixN8Parts.lean` | Four atomic partition lemmas for the final order-6 case $n = 8$ | Built |
 | 19 | `Cerny/OrderSixAllN.lean` | Complete $n = 8$ closure and `order_six_balanced_cerny_all_n` | Built |
-| 20 | `Cerny/Counterexamples.lean` | 5 verified counterexamples on the *two-cluster* frontier via bitmask certificates and `decide` | Built |
-| 21 | `Cerny/AxiomCheck.lean` | Axiom audit of 62 main theorems | Built |
-| — | `Cerny.lean` | Root module importing all modules | Built |
+| 20 | `Cerny/NewDiscoveries.lean` | Optimal $F_{2p}$, prime-power gap-filling, orbit-average principle, and `lengthSpan`/cut-span theory | Built |
+| 21 | `Cerny/NonStarCutGraph.lean` | Exact $3\cdot 2^{v-3}$ closed-subset bound for non-star weakly connected digraphs | Built |
+| 22 | `Cerny/NoStar.lean` | Complete NO-STAR theorem via infinite descent on partition chains | Built |
+| 23 | `Cerny/NoStarBridge.lean` | Bridge from NO-STAR to cut-graph length-span and the orbit-growth assembly | Built |
+| 24 | `Cerny/NonBooleanSubspace.lean` | Boolean rigidity: the non-Boolean $3\cdot 2^{d-3}-1$ theorem for 0/1-subspaces | Built |
+| 25 | `Cerny/OrderEightRankReduction.lean` | Order 8 minimal ($V_8$) antipodal preimage identity and rank reduction | Built |
+| 26 | `Cerny/OrderEightRankAndN16.lean` | Universal rank reduction and even-preimage parity for $n = 16$ (Order 8) | Built |
+| 27 | `Cerny/OrderEightN13.lean` | Order 8 at $n = 13$: Poset 12a/12b parity obstruction and $n \in \{10,11,12\}$ bounds | Built |
+| 28 | `Cerny/OrderTenV10.lean` | Order 10 minimal ($V_{10}$) structure and the $n = 17$ threshold | Built |
+| 29 | `Cerny/OrderTwelveCompleteV12Zero.lean` | Order 12: $V_{12} = 0$ supports and $\{2,3,12\}$ / $\{2,4,6\}$ closures for all $n$ | Built |
+| 30 | `Cerny/PrimeSqPlusOne.lean` | Universal $n = p^2+1$ theorem for all primes $p$ and excess-3 orbit killers | Built |
+| 31 | `Cerny/UniversalSmallSupports.lean` | Universal closure of supports $\{4\}$, $\{2,4\}$, $\{6\}$, $\{2,6\}$ for any order | Built |
+| 32 | `Cerny/Counterexamples.lean` | Verified counterexamples on the *two-cluster* frontier via bitmask certificates and `decide` | Built |
+| 33 | `Cerny/AxiomCheck.lean` | Axiom audit of 109 main theorems | Built |
+| — | `Cerny/Cerny.lean` | Root module importing all 34 modules | Built |
 
 ## Main Verified Theorems
 
@@ -55,9 +67,29 @@ combinatorial, and spectral theory of the Černý conjecture, with **zero `sorry
 - `Cerny.Counterexamples.balanced_16_counterexample`
 - `Cerny.Counterexamples.balanced_16_step2_counterexample`
 - `Cerny.Counterexamples.multi_cluster_trees_counterexample`
+- `Cerny.Counterexamples.balanced_28_ext12_counterexample`
 - `Cerny.OrderSixCore.order_six_n7_complete`
 - `Cerny.OrderSixAllN.order_six_n8_complete`
 - `Cerny.OrderSixAllN.order_six_balanced_cerny_all_n`
+- `Cerny.NewDiscoveries.order_pq_high_dim_balanced_cerny`
+- `Cerny.NewDiscoveries.order_eight_balanced_cerny_nonminimal`
+- `Cerny.NewDiscoveries.order_ten_balanced_cerny_of_dim_ge_7`
+- `Cerny.NewDiscoveries.order_twelve_balanced_cerny_of_dim_ge_9`
+- `Cerny.NewDiscoveries.lengthSpan_eq_cut_span_of_rank_one_letters`
+- `Cerny.NoStar.no_sink_star_of_partition_chain`
+- `Cerny.NoStar.card_closed_nonempty_of_partition_chain_le`
+- `Cerny.NoStarBridge.card_closed_nonempty_of_front_chain_le`
+- `Cerny.NonStarCutGraph.card_closed_nonempty_nonstar_le`
+- `Cerny.NonBooleanSubspace.card_noncomp_01_le_nonboolean_or_atoms`
+- `Cerny.OrderEightRankReduction.order_eight_balanced_cerny_of_bounded_bad0`
+- `Cerny.OrderEightRankAndN16.order_eight_n16_even_preimage_cerny`
+- `Cerny.OrderEightN13.order_eight_cerny_of_bad0_le_sub_two`
+- `Cerny.OrderTenV10.order_ten_V10_cerny_of_bad0_le_fifteen`
+- `Cerny.OrderTwelveCompleteV12Zero.order_twelve_phi4_phi6_balanced_cerny_all_n`
+- `Cerny.OrderTwelveCompleteV12Zero.order_any_phi3_phi4_balanced_cerny_all_n`
+- `Cerny.PrimeSqPlusOne.prime_sq_plus_one_budgets`
+- `Cerny.UniversalSmallSupports.order_any_phi2_phi6_balanced_cerny`
+- `Cerny.UniversalSmallSupports.order_any_phi2_phi4_balanced_cerny`
 
 ## Building
 
@@ -73,5 +105,5 @@ this report and fails if any axiom outside `[propext, Classical.choice, Quot.sou
 appears.
 
 ```powershell
-lake env lean Cerny/AxiomCheck.lean
+lake env lean Cerny/Cerny/AxiomCheck.lean
 ```
