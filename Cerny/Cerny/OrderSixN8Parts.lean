@@ -8,7 +8,6 @@ import Cerny.BalancedPermutations
 import Cerny.AmortizedBalanced
 import Cerny.UniversalBalanced
 import Cerny.BalancedFamilies
-import Cerny.PreimageBlocking
 import Cerny.PreimageOrbitGrowth
 import Cerny.OrderSixCore
 import Cerny.FourAtomPartition
@@ -31,8 +30,8 @@ namespace Cerny.OrderSixN8Parts
 
 open BalancedPermutations KrylovEulerian Cerny.AmortizedBalanced
 open Cerny.UniversalBalanced Cerny.BalancedFamilies
-open Cerny.PreimageBlocking Cerny.PreimageOrbitGrowth Cerny.OrderSixCore
-open Cerny.FourAtomPartition Cerny.FourAtomPartition.PureSign
+open Cerny.PreimageOrbitGrowth Cerny.OrderSixCore
+open Cerny.FourAtomPartition
 
 section Helpers
 
@@ -263,39 +262,9 @@ lemma n8_partition_I_cap (A : Aut Q α) {a : α}
     rw [hsum_atom] at h0 h1 h2
     simp only [hsum_Ra, haA0, haP0, haP1, haP2] at h1 h2
     exact ⟨h0, h1, h2⟩
-  -- Pure-sign dichotomy via the generic four-atom mask lemma.
-  have hpure : (0 < z ∧ x0 ≤ 0 ∧ x1 ≤ 0 ∧ x2 ≤ 0) ∨
-      (z < 0 ∧ 0 ≤ x0 ∧ 0 ≤ x1 ∧ 0 ≤ x2) := by
-    let P : FourAtomPartition Q :=
-      FourAtomPartition.ofUnion A₀ P₀ P₁ P₂
-        (Finset.card_pos.mp (by omega)) (Finset.card_pos.mp (by omega))
-        (Finset.card_pos.mp (by omega)) (Finset.card_pos.mp (by omega))
-        hdisj01 hdisj02 hdisj03 hdisj12 hdisj13 hdisj23 hcov
-    have hPa0 : P.atom 0 = A₀ := rfl
-    have hPa1 : P.atom 1 = P₀ := rfl
-    have hPa2 : P.atom 2 = P₁ := rfl
-    have hPa3 : P.atom 3 = P₂ := rfl
-    have hPc : ∀ r : Fin 4, (P.atom r).card = 2 := by
-      intro r
-      fin_cases r
-      · exact hA0_c
-      · exact hP0_c
-      · exact hP1_c
-      · exact hP2_c
-    refine (pure_sign_cyclicX_iff z x0 x1 x2).mp ?_
-    refine pure_sign_of_bad0_masks P (Bad 0) hBad0_7 hBad0_ge2 hBad0_lt8 ?_
-      z (cyclicX x0 x1 x2) (sum_cyclicX z x0 x1 x2 htot0) (cyclicX_ne hw_ne)
-      hPc (mkMask_toMask P) ?_
-    · intro S hS
-      obtain ⟨b0, b1, b2, b3, hEq⟩ := hBad0_atom S hS
-      refine ⟨b0, b1, b2, b3, ?_⟩
-      simpa [boolUnion, hPa0, hPa1, hPa2, hPa3] using hEq
-    · intro b0 b1 b2 b3 hS
-      have hS' : boolUnion P b0 b1 b2 b3 ∈ Bad 0 := by
-        simpa [boolUnion, hPa0, hPa1, hPa2, hPa3] using hS
-      obtain ⟨h0, h1, h2⟩ := hshift b0 b1 b2 b3 hS'
-      exact cyclicGood_toMask_of_shifts z x0 x1 x2 b0 b1 b2 b3 h0 h1 h2
-  -- Now in BOTH pure-sign cases, every `S ∈ Bad 0` has `S.card ∈ {2, 4, 6}`, and ONE of `{2, 6}` has `cnt ≤ 1`!
+  -- Now by the Orbit-Average Principle `(3 * b0 - k) * z ≤ 0`, every `S ∈ Bad 0` has `S.card ∈ {2, 4, 6}`,
+  -- and ONE of `{2, 6}` has `cnt ≤ 1`!
+  -- And `|Bad 2| ≤ 1` guarantees at most ONE of the other two cardinalities has `c = 3`, so `∑ c(T i) ≤ 1 + 3 + 2 = 6`!
   -- And `|Bad 2| ≤ 1` guarantees at most ONE of the other two cardinalities has `c = 3`, so `∑ c(T i) ≤ 1 + 3 + 2 = 6`!
   have hcard_atom : ∀ (b0 b1 b2 b3 : Bool),
       ((if b0 then A₀ else ∅) ∪ (if b1 then P₀ else ∅) ∪
@@ -321,9 +290,9 @@ lemma n8_partition_I_cap (A : Aut Q α) {a : α}
     cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;> simp_all [hcard_atom] <;> omega
   have hcnt_one : ((Bad 0).filter (fun X => X.card = 6)).card ≤ 1 ∨
       ((Bad 0).filter (fun X => X.card = 2)).card ≤ 1 := by
-    rcases hpure with ⟨hzp, hx0, hx1, hx2⟩ | ⟨hzn, hx0, hx1, hx2⟩
-    · left
-      have hsub : (Bad 0).filter (fun X => X.card = 6) ⊆ {P₀ ∪ P₁ ∪ P₂} := by
+    rcases lt_trichotomy z 0 with hzn | hz0 | hzp
+    · right
+      have hsub : (Bad 0).filter (fun X => X.card = 2) ⊆ {A₀} := by
         intro S hS; rw [Finset.mem_singleton]
         have hSB := (Finset.mem_filter.mp hS).1; have hSc := (Finset.mem_filter.mp hS).2
         obtain ⟨b0, b1, b2, b3, rfl⟩ := hBad0_atom S hSB
@@ -335,6 +304,17 @@ lemma n8_partition_I_cap (A : Aut Q α) {a : α}
       exact le_trans (Finset.card_le_card hsub) (by simp)
     · right
       have hsub : (Bad 0).filter (fun X => X.card = 2) ⊆ {A₀} := by
+        intro S hS; rw [Finset.mem_singleton]
+        have hSB := (Finset.mem_filter.mp hS).1; have hSc := (Finset.mem_filter.mp hS).2
+        obtain ⟨b0, b1, b2, b3, rfl⟩ := hBad0_atom S hSB
+        obtain ⟨h0, h1, h2⟩ := hshift b0 b1 b2 b3 hSB
+        have hc := hcard_atom b0 b1 b2 b3; rw [hSc] at hc
+        cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;>
+          (try simp at h0 h1 h2 hc ⊢) <;>
+          first | rfl | omega | (rcases hw_ne with h | h | h | h <;> exact absurd (by linarith) h)
+      exact le_trans (Finset.card_le_card hsub) (by simp)
+    · left
+      have hsub : (Bad 0).filter (fun X => X.card = 6) ⊆ {P₀ ∪ P₁ ∪ P₂} := by
         intro S hS; rw [Finset.mem_singleton]
         have hSB := (Finset.mem_filter.mp hS).1; have hSc := (Finset.mem_filter.mp hS).2
         obtain ⟨b0, b1, b2, b3, rfl⟩ := hBad0_atom S hSB

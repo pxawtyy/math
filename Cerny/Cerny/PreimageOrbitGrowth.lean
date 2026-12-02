@@ -8,7 +8,6 @@ import Cerny.BalancedPermutations
 import Cerny.AmortizedBalanced
 import Cerny.UniversalBalanced
 import Cerny.BalancedFamilies
-import Cerny.PreimageBlocking
 
 /-!
 # Preimage Orbit Growth Lemma, `2^(e+1) + 1` / `3 * 2^e` Bounds & Order-6 Closure for `n ≥ 9`
@@ -33,7 +32,7 @@ Immediate consequences (all zero `sorry`, standard axioms only):
 namespace Cerny.PreimageOrbitGrowth
 
 open BalancedPermutations KrylovEulerian Cerny.AmortizedBalanced
-open Cerny.UniversalBalanced Cerny.BalancedFamilies Cerny.PreimageBlocking
+open Cerny.UniversalBalanced Cerny.BalancedFamilies
 
 /-! ### 1. Preimage Orbit Growth Lemma -/
 
@@ -648,10 +647,36 @@ theorem master_balanced_version_B_excess_orbit [Nonempty Q]
         exact hcard_idx ▸ Finset.card_le_card hsub_idx
       exact ⟨w, by dsimp only [n] at hl ⊢; omega, hg⟩
 
-/-- **Orbit-Growth Master Theorem (Version A): threshold `3 * 2^e ≤ n`!**
-- `e = 1`: `n ≥ 6`
-- `e = 2`: **`n ≥ 12`** (closes Order 9 for all `n ≥ 12`!)
-- `e = 3`: `n ≥ 24` -/
+/-- **Universal complement-freeness of `Bad 0`**: in any synchronizing automaton on `n` states,
+a proper nonempty subset `S` and its complement `Q \ S` cannot both fail to extend in length
+`≤ n - 1` (since otherwise `|S w⁻¹| = |S|` for all `|w| ≤ n - 1`, contradicting
+`KrylovEulerian.krylov_nonconstant_preimage`). -/
+theorem not_both_nonextending_compl [Nonempty Q] (A : Aut Q α) (hsync : A.IsSync)
+    {S : Finset Q} (hS1 : 1 ≤ S.card) (hSlt : S.card < Fintype.card Q)
+    (hS : ¬∃ w : List α, w.length ≤ Fintype.card Q - 1 ∧ S.card < (A.preimage S w).card)
+    (hSc : ¬∃ w : List α, w.length ≤ Fintype.card Q - 1 ∧
+      (Finset.univ \ S).card < (A.preimage (Finset.univ \ S) w).card) : False := by
+  classical
+  obtain ⟨w, hw_len, hw_ne⟩ := KrylovEulerian.krylov_nonconstant_preimage A hsync hS1 hSlt
+  have h1 : (A.preimage S w).card ≤ S.card := by
+    by_contra hgt; exact hS ⟨w, hw_len, by omega⟩
+  have h2 : (A.preimage (Finset.univ \ S) w).card ≤ (Finset.univ \ S).card := by
+    by_contra hgt; exact hSc ⟨w, hw_len, by omega⟩
+  have hcompl_pre : A.preimage (Finset.univ \ S) w = Finset.univ \ A.preimage S w := by
+    ext q; simp [Aut.preimage]
+  have hsum_S : S.card + (Finset.univ \ S).card = Fintype.card Q := by
+    rw [Finset.card_sdiff, Finset.inter_univ, Finset.card_univ]
+    have := Finset.card_le_univ S; omega
+  have hsum_pre : (A.preimage S w).card + (A.preimage (Finset.univ \ S) w).card = Fintype.card Q := by
+    rw [hcompl_pre, Finset.card_sdiff, Finset.inter_univ, Finset.card_univ]
+    have := Finset.card_le_univ (A.preimage S w); omega
+  omega
+
+/-- **Orbit-Growth Master Theorem (Version A): threshold `2^(e + 1) + 1 ≤ n`!**
+Uses `not_both_nonextending_compl` (universal complement-freeness of `Bad 0`):
+- `e = 1`: `n ≥ 5`
+- `e = 2`: **`n ≥ 9`** (closes Order 9 for ALL `n ≥ 1`!)
+- `e = 3`: `n ≥ 17` -/
 theorem master_balanced_version_A_excess_orbit [Nonempty Q]
     (A : Aut Q α) (hsync : A.IsSync) (a : α)
     (hbij : Function.Bijective (fun q => A.step q a))
@@ -660,7 +685,7 @@ theorem master_balanced_version_A_excess_orbit [Nonempty Q]
     (hann : ∀ x ∈ K₀' A a, ∑ j : Fin (D + 1), c j • R A (List.replicate j.1 a) x = 0)
     (hexcess : D ≤ Module.finrank ℚ (K₀' A a) + e)
     (hroom : Module.finrank ℚ (K₀' A a) + e + 2 ≤ Fintype.card Q)
-    (hn_ge : 3 * 2 ^ e ≤ Fintype.card Q) :
+    (hn_ge : 2 ^ (e + 1) + 1 ≤ Fintype.card Q) :
     ∃ w : List α, A.IsSyncWord w ∧ w.length ≤ (Fintype.card Q - 1) ^ 2 := by
   classical
   let n := Fintype.card Q
@@ -762,9 +787,8 @@ theorem master_balanced_version_A_excess_orbit [Nonempty Q]
         exact hm.2.2 ⟨b :: List.replicate j.1 a ++ u,
           by simp; dsimp only [m_k, d₀, n] at *; omega, hjgt⟩
       exact fun x hx => ht'_prev (by omega) x (krylovChain_mono A a J (by omega) hx)
-  have hBad0_card : (Bad 0).card ≤ 3 * 2 ^ e - 2 := by
+  have hBad0_card : (Bad 0).card ≤ 2 ^ (e + 1) - 1 := by
     let m_0 := n - 2 - (d₀ + e)
-    let m_1 := n - 1 - (d₀ + e)
     by_cases hts : t_sat ≤ m_0
     · have hemp : Bad 0 = ∅ := by
         rw [Finset.eq_empty_iff_forall_notMem]
@@ -776,64 +800,24 @@ theorem master_balanced_version_A_excess_orbit [Nonempty Q]
         · have hjD : j.1 ≤ D := Nat.le_of_lt_succ j.2
           exact hm.2.2 ⟨b :: List.replicate j.1 a ++ u, by simp; dsimp only [m_0, d₀, n] at *; omega, hjgt⟩
       rw [hemp, Finset.card_empty]; exact Nat.zero_le _
-    · by_cases hts1 : t_sat ≤ m_1
-      · have hdimW : Module.finrank ℚ (perpSubspace (krylovChain A a J m_0)) ≤ e + 2 := by
-          have h1 := finrank_perpSubspace_le (krylovChain A a J m_0)
-          have h2 := hgrow m_0 (by omega); dsimp only [m_0, d₀, n] at h1 h2 hroom ⊢; omega
-        have hnc : ∀ S ∈ Bad 0, Finset.univ \ S ∉ Bad 0 := by
-          intro S hS; have hm := (Finset.mem_filter.mp hS).2
-          obtain ⟨t', b, j_star, u, ht'_le, _, hb, hj, hu_len, hu_eq, hne⟩ :=
-            right_krylov_chain_detect A hbij J hspan (hsat_not_perp S hm.1 hm.2.1)
-          have hw0_len : (b :: List.replicate j_star a ++ u).length ≤ n - 1 := by
-            simp; dsimp only [J, m_1, d₀, n] at *; omega
-          rcases hext_from_det S b j_star u hb hj hu_eq hne with hgt | ⟨hcgt, _, _⟩
-          · exact absurd ⟨b :: List.replicate j_star a ++ u, hw0_len, hgt⟩ hm.2.2
-          · simp only [Bad, Finset.mem_filter, Finset.mem_univ, true_and, not_and, not_not]
-            intro _ _; exact ⟨b :: List.replicate j_star a ++ u, hw0_len, hcgt⟩
-        have h1 := card_noncomp_01_le_pow (perpSubspace (krylovChain A a J m_0))
-          (by omega : 1 ≤ e + 2) hdimW (ones_mem_perpSubspace_krylovChain A a J m_0) (Bad 0)
-          (fun S hS => by have hm := (Finset.mem_filter.mp hS).2; exact ⟨hm.1, hm.2.1⟩)
-          (fun S hS => by simpa [m_0] using hBad_perp 0 S hS) hnc
-        have hp : 2 ^ (e + 1) = 2 * 2 ^ e := by rw [pow_succ, mul_comm]
-        have hge : 1 ≤ 2 ^ e := Nat.one_le_two_pow
-        have hsub : e + 2 - 1 = e + 1 := by omega
-        rw [hsub] at h1; omega
-      · have hdimW : Module.finrank ℚ (perpSubspace (krylovChain A a J m_0)) ≤ e + 2 := by
-          have h1 := finrank_perpSubspace_le (krylovChain A a J m_0)
-          have h2 := hgrow m_0 (by omega); dsimp only [m_0, d₀, n] at h1 h2 hroom ⊢; omega
-        have hdimW' : Module.finrank ℚ (perpSubspace (krylovChain A a J m_1)) ≤ e + 1 := by
-          have h1 := finrank_perpSubspace_le (krylovChain A a J m_1)
-          have h2 := hgrow m_1 (by omega); dsimp only [m_1, d₀, n] at h1 h2 hroom ⊢; omega
-        have hpairW' : ∀ S ∈ Bad 0, Finset.univ \ S ∈ Bad 0 →
-            indQ S ∈ perpSubspace (krylovChain A a J m_1) := by
-          intro S hS hSc; have hm := (Finset.mem_filter.mp hS).2; have hmc := (Finset.mem_filter.mp hSc).2
-          obtain ⟨t', b, j_star, u, ht'_le, ht'_prev, hb, hj, hu_len, hu_eq, hne⟩ :=
-            right_krylov_chain_detect A hbij J hspan (hsat_not_perp S hm.1 hm.2.1)
-          rcases hext_from_det S b j_star u hb hj hu_eq hne with hgt | ⟨hcgt, _, _⟩
-          · have ht'_ge : m_1 + 1 ≤ t' := by
-              by_contra hlt
-              exact hm.2.2 ⟨b :: List.replicate j_star a ++ u,
-                by simp; dsimp only [J, m_1, d₀, n] at *; omega, hgt⟩
-            exact fun x hx => ht'_prev (by omega) x (krylovChain_mono A a J (by omega) hx)
-          · have ht'_ge : m_1 + 1 ≤ t' := by
-              by_contra hlt
-              exact hmc.2.2 ⟨b :: List.replicate j_star a ++ u,
-                by simp; dsimp only [J, m_1, d₀, n] at *; omega, hcgt⟩
-            exact fun x hx => ht'_prev (by omega) x (krylovChain_mono A a J (by omega) hx)
-        have hres := card_01_pairs_bound (perpSubspace (krylovChain A a J m_0))
-          (perpSubspace (krylovChain A a J m_1)) (by omega : 2 ≤ e + 2)
-          hdimW (by omega) (ones_mem_perpSubspace_krylovChain A a J m_0)
-          (ones_mem_perpSubspace_krylovChain A a J m_1) (Bad 0)
-          (fun S hS => by have hm := (Finset.mem_filter.mp hS).2; exact ⟨hm.1, hm.2.1⟩)
-          (fun S hS => by simpa [m_0] using hBad_perp 0 S hS) hpairW'
-        have hs1 : e + 2 - 1 = e + 1 := by omega
-        have hs2 : e + 2 - 2 = e := by omega
-        have hp : 2 ^ (e + 1) = 2 * 2 ^ e := by rw [pow_succ, mul_comm]
-        have hge : 1 ≤ 2 ^ e := Nat.one_le_two_pow
-        rw [hs1, hs2] at hres; omega
+    · have hdimW : Module.finrank ℚ (perpSubspace (krylovChain A a J m_0)) ≤ e + 2 := by
+        have h1 := finrank_perpSubspace_le (krylovChain A a J m_0)
+        have h2 := hgrow m_0 (by omega); dsimp only [m_0, d₀, n] at h1 h2 hroom ⊢; omega
+      have hnc : ∀ S ∈ Bad 0, Finset.univ \ S ∉ Bad 0 := by
+        intro S hS hSc
+        have hm := (Finset.mem_filter.mp hS).2
+        have hmc := (Finset.mem_filter.mp hSc).2
+        exact not_both_nonextending_compl A hsync hm.1 hm.2.1
+          (by simpa [n] using hm.2.2) (by simpa [n] using hmc.2.2)
+      have h1 := card_noncomp_01_le_pow (perpSubspace (krylovChain A a J m_0))
+        (by omega : 1 ≤ e + 2) hdimW (ones_mem_perpSubspace_krylovChain A a J m_0) (Bad 0)
+        (fun S hS => by have hm := (Finset.mem_filter.mp hS).2; exact ⟨hm.1, hm.2.1⟩)
+        (fun S hS => by simpa [m_0] using hBad_perp 0 S hS) hnc
+      have hsub : e + 2 - 1 = e + 1 := by omega
+      rw [hsub] at h1; exact h1
   have hcard0 : ((Bad 0).filter (fun X => 2 ≤ X.card)).card + 2 ≤ Fintype.card Q := by
     have hle := Finset.card_le_card (Finset.filter_subset (fun X : Finset Q => 2 ≤ X.card) (Bad 0))
-    have hge : 1 ≤ 2 ^ e := Nat.one_le_two_pow
+    have hge : 1 ≤ 2 ^ (e + 1) := Nat.one_le_two_pow
     omega
   have hmono : ∀ k₁ k₂ : Fin (e + 1), k₁.1 ≤ k₂.1 → Bad k₂ ⊆ Bad k₁ := by
     intro k₁ k₂ hle S hS; have hm := (Finset.mem_filter.mp hS).2
@@ -988,7 +972,7 @@ theorem any_order_balanced_cerny_large_n_orbit [Nonempty Q]
     (hord : ∀ q : Q, A.eval q (List.replicate m a) = q)
     (hbal : IsCycleBalanced A a)
     (hn_room : m + 1 ≤ Fintype.card Q)
-    (hn_thresh : 3 * 2 ^ (m - 3) ≤ Fintype.card Q) :
+    (hn_thresh : 2 ^ (m - 2) + 1 ≤ Fintype.card Q) :
     ∃ w : List α, A.IsSyncWord w ∧ w.length ≤ (Fintype.card Q - 1) ^ 2 := by
   classical
   have hbij := hbal.1
@@ -1068,8 +1052,8 @@ theorem any_order_balanced_cerny_large_n_orbit [Nonempty Q]
       exact ⟨w, by dsimp only [d₀] at hbig; omega, hg⟩
     · let e := m - 1 - d₀
       have he1 : 1 ≤ e := by dsimp only [e]; omega
-      have he_le : e ≤ m - 3 := by dsimp only [e]; omega
-      have hpow_le : 2 ^ e ≤ 2 ^ (m - 3) := Nat.pow_le_pow_right (by decide) he_le
+      have he_le : e + 1 ≤ m - 2 := by dsimp only [e]; omega
+      have hpow_le : 2 ^ (e + 1) ≤ 2 ^ (m - 2) := Nat.pow_le_pow_right (by decide) he_le
       exact master_balanced_version_A_excess_orbit A hsync a hbij (m - 1) e (by omega) he1 c
         hc_pos hc_sum hann (by dsimp only [e, d₀]; omega) (by dsimp only [e, d₀]; omega) (by omega)
 
@@ -1085,7 +1069,7 @@ theorem order_six_balanced_cerny_ge_9 [Nonempty Q]
   classical
   have hbij := hbal.1
   rcases hn with hle6 | hge9
-  · exact order_six_balanced_cerny_ge_10 A hsync a hord hbal (Or.inl hle6)
+  · exact order_six_balanced_cerny_ge_13 A hsync a hord hbal (Or.inl hle6)
   · by_cases hV6 : V₆ A a = ⊥
     · exact order_six_no_phi6_balanced_cerny A hsync a hord hbal hV6
     · by_cases hV3 : V₃ A a ≠ ⊥
@@ -1218,6 +1202,102 @@ theorem order_six_balanced_cerny_ge_9 [Nonempty Q]
               (by omega) (by omega) (by omega) (by omega)
 
 end OrderSixGeNine
+
+/-! ### 5. Complete Order-9 Closure (ALL `n ≥ 1`) via Universal Complement-Freeness -/
+
+section OrderNineAllN
+
+variable {Q α : Type*} [Fintype Q] [DecidableEq Q]
+
+/-- **Prime-Square Balanced Černý Theorem (Orbit-Growth Version)**:
+Improves `order_prime_sq_balanced_cerny` from `3 * 2^p - 2*p - 1 ≤ n` to `2^p + 1 ≤ n`
+using `master_balanced_version_A_excess_orbit`. -/
+theorem order_prime_sq_balanced_cerny_orbit [Nonempty Q]
+    (A : Aut Q α) (hsync : A.IsSync) (a : α)
+    (p : ℕ) (hp : Nat.Prime p)
+    (hord : ∀ q : Q, A.eval q (List.replicate (p * p) a) = q)
+    (hbal : IsCycleBalanced A a)
+    (hmin_case : Vp A a p = ⊥ → Vp2 A a p ≠ ⊥ → Module.finrank ℚ (K₀' A a) < p * p - 1 →
+      Fintype.card Q = p * p ∨
+      (p * p + 1 ≤ Fintype.card Q ∧ 2 ^ p + 1 ≤ Fintype.card Q)) :
+    ∃ w : List α, A.IsSyncWord w ∧ w.length ≤ (Fintype.card Q - 1) ^ 2 := by
+  classical
+  have hbij := hbal.1
+  have hp2 : 2 ≤ p := hp.two_le
+  have hpp_ge4 : 4 ≤ p * p := by nlinarith
+  have hpp_pos : 0 < p * p := by omega
+  have hpp_ne0 : p * p ≠ 0 := by omega
+  have htot_p2 : Nat.totient (p * p) = p * (p - 1) := by
+    rw [show p * p = p ^ 2 by ring, Nat.totient_prime_pow hp (by decide : 0 < 2)]
+    simp
+  have hsum_eq : (p - 1) + p * (p - 1) = p * p - 1 := by
+    have h1 : (p - 1) + p * (p - 1) = (p + 1) * (p - 1) := by ring
+    have h2 : (p + 1) * (p - 1) + 1 = p * p := by
+      calc (p + 1) * (p - 1) + 1 = p * (p - 1) + (p - 1 + 1) := by ring
+        _ = p * (p - 1) + p := by rw [Nat.sub_add_cancel (by omega)]
+        _ = p * ((p - 1) + 1) := by ring
+        _ = p * p := by rw [Nat.sub_add_cancel (by omega)]
+    omega
+  by_cases hn1 : Fintype.card Q = 1
+  · apply BalancedPermutations.cerny_of_n_extensible A hsync; intro S hS1 hSlt; omega
+  · by_cases hbig_or_p : ¬(Vp A a p = ⊥ ∧ Vp2 A a p ≠ ⊥ ∧ Module.finrank ℚ (K₀' A a) < p * p - 1)
+    · apply order_prime_sq_balanced_cerny A hsync a p hp hord hbal
+      intro h1 h2 h3; exact absurd ⟨h1, h2, h3⟩ hbig_or_p
+    · push_neg at hbig_or_p
+      obtain ⟨hVp_bot, hVp2_ne, hlt⟩ := hbig_or_p
+      have hpoly_eq : polyPhip2 p = Polynomial.cyclotomic (p * p) ℚ := by
+        have h := Polynomial.cyclotomic_prime_pow_eq_geom_sum (R := ℚ) (n := 1) hp
+        rw [show p ^ (1 + 1) = p * p by ring, pow_one] at h
+        rw [h]; apply Finset.sum_congr rfl; intro i _; rw [← pow_mul, mul_comm]
+      have hfr_p2 : p * (p - 1) ≤ Module.finrank ℚ (Vp2 A a p) := by
+        have htot := totient_le_finrank_cyclotomic_ker (R A [a]) (Vp2 A a p)
+          (K₀'_inf_ker_aeval_inv A hbij (polyPhip2 p)) hpp_pos hVp2_ne
+          (fun _ hx => by rw [← hpoly_eq]; exact hx.2)
+        rwa [htot_p2] at htot
+      have hfr_le : Module.finrank ℚ (Vp2 A a p) ≤ Module.finrank ℚ (K₀' A a) :=
+        Submodule.finrank_mono inf_le_left
+      rcases hmin_case hVp_bot hVp2_ne hlt with hn_eq | ⟨hroom_n, hthresh_n⟩
+      · exact order_prime_sq_balanced_cerny A hsync a p hp hord hbal (fun _ _ _ => Or.inl hn_eq)
+      · let c : Fin ((p * p - 1) + 1) → ℚ := fun _ => (1 : ℚ) / ((p * p : ℕ) : ℚ)
+        have hc_pos : ∀ j, 0 < c j := fun _ => div_pos one_pos (Nat.cast_pos.mpr hpp_pos)
+        have hc_sum : ∑ j : Fin ((p * p - 1) + 1), c j = 1 := by
+          simp only [c, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+          rw [show (p * p - 1) + 1 = p * p by omega]
+          have h0 : ((p * p : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hpp_ne0
+          field_simp
+        have hann_c : ∀ x ∈ K₀' A a,
+            ∑ j : Fin ((p * p - 1) + 1), c j • R A (List.replicate j.1 a) x = 0 := by
+          intro x hx
+          have h0 := sum_orbit_annihilates_K₀' A a (p * p) (by omega) hord hbal x hx
+          exact (Fintype.sum_equiv (finCongr (by omega : (p * p - 1) + 1 = p * p)) _ _
+            fun _ => rfl).trans h0
+        let e := p * p - 1 - Module.finrank ℚ (K₀' A a)
+        have he1 : 1 ≤ e := by dsimp only [e]; omega
+        have he_le : e + 1 ≤ p := by dsimp only [e]; omega
+        have hpow_le : 2 ^ (e + 1) ≤ 2 ^ p := Nat.pow_le_pow_right (by decide) he_le
+        exact master_balanced_version_A_excess_orbit A hsync a hbij (p * p - 1) e (by omega) he1
+          c hc_pos hc_sum hann_c (by dsimp only [e]; omega) (by dsimp only [e]; omega) (by omega)
+
+/-- **COMPLETE Order-9 Balanced Černý Theorem for ALL `n ≥ 1`!**
+No restriction on `n`: when `V₃ = ⊥` and `V₉ ≠ ⊥`, `exists_prime_sq_cycle_of_Vp2_ne_bot`
+forces `n ≥ 9`; `n = 9` is Dubuc, and `n ≥ 10` satisfies both `hroom` (`10 ≤ n`) and
+`2^3 + 1 = 9 ≤ n` automatically! -/
+theorem order_nine_balanced_cerny_all_n [Nonempty Q]
+    (A : Aut Q α) (hsync : A.IsSync) (a : α)
+    (hord : ∀ q : Q, A.eval q (List.replicate 9 a) = q)
+    (hbal : IsCycleBalanced A a) :
+    ∃ w : List α, A.IsSyncWord w ∧ w.length ≤ (Fintype.card Q - 1) ^ 2 := by
+  apply order_prime_sq_balanced_cerny_orbit A hsync a 3 Nat.prime_three hord hbal
+  intro _ hV9_ne _
+  obtain ⟨q₀, hinj⟩ := exists_prime_sq_cycle_of_Vp2_ne_bot A a 3 Nat.prime_three hbal.1 hord hV9_ne
+  have hge9 : 9 ≤ Fintype.card Q := by
+    have h := Fintype.card_le_of_injective _ hinj
+    simpa using h
+  by_cases hn9 : Fintype.card Q = 9
+  · exact Or.inl hn9
+  · exact Or.inr ⟨by omega, by omega⟩
+
+end OrderNineAllN
 
 end Cerny.PreimageOrbitGrowth
 
