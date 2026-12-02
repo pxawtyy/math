@@ -34,7 +34,7 @@ jobs:
             exit 1
           fi
           flat="$(tr '\n' ' ' < axiom-report.txt | tr -s ' ')"
-          allowed="$(printf '%s' "$flat" | { grep -oF 'depends on axioms: [propext, Classical.choice, Quot.sound]' || true; } | wc -l)"
+          allowed="$(printf '%s' "$flat" | { grep -oE 'depends on axioms: \[(propext(, Classical.choice)?(, Quot.sound)?|Classical.choice(, Quot.sound)?|Quot.sound)\]' || true; } | wc -l)"
           if [ "$allowed" -ne "$actual" ]; then
             echo "::error::Unexpected axioms detected in main theorems"
             exit 1
