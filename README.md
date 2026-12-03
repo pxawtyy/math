@@ -1,11 +1,53 @@
-# Lean 4 + Mathlib Formalization: Structural and Spectral Theory of the Černý Conjecture
+# Lean 4 + Mathlib Formalizations
 
-A modular library in **Lean 4 (v4.36.0) + Mathlib (v4.36.0)** formalizing the structural,
-combinatorial, and spectral theory of the Černý conjecture, with **zero `sorry`**,
-**zero `native_decide`**, and **only the standard Lean axioms**
-(`propext`, `Classical.choice`, `Quot.sound`).
+A monorepo of independent Lean 4 (v4.36.0) + Mathlib (v4.36.0) formalization
+projects, all checked with **zero `sorry`**, **zero `native_decide`**, and only
+the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-## Module Structure (34 Modules + Root)
+## Projects
+
+| Project | Directory | Root module | Summary |
+|---------|-----------|-------------|---------|
+| Černý conjecture | `Cerny/` | `Cerny` (`Cerny/Cerny.lean`) | Structural, combinatorial, and spectral theory of the Černý conjecture: 34 modules with the main partial and structural bounds |
+| Erdős #28 (sparse halves) | `Erdos28/` | `Erdos28.All` (`Erdos28/All.lean`) | Algebraic core of Erdős Problem #28, with exact rational certificates and the accompanying manuscript |
+
+## Repository layout
+
+```text
+.
+├── Cerny/                  # Černý conjecture library
+│   ├── Cerny.lean          # root module importing the 34 modules
+│   └── Cerny/              # 34 modules
+├── Erdos28/                # Erdős #28 library
+│   ├── All.lean            # root module importing the four modules
+│   ├── QuadrupleIdentities.lean
+│   ├── ContinuousKernel.lean
+│   ├── WindowReduction.lean
+│   ├── SpectralContradiction.lean
+│   ├── certificates/       # exact rational certificates and verifier
+│   └── paper/              # manuscript: main.tex, main.pdf
+├── lakefile.toml
+├── lean-toolchain
+└── README.md
+```
+
+Each Lean project keeps its root module inside its own directory; there are no
+project `.lean` files at the repository root.
+
+## Building
+
+```powershell
+lake build            # both projects
+lake build Cerny      # Černý conjecture only
+lake build Erdos28    # Erdős #28 only
+```
+
+## Černý conjecture (`Cerny/`)
+
+A modular library formalizing the structural, combinatorial, and spectral
+theory of the Černý conjecture.
+
+### Module structure (34 modules + root)
 
 | # | File | Main Content | Status |
 |---|------|--------------|--------|
@@ -43,9 +85,9 @@ combinatorial, and spectral theory of the Černý conjecture, with **zero `sorry
 | 31 | `Cerny/UniversalSmallSupports.lean` | Universal closure of supports $\{4\}$, $\{2,4\}$, $\{6\}$, $\{2,6\}$ for any order | Built |
 | 32 | `Cerny/Counterexamples.lean` | Verified counterexamples on the *two-cluster* frontier via bitmask certificates and `decide` | Built |
 | 33 | `Cerny/AxiomCheck.lean` | Axiom audit of 109 main theorems | Built |
-| — | `Cerny/Cerny.lean` | Root module importing all 34 modules | Built |
+| — | `Cerny/Cerny.lean` | Root module importing the 33 proof modules (`AxiomCheck` is separate) | Built |
 
-## Main Verified Theorems
+### Main verified theorems
 
 - `Aut.cerny_reduction_to_strongly_connected`
 - `CernyLowerBound.cerny_lower_bound`
@@ -91,18 +133,12 @@ combinatorial, and spectral theory of the Černý conjecture, with **zero `sorry
 - `Cerny.UniversalSmallSupports.order_any_phi2_phi6_balanced_cerny`
 - `Cerny.UniversalSmallSupports.order_any_phi2_phi4_balanced_cerny`
 
-## Building
+### Axiom audit
 
-```powershell
-lake build
-```
-
-## Axiom Audit
-
-The file `Cerny/AxiomCheck.lean` prints, via `#print axioms`, the axiomatic
-dependencies of every main theorem. The CI workflow (`lean_action_ci.yml`) runs
-this report and fails if any axiom outside `[propext, Classical.choice, Quot.sound]`
-appears.
+The file `Cerny/Cerny/AxiomCheck.lean` prints, via `#print axioms`, the
+axiomatic dependencies of every main theorem. The CI workflow
+(`lean_action_ci.yml`) runs this report and fails if any axiom outside
+`[propext, Classical.choice, Quot.sound]` appears.
 
 ```powershell
 lake env lean Cerny/Cerny/AxiomCheck.lean
@@ -120,6 +156,8 @@ A second, independent library formalizes the algebraic core of Erdős Problem #2
 | `Erdos28/WindowReduction.lean` | Single sign change of the window integrand, the exact antiderivative of `s² e^{-s}`, and the lower-tail exponential bound |
 | `Erdos28/SpectralContradiction.lean` | Master spectral contradiction lemma, its integrated form, and exact verification of the four rational gaps (Theorems A, B1, B2, C) |
 
+The root module `Erdos28/All.lean` imports the four modules above.
+
 ### Rational certificates (`Erdos28/certificates/`)
 
 The numerical content behind the four theorem closures is exported as exact
@@ -130,21 +168,16 @@ second-derivative bound on a `73 × 73` grid, the exponential minorant on
 `(0, ∞)`, and the spectral inequality for Theorems A, B1, B2 and C.  See
 `Erdos28/certificates/README.md` for the six pillar checks and SHA-256 hashes.
 
-### Paper (`paper/`)
+### Paper (`Erdos28/paper/`)
 
-The manuscript is in `paper/main.tex`, with the compiled `paper/main.pdf`.
-It includes the six-pillar certificate table and the SHA-256 hashes matching
-`Erdos28/certificates/README.md`.  Rebuild it with Tectonic:
-
-```powershell
-tectonic -X compile paper/main.tex
-```
-
-or with a TeX Live installation via `pdflatex main.tex` (twice) inside `paper/`.
-
-Build the full workspace with:
+The manuscript is in `Erdos28/paper/main.tex`, with the compiled
+`Erdos28/paper/main.pdf`.  It includes the six-pillar certificate table and the
+SHA-256 hashes matching `Erdos28/certificates/README.md`.  Rebuild it with
+Tectonic:
 
 ```powershell
-lake build
+tectonic -X compile Erdos28/paper/main.tex
 ```
 
+or with a TeX Live installation via `pdflatex main.tex` (twice) inside
+`Erdos28/paper/`.
