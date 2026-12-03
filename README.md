@@ -107,3 +107,22 @@ appears.
 ```powershell
 lake env lean Cerny/Cerny/AxiomCheck.lean
 ```
+
+## Erdős #28 (`Erdos28/`)
+
+A second, independent library formalizes the algebraic core of Erdős Problem #28
+(sparse halves). All modules build with Mathlib and contain no `sorry`.
+
+| Module | Main content |
+|--------|--------------|
+| `Erdos28/QuadrupleIdentities.lean` | Exact quadruple identities `(I₁)` and `(I₂)` over `Finset ℕ`, the growth bound `|F|² = ∑ r_F(n)`, and the pointwise polynomial identities for `K = 5, 7, 9` |
+| `Erdos28/ContinuousKernel.lean` | Kernels `K_A`, `K_B`, `M_λ`, `M̃_λ`; the two tail lemmas for every `λ ≥ 3`; the algebraic PSD Gram representation; the 2D-to-1D bilinear interpolation error reduction |
+| `Erdos28/WindowReduction.lean` | Single sign change of the window integrand, the exact antiderivative of `s² e^{-s}`, and the lower-tail exponential bound |
+| `Erdos28/SpectralContradiction.lean` | Master spectral contradiction lemma, its integrated form, and exact verification of the four rational gaps (Theorems A, B1, B2, C) |
+
+Build the full workspace with:
+
+```powershell
+lake build
+```
+
