@@ -71,7 +71,8 @@ theorem gap_theorem_B1 : ((229 : ℝ) / 25) ^ 2 < 84 := by norm_num
 /-- Exact rational gap of **Theorem B2** (`D̄_Abel(E) < 1/400 ⟹ limsup r_A(n) ≥ 8`, `λ = 8`). -/
 theorem gap_theorem_B2 : ((18307 : ℝ) / 2000) ^ 2 < (8379 : ℝ) / 100 := by norm_num
 
-/-- Exact rational gap of **Theorem C** (`D̲_Abel({r_A ∈ {4,6}}) > 1/2 ⟹ limsup r_A(n) ≥ 10`, `λ = 8`). -/
+/-- Exact rational gap of **Theorem C**
+(`D̲_Abel({r_A ∈ {4,6}}) > 1/2 ⟹ limsup r_A(n) ≥ 10`, `λ = 8`). -/
 theorem gap_theorem_C : ((1183 : ℝ) / 100) ^ 2 < 140 := by norm_num
 
 /-- **Abstract Closure of the Contradiction for Theorems A, B1, B2 and C**:

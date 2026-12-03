@@ -120,6 +120,16 @@ A second, independent library formalizes the algebraic core of Erdős Problem #2
 | `Erdos28/WindowReduction.lean` | Single sign change of the window integrand, the exact antiderivative of `s² e^{-s}`, and the lower-tail exponential bound |
 | `Erdos28/SpectralContradiction.lean` | Master spectral contradiction lemma, its integrated form, and exact verification of the four rational gaps (Theorems A, B1, B2, C) |
 
+### Rational certificates (`Erdos28/certificates/`)
+
+The numerical content behind the four theorem closures is exported as exact
+rational certificates for `λ = 6` and `λ = 8`.  They are checked by an
+independent verifier in rigorous interval arithmetic (`mpmath.iv`, 20 digits)
+without `numpy` or `scipy`: exact PSD Gram factorisation, a rigorous
+second-derivative bound on a `73 × 73` grid, the exponential minorant on
+`(0, ∞)`, and the spectral inequality for Theorems A, B1, B2 and C.  See
+`Erdos28/certificates/README.md` for the six pillar checks and SHA-256 hashes.
+
 Build the full workspace with:
 
 ```powershell
