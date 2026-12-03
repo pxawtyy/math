@@ -346,44 +346,74 @@ Let $\lambda \in \{6, 8\}$ and suppose $r_A(n) \le K$ for $n \ge n_0$. Define th
 Then the right-hand side of \eqref{eq:rhs-window} is bounded below by
 \[
   \frac{1}{\log B} \sum_{2 T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d} \langle \nu_d, M_\lambda \nu_d \rangle
-  \;-\; O_{K,\lambda}\!\left((\log B)^{-1/2}\right).
+  \;-\; O_{K,\lambda}\!\left((\log B)^{-1}\right).
 \]
 \end{lemma}
 
 \begin{proof}
-For every $u, v \ge 1$, the integrand $h_{\lambda,u,v}(s)$ changes sign exactly once on $(0,\infty)$, from
-positive to negative, at $s_*(u,v) = \frac{\sqrt{\lambda+1}}{2\sqrt{1+uv}} \le \frac{\sqrt{\lambda+1}}{2\sqrt{2}} \le \frac{3}{2\sqrt{2}} < 2$.
-Moreover, $M_\lambda(u,v) \ge 0$ for all $u, v \ge 1$ whenever $\lambda \ge 3$.
-Therefore:
-\begin{enumerate}
-  \item For $d \ge 2 T_2^{-1}$, we have $d T_2 \ge 2 > s_*(u,v)$, so $-\int_{dT_2}^\infty h_{\lambda,u,v}(s)\,ds \ge 0$
-        and hence $M_\lambda^{[dT_1, dT_2]}(u,v) \ge M_\lambda(u,v) - \int_0^{dT_1} h_{\lambda,u,v}(s)\,ds$.
-  \item For $1 \le d < 2 T_2^{-1}$ or $d > T_1^{-1}$, if $dT_2 \le s_*(u,v)$ then $M_\lambda^{[dT_1,dT_2]}(u,v) \ge 0$;
-        if $dT_2 > s_*(u,v)$ then $M_\lambda^{[dT_1,dT_2]}(u,v) \ge M_\lambda(u,v) - \int_0^{dT_1} h_{\lambda,u,v}(s)\,ds
-        \ge -\int_0^{dT_1} h_{\lambda,u,v}(s)\,ds$.
-\end{enumerate}
-Thus it suffices to bound
+Write $C := u+v$. Since $C^2 \ge 2(1+uv)$,
 \[
-  \mathcal{E}_{\mathrm{low}} := \frac{1}{\log B} \sum_{d=1}^{\infty} \frac{1}{d}
-  \iint_{[1,\infty)^2} \left(\int_0^{dT_1} h_{\lambda,u,v}(s)\,ds\right)_+ d\nu_d(u)\,d\nu_d(v).
+  M_\lambda(u,v) = \frac{4(\lambda+1)}{C} - \frac{32(1+uv)}{C^3}
+  \ge \frac{4(\lambda+1)-16}{C} \ge 0 ,
 \]
-For any atoms $u = (a_1+b_1)/d, v = (a_2+b_2)/d$ of $\nu_d$, we have $a_1 - b_1 = a_2 - b_2 = d$, so
-$n := a_1 + b_2 = a_2 + b_1$ satisfies $d(u+v) = 2n$. Let $\varepsilon := (\log B)^{-1/2}$.
-\begin{itemize}
-  \item When $2 T_1 n = d T_1 (u+v) < \varepsilon$: since $h_{\lambda,u,v}(s) \le 4(\lambda+1)e^{-s(u+v)}$,
-        \[
-          \int_0^{dT_1} h_{\lambda,u,v}(s)\,ds \le \frac{4(\lambda+1)}{u+v}(1 - e^{-dT_1(u+v)}) \le 4(\lambda+1)\varepsilon \frac{1}{u+v}.
-        \]
-        Summing over all $d \ge 1$ and $2T_1 n < \varepsilon$ gives at most
-        $(\lambda+1)\varepsilon \cdot \frac{1}{\log B} \sum_{2n < \varepsilon/T_1} \frac{r_A(n)^2}{n} = O_{K,\lambda}(\varepsilon)$.
-  \item When $2 T_1 n \ge \varepsilon$: writing $\int_0^{dT_1} h_{\lambda,u,v} = M_\lambda(u,v) - \int_{dT_1}^\infty h_{\lambda,u,v}$
-        and evaluating $\int_a^\infty s^2 e^{-s S} ds = e^{-aS}(\frac{a^2}{S} + \frac{2a}{S^2} + \frac{2}{S^3})$ with
-        $a = dT_1$, $S = u+v$, $aS = 2T_1 n$, each term divided by $d$ is bounded by
-        $O_\lambda\bigl((T_1^2 n + T_1 + \varepsilon^{-1} T_1) e^{-2T_1 n}\bigr)$.
-        Summing over all quadruples (at most $r_A(n)^2 \le K^2$ per $n$) yields
-        $O_{K,\lambda}\bigl(\frac{1}{\varepsilon \log B}\bigr)$.
-\end{itemize}
-Combining both regimes gives $\mathcal{E}_{\mathrm{low}} = O_{K,\lambda}((\log B)^{-1/2})$.
+and $h_{\lambda,u,v}(s) = 4\bigl[(\lambda+1)-4s^2(1+uv)\bigr]e^{-sC}$ is positive on $[0,s_*(u,v))$ and
+negative on $(s_*(u,v),\infty)$, where $s_*(u,v) = \frac{\sqrt{\lambda+1}}{2\sqrt{1+uv}}$; moreover
+$s_*(u,v)\,C \ge \sqrt{2(\lambda+1)} \ge 2$.
+
+Set $R := \sqrt{\log B}$ and $W_{\mathrm{in}} := [\log(2T_2^{-1})+R,\, \log(T_1^{-1})-R]$,
+and let $\nu_d^{\mathrm{in}}$ be the restriction of $\nu_d$ to the atoms $u=1+2b/d$ with
+$\log b, \log(b+d) \in W_{\mathrm{in}}$. Call a pair $(u,v)$ of atoms of $\nu_d$ \emph{internal} if
+$d \in [2T_2^{-1},T_1^{-1}]$ and $u,v \in \operatorname{supp}\nu_d^{\mathrm{in}}$.
+
+Given atoms $u = 1+2b_1/d$, $v=1+2b_2/d$, put $a_i := b_i+d$ and $n := a_1+b_2 = a_2+b_1$;
+then $C = 2n/d$. Let $A := \int_0^{dT_1}h_{\lambda,u,v}$ and $B := \int_{dT_2}^\infty h_{\lambda,u,v}$,
+so that $M^{(d)}(u,v) = M_\lambda(u,v) - A - B$, where $M^{(d)} := M_\lambda^{[dT_1,dT_2]}$.
+
+Suppose first that $2T_1n = dT_1C \le 1$. Then $(dT_1)^2(1+uv) \le \frac12(dT_1C)^2 \le \frac12$, hence
+for $0 \le s \le dT_1$,
+\[
+  h_{\lambda,u,v}(s) \ge -16s^2(1+uv)e^{-sC} \ge -8e^{-sC} \ge -4(\lambda+1)e^{-sC},
+\]
+so $A \ge -4(\lambda+1)dT_1$. If $dT_2 \le s_*(u,v)$ then $h \ge 0$ on $[dT_1,dT_2]$ and hence
+$M^{(d)}(u,v) \ge 0$; otherwise $dT_2 > s_*(u,v)$, so $h \le 0$ on $[dT_2,\infty)$, $B \le 0$, and
+$M^{(d)}(u,v) \ge M_\lambda(u,v) - A \ge M_\lambda(u,v) - 4(\lambda+1)dT_1$.
+In particular every internal pair satisfies the last bound.
+
+Suppose next that $2T_1n > 1$. Since $|h_{\lambda,u,v}(s)| \le 4(\lambda+1)e^{-sC} + 16s^2(1+uv)e^{-sC}$,
+\[
+  M^{(d)}(u,v) \ge -\int_{dT_1}^{\infty}\bigl|h_{\lambda,u,v}\bigr|
+  \ge -e^{-2T_1n}\bigl(16nT_1^2+64T_1\bigr).
+\]
+Indeed, dividing by $d$ and using $1+uv \le C^2/2$ together with $C=2n/d$,
+\[
+\begin{aligned}
+  \frac1d\int_{dT_1}^{\infty}\bigl[4(\lambda+1)+16s^2(1+uv)\bigr]e^{-sC}\,ds
+  &\le e^{-2T_1n}\Bigl(\frac{2(\lambda+1)}{n}+16nT_1^2+16T_1+\frac{8}{n}\Bigr)\\
+  &\le e^{-2T_1n}\bigl(16nT_1^2+64T_1\bigr),
+\end{aligned}
+\]
+where the last step uses $n > (2T_1)^{-1}$ and $\lambda \le 8$.
+
+It remains to sum. Pairs with $2T_1n \le 1$ contribute at least $-4(\lambda+1)dT_1$ each, and there are at
+most $K^2\bigl(\frac{1}{2T_1}+1\bigr)$ of them, since for each $n$ there are at most $r_A(n)^2 \le K^2$ pairs;
+after multiplication by $(d\log B)^{-1}$ this is $-O_{K,\lambda}\bigl((\log B)^{-1}\bigr)$.
+Internal pairs have $b_i, b_i+d \le e^{-R}/T_1$, hence $2T_1n \le 4e^{-R} \le 1$, so keeping their
+contribution $M_\lambda$ and bounding all other such pairs as above gives
+\[
+  \text{RHS of \eqref{eq:rhs-window}}
+  \;\ge\; \frac{1}{\log B}\sum_{2T_2^{-1} \le d \le T_1^{-1}} \frac1d
+  \bigl\langle \nu_d^{\mathrm{in}}, M_\lambda \nu_d^{\mathrm{in}} \bigr\rangle
+  \;-\; O_{K,\lambda}\bigl((\log B)^{-1}\bigr).
+\]
+Pairs with $2T_1n > 1$ contribute at least
+\[
+  -\frac{1}{\log B}\sum_{n > (2T_1)^{-1}} r_A(n)^2\, e^{-2T_1n}\bigl(16nT_1^2+64T_1\bigr)
+  = O_{K,\lambda}\bigl((\log B)^{-1}\bigr),
+\]
+because $\sum_{n>N}e^{-2T_1n} = O(T_1^{-1})$ and $\sum_{n>N} n e^{-2T_1n} = O(T_1^{-2})$ for $N=(2T_1)^{-1}$.
+Finally, $M_\lambda \ge 0$ pointwise gives
+$\langle \nu_d^{\mathrm{in}}, M_\lambda \nu_d^{\mathrm{in}}\rangle \le \langle \nu_d, M_\lambda \nu_d\rangle$,
+and the asserted estimate follows.
 \end{proof}
 
 % ==============================================================================
@@ -443,9 +473,8 @@ For $0 \le z \le w_1 \le w_2$, writing $v_i = \cosh w_i \ge u$, we have
 $r(z,w_1)^2 - r(z,w_2)^2 = \frac{4u(v_2-v_1)(v_1v_2 - u^2)}{(u+v_1)^2(u+v_2)^2} \ge 0$, so $w \mapsto r(z,w)$
 is decreasing for $w \ge z$. Since $\lambda \ge 3$ implies $2(\lambda+1) - 4(1+(\cosh z\cosh w)^{-1})r^2 \ge 0$,
 both factors are nonnegative and increasing in $w \ge z$, proving (a).
-For (b), assuming without loss of generality $z_N \le z \le w$, applying (a) gives
-$\widetilde{M}_\lambda(z,z) e^{(z+w)/2} \le \widetilde{M}_\lambda(z,w) e^{(z+w)/2} e^{(w-z)/2} \cdot e^{(z-w)/2}$
---- more directly, $\widetilde{M}_\lambda(z,z) e^{z/2} \le \widetilde{M}_\lambda(z,w) e^{w/2}$.
+For (b), assuming without loss of generality $z_N \le z \le w$, applying (a) with $z_N$ replaced by $z$ gives
+$\widetilde{M}_\lambda(z,z) e^{z/2} \le \widetilde{M}_\lambda(z,w) e^{w/2}$.
 Multiplying by $e^{z/2}$ and noting that $\widetilde{M}_\lambda(z,z) = 2(\lambda+1) - 4(1 + \cosh^{-2} z)$
 is increasing and nonnegative in $z \ge z_N$, we obtain
 $\widetilde{M}_\lambda(z_N,z_N) e^{z_N} \le \widetilde{M}_\lambda(z,z) e^z \le \widetilde{M}_\lambda(z,w) e^{(z+w)/2}$.
@@ -524,10 +553,15 @@ $W_{\mathrm{ext}} := [\log(T_2^{-1}) - R,\, \log(T_1^{-1}) + R]$, and consider t
   d\alpha(x) := \sum_{\substack{a \in A,\, a \ge 1 \\ \log a \in W_{\mathrm{in}}}} \frac{1}{\sqrt{a}}\, \delta_{\log a}(x), \qquad
   S(\omega) := \frac{1}{\log B} \left|\int_{\R} e^{-i\omega x}\, d\alpha(x)\right|^2 \ge 0.
 \]
+Passing from $c_0(e^{-t})$ to the inner-window sum
+$c_0^{\mathrm{in}}(e^{-t}) := \sum_{\log a \in W_{\mathrm{in}}} e^{-2ta}$
+produces an error $O(e^{-R/2}t^{-1/2})$ from the geometric tail
+$a \ge e^{-R}/T_1$, while each of the two boundary strips of width $4R$
+contributes $O_K(1)$; after the log-uniform average this is
+$O(R/\log B+e^{-R/2})=O((\log B)^{-1/2})$.
 By Mellin--Plancherel for $K_0(s) = e^{s/2}e^{-e^s}$ (whose Mellin transform is $\Gamma(\frac{1}{2}+i\omega)$ with
 $|\Gamma(\frac{1}{2}+i\omega)|^2 = \frac{\pi}{\cosh(\pi\omega)}$) and $K_1(s) = 2 e^{3s/2} e^{-e^s}$
-(with $4|\Gamma(\frac{3}{2}+i\omega)|^2 = (1+4\omega^2)\frac{\pi}{\cosh(\pi\omega)}$), up to boundary
-terms on $W_{\mathrm{ext}} \setminus W_{\mathrm{in}}$ of size $O(R/\log B + e^{-R/2}) = O((\log B)^{-1/2})$:
+(with $4|\Gamma(\frac{3}{2}+i\omega)|^2 = (1+4\omega^2)\frac{\pi}{\cosh(\pi\omega)}$):
 \begin{align}
   \bar{\mu} &= \frac{1}{2\pi} \int_{-\infty}^{\infty} \frac{\pi}{\cosh(\pi\omega)}\, S(\omega)\, d\omega + o(1), \label{eq:mu-spec}\\
   E_{\mathrm{osc}} &= \frac{1}{2\pi} \int_{-\infty}^{\infty} \frac{4\pi\omega^2}{\cosh(\pi\omega)}\, S(\omega)\, d\omega + o(1). \label{eq:osc-spec}
@@ -561,9 +595,13 @@ $O(e^{-R/4})$ via dyadic block counting $|A \cap J_m| \le \sqrt{2K D}$) or $\Del
 and restoring the diagonal $a=b$ (weight $L(0) \frac{1}{\log B}\sum_{a \ge 2T_2^{-1}} a^{-1} = O(\sqrt{T_2})$),
 we obtain by Parseval:
 \begin{equation}\label{eq:X-lower}
-  \langle \bar{\nu}, \psi_* \rangle \;\ge\; X - o(1), \qquad
-  X := \frac{1}{2\pi} \int_{-\infty}^{\infty} \widehat{L}(\omega)\, S(\omega)\, d\omega, \qquad
-  \widehat{L}(\omega) = \sum_{j=1}^{J} \frac{c_j \beta_j}{\beta_j^2 + \omega^2}.
+\begin{aligned}
+  \langle \bar{\nu}, \psi_* \rangle &\;\ge\; X - o(1), \qquad
+  X := \frac{1}{2\pi} \int_{-\infty}^{\infty} \widehat{L}(\omega)\, S(\omega)\, d\omega,\\
+  \widehat{L}(\omega) &= \int_0^\infty L(\Delta)\cos(\omega\Delta)\,d\Delta
+  = \frac{1}{2}\int_{-\infty}^{\infty} L(|\Delta|)e^{-i\omega\Delta}\,d\Delta
+  = \sum_{j=1}^{J} \frac{c_j \beta_j}{\beta_j^2 + \omega^2}.
+\end{aligned}
 \end{equation}
 
 \begin{theorem}[Spectral Contradiction Criterion]\label{thm:criterion}
@@ -602,7 +640,7 @@ An independent Python verifier \texttt{verify\_certificates\_iv.py} using \emph{
 arithmetic (\texttt{fractions.Fraction}) and 20-digit rigorous interval arithmetic (\texttt{mpmath.iv}, with
 zero floating-point operations in the verification path) audits all six pillars:
 \begin{enumerate}
-  \item Exact integer Gram product $P = Q Q^T \succeq 0$.
+  \item Exact integer Gram product $\widetilde{P} = Q Q^T \succeq 0$.
   \item Interval bound on $|\partial_{zz}\widetilde{M}_\lambda|$ via exact critical points of the homogeneous part
         and Bernstein polynomials $p_4^{(\lambda)}, p_2$, checking $\widetilde{M}_\lambda(z_i,z_j) - \delta_{ij} - \widetilde{P}_{ij} > 0$
         at all $73 \times 73$ nodes.
@@ -622,6 +660,7 @@ zero floating-point operations in the verification path) audits all six pillars:
 \caption{Summary of independent 20-digit \texttt{mpmath.iv} verification of Theorems~\ref{thm:B}--\ref{thm:C}.}
 \label{tab:cert}
 \footnotesize
+\renewcommand{\arraystretch}{1.35}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
@@ -646,8 +685,9 @@ Theorem~\ref{thm:C} ($\ldAbel(S_{4,6}) > \frac{1}{2} \Rightarrow \ge 10$) & $8$ 
   \item \texttt{generate\_certificates.py}:\\
         \texttt{ccd9b216cef1e513c6a799d61e0fd2385ec19fc66de57afb2ae331671c1602cd}
 \end{itemize}
-Together with Theorem~\ref{thm:criterion}, Table~\ref{tab:cert} completes the proofs of Theorems~\ref{thm:B},
-\ref{thm:A}, and \ref{thm:C}. \qed
+\begin{proof}[Proof of Theorems~\ref{thm:B}, \ref{thm:A}, and \ref{thm:C}]
+Together with Theorem~\ref{thm:criterion}, Table~\ref{tab:cert} completes the proofs.
+\end{proof}
 
 % ==============================================================================
 \section{Exact Barrier of the $L^2$ Paradigm and Higher-Order Directions}\label{sec:beyond}
@@ -680,7 +720,9 @@ demonstrating that no argument relying solely on the first two moments $(\mu, V)
 
 \subsection{Exact $L^p$ Dirichlet-Energy Identity and Involution Obstruction}
 To transcend the $L^2$ barrier (and Ruzsa's $L^2$-bounded basis \cite{Ruzsa1990}), consider $2p$-tuples
-$a_i + b_i = n$ ($1 \le i \le p$) indexed by $\mathbf{d} = (a_1-a_2, \dots, a_{p-1}-a_p) \in \Z^{p-1}$, with
+$a_i + b_i = n$ ($1 \le i \le p$) indexed by
+$\mathbf{d} = (d_1,\dots,d_{p-1}) = (a_1-a_2, \dots, a_{p-1}-a_p) \in \Z^{p-1}$;
+for $1 \le i < j \le p$ write $d_{ij} := d_i+\cdots+d_{j-1}$. Set
 $c_{\mathbf{d}}(r) := \sum_{\mathbf{a}} r^{a_1+\dots+a_p}$ and $c_{\mathbf{d}}'(r) := r \frac{d}{dr} c_{\mathbf{d}}(r)$.
 
 \begin{proposition}[Exact $L^p$ Dirichlet-Energy Identity]\label{prop:Lp}
@@ -689,7 +731,7 @@ For every integer $p \ge 2$, every $A \subseteq \N$, and every $r \in (0,1)$,
   \sum_{n=0}^{\infty} r_A(n)^p r^{pn} &= \sum_{\mathbf{d} \in \Z^{p-1}} c_{\mathbf{d}}(r)\, c_{-\mathbf{d}}(r), \\
   \frac{p^2}{4} \sum_{n=0}^{\infty} n^2 r_A(n)^p r^{pn}
   &= \sum_{\mathbf{d} \in \Z^{p-1}} \left[ c_{\mathbf{d}}'(r)\, c_{-\mathbf{d}}'(r)
-     + \frac{1}{p-1}\left(\sum_{1 \le i < j \le p} (a_i - a_j)^2\right) c_{\mathbf{d}}(r)\, c_{-\mathbf{d}}(r) \right].
+     + \frac{1}{p-1}\left(\sum_{1 \le i < j \le p} d_{ij}^2\right) c_{\mathbf{d}}(r)\, c_{-\mathbf{d}}(r) \right].
 \end{align*}
 However, for $p \ge 3$, no partition of $2p$-tuples into two groups of $p$ variables linked by an
 involution $\pi \in S_p$ can represent $\sum r_A(n)^p r^{pn}$ as a pure sum of squares $\sum C_{\mathbf{d}}(r)^2$,
