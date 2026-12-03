@@ -62,7 +62,7 @@ Our proof introduces a new analytic-combinatorial mechanism that combines:
 Dirichlet-energy sum $\sum n^2 r_A(n)^2 e^{-2nt}$ purely in terms of difference-set Laplace transforms $c_d(e^{-t})$;
 (ii) a continuous copositive decomposition $M_\lambda = P_{\mathrm{cont}} + N_{\mathrm{cont}}$ on $[1,\infty)^2$
 ($P_{\mathrm{cont}} \succeq 0$, $N_{\mathrm{cont}} \ge 0$ pointwise) constructed via linear splines with an
-exponential tail and rational Gram factors $P = Q Q^T$; and
+exponential tail and rational Gram factors $\widetilde{P} = Q Q^T$; and
 (iii) an explicit exponential minorant $L(\Delta)$ in logarithmic scale that eliminates arbitrary
 oscillations of the Abel mean $\mu(r)$ via Plancherel's theorem.
 All finite inequalities in the rational certificates are independently verified in 20-digit rigorous
@@ -682,6 +682,10 @@ Theorem~\ref{thm:C} ($\ldAbel(S_{4,6}) > \frac{1}{2} \Rightarrow \ge 10$) & $8$ 
   \item \texttt{generate\_certificates.py}:\\
         \texttt{ccd9b216cef1e513c6a799d61e0fd2385ec19fc66de57afb2ae331671c1602cd}
 \end{itemize}
+The four artifacts above (in \texttt{Erdos28/certificates/}) and the Lean~4
+development in \texttt{Erdos28/} are available at
+\url{https://github.com/pxawtyy/math} and are included as arXiv ancillary files;
+the SHA-256 digests above refer to these versions.
 \begin{proof}[Proof of Theorems~\ref{thm:B}, \ref{thm:A}, and \ref{thm:C}]
 Together with Theorem~\ref{thm:criterion}, Table~\ref{tab:cert} completes the proofs.
 \end{proof}
