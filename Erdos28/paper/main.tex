@@ -4,7 +4,7 @@
 \usepackage{booktabs,array}
 \usepackage{hyperref}
 \hypersetup{
-  pdftitle={An Unconditional Lower Bound limsup r_A(n) >= 8 for Asymptotic Additive Bases of Order 2},
+  pdftitle={An Unconditional Lower Bound limsup rA(n) >= 8 for Asymptotic Additive Bases of Order 2},
   pdfauthor={Michael Kuwahara},
   pdfsubject={Erdos-Turan conjecture, additive bases, copositive programming},
   pdfkeywords={Erdos-Turan conjecture, additive bases, representation function, copositive programming, Dirichlet energy, interval arithmetic}
@@ -180,7 +180,7 @@ $M_\lambda = P_{\mathrm{cont}} + N_{\mathrm{cont}}$ with $P_{\mathrm{cont}} \suc
 $N_{\mathrm{cont}} \ge 0$ pointwise on $[1,\infty)^2$ (Section~\ref{sec:kernel}), Jensen's inequality
 forces a nontrivial lower bound on $V$ ($V \gtrsim 0.37 > 0.25$ at $\mu = \frac{7}{2}$). To avoid any
 unjustified assumption that $\mu(r)$ converges as $r \to 1^-$, Section~\ref{sec:spectral} expresses the
-average measure $\bar{\nu}$, the mean $\bar{\mu}$, and the oscillation energy $E_{\mathrm{osc}}$
+inner-window average measure $\bar{\nu}_{\mathrm{in}}$, the mean $\bar{\mu}$, and the oscillation energy $E_{\mathrm{osc}}$
 simultaneously in terms of the nonnegative power spectrum $S_\alpha(\omega)$ of the logarithmic counting
 measure $d\alpha(x) = \sum_{a \in A} a^{-1/2} \delta_{\log a}(x)$, closing the contradiction unconditionally
 for all $\omega \in \R$ via an explicit exponential minorant $L(\Delta)$.
@@ -340,85 +340,78 @@ The full integral $M_\lambda(u,v) := M_\lambda^{[0,\infty)}(u,v)$ evaluates in c
 where $K_A(u,v) = \frac{4}{u+v}$ and $K_B(u,v) = 4\frac{8 + 8uv - (u+v)^2}{(u+v)^3}$.
 
 \begin{lemma}[Window Tail Control]\label{lem:tails}
-Let $\lambda \in \{6, 8\}$ and suppose $r_A(n) \le K$ for $n \ge n_0$. Define the empirical mean measure
+Let $\lambda \in \{6, 8\}$ and suppose $r_A(n) \le K$ for $n \ge n_0$.
+Set $R := \sqrt{\log B}$ and $W_{\mathrm{in}} := [\log(2T_2^{-1}) + R,\, \log(T_1^{-1}) - R]$.
+For each $d \ge 1$, let $\nu_d^{\mathrm{in}}$ be the restriction of $\nu_d$ to the atoms
+$u = 1 + 2b/d$ with $\log b,\, \log(b+d) \in W_{\mathrm{in}}$, and define the empirical mean measure
 \[
-  \bar{\nu} := \frac{1}{\log B} \sum_{2 T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d} \nu_d.
+  \bar{\nu}_{\mathrm{in}} := \frac{1}{\log B} \sum_{2 T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d} \nu_d^{\mathrm{in}}.
 \]
 Then the right-hand side of \eqref{eq:rhs-window} is bounded below by
 \[
-  \frac{1}{\log B} \sum_{2 T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d} \langle \nu_d, M_\lambda \nu_d \rangle
+  \frac{1}{\log B} \sum_{2 T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d}
+    \langle \nu_d^{\mathrm{in}}, M_\lambda \nu_d^{\mathrm{in}} \rangle
   \;-\; O_{K,\lambda}\!\left((\log B)^{-1}\right).
 \]
 \end{lemma}
 
 \begin{proof}
-Write $C := u+v$. Since $C^2 \ge 2(1+uv)$,
+Write $C := u + v$ and $M^{(d)}(u,v) := M_\lambda^{[dT_1, dT_2]}(u,v)$. Since $u, v \ge 1$, we have
+$C^2 - 2(1+uv) = u^2 + v^2 - 2 \ge 0$, so $1 + uv \le C^2/2$ and
 \[
-  M_\lambda(u,v) = \frac{4(\lambda+1)}{C} - \frac{32(1+uv)}{C^3}
-  \ge \frac{4(\lambda+1)-16}{C} \ge 0 ,
+  M_\lambda(u,v) = \frac{4(\lambda+1)}{C} - \frac{32(1+uv)}{C^3} \ge \frac{4(\lambda+1) - 16}{C} \ge 0.
 \]
-and $h_{\lambda,u,v}(s) = 4\bigl[(\lambda+1)-4s^2(1+uv)\bigr]e^{-sC}$ is positive on $[0,s_*(u,v))$ and
-negative on $(s_*(u,v),\infty)$, where $s_*(u,v) = \frac{\sqrt{\lambda+1}}{2\sqrt{1+uv}}$; moreover
-$s_*(u,v)\,C \ge \sqrt{2(\lambda+1)} \ge 2$.
+Moreover, $h_{\lambda,u,v}(s) = 4\bigl[(\lambda+1) - 4s^2(1+uv)\bigr]e^{-sC}$ is positive on
+$[0, s_*(u,v))$ and negative on $(s_*(u,v), \infty)$, where
+$s_*(u,v) = \frac{\sqrt{\lambda+1}}{2\sqrt{1+uv}} \le \frac{3}{2\sqrt{2}} < 2$.
 
-Set $R := \sqrt{\log B}$ and $W_{\mathrm{in}} := [\log(2T_2^{-1})+R,\, \log(T_1^{-1})-R]$,
-and let $\nu_d^{\mathrm{in}}$ be the restriction of $\nu_d$ to the atoms $u=1+2b/d$ with
-$\log b, \log(b+d) \in W_{\mathrm{in}}$. Call a pair $(u,v)$ of atoms of $\nu_d$ \emph{internal} if
-$d \in [2T_2^{-1},T_1^{-1}]$ and $u,v \in \operatorname{supp}\nu_d^{\mathrm{in}}$.
+Call a pair $(u,v)$ of atoms of $\nu_d$ \emph{internal} if $d \in [2T_2^{-1}, T_1^{-1}]$ and
+$u, v \in \operatorname{supp}\nu_d^{\mathrm{in}}$. Given atoms $u = 1 + 2b_1/d$, $v = 1 + 2b_2/d$,
+put $a_i := b_i + d$ and $n := a_1 + b_2 = a_2 + b_1$; then $C = 2n/d$. Let
+$A := \int_0^{dT_1} h_{\lambda,u,v}(s)\,ds$ and $B_{\mathrm{up}} := \int_{dT_2}^\infty h_{\lambda,u,v}(s)\,ds$,
+so that $M^{(d)}(u,v) = M_\lambda(u,v) - A - B_{\mathrm{up}}$.
+Since $h_{\lambda,u,v}(s) \le 4(\lambda+1)e^{-sC} \le 4(\lambda+1)$ for all $s \ge 0$, we always have
+$A \le 4(\lambda+1) d T_1$.
 
-Given atoms $u = 1+2b_1/d$, $v=1+2b_2/d$, put $a_i := b_i+d$ and $n := a_1+b_2 = a_2+b_1$;
-then $C = 2n/d$. Let $A := \int_0^{dT_1}h_{\lambda,u,v}$ and $B := \int_{dT_2}^\infty h_{\lambda,u,v}$,
-so that $M^{(d)}(u,v) = M_\lambda(u,v) - A - B$, where $M^{(d)} := M_\lambda^{[dT_1,dT_2]}$.
+\emph{Case 1: $2T_1 n \le 1$.}
+If $d T_2 \le s_*(u,v)$, then $h_{\lambda,u,v} \ge 0$ on $[dT_1, dT_2]$ and hence $M^{(d)}(u,v) \ge 0$.
+Otherwise $d T_2 > s_*(u,v)$, so $h_{\lambda,u,v} \le 0$ on $[dT_2, \infty)$, whence $B_{\mathrm{up}} \le 0$
+and $M^{(d)}(u,v) \ge M_\lambda(u,v) - A \ge M_\lambda(u,v) - 4(\lambda+1)dT_1$.
+In particular, every internal pair satisfies $b_i, a_i \le e^{-R}/T_1$ (hence $2T_1 n \le 4e^{-R} \le 1$
+for large $B$) and $dT_2 \ge 2 > s_*(u,v)$, so $M^{(d)}(u,v) \ge M_\lambda(u,v) - 4(\lambda+1)dT_1$,
+whereas every non-internal pair with $2T_1 n \le 1$ satisfies $M^{(d)}(u,v) \ge -4(\lambda+1)dT_1$
+(since $M_\lambda \ge 0$).
 
-Suppose first that $2T_1n = dT_1C \le 1$. Then $(dT_1)^2(1+uv) \le \frac12(dT_1C)^2 \le \frac12$, hence
-for $0 \le s \le dT_1$,
-\[
-  h_{\lambda,u,v}(s) \ge -16s^2(1+uv)e^{-sC} \ge -8e^{-sC} \ge -4(\lambda+1)e^{-sC},
-\]
-so $A \ge -4(\lambda+1)dT_1$. If $dT_2 \le s_*(u,v)$ then $h \ge 0$ on $[dT_1,dT_2]$ and hence
-$M^{(d)}(u,v) \ge 0$; otherwise $dT_2 > s_*(u,v)$, so $h \le 0$ on $[dT_2,\infty)$, $B \le 0$, and
-$M^{(d)}(u,v) \ge M_\lambda(u,v) - A \ge M_\lambda(u,v) - 4(\lambda+1)dT_1$.
-In particular every internal pair satisfies the last bound.
+\emph{Case 2: $2T_1 n > 1$.}
+Dropping the nonnegative term $4(\lambda+1)e^{-sC}$ in $h_{\lambda,u,v}(s)$ gives
+$h_{\lambda,u,v}(s) \ge -16 s^2 (1+uv) e^{-sC}$ for all $s \ge 0$. Using $1 + uv \le C^2/2$,
+$C = 2n/d$, and $n^{-1} < 2T_1$, we obtain
+\begin{align*}
+  \frac{1}{d} M^{(d)}(u,v)
+  &\ge -\frac{1}{d} \int_{dT_1}^{\infty} 16 s^2 (1+uv) e^{-sC}\,ds \\
+  &\ge -\frac{8 C^2}{d} e^{-dT_1 C}\!\left(\frac{(dT_1)^2}{C} + \frac{2 d T_1}{C^2} + \frac{2}{C^3}\right) \\
+  &= -e^{-2T_1 n}\!\left(16 n T_1^2 + 16 T_1 + \frac{8}{n}\right)
+  \;\ge\; -e^{-2T_1 n}\bigl(16 n T_1^2 + 32 T_1\bigr).
+\end{align*}
 
-Suppose next that $2T_1n > 1$. Since $|h_{\lambda,u,v}(s)| \le 4(\lambda+1)e^{-sC} + 16s^2(1+uv)e^{-sC}$,
+It remains to sum over all $d \ge 1$ and all pairs $(u,v)$. For each $n \ge 0$, there are at most
+$r_A(n)^2 \le K^2$ quadruples $(a_1, b_1, a_2, b_2)$ with $a_1 + b_2 = a_2 + b_1 = n$.
+In Case~1, the total error across all pairs with $2T_1 n \le 1$ is at most
 \[
-  M^{(d)}(u,v) \ge -\int_{dT_1}^{\infty}\bigl|h_{\lambda,u,v}\bigr|
-  \ge -e^{-2T_1n}\bigl(16nT_1^2+64T_1\bigr).
+  \frac{1}{\log B} \sum_{n \le (2T_1)^{-1}} r_A(n)^2 \cdot 4(\lambda+1) T_1
+  = O_{K,\lambda}\!\left((\log B)^{-1}\right).
 \]
-Indeed, dividing by $d$ and using $1+uv \le C^2/2$ together with $C=2n/d$,
+In Case~2, the total contribution of all pairs with $2T_1 n > 1$ is bounded below by
 \[
-\begin{aligned}
-  \frac1d\int_{dT_1}^{\infty}\bigl[4(\lambda+1)+16s^2(1+uv)\bigr]e^{-sC}\,ds
-  &\le e^{-2T_1n}\Bigl(\frac{2(\lambda+1)}{n}+16nT_1^2+16T_1+\frac{8}{n}\Bigr)\\
-  &\le e^{-2T_1n}\bigl(16nT_1^2+64T_1\bigr),
-\end{aligned}
+  -\frac{1}{\log B} \sum_{n > (2T_1)^{-1}} r_A(n)^2 e^{-2T_1 n}\bigl(16 n T_1^2 + 32 T_1\bigr)
+  = -O_K\!\left((\log B)^{-1}\right),
 \]
-where the last step uses $n > (2T_1)^{-1}$ and $\lambda \le 8$.
-
-It remains to sum. Pairs with $2T_1n \le 1$ contribute at least $-4(\lambda+1)dT_1$ each, and there are at
-most $K^2\bigl(\frac{1}{2T_1}+1\bigr)$ of them, since for each $n$ there are at most $r_A(n)^2 \le K^2$ pairs;
-after multiplication by $(d\log B)^{-1}$ this is $-O_{K,\lambda}\bigl((\log B)^{-1}\bigr)$.
-Internal pairs have $b_i, b_i+d \le e^{-R}/T_1$, hence $2T_1n \le 4e^{-R} \le 1$, so keeping their
-contribution $M_\lambda$ and bounding all other such pairs as above gives
-\[
-  \text{RHS of \eqref{eq:rhs-window}}
-  \;\ge\; \frac{1}{\log B}\sum_{2T_2^{-1} \le d \le T_1^{-1}} \frac1d
-  \bigl\langle \nu_d^{\mathrm{in}}, M_\lambda \nu_d^{\mathrm{in}} \bigr\rangle
-  \;-\; O_{K,\lambda}\bigl((\log B)^{-1}\bigr).
-\]
-Pairs with $2T_1n > 1$ contribute at least
-\[
-  -\frac{1}{\log B}\sum_{n > (2T_1)^{-1}} r_A(n)^2\, e^{-2T_1n}\bigl(16nT_1^2+64T_1\bigr)
-  = O_{K,\lambda}\bigl((\log B)^{-1}\bigr),
-\]
-because $\sum_{n>N}e^{-2T_1n} = O(T_1^{-1})$ and $\sum_{n>N} n e^{-2T_1n} = O(T_1^{-2})$ for $N=(2T_1)^{-1}$.
-Finally, $M_\lambda \ge 0$ pointwise gives
-$\langle \nu_d^{\mathrm{in}}, M_\lambda \nu_d^{\mathrm{in}}\rangle \le \langle \nu_d, M_\lambda \nu_d\rangle$,
-and the asserted estimate follows.
+since $\sum_{n > N} e^{-2T_1 n} = O(T_1^{-1})$ and $\sum_{n > N} n e^{-2T_1 n} = O(T_1^{-2})$ for
+$N = (2T_1)^{-1}$. Retaining $M_\lambda(u,v)$ on the internal pairs yields the claim.
 \end{proof}
 
 % ==============================================================================
-\section{Continuous Copositive Decomposition on $[1,\infty)^2$}\label{sec:kernel}
+\section{Continuous Copositive Decomposition on \texorpdfstring{$[1,\infty)^2$}{the positive quadrant}}\label{sec:kernel}
 % ==============================================================================
 
 Change variables to $z = \operatorname{arccosh}(u) \in [0,\infty)$ ($u = \cosh z$), under which the
@@ -521,45 +514,46 @@ where $t = \frac{u}{u+v} \in (0,1)$, $s = 1-t$, and the Bernstein polynomials ar
 \end{align*}
 
 % ==============================================================================
-\section{Unconditional Spectral Elimination of Oscillating $\mu(r)$}\label{sec:spectral}
+\section{Unconditional Spectral Elimination of Oscillating \texorpdfstring{$\mu(r)$}{mu(r)}}\label{sec:spectral}
 % ==============================================================================
 
-Assume Proposition~\ref{prop:grid} holds, so that $N_{\mathrm{cont}} \ge 0$ on $[1,\infty)^2$, where
-$N_{\mathrm{cont}} := M_\lambda - P_{\mathrm{cont}}$.
-Since $\sum_{2T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d \log B} = 1 - \frac{\log 2 + O(T_2)}{\log B} \le 1$,
+Assume Proposition~\ref{prop:grid} holds, so that $N_{\mathrm{cont}} \ge 0$ on $[1,\infty)^2$,
+where $N_{\mathrm{cont}} := M_\lambda - P_{\mathrm{cont}}$. Since
+$\sum_{2T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d \log B} = 1 - \frac{\log 2 + O(T_2)}{\log B} \le 1$,
 Cauchy--Schwarz (Jensen's inequality) for $P_{\mathrm{cont}} \succeq 0$ gives
-\[
-\begin{aligned}
-  \frac{1}{\log B} \sum_{2T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d} \langle \nu_d, M_\lambda \nu_d \rangle
-  &\;\ge\; \frac{1}{\log B} \sum_{2T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d} \langle \nu_d, P_{\mathrm{cont}} \nu_d \rangle \\
-  &\;\ge\; \langle \bar{\nu}, P_{\mathrm{cont}} \bar{\nu} \rangle.
-\end{aligned}
-\]
+\begin{align*}
+  \frac{1}{\log B} \sum_{2T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d}
+    \langle \nu_d^{\mathrm{in}}, M_\lambda \nu_d^{\mathrm{in}} \rangle
+  &\ge \frac{1}{\log B} \sum_{2T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d}
+    \langle \nu_d^{\mathrm{in}}, P_{\mathrm{cont}} \nu_d^{\mathrm{in}} \rangle \\
+  &\ge \langle \bar{\nu}_{\mathrm{in}}, P_{\mathrm{cont}} \bar{\nu}_{\mathrm{in}} \rangle.
+\end{align*}
 Let $w_{\mathrm{hat}, i} := \int_0^\infty \frac{\phi_i(z)}{\pi\sqrt{\cosh z}}\,dz$,
 $B_{\mathrm{rig}} := \langle \sigma_0, P_{\mathrm{cont}} \sigma_0 \rangle = \sum_{m=1}^R (Q^T w_{\mathrm{hat}})_m^2 > 0$,
 and define $\psi_* := B_{\mathrm{rig}}^{-1/2} P_{\mathrm{cont}} \sigma_0$, with nodal values
 $\widetilde{\psi}_i := B_{\mathrm{rig}}^{-1/2} (\widetilde{P} w_{\mathrm{hat}})_i$ and
-$\widetilde{\psi}(z) := \sum_{i=0}^N \widetilde{\psi}_i \phi_i(z)$.
-By Cauchy--Schwarz for $P_{\mathrm{cont}} \succeq 0$,
+$\widetilde{\psi}(z) := \sum_{i=0}^N \widetilde{\psi}_i \phi_i(z)$. By Cauchy--Schwarz for
+$P_{\mathrm{cont}} \succeq 0$,
 \begin{equation}\label{eq:CS-psi}
-  \langle \bar{\nu}, P_{\mathrm{cont}} \bar{\nu} \rangle
-  \;\ge\; \frac{\langle \bar{\nu}, P_{\mathrm{cont}} \sigma_0 \rangle^2}{\langle \sigma_0, P_{\mathrm{cont}} \sigma_0 \rangle}
-  \;=\; \langle \bar{\nu}, \psi_* \rangle^2.
+  \langle \bar{\nu}_{\mathrm{in}}, P_{\mathrm{cont}} \bar{\nu}_{\mathrm{in}} \rangle
+  \;\ge\; \frac{\langle \bar{\nu}_{\mathrm{in}}, P_{\mathrm{cont}} \sigma_0 \rangle^2}{\langle \sigma_0, P_{\mathrm{cont}} \sigma_0 \rangle}
+  \;=\; \langle \bar{\nu}_{\mathrm{in}}, \psi_* \rangle^2.
 \end{equation}
 
-We now pass to the logarithmic coordinate $x = \log a$. Set $R := \sqrt{\log B}$, let
-$W_{\mathrm{in}} := [\log(2T_2^{-1}) + R,\, \log(T_1^{-1}) - R]$ and
-$W_{\mathrm{ext}} := [\log(T_2^{-1}) - R,\, \log(T_1^{-1}) + R]$, and consider the finite positive measure
+We now pass to the logarithmic coordinate $x = \log a$. With $R = \sqrt{\log B}$ and
+$W_{\mathrm{in}} = [\log(2T_2^{-1}) + R,\, \log(T_1^{-1}) - R]$ as in Lemma~\ref{lem:tails},
+consider the finite positive measure
 \[
   d\alpha(x) := \sum_{\substack{a \in A,\, a \ge 1 \\ \log a \in W_{\mathrm{in}}}} \frac{1}{\sqrt{a}}\, \delta_{\log a}(x), \qquad
   S(\omega) := \frac{1}{\log B} \left|\int_{\R} e^{-i\omega x}\, d\alpha(x)\right|^2 \ge 0.
 \]
-Passing from $c_0(e^{-t})$ to the inner-window sum
-$c_0^{\mathrm{in}}(e^{-t}) := \sum_{\log a \in W_{\mathrm{in}}} e^{-2ta}$
-produces an error $O(e^{-R/2}t^{-1/2})$ from the geometric tail
-$a \ge e^{-R}/T_1$, while each of the two boundary strips of width $4R$
-contributes $O_K(1)$; after the log-uniform average this is
-$O(R/\log B+e^{-R/2})=O((\log B)^{-1/2})$.
+For $t \in [e^{2R}T_1, e^{-2R}T_2]$, replacing $c_0(e^{-t})$ by the inner-window sum
+$c_0^{\mathrm{in}}(e^{-t}) := \sum_{\log a \in W_{\mathrm{in}}} e^{-2ta}$ incurs an error
+$O_K(e^{-R/2} t^{-1/2})$ from the lower tail $a < 2e^R T_2^{-1}$ and $O_K(e^{-e^R} t^{-1/2})$
+from the upper tail $a > e^{-R} T_1^{-1}$, while the two boundary strips of width $2R$ in $\log t$
+each contribute $O_K(R/\log B)$ (and similarly for $c_0'(e^{-t})$). After the log-uniform average,
+the total truncation error is $O_K(R/\log B + e^{-R/2}) = O_K((\log B)^{-1/2})$.
+
 By Mellin--Plancherel for $K_0(s) = e^{s/2}e^{-e^s}$ (whose Mellin transform is $\Gamma(\frac{1}{2}+i\omega)$ with
 $|\Gamma(\frac{1}{2}+i\omega)|^2 = \frac{\pi}{\cosh(\pi\omega)}$) and $K_1(s) = 2 e^{3s/2} e^{-e^s}$
 (with $4|\Gamma(\frac{3}{2}+i\omega)|^2 = (1+4\omega^2)\frac{\pi}{\cosh(\pi\omega)}$):
@@ -597,7 +591,7 @@ and restoring the diagonal $a=b$ (weight $L(0) \frac{1}{\log B}\sum_{a \ge 2T_2^
 we obtain by Parseval:
 \begin{equation}\label{eq:X-lower}
 \begin{aligned}
-  \langle \bar{\nu}, \psi_* \rangle &\;\ge\; X - o(1), \qquad
+  \langle \bar{\nu}_{\mathrm{in}}, \psi_* \rangle &\;\ge\; X - o(1), \qquad
   X := \frac{1}{2\pi} \int_{-\infty}^{\infty} \widehat{L}(\omega)\, S(\omega)\, d\omega,\\
   \widehat{L}(\omega) &= \int_0^\infty L(\Delta)\cos(\omega\Delta)\,d\Delta
   = \frac{1}{2}\int_{-\infty}^{\infty} L(|\Delta|)e^{-i\omega\Delta}\,d\Delta
@@ -693,14 +687,14 @@ Together with Theorem~\ref{thm:criterion}, Table~\ref{tab:cert} completes the pr
 \end{proof}
 
 % ==============================================================================
-\section{Exact Barrier of the $L^2$ Paradigm and Higher-Order Directions}\label{sec:beyond}
+\section{Exact Barrier of the \texorpdfstring{$L^2$}{L2} Paradigm and Higher-Order Directions}\label{sec:beyond}
 % ==============================================================================
 
 It is natural to ask whether higher-order quadruple identities can push the unconditional lower bound
 to $\limsup r_A(n) \ge 10$. We establish three structural results showing precisely why $\ge 8$ is the
 natural limit of the $L^2$ paradigm and isolating the next obstruction.
 
-\subsection{Infinite $L^2$ Hierarchy and Deterministic Barrier for $K=9$}
+\subsection{Infinite \texorpdfstring{$L^2$}{L2} Hierarchy and Deterministic Barrier for \texorpdfstring{$K=9$}{K=9}}
 In Lemma~\ref{lem:quadruples}, the involution $c \leftrightarrow e$ exchanges $d = a - c$ with
 $d' = a - e = \frac{(a+c)-(b+e)}{2}$ while fixing $n = a+b$. This yields an infinite family of
 exact kernels for every $m \ge 1$:
@@ -721,7 +715,7 @@ remains $V \approx 0.41 \ll 4.25$. More decisively, the explicit deterministic i
 exhibits $\mu \approx 4.47$ and $V/\mu \approx 0.823 < 0.9444 = \frac{4.25}{4.5}$ (verified on $[30{,}000, 60{,}000]$),
 demonstrating that no argument relying solely on the first two moments $(\mu, V)$ can rule out $r_A(n) \le 9$.
 
-\subsection{Exact $L^p$ Dirichlet-Energy Identity and Involution Obstruction}
+\subsection{Exact \texorpdfstring{$L^p$}{Lp} Dirichlet-Energy Identity and Involution Obstruction}
 To transcend the $L^2$ barrier (and Ruzsa's $L^2$-bounded basis \cite{Ruzsa1990}), consider $2p$-tuples
 $a_i + b_i = n$ ($1 \le i \le p$) indexed by
 $\mathbf{d} = (d_1,\dots,d_{p-1}) = (a_1-a_2, \dots, a_{p-1}-a_p) \in \Z^{p-1}$;
@@ -742,7 +736,7 @@ since the invariant subspace $\{(\alpha_i) : \sum \alpha_i = 0,\, \alpha_{\pi(i)
 at most $\lfloor p/2 \rfloor < p - 1$.
 \end{proposition}
 
-\subsection{Holomorphic $L^4$ Obstruction for $K=9$}
+\subsection{Holomorphic \texorpdfstring{$L^4$}{L4} Obstruction for \texorpdfstring{$K=9$}{K=9}}
 Extending \eqref{eq:I1} to complex $w = z^2 \in \D$ with $g_d(w) := \sum_{b \in B_d} w^b$ gives
 \[
   Q(w) := \sum_{n=0}^{\infty} \bigl(r_A(n)^2 - 10 r_A(n) + 16\bigr) w^n
