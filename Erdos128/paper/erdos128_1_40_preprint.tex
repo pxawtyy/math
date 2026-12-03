@@ -1,0 +1,286 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage[margin=1.1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+
+\title[Unconditional Bound $\beta(G) < 1/40$ for Sparse Halves]{%
+An Unconditional Bound $\beta(G) < 1/40$ for the\\
+Sparse Half Conjecture of Erd\H{o}s}
+\author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
+\date{December 2026}
+\subjclass[2020]{05C35, 05C69, 90C22.}
+\keywords{Erd\H{o}s sparse half conjecture, triangle-free graphs, flag algebras, sum-of-squares optimization, exact rational verification.}
+
+\begin{document}
+
+\begin{abstract}
+Erd\H{o}s (Problem~\#128) conjectured that every $n$-vertex triangle-free graph $G$ contains an induced subgraph on $\lfloor n/2 \rfloor$ vertices with at most $n^2/50$ edges. Setting $\beta(G) := \min_{|U|=\lfloor n/2\rfloor} e(G[U])/n^2$, the best previously published unconditional upper bound is $\beta(G) \le 27/1024 \approx 0.026367$ by Razborov~(2022), while Sarid~(2026) obtained $\beta(G) \le 131/5000 = 0.0262$ ($n \ge n_0$) conditionally on an unproved bound on the distance to bipartiteness.
+
+In this paper, we prove unconditionally that every finite triangle-free graph $G$ on $n \ge 1$ vertices satisfies
+\[
+\beta(G) < \frac{1}{40} = 0.025.
+\]
+Our proof combines $7$-vertex flag algebras, Putinar localizing positive semidefinite blocks for the maximum-degree constraint $d(v) < 2/5$, and three new polynomial splitting families certified via continuous-moment $2\times 2$ sum-of-squares (SOS) representations: (i)~continuous-moment non-edge union splitting, (ii)~singularity-free $P_3$-disjoint splitting over five closed patches, and (iii)~Venn-$4$ weighted independent-pair splitting on $(N(a), N(c)\setminus N(a))$. The proof is sealed by $25$ exact rational certificates tiling $\rho \in [0.187930, 0.401000]$ and independently verified with zero numerical tolerance in pure Python standard-library integer and rational arithmetic (Bareiss fraction-free Sylvester elimination and an exact Gram-matrix absorption lemma) in under a minute from scratch.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Result}
+
+For a finite simple graph $G=(V,E)$ on $n = |V| \ge 1$ vertices, define its \emph{sparse-half density}
+\[
+\beta(G) \;:=\; \min_{\substack{U \subseteq V \\ |U| = \lfloor n/2 \rfloor}} \frac{e(G[U])}{n^2}.
+\]
+In 1975, Erd\H{o}s~\cite{Erdos1975} conjectured (Problem~\#128 on the Erd\H{o}s Problems list~\cite{Bloom}) that every triangle-free graph $G$ satisfies $\beta(G) \le 1/50$, a bound attained asymptotically by balanced blow-ups of $C_5$ and the Petersen graph.
+
+For small orders, exhaustive computations have verified the conjecture for $n \le 24$ (Brandt--Brinkmann--Harmuth~\cite{BBH2000}; see also Zambrano Fern\'andez~\cite{Zambrano2018}) and recently for $n = 26, 27$ by Tu\v{s}ar~\cite{Tusar2026}. For arbitrary $n$, Krivelevich~\cite{Krivelevich1995} proved $\beta(G) \le 1/36 \approx 0.027778$, and Razborov~\cite{Razborov2022} established the best previously published unconditional bound $\beta(G) \le 27/1024 \approx 0.026367$ using flag algebras and an edge-splitting quadratic functional (showing also that $27/1024$ is the exact limit of the edge-splitting method, achieved by the Clebsch graph). More recently, Sarid~\cite{Sarid2026} derived the asymptotic bound $\beta(G) \le 131/5000 = 0.0262$ ($n \ge n_0$) conditionally on the estimate $D_2(G) \le n^2/23.5$ of Balogh--Clemen--Lidick\'y~\cite{BCL2021} (announced in an extended abstract without published proof or public certificate).
+
+In this paper, we break the $1/40$ barrier unconditionally for all finite orders $n \ge 1$, eliminating any dependence on $D_2(G)$ or asymptotic thresholds $n_0$.
+
+\begin{theorem}\label{thm:main}
+Every finite triangle-free graph $G$ on $n \ge 1$ vertices satisfies $\beta(G) < 1/40$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+Reference & Upper bound on $\beta(G)$ & Scope & Status / dependencies \\
+\midrule
+Krivelevich (1995)~\cite{Krivelevich1995} & $1/36 \approx 0.027778$ & All $n$ & Unconditional (elementary) \\
+Razborov (2022)~\cite{Razborov2022} & $27/1024 \approx 0.026367$ & All $n$ & Unconditional ($C_4$ + flag algebras) \\
+Sarid (2026)~\cite{Sarid2026} & $131/5000 = 0.026200$ & $n \ge n_0$ & Conditional on BCL $D_2(G) \le n^2/23.5$ \\
+\textbf{Theorem~\ref{thm:main} (this work)} & $\mathbf{< 1/40 = 0.025000}$ & \textbf{All $n \ge 1$} & \textbf{Unconditional (7v, zero-residual cert.)} \\
+\bottomrule
+\end{tabular}
+\caption{Progress on Erd\H{o}s Problem~\#128 for arbitrary $n$.}
+\label{tab:progress}
+\end{table}
+
+\section{Continuous Equivalence and Density Reduction}\label{sec:prelim}
+
+Let $G=(V,E)$ be a finite graph with adjacency matrix $A \in \{0,1\}^{n\times n}$ (zero diagonal), edge density $\rho(G) := \frac{1}{n^2}\sum_{u,v} A_{uv} = 2|E|/n^2$, and relative independence number $\alpha(G) := \alpha_{\mathrm{vert}}(G)/n$. Define the continuous relaxation
+\[
+\beta^*(G) \;:=\; \min\left\{\frac{1}{2n^2} x^\top A x \;:\; x \in [0,1]^n,\;\; \frac{1}{n}\sum_{i=1}^n x_i = \frac{1}{2}\right\}.
+\]
+
+\begin{lemma}[Continuous Equivalence]\label{lem:cont}
+For every finite graph $G$ on $n \ge 1$ vertices (even or odd), $\beta(G) \le \beta^*(G)$.
+\end{lemma}
+\begin{proof}
+Let $x^*$ minimize $f(x) = \frac{1}{2n^2}x^\top A x$ over the polytope $K = \{x \in [0,1]^n : \sum_i x_i = n/2\}$, chosen with the maximum number of coordinates in $\{0,1\}$. If two distinct coordinates $i \ne j$ satisfied $x^*_i, x^*_j \in (0,1)$, then along the direction $d = e_i - e_j$,
+\[
+f(x^* + t d) = f(x^*) + t \nabla f(x^*)^\top d - \frac{A_{ij}}{n^2} t^2
+\]
+is concave in $t$ (since $A_{ii} = A_{jj} = 0$ and $A_{ij} \ge 0$). Moving $t$ to the boundary of $K$ in one of the two directions cannot increase $f$, contradicting the maximality of integer coordinates. Hence $x^*$ has at most one fractional entry. If $n$ is even, $x^* \in \{0,1\}^n$ directly defines $U$ with $|U|=n/2$ and $e(G[U])/n^2 = f(x^*)$. If $n$ is odd, $x^*$ has $\lfloor n/2 \rfloor$ entries equal to $1$ and one entry equal to $1/2$; setting $U = \{i : x^*_i = 1\}$ deletes the fractional vertex, which only removes nonnegative edge contributions, yielding $e(G[U])/n^2 \le f(x^*) = \beta^*(G)$.
+\end{proof}
+
+\begin{lemma}[Boundary Closures]\label{lem:closure}
+Let $G$ be a finite triangle-free graph on $n \ge 1$ vertices.
+\begin{enumerate}
+    \item[(a)] $\beta(G) \le \beta^*(G) \le \rho(G)/8$. In particular, if $\rho(G) \le 0.187930$, then $\beta(G) \le 0.02349125 < 1/40$.
+    \item[(b)] If $\alpha(G) \ge 2/5$, then $\beta(G) \le 1/50 < 1/40$ (Razborov~\cite[Theorem~3.6 and Corollary~3.7]{Razborov2022}).
+    \item[(c)] If $\alpha(G) < 2/5$, then every vertex satisfies $d(v) := \deg(v)/n < 2/5$, and consequently $\rho(G) = \frac{1}{n}\sum_v d(v) < 2/5$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (a), evaluating $x \equiv 1/2$ gives $\beta^*(G) \le \frac{1}{2n^2}(\frac{1}{4}\sum_{u,v} A_{uv}) = \rho(G)/8$, and Lemma~\ref{lem:cont} yields $\beta(G) \le \rho(G)/8$. Part~(b) is~\cite[Corollary~3.7]{Razborov2022} (deduced from~\cite[Theorem~3.6]{Razborov2022}, which gives $\beta(G) \le \frac{1}{2}\alpha(G)(\frac{1}{2}-\alpha(G))$ for all $\alpha(G) \ge 3/8$). For~(c), triangle-freeness implies that every neighborhood $N(v)$ is an independent set, so $d(v) \le \alpha(G) < 2/5$, and averaging over $v \in V$ gives $\rho(G) < 2/5$.
+\end{proof}
+
+By Lemma~\ref{lem:closure}, to prove Theorem~\ref{thm:main} it suffices to show that no triangle-free graphon $W$ (including the step-graphon $W_G$ of any finite triangle-free graph $G$ obtained via balanced blow-ups, which preserve $\beta^*$, $\rho$, and $\max_v d(v) < 2/5$) satisfies simultaneously $\max_v d_W(v) \le 2/5$, $\rho(W) \in [0.187930, 0.401000]$, and $\beta^*(W) \ge 1/40$.
+
+\section{Continuous-Moment \texorpdfstring{$2\times 2$}{2x2} Splitting}\label{sec:moments}
+
+A central ingredient in our improvement over~\cite{Razborov2022} is replacing discrete convex combinations of extremal half-set profiles with full continuous one-parameter families certified by $2\times 2$ moment matrices.
+
+\begin{lemma}[Continuous-Moment Realization on {$[0,1]$}]\label{lem:mom}
+Let $W, M_1, M_2 \in \R$ satisfy
+\[
+\begin{pmatrix} W & M_1 \\ M_1 & M_2 \end{pmatrix} \succeq 0 \qquad\text{and}\qquad M_1 - M_2 \ge 0.
+\]
+If $W = 0$, then $M_1 = M_2 = 0$. If $W > 0$, then there exists a Borel probability measure $\nu$ supported on $[0,1]$ such that $\int_0^1 \theta\, d\nu(\theta) = M_1/W$ and $\int_0^1 \theta^2\, d\nu(\theta) = M_2/W$.
+\end{lemma}
+\begin{proof}
+If $W=0$, PSD implies $M_1 = 0$ and $M_2 \ge 0$; together with $M_1 - M_2 \ge 0$, this forces $M_2 = 0$. If $W > 0$, set $m_1 = M_1/W$ and $m_2 = M_2/W$. PSD gives $m_2 \ge m_1^2 \ge 0$, while $M_1 \ge M_2$ gives $m_2 \le m_1$, hence $0 \le m_1^2 \le m_2 \le m_1 \le 1$. If $m_1 = 0$ then $m_2 = 0$ and $\nu = \delta_0$ works. If $m_1 > 0$, then $m_2 > 0$; setting $t := m_2/m_1 \in (0,1]$ and $p := m_1^2/m_2 \in (0,1]$, the two-point measure $\nu = (1-p)\delta_0 + p\delta_t$ satisfies $\E_\nu[\theta] = pt = m_1$ and $\E_\nu[\theta^2] = pt^2 = m_2$.
+\end{proof}
+
+Now consider any partition of the vertex set into $k$ measurable parts with relative measures $s_1,\dots,s_k$ and normalized edge densities $e_{II} = \frac{1}{2}\Pr(u\sim v,\, u,v\in V_I)$, $e_{IJ} = \Pr(u\sim v,\, u\in V_I, v\in V_J)$ ($I<J$). Given two valid constant-on-parts fractional half-sets $v^{(0)}, v^{(1)} \in [0,1]^k$ satisfying $\sum_I s_I v^{(r)}_I = 1/2$, every convex combination $x(\theta) = (1-\theta)v^{(0)} + \theta v^{(1)}$ ($\theta \in [0,1]$) is valid and yields $\beta^*(W) \le \sum_{I \le J} x_I(\theta) x_J(\theta)\, e_{IJ}$. Integrating against $\nu$ from Lemma~\ref{lem:mom} immediately yields
+\begin{equation}\label{eq:seg}
+W \cdot \beta^*(W) \;\le\; \sum_{I \le J} \Big(c^{(0)}_{IJ} W + c^{(1)}_{IJ} M_1 + c^{(2)}_{IJ} M_2\Big)\, e_{IJ},
+\end{equation}
+where $x_I(\theta)x_J(\theta) = c^{(0)}_{IJ} + c^{(1)}_{IJ}\theta + c^{(2)}_{IJ}\theta^2$.
+
+\section{Three 7-Vertex Polynomial Splitting Families}\label{sec:splits}
+
+Throughout, assume $d(v) \le 2/5$ for all $v$.
+
+\subsection{Non-Edge Union Splitting (\texttt{NE}, degree 3)}
+For a non-adjacent pair $a \not\sim c$, let $U = N(a) \cup N(c)$ of measure $s \in [0, 4/5]$ and $C = V\setminus U$ of measure $1-s$, with edge densities $e_1, e_{12}, e_2$. On $[0, 1/2]$ we take $x_U(\theta) = \theta$, $x_C(\theta) = \frac{1/2 - s\theta}{1-s}$; on $[1/2, 4/5]$ we take $x_C(\phi) = \phi$, $x_U(\phi) = \frac{1/2 - (1-s)\phi}{s}$. Using degree-$3$ polynomials $W, P, Q, R$ in the normalized coordinate $u = \frac{5}{2}s - 1 \in [-1,1]$ and degree-$4$ local moments $(M_1, M_2)$ on $[0,1/2]$ and $(N_1, N_2)$ on $[1/2,4/5]$, clearing denominators $(1-s), (1-s)^2$ on $[0,1/2]$ (where $1-s \ge 1/2$) and $s, s^2$ on $[1/2,4/5]$ (where $s \ge 1/2$) gives $10$ univariate Markov--Luk\'acs SOS conditions of degree $\le 6$ (including two $2\times 2$ matrix SOS blocks). All terms require $2$ root vertices $(a,c)$, $2$ edge vertices $(u,v)$, and up to $3$ extra vertices $z_1, z_2, z_3$ ($7$ vertices total).
+
+\subsection{Singularity-Free \texorpdfstring{$P_3$}{P3}-Disjoint Splitting (\texttt{P3\_CONT}, degree 2)}
+For every ordered $3$-path $a \sim b \sim c$, triangle-freeness guarantees that $A = N(a)\cup N(c)$ and $B = N(b)$ are disjoint and $B$ is independent ($e_{BB} = 0$). Setting $C = V\setminus (A\cup B)$, we have $(s_A, s_B) \in \Omega_{P3} := \{0 \le s_A \le 4/5,\; 0 \le s_B \le 2/5,\; s_A + s_B \le 1\}$. We partition $\Omega_{P3}$ into five closed convex patches, each affinely mapped from a subset of $[-1,1]^2$:
+\begin{itemize}
+    \item \texttt{QL1} ($s_A \le \tfrac{1}{2}, s_B \le \tfrac{2}{5}, s_A+s_B \le \tfrac{1}{2}$): denominator $4s_C^2 \ge 1$; two continuous diagonals connecting $v_{01}=(0,1,\tfrac{1/2-s_B}{s_C}) \leftrightarrow v_{10}=(1,0,\tfrac{1/2-s_A}{s_C})$ and $v_{00}=(0,0,\tfrac{1}{2s_C}) \leftrightarrow v_{11}=(1,1,\tfrac{1/2-s_A-s_B}{s_C})$.
+    \item \texttt{QL2\_bot} ($s_A \le \tfrac{1}{2}, s_B \le \tfrac{1}{10}, s_A+s_B \ge \tfrac{1}{2}$): two branches splitting $W = W_C + W_A$ and $P_{IJ} = P_{IJ}^{(C)} + P_{IJ}^{(A)}$ on $v_{01}\leftrightarrow v_{10}$ (denominator $4s_C^2 \ge 0.64$) and $v_6 = (\tfrac{s_A+s_B-1/2}{s_A},0,1) \leftrightarrow v_4 = (\tfrac{1/2-s_B}{s_A},1,0)$ (denominator $4s_A^2 \ge 0.64$).
+    \item \texttt{QL2\_top} ($s_A \le \tfrac{1}{2}, \tfrac{1}{10} \le s_B \le \tfrac{2}{5}, s_A+s_B \ge \tfrac{1}{2}$): all three hexagon diagonals $v_{01}\leftrightarrow v_{10}$ (denominator $4s_C^2 \ge 0.04$), $v_5=(0,\tfrac{s_A+s_B-1/2}{s_B},1)\leftrightarrow v_3=(1,\tfrac{1/2-s_A}{s_B},0)$ (denominator $4s_B^2 \ge 0.04$), and $v_6\leftrightarrow v_4$ (denominator $4s_A^2 \ge 0.04$), splitting $W = W_C+W_B+W_A$ and $P_{IJ} = P_{IJ}^{(C)}+P_{IJ}^{(B)}+P_{IJ}^{(A)}$.
+    \item \texttt{QR1} ($\tfrac{1}{2}\le s_A\le \tfrac{3}{5}, 0\le s_B\le \tfrac{2}{5}$) and \texttt{QR2} ($\tfrac{3}{5}\le s_A\le \tfrac{4}{5}, 0\le s_B\le \tfrac{2}{5}, s_A+s_B\le 1$): denominator $4s_A^2 \ge 1$; two continuous diagonals $u_{00}=(\tfrac{1}{2s_A},0,0)\leftrightarrow u_{11}=(\tfrac{s_A-1/2}{s_A},1,1)$ and $v_6 \leftrightarrow v_4$.
+\end{itemize}
+Crucially, splitting $s_B \le 1/10$ from $s_B \ge 1/10$ removes the corner $(1/2,0)$ from the $s_B$-branch, so \emph{every cleared denominator is strictly bounded below by $0.04$ on its closed patch}. All Putinar SOS constraints have exact degree $2$ (for $2\times 2$ moment matrices and $M_1 - M_2$) or degree $4$ (for edge inequalities), and evaluating degree-$2$ polynomials in $(s_A, s_B)$ requires $3+2+2 = 7$ vertices.
+
+\subsection{Venn-\texorpdfstring{$4$}{4} Independent-Pair Splitting (\texttt{IP2\_NE}, 7 vertices)}
+For a non-adjacent pair $a \not\sim c$, define the asymmetric disjoint partition
+\[
+A := N(a), \qquad B := N(c)\setminus N(a), \qquad C := V\setminus (N(a)\cup N(c)).
+\]
+Both $A$ and $B$ are independent sets ($e_{AA} = e_{BB} = 0$), leaving only four edge densities $e_{AB}, e_{AC}, e_{BC}, e_{CC}$ on the square $(s_A, s_B) \in [0, 2/5]^2$. This splits into two closed patches: \texttt{TL} ($s_A+s_B \le 1/2$, denominator $4s_C^2 \ge 1$, two diagonals) and \texttt{TR} ($s_A+s_B \ge 1/2$, where $s_A, s_B \ge 1/10$ and $s_C \ge 1/5$ everywhere, three hexagon diagonals).
+
+Because degree-$2$ polynomials in $(s_A, s_B)$ only use $6$ vertices $(a,c,u,v,z_1,z_2)$, the seventh vertex $z_3$ is free. Conditioning $z_3$ on the four disjoint Venn regions of $(N(a), N(c))$ yields four nonnegative weights
+\[
+s_D = |N(a)\cap N(c)|,\quad s_{A_0} = |N(a)\setminus N(c)|,\quad s_B = |N(c)\setminus N(a)|,\quad s_C = 1-s_A-s_B,
+\]
+satisfying $s_D + s_{A_0} + s_B + s_C \equiv 1$. Assigning an independent degree-$2$ \texttt{IP2\_NE} module to each of the four weights unlocks effective cubic $(s_A, s_B)$-dependence and common-neighbor ($s_D$) conditioning while keeping every Putinar SOS degree at $\le 4$.
+
+\section{7-Vertex Flag Algebra and Putinar Localizing Blocks}\label{sec:flag}
+
+Let $\mathcal{F}_7$ be the set of all $107$ unlabeled triangle-free graphs on $7$ vertices. For any triangle-free graphon $W$ with $\max_v d_W(v) \le 2/5$ and edge density $\rho(W) = r$, its $7$-vertex density vector $p \in \Delta(\mathcal{F}_7)$ satisfies:
+\begin{enumerate}
+    \item \emph{$18$ standard flag-algebra PSD blocks}~\cite{Razborov2007}: $\sum_{g\in\mathcal{F}_7} p_g M^{(b)}_g \succeq 0$ for all triangle-free types of sizes $r \in \{1,3,5\}$ (flags of sizes $4,5,6$, max dimension $50$).
+    \item \emph{$14$ Putinar localizing PSD blocks} for $2/5 - d(a) \ge 0$: for the $2$ types of size $2$ (flags of size $4$, dimensions $15, 10$) and the $12$ $K_1$-rooted types of size $4$ (flags of size $5$, dimensions $7\text{--}16$),
+    \[
+    \E_\sigma\big[(2/5 - d(a))\, F(\sigma)F(\sigma)^\top\big] \succeq 0
+    \]
+    fits exactly in $7$ vertices.
+    \item \emph{$203$ linear degree cuts}: $111$ linear cuts $\E[(2/5-d(a))\one_{F_6}] \ge 0$, $35$ single-vertex quadratic cuts $\E[(2/5-d(a))^2\one_{F_5}] \ge 0$, and $57$ symmetric pair cuts $\E[(2/5-d(a))(2/5-d(b))\one_{F_5}] \ge 0$.
+    \item \emph{Density identities}: $14$ affine equalities $\E[(\rho - r)\one_{H_5}] = 0$ and $3$ quadratic identities $\E[(\rho - r)^2 \one_{H_3}] = 0$ with \emph{nonnegative} dual multipliers $c_{2,m} \ge 0$.
+\end{enumerate}
+
+Combining all nonnegative flag-algebra terms, density identities, and splitting functionals $E_{\mathrm{tot}} - \frac{1}{40} W_{\mathrm{tot}}$ produces a vector $R(r) \in \R^{107}$ whose every coordinate $R_g(r)$ is a \emph{convex} quadratic function of $r$ (since $c_{2,m} \ge 0$ and $p(H_3; g) \ge 0$). If $R_g(r_L) < 0$ and $R_g(r_R) < 0$ for all $g \in \mathcal{F}_7$, then $R_g(r) < 0$ for every $r \in [r_L, r_R]$ and every $g \in \mathcal{F}_7$, whence for any valid graphon $W$ with $\rho(W) = r \in [r_L, r_R]$,
+\[
+\left(\beta^*(W) - \frac{1}{40}\right) W_{\mathrm{tot}}(p_W) \;\le\; \big(E_{\mathrm{tot}} - \tfrac{1}{40} W_{\mathrm{tot}}\big)^\top p_W \;\le\; R(r)^\top p_W \;<\; 0.
+\]
+Since $W_{\mathrm{tot}}(p_W) \ge 0$ everywhere by the SOS certificates, this simultaneously forces $W_{\mathrm{tot}}(p_W) > 0$ and $\beta^*(W) < 1/40$.
+
+\section{Zero-Residual Exact Rational Verification and Proof of Theorem~\ref{thm:main}}\label{sec:verify}
+
+To eliminate floating-point trust completely, we solve the dual SDPs with CLARABEL using interior slack $\varepsilon_{\mathrm{sos}} = 5\times 10^{-8}$ on the absorbing Gram blocks ($S_0$, $G_0$, $A$, $B$), round all variables to rationals with denominator $S = 10^{10}$ (applying minimal integer diagonal repair to inner multiplier blocks), and verify every inequality in pure Python standard-library arithmetic (\texttt{fractions.Fraction} and arbitrary-precision \texttt{int}) using the following lemma.
+
+\begin{lemma}[Exact Gram-Matrix Absorption]\label{lem:absorb}
+Let $\Omega \subseteq [-1,1]^d$ ($d \in \{1,2\}$) be a closed patch, let $p(x)$ be a rational polynomial, and let $p_{\mathrm{SOS}}(x) = b(x)^\top S_0 b(x) + \sum_i g_i(x)\, \sigma_i(x)$ be a rational SOS expression with $b(x)_0 \equiv 1$ and $\sigma_i(x) \ge 0$ on $\Omega$. Define the exact rational residual $\eta := \sum_{\alpha} |c_\alpha(p - p_{\mathrm{SOS}})|$.
+\begin{enumerate}
+    \item[(a)] If $S_0 - \eta e_0 e_0^\top \succ 0$, then $p(x) \ge 0$ for all $x \in \Omega$.
+    \item[(b)] For odd-degree univariate $p_{\mathrm{SOS}}(t) = (1+t)v(t)^\top A v(t) + (1-t)v(t)^\top B v(t)$ on $[-1,1]$, if $A - \frac{\eta}{2} e_0 e_0^\top \succ 0$ and $B - \frac{\eta}{2} e_0 e_0^\top \succ 0$, then $p(t) \ge 0$ on $[-1,1]$.
+    \item[(c)] For a $2\times 2$ symmetric polynomial matrix $M(x)$ with residual $\ell_1$-norms $(\eta_{00}, \eta_{01}, \eta_{11})$, if $S_0 - (\eta_{00}+\eta_{01}) e_0 e_0^\top - (\eta_{11}+\eta_{01}) e_{d_0} e_{d_0}^\top \succ 0$ (where $e_0, e_{d_0}$ index the constant monomial in the two blocks), then $M(x) \succeq 0$ for all $x \in \Omega$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $|x_j| \le 1$ on $\Omega$, $|(p - p_{\mathrm{SOS}})(x)| \le \eta$. In~(a), $b(x)^\top (\eta e_0 e_0^\top) b(x) = \eta$, giving $p(x) \ge b(x)^\top (S_0 - \eta e_0 e_0^\top) b(x) \ge 0$. In~(b), $(1+t)\frac{\eta}{2} + (1-t)\frac{\eta}{2} = \eta$. In~(c), for any $y \in \R^2$, $|y^\top (M - M_{\mathrm{SOS}})(x) y| \le \eta_{00}y_0^2 + 2\eta_{01}|y_0||y_1| + \eta_{11}y_1^2 \le (\eta_{00}+\eta_{01})y_0^2 + (\eta_{11}+\eta_{01})y_1^2$ by AM--GM.
+\end{proof}
+
+Strict positive definiteness ($M \succ 0$) of every integer-cleared symmetric matrix is checked with zero tolerance via Sylvester's criterion using fraction-free Bareiss elimination (exact divisibility asserted at every pivot).
+
+\subsection*{Certified Run Summary}
+Our certificate \texttt{erdos128\_1\_40\_cert\_zero.json} consists of exactly \textbf{25 rational certificates} tiling $[0.187930, 0.401000]$ without gaps ($7$ lightweight \texttt{ne\_only} certificates on $[0.187930, 0.249492]$ and $18$ \texttt{v5\_venn4} certificates covering $[0.249492, 0.401000]$):
+\begin{itemize}
+    \item \textbf{Pass rate:} $25/25$ intervals pass with zero numerical tolerance.
+    \item \textbf{Worst graph residual:} $\max_{i, g} R_g(r_{\mathrm{end}}) = -1.030\times 10^{-7} < 0$ (strictly negative in exact \texttt{Fraction} on all $107$ graphs at all $50$ endpoints, with $c_{2,m} \ge 0$).
+    \item \textbf{Maximum absorbed SOS residual:} $\max \eta = 7.215\times 10^{-9}$ (fully absorbed before exact Bareiss PD verification).
+    \item \textbf{From-scratch verification:} with site-packages disabled, zero \texttt{numpy}, zero \texttt{.npz}, and zero floating-point operations, the command
+    \begin{center}
+    \texttt{python -S verify\_zero\_residual\_1\_40.py}\\
+    \texttt{erdos128\_1\_40\_cert\_zero.json -{}-from-scratch}
+    \end{center}
+    rebuilds all $107$ graphs and exact integer flag tensors in $9.1\text{ s}$ and completes the full audit in $44.0\text{ s}$.
+\end{itemize}
+
+\subsection*{Artifact Integrity (SHA-256)}
+\begin{itemize}
+    \item \texttt{erdos128\_1\_40\_cert\_zero.json}:\\
+    \texttt{\footnotesize 3a43d2688f55edbd204331cab86e6f9b9a4ab33ba501b26d481634616a33fbba}
+    \item \texttt{verify\_zero\_residual\_1\_40.py}:\\
+    \texttt{\footnotesize 7290203a9e2bac60b04a91437d095596283d65b4645185f2d81978efc6fb889f}
+    \item \texttt{build\_algebra\_pure.py}:\\
+    \texttt{\footnotesize 284b6c396834a94bad18a308cb03d97091ea429f1981ddae803762ebe9906513}
+\end{itemize}
+The three artifacts above are available at \url{https://github.com/pxawtyy/math} (in \texttt{Erdos128/}) and are included as arXiv ancillary files; the SHA-256 digests above refer to these versions.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combining Lemma~\ref{lem:closure} with the $25$ exact rational certificates verified by \texttt{verify\_zero\_residual\_1\_40.py} via Lemma~\ref{lem:absorb} completes the proof.
+\end{proof}
+
+\section*{AI Declaration}
+
+The author used the generative AI system Gemini~4~Neon as a research assistant during the development of this work---specifically for exploring flag-algebraic and polynomial splitting strategies, drafting and debugging the Python SDP certificate generator and exact rational verifier, and polishing the \LaTeX{} exposition. All mathematical arguments, computations, references, and final text were reviewed by the author, who takes full responsibility for the entire manuscript. All finite inequalities used in the proof of Theorem~\ref{thm:main} are independently certified with zero numerical tolerance by the self-contained pure-Python verifier \texttt{verify\_zero\_residual\_1\_40.py}.
+
+\begin{thebibliography}{10}
+
+\bibitem{BCL2021}
+J.~Balogh, F.~C.~Clemen, and B.~Lidick\'y,
+\emph{Max cuts in triangle-free graphs},
+in Trends in Mathematics~\textbf{14} (Extended Abstracts EuroComb 2021), Birkh\"auser, 2021, pp.~509--514; \texttt{arXiv:2103.14179}.
+
+\bibitem{Bloom}
+T.~F.~Bloom,
+\emph{Erd\H{o}s Problems}, Problem~\#128,
+\url{https://www.erdosproblems.com/128}.
+
+\bibitem{BBH2000}
+S.~Brandt, G.~Brinkmann, and T.~Harmuth,
+\emph{The generation of maximal triangle-free graphs},
+Graphs Combin.~\textbf{16} (2000), 149--157.
+
+\bibitem{Erdos1975}
+P.~Erd\H{o}s,
+\emph{Problems and results on graph theory and combinatorics},
+in Proc.\ Fifth British Combinatorial Conf.\ (1975), Congressus Numerantium~XV, 1976, pp.~169--192.
+
+\bibitem{Krivelevich1995}
+M.~Krivelevich,
+\emph{On the edge distribution in triangle-free graphs},
+J.~Combin.\ Theory Ser.~B~\textbf{63} (1995), 245--260.
+
+\bibitem{Razborov2007}
+A.~A.~Razborov,
+\emph{Flag algebras},
+J.~Symbolic Logic~\textbf{72} (2007), 1239--1282.
+
+\bibitem{Razborov2022}
+A.~A.~Razborov,
+\emph{More about sparse halves in triangle-free graphs},
+Sb.\ Math.~\textbf{213} (2022), no.~1, 109--128; \texttt{arXiv:2104.09406}.
+
+\bibitem{Sarid2026}
+A.~Sarid,
+\emph{Sparse halves in triangle-free graphs: a bound of $131/5000$},
+preprint, August 2026.
+
+\bibitem{Tusar2026}
+A.~Tu\v{s}ar,
+\emph{Sparse halves in triangle-free graphs on $26$ vertices},
+Zenodo record 24731533, December 2026.
+
+\bibitem{Zambrano2018}
+F.~Zambrano Fern\'andez,
+\emph{On the Erd\H{o}s sparse half conjecture},
+Bachelor's thesis, 2018.
+
+\end{thebibliography}
+
+\end{document}
