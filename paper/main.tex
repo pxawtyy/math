@@ -1,0 +1,761 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={An Unconditional Lower Bound limsup r_A(n) >= 8 for Asymptotic Additive Bases of Order 2},
+  pdfauthor={Michael Kuwahara},
+  pdfsubject={Erdos-Turan conjecture, additive bases, copositive programming},
+  pdfkeywords={Erdos-Turan conjecture, additive bases, representation function, copositive programming, Dirichlet energy, interval arithmetic}
+}
+\usepackage[margin=1.1in]{geometry}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\dAbel}{\overline{D}_{\mathrm{Abel}}}
+\newcommand{\ldAbel}{\underline{D}_{\mathrm{Abel}}}
+
+\title[Unconditional Lower Bounds for the Erd\H{o}s--Tur\'an Conjecture]{%
+An Unconditional Lower Bound $\limsup r_A(n) \ge 8$ for Asymptotic Additive Bases of Order $2$}
+
+\author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $A \subseteq \N$ be an asymptotic additive basis of order $2$, and let
+$r_A(n) := |\{(a,b) \in A^2 : a+b = n\}|$ be its ordered representation function.
+The Erd\H{o}s--Tur\'an conjecture (1941) asserts that $\limsup_{n\to\infty} r_A(n) = \infty$.
+Until now, the best unconditional lower bound for asymptotic bases has remained
+$\limsup_{n\to\infty} r_A(n) \ge 6$ (Grekos--Haddad--Helou--Pihko, 2003), while recent work
+of Li and Zhang (2026) established $\limsup r_A(n) \ge 6$ whenever the exceptional set
+$E = \N \setminus (A+A)$ has upper density $D(E) < \frac{7}{32}$, and obtained
+$\limsup r_A(n) \ge 8$ conditionally on the lower Abel density of $\{n : r_A(n)=4\}$ exceeding
+$\frac{1}{16} + 3D(E)$.
+
+In this paper, we prove unconditionally that $\limsup_{n\to\infty} r_A(n) \ge 8$ for every asymptotic
+additive basis of order $2$, and in fact whenever $\dAbel(E) < \frac{1}{400}$.
+By the same method, we improve the exceptional-set threshold for $\limsup r_A(n) \ge 6$ from
+$\frac{7}{32} = 0.21875$ to $\dAbel(E) < \frac{1}{4}$, and we establish $\limsup r_A(n) \ge 10$
+whenever $\ldAbel(\{n : r_A(n) \in \{4,6\}\}) > \frac{1}{2}$ (improving the classical $L^2$ threshold $\frac{17}{32}$).
+
+Our proof introduces a new analytic-combinatorial mechanism that combines:
+(i) two exact combinatorial quadruple identities expressing both $\sum r_A(n)^2 e^{-2nt}$ and the
+Dirichlet-energy sum $\sum n^2 r_A(n)^2 e^{-2nt}$ purely in terms of difference-set Laplace transforms $c_d(e^{-t})$;
+(ii) a continuous copositive decomposition $M_\lambda = P_{\mathrm{cont}} + N_{\mathrm{cont}}$ on $[1,\infty)^2$
+($P_{\mathrm{cont}} \succeq 0$, $N_{\mathrm{cont}} \ge 0$ pointwise) constructed via linear splines with an
+exponential tail and rational Gram factors $P = Q Q^T$; and
+(iii) an explicit exponential minorant $L(\Delta)$ in logarithmic scale that eliminates arbitrary
+oscillations of the Abel mean $\mu(r)$ via Plancherel's theorem.
+All finite inequalities in the rational certificates are independently verified in 20-digit rigorous
+interval arithmetic (\texttt{mpmath.iv}), with the algebraic and analytic core formalized in Lean~4.
+Finally, we prove an exact barrier showing why $\limsup r_A(n) \ge 8$ is the natural ceiling of the
+purely $L^2$ quadruple paradigm, and we derive an exact $L^p$ generalization of the Dirichlet-energy
+identity for all $p \ge 2$ together with a holomorphic $L^4$ obstruction for $K=9$.
+\end{abstract}
+
+\subjclass[2020]{11B13, 11B34, 42A38, 90C22}
+\keywords{Erd\H{o}s--Tur\'an conjecture, additive bases, representation function, copositive programming, Dirichlet energy, interval arithmetic}
+
+\maketitle
+
+% ==============================================================================
+\section{Introduction and Main Results}
+% ==============================================================================
+
+A subset $A \subseteq \N = \{0,1,2,\dots\}$ is called an \emph{asymptotic additive basis of order $2$}
+if the ordered representation function
+\[
+  r_A(n) := \bigl|\{(a,b) \in A^2 : a + b = n\}\bigr|
+\]
+satisfies $r_A(n) \ge 1$ for all sufficiently large $n$. In 1941, Erd\H{o}s and Tur\'an \cite{ET1941}
+conjectured that every asymptotic additive basis of order $2$ satisfies
+\[
+  \limsup_{n \to \infty} r_A(n) = \infty.
+\]
+Despite over eight decades of effort, this problem (Erd\H{o}s Problem \#28) remains wide open.
+Its difficulty stems from a delicate interaction between \emph{positivity} ($A \subseteq \N$, rather than $\Z$)
+and \emph{multi-scale structure}: in $\Z$, Nathanson \cite{Nathanson2003} constructed bases with $r_A(n)=2$
+for all $n \in \Z$; in $\Z/m\Z$, Ding, Sun, and Zhao \cite{DSZ2026} proved the existence of bases with
+$r_A(n) \le 128$ uniformly in $m$ (while S\'andor and Yang \cite{SandorYang2017} showed $\max r_A \ge 6$
+for $m \ge 36$); and even in $\N$, Ruzsa \cite{Ruzsa1990} constructed an additive basis with bounded
+mean square $\sum_{n \le N} r_A(n)^2 = O(N)$, showing that no purely $L^2$ argument on $r_A$ can prove
+$\limsup r_A(n) = \infty$.
+
+For \emph{exact} bases ($r_A(n) \ge 1$ for all $n \ge 0$), Borwein, Choi, and Chu \cite{BCC2006} proved
+$\sup_{n \ge 0} r_A(n) \ge 8$ via exhaustive tree search. For \emph{asymptotic} bases, however, the
+best unconditional lower bound has stood at $\limsup_{n\to\infty} r_A(n) \ge 6$ since Grekos, Haddad,
+Helou, and Pihko \cite{GHHP2003} (see also \cite{BCC2006}). Very recently,
+Li and Zhang \cite{LiZhang2026} refined the Abel-mean $L^2$ method to prove that if the exceptional set
+$E := \N \setminus (A+A)$ satisfies $D(E) < \frac{7}{32}$, then $\limsup r_A(n) \ge 6$, and that
+$\limsup r_A(n) \ge 8$ holds \emph{conditionally} provided the lower Abel density $\delta_4$ of
+$\{n : r_A(n)=4\}$ satisfies $\delta_4 > \frac{1}{16} + 3 D(E)$.
+
+To state our results precisely, define for any subset $S \subseteq \N$ its upper and lower Abel densities
+\[
+  \dAbel(S) := \limsup_{t \to 0^+} (1 - e^{-2t}) \sum_{n \in S} e^{-2nt}, \qquad
+  \ldAbel(S) := \liminf_{t \to 0^+} (1 - e^{-2t}) \sum_{n \in S} e^{-2nt}.
+\]
+Note that $\underline{d}(S) \le \ldAbel(S) \le \dAbel(S) \le \overline{d}(S)$ for the standard
+asymptotic densities $\underline{d}, \overline{d}$.
+
+\begin{theorem}[Unconditional lower bound $\ge 8$]\label{thm:B}
+Let $A \subseteq \N$ and $E := \N \setminus (A+A)$. If $\dAbel(E) < \frac{1}{400}$, then
+\[
+  \limsup_{n \to \infty} r_A(n) \;\ge\; 8.
+\]
+In particular, every asymptotic additive basis $A \subseteq \N$ of order $2$ satisfies
+$\limsup_{n \to \infty} r_A(n) \ge 8$.
+\end{theorem}
+
+\begin{theorem}[Improved exceptional-set bound for $\ge 6$]\label{thm:A}
+Let $A \subseteq \N$ and $E := \N \setminus (A+A)$. If $\dAbel(E) < \frac{1}{4}$, then
+\[
+  \limsup_{n \to \infty} r_A(n) \;\ge\; 6.
+\]
+\end{theorem}
+
+\begin{theorem}[Conditional threshold for $\ge 10$]\label{thm:C}
+Let $A \subseteq \N$ be an asymptotic additive basis of order $2$, and let
+$S_{4,6} := \{n \in \N : r_A(n) \in \{4,6\}\}$. If $\ldAbel(S_{4,6}) > \frac{1}{2}$, then
+\[
+  \limsup_{n \to \infty} r_A(n) \;\ge\; 10.
+\]
+\end{theorem}
+
+\begin{remark}
+Theorem~\ref{thm:B} breaks the 23-year unconditional record $\limsup r_A(n) \ge 6$ of \cite{GHHP2003}
+and removes the conditional hypothesis $\delta_4 > \frac{1}{16} + 3D(E)$ of \cite{LiZhang2026}.
+Theorem~\ref{thm:A} improves the exceptional-set threshold $\frac{7}{32} = 0.21875$ of \cite{LiZhang2026}
+to $\frac{1}{4}$.
+Theorem~\ref{thm:C} improves the classical $L^2$ threshold $\frac{17}{32} = 0.53125$ to $\frac{1}{2}$.
+In fact, the continuous SDP optima of our method yield the sharper thresholds
+$\dAbel(E) < 0.0076$ in Theorem~\ref{thm:B}, $\dAbel(E) < 0.2567$ in Theorem~\ref{thm:A}, and
+$\ldAbel(S_{4,6}) > 0.4835$ in Theorem~\ref{thm:C}; we certify the clean rational thresholds
+$\frac{1}{400}$, $\frac{1}{4}$, and $\frac{1}{2}$ with generous safety margins.
+\end{remark}
+
+\subsection*{Overview of the Proof}
+Why did the classical $L^2$ method stall at $\limsup r_A(n) \ge 6$?
+For $r_A(n) \in \{2,4,6\}$ (outside the sparse set $2A$), the quadratic identity
+$(r_A - 2)(r_A - 6) = -4 \cdot \1_{r_A=4} \le 0$ implies that the excess variance
+$V(r) := \operatorname{Var}_r(r_A) - \mu(r)$ satisfies
+\[
+  V(r) \;\le\; \frac{1}{4} - \left(\mu(r) - \frac{7}{2}\right)^2 - 4 p_4(r) + o(1) \;\le\; \frac{1}{4}.
+\]
+Because the classical Parseval inequality only asserts $V(r) \ge 0$, it cannot rule out the narrow
+window $V(r) \in [0, \frac{1}{4}]$ near $\mu(r) \approx \frac{7}{2}$.
+In a random (Poisson) basis with mean $\mu = \frac{7}{2}$, however, one has $V = \mu = 3.5$,
+so $V \le \frac{1}{4}$ represents a strongly sub-Poissonian, nearly flat Fourier spectrum on $|z|=r$.
+
+Our key insight is to pair Parseval's identity with a \emph{second} exact combinatorial identity
+(Section~\ref{sec:quadruples}) governing the weighted second moment $\sum n^2 r_A(n)^2 e^{-2nt}$---which
+analytically corresponds to the Dirichlet energy of $|f(re^{i\theta})|^2$. Crucially, this identity holds
+\emph{identically} for every $t > 0$ with no polar cutoff $\Omega$, no boundary parameter $\delta$, and no
+polar error term $\mathcal{E}_{\mathrm{pole}}^{(D)}$. Averaging log-uniformly over $t \in [T_1, T_2]$
+maps both identities into quadratic forms $\mathcal{A}, \mathcal{B}$ acting on the nonnegative discrete
+measures $\nu_d = \sum_{b \in A \cap (A-d)} \delta_{1 + 2b/d}$ on $[1,\infty)$.
+
+Using the copositivity of the kernel $M_\lambda = \lambda K_A - K_B$ via an explicit decomposition
+$M_\lambda = P_{\mathrm{cont}} + N_{\mathrm{cont}}$ with $P_{\mathrm{cont}} \succeq 0$ and
+$N_{\mathrm{cont}} \ge 0$ pointwise on $[1,\infty)^2$ (Section~\ref{sec:kernel}), Jensen's inequality
+forces a nontrivial lower bound on $V$ ($V \gtrsim 0.37 > 0.25$ at $\mu = \frac{7}{2}$). To avoid any
+unjustified assumption that $\mu(r)$ converges as $r \to 1^-$, Section~\ref{sec:spectral} expresses the
+average measure $\bar{\nu}$, the mean $\bar{\mu}$, and the oscillation energy $E_{\mathrm{osc}}$
+simultaneously in terms of the nonnegative power spectrum $S_\alpha(\omega)$ of the logarithmic counting
+measure $d\alpha(x) = \sum_{a \in A} a^{-1/2} \delta_{\log a}(x)$, closing the contradiction unconditionally
+for all $\omega \in \R$ via an explicit exponential minorant $L(\Delta)$.
+
+Finally, in Section~\ref{sec:beyond} we investigate the natural boundary of this $L^2$ framework: we exhibit
+an infinite deterministic sequence $A = \{\lfloor \frac{\pi}{4\mu}(k+\pi)^2 \rfloor\}$ achieving
+$V/\mu \approx 0.823 < 0.9444 = \frac{4.25}{4.5}$, proving that no purely $(\mu,V)$ argument can establish
+$\limsup r_A(n) \ge 10$. We then establish an exact $L^p$ generalization of our Dirichlet-energy identity
+for all $p \ge 2$ and isolate the structural $L^4$ obstruction for $K=9$.
+
+% ==============================================================================
+\section{Exact Quadruple Identities and Log-Uniform Window Reduction}\label{sec:quadruples}
+% ==============================================================================
+
+For any subset $A \subseteq \N$ and any $d \in \Z$, let $B_d := \{b \in A : b + d \in A\}$.
+For $t > 0$, define the Laplace transforms
+\[
+  c_d(e^{-t}) := \sum_{\substack{a,b \in A \\ a - b = d}} e^{-t(a+b)}, \qquad
+  c_d'(e^{-t}) := -\frac{d}{dt} c_d(e^{-t}) = \sum_{\substack{a,b \in A \\ a - b = d}} (a + b) e^{-t(a+b)}.
+\]
+Note that $c_{-d}(e^{-t}) = c_d(e^{-t})$, $c_{-d}'(e^{-t}) = c_d'(e^{-t})$, and
+$c_0(e^{-t}) = \sum_{a \in A} e^{-2ta} = f(e^{-2t})$, where $f(z) = \sum_{a \in A} z^a$.
+
+\begin{lemma}[Exact Quadruple Identities]\label{lem:quadruples}
+For every $A \subseteq \N$ and every $t > 0$, the following two identities hold absolutely:
+\begin{align}
+  \sum_{n=0}^{\infty} r_A(n)^2 e^{-2nt}
+    &= c_0(e^{-t})^2 + 2 \sum_{d=1}^{\infty} c_d(e^{-t})^2, \label{eq:I1} \\
+  \sum_{n=0}^{\infty} n^2 r_A(n)^2 e^{-2nt}
+    &= c_0'(e^{-t})^2 + 2 \sum_{d=1}^{\infty} \Bigl( c_d'(e^{-t})^2 + d^2 c_d(e^{-t})^2 \Bigr). \label{eq:I2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Expanding $r_A(n)^2$ counts quadruples $(a,b,c,e) \in A^4$ satisfying $a + b = c + e = n$, with
+weight $e^{-2nt} = e^{-t(a+b+c+e)}$. The bijection $(a,b,c,e) \mapsto ((a,c),(e,b))$ identifies
+$a + b = c + e$ with $a - c = e - b =: d \in \Z$, giving
+\[
+  \sum_{n=0}^{\infty} r_A(n)^2 e^{-2nt} = \sum_{d \in \Z} c_d(e^{-t})^2
+  = c_0(e^{-t})^2 + 2 \sum_{d=1}^{\infty} c_d(e^{-t})^2,
+\]
+which proves \eqref{eq:I1}.
+
+For \eqref{eq:I2}, observe the elementary algebraic identity valid whenever $a + b = c + e$:
+\begin{equation}\label{eq:alg-dirichlet}
+  2(a+b)^2 = 2(a+b)(c+e)
+  = \bigl[(a+c)(b+e) + (a-c)(e-b)\bigr] + \bigl[(a+e)(b+c) + (a-e)(c-b)\bigr].
+\end{equation}
+Multiplying \eqref{eq:alg-dirichlet} by $e^{-t(a+b+c+e)}$ and summing over all $(a,b,c,e) \in A^4$
+with $a + b = c + e$, the involution $(a,b,c,e) \mapsto (a,b,e,c)$ preserves the summation set and maps
+the first bracket to the second. Dividing by $2$ and re-indexing by $d = a - c = e - b$ yields
+\[
+  \sum_{n=0}^{\infty} n^2 r_A(n)^2 e^{-2nt}
+  = \sum_{d \in \Z} \sum_{\substack{a-c=d \\ e-b=d}} \bigl[(a+c)(e+b) + d^2\bigr] e^{-t(a+c+e+b)}
+  = \sum_{d \in \Z} \bigl(c_d'(e^{-t})^2 + d^2 c_d(e^{-t})^2\bigr),
+\]
+which gives \eqref{eq:I2} by the even symmetry $d \leftrightarrow -d$.
+\end{proof}
+
+\subsection{Uniform Growth and Representation-Value Inequalities}
+Suppose $A \subseteq \N$ satisfies $r_A(n) \le K$ for all $n \ge n_0$ (with $K \in \{5, 7, 9\}$).
+Then for all $x \ge 1$,
+\[
+  |A \cap [0, x]|^2 = \sum_{a,b \in A \cap [0,x]} 1 \le \sum_{n \le 2x} r_A(n) \le 2 K x + O(1),
+\]
+so $|A \cap [0,x]| \le \sqrt{2Kx} + O(1)$. Consequently, uniformly for $t \in (0, 1)$,
+\[
+  c_0(e^{-t}) = O(t^{-1/2}), \qquad
+  \sum_{a \in A,\, a \ge M} \frac{1}{a} = O(M^{-1/2}), \qquad
+  (2t) \sum_{n \in 2A} r_A(n)^2 e^{-2nt} = O(\sqrt{t}),
+\]
+since $r_A(n)$ is odd if and only if $n \in 2A$.
+
+For $n \ge n_0$ with $n \notin 2A$, $r_A(n)$ is even, and the following pointwise inequalities hold:
+\begin{itemize}
+  \item ($K=5$, $r_A \in \{0,2,4\}$): $r_A^2 = 6 r_A - 8 + 8 \cdot \1_{r_A = 0}$.
+  \item ($K=7$, $r_A \in \{0,2,4,6\}$): $r_A^2 \le 8 r_A - 12 + 12 \cdot \1_{r_A = 0}$.
+  \item ($K=9$, $r_A \in \{2,4,6,8\}$): $r_A^2 = 10 r_A - 16 - 8 \cdot \1_{r_A \in \{4,6\}}$.
+\end{itemize}
+
+\subsection{Log-Uniform Window Averaging and Tail Control}
+Fix parameters $0 < T_1 < T_2$ with $B := T_2 / T_1 \to \infty$ and $T_2 \to 0^+$.
+For any integrable function $\varphi$ on $[T_1, T_2]$, denote its log-uniform average by
+\[
+  \operatorname{Avg}_{[T_1, T_2]}[\varphi] := \frac{1}{\log B} \int_{T_1}^{T_2} \varphi(t) \, \frac{dt}{t}.
+\]
+Define
+\[
+  \mathcal{L}_1 := \operatorname{Avg}_{[T_1, T_2]}\!\left[2t \sum_{n=0}^{\infty} r_A(n)^2 e^{-2nt}\right], \qquad
+  \mathcal{L}_2 := \operatorname{Avg}_{[T_1, T_2]}\!\left[(2t)^3 \sum_{n=0}^{\infty} n^2 r_A(n)^2 e^{-2nt}\right],
+\]
+\[
+  \bar{\mu} := \operatorname{Avg}_{[T_1, T_2]}\!\left[2t \, c_0(e^{-t})^2\right], \qquad
+  E_{\mathrm{osc}} := \operatorname{Avg}_{[T_1, T_2]}\!\left[(2t)^3 c_0'(e^{-t})^2\right] - \bar{\mu}.
+\]
+
+\begin{lemma}[Exact $\mathcal{L}_2 - 2\mathcal{L}_1$ Relation]\label{lem:L2-2L1}
+If $r_A(n) \le K$ for $n \ge n_0$, then
+\[
+  \bigl|\mathcal{L}_2 - 2\mathcal{L}_1\bigr| \;\le\; O_K\!\left(\frac{1}{\log B} + T_2\right).
+\]
+\end{lemma}
+
+\begin{proof}
+For each $n \ge 1$, the substitution $s = 2nt$ gives
+\[
+  \int_{T_1}^{T_2} 2t \, e^{-2nt} \frac{dt}{t} = \frac{1}{n}\bigl(e^{-2nT_1} - e^{-2nT_2}\bigr), \qquad
+  \int_{T_1}^{T_2} (2t)^3 n^2 e^{-2nt} \frac{dt}{t} = \frac{1}{n} \int_{2nT_1}^{2nT_2} s^2 e^{-s}\, ds.
+\]
+Using the exact antiderivative $\frac{d}{ds}\bigl(-(s^2+2s+2)e^{-s}\bigr) = s^2 e^{-s}$, we obtain
+\[
+  \int_a^b s^2 e^{-s}\,ds - 2(e^{-a} - e^{-b}) = (a^2 + 2a)e^{-a} - (b^2 + 2b)e^{-b}.
+\]
+Summing against $r_A(n)^2 / (n \log B)$ with $a = 2nT_1, b = 2nT_2$ and noting that
+$\sum_{n=1}^{\infty} \frac{1}{n}((2nT)^2 + 2(2nT))e^{-2nT} = \sum_{n=1}^{\infty} (4nT^2 + 4T)e^{-2nT} = O(1)$
+uniformly in $T > 0$, we conclude $|\mathcal{L}_2 - 2\mathcal{L}_1| = O_K((\log B)^{-1} + T_2)$.
+\end{proof}
+
+Now fix a parameter $\lambda \in \{6, 8\}$ and take the linear combination
+$(\lambda + 1) \cdot \text{Avg}[2t \cdot \eqref{eq:I1}] - \text{Avg}[(2t)^3 \cdot \eqref{eq:I2}]$.
+By Lemma~\ref{lem:L2-2L1}, the left-hand side equals $(\lambda - 1)\mathcal{L}_1 + O((\log B)^{-1} + T_2)$.
+Using $2t \sum_{n \ge 0} r_A(n) e^{-2nt} = 2t c_0(e^{-t})^2$ and $2t \sum_{n \ge 0} e^{-2nt} = \frac{2t}{1-e^{-2t}} = 1 + O(T_2)$,
+the pointwise bounds on $r_A(n)^2$ yield:
+\begin{equation}\label{eq:master-lhs}
+  (\lambda - 1)\mathcal{L}_1 - \lambda \bar{\mu} + E_{\mathrm{osc}}
+  \;\le\; \mathsf{A} \, \bar{\mu} - \mathsf{C} + E_{\mathrm{osc}} + O\!\left(\sqrt{T_2} + \frac{1}{\log B}\right),
+\end{equation}
+where the constants $(\lambda, \mathsf{A}, \mathsf{C})$ for our three theorems are:
+\begin{itemize}
+  \item Theorem~\ref{thm:A} ($K=5$, $\lambda = 6$, $\dAbel(E) \le \frac{1}{4}$): $\mathsf{A} = 5\lambda - 6 = 24$, $\mathsf{C} = 8(\lambda-1)(1-\frac{1}{4}) = 30$.
+  \item Theorem~\ref{thm:B} ($K=7$, $\lambda = 8$, $\dAbel(E) \le \frac{1}{400}$): $\mathsf{A} = 7\lambda - 8 = 48$, $\mathsf{C} = 12(\lambda-1)(1-\frac{1}{400}) = \frac{8379}{100}$ (and $\mathsf{C} = 84$ when $p_0 = 0$).
+  \item Theorem~\ref{thm:C} ($K=9$, $\lambda = 8$, $\ldAbel(S_{4,6}) \ge \frac{1}{2}$): $\mathsf{A} = 9\lambda - 10 = 62$, $\mathsf{C} = (\lambda-1)(16 + 8 \cdot \frac{1}{2}) = 140$.
+\end{itemize}
+
+On the right-hand side, for each $d \ge 1$, define the nonnegative discrete measure on $[1, \infty)$:
+\[
+  \nu_d := \sum_{b \in B_d} \delta_{1 + \frac{2b}{d}}, \qquad
+  F_d(s) := c_d(e^{-s/d}) = \int_1^\infty e^{-su}\, d\nu_d(u).
+\]
+Substituting $s = d t$ into the sum over $d \ge 1$ yields
+\begin{equation}\label{eq:rhs-window}
+\begin{aligned}
+  &\operatorname{Avg}_{[T_1, T_2]}\!\left[ (\lambda+1)(2t)\cdot 2\sum_{d\ge 1} c_d^2
+    - (2t)^3 \cdot 2\sum_{d\ge 1} (c_d'^2 + d^2 c_d^2) \right] \\
+  &\qquad = \frac{1}{\log B} \sum_{d=1}^{\infty} \frac{1}{d} \iint_{[1,\infty)^2} M_\lambda^{[dT_1, dT_2]}(u,v)\, d\nu_d(u)\,d\nu_d(v),
+\end{aligned}
+\end{equation}
+where
+\[
+  M_\lambda^{[a,b]}(u,v) := \int_a^b h_{\lambda,u,v}(s)\,ds, \qquad
+  h_{\lambda,u,v}(s) := 4\bigl[(\lambda+1) - 4s^2(1+uv)\bigr] e^{-s(u+v)}.
+\]
+The full integral $M_\lambda(u,v) := M_\lambda^{[0,\infty)}(u,v)$ evaluates in closed form to
+\[
+  M_\lambda(u,v) = \lambda K_A(u,v) - K_B(u,v) = \frac{4(\lambda+1)}{u+v} - \frac{32(1+uv)}{(u+v)^3},
+\]
+where $K_A(u,v) = \frac{4}{u+v}$ and $K_B(u,v) = 4\frac{8 + 8uv - (u+v)^2}{(u+v)^3}$.
+
+\begin{lemma}[Window Tail Control]\label{lem:tails}
+Let $\lambda \in \{6, 8\}$ and suppose $r_A(n) \le K$ for $n \ge n_0$. Define the empirical mean measure
+\[
+  \bar{\nu} := \frac{1}{\log B} \sum_{2 T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d} \nu_d.
+\]
+Then the right-hand side of \eqref{eq:rhs-window} is bounded below by
+\[
+  \frac{1}{\log B} \sum_{2 T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d} \langle \nu_d, M_\lambda \nu_d \rangle
+  \;-\; O_{K,\lambda}\!\left((\log B)^{-1/2}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+For every $u, v \ge 1$, the integrand $h_{\lambda,u,v}(s)$ changes sign exactly once on $(0,\infty)$, from
+positive to negative, at $s_*(u,v) = \frac{\sqrt{\lambda+1}}{2\sqrt{1+uv}} \le \frac{\sqrt{\lambda+1}}{2\sqrt{2}} \le \frac{3}{2\sqrt{2}} < 2$.
+Moreover, $M_\lambda(u,v) \ge 0$ for all $u, v \ge 1$ whenever $\lambda \ge 3$.
+Therefore:
+\begin{enumerate}
+  \item For $d \ge 2 T_2^{-1}$, we have $d T_2 \ge 2 > s_*(u,v)$, so $-\int_{dT_2}^\infty h_{\lambda,u,v}(s)\,ds \ge 0$
+        and hence $M_\lambda^{[dT_1, dT_2]}(u,v) \ge M_\lambda(u,v) - \int_0^{dT_1} h_{\lambda,u,v}(s)\,ds$.
+  \item For $1 \le d < 2 T_2^{-1}$ or $d > T_1^{-1}$, if $dT_2 \le s_*(u,v)$ then $M_\lambda^{[dT_1,dT_2]}(u,v) \ge 0$;
+        if $dT_2 > s_*(u,v)$ then $M_\lambda^{[dT_1,dT_2]}(u,v) \ge M_\lambda(u,v) - \int_0^{dT_1} h_{\lambda,u,v}(s)\,ds
+        \ge -\int_0^{dT_1} h_{\lambda,u,v}(s)\,ds$.
+\end{enumerate}
+Thus it suffices to bound
+\[
+  \mathcal{E}_{\mathrm{low}} := \frac{1}{\log B} \sum_{d=1}^{\infty} \frac{1}{d}
+  \iint_{[1,\infty)^2} \left(\int_0^{dT_1} h_{\lambda,u,v}(s)\,ds\right)_+ d\nu_d(u)\,d\nu_d(v).
+\]
+For any atoms $u = (a_1+b_1)/d, v = (a_2+b_2)/d$ of $\nu_d$, we have $a_1 - b_1 = a_2 - b_2 = d$, so
+$n := a_1 + b_2 = a_2 + b_1$ satisfies $d(u+v) = 2n$. Let $\varepsilon := (\log B)^{-1/2}$.
+\begin{itemize}
+  \item When $2 T_1 n = d T_1 (u+v) < \varepsilon$: since $h_{\lambda,u,v}(s) \le 4(\lambda+1)e^{-s(u+v)}$,
+        \[
+          \int_0^{dT_1} h_{\lambda,u,v}(s)\,ds \le \frac{4(\lambda+1)}{u+v}(1 - e^{-dT_1(u+v)}) \le 4(\lambda+1)\varepsilon \frac{1}{u+v}.
+        \]
+        Summing over all $d \ge 1$ and $2T_1 n < \varepsilon$ gives at most
+        $(\lambda+1)\varepsilon \cdot \frac{1}{\log B} \sum_{2n < \varepsilon/T_1} \frac{r_A(n)^2}{n} = O_{K,\lambda}(\varepsilon)$.
+  \item When $2 T_1 n \ge \varepsilon$: writing $\int_0^{dT_1} h_{\lambda,u,v} = M_\lambda(u,v) - \int_{dT_1}^\infty h_{\lambda,u,v}$
+        and evaluating $\int_a^\infty s^2 e^{-s S} ds = e^{-aS}(\frac{a^2}{S} + \frac{2a}{S^2} + \frac{2}{S^3})$ with
+        $a = dT_1$, $S = u+v$, $aS = 2T_1 n$, each term divided by $d$ is bounded by
+        $O_\lambda\bigl((T_1^2 n + T_1 + \varepsilon^{-1} T_1) e^{-2T_1 n}\bigr)$.
+        Summing over all quadruples (at most $r_A(n)^2 \le K^2$ per $n$) yields
+        $O_{K,\lambda}\bigl(\frac{1}{\varepsilon \log B}\bigr)$.
+\end{itemize}
+Combining both regimes gives $\mathcal{E}_{\mathrm{low}} = O_{K,\lambda}((\log B)^{-1/2})$.
+\end{proof}
+
+% ==============================================================================
+\section{Continuous Copositive Decomposition on $[1,\infty)^2$}\label{sec:kernel}
+% ==============================================================================
+
+Change variables to $z = \operatorname{arccosh}(u) \in [0,\infty)$ ($u = \cosh z$), under which the
+reference measure $d\sigma_0(u) = \frac{du}{\pi\sqrt{u^2-1}}$ becomes simply $\frac{dz}{\pi}$.
+Define the rescaled kernel
+\[
+\begin{aligned}
+  \widetilde{M}_\lambda(z,w) &:= \sqrt{\cosh z \cosh w}\, M_\lambda(\cosh z, \cosh w)\\
+  &= 2(\lambda + 1) r(z,w) - 4\left(1 + \frac{1}{\cosh z \cosh w}\right) r(z,w)^3,
+\end{aligned}
+\]
+where $r(z,w) := \frac{2\sqrt{\cosh z \cosh w}}{\cosh z + \cosh w} \in (0, 1]$.
+
+Fix $N = 72$, $z_{\max} = 12$, $h = \frac{1}{6}$, and rational nodes $z_k = \frac{k}{6}$ ($k = 0,1,\dots,N$).
+Let $\phi_0, \dots, \phi_N : [0,\infty) \to [0,1]$ be the linear hat functions on $[0, z_N]$ with an
+exponential tail attached to the last node:
+\[
+  \phi_N(z) := \begin{cases}
+    0 & z \le z_{N-1}, \\
+    (z - z_{N-1})/h & z \in [z_{N-1}, z_N], \\
+    e^{-(z - z_N)/2} & z \ge z_N.
+  \end{cases}
+\]
+Given a rational matrix $Q \in \Q^{(N+1)\times R}$, set $\widetilde{P} := Q Q^T \in \Q^{(N+1)\times(N+1)}$ and
+define the continuous kernel on $[1,\infty)^2$:
+\[
+  P_{\mathrm{cont}}(\cosh z, \cosh w) := \frac{1}{\sqrt{\cosh z \cosh w}} \sum_{i,j=0}^{N} \widetilde{P}_{ij}\, \phi_i(z)\phi_j(w).
+\]
+By construction, $P_{\mathrm{cont}}$ is positive semidefinite on $[1,\infty)^2$: for every finite signed
+measure $\eta$ on $[1,\infty)$,
+\[
+  \langle \eta, P_{\mathrm{cont}} \eta \rangle
+  = \sum_{m=1}^{R} \left(\sum_{i=0}^{N} Q_{im} \int_0^\infty \frac{\phi_i(z)}{\sqrt{\cosh z}}\, d\eta(\cosh z)\right)^2 \;\ge\; 0.
+\]
+
+\begin{lemma}[Tail Monotonicity]\label{lem:tail-mono}
+Let $\lambda \ge 3$ and $z_N \ge 0$.
+\begin{enumerate}
+  \item[(a)] For all $0 \le z \le z_N \le w$, $\widetilde{M}_\lambda(z, z_N) \le \widetilde{M}_\lambda(z, w) e^{(w - z_N)/2}$.
+  \item[(b)] For all $z, w \ge z_N$, $\widetilde{M}_\lambda(z_N, z_N) \le \widetilde{M}_\lambda(z, w) e^{(z + w - 2z_N)/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $\widetilde{M}_\lambda(z, w) e^{w/2} = \bigl(r(z,w)e^{w/2}\bigr) \cdot \bigl[2(\lambda+1) - 4(1 + (\cosh z \cosh w)^{-1}) r(z,w)^2\bigr]$.
+With $u = \cosh z \ge 1$ and $e = e^w \ge 1$, direct algebra gives
+\[
+  \bigl(r(z,w)e^{w/2}\bigr)^2 = \frac{8u}{(e^2+2ue+1)^2/(e^2(e^2+1))}, \qquad
+  \frac{(e^2+2ue+1)^2}{e^2(e^2+1)} = 1 + \frac{1}{e^2} + \frac{4u}{e} + \frac{4u^2}{e^2+1},
+\]
+which is strictly decreasing in $e \ge 1$; hence $w \mapsto r(z,w)e^{w/2}$ is increasing on $[0,\infty)$.
+For $0 \le z \le w_1 \le w_2$, writing $v_i = \cosh w_i \ge u$, we have
+$r(z,w_1)^2 - r(z,w_2)^2 = \frac{4u(v_2-v_1)(v_1v_2 - u^2)}{(u+v_1)^2(u+v_2)^2} \ge 0$, so $w \mapsto r(z,w)$
+is decreasing for $w \ge z$. Since $\lambda \ge 3$ implies $2(\lambda+1) - 4(1+(\cosh z\cosh w)^{-1})r^2 \ge 0$,
+both factors are nonnegative and increasing in $w \ge z$, proving (a).
+For (b), assuming without loss of generality $z_N \le z \le w$, applying (a) gives
+$\widetilde{M}_\lambda(z,z) e^{(z+w)/2} \le \widetilde{M}_\lambda(z,w) e^{(z+w)/2} e^{(w-z)/2} \cdot e^{(z-w)/2}$
+--- more directly, $\widetilde{M}_\lambda(z,z) e^{z/2} \le \widetilde{M}_\lambda(z,w) e^{w/2}$.
+Multiplying by $e^{z/2}$ and noting that $\widetilde{M}_\lambda(z,z) = 2(\lambda+1) - 4(1 + \cosh^{-2} z)$
+is increasing and nonnegative in $z \ge z_N$, we obtain
+$\widetilde{M}_\lambda(z_N,z_N) e^{z_N} \le \widetilde{M}_\lambda(z,z) e^z \le \widetilde{M}_\lambda(z,w) e^{(z+w)/2}$.
+\end{proof}
+
+\begin{proposition}[Reduction to finite grid inequalities]\label{prop:grid}
+Let $E_{ab} := \frac{h^2}{8}\bigl(\sup_{R_{ab}}|\partial_{zz}\widetilde{M}_\lambda| + \sup_{R_{ab}}|\partial_{ww}\widetilde{M}_\lambda|\bigr)$
+on each cell $R_{ab} = [z_a, z_{a+1}] \times [z_b, z_{b+1}]$ ($0 \le a,b < N$), and let
+$\delta_{ij} := \max \{E_{ab} : (z_i, z_j) \in R_{ab}\}$.
+If $\lambda \ge 3$ and
+\begin{equation}\label{eq:node-cond}
+  \widetilde{P}_{ij} \;\le\; \widetilde{M}_\lambda(z_i, z_j) - \delta_{ij}
+  \qquad \text{for all } 0 \le i,j \le N,
+\end{equation}
+then $P_{\mathrm{cont}}(u,v) \le M_\lambda(u,v)$ for all $(u,v) \in [1,\infty)^2$.
+\end{proposition}
+
+\begin{proof}
+Equivalently, $\sum_{i,j=0}^N \widetilde{P}_{ij} \phi_i(z)\phi_j(w) \le \widetilde{M}_\lambda(z,w)$ for all $z,w \ge 0$.
+On $[0, z_N]^2$, the left-hand side is the bilinear interpolant $I_{\mathrm{bilin}}[\widetilde{P}](z,w)$ on each
+cell $R_{ab}$; by the standard 2D bilinear interpolation error bound (reducing to the 1D remainder $\frac{h^2}{8}\|g''\|_\infty$
+via nonnegativity of the linear weights summing to $1$) and \eqref{eq:node-cond},
+$I_{\mathrm{bilin}}[\widetilde{P}] \le I_{\mathrm{bilin}}[\widetilde{M}_\lambda] - E_{ab} \le \widetilde{M}_\lambda$ on $R_{ab}$.
+On the cross-strip $z \in [z_a, z_{a+1}],\, w \ge z_N$, we have
+$\bigl(\frac{z_{a+1}-z}{h}\widetilde{P}_{a,N} + \frac{z-z_a}{h}\widetilde{P}_{a+1,N}\bigr) e^{-(w-z_N)/2}
+\le \widetilde{M}_\lambda(z, z_N) e^{-(w-z_N)/2} \le \widetilde{M}_\lambda(z,w)$ by Lemma~\ref{lem:tail-mono}(a).
+Finally, on $[z_N,\infty)^2$, $\widetilde{P}_{NN} e^{-(z+w-2z_N)/2} \le \widetilde{M}_\lambda(z_N,z_N) e^{-(z+w-2z_N)/2} \le \widetilde{M}_\lambda(z,w)$
+by Lemma~\ref{lem:tail-mono}(b).
+\end{proof}
+
+To bound $|\partial_{zz}\widetilde{M}_\lambda(z,w)|$ rigorously in interval arithmetic, we use
+$\partial_{zz} = u\partial_u + (u^2-1)\partial_{uu}$ ($u=\cosh z, v=\cosh w$) to obtain the exact rational decomposition
+\[
+  \partial_{zz}\widetilde{M}_\lambda(z,w)
+  = \left(\frac{\lambda+1}{2} r - (\lambda+10) r^3 + 12 r^5\right)
+    + \frac{r}{2 u^2}\left(p_4^{(\lambda)}(t, 1-t) + \frac{p_2(t, 1-t)}{(u+v)^2}\right),
+\]
+where $t = \frac{u}{u+v} \in (0,1)$, $s = 1-t$, and the Bernstein polynomials are exact integer combinations:
+\begin{align*}
+  p_2(t,s) &= -8 s^2 - 112 ts + 280 t^2, \\
+  p_4^{(6)}(t,s) &= 7 s^4 + 80 ts^3 - 178 t^2 s^2 + 296 t^3 s - 221 t^4, \\
+  p_4^{(8)}(t,s) &= 9 s^4 + 96 ts^3 - 158 t^2 s^2 + 296 t^3 s - 227 t^4.
+\end{align*}
+
+% ==============================================================================
+\section{Unconditional Spectral Elimination of Oscillating $\mu(r)$}\label{sec:spectral}
+% ==============================================================================
+
+Assume Proposition~\ref{prop:grid} holds, so that $N_{\mathrm{cont}} \ge 0$ on $[1,\infty)^2$, where
+$N_{\mathrm{cont}} := M_\lambda - P_{\mathrm{cont}}$.
+Since $\sum_{2T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d \log B} = 1 - \frac{\log 2 + O(T_2)}{\log B} \le 1$,
+Cauchy--Schwarz (Jensen's inequality) for $P_{\mathrm{cont}} \succeq 0$ gives
+\[
+\begin{aligned}
+  \frac{1}{\log B} \sum_{2T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d} \langle \nu_d, M_\lambda \nu_d \rangle
+  &\;\ge\; \frac{1}{\log B} \sum_{2T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d} \langle \nu_d, P_{\mathrm{cont}} \nu_d \rangle \\
+  &\;\ge\; \langle \bar{\nu}, P_{\mathrm{cont}} \bar{\nu} \rangle.
+\end{aligned}
+\]
+Let $w_{\mathrm{hat}, i} := \int_0^\infty \frac{\phi_i(z)}{\pi\sqrt{\cosh z}}\,dz$,
+$B_{\mathrm{rig}} := \langle \sigma_0, P_{\mathrm{cont}} \sigma_0 \rangle = \sum_{m=1}^R (Q^T w_{\mathrm{hat}})_m^2 > 0$,
+and define $\psi_* := B_{\mathrm{rig}}^{-1/2} P_{\mathrm{cont}} \sigma_0$, with nodal values
+$\widetilde{\psi}_i := B_{\mathrm{rig}}^{-1/2} (\widetilde{P} w_{\mathrm{hat}})_i$ and
+$\widetilde{\psi}(z) := \sum_{i=0}^N \widetilde{\psi}_i \phi_i(z)$.
+By Cauchy--Schwarz for $P_{\mathrm{cont}} \succeq 0$,
+\begin{equation}\label{eq:CS-psi}
+  \langle \bar{\nu}, P_{\mathrm{cont}} \bar{\nu} \rangle
+  \;\ge\; \frac{\langle \bar{\nu}, P_{\mathrm{cont}} \sigma_0 \rangle^2}{\langle \sigma_0, P_{\mathrm{cont}} \sigma_0 \rangle}
+  \;=\; \langle \bar{\nu}, \psi_* \rangle^2.
+\end{equation}
+
+We now pass to the logarithmic coordinate $x = \log a$. Set $R := \sqrt{\log B}$, let
+$W_{\mathrm{in}} := [\log(2T_2^{-1}) + R,\, \log(T_1^{-1}) - R]$ and
+$W_{\mathrm{ext}} := [\log(T_2^{-1}) - R,\, \log(T_1^{-1}) + R]$, and consider the finite positive measure
+\[
+  d\alpha(x) := \sum_{\substack{a \in A,\, a \ge 1 \\ \log a \in W_{\mathrm{in}}}} \frac{1}{\sqrt{a}}\, \delta_{\log a}(x), \qquad
+  S(\omega) := \frac{1}{\log B} \left|\int_{\R} e^{-i\omega x}\, d\alpha(x)\right|^2 \ge 0.
+\]
+By Mellin--Plancherel for $K_0(s) = e^{s/2}e^{-e^s}$ (whose Mellin transform is $\Gamma(\frac{1}{2}+i\omega)$ with
+$|\Gamma(\frac{1}{2}+i\omega)|^2 = \frac{\pi}{\cosh(\pi\omega)}$) and $K_1(s) = 2 e^{3s/2} e^{-e^s}$
+(with $4|\Gamma(\frac{3}{2}+i\omega)|^2 = (1+4\omega^2)\frac{\pi}{\cosh(\pi\omega)}$), up to boundary
+terms on $W_{\mathrm{ext}} \setminus W_{\mathrm{in}}$ of size $O(R/\log B + e^{-R/2}) = O((\log B)^{-1/2})$:
+\begin{align}
+  \bar{\mu} &= \frac{1}{2\pi} \int_{-\infty}^{\infty} \frac{\pi}{\cosh(\pi\omega)}\, S(\omega)\, d\omega + o(1), \label{eq:mu-spec}\\
+  E_{\mathrm{osc}} &= \frac{1}{2\pi} \int_{-\infty}^{\infty} \frac{4\pi\omega^2}{\cosh(\pi\omega)}\, S(\omega)\, d\omega + o(1). \label{eq:osc-spec}
+\end{align}
+
+On the other hand, for every pair $a > b$ in $A$ with $\log a, \log b \in W_{\mathrm{in}}$, set
+$\Delta := \log(a/b) > 0$. Then $u = \frac{a+b}{a-b} = \coth(\Delta/2)$, so
+$z(\Delta) = \operatorname{arccosh}(\coth(\Delta/2)) = -\log\tanh(\Delta/4)$ and
+\[
+  \frac{\psi_*(u)}{a-b} = \frac{\widetilde{\psi}(z(\Delta))}{(a-b)\sqrt{\coth(\Delta/2)}}
+  = \frac{1}{\sqrt{ab}} \cdot \frac{\widetilde{\psi}(z(\Delta))}{\sqrt{2\sinh\Delta}}
+  =: \frac{1}{\sqrt{ab}}\, H_*(\Delta).
+\]
+Notice that for $\Delta \le \Delta_N := -2\log\tanh(z_N/2)$ (i.e., $z \ge z_N$), our exponential tail gives
+the smooth closed form
+\[
+  H_*(\Delta) = \frac{\widetilde{\psi}_N e^{z_N/2}}{2\sqrt{2}\, \cosh(\Delta/4)\sqrt{\cosh(\Delta/2)}},
+\]
+so $H_*(0^+) \in (0,\infty)$ is finite and strictly decreasing on $(0, \Delta_N]$. On each interval $[z_k, z_{k+1}]$,
+writing $b_k = (\widetilde{\psi}_{k+1} - \widetilde{\psi}_k)/h$, direct differentiation shows
+\[
+  H_*'(\Delta) < 0 \iff \widetilde{\psi}(z) + 2 b_k \frac{\cosh z \sinh z}{\cosh^2 z + 1} > 0,
+\]
+which holds strictly on all $72$ intervals in our certificates, establishing that $H_*$ is strictly
+decreasing on $(0,\infty)$.
+
+Now let $L(\Delta) := \sum_{j=1}^{J} c_j e^{-\beta_j \Delta}$ ($c_j > 0$, $\beta_1 = \frac{1}{2} < \beta_2 < \dots < \beta_J$)
+be a rational exponential minorant satisfying $L(\Delta) < H_*(\Delta)$ for all $\Delta \in (0,\infty)$.
+Since every pair $(a,b)$ contributes nonnegatively, dropping pairs with $\Delta < e^{-R/2}$ (total weight
+$O(e^{-R/4})$ via dyadic block counting $|A \cap J_m| \le \sqrt{2K D}$) or $\Delta > R$ (weight $O(e^{-R/2})$),
+and restoring the diagonal $a=b$ (weight $L(0) \frac{1}{\log B}\sum_{a \ge 2T_2^{-1}} a^{-1} = O(\sqrt{T_2})$),
+we obtain by Parseval:
+\begin{equation}\label{eq:X-lower}
+  \langle \bar{\nu}, \psi_* \rangle \;\ge\; X - o(1), \qquad
+  X := \frac{1}{2\pi} \int_{-\infty}^{\infty} \widehat{L}(\omega)\, S(\omega)\, d\omega, \qquad
+  \widehat{L}(\omega) = \sum_{j=1}^{J} \frac{c_j \beta_j}{\beta_j^2 + \omega^2}.
+\end{equation}
+
+\begin{theorem}[Spectral Contradiction Criterion]\label{thm:criterion}
+Suppose $(\lambda, \mathsf{A}, \mathsf{C})$ corresponds to Theorems~\ref{thm:B}, \ref{thm:A}, or \ref{thm:C},
+and suppose there exist a rational matrix $Q \in \Q^{(N+1)\times R}$, an exponential minorant $L(\Delta) < H_*(\Delta)$,
+and a rational constant $\alpha > 0$ such that:
+\begin{enumerate}
+  \item $\alpha^2 < \mathsf{C}$, and
+  \item $2\alpha \widehat{L}(\omega) \ge \frac{(\mathsf{A} + 4\omega^2)\pi}{\cosh(\pi\omega)}$ for all $\omega \in [0,\infty)$.
+\end{enumerate}
+Then the corresponding assumption ($r_A \le 5, 7,$ or $9$) leads to a contradiction.
+\end{theorem}
+
+\begin{proof}
+Combining \eqref{eq:master-lhs}, Lemma~\ref{lem:tails}, \eqref{eq:CS-psi}, and \eqref{eq:X-lower},
+we have $\mathsf{A}\bar{\mu} + E_{\mathrm{osc}} - \mathsf{C} + o(1) \ge X^2$ as $T_2 \to 0^+, B \to \infty$.
+By $X^2 \ge 2\alpha X - \alpha^2$, condition~(2), $S(\omega) \ge 0$, and \eqref{eq:mu-spec}--\eqref{eq:osc-spec},
+\[
+  X^2 \;\ge\; 2\alpha X - \alpha^2
+  \;\ge\; \frac{1}{2\pi}\int_{-\infty}^{\infty} \frac{(\mathsf{A} + 4\omega^2)\pi}{\cosh(\pi\omega)} S(\omega)\,d\omega - \alpha^2
+  \;=\; \mathsf{A}\bar{\mu} + E_{\mathrm{osc}} - \alpha^2 - o(1).
+\]
+Hence $\mathsf{C} \le \alpha^2 + o(1)$, contradicting condition~(1) for $B$ sufficiently large and $T_2$ sufficiently small.
+\end{proof}
+
+% ==============================================================================
+\section{Rigorous Verification and Proof of Theorems~\ref{thm:B}--\ref{thm:C}}\label{sec:cert}
+% ==============================================================================
+
+We construct two compact rational certificates, \texttt{cert\_lam6.json} ($\lambda=6$, $N=72$, $R=10$, $6.37$~KB)
+and \texttt{cert\_lam8.json} ($\lambda=8$, $N=72$, $R=15$, $9.00$~KB), with entries of $Q$ in $10^{-6}\Z$,
+coefficients $c_j \in 10^{-5}\Z_{>0}$ ($17$ active exponentials), and exponents $\beta_j \in 10^{-2}\Z_{>0}$
+starting at $\beta_1 = \frac{1}{2}$.
+
+An independent Python verifier \texttt{verify\_certificates\_iv.py} using \emph{only} exact integer/rational
+arithmetic (\texttt{fractions.Fraction}) and 20-digit rigorous interval arithmetic (\texttt{mpmath.iv}, with
+zero floating-point operations in the verification path) audits all six pillars:
+\begin{enumerate}
+  \item Exact integer Gram product $P = Q Q^T \succeq 0$.
+  \item Interval bound on $|\partial_{zz}\widetilde{M}_\lambda|$ via exact critical points of the homogeneous part
+        and Bernstein polynomials $p_4^{(\lambda)}, p_2$, checking $\widetilde{M}_\lambda(z_i,z_j) - \delta_{ij} - \widetilde{P}_{ij} > 0$
+        at all $73 \times 73$ nodes.
+  \item Interval trapezoidal integration ($m=80$ subintervals per cell) with the rigorous analytic error bound
+        $|(\phi_k(z)/(\pi\sqrt{\cosh z}))''| \le \frac{6.5}{\pi}$ and closed-form tail $[12,\infty)$ to enclose $w_{\mathrm{hat}}$,
+        $B_{\mathrm{rig}}$, and $\widetilde{\psi}_i$.
+  \item Analytic verification of $H_*'(\Delta) < 0$ on all $72$ intervals $[z_k, z_{k+1}]$.
+  \item Adaptive rational bisection on $[0, 30]$ checking $H_*(\Delta_b) > L(\Delta_a)$ (valid by monotonicity) plus
+        tail verification $\widetilde{\psi}_0 > c_1 + \sum_{j\ge 2} c_j e^{-30(\beta_j - 1/2)}$ for $\Delta \ge 30$.
+  \item Adaptive rational bisection on $[0, 6]$ checking $2\alpha \widehat{L}(\omega_b) > \frac{(\mathsf{A}+4\omega_a^2)\pi}{\cosh(\pi\omega_a)}$
+        (both sides strictly decreasing on $[0,\infty)$) plus the analytic tail bound at $\omega \ge 6$ and exact
+        rational verification $\alpha^2 < \mathsf{C}$.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of independent 20-digit \texttt{mpmath.iv} verification of Theorems~\ref{thm:B}--\ref{thm:C}.}
+\label{tab:cert}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Theorem & $\lambda$ & $\mathsf{A}$ & $\mathsf{C}$ & $\alpha$ & Exact gap $\mathsf{C}-\alpha^2$ & $\min_{[0,6]}$ gap & $H>L$ cells \\
+\midrule
+Theorem~\ref{thm:A} ($\dAbel(E) < \frac{1}{4} \Rightarrow \ge 6$) & $6$ & $24$ & $30$ & $\frac{219}{40}$ & $\frac{39}{1600} > 0$ & $+3.46 \times 10^{-4}$ & $11{,}216$ \\
+Theorem~\ref{thm:B} ($p_0 = 0 \Rightarrow \ge 8$) & $8$ & $48$ & $84$ & $\frac{229}{25}$ & $\frac{59}{625} > 0$ & $+1.05 \times 10^{-2}$ & $12{,}120$ \\
+Theorem~\ref{thm:B} ($\dAbel(E) < \frac{1}{400} \Rightarrow \ge 8$) & $8$ & $48$ & $\frac{8379}{100}$ & $\frac{18307}{2000}$ & $\frac{13751}{4000000} > 0$ & $+3.93 \times 10^{-3}$ & $12{,}120$ \\
+Theorem~\ref{thm:C} ($\ldAbel(S_{4,6}) > \frac{1}{2} \Rightarrow \ge 10$) & $8$ & $62$ & $140$ & $\frac{1183}{100}$ & $\frac{511}{10000} > 0$ & $+4.09 \times 10^{-2}$ & $12{,}120$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Artifact integrity (SHA-256):}
+\begin{itemize}
+  \item \texttt{cert\_lam6.json}:\\
+        \texttt{d964c9f1112918651d7aae30676e5a92a7a1be5f984681bf63c29d22b3a264b3}
+  \item \texttt{cert\_lam8.json}:\\
+        \texttt{afc0f392beb39d3885ec36bfb96a590893892fea89fcea957530a403e4d20a67}
+  \item \texttt{verify\_certificates\_iv.py}:\\
+        \texttt{2c61d8d94f0842ebdad0b479255820cfb3d489878d7f2b526b2f83845cc981e2}
+  \item \texttt{generate\_certificates.py}:\\
+        \texttt{ccd9b216cef1e513c6a799d61e0fd2385ec19fc66de57afb2ae331671c1602cd}
+\end{itemize}
+Together with Theorem~\ref{thm:criterion}, Table~\ref{tab:cert} completes the proofs of Theorems~\ref{thm:B},
+\ref{thm:A}, and \ref{thm:C}. \qed
+
+% ==============================================================================
+\section{Exact Barrier of the $L^2$ Paradigm and Higher-Order Directions}\label{sec:beyond}
+% ==============================================================================
+
+It is natural to ask whether higher-order quadruple identities can push the unconditional lower bound
+to $\limsup r_A(n) \ge 10$. We establish three structural results showing precisely why $\ge 8$ is the
+natural limit of the $L^2$ paradigm and isolating the next obstruction.
+
+\subsection{Infinite $L^2$ Hierarchy and Deterministic Barrier for $K=9$}
+In Lemma~\ref{lem:quadruples}, the involution $c \leftrightarrow e$ exchanges $d = a - c$ with
+$d' = a - e = \frac{(a+c)-(b+e)}{2}$ while fixing $n = a+b$. This yields an infinite family of
+exact kernels for every $m \ge 1$:
+\[
+\begin{aligned}
+  K_{2m,c}(u,v) &:= \frac{2^{2m+2}(2m)!\bigl[1 - ((u-v)/2)^{2m}\bigr]}{(u+v)^{2m+1}}, \\
+  \E_d\bigl[\langle \nu_d - \mu\sigma_0, K_{2m,c}(\nu_d - \mu\sigma_0)\rangle\bigr]
+  &= \bigl((2m-1)!!\bigr)^2 \mu.
+\end{aligned}
+\]
+Even incorporating the unit-mass integrality $\nu_d(\{u\}) \in \{0,1\}$ (which cancels the diagonal
+contribution $\bigl((2m-1)!!\bigr)^2\mu$ and leads to a point-process bootstrap $X = \mu^{-1}\delta_{\sigma_0} + h_2 \succeq 0$,
+$h_2 \ge -1$, $\langle K_{2m,c}, h_2\rangle = 0$), the minimum achievable excess variance $V$ at $\mu = 4.5$
+remains $V \approx 0.41 \ll 4.25$. More decisively, the explicit deterministic infinite sequence
+\[
+  A_{\pi,\mu} := \left\{\left\lfloor \frac{\pi}{4\mu}(k + \pi)^2 \right\rfloor : k \ge 0\right\}
+\]
+exhibits $\mu \approx 4.47$ and $V/\mu \approx 0.823 < 0.9444 = \frac{4.25}{4.5}$ (verified on $[30{,}000, 60{,}000]$),
+demonstrating that no argument relying solely on the first two moments $(\mu, V)$ can rule out $r_A(n) \le 9$.
+
+\subsection{Exact $L^p$ Dirichlet-Energy Identity and Involution Obstruction}
+To transcend the $L^2$ barrier (and Ruzsa's $L^2$-bounded basis \cite{Ruzsa1990}), consider $2p$-tuples
+$a_i + b_i = n$ ($1 \le i \le p$) indexed by $\mathbf{d} = (a_1-a_2, \dots, a_{p-1}-a_p) \in \Z^{p-1}$, with
+$c_{\mathbf{d}}(r) := \sum_{\mathbf{a}} r^{a_1+\dots+a_p}$ and $c_{\mathbf{d}}'(r) := r \frac{d}{dr} c_{\mathbf{d}}(r)$.
+
+\begin{proposition}[Exact $L^p$ Dirichlet-Energy Identity]\label{prop:Lp}
+For every integer $p \ge 2$, every $A \subseteq \N$, and every $r \in (0,1)$,
+\begin{align*}
+  \sum_{n=0}^{\infty} r_A(n)^p r^{pn} &= \sum_{\mathbf{d} \in \Z^{p-1}} c_{\mathbf{d}}(r)\, c_{-\mathbf{d}}(r), \\
+  \frac{p^2}{4} \sum_{n=0}^{\infty} n^2 r_A(n)^p r^{pn}
+  &= \sum_{\mathbf{d} \in \Z^{p-1}} \left[ c_{\mathbf{d}}'(r)\, c_{-\mathbf{d}}'(r)
+     + \frac{1}{p-1}\left(\sum_{1 \le i < j \le p} (a_i - a_j)^2\right) c_{\mathbf{d}}(r)\, c_{-\mathbf{d}}(r) \right].
+\end{align*}
+However, for $p \ge 3$, no partition of $2p$-tuples into two groups of $p$ variables linked by an
+involution $\pi \in S_p$ can represent $\sum r_A(n)^p r^{pn}$ as a pure sum of squares $\sum C_{\mathbf{d}}(r)^2$,
+since the invariant subspace $\{(\alpha_i) : \sum \alpha_i = 0,\, \alpha_{\pi(i)} = -\alpha_i\}$ has dimension
+at most $\lfloor p/2 \rfloor < p - 1$.
+\end{proposition}
+
+\subsection{Holomorphic $L^4$ Obstruction for $K=9$}
+Extending \eqref{eq:I1} to complex $w = z^2 \in \D$ with $g_d(w) := \sum_{b \in B_d} w^b$ gives
+\[
+  Q(w) := \sum_{n=0}^{\infty} \bigl(r_A(n)^2 - 10 r_A(n) + 16\bigr) w^n
+  = 2 \sum_{d=1}^{\infty} w^d g_d(w)^2 - 9 f(w)^2 + \frac{16}{1-w}.
+\]
+When $r_A(n) \in \{2,4,6,8\}$, $q(n) = -8 \cdot \1_{r_A(n) \in \{4,6\}}$ satisfies $\operatorname{Var}(q) \le 16$,
+whereas both random bases ($\operatorname{Var}(q) \approx 160$) and the $L^2$-barrier set $A_{\pi, 4.5}$
+($\operatorname{Var}(q) \approx 137$) violate this bound by nearly an order of magnitude. Moreover, in the
+bimodal extreme $r_A \in \{2,8\}$ (the sole regime surviving Theorem~\ref{thm:C}), setting $S_8 = \{n : r_A(n)=8\}$
+and $G_{S_8}(w) = \sum_{n \in S_8} w^n$, H\"older's inequality on $|f|^2 \approx 6|G_{S_8}|$ forces the
+anomalous additive energy $\E_\Omega[|G_{S_8}|^4] / (\E_\Omega[|G_{S_8}|^2])^2 \ge 3.781$ (versus $2.0$ for a
+random set). Establishing an unconditional lower bound $\operatorname{Var}(q) > 16$ via phase control of
+the cross-terms $d_1 \ne d_2$ in $Q(w)$ remains an intriguing open problem for pushing the bound to
+$\limsup r_A(n) \ge 10$.
+
+% ==============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{BCC2006}
+P.~Borwein, S.~Choi, and F.~Chu,
+\emph{An old conjecture of Erd\H{o}s--Tur\'an on additive bases},
+Math. Comp. \textbf{75} (2006), no.~253, 475--484.
+
+\bibitem{DSZ2026}
+Y.~Ding, Y.-C.~Sun, and L.~Zhao,
+\emph{An improved upper bound on the Ruzsa number},
+arXiv:2607.06167 (2026).
+
+\bibitem{ET1941}
+P.~Erd\H{o}s and P.~Tur\'an,
+\emph{On a problem of Sidon in additive number theory, and on some related problems},
+J. London Math. Soc. \textbf{16} (1941), 212--215.
+
+\bibitem{GHHP2003}
+G.~Grekos, L.~Haddad, C.~Helou, and J.~Pihko,
+\emph{On the Erd\H{o}s--Tur\'an conjecture},
+J. Number Theory \textbf{102} (2003), no.~2, 339--352.
+
+\bibitem{LiZhang2026}
+H.~Li and Z.~Zhang,
+\emph{An improvement of Konstantoulas' density constant},
+arXiv:2605.30922 (2026).
+
+\bibitem{Nathanson2003}
+M.~B.~Nathanson,
+\emph{Unique representation bases for the integers},
+Acta Arith. \textbf{108} (2003), no.~1, 1--8.
+
+\bibitem{Ruzsa1990}
+I.~Z.~Ruzsa,
+\emph{A just basis},
+Monatsh. Math. \textbf{109} (1990), no.~2, 145--151.
+
+\bibitem{SandorYang2017}
+C.~S\'andor and Q.-H.~Yang,
+\emph{A lower bound of Ruzsa's number related to the Erd\H{o}s--Tur\'an conjecture},
+Acta Arith. \textbf{180} (2017), no.~2, 161--169.
+
+\end{thebibliography}
+
+\end{document}

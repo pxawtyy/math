@@ -130,6 +130,18 @@ second-derivative bound on a `73 × 73` grid, the exponential minorant on
 `(0, ∞)`, and the spectral inequality for Theorems A, B1, B2 and C.  See
 `Erdos28/certificates/README.md` for the six pillar checks and SHA-256 hashes.
 
+### Paper (`paper/`)
+
+The manuscript is in `paper/main.tex`, with the compiled `paper/main.pdf`.
+It includes the six-pillar certificate table and the SHA-256 hashes matching
+`Erdos28/certificates/README.md`.  Rebuild it with Tectonic:
+
+```powershell
+tectonic -X compile paper/main.tex
+```
+
+or with a TeX Live installation via `pdflatex main.tex` (twice) inside `paper/`.
+
 Build the full workspace with:
 
 ```powershell
