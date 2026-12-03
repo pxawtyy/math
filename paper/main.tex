@@ -637,9 +637,11 @@ and \texttt{cert\_lam8.json} ($\lambda=8$, $N=72$, $R=15$, $9.00$~KB), with entr
 coefficients $c_j \in 10^{-5}\Z_{>0}$ ($17$ active exponentials), and exponents $\beta_j \in 10^{-2}\Z_{>0}$
 starting at $\beta_1 = \frac{1}{2}$.
 
-An independent Python verifier \texttt{verify\_certificates\_iv.py} using \emph{only} exact integer/rational
-arithmetic (\texttt{fractions.Fraction}) and 20-digit rigorous interval arithmetic (\texttt{mpmath.iv}, with
-zero floating-point operations in the verification path) audits all six pillars:
+An independent Python verifier, \texttt{verify\_certificates\_iv.py}, uses \emph{only} exact integer and rational
+arithmetic (\texttt{fractions.Fraction}) together with 20-digit rigorous interval arithmetic
+(\texttt{mpmath.iv}), with no floating-point operations anywhere in its verification path.
+It audits all six of the following pillars:
+
 \begin{enumerate}
   \item Exact integer Gram product $\widetilde{P} = Q Q^T \succeq 0$.
   \item Interval bound on $|\partial_{zz}\widetilde{M}_\lambda|$ via exact critical points of the homogeneous part
