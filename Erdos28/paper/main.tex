@@ -69,7 +69,10 @@ All finite inequalities in the rational certificates are independently verified 
 interval arithmetic (\texttt{mpmath.iv}), with the algebraic and analytic core formalized in Lean~4.
 Finally, we prove an exact barrier showing why $\limsup r_A(n) \ge 8$ is the natural ceiling of the
 purely $L^2$ quadruple paradigm, and we derive an exact $L^p$ generalization of the Dirichlet-energy
-identity for all $p \ge 2$ together with a holomorphic $L^4$ obstruction for $K=9$.
+identity for all $p \ge 2$ together with a holomorphic $L^4$ obstruction for $K=9$. Along the way we
+obtain an exact $p=3$ closed form and an $L^p$ Bessel asymmetry, and isolate the next obstructions:
+a third-moment barrier, a lifted Singer dual barrier, and the degree-six/degree-eight local SDP
+frontier at $m=23$.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A38, 90C22}
@@ -189,7 +192,9 @@ Finally, in Section~\ref{sec:beyond} we investigate the natural boundary of this
 an infinite deterministic sequence $A = \{\lfloor \frac{\pi}{4\mu}(k+\pi)^2 \rfloor\}$ achieving
 $V/\mu \approx 0.823 < 0.9444 = \frac{4.25}{4.5}$, proving that no purely $(\mu,V)$ argument can establish
 $\limsup r_A(n) \ge 10$. We then establish an exact $L^p$ generalization of our Dirichlet-energy identity
-for all $p \ge 2$ and isolate the structural $L^4$ obstruction for $K=9$.
+for all $p \ge 2$, including a closed $p=3$ form and a Bessel asymmetry, isolate the structural $L^4$
+obstruction for $K=9$, and map the next barriers: a third-moment barrier, a lifted Singer dual barrier,
+and the degree-six/degree-eight local SDP frontier at $m=23$.
 
 % ==============================================================================
 \section{Exact Quadruple Identities and Log-Uniform Window Reduction}\label{sec:quadruples}
@@ -695,8 +700,8 @@ Together with Theorem~\ref{thm:criterion}, Table~\ref{tab:cert} completes the pr
 % ==============================================================================
 
 It is natural to ask whether higher-order quadruple identities can push the unconditional lower bound
-to $\limsup r_A(n) \ge 10$. We establish three structural results showing precisely why $\ge 8$ is the
-natural limit of the $L^2$ paradigm and isolating the next obstruction.
+to $\limsup r_A(n) \ge 10$. We establish a hierarchy of structural results showing precisely why $\ge 8$
+is the natural limit of the $L^2$ paradigm and isolating the next obstructions.
 
 \subsection{Infinite \texorpdfstring{$L^2$}{L2} Hierarchy and Deterministic Barrier for \texorpdfstring{$K=9$}{K=9}}
 In Lemma~\ref{lem:quadruples}, the involution $c \leftrightarrow e$ exchanges $d = a - c$ with
@@ -740,6 +745,24 @@ since the invariant subspace $\{(\alpha_i) : \sum \alpha_i = 0,\, \alpha_{\pi(i)
 at most $\lfloor p/2 \rfloor < p - 1$.
 \end{proposition}
 
+For $p=3$ the universal kernel $(u+v)^{-3}$ is exactly PSD, because
+$(u+v)^{-3}=\frac12\int_0^\infty s^2 e^{-s(u+v)}\,ds$, and
+$\langle\sigma_0,(u+v)^{-3}\sigma_0\rangle=1/64$. After the normalization of
+Proposition~\ref{prop:Lp} this yields the closed-form inequality
+\[
+M_3 - 3M_2 + 3\mu - E_{\mathrm{osc}} \;\ge\; \frac12\mu^2,
+\]
+where $M_j:=\E[r_A^j]$. It is sharp at $r_A\equiv2$; at $\mu=4.5$ it gives
+$10.125$, far below the scale needed to exclude $K=9$, because the all-distinct
+block is discarded. For general $p$, the continuous Bessel density
+$\rho(x)\,dx=\sqrt{\mu/(\pi x)}\,dx$ gives
+\[
+\frac{2p}{\pi^p}\int_0^\infty K_0(s)^p\,ds
+=1.0000,\;1.3447,\;2.2373,\;4.4202,\;10.1056
+\]
+for $p=2,\dots,6$. This Bessel asymmetry at the boundary $x=0$ shows that no
+direct symmetrization of the off-diagonal terms can avoid an $O(\mu^p)$ loss.
+
 \subsection{Holomorphic \texorpdfstring{$L^4$}{L4} Obstruction for \texorpdfstring{$K=9$}{K=9}}
 Extending \eqref{eq:I1} to complex $w = z^2 \in \D$ with $g_d(w) := \sum_{b \in B_d} w^b$ gives
 \[
@@ -750,11 +773,83 @@ When $r_A(n) \in \{2,4,6,8\}$, $q(n) = -8 \cdot \1_{r_A(n) \in \{4,6\}}$ satisfi
 whereas both random bases ($\operatorname{Var}(q) \approx 160$) and the $L^2$-barrier set $A_{\pi, 4.5}$
 ($\operatorname{Var}(q) \approx 137$) violate this bound by nearly an order of magnitude. Moreover, in the
 bimodal extreme $r_A \in \{2,8\}$ (the sole regime surviving Theorem~\ref{thm:C}), setting $S_8 = \{n : r_A(n)=8\}$
-and $G_{S_8}(w) = \sum_{n \in S_8} w^n$, H\"older's inequality on $|f|^2 \approx 6|G_{S_8}|$ forces the
-anomalous additive energy $\E_\Omega[|G_{S_8}|^4] / (\E_\Omega[|G_{S_8}|^2])^2 \ge 3.781$ (versus $2.0$ for a
-random set). Establishing an unconditional lower bound $\operatorname{Var}(q) > 16$ via phase control of
-the cross-terms $d_1 \ne d_2$ in $Q(w)$ remains an intriguing open problem for pushing the bound to
+and $G_{S_8}(w) = \sum_{n \in S_8} w^n$, the concentration forced by $|f|^2 \approx 6|G_{S_8}|$ is
+\[
+\frac{(\E_\Omega|G_{S_8}|)^2}{\E_\Omega[|G_{S_8}|^2]}
+=\frac{4.5}{8.75}=0.5143<\frac{\pi}{4},
+\]
+while log-convexity of moments (two applications of Cauchy--Schwarz) gives the normalized fourth-moment
+bound
+\[
+\frac{\E_\Omega[|G_{S_8}|^4]}{(\E_\Omega[|G_{S_8}|^2])^2}
+\ge \frac{8.75}{4.5}=1.9444,
+\]
+which is below the random-set value $2$. For the square-root identity $F'=2ff'$ one also obtains
+\[
+\frac{(\E_\Omega|F'|)^2}{\E_\Omega[|F'|^2]}
+\le \frac{3\mu}{2(\mu+V)}=0.7714<\frac{\pi}{4}.
+\]
+These are genuine quantitative discrepancies, but neither yields a pointwise contradiction.
+Establishing an unconditional lower bound $\operatorname{Var}(q) > 16$ via phase control of the cross-terms
+$d_1 \ne d_2$ in $Q(w)$ remains an intriguing open problem for pushing the bound to
 $\limsup r_A(n) \ge 10$.
+
+\subsection{Third-Moment and Lifted Singer Barriers}
+The first two moments are not the only obstruction. For $r_A(n)\in\{2,4,6,8\}$ let
+$p_j:=\Pr(r_A=j)$ and $M_j:=\E[r_A^j]$. The two cubic polynomials
+\[
+C_1:=\E[(r_A-2)(r_A-4)(r_A-8)]=-16p_6\le0,\qquad
+C_2:=\E[(r_A-2)(r_A-6)(r_A-8)]=16p_4\ge0
+\]
+already constrain the first three moments. The deterministic sequence
+$A_{\pi,4.1}:=\{\lfloor \pi(k+\pi)^2/(4\cdot4.1)\rfloor:k\ge0\}$ has
+$\mu=4.0871$, $C_1=-0.290<0$, and $C_2=0.513>0$, with weights
+$(0.6248,0.0320,0.0181,0.3251)$ on $\{2,4,6,8\}$ (computed on
+$[150{,}000,300{,}000]$). Hence no argument using only $(\mu,V,M_3)$ can
+exclude $r_A\le9$. At degree four, the polynomial
+\[
+P_4(r)=(r-2)(r-4)(r-6)(r-8)=q(r)^2+8q(r),\qquad q(r)=(r-2)(r-8),
+\]
+is nonnegative and vanishes exactly on $\{2,4,6,8\}$; the same sequence gives
+$\E[P_4]=113.91>0$, so a fourth-degree test is genuinely stronger.
+
+A complementary obstruction appears in finite cyclic groups. Let $Q$ be a prime
+power, $m'=Q^2+Q+1$, let $D\subset\Z/m'\Z$ be a Singer difference set, put
+$H_t=\{0,m',\ldots,(t-1)m'\}\subset\Z/M\Z$ with $M=tm'$, and lift
+$D_{\mathrm{lift}}=tD+H_t$. For $t\ge3$ define
+\[
+g_t(x)=\sqrt{\frac3t}\,\1_{D_{\mathrm{lift}}}(x)+\frac{\sqrt5-\sqrt3}{\sqrt M}.
+\]
+Then $(g_t*g_t)(n)\in\{2,8\}$ outside $O(\sqrt M)$ residues,
+$\mu=5$, and $\E_{\mathrm{out}}[q^2]=O(M^{-1/2})\to0$, where
+$q(n)=r_A(n)^2-10r_A(n)+16$, while $\|g_t\|_\infty=\sqrt{3/t}\le1$. The defect
+from the integrality condition is
+$\gamma_t:=(\sum g_t^2)/(\sum g_t)=3/\sqrt{5t}\le\sqrt{3/5}$. On the other
+hand, the $Q=3$ coclass construction
+$g=\sqrt3\,\1_{3D}+(\sqrt3-1)/\sqrt M>0$ has $\mu=3$, $\gamma=1$, and
+$\|g\|_\infty=\sqrt3>1$. Thus the two halves of the $\{0,1\}$ constraint
+$0\le g\le1$ and $g^2=g$ are both essential: relaxing either one produces a
+$\{2,8\}$-valued convolution. Matching both would require
+$t=9/5\notin\N$.
+
+\subsection{Degree-Six and Degree-Eight Frontier at \texorpdfstring{$m=23$}{m=23}}
+The next obstruction is already visible in high-precision SDP computations on
+$\Z/m\Z$. At the first prime where the second-moment interval bound crosses
+the threshold, $m=23$ with $k=10$, the Lasserre level-3 relaxation (degree $6$
+in $g\in\{0,1\}^m$, reduced by $\operatorname{Aff}(\mathbb F_m)$) remains
+feasible with $F^*=1.4\times10^{-27}$; adding the cubic inequality
+$R_0(R_0-1)(R_0-4)\le0$ lowers the optimum to $7.5\times10^{-28}$, although
+CP-SAT proves infeasibility in $1.34$ s. Extending the hierarchy by the
+symmetric pair block of degree $8$ supported at the single sum $n=0$ does not
+remove the feasibility: for $k=10,11$ the optima are
+$9.7\times10^{-28}$ and $4.1\times10^{-28}$, respectively. The diagnosis is
+structural: variables of degree $7$--$8$ supported at one sum $n=0$ reproduce
+the local marginal on $\{2,8\}$ and translation invariance up to degree $6$,
+but do not couple the quadratic defects $q_{n_1}$ and $q_{n_2}$ for
+$n_1\ne n_2$. A proof of
+$\limsup r_A(n)\ge10$ must therefore combine $g^2=g$ with a multi-sum
+degree-$\ge8$ coupling. These SDP computations are diagnostic and are not used
+in the proof of Theorems~\ref{thm:B}--\ref{thm:C}.
 
 % ==============================================================================
 \section*{AI Declaration}
