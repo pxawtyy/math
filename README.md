@@ -181,3 +181,12 @@ tectonic -X compile Erdos28/paper/main.tex
 
 or with a TeX Live installation via `pdflatex main.tex` (twice) inside
 `Erdos28/paper/`.
+
+## AI Disclosure
+
+This repository and the accompanying manuscript were developed with the assistance
+of **Gemini 4 Neon** (for mathematical exploration, Python/Lean 4 code drafting,
+and manuscript editing). All mathematical proofs, code, and references were
+reviewed by the author, and every numerical inequality in the proofs is
+independently certified in 20-digit interval arithmetic via
+`Erdos28/certificates/verify_certificates_iv.py`.
