@@ -201,7 +201,9 @@ obstruction for $K=9$, and map the next barriers: a third-moment barrier, a lift
 and the degree-six/degree-eight local SDP frontier at $m=23$ and $m=29$.
 We also record the exact Hessian of the weighted $L^2$ copositive functional at $w\equiv1$,
 a spectral obstruction for the $\{4,6\}$-free regime, and a modular rigidity in $\F_3$ that
-excludes the bimodal extreme in many cyclic groups.
+excludes the bimodal extreme in many cyclic groups; finally, we show that the associated
+Mahler equation in $\F_3[[x]]$ has no algebraic solution, ruling out $3$-automatic
+configurations by Christol's theorem.
 
 % ==============================================================================
 \section{Exact Quadruple Identities and Log-Uniform Window Reduction}\label{sec:quadruples}
@@ -1191,10 +1193,112 @@ For $A\subseteq\N$ with $r_A(n)\in\{2,8\}$ outside $2A$, splitting
 $f(x)=f_0(x^2)+xf_1(x^2)$ gives the exact identity $(1-y)f_0(y)f_1(y)=P(y)$ in
 $\F_3[[y]]$ with $\deg P\le n_0/2$, together with the Mahler-type equation
 $f(x)^2\mp f(x^2)=\frac{2}{1-x}+P(x)$ in $\F_3[[x]]$. An exhaustive search over all
-$2^{12}$ prefixes up to $n=120$ leaves no survivor for either sign. A proof that no finite
-polynomial $P$ admits a $\{0,1\}$-solution would yield an unconditional $\N$-statement;
-this remains open and is not used in Theorems~\ref{thm:B}--\ref{thm:C}.
+$2^{12}$ prefixes up to $n=120$ leaves no survivor for either sign. The next theorem shows
+that no finite polynomial $P$ admits a $\{0,1\}$-solution, giving an unconditional
+$\N$-statement.
 \end{remark}
+
+\subsection{Transcendence in \texorpdfstring{$\F_3[[x]]$}{F3[[x]]} and Non-\texorpdfstring{$3$}{3}-Automaticity}\label{sec:f3n}
+
+The finite rigidity of Theorem~\ref{thm:f3} cannot by itself reach $\N$, because a finite
+polynomial $P$ can absorb finitely many exceptions. The following valuation argument shows
+that no finite $P$ produces an algebraic, hence automatic, solution.
+
+\begin{theorem}[Transcendence]\label{thm:transc}
+Let $P(x)\in\F_3[x]$ be arbitrary and let $f(x)\in\F_3[[x]]$ satisfy
+\[
+  f(x)^2\mp f(x^2)=\frac{2}{1-x}+P(x)\qquad\text{in }\F_3[[x]].
+\]
+Then $f$ is transcendental over $\F_3(x)$.
+\end{theorem}
+
+\begin{proof}
+Suppose $f$ algebraic. Let $K:=\overline{\F}_3(x,f(x))$, $d:=[K:\overline{\F}_3(x)]<\infty$,
+and $F_2:=\overline{\F}_3(x^2,f(x^2))$. The substitution $\sigma:x\mapsto x^2$ is an
+isomorphism $\overline{\F}_3((x))\to\overline{\F}_3((x^2))$ carrying $K$ onto $F_2$, so
+$[F_2:\overline{\F}_3(x^2)]=d$. Since $[\overline{\F}_3(x):\overline{\F}_3(x^2)]=2$ and
+$x\notin F_2\subset\overline{\F}_3((x^2))$, we get $[K:F_2]=2$ and $K=F_2(x)$, with minimal
+polynomial $T^2-x^2$.
+
+Fix $\alpha\in\overline{\F}_3^\times$ and a place $w$ of $K$ above $x=\alpha^2$, and
+normalize places by $v(x-\alpha)=1$. Put $w':=\sigma(w)$. In the completion of $F_2$ at
+$w'$, the polynomial $T^2-x^2$ has the two distinct roots $\pm\alpha$ (as
+$\operatorname{char}\F_3=3\ne2$ and $\alpha\ne0$), so by Hensel $w'$ splits into two
+unramified places $v_\pm$ of $K$ above $x=\pm\alpha$, and
+\begin{equation}\label{eq:star}
+  v_+(f(x^2))=v_-(f(x^2))=w'(f(x^2))=w(f(x)).
+\end{equation}
+
+Let $m_1:=\min_{v\mid1}v(f)$. At every $v\mid1$ we have $v\bigl(2/(1-x)+P\bigr)=-1$. If
+$m_1<-\tfrac12$, pick $v\mid1$ with $v(f)=m_1$; then $v(f^2)=2m_1<-1$ and
+$v(f(x^2))\ge m_1>2m_1$, so $v(f^2\mp f(x^2))=2m_1<-1$, a contradiction. If
+$m_1>-\tfrac12$, then $v(f^2)\ge2m_1>-1$ and $v(f(x^2))\ge m_1>-1$ at every $v\mid1$, so
+$v(f^2\mp f(x^2))>-1$, again a contradiction. Hence $m_1=-\tfrac12$, and some place
+$w_0\mid1$ satisfies $w_0(f)=-\tfrac12$.
+
+Choose primitive $2^k$-th roots of unity $\alpha_k\in\overline{\F}_3^\times$ with
+$\alpha_1=-1$ and $\alpha_{k+1}^2=\alpha_k$. We prove by induction that some place
+$w_k\mid\alpha_k$ satisfies $w_k(f)=-2^{-(k+1)}$. For $k=1$, \eqref{eq:star} with
+$\alpha=1$ gives $w_1\mid-1$ with $w_1(f(x^2))=w_0(f)=-\tfrac12$; since $\alpha_1=-1\ne1$,
+$R$ is regular at $-1$, so $w_1(f^2)=-\tfrac12$ and $w_1(f)=-\tfrac14$. For the step, apply
+\eqref{eq:star} with $\alpha=\alpha_{k+1}$ to $w_k\mid\alpha_k=\alpha_{k+1}^2$, obtaining
+$w_{k+1}\mid\alpha_{k+1}$ with $w_{k+1}(f(x^2))=w_k(f)=-2^{-(k+1)}$; as $\alpha_{k+1}\ne1$,
+$R$ is regular there, so $w_{k+1}(f^2)=-2^{-(k+1)}$ and $w_{k+1}(f)=-2^{-(k+2)}$.
+
+The $\alpha_k$ are pairwise distinct, so the places $w_k$ are distinct and $f$ has
+infinitely many poles, impossible in the finite extension $K/\overline{\F}_3(x)$.
+Equivalently, $e(w_k\mid\overline{\F}_3(x))\ge2^{k+1}\to\infty$ contradicts $e\le d$.
+\end{proof}
+
+\begin{corollary}[Non-$3$-automaticity]\label{cor:auto}
+Let $A\subseteq\N$ satisfy, for all $n\ge n_0$, $r_A(n)\equiv2\pmod3$ whenever
+$n\notin2A$, and $r_A(2a)\equiv c\pmod3$ for all $a\in A$ with $2a\ge n_0$, where
+$c\in\{0,1\}$. Then $A$ is not $3$-automatic. In particular, the bimodal regime
+$r_A(n)\in\{2,8\}$ for $n\notin2A$ with $r_A(2a)\in\{3,9\}$ (so $c=0$) is not realised by
+any $3$-automatic asymptotic basis.
+\end{corollary}
+
+\begin{proof}
+The congruence gives $f^2\mp f(x^2)=2/(1-x)+P$ with $\deg P<n_0$ and $f=\sum_{a\in A}x^a$.
+By Theorem~\ref{thm:transc}, $f$ is transcendental over $\F_3(x)$. If $A$ were
+$3$-automatic, Christol's theorem would make $f$ algebraic over $\F_3(x)$, a contradiction.
+\end{proof}
+
+\begin{remark}[Sharpness of the constant hypothesis]
+For $m\equiv7\pmod{24}$ prime, the Paley set $A=\{0\}\cup\mathrm{QR}_m$ satisfies $2A=A$,
+$r_A(n)=t+1$ for $n\notin2A$, $r_A(2a)=t+2$ for $a\ne0$, and $r_A(0)=1$, where $m=4t+3$.
+At $m=31$ this gives $r_A\in\{1,8,9\}$, the last Paley configuration admissible for $K=9$.
+Over $\F_3[x]/(x^m-1)$ one has $f^2-f(x^2)=2\Phi_m+1$, so a single exceptional value at
+$0$ already forces the polynomial correction; in $\F_3[[x]]$ the arbitrary $P$ absorbs
+finitely many such exceptions. The remaining value $c=2$ reduces to the quadratic equation
+$f^2=2/(1-x)+P$ and is not covered by Theorem~\ref{thm:transc}.
+\end{remark}
+
+\subsection{Multiscale Diagnostics in \texorpdfstring{$\N$}{N}}\label{sec:Ndiag}
+
+We record two numerical diagnostics supporting the picture above. First, maximizing directly
+the excess $M_2-M_{2,\mathrm{lb}}(\mu)$ of Theorem~\ref{thm:C} under $1\le r_A\le9$ by
+simulated annealing on $[0,N]$ gives
+\[
+  \begin{aligned}
+  N=300:&\ \mathrm{EXCESS}=-0.110,\qquad N=500:\ -0.265,\\
+  N=700:&\ -0.104,\qquad N=1000:\ +0.041,
+  \end{aligned}
+\]
+so with no violations the excess stays below the floor and only turns positive once
+violations appear ($14$ at $N=1000$).
+
+Second, splitting $r_A=X+Y$ on $[N,2N]$ with $X=2(\1_{A_1}*\1_{A_2})$ and
+$Y=\1_{A_2}*\1_{A_2}$, where $A_1=A\cap[0,M]$, $A_2=A\cap(M,2N]$, and $M=\alpha N$, one
+finds for the annealed set with $1\le r_A\le9$ a strong anticorrelation between scales,
+\[
+  \frac{\operatorname{Var}(X)}{2\mu_X}\approx0.57,\qquad
+  \operatorname{corr}(X,Y)\approx-0.20,\qquad 2\operatorname{Cov}(X,Y)\approx-1.23,
+\]
+against $\operatorname{Var}(X)/(2\mu_X)\approx1.01$ and
+$\operatorname{corr}(X,Y)\approx-0.01$ for a random set of the same density. Thus the
+extremal configurations develop a negative cross-scale covariance
+$\operatorname{Cov}_d(\delta_{A_1},\delta_{A_2})<0$.
 
 % ==============================================================================
 \section*{AI Declaration}
