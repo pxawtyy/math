@@ -71,9 +71,10 @@ interval arithmetic (\texttt{mpmath.iv}), with the algebraic and analytic core f
 Finally, we prove an exact barrier showing why $\limsup r_A(n) \ge 8$ is the natural ceiling of the
 purely $L^2$ quadruple paradigm, and we derive an exact $L^p$ generalization of the Dirichlet-energy
 identity for all $p \ge 2$ together with a holomorphic $L^4$ obstruction for $K=9$. Along the way we
-obtain an exact $p=3$ closed form and an $L^p$ Bessel asymmetry, and isolate the next obstructions:
+obtain an exact $p=3$ closed form and an $L^p$ Bessel asymmetry, prove a universal closed
+$L^p$ inequality valid for every $p\ge3$, and isolate the next obstructions:
 a third-moment barrier, a lifted Singer dual barrier, and the degree-six/degree-eight local SDP
-frontier at $m=23$.
+frontier at $m=23$ and $m=29$.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A38, 90C22}
@@ -193,9 +194,12 @@ Finally, in Section~\ref{sec:beyond} we investigate the natural boundary of this
 an infinite deterministic sequence $A = \{\lfloor \frac{\pi}{4\mu}(k+\pi)^2 \rfloor\}$ achieving
 $V/\mu \approx 0.823 < 0.9444 = \frac{4.25}{4.5}$, proving that no purely $(\mu,V)$ argument can establish
 $\limsup r_A(n) \ge 10$. We then establish an exact $L^p$ generalization of our Dirichlet-energy identity
-for all $p \ge 2$, including a closed $p=3$ form and a Bessel asymmetry, isolate the structural $L^4$
+for all $p \ge 2$, including a closed $p=3$ form and a Bessel asymmetry, deduce a universal
+closed $L^p$ inequality for every $p\ge3$, isolate the structural $L^4$
 obstruction for $K=9$, and map the next barriers: a third-moment barrier, a lifted Singer dual barrier,
-and the degree-six/degree-eight local SDP frontier at $m=23$.
+and the degree-six/degree-eight local SDP frontier at $m=23$ and $m=29$.
+We also record the exact Hessian of the weighted $L^2$ copositive functional at $w\equiv1$
+and a spectral obstruction for the $\{4,6\}$-free regime.
 
 % ==============================================================================
 \section{Exact Quadruple Identities and Log-Uniform Window Reduction}\label{sec:quadruples}
@@ -764,6 +768,75 @@ $\rho(x)\,dx=\sqrt{\mu/(\pi x)}\,dx$ gives
 for $p=2,\dots,6$. This Bessel asymmetry at the boundary $x=0$ shows that no
 direct symmetrization of the off-diagonal terms can avoid an $O(\mu^p)$ loss.
 
+\subsection{A Universal Closed \texorpdfstring{$L^p$}{Lp} Inequality for All \texorpdfstring{$p\ge3$}{p>=3}}\label{sec:Lpuniversal}
+
+The closed $p=3$ form is the first member of a family indexed by $p$. Fix $p\ge2$ and a
+$2p$-tuple $(a_1,\dots,a_p,b_1,\dots,b_p)\in A^{2p}$ with $a_i+b_i=n$. Put
+$x:=\sum_{i=1}^p a_i$, $y:=\sum_{i=1}^p b_i=pn-x$, and
+$D^2:=\frac{1}{p-1}\sum_{1\le i<j\le p}(a_i-a_j)^2$. Multiplying the two identities of
+Proposition~\ref{prop:Lp} by $pt$ and $4pt^3$, respectively, and averaging against $dt/t$,
+each tuple contributes the kernels
+\begin{equation}\label{eq:ApCp}
+  A_p:=\frac1n,\qquad
+  C_p:=\frac{8}{p^2n^3}\Bigl(x(pn-x)+\frac1{p-1}\sum_{1\le i<j\le p}(a_i-a_j)^2\Bigr),
+\end{equation}
+and a direct expansion using $x+y=pn$ gives
+\begin{equation}\label{eq:4ApCp}
+  4A_p-C_p=\frac{4p\,(x^2+y^2-2D^2)}{(x+y)^3}\ge0.
+\end{equation}
+
+Group the $p$-tuples by the partition of $\{1,\dots,p\}$ according to equality of
+coordinates. If the distinct values $\tilde a_1,\dots,\tilde a_m\in A$ occur with
+multiplicities $\mathbf w=(w_1,\dots,w_m)$, $\sum_{r=1}^m w_r=p$, write
+$S_2(\mathbf w):=\sum_{r=1}^m w_r^2$. Let $C_m$ denote the all-distinct kernel $C_p$ with
+$p=m$ and $w_r\equiv1$, and let $\bar C_p(\mathbf w)$ be the average of $C_p$ over the
+$m!$ assignments of the multiset $\{w_1,\dots,w_m\}$ to $(\tilde a_1,\dots,\tilde a_m)$.
+
+\begin{lemma}[Partition defect]\label{lem:partition}
+For all real $\tilde a_1,\dots,\tilde a_m$ and all multiplicities $\mathbf w$ with
+$\sum_r w_r=p\ge m\ge2$,
+\begin{equation}\label{eq:partition}
+  C_m(\tilde a_1,\dots,\tilde a_m;n)-\bar C_p(\mathbf w;\tilde a_1,\dots,\tilde a_m;n)
+  =\frac{8\,(S_2(\mathbf w)-p)}{m(m-1)\,p(p-1)\,n^3}\sum_{1\le r<s\le m}(\tilde a_r-\tilde a_s)^2\ge0.
+\end{equation}
+\end{lemma}
+
+Summing \eqref{eq:partition} over all distinct tuples and all partitions of $p$ into $m$
+blocks, and using $\sum_{m=1}^p S(p,m)F_m=M_p$ with $S(p,m)$ the Stirling numbers, the
+aggregate defects
+\[
+  \Delta_{m,p}:=\frac{1}{\log B}\sum_{\pi\in\Pi(p,m)}\sum_{\text{distinct}}
+  \bigl[C_m-\bar C_p(\mathbf w(\pi))\bigr]\ge0
+\]
+are nonnegative. Writing $F_m:=\E[r_A(n)^{\underline m}]$ for the falling factorial and
+$E_m$ for the corresponding average of $C_m$, \eqref{eq:4ApCp} gives $E_m\le4F_m$.
+
+\begin{theorem}[Universal closed $L^p$ inequality]\label{thm:Lpuniversal}
+For every $A\subseteq\N$ and every integer $p\ge3$,
+\begin{equation}\label{eq:Lpuniv}
+  M_p-(2^{p-1}-1)M_2+3(2^{p-2}-1)\mu-(2^{p-2}-1)E_{\mathrm{osc}}
+  \;\ge\;\frac{2^{p-2}-1}{2}\,\mu^2,
+\end{equation}
+equivalently $\dfrac{M_p-M_2}{2^{p-2}-1}\ge 2M_2-3\mu+E_{\mathrm{osc}}+\tfrac12\mu^2$.
+The inequality is sharp at $r_A\equiv2$ for every $p\ge3$.
+\end{theorem}
+
+\begin{proof}
+Decompose the $2p$-tuples by the partition of $\{1,\dots,p\}$ into $m$ equal-coordinate
+blocks. The two averaged identities of Proposition~\ref{prop:Lp} give
+\[
+  2M_p=(\mu+E_{\mathrm{osc}})+(2^{p-1}-1)E_2-64(2^{p-2}-1)J_1
+  +\sum_{m=3}^p\bigl(S(p,m)E_m-\Delta_{m,p}\bigr),
+\]
+where $E_2=2M_2-\mu-E_{\mathrm{osc}}$ and
+$J_1:=\frac{1}{\log B}\sum_{d\ge1}\frac1d\langle\nu_d,(u+v)^{-3}\nu_d\rangle
+\ge\langle\sigma_0,(u+v)^{-3}\sigma_0\rangle\mu^2=\frac1{64}\mu^2$.
+By Lemma~\ref{lem:partition}, $\Delta_{m,p}\ge0$; by \eqref{eq:4ApCp}, $E_m\le4F_m$; and
+$\sum_{m=3}^p S(p,m)F_m=M_p-\mu-(2^{p-1}-1)(M_2-\mu)$. Substituting these three bounds
+and simplifying, with $2^{p-1}-2=2(2^{p-2}-1)$, yields \eqref{eq:Lpuniv}. Sharpness at
+$r_A\equiv2$ follows from $M_p=2^p$, $\mu=2$, $E_{\mathrm{osc}}=0$.
+\end{proof}
+
 \subsection{Holomorphic \texorpdfstring{$L^4$}{L4} Obstruction for \texorpdfstring{$K=9$}{K=9}}
 Extending \eqref{eq:I1} to complex $w = z^2 \in \D$ with $g_d(w) := \sum_{b \in B_d} w^b$ gives
 \[
@@ -833,7 +906,7 @@ $0\le g\le1$ and $g^2=g$ are both essential: relaxing either one produces a
 $\{2,8\}$-valued convolution. Matching both would require
 $t=9/5\notin\N$.
 
-\subsection{Degree-Six and Degree-Eight Frontier at \texorpdfstring{$m=23$}{m=23}}
+\subsection{Degree-Six and Degree-Eight Frontier at \texorpdfstring{$m=23$}{m=23} and \texorpdfstring{$m=29$}{m=29}}
 The next obstruction is already visible in high-precision SDP computations on
 $\Z/m\Z$. At the first prime where the second-moment interval bound crosses
 the threshold, $m=23$ with $k=10$, the Lasserre level-3 relaxation (degree $6$
@@ -900,6 +973,132 @@ total. Thus the multi-sum degree-$\ge8$ coupling predicted
 above is exactly what the SOS hierarchy needs, and at $m=23$ it already closes
 the $k=10,11$ cases with a wide margin. These SDP computations remain
 diagnostic and are not used in the proof of Theorems~\ref{thm:B}--\ref{thm:C}.
+
+The same hierarchy, scaled to the next prime, settles the degree-$8$ layer at $m=29$.
+At $k=11$ the reduced certificate formed by $L_3(h_1)+L_3(h_2)+L_2(h_3)$ alone already
+certifies infeasibility, with dual margin $2F^*-\text{box error}=9.77\times10^{-6}$
+(and $5.19\times10^{-6}$ at a different penalty weight); both are positive, so the
+degree-$8$ relaxation is infeasible. At $k=12$ the relaxation remains feasible even after
+adjoining the localizer $L_2(h_4)$ with $h_4=4g_0-Q_0$: the objective decays to
+$1.8\times10^{-15}$ at two penalty weights, so $L_2(h_4)$ does not close the gap.
+
+An exact CP-SAT computation, using the lossless reduction by $\operatorname{Aff}(\Z/29\Z)$,
+identifies the true combinatorial threshold. It proves that $c_{4,6}=0$ is infeasible for
+$k=11,12,13,14$ and feasible for $k=15$; the explicit witness at $k=15$ satisfies
+$r_A(n)\in\{1,7,8,9\}$ for all $n$. Table~\ref{tab:m29deg8} summarizes the comparison.
+Thus $k-8\le3$ is exactly the reach of the degree-$8$ hierarchy, not the combinatorial
+threshold; the relaxation gap at $k=12$ requires a higher Lasserre level.
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+$k$ & exact CP-SAT ($c_{4,6}=0$) & degree-$8$ SOS & dual margin \\
+\midrule
+$11$ & infeasible & infeasible & $+9.77\times10^{-6}$ \\
+$12$ & infeasible & feasible (gap) & --- \\
+$13$ & infeasible & not tested & --- \\
+$14$ & infeasible & not tested & --- \\
+$15$ & feasible (witness) & not tested & --- \\
+\bottomrule
+\end{tabular}
+\caption{Degree-$8$ layer at $m=29$. The SOS column uses the reduced certificate
+$L_3(h_1)+L_3(h_2)+L_2(h_3)$ (plus $L_2(h_4)$ at $k=12$). At $k=12$ the relaxation is
+feasible although the exact problem is not, so the gap closes only at a higher Lasserre
+level. The witness at $k=15$ has all representation values in $\{1,7,8,9\}$.}
+\label{tab:m29deg8}
+\end{table}
+
+\subsection{Weighted \texorpdfstring{$L^2$}{L2} Copositive Hessian}\label{sec:hessian}
+
+The copositive decomposition of Section~\ref{sec:kernel} can be probed by nonnegative
+weights $w:A\to\R_{\ge0}$. We record the exact Hessian of the weighted second moment at
+$w\equiv1$. Let $A\subseteq\Z/m\Z$ with $M=|A|$ and $\mu=M^2/m$, and for $h\in\Z/m\Z$ set
+\[
+  \delta_A(h):=|A\cap(A-h)|=\#\{(x,y)\in A^2:x-y=h\},\qquad
+  r_A(n):=\#\{(a,b)\in A^2:a+b=n\}.
+\]
+Writing $a_1,\dots,a_M$ for the elements of $A$, define
+\[
+  (B_1)_{ij}:=\frac1m\delta_A(a_i-a_j),\qquad
+  (B_2)_{ij}:=\frac1m r_A(a_i+a_j),\qquad
+  H_A:=M(4B_1+2B_2).
+\]
+
+\begin{lemma}[Hessian at $w\equiv1$]\label{lem:hessian}
+$B_1=V^TV\succeq0$, where $V$ has columns $m^{-1/2}\1_{A+a_i}$. For
+$w(a)=1+\varepsilon\phi(a)$ with $\sum_{a\in A}\phi(a)=0$ and
+$\frac1M\sum_{a\in A}\phi(a)^2=1$, and $\psi:=\phi/\sqrt M\in\1^\perp$ of unit norm,
+\[
+  \frac12\left.\frac{d^2}{d\varepsilon^2}\right|_{\varepsilon=0}
+  \frac1m\sum_{n}r_w(n)^2=\psi^T H_A\psi .
+\]
+Moreover, with $M_2:=\frac1m\sum_n r_A(n)^2$ and
+$\bar r_{2A}:=\frac1M\sum_{a\in A}r_A(2a)$,
+\[
+  \operatorname{Tr}\bigl(H_A|_{\1^\perp}\bigr)=4M\mu+2\mu\bar r_{2A}-6M_2,
+  \qquad
+  \bar\lambda\bigl(H_A|_{\1^\perp}\bigr)=4\mu+O(M^{-1}).
+\]
+\end{lemma}
+
+Table~\ref{tab:hessian} evaluates $H_A$ on random sets of density $\mu\approx4.5$, with
+one seed at each modulus. At $m=4001$ the smallest eigenvalue exceeds the copositive
+threshold $\frac{16}{7}\mu$, so $w\equiv1$ is a strict local minimizer of the weighted
+functional; for the smaller moduli it is not yet. The negative part is carried by $2B_2$,
+whose eigenvalue shrinks in magnitude with $m$, while $4B_1\succeq0$ dominates.
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{lccccccc}
+\toprule
+$m$ & $M$ & $\mu$ & $\tfrac{16}{7}\mu$ & $\lambda_{\min}(4MB_1)$ & $\lambda_{\min}(2MB_2)$
+  & $\lambda_{\min}(H_A)$ & $\operatorname{med}$ \\
+\midrule
+$101$  & $21$  & $4.366$ & $9.980$  & $6.546$  & $-9.447$ & $5.754$  & $11.525$ \\
+$503$  & $48$  & $4.581$ & $10.470$ & $9.063$  & $-6.950$ & $8.480$  & $14.874$ \\
+$1511$ & $82$  & $4.450$ & $10.172$ & $10.581$ & $-5.936$ & $9.625$  & $15.836$ \\
+$4001$ & $134$ & $4.488$ & $10.258$ & $12.195$ & $-4.543$ & $11.172$ & $16.566$ \\
+\bottomrule
+\end{tabular}
+\caption{Hessian $H_A=M(4B_1+2B_2)$ on random sets, restricted to $\1^\perp$, with
+$\mu=M^2/m$. The copositive threshold for the coefficient of $\varepsilon^2$ is
+$\frac{16}{7}\mu$. The entries are numerical eigenvalues of the matrix in
+Lemma~\ref{lem:hessian}.}
+\label{tab:hessian}
+\end{table}
+
+Consequently, on pseudo-random sets the weighted $L^2$ copositive machine does not by
+itself close $K=9$: $w\equiv1$ is a local minimum in the large-$m$ regime, and the gain
+from nonuniform weights is limited by the threshold $\frac{16}{7}\mu$. We also observed
+numerically that lifted Singer difference sets give $\lambda_{\min}(H_A)=0$ to machine
+precision, because a nontrivial character of the lift subgroup annihilates
+$\phi*\1_A$; this anti-periodicity effect is not used in the proofs of
+Theorems~\ref{thm:B}--\ref{thm:C}.
+
+\subsection{Spectral Anatomy of \texorpdfstring{$p_{4,6}$}{p4,6} Extremizers}\label{sec:p46}
+
+Finally we record a numerical obstruction for the $\{4,6\}$-free regime. In
+$\Z/m\Z$ with $1\le r_A\le9$ and $c_{4,6}=0$, the fraction of residues with
+$r_A(n)\in\{4,6\}$ cannot be driven to zero while keeping a flat spectrum: the extremizers
+of $\min p_{4,6}$ found by simulated annealing have an almost flat Fourier transform, with
+\[
+  \E_{\xi\ne0}\Bigl[\bigl(|\hat\1_A(\xi)|^2/k\bigr)^2\Bigr]\in[1.02,\,1.30]
+  \qquad (48\le m\le307),
+\]
+whereas the bimodal extreme $\{2,8\}$ requires $1.944$. In $\N$ on $[0,600]$ the best
+annealed set has $|A|=67$ and even-part fraction $0.5372$. These finite cyclic fractions
+are not comparable to the Abel-density threshold $0.4835$ of Theorem~\ref{thm:C}; the
+invariant statement is the spectral collapse.
+
+For the boolean curvature of $S_8=\{n:r_A(n)=8\}$ under the constraint
+$R_1(S):=(\E|\hat\1_S|)^2/\E|\hat\1_S|^2\le0.5143$, annealing gives
+$\operatorname{Kurt}(S)\ge3.88$ at $m=101$ and $\ge3.78$ at $m=251$, far above the
+log-convexity bound $1.944$ and the random-set value $2$. Thus the concentration forced by
+$|f|^2\approx6|G_{S_8}|$ forces $S_8$ away from both a Gaussian and a bimodal spectral
+profile on the boolean cube.
 
 % ==============================================================================
 \section*{AI Declaration}
