@@ -10,6 +10,7 @@
   pdfkeywords={Erdos-Turan conjecture, additive bases, representation function, copositive programming, Dirichlet energy, interval arithmetic}
 }
 \usepackage[margin=1.1in]{geometry}
+\raggedbottom
 \setlength{\emergencystretch}{2em}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -841,15 +842,64 @@ feasible with $F^*=1.4\times10^{-27}$; adding the cubic inequality
 $R_0(R_0-1)(R_0-4)\le0$ lowers the optimum to $7.5\times10^{-28}$, although
 CP-SAT proves infeasibility in $1.34$ s. Extending the hierarchy by the
 symmetric pair block of degree $8$ supported at the single sum $n=0$ does not
-remove the feasibility: for $k=10,11$ the optima are
-$9.7\times10^{-28}$ and $4.1\times10^{-28}$, respectively. The diagnosis is
-structural: variables of degree $7$--$8$ supported at one sum $n=0$ reproduce
-the local marginal on $\{2,8\}$ and translation invariance up to degree $6$,
-but do not couple the quadratic defects $q_{n_1}$ and $q_{n_2}$ for
-$n_1\ne n_2$. A proof of
-$\limsup r_A(n)\ge10$ must therefore combine $g^2=g$ with a multi-sum
-degree-$\ge8$ coupling. These SDP computations are diagnostic and are not used
-in the proof of Theorems~\ref{thm:B}--\ref{thm:C}.
+remove the feasibility: for $k=10,11$ the optima remain at machine zero (below
+$10^{-26}$). The pair block therefore reproduces the local marginal on
+$\{2,8\}$ and translation invariance up to degree $6$, but it does not couple
+the quadratic defects $q_{n_1}$ and $q_{n_2}$ for $n_1\ne n_2$.
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+ & $k=10$ & $k=11$ \\
+\midrule
+$F^*$                                 & $3.784\times10^{-3}$ & $1.385\times10^{-3}$ \\
+$2F^*$                                & $7.568\times10^{-3}$ & $2.769\times10^{-3}$ \\
+box error                             & $3.137\times10^{-6}$ & $1.371\times10^{-6}$ \\
+dual margin                           & $7.565\times10^{-3}$ & $2.768\times10^{-3}$ \\
+\midrule
+$L_3(h_1)$ energy                     & $67.6\%$             & $32.3\%$ \\
+$L_3(h_2)$ energy                     & $20.1\%$             & $57.5\%$ \\
+$L_2(h_3)$ energy, $h_3=Q_0+2g_0$     & $12.1\%$             & $10.1\%$ \\
+$M_3$ energy                          & $0.13\%$             & $0.12\%$ \\
+$M_{\mathrm{pair}}$ energy            & $<10^{-3}\%$         & $<10^{-3}\%$ \\
+global Fourier energy                 & $<10^{-3}\%$         & $<10^{-3}\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Degree-$8$ multi-sum SOS certificate at $m=23$. Top: objective, box
+error, and rigorous dual margin $2F^*-\text{box error}$. Bottom: fraction
+$\|Z_b\|_F^2/(2F^*)$ of the dual energy by block family, with
+$Q_0=(R_0-1)(R_0-4)$. Negative margins would be inconclusive; both margins are
+positive.}
+\label{tab:m23deg8}
+\end{table}
+
+Coupling those defects at degree $8$ does suffice. Augment the level-3 moment
+matrix by the degree-$8$ localizer blocks $L_3(h_1)$ and $L_3(h_2)$, where
+\[
+  h_1=R_0+g_0-1,\qquad h_2=4-R_0,
+\]
+$g_i=\1_{i\in A}$, $g_0=\1_{0\in A}$,
+$R_0=\sum_{i=1}^{(m-1)/2}g_ig_{-i}$ is the quadratic pair count, and the SOS
+multipliers range over all monomials of degree at most $3$ (so that distinct
+sums are coupled). These localizers encode $1\le r_A(0)\le 9$ together with
+the vanishing of the $\{4,6\}$ coefficient at $n=0$. The convex
+distance-to-PSD objective then acquires the values $F^*=3.784\times10^{-3}$ at
+$k=10$ and $F^*=1.385\times10^{-3}$ at $k=11$. The associated dual multipliers
+$Z_b\succeq0$ give the bounds $2F^*=7.568\times10^{-3}$ and
+$2.769\times10^{-3}$, while the box error
+$\max_{0\le y\le1}\langle w,y-y^*\rangle$ is at most $3.14\times10^{-6}$ and
+$1.37\times10^{-6}$. The dual margins are therefore $7.565\times10^{-3}$ and
+$2.768\times10^{-3}$, both positive, so the degree-$8$ relaxation is infeasible
+in the two cases. Table~\ref{tab:m23deg8} records the energy distribution: the
+certificate is carried almost entirely by the $L_3(h_1)$ and $L_3(h_2)$
+blocks (with $L_2(h_3)$ contributing the remainder), while the pair block and
+the global multi-sum Fourier block contribute less than $10^{-3}$ of the
+total. Thus the multi-sum degree-$\ge8$ coupling predicted
+above is exactly what the SOS hierarchy needs, and at $m=23$ it already closes
+the $k=10,11$ cases with a wide margin. These SDP computations remain
+diagnostic and are not used in the proof of Theorems~\ref{thm:B}--\ref{thm:C}.
 
 % ==============================================================================
 \section*{AI Declaration}
