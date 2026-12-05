@@ -75,7 +75,10 @@ identity for all $p \ge 2$ together with a holomorphic $L^4$ obstruction for $K=
 obtain an exact $p=3$ closed form and an $L^p$ Bessel asymmetry, prove a universal closed
 $L^p$ inequality valid for every $p\ge3$, and isolate the next obstructions:
 a third-moment barrier, a lifted Singer dual barrier, and the degree-six/degree-eight local SDP
-frontier at $m=23$ and $m=29$.
+frontier at $m=23$ and $m=29$. We also prove a universal transcendence theorem for the
+Mahler equation $f(x)^2+\varepsilon f(x^2)=R(x)$ with simple poles over $\overline{\F}_p$,
+a Cartier--Vandermonde lower bound for algebraic square roots in $\F_p[[x]]$, and extend
+the $\F_3$ modular rigidity from $243$ to $262$ of the $301$ primes $m\le2000$.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A38, 90C22}
@@ -201,9 +204,9 @@ obstruction for $K=9$, and map the next barriers: a third-moment barrier, a lift
 and the degree-six/degree-eight local SDP frontier at $m=23$ and $m=29$.
 We also record the exact Hessian of the weighted $L^2$ copositive functional at $w\equiv1$,
 a spectral obstruction for the $\{4,6\}$-free regime, and a modular rigidity in $\F_3$ that
-excludes the bimodal extreme in many cyclic groups; finally, we show that the associated
-Mahler equation in $\F_3[[x]]$ has no algebraic solution, ruling out $3$-automatic
-configurations by Christol's theorem.
+excludes the bimodal extreme for $262$ of the $301$ primes $m\le2000$. Finally, we prove a
+universal Mahler transcendence theorem in $\F_p[[x]]$ and a Cartier--Vandermonde support
+bound, ruling out $p$-automatic configurations by Christol's theorem \cite{Christol1980}.
 
 % ==============================================================================
 \section{Exact Quadruple Identities and Log-Uniform Window Reduction}\label{sec:quadruples}
@@ -1155,9 +1158,64 @@ $\tilde f\equiv x^s+c\Phi_m$ (or $c\Phi_m$), whose $\{0,1\}$-solutions satisfy
 $|A|\in\{0,1,m-1,m\}$.
 \end{proof}
 
-For $5\le m\le2000$, case~(1) covers all $153$ primes $m\equiv2\pmod3$ and case~(2) a
-further $90$ of the $148$ primes $m\equiv1\pmod3$, for a total of $243$ of the $301$ primes
-in that range.
+The same Fourier analysis covers a subgroup of index two.
+
+\begin{proposition}[Index-two extension]\label{prop:index2}
+Let $m\equiv1\pmod3$ be prime with $[\F_m^\times:\langle2,3\rangle]=2$ and $G(m)=m$.
+Then no $A\subset\Z/m\Z$ with $1<|A|<m-1$ satisfies $r_A(n)\equiv2\pmod3$ for all
+$n\notin2A$ with $r_A(2a)\bmod3$ constant on $2A$.
+\end{proposition}
+
+\begin{proof}
+Since $\langle2,3\rangle$ has index two, it is the subgroup $\mathrm{QR}_m$ of squares,
+so $2,3\in\mathrm{QR}_m$. As $m\equiv1\pmod3$, $2\in\mathrm{QR}_m$ forces
+$m\equiv\pm1\pmod8$ and $3\in\mathrm{QR}_m$ forces $m\equiv\pm1\pmod{12}$, whence
+$m\equiv1\pmod{24}$. Thus $-1\in\mathrm{QR}_m$, and the quadratic Gauss sum
+$\tau=\sum_t(\frac tm)\zeta^t$ satisfies $\tau^2=(\frac{-1}m)m=m$ in $\Z[\zeta]$.
+Reducing modulo $3$ gives $\tau^2\equiv m\equiv1$, so $\tau=\pm1$, and the periods
+$\eta_0=\sum_{t\in\mathrm{QR}}\zeta^t$, $\eta_1=\sum_{t\in\mathrm{NQR}}\zeta^t$ satisfy
+$\eta_0+\eta_1=-1$ and $\eta_0-\eta_1=\tau$, hence $\eta_0,\eta_1\in\{0,-1\}\subset\F_3$.
+
+Let $\hat f(t)=\sum_n f(n)\zeta^{nt}$ and choose $\tilde f=f$ or $-f$ so that
+$\hat{\tilde f}(2t)=\hat{\tilde f}(t)^2$ for $t\ne0$; this is possible because the two
+signs are exchanged by $\varepsilon\mapsto-\varepsilon$, and then
+$\tilde f^2-\tilde f(x^2)=2\Phi_m$. Frobenius gives
+$\hat{\tilde f}(3t)=\hat{\tilde f}(t)^3$, and since $G(m)=m$, iterating along
+$\langle2,3\rangle=\mathrm{QR}_m$ yields $\hat{\tilde f}(t)\in\langle\zeta\rangle$.
+Hence there are $s_0,s_1\in\Z/m\Z$, or one branch identically zero, with
+\[
+  \hat{\tilde f}(t)=\zeta^{s_0t}\quad(t\in\mathrm{QR}),\qquad
+  \hat{\tilde f}(t)=\zeta^{s_1t}\quad(t\in\mathrm{NQR}).
+\]
+Inverting the Fourier transform,
+\[
+  \tilde f(n)=\frac1m\Bigl(\sum_{t\in\mathrm{QR}}\zeta^{(s_0-n)t}
+  +\sum_{t\in\mathrm{NQR}}\zeta^{(s_1-n)t}\Bigr).
+\]
+For $d=s_j-n$ the inner sum equals $\eta_0$, $\eta_1$, or $(m-1)/2$ according as
+$d\in\mathrm{QR}$, $d\in\mathrm{NQR}$, or $d=0$. Thus $\tilde f(n)\in\{0,1,2\}$ for all
+$n$. If $s_0=s_1$, then
+$\tilde f(n)=\frac1m\sum_{t\ne0}\zeta^{(s_0-n)t}=\1_{n=s_0}-1$, so
+$|A|\in\{0,1,m-1,m\}$. If one branch vanishes, then $\tilde f$ is supported on a coset,
+so $|A|=(m-1)/2\equiv0\pmod3$; evaluating $\tilde f^2-\tilde f(x^2)=2\Phi_m$ at $x=1$
+gives $0\equiv2m\equiv2$, a contradiction. If $s_0\ne s_1$, the exact order-two
+cyclotomic numbers
+\[
+  N(d)=\#\{(x,y)\in\mathrm{QR}^2:x+y=d\}\in\Bigl\{\frac{m-5}4,\frac{m-1}4\Bigr\}
+  \quad(d\ne0)
+\]
+show that each of the three values $0,1,2$ is attained by $\tilde f(n)$ at least
+$(m-5)/4\ge17$ times for $m\ge73$, so $\tilde f$ is not $\{0,\pm1\}$-valued. Therefore
+$|A|\in\{0,1,m-1,m\}$, and no $A$ with $1<|A|<m-1$ exists.
+\end{proof}
+
+For $5\le m\le2000$, case~(1) covers all $153$ primes $m\equiv2\pmod3$, case~(2) a
+further $90$ of the $148$ primes $m\equiv1\pmod3$, and Proposition~\ref{prop:index2}
+$19$ more (the primes with $[\F_m^\times:\langle2,3\rangle]=2$ and $G(m)=m$, namely
+$73,193,241,313,433,457,673,1009,\dots,1993$), for a total of $262$ of the $301$ primes
+in that range. Both hypotheses are sharp: Table~\ref{tab:f3counter} lists exact
+counterexamples obtained by convolution in $\Z/m\Z$ when either $G(m)=m$ or the index
+bound is relaxed.
 
 Table~\ref{tab:f3} records an independent exhaustive/CP-SAT check of the weaker congruence
 alone, with $2A$ free and \emph{without} the bound $1\le r_A\le9$. The listed cases
@@ -1188,86 +1246,254 @@ $r_A$ ranging up to $15$.}
 \label{tab:f3}
 \end{table}
 
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{llccc}
+\toprule
+relaxed hypothesis & $m$ & $A$ & $|A|$ & $r_A\bmod3$ (outside / on $2A$) \\
+\midrule
+$G(m)>m$, index $1$ & $607$ & $\F_{607}^\times\setminus(\F_{607}^\times)^6$ & $505$ & $\{2\}\,/\,\{1\}$ \\
+ & $751$ & $\F_{751}^\times\setminus(\F_{751}^\times)^6$ & $625$ & $\{2\}\,/\,\{1\}$ \\
+index $3$, $G(m)=m$ & $439,727,997$ & $(\F_m^\times)^3$ & $(m-1)/3$ & $\{2\}\,/\,\{0\}$ \\
+index $3$, $G(m)=m$ & $499,643,1021,1093$ & $\F_m^\times\setminus(\F_m^\times)^3$ & $2(m-1)/3$ & $\{2\}\,/\,\{0\}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact cyclotomic counterexamples showing that neither $G(m)=m$ nor the index
+bound $[\F_m^\times:\langle2,3\rangle]\le2$ can be dropped. The representation ranges
+are $[404,427]$, $[500,524]$ in the first two rows, $[44,146]$, $[75,242]$, $[104,332]$
+for the cubes, and $[218,332]$, $[279,428]$, $[447,680]$, $[477,728]$ for the
+non-cubes.}
+\label{tab:f3counter}
+\end{table}
+
+\begin{remark}[The congruence without the bimodal bound]
+The mod-$3$ congruence alone, with $2A$ free, is not confined to the bimodal range. At
+$m=17$ it is infeasible for every $2\le k\le10$ and becomes feasible at $k=11$ (witness
+$A=\{0,1,2,4,5,7,8,10,14,15,16\}$, $r_A\in[5,9]$). For symmetric sets $A=-A$ with
+$m=2t^2+2t+1$ and $k=2t+1$, the exact condition $r_A(n)=2$ for $n\notin2A$ has solutions
+only at $m=5$ (two: $\{0,\pm1\}$ and $\{0,\pm2\}$) and $m=13$ (three, e.g.\
+$\{0,\pm1,\pm5\}$), and none at $m=25,41,61$.
+\end{remark}
+
 \begin{remark}[Towards $\N$]
 For $A\subseteq\N$ with $r_A(n)\in\{2,8\}$ outside $2A$, splitting
 $f(x)=f_0(x^2)+xf_1(x^2)$ gives the exact identity $(1-y)f_0(y)f_1(y)=P(y)$ in
 $\F_3[[y]]$ with $\deg P\le n_0/2$, together with the Mahler-type equation
 $f(x)^2\mp f(x^2)=\frac{2}{1-x}+P(x)$ in $\F_3[[x]]$. An exhaustive search over all
 $2^{12}$ prefixes up to $n=120$ leaves no survivor for either sign. The next theorem shows
-that no finite polynomial $P$ admits a $\{0,1\}$-solution, giving an unconditional
-$\N$-statement.
+that every formal solution---in particular every $\{0,1\}$-solution---is transcendental;
+combined with Christol's theorem \cite{Christol1980} this excludes all $3$-automatic configurations. The
+existence of a non-automatic $\{0,1\}$-solution, and hence the full $\N$-statement,
+remains open.
 \end{remark}
 
-\subsection{Transcendence in \texorpdfstring{$\F_3[[x]]$}{F3[[x]]} and Non-\texorpdfstring{$3$}{3}-Automaticity}\label{sec:f3n}
+\subsection{Algebraic Square Roots in \texorpdfstring{$\F_p[[x]]$}{Fp[[x]]}}\label{sec:cartier}
 
-The finite rigidity of Theorem~\ref{thm:f3} cannot by itself reach $\N$, because a finite
-polynomial $P$ can absorb finitely many exceptions. The following valuation argument shows
-that no finite $P$ produces an algebraic, hence automatic, solution.
+The following elementary bound converts eventual periodicity modulo $p$ into a density
+statement for $A$.
 
-\begin{theorem}[Transcendence]\label{thm:transc}
-Let $P(x)\in\F_3[x]$ be arbitrary and let $f(x)\in\F_3[[x]]$ satisfy
+\begin{theorem}[Cartier--Vandermonde bound]\label{thm:cartier}
+Let $p\ge3$ be prime and let $f(x)=\sum_{n\ge0}a_nx^n\in\F_p[[x]]$ have infinite support
+and satisfy $f(x)^2\in\F_p(x)$. Then either $f\in\F_p(x)$, or there is $c>0$ such that
 \[
-  f(x)^2\mp f(x^2)=\frac{2}{1-x}+P(x)\qquad\text{in }\F_3[[x]].
+  |\{0\le n<N:a_n\ne0\}|\ \ge\ c\,N^{\log_p((p+1)/2)}\qquad(N\ge1).
 \]
-Then $f$ is transcendental over $\F_3(x)$.
+The exponent is optimal: for $f(x)=(1-x)^{-1/2}$ one has $f^2=(1-x)^{-1}\in\F_p(x)$,
+$f\notin\F_p(x)$, and the support is exactly the set of $n$ all of whose base-$p$ digits
+are at most $(p-1)/2$, so the count is $\asymp N^{\log_p((p+1)/2)}$.
 \end{theorem}
 
 \begin{proof}
-Suppose $f$ algebraic. Let $K:=\overline{\F}_3(x,f(x))$, $d:=[K:\overline{\F}_3(x)]<\infty$,
-and $F_2:=\overline{\F}_3(x^2,f(x^2))$. The substitution $\sigma:x\mapsto x^2$ is an
-isomorphism $\overline{\F}_3((x))\to\overline{\F}_3((x^2))$ carrying $K$ onto $F_2$, so
-$[F_2:\overline{\F}_3(x^2)]=d$. Since $[\overline{\F}_3(x):\overline{\F}_3(x^2)]=2$ and
-$x\notin F_2\subset\overline{\F}_3((x^2))$, we get $[K:F_2]=2$ and $K=F_2(x)$, with minimal
-polynomial $T^2-x^2$.
+Shifting the index we may assume $f(0)\ne0$. Write $f^2=A/B$ with $\gcd(A,B)=1$ and
+$A(0)B(0)\ne0$. If $f^2$ is a square in $\F_p(x)$, then $f\in\F_p(x)$; so assume
+$AB=S^2C$ with $C\in\F_p[x]$ squarefree of degree at least $1$. Since
+$C(0)=(B(0)f(0)/S(0))^2$ is a nonzero square, $C$ has a simple root
+$\alpha\in\overline{\F}_p^\times$. Put $h=\sqrt C\in\F_p[[x]]^\times$ and
+$g=Bf=\pm Sh$.
 
-Fix $\alpha\in\overline{\F}_3^\times$ and a place $w$ of $K$ above $x=\alpha^2$, and
-normalize places by $v(x-\alpha)=1$. Put $w':=\sigma(w)$. In the completion of $F_2$ at
+Let $m=(p-1)/2$. Since $h^p=h(x^p)$ and $C^p=C(x^p)$,
+\[
+  h=\frac{h(x^p)}{C(x^p)}\,C(x)^{m+1}.
+\]
+For the Cartier operators $\Lambda_r(\sum c_nx^n)=\sum c_{pn+r}x^n$ this gives
+\[
+  \Lambda_r\Bigl(\frac{U}{C}h\Bigr)=\frac{\Lambda_r(UC^m)}{C}h.
+\]
+Starting from $U_{0,0}=SC$, the recursion
+$U_{k+1,r+p^kj}=\Lambda_j(U_{k,r}C^m)$ satisfies
+\[
+  g_{k,r}:=\sum_n[x^{p^kn+r}]g\,x^n=\pm\frac{U_{k,r}}Ch
+\]
+and preserves the degree bound $\deg U_{k,r}\le D_0:=\max(\deg(SC),\deg C)$, because
+\[
+  \frac{D_0+m\deg C}{p}\le\frac{p+1}{2p}D_0<D_0.
+\]
+
+We claim that along the Frobenius orbit of $\alpha$ the minimal multiplicity drops. For
+the base-$p$ decomposition $W=UC^m=\sum_{r=0}^{p-1}x^rU_r(x^p)$ of a polynomial $W$, let
+$\ell=\nu_\alpha(U)$ and $q'=\min_r\nu_{\alpha^p}(U_r)$. Since $\nu_\alpha(C)=1$,
+$\nu_\alpha(W)=\ell+m$. Factoring $(x-\alpha)^{pq'}$ and reducing modulo $(x-\alpha)^p$
+gives a nonzero polynomial of degree less than $p$ with order
+$\delta\in\{0,\dots,p-1\}$ at $\alpha$, so $\ell+m=pq'+\delta$ and
+$q'=\lfloor(\ell+m)/p\rfloor<\ell$ for $\ell\ge1$. Iterating along
+$\alpha\mapsto\alpha^p$ (all roots of the squarefree $C$), after at most $\ell$ steps we
+reach some $U$ with $U(\beta)\ne0$.
+
+At such a $\beta$, $\ell=0$, $q'=0$ and $\nu_\beta(W)=m<p$. The polynomial
+$P_W(x)=\sum_{r=0}^{p-1}U_r(\beta^p)x^r$ is nonzero of degree less than $p$ and divisible
+by $(x-\beta)^m$. If it had $s\le m$ nonzero terms, substituting $x=\beta t$ and using
+$P_W^{(j)}(1)=0$ for $0\le j<s$ would give an $s\times s$ Vandermonde system with
+determinant $\prod_{a<b}(r_b-r_a)\not\equiv0\pmod p$, a contradiction. Hence at least
+$m+1=(p+1)/2$ of the children $U_{k+1,r+p^kj}$ are nonzero.
+
+Thus at depth $k$ there are at least $((p+1)/2)^{k-k_0}$ indices $r\in[0,p^k)$ with
+$U_{k,r}\ne0$ and $\deg U_{k,r}\le D_0$. Since $h/C$ is a unit at $0$,
+$\operatorname{ord}_0(g_{k,r})=\operatorname{ord}_0(U_{k,r})\le D_0$, so $g$ has at least
+that many nonzero coefficients in $[0,p^k(D_0+1))$. As
+$|\operatorname{supp}(Bf)\cap[0,N)|\le(\deg B+1)|\operatorname{supp}(f)\cap[0,N)|$,
+the bound follows.
+
+For optimality, $(1-x)^{-1/2}=\prod_{k\ge0}(1-x^{p^k})^{(p-1)/2}$ in $\F_p[[x]]$,
+because $(1-x)^{p^k}=1-x^{p^k}$ and $\sum_{k\ge0}p^k=-1/(p-1)$ in $\Z_p$. The $k$-th
+factor contributes only the $k$-th base-$p$ digit, with the $(p+1)/2$ choices
+$0,\dots,(p-1)/2$, and all binomial coefficients $\binom{(p-1)/2}{d}$ are nonzero
+modulo $p$.
+\end{proof}
+
+\begin{corollary}[Density from eventual periodicity]\label{cor:periodic}
+Let $p\ge3$ be prime and let $A\subseteq\N$ be infinite with $r_A(n)\bmod p$ eventually
+periodic. Then $|\{a\in A:a<N\}|\gg_p N^{\log_p((p+1)/2)}$. In particular, if $r_A$ is
+bounded, then $r_A(n)\bmod p$ cannot be eventually periodic.
+\end{corollary}
+
+\begin{proof}
+If $r_A(n)\equiv s(n)\pmod p$ with $s$ eventually periodic, then
+$f^2=\sum_nr_A(n)x^n$ equals the rational series $\sum_ns(n)x^n$ in $\F_p[[x]]$, so
+$f^2\in\F_p(x)$ and Theorem~\ref{thm:cartier} applies. If $f\in\F_p(x)$, then $A$ is
+eventually periodic, hence has positive density; otherwise the support bound holds. If
+$r_A$ is bounded by $K$, then
+$|\{a\in A:a<N\}|^2\le\sum_{n<2N}r_A(n)\le2KN$, contradicting
+$N^{\log_p((p+1)/2)}\gg N^{1/2+\delta_p}$.
+\end{proof}
+
+\subsection{Transcendence in \texorpdfstring{$\F_p[[x]]$}{Fp[[x]]} and Non-\texorpdfstring{$p$}{p}-Automaticity}\label{sec:f3n}
+
+The finite rigidity of Theorem~\ref{thm:f3} cannot by itself reach $\N$, because a finite
+polynomial $P$ can absorb finitely many exceptions. The following valuation argument shows
+that no finite $P$ produces an algebraic, hence automatic, solution. It is convenient to
+state it for an arbitrary odd prime $p$.
+
+\begin{theorem}[Universal Mahler transcendence]\label{thm:transc}
+Let $p\ge3$ be prime, $\varepsilon\in\overline{\F}_p^\times$, and let
+$R(x)\in\overline{\F}_p(x)$ have at least one pole in $\overline{\F}_p^\times$, all of
+whose poles in $\overline{\F}_p^\times$ are simple. Then every formal solution
+$f\in\overline{\F}_p[[x]]$ of
+\[
+  f(x)^2+\varepsilon f(x^2)=R(x)
+\]
+is transcendental over $\overline{\F}_p(x)$.
+\end{theorem}
+
+\begin{proof}
+Assume $f$ algebraic, and set $K=\overline{\F}_p(x,f(x))$,
+$d=[K:\overline{\F}_p(x)]<\infty$, $F_2=\overline{\F}_p(x^2,f(x^2))$. The substitution
+$\sigma:x\mapsto x^2$ is an isomorphism $\overline{\F}_p((x))\to\overline{\F}_p((x^2))$
+carrying $K$ onto $F_2$, so $[F_2:\overline{\F}_p(x^2)]=d$. Since
+$[\overline{\F}_p(x):\overline{\F}_p(x^2)]=2$ and
+$x\notin F_2\subset\overline{\F}_p((x^2))$, we get $[K:F_2]=2$ and $K=F_2(x)$ with
+minimal polynomial $T^2-x^2$.
+
+Fix $\alpha\in\overline{\F}_p^\times$ and a place $w$ of $K$ over $x=\alpha^2$, and
+normalize places by $v(x-\alpha)=1$. Put $w'=\sigma(w)$. In the completion of $F_2$ at
 $w'$, the polynomial $T^2-x^2$ has the two distinct roots $\pm\alpha$ (as
-$\operatorname{char}\F_3=3\ne2$ and $\alpha\ne0$), so by Hensel $w'$ splits into two
-unramified places $v_\pm$ of $K$ above $x=\pm\alpha$, and
+$\operatorname{char}\F_p=p\ne2$ and $\alpha\ne0$), so by Hensel $w'$ splits into two
+unramified places $v_\pm$ of $K$ over $x=\pm\alpha$, and
 \begin{equation}\label{eq:star}
   v_+(f(x^2))=v_-(f(x^2))=w'(f(x^2))=w(f(x)).
 \end{equation}
 
-Let $m_1:=\min_{v\mid1}v(f)$. At every $v\mid1$ we have $v\bigl(2/(1-x)+P\bigr)=-1$. If
-$m_1<-\tfrac12$, pick $v\mid1$ with $v(f)=m_1$; then $v(f^2)=2m_1<-1$ and
-$v(f(x^2))\ge m_1>2m_1$, so $v(f^2\mp f(x^2))=2m_1<-1$, a contradiction. If
-$m_1>-\tfrac12$, then $v(f^2)\ge2m_1>-1$ and $v(f(x^2))\ge m_1>-1$ at every $v\mid1$, so
-$v(f^2\mp f(x^2))>-1$, again a contradiction. Hence $m_1=-\tfrac12$, and some place
-$w_0\mid1$ satisfies $w_0(f)=-\tfrac12$.
+For $\beta\in\overline{\F}_p^\times$ let $\mu(\beta)=\min_{v\mid\beta}v(f)$ and
+$Q=\{\beta:\mu(\beta)<0\}$. Since $f$ has finitely many poles, $Q$ is finite. It is
+nonempty: let $\beta_0$ be a pole of $R$; if $\mu(\beta_0)<0$ then $\beta_0\in Q$, while
+if $\mu(\beta_0)\ge0$, then at $v\mid\beta_0$ we have $v(f^2)\ge0$ and $v(R)=-1$, so
+$v(f(x^2))=-1$; as $\beta_0\ne0$, $v$ induces a place $u\mid\beta_0^2$ with
+$v_u(f)=v(f(x^2))=-1$, hence $\mu(\beta_0^2)\le-1<0$.
 
-Choose primitive $2^k$-th roots of unity $\alpha_k\in\overline{\F}_3^\times$ with
-$\alpha_1=-1$ and $\alpha_{k+1}^2=\alpha_k$. We prove by induction that some place
-$w_k\mid\alpha_k$ satisfies $w_k(f)=-2^{-(k+1)}$. For $k=1$, \eqref{eq:star} with
-$\alpha=1$ gives $w_1\mid-1$ with $w_1(f(x^2))=w_0(f)=-\tfrac12$; since $\alpha_1=-1\ne1$,
-$R$ is regular at $-1$, so $w_1(f^2)=-\tfrac12$ and $w_1(f)=-\tfrac14$. For the step, apply
-\eqref{eq:star} with $\alpha=\alpha_{k+1}$ to $w_k\mid\alpha_k=\alpha_{k+1}^2$, obtaining
-$w_{k+1}\mid\alpha_{k+1}$ with $w_{k+1}(f(x^2))=w_k(f)=-2^{-(k+1)}$; as $\alpha_{k+1}\ne1$,
-$R$ is regular there, so $w_{k+1}(f^2)=-2^{-(k+1)}$ and $w_{k+1}(f)=-2^{-(k+2)}$.
+Let $M=\min_{\beta\in Q}\mu(\beta)<0$ and choose $\beta^*$ with $\mu(\beta^*)=M$. We
+claim that $\beta^*$ is a simple pole of $R$ and $M=-1/2$. If $\beta^*$ is not a pole,
+then at $v\mid\beta^*$ with $v(f)=M$ we have $v(R)\ge0$, so
+$v(\varepsilon f(x^2))=v(R-f^2)=2M$, and the induced place over $(\beta^*)^2$ gives
+$\mu((\beta^*)^2)\le2M<M$, a contradiction. Hence $\beta^*$ is a pole and $v(R)=-1$. If
+$M<-1/2$, then $2M<-1=v(R)$ and the same argument gives
+$\mu((\beta^*)^2)\le2M<M$. If $M>-1/2$, then $2M>-1=v(R)$, so
+$v(f(x^2))=\min(2M,-1)=-1$ and $\mu((\beta^*)^2)\le-1<M$. Therefore $M=-1/2$.
 
-The $\alpha_k$ are pairwise distinct, so the places $w_k$ are distinct and $f$ has
-infinitely many poles, impossible in the finite extension $K/\overline{\F}_3(x)$.
-Equivalently, $e(w_k\mid\overline{\F}_3(x))\ge2^{k+1}\to\infty$ contradicts $e\le d$.
+For $k\ge0$ let $\mathcal T_k=\{\alpha:\alpha^{2^k}=\beta^*\}$, a set of $2^k$ points.
+For $\alpha\in\mathcal T_k$, let $d(\alpha)$ be the number of steps from $\alpha$ to the
+nearest pole of $R$ in the chain $\alpha,\alpha^2,\dots,\alpha^{2^k}=\beta^*$, counting
+$\alpha$ itself and $\beta^*$. We prove that for every $\alpha\in\mathcal T_k$ there is a
+place $v$ over $x=\alpha$ with
+\begin{equation}\label{eq:tree}
+  v(f)=-2^{-(d(\alpha)+1)}.
+\end{equation}
+For $k=0$ this is $M=-1/2$. For the induction let $\gamma=\alpha^2$, and let $v'$ be the
+place over $\gamma$ furnished by the induction. By \eqref{eq:star} applied over
+$\gamma=\alpha^2$, there is a place $v\mid\alpha$ with
+$v(f(x^2))=v'(f)=-2^{-(d(\gamma)+1)}$. If $\alpha$ is a pole of $R$, then $d(\alpha)=0$
+and $v(R)=-1>-2^{-(d(\gamma)+1)}$, so $v(f^2)=-1$ and $v(f)=-1/2$. If $\alpha$ is not a
+pole, then $v(R)\ge0$ and $v(f^2)=v(f(x^2))$, so
+$v(f)=-2^{-(d(\gamma)+2)}=-2^{-(d(\alpha)+1)}$.
+
+Now choose $k$ larger than the largest depth at which a pole of $R$ occurs in the tree.
+Then no $\alpha\in\mathcal T_k$ is a pole, and every pole ancestor lies at depth at most
+that fixed number $I$, so $d(\alpha)\ge k-I$ for all $\alpha\in\mathcal T_k$. By
+\eqref{eq:tree} the corresponding $2^k$ distinct places satisfy
+$e(v)\ge2^{d(\alpha)+1}\ge2^{k-I+1}$. For $k>I+\log_2d$ this exceeds $d$, contradicting
+$e(v)\le d$. Hence $f$ is transcendental.
 \end{proof}
 
-\begin{corollary}[Non-$3$-automaticity]\label{cor:auto}
-Let $A\subseteq\N$ satisfy, for all $n\ge n_0$, $r_A(n)\equiv2\pmod3$ whenever
-$n\notin2A$, and $r_A(2a)\equiv c\pmod3$ for all $a\in A$ with $2a\ge n_0$, where
-$c\in\{0,1\}$. Then $A$ is not $3$-automatic. In particular, the bimodal regime
-$r_A(n)\in\{2,8\}$ for $n\notin2A$ with $r_A(2a)\in\{3,9\}$ (so $c=0$) is not realised by
-any $3$-automatic asymptotic basis.
+\begin{corollary}[Non-$p$-automaticity]\label{cor:auto}
+Let $p\ge3$ be prime and $A\subseteq\N$. Suppose that for all $n\ge n_0$,
+$r_A(n)\equiv2\pmod p$ whenever $n\notin2A$, and $r_A(2a)\equiv c\pmod p$ for all
+$a\in A$ with $2a\ge n_0$, where $c\in\F_p\setminus\{2\}$. Then $A$ is not $p$-automatic.
+In particular, for $p=3$ the bimodal regime $r_A(n)\in\{2,8\}$ for $n\notin2A$ with
+$r_A(2a)\in\{3,9\}$ (so $c=0$) is not realised by any $3$-automatic asymptotic basis.
 \end{corollary}
 
 \begin{proof}
-The congruence gives $f^2\mp f(x^2)=2/(1-x)+P$ with $\deg P<n_0$ and $f=\sum_{a\in A}x^a$.
-By Theorem~\ref{thm:transc}, $f$ is transcendental over $\F_3(x)$. If $A$ were
-$3$-automatic, Christol's theorem would make $f$ algebraic over $\F_3(x)$, a contradiction.
+With $f=\sum_{a\in A}x^a$, the congruences give
+$f^2+(2-c)f(x^2)=2/(1-x)+P$ with $\deg P<n_0$. Since $c\ne2$ and $p\ge3$, the coefficient
+$\varepsilon=2-c$ is nonzero, and $R=2/(1-x)+P$ has only the simple pole $x=1$ in
+$\overline{\F}_p^\times$. Theorem~\ref{thm:transc} makes $f$ transcendental over
+$\overline{\F}_p(x)$. If $A$ were $p$-automatic, Christol's theorem \cite{Christol1980} would make $f$
+algebraic over $\F_p(x)$, hence over $\overline{\F}_p(x)$, a contradiction.
 \end{proof}
+
+\begin{remark}[The mixed $2A$ case]
+The Mahler equation isolates the even part of $A$. For the mixed case one still has exact
+Frobenius identities. Multiplying $f^2+\varepsilon f(x^2)=R$ by $f$ and using
+$f^3=f(x^3)$ gives
+\[
+  f(x^3)+\varepsilon f(x)f(x^2)=R(x)f(x),
+\]
+so $r_{1,2}(n)\equiv2\varepsilon|A\cap[0,n]|\pmod p$ outside
+$3A\cup(A+[0,\deg P])$. A second multiplication gives
+\[
+  f(x)f(x^3)+\varepsilon f(x^4)-\varepsilon R(x)f(x^2)=R(x)^2+R(x^2),
+\]
+whence
+$r_{1,3}(n)\equiv2\varepsilon|A\cap[0,\lfloor n/2\rfloor]|+(n+1)+2\1_{2\mid n}+P(1)$
+$\pmod p$ outside $O(\sqrt N)$ exceptions. These identities are exact in $\F_p[[x]]$;
+they couple the odd and even parts, but the resulting second-moment bound still leaves a
+factor of about three and does not by itself close $K=9$.
+\end{remark}
 
 \begin{remark}[Sharpness of the constant hypothesis]
 For $m\equiv7\pmod{24}$ prime, the Paley set $A=\{0\}\cup\mathrm{QR}_m$ satisfies $2A=A$,
 $r_A(n)=t+1$ for $n\notin2A$, $r_A(2a)=t+2$ for $a\ne0$, and $r_A(0)=1$, where $m=4t+3$.
-At $m=31$ this gives $r_A\in\{1,8,9\}$, the last Paley configuration admissible for $K=9$.
+At $m=31$ this gives $r_A\in\{1,8,9\}$, the last Paley configuration admissible for $K=9$;
+the values were checked exactly for $m=7,31,79,103$.
 Over $\F_3[x]/(x^m-1)$ one has $f^2-f(x^2)=2\Phi_m+1$, so a single exceptional value at
 $0$ already forces the polynomial correction; in $\F_3[[x]]$ the arbitrary $P$ absorbs
 finitely many such exceptions. The remaining value $c=2$ reduces to the quadratic equation
@@ -1319,6 +1545,11 @@ the self-contained interval-arithmetic verifier \texttt{verify\_certificates\_iv
 P.~Borwein, S.~Choi, and F.~Chu,
 \emph{An old conjecture of Erd\H{o}s--Tur\'an on additive bases},
 Math. Comp. \textbf{75} (2006), no.~253, 475--484.
+
+\bibitem{Christol1980}
+G.~Christol, T.~Kamae, M.~Mend\`es France, and G.~Rauzy,
+\emph{Suites automatiques et s\'eries alg\'ebriques},
+C. R. Acad. Sci. Paris S\'er. A-B \textbf{291} (1980), no.~8, A443--A446.
 
 \bibitem{DSZ2026}
 Y.~Ding, Y.-C.~Sun, and L.~Zhao,
