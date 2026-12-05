@@ -36,7 +36,7 @@ def f_hom_iv(rr, lam_iv):
     return (lam_iv + iv.mpf(1)) / iv.mpf(2) * rr - (lam_iv + iv.mpf(10)) * (rr**3) + iv.mpf(12) * (rr**5)
 
 
-def bound_abs_d2_subcell_iv(u_iv, v_iv, lam_iv, b4_iv, b2_iv, r_crits_iv):
+def bound_pos_d2_subcell_iv(u_iv, v_iv, lam_iv, b4_iv, b2_iv, r_crits_iv):
     q = u_iv / v_iv
     q_lo, q_hi = iv.mpf(q.a), iv.mpf(q.b)
     r_q = lambda qq: iv.mpf(2) * iv.sqrt(qq) / (iv.mpf(1) + qq)
@@ -82,7 +82,11 @@ def bound_abs_d2_subcell_iv(u_iv, v_iv, lam_iv, b4_iv, b2_iv, r_crits_iv):
     inv_S2 = iv.mpf(1) / ((u_iv + v_iv) ** 2)
     pref = (r_iv / iv.mpf(2)) / (u_iv * u_iv)
     tot = hom_iv + pref * (p4_iv + p2_iv * inv_S2)
-    return max(abs(tot.a), abs(tot.b))
+    # Only the positive part of d_zz can make the bilinear interpolant exceed the
+    # function: in one variable I[f]-f = -(f''/2)(x-a)(x-b) with (x-a)(x-b) <= 0,
+    # so I[f]-f <= (h^2/8) sup max(0,f'').  tot.b is a rigorous upper bound for
+    # d_zz, hence max(0,tot.b) bounds sup max(0,d_zz).
+    return max(tot.b, iv.mpf(0))
 
 
 def verify_certificate_file(cert_path, theorems):
@@ -145,13 +149,13 @@ def verify_certificate_file(cert_path, theorems):
         for b in range(N_int):
             if abs(a - b) <= 16 or (a <= 16 and b <= 16):
                 m_val = max(
-                    bound_abs_d2_subcell_iv(u_sub2_cell[2 * a], u_sub2_cell[2 * b], lam_iv, b4_iv, b2_iv, r_crits_iv),
-                    bound_abs_d2_subcell_iv(u_sub2_cell[2 * a], u_sub2_cell[2 * b + 1], lam_iv, b4_iv, b2_iv, r_crits_iv),
-                    bound_abs_d2_subcell_iv(u_sub2_cell[2 * a + 1], u_sub2_cell[2 * b], lam_iv, b4_iv, b2_iv, r_crits_iv),
-                    bound_abs_d2_subcell_iv(u_sub2_cell[2 * a + 1], u_sub2_cell[2 * b + 1], lam_iv, b4_iv, b2_iv, r_crits_iv),
+                    bound_pos_d2_subcell_iv(u_sub2_cell[2 * a], u_sub2_cell[2 * b], lam_iv, b4_iv, b2_iv, r_crits_iv),
+                    bound_pos_d2_subcell_iv(u_sub2_cell[2 * a], u_sub2_cell[2 * b + 1], lam_iv, b4_iv, b2_iv, r_crits_iv),
+                    bound_pos_d2_subcell_iv(u_sub2_cell[2 * a + 1], u_sub2_cell[2 * b], lam_iv, b4_iv, b2_iv, r_crits_iv),
+                    bound_pos_d2_subcell_iv(u_sub2_cell[2 * a + 1], u_sub2_cell[2 * b + 1], lam_iv, b4_iv, b2_iv, r_crits_iv),
                 )
             else:
-                m_val = bound_abs_d2_subcell_iv(u_1x_cell[a], u_1x_cell[b], lam_iv, b4_iv, b2_iv, r_crits_iv)
+                m_val = bound_pos_d2_subcell_iv(u_1x_cell[a], u_1x_cell[b], lam_iv, b4_iv, b2_iv, r_crits_iv)
             M_zz[a][b] = m_val
 
     h2_div_8 = (h_iv * h_iv) / iv.mpf(8)
@@ -159,16 +163,16 @@ def verify_certificate_file(cert_path, theorems):
 
     def refine_cell_2x2(a, b):
         m_ab = max(
-            bound_abs_d2_subcell_iv(u_sub2_cell[2 * a], u_sub2_cell[2 * b], lam_iv, b4_iv, b2_iv, r_crits_iv),
-            bound_abs_d2_subcell_iv(u_sub2_cell[2 * a], u_sub2_cell[2 * b + 1], lam_iv, b4_iv, b2_iv, r_crits_iv),
-            bound_abs_d2_subcell_iv(u_sub2_cell[2 * a + 1], u_sub2_cell[2 * b], lam_iv, b4_iv, b2_iv, r_crits_iv),
-            bound_abs_d2_subcell_iv(u_sub2_cell[2 * a + 1], u_sub2_cell[2 * b + 1], lam_iv, b4_iv, b2_iv, r_crits_iv),
+            bound_pos_d2_subcell_iv(u_sub2_cell[2 * a], u_sub2_cell[2 * b], lam_iv, b4_iv, b2_iv, r_crits_iv),
+            bound_pos_d2_subcell_iv(u_sub2_cell[2 * a], u_sub2_cell[2 * b + 1], lam_iv, b4_iv, b2_iv, r_crits_iv),
+            bound_pos_d2_subcell_iv(u_sub2_cell[2 * a + 1], u_sub2_cell[2 * b], lam_iv, b4_iv, b2_iv, r_crits_iv),
+            bound_pos_d2_subcell_iv(u_sub2_cell[2 * a + 1], u_sub2_cell[2 * b + 1], lam_iv, b4_iv, b2_iv, r_crits_iv),
         )
         m_ba = max(
-            bound_abs_d2_subcell_iv(u_sub2_cell[2 * b], u_sub2_cell[2 * a], lam_iv, b4_iv, b2_iv, r_crits_iv),
-            bound_abs_d2_subcell_iv(u_sub2_cell[2 * b], u_sub2_cell[2 * a + 1], lam_iv, b4_iv, b2_iv, r_crits_iv),
-            bound_abs_d2_subcell_iv(u_sub2_cell[2 * b + 1], u_sub2_cell[2 * a], lam_iv, b4_iv, b2_iv, r_crits_iv),
-            bound_abs_d2_subcell_iv(u_sub2_cell[2 * b + 1], u_sub2_cell[2 * a + 1], lam_iv, b4_iv, b2_iv, r_crits_iv),
+            bound_pos_d2_subcell_iv(u_sub2_cell[2 * b], u_sub2_cell[2 * a], lam_iv, b4_iv, b2_iv, r_crits_iv),
+            bound_pos_d2_subcell_iv(u_sub2_cell[2 * b], u_sub2_cell[2 * a + 1], lam_iv, b4_iv, b2_iv, r_crits_iv),
+            bound_pos_d2_subcell_iv(u_sub2_cell[2 * b + 1], u_sub2_cell[2 * a], lam_iv, b4_iv, b2_iv, r_crits_iv),
+            bound_pos_d2_subcell_iv(u_sub2_cell[2 * b + 1], u_sub2_cell[2 * a + 1], lam_iv, b4_iv, b2_iv, r_crits_iv),
         )
         M_zz[a][b] = m_ab
         M_zz[b][a] = m_ba
@@ -200,7 +204,11 @@ def verify_certificate_file(cert_path, theorems):
     # ------------------------------------------------------------------
     # PILLAR 3: Weights w_hat, B_rig and psi_nodes in pure mpmath.iv
     # ------------------------------------------------------------------
-    m_tr = 80
+    # m_tr must match generate_certificates.py (m_tr = 400).  The trapezoid rule
+    # for the weight pieces is then identical in both places up to float rounding,
+    # and the rigorous error bound below is ~1e-9, so the exponential minorant can
+    # be fitted with a very small relative margin (see PILLAR 5/6).
+    m_tr = 400
     dz_iv = h_iv / iv.mpf(m_tr)
     err_tr_hi = ((h_iv * dz_iv * dz_iv / iv.mpf(12)) * ((iv.mpf(1) / h_iv + iv_frac(1, 2)) / iv.pi)).b
     err_iv = iv.mpf([-err_tr_hi, err_tr_hi])
@@ -444,6 +452,50 @@ if __name__ == "__main__":
                     "eq_C_den": 1,
                     "alpha_num": 5915,
                     "alpha_den": 500,
+                },
+            ],
+        )
+    if which in ("sandor", "all"):
+        # Sándor (2008) critical intervals t = 2,...,6.
+        # Critical-case data: A_t(lambda) = 2(lambda-1)(t+1)^2 - lambda,
+        # C_t(lambda) = (lambda-1) t (t+1)^2 (t+2), alpha_t < sqrt(C_t(lambda)).
+        verify_certificate_file(
+            "cert_lam20.json",
+            [
+                {
+                    "name": "SANDOR t=2 (mu=17/2)",
+                    "eq_A_num": 322, "eq_A_den": 1,
+                    "eq_C_num": 1368, "eq_C_den": 1,
+                    "alpha_num": 3698, "alpha_den": 100,
+                },
+                {
+                    "name": "SANDOR t=3 (mu=31/2)",
+                    "eq_A_num": 588, "eq_A_den": 1,
+                    "eq_C_num": 4560, "eq_C_den": 1,
+                    "alpha_num": 33763, "alpha_den": 500,
+                },
+            ],
+        )
+        verify_certificate_file(
+            "cert_lam44.json",
+            [
+                {
+                    "name": "SANDOR t=4 (mu=49/2)",
+                    "eq_A_num": 2106, "eq_A_den": 1,
+                    "eq_C_num": 25800, "eq_C_den": 1,
+                    "alpha_num": 160623, "alpha_den": 1000,
+                },
+                {
+                    "name": "SANDOR t=5 (mu=71/2)",
+                    "eq_A_num": 3052, "eq_A_den": 1,
+                    "eq_C_num": 54180, "eq_C_den": 1,
+                    "alpha_num": 232765, "alpha_den": 1000,
+                },
+                {
+                    "name": "SANDOR t=6 (mu=97/2)",
+                    "eq_A_num": 4170, "eq_A_den": 1,
+                    "eq_C_num": 101136, "eq_C_den": 1,
+                    "alpha_num": 318018, "alpha_den": 1000,
                 },
             ],
         )

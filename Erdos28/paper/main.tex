@@ -657,10 +657,10 @@ It audits all six of the following pillars:
 
 \begin{enumerate}
   \item Exact integer Gram product $\widetilde{P} = Q Q^T \succeq 0$.
-  \item Interval bound on $|\partial_{zz}\widetilde{M}_\lambda|$ via exact critical points of the homogeneous part
-        and Bernstein polynomials $p_4^{(\lambda)}, p_2$, checking $\widetilde{M}_\lambda(z_i,z_j) - \delta_{ij} - \widetilde{P}_{ij} > 0$
-        at all $73 \times 73$ nodes.
-  \item Interval trapezoidal integration ($m=80$ subintervals per cell) with the rigorous analytic error bound
+  \item A one-sided Peano bound on the positive part of $\partial_{zz}\widetilde{M}_\lambda$ via exact critical
+        points of the homogeneous part and Bernstein polynomials $p_4^{(\lambda)}, p_2$, checking
+        $\widetilde{M}_\lambda(z_i,z_j) - \delta_{ij} - \widetilde{P}_{ij} > 0$ at all $73 \times 73$ nodes.
+  \item Interval trapezoidal integration ($m=400$ subintervals per cell) with the rigorous analytic error bound
         $|(\phi_k(z)/(\pi\sqrt{\cosh z}))''| \le \frac{6.5}{\pi}$ and closed-form tail $[12,\infty)$ to enclose $w_{\mathrm{hat}}$,
         $B_{\mathrm{rig}}$, and $\widetilde{\psi}_i$.
   \item Analytic verification of $H_*'(\Delta) < 0$ on all $72$ intervals $[z_k, z_{k+1}]$.
@@ -682,10 +682,10 @@ It audits all six of the following pillars:
 \toprule
 Theorem & $\lambda$ & $\mathsf{A}$ & $\mathsf{C}$ & $\alpha$ & Exact gap $\mathsf{C}-\alpha^2$ & $\min_{[0,6]}$ gap & $H>L$ cells \\
 \midrule
-Theorem~\ref{thm:A} ($\dAbel(E) < \frac{1}{4} \Rightarrow \ge 6$) & $6$ & $24$ & $30$ & $\frac{219}{40}$ & $\frac{39}{1600} > 0$ & $+3.46 \times 10^{-4}$ & $11{,}216$ \\
-Theorem~\ref{thm:B} ($p_0 = 0 \Rightarrow \ge 8$) & $8$ & $48$ & $84$ & $\frac{229}{25}$ & $\frac{59}{625} > 0$ & $+1.05 \times 10^{-2}$ & $12{,}120$ \\
-Theorem~\ref{thm:B} ($\dAbel(E) < \frac{1}{400} \Rightarrow \ge 8$) & $8$ & $48$ & $\frac{8379}{100}$ & $\frac{18307}{2000}$ & $\frac{13751}{4000000} > 0$ & $+3.93 \times 10^{-3}$ & $12{,}120$ \\
-Theorem~\ref{thm:C} ($\ldAbel(S_{4,6}) > \frac{1}{2} \Rightarrow \ge 10$) & $8$ & $62$ & $140$ & $\frac{1183}{100}$ & $\frac{511}{10000} > 0$ & $+4.09 \times 10^{-2}$ & $12{,}120$ \\
+Theorem~\ref{thm:A} ($\dAbel(E) < \frac{1}{4} \Rightarrow \ge 6$) & $6$ & $24$ & $30$ & $\frac{219}{40}$ & $\frac{39}{1600} > 0$ & $+3.46 \times 10^{-4}$ & $10{,}872$ \\
+Theorem~\ref{thm:B} ($p_0 = 0 \Rightarrow \ge 8$) & $8$ & $48$ & $84$ & $\frac{229}{25}$ & $\frac{59}{625} > 0$ & $+1.05 \times 10^{-2}$ & $11{,}706$ \\
+Theorem~\ref{thm:B} ($\dAbel(E) < \frac{1}{400} \Rightarrow \ge 8$) & $8$ & $48$ & $\frac{8379}{100}$ & $\frac{18307}{2000}$ & $\frac{13751}{4000000} > 0$ & $+3.93 \times 10^{-3}$ & $11{,}706$ \\
+Theorem~\ref{thm:C} ($\ldAbel(S_{4,6}) > \frac{1}{2} \Rightarrow \ge 10$) & $8$ & $62$ & $140$ & $\frac{1183}{100}$ & $\frac{511}{10000} > 0$ & $+4.09 \times 10^{-2}$ & $11{,}706$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -697,9 +697,9 @@ Theorem~\ref{thm:C} ($\ldAbel(S_{4,6}) > \frac{1}{2} \Rightarrow \ge 10$) & $8$ 
   \item \texttt{cert\_lam8.json}:\\
         \texttt{afc0f392beb39d3885ec36bfb96a590893892fea89fcea957530a403e4d20a67}
   \item \texttt{verify\_certificates\_iv.py}:\\
-        \texttt{2c61d8d94f0842ebdad0b479255820cfb3d489878d7f2b526b2f83845cc981e2}
+        \texttt{48e5be365ebd648ac43fe7acb3e396cafb30fbaa2ef080c74e157b24c3a363ce}
   \item \texttt{generate\_certificates.py}:\\
-        \texttt{ccd9b216cef1e513c6a799d61e0fd2385ec19fc66de57afb2ae331671c1602cd}
+        \texttt{088a5f1fa6482abbb4ec5dacad9e2186b6487e97722c79c97007b40a6a957aff}
 \end{itemize}
 The four artifacts above (in \texttt{Erdos28/certificates/}) and the Lean~4
 development in \texttt{Erdos28/} are available at
