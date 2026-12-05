@@ -77,7 +77,8 @@ $L^p$ inequality valid for every $p\ge3$, and isolate the next obstructions:
 a third-moment barrier, a lifted Singer dual barrier, and the degree-six/degree-eight local SDP
 frontier at $m=23$ and $m=29$. We also prove a universal transcendence theorem for the
 Mahler equation $f(x)^2+\varepsilon f(x^2)=R(x)$ with simple poles over $\overline{\F}_p$,
-a Cartier--Vandermonde lower bound for algebraic square roots in $\F_p[[x]]$, and extend
+a multi-base independence theorem excluding $k$-automaticity for every $k=2^ap^b>1$, a
+Cartier--Vandermonde lower bound for algebraic square roots in $\F_p[[x]]$, and extend
 the $\F_3$ modular rigidity from $243$ to $262$ of the $301$ primes $m\le2000$.
 \end{abstract}
 
@@ -205,8 +206,9 @@ and the degree-six/degree-eight local SDP frontier at $m=23$ and $m=29$.
 We also record the exact Hessian of the weighted $L^2$ copositive functional at $w\equiv1$,
 a spectral obstruction for the $\{4,6\}$-free regime, and a modular rigidity in $\F_3$ that
 excludes the bimodal extreme for $262$ of the $301$ primes $m\le2000$. Finally, we prove a
-universal Mahler transcendence theorem in $\F_p[[x]]$ and a Cartier--Vandermonde support
-bound, ruling out $p$-automatic configurations by Christol's theorem \cite{Christol1980}.
+universal Mahler transcendence theorem in $\F_p[[x]]$, a multi-base independence theorem
+ruling out $k$-automatic configurations for every $k=2^ap^b>1$, and a Cartier--Vandermonde
+support bound.
 
 % ==============================================================================
 \section{Exact Quadruple Identities and Log-Uniform Window Reduction}\label{sec:quadruples}
@@ -1377,7 +1379,7 @@ $|\{a\in A:a<N\}|^2\le\sum_{n<2N}r_A(n)\le2KN$, contradicting
 $N^{\log_p((p+1)/2)}\gg N^{1/2+\delta_p}$.
 \end{proof}
 
-\subsection{Transcendence in \texorpdfstring{$\F_p[[x]]$}{Fp[[x]]} and Non-\texorpdfstring{$p$}{p}-Automaticity}\label{sec:f3n}
+\subsection{Transcendence in \texorpdfstring{$\F_p[[x]]$}{Fp[[x]]} and Non-Automaticity}\label{sec:f3n}
 
 The finite rigidity of Theorem~\ref{thm:f3} cannot by itself reach $\N$, because a finite
 polynomial $P$ can absorb finitely many exceptions. The following valuation argument shows
@@ -1470,6 +1472,75 @@ $\overline{\F}_p(x)$. If $A$ were $p$-automatic, Christol's theorem \cite{Christ
 algebraic over $\F_p(x)$, hence over $\overline{\F}_p(x)$, a contradiction.
 \end{proof}
 
+\begin{theorem}[Multi-base independence]\label{thm:multibase}
+Let $p\ge3$ be prime, $\varepsilon\in\F_p^\times$, and let $R(x)\in\F_p(x)$ have at least
+one pole in $\overline{\F}_p^\times$, all of whose poles in $\overline{\F}_p^\times$ are
+simple. Let $f(x)=\sum_{n\ge0}a_nx^n\in\F_p[[x]]$ satisfy
+$f(x)^2+\varepsilon f(x^2)=R(x)$. Then:
+\begin{enumerate}
+\item[(i)] the family
+$\{1\}\cup\{f(x^{2^ap^b}):a,b\in\Z_{\ge0}\}$ is linearly independent over
+$\overline{\F}_p(x)$;
+\item[(ii)] for every $k=2^ap^b>1$, $f$ satisfies no nontrivial linear $k$-Mahler
+equation
+\[
+  \sum_{j=0}^dc_j(x)f(x^{k^j})=c_{-1}(x),\qquad c_j\in\overline{\F}_p(x);
+\]
+in particular, $(a_n)$ is not $k$-automatic.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Define $G_0(x,Y)=Y$ and
+$G_{a+1}(x,Y)=\varepsilon^{-1}\bigl(R(x^{2^a})-G_a(x,Y)^2\bigr)\in\F_p(x)[Y]$.
+By induction $\deg_YG_a=2^a$, the leading coefficient is $1$ for $a=0$ and
+$-\varepsilon^{-(2^a-1)}$ for $a\ge1$, and $G_a(x,f(x))=f(x^{2^a})$ in $\F_p[[x]]$.
+Since $f$ has coefficients in $\F_p$, Frobenius gives
+$f(x^{2^ap^b})=f(x^{2^a})^{p^b}=G_a(x,f(x))^{p^b}$. As a polynomial in $Y$,
+$G_a(x,Y)^{p^b}$ has degree $2^ap^b$ and nonzero leading coefficient, and the integers
+$2^ap^b$ are pairwise distinct. If
+$\sum_{a,b}c_{a,b}(x)f(x^{2^ap^b})+c_0(x)=0$ were a nontrivial relation, choose
+$(a_*,b_*)$ with $c_{a_*,b_*}\ne0$ and $2^{a_*}p^{b_*}$ maximal. Then
+\[
+  H(x,Y):=c_0(x)+\sum_{a,b}c_{a,b}(x)G_a(x,Y)^{p^b}
+\]
+is a nonzero polynomial in $Y$ with $H(x,f(x))=0$, so $f$ would be algebraic over
+$\overline{\F}_p(x)$, contradicting Theorem~\ref{thm:transc}.
+
+(ii) Let $k=2^ap^b>1$ and suppose
+$\sum_{j=0}^dc_j(x)f(x^{k^j})=c_{-1}(x)$ is a nontrivial $k$-Mahler equation. Then
+$c_{-1}(x)-\sum_{j=0}^dc_j(x)f(x^{2^{aj}p^{bj}})=0$ is a nontrivial linear relation
+among $1$ and the series in (i), a contradiction. For the automaticity assertion, recall
+that $(a_n)$ is $k$-automatic if and only if its $k$-kernel \cite{AS2003}
+\[
+  K_k=\bigl\{(a_{k^en+r})_{n\ge0}:e\ge0,\ 0\le r<k^e\bigr\}
+\]
+is finite. If $K_k$ is finite, choose a basis $u_1,\dots,u_D$ of its $\F_p$-span
+containing $(a_n)$, and put $U_i(x)=\sum_{n\ge0}u_i(n)x^n$. Splitting $n=km+r$ gives
+\[
+  U_i(x)=\sum_{r=0}^{k-1}x^rU_{i,r}(x^k),
+\]
+where $(u_i(km+r))_m\in K_k$ is a linear combination of $u_1,\dots,u_D$. Hence
+$\mathbf U(x)=M(x)\mathbf U(x^k)$ with $M\in M_D(\F_p[x])$. With
+$\mathbf w_j=\mathbf e^TM(x^{k^j})\cdots M(x^{k^{D-1}})$ for $0\le j\le D-1$ and
+$\mathbf w_D=\mathbf e^T$, the $D+1$ row vectors $\mathbf w_j\in\F_p(x)^D$ are linearly
+dependent, and a nontrivial relation $\sum_{j=0}^Dc_j(x)\mathbf w_j=0$ gives
+$\sum_{j=0}^Dc_j(x)f(x^{k^j})=0$, a nontrivial $k$-Mahler equation, again a
+contradiction.
+\end{proof}
+
+\begin{corollary}[Non-$k$-automaticity]\label{cor:kauto}
+In the setting of Corollary~\ref{cor:auto}, the set $A$ is not $k$-automatic for any
+$k=2^ap^b>1$.
+\end{corollary}
+
+\begin{proof}
+The proof of Corollary~\ref{cor:auto} produces
+$f^2+\varepsilon f(x^2)=R$ with $\varepsilon=2-c\in\F_p^\times$ and
+$R=2/(1-x)+P\in\F_p(x)$, whose only pole is the simple pole $x=1$. Apply
+Theorem~\ref{thm:multibase}(ii).
+\end{proof}
+
 \begin{remark}[The mixed $2A$ case]
 The Mahler equation isolates the even part of $A$. For the mixed case one still has exact
 Frobenius identities. Multiplying $f^2+\varepsilon f(x^2)=R$ by $f$ and using
@@ -1541,6 +1612,11 @@ the self-contained interval-arithmetic verifier \texttt{verify\_certificates\_iv
 
 % ==============================================================================
 \begin{thebibliography}{99}
+
+\bibitem{AS2003}
+J.-P. Allouche and J.~Shallit,
+\emph{Automatic Sequences: Theory, Applications, Generalizations},
+Cambridge University Press, Cambridge, 2003.
 
 \bibitem{BCC2006}
 P.~Borwein, S.~Choi, and F.~Chu,
