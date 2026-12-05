@@ -1,5 +1,6 @@
 import json
 import time
+from fractions import Fraction
 import numpy as np
 import sympy as sp
 from scipy.optimize import linprog
@@ -232,12 +233,13 @@ def build_certificate(lam_int, N_int=72, z_max=12.0, filename="cert.json"):
         f"min_slack={np.min(M_safe - P_rat):.3e}, B={B_val:.6f}, L0={L0:.6f}"
     )
 
+    h_frac = Fraction(int(z_max), N_int)
     cert = {
         "lambda": lam_int,
         "N": N_int,
         "z_max": int(z_max),
-        "h_num": 1,
-        "h_den": 6,
+        "h_num": h_frac.numerator,
+        "h_den": h_frac.denominator,
         "b4_bernstein": b4,
         "b2_bernstein": b2,
         "Q_scale": Q_scale,
