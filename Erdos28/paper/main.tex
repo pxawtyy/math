@@ -1271,11 +1271,29 @@ non-cubes.}
 
 \begin{remark}[The congruence without the bimodal bound]
 The mod-$3$ congruence alone, with $2A$ free, is not confined to the bimodal range. At
-$m=17$ it is infeasible for every $2\le k\le10$ and becomes feasible at $k=11$ (witness
-$A=\{0,1,2,4,5,7,8,10,14,15,16\}$, $r_A\in[5,9]$). For symmetric sets $A=-A$ with
+$m=17$ it is infeasible for every $2\le k\le10$ and becomes feasible at $k=11$ and $k=12$
+(witnesses $A=\{0,1,2,4,5,7,8,10,14,15,16\}$ with $r_A\in[5,9]$, and
+$A=\{0,1,2,5,6,7,10,12,13,14,15,16\}$ with $r_A\in[7,11]$). Since $11\equiv8$ and
+$12\equiv9\pmod3$, the feasible sizes lie in the same residue classes modulo $3$ as the
+infeasible sizes $8$ and $9$; hence the congruence alone, even augmented by the value of
+$|A|\bmod3$, cannot exclude the range $k\sim\sqrt{\mu m}$ when $2A$ is free. For symmetric sets $A=-A$ with
 $m=2t^2+2t+1$ and $k=2t+1$, the exact condition $r_A(n)=2$ for $n\notin2A$ has solutions
 only at $m=5$ (two: $\{0,\pm1\}$ and $\{0,\pm2\}$) and $m=13$ (three, e.g.\
 $\{0,\pm1,\pm5\}$), and none at $m=25,41,61$.
+\end{remark}
+
+\begin{remark}[Frobenius identities with free $2A$]\label{rem:route2}
+In $\F_3[x]/(x^m-1)$ suppose $f^2-2\Phi_m=g(x^2)$ with
+$\operatorname{supp}(g)\subseteq A$ and $|A|=k$. Since $f(x)^3=f(x^3)$,
+$\Phi_mf=k\Phi_m$, and $\Phi_m^2=m\Phi_m$, multiplying by $f$ and squaring give
+\[
+  f(x)g(x^2)-f(x^3)=k\Phi_m(x),\qquad
+  f(x)f(x^3)-g(x^2)^2=(k^2-m)\Phi_m(x).
+\]
+For $k\equiv0\pmod3$ the first identity is the exact sparse product
+$f(x)g(x^2)=f(x^3)$ of weight $k$. For $m\equiv2\pmod3$ the coefficient $k^2-m$ in the
+second identity is never $0\pmod3$. These identities are exact, but the CP-SAT result
+above shows that they do not by themselves enforce the real size constraint $k\ll m$.
 \end{remark}
 
 \begin{remark}[Towards $\N$]
@@ -1569,8 +1587,8 @@ the values were checked exactly for $m=7,31,79,103$.
 Over $\F_3[x]/(x^m-1)$ one has $f^2-f(x^2)=2\Phi_m+1$, so a single exceptional value at
 $0$ already forces the polynomial correction; in $\F_3[[x]]$ the arbitrary $P$ absorbs
 finitely many such exceptions. The remaining value $c=2$ reduces to the quadratic equation
-$f^2=2/(1-x)+P$ and is not covered by Theorem~\ref{thm:transc}; in the bounded regime,
-however, Corollary~\ref{cor:periodic} excludes it as well.
+$f^2=2/(1-x)+P$; it is not covered by Theorem~\ref{thm:transc}, but
+Corollary~\ref{cor:periodic} forces $\limsup r_A=\infty$ in this case.
 \end{remark}
 
 \subsection{Multiscale Diagnostics in \texorpdfstring{$\N$}{N}}\label{sec:Ndiag}
