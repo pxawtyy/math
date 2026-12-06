@@ -597,6 +597,13 @@ The accompanying script \texttt{verify\_paper4.py} performs the following exact 
 \]
 Full rank is the numerical shadow of Theorem~\ref{thm:main}.
 \item \emph{The reduction in Theorem~\ref{thm:Cz}.} For the toy example $P=Y_3^2-zY_4$ and $p=3$, the substitution $Y_j=j!Z_j$ gives $\widetilde P=36Z_3^2-24zZ_4$, whose coefficients have $3$-adic valuation $2$; after dividing by $9$ and reducing, one obtains $4Z_3^2-\frac{8}{3}zZ_4\equiv Z_3^2\pmod3$, which is nonzero. This illustrates the normalisation step of \S\ref{sec:Cz}.
+\item \emph{The rationality obstruction.} In SymPy, the recursion of Lemma~\ref{lem:obstruction} is checked through the coefficients $c_{-3}$, $c_{-5}$, $c_{-11}$ and $c_{-23}$. One verifies that
+\[
+c_{-3}=\eps^2x\,c_{-1}(x^2),
+\qquad
+c_{-5}=\eps^2x\,R(x)\,c_{-1}(x^2),
+\]
+that $c_{-11}$ contains $R(x^2)c_{-1}(x^4)$, and that $c_{-23}$ contains $R(x^4)$ with a nonzero coefficient. This is the symbolic evidence for the unbounded shift $x\mapsto x^{2^i}$ used in the proof of Lemma~\ref{lem:ai1}.
 \end{enumerate}
 
 The script is deterministic and uses only integer arithmetic (plus SymPy for the symbolic identities). It can be run with \texttt{python verify\_paper4.py}.

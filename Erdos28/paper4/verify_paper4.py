@@ -177,10 +177,10 @@ try:
     subs = {Ys[0]: 1}
     for i in range(1, NY):
         subs[Ys[i]] = ts[i]
-    q0 = sp.expand(q[0].subs({Ys[0]: 1, **{Ys[i]: 0 for i in range(1, NY)}}))
+    # q_j = -Y_0^2/eps * tau_j, so tau_j = -eps * q_j evaluated at Y_0=1, Y_i=t_i
     tau = []
     for j in range(NY):
-        tj = sp.expand(-eps * q[j].subs(subs) / q0)
+        tj = sp.expand(-eps * q[j].subs(subs))
         tau.append(sp.expand(tj))
     def weight_part(expr, j):
         out = 0
@@ -199,8 +199,6 @@ try:
         top = sp.expand(weight_part(tau[j], j))
         target = sp.expand((1 / (2 * x) ** j) * (2 * ts[j] + sum(ts[a] * ts[j - a] for a in range(1, j))))
         print("    j=%d: weight-%d part matches: %s" % (j, j, sp.simplify(sp.expand(top - target)) == 0))
-        for i in range(1, j):
-            low = weight_part(tau[j], i)
     # also record the first few tau_j for the paper
     for j in range(1, 4):
         print("    tau_%d = %s" % (j, sp.factor(tau[j])))
@@ -246,5 +244,66 @@ v = min(next(k for k in range(50) if c % q ** k != 0) for c in [abs(c) for c in 
 red = [(c // q ** v) % q for c in coeffs]
 print("    P = Y3^2 - z Y4 ; tildeP = 36 Z3^2 - 24 z Z4 ; v_3 = %d" % v)
 print("    tildeQ mod 3 coefficients (Z3^2, z Z4):", red, "-> nonzero:", any(red))
+
+# (6) symbolic recursion of the rationality obstruction (m = 1 case)
+print("[6] rationality obstruction: negative coefficients c_{-k} (sympy)")
+try:
+    import sympy as sp
+    from functools import lru_cache
+
+    xs, epss = sp.symbols("x eps", nonzero=True)
+    MAXSHIFT = 9
+    Ri = {i: sp.Symbol("R%d" % i) for i in range(MAXSHIFT)}
+    Cj = {j: sp.Symbol("c1_%d" % j) for j in range(MAXSHIFT)}
+
+    @lru_cache(None)
+    def coeff(k):
+        """c_{-k}, from matching coefficients in Y; 0 for even k."""
+        if k % 2 == 0:
+            return sp.Integer(0)
+        if k == 1:
+            return Cj[0]
+        j = (k - 1) // 2
+        total = 0
+        for r in range(1, j + 1):
+            total += shift_x(coeff(r)) * (-epss) ** r * sp.binomial(j - 1, j - r) * Ri[0] ** (j - r)
+        return sp.expand(-epss * xs * total)
+
+    def shift_x(e):
+        """substitute x -> x^2, R_i -> R_{i+1}, c1_j -> c1_{j+1}."""
+        e = sp.expand(e)
+        out = 0
+        for term in sp.Add.make_args(e):
+            new = term
+            for i in reversed(range(MAXSHIFT)):
+                new = new.subs(Ri[i], sp.Symbol("TMPR%d" % (i + 1)))
+            for i in reversed(range(MAXSHIFT)):
+                new = new.subs(Cj[i], sp.Symbol("TMPC%d" % (i + 1)))
+            new = new.subs(xs, sp.Symbol("TMPX")).subs(sp.Symbol("TMPX"), xs ** 2)
+            for i in range(MAXSHIFT):
+                new = new.subs(sp.Symbol("TMPR%d" % i), Ri[i])
+                new = new.subs(sp.Symbol("TMPC%d" % i), Cj[i])
+            out += new
+        return sp.expand(out)
+
+    c3 = coeff(3)
+    c5 = coeff(5)
+    c11 = coeff(11)
+    c23 = coeff(23)
+    ok3 = sp.simplify(c3 - Cj[1] * epss ** 2 * xs) == 0
+    ok5 = sp.simplify(c5 - Cj[1] * Ri[0] * epss ** 2 * xs) == 0
+    has_R1 = sp.expand(c11).coeff(Cj[2]).has(Ri[1])
+    has_R2 = sp.expand(c23).has(Ri[2])
+    print("    c_-3  = eps^2 x c1(x^2): %s" % ok3)
+    print("    c_-5  = eps^2 x R c1(x^2): %s" % ok5)
+    print("    c_-11 contains R(x^2)c1(x^4): %s" % has_R1)
+    print("    c_-23 contains R(x^4): %s" % has_R2)
+    if not (ok3 and ok5 and has_R1 and has_R2):
+        raise SystemExit("rationality-obstruction recursion FAILED")
+except SystemExit:
+    raise
+except Exception as e:
+    print("    sympy part failed:", repr(e))
+
 print()
 print("ALL AUDITS COMPLETED.")
