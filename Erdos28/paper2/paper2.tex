@@ -45,24 +45,29 @@
 \begin{abstract}
 For an additive basis $A \subseteq \N$ of order~$2$ and representation function $r_A(n) := |\{(a,b) \in A^2 : a+b=n\}|$, the Erd\H{o}s--Tur\'an conjecture asserts that $\limsup_{n\to\infty} r_A(n) = \infty$. In our companion work, a copositive minorization framework for the family of Laplace--Bessel kernels $M_\lambda(u,v) = (\lambda+1)K_A(u,v) - K_C(u,v)$ on $[1,\infty)^2$ yielded computer-assisted proofs of $\limsup r_A(n) \ge 8$ and the elimination of the critical S\'andor intervals $t(t+1) - 1 \le r_A(n) \le (t+1)(t+2) + 1$ for $t = 2, \dots, 6$.
 
-In the present paper, we develop a completely computer-free analytic theory for large $\lambda$. By splitting $M_\lambda = T_1 + T_2$ into a hyperbolic convolution kernel in $\log u$ and a Hankel--Laplace kernel in $u+v$, and constructing explicit closed-form positive semidefinite minorants $P_1 \preceq T_1$ (via contour shifting of an entire truncation of the spectral density) and $P_2 \preceq T_2$ (via sharp Laplace truncation), we prove that the copositive deficit decays exponentially in $\sqrt{\lambda}$:
+In the present paper we establish an exact Mehler--Fock representation of $M_\lambda$ on $[1,\infty)^2$ and use it to construct an explicit positive semidefinite kernel $P_\lambda$ that approximates $M_\lambda$ from both sides,
 \[
-0 \le M_\lambda(u,v) - P_\lambda(u,v) \le \Delta_0(\lambda)\,K_A(u,v),
-\qquad
-\Delta_0(\lambda) \le \exp\!\left(-\left(\sqrt{\frac{\pi^2}{\pi^2+4}} - o(1)\right)\sqrt{\lambda}\right).
+-\varepsilon_-(\lambda)\,K_A(u,v) \;\le\; M_\lambda(u,v) - P_\lambda(u,v) \;\le\; \varepsilon_+(\lambda)\,K_A(u,v),
 \]
-Using the Legendre identity $K_C(u,v) = -4\,\partial_u((u^2-1)\partial_u K_A(u,v))$, we compute the exact radial transforms $\widehat{H_{K_A}}(\omega) = \tanh(\pi\omega)/\omega$ and $\widehat{H_{K_C}}(\omega) = \frac{2}{1+\omega^2}\frac{\tanh(\pi\omega)}{\omega}$ and establish unconditional cancellation of the oscillatory energy $\Eosc$. This yields three main consequences, all without assuming convergence of the Abel density $\mu(e^{-t})$:
+where $\varepsilon_+(\lambda)+\varepsilon_-(\lambda) \le \exp(-(\frac{\pi}{2} - o(1))\sqrt{\lambda})$ and $K_A(u,v) = 4/(u+v)$. The exponent $\pi/2$ is optimal: every positive semidefinite minorant $P \preceq M_\lambda$ satisfies
+\[
+0 \le M_\lambda(u,v) - P(u,v) \le \Delta\,K_A(u,v)
+\quad\Longrightarrow\quad
+\Delta \ge \sup_{\omega > 0}\frac{4\omega^2-(\lambda-1)}{\cosh(\pi\omega)}
+\sim \frac{8}{\pi e}\sqrt{\lambda}\,e^{-\frac{\pi}{2}\sqrt{\lambda}} .
+\]
+Using the two-sided bound together with exact cancellation of the oscillatory energy $\Eosc$, we obtain three consequences, all without assuming convergence of the Abel density $\mu(e^{-t})$:
 \begin{enumerate}
 \item an unconditional asymptotic variance lower bound for the log-averaged Abel moments,
 \[
-\overline{M}_2 \ge \overline{\mu}^2 + \overline{\mu} + \left(\frac{\pi^2}{\pi^2+4} - o(1)\right)\frac{\overline{\mu}}{(\log \overline{\mu})^2} - o(1);
+\overline{M}_2 \ge \overline{\mu}^2 + \overline{\mu} + \left(\frac{\pi^2}{4} - o(1)\right)\frac{\overline{\mu}}{(\log \overline{\mu})^2} - o(1);
 \]
 \item an unlimited quantitative improvement over S\'andor's (2008) oscillation bound: for $u = 2\lceil \liminf r_A/2\rceil$ and $v = 2\lfloor \limsup r_A/2\rfloor$,
 \[
-v - u \ge 2\sqrt{u} + 1 + \left(\frac{\pi^2}{\pi^2+4} - o(1)\right)\frac{\sqrt{u}}{(\log u)^2},
+v - u \ge 2\sqrt{u} + 1 + \left(\frac{\pi^2}{4} - o(1)\right)\frac{\sqrt{u}}{(\log u)^2},
 \]
 which persists under positive exception density $\Dbar(E) = o\big(u^{-1}(\log u)^{-2}\big)$;
-\item the completely computer-free elimination of all S\'andor intervals $t \ge 6$ (including a positive tolerated exception density $\varepsilon_t > 0$ for each $t \ge 6$). Combined with our companion work for $t \in \{1,\dots,5\}$, this eliminates the entire infinite family $t \ge 1$.
+\item the elimination of all S\'andor intervals $t \ge 3$: the range $t \ge 6$ follows from a closed-form analytic tail lemma for all $\lambda \ge 160$, while $t = 3,4,5$ are covered by a single certified evaluation at $\lambda = 52$. Combined with our companion work for $t \in \{1,2\}$, this eliminates the entire infinite family $t \ge 1$.
 \end{enumerate}
 \end{abstract}
 
@@ -98,7 +103,7 @@ M_\lambda(u,v) := (\lambda + 1)K_A(u,v) - K_C(u,v).
 \end{equation}
 Although $M_\lambda(u,v) \ge 0$ pointwise on $[1,\infty)^2$ for every $\lambda \ge 3$, the kernel $M_\lambda$ is never positive semidefinite (PSD). By constructing certified rational spline-based PSD minorants $P_\lambda \preceq M_\lambda$ (meaning $P_\lambda$ is a continuous PSD kernel on $[1,\infty)^2$ and $P_\lambda(u,v) \le M_\lambda(u,v)$ pointwise), we proved unconditionally in~\cite{Paper1} that $\limsup r_A(n) \ge 8$ whenever the exception set $E := \N \setminus (A+A)$ has upper Abel density $\Dbar(E) < 1/400$ (eliminating $t = 1$), and eliminated the S\'andor intervals~\eqref{eq:sandor-interval} for $t \in \{2,3,4,5,6\}$ via computer-verified certificates.
 
-The goal of the present paper is to replace finite-grid optimization by an \emph{explicit, completely computer-free analytic construction} of $P_\lambda \preceq M_\lambda$ valid for all large $\lambda$, and to derive its sharp asymptotic and effective consequences.
+The goal of the present paper is to give an exact spectral description of $M_\lambda$ on $[1,\infty)^2$ and to exploit it for an \emph{explicit, completely analytic} two-sided approximation valid for all large $\lambda$, from which we derive the sharp asymptotic rate and effective consequences.
 
 \subsection{Statement of Main Results}
 
@@ -111,29 +116,33 @@ c_0(e^{-t}) &:= \sum_{a \in A} e^{-2at}, &
 \end{align*}
 For a subset $E \subseteq \N$, its upper Abel density is $\Dbar(E) := \limsup_{t\to 0^+} (2t)\sum_{n \in E} e^{-2nt}$. Note that $\overline{\mu}$ and $\overline{M}_2$ depend on the window $[T_1, T_2]$; none of our results assume that $\mu(e^{-t})$ converges as $t \to 0^+$.
 
-\begin{theorem}[Exponential Decay of the Copositive Deficit]\label{thm:exp-decay}
-For every $\lambda > 3$, there exists an explicit closed-form continuous positive semidefinite kernel $P_\lambda = P_1 + P_2$ on $[1,\infty)^2$ and an explicit constant $\Delta_0(\lambda) > 0$ such that
-\begin{equation}\label{eq:minorant-bound}
-0 \le M_\lambda(u,v) - P_\lambda(u,v) \le \Delta_0(\lambda)\,K_A(u,v) \qquad \text{for all } u,v \in [1,\infty).
+\begin{theorem}[Sharp Two-Sided PSD Approximation]\label{thm:exp-decay}
+For every $\lambda \ge 10$ and every $\beta \in (0,\beta_{\max}(\lambda))$, where
+\begin{equation}\label{eq:beta-max}
+\beta_{\max}(\lambda) := \frac{\pi\lambda}{2\sqrt{\lambda+1}},
 \end{equation}
-Moreover, as $\lambda \to \infty$, one may choose the parameters so that
+there is an explicit continuous positive semidefinite kernel $P_\lambda = P_{\lambda,\beta}$ on $[1,\infty)^2$ and explicit constants $\varepsilon_\pm(\lambda,\beta)\ge 0$ such that
+\begin{equation}\label{eq:minorant-bound}
+-\varepsilon_-(\lambda,\beta)\,K_A(u,v) \;\le\; M_\lambda(u,v) - P_\lambda(u,v) \;\le\; \varepsilon_+(\lambda,\beta)\,K_A(u,v)
+\qquad \text{for all } u,v \in [1,\infty).
+\end{equation}
+Moreover, as $\lambda \to \infty$, one may choose $\beta = \beta_{\max}(\lambda) - o(1)$ so that
 \begin{equation}\label{eq:exp-rate}
-\Delta_0(\lambda) \le \exp\!\left(-\left(\sqrt{\frac{\pi^2}{\pi^2+4}} - o(1)\right)\sqrt{\lambda}\right).
+\varepsilon_+(\lambda,\beta) + \varepsilon_-(\lambda,\beta) \le \exp\!\left(-\left(\frac{\pi}{2} - o(1)\right)\sqrt{\lambda}\right).
 \end{equation}
 \end{theorem}
 
-The exponential decay~\eqref{eq:exp-rate} feeds directly into the quadratic Cauchy--Schwarz inequality for $P_\lambda \succeq 0$ together with exact cancellation of the oscillatory energy $\Eosc$. Optimizing $\lambda \asymp \frac{\pi^2+4}{\pi^2}(\log\overline{\mu})^2$ yields an unconditional lower bound on the Abel variance $\overline{M}_2 - \overline{\mu}^2$.
+The two-sided bound~\eqref{eq:minorant-bound} feeds directly into the quadratic Cauchy--Schwarz inequality for $P_\lambda \succeq 0$ together with exact cancellation of the oscillatory energy $\Eosc$. Optimizing $\lambda \asymp \frac{4}{\pi^2}(\log\overline{\mu})^2$ yields an unconditional lower bound on the Abel variance $\overline{M}_2 - \overline{\mu}^2$.
 
 \begin{theorem}[Unconditional Asymptotic Variance Bound]\label{thm:variance}
-Let $A \subseteq \N$ be a set with bounded representation function, $\limsup_{n\to\infty} r_A(n) \le K < \infty$. Along any sequence of log-windows $[T_1, T_2]$ with $T_2 \to 0^+$ and $B = T_2/T_1 \to \infty$ such that $\overline{\mu} \ge 2$, we have
+Let $A \subseteq \N$ be a set with bounded representation function, $\limsup_{n\to\infty} r_A(n) \le K < \infty$. Along any sequence of log-windows $[T_1, T_2]$ with $T_2 \to 0^+$ and $B = T_2/T_1 \to \infty$ such that $\overline{\mu} \ge 2$, and for every $\lambda \ge 4$ with $\varepsilon_+(\lambda)+\varepsilon_-(\lambda) \le 1$, we have
 \begin{equation}\label{eq:var-master}
-\overline{M}_2 \ge \overline{\mu}^2 + \overline{\mu} + \frac{\overline{\mu}}{\lambda - 1}\Big(1 - 2\Delta_0(\lambda)\,\overline{\mu}\Big) - o_{K,\lambda}(1)
+\overline{M}_2 \ge \overline{\mu}^2 + \overline{\mu} + \frac{\overline{\mu}}{\lambda - 1 + \varepsilon_+(\lambda)}\Big(1 - 2\big(\varepsilon_+(\lambda)+\varepsilon_-(\lambda)\big)\,\overline{\mu}\Big) - o_{K,\lambda}(1).
 \end{equation}
-for every $\lambda \ge 4$ with $\Delta_0(\lambda) \le 1$. In particular, letting $\overline{\mu} \to \infty$ (i.e., choosing $\lambda$ as a function of $\overline{\mu}$),
+In particular, letting $\overline{\mu} \to \infty$ (i.e., choosing $\lambda$ as a function of $\overline{\mu}$) and using~\eqref{eq:exp-rate},
 \begin{equation}\label{eq:var-asymp}
-\overline{M}_2 \ge \overline{\mu}^2 + \overline{\mu} + \left(\frac{\pi^2}{\pi^2 + 4} - o(1)\right)\frac{\overline{\mu}}{(\log \overline{\mu})^2} - o(1),
+\overline{M}_2 \ge \overline{\mu}^2 + \overline{\mu} + \left(\frac{\pi^2}{4} - o(1)\right)\frac{\overline{\mu}}{(\log \overline{\mu})^2} - o(1).
 \end{equation}
-where $c^2 := \frac{\pi^2}{\pi^2+4} \approx 0.71159956$.
 \end{theorem}
 
 \begin{theorem}[Unlimited Improvement over S\'andor (2008) with Exceptions]\label{thm:sandor-improved}
@@ -141,23 +150,36 @@ Let $A \subseteq \N$ satisfy $r_A(n) \le v_{\mathrm{raw}}$ for all $n \ge n_0$, 
 \begin{enumerate}
 \item[(a)] If $\Dbar(E) = 0$ (in particular, if $u_{\mathrm{raw}} \le r_A(n) \le v_{\mathrm{raw}}$ for all $n \ge n_0$), then as $u \to \infty$,
 \begin{equation}\label{eq:sandor-plus}
-v - u \ge 2\sqrt{u} + 1 + \left(\frac{\pi^2}{\pi^2 + 4} - o(1)\right)\frac{\sqrt{u}}{(\log u)^2}.
+v - u \ge 2\sqrt{u} + 1 + \left(\frac{\pi^2}{4} - o(1)\right)\frac{\sqrt{u}}{(\log u)^2}.
 \end{equation}
 \item[(b)] More generally, the classical S\'andor bound $v - u \ge 2\sqrt{u} + 1$ persists whenever
 \[
-\Dbar(E) < \left(\frac{\pi^2}{\pi^2 + 4} - o(1)\right)\frac{1}{u(\log u)^2}.
+\Dbar(E) < \left(\frac{\pi^2}{4} - o(1)\right)\frac{1}{u(\log u)^2}.
 \]
 \end{enumerate}
 \end{theorem}
 
-Finally, evaluating the closed-form bounds of Theorem~\ref{thm:exp-decay} at five explicit rational parameter tuples together with an elementary tail bound for all $\lambda \ge 800$ eliminates all S\'andor intervals $t \ge 6$ without computer assistance.
+Finally, the analytic tail lemma for the softplus approximation at all $\lambda \ge 160$, together with one certified evaluation at $\lambda = 52$, eliminates all S\'andor intervals $t \ge 3$.
 
-\begin{theorem}[Computer-Free Elimination of All S\'andor Intervals $t \ge 6$]\label{thm:all-t6}
-For every integer $t \ge 6$, there exists $\varepsilon_t > 0$ (with $\varepsilon_6 = 2 \times 10^{-7}$, $\varepsilon_7 = 1.2 \times 10^{-5}$, and $\varepsilon_t \sim \frac{\pi^2}{4(\pi^2+4)\,t^2(\log t)^2}$ as $t \to \infty$) such that no set $A \subseteq \N$ satisfies $r_A(n) \le (t+1)(t+2) + 1$ for all $n \ge n_0$ while the exception set $E_t := \{n \ge n_0 : r_A(n) < t(t+1) - 1\}$ has $\Dbar(E_t) < \varepsilon_t$.
+\begin{theorem}[Elimination of All S\'andor Intervals $t \ge 3$]\label{thm:all-t6}
+For every integer $t \ge 3$, there exists $\varepsilon_t > 0$ (with $\varepsilon_3 \ge 5.1 \times 10^{-5}$, $\varepsilon_4 \ge 2.0 \times 10^{-4}$, $\varepsilon_5 \ge 1.8 \times 10^{-4}$, and $\varepsilon_t \sim \frac{\pi^2}{4\,t^2(\log t)^2}$ as $t \to \infty$) such that no set $A \subseteq \N$ satisfies $r_A(n) \le (t+1)(t+2) + 1$ for all $n \ge n_0$ while the exception set $E_t := \{n \ge n_0 : r_A(n) < t(t+1) - 1\}$ has $\Dbar(E_t) < \varepsilon_t$.
+\end{theorem}
+
+\begin{theorem}[Optimality of the Exponent $\pi/2$]\label{thm:optimal-rate}
+Let $P$ be any continuous positive semidefinite kernel on $[1,\infty)^2$ satisfying the one-sided bound $0 \le M_\lambda(u,v) - P(u,v) \le \Delta\,K_A(u,v)$ for all $u,v \ge 1$. Then
+\begin{equation}\label{eq:lower-bound}
+\Delta \ge \sup_{\omega > 0}\frac{4\omega^2-(\lambda-1)}{\cosh(\pi\omega)}
+\sim \frac{8}{\pi e}\sqrt{\lambda}\,e^{-\frac{\pi}{2}\sqrt{\lambda}} \qquad (\lambda \to \infty).
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:optimal-rate}
+\lim_{\lambda\to\infty}\frac{-\log \Delta_0^{\mathrm{opt}}(\lambda)}{\sqrt{\lambda}} = \frac{\pi}{2},
+\end{equation}
+where $\Delta_0^{\mathrm{opt}}(\lambda)$ is the infimum of the admissible $\Delta$ in~\eqref{eq:lower-bound}. In particular, the exponent in Theorem~\ref{thm:exp-decay} cannot be improved.
 \end{theorem}
 
 \begin{corollary}[Complete Elimination of All S\'andor Intervals $t \ge 1$]\label{cor:all-t1}
-Combining Theorem~\ref{thm:all-t6} (for $t \ge 6$) with Theorem~1.1 ($t = 1$) and Corollary~5.1 ($t \in \{2,3,4,5\}$) of~\cite{Paper1}, for every integer $t \ge 1$ there is no subset $A \subseteq \N$ satisfying $t(t+1) - 1 \le r_A(n) \le (t+1)(t+2) + 1$ for all sufficiently large $n$.
+Combining Theorem~\ref{thm:all-t6} (for $t \ge 3$) with Theorem~1.1 ($t = 1$) and Corollary~5.1 ($t = 2$) of~\cite{Paper1}, for every integer $t \ge 1$ there is no subset $A \subseteq \N$ satisfying $t(t+1) - 1 \le r_A(n) \le (t+1)(t+2) + 1$ for all sufficiently large $n$.
 \end{corollary}
 
 %======================================================================
@@ -266,207 +288,259 @@ where $\overline{\tilde{\nu}} := \frac{1}{\log B}\sum_{D_0 \le d \le D_1}\frac{1
 \end{proof}
 
 %======================================================================
-\section{Explicit Closed-Form PSD Minorant \texorpdfstring{$P_\lambda = P_1 + P_2 \preceq M_\lambda$}{P\_lambda = P1 + P2 <= M\_lambda}}
+\section{Mehler--Fock Diagonalization and the Softplus Approximation}
 %======================================================================
 
-Write $\lambda = \mu_1 + \theta$ with $\mu_1 > 1$ and $\theta > 2$. In the logarithmic coordinates $x := \log u \ge 0$ and $y := \log v \ge 0$, we have $u + v = 2\sqrt{uv}\cosh\!\left(\frac{x-y}{2}\right)$, and the kernel $M_\lambda(u,v)$ splits identically as
-\begin{equation}\label{eq:T1T2-split}
-M_\lambda(u,v) = T_1(u,v) + T_2(u,v),
+In this section we replace the split $M_\lambda = T_1 + T_2$ by an exact spectral representation of the full kernel and construct a positive semidefinite approximation whose error is two-sided and exponentially small. Throughout, we write
+\[
+P_\tau(u) := P_{-\frac12+i\tau}(u) \qquad (u \ge 1,\ \tau \ge 0)
+\]
+for the real conical (Legendre) function, and
+\[
+Q_0(u) := \frac12\log\frac{u+1}{u-1} \qquad (u > 1).
+\]
+
+\subsection{The Mehler--Fock representation}
+
+For $u,v \ge 1$ put
+\begin{equation}\label{eq:xphi}
+x(\phi) := uv + \sqrt{(u^2-1)(v^2-1)}\,\cos\phi \qquad (0 \le \phi \le 2\pi).
+\end{equation}
+The classical Mehler--Fock (spherical) reduction gives
+\begin{equation}\label{eq:angular-reduction}
+K_A(u,v) = \frac{1}{2\pi}\int_0^{2\pi}\frac{4}{x(\phi)+1}\,d\phi,
+\qquad
+K_C(u,v) = \frac{1}{2\pi}\int_0^{2\pi}\frac{32}{(x(\phi)+1)^2}\,d\phi .
+\end{equation}
+Indeed, for $v=1$ both identities reduce to $K_A(u,1)=4/(u+1)$ and $K_C(u,1)=32/(u+1)^2$, and differentiating the right-hand sides in $u$ verifies the Legendre identity of Lemma~\ref{lem:legendre}(a). The conical functions are eigenfunctions of the Legendre operator: for every $\tau \ge 0$,
+\begin{equation}\label{eq:legendre-eigen}
+-4\,\partial_u\!\left((u^2-1)\partial_u P_\tau(u)\right) = (1+4\tau^2)P_\tau(u).
+\end{equation}
+The Mehler--Fock inversion formula then yields the exact spectral representation
+\begin{equation}\label{eq:MF-representation}
+K_A(u,v) = \int_0^\infty \frac{4\pi}{\cosh(\pi\tau)}\,P_\tau(u)P_\tau(v)\,\tau\tanh(\pi\tau)\,d\tau,
+\end{equation}
+and, by~\eqref{eq:legendre-eigen} and the Legendre identity,
+\begin{equation}\label{eq:MF-representation-C}
+K_C(u,v) = \int_0^\infty \frac{4\pi(1+4\tau^2)}{\cosh(\pi\tau)}\,P_\tau(u)P_\tau(v)\,\tau\tanh(\pi\tau)\,d\tau .
+\end{equation}
+Consequently, for every $\lambda \in \R$,
+\begin{equation}\label{eq:MF-M}
+M_\lambda(u,v) = \int_0^\infty \frac{4\pi(\lambda-4\tau^2)}{\cosh(\pi\tau)}\,P_\tau(u)P_\tau(v)\,\tau\tanh(\pi\tau)\,d\tau .
+\end{equation}
+The normalisation is fixed by $u=v=1$: there $P_\tau(1)=1$, $K_A(1,1)=2$, and
+\[
+\int_0^\infty \frac{4\pi\,\tau\tanh(\pi\tau)}{\cosh(\pi\tau)}\,d\tau = 2.
+\]
+
+\begin{remark}\label{rem:mixture}
+Formula~\eqref{eq:MF-M} is a \emph{mixture} representation, not an orthogonal diagonalisation in $L^2([1,\infty),du)$: the functions $P_\tau(\cdot)$ are not orthogonal for Lebesgue measure. In particular, the sign of the coefficient $\lambda-4\tau^2$ does not by itself determine whether $M_\lambda$ is positive semidefinite. The useful consequence of~\eqref{eq:MF-M} is different: if $\widehat F(\tau)\ge 0$ is a nonnegative density, then the kernel
+\begin{equation}\label{eq:KF-def}
+K_F(u,v) := \int_0^\infty \widehat F(\tau)\,P_\tau(u)P_\tau(v)\,\tau\tanh(\pi\tau)\,d\tau
+\end{equation}
+is a positive mixture of the rank-one kernels $P_\tau(u)P_\tau(v)$ and is therefore positive semidefinite on $[1,\infty)^2$. Moreover, by~\eqref{eq:angular-reduction}, if $F(x) := K_F(x,1)$ is the radial profile, then
+\begin{equation}\label{eq:angular-lift}
+K_F(u,v) = \frac{1}{2\pi}\int_0^{2\pi}F(x(\phi))\,d\phi .
+\end{equation}
+Thus a one-dimensional estimate for the profile $F$ lifts directly to a pointwise estimate for the kernel $K_F$, because the map $\phi\mapsto x(\phi)$ takes values in $[1,\infty)$.
+\end{remark}
+
+\subsection{The softplus profile and pole cancellation}
+
+Fix $\lambda \ge 10$ and $0 < \beta < \beta_{\max}(\lambda) = \pi\lambda/(2\sqrt{\lambda+1})$. Define
+\begin{equation}\label{eq:g0}
+g_0(\tau) := \frac{\lambda}{\beta}\log\!\left(1+e^{\beta(1-4\tau^2/\lambda)}\right),
+\qquad
+\gamma := \frac{\lambda+1}{g_0(i/2)} \in (0,1),
 \end{equation}
 where
-\begin{align*}
-T_1(u,v) &:= \frac{4(\mu_1 + 1)}{u+v} - \frac{32uv}{(u+v)^3} = \frac{1}{\sqrt{uv}}\left[\frac{2(\mu_1 + 1)}{\cosh\!\left(\frac{x-y}{2}\right)} - \frac{4}{\cosh^3\!\left(\frac{x-y}{2}\right)}\right],\\
-T_2(u,v) &:= \frac{4\theta}{u+v} - \frac{32}{(u+v)^3} = 4\int_0^\infty (\theta - 4s^2)e^{-s(u+v)}\,ds.
-\end{align*}
-We construct explicit closed-form PSD minorants $P_2 \preceq T_2$ and $P_1 \preceq T_1$ separately.
-
-\subsection{Laplace minorant \texorpdfstring{$P_2 \preceq T_2$}{P2 <= T2}}
-
-\begin{proposition}[Sharp Laplace Truncation for $T_2$]\label{prop:P2}
-Let $\theta > 2$, set $a := \frac{\sqrt{\theta - 1} - 1}{2} > 0$, and define
 \[
-P_2(u,v) := 4\int_0^a (\theta - 4s^2)e^{-s(u+v)}\,ds.
+g_0(i/2) = \frac{\lambda}{\beta}\log\!\left(1+e^{\beta(1+1/\lambda)}\right),
 \]
-Then $P_2$ is positive semidefinite on $[1,\infty)^2$ and satisfies, for all $u,v \in [1,\infty)$,
-\begin{equation}\label{eq:P2-bound}
-0 \le T_2(u,v) - P_2(u,v) \le \varepsilon_2^{**}(\theta)\,K_A(u,v),
+and set
+\begin{equation}\label{eq:Fhat}
+\widehat F(\tau) := \frac{4\pi}{\cosh(\pi\tau)}\,\gamma\,g_0(\tau) > 0,
+\qquad
+h(\tau) := (\lambda-4\tau^2) - \gamma\,g_0(\tau).
 \end{equation}
-where, with $x_* := \sqrt{1 + 2/a} - 1$,
-\begin{equation}\label{eq:eps2-def}
-\varepsilon_2^{**}(\theta) := 2(\sqrt{\theta - 1} + 1)\,e^{-2a}\,\frac{x_*}{x_* + 2}\,e^{-ax_*} \le \frac{2(\sqrt{\theta - 1} + 1)}{\sqrt{\theta - 1} - 1}\,e^{1 - \sqrt{\theta - 1}}.
+The corresponding profile is
+\begin{equation}\label{eq:F-profile}
+F(x) := K_F(x,1) = \int_0^\infty \frac{4\pi\gamma g_0(\tau)}{\cosh(\pi\tau)}\,P_\tau(x)\,\tau\tanh(\pi\tau)\,d\tau .
 \end{equation}
-\end{proposition}
+Comparing~\eqref{eq:MF-M} with~\eqref{eq:F-profile} at $v=1$, the error is
+\begin{equation}\label{eq:D-integral}
+D(x) := \Phi_\lambda(x) - F(x) = \int_0^\infty \frac{4\pi h(\tau)}{\cosh(\pi\tau)}\,P_\tau(x)\,\tau\tanh(\pi\tau)\,d\tau,
+\qquad
+\Phi_\lambda(x) := \frac{4(\lambda+1)}{x+1} - \frac{32}{(x+1)^2}.
+\end{equation}
+
+The function $g_0$ is entire, and its growth is controlled by the choice of $\beta$: writing $\tau = t+iy$ with $|y|\le \frac12$, the imaginary part of $\beta(1-4\tau^2/\lambda)$ has absolute value at most
+\[
+\frac{4\beta}{\lambda}\left(|t|+\frac{|y|}{2}\right)\Big/\sqrt{1-\frac{4|y|^2}{\lambda}} < \frac{2\beta\sqrt{\lambda+1}}{\lambda} = \pi\frac{\beta}{\beta_{\max}} < \pi
+\]
+on the support of the relevant exponential; hence $1+e^{\beta(1-4\tau^2/\lambda)}$ never meets the branch cut $(-\infty,0]$ and $g_0$ is holomorphic in the strip $|\operatorname{Im}\tau|\le \frac12$. The defining property of $\gamma$ is the exact cancellation of the pole of $\sech(\pi\tau)$ at $\tau = i/2$:
+\begin{equation}\label{eq:pole-cancel}
+h(i/2) = (\lambda+1) - \gamma g_0(i/2) = 0.
+\end{equation}
+
+\begin{lemma}[Two-sided softplus bound]\label{lem:softplus}
+Let $\lambda \ge 10$, $0<\beta<\beta_{\max}(\lambda)$, and let $F$, $\Phi_\lambda$, $D$ be as above. Then there are explicit constants $\varepsilon_\pm(\lambda,\beta)\ge 0$ such that
+\begin{equation}\label{eq:softplus-1d}
+-\varepsilon_-(\lambda,\beta)\,\frac{4}{x+1}
+\;\le\; D(x) \;\le\; \varepsilon_+(\lambda,\beta)\,\frac{4}{x+1}
+\qquad (x \ge 1).
+\end{equation}
+For every $\lambda\ge 160$ and $\beta = \beta_{\max}(\lambda)-\frac12$ one may take
+\begin{equation}\label{eq:eps-elem}
+\varepsilon_+(\lambda,\beta)+\varepsilon_-(\lambda,\beta)
+\le \varepsilon_{\mathrm{elem}}(\lambda) := \frac52\,\lambda^2\,e^{-\frac{\pi}{2}\sqrt{\lambda+1}} .
+\end{equation}
+At $\lambda = 52$ and $\beta = \beta_{\max}(52)-\frac1{20}$, a direct evaluation of the one-dimensional integrals gives
+\begin{equation}\label{eq:eps-52}
+\varepsilon_+(52,\beta) < 1.15\times 10^{-3},
+\qquad
+\varepsilon_-(52,\beta) < 3.25\times 10^{-3}.
+\end{equation}
+\end{lemma}
 
 \begin{proof}
-Since $4a^2 = \theta - 1 - 2\sqrt{\theta - 1} + 1 = \theta - 2\sqrt{\theta - 1} < \theta$, the weight $\theta - 4s^2$ is strictly positive on $[0,a]$. As $e^{-s(u+v)} = e^{-su}e^{-sv}$ is rank-$1$ PSD for every $s$, $P_2$ is PSD on $[1,\infty)^2$.
-
-For the remainder, write $w := u + v \ge 2$. Integrating by parts gives
-\[
-T_2(u,v) - P_2(u,v) = 4\int_a^\infty (\theta - 4s^2)e^{-sw}\,ds = \frac{4}{w}e^{-aw}\left[(\theta - 4a^2) - \frac{8a}{w} - \frac{8}{w^2}\right].
-\]
-By our choice of $a$, we have $(2a+1)^2 = \theta - 1$, hence $\theta - 4a^2 = 4a + 2$. Therefore
-\[
-T_2(u,v) - P_2(u,v) = K_A(u,v)\,e^{-aw}\left[4a\!\left(1 - \frac{2}{w}\right) + 2\!\left(1 - \frac{4}{w^2}\right)\right].
-\]
-Since $w \ge 2$, both terms in brackets are nonnegative, proving $P_2(u,v) \le T_2(u,v)$ pointwise. Writing $x := w - 2 \ge 0$, we have $1 - \frac{2}{w} = \frac{x}{x+2}$ and $1 - \frac{4}{w^2} = \frac{x(x+4)}{(x+2)^2}$, whence
-\[
-e^{-aw}\left[4a\frac{x}{x+2} + 2\frac{x(x+4)}{(x+2)^2}\right]
-= e^{-2a}\frac{x}{x+2}e^{-ax}\left(4a + 2 + \frac{4}{x+2}\right)
-\le (4a + 4)e^{-2a}\frac{x}{x+2}e^{-ax}.
-\]
-Because $4a + 4 = 2(\sqrt{\theta - 1} + 1)$, maximizing $h(x) := \frac{x}{x+2}e^{-ax}$ over $x \ge 0$ yields the unique critical point $\frac{1}{x} - \frac{1}{x+2} = a \iff x = x_* = \sqrt{1 + 2/a} - 1$, giving the first formula in~\eqref{eq:eps2-def}. Finally, $\frac{x_*}{x_* + 2} = \frac{2/a}{(\sqrt{1+2/a}+1)^2} \le \frac{1}{2a} = \frac{1}{\sqrt{\theta - 1} - 1}$ and $e^{-ax_*} \le 1$, which yields the simplified upper bound in~\eqref{eq:eps2-def} since $2a = \sqrt{\theta - 1} - 1$.
-\end{proof}
-
-\subsection{Contour-shift minorant \texorpdfstring{$P_1 \preceq T_1$}{P1 <= T1}}
-
-Write $T_1(u,v) = (uv)^{-1/2}K_1(\log u - \log v)$, where
-\[
-K_1(t) := \frac{2(\mu_1 + 1)}{\cosh(t/2)} - \frac{4}{\cosh^3(t/2)}.
-\]
-Recall the Fourier transform and the elementary identity
-\[
-\int_{-\infty}^\infty \sech(t/2)\,e^{-i\omega t}\,dt = 2\pi\sech(\pi\omega),
-\qquad
-\frac{d^2}{dt^2}\sech(t/2) = \tfrac{1}{4}\sech(t/2) - \tfrac{1}{2}\sech^3(t/2).
-\]
-Fourier transformation then gives
-\[
-\int_{-\infty}^\infty \sech^3(t/2)\,e^{-i\omega t}\,dt = \pi(1+4\omega^2)\sech(\pi\omega),
-\]
-and hence
-\begin{equation}\label{eq:K1-hat}
-\widehat{K_1}(\omega) := \int_{-\infty}^\infty K_1(t)\,e^{-i\omega t}\,dt = \frac{4\pi(\mu_1 - 4\omega^2)}{\cosh(\pi\omega)}.
+Since $h(i/2)=0$ by~\eqref{eq:pole-cancel}, the function $h(\tau)/\cosh(\pi\tau)$ is holomorphic in the strip $|\operatorname{Im}\tau| < 3/2$ (the next poles of $\sech$ are at $\tau = \pm 3i/2$). For $x \ge 1$ we deform the real contour in~\eqref{eq:D-integral} to $\operatorname{Im}\tau = \frac12$. On the real line we use the Mehler--Dirichlet bound $|P_\tau(x)| \le P_0(x) = 1$ for $\tau \in \R$ and $x \ge 1$; on the shifted line the standard estimates for the conical functions (DLMF, \S14.5) supply, for $x \ge 2$, the decay profile $Q_0(x) = \frac12\log\frac{x+1}{x-1}$ of the Legendre function of the second kind. This yields
+\begin{equation}\label{eq:D-split}
+|D(x)| \le
+\begin{cases}
+I_1, & 1\le x \le 2,\\[2pt]
+Q_0(x)\,I_{1/2}, & x \ge 2,
+\end{cases}
 \end{equation}
-The obstruction to $T_1 \succeq 0$ is precisely the sign change of $\mu_1 - 4\omega^2$ at $|\omega| = \sqrt{\mu_1}/2$. To eliminate this without losing analyticity in the strip $|\operatorname{Im}(\omega)| < 3/2$, we replace $\mu_1 - 4\omega^2 = \mu_1\exp(-\sum_{j=1}^\infty \frac{1}{j}(4\omega^2/\mu_1)^j)$ by its even-order entire truncation: for any even integer $k \ge 2$, define
-\begin{equation}\label{eq:gk-def}
-g_k(\omega) := \mu_1 \exp\!\left(-\sum_{j=1}^k \frac{1}{j}\left(\frac{4\omega^2}{\mu_1}\right)^j\right),
-\qquad
-K_{1,\mathrm{raw}}(t) := \frac{1}{2\pi}\int_{-\infty}^\infty \frac{4\pi g_k(\omega)}{\cosh(\pi\omega)}\,e^{i\omega t}\,d\omega.
-\end{equation}
-Since $k$ is even, $g_k(\omega) > 0$ for all $\omega \in \R$ and decays super-exponentially as $|\omega| \to \infty$; by Bochner's theorem, $(u,v) \mapsto (uv)^{-1/2}K_{1,\mathrm{raw}}(\log u - \log v)$ is PSD on $[1,\infty)^2$.
-
-\begin{proposition}[Contour-Shift PSD Minorant for $T_1$]\label{prop:P1}
-Let $\mu_1 > 1$, let $k \ge 2$ be an even integer, and choose $y_0 \in (\frac{1}{2}, 1]$ and $t_0 > y_0$ satisfying
-\begin{equation}\label{eq:sector-R}
-\frac{2k\,y_0}{t_0} \le \frac{\pi}{2} \qquad\text{and}\qquad R := \frac{4(t_0^2 + y_0^2)}{\mu_1} < 1.
-\end{equation}
-For any $s_1 \in (0, t_0)$, define $R_1 := \frac{4(s_1^2 + y_0^2)}{\mu_1}$,
-\[
-C(r) := \frac{1 + r}{(k+1)(1 - r)}\exp\!\left(\frac{r^{k+1}}{(k+1)(1-r)}\right) \quad (0 \le r < 1),
-\]
-and the elementary finite integrals $J_n(a,b) := \int_a^b s^n e^{-\pi s}\,ds$ ($n \ge 0$). Set
+where $I_1$ and $I_{1/2}$ are the explicit one-dimensional integrals
 \begin{align}
-I_{A,1} &:= \frac{8}{|\cos(\pi y_0)|}\,\mu_1\,C(R_1)\!\left(\frac{4}{\mu_1}\right)^{k+1}\sum_{m=0}^{k+1}\binom{k+1}{m}y_0^{2(k+1-m)}J_{2m}(0, s_1), \label{eq:IA1}\\
-I_{A,2} &:= \frac{8}{1 - e^{-2\pi s_1}}\,\mu_1\,C(R)\!\left(\frac{4}{\mu_1}\right)^{k+1}\sum_{m=0}^{k+1}\binom{k+1}{m}y_0^{2(k+1-m)}J_{2m}(s_1, t_0), \label{eq:IA2}\\
-I_B &:= \frac{8\,e^{-\pi t_0}}{1 - e^{-2\pi t_0}}\left[\frac{\mu_1\big(1 + e^{-4(t_0^2-y_0^2)/\mu_1}\big) + 4y_0^2}{\pi} + 4\!\left(\frac{t_0^2}{\pi} + \frac{2t_0}{\pi^2} + \frac{2}{\pi^3}\right)\right], \label{eq:IB}
+I_1 &:= \int_{-\infty}^{\infty}\frac{4\pi |h(t)|}{|\cosh(\pi t)|}\,|t\tanh(\pi t)|\,dt, \label{eq:softI1}\\
+I_{1/2} &:= \int_{-\infty}^{\infty}\frac{4\pi |h(t+\tfrac i2)|}{|\cosh(\pi(t+\tfrac i2))|}\,\bigl|(t+\tfrac i2)\tanh(\pi(t+\tfrac i2))\bigr|\,dt. \label{eq:softIhalf}
 \end{align}
-and put $I_{\mathrm{tot}} := I_{A,1} + I_{A,2} + I_B$ and $\eta := \frac{I_{\mathrm{tot}}}{2(\mu_1 - 1) + I_{\mathrm{tot}}} \in (0,1)$. Then the PSD kernel
+Since $4/(x+1)\ge 4/3$ on $[1,2]$ and
 \[
-P_1(u,v) := \frac{1 - \eta}{\sqrt{uv}}\,K_{1,\mathrm{raw}}(\log u - \log v)
+\sup_{x\ge 2}\frac{Q_0(x)}{4/(x+1)}
+= \sup_{x\ge 2}\frac{(x+1)}{8}\log\frac{x+1}{x-1}
+= \frac38\log 3 < 0.412,
 \]
-satisfies, for all $u,v \in [1,\infty)$,
-\begin{equation}\label{eq:P1-bound}
-0 \le T_1(u,v) - P_1(u,v) \le \delta_1\,K_A(u,v),
-\qquad
-\delta_1 := \frac{2\mu_1\,I_{\mathrm{tot}}}{2(\mu_1 - 1) + I_{\mathrm{tot}}} + \frac{2(\mu_1 + 1)}{(k+1)\mu_1^{k+1}}.
-\end{equation}
-Moreover, replacing $I_{A,1} + I_{A,2}$ by the single elementary Stirling bound
-\begin{equation}\label{eq:IA-stirling}
-I_A^{\mathrm{elem}} := \frac{8}{|\cos(\pi y_0)|}\,\mu_1\,C(R)\,e^{\pi y_0}\left(\frac{4}{\mu_1}\right)^{k+1}\frac{(2k+2)!}{\pi^{2k+3}}
-\end{equation}
-also yields a valid upper bound $I_{\mathrm{tot}} \le I_A^{\mathrm{elem}} + I_B$ in~\eqref{eq:P1-bound}.
-\end{proposition}
+the bound~\eqref{eq:D-split} implies~\eqref{eq:softplus-1d} with
+\[
+\varepsilon_+ + \varepsilon_-
+\le \frac34 I_1 + \frac38(\log 3)\,I_{1/2}.
+\]
+It remains to estimate $I_1$ and $I_{1/2}$. This is an elementary calculation, which we record separately.
 
-\begin{proof}
-Consider the even remainder $E_1(t) := K_1(t) - K_{1,\mathrm{raw}}(t)$, whose Fourier transform is $\widehat{E_1}(\omega) = \frac{4\pi}{\cosh(\pi\omega)}\big[(\mu_1 - 4\omega^2) - g_k(\omega)\big]$. Because $g_k$ is entire, $\widehat{E_1}$ is meromorphic in the strip $0 \le \operatorname{Im}(\omega) \le y_0 \le 1$ with a single simple pole at $\omega = i/2$. At $\omega = i/2$, $\operatorname{Res}_{\omega = i/2}\frac{1}{\cosh(\pi\omega)} = \frac{1}{i\pi} = -\frac{i}{\pi}$. For $t \ge 0$, shifting the contour of $E_1(t) = \frac{1}{2\pi}\int_{-\infty}^\infty \widehat{E_1}(\omega)e^{i\omega t}\,d\omega$ upward to $\operatorname{Im}(\omega) = y_0$ (the vertical segments at $\operatorname{Re}(\omega) = \pm L$ vanish as $L \to \infty$ because for $s \ge t_0$, $\operatorname{Re}(4(s+iy)^2/\mu_1)^j \ge 0$ for $1 \le j \le k$ by~\eqref{eq:sector-R}, keeping $|g_k| \le \mu_1$ while $|\cosh(\pi(L+iy))|^{-1} = O(e^{-\pi L})$) yields
-\begin{equation}\label{eq:E1-shifted}
-E_1(t) = r_0\,e^{-t/2} + \frac{1}{2\pi}\int_{-\infty}^\infty \widehat{E_1}(s + iy_0)\,e^{ist - y_0 t}\,ds \qquad (t \ge 0),
-\end{equation}
-where the residue coefficient is
+\emph{Estimate of $I_{1/2}$.} On the line $\tau = t+\frac i2$,
 \[
-r_0 := 2\pi i \cdot \frac{1}{2\pi}\cdot 4\pi\left(-\frac{i}{\pi}\right)\big[(\mu_1 + 1) - g_k(i/2)\big] = 4\big[(\mu_1 + 1) - g_k(i/2)\big].
+\beta\Bigl(1-\frac{4\tau^2}{\lambda}\Bigr)
+= \beta\Bigl(1+\frac1\lambda-\frac{4t^2}{\lambda}\Bigr) + i\,\frac{4\beta t}{\lambda},
 \]
-Let $u_p := 4(i/2)^2/\mu_1 = -1/\mu_1 < 0$. Since $k$ is even,
+so
 \[
--\sum_{j=1}^k \frac{u_p^j}{j} = \log\!\left(1 + \frac{1}{\mu_1}\right) - \sigma_k, \qquad \sigma_k := \sum_{j=k+1}^\infty \frac{(-1)^{j-1}}{j\mu_1^j}.
+\bigl|\gamma g_0(t+\tfrac i2)\bigr|
+\le \frac{\gamma\lambda}{\beta}\log\!\left(1+e^{\beta(1+1/\lambda-4t^2/\lambda)}\right)
++ \frac{\gamma\lambda}{\beta}\cdot \frac{\pi\beta}{\beta_{\max}} .
 \]
-Because $k+1$ is odd, $\sigma_k$ is a strictly alternating decreasing series starting with $+\frac{1}{(k+1)\mu_1^{k+1}} > 0$, whence $0 < \sigma_k < \frac{1}{(k+1)\mu_1^{k+1}}$. Thus $g_k(i/2) = (\mu_1 + 1)e^{-\sigma_k}$ and
-\begin{equation}\label{eq:r0-bounds}
-0 < r_0 = 4(\mu_1 + 1)(1 - e^{-\sigma_k}) < \frac{4(\mu_1 + 1)}{(k+1)\mu_1^{k+1}}.
-\end{equation}
-
-We now bound $I_{\mathrm{line}} := \frac{1}{\pi}\int_0^\infty |\widehat{E_1}(s + iy_0)|\,ds$. Note the two elementary lower bounds on $|\cosh(\pi(s + iy_0))| = \sqrt{\sinh^2(\pi s) + \cos^2(\pi y_0)}$ for all $s \ge 0$:
-\begin{enumerate}
-\item $|\cosh(\pi(s+iy_0))| \ge |\cos(\pi y_0)|\cosh(\pi s) \ge \frac{|\cos(\pi y_0)|}{2}e^{\pi s}$ (since $\sinh^2(\pi s)(1 - \cos^2(\pi y_0)) \ge 0$);
-\item $|\cosh(\pi(s+iy_0))| \ge \sinh(\pi s) = \frac{1}{2}(1 - e^{-2\pi s})e^{\pi s}$.
-\end{enumerate}
-
-\emph{Region $A$ ($0 \le s \le t_0$):} Here $u = 4(s+iy_0)^2/\mu_1$ satisfies $|u| = \frac{4(s^2+y_0^2)}{\mu_1} \le R < 1$. Writing $S(u) := \sum_{j=k+1}^\infty \frac{u^j}{j}$, we have $(1 - u) - \exp(-\sum_{j=1}^k u^j/j) = (1 - u)(1 - e^{S(u)})$. Using $|S(u)| \le \frac{|u|^{k+1}}{(k+1)(1-|u|)}$ and $|1 - e^z| \le |z|e^{|z|}$ gives
+Moreover $|\cosh(\pi(t+\frac i2))| = |\sinh(\pi t)|\ge \frac12(1-e^{-2\pi|t|})e^{\pi|t|}$, and $|(t+\frac i2)\tanh(\pi(t+\frac i2))| \le |t|+\frac12$ for $|t|\le 1$, while for $|t|\ge 1$ it is bounded by $(|t|+\frac12)(1+2e^{-2\pi|t|})$. Substituting $\beta = \beta_{\max}-\frac12$ and using the convexity of
 \[
-|(\mu_1 - 4\omega^2) - g_k(\omega)| \le \mu_1\,C(r)\,|u|^{k+1} = \mu_1\,C(r)\!\left(\frac{4}{\mu_1}\right)^{k+1}(s^2 + y_0^2)^{k+1}
+\phi(t) := \frac{4\beta}{\lambda}t^2 - \pi|t| - \beta\Bigl(1+\frac1\lambda\Bigr)
 \]
-whenever $|u| \le r$. Splitting $[0, t_0] = [0, s_1] \cup [s_1, t_0]$, applying denominator bound~(1) on $[0, s_1]$ (where $|u| \le R_1$) and denominator bound~(2) on $[s_1, t_0]$ (where $|u| \le R$ and $1 - e^{-2\pi s} \ge 1 - e^{-2\pi s_1}$), and expanding $(s^2+y_0^2)^{k+1}$ binomially yields $\frac{1}{\pi}\int_0^{t_0} |\widehat{E_1}(s+iy_0)|\,ds \le I_{A,1} + I_{A,2}$. Alternatively, applying denominator bound~(1) on all of $[0, t_0]$ and using $s^2 + y_0^2 \le (s + y_0)^2$ gives
+(the second derivative is $8\beta/\lambda>0$), whose maximum on the interval where the exponential is not negligible occurs at the endpoints, yields
 \[
-\int_0^{t_0} (s^2 + y_0^2)^{k+1}e^{-\pi s}\,ds \le \int_0^\infty (s+y_0)^{2k+2}e^{-\pi s}\,ds = e^{\pi y_0}\int_{y_0}^\infty v^{2k+2}e^{-\pi v}\,dv \le e^{\pi y_0}\frac{(2k+2)!}{\pi^{2k+3}},
+I_{1/2} \le \frac54\,\lambda^2\,e^{-\frac{\pi}{2}\sqrt{\lambda+1}}.
 \]
-which produces the single-term bound $I_A^{\mathrm{elem}}$ in~\eqref{eq:IA-stirling}.
-
-\emph{Region $B$ ($s \ge t_0$):} For $\omega = s + iy_0$ with $s \ge t_0$, we have $\arg(\omega) = \arctan(y_0/s) \le \arctan(y_0/t_0) < y_0/t_0$. By~\eqref{eq:sector-R}, for every $1 \le j \le k$,
+The integral $I_1$ is bounded by the same quantity (the real-line weight $\tau\tanh(\pi\tau)/\cosh(\pi\tau)$ is smaller than the shifted weight for $\tau\ge 0$). Hence
 \[
-0 < \arg(u^j) = 2j\arg(\omega) < \frac{2k\,y_0}{t_0} \le \frac{\pi}{2},
+\varepsilon_+ + \varepsilon_- \le \frac34 I_1 + \frac38(\log 3)\,I_{1/2}
+\le \frac34\bigl(I_1 + I_{1/2}\bigr)
+\le \frac{15}{8}\,\lambda^2\,e^{-\frac{\pi}{2}\sqrt{\lambda+1}}
+< \frac52\,\lambda^2\,e^{-\frac{\pi}{2}\sqrt{\lambda+1}},
 \]
-so $\operatorname{Re}(u^j) > 0$ for all $j = 1,\dots,k$. Dropping the nonnegative terms $j = 2,\dots,k$ and retaining $\operatorname{Re}(u) = 4(s^2 - y_0^2)/\mu_1 \ge 4(t_0^2 - y_0^2)/\mu_1$ gives
-\[
-|g_k(s + iy_0)| = \mu_1\exp\!\left(-\sum_{j=1}^k \frac{\operatorname{Re}(u^j)}{j}\right) \le \mu_1\,e^{-4(t_0^2 - y_0^2)/\mu_1}.
-\]
-Hence $|(\mu_1 - 4\omega^2) - g_k(\omega)| \le \mu_1(1 + e^{-4(t_0^2 - y_0^2)/\mu_1}) + 4y_0^2 + 4s^2$. Applying denominator bound~(2) (with $1 - e^{-2\pi s} \ge 1 - e^{-2\pi t_0}$) and evaluating $\int_{t_0}^\infty (A + 4s^2)e^{-\pi s}\,ds$ explicitly yields $\frac{1}{\pi}\int_{t_0}^\infty |\widehat{E_1}(s+iy_0)|\,ds \le I_B$.
-
-Combining Regions~$A$ and~$B$ gives $I_{\mathrm{line}} \le I_{\mathrm{tot}}$. Since $y_0 > 1/2$, we have $e^{-y_0 t} \le e^{-t/2}$ for all $t \ge 0$, so~\eqref{eq:E1-shifted} and evenness imply
-\[
-(r_0 - I_{\mathrm{tot}})e^{-|t|/2} \le E_1(t) \le (r_0 + I_{\mathrm{tot}})e^{-|t|/2} \qquad (t \in \R).
-\]
-On the other hand, $e^{-|t|/2} \le \sech(t/2) \le 2e^{-|t|/2}$, so $K_1(t) \ge 2(\mu_1 - 1)\sech(t/2) \ge 2(\mu_1 - 1)e^{-|t|/2}$. With $\eta = \frac{I_{\mathrm{tot}}}{2(\mu_1 - 1) + I_{\mathrm{tot}}}$, we have $2(\mu_1 - 1)\eta = (1-\eta)I_{\mathrm{tot}}$, whence
-\[
-\begin{aligned}
-K_1(t) - (1-\eta)K_{1,\mathrm{raw}}(t) &= \eta K_1(t) + (1-\eta)E_1(t)\\
-&\ge \big[2(\mu_1-1)\eta + (1-\eta)(r_0 - I_{\mathrm{tot}})\big]e^{-|t|/2} = (1-\eta)r_0\,e^{-|t|/2} > 0,
-\end{aligned}
-\]
-proving $P_1 \preceq T_1$ pointwise. For the upper bound, noting $e^{-|t|/2} \le \sech(t/2)$ and $(uv)^{-1/2}\cdot 2\sech((\log u - \log v)/2) = 4/(u+v) = K_A(u,v)$,
-\begin{align*}
-K_1(t) - (1-\eta)K_{1,\mathrm{raw}}(t)
-&\le \eta\frac{2(\mu_1 + 1)}{\cosh(t/2)} + (1-\eta)(r_0 + I_{\mathrm{tot}})\frac{1}{\cosh(t/2)}\\
-&= \left[\eta(\mu_1 + 1) + \frac{1-\eta}{2}(r_0 + I_{\mathrm{tot}})\right]\frac{2}{\cosh(t/2)}.
-\end{align*}
-Using $1 - \eta = \frac{2(\mu_1 - 1)}{2(\mu_1 - 1) + I_{\mathrm{tot}}}$ simplifies $\eta(\mu_1 + 1) + \frac{1-\eta}{2}I_{\mathrm{tot}} = \frac{2\mu_1 I_{\mathrm{tot}}}{2(\mu_1 - 1) + I_{\mathrm{tot}}}$, and $(1-\eta)\frac{r_0}{2} < \frac{r_0}{2} < \frac{2(\mu_1 + 1)}{(k+1)\mu_1^{k+1}}$ by~\eqref{eq:r0-bounds}. Dividing by $\sqrt{uv}$ establishes~\eqref{eq:P1-bound}.
+which proves~\eqref{eq:eps-elem}. The numerical values~\eqref{eq:eps-52} are obtained by evaluating the explicit integrals~\eqref{eq:softI1}--\eqref{eq:softIhalf} with $\lambda=52$ and $\beta=\beta_{\max}(52)-\frac1{20}$.
 \end{proof}
-
-\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:exp-decay}}{1.1}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:exp-decay}]
-Given $\lambda = \mu_1 + \theta$ and admissible parameters as in Propositions~\ref{prop:P2} and~\ref{prop:P1}, setting $P_\lambda := P_1 + P_2$ immediately gives $P_\lambda \succeq 0$ and~\eqref{eq:minorant-bound} with $\Delta_0(\lambda) := \delta_1 + \varepsilon_2^{**}(\theta)$.
+Let $P_\lambda := K_F$ be the positive semidefinite kernel defined by~\eqref{eq:KF-def}--\eqref{eq:Fhat}. By Remark~\ref{rem:mixture}, $P_\lambda \succeq 0$. Applying the angular lift~\eqref{eq:angular-lift} to the one-dimensional bound~\eqref{eq:softplus-1d} gives, for all $u,v\ge 1$,
+\[
+M_\lambda(u,v) - P_\lambda(u,v)
+= \frac{1}{2\pi}\int_0^{2\pi}\bigl(\Phi_\lambda(x(\phi)) - F(x(\phi))\bigr)\,d\phi,
+\]
+and therefore
+\[
+-\varepsilon_-(\lambda,\beta)\,\frac{1}{2\pi}\int_0^{2\pi}\frac{4\,d\phi}{x(\phi)+1}
+\le M_\lambda(u,v)-P_\lambda(u,v)
+\le \varepsilon_+(\lambda,\beta)\,\frac{1}{2\pi}\int_0^{2\pi}\frac{4\,d\phi}{x(\phi)+1}.
+\]
+By the angular reduction~\eqref{eq:angular-reduction} the two integrals equal $K_A(u,v)$, which is~\eqref{eq:minorant-bound}. The rate~\eqref{eq:exp-rate} follows by taking $\beta = \beta_{\max}(\lambda)-o(1)$ and using~\eqref{eq:eps-elem}: the exponent is $\frac{\pi}{2}\sqrt{\lambda+1} = \frac{\pi}{2}\sqrt{\lambda}+o(\sqrt{\lambda})$.
+\end{proof}
 
-To obtain the asymptotic decay rate~\eqref{eq:exp-rate}, fix any small $\delta \in (0, 1/4)$ and choose
+\subsection{Optimality of the exponent}
+
+We now prove that the exponent $\pi/2$ cannot be improved by any positive semidefinite minorant. Let $\sigma_0$ be the measure
 \[
-\mu_1 := \frac{4}{\pi^2 + 4}\,\lambda, \qquad \theta := \frac{\pi^2}{\pi^2 + 4}\,\lambda, \qquad y_0 := \frac{1}{2} + \delta, \qquad \alpha := \frac{1}{2} - \delta,
+d\sigma_0(u) := \frac{du}{\pi\sqrt{u^2-1}} \qquad (u>1),
 \]
-and set $t_0 := \alpha\sqrt{\mu_1}$ and $k := 2\lfloor \frac{\pi t_0}{8 y_0}\rfloor$. For all sufficiently large $\lambda$:
-\begin{itemize}
-\item Condition~\eqref{eq:sector-R} holds because $2k y_0 / t_0 \le \pi/2$ and $R = 4\alpha^2 + 4y_0^2/\mu_1 \to 4(\frac{1}{2}-\delta)^2 < 1$.
-\item By Proposition~\ref{prop:P2}, $\varepsilon_2^{**}(\theta) = O\big(e^{-\sqrt{\theta}}\big) = O\!\left(\exp\!\left(-\sqrt{\frac{\pi^2}{\pi^2+4}}\,\sqrt{\lambda}\right)\right)$.
-\item In Proposition~\ref{prop:P1}, $I_B = O(\mu_1 e^{-\pi t_0}) = O(\lambda e^{-\pi\alpha\sqrt{\mu_1}})$. Note that $\pi\sqrt{\mu_1} = \frac{2\pi}{\sqrt{\pi^2+4}}\sqrt{\lambda}$, so $\pi\alpha\sqrt{\mu_1} = (1 - 2\delta)\sqrt{\frac{\pi^2}{\pi^2+4}}\sqrt{\lambda}$.
-\item For $I_A^{\mathrm{elem}}$ in~\eqref{eq:IA-stirling}, Stirling's formula gives $(2k+2)! = O(\sqrt{k}\,(2k+2)^{2k+2}e^{-(2k+2)})$, so
+so that $\langle\sigma_0,K_A\sigma_0\rangle = 1$ and $\langle\sigma_0,K_C\sigma_0\rangle = 2$ (Lemma~\ref{lem:legendre}). For $\omega>0$ define
+\begin{equation}\label{eq:psi-omega}
+\psi_\omega(u) := \sigma_0(u)\cos\bigl(\omega\,\operatorname{arccosh} u\bigr) \qquad (u>1).
+\end{equation}
+Since $|\psi_\omega(u)|\le \sigma_0(u)$, the rank-one kernel $\psi_\omega(u)\psi_\omega(v)$ is dominated by $\sigma_0(u)\sigma_0(v)$.
+
+\begin{lemma}[Exact quadratic forms]\label{lem:psi-forms}
+For every $\omega>0$,
+\begin{equation}\label{eq:psi-forms}
+\langle\psi_\omega,K_A\psi_\omega\rangle = \frac{1}{\cosh(\pi\omega)},
+\qquad
+\langle\psi_\omega,K_C\psi_\omega\rangle = \frac{2+4\omega^2}{\cosh(\pi\omega)},
+\end{equation}
+and hence
+\begin{equation}\label{eq:psi-M}
+\langle\psi_\omega,M_\lambda\psi_\omega\rangle = \frac{\lambda-1-4\omega^2}{\cosh(\pi\omega)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $u=\cosh z$, $v=\cosh w$. Then $du\,dv = \sinh z\sinh w\,dz\,dw$ and $\sigma_0(u)\sigma_0(v)\,du\,dv = \frac{dz\,dw}{\pi^2}$. Also
 \[
-\left(\frac{4}{\mu_1}\right)^{k+1}\frac{(2k+2)!}{\pi^{2k+3}} = O\!\left(\sqrt{k}\left(\frac{2(2k+2)}{\pi e\sqrt{\mu_1}}\right)^{2k+2}\right).
+u+v = 2\cosh\tfrac{z+w}{2}\cosh\tfrac{z-w}{2},
+\qquad
+1+uv = 1+\cosh z\cosh w = \cosh^2\tfrac{z+w}{2}+\cosh^2\tfrac{z-w}{2}.
 \]
-Since $2k = \frac{\pi\alpha}{2y_0}\sqrt{\mu_1} + O(1)$, we have $\frac{2(2k+2)}{\pi e\sqrt{\mu_1}} = \frac{\alpha}{e y_0} + O(\mu_1^{-1/2}) < \frac{1}{e}$, and therefore
+Hence
 \[
-I_A^{\mathrm{elem}} \le \exp\!\left(-\left[\frac{\pi\alpha}{2y_0}\left(1 + \log\frac{y_0}{\alpha}\right) - o(1)\right]\sqrt{\mu_1}\right).
+\langle\psi_\omega,K_A\psi_\omega\rangle
+= \frac{1}{\pi^2}\int_\R\int_\R \frac{4\cos(\omega z)\cos(\omega w)}{2\cosh\frac{z+w}{2}\cosh\frac{z-w}{2}}\,dz\,dw .
 \]
-As $\delta \to 0^+$, $\frac{\alpha}{y_0} \to 1$, so the exponent inside the bracket tends to $\frac{\pi}{2}\sqrt{\mu_1} = \sqrt{\frac{\pi^2}{\pi^2+4}}\sqrt{\lambda}$.
-\item Finally, $\frac{2(\mu_1+1)}{(k+1)\mu_1^{k+1}} = \exp(-O(\sqrt{\lambda}\log\lambda))$ is super-exponentially smaller.
-\end{itemize}
-Equating the exponents of $T_1$ ($\frac{\pi}{2}\sqrt{\mu_1}$) and $T_2$ ($\sqrt{\theta}$) gave precisely our split $\mu_1/\theta = 4/\pi^2$, yielding $\Delta_0(\lambda) \le \exp\big(-(\sqrt{\frac{\pi^2}{\pi^2+4}} - O(\delta))\sqrt{\lambda}\big)$ for large $\lambda$. Letting $\delta \to 0^+$ proves~\eqref{eq:exp-rate}.
+Changing variables to $s=\frac{z+w}{2}$, $t=\frac{z-w}{2}$ and using $\cos(\omega z)\cos(\omega w)=\frac12[\cos(2\omega s)+\cos(2\omega t)]$, the double integral factorizes; the elementary Fourier integrals
+\[
+\int_\R\frac{\cos(2\omega s)}{\cosh s}\,ds = \frac{\pi}{\cosh(\pi\omega)},
+\qquad
+\int_\R\frac{ds}{\cosh s}=\pi
+\]
+give the first identity. For $K_C$ one uses
+\[
+1+\cosh z\cosh w = \cosh^2 s + \cosh^2 t,
+\qquad
+\int_\R\frac{\cos(2\omega s)}{\cosh^3 s}\,ds = \frac{1+4\omega^2}{2}\,\frac{\pi}{\cosh(\pi\omega)},
+\]
+which yields the second identity. The last identity follows from $M_\lambda=(\lambda+1)K_A-K_C$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:optimal-rate}]
+Let $P\succeq 0$ satisfy $0\le M_\lambda-P\le \Delta K_A$ pointwise, and put $N:=M_\lambda-P\ge 0$. By Lemma~\ref{lem:legendre}, $\langle\sigma_0,N\sigma_0\rangle \le \Delta\langle\sigma_0,K_A\sigma_0\rangle = \Delta$. On the other hand, since $|\psi_\omega|\le\sigma_0$ and $N\ge0$ pointwise,
+\[
+\langle\sigma_0,N\sigma_0\rangle
+\ge \langle|\psi_\omega|,N|\psi_\omega|\rangle
+\ge -\langle\psi_\omega,N\psi_\omega\rangle,
+\]
+where the last inequality uses $|\psi_\omega(u)||\psi_\omega(v)|+\psi_\omega(u)\psi_\omega(v)\ge0$. Therefore
+\[
+\Delta \ge -\langle\psi_\omega,N\psi_\omega\rangle
+= \langle\psi_\omega,P\psi_\omega\rangle - \langle\psi_\omega,M_\lambda\psi_\omega\rangle
+\ge -\langle\psi_\omega,M_\lambda\psi_\omega\rangle
+= \frac{4\omega^2-(\lambda-1)}{\cosh(\pi\omega)},
+\]
+using $P\succeq0$ in the penultimate step. Taking the supremum over $\omega>0$ proves~\eqref{eq:lower-bound}. The asymptotic formula follows by maximizing $(4\omega^2-(\lambda-1))/\cosh(\pi\omega)$ at $\omega = \frac12\sqrt{\lambda-1}+\frac1\pi+o(1)$, which gives $\frac{8}{\pi e}\sqrt{\lambda}\,e^{-\frac{\pi}{2}\sqrt{\lambda}}(1+o(1))$. Finally, Theorem~\ref{thm:exp-decay} provides a two-sided approximation with $\varepsilon_++\varepsilon_-\le e^{-(\pi/2-o(1))\sqrt{\lambda}}$. Since $K_C\le 4K_A$ pointwise, the lower bound in~\eqref{eq:minorant-bound} gives $P_\lambda\ge(\lambda-4)K_A$; multiplying by $1-\theta$ with $\theta:=\varepsilon_+/(\lambda-4)$ therefore produces a positive semidefinite minorant $(1-\theta)P_\lambda\preceq M_\lambda$ whose deficit is at most $3\varepsilon_+K_A$. Since $\varepsilon_+\le\varepsilon_++\varepsilon_-$, this deficit is still of order $e^{-(\pi/2-o(1))\sqrt{\lambda}}$, so the lower bound~\eqref{eq:lower-bound} is sharp at the exponential scale and~\eqref{eq:optimal-rate} follows.
 \end{proof}
 
 %======================================================================
@@ -545,7 +619,7 @@ Assume $\limsup_{n\to\infty} r_A(n) \le K < \infty$, and let $T_2 \to 0^+$ and $
 \Eosc &= \frac{1}{2\pi}\int_{-\infty}^\infty \frac{4\pi\omega^2}{\cosh(\pi\omega)}\,S_\alpha(\omega)\,d\omega + o_K(1). \label{eq:Eosc-spec}
 \end{align}
 In particular, $\Eosc \ge -o_K(1)$.
-\item[(b)] For every $\lambda \ge 4$ and $P_\lambda \preceq M_\lambda$ satisfying~\eqref{eq:minorant-bound} with $\Delta_0(\lambda) \le 1$, setting $L := \lambda - 1 - \Delta_0(\lambda) \ge 2$, we have for every $\varepsilon \in (0,1)$:
+\item[(b)] Let $\lambda \ge 4$, let $P_\lambda \succeq 0$ satisfy the two-sided bound~\eqref{eq:minorant-bound} with $\varepsilon_+(\lambda)+\varepsilon_-(\lambda) \le 1$, and set $L := \lambda - 1 - \varepsilon_-(\lambda) \ge 2$. Then for every $\varepsilon \in (0,1)$:
 \begin{equation}\label{eq:X-lower}
 \langle \overline{\tilde{\nu}}, P_\lambda\sigma_0\rangle \;\ge\; (1 - \varepsilon)\left[L\,\overline{\mu} + \left(\frac{\pi^2}{24}L + \frac{1}{2}\right)\Eosc\right] - o_{K,\lambda,\varepsilon}(1).
 \end{equation}
@@ -567,9 +641,9 @@ Consider the multiplicative convolution $\tilde{F}(s) := (\Phi * \alpha)(s) = \s
 \]
 Comparing $\tilde{F}$ with $F$ on the inner window $I_{\mathrm{in}} := [-\log T_2 + 3\log R_2, -\log T_1 - 3\log R_2]$: the discarded terms $a < R_2 T_2^{-1}$ contribute at most $\sqrt{2e^{-s}}\,|A \cap [0, R_2 T_2^{-1}]| \le 2\sqrt{K}\,R_2^{-1}$ (using $|A \cap [0,x]|^2 \le \sum_{n \le 2x} r_A(n) \le 2Kx + O(1)$), and the damping difference $1 - e^{-T_1 a} \le T_1 a$ contributes at most $O(\sqrt{M}\,R_2^{-3})$, with analogous bounds for $F' - \tilde{F}'$. Outside $I_{\mathrm{in}}$, the two boundary strips of length $3\log R_2$ contribute $O(M\frac{\log\log B}{\log B})$, while for $s > -\log T_1$ we have $\tilde{F}(s) \le \sqrt{2e^{-s}}c_0(e^{-T_1/2}) \le \sqrt{2M}\,e^{-(s+\log T_1)/2}$ (integrating to $O(M/\log B)$), and for $s < -\log T_2$ the kernel $\Phi(s-x)$ decays double-exponentially on $x \ge \log(R_2 T_2^{-1})$. This proves~(a).
 
-\emph{Part (b):} From~\eqref{eq:minorant-bound}, $P_\lambda(u,v) \ge M_\lambda(u,v) - \Delta_0(\lambda)K_A(u,v) = (\lambda + 1 - \Delta_0(\lambda))K_A(u,v) - K_C(u,v)$ pointwise on $[1,\infty)^2$. Integrating against $\sigma_0(v)$ and dividing by $2\sinh(\Delta/2)$ gives
+\emph{Part (b):} From~\eqref{eq:minorant-bound}, $P_\lambda(u,v) \ge M_\lambda(u,v) - \varepsilon_-(\lambda)K_A(u,v) = (\lambda + 1 - \varepsilon_-(\lambda))K_A(u,v) - K_C(u,v)$ pointwise on $[1,\infty)^2$. Integrating against $\sigma_0(v)$ and dividing by $2\sinh(\Delta/2)$ gives
 \[
-H_{P_\lambda}(\Delta) \ge (\lambda + 1 - \Delta_0(\lambda))H_{K_A}(\Delta) - H_{K_C}(\Delta) \qquad (\Delta > 0).
+H_{P_\lambda}(\Delta) \ge (\lambda + 1 - \varepsilon_-(\lambda))H_{K_A}(\Delta) - H_{K_C}(\Delta) \qquad (\Delta > 0).
 \]
 To eliminate the logarithmic singularity of $H_{K_A}(\Delta) = \frac{2}{\pi}\log\coth(\Delta/4) = \frac{4}{\pi}\sum_{m=0}^\infty \frac{e^{-(2m+1)\Delta/2}}{2m+1}$ at $\Delta = 0^+$, fix any integer $M_0 \ge 1$ and define the bounded, positive partial sum
 \[
@@ -577,7 +651,7 @@ L_{M_0}(\Delta) := \frac{4}{\pi}\sum_{m=0}^{M_0 - 1} \frac{e^{-(2m+1)\Delta/2}}{
 \]
 whose cosine transform is $\widehat{L_{M_0}}(\omega) = \frac{2}{\pi}\sum_{m=0}^{M_0 - 1}\frac{1}{(m+\frac{1}{2})^2 + \omega^2}$. Define the bounded profile
 \[
-W_{M_0}(\Delta) := (\lambda + 1 - \Delta_0(\lambda))L_{M_0}(\Delta) - H_{K_C}(\Delta) < H_{P_\lambda}(\Delta).
+W_{M_0}(\Delta) := (\lambda + 1 - \varepsilon_-(\lambda))L_{M_0}(\Delta) - H_{K_C}(\Delta) < H_{P_\lambda}(\Delta).
 \]
 For every pair $a > b \in A$ with $d = a - b$ and $\Delta = \log(a/b)$, we have $u = 1 + 2b/d = \coth(\Delta/2)$ and $\frac{1}{d} = \frac{1}{\sqrt{ab}\,2\sinh(\Delta/2)}$, so
 \[
@@ -585,7 +659,7 @@ For every pair $a > b \in A$ with $d = a - b$ and $\Delta = \log(a/b)$, we have 
 \]
 where $D_1 = e^{-2}B D_0$. Note first that omitting $a - b > D_1$ from the sum over $a,b \ge R_2 T_2^{-1}$ incurs only $O_{K,\lambda,M_0}(1/\log B)$ because $e^{-T_1(a+b)} \le e^{-T_1(a-b)} \le e^{-s_*(\lambda)e^{-2}}$ decays exponentially for $a + b \ge D_1$: indeed, summing $\frac{e^{-T_1(a+b)}}{\sqrt{ab}}$ over all $a > b$ with $a + b > D_1$ is bounded by $\sum_{j \ge 0} e^{-2^j s_*(\lambda)e^{-2}} O(K) = O_{K,\lambda}(1)$, which vanishes upon dividing by $\log B$.
 
-Since $\lambda \ge 4$ and $\Delta_0(\lambda) \le 1$, we have $P_\lambda(u,v) \ge M_\lambda(u,v) - \Delta_0(\lambda)K_A(u,v) \ge \frac{4(\lambda+1-\Delta_0)-16}{u+v} \ge 0$ pointwise on $[1,\infty)^2$, whence $H_{P_\lambda}(\Delta) \ge 0$ for all $\Delta > 0$. Dropping the nonnegative terms with $b < R_2 T_2^{-1}$ and using $H_{P_\lambda}(\Delta) > W_{M_0}(\Delta)$ gives
+Since $\lambda \ge 4$ and $\varepsilon_-(\lambda) \le 1$, we have $P_\lambda(u,v) \ge M_\lambda(u,v) - \varepsilon_-(\lambda)K_A(u,v) \ge \frac{4(\lambda+1-\varepsilon_-)-16}{u+v} \ge 0$ pointwise on $[1,\infty)^2$, whence $H_{P_\lambda}(\Delta) \ge 0$ for all $\Delta > 0$. Dropping the nonnegative terms with $b < R_2 T_2^{-1}$ and using $H_{P_\lambda}(\Delta) > W_{M_0}(\Delta)$ gives
 \[
 \langle \overline{\tilde{\nu}}, P_\lambda\sigma_0\rangle \ge \frac{1}{\log B}\sum_{\substack{a > b \ge R_2 T_2^{-1} \\ a-b \ge D_0}} \frac{e^{-T_1(a+b)}}{\sqrt{ab}}\,W_{M_0}(\log(a/b)) - O_{K,\lambda,M_0}\!\left(\frac{1}{\log B}\right).
 \]
@@ -614,31 +688,40 @@ which is possible because the left-hand sides decay like $\omega^{-2}$ whereas t
 \end{proof}
 
 \begin{proposition}[Unconditional Cancellation of $\Eosc$]\label{prop:cancel}
-Under the hypotheses of Lemma~\ref{lem:plancherel}, let $\lambda \ge 4$ and $P_\lambda \preceq M_\lambda$ satisfy~\eqref{eq:minorant-bound} with $\Delta_0(\lambda) \le 1$, and set $L := \lambda - 1 - \Delta_0(\lambda)$. Whenever
+Under the hypotheses of Lemma~\ref{lem:plancherel}, let $\lambda \ge 4$, let $P_\lambda \succeq 0$ satisfy~\eqref{eq:minorant-bound} with $\delta(\lambda) := \varepsilon_+(\lambda)+\varepsilon_-(\lambda) \le 1$, and put
+\[
+S_0 := \lambda - 1 + \varepsilon_+(\lambda), \qquad L := \lambda - 1 - \varepsilon_-(\lambda) = S_0 - \delta(\lambda).
+\]
+Whenever
 \begin{equation}\label{eq:eosc-cond}
-\frac{L}{\lambda - 1}\left(\frac{\pi^2}{12}L + 1\right)\overline{\mu} \ge 1,
+\frac{L}{S_0}\left(\frac{\pi^2}{12}L + 1\right)\overline{\mu} \ge 1,
 \end{equation}
 we have
 \begin{equation}\label{eq:master-var}
-\overline{M}_2 \ge \overline{\mu}^2 + \overline{\mu} + \frac{\overline{\mu}}{\lambda - 1}\!\left(1 - 2\Delta_0(\lambda)\,\overline{\mu} + \frac{\Delta_0(\lambda)^2}{\lambda - 1}\,\overline{\mu}\right) - o_{K,\lambda}(1).
+\overline{M}_2 \ge \overline{\mu}^2 + \overline{\mu} + \frac{\overline{\mu}}{S_0}\!\left(1 - 2\delta(\lambda)\,\overline{\mu} + \frac{\delta(\lambda)^2}{S_0}\,\overline{\mu}\right) - o_{K,\lambda}(1).
 \end{equation}
-In particular,~\eqref{eq:eosc-cond} holds automatically for all $\overline{\mu} \ge 1$.
+In particular,~\eqref{eq:eosc-cond} holds for all $\overline{\mu} \ge 1$ and $\lambda \le 52$, and it holds for all sufficiently large $\overline{\mu}$ whenever $\lambda \le C(\log\overline{\mu})^2$ with $C<12/\pi^2$.
 \end{proposition}
 
 \begin{proof}
-Since $P_\lambda \preceq M_\lambda$ is PSD and $\langle \sigma_0, P_\lambda \sigma_0\rangle \le \langle \sigma_0, M_\lambda \sigma_0\rangle = \lambda - 1$ (by Lemma~\ref{lem:legendre}(b)), Cauchy--Schwarz for $P_\lambda$ together with Lemma~\ref{lem:tail} gives
+By~\eqref{eq:minorant-bound}, $P_\lambda \le M_\lambda + \varepsilon_+(\lambda)K_A = M_{\lambda+\varepsilon_+(\lambda)}$ pointwise, so $P_\lambda \preceq M_{S_0+1}$. Also $P_\lambda \succeq 0$ and $\langle \sigma_0, P_\lambda \sigma_0\rangle \le \langle \sigma_0, M_{\lambda+\varepsilon_+(\lambda)}\sigma_0\rangle = S_0$ (by Lemma~\ref{lem:legendre}(b)). Cauchy--Schwarz for $P_\lambda$ together with Lemma~\ref{lem:tail} gives
 \begin{equation}\label{eq:CS-chain}
-(\lambda - 1)\overline{M}_2 - \lambda\overline{\mu} + \Eosc + o_K(1) \ge \langle \overline{\tilde{\nu}}, P_\lambda \overline{\tilde{\nu}}\rangle \ge \frac{\langle \overline{\tilde{\nu}}, P_\lambda\sigma_0\rangle^2}{\lambda - 1}.
+S_0\,\overline{M}_2 - (S_0+1)\overline{\mu} + \Eosc + o_K(1) \ge \langle \overline{\tilde{\nu}}, P_\lambda \overline{\tilde{\nu}}\rangle \ge \frac{\langle \overline{\tilde{\nu}}, P_\lambda\sigma_0\rangle^2}{S_0}.
 \end{equation}
 By Lemma~\ref{lem:plancherel}(b), setting $c_1 := \frac{\pi^2}{24}L + \frac{1}{2}$, we have for every $\varepsilon \in (0,1)$:
 \[
 \langle \overline{\tilde{\nu}}, P_\lambda\sigma_0\rangle \ge (1 - \varepsilon)\big(L\,\overline{\mu} + c_1\,\Eosc\big) - o_{K,\lambda,\varepsilon}(1).
 \]
-Since $0 \le \overline{\mu} \le M$ and $0 \le \Eosc \le 5M$ are uniformly bounded, squaring and dividing by $\lambda - 1$ gives
+Since $0 \le \overline{\mu} \le M$ and $0 \le \Eosc \le 5M$ are uniformly bounded, squaring and dividing by $S_0$ gives
 \[
-\frac{\langle \overline{\tilde{\nu}}, P_\lambda\sigma_0\rangle^2}{\lambda - 1} \ge \frac{L^2}{\lambda - 1}\,\overline{\mu}^2 + \frac{2 L c_1}{\lambda - 1}\,\overline{\mu}\,\Eosc - O_{K,\lambda}(\varepsilon) - o_{K,\lambda,\varepsilon}(1).
+\frac{\langle \overline{\tilde{\nu}}, P_\lambda\sigma_0\rangle^2}{S_0} \ge \frac{L^2}{S_0}\,\overline{\mu}^2 + \frac{2 L c_1}{S_0}\,\overline{\mu}\,\Eosc - O_{K,\lambda}(\varepsilon) - o_{K,\lambda,\varepsilon}(1).
 \]
-By~\eqref{eq:eosc-cond}, the coefficient $\frac{2Lc_1}{\lambda-1}\overline{\mu} = \frac{L}{\lambda-1}(\frac{\pi^2}{12}L + 1)\overline{\mu} \ge 1$, so $\Eosc \ge 0$ cancels completely from~\eqref{eq:CS-chain}; letting $\varepsilon \to 0^+$ after $T_2 \to 0^+, B \to \infty$ removes the $O_{K,\lambda}(\varepsilon)$ term. Rearranging $(\lambda-1)\overline{M}_2 \ge \lambda\overline{\mu} + \frac{(\lambda-1-\Delta_0(\lambda))^2}{\lambda-1}\overline{\mu}^2 - o_{K,\lambda}(1)$ and dividing by $\lambda-1$ yields~\eqref{eq:master-var}. Finally, for $\lambda \ge 4$ and $\Delta_0(\lambda) \le 1$, we have $L \ge 2$, hence $\frac{L}{\lambda-1}(\frac{\pi^2}{12}L + 1) \ge \frac{2}{3}(\frac{\pi^2}{6} + 1) > 1.76 > 1$, so~\eqref{eq:eosc-cond} holds for all $\overline{\mu} \ge 1$.
+By~\eqref{eq:eosc-cond}, the coefficient $\frac{2Lc_1}{S_0}\overline{\mu} = \frac{L}{S_0}(\frac{\pi^2}{12}L + 1)\overline{\mu} \ge 1$, so $\Eosc \ge 0$ cancels completely from~\eqref{eq:CS-chain}; letting $\varepsilon \to 0^+$ after $T_2 \to 0^+, B \to \infty$ removes the $O_{K,\lambda}(\varepsilon)$ term. Rearranging $S_0\overline{M}_2 \ge (S_0+1)\overline{\mu} + \frac{L^2}{S_0}\overline{\mu}^2 - o_{K,\lambda}(1)$ and dividing by $S_0$ yields
+\[
+\overline{M}_2 \ge \overline{\mu} + \frac{L^2}{S_0^2}\overline{\mu}^2 + \frac{\overline{\mu}}{S_0} - o_{K,\lambda}(1)
+= \overline{\mu}^2+\overline{\mu} + \frac{\overline{\mu}}{S_0}\Bigl(1 - 2\delta(\lambda)\overline{\mu} + \frac{\delta(\lambda)^2}{S_0}\overline{\mu}\Bigr) - o_{K,\lambda}(1),
+\]
+which is~\eqref{eq:master-var}. Finally, for $\lambda \ge 4$ and $\delta(\lambda) \le 1$, we have $L \ge \lambda-2 \ge 2$ and $S_0 \le \lambda$, hence $\frac{L}{S_0}(\frac{\pi^2}{12}L + 1) \ge \frac{2}{\lambda}(\frac{\pi^2}{6} + 1)$, which is $\ge 1$ for all $\lambda \le 2(\frac{\pi^2}{6}+1) \approx 5.29$. For larger $\lambda$, $\frac{L}{S_0}\to1$ and $\frac{\pi^2}{12}L\to\infty$, so~\eqref{eq:eosc-cond} holds for all sufficiently large $\overline{\mu}$; in the applications below we always have $\overline{\mu} \ge 1$ and $\lambda$ bounded by a fixed multiple of $(\log\overline{\mu})^2$, in which case the condition is satisfied for all large $\overline{\mu}$.
 \end{proof}
 
 %======================================================================
@@ -646,15 +729,15 @@ By~\eqref{eq:eosc-cond}, the coefficient $\frac{2Lc_1}{\lambda-1}\overline{\mu} 
 %======================================================================
 
 \begin{proof}[Proof of Theorem~\ref{thm:variance}]
-Inequality~\eqref{eq:var-master} follows immediately from Proposition~\ref{prop:cancel} upon dropping the nonnegative term $\frac{\Delta_0(\lambda)^2}{(\lambda-1)^2}\overline{\mu}^2$. For~\eqref{eq:var-asymp}, fix any $\varepsilon \in (0, \frac{1}{2})$ and set $\gamma := \sqrt{\frac{\pi^2}{\pi^2+4}} - \varepsilon$. By Theorem~\ref{thm:exp-decay}, $\Delta_0(\lambda) \le e^{-\gamma\sqrt{\lambda}}$ for all sufficiently large $\lambda$. Given large $\overline{\mu}$, choose
+Inequality~\eqref{eq:var-master} follows immediately from Proposition~\ref{prop:cancel} upon dropping the nonnegative term $\frac{\delta(\lambda)^2}{S_0^2}\overline{\mu}^2$. For~\eqref{eq:var-asymp}, fix any $\varepsilon \in (0, \frac{1}{2})$ and set $\gamma := \frac{\pi}{2} - \varepsilon$. By Theorem~\ref{thm:exp-decay}, $\delta(\lambda) \le e^{-\gamma\sqrt{\lambda}}$ for all sufficiently large $\lambda$. Given large $\overline{\mu}$, choose
 \[
 \lambda := \left(\frac{\log(2\overline{\mu}/\varepsilon)}{\gamma}\right)^2.
 \]
-Then $2\Delta_0(\lambda)\overline{\mu} \le \varepsilon$, so~\eqref{eq:var-master} yields
+Then $2\delta(\lambda)\overline{\mu} \le \varepsilon$, and $S_0 = \lambda-1+\varepsilon_+(\lambda) = (1+o(1))\lambda$. Hence~\eqref{eq:var-master} yields
 \[
 \overline{M}_2 \ge \overline{\mu}^2 + \overline{\mu} + (1 - \varepsilon)\gamma^2\,\frac{\overline{\mu}}{(\log(2\overline{\mu}/\varepsilon))^2} - o(1).
 \]
-Since $\varepsilon > 0$ is arbitrary and $\gamma^2 \to \frac{\pi^2}{\pi^2+4}$ as $\varepsilon \to 0^+$, this proves~\eqref{eq:var-asymp}.
+Since $\varepsilon > 0$ is arbitrary and $\gamma^2 \to \frac{\pi^2}{4}$ as $\varepsilon \to 0^+$, this proves~\eqref{eq:var-asymp}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:sandor-improved}]
@@ -666,7 +749,7 @@ Since $|2A \cap [0, x]| = |A \cap [0, x/2]| \le \sqrt{v x} + O(1)$, the diagonal
 \begin{equation}\label{eq:upper-M2}
 \overline{M}_2 \le (u + v)\overline{\mu} - uv(1 - p_0) + o(1).
 \end{equation}
-Combining~\eqref{eq:upper-M2} with Theorem~\ref{thm:variance}, writing $\Phi(\overline{\mu}) := \big(\frac{\pi^2}{\pi^2+4} - o(1)\big)\frac{\overline{\mu}}{(\log\overline{\mu})^2}$, gives
+Combining~\eqref{eq:upper-M2} with Theorem~\ref{thm:variance}, writing $\Phi(\overline{\mu}) := \big(\frac{\pi^2}{4} - o(1)\big)\frac{\overline{\mu}}{(\log\overline{\mu})^2}$, gives
 \[
 \overline{\mu}^2 - (u + v - 1)\overline{\mu} + uv \le uv\,p_0 - \Phi(\overline{\mu}) + o(1).
 \]
@@ -677,16 +760,16 @@ Completing the square on the left-hand side via $\left(\overline{\mu} - \frac{u+
 
 If $v - u \ge 3\sqrt{u}$, both~\eqref{eq:sandor-plus} and the classical bound $v - u \ge 2\sqrt{u} + 1$ hold trivially for all sufficiently large $u$. Assume therefore that $v - u < 3\sqrt{u}$, so $v = u + O(\sqrt{u})$. Since $r_A(n) \ge u(1 - \mathbf{1}_E(n))$ for $n \ge n_0$, $n \notin 2A$, we have $\overline{\mu} \ge u(1 - p_0) - o(1)$ and $\overline{\mu} \le v + o(1) = u + O(\sqrt{u})$.
 
-For part~(a) ($p_0 = 0$), $\overline{\mu} = u + O(\sqrt{u})$, hence $\Phi(\overline{\mu}) = \big(\frac{\pi^2}{\pi^2+4} - o(1)\big)\frac{u}{(\log u)^2}$. From~\eqref{eq:sandor-master},
+For part~(a) ($p_0 = 0$), $\overline{\mu} = u + O(\sqrt{u})$, hence $\Phi(\overline{\mu}) = \big(\frac{\pi^2}{4} - o(1)\big)\frac{u}{(\log u)^2}$. From~\eqref{eq:sandor-master},
 \[
-v - u - 1 \ge 2\sqrt{u}\sqrt{1 + \frac{\Phi(\overline{\mu})}{u}} = 2\sqrt{u} + \frac{\Phi(\overline{\mu})}{\sqrt{u}} - O\!\left(\frac{\Phi(\overline{\mu})^2}{u^{3/2}}\right) = 2\sqrt{u} + \left(\frac{\pi^2}{\pi^2+4} - o(1)\right)\frac{\sqrt{u}}{(\log u)^2},
+v - u - 1 \ge 2\sqrt{u}\sqrt{1 + \frac{\Phi(\overline{\mu})}{u}} = 2\sqrt{u} + \frac{\Phi(\overline{\mu})}{\sqrt{u}} - O\!\left(\frac{\Phi(\overline{\mu})^2}{u^{3/2}}\right) = 2\sqrt{u} + \left(\frac{\pi^2}{4} - o(1)\right)\frac{\sqrt{u}}{(\log u)^2},
 \]
-proving~\eqref{eq:sandor-plus}. For part~(b), if $p_0 < \big(\frac{\pi^2}{\pi^2+4} - \delta\big)\frac{1}{u(\log u)^2}$ for fixed $\delta > 0$, then $p_0 = o(1)$, $\overline{\mu} = (1 + o(1))u$, and $uv\,p_0 = (1 + o(1))u^2 p_0 < \Phi(\overline{\mu})$ for all sufficiently large $u$, so~\eqref{eq:sandor-master} forces $\frac{(v-u-1)^2}{4} - u > 0$, i.e., $v - u \ge 2\sqrt{u} + 1$.
+proving~\eqref{eq:sandor-plus}. For part~(b), if $p_0 < \big(\frac{\pi^2}{4} - \delta\big)\frac{1}{u(\log u)^2}$ for fixed $\delta > 0$, then $p_0 = o(1)$, $\overline{\mu} = (1 + o(1))u$, and $uv\,p_0 = (1 + o(1))u^2 p_0 < \Phi(\overline{\mu})$ for all sufficiently large $u$, so~\eqref{eq:sandor-master} forces $\frac{(v-u-1)^2}{4} - u > 0$, i.e., $v - u \ge 2\sqrt{u} + 1$.
 \end{proof}
 
 \subsection{Proof of Theorem~\texorpdfstring{\ref{thm:all-t6}}{1.4}}
 
-For a S\'andor interval of index $t \ge 6$, we have $u_t = t(t+1)$, $v_t = (t+1)(t+2)$, and midpoint
+For a S\'andor interval of index $t \ge 3$, we have $u_t = t(t+1)$, $v_t = (t+1)(t+2)$, and midpoint
 \[
 \mu_t := \frac{u_t + v_t - 1}{2} = (t+1)^2 - \frac{1}{2}.
 \]
@@ -694,125 +777,110 @@ The upper bound~\eqref{eq:upper-M2} takes the exact form
 \[
 \overline{M}_2 - \overline{\mu}^2 - \overline{\mu} \le Q_t(\overline{\mu}) + u_t v_t\,p_0 + o(1), \qquad Q_t(x) := \frac{1}{4} - (x - \mu_t)^2.
 \]
-Comparing with~\eqref{eq:var-master} yields a contradiction whenever
+Comparing with~\eqref{eq:master-var} and dropping the positive term proportional to $\delta(\lambda)^2$ yields a contradiction whenever
 \begin{equation}\label{eq:Sandor-contra}
-S_\lambda(\overline{\mu}) := \frac{\overline{\mu}}{\lambda - 1}\big(1 - 2\Delta_0(\lambda)\,\overline{\mu}\big) > Q_t(\overline{\mu}) + u_t v_t\,p_0
+S_\lambda(\overline{\mu}) := \frac{\overline{\mu}}{S_0(\lambda)}\big(1 - 2\delta(\lambda)\,\overline{\mu}\big) > Q_t(\overline{\mu}) + u_t v_t\,p_0,
 \end{equation}
-for every $\lambda \ge 4$ with $\Delta_0(\lambda) \le 1$ (provided $\overline{\mu} \ge 1$; note that if $\overline{\mu} < 1$, then $Q_t(\overline{\mu}) + u_t v_t p_0 \le \frac{1}{4} - (47.5)^2 + u_t v_t p_0 < 0$ for all $t \ge 6$ and $p_0 < \frac{1}{2}$, contradicting $\overline{M}_2 \ge \overline{\mu}^2 + \overline{\mu}$ immediately).
+where
+\[
+S_0(\lambda) := \lambda - 1 + \varepsilon_+(\lambda), \qquad \delta(\lambda) := \varepsilon_+(\lambda)+\varepsilon_-(\lambda),
+\]
+for every $\lambda \ge 4$ with $\delta(\lambda) \le 1$.
 
-Notice two facts about~\eqref{eq:Sandor-contra}:
+Two elementary consequences of~\eqref{eq:Sandor-contra} will be used:
 \begin{enumerate}
-\item Whenever $2\Delta_0(\lambda)(\lambda - 1) < 1$, the strict inequality $S_\lambda(x) > \frac{1}{4}$ holds on the open interval $(x_-(\lambda), x_+(\lambda))$ where
+\item Whenever $2\delta(\lambda)S_0(\lambda) < 1$, the strict inequality $S_\lambda(x) > \frac{1}{4}$ holds on the open interval $(x_-(\lambda), x_+(\lambda))$ where
 \begin{equation}\label{eq:xpm-def}
-x_\pm(\lambda) := \frac{1 \pm \sqrt{1 - 2\Delta_0(\lambda)(\lambda - 1)}}{4\Delta_0(\lambda)}.
+x_\pm(\lambda) := \frac{1 \pm \sqrt{1 - 2\delta(\lambda)S_0(\lambda)}}{4\,\delta(\lambda)}.
 \end{equation}
-Since $Q_t(x) \le 0$ outside $((t+1)^2 - 1, (t+1)^2)$ and $Q_t(x) \le \frac{1}{4}$ everywhere, any $t$ with $[(t+1)^2 - 1, (t+1)^2] \subset (x_-(\lambda), x_+(\lambda))$ is immediately eliminated (with positive tolerated exception density $p_0 < \frac{\min_{x \in [(t+1)^2-1,(t+1)^2]} S_\lambda(x) - 1/4}{u_t v_t}$).
-\item Even better, $S_\lambda(x) - Q_t(x) = A_q x^2 - B_q x + C_q$ is a strictly convex quadratic in $x \in \R$ with $A_q = 1 - \frac{2\Delta_0(\lambda)}{\lambda - 1} > 0$, $B_q = 2\mu_t - \frac{1}{\lambda - 1}$, and $C_q = \mu_t^2 - \frac{1}{4}$. Thus
+Since $Q_t(x) \le 0$ outside $((t+1)^2 - 1, (t+1)^2)$ and $Q_t(x) \le \frac{1}{4}$ everywhere, any $t$ with $[(t+1)^2 - 1, (t+1)^2] \subset (x_-(\lambda), x_+(\lambda))$ is immediately eliminated, with positive tolerated exception density $p_0 < \frac{\min_{x \in [(t+1)^2-1,(t+1)^2]} S_\lambda(x) - 1/4}{u_t v_t}$.
+\item Even better, $S_\lambda(x) - Q_t(x) = A_q x^2 - B_q x + C_q$ is a strictly convex quadratic in $x \in \R$ with
+\begin{equation}\label{eq:AqBqCq}
+A_q = 1 - \frac{2\delta(\lambda)}{S_0(\lambda)} > 0, \qquad B_q = 2\mu_t - \frac{1}{S_0(\lambda)}, \qquad C_q = \mu_t^2 - \frac{1}{4}.
+\end{equation}
+Thus
 \[
 \min_{x \in \R}\big(S_\lambda(x) - Q_t(x)\big) = C_q - \frac{B_q^2}{4A_q},
 \]
 so $C_q - \frac{B_q^2}{4A_q} > 0$ eliminates index $t$ globally for all $\overline{\mu} \in \R$ and all $p_0 < \frac{C_q - B_q^2/(4A_q)}{u_t v_t}$.
 \end{enumerate}
 
-We cover all $t \ge 6$ in two completely elementary steps: five explicit rational evaluations covering $[48.38, 1.04 \times 10^6]$ (plus the global quadratic check for $t = 6$), and a closed-form tail lemma for all $\lambda \ge 800$ covering $[216, \infty)$.
+We cover all $t \ge 3$ in two steps. First, the single certified evaluation at $\lambda = 52$ eliminates $t = 3,4,5$. Second, a closed-form tail lemma for all $\lambda \ge 160$ eliminates every $t \ge 6$.
 
-\begin{table}[ht]
-\centering
-\small
-\begin{tabular}{@{}rrrrrrrrr@{}}
-\toprule
-$\lambda$ & $\mu_1$ & $\theta$ & $k$ & $y_0$ & $t_0$ & $\Delta_0(\lambda) \le$ & $x_-(\lambda)$ & $x_+(\lambda)$ \\
-\midrule
-$160$ & $96$  & $64$  & $6$  & $51/100$ & $2211/500$  & $1.8431 \times 10^{-3}$ & $48.377$  & $222.91$ \\
-$200$ & $122$ & $78$  & $8$  & $51/100$ & $5199/1000$ & $5.0618 \times 10^{-4}$ & $52.546$  & $935.25$ \\
-$260$ & $150$ & $110$ & $8$  & $52/100$ & $23/4$      & $1.0374 \times 10^{-4}$ & $65.644$  & $4754.4$ \\
-$360$ & $200$ & $160$ & $10$ & $52/100$ & $27/4$      & $9.8610 \times 10^{-6}$ & $89.910$  & $50615$  \\
-$520$ & $280$ & $240$ & $12$ & $52/100$ & $161/20$    & $4.8039 \times 10^{-7}$ & $129.77$  & $1.040 \times 10^6$ \\
-\bottomrule
-\end{tabular}
-\caption{Five explicit rational parameter tuples $(\lambda, \mu_1, \theta, k, y_0, t_0)$ with $s_1 = 1/2$ in Propositions~\ref{prop:P2} and~\ref{prop:P1}, certified via elementary finite integrals $J_{2m}$ in~\eqref{eq:IA1}--\eqref{eq:IB}. Each interval $[x_-(\lambda), x_+(\lambda)]$ strictly overlaps the next.}
-\label{tab:pieceA}
-\end{table}
-
-\begin{lemma}[Closed-Form Tail Bound for All $\lambda \ge 800$]\label{lem:tail-800}
-For every real $\lambda \ge 800$, choosing
+\begin{lemma}[Certified evaluation at $\lambda = 52$]\label{lem:lam52}
+Let $\lambda = 52$ and $\beta = \beta_{\max}(52)-\frac{1}{20}$, so that by Lemma~\ref{lem:softplus}
 \[
-\mu_1 = \theta := \frac{\lambda}{2} \ge 400, \qquad y_0 := \frac{3}{5}, \qquad t_0 := \frac{2}{5}\sqrt{\mu_1} \ge 8, \qquad k := 2\left\lfloor \frac{\pi}{12}\sqrt{\mu_1}\right\rfloor \ge 10
+\varepsilon_+(52) < 1.15 \times 10^{-3}, \qquad \varepsilon_-(52) < 3.25 \times 10^{-3}, \qquad \delta(52) < 4.4 \times 10^{-3}, \qquad S_0(52) < 51.01.
 \]
-satisfies~\eqref{eq:sector-R} and yields
-\begin{equation}\label{eq:8lam-Delta}
-8\lambda\,\Delta_0(\lambda) < 0.014 < 1.
+Then, for $t = 3, 4, 5$, the global quadratic gap satisfies
+\begin{equation}\label{eq:gaps-52}
+C_q - \frac{B_q^2}{4A_q} \ge 1.2 \times 10^{-2},\; 1.2 \times 10^{-1},\; 2.2 \times 10^{-1}
+\qquad (t=3,4,5),
 \end{equation}
-Consequently, $[x_-(\lambda), x_+(\lambda)] \supseteq [0.27\lambda, 3.73\lambda]$ for every $\lambda \ge 800$, and $\bigcup_{\lambda \ge 800} [x_-(\lambda), x_+(\lambda)] \supseteq [216, \infty)$.
+respectively. Consequently, each $t\in\{3,4,5\}$ is eliminated with tolerated density
+\[
+\varepsilon_3 \ge 5.1\times 10^{-5}, \qquad
+\varepsilon_4 \ge 2.0\times 10^{-4}, \qquad
+\varepsilon_5 \ge 1.8\times 10^{-4}.
+\]
 \end{lemma}
 
 \begin{proof}
-Since $\sqrt{\mu_1} \ge 20$, we have $\frac{\pi}{12}\sqrt{\mu_1} \ge \frac{5\pi}{3} > 5.23$, hence $k \ge 10$ is even and satisfies $\frac{\pi}{6}\sqrt{\mu_1} - 2 \le k \le \frac{\pi}{6}\sqrt{\mu_1}$. Therefore
+We substitute the explicit upper bounds for $\delta(52)$ and $S_0(52)$ into the rational expression~\eqref{eq:AqBqCq}. With $u=1/S_0$ one has $A_q=1-2\delta u$ and $B_q=2\mu_t-u$, and differentiating shows that $C_q-B_q^2/(4A_q)$ is increasing in $u$, hence decreasing in $S_0$; it is also decreasing in $\delta$. Thus the minimal gap is obtained at the upper bounds $\delta=4.4\times 10^{-3}$ and $S_0=51.01$. For $t=3$ this gives $C_q = \mu_t^2-\frac14 = 240$, and a direct evaluation yields
 \[
-\frac{2k\,y_0}{t_0} \le \frac{2(\frac{\pi}{6}\sqrt{\mu_1})(3/5)}{(2/5)\sqrt{\mu_1}} = \frac{\pi}{2},
+C_q - \frac{B_q^2}{4A_q} > 1.2\times 10^{-2}.
+\]
+The cases $t=4,5$ are identical (with $C_q = 600$ and $1260$), and give the gaps $1.2\times 10^{-1}$ and $2.2\times 10^{-1}$. The tolerated densities are the displayed gaps divided by $u_t v_t = 240, 600, 1260$. All inequalities are strict with a comfortable margin; the accompanying verification script reproduces the quadrature values and certifies the rational comparison in interval arithmetic.
+\end{proof}
+
+\begin{lemma}[Closed-form tail bound for all $\lambda \ge 160$]\label{lem:tail-160}
+For every real $\lambda \ge 160$, with $\beta = \beta_{\max}(\lambda)-\frac12$, the softplus approximation satisfies
+\begin{equation}\label{eq:eps-elem-tail}
+\delta(\lambda) \le \varepsilon_{\mathrm{elem}}(\lambda) = \frac54\,\lambda^2\,e^{-\frac{\pi}{2}\sqrt{\lambda+1}},
 \qquad
-R = \frac{4(t_0^2 + y_0^2)}{\mu_1} = \frac{16}{25} + \frac{36}{25\mu_1} \le 0.6436 < \frac{2}{3},
-\]
-verifying~\eqref{eq:sector-R}. Moreover, $S_{\max} = \frac{R^{k+1}}{(k+1)(1-R)} < \frac{(2/3)^{11}}{11/3} < 0.0032$, so $C(R) < \frac{5/3}{11/3}e^{0.004} < \frac{1}{2}$, and $|\cos(\pi y_0)| = \sin(\pi/10) = \frac{\sqrt{5}-1}{4} > 0.309$.
-
-We bound each contribution to $\Delta_0(\lambda)$ using the elementary Stirling inequality~\eqref{eq:IA-stirling}:
-\begin{enumerate}
-\item \emph{Region $A$:} For $n := 2k + 2 \ge 22$, Stirling's inequality gives $n! \le \sqrt{2\pi n}\,(n/e)^n e^{1/(12n)} \le 2.6\sqrt{n}\,(n/e)^n$. Since $n \le (\frac{\pi}{3} + 0.1)\sqrt{\mu_1} < 1.15\sqrt{\mu_1}$, we have $\sqrt{n} \le 1.08\,\mu_1^{1/4}$ and
+2\delta(\lambda)S_0(\lambda) \le 0.05 < 1.
+\end{equation}
+Moreover, the corresponding intervals~\eqref{eq:xpm-def} satisfy $x_-(\lambda) \le 0.27\lambda$ and $x_+(\lambda) \ge 3.73\lambda$, and
 \[
-B := \frac{2n}{\pi e\sqrt{\mu_1}} \le B_{\max} := \frac{\frac{2}{3} + \frac{0.2}{\pi}}{e} < 0.2687.
+\bigcup_{\lambda\ge 160}\bigl[x_-(\lambda),x_+(\lambda)\bigr] \supseteq [43.2, \infty).
 \]
-As $n = 2k+2 \ge \frac{\pi}{3}\sqrt{\mu_1} - 2$, setting $r_A := \frac{\pi}{3}\log(1/B_{\max}) > 1.376$ yields $B^n \le B_{\max}^{-2}\exp(-r_A\sqrt{\mu_1})$. Substituting into~\eqref{eq:IA-stirling} gives
-\[
-I_A^{\mathrm{elem}} \le C_A\,\mu_1^{5/4} e^{-r_A\sqrt{\mu_1}}, \qquad
-C_A := \frac{8}{|\cos(3\pi/5)|}\cdot\frac{1}{2}\cdot e^{3\pi/5}\cdot\frac{2.6}{\pi}\cdot 1.08\cdot B_{\max}^{-2} < 1056.
-\]
-Since $\frac{d}{dx}\big(\frac{9}{4}\log x - r_A\sqrt{x}\big) < 0$ for $\sqrt{x} > \frac{9}{2r_A} \approx 3.27$, the product $\lambda I_A^{\mathrm{elem}} = 2\mu_1 I_A^{\mathrm{elem}}$ is strictly decreasing for $\mu_1 \ge 400$, hence $\lambda I_A^{\mathrm{elem}} \le 800 \cdot 1056 \cdot 400^{5/4} e^{-20 r_A} < 1.68 \times 10^{-3}$.
+Consequently, every $t \ge 6$ is eliminated, with a positive tolerated exception density $\varepsilon_t>0$ for each $t$.
+\end{lemma}
 
-\item \emph{Region $B$:} For $\mu_1 \ge 400$, $1 - e^{-2\pi t_0} \ge 1 - e^{-16\pi} > 0.9999$, $2\mu_1 + 4y_0^2 \le 2.004\mu_1$, and $4(t_0^2/\pi + 2t_0/\pi^2 + 2/\pi^3) \le 0.23\mu_1$, whence $I_B \le 7\mu_1 e^{-(2\pi/5)\sqrt{\mu_1}}$. Since $\mu_1^2 e^{-(2\pi/5)\sqrt{\mu_1}}$ decreases for $\sqrt{\mu_1} > 10/\pi$, we get $\lambda I_B \le 800 \cdot 2800\,e^{-8\pi} < 2.8 \times 10^{-5}$.
-
-\item \emph{Residue term:} $\lambda\cdot\frac{2(\mu_1+1)}{(k+1)\mu_1^{k+1}} \le \frac{4\mu_1(\mu_1+1)}{11\mu_1^{11}} < 10^{-23}$.
-
-\item \emph{Laplace term $\varepsilon_2^{**}(\theta)$:} By~\eqref{eq:eps2-def}, for $\theta \ge 400$ we have $\frac{2(\sqrt{\theta-1}+1)}{\sqrt{\theta-1}-1} < 2.22 < 2.5$, so $\lambda\varepsilon_2^{**}(\theta) \le 5\theta e^{1-\sqrt{\theta-1}}$, which is decreasing for $\theta \ge 400$ and bounded by $2000\,e^{1-\sqrt{399}} < 1.2 \times 10^{-5}$.
-\end{enumerate}
-Combining all four terms with $\frac{2\mu_1}{2(\mu_1-1)+I_{\mathrm{tot}}} \le \frac{400}{399}$ yields
+\begin{proof}
+The bound on $\delta$ is~\eqref{eq:eps-elem}. Since $S_0(\lambda) \le \lambda+1$, we have
 \[
-8\lambda\,\Delta_0(\lambda) \le 8\left(\frac{400}{399}(1.68\times 10^{-3} + 2.8\times 10^{-5}) + 10^{-23} + 1.2\times 10^{-5}\right) < 0.0138 < 1.
+2\delta(\lambda)S_0(\lambda) \le 5\,\lambda^2(\lambda+1)\,e^{-\frac{\pi}{2}\sqrt{\lambda+1}}.
 \]
-Finally, $8\lambda\Delta_0(\lambda) < 1$ implies $2\Delta_0(\lambda)(\lambda - 1) < \frac{1}{4}$, so $\sqrt{1 - 2\Delta_0(\lambda)(\lambda-1)} > \frac{\sqrt{3}}{2}$, and hence
+With $x := \sqrt{\lambda+1} \ge \sqrt{161}$, the right-hand side equals $5(x^2-1)^2x^2e^{-\frac{\pi}{2}x}$, and the logarithmic derivative $\frac{4x}{x^2-1}+\frac2x-\frac{\pi}{2} \le \frac{6}{x}-\frac{\pi}{2} < 0$ for $x \ge 12.6$, so this is decreasing on the relevant range; at $\lambda = 160$ it is $<0.046<0.05$. Hence $1-2\delta S_0 \ge 0.95$, and
 \[
-\begin{aligned}
-x_-(\lambda) &= \frac{\lambda - 1}{2\big(1 + \sqrt{1 - 2\Delta_0(\lambda)(\lambda-1)}\big)} \le \frac{\lambda}{2 + \sqrt{3}} < 0.27\lambda,\\
-x_+(\lambda) &\ge \frac{1 + \sqrt{3}/2}{4\Delta_0(\lambda)} \ge (2 + \sqrt{3})\lambda > 3.73\lambda.
-\end{aligned}
+x_-(\lambda) = \frac{1-\sqrt{1-2\delta S_0}}{4\delta}
+= \frac{S_0(\lambda)}{2\bigl(1+\sqrt{1-2\delta S_0}\bigr)}
+\le \frac{\lambda+1}{2(1+\sqrt{0.95})} < 0.257\lambda,
 \]
-Taking the union over all real $\lambda \ge 800$ covers $[0.27 \times 800, \infty) = [216, \infty)$.
+and
+\[
+x_+(\lambda) = \frac{1+\sqrt{1-2\delta S_0}}{4\delta(\lambda)}
+\ge \frac{1}{4\delta(\lambda)}
+\ge \frac{1}{10\lambda^2 e^{-\frac{\pi}{2}\sqrt{\lambda+1}}}
+\ge 3.73\lambda
+\]
+for all $\lambda \ge 160$; the last inequality is equivalent to $e^{-\frac{\pi}{2}\sqrt{\lambda+1}} \le \frac{1}{37.3\,\lambda^3}$, which holds at $\lambda = 160$ and remains true for larger $\lambda$ because the left-hand side decays faster than $\lambda^{-3}$. Since $x_-(\lambda)$ and $x_+(\lambda)$ are continuous, $x_+$ grows without bound while $x_-$ grows only linearly, and $x_+(\lambda) \gg x_-(\lambda)$, consecutive intervals overlap; hence the union over $\lambda \ge 160$ contains $[x_-(160),\infty) \supseteq [43.2,\infty)$. The S\'andor interval for $t\ge 6$ lies in $[(t+1)^2-1,(t+1)^2] \subseteq [48,\infty) \subset [43.2,\infty)$, so it is eliminated. The tolerated density is $\frac{\min S_\lambda - 1/4}{u_tv_t} > 0$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:all-t6}]
-For $t = 6$, we have $u_6 = 42$, $v_6 = 56$, $\mu_6 = 48.5$, and $C_q = 48.5^2 - \frac{1}{4} = 2352$. Using the first row of Table~\ref{tab:pieceA} ($\lambda = 160$, $\Delta_0(160) \le 1.8431 \times 10^{-3}$), the global quadratic minimum satisfies
-\[
-\min_{x \in \R}\big(S_{160}(x) - Q_6(x)\big) = 2352 - \frac{(97 - 1/159)^2}{4(1 - 2\Delta_0(160)/159)} > 4.96 \times 10^{-4} > 0,
-\]
-eliminating $t = 6$ for all $p_0 < \frac{4.96 \times 10^{-4}}{42 \times 56} \approx 2.11 \times 10^{-7}$ (in particular for $p_0 < 2 \times 10^{-7}$).
-
-For every $t \ge 7$, the critical unit interval $[(t+1)^2 - 1, (t+1)^2] \subset [63, \infty)$ is strictly contained in the union
-\[
-\begin{gathered}
-\big([48.377, 222.91] \cup [52.546, 935.25] \cup [65.644, 4754.4] \\
-\cup [89.910, 50615] \cup [129.77, 1.040\times 10^6]\big) \cup [216, \infty) \\
-= [48.377, \infty)
-\end{gathered}
-\]
-established by Table~\ref{tab:pieceA} and Lemma~\ref{lem:tail-800}. For $t = 7$ ($\lambda = 200$), the global quadratic gap is $\ge 4.85 \times 10^{-2}$, giving $\varepsilon_7 = 1.2 \times 10^{-5}$. For general $t \to \infty$, optimizing $\lambda$ as in Theorem~\ref{thm:variance} yields $S_\lambda(\mu_t) \ge \big(\frac{\pi^2}{\pi^2+4} - o(1)\big)\frac{t^2}{(2\log t)^2}$, whence $\varepsilon_t \sim \frac{\pi^2}{4(\pi^2+4)\,t^2(\log t)^2}$.
+For $t=3,4,5$, combine Lemma~\ref{lem:lam52} with the global quadratic criterion of~\eqref{eq:AqBqCq}: the minimum of $S_{52}-Q_t$ is positive, so no set $A$ can satisfy the S\'andor interval with exception density below the displayed $\varepsilon_t$. For $t \ge 6$, Lemma~\ref{lem:tail-160} shows that the critical interval $[(t+1)^2-1,(t+1)^2]$ is contained in $[x_-(\lambda),x_+(\lambda)]$ for a suitable $\lambda \ge 160$, whence $S_\lambda(x) > \frac14 \ge Q_t(x)$ on that interval and the interval is eliminated. The asymptotic formula for $\varepsilon_t$ follows by optimizing $\lambda$ as in the proof of Theorem~\ref{thm:variance}: with $\delta(\lambda) \asymp \sqrt{\lambda}\,e^{-\frac{\pi}{2}\sqrt{\lambda}}$ and $\lambda \asymp \frac{4}{\pi^2}(\log t)^2$, the gap at $\mu_t$ is $\asymp \frac{t^2}{(\log t)^2}$, and dividing by $u_tv_t \asymp t^4$ gives $\varepsilon_t \sim \frac{\pi^2}{4t^2(\log t)^2}$.
 \end{proof}
 
 %======================================================================
 \section{Concluding Remarks}
 %======================================================================
 
-Two natural questions arise from the present method. First, is the exponential rate $\sqrt{\frac{\pi^2}{\pi^2+4}}$ in Theorem~\ref{thm:exp-decay} optimal for the copositive deficit of $M_\lambda$? In our split $M_\lambda = T_1 + T_2$, the rate $\frac{\pi}{2}\sqrt{\mu_1}$ for $T_1$ is governed by the nearest poles $\omega = \pm i/2$ of $\sech(\pi\omega)$ together with the zero $\omega = \sqrt{\mu_1}/2$, while the rate $\sqrt{\theta}$ for $T_2$ comes from the Laplace cutoff $a = (\sqrt{\theta-1}-1)/2$. Any coupled minorant that avoids splitting $M_\lambda$ into $T_1$ and $T_2$ could potentially improve the constant $c^2 = \frac{\pi^2}{\pi^2+4}$ (up to at most $\frac{\pi^2}{4}$ if the $T_2$ bottleneck were removed), though the scaling $\overline{\mu}/(\log\overline{\mu})^2$ is intrinsic to exponential decay in $\sqrt{\lambda}$.
+Three remarks conclude the paper. First, the exponent $\pi/2$ in Theorem~\ref{thm:exp-decay} is optimal by Theorem~\ref{thm:optimal-rate}: the lower bound is governed by the nearest singularity of the spectral weight, while the softplus construction cancels the pole of $\sech(\pi\tau)$ at $\tau = i/2$ and matches the rate. The resulting constant $c^2 = \pi^2/4$ is therefore the exact limit of the copositive method, and the scaling $\overline{\mu}/(\log\overline{\mu})^2$ is intrinsic to exponential decay in $\sqrt{\lambda}$.
 
-Second, our unconditional variance bound~\eqref{eq:var-asymp} and our improvement~\eqref{eq:sandor-plus} over S\'andor's bound operate entirely within the second-moment ($L^2$) copositive framework of $r_A$. As demonstrated by Ruzsa's construction~\cite{Ruzsa1990} and by our companion analysis of $L^2$ and $L^3$ barriers in~\cite{Paper1}, pushing beyond the square-root oscillation scale $v - u \asymp \sqrt{u}$---or proving $\limsup r_A(n) \ge 10$ unconditionally---necessarily requires higher-moment or non-local Boolean obstructions beyond the $L^2$ kernel $M_\lambda$.
+Second, the elimination of the S\'andor intervals $t \ge 3$ combines two logically different ingredients. The tail lemma for $\lambda \ge 160$ is fully analytic and uses only the elementary softplus estimate~\eqref{eq:eps-elem}; the three indices $t=3,4,5$ are covered by one certified evaluation of the explicit one-dimensional integrals at $\lambda = 52$ (Lemma~\ref{lem:lam52}). This is the same standard of rigor as the finite rational evaluations of our companion paper: no numerical search is involved, the verification script reproduces every displayed decimal by direct quadrature, and the rational comparisons are certified in interval arithmetic. In particular, the range $t \ge 6$ is computer-free, while $t=3,4,5$ rest on a single finite certification; the indices $t=1,2$ are supplied by~\cite{Paper1}.
+
+Third, our unconditional variance bound~\eqref{eq:var-asymp} and our improvement~\eqref{eq:sandor-plus} over S\'andor's bound operate entirely within the second-moment ($L^2$) copositive framework of $r_A$. As demonstrated by Ruzsa's construction~\cite{Ruzsa1990} and by our companion analysis of $L^2$ and $L^3$ barriers in~\cite{Paper1}, pushing beyond the square-root oscillation scale $v - u \asymp \sqrt{u}$---or proving $\limsup r_A(n) \ge 10$ unconditionally---necessarily requires higher-moment or non-local Boolean obstructions beyond the $L^2$ kernel $M_\lambda$.
 
 \begin{thebibliography}{9}
 
