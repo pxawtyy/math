@@ -1,0 +1,519 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{hyperref}
+
+\setlength{\emergencystretch}{3em}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Fp}{\overline{\mathbb{F}}_p}
+\newcommand{\one}{\mathbf{1}}
+
+\title[Algebraic independence and Mahler transcendence over $\F_p$]{Full Algebraic Independence and Mahler Transcendence for Additive Bases over $\F_p$}
+
+\author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $p\ge 3$ be prime, $\varepsilon\in\Fp^\times$, and let $R(x)\in\Fp(x)$ have at least one pole in $\Fp^\times$, all of whose poles in $\Fp^\times$ are simple. For any formal solution $f\in\Fp[[x]]$ of the Mahler equation
+\[
+f(x)^2+\varepsilon f(x^2)=R(x),
+\]
+we prove that the infinite family $\{f(x^u): u\ge 1,\ \gcd(u,2p)=1\}$ is \emph{algebraically independent} over $\Fp(x)$, that $\{1\}\cup\{f(x^m): m\ge1\}$ is linearly independent over $\Fp(x)$, and that $f$ is not $k$-Mahler for \emph{any} integer $k\ge2$. The proof is elementary and uniform in $p$: a Gauss-valuation cascade on the valuation tree of the $2$-power map, with a CRT step that isolates the odd part of the multiplicative order of a pole. As an application, if $r_A(n)\equiv2\pmod p$ for all large $n\notin2A$ and $r_A(2a)\equiv c\pmod p$ for all large $a\in A$, with $c\ne2$, then $\one_A$ is neither $k$-automatic nor $k$-regular modulo $p$ for any $k\ge2$; this covers the bimodal regime $r_A(n)\in\{2,8\}$ outside $2A$ with $r_A(2a)\in\{3,9\}$, and extends the earlier exclusion $k=2^ap^b$ to all bases.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction and main results}
+%======================================================================
+
+\subsection{The Erd\H{o}s--Tur\'an problem modulo $p$}
+
+Let $A\subseteq\N=\{0,1,2,\dots\}$ and let
+\[
+r_A(n):=\bigl|\{(a,b)\in A^2: a+b=n\}\bigr|
+\]
+be its representation function. The Erd\H{o}s--Tur\'an conjecture~\cite{ET1941} asserts that every asymptotic basis of order~$2$ satisfies $\limsup_{n\to\infty}r_A(n)=\infty$. A basic structural tool is the generating series
+\[
+f(x):=\sum_{a\in A}x^a\in\F_p[[x]],
+\qquad
+f(x)^2=\sum_{n\ge0}r_A(n)x^n .
+\]
+If $r_A(n)\bmod p$ is eventually periodic, then $f(x)^2$ is a rational function in $\F_p(x)$, and the algebraic square-root theorem of Christol--Kamae--Mend\`es France--Rauzy~\cite{Christol1980} implies that $f$ is either rational or has very dense support. Combining the two constraints with the Mahler structure of the even part of $A$ yields strong non-automaticity statements.
+
+The present paper is a self-contained study of the Mahler equation
+\begin{equation}\label{eq:mahler}
+f(x)^2+\varepsilon f(x^2)=R(x),
+\qquad
+\varepsilon\in\Fp^\times,\quad R\in\Fp(x),
+\end{equation}
+where $R$ has at least one pole in $\Fp^\times$ and all of its poles in $\Fp^\times$ are simple. Equation~\eqref{eq:mahler} is exactly the relation produced by the extremal congruence patterns of $r_A$ modulo $p$ (see \S\ref{sec:erdos}). Our main result is that its solutions are as transcendental as possible: not merely transcendental, but algebraically independent under all substitutions $x\mapsto x^u$ with $u$ coprime to $2p$, and not $k$-Mahler for any base $k\ge2$.
+
+\subsection{Statement of the main results}
+
+Throughout, $p\ge3$ is prime, $\Fp$ is the algebraic closure of $\F_p$, and $K:=\Fp(x)$.
+
+\begin{theorem}[Transcendence]\label{thm:transc}
+Let $\varepsilon\in\Fp^\times$ and let $R\in\Fp(x)$ have at least one pole in $\Fp^\times$, all of whose poles in $\Fp^\times$ are simple. Then every formal solution $f\in\Fp[[x]]$ of~\eqref{eq:mahler} is transcendental over $K$. More generally, for every integer $u\ge1$ with $p\nmid u$, the series $f(x^u)$ is transcendental over $K$.
+\end{theorem}
+
+\begin{theorem}[Full algebraic independence]\label{thm:algind}
+In the setting of Theorem~\ref{thm:transc}, the family
+\[
+\bigl\{f(x^u)\;:\;u\in\Z_{\ge1},\ \gcd(u,2p)=1\bigr\}
+\]
+is algebraically independent over $K=\Fp(x)$.
+\end{theorem}
+
+\begin{theorem}[Full linear independence]\label{thm:linind}
+In the setting of Theorem~\ref{thm:transc}, the family
+\[
+\{1\}\cup\bigl\{f(x^m)\;:\;m\in\Z_{\ge1}\bigr\}
+\]
+is linearly independent over $K$.
+\end{theorem}
+
+\begin{theorem}[Universal non-$k$-Mahlerianity]\label{thm:allk}
+In the setting of Theorem~\ref{thm:transc}, for \emph{every} integer $k\ge2$ the series $f$ satisfies no nontrivial linear $k$-Mahler equation
+\[
+\sum_{j=0}^{d}c_j(x)\,f(x^{k^j})=c_{-1}(x),
+\qquad c_j\in K,\ \text{not all }0.
+\]
+If $k$ is not of the form $2^ap^b$, the family $\{f(x^{k^j}):j\ge0\}$ is in fact algebraically independent over $K$.
+\end{theorem}
+
+The next result is the arithmetic input that converts eventual periodicity modulo $p$ into density statements; it is the Cartier-operator bound of~\cite[Theorem~1.3]{Kuwahara2026}.
+
+\begin{theorem}[Cartier--Vandermonde bound]\label{thm:cartier}
+Let $p\ge3$ be prime and let $f(x)=\sum_{n\ge0}a_nx^n\in\F_p[[x]]$ have infinite support and satisfy $f(x)^2\in\F_p(x)$. Then either $f\in\F_p(x)$, or there is $c>0$ such that
+\[
+\bigl|\{0\le n<N: a_n\ne0\}\bigr|\ \ge\ c\,N^{\log_p((p+1)/2)}
+\qquad(N\ge1).
+\]
+The exponent is optimal, as $(1-x)^{-1/2}$ shows.
+\end{theorem}
+
+\begin{corollary}[Erd\H{o}s--Tur\'an modulo $p$, all bases]\label{cor:erdos}
+Let $p\ge3$ be prime and $A\subseteq\N$. Suppose that there are $n_0\ge0$ and $c\in\F_p\setminus\{2\}$ such that
+\[
+r_A(n)\equiv2\pmod p\quad(n\ge n_0,\ n\notin2A),
+\qquad
+r_A(2a)\equiv c\pmod p\quad(a\in A,\ 2a\ge n_0).
+\]
+Then $\one_A$ is neither $k$-automatic nor $k$-regular modulo $p$ for any integer $k\ge2$. In particular, the bimodal regime
+\[
+r_A(n)\in\{2,8\}\ (n\notin2A),
+\qquad
+r_A(2a)\in\{3,9\}\ (a\in A),
+\]
+is not realised by any $k$-automatic set for any $k\ge2$.
+\end{corollary}
+
+\subsection{Strategy and organisation}
+
+The proof of Theorem~\ref{thm:transc} is the valuation cascade of~\cite{Kuwahara2026}: at a pole $\beta$ of $f$, the two terms of~\eqref{eq:mahler} have comparable size, forcing the unique value $v_\beta(f)=-\frac12$, and the $2$-power preimages of $\beta$ then carry values $-2^{-(n+1)}$; a ramification bound contradicts algebraicity. Theorem~\ref{thm:algind} upgrades this from one series to an entire algebraically independent family. The new ingredient is a CRT construction (\S\ref{sec:crt}) that, for a fixed index $u_s$, produces a pole $\zeta_0$ whose $u_s$-th root has prescribed odd order, so that the substitution $x\mapsto x^{u_s}$ is the only one that sees the pole; the remaining generators are regular there and define a Gauss valuation. The map $\sigma(g)=g(x^2)$ is an isometry of this valuation (\S\ref{sec:iso}), and the cascade then propagates along the reverse $2$-tower until the ramification index exceeds $[L:K_{s-1}]$. Theorem~\ref{thm:linind} is deduced from Theorem~\ref{thm:algind} by grouping the indices $m=2^ap^bu$. Theorems~\ref{thm:allk} and~\ref{cor:erdos} are formal consequences.
+
+Section~\ref{sec:cascade} proves Theorem~\ref{thm:transc}, Section~\ref{sec:algind} proves Theorem~\ref{thm:algind}, Section~\ref{sec:linind} proves Theorem~\ref{thm:linind}, Section~\ref{sec:cartier} proves Theorem~\ref{thm:cartier}, and Section~\ref{sec:erdos} proves Theorem~\ref{thm:allk} and Corollary~\ref{cor:erdos}. Section~\ref{sec:remarks} records the $d$-th power generalisation, the mixed $2A$ case, and the sharpness of the constant hypothesis.
+
+%======================================================================
+\section{The valuation cascade}\label{sec:cascade}
+%======================================================================
+
+We work in the algebraic closure $\Fp$ of $\F_p$ and use the following convention. For $\alpha\in\Fp^\times$ and a meromorphic germ $g$ at $x=\alpha$, let $v_\alpha(g)$ be its order at $\alpha$, normalized by $v_\alpha(x-\alpha)=1$. We write $\mu(\alpha):=\min_{v\mid\alpha}v(f)$, the minimum over the places of $\Fp(x,f)$ above $x=\alpha$, and
+\[
+Q:=\{\alpha\in\Fp^\times:\mu(\alpha)<0\}.
+\]
+
+\begin{lemma}[Localization of the poles]\label{lem:local}
+Assume that $f$ is algebraic over $K$, and let $L_0:=K(f)$, $d:=[L_0:K]$. Then:
+\begin{enumerate}
+\item[(a)] $Q$ is finite and nonempty.
+\item[(b)] For every $\beta\in Q$, $\mu(\beta)=-\frac12$ and $\beta$ is a simple pole of $R$.
+\item[(c)] For every $k\ge0$ and every $\zeta\in\Fp^\times$ with $\zeta^{2^k}\in Q$, there is a place $v$ of $L_0$ above $x=\zeta$ with
+\[
+v(f)=-2^{-(d(\zeta)+1)},
+\]
+where $d(\zeta)$ is the number of steps from $\zeta$ to the nearest pole of $R$ in the chain $\zeta,\zeta^2,\dots,\zeta^{2^k}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (a) is immediate from the fact that $f$ has finitely many poles and $Q$ is nonempty: if $\beta_0$ is a pole of $R$ and $\mu(\beta_0)\ge0$, then at a place $v\mid\beta_0$ we have $v(f^2)\ge0$ and $v(R)=-1$, hence $v(f(x^2))=-1$, and since $\beta_0\ne0$ this yields a place over $\beta_0^2$ with value $-1$, so $\mu(\beta_0^2)\le-1<0$.
+
+For (b), let $M=\min_{\beta\in Q}\mu(\beta)<0$ and pick $\beta^*$ with $\mu(\beta^*)=M$. If $\beta^*$ is not a pole of $R$, then $v(R)\ge0$ and hence $v(\varepsilon f(x^2))=v(R-f^2)=2M$, so the induced place over $(\beta^*)^2$ gives $\mu((\beta^*)^2)\le2M<M$, contradicting minimality. Thus $\beta^*$ is a pole. If $M<-\frac12$, then $2M<-1=v(R)$ and the same argument gives $\mu((\beta^*)^2)\le2M<M$; if $M>-\frac12$, then $2M>-1=v(R)$, so $v(f(x^2))=\min(2M,-1)=-1$ and $\mu((\beta^*)^2)\le-1<M$. Hence $M=-\frac12$.
+
+Now let $\beta\in Q$ be arbitrary and put $m:=\mu(\beta)<0$. Since $M=-\frac12$ is the minimum of $\mu$ on $Q$, we have $m\ge-\frac12$. Suppose that $m>-\frac12$. If $\beta$ is a pole of $R$, then $2m>-1=v(R)$, so the computation above gives $\mu(\beta^2)\le-1<-\frac12=M$, a contradiction. Hence $\beta$ is not a pole, so $v(R)\ge0$ and $\mu(\beta^2)\le2m<0$. Iterating, all $\beta^{2^j}$ are non-poles and $\mu(\beta^{2^j})\le2^jm\to-\infty$, contradicting $\mu\ge M=-\frac12$ on $Q$. Therefore $m=-\frac12$. Finally, $\beta$ is a pole: if it were not, then $\mu(\beta^2)\le2m=-1<M$, again a contradiction.
+
+For (c), we prove by induction on $k$ that for every $\alpha$ with $\alpha^{2^k}=\beta^*$ there is a place $v$ over $\alpha$ with $v(f)=-2^{-(d(\alpha)+1)}$. For $k=0$ this is (b). For the induction step put $\gamma=\alpha^2$ and let $v'$ be the place over $\gamma$ given by the induction hypothesis. The substitution $\sigma:g\mapsto g(x^2)$ is an isomorphism $\Fp((x))\to\Fp((x^2))$; over the completion at $v'$ the polynomial $T^2-x^2$ has the two distinct roots $\pm\alpha$ (here $\alpha\ne0$ and $p\ne2$), so $v'$ splits into two unramified places $v_\pm$ over $x=\pm\alpha$, and $v_\pm(f(x^2))=v'(f)$. If $\alpha$ is a pole of $R$, then $d(\alpha)=0$ and $v_\alpha(R)=-1>-2^{-(d(\gamma)+1)}$, so $v_\alpha(f^2)=-1$ and $v_\alpha(f)=-\frac12$. If $\alpha$ is not a pole, then $v_\alpha(R)\ge0$ and $v_\alpha(f^2)=v_\alpha(f(x^2))=v'(f)$, whence $v_\alpha(f)=-2^{-(d(\gamma)+2)}=-2^{-(d(\alpha)+1)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transc}]
+Suppose first that $f$ is algebraic, and let $K_0=K(f)$, $d=[K_0:K]$, $F_2=K(x^2,f(x^2))$. The substitution $\sigma$ carries $K_0$ onto $F_2$, so $[F_2:K(x^2)]=d$. Since $[K(x):K(x^2)]=2$ and $x\notin F_2\subset\Fp((x^2))$, we get $[K_0:F_2]=2$ and $K_0=F_2(x)$ with minimal polynomial $T^2-x^2$.
+
+Choose $\beta^*\in Q$ and put $\mathcal T_k:=\{\alpha:\alpha^{2^k}=\beta^*\}$. For $\alpha\in\mathcal T_k$ let $h(\alpha)$ be the largest $j\in\{0,\dots,k\}$ with $\alpha^{2^{k-j}}$ a pole of $R$; this is well defined because $\alpha^{2^k}=\beta^*$ is a pole, and then $d(\alpha)=k-h(\alpha)$.
+
+We claim that a fixed constant $I$ works for all $k$: fewer than $2^k$ points of $\mathcal T_k$ satisfy $h(\alpha)>I$. For a pole $\beta$ of $R$ write $\operatorname{ord}(\beta)=2^so$ with $o$ odd; then $\beta^{2^j}$ is eventually periodic in $j$ with period $T_\beta\mid\operatorname{ord}_o(2)$, so beyond an initial segment the set $J_\beta=\{j\ge0:\beta^{2^j}=\beta^*\}$ is a union of residue classes modulo $T_\beta$. Fix $I$ exceeding all these initial segments and such that $|\mathcal P|\,2^{1-I}<1$, where $\mathcal P$ is the set of poles of $R$ in $\Fp^\times$. For $j\in J_\beta$ with $j>I$, the smallest such $j$ lies in $(I,I+T_\beta]$, so
+\[
+\sum_{j\in J_\beta,\ I<j\le k}2^{k-j}\ \le\ \frac{2^{k-I}}{1-2^{-T_\beta}}\ \le\ 2^{k-I+1}.
+\]
+Since the number of $\alpha\in\mathcal T_k$ with $\alpha^{2^{k-j}}=\beta$ equals $2^{k-j}$, the number of $\alpha\in\mathcal T_k$ with $h(\alpha)>I$ is at most $|\mathcal P|\,2^{k-I+1}<2^k$. Hence some $\alpha\in\mathcal T_k$ has $h(\alpha)\le I$, so $d(\alpha)\ge k-I$. By Lemma~\ref{lem:local}(c) the corresponding place $v$ over $\alpha$ satisfies $e(v)\ge2^{d(\alpha)+1}\ge2^{k-I+1}$, and for $k>I+\log_2d$ this exceeds $d$, contradicting $e(v)\le d$. Hence $f$ is transcendental.
+
+For the last assertion, put $g(x):=f(x^u)$ with $p\nmid u$. Then
+\[
+g(x)^2+\varepsilon g(x^2)=R(x^u),
+\]
+and $R(x^u)$ has at least one pole in $\Fp^\times$ (namely $\zeta$ with $\zeta^u$ a pole of $R$), all of whose poles in $\Fp^\times$ are simple because $p\nmid u$. The first part applied to $g$ gives the claim.
+\end{proof}
+
+%======================================================================
+\section{Full algebraic independence}\label{sec:algind}
+%======================================================================
+
+This section proves Theorem~\ref{thm:algind}. The argument is a minimal-counterexample argument; the technical core is the isolation of a single pole by a CRT construction and the exact isometry of a Gauss valuation under $\sigma:g\mapsto g(x^2)$.
+
+\subsection{Setup}
+
+Fix $s\ge2$ and integers $1\le u_1<\dots<u_s$ with $\gcd(u_j,2p)=1$. Put
+\[
+Y_j:=f(x^{u_j})\quad(1\le j\le s),\qquad
+K_{s-1}:=K(Y_1,\dots,Y_{s-1}),\qquad L:=K_{s-1}(Y_s).
+\]
+Suppose that $Y_1,\dots,Y_s$ are algebraically dependent over $K$, and choose $s$ minimal with this property. By Theorem~\ref{thm:transc} each $Y_j$ is transcendental, so $s\ge2$; by minimality, $Y_1,\dots,Y_{s-1}$ are algebraically independent over $K$. Since $Y_s$ is algebraic over $K_{s-1}$,
+\[
+D:=[L:K_{s-1}]<\infty.
+\]
+The equation~\eqref{eq:mahler} gives, for every $j$,
+\begin{equation}\label{eq:sigmay}
+\sigma(Y_j)=\varepsilon^{-1}\bigl(R(x^{u_j})-Y_j^2\bigr)\in K(Y_j)\subseteq K_{s-1}.
+\end{equation}
+Hence $\sigma(K_{s-1})\subseteq K_{s-1}$ and $\sigma(L)\subseteq L$.
+
+\subsection{The CRT isolation lemma}\label{sec:crt}
+
+Let $\mathcal P\subset\Fp^\times$ be the finite nonempty set of poles of $R$ in $\Fp^\times$. For $\beta\in\Fp^\times$, write $\operatorname{ord}(\beta)$ for its multiplicative order and let $\operatorname{ord}(\beta)_{\mathrm{odd}}$ be its odd part.
+
+\begin{lemma}[Isolation]\label{lem:crt}
+Let $\alpha_*\in\mathcal P$ maximise the pair
+\[
+\bigl(\operatorname{ord}(\alpha_*)_{\mathrm{odd}},\ v_2(\operatorname{ord}(\alpha_*))\bigr)
+\]
+lexicographically, and put $M_{\mathrm{odd}}:=\operatorname{ord}(\alpha_*)_{\mathrm{odd}}$, $m:=v_2(\operatorname{ord}(\alpha_*))$. Let $u\ge1$ be coprime to $2p$. Then there exists $\zeta_0\in\Fp^\times$ with
+\[
+\zeta_0^u=\alpha_*,\qquad
+\operatorname{ord}(\zeta_0)_{\mathrm{odd}}=M_{\mathrm{odd}}\,u,\qquad
+v_2(\operatorname{ord}(\zeta_0))=m.
+\]
+\end{lemma}
+
+\begin{proof}
+Write the multiplicative group $\Fp^\times$ as the direct sum of its $q$-primary parts, $q\ne p$. The equation $z^u=\alpha_*$ has exactly $u$ solutions, because the map $z\mapsto z^u$ is surjective (the group is divisible and $p\nmid u$) with kernel $\mu_u$. Fix one solution $w$ and write its order as $n_0=\operatorname{ord}(\alpha_*)$; the other solutions are $w\eta$ with $\eta\in\mu_u$.
+
+We claim that one of them has the required order. Let $n=\operatorname{ord}(\alpha_*)$ and write the additive notation in $\Q/\Z$: $\alpha_*\leftrightarrow a=A/n$ with $\gcd(A,n)=1$. A solution of $u x=a$ has the form $x=(A+kn)/(nu)$, $k\in\Z$, and its order is $nu/\gcd(A+kn,nu)$. We need $\gcd(A+kn,nu)=1$. For every prime $q\mid n$ we have $q\nmid A$ (because $\gcd(A,n)=1$) and $q\nmid u$ is not required; but $A+kn\equiv A\not\equiv0\pmod q$, so every $q\mid n$ is harmless. For $q\mid u$ with $q\nmid n$, the congruence $A+kn\equiv0\pmod q$ excludes exactly one residue class of $k$ modulo $q$. Since $n$ is invertible modulo $q$, the Chinese remainder theorem over the finitely many primes $q\mid u$, $q\nmid n$, produces a residue class of $k$ modulo $\prod q$ avoiding all of them. For such $k$, $\gcd(A+kn,nu)=1$ and the order is $nu$.
+
+Finally, the $2$-part of $nu$ equals the $2$-part of $n$, because $u$ is odd; hence $v_2(\operatorname{ord}(\zeta_0))=v_2(n)=m$. The odd part is $n_{\mathrm{odd}}u=M_{\mathrm{odd}}u$.
+\end{proof}
+
+Because $u$ is coprime to $2p$, the substitution $x\mapsto x^u$ is a local isomorphism at every $\zeta\in\Fp^\times$, and for a rational function $S$,
+\[
+v_\zeta\bigl(S(x^u)\bigr)=v_{\zeta^u}(S).
+\]
+In particular, if $\beta\in\mathcal P$ is a simple pole of $R$, then $R(x^u)$ has a simple pole at every $u$-th root of $\beta$.
+
+\begin{lemma}[Separation]\label{lem:separate}
+With $\zeta_0$ as in Lemma~\ref{lem:crt} and $u=u_s$, let $\zeta_n$ ($n\ge1$) be a square root of $\zeta_{n-1}$ chosen so that $v_2(\operatorname{ord}(\zeta_n))=m+n$, and put $\beta_r:=\zeta_0^{2^r}$. Then:
+\begin{enumerate}
+\item[(a)] For every $j<s$, every $n\ge0$ and every $r\ge0$, the function $R(x^{u_j})$ is regular at $\zeta_n^{2^r}$.
+\item[(b)] $R(x^{u_s})$ has a simple pole at $\zeta_0$, and is regular at $\zeta_n$ for every $n\ge1$.
+\item[(c)] For every $\beta\in\Fp^\times$, $v_\beta(R(x^{u_s}))\ge-1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\operatorname{ord}(\zeta_0)=M_{\mathrm{odd}}u_s2^m$, a square root of $\zeta_n$ of order $M_{\mathrm{odd}}u_s2^{m+n+1}$ exists for every $n$ (when $m+n\ge1$ both square roots have this order, and when $m+n=0$ one of them does), so the tower is well defined.
+
+For (a), let $\xi:=\zeta_n^{2^r}$. Then $\operatorname{ord}(\xi)_{\mathrm{odd}}=M_{\mathrm{odd}}u_s$, and since $u_j$ is odd,
+\[
+\operatorname{ord}(\xi^{u_j})_{\mathrm{odd}}
+=\frac{M_{\mathrm{odd}}\,u_s}{\gcd(M_{\mathrm{odd}}\,u_s,\,u_j)}
+\ge\frac{M_{\mathrm{odd}}\,u_s}{u_j}>M_{\mathrm{odd}},
+\]
+while $\operatorname{ord}(\beta)_{\mathrm{odd}}\le M_{\mathrm{odd}}$ for every pole $\beta$, by the choice of $\alpha_*$. Hence $\xi^{u_j}$ is not a pole of $R$, i.e.\ $R(x^{u_j})$ is regular at $\xi$.
+
+For (b), $\zeta_0^{u_s}=\alpha_*\in\mathcal P$ and $p\nmid u_s$, so $v_{\zeta_0}(R(x^{u_s}))=v_{\alpha_*}(R)=-1$. For $n\ge1$ we have $\operatorname{ord}(\zeta_n^{u_s})=M_{\mathrm{odd}}2^{m+n}$, because $\gcd(M_{\mathrm{odd}}u_s2^{m+n},u_s)=u_s$; its odd part is $M_{\mathrm{odd}}$ and its $2$-part is $m+n>m$. If $\zeta_n^{u_s}$ were a pole, the pair $(\operatorname{ord}(\zeta_n^{u_s})_{\mathrm{odd}},v_2(\operatorname{ord}(\zeta_n^{u_s})))=(M_{\mathrm{odd}},m+n)$ would exceed $(M_{\mathrm{odd}},m)$ lexicographically, contradicting the maximality of $\alpha_*$. Hence $\zeta_n^{u_s}\notin\mathcal P$ and $R(x^{u_s})$ is regular at $\zeta_n$. Part (c) is immediate from the simplicity of the poles of $R$ and $p\nmid u_s$.
+\end{proof}
+
+\subsection{The valuation isometry}\label{sec:iso}
+
+For $\zeta\in\Fp^\times$ let $v_\zeta$ be the Gauss valuation on $K_{s-1}=K(Y_1,\dots,Y_{s-1})$ extending the place $x\mapsto\zeta$ of $K$ and normalized by $v_\zeta(Y_j)=0$ for $1\le j\le s-1$; explicitly,
+\[
+v_\zeta\Bigl(\sum_\nu a_\nu(x)Y^\nu\Bigr)=\min_\nu v_\zeta(a_\nu)
+\qquad(a_\nu\in K).
+\]
+It is a place of $K_{s-1}$ with value group $\Z$.
+
+\begin{lemma}[Isometry]\label{lem:iso}
+Let $\zeta\in\Fp^\times$ be such that $R(x^{u_j})$ is regular at $\zeta$ for every $j<s$. Then
+\begin{equation}\label{eq:isometry}
+v_\zeta\bigl(\sigma(g)\bigr)=v_{\zeta^2}(g)
+\qquad\text{for all }g\in K_{s-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $g\in K_{s-1}^\times$, write $g=\sum_\nu a_\nu(x)Y^\nu$ with $a_\nu\in K$, and put $m:=v_{\zeta^2}(g)=\min_\nu v_{\zeta^2}(a_\nu)$. For each $\nu$ write $a_\nu(x^2)=(x-\zeta)^{m_\nu}b_\nu(x)$ with $m_\nu=v_{\zeta^2}(a_\nu)=v_\zeta(a_\nu(x^2))$ and $b_\nu(\zeta)\ne0$. Since $v_\zeta(\sigma(Y_j))=v_\zeta\bigl(\varepsilon^{-1}(R(x^{u_j})-Y_j^2)\bigr)=\min\bigl(v_\zeta(R(x^{u_j})),0\bigr)=0$ for $j<s$ by the regularity hypothesis, we get $v_\zeta(\sigma(g))\ge m$.
+
+Suppose that $v_\zeta(\sigma(g))>m$. Then the residue at $x=\zeta$ of $(x-\zeta)^{-m}\sigma(g)$ vanishes. Writing $a_\nu(x)=(x-\zeta^2)^{m_\nu}c_\nu(x)$ with $c_\nu(\zeta^2)\ne0$, one has $b_\nu(\zeta)=(2\zeta)^{m_\nu}c_\nu(\zeta^2)$, so this residue equals
+\[
+(2\zeta)^m\sum_{m_\nu=m}c_\nu(\zeta^2)\prod_{j<s}\bigl(\varepsilon^{-1}(R(\zeta^{u_j})-Y_j^2)\bigr)^{\nu_j}
+=(2\zeta)^m\,G_0\bigl(\varphi(Y)\bigr),
+\]
+where $G_0(Y)=\sum_{m_\nu=m}c_\nu(\zeta^2)Y^\nu\ne0$ and $\varphi_j(Y_j)=\varepsilon^{-1}(R(\zeta^{u_j})-Y_j^2)$. Each $\varphi_j$ is a quadratic polynomial in $Y_j$ over the algebraically closed field $\Fp$, hence $\varphi$ is surjective; therefore $G_0\circ\varphi\ne0$, and the residue is nonzero because $2\zeta\ne0$. This contradiction proves $v_\zeta(\sigma(g))=m$.
+\end{proof}
+
+Consequently, if $v$ is a place of $K_{s-1}$ of the form $v_\zeta$ as above, then for every extension $w$ of $v$ to $L$ the pullback
+\[
+\tilde w:=w\circ\sigma
+\]
+is a place of $L$ extending $v_{\zeta^2}$, and $\tilde w(Y_s)=w(\sigma(Y_s))$. By Lemma~\ref{lem:separate}(a) this applies to every $\zeta\in\{\zeta_n:n\ge0\}\cup\{\beta_r:r\ge1\}$.
+
+\subsection{The forward orbit and ignition}
+
+Let $\mathcal C$ be the eventual cycle of $\beta_r=\zeta_0^{2^r}$; thus $\beta_{r+T}=\beta_r$ for some $T\ge1$ and all large $r$. For a place $w$ above some $\beta_r$, write $w(Y_s)$ for the value of $Y_s$.
+
+\begin{lemma}[The cycle is bounded below]\label{lem:cycle}
+Let
+\[
+M_{\mathcal C}:=\min_{\beta\in\mathcal C}\ \min_{w\mid v_\beta} w(Y_s),
+\]
+where $v_\beta$ is the Gauss valuation at $\beta$ with value $0$ on $Y_1,\dots,Y_{s-1}$. Then $M_{\mathcal C}\ge-\frac12$.
+\end{lemma}
+
+\begin{proof}
+Suppose $M_{\mathcal C}<-\frac12$, and choose $\beta=\beta_r\in\mathcal C$ and an extension $w\mid v_\beta$ with $w(Y_s)=M_{\mathcal C}$. By Lemma~\ref{lem:iso}, $\tilde w=w\circ\sigma$ is an extension of $v_{\beta^2}=v_{\beta_{r+1}}$ with $\tilde w(Y_s)=w(\sigma(Y_s))$, so $\tilde w(Y_s)\ge M_{\mathcal C}$. Hence $w(\varepsilon\sigma(Y_s))\ge M_{\mathcal C}>2M_{\mathcal C}=w(Y_s^2)$, and from
+\[
+Y_s^2=R(x^{u_s})-\varepsilon\,\sigma(Y_s)
+\]
+we get $w(R(x^{u_s}))=\min\bigl(w(Y_s^2),w(\varepsilon\sigma(Y_s))\bigr)=2M_{\mathcal C}$. By Lemma~\ref{lem:separate}(c), $2M_{\mathcal C}\ge-1$, contradicting $M_{\mathcal C}<-\frac12$.
+\end{proof}
+
+\begin{lemma}[Ignition]\label{lem:ignite}
+For every extension $w$ of $v_{\zeta_0}$ to $L$, one has $w(Y_s)=-\frac12$.
+\end{lemma}
+
+\begin{proof}
+For $r\ge1$ put $m_r:=\min_{w\mid v_{\beta_r}}w(Y_s)$. We show $m_r\ge-\frac12$ for all $r\ge1$ by descending induction. For large $r$ we have $\beta_r\in\mathcal C$, so $m_r\ge M_{\mathcal C}\ge-\frac12$ by Lemma~\ref{lem:cycle}. Assume $m_{r+1}\ge-\frac12$ and suppose $m_r<-\frac12$; choose $w\mid v_{\beta_r}$ with $w(Y_s)=m_r$. By Lemma~\ref{lem:iso}, $\tilde w=w\circ\sigma$ extends $v_{\beta_{r+1}}$ with $\tilde w(Y_s)=w(\sigma(Y_s))\ge m_{r+1}\ge-\frac12$, while $w(Y_s^2)=2m_r<-1$. Hence $w(R(x^{u_s}))=\min(2m_r,\tilde w(Y_s))=2m_r<-1$, contradicting Lemma~\ref{lem:separate}(c).
+
+Now let $w$ be an extension of $v_{\zeta_0}$. By Lemma~\ref{lem:iso}, $\tilde w=w\circ\sigma$ extends $v_{\beta_1}$ with $\tilde w(Y_s)=w(\sigma(Y_s))\ge m_1\ge-\frac12$. Since $w(R(x^{u_s}))=-1$ by Lemma~\ref{lem:separate}(b), we get $w(Y_s^2)=\min(-1,\tilde w(Y_s))=-1$, hence $w(Y_s)=-\frac12$.
+\end{proof}
+
+\subsection{The backward cascade and the contradiction}
+
+\begin{lemma}[Cascade]\label{lem:cascade}
+For every $n\ge0$ and every extension $w$ of $v_{\zeta_n}$ to $L$,
+\[
+w(Y_s)=-2^{-(n+1)}.
+\]
+\end{lemma}
+
+\begin{proof}
+The case $n=0$ is Lemma~\ref{lem:ignite}. For the induction step, let $w\mid v_{\zeta_n}$ with $n\ge1$. By Lemma~\ref{lem:iso}, $\tilde w=w\circ\sigma$ extends $v_{\zeta_{n-1}}$ and $\tilde w(Y_s)=w(\sigma(Y_s))=-2^{-n}$. Since $R(x^{u_s})$ is regular at $\zeta_n$ by Lemma~\ref{lem:separate}(b), $w(R(x^{u_s}))\ge0>-2^{-n}$. From $Y_s^2=R(x^{u_s})-\varepsilon\sigma(Y_s)$ we obtain $w(Y_s^2)=-2^{-n}$, hence $w(Y_s)=-2^{-(n+1)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:algind}]
+Assume that $Y_1,\dots,Y_s$ are algebraically dependent with $s$ minimal as in \S\ref{sec:algind}. Choose $n$ with $2^{n+1}>D=[L:K_{s-1}]$. By Lemma~\ref{lem:cascade}, every extension $w$ of $v_{\zeta_n}$ to $L$ satisfies $w(Y_s)=-2^{-(n+1)}$. But the value group of $L$ with respect to $w$ contains $2^{-(n+1)}\Z$ only if the ramification index $e(w/v_{\zeta_n})$ is divisible by $2^{n+1}$; in particular $e(w/v_{\zeta_n})\ge2^{n+1}>D$. This contradicts $e(w/v_{\zeta_n})\le[L:K_{s-1}]=D$, which holds for every extension, separable or not. Therefore no such $s$ exists, and the family is algebraically independent.
+\end{proof}
+
+%======================================================================
+\section{Linear independence}\label{sec:linind}
+%======================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:linind}]
+Let $m\ge1$ and write $m=2^ap^bu$ with $\gcd(u,2p)=1$. For each such $u$ define polynomials $G_{a,u}\in K[Y]$ by
+\[
+G_{0,u}(x,Y)=Y,\qquad
+G_{a+1,u}(x,Y)=\varepsilon^{-1}\bigl(R(x^{u2^a})-G_{a,u}(x,Y)^2\bigr).
+\]
+An induction on $a$ shows that $G_{a,u}$ has $Y$-degree $2^a$ with nonzero leading coefficient, and that
+\[
+G_{a,u}\bigl(x,f(x^u)\bigr)=f(x^{u2^a}).
+\]
+Since $f$ has coefficients in $\F_p$, Frobenius gives
+\[
+f(x^{u2^ap^b})=f(x^{u2^a})^{p^b}=G_{a,u}\bigl(x,f(x^u)\bigr)^{p^b},
+\]
+a polynomial in $Y_u:=f(x^u)$ of degree $2^ap^b$.
+
+Suppose that $\sum_{m\ge1}c_m(x)f(x^m)+c_0(x)=0$ is a nontrivial linear relation. Group the terms by $u$: for each $u$ with $\gcd(u,2p)=1$,
+\[
+H_u(x,Y_u):=\sum_{a,b\ge0}c_{2^ap^bu}(x)\,G_{a,u}(x,Y_u)^{p^b}.
+\]
+The monomials $G_{a,u}^{p^b}$ have pairwise distinct $Y_u$-degrees $2^ap^b$ and nonzero leading coefficients, so they are linearly independent over $K$; hence $H_u\ne0$ as soon as some $c_{2^ap^bu}\ne0$. The relation becomes
+\[
+\sum_{u}H_u(x,Y_u)+c_0(x)=0 .
+\]
+By Theorem~\ref{thm:algind} the $Y_u$ are algebraically independent over $K$. Reading the last identity as a polynomial in the independent variables $Y_u$, every $H_u$ must vanish identically, and then $c_0=0$. Since each nonzero group contributes a nonzero $H_u$, all $c_m$ vanish, a contradiction.
+\end{proof}
+
+%======================================================================
+\section{The Cartier--Vandermonde bound}\label{sec:cartier}
+%======================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:cartier}]
+Shifting the index we may assume $f(0)\ne0$. Write $f^2=A/B$ with $\gcd(A,B)=1$ and $A(0)B(0)\ne0$. If $f^2$ is a square in $\F_p(x)$, then $f\in\F_p(x)$; so assume $AB=S^2C$ with $C\in\F_p[x]$ squarefree of degree at least $1$. Since $C(0)$ is a nonzero square, $C$ has a simple root $\alpha\in\Fp^\times$. Put $h=\sqrt C\in\F_p[[x]]^\times$ and $g=Bf=\pm Sh$.
+
+Let $m=(p-1)/2$. Since $h^p=h(x^p)$ and $C^p=C(x^p)$,
+\[
+h=\frac{h(x^p)}{C(x^p)}\,C(x)^{m+1}.
+\]
+For the Cartier operators $\Lambda_r(\sum c_nx^n)=\sum c_{pn+r}x^n$ this gives
+\[
+\Lambda_r\Bigl(\frac{U}{C}h\Bigr)=\frac{\Lambda_r(UC^m)}{C}h.
+\]
+Starting from $U_{0,0}=SC$, the recursion $U_{k+1,r+p^kj}=\Lambda_j(U_{k,r}C^m)$ satisfies
+\[
+g_{k,r}:=\sum_n[x^{p^kn+r}]g\,x^n=\pm\frac{U_{k,r}}{C}h
+\]
+and preserves the degree bound $\deg U_{k,r}\le D_0:=\max(\deg(SC),\deg C)$, because
+\[
+\frac{D_0+m\deg C}{p}\le\frac{p+1}{2p}D_0<D_0.
+\]
+
+We claim that along the Frobenius orbit of $\alpha$ the minimal multiplicity drops. For the base-$p$ decomposition $W=UC^m=\sum_{r=0}^{p-1}x^rU_r(x^p)$ of a polynomial $W$, let $\ell=\nu_\alpha(U)$ and $q'=\min_r\nu_{\alpha^p}(U_r)$. Since $\nu_\alpha(C)=1$, $\nu_\alpha(W)=\ell+m$. Factoring $(x-\alpha)^{pq'}$ and reducing modulo $(x-\alpha)^p$ gives a nonzero polynomial of degree less than $p$ with order $\delta\in\{0,\dots,p-1\}$ at $\alpha$, so $\ell+m=pq'+\delta$ and $q'=\lfloor(\ell+m)/p\rfloor<\ell$ for $\ell\ge1$. Iterating along $\alpha\mapsto\alpha^p$, after at most $\ell$ steps we reach some $U$ with $U(\beta)\ne0$.
+
+At such a $\beta$, $\ell=0$, $q'=0$ and $\nu_\beta(W)=m<p$. The polynomial $P_W(x)=\sum_{r=0}^{p-1}U_r(\beta^p)x^r$ is nonzero of degree less than $p$ and divisible by $(x-\beta)^m$. If it had $s\le m$ nonzero terms, substituting $x=\beta t$ and using $P_W^{(j)}(1)=0$ for $0\le j<s$ would give an $s\times s$ Vandermonde system with determinant $\prod_{a<b}(r_b-r_a)\not\equiv0\pmod p$, a contradiction. Hence at least $m+1=(p+1)/2$ of the children are nonzero.
+
+Thus at depth $k$ there are at least $((p+1)/2)^{k-k_0}$ indices $r\in[0,p^k)$ with $U_{k,r}\ne0$ and $\deg U_{k,r}\le D_0$. Since $h/C$ is a unit at $0$, $\operatorname{ord}_0(g_{k,r})=\operatorname{ord}_0(U_{k,r})\le D_0$, so $g$ has at least that many nonzero coefficients in $[0,p^k(D_0+1))$. As $|\operatorname{supp}(Bf)\cap[0,N)|\le(\deg B+1)|\operatorname{supp}(f)\cap[0,N)|$, the bound follows. The optimality statement is the standard expansion $(1-x)^{-1/2}=\prod_{k\ge0}(1-x^{p^k})^{(p-1)/2}$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:cartier} is included for completeness, as the natural density counterpart of the non-automaticity results; the Mahler arguments of \S\S\ref{sec:cascade}--\ref{sec:linind} do not depend on it.
+\end{remark}
+
+%======================================================================
+\section{Non-automaticity and the Erd\H{o}s--Tur\'an problem}\label{sec:erdos}
+%======================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:allk}]
+Let $k\ge2$.
+
+If $k=2^ap^b$, then $f(x^{k^j})$ is one of the series in Theorem~\ref{thm:linind}, and a nontrivial $k$-Mahler equation would be a nontrivial linear relation among $\{1\}\cup\{f(x^m)\}$, which is impossible.
+
+If $k$ is not of the form $2^ap^b$, write $k=2^ap^bq$ with $q>1$ and $\gcd(q,2p)=1$. Then $k^j=2^{aj}p^{bj}q^j$, and $f(x^{k^j})$ is a polynomial in $Y_{q^j}=f(x^{q^j})$ of degree $2^{aj}p^{bj}$. The indices $q^j$ are pairwise distinct and coprime to $2p$, so the $Y_{q^j}$ are algebraically independent by Theorem~\ref{thm:algind}. Since each $f(x^{k^j})$ is a polynomial of a different $Y_{q^j}$ with nonzero leading coefficient, the family $\{f(x^{k^j}):j\ge0\}$ is algebraically independent; in particular no nontrivial linear $k$-Mahler equation exists.
+
+Finally, suppose that $(a_n)$ is $k$-automatic, or more generally $k$-regular over $\F_p$. Let $V$ be the $\F_p$-span of the $k$-kernel, a finite-dimensional space, and choose a basis $u_1,\dots,u_D$ of $V$ with $u_1=(a_n)$. Put $U_i(x)=\sum_nu_i(n)x^n$ and $\mathbf U=(U_1,\dots,U_D)^T\in\F_p[[x]]^D$. Splitting $n=km+r$ gives $\mathbf U(x)=M(x)\mathbf U(x^k)$ with $M\in M_D(\F_p[x])$. The $D+1$ vectors $\mathbf U(x),\mathbf U(x^k),\dots,\mathbf U(x^{k^D})$ of the $D$-dimensional space $\F_p(x)^D$ are linearly dependent, so there are $c_0,\dots,c_D\in\F_p(x)$, not all zero, with $\sum_{j=0}^Dc_j(x)\mathbf U(x^{k^j})=0$. Its first coordinate reads $\sum_{j=0}^Dc_j(x)f(x^{k^j})=0$, a nontrivial $k$-Mahler equation, contradicting the first two parts. Hence $f$ is neither $k$-automatic nor $k$-regular over $\F_p$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:erdos}]
+Let $f=\sum_{a\in A}x^a$. For $n\ge n_0$ the coefficient of $x^n$ in $f(x)^2+(2-c)f(x^2)$ equals $r_A(n)\equiv2\pmod p$ if $n\notin2A$, and equals $r_A(2a)+(2-c)\equiv2\pmod p$ if $n=2a\in2A$. Hence
+\[
+f(x)^2+(2-c)f(x^2)=\frac{2}{1-x}+P(x),\qquad \deg P<n_0 .
+\]
+Thus $f$ satisfies~\eqref{eq:mahler} with $\varepsilon=2-c\in\F_p^\times$ and $R=2/(1-x)+P$, whose only pole is the simple pole $x=1$ in $\Fp^\times$. Theorem~\ref{thm:allk} shows that $f$ is not $k$-Mahler for any $k\ge2$; by the last part of its proof, $f$ is neither $k$-automatic nor $k$-regular over $\F_p$. Applying this to the characteristic series of $A$ gives the claim.
+\end{proof}
+
+\begin{remark}[The bimodal regime]
+For $p=3$ and $r_A(n)\in\{2,8\}$ outside $2A$, one has $r_A(n)\equiv2\pmod3$ outside $2A$; hence Corollary~\ref{cor:erdos} applies whenever $r_A(2a)\equiv c\pmod3$ with $c\ne2$, as in $r_A(2a)\in\{3,9\}$. The excluded value $c=2$ corresponds to $\varepsilon=0$, where the Mahler equation degenerates to $f^2=R$ and Theorem~\ref{thm:cartier}, rather than the cascade, applies.
+\end{remark}
+
+%======================================================================
+\section{Remarks}\label{sec:remarks}
+%======================================================================
+
+\subsection{The $d$-th power equation}
+
+The proofs of \S\S\ref{sec:cascade}--\ref{sec:linind} use only that the local substitution $x\mapsto x^2$ is unramified at nonzero points and that $2$ is invertible modulo $p$. Replacing $2$ by an integer $d\ge2$ with $p\nmid d$, the same arguments give the following.
+
+\begin{theorem}\label{thm:d}
+Let $d\ge2$ with $p\nmid d$, let $\varepsilon\in\Fp^\times$, and let $R\in\Fp(x)$ have a simple pole in $\Fp^\times$, all of whose poles in $\Fp^\times$ are simple. Then every formal solution of $f(x)^d+\varepsilon f(x^d)=R(x)$ satisfies the analogues of Theorems~\ref{thm:transc}--\ref{thm:allk}, with $\gcd(u,2p)=1$ replaced by $\gcd(u,dp)=1$ and the cascade $-2^{-(n+1)}$ replaced by $-d^{-(n+1)}$.
+\end{theorem}
+
+The proof is verbatim; the only change is that the valuation equation $v(f^2)=2v(f)$ becomes $v(f^d)=d\,v(f)$, and the ramification index is bounded by $d^{n+1}$.
+
+\subsection{Sharpness of the constant hypothesis}
+
+The hypothesis $c\ne2$ (equivalently $\varepsilon\ne0$) is essential for the cascade: when $\varepsilon=0$ the equation reduces to $f^2=R$. In the Erd\H{o}s--Tur\'an application, $c=2$ is precisely the case in which $f^2\equiv2/(1-x)+P\pmod p$; Theorem~\ref{thm:cartier} then shows that either $A$ is eventually periodic or $A$ has $\gg N^{\log_p((p+1)/2)}$ elements below $N$. Removing the hypothesis $c\ne2$ remains an open problem.
+
+\subsection{The mixed $2A$ case}
+
+The Mahler equation isolates the even part of $A$. Multiplying~\eqref{eq:mahler} by $f$ and using $f^3=f(x^3)$ gives
+\[
+f(x^3)+\varepsilon f(x)f(x^2)=R(x)f(x),
+\]
+so $r_{1,2}(n)\equiv2\varepsilon|A\cap[0,n]|\pmod p$ outside $3A\cup(A+[0,\deg P])$. A second multiplication gives
+\[
+f(x)f(x^3)+\varepsilon f(x^4)-\varepsilon R(x)f(x^2)=R(x)^2+R(x^2).
+\]
+These identities are exact in $\F_p[[x]]$ and couple the odd and even parts, but they do not by themselves remove the hypothesis on $r_A(2a)$; doing so remains an open problem.
+
+\begin{thebibliography}{9}
+
+\bibitem{AS2003}
+J.-P. Allouche and J.~Shallit,
+\emph{Automatic Sequences: Theory, Applications, Generalizations},
+Cambridge University Press, Cambridge, 2003.
+
+\bibitem{BCC2006}
+P.~Borwein, S.~Choi, and F.~Chu,
+\emph{An old conjecture of Erd\H{o}s--Tur\'an on additive bases},
+Math. Comp. \textbf{75} (2006), no.~253, 475--484.
+
+\bibitem{Christol1980}
+G.~Christol, T.~Kamae, M.~Mend\`es France, and G.~Rauzy,
+\emph{Suites automatiques et s\'eries alg\'ebriques},
+C. R. Acad. Sci. Paris S\'er. A-B \textbf{291} (1980), no.~8, A443--A446.
+
+\bibitem{ET1941}
+P.~Erd\H{o}s and P.~Tur\'an,
+\emph{On a problem of Sidon in additive number theory, and on some related problems},
+J. London Math. Soc. \textbf{16} (1941), 212--215.
+
+\bibitem{Kuwahara2026}
+M.~Kuwahara,
+\emph{An unconditional lower bound $\limsup r_A(n)\ge8$ for asymptotic additive bases of order~$2$},
+Preprint (2026), \url{https://github.com/pxawtyy/math}.
+
+\bibitem{LiZhang2026}
+H.~Li and Z.~Zhang,
+\emph{An improvement of Konstantoulas' density constant},
+arXiv:2605.30922 (2026).
+
+\bibitem{Nathanson2003}
+M.~B.~Nathanson,
+\emph{Unique representation bases for the integers},
+Acta Arith. \textbf{108} (2003), no.~1, 1--8.
+
+\bibitem{Ruzsa1990}
+I.~Z.~Ruzsa,
+\emph{A just basis},
+Monatsh. Math. \textbf{109} (1990), no.~2, 145--151.
+
+\end{thebibliography}
+
+\end{document}
