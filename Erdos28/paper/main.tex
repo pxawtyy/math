@@ -1575,11 +1575,25 @@ and $v(R)=-1>-2^{-(d(\gamma)+1)}$, so $v(f^2)=-1$ and $v(f)=-1/2$. If $\alpha$ i
 pole, then $v(R)\ge0$ and $v(f^2)=v(f(x^2))$, so
 $v(f)=-2^{-(d(\gamma)+2)}=-2^{-(d(\alpha)+1)}$.
 
-Now choose $k$ larger than the largest depth at which a pole of $R$ occurs in the tree.
-Then no $\alpha\in\mathcal T_k$ is a pole, and every pole ancestor lies at depth at most
-that fixed number $I$, so $d(\alpha)\ge k-I$ for all $\alpha\in\mathcal T_k$. By
-\eqref{eq:tree} the corresponding $2^k$ distinct places satisfy
-$e(v)\ge2^{d(\alpha)+1}\ge2^{k-I+1}$. For $k>I+\log_2d$ this exceeds $d$, contradicting
+For $\alpha\in\mathcal T_k$ let $h(\alpha)$ be the largest $j\in\{0,\dots,k\}$ with
+$\alpha^{2^{k-j}}$ a pole of $R$; this is well defined because $\alpha^{2^k}=\beta^*$ is a
+pole, and $d(\alpha)=k-h(\alpha)$. We claim that a fixed constant $I$ works for all $k$:
+fewer than $2^k$ points of $\mathcal T_k$ satisfy $h(\alpha)>I$. For a pole $\beta$ of $R$
+write $\operatorname{ord}(\beta)=2^so$ with $o$ odd; then $\beta^{2^j}$ is eventually
+periodic in $j$ with period $T_\beta\mid\operatorname{ord}_o(2)$, so beyond an initial
+segment the set $J_\beta=\{j\ge0:\beta^{2^j}=\beta^*\}$ is a union of residue classes
+modulo $T_\beta$. Fix $I$ exceeding all these initial segments and such that
+$|\mathcal P|\,2^{1-I}<1$, where $\mathcal P$ is the set of poles of $R$ in
+$\overline\F_p^\times$. For $j\in J_\beta$ with $j>I$, the smallest such $j$ lies in
+$(I,I+T_\beta]$, so
+\[
+  \sum_{j\in J_\beta,\ I<j\le k}2^{k-j}\le\frac{2^{k-I}}{1-2^{-T_\beta}}\le2^{k-I+1}.
+\]
+Since the number of $\alpha\in\mathcal T_k$ with $\alpha^{2^{k-j}}=\beta$ equals $2^{k-j}$,
+the number of $\alpha\in\mathcal T_k$ with $h(\alpha)>I$ is at most
+$|\mathcal P|\,2^{k-I+1}<2^k$. Hence some $\alpha\in\mathcal T_k$ has $h(\alpha)\le I$, so
+$d(\alpha)\ge k-I$. By \eqref{eq:tree} the corresponding place satisfies
+$e(v)\ge2^{d(\alpha)+1}\ge2^{k-I+1}$, and for $k>I+\log_2d$ this exceeds $d$, contradicting
 $e(v)\le d$. Hence $f$ is transcendental.
 \end{proof}
 
