@@ -6,7 +6,8 @@ intervals.  Exact rational certificates are stored for `λ = 6, 8, 20, 44`, and
 an independent verifier checks them in rigorous interval arithmetic
 (`mpmath.iv`, 20 decimal digits) using exact integer/rational arithmetic
 (`fractions.Fraction`) for the algebraic PSD part.  The verifier does **not**
-import `numpy` or `scipy`.
+import `numpy` or `scipy`.  These certificates support the Sándor corollary in
+`paper/main.tex`, which eliminates the critical windows for `t = 2,...,6`.
 
 ## Files
 
