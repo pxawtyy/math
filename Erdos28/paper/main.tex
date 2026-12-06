@@ -58,6 +58,8 @@ additive basis of order $2$, and in fact whenever $\dAbel(E) < \frac{1}{400}$.
 By the same method, we improve the exceptional-set threshold for $\limsup r_A(n) \ge 6$ from
 $\frac{7}{32} = 0.21875$ to $\dAbel(E) < \frac{1}{4}$, and we establish $\limsup r_A(n) \ge 10$
 whenever $\ldAbel(\{n : r_A(n) \in \{4,6\}\}) > \frac{1}{2}$ (improving the classical $L^2$ threshold $\frac{17}{32}$).
+As a further application of the same criterion, we close the S\'andor (2008) critical windows
+$[t(t+1)-1,(t+1)(t+2)+1]$ for $t=2,\dots,6$.
 
 Our proof introduces a new analytic-combinatorial mechanism that combines:
 (i) two exact combinatorial quadruple identities expressing both $\sum r_A(n)^2 e^{-2nt}$ and the
@@ -126,7 +128,8 @@ To state our results precisely, define for any subset $S \subseteq \N$ its upper
   \ldAbel(S) := \liminf_{t \to 0^+} (1 - e^{-2t}) \sum_{n \in S} e^{-2nt}.
 \]
 Note that $\underline{d}(S) \le \ldAbel(S) \le \dAbel(S) \le \overline{d}(S)$ for the standard
-asymptotic densities $\underline{d}, \overline{d}$.
+asymptotic densities $\underline{d}, \overline{d}$. For the exceptional set
+$E := \N\setminus(A+A)$ we write $p_0 := \dAbel(E)$.
 
 \begin{theorem}[Unconditional lower bound $\ge 8$]\label{thm:B}
 Let $A \subseteq \N$ and $E := \N \setminus (A+A)$. If $\dAbel(E) < \frac{1}{400}$, then
@@ -163,6 +166,14 @@ $\dAbel(E) < 0.0076$ in Theorem~\ref{thm:B}, $\dAbel(E) < 0.2567$ in Theorem~\re
 $\ldAbel(S_{4,6}) > 0.4835$ in Theorem~\ref{thm:C}; we certify the clean rational thresholds
 $\frac{1}{400}$, $\frac{1}{4}$, and $\frac{1}{2}$ with generous safety margins.
 \end{remark}
+
+As a further application of the spectral criterion, we close the S\'andor critical windows
+for $t=2,\dots,6$. S\'andor \cite{Sandor2008} proved that if $\limsup_{n\to\infty} r_A(n) = A$ for some
+positive integer $A$, then $\liminf_{n\to\infty} r_A(n) \le A - 2\sqrt A + 1$. If $r_A$ is
+eventually confined to an interval $[d,K]$, this bound is inconclusive exactly when
+$d \le K - 2\sqrt K + 1$. In particular, it does not exclude the windows
+$[t(t+1)-1,(t+1)(t+2)+1]$. The case $t=1$ is the $p_0=0$ case of Theorem~\ref{thm:B};
+Corollary~\ref{cor:sandor} below eliminates $t=2,\dots,6$.
 
 \subsection*{Overview of the Proof}
 Why did the classical $L^2$ method stall at $\limsup r_A(n) \ge 6$?
@@ -645,10 +656,15 @@ Hence $\mathsf{C} \le \alpha^2 + o(1)$, contradicting condition~(1) for $B$ suff
 \section{Rigorous Verification and Proof of Theorems~\ref{thm:B}--\ref{thm:C}}\label{sec:cert}
 % ==============================================================================
 
-We construct two compact rational certificates, \texttt{cert\_lam6.json} ($\lambda=6$, $N=72$, $R=10$, $6.37$~KB)
-and \texttt{cert\_lam8.json} ($\lambda=8$, $N=72$, $R=15$, $9.00$~KB), with entries of $Q$ in $10^{-6}\Z$,
-coefficients $c_j \in 10^{-5}\Z_{>0}$ ($17$ active exponentials), and exponents $\beta_j \in 10^{-2}\Z_{>0}$
-starting at $\beta_1 = \frac{1}{2}$.
+We construct four compact rational certificates: \texttt{cert\_lam6.json} ($\lambda=6$, $N=72$, $R=10$, $6.37$~KB)
+and \texttt{cert\_lam8.json} ($\lambda=8$, $N=72$, $R=15$, $9.00$~KB) for
+Theorems~\ref{thm:B}--\ref{thm:C}, and \texttt{cert\_lam20.json} ($\lambda=20$, $N=96$, $R=21$)
+and \texttt{cert\_lam44.json} ($\lambda=44$, $N=216$, $R=41$) for the S\'andor windows.
+In all four, the entries of $Q$ lie in $10^{-6}\Z$; the coefficients $c_j$ lie in
+$10^{-5}\Z_{>0}$ for $\lambda\in\{6,8\}$ and in $10^{-6}\Z_{>0}$ for $\lambda\in\{20,44\}$
+(with $17$, $17$, $19$, and $21$ active exponentials, respectively); and the exponents
+$\beta_j$ lie in $10^{-2}\Z_{>0}$, or in $10^{-3}\Z_{>0}$ when $\lambda=44$, always starting
+at $\beta_1 = \frac{1}{2}$.
 
 An independent Python verifier, \texttt{verify\_certificates\_iv.py}, uses \emph{only} exact integer and rational
 arithmetic (\texttt{fractions.Fraction}) together with 20-digit rigorous interval arithmetic
@@ -659,11 +675,11 @@ It audits all six of the following pillars:
   \item Exact integer Gram product $\widetilde{P} = Q Q^T \succeq 0$.
   \item A one-sided Peano bound on the positive part of $\partial_{zz}\widetilde{M}_\lambda$ via exact critical
         points of the homogeneous part and Bernstein polynomials $p_4^{(\lambda)}, p_2$, checking
-        $\widetilde{M}_\lambda(z_i,z_j) - \delta_{ij} - \widetilde{P}_{ij} > 0$ at all $73 \times 73$ nodes.
+        $\widetilde{M}_\lambda(z_i,z_j) - \delta_{ij} - \widetilde{P}_{ij} > 0$ at all $(N+1)\times(N+1)$ nodes.
   \item Interval trapezoidal integration ($m=400$ subintervals per cell) with the rigorous analytic error bound
         $|(\phi_k(z)/(\pi\sqrt{\cosh z}))''| \le \frac{6.5}{\pi}$ and closed-form tail $[12,\infty)$ to enclose $w_{\mathrm{hat}}$,
         $B_{\mathrm{rig}}$, and $\widetilde{\psi}_i$.
-  \item Analytic verification of $H_*'(\Delta) < 0$ on all $72$ intervals $[z_k, z_{k+1}]$.
+  \item Analytic verification of $H_*'(\Delta) < 0$ on all $N$ intervals $[z_k, z_{k+1}]$.
   \item Adaptive rational bisection on $[0, 30]$ checking $H_*(\Delta_b) > L(\Delta_a)$ (valid by monotonicity) plus
         tail verification $\widetilde{\psi}_0 > c_1 + \sum_{j\ge 2} c_j e^{-30(\beta_j - 1/2)}$ for $\Delta \ge 30$.
   \item Adaptive rational bisection on $[0, 6]$ checking $2\alpha \widehat{L}(\omega_b) > \frac{(\mathsf{A}+4\omega_a^2)\pi}{\cosh(\pi\omega_a)}$
@@ -696,18 +712,109 @@ Theorem~\ref{thm:C} ($\ldAbel(S_{4,6}) > \frac{1}{2} \Rightarrow \ge 10$) & $8$ 
         \texttt{d964c9f1112918651d7aae30676e5a92a7a1be5f984681bf63c29d22b3a264b3}
   \item \texttt{cert\_lam8.json}:\\
         \texttt{afc0f392beb39d3885ec36bfb96a590893892fea89fcea957530a403e4d20a67}
+  \item \texttt{cert\_lam20.json}:\\
+        \texttt{1dc0b451cf8ddccaebc519dc6e06d305b4fc71a2a03dbfa990a9ee82c7b1064f}
+  \item \texttt{cert\_lam44.json}:\\
+        \texttt{7b007102eba717edd88b81cbeb49239fd67b467448e7800010dc791411015c63}
   \item \texttt{verify\_certificates\_iv.py}:\\
         \texttt{48e5be365ebd648ac43fe7acb3e396cafb30fbaa2ef080c74e157b24c3a363ce}
   \item \texttt{generate\_certificates.py}:\\
         \texttt{088a5f1fa6482abbb4ec5dacad9e2186b6487e97722c79c97007b40a6a957aff}
 \end{itemize}
-The four artifacts above (in \texttt{Erdos28/certificates/}) and the Lean~4
+The six artifacts above (in \texttt{Erdos28/certificates/}) and the Lean~4
 development in \texttt{Erdos28/} are available at
 \url{https://github.com/pxawtyy/math} and are included as arXiv ancillary files;
 the SHA-256 digests above refer to these versions.
 \begin{proof}[Proof of Theorems~\ref{thm:B}, \ref{thm:A}, and \ref{thm:C}]
 Together with Theorem~\ref{thm:criterion}, Table~\ref{tab:cert} completes the proofs.
 \end{proof}
+
+\subsection{S\'andor's critical windows}\label{sec:sandor}
+
+S\'andor \cite{Sandor2008} proved that if $\limsup_{n\to\infty} r_A(n)=A$ for some positive
+integer $A$, then $\liminf_{n\to\infty} r_A(n)\le A-2\sqrt A+1$. For a representation function
+eventually confined to an interval $[d,K]$, this bound is inconclusive exactly when
+$d\le K-2\sqrt K+1$. In particular, it does not exclude the windows
+$[t(t+1)-1,(t+1)(t+2)+1]$. The case $t=1$ is the $p_0=0$ case of Theorem~\ref{thm:B};
+the next five windows are eliminated by the same spectral criterion, using the two
+additional certificates.
+
+\begin{corollary}[S\'andor critical windows, $2\le t\le 6$]\label{cor:sandor}
+For every $t\in\{2,3,4,5,6\}$ there is no $A\subseteq\N$ such that
+\[
+  t(t+1)-1 \;\le\; r_A(n) \;\le\; (t+1)(t+2)+1
+\]
+for all sufficiently large $n$.
+\end{corollary}
+
+\begin{proof}
+Fix $t$, put $u_t:=t(t+1)$ and $v_t:=(t+1)(t+2)$, and choose $\lambda>1$. Since $u_t$ and
+$v_t$ are even and $r_A(n)$ is even for $n\notin 2A$, the hypothesis gives
+$u_t\le r_A(n)\le v_t$ for every sufficiently large $n\notin2A$. For such an $r$,
+\[
+  (r-u_t)(r-v_t)\le 0
+  \quad\Longrightarrow\quad
+  r^2\le (u_t+v_t)r-u_tv_t.
+\]
+Multiplying by $\lambda-1>0$ and subtracting $\lambda r$ yields
+\[
+  (\lambda-1)r^2-\lambda r \;\le\; \mathsf A_t(\lambda)r-\mathsf C_t(\lambda),
+  \qquad
+  \mathsf A_t(\lambda):=(\lambda-1)(u_t+v_t)-\lambda,
+  \quad
+  \mathsf C_t(\lambda):=(\lambda-1)u_tv_t.
+\]
+The derivation of \eqref{eq:master-lhs} uses a pointwise quadratic bound only for
+$n\notin2A$; here the plain bound above is applied directly, with no indicator term. The
+contribution of $n\in2A$ is already contained in the $O(\sqrt{T_2})$ error
+(see the bound $(2t)\sum_{n\in2A}r_A(n)^2e^{-2nt}=O(\sqrt t)$ in Section~\ref{sec:quadruples}).
+Substituting the displayed inequality there gives
+\[
+  (\lambda-1)\mathcal L_1-\lambda\bar\mu+E_{\mathrm{osc}}
+  \;\le\; \mathsf A_t(\lambda)\bar\mu-\mathsf C_t(\lambda)+E_{\mathrm{osc}}
+  +O_t\!\left(\sqrt{T_2}+\frac{1}{\log B}\right).
+\]
+The argument in the proof of Theorem~\ref{thm:criterion} after \eqref{eq:master-lhs} uses only
+this inequality and the two displayed conditions on $\alpha$, $\mathsf A_t(\lambda)$, and
+$\mathsf C_t(\lambda)$. Hence, if there are a rational matrix $Q$, an exponential minorant
+$L<H_*$, and a rational $\alpha>0$ such that
+\[
+  \alpha^2<\mathsf C_t(\lambda),
+  \qquad
+  2\alpha\widehat L(\omega)\ge \frac{(\mathsf A_t(\lambda)+4\omega^2)\pi}{\cosh(\pi\omega)}
+  \quad(\omega\ge0),
+\]
+then the hypothesis leads to a contradiction as $T_2\to0^+$ and $B\to\infty$.
+
+For $t=2,3$ we take $\lambda=20$ and the certificate \texttt{cert\_lam20.json}; for
+$t=4,5,6$ we take $\lambda=44$ and \texttt{cert\_lam44.json}. Table~\ref{tab:sandor}
+lists the resulting triples $(\mathsf A_t,\mathsf C_t,\alpha)$. In every row
+$\alpha^2<\mathsf C_t$ holds exactly, and \texttt{verify\_certificates\_iv.py} verifies the
+spectral inequality on $[0,\infty)$ in 20-digit interval arithmetic. This proves the
+corollary.
+\end{proof}
+
+We do not treat the windows $t\ge7$ here; they are not needed for the results of this paper.
+
+\begin{table}[ht]
+\centering
+\caption{S\'andor critical windows $t=2,\dots,6$ certified by \texttt{verify\_certificates\_iv.py}.}
+\label{tab:sandor}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$t$ & $\lambda$ & $\mathsf A_t$ & $\mathsf C_t$ & $\alpha$ & $\mathsf C_t-\alpha^2$ & $\min_{[0,6]}$ gap \\
+\midrule
+2 & 20 & 322 & 1368 & $\frac{1849}{50}$ & $\frac{1199}{2500}$ & $+4.21\times10^{-2}$ \\
+3 & 20 & 588 & 4560 & $\frac{33763}{500}$ & $\frac{59831}{250000}$ & $+3.06\times10^{-3}$ \\
+4 & 44 & 2106 & 25800 & $\frac{160623}{1000}$ & $\frac{251871}{1000000}$ & $+2.58\times10^{-1}$ \\
+5 & 44 & 3052 & 54180 & $\frac{46553}{200}$ & $\frac{18191}{40000}$ & $+1.63\times10^{-2}$ \\
+6 & 44 & 4170 & 101136 & $\frac{159009}{500}$ & $\frac{137919}{250000}$ & $+2.45\times10^{-2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 % ==============================================================================
 \section{Exact Barrier of the \texorpdfstring{$L^2$}{L2} Paradigm and Higher-Order Directions}\label{sec:beyond}
@@ -1676,6 +1783,11 @@ Acta Arith. \textbf{108} (2003), no.~1, 1--8.
 I.~Z.~Ruzsa,
 \emph{A just basis},
 Monatsh. Math. \textbf{109} (1990), no.~2, 145--151.
+
+\bibitem{Sandor2008}
+C.~S\'andor,
+\emph{A note on a conjecture of Erd\H{o}s--Tur\'an},
+Integers \textbf{8} (2008), Article A30, 4 pp.
 
 \bibitem{SandorYang2017}
 C.~S\'andor and Q.-H.~Yang,
