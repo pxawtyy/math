@@ -1,0 +1,242 @@
+"""Reproducible audit for the Front 2 barrier note.
+
+Checks
+  1. the exact K=7 moment identity and the E-norm identity (exhaustively for
+     odd m <= 13, and on the witnesses of Table 1);
+  2. the explicit witnesses with 1 <= r_A <= 7 at m = 13, 19, 23, 65, 81,
+     89, 91, 101;
+  3. the Paley signed-Fourier obstruction (exact convolution profile, flat
+     spectrum, constant difference multiplicities, sign change);
+  4. the two lifted-Singer layers at q = 11;
+  5. the mod-4 witnesses at m = 13 and m = 19.
+
+The level-2 Lasserre runs of Section 3.3 and the projection statistics of
+Section 3.5 are not reproduced here; they are recorded in the Front 2 audit.
+
+Run:  python Erdos28/barriers/verify_barriers.py
+"""
+import cmath
+import math
+from collections import Counter
+
+PASS = 0
+
+
+def ok(msg):
+    global PASS
+    PASS += 1
+    print("[PASS]", msg)
+
+
+def rep(m, A):
+    r = [0] * m
+    for a in A:
+        for b in A:
+            r[(a + b) % m] += 1
+    return r
+
+
+def delta(m, A):
+    d = [0] * m
+    for a in A:
+        for b in A:
+            d[(a - b) % m] += 1
+    return d
+
+
+def k7_identity(m, A):
+    r, d = rep(m, A), delta(m, A)
+    k = len(A)
+    S4 = sum(1 for x in r if x == 4)
+    lhs = 4 * S4
+    lhs += sum((d[h] - 3) * (d[h] - 4) for h in range(1, m))
+    lhs += sum((7 - r[(2 * a) % m]) * (r[(2 * a) % m] - 1) for a in A)
+    return lhs, 12 * k - 12, r
+
+
+def e_norm(m, A):
+    r = rep(m, A)
+    k = len(A)
+    E = [x - 2 - 4 * (1 if x in (5, 6, 7) else 0) for x in r]
+    return sum(e * e for e in E), 4 * sum(1 for x in r if x == 4) + k
+
+
+WIT = {
+    13: [0, 1, 5, 8, 12],
+    19: [0, 6, 8, 14, 15, 18],
+    23: [0, 1, 2, 3, 4, 5, 11, 16],
+    65: [3, 4, 12, 24, 29, 31, 39, 42, 43, 45, 48, 52, 61, 63],
+    81: [0, 1, 2, 4, 6, 12, 23, 24, 29, 32, 39, 44, 48, 61, 68, 69, 79],
+    89: [5, 9, 12, 13, 17, 25, 27, 38, 44, 45, 48, 53, 54, 55, 57, 68, 79, 82],
+    91: [3, 4, 7, 10, 12, 13, 16, 22, 24, 30, 40, 43, 47, 54, 65, 66, 70, 81],
+    101: [1, 12, 13, 15, 17, 23, 28, 30, 31, 51, 54, 58, 63, 70, 71, 80, 89, 95, 96],
+}
+
+
+# ---------------------------------------------------------------------------
+print("=" * 74)
+print("1. Exact K=7 identity  LHS = 12k-12  and  ||E||^2 = 4|S4| + k")
+print("=" * 74)
+checked = 0
+for m in range(3, 14, 2):
+    for mask in range(1, 1 << m):
+        A = [i for i in range(m) if (mask >> i) & 1]
+        r = rep(m, A)
+        if min(r) < 1 or max(r) > 7:
+            continue
+        lhs, rhs, _ = k7_identity(m, A)
+        assert lhs == rhs, (m, A, lhs, rhs)
+        e1, e2 = e_norm(m, A)
+        assert e1 == e2, (m, A, e1, e2)
+        checked += 1
+ok(f"identity and E-norm hold for all {checked} sets with 1 <= r_A <= 7, m <= 13")
+
+for m, A in WIT.items():
+    lhs, rhs, r = k7_identity(m, A)
+    e1, e2 = e_norm(m, A)
+    assert lhs == rhs and e1 == e2
+ok("identity and E-norm hold on all witnesses of Table 1")
+
+# ---------------------------------------------------------------------------
+print()
+print("=" * 74)
+print("2. Explicit witnesses: A+A = Z/mZ and 1 <= r_A <= 7")
+print("=" * 74)
+for m, A in WIT.items():
+    r = rep(m, A)
+    assert len(set((a + b) % m for a in A for b in A)) == m
+    assert min(r) >= 1 and max(r) <= 7
+    print(f"  m={m:3d}  k={len(A):2d}  mu={len(A) ** 2 / m:.4f}  "
+          f"r in [{min(r)},{max(r)}]  |S4|={sum(1 for x in r if x == 4)}")
+ok("all eight witnesses are bases with 1 <= r_A <= 7")
+
+# ---------------------------------------------------------------------------
+print()
+print("=" * 74)
+print("3. Paley signed-Fourier obstruction (m = 3 mod 4 prime)")
+print("=" * 74)
+for m in [7, 11, 19, 23]:
+    Q = set((x * x) % m for x in range(1, m))
+    hq = [sum(cmath.exp(-2j * math.pi * xi * x / m) for x in Q) for xi in range(m)]
+    ghat = [0j] * m
+    ghat[0] = cmath.sqrt(4 * m - 2)
+    for xi in range(1, (m + 1) // 2):
+        z = 4 * hq[xi]
+        rad, th = cmath.polar(z)
+        s = cmath.rect(math.sqrt(rad), th / 2)
+        ghat[xi] = s
+        ghat[m - xi] = s.conjugate()
+    g = [sum(ghat[xi] * cmath.exp(2j * math.pi * xi * n / m) for xi in range(m)) / m
+         for n in range(m)]
+    assert max(abs(z.imag) for z in g) < 1e-9
+    g = [z.real for z in g]
+    gg = [sum(g[a] * g[(n - a) % m] for a in range(m)) for n in range(m)]
+    target = [2 + 4 * (1 if n in Q else 0) for n in range(m)]
+    assert max(abs(gg[n] - target[n]) for n in range(m)) < 1e-9
+    flat = 2 * math.sqrt(m + 1)
+    assert all(abs(abs(ghat[xi]) ** 2 - flat) < 1e-8 for xi in range(1, m))
+    dg = [sum(g[x] * g[(x - h) % m] for x in range(m)) for h in range(m)]
+    off = 4 - 2 * (1 + math.sqrt(m + 1)) / m
+    assert max(abs(dg[h] - off) for h in range(1, m)) < 1e-9
+    assert min(g) < 0
+    ok(f"m={m:2d}: g*g = 2+4*1_Q in {{2,6}}, |ghat|^2 = 2 sqrt(m+1), "
+       f"delta_g = {off:.6f} off 0, min g = {min(g):.4f}")
+
+# ---------------------------------------------------------------------------
+print()
+print("=" * 74)
+print("4. Lifted Singer layers at q = 11 (m' = 133)")
+print("=" * 74)
+
+p = 11
+POLY = (2, 2, 0)  # x^3 + 2x + 2
+
+
+def f_mul(a, b):
+    da = [(a // (p ** i)) % p for i in range(3)]
+    db = [(b // (p ** i)) % p for i in range(3)]
+    dc = [0] * 5
+    for i in range(3):
+        for j in range(3):
+            dc[i + j] = (dc[i + j] + da[i] * db[j]) % p
+    for k in range(4, 2, -1):
+        c = dc[k] % p
+        if c:
+            dc[k] = 0
+            dc[k - 3] = (dc[k - 3] - c * POLY[0]) % p
+            dc[k - 2] = (dc[k - 2] - c * POLY[1]) % p
+            dc[k - 1] = (dc[k - 1] - c * POLY[2]) % p
+    return dc[0] + dc[1] * p + dc[2] * p * p
+
+
+def f_pw(a, e):
+    r = 1
+    while e:
+        if e & 1:
+            r = f_mul(r, a)
+        a = f_mul(a, a)
+        e >>= 1
+    return r
+
+
+def f_tr(z):
+    return (z + f_pw(z, p) + f_pw(z, p * p)) % p
+
+
+q = 11
+mp = q * q + q + 1
+alpha = f_pw(p, q - 1)
+D = sorted(i for i in range(mp) if f_tr(f_pw(alpha, i)) == 0)
+dD = delta(mp, D)
+assert len(D) == q + 1 and all(dD[h] == 1 for h in range(1, mp))
+ok(f"q=11: Singer set D subset Z/{mp}Z has |D|={len(D)} and delta_D(h)=1 off 0")
+
+beta = 2 - math.sqrt(2)
+
+# Layer 4A: g_1 > 0, but g_1 <= 1 fails.
+g1 = [math.sqrt(2) * (1 if x in D else 0) + beta / math.sqrt(mp) for x in range(mp)]
+gg1 = [sum(g1[a] * g1[(n - a) % mp] for a in range(mp)) for n in range(mp)]
+twoD = set((2 * d) % mp for d in D)
+assert min(g1) > 0 and max(g1) > 1
+assert max(abs(gg1[n] - 4.067156) for n in twoD) < 1e-5
+assert all(abs(gg1[n] - 2.067156) < 1e-4 or abs(gg1[n] - 6.067156) < 1e-4
+           for n in range(mp) if n not in twoD)
+dg1 = sum(g1[x] * g1[(x - 1) % mp] for x in range(mp))
+assert all(abs(sum(g1[x] * g1[(x - h) % mp] for x in range(mp)) - dg1) < 1e-9
+           for h in range(1, mp))
+ok(f"layer 4A: g_1>0 (max {max(g1):.4f}), g_1*g_1 in {{2.067,4.067,6.067}}, "
+   f"delta_g1 = {dg1:.6f} off 0")
+
+# Layer 4B: 0 <= g_2 <= 1 and 1.93 <= g_2*g_2 <= 5.65.
+t = 2
+M = t * mp
+D2 = sorted(set(t * d + h for d in D for h in range(t)))
+c = beta / math.sqrt(M)
+s = 1 + c
+g2 = [(1 if x in D2 else 0) + c for x in range(M)]
+g2 = [x / s for x in g2]
+gg2 = [sum(g2[a] * g2[(n - a) % M] for a in range(M)) for n in range(M)]
+assert min(g2) >= 0 and max(g2) <= 1
+assert 1.92 <= min(gg2) and max(gg2) <= 5.66
+H2 = set(h for h in range(M) if h % mp == 0)
+off2 = [sum(g2[x] * g2[(x - h) % M] for x in range(M)) for h in range(M) if h not in H2]
+assert abs(min(off2) - 3.790015) < 1e-5 and max(off2) < 14.05
+ok(f"layer 4B: 0<=g_2<=1, g_2*g_2 in [{min(gg2):.3f},{max(gg2):.3f}], "
+   f"delta_g2 = 3.790015 off H_2 except two residues")
+
+# ---------------------------------------------------------------------------
+print()
+print("=" * 74)
+print("5. Mod-4 congruence witnesses")
+print("=" * 74)
+for m in (13, 19):
+    A = WIT[m]
+    r = rep(m, A)
+    twoA = set((2 * a) % m for a in A)
+    assert all(r[n] % 2 == 1 for n in twoA)
+    assert all(r[n] % 4 == 2 for n in range(m) if n not in twoA)
+    assert min(r) >= 1
+    ok(f"m={m}: r_A(n) odd on 2A and r_A(n) = 2 mod 4 off 2A")
+
+print()
+print(f"ALL {PASS} AUDITS PASSED")

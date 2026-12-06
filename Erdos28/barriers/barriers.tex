@@ -1,0 +1,546 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={Barriers to the Ruzsa Number Bound Rm >= 8 in Z/mZ},
+  pdfauthor={Michael Kuwahara},
+  pdfsubject={Ruzsa number, additive bases, Erdős--Turán conjecture, barriers},
+  pdfkeywords={Ruzsa number, additive basis, representation function, Lasserre hierarchy, Singer difference set}
+}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{computation}[theorem]{Computation}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\1}{\mathbf{1}}
+
+\title[Barriers to \texorpdfstring{$R_m\ge 8$}{Rm >= 8}]{Barriers to the Ruzsa Number Bound $R_m\ge 8$ in $\Z/m\Z$}
+
+\author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We record five obstructions to the natural strategies for proving $R_m\ge 8$ for the
+Ruzsa number of $\Z/m\Z$: a dual lifted-Singer configuration for the $\{2,6\}$ profile,
+a signed Fourier (Paley) configuration that reproduces the $\{2,6\}$ convolution exactly
+with a flat spectrum, the feasibility of the level-$2$ Lasserre relaxation at
+$m=53,101,151$, the solvability of the mod-$2$ and mod-$4$ congruences, and the existence
+of Singer and Bose--Chowla projections that pass the bulk difference-multiplicity and
+flat-spectrum tests. We also prove the exact $K=7$ moment identity and its error-norm
+consequence $\|E\|_2^2=4|S_4|+k\le 13k-12$, and we exhibit explicit bases with
+$1\le r_A\le 7$ at $m=13,19,23,65,81,89,91,101$. In particular $R_{101}\le 7$, so any
+assertion of the form ``$R_m\ge 8$ for all $m\ge m_0$'' must have $m_0\ge 102$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $m\ge 2$ and let $A\subseteq\Z/m\Z$. The ordered representation function and the
+difference multiplicity function are
+\[
+  r_A(n):=\#\{(a,b)\in A^2:a+b=n\},\qquad
+  \delta_A(h):=\#\{(a,b)\in A^2:a-b=h\}.
+\]
+The set $A$ is a \emph{basis} of $\Z/m\Z$ if $r_A(n)\ge 1$ for every $n$. The
+\emph{Ruzsa number} is
+\[
+  R_m:=\min_{A\ \mathrm{basis}}\ \max_{n\in\Z/m\Z} r_A(n).
+\]
+S\'andor and Yang \cite{SandorYang2017} proved $R_m\ge 6$ for $m\ge 36$, while Ding,
+Sun, and Zhao \cite{DSZ2026} constructed bases with $r_A(n)\le 128$ uniformly in $m$.
+The intermediate bound $R_m\ge 8$ is open. Since $r_A$ is integer valued,
+\[
+  R_m\ge 8
+  \quad\Longleftrightarrow\quad
+  \text{there is no basis }A\subseteq\Z/m\Z\text{ with }1\le r_A(n)\le 7
+  \text{ for all }n.
+\]
+This note records the Front~2 audit of the Erd\H{o}s \#28 project: the five obstructions
+above, the exact combinatorial identity that any proof at $K=7$ must exploit, and the
+explicit witnesses that constrain the possible threshold.
+
+The paper is organised as follows. Section~\ref{sec:identity} proves the exact $K=7$
+moment identity and its consequences. Section~\ref{sec:barriers} states the five
+barriers. Section~\ref{sec:witnesses} gives the explicit witnesses and the bound
+$m_0\ge 102$. Section~\ref{sec:hierarchy} contains a short calibration of the moment
+hierarchy, and Section~\ref{sec:repro} describes the accompanying audit script.
+Statements labelled Theorem, Proposition, Lemma, or Corollary are proved in the text.
+Statements labelled Computation are finite numerical verifications. The checks of
+Sections~\ref{sec:lifted}, \ref{sec:paley}, and \ref{sec:mod4}, together with all
+witness identities, are reproduced by \texttt{Erdos28/barriers/verify\_barriers.py};
+the SDP values of Section~\ref{sec:lasserre} and the projection statistics of
+Section~\ref{sec:projections} are quoted from the Front~2 audit logs.
+
+\section{The exact \texorpdfstring{$K=7$}{K=7} identity}\label{sec:identity}
+
+Throughout this section $m$ is odd. Then $n\mapsto 2n$ is a bijection of $\Z/m\Z$, and
+$|2A|=|A|$ for every $A$.
+
+\begin{theorem}[Exact $K=7$ moment identity]\label{thm:identity}
+Let $m$ be odd and let $A\subseteq\Z/m\Z$ satisfy $1\le r_A(n)\le 7$ for every $n$. Put
+$k:=|A|$ and $S_4:=\{n\in\Z/m\Z:r_A(n)=4\}$. Then
+\begin{equation}\label{eq:identity}
+  4|S_4|
+  +\sum_{h\in\Z/m\Z\setminus\{0\}}(\delta_A(h)-3)(\delta_A(h)-4)
+  +\sum_{a\in A}(7-r_A(2a))(r_A(2a)-1)
+  =12k-12.
+\end{equation}
+Every summand on the left-hand side is nonnegative.
+\end{theorem}
+
+\begin{proof}
+We first record the general identity
+\begin{equation}\label{eq:general}
+  \sum_{h\in\Z/m\Z}(\delta_A(h)-p)(\delta_A(h)-q)
+  =\sum_{n\in\Z/m\Z}(r_A(n)-p)(r_A(n)-q)
+  \qquad(p,q\in\Z).
+\end{equation}
+Both sides equal $\sum_h\delta_A(h)^2-(p+q)k^2+pqm$: indeed
+$\sum_h\delta_A(h)=\sum_n r_A(n)=k^2$, and $\sum_h\delta_A(h)^2=\sum_n r_A(n)^2$ because
+both sums count the additive quadruples $(x,y,z,w)\in A^4$ with $x+w=z+y$.
+
+Next we recall the parity relation. In $\F_2[x]/(x^m-1)$ the Frobenius endomorphism
+gives
+\[
+  \Bigl(\sum_{a\in A}x^a\Bigr)^2=\sum_{a\in A}x^{2a}
+  =\sum_{n\in\Z/m\Z}\1_A(n/2)\,x^n ,
+\]
+while the left-hand side is $\sum_n r_A(n)x^n$. Hence
+\begin{equation}\label{eq:parity}
+  r_A(n)\equiv \1_A(n/2)\pmod 2 .
+\end{equation}
+In particular $r_A(n)$ is odd exactly when $n\in 2A$.
+
+Assume now $1\le r_A\le 7$. On $2A$ we have $r_A(n)\in\{1,3,5,7\}$ and a direct
+calculation gives
+\begin{equation}\label{eq:on2A}
+  (r-3)(r-4)+(7-r)(r-1)=r+5 .
+\end{equation}
+Off $2A$ we have $r_A(n)\in\{2,4,6\}$ and
+\begin{equation}\label{eq:off2A}
+  (r-3)(r-4)+4\cdot\1_{r=4}=r .
+\end{equation}
+Write $\delta_A(0)=k$. Using \eqref{eq:general} with $(p,q)=(3,4)$ and splitting the
+$n$-sum according to whether $n\in 2A$, we obtain
+\begin{align*}
+  &4|S_4|+\sum_{h\ne0}(\delta_A(h)-3)(\delta_A(h)-4)
+   +\sum_{a\in A}(7-r_A(2a))(r_A(2a)-1)\\
+  &=4|S_4|+\sum_n (r_A(n)-3)(r_A(n)-4)-(k-3)(k-4)
+   +\sum_{n\in 2A}(7-r_A(n))(r_A(n)-1)\\
+  &=4|S_4|+\sum_{n\in 2A}(r_A(n)+5)
+   +\sum_{n\notin 2A}\bigl(r_A(n)-4\cdot\1_{r_A(n)=4}\bigr)-(k-3)(k-4).
+\end{align*}
+Since $r_A(n)$ is odd on $2A$, the set $S_4$ is contained in the complement of $2A$.
+Therefore the two occurrences of $4|S_4|$ cancel in the last line, and
+\[
+  4|S_4|+\sum_{n\notin 2A}\bigl(r_A(n)-4\cdot\1_{r_A(n)=4}\bigr)
+  =\sum_{n\notin 2A}r_A(n).
+\]
+Consequently the whole expression equals
+\[
+  \sum_{n\in 2A}(r_A(n)+5)+\sum_{n\notin 2A}r_A(n)-(k-3)(k-4)
+  =k^2+5k-(k^2-7k+12)=12k-12,
+\]
+as claimed. The nonnegativity is clear from \eqref{eq:on2A}--\eqref{eq:off2A} and from
+$1\le r_A(2a)\le 7$.
+\end{proof}
+
+\begin{corollary}[Error-norm identity]\label{cor:norm}
+Under the hypotheses of Theorem~\ref{thm:identity}, define
+\[
+  E(n):=r_A(n)-2-4\cdot\1_{r_A(n)\in\{5,6,7\}} .
+\]
+Then $E(2a)\in\{-1,1\}$ for every $a\in A$, $E(n)\in\{0,2\}$ for $n\notin2A$, and
+\begin{equation}\label{eq:norm}
+  \|E\|_2^2:=\sum_{n\in\Z/m\Z}E(n)^2=4|S_4|+k\le 13k-12 .
+\end{equation}
+In particular $|S_4|\le 3k-3$.
+\end{corollary}
+
+\begin{proof}
+On $2A$ the value $r_A(n)$ is odd and lies in $\{1,3,5,7\}$; substituting gives
+$E(n)=-1,1,-1,1$, respectively. Off $2A$ the value lies in $\{2,4,6\}$ and gives
+$E(n)=0,2,0$. Hence
+\[
+  \|E\|_2^2=|2A|+4|S_4|=k+4|S_4| .
+\]
+Theorem~\ref{thm:identity} gives $4|S_4|\le12k-12$, which yields \eqref{eq:norm}.
+\end{proof}
+
+\begin{corollary}[Size constraints]\label{cor:size}
+Let $m$ be odd and let $A\subseteq\Z/m\Z$ be a basis with $r_A\le 7$. Then
+\[
+  \sqrt m\le k\le\sqrt{7m}.
+\]
+\end{corollary}
+
+\begin{proof}
+Since $r_A(n)\ge1$ for all $n$, $k^2=\sum_n r_A(n)\ge m$. Since $r_A(n)\le7$ for all
+$n$, $k^2=\sum_n r_A(n)\le7m$.
+\end{proof}
+
+\begin{remark}[The pointwise bound cannot be relaxed at a single residue]
+\label{rem:singer}
+The identity is sharp in the following sense. Let $q=11$, $m'=q^2+q+1=133$, and let
+$D\subset\Z/133\Z$ be the Singer difference set of Proposition~\ref{prop:lifted}, so
+$|D|=12$ and $\delta_D(h)=1$ for every $h\ne0$. Put $A:=D\cup(-D)$. Then $|A|=24$ and
+one computes
+\[
+  r_A(0)=24,\qquad 2\le r_A(n)\le6\quad(n\ne0).
+\]
+Thus $A$ satisfies the upper bound $r_A\le7$ at every nonzero residue, is a basis, and
+fails only at $n=0$. Any proof of $R_m\ge8$ must therefore use the bound at
+\emph{every} residue, including $0$; an argument that discards a single residue, or that
+only controls $r_A$ away from the doubling set, cannot suffice.
+\end{remark}
+
+\section{The five barriers}\label{sec:barriers}
+
+Each subsection describes a configuration that satisfies the hypotheses used by one of
+the standard attacks on $R_m\ge8$ but does not give a $K=7$ basis. The missing
+hypothesis is stated explicitly.
+
+\subsection{The dual lifted-Singer barrier}\label{sec:lifted}
+
+Let $q$ be a prime power and let $m'=q^2+q+1$. Let $D\subset\Z/m'\Z$ be a Singer
+difference set, so $|D|=q+1$ and
+\begin{equation}\label{eq:singer}
+  \delta_D(h)=1\qquad(h\in\Z/m'\Z,\ h\ne0).
+\end{equation}
+For $t\ge1$ put $M=tm'$, $H_t:=\{0,m',\dots,(t-1)m'\}\subset\Z/M\Z$, and
+$D_{\mathrm{lift}}:=tD+H_t$. An earlier draft asserted that no lifted Singer
+configuration exists for the $\{2,6\}$ profile; the following computation corrects this.
+The missing factor of $2$ in $r_{D_{\mathrm{lift}}}$ is restored by the choice
+$\alpha=\sqrt{2/t}$, $\beta=2-\sqrt2$.
+
+\begin{proposition}[Two lifted-Singer layers at $q=11$]\label{prop:lifted}
+Let $q=11$, $m'=133$, and let
+\[
+  D=\{1,11,16,40,41,43,52,60,74,78,121,128\}\subset\Z/133\Z .
+\]
+Then $|D|=12$ and $\delta_D(h)=1$ for all $h\ne0$. Put $\beta=2-\sqrt2$.
+\begin{enumerate}
+\item[(i)] Define $g_1\in\R^{133}$ by $g_1(x)=\sqrt2\,\1_D(x)+\beta/\sqrt{133}$. Then
+  $g_1>0$, $\max g_1=\sqrt2+\beta/\sqrt{133}=1.4650\ldots>1$, and
+  \[
+    (g_1*g_1)(n)\in\{2.067156,\,4.067156,\,6.067156\}
+  \]
+  according as $n\notin2D$ with $r_D(n)=0$, $n\in2D$, or $n\notin2D$ with $r_D(n)=2$.
+  Moreover $\delta_{g_1}(h)=4.067156\ldots$ for every $h\ne0$.
+\item[(ii)] Put $M=266$, $D_2=\{2d,\,2d+133:d\in D\}$, $c=\beta/\sqrt{266}$ and
+  $g_2=(1_{D_2}+c)/(1+c)\in\R^{266}$. Then $0\le g_2\le1$ and
+  \[
+    1.926\ldots\le (g_2*g_2)(n)\le 5.654\ldots\qquad(n\in\Z/266\Z).
+  \]
+  Moreover $\delta_{g_2}(h)=3.790015\ldots$ for all $h\notin H_2$, except on a set of
+  two residues.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The verification is finite and is reproduced by \texttt{verify\_barriers.py}. For (i),
+use \eqref{eq:singer} and expand
+\[
+  g_1*g_1=\tfrac12\,(r_D)+\frac{2\sqrt2\,\beta\,|D|}{\sqrt{133}}+\beta^2
+\]
+at each residue; the three values correspond to $r_D(n)=0$ on the complement of $2D$,
+$r_D(n)=1$ on $2D$, and $r_D(n)=2$ on the remaining residues. For (ii), expand
+$g_2*g_2$ and use the computed range of $r_{D_2}$.
+\end{proof}
+
+Proposition~\ref{prop:lifted} shows that neither the lower bound $g\ge0$ alone nor the
+box constraint $0\le g\le1$ alone is enough: $g_1$ is positive but exceeds $1$, while
+$g_2$ lies in $[0,1]$ but is not Boolean. A proof of $R_m\ge8$ must use the Boolean
+constraint $g^2=g$ together with $0\le g\le1$.
+
+\subsection{The signed Fourier barrier}\label{sec:paley}
+
+\begin{proposition}[Paley configuration]\label{prop:paley}
+Let $m\equiv3\pmod4$ be prime and let $Q\subset\Z/m\Z$ be the set of nonzero quadratic
+residues. There exists $g\in\R^m$ such that
+\begin{enumerate}
+\item[(i)] $g*g=2+4\cdot\1_Q$; in particular $r_g(n)\in\{2,6\}$ for every $n$;
+\item[(ii)] $|\widehat g(\xi)|^2=2\sqrt{m+1}$ for every $\xi\ne0$, so the spectrum is
+  perfectly flat;
+\item[(iii)] $\delta_g(h)=4-2(1+\sqrt{m+1})/m$ for every $h\ne0$;
+\item[(iv)] $\min g<0$ for $m\in\{7,11,19,23\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $\xi\ne0$, the quadratic Gauss sum gives
+\[
+  \widehat{\1_Q}(\xi)=\frac{-1+i\sqrt m\,\chi(\xi)}{2},
+\]
+where $\chi$ is the Legendre character. Hence
+$4\widehat{\1_Q}(\xi)=-2+2i\sqrt m\,\chi(\xi)$ and
+$|4\widehat{\1_Q}(\xi)|=2\sqrt{m+1}$.
+
+Define $\widehat g(0)=\sqrt{4m-2}$ and, for $\xi\ne0$, let $\widehat g(\xi)$ be the
+principal square root of $4\widehat{\1_Q}(\xi)$; set
+$\widehat g(m-\xi)=\overline{\widehat g(\xi)}$. Since the real part of
+$4\widehat{\1_Q}(\xi)$ is $-2$, the principal square root has positive real part on the
+relevant branch, and the conjugation symmetry makes $g$ real. Then
+$\widehat g(\xi)^2=4\widehat{\1_Q}(\xi)$ for $\xi\ne0$, so the Fourier transform of
+$g*g$ is $4\widehat{\1_Q}$ away from $0$ and $4m-2$ at $0$. But the Fourier transform of
+$2+4\cdot\1_Q$ has exactly these values, because at $\xi=0$ it equals
+$2m+4|Q|=2m+2(m-1)=4m-2$. This proves (i).
+
+Statement (ii) follows from
+$|\widehat g(\xi)|^2=|4\widehat{\1_Q}(\xi)|=2\sqrt{m+1}$. For (iii), Parseval gives
+\[
+  \delta_g(h)=\frac1m\sum_{\xi\in\Z/m\Z}|\widehat g(\xi)|^2e^{2\pi i\xi h/m}
+  =\frac1m\bigl(4m-2-2\sqrt{m+1}\bigr)
+\]
+for $h\ne0$. Statement (iv) is the explicit computation recorded in
+\texttt{verify\_barriers.py}.
+\end{proof}
+
+Thus the full $\{2,6\}$ convolution profile, a perfectly flat spectrum, and a constant
+difference multiplicity are all compatible with a real vector $g$ that has negative
+entries. Any argument that uses only $r_g$, $\delta_g$, and the spectrum, without
+$g\ge0$, cannot prove $R_m\ge8$.
+
+\subsection{The level-\texorpdfstring{$2$}{2} Lasserre barrier}\label{sec:lasserre}
+
+Consider the system
+\begin{equation}\label{eq:system}
+  x_a\in\{0,1\}\ (a\in\Z/m\Z),\qquad
+  \sum_a x_a=k,\qquad
+  1\le\sum_{a+b=n}x_ax_b\le7\quad(n\in\Z/m\Z).
+\end{equation}
+The level-$2$ Lasserre relaxation keeps the pseudo-moments of degree at most $4$,
+imposes the exact degree-$4$ additive-quadruple identities, the localizing matrices
+$L_1(h_1y)$ and $L_1(h_2y)$ positive semidefinite, and the degree-$4$ Sherali--Adams
+constraints; it is invariant under the affine group $\mathrm{Aff}(\F_m)$.
+
+\begin{computation}\label{comp:lasserre}
+The level-$2$ relaxation of \eqref{eq:system} is feasible to machine precision (primal
+residual at most $5.5\times10^{-17}$, objective value at most $10^{-32}$) for
+\[
+  m=53\ (12\le k\le15),\qquad
+  m=101\ (17\le k\le21),\qquad
+  m=151\ (21\le k\le25),
+\]
+also with the slack variable forced to $0$.
+\end{computation}
+
+Consequently no certificate inside this degree-$4$ relaxation---in particular no
+degree-$4$ SOS or moment argument of the stated form---can establish $R_m\ge8$ at these
+moduli. The barrier is specific to degree $4$: at $m=23$, $k=10$ and $k=11$, the
+degree-eight pair--pair relaxation is still feasible to machine precision, whereas the
+level-three localizing hierarchy produces a numerical dual obstruction
+($F^*\approx3.8\times10^{-3}$ and $1.4\times10^{-3}$, with dual error below
+$3.2\times10^{-6}$ and $1.4\times10^{-6}$, respectively).
+
+\subsection{The mod-\texorpdfstring{$2$}{2} and mod-\texorpdfstring{$4$}{4} barrier}
+\label{sec:mod4}
+
+The parity relation \eqref{eq:parity} shows that the mod-$2$ pattern of $r_A$ is
+automatic: $r_A(n)$ is odd exactly on $2A$. The mod-$4$ condition
+\[
+  r_A(n)\equiv2\pmod4\qquad(n\notin2A)
+\]
+is therefore the first nontrivial congruence constraint. It is satisfied by sparse sets.
+
+\begin{proposition}[Mod-$4$ witnesses]\label{prop:mod4}
+The following sets satisfy $A+A=\Z/m\Z$, $1\le r_A\le7$, $r_A(n)$ odd for $n\in2A$,
+and $r_A(n)\equiv2\pmod4$ for $n\notin2A$:
+\[
+  m=13:\quad A=\{0,1,5,8,12\},\qquad
+  m=19:\quad A=\{0,6,8,14,15,18\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Direct computation; see \texttt{verify\_barriers.py}.
+\end{proof}
+
+Thus the mod-$2$ and mod-$4$ congruences alone admit solutions with $k\approx\sqrt{2m}$.
+Any proof of $R_m\ge8$ must use the numerical upper bound $r_A\le7$, not merely the
+residue pattern of $r_A$ modulo $2$ or $4$.
+
+\subsection{The Singer and Bose--Chowla projection barrier}\label{sec:projections}
+
+Difference-set projections provide configurations whose difference multiplicities are
+constant, or nearly constant, on almost all residues.
+
+\begin{computation}\label{comp:projections}
+Let $q=31$, $m=331$, and let $D\subset\Z/993\Z$ be a Singer difference set with
+$|D|=32$. For a suitable representative, the reduction $A=D\bmod331$ has $|A|=31$,
+$\delta_A(h)=3$ on $270$ of the $330$ nonzero residues, and spectral flatness ratio
+$\operatorname{Var}_{\xi\ne0}(|\widehat{\1_A}(\xi)|^2/|A|)=0.0512$.
+
+Let $q=41$, $m=420$, and let $B\subset\Z/1680\Z$ be the Bose--Chowla difference set with
+$|B|=41$. For a suitable representative, the reduction $A=B\bmod420$ has $|A|=41$,
+$\delta_A(h)=4$ on $410$ of the $419$ nonzero residues, and
+$\operatorname{Var}_{\xi\ne0}(|\widehat{\1_A}(\xi)|^2/|A|)=0.0840\approx1/12$.
+\end{computation}
+
+These computations show that the bulk condition ``$\delta_A(h)\in\{3,4\}$'' and the flatness
+bound $\operatorname{Var}(Z_\xi)\le1/12$ are not by themselves restrictive: they are
+attained by genuine difference-set reductions. Any proof of $R_m\ge8$ that uses only these
+statistics must therefore supply an additional argument that uses the basis property or the
+exact pointwise bound on $r_A$.
+
+\section{Explicit witnesses and the threshold \texorpdfstring{$m_0\ge102$}{m0>=102}}
+\label{sec:witnesses}
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{rcccc}
+\toprule
+$m$ & $k$ & $\mu=k^2/m$ & range of $r_A$ & $\|E\|_2^2=4|S_4|+k$ \\
+\midrule
+$13$  & $5$  & $1.9231$ & $[1,5]$ & $5$ \\
+$19$  & $6$  & $1.8947$ & $[1,6]$ & $6$ \\
+$23$  & $8$  & $2.7826$ & $[1,7]$ & $20$ \\
+$65$  & $14$ & $3.0154$ & $[1,6]$ & $62$ \\
+$81$  & $17$ & $3.5679$ & $[1,7]$ & $101$ \\
+$89$  & $18$ & $3.6404$ & $[1,7]$ & $98$ \\
+$91$  & $18$ & $3.5604$ & $[1,7]$ & $106$ \\
+$101$ & $19$ & $3.5743$ & $[1,7]$ & $111$ \\
+\bottomrule
+\end{tabular}
+\caption{Explicit bases with $1\le r_A\le7$. The last column is the exact error norm of
+Corollary~\ref{cor:norm}.}
+\label{tab:witnesses}
+\end{table}
+
+The witness sets are:
+\begin{align*}
+m=13:\quad &\{0,1,5,8,12\},\\
+m=19:\quad &\{0,6,8,14,15,18\},\\
+m=23:\quad &\{0,1,2,3,4,5,11,16\},\\
+m=65:\quad &\{3,4,12,24,29,31,39,42,43,45,48,52,61,63\},\\
+m=81:\quad &\{0,1,2,4,6,12,23,24,29,32,39,44,48,61,68,69,79\},\\
+m=89:\quad &\{5,9,12,13,17,25,27,38,44,45,48,53,54,55,57,68,79,82\},\\
+m=91:\quad &\{3,4,7,10,12,13,16,22,24,30,40,43,47,54,65,66,70,81\},\\
+m=101:\quad &\{1,12,13,15,17,23,28,30,31,51,54,58,\\
+&\qquad 63,70,71,80,89,95,96\}.
+\end{align*}
+
+\begin{proposition}\label{prop:witnesses}
+For every pair $(m,A)$ in Table~\ref{tab:witnesses}, the set $A$ is a basis of
+$\Z/m\Z$ with $1\le r_A\le7$. Consequently
+\[
+  R_{13}\le5,\quad R_{19}\le6,\quad R_{23}\le7,\quad
+  R_{81}\le7,\quad R_{89}\le7,\quad R_{91}\le7,\quad R_{101}\le7 .
+\]
+Since $R_m\ge6$ for $m\ge36$ by \cite{SandorYang2017}, the $m=65$ witness gives
+$R_{65}=6$.
+\end{proposition}
+
+\begin{proof}
+Direct computation: in each case $A+A=\Z/m\Z$ and the listed range of $r_A$ is attained.
+The identity of Theorem~\ref{thm:identity} and the norm formula \eqref{eq:norm} were also
+verified on each witness; see \texttt{verify\_barriers.py}.
+\end{proof}
+
+\begin{corollary}\label{cor:m0}
+$R_{101}\le7$. Hence any assertion of the form
+\[
+  R_m\ge8\quad\text{for all }m\ge m_0
+\]
+requires $m_0\ge102$.
+\end{corollary}
+
+\begin{proof}
+The witness at $m=101$ has $r_A\le7$, so $R_{101}\le7$. If $m_0\le101$, the assertion
+would include $m=101$, contradicting $R_{101}\le7$.
+\end{proof}
+
+We emphasise that Corollary~\ref{cor:m0} is a statement about the form of the theorem,
+not about its truth: it only says that no proof can claim the bound from a threshold at
+most $101$. The empirical transition found by the audit is that witnesses with
+$r_A\le7$ persist through $m=101$ and become hard to find from $m=113$ onwards; this is
+consistent with a threshold $m_0=102$ but does not establish one.
+
+\section{A calibration of the moment hierarchy}\label{sec:hierarchy}
+
+The degree-$4$ barrier of Section~\ref{sec:lasserre} is not the end of the hierarchy.
+For $m=23$, $k=10$, the degree-eight pair--pair relaxation has objective value
+$F^*=3.25\times10^{-27}$ and is feasible to machine precision, so degree-eight moments
+alone do not refute the existence question at that $(m,k)$. The level-three localizing
+hierarchy, however, returns $F^*=3.78\times10^{-3}$ with dual error
+$3.14\times10^{-6}$, a strict positive margin, and hence a numerical dual obstruction.
+For $m=23$, $k=11$ the corresponding values are $F^*=5.48\times10^{-27}$ (degree eight)
+and $F^*=1.38\times10^{-3}$ with dual error $1.37\times10^{-6}$ (level three).
+
+Thus the obstruction is not the degree of the moment block alone; it is the combination
+of the moment block with the localizing matrices. This is the higher-degree analogue of
+the phenomenon recorded in Section~\ref{sec:lifted}: dropping one of the two ingredients
+admits a spurious feasible configuration.
+
+\section{Reproducibility}\label{sec:repro}
+
+The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces:
+\begin{enumerate}
+\item the exact identity of Theorem~\ref{thm:identity} and the norm formula
+  \eqref{eq:norm}, exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd
+  $m\le13$, and on each witness of Table~\ref{tab:witnesses};
+\item the basis property and the range of $r_A$ for the eight witnesses;
+\item the Paley proposition at $m=7,11,19,23$, including the exact convolution
+  $g*g=2+4\cdot\1_Q$, the flat spectrum, the constant $\delta_g$, and $\min g<0$;
+\item the two lifted-Singer layers of Proposition~\ref{prop:lifted} at $q=11$;
+\item the mod-$4$ witnesses of Proposition~\ref{prop:mod4}.
+\end{enumerate}
+The script prints one \texttt{[PASS]} line per audit and the final line
+\texttt{ALL 12 AUDITS PASSED}. The SDP values in Sections~\ref{sec:lasserre}
+and~\ref{sec:hierarchy} and the projection statistics in
+Section~\ref{sec:projections} are quoted from the Front~2 audit logs.
+
+\appendix
+
+\section{The Singer difference set at \texorpdfstring{$q=11$}{q=11}}\label{app:singer}
+
+For completeness we record how the set $D$ of Proposition~\ref{prop:lifted} is obtained.
+Let $\F_{11^3}=\F_{11}[x]/(x^3+2x+2)$ and let $\alpha=x^{10}$, an element of order
+$133$. The trace $\operatorname{Tr}(z)=z+z^{11}+z^{121}$ maps $\F_{11^3}$ onto
+$\F_{11}$, and
+\[
+  D=\{i\in\{0,\dots,132\}:\operatorname{Tr}(\alpha^i)=0\}.
+\]
+This gives the twelve residues displayed in Proposition~\ref{prop:lifted}, and the
+difference property $\delta_D(h)=1$ for all $h\ne0$ is checked directly.
+
+\begin{thebibliography}{9}
+
+\bibitem{DSZ2026}
+Y.~Ding, Y.-C.~Sun, and L.~Zhao,
+\emph{An improved upper bound on the Ruzsa number},
+arXiv:2607.06167 (2026).
+
+\bibitem{Ruzsa1990}
+I.~Z.~Ruzsa,
+\emph{A just basis},
+Monatsh. Math. \textbf{109} (1990), no.~2, 145--151.
+
+\bibitem{SandorYang2017}
+C.~S\'andor and Q.-H.~Yang,
+\emph{A lower bound of Ruzsa's number related to the Erd\H{o}s--Tur\'an conjecture},
+Acta Arith. \textbf{180} (2017), no.~2, 161--169.
+
+\end{thebibliography}
+
+\end{document}
