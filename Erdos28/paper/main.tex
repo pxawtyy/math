@@ -664,7 +664,9 @@ In all four, the entries of $Q$ lie in $10^{-6}\Z$; the coefficients $c_j$ lie i
 $10^{-5}\Z_{>0}$ for $\lambda\in\{6,8\}$ and in $10^{-6}\Z_{>0}$ for $\lambda\in\{20,44\}$
 (with $17$, $17$, $19$, and $21$ active exponentials, respectively); and the exponents
 $\beta_j$ lie in $10^{-2}\Z_{>0}$, or in $10^{-3}\Z_{>0}$ when $\lambda=44$, always starting
-at $\beta_1 = \frac{1}{2}$.
+at $\beta_1 = \frac{1}{2}$. The bundled \texttt{generate\_certificates.py} reproduces the
+$\lambda=6,8$ certificates; the $\lambda=20,44$ certificates are archived as verified data
+and are checked by the same verifier.
 
 An independent Python verifier, \texttt{verify\_certificates\_iv.py}, uses \emph{only} exact integer and rational
 arithmetic (\texttt{fractions.Fraction}) together with 20-digit rigorous interval arithmetic
