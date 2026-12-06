@@ -1,0 +1,250 @@
+"""
+Audit script for Paper #4:
+  "Differential Hypertranscendence of Mahler Functions in Positive Characteristic"
+
+Checks (exact arithmetic over F_p unless noted):
+  (1) the Hasse-Schmidt recurrence
+        2 Y0 Ym + eps (2x)^m sigma(Ym) = RHS_m ,  m = 1..7 ;
+  (2) triangularity sigma(Ym) = c_m Y0 Ym + B_m, the coefficient
+        c_m = -2/(eps (2x)^m), and the Jacobian
+        det J_sigma = (-1)^m 2^m Y0^m / (eps^m (2x)^{m(m-1)/2}) ,  m = 1,2,3 ;
+  (3) the associated graded map sigma_red on t_j = Y_j/Y_0 : its weight-j
+        part is (2x)^{-j} (2 t_j + sum_{a=1}^{j-1} t_a t_{j-a}) ;
+  (4) the independence ranks of the paper's examples (f, f'), (D0..D3),
+        and the non-D-finiteness test;
+  (5) the Q -> Z -> F_p reduction used in the C(z) corollary.
+"""
+import math
+from itertools import product
+
+P = 3
+EPS = 1
+N = 260
+
+print("=" * 78)
+print("AUDIT SCRIPT FOR PAPER #4 (HASSE-SCHMIDT HYPERTRANSCENDENCE)")
+print("=" * 78)
+
+
+def binom_mod(n, k, p=P):
+    if k < 0 or k > n:
+        return 0
+    return math.comb(n, k) % p
+
+
+def build(eps, R, N, p):
+    roots = [t for t in range(p) if (t * t + eps * t - R[0]) % p == 0]
+    assert roots
+    f = [0] * N
+    f[0] = roots[0]
+    inv = pow((2 * f[0]) % p, -1, p)
+    for n in range(1, N):
+        s = sum(f[j] * f[n - j] for j in range(1, n)) % p
+        if n % 2 == 0:
+            s = (s + eps * f[n // 2]) % p
+        f[n] = ((R[n] - s) * inv) % p
+    return f
+
+
+def mul(a, b, N, p):
+    c = [0] * N
+    for i, ai in enumerate(a):
+        if ai % p:
+            for j in range(min(len(b), N - i)):
+                c[i + j] = (c[i + j] + ai * b[j]) % p
+    return c
+
+
+def shift(a, s, N, p):
+    c = [0] * N
+    for i in range(N - s):
+        c[i + s] = a[i] % p
+    return c
+
+
+def Dm(a, m, N, p):
+    return [binom_mod(n + m, m, p) * a[n + m] % p for n in range(N - m)] + [0] * m
+
+
+def sigma(a, p=P):
+    c = [0] * len(a)
+    for i, ai in enumerate(a):
+        if 2 * i < len(c):
+            c[2 * i] = ai % p
+    return c
+
+
+def rank_mod(A, p):
+    if not A:
+        return 0
+    A = [row[:] for row in A]
+    m, n = len(A), len(A[0])
+    r = 0
+    for c in range(n):
+        pr = None
+        for i in range(r, m):
+            if A[i][c] % p:
+                pr = i
+                break
+        if pr is None:
+            continue
+        A[r], A[pr] = A[pr], A[r]
+        inv = pow(A[r][c] % p, -1, p)
+        A[r] = [(x * inv) % p for x in A[r]]
+        for i in range(r + 1, m):
+            if A[i][c] % p:
+                fac = A[i][c] % p
+                A[i] = [(A[i][j] - fac * A[r][j]) % p for j in range(n)]
+        r += 1
+        if r == m:
+            break
+    return r
+
+
+# ---------------------------------------------------------------- series
+R = [2 % P] * N
+f = build(EPS, R, N, P)
+MAXM = 8
+Y = [Dm(f, m, N, P) for m in range(MAXM)]
+
+# (1) recurrence
+print("[1] Hasse-Schmidt recurrence")
+ok = True
+for m in range(1, MAXM):
+    two = mul(Y[0], Y[m], N, P)
+    two = [(2 * v) % P for v in two]
+    term = shift(sigma(Y[m]), m, N, P)
+    term = [(EPS * pow(2, m, P) * v) % P for v in term]
+    lhs = [(two[n] + term[n]) % P for n in range(N)]
+    rhs = Dm(R, m, N, P)[:]
+    for j in range(1, m):
+        prod = mul(Y[j], Y[m - j], N, P)
+        rhs = [(rhs[n] - prod[n]) % P for n in range(N)]
+    for k in range((m + 1) // 2, m):
+        c = binom_mod(k, m - k, P)
+        sh = 2 * k - m
+        t2 = shift(sigma(Y[k]), sh, N, P)
+        t2 = [(EPS * c * pow(2, sh, P) * v) % P for v in t2]
+        rhs = [(rhs[n] - t2[n]) % P for n in range(N)]
+    good = lhs == rhs
+    ok = ok and good
+    print("    m=%d: %s" % (m, "OK" if good else "FAIL"))
+print("    all:", "PASS" if ok else "FAIL")
+
+# (2) symbolic triangularity / Jacobian
+print("[2] triangularity and Jacobian (sympy)")
+try:
+    import sympy as sp
+
+    x, eps = sp.symbols("x eps")
+    NY = 5
+    Ys = sp.symbols("Y0:%d" % NY)
+    Rs = sp.symbols("R0:%d" % NY)
+    sig = []
+    # sigma(Y_0) = (R_0 - Y_0^2)/eps  (the m=0 case is exceptional)
+    sig.append((Rs[0] - Ys[0] ** 2) / eps)
+    for j in range(1, NY):
+        rhs = Rs[j]
+        for a in range(1, j):
+            rhs -= Ys[a] * Ys[j - a]
+        for k in range((j + 1) // 2, j):
+            rhs -= eps * sp.binomial(k, j - k) * (2 * x) ** (2 * k - j) * sig[k]
+        rhs -= 2 * Ys[0] * Ys[j]
+        sig.append(sp.expand(rhs / (eps * (2 * x) ** j)))
+    for j in range(NY):
+        d = sp.diff(sig[j], Ys[j])
+        target = -2 * Ys[0] / (eps * (2 * x) ** j)
+        print("    j=%d: d/dYj coefficient matches: %s" % (j, sp.simplify(d - target) == 0))
+    for m in range(1, 4):
+        J = sp.Matrix([[sp.diff(sig[i], Ys[j]) for j in range(m)] for i in range(m)])
+        det = sp.simplify(J.det())
+        formula = sp.simplify((-1) ** m * 2 ** m / (eps ** m * (2 * x) ** (m * (m - 1) // 2)) * Ys[0] ** m)
+        print("    m=%d: det matches formula: %s" % (m, sp.simplify(det - formula) == 0))
+
+    # (3) associated graded map sigma_red(t_j), weight wt(t_j) = j
+    print("[3] weight-j part of sigma_red(t_j)")
+    ts = {i: sp.Symbol("t%d" % i) for i in range(1, NY)}
+    # degree-2 homogeneous part of sig[j]
+    q = []
+    for j in range(NY):
+        poly = sp.Poly(sp.expand(sig[j]), *Ys)
+        qj = 0
+        for mono, coeff in poly.terms():
+            if sum(mono) == 2:
+                qj += coeff * sp.prod([Ys[i] ** mono[i] for i in range(NY)])
+        q.append(sp.expand(qj))
+    # sigma_red(t_j) = -eps * q_j evaluated at Y0=1, Yi=ti
+    subs = {Ys[0]: 1}
+    for i in range(1, NY):
+        subs[Ys[i]] = ts[i]
+    q0 = sp.expand(q[0].subs({Ys[0]: 1, **{Ys[i]: 0 for i in range(1, NY)}}))
+    tau = []
+    for j in range(NY):
+        tj = sp.expand(-eps * q[j].subs(subs) / q0)
+        tau.append(sp.expand(tj))
+    def weight_part(expr, j):
+        out = 0
+        for term in sp.Add.make_args(sp.expand(expr)):
+            wt = 0
+            okw = True
+            for i in range(1, NY):
+                if ts[i] not in term.free_symbols:
+                    continue
+                p = sp.Poly(term, ts[i])
+                wt += i * p.degree()
+            if wt == j:
+                out += term
+        return sp.expand(out)
+    for j in range(1, NY):
+        top = sp.expand(weight_part(tau[j], j))
+        target = sp.expand((1 / (2 * x) ** j) * (2 * ts[j] + sum(ts[a] * ts[j - a] for a in range(1, j))))
+        print("    j=%d: weight-%d part matches: %s" % (j, j, sp.simplify(sp.expand(top - target)) == 0))
+        for i in range(1, j):
+            low = weight_part(tau[j], i)
+    # also record the first few tau_j for the paper
+    for j in range(1, 4):
+        print("    tau_%d = %s" % (j, sp.factor(tau[j])))
+except Exception as e:
+    print("    sympy part failed:", repr(e))
+
+# (4) ranks
+print("[4] independence ranks over F_3")
+
+
+def rank_of_monomials(series_list, exps_list, B, N, p):
+    cols = []
+    for exps in exps_list:
+        h = [0] * N
+        h[0] = 1
+        for s, e in zip(series_list, exps):
+            for _ in range(e):
+                h = mul(h, s, N, p)
+        for d in range(B + 1):
+            cols.append(shift(h, d, N, p))
+    rows = [[cols[c][n] for c in range(len(cols))] for n in range(N)]
+    return rank_mod(rows, p), len(cols)
+
+
+cols = [shift(Y[j], d, N, P) for j in range(MAXM) for d in range(16)]
+rows = [[cols[c][n] for c in range(len(cols))] for n in range(N)]
+r = rank_mod(rows, P)
+print("    non-D-finite (j<=%d, deg<=15): rank %d/%d" % (MAXM - 1, r, len(cols)))
+
+exps = [e for e in product(range(5), repeat=2) if sum(e) <= 4]
+r, c = rank_of_monomials([Y[0], Y[1]], exps, 8, N, P)
+print("    (f,f') total degree <=4, coef deg <=8: rank %d/%d" % (r, c))
+
+exps = [e for e in product(range(3), repeat=4) if sum(e) <= 2]
+r, c = rank_of_monomials([Y[0], Y[1], Y[2], Y[3]], exps, 10, N, P)
+print("    (D0..D3) total degree <=2, coef deg <=10: rank %d/%d" % (r, c))
+
+# (5) C(z) reduction toy example, p = 3
+print("[5] Q -> Z -> F_p reduction (C(z) corollary)")
+q = 3
+coeffs = [36, -24]  # P = Y3^2 - z Y4  ->  Ptilde = 36 Z3^2 - 24 z Z4
+v = min(next(k for k in range(50) if c % q ** k != 0) for c in [abs(c) for c in coeffs])
+red = [(c // q ** v) % q for c in coeffs]
+print("    P = Y3^2 - z Y4 ; tildeP = 36 Z3^2 - 24 z Z4 ; v_3 = %d" % v)
+print("    tildeQ mod 3 coefficients (Z3^2, z Z4):", red, "-> nonzero:", any(red))
+print()
+print("ALL AUDITS COMPLETED.")

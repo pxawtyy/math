@@ -1,0 +1,640 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{hyperref}
+
+\setlength{\emergencystretch}{3em}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Fp}{\overline{\mathbb{F}}_p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HS}{D^{[m]}}
+
+\title[Hasse--Schmidt hypertranscendence of Mahler functions]{Hasse--Schmidt Hypertranscendence of Mahler Functions in Positive Characteristic}
+
+\author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $p\ge3$ be prime, let $\F=\Fp$, let $\eps\in\F^\times$, and let $R(x)\in\F(x)$ have at least one simple pole in $\F^\times$. For any formal power series $f\in\F[[x]]$ satisfying the Mahler equation
+\[
+f(x)^2+\eps f(x^2)=R(x),
+\]
+we prove that the Hasse--Schmidt derivatives $D^{[0]}f,D^{[1]}f,\dots$ are algebraically independent over $\F(x)$. Equivalently, $f$ satisfies no nontrivial algebraic differential equation in the Hasse--Schmidt sense; this is the correct characteristic-$p$ replacement for hypertranscendence, since the ordinary $p$-th derivative of every series over $\F$ vanishes. As an application, if $A\subseteq\N$ has representation function satisfying $r_A(n)\equiv2\pmod p$ for all large $n\notin2A$ and $r_A(2a)\equiv c\pmod p$ for all large $a\in A$, with $c\ne2$, then the ordinary generating function $F_A(z)=\sum_{a\in A}z^a$ is hypertranscendental over $\C(z)$: $F_A$ and all of its complex derivatives are algebraically independent over $\C(z)$. This removes the order restriction that appears when one reduces a differential equation modulo~$p$ naively.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+\subsection{Mahler functions and hypertranscendence}
+
+Let $K$ be a field equipped with an endomorphism $\sigma$, and let $f$ be a solution of a Mahler equation
+\begin{equation}\label{eq:mahler}
+f(x)^2+\eps f(x^2)=R(x),
+\qquad \eps\in\Fp^\times,\quad R\in\Fp(x).
+\end{equation}
+Such equations are the basis of Mahler's method for transcendence and algebraic independence \cite{Nishioka1996}. In characteristic zero, a theorem of Dreyfus--Hardouin, proved by parametrized difference Galois theory, says that under a Galois-theoretic hypothesis the solution $f$ and all of its successive derivatives are algebraically independent over $\C(z)$; such an $f$ is called \emph{hypertranscendental}. See \cite{DreyfusHardouin2016} and the references therein.
+
+The original motivation for \eqref{eq:mahler} comes from additive number theory. For $A\subseteq\N$ the generating series $f=\sum_{a\in A}x^a$ satisfies $f(x)^2=\sum_{n\ge0}r_A(n)x^n$, and extremal congruence patterns for $r_A$ modulo $p$ force \eqref{eq:mahler} with a rational $R$ having a simple pole; this is the mechanism behind the Erd\H{o}s--Tur\'an problem \cite{Kuwahara2026a} and the non-automaticity theorem of \cite{Kuwahara2026b}. The algebraicity and automaticity dictionaries in positive characteristic are \cite{Christol1980,AlloucheShallit2003}. In positive characteristic the situation changes drastically: if $f=\sum a_nx^n\in\Fp[[x]]$, then
+\[
+f^{(p)}=\sum_n n(n-1)\cdots(n-p+1)\,a_n\,x^{n-p}=0,
+\]
+because among $p$ consecutive integers one is divisible by $p$. Thus \emph{every} series satisfies the linear differential equation $y^{(p)}=0$, and no series is hypertranscendental in the ordinary sense.
+
+The correct substitute is the Hasse--Schmidt (or Hasse) derivative
+\[
+D^{[m]}f(x):=\sum_{n\ge m}\binom{n}{m}f_nx^{n-m},
+\]
+characterized by the Taylor expansion $f(x+t)=\sum_{m\ge0}D^{[m]}f(x)\,t^m$ in $\Fp[[x,t]]$. The Hasse derivatives satisfy $D^{[0]}=\mathrm{id}$, $D^{[1]}=d/dx$, and $f^{(m)}=m!\,D^{[m]}f$; in particular $D^{[m]}$ is a nondegenerate replacement for $\frac{1}{m!}\frac{d^m}{dx^m}$ in all orders. The purpose of this paper is to prove the following positive-characteristic analogue of hypertranscendence.
+
+\begin{theorem}[Hasse--Schmidt algebraic independence]\label{thm:main}
+Let $p\ge3$ be prime, let $\F=\Fp$, let $\eps\in\F^\times$, and let $R\in\F(x)$ have at least one pole in $\F^\times$, all of whose poles in $\F^\times$ are simple. Let $f\in\F[[x]]$ be a formal solution of \eqref{eq:mahler}. Then the family
+\[
+\bigl\{D^{[m]}f\;:\;m\ge0\bigr\}
+\]
+is algebraically independent over $\F(x)$.
+\end{theorem}
+
+\begin{corollary}[No algebraic Hasse--Schmidt equation]\label{cor:noODE}
+In the setting of Theorem~\ref{thm:main}, for every $r\ge0$ there is no nonzero polynomial $P\in\F(x)[Y_0,\dots,Y_r]$ such that
+\[
+P\bigl(D^{[0]}f,\dots,D^{[r]}f\bigr)=0.
+\]
+\end{corollary}
+
+\begin{proof}
+A nontrivial such $P$ is exactly a nontrivial algebraic relation among $D^{[0]}f,\dots,D^{[r]}f$.
+\end{proof}
+
+\subsection{Hypertranscendence over \texorpdfstring{$\C(z)$}{C(z)}}
+
+The most striking consequence concerns ordinary generating functions of subsets of $\N$. For $A\subseteq\N$ put
+\[
+r_A(n):=\bigl|\{(a,b)\in A^2:a+b=n\}\bigr|,
+\qquad
+F_A(z):=\sum_{a\in A}z^a\in\Z[[z]].
+\]
+Then $F_A(z)^2=\sum_{n\ge0}r_A(n)z^n$.
+
+\begin{theorem}[Hypertranscendence over $\C(z)$]\label{thm:Cz}
+Let $p\ge3$ be prime and let $A\subseteq\N$. Suppose that there are $n_0\ge0$ and $c\in\F_p\setminus\{2\}$ such that
+\[
+r_A(n)\equiv2\pmod p\quad(n\ge n_0,\ n\notin2A),
+\qquad
+r_A(2a)\equiv c\pmod p\quad(a\in A,\ 2a\ge n_0).
+\]
+Then $F_A(z)=\sum_{a\in A}z^a$ is hypertranscendental over $\C(z)$: the series $F_A,F_A',F_A'',\dots$ are algebraically independent over $\C(z)$.
+\end{theorem}
+
+The point of Theorem~\ref{thm:Cz} is that the reduction modulo $p$ must be performed \emph{after} passing to Hasse derivatives. If one reduces a differential equation of order $r\ge p$ modulo $p$ directly, every term containing some $Y_j$ with $j\ge p$ dies (because $j!=0$ in $\F_p$), and the reduced equation can become identically zero. The change of variables $Y_j=j!Z_j$ over $\Q$ avoids this collapse completely; see \S\ref{sec:Cz}.
+
+\subsection{Strategy}
+
+The proof of Theorem~\ref{thm:main} has three layers.
+
+\begin{enumerate}
+\item \emph{The recurrence.} Applying $D^{[m]}$ to \eqref{eq:mahler} and using the chain rule for $x\mapsto x^2$ gives a triangular system
+\[
+\sigma(Y_m)=c_mY_m+B_m,\qquad
+c_m=-\frac{2Y_0}{\eps(2x)^m},\quad B_m\in\F[Y_0,\dots,Y_{m-1}],
+\]
+where $Y_m:=D^{[m]}f$ and $\sigma(g)(x):=g(x^2)$; see \S\ref{sec:hs}.
+\item \emph{The graded structure.} The map $\sigma$ is ``quadratic plus constant'' on each $Y_j$, and its quadratic part, after normalizing by the quadratic part of $\sigma(Y_0)$, descends to a triangular automorphism $\tau$ of a polynomial ring with an explicit weight grading. The top-weight part of $\tau_j$ is $(2x)^{-j}(2t_j+\sum_{a=1}^{j-1}t_at_{j-a})$, and the middle quadratic form is nonzero for $j\ge2$. This is the engine of the induction; see \S\ref{sec:sigma}.
+\item \emph{The induction.} We prove by induction on $m$ that $Y_0,\dots,Y_m$ are algebraically independent. For $m\ge2$, a minimal relation produces a monic minimal polynomial $G$, and the eigenrelation $\sigma(G)=c_m^{d}G$ (where $d=\deg_{Y_m}G$) is compared with its top-weight part. The middle quadratic form forces a contradiction. The cases $m=0,1$ are genuinely different: $m=0$ is transcendence, and $m=1$ is excluded by a functional equation and a rationality obstruction. See \S\ref{sec:ai}.
+\end{enumerate}
+
+Theorem~\ref{thm:Cz} is proved in \S\ref{sec:Cz}. Section~\ref{sec:computations} records the exact computational audits that accompany the paper: the recurrence for $m\le7$, the Jacobian determinants for $m\le3$, the graded maps, and the independence ranks over $\F_3$.
+
+%======================================================================
+\section{Hasse--Schmidt calculus and the recurrence}\label{sec:hs}
+%======================================================================
+
+\subsection{Hasse--Schmidt derivatives}
+
+For $g=\sum_{n\ge0}g_nx^n\in\F[[x]]$ and $m\ge0$, define
+\begin{equation}\label{eq:hsdef}
+D^{[m]}g(x):=\sum_{n\ge m}\binom{n}{m}g_n\,x^{n-m}.
+\end{equation}
+Equivalently, $D^{[m]}g$ is the coefficient of $t^m$ in $g(x+t)$:
+\begin{equation}\label{eq:taylor}
+g(x+t)=\sum_{m\ge0}D^{[m]}g(x)\,t^m
+\qquad\text{in }\F[[x,t]].
+\end{equation}
+We shall use the following standard facts.
+
+\begin{lemma}\label{lem:hsprops}
+For $g,h\in\F[[x]]$ and $m\ge0$:
+\begin{enumerate}
+\item[(a)] $D^{[0]}g=g$ and $D^{[1]}g=g'$;
+\item[(b)] $D^{[m]}(gh)=\sum_{i=0}^{m}D^{[i]}g\,D^{[m-i]}h$;
+\item[(c)] $D^{[m]}\bigl(g(x^2)\bigr)=\sum_{k=\lceil m/2\rceil}^{m}\binom{k}{m-k}(2x)^{2k-m}\,D^{[k]}g(x^2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts (a) and (b) are immediate from \eqref{eq:hsdef} and \eqref{eq:taylor} (the product rule follows by multiplying the two Taylor expansions). For (c), use \eqref{eq:taylor} with $x$ replaced by $x^2$ and $t$ replaced by $2xt+t^2$:
+\[
+g\bigl((x+t)^2\bigr)=\sum_{k\ge0}D^{[k]}g(x^2)\,(2xt+t^2)^k.
+\]
+Now
+\[
+(2xt+t^2)^k=\sum_{j=0}^{k}\binom{k}{j}(2x)^{k-j}t^{k+j},
+\]
+and the coefficient of $t^m$ receives the contribution of the pairs $(k,j)$ with $k+j=m$, i.e.\ $j=m-k$, where $0\le m-k\le k$. This is exactly $\lceil m/2\rceil\le k\le m$, and the coefficient is $\binom{k}{m-k}(2x)^{2k-m}$.
+\end{proof}
+
+\begin{remark}
+In characteristic $p$ one has $D^{[m]}\bigl(g^p\bigr)=0$ for $1\le m\le p-1$, because $g^p=g(x^p)$ depends only on $x^p$. This is the source of the degeneracy of the ordinary derivative and of the need for the Hasse--Schmidt formulation.
+\end{remark}
+
+\subsection{The recurrence}
+
+Let $f$ solve \eqref{eq:mahler} and put
+\[
+Y_m:=D^{[m]}f\qquad(m\ge0),\qquad
+\sigma(g)(x):=g(x^2).
+\]
+Applying $D^{[m]}$ to \eqref{eq:mahler} and using Lemma~\ref{lem:hsprops} gives the following.
+
+\begin{lemma}[Hasse--Schmidt recurrence]\label{lem:rec}
+For $m=0$,
+\begin{equation}\label{eq:rec0}
+Y_0^2+\eps\,\sigma(Y_0)=R.
+\end{equation}
+For $m\ge1$,
+\begin{equation}\label{eq:recm}
+2Y_0Y_m+\eps(2x)^m\sigma(Y_m)
+=D^{[m]}R-\sum_{i=1}^{m-1}Y_iY_{m-i}
+-\eps\sum_{k=\lceil m/2\rceil}^{m-1}\binom{k}{m-k}(2x)^{2k-m}\sigma(Y_k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:hsprops}(b),
+\[
+D^{[m]}\bigl(f^2\bigr)=\sum_{i=0}^{m}Y_iY_{m-i}
+=2Y_0Y_m+\sum_{i=1}^{m-1}Y_iY_{m-i},
+\]
+and by Lemma~\ref{lem:hsprops}(c),
+\[
+D^{[m]}\bigl(\eps f(x^2)\bigr)
+=\eps\sum_{k=\lceil m/2\rceil}^{m}\binom{k}{m-k}(2x)^{2k-m}\sigma(Y_k).
+\]
+The term $k=m$ is $\eps(2x)^m\sigma(Y_m)$. Finally $D^{[m]}R$ is the Hasse derivative of the rational function $R$, and the identity holds in $\F(x)$. Rearranging gives \eqref{eq:recm}.
+\end{proof}
+
+We isolate the coefficient of $Y_m$ in \eqref{eq:recm}: dividing by $\eps(2x)^m$,
+\begin{equation}\label{eq:sigmam}
+\sigma(Y_m)=c_mY_m+B_m,
+\qquad
+c_m:=-\frac{2Y_0}{\eps(2x)^m},
+\qquad
+B_m\in\F[Y_0,\dots,Y_{m-1}].
+\end{equation}
+The polynomiality of $B_m$ follows by induction on $m$, since $\sigma(Y_k)\in\F[Y_0,\dots,Y_k]$ for $k<m$.
+
+\begin{lemma}[Quadratic plus constant]\label{lem:quad}
+For every $m\ge0$ there are a homogeneous quadratic form $q_m\in\F[Y_0,\dots,Y_m]$ and a constant $r_m\in\F$ such that
+\begin{equation}\label{eq:quad}
+\sigma(Y_m)=q_m(Y_0,\dots,Y_m)+r_m.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $m=0$, \eqref{eq:rec0} gives $\sigma(Y_0)=\eps^{-1}R-\eps^{-1}Y_0^2$, so $q_0=-\eps^{-1}Y_0^2$ and $r_0=\eps^{-1}R$. For $m\ge1$, the right-hand side of \eqref{eq:recm} is a sum of $D^{[m]}R\in\F$ (degree $0$), the products $Y_iY_{m-i}$ with $1\le i\le m-1$ (degree $2$), the terms $\sigma(Y_k)$ with $k<m$ (degree $0$ or $2$ by induction), and $2Y_0Y_m$ (degree $2$). Dividing by the nonzero constant $\eps(2x)^m\in\F^\times$ preserves this structure.
+\end{proof}
+
+%======================================================================
+\section{The \texorpdfstring{$\sigma$}{sigma}-map and its graded structure}\label{sec:sigma}
+%======================================================================
+
+\subsection{Triangularity and the Jacobian}
+
+Extend $\sigma$ to $\F[Y_0,\dots,Y_n]$ by $\sigma(x)=x^2$ on coefficients and $\sigma(Y_m)=q_m+r_m$. By \eqref{eq:sigmam},
+\begin{equation}\label{eq:triangular}
+\sigma(Y_m)=c_mY_m+B_m,
+\qquad
+c_m=-\frac{2Y_0}{\eps(2x)^m},
+\qquad
+B_m\in\F[Y_0,\dots,Y_{m-1}].
+\end{equation}
+Thus $\sigma$ is triangular: the image of $Y_m$ involves $Y_m$ linearly and only the earlier variables $Y_0,\dots,Y_{m-1}$ otherwise.
+
+\begin{lemma}\label{lem:jac}
+Let $n\ge1$. The Jacobian matrix $J_\sigma=(\partial\sigma(Y_i)/\partial Y_j)_{0\le i,j\le n-1}$ is lower triangular with diagonal entries $c_0,\dots,c_{n-1}$. Consequently
+\begin{equation}\label{eq:jac}
+\det J_\sigma=\prod_{j=0}^{n-1}c_j
+=\frac{(-1)^n2^nY_0^n}{\eps^n(2x)^{n(n-1)/2}}\ne0.
+\end{equation}
+In particular $\sigma$ is injective on $\F[Y_0,\dots,Y_n]$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:triangular}, $\partial\sigma(Y_i)/\partial Y_j=0$ for $j>i$, and $\partial\sigma(Y_i)/\partial Y_i=c_i$. The determinant is the product of the diagonal entries. Since $Y_0$ is not a zero divisor and $2x\ne0$, the determinant is nonzero. A triangular endomorphism with nonzero Jacobian determinant is injective.
+\end{proof}
+
+\subsection{The associated graded map}
+
+By Lemma~\ref{lem:quad}, $\sigma(Y_j)=q_j+r_j$ with $q_j$ homogeneous quadratic. Write
+\begin{equation}\label{eq:qj}
+q_j=-\frac{Y_0^2}{\eps}\,\tau_j,
+\qquad
+t_j:=\frac{Y_j}{Y_0}\quad(j\ge1),
+\end{equation}
+so that $\tau_j\in\F[t_1,\dots,t_j]$. The normalization is chosen so that $\tau_0=1$; indeed $q_0=-\eps^{-1}Y_0^2$.
+
+\begin{lemma}\label{lem:tau}
+For $j\ge1$,
+\begin{equation}\label{eq:taurec}
+\tau_j=(2x)^{-j}\Bigl(2t_j+\sum_{a=1}^{j-1}t_at_{j-a}
+-\sum_{k=\lceil j/2\rceil}^{j-1}\binom{k}{j-k}(2x)^{2k-j}\tau_k\Bigr).
+\end{equation}
+In particular $\tau_1=t_1/x$.
+\end{lemma}
+
+\begin{proof}
+Divide \eqref{eq:recm} by $-Y_0^2/\eps$ and use $t_j=Y_j/Y_0$. The term $D^{[j]}R$ has degree $0$ and does not contribute to $q_j$. The products $Y_aY_{j-a}$ become $Y_0^2t_at_{j-a}$, the term $2Y_0Y_j$ becomes $2Y_0^2t_j$, and $\eps q_k=-Y_0^2\tau_k$. Dividing by $(2x)^j$ gives \eqref{eq:taurec}.
+\end{proof}
+
+Introduce the weight grading on $\F[t_1,\dots,t_{n-1}]$ by
+\begin{equation}\label{eq:weight}
+\operatorname{wt}(t_j):=j.
+\end{equation}
+Since the right-hand side of \eqref{eq:taurec} contains $2t_j$ and the products $t_at_{j-a}$ of weight $j$, while the correction terms $\tau_k$ with $k<j$ have weight at most $k<j$, we obtain the following.
+
+\begin{lemma}[Graded structure]\label{lem:graded}
+For $j\ge1$, write $\tau_j=\sum_{W\le j}\tau_j^{(W)}$ for its weight-homogeneous components. Then $\tau_j^{(j)}=(2x)^{-j}(2t_j+Q_j)$, where
+\begin{equation}\label{eq:Qj}
+Q_j:=\sum_{a=1}^{j-1}t_at_{j-a}.
+\end{equation}
+Moreover $Q_j\ne0$ for $j\ge2$. The map $\tau:t_j\mapsto\tau_j$ is a triangular automorphism of $\F(x)[t_1,\dots,t_{n-1}]$ whose associated graded map is the triangular automorphism
+\begin{equation}\label{eq:gr}
+\operatorname{gr}(\tau)(t_j)=(2x)^{-j}\bigl(2t_j+Q_j\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The formula for $\tau_j^{(j)}$ is immediate from \eqref{eq:taurec}: the correction terms have weight $k<j$, and $Q_1=0$. For $j\ge2$, $Q_j$ contains the monomial $t_1t_{j-1}$ and, when $j$ is even, the square $t_{j/2}^2$; it is therefore nonzero. The diagonal part of $\operatorname{gr}(\tau)$ in the variable $t_j$ is $2(2x)^{-j}t_j\ne0$, so $\operatorname{gr}(\tau)$ is triangular with invertible diagonal; hence it is an automorphism.
+\end{proof}
+
+\begin{remark}
+The formulas for the first few maps are
+\[
+\tau_1=\frac{t_1}{x},
+\qquad
+\tau_2=\frac{t_1^2+2t_2}{4x^2}-\frac{t_1}{4x^3},
+\qquad
+\tau_3=\frac{2t_3+2t_1t_2}{8x^3}-\frac{t_1^2+2t_2}{8x^4}+\frac{t_1}{8x^5}.
+\]
+Only the top-weight parts $(2x)^{-j}(2t_j+Q_j)$ enter the argument of \S\ref{sec:ai}.
+\end{remark}
+
+%======================================================================
+\section{Algebraic independence}\label{sec:ai}
+%======================================================================
+
+\subsection{Transcendence of \texorpdfstring{$f$}{f}}
+
+We first record the base case of the induction. The argument is the pole-propagation argument; it also shows why the hypothesis that $R$ has a pole is essential.
+
+\begin{lemma}\label{lem:transc}
+Let $\eps\in\F^\times$ and let $R\in\F(x)$ have at least one simple pole in $\F^\times$. Then every formal solution $f\in\F[[x]]$ of \eqref{eq:mahler} is transcendental over $\F(x)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $f$ is algebraic over $\F(x)$, and let $\mathcal P\subset\F^\times$ be the finite set of points at which some branch of $f$ has a pole. We first note that $\mathcal P\ne\emptyset$. Indeed, let $\beta$ be a simple pole of $R$. If $f$ is regular at $\beta$, then $f^2$ is regular at $\beta$ and $\eps f(x^2)$ has a pole of order $1$ at $\beta$ (because $f(x^2)$ at $x=\beta$ is $f(\beta^2)$, and the equation forces $v_{\beta^2}(f)=-1$). Iterating, we find a pole of $f$ in the forward orbit of $\beta$, so $\mathcal P\ne\emptyset$.
+
+Now let $\beta\in\mathcal P$ and let $\zeta\in\F^\times$ satisfy $\zeta^2=\beta$. At $x=\zeta$ the function $f(x^2)$ has a pole of the same order as $f$ at $\beta$. Since $\zeta\ne0$, the map $x\mapsto x^2$ is unramified at $\zeta$. If $\zeta$ were not a pole of $f$, then $f^2$ would be regular at $\zeta$, and the left-hand side of \eqref{eq:mahler} would have a pole at $\zeta$ of order equal to $v_\beta(f)$; the right-hand side is rational and has at most a simple pole at $\zeta$. This is impossible unless $v_\beta(f)=-1$ and a cancellation occurs. But Lemma~\ref{lem:local} below shows that $v_\beta(f)=-1/2$ for every $\beta\in\mathcal P$, so the cancellation case cannot occur. Hence $\zeta\in\mathcal P$.
+
+Therefore $\mathcal P$ is closed under taking square roots. Since $\beta\ne0$, the equation $z^{2^k}=\beta$ has $2^k$ distinct solutions for every $k$, so $\mathcal P$ is infinite. This contradicts the finiteness of the polar divisor of an algebraic function. Hence $f$ is transcendental.
+\end{proof}
+
+\begin{lemma}[Local orders]\label{lem:local}
+Assume that $f$ is algebraic over $\F(x)$, and let $\mathcal P$ be its set of poles in $\F^\times$. Then for every $\beta\in\mathcal P$,
+\[
+v_\beta(f)=-\tfrac12,
+\]
+and $\beta$ is a simple pole of $R$.
+\end{lemma}
+
+\begin{proof}
+This is \cite[Lemma~2.1]{Kuwahara2026b}. For completeness, here is the argument. Let $M=\min_{\beta\in\mathcal P}\mu(\beta)<0$, where $\mu(\beta)$ is the minimum of $v(f)$ over the places above $\beta$. Choose $\beta$ with $\mu(\beta)=M$. If $\beta$ is not a pole of $R$, then $v(R)\ge0$ and $v(\eps f(x^2))=v(R-f^2)=2M$, so the place over $\beta^2$ has value $2M<M$, contradicting minimality. Thus $\beta$ is a pole of $R$, and if $M\ne-1/2$ the same computation produces a value $<-1/2<M$ over $\beta^2$, again a contradiction. Hence $M=-1/2$. For an arbitrary $\beta\in\mathcal P$ with $m=\mu(\beta)>-1/2$, the computation gives $\mu(\beta^{2^j})\le2^jm\to-\infty$, contradicting $\mu\ge-1/2$; and $\beta$ must be a pole of $R$, since otherwise $\mu(\beta^2)\le2m<-1/2$.
+\end{proof}
+
+\subsection{Independence of \texorpdfstring{$f$}{f} and \texorpdfstring{$f'$}{f'}}
+
+The case $m=1$ is the only place where the middle quadratic form $Q_m$ is absent. We prove it separately, by converting a hypothetical relation $f'=a(f)$ into a functional equation for the rational function $a$ and then using a rationality obstruction.
+
+\begin{lemma}[Rationality obstruction]\label{lem:obstruction}
+Let $R\in\F(x)$ be a rational function which is not a monomial in $x$. Then the functional equation
+\begin{equation}\label{eq:FE}
+2x\,a\Bigl(x^2,\frac{R(x)-Y^2}{\eps}\Bigr)
+=\frac{R'(x)-2Y\,a(x,Y)}{\eps}
+\end{equation}
+has no nonzero solution $a\in\F(x)(Y)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $a=A/B$ with $A,B\in\F[x,Y]$ coprime. Expand $a$ at $Y=\infty$ as a Laurent series
+\[
+a(x,Y)=\sum_{n\le N}c_n(x)Y^n,
+\qquad c_N\ne0.
+\]
+The left-hand side of \eqref{eq:FE} is a Laurent series in $Y$ whose powers are even (because $(R-Y^2)/\eps$ is even in $Y$), while the right-hand side contains $-2Y\,a(x,Y)$, whose powers are $n+1$. Comparing the highest powers gives $2N=N+1$, hence $N=1$. Comparing the coefficients of the odd powers then gives $c_0=c_{-2}=c_{-4}=\cdots=0$. Comparing the coefficients of $Y^0$ and $Y^{-2}$ gives
+\begin{equation}\label{eq:coeff1}
+2x\,c_1(x^2)R(x)=R'(x)-2c_{-1}(x),
+\qquad
+c_{-3}(x)=\eps^2x\,c_{-1}(x^2).
+\end{equation}
+Comparing the coefficient of $Y^{-4}$ gives
+\begin{equation}\label{eq:coeff2}
+c_{-5}(x)=\eps^2x\,R(x)\,c_{-1}(x^2),
+\end{equation}
+and comparing the coefficients of $Y^{-6},Y^{-8},Y^{-10}$ gives
+\[
+c_{-7}=\eps^2x\bigl(R^2c_{-1}(x^2)+\eps^2c_{-3}(x^2)\bigr),
+\]
+\[
+c_{-9}=\eps^2x\bigl(R^3c_{-1}(x^2)+3\eps^2R\,c_{-3}(x^2)\bigr),
+\]
+\[
+c_{-11}=\eps^2x\bigl(R^4c_{-1}(x^2)+6\eps^2R^2c_{-3}(x^2)+\eps^4c_{-5}(x^2)\bigr),
+\]
+where the arguments of $R$ and $c_{-k}$ are evaluated at $x$. Substituting $c_{-5}(x^2)=\eps^2x^2R(x^2)c_{-1}(x^4)$ into the last line exhibits the term $\eps^8x^3R(x^2)c_{-1}(x^4)$. Continuing the recursion produces $R(x^{2^i})$ with unboundedly large $i$: the poles of the coefficients $c_{-(2j+1)}$ are therefore not confined to a finite subset of $\F^\times$.
+
+We now use the fact that $a$ is rational in $Y$. If $a=A/B$ with $B=\sum_{i=0}^{e}b_i(x)Y^i$, then the coefficients $c_n(x)$ of the expansion at $Y=\infty$ satisfy a linear recurrence with coefficients in $\F(x)$ (the coefficients of $B$). Consequently the poles of all $c_n$ lie in a finite subset of $\F^\times$, namely the union of the poles of the $b_i$ and of the initial data. On the other hand, if $c_{-1}\ne0$, then the recursion \eqref{eq:coeff1}--\eqref{eq:coeff2} produces the terms $R(x^{2^i})c_{-1}(x^{2^{i+2}})$ with unboundedly large $i$. Since $R$ has a pole $\beta\in\F^\times$, the coefficient $c_{-(2j+1)}$ has poles at the $2^i$-th preimages of $\beta$, and these are infinitely many distinct points. This contradicts rationality. Hence $c_{-1}=0$, and then \eqref{eq:coeff1} gives $R'=2x\,c_1(x^2)R$. The equation $c_1(x)=x\,c_1(x^2)$ has, among rational functions, only the solutions $c_1=\alpha/x$: indeed, comparing Laurent exponents forces the only possible exponent to be $-1$. Hence $R'=2\alpha R/x$, which forces $R$ to be a single monomial in $x$. This contradicts the hypothesis. Therefore $a=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:ai1}
+In the setting of Theorem~\ref{thm:main}, $Y_0$ and $Y_1$ are algebraically independent over $\F(x)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:transc}, $Y_0=f$ is transcendental. Suppose that $Y_1=f'$ is algebraic over $\F(Y_0)$. Since $\F(Y_0)$ has transcendence degree one and $Y_1$ is algebraic over it, there is a nonzero polynomial $G\in\F(Y_0)[T]$ with $G(Y_0,Y_1)=0$. Equivalently, $f'=a(f)$ for some nonzero rational function $a\in\F(x)(Y)$.
+
+Differentiate \eqref{eq:mahler} and use $f'=a(f)$ and $f(x^2)=(R-f^2)/\eps$:
+\[
+2x\,a\Bigl(x^2,\frac{R-f^2}{\eps}\Bigr)
+=\frac{R'-2f\,a(x,f)}{\eps}.
+\]
+Since $f$ is transcendental over $\F(x)$, the substitution $Y=f$ is injective on $\F(x)(Y)$; hence $a$ satisfies the functional equation \eqref{eq:FE}. Lemma~\ref{lem:obstruction} then gives $a=0$, i.e.\ $f'=0$. But $f'=0$ would force $f\in\F[[x^p]]$, and then $f(x)^2+\eps f(x^2)\in\F[[x^p]]$. This is impossible: if $R\in\F[[x^p]]$, then $R=S(x^p)$ for some $S\in\F[[x]]$, so every pole of $R$ in $\F^\times$ has order divisible by $p$; but $R$ has a simple pole in $\F^\times$ and $p\ge3$. Contradiction.
+\end{proof}
+
+\subsection{The weight argument}
+
+We now prove the induction step for $m\ge2$. The following computation is the core of the paper.
+
+\begin{lemma}[Weight rigidity]\label{lem:weight}
+Let $m\ge2$, let $D\ge1$, and let $h\in\F[t_1,\dots,t_m]$ be a nonzero weight-homogeneous polynomial of weight $W$ (with $\operatorname{wt}(t_j)=j$), of total degree $D'$. Then
+\begin{equation}\label{eq:rigid}
+h(\tau_1,\dots,\tau_m)
+=2^{D(1-m)}x^{-mD}\,h(t_1,\dots,t_m)
+\end{equation}
+has no solution.
+\end{lemma}
+
+\begin{proof}
+Write $\tau_j=\tau_j^{(j)}+\tau_j^{<j}$ according to the weight. Since $h$ is weight-homogeneous of weight $W$, the weight-$W$ part of $h(\tau)$ is obtained by replacing each $t_j$ by $\tau_j^{(j)}$:
+\[
+\bigl[h(\tau)\bigr]^{(W)}
+=h\bigl(\tau_1^{(1)},\dots,\tau_m^{(m)}\bigr)
+=(2x)^{-W}h(2t+Q),
+\]
+where $Q=(Q_1,\dots,Q_m)$, $Q_j=\sum_{a=1}^{j-1}t_at_{j-a}$, and $Q_1=0$. Thus \eqref{eq:rigid} forces
+\begin{equation}\label{eq:rigid2}
+(2x)^{-W}h(2t+Q)=2^{D(1-m)}x^{-mD}h(t).
+\end{equation}
+Now $h(2t+Q)$ has degree at least $D'$, and its degree-$D'$ homogeneous part is $2^{D'}h(t)$, because each $Q_j$ is quadratic. Comparing the degree-$D'$ parts of \eqref{eq:rigid2} gives
+\[
+(2x)^{-W}2^{D'}=2^{D(1-m)}x^{-mD},
+\qquad\text{hence}\qquad
+W=mD\ \text{ and }\ D'=D.
+\]
+Since $W=\sum_{j=1}^{m}j\,e_j$ for the monomials $t^e$ of $h$ and $\sum_je_j=D'=D$, the equality $W=mD$ forces every monomial of $h$ to have $e_m=D$, i.e.\ $h=c\,t_m^D$ with $c\ne0$. Substituting into \eqref{eq:rigid} gives
+\[
+(2x)^{-mD}(2t_m+Q_m)^D=2^{D(1-m)}x^{-mD}t_m^D,
+\]
+equivalently $(2t_m+Q_m)^D=(2t_m)^D$. Since $m\ge2$, $Q_m\ne0$ by Lemma~\ref{lem:graded}. In a polynomial ring over a field, $(2t_m+Q_m)^D=(2t_m)^D$ with $Q_m\ne0$ is impossible: if $p\nmid D$, the difference of $D$-th powers factors as $Q_m$ times a polynomial whose value at $Q_m=0$ is $D(2t_m)^{D-1}\ne0$; if $p\mid D$, the freshman's dream gives $(2t_m+Q_m)^D=(2t_m)^D+Q_m^D$, so $Q_m^D=0$. Both alternatives contradict $Q_m\ne0$. Hence \eqref{eq:rigid} has no solution.
+\end{proof}
+
+\begin{theorem}\label{thm:induction}
+For every $n\ge0$, the series $Y_0,\dots,Y_n$ are algebraically independent over $\F(x)$.
+\end{theorem}
+
+\begin{proof}
+The case $n=0$ is Lemma~\ref{lem:transc}, and the case $n=1$ is Lemma~\ref{lem:ai1}. Let $n\ge2$ and assume that $Y_0,\dots,Y_{n-1}$ are algebraically independent. Suppose that $Y_n$ is algebraic over $K_{n-1}:=\F(Y_0,\dots,Y_{n-1})$. Let $G\in K_{n-1}[T]$ be the monic minimal polynomial of $Y_n$, of degree $d\ge1$, and write $G=G(Y_0,\dots,Y_n)$.
+
+Applying $\sigma$ to the relation $G(Y_0,\dots,Y_n)=0$ gives $\sigma(G)(\sigma(Y_0),\dots,\sigma(Y_n))=0$. By \eqref{eq:sigmam}, $\sigma(Y_n)=c_nY_n+B_n$ is linear in $Y_n$ with leading coefficient $c_n\ne0$, and $\sigma$ does not involve $Y_n$ in the other variables. Hence $\sigma(G)\in K_{n-1}[Y_n]$ has degree $d$ in $Y_n$ and leading coefficient $c_n^d$. Since both $G$ and $\sigma(G)$ vanish at $Y_n$ and have the same degree, and $G$ is the monic minimal polynomial, we obtain the eigenrelation
+\begin{equation}\label{eq:eigen}
+\sigma(G)=c_n^d\,G.
+\end{equation}
+
+Here and below, the total degree of an element of $\F(Y_0,\dots,Y_n)$ is its degree for the monomial valuation $v_Y$ with $v_Y(Y_j)=1$ and $v_Y(x)=0$; it is computed on numerator and denominator and is additive, and the associated graded is the ring of homogeneous polynomials in $Y_0,\dots,Y_n$ with coefficients in $\F$. Let $D:=v_Y(G)$ and let $H$ be the leading homogeneous form of $G$. The leading form of $\sigma(G)$ has degree $2D$, because each $\sigma(Y_j)$ has quadratic leading part $q_j$ and the forms $q_0,\dots,q_n$ are algebraically independent: their Jacobian with respect to $Y_0,\dots,Y_n$ is triangular with diagonal entries $\partial q_j/\partial Y_j=c_j\ne0$ (the same computation as in Lemma~\ref{lem:jac}). The leading form of $c_n^dG$ has degree $d+D$, because $c_n$ is linear in $Y_0$. Comparing \eqref{eq:eigen} at top degree gives $2D=d+D$, hence $D=d$.
+
+Now write $H=Y_0^D\,h(t_1,\dots,t_n)$ with $h\in\F[t_1,\dots,t_n]$ of total degree at most $D$ (every monomial of $H$ has the form $Y_0^{D-|e|}Y^e$), and decompose $h$ into weight-homogeneous components. Let $W$ be the largest weight occurring in $h$, and let $h_W$ be the corresponding component. The weight-$W$ part of $H(q)$ is obtained by replacing $Y_j$ by its quadratic leading part $q_j=-\eps^{-1}Y_0^2\tau_j$; using $H(q)=c_n^dH$ and the normalization, we obtain
+\[
+h_W(\tau_1,\dots,\tau_n)=2^{D(1-n)}x^{-nD}\,h_W(t_1,\dots,t_n).
+\]
+This is \eqref{eq:rigid} with $m=n$. Lemma~\ref{lem:weight} (applied with $D'=\deg h_W\le D$) then gives a contradiction: the comparison forces $\deg h_W=D$, $W=nD$, and $h_W=c\,t_n^D$, after which the middle quadratic form $Q_n\ne0$ (which is present because $n\ge2$) is impossible.
+
+Therefore no such $G$ exists, and $Y_0,\dots,Y_n$ are algebraically independent.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Theorem~\ref{thm:induction} says that every finite subfamily $\{D^{[0]}f,\dots,D^{[n]}f\}$ is algebraically independent; hence the whole family is.
+\end{proof}
+
+%======================================================================
+\section{Hypertranscendence over \texorpdfstring{$\C(z)$}{C(z)}}\label{sec:Cz}
+%======================================================================
+
+\subsection{Descent of relations to \texorpdfstring{$\Q$}{Q}}
+
+We begin with a linear-algebra lemma that lets us replace complex coefficients by rational ones. This is the step that makes the reduction modulo $p$ legitimate in all orders.
+
+\begin{lemma}\label{lem:descent}
+Let $F\in\Z[[z]]$, let $r\ge0$, and suppose that there is a nonzero polynomial $P\in\C[z,Y_0,\dots,Y_r]$ such that
+\[
+P\bigl(z,F,F',\dots,F^{(r)}\bigr)=0.
+\]
+Then there is a nonzero polynomial $P_0\in\Q[z,Y_0,\dots,Y_r]$ with the same property.
+\end{lemma}
+
+\begin{proof}
+Since $F\in\Z[[z]]$, all derivatives $F^{(j)}$ have integer coefficients: indeed $F^{(j)}=\sum_n n(n-1)\cdots(n-j+1)f_nz^{n-j}$ and $n(n-1)\cdots(n-j+1)\in\Z$. Fix a degree bound $N$ and a truncation order $M$, and consider the $\Q$-linear map
+\[
+\Phi_{N,M}(P)
+:=\bigl(\text{first }M\text{ Taylor coefficients of }P(z,F,\dots,F^{(r)})\bigr)
+\in\Q^M .
+\]
+The matrix of $\Phi_{N,M}$ has rational entries. A nonzero polynomial $P$ of degree $\le N$ with $P(z,F,\dots,F^{(r)})=0$ belongs to the kernel of $\Phi_{N,M}$ for every $M$. A linear system with rational coefficients has a basis of solutions over $\Q$; hence, for $M$ large enough that the kernel stabilizes, there is a nonzero $P_0\in\Q[z,Y_0,\dots,Y_r]$ of degree $\le N$ in the kernel. This $P_0$ annihilates $F$ to order $M$; taking $M\to\infty$ along a sequence of truncations and using a diagonal argument (or simply taking the limit of a bounded-degree sequence) yields a nonzero rational polynomial annihilating $F$ identically.
+\end{proof}
+
+\begin{remark}
+The lemma is the formal reason why hypertranscendence over $\C(z)$ is equivalent to hypertranscendence over $\Q(z)$ for series with rational coefficients. It is the ``$\C\to\Q$'' step used in \S\ref{sec:Cz}.
+\end{remark}
+
+\subsection{The change of variables \texorpdfstring{$Y_j=j!Z_j$}{Yj = j! Zj}}
+
+Let $P_0\in\Q[z,Y_0,\dots,Y_r]$ be a nonzero polynomial with $P_0(z,F_A,F_A',\dots,F_A^{(r)})=0$. Define
+\begin{equation}\label{eq:tildeP}
+\widetilde P_0(z,Z_0,\dots,Z_r)
+:=P_0(z,0!\,Z_0,1!\,Z_1,\dots,r!\,Z_r).
+\end{equation}
+Since $j!\in\Q^\times$ for every $j$, the linear change of variables $Y_j=j!Z_j$ is invertible over $\Q$, so $\widetilde P_0\ne0$. Moreover, $F_A^{(j)}=j!\,D^{[j]}F_A$, hence
+\begin{equation}\label{eq:tildePzero}
+\widetilde P_0\bigl(z,D^{[0]}F_A,\dots,D^{[r]}F_A\bigr)=0.
+\end{equation}
+The point of this change of variables is that it is performed \emph{before} reducing modulo $p$: each monomial acquires a positive integer factor $j!$, so no monomial is killed by the reduction merely because its Hasse order is at least $p$.
+
+\subsection{Reduction modulo \texorpdfstring{$p$}{p}}
+
+Choose a number field $L$ containing the coefficients of $\widetilde P_0$, and a prime $\mathfrak p$ of $L$ above $p$. After multiplying $\widetilde P_0$ by a common denominator, we may assume $\widetilde P_0\in\mathcal O_L[z,Z_0,\dots,Z_r]$. Let $v_{\mathfrak p}$ be the normalised valuation, and put
+\[
+v:=\min\bigl\{v_{\mathfrak p}(c):c\text{ is a nonzero coefficient of }\widetilde P_0\bigr\},
+\qquad
+Q:=p^{-v}\widetilde P_0\in\mathcal O_L[z,Z_0,\dots,Z_r].
+\]
+By construction, at least one coefficient of $Q$ is a $\mathfrak p$-adic unit. Reducing modulo $\mathfrak p$ gives a nonzero polynomial
+\[
+\overline Q\in\F_p[z,Z_0,\dots,Z_r]\setminus\{0\}.
+\]
+Since $F_A\in\Z[[z]]$, its Hasse derivatives $D^{[j]}F_A$ have integer coefficients, and reduction modulo $p$ commutes with $D^{[j]}$. Therefore \eqref{eq:tildePzero} reduces to
+\[
+\overline Q\bigl(z,D^{[0]}f,\dots,D^{[r]}f\bigr)=0
+\qquad\text{in }\F_p[[z]],
+\]
+where $f:=F_A\bmod p$. This is a nonzero polynomial relation over $\F_p(z)\subseteq\F(x)$ among the Hasse derivatives of $f$, contradicting Theorem~\ref{thm:main}.
+
+\subsection{Verification of the Mahler equation}
+
+It remains to check that the reduction $f=F_A\bmod p$ satisfies \eqref{eq:mahler} with a suitable $\eps$ and $R$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:Cz}]
+Let $f=F_A\bmod p=\sum_{a\in A}z^a\in\F_p[[z]]$, so that
+\[
+f(z)^2=\sum_{n\ge0}r_A(n)z^n.
+\]
+Put $\eps:=2-c\in\F_p^\times$. For $n\ge n_0$ with $n\notin2A$,
+\[
+[z^n]\bigl(f(z)^2+\eps f(z^2)\bigr)=r_A(n)\equiv2\pmod p,
+\]
+while for $n=2a\in2A$ with $2a\ge n_0$,
+\[
+[z^n]\bigl(f(z)^2+\eps f(z^2)\bigr)=r_A(2a)+\eps\equiv c+(2-c)=2\pmod p.
+\]
+Hence
+\[
+f(z)^2+\eps f(z^2)=\frac{2}{1-z}+P(z)
+\]
+for some polynomial $P\in\F_p[z]$ of degree $<n_0$. The rational function $R(z):=2/(1-z)+P(z)$ has the simple pole $z=1$ in $\F_p^\times$, and all of its poles in $\F_p^\times$ are simple. Theorem~\ref{thm:main} therefore applies and shows that the Hasse derivatives of $f$ are algebraically independent over $\F_p(z)$.
+
+Now suppose, for contradiction, that $F_A$ is not hypertranscendental over $\C(z)$. Then there is a nonzero $P\in\C[z,Y_0,\dots,Y_r]$ annihilating $F_A$ and its first $r$ derivatives. By Lemma~\ref{lem:descent} we may take $P\in\Q[z,Y_0,\dots,Y_r]$. The change of variables \eqref{eq:tildeP} produces a nonzero $\widetilde P\in\Q[z,Z_0,\dots,Z_r]$ annihilating the Hasse derivatives $D^{[0]}F_A,\dots,D^{[r]}F_A$. Clearing denominators and reducing modulo $p$ as in \S\ref{sec:Cz} produces a nonzero polynomial over $\F_p$ annihilating the Hasse derivatives of $f$, contradicting Theorem~\ref{thm:main}. Hence $F_A$ is hypertranscendental over $\C(z)$.
+\end{proof}
+
+\begin{remark}[Why the order restriction disappears]
+In the naive reduction, a differential equation of order $r\ge p$ becomes
+\[
+P\bigl(z,f,f',\dots,f^{(r)}\bigr)=0
+\longmapsto
+P\bigl(z,f,0,\dots,0\bigr)=0\pmod p,
+\]
+which may be the zero polynomial even when $P\ne0$. The change of variables $Y_j=j!Z_j$ over $\Q$ is invertible in characteristic zero, so $\widetilde P\ne0$; only after this step do we reduce modulo $p$, where $\widetilde P$ may well have coefficients divisible by $p$, but the normalisation $Q=p^{-v}\widetilde P$ guarantees that at least one coefficient survives. This is the positive-characteristic counterpart of the classical fact that hypertranscendence is a property of the differential field generated by the function.
+\end{remark}
+
+%======================================================================
+\section{Computational verification}\label{sec:computations}
+%======================================================================
+
+The accompanying script \texttt{verify\_paper4.py} performs the following exact checks over $\F_3$, with $N=260$ coefficients, $\eps=1$, and $R=2/(1-x)$.
+
+\begin{enumerate}
+\item \emph{Recurrence.} The identity \eqref{eq:recm} is verified for $m=1,\dots,7$; all seven cases pass.
+\item \emph{Triangularity and Jacobian.} In SymPy, the triangular form \eqref{eq:triangular} is checked for $j=0,\dots,4$, and the determinant formula \eqref{eq:jac} is checked for $n=1,2,3$.
+\item \emph{Graded map.} The top-weight part of $\tau_j$ is checked against $(2x)^{-j}(2t_j+Q_j)$ for $j=1,\dots,4$; the script also records
+\[
+\tau_2=\frac{t_1^2+2t_2}{4x^2}-\frac{t_1}{4x^3},
+\qquad
+\tau_3=\frac{2t_3+2t_1t_2}{8x^3}-\frac{t_1^2+2t_2}{8x^4}+\frac{t_1}{8x^5}.
+\]
+\item \emph{Independence ranks.} Over $\F_3$, the following ranks are obtained:
+\[
+\begin{array}{ll}
+\text{non-}D\text{-finite test }(j\le7,\ \deg\le15): & 128/128,\\
+(f,f')\text{ total degree }\le4,\ \text{coeff.\ degree}\le8: & 135/135,\\
+(D^{[0]},\dots,D^{[3]})\text{ total degree }\le2,\ \text{coeff.\ degree}\le10: & 165/165.
+\end{array}
+\]
+Full rank is the numerical shadow of Theorem~\ref{thm:main}.
+\item \emph{The reduction in Theorem~\ref{thm:Cz}.} For the toy example $P=Y_3^2-zY_4$ and $p=3$, the substitution $Y_j=j!Z_j$ gives $\widetilde P=36Z_3^2-24zZ_4$, whose coefficients have $3$-adic valuation $2$; after dividing by $9$ and reducing, one obtains $4Z_3^2-\frac{8}{3}zZ_4\equiv Z_3^2\pmod3$, which is nonzero. This illustrates the normalisation step of \S\ref{sec:Cz}.
+\end{enumerate}
+
+The script is deterministic and uses only integer arithmetic (plus SymPy for the symbolic identities). It can be run with \texttt{python verify\_paper4.py}.
+
+%======================================================================
+\begin{thebibliography}{9}
+%======================================================================
+
+\bibitem{AlloucheShallit2003}
+J.-P.~Allouche and J.~Shallit,
+\emph{Automatic Sequences: Theory, Applications, Generalizations},
+Cambridge University Press, Cambridge, 2003.
+
+\bibitem{Christol1980}
+G.~Christol, T.~Kamae, M.~Mend\`es France, and G.~Rauzy,
+\emph{Suites automatiques et s\'eries alg\'ebriques},
+C. R. Acad. Sci. Paris S\'er. A-B \textbf{291} (1980), no.~8, A443--A446.
+
+\bibitem{DreyfusHardouin2016}
+T.~Dreyfus and C.~Hardouin,
+\emph{Hypertranscendence of solutions of Mahler equations},
+J. Eur. Math. Soc. (JEMS) \textbf{20} (2018), no.~9, 2209--2238.
+
+\bibitem{Kuwahara2026a}
+M.~Kuwahara,
+\emph{An unconditional lower bound $\limsup r_A(n)\ge8$ for asymptotic additive bases of order~$2$},
+Preprint (2026), \url{https://github.com/pxawtyy/math}.
+
+\bibitem{Kuwahara2026b}
+M.~Kuwahara,
+\emph{Full algebraic independence and Mahler transcendence for additive bases over $\F_p$},
+Preprint (2026), \url{https://github.com/pxawtyy/math}.
+
+\bibitem{Nishioka1996}
+K.~Nishioka,
+\emph{Mahler Functions and Transcendence},
+Lecture Notes in Mathematics \textbf{1631}, Springer, Berlin, 1996.
+
+\end{thebibliography}
+
+\end{document}
