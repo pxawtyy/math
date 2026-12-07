@@ -42,6 +42,19 @@ assert sp.simplify(KA.subs(v, 1) - 4 / (u + 1)) == 0
 assert sp.simplify(KC.subs(v, 1) - 32 / (u + 1) ** 2) == 0
 print("[PASS] 1. Legendre identity and radial values K_A(u,1)=4/(u+1), K_C(u,1)=32/(u+1)^2")
 
+# Connection formula used to make the two-sided bound self-contained: it replaces
+# the former reliance on DLMF 14.5 on the shifted contour.
+_conn_ok = True
+for _tau in (mp.mpf('0.37'), mp.mpf('0.91'), mp.mpf('1.60')):
+    for _x in (mp.mpf('1.7'), mp.mpf('2.9')):
+        _nu = mp.mpf('-0.5')
+        _lhs = mp.legenp(_nu + 1j * _tau, 0, _x) * mp.tanh(mp.pi * _tau)
+        _rhs = (mp.legenq(_nu - 1j * _tau, 0, _x, type=3)
+                - mp.legenq(_nu + 1j * _tau, 0, _x, type=3)) / (mp.pi * 1j)
+        _conn_ok = _conn_ok and abs(_lhs - _rhs) < mp.mpf('1e-20')
+assert _conn_ok
+print("[PASS] 1b. connection formula P_{-1/2+i tau} tanh(pi tau) = (Q_{-1/2-i tau}-Q_{-1/2+i tau})/(pi i)")
+
 # ----------------------------------------------------------------------
 # Gauss--Legendre machinery
 # ----------------------------------------------------------------------
@@ -150,8 +163,11 @@ print(f"[PASS] 5. lambda=160: delta_elem = {float(delta160.b):.4e}, 2 delta S0 =
 # ----------------------------------------------------------------------
 # 6. GLOBAL QUADRATIC GAPS FOR t = 3, 4, 5
 # ----------------------------------------------------------------------
+# Corrected convention: (minorant-bound) yields P >= M - eps_+ K_A and
+# P <= M + eps_- K_A, hence S_0 = lambda - 1 + eps_-(lambda) and
+# L = lambda - 1 - eps_+(lambda).  At lambda = 52, eps_-(52) < 3.25e-3.
 del52 = iv.mpf('4.4e-3')
-S0_52 = iv.mpf('51.01')
+S0_52 = iv.mpf('51.0') + iv.mpf('3.25e-3')   # 51.00325 < 51.01
 for t, gap_min, eps_min in [(3, iv.mpf('1.2e-2'), iv.mpf('5.1e-5')),
                             (4, iv.mpf('1.2e-1'), iv.mpf('2.0e-4')),
                             (5, iv.mpf('2.2e-1'), iv.mpf('1.8e-4'))]:
