@@ -2,3 +2,4 @@ import Erdos28.QuadrupleIdentities
 import Erdos28.ContinuousKernel
 import Erdos28.WindowReduction
 import Erdos28.SpectralContradiction
+import Erdos28.HyperbolicHierarchy
