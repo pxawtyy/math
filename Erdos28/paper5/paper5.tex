@@ -110,6 +110,8 @@ For mixed zeros we can say more: the Hasse--Schmidt derivatives of the even part
 Let $p\ge3$, let $\eps=(\eps_0,0)$ or $(0,\eps_1)$ with $\eps_0\eps_1\ne0$, and let $f=f_0(x^2)+xf_1(x^2)$ be a solution of \eqref{eq:main} with $M=2$. Then the Hasse--Schmidt derivatives $D^{[0]}f_0,D^{[1]}f_0,\dots$ are algebraically independent over $\F(y)$; the same holds for $f_1$.
 \end{theorem}
 
+For $\eps_0\eps_1\ne0$ the descent along the tower of iterates $y\mapsto y^2$ gives a partial result in the same direction: the minimal polynomial of the first Hasse--Schmidt derivative cannot drop degree over $K_1=\F(y,f_0,f_0(y^2))$ (Theorem~\ref{thm:descent}). The two cases that remain open in this range are described in Remark~\ref{rem:mgeq2}.
+
 For $M=3$ all patterns can be treated, at the cost of restricting to $p\ge5$.
 
 \begin{theorem}[Period three]\label{thm:C}
@@ -406,6 +408,88 @@ Let $A\subseteq\N$ be such that $\one_A$ satisfies the mixed-zero pattern modulo
 This is the reduction of \cite[{\S}5]{Kuwahara2026c}: reduction modulo $p$ of an algebraic differential equation of order $m$ gives a Hasse--Schmidt relation among $D^{[0]}f,\dots,D^{[m]}f$, contradicting Theorem~\ref{thm:Bhs}.
 \end{proof}
 
+\subsection{The tower of iterates and the \texorpdfstring{$K_1$}{K1}-factored subcase}\label{sec:tower}
+
+We keep $M=2$, assume $\eps_0\eps_1\ne0$, and write $U:=f_0$ and $\sigma(g)(y):=g(y^2)$. Equation \eqref{eq:C0} becomes
+\begin{equation}\label{eq:C0U}
+U^2+\frac{yR_1^2}{4U^2}+\eps_0\,\sigma(U)+\frac{\eps_1\,yR_1(y^2)}{2\sigma(U)}=R_0,
+\end{equation}
+and, after multiplication by $\sigma(U)$,
+\begin{equation}\label{eq:quadU}
+\eps_0\,\sigma(U)^2-S(y,U)\,\sigma(U)+\frac{\eps_1}{2}yR_1(y^2)=0,
+\qquad
+S(y,U):=R_0(y)-U^2-\frac{yR_1(y)^2}{4U^2}.
+\end{equation}
+The discriminant of \eqref{eq:quadU} is
+\begin{equation}\label{eq:DeltaU}
+\Delta_0:=S(y,U)^2-2\eps_0\eps_1\,yR_1(y^2).
+\end{equation}
+Put $K_n:=\F(y,U,\sigma(U),\dots,\sigma^n(U))$ and $K_\infty:=\bigcup_{n\ge0}K_n$.
+
+\begin{lemma}[Tower]\label{lem:tower}
+Assume that $U$ is transcendental over $\F(y)$, that $\eps_0\eps_1\ne0$, and that $R_0$ and $R_1$ have no poles in $\overline\F_p^\times\setminus\{1\}$, with a simple pole of $R_1$ at $1$. Then $[K_{n+1}:K_n]=2$ for every $n\ge0$. Moreover $\sigma(K_n)\cap K_n=\sigma(K_{n-1})$ for every $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+Fix $n\ge0$ and let $\zeta\in\overline\F_p^\times$ be a primitive $2^{n+1}$-th root of unity, so that $\zeta^{2^k}\ne1$ for $0\le k\le n$ and $\zeta^{2^{n+1}}=1$. Let $v_\zeta$ be the Gauss valuation of $K_0=\F(y,U)$ with $v_\zeta(y-\zeta)=1$ and $v_\zeta(U)=0$, so that the residue $t_0$ of $U$ is transcendental over $\F_p$.
+
+We construct places $w_k$ of $K_k$ above $v_\zeta$ with $e(w_k\mid v_\zeta)=1$, $w_k(\sigma^k(U))=0$ and transcendental residue $t_k$, for $k=0,\dots,n$. For $k=0$ take $w_0=v_\zeta$ and $t_0=\bar U$. Suppose that $w_k$ is constructed. Applying $\sigma^k$ to \eqref{eq:quadU}, the element $\sigma^{k+1}(U)$ satisfies the quadratic
+\[
+\eps_0 Z^2-S(y^{2^k},\sigma^k(U))\,Z+\frac{\eps_1}{2}y^{2^k}R_1(y^{2^{k+1}})=0
+\]
+over $K_k$, whose discriminant is
+\[
+\Delta_k(\zeta)=S(\zeta^{2^k},t_k)^2-2\eps_0\eps_1\,\zeta^{2^k}R_1(\zeta^{2^{k+1}}).
+\]
+Here the residue field is $\overline\F_p(t_k)$. If $k<n$, then $\zeta^{2^{k+1}}\ne1$, so all coefficients are finite. If $R_1(\zeta^{2^{k+1}})\ne0$, then $\Delta_k(\zeta)$ has leading term $t_k^4$ (because $S(\zeta^{2^k},t_k)=-t_k^2+O(t_k^{-2})$), hence is nonzero; since $p\ne2$ the reduced quadratic is separable, so $e=1$. If $R_1(\zeta^{2^{k+1}})=0$, the reduced quadratic factors as $Z\bigl(\eps_0Z-S(\zeta^{2^k},t_k)\bigr)$; the nonzero root $S(\zeta^{2^k},t_k)/\eps_0$ is transcendental, and again $e=1$. In both cases the residue $t_{k+1}$ of $\sigma^{k+1}(U)$ is a root of the reduced quadratic, hence transcendental over $\F_p$.
+
+At $k=n$ we have $\zeta^{2^n}=-1\ne1$, so $S(\zeta^{2^n},t_n)$ is finite, while $\zeta^{2^{n+1}}=1$ and $R_1$ has a simple pole at $1$; therefore $w_n(\Delta_n(\zeta))=\min(0,-1)=-1$. Since the value group of $K_n$ is $\Z$, the two roots of the quadratic have valuation $-\tfrac12$, so neither lies in $K_n$: the quadratic is irreducible and $[K_{n+1}:K_n]=2$.
+
+Finally, $\sigma$ is injective and $\sigma(K_n)=\sigma(K_{n-1})(\sigma^{n+1}(U))$ with $\sigma^{n+1}(U)\notin K_n$ by what was just proved. Hence $\sigma(K_n)$ and $K_n$ are distinct quadratic extensions of $\sigma(K_{n-1})$, and their intersection is $\sigma(K_{n-1})$.
+\end{proof}
+
+\begin{theorem}[Descent]\label{thm:descent}
+Under the hypotheses of Lemma~\ref{lem:tower}, let $Y_1:=D^{[1]}U$ be the first Hasse--Schmidt derivative of $U$ with respect to $y$. Then the minimal polynomial of $Y_1$ over $K_\infty$ belongs to $K_0[T]$. Equivalently, the minimal polynomial of $Y_1$ over $K_0$ remains irreducible over $K_1$ and over $K_\infty$; in particular the $K_1$-factored subcase does not occur.
+\end{theorem}
+
+\begin{proof}
+Differentiating \eqref{eq:quadU} with respect to $y$, and using $\sigma(U)'=2y\,\sigma(Y_1)$ and $U'=Y_1$, gives an identity
+\[
+A\,Y_1+B\,\sigma(Y_1)=D
+\]
+with $A,B,D\in K_1$. Here $A=2U-\frac{yR_1(y)^2}{2U^3}\ne0$: otherwise $U^4\in\F(y)$, contradicting the transcendence of $U$. Likewise $B\ne0$: otherwise $S=2\eps_0\sigma(U)$, so $\sigma(U)=S/(2\eps_0)\in K_0$, contradicting $[K_1:K_0]=2$ from Lemma~\ref{lem:tower}. Hence
+\begin{equation}\label{eq:sigmaY1}
+\sigma(Y_1)=\alpha Y_1+\beta,
+\qquad
+\alpha:=-A/B\in K_1^\times,\quad \beta:=D/B\in K_1.
+\end{equation}
+Let $H_\infty(T)=\sum_{j=0}^d c_jT^j\in K_\infty[T]$ be the monic minimal polynomial of $Y_1$ over $K_\infty$, and choose $n\ge0$ minimal with $c_0,\dots,c_d\in K_n$. Applying $\sigma$ to $H_\infty(Y_1)=0$ and using \eqref{eq:sigmaY1},
+\[
+P(T):=\alpha^{-d}(\sigma H_\infty)(\alpha T+\beta)
+\]
+is a monic polynomial of degree $d$ over $K_\infty$ with $P(Y_1)=0$; by minimality $P=H_\infty$. Substituting $T=(V-\beta)/\alpha$ gives the polynomial identity
+\begin{equation}\label{eq:eigenH}
+(\sigma H_\infty)(V)=\alpha^d\,H_\infty\!\left(\frac{V-\beta}{\alpha}\right).
+\end{equation}
+Suppose that $n\ge1$. Since $K_1\subseteq K_n$, the coefficients $c_j$ and $\alpha,\alpha^{-1},\beta$ all belong to $K_n$; hence the right-hand side of \eqref{eq:eigenH} lies in $K_n[V]$. The coefficient of $V^j$ on the left-hand side is $\sigma(c_j)\in\sigma(K_n)$, so
+\[
+\sigma(c_j)\in\sigma(K_n)\cap K_n=\sigma(K_{n-1})
+\]
+by Lemma~\ref{lem:tower}. Since $\sigma$ is injective, $c_j\in K_{n-1}$ for every $j$, contradicting the minimality of $n$. Therefore $n=0$, i.e.\ $H_\infty\in K_0[T]$. A polynomial over $K_0$ that is irreducible over $K_\infty\supseteq K_1$ is irreducible over $K_0$, so the minimal polynomial over $K_0$ remains irreducible over $K_1$.
+\end{proof}
+
+\begin{remark}\label{rem:mgeq2}
+Theorem~\ref{thm:descent} eliminates the subcase in which the minimal polynomial of $D^{[1]}f_0$ drops degree over $K_1$. Two steps remain for full hypertranscendence in the case $\eps_0\eps_1\ne0$. First, the terminal case $n=0$ of the descent: here $H\in K_0[T]$ and
+\[
+(\sigma H)(\alpha T+\beta)=\alpha^{d}H(T).
+\]
+Writing $H=T^d+c_{d-1}T^{d-1}+\cdots$ and comparing coefficients of $T^{d-1}$ gives
+\[
+d\beta+\sigma(c_{d-1})=\alpha c_{d-1}.
+\]
+If $p\nmid d$ this determines $\beta$; if $p\mid d$ it reduces to $\sigma(c_{d-1})=\alpha c_{d-1}$, so $\alpha\in K_0$ whenever $c_{d-1}\ne0$ and the affine action degenerates into the Frobenius dynamics. A parity argument in the degree $d$, the exact analogue of the $p\mid d$ alternative of \cite[Lemma~A]{Kuwahara2026c}, is still required to exclude this terminal case. Second, the passage to the higher Hasse--Schmidt derivatives $D^{[m]}f_0$, $m\ge2$; the tower supplies the same valuation control at the place $y=-1$ that is used there, but the reduction of the higher recursion is not carried out here (see \S\ref{sec:open}).
+\end{remark}
+
 %======================================================================
 \section{Period three}\label{sec:three}
 %======================================================================
@@ -511,7 +595,7 @@ Two statements of Table~\ref{tab:status} are not proved here.
 
 \emph{Even periods.} Let $M\ge4$ be even with $p\nmid M$ and let $\eps$ be nowhere zero. Theorem~\ref{thm:G} gives transcendence and Lemma~\ref{lem:universal} gives non-$k$-Mahlerianity for $k=2^ap^b$, but algebraic independence of $\{f(x^u):\gcd(u,2Mp)=1\}$ is open. The obstruction is the one isolated in \S\ref{sec:two}: for even $M$ the substitution $y\mapsto y^2$ does not preserve $L(f_j(y),f_j(-y))$, so the Gauss isometry of Lemma~\ref{lem:nonram} cannot be applied componentwise. The monodromy argument of Lemma~\ref{lem:monodromy}, which handles $M=2$ by comparing the two square roots $\pm\beta$, is the natural candidate; carrying it out for $M\ge4$ requires controlling the $M$-th roots of unity simultaneously.
 
-\emph{Hypertranscendence.} For $M=2$ with $\eps_0\eps_1\ne0$, the Hasse--Schmidt derivatives of $f_0$ are known to be independent modulo the two remaining algebraic subcases of \cite[{\S}4]{Kuwahara2026c}: the case where $D^{[1]}f_0$ is algebraic of degree $d>1$ over $\F(y,f_0,f_0(y^2))$. The mixed-zero cases are settled by Theorem~\ref{thm:Bhs}.
+\emph{Hypertranscendence.} For $M=2$ with $\eps_0\eps_1\ne0$, Theorem~\ref{thm:descent} removes the $K_1$-factored subcase: the minimal polynomial of $D^{[1]}f_0$ cannot drop degree over $K_1$. What remains is (i) the terminal case $n=0$, where $H\in K_0[T]$ and $(\sigma H)(\alpha T+\beta)=\alpha^dH(T)$; the coefficient identity $d\beta+\sigma(c_{d-1})=\alpha c_{d-1}$ isolates the $p\mid d$ degeneration, but the parity argument excluding it has yet to be supplied, and (ii) the passage to the higher Hasse--Schmidt derivatives $D^{[m]}f_0$, $m\ge2$. The mixed-zero cases are settled by Theorem~\ref{thm:Bhs}.
 
 %======================================================================
 \appendix
