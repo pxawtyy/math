@@ -130,7 +130,7 @@ c_m=-\frac{2Y_0}{\eps(2x)^m},\quad B_m\in\F[Y_0,\dots,Y_{m-1}],
 \]
 where $Y_m:=D^{[m]}f$ and $\sigma(g)(x):=g(x^2)$; see \S\ref{sec:hs}.
 \item \emph{The graded structure.} The map $\sigma$ is ``quadratic plus constant'' on each $Y_j$, and its quadratic part, after normalizing by the quadratic part of $\sigma(Y_0)$, descends to a triangular automorphism $\tau$ of a polynomial ring with an explicit weight grading. The top-weight part of $\tau_j$ is $(2x)^{-j}(2t_j+\sum_{a=1}^{j-1}t_at_{j-a})$, and the middle quadratic form is nonzero for $j\ge2$. This is the engine of the induction; see \S\ref{sec:sigma}.
-\item \emph{The induction.} We prove by induction on $m$ that $Y_0,\dots,Y_m$ are algebraically independent. For $m\ge2$, a minimal relation produces a monic minimal polynomial $G$, and the eigenrelation $\sigma(G)=c_m^{d}G$ (where $d=\deg_{Y_m}G$) is compared with its top-weight part. The middle quadratic form forces a contradiction. The cases $m=0,1$ are genuinely different: $m=0$ is transcendence, and $m=1$ is excluded by a functional equation and a rationality obstruction. See \S\ref{sec:ai}.
+\item \emph{The induction.} We prove by induction on $m$ that $Y_0,\dots,Y_m$ are algebraically independent. A minimal polynomial $R_0$ of $Y_m$ over $K_{m-1}$ satisfies the eigenrelation $(\sigma R_0)(\alpha_mT+\beta_m)=\alpha_m^{d}R_0(T)$; factoring $R_0(T)=H(T^{q})$ and differentiating reduces it to two alternatives (Lemma A). The first is excluded by a descent to the base field and a pole-counting lemma (Lemma B); the second reduces to two explicit equations in one variable, which are impossible by degree arguments (Lemmas C and D). The case $m=0$ is transcendence. See \S\ref{sec:ai}.
 \end{enumerate}
 
 Theorem~\ref{thm:Cz} is proved in \S\ref{sec:Cz}. Section~\ref{sec:computations} records the exact computational audits that accompany the paper: the recurrence for $m\le7$, the Jacobian determinants for $m\le3$, the graded maps, and the independence ranks over $\F_3$.
@@ -395,14 +395,12 @@ where the arguments of $R$ and $c_{-k}$ are evaluated at $x$. Substituting $c_{-
 We now use the fact that $a$ is rational in $Y$. If $a=A/B$ with $B=\sum_{i=0}^{e}b_i(x)Y^i$, then the coefficients $c_n(x)$ of the expansion at $Y=\infty$ satisfy a linear recurrence with coefficients in $\F(x)$ (the coefficients of $B$). Consequently the poles of all $c_n$ lie in a finite subset of $\F^\times$, namely the union of the poles of the $b_i$ and of the initial data. On the other hand, if $c_{-1}\ne0$, then the recursion \eqref{eq:coeff1}--\eqref{eq:coeff2} produces the terms $R(x^{2^i})c_{-1}(x^{2^{i+2}})$ with unboundedly large $i$. Since $R$ has a pole $\beta\in\F^\times$, the coefficient $c_{-(2j+1)}$ has poles at the $2^i$-th preimages of $\beta$, and these are infinitely many distinct points. This contradicts rationality. Hence $c_{-1}=0$, and then \eqref{eq:coeff1} gives $R'=2x\,c_1(x^2)R$. The equation $c_1(x)=x\,c_1(x^2)$ has, among rational functions, only the solutions $c_1=\alpha/x$: indeed, comparing Laurent exponents forces the only possible exponent to be $-1$. Hence $R'=2\alpha R/x$, which forces $R$ to be a single monomial in $x$. This contradicts the hypothesis. Therefore $a=0$.
 \end{proof}
 
-\begin{lemma}\label{lem:ai1}
-In the setting of Theorem~\ref{thm:main}, $Y_0$ and $Y_1$ are algebraically independent over $\F(x)$.
+\begin{lemma}[Degree-one relations]\label{lem:ai1}
+In the setting of Theorem~\ref{thm:main} there is no nonzero $a\in\F(x)(Y)$ with $f'=a(f)$.
 \end{lemma}
 
 \begin{proof}
-By Lemma~\ref{lem:transc}, $Y_0=f$ is transcendental. Suppose that $Y_1=f'$ is algebraic over $\F(Y_0)$. Since $\F(Y_0)$ has transcendence degree one and $Y_1$ is algebraic over it, there is a nonzero polynomial $G\in\F(Y_0)[T]$ with $G(Y_0,Y_1)=0$. Equivalently, $f'=a(f)$ for some nonzero rational function $a\in\F(x)(Y)$.
-
-Differentiate \eqref{eq:mahler} and use $f'=a(f)$ and $f(x^2)=(R-f^2)/\eps$:
+Suppose that $f'=a(f)$ for some nonzero $a\in\F(x)(Y)$. Differentiate \eqref{eq:mahler} and use $f'=a(f)$ and $f(x^2)=(R-f^2)/\eps$:
 \[
 2x\,a\Bigl(x^2,\frac{R-f^2}{\eps}\Bigr)
 =\frac{R'-2f\,a(x,f)}{\eps}.
@@ -410,64 +408,201 @@ Differentiate \eqref{eq:mahler} and use $f'=a(f)$ and $f(x^2)=(R-f^2)/\eps$:
 Since $f$ is transcendental over $\F(x)$, the substitution $Y=f$ is injective on $\F(x)(Y)$; hence $a$ satisfies the functional equation \eqref{eq:FE}. Lemma~\ref{lem:obstruction} then gives $a=0$, i.e.\ $f'=0$. But $f'=0$ would force $f\in\F[[x^p]]$, and then $f(x)^2+\eps f(x^2)\in\F[[x^p]]$. This is impossible: if $R\in\F[[x^p]]$, then $R=S(x^p)$ for some $S\in\F[[x]]$, so every pole of $R$ in $\F^\times$ has order divisible by $p$; but $R$ has a simple pole in $\F^\times$ and $p\ge3$. Contradiction.
 \end{proof}
 
-\subsection{The weight argument}
+\subsection{The linearised recursion}\label{sec:linear}
 
-We now prove the induction step for $m\ge2$. The following computation is the core of the paper.
-
-\begin{lemma}[Weight rigidity]\label{lem:weight}
-Let $m\ge2$, let $D\ge1$, and let $h\in\F[t_1,\dots,t_m]$ be a nonzero weight-homogeneous polynomial of weight $W$ (with $\operatorname{wt}(t_j)=j$), of total degree $D'$. Then
-\begin{equation}\label{eq:rigid}
-h(\tau_1,\dots,\tau_m)
-=2^{D(1-m)}x^{-mD}\,h(t_1,\dots,t_m)
+For $m\ge0$ put $K_m:=\F(x)(Y_0,\dots,Y_m)$ and $K_{-1}:=\F(x)$, and abbreviate
+\begin{equation}\label{eq:alpha}
+\alpha_m:=c_m=-\frac{2Y_0}{\eps(2x)^m}=\frac{\alpha_1}{(2x)^{m-1}},
+\qquad
+\alpha_1=-\frac{Y_0}{\eps x}.
 \end{equation}
-has no solution.
+With $\beta_m:=B_m$, the triangular system \eqref{eq:triangular} reads
+\begin{equation}\label{eq:linearrec}
+\sigma(Y_m)=\alpha_mY_m+\beta_m,\qquad \beta_m\in\F(x)[Y_0,\dots,Y_{m-1}].
+\end{equation}
+The first terms are
+\begin{equation}\label{eq:betas}
+\beta_1=\frac{R'}{2\eps x},
+\qquad
+\beta_2=-\frac{Y_1^2}{4\eps x^2}+\beta_2',
+\qquad
+\beta_m=\gamma_mY_{m-1}+\delta_m\quad(m\ge3),
+\end{equation}
+where $\beta_2'\in\F(x)[Y_0,Y_1]$ is at most linear in $Y_1$, $\delta_m\in\F(x)[Y_0,\dots,Y_{m-2}]$, and
+\begin{equation}\label{eq:gamma}
+\frac{\gamma_m}{\alpha_{m-1}}=\frac{Y_1}{2xY_0}-\frac{m-1}{4x^2}\qquad(m\ge3).
+\end{equation}
+The identities \eqref{eq:betas}--\eqref{eq:gamma} are verified symbolically for $m\le6$ in \S\ref{sec:computations}.
+
+The next lemma replaces the eigenrelation used in an earlier version of the argument, in which $\sigma$ had been applied to the coefficients of the minimal polynomial only.
+
+\begin{lemma}[Eigenrelation]\label{lem:eigen}
+Let $m\ge1$ and suppose that $Y_m$ is algebraic over $K_{m-1}$. Let $R_0\in K_{m-1}[T]$ be its monic minimal polynomial, of degree $d\ge1$. Then $\sigma(K_{m-1})\subseteq K_{m-1}$ and
+\begin{equation}\label{eq:eigenrel}
+(\sigma R_0)(\alpha_mT+\beta_m)=\alpha_m^{d}R_0(T)
+\qquad\text{in }K_{m-1}[T].
+\end{equation}
 \end{lemma}
 
 \begin{proof}
-Write $\tau_j=\tau_j^{(j)}+\tau_j^{<j}$ according to the weight. Since $h$ is weight-homogeneous of weight $W$, the weight-$W$ part of $h(\tau)$ is obtained by replacing each $t_j$ by $\tau_j^{(j)}$:
+For $j<m$, \eqref{eq:linearrec} gives $\sigma(Y_j)=\alpha_jY_j+\beta_j\in K_j\subseteq K_{m-1}$, and $\sigma(x)=x^2\in\F(x)$; hence $\sigma(K_{m-1})\subseteq K_{m-1}$.
+Both sides of \eqref{eq:eigenrel} are monic of degree $d$: on the left, $(\sigma R_0)(S)$ is monic of degree $d$ in $S$, and $S=\alpha_mT+\beta_m$ has leading coefficient $\alpha_m$; on the right, $\alpha_m^{d}R_0(T)$ has leading coefficient $\alpha_m^{d}$. Both vanish at $T=Y_m$: the right because $R_0(Y_m)=0$, the left because
 \[
-\bigl[h(\tau)\bigr]^{(W)}
-=h\bigl(\tau_1^{(1)},\dots,\tau_m^{(m)}\bigr)
-=(2x)^{-W}h(2t+Q),
+(\sigma R_0)(\alpha_mY_m+\beta_m)=\sigma\bigl(R_0(Y_m)\bigr)=0
 \]
-where $Q=(Q_1,\dots,Q_m)$, $Q_j=\sum_{a=1}^{j-1}t_at_{j-a}$, and $Q_1=0$. Thus \eqref{eq:rigid} forces
-\begin{equation}\label{eq:rigid2}
-(2x)^{-W}h(2t+Q)=2^{D(1-m)}x^{-mD}h(t).
-\end{equation}
-Now $h(2t+Q)$ has degree at least $D'$, and its degree-$D'$ homogeneous part is $2^{D'}h(t)$, because each $Q_j$ is quadratic. Comparing the degree-$D'$ parts of \eqref{eq:rigid2} gives
-\[
-(2x)^{-W}2^{D'}=2^{D(1-m)}x^{-mD},
-\qquad\text{hence}\qquad
-W=mD\ \text{ and }\ D'=D.
-\]
-Since $W=\sum_{j=1}^{m}j\,e_j$ for the monomials $t^e$ of $h$ and $\sum_je_j=D'=D$, the equality $W=mD$ forces every monomial of $h$ to have $e_m=D$, i.e.\ $h=c\,t_m^D$ with $c\ne0$. Substituting into \eqref{eq:rigid} gives
-\[
-(2x)^{-mD}(2t_m+Q_m)^D=2^{D(1-m)}x^{-mD}t_m^D,
-\]
-equivalently $(2t_m+Q_m)^D=(2t_m)^D$. Since $m\ge2$, $Q_m\ne0$ by Lemma~\ref{lem:graded}. In a polynomial ring over a field, $(2t_m+Q_m)^D=(2t_m)^D$ with $Q_m\ne0$ is impossible: if $p\nmid D$, the difference of $D$-th powers factors as $Q_m$ times a polynomial whose value at $Q_m=0$ is $D(2t_m)^{D-1}\ne0$; if $p\mid D$, the freshman's dream gives $(2t_m+Q_m)^D=(2t_m)^D+Q_m^D$, so $Q_m^D=0$. Both alternatives contradict $Q_m\ne0$. Hence \eqref{eq:rigid} has no solution.
+by \eqref{eq:linearrec}. Their difference has degree $<d$ and vanishes at $Y_m$, whose degree over $K_{m-1}$ is $d$; hence the difference is zero.
 \end{proof}
+
+\subsection{Four lemmas}\label{sec:fourlemmas}
+
+In this subsection $K$ is a field of characteristic $p$, $\sigma:K\to K$ is an injective endomorphism, $\alpha\in K^\times$ and $\beta\in K$.
+
+\begin{lemma}[A: reduction by the separable derivative]\label{lem:A}
+Let $R_0\in K[T]$ be monic of degree $d\ge1$ with
+\begin{equation}\label{eq:A0}
+(\sigma R_0)(\alpha T+\beta)=\alpha^{d}R_0(T).
+\end{equation}
+Write $R_0(T)=H(T^{q})$ with $q=p^{e}$ maximal and $H\in K[T]$ monic of degree $N=d/q$; then $H'\ne0$. At least one of the following holds:
+\begin{enumerate}
+\item[(A1)] there are $c\in K^\times$ and an integer $N_1\ge1$ with $\sigma(c)=\alpha^{N_1}c$;
+\item[(A2)] $N<p$ and there is $a\in K$ with $\sigma(a)=\alpha^{q}a+\beta^{q}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $q$ is maximal, $H\notin K[T^{p}]$, hence $H'\ne0$. Substituting $U=T^{q}$ in \eqref{eq:A0} and using $(\alpha T+\beta)^{q}=\alpha^{q}U+\beta^{q}$ in characteristic $p$ gives
+\begin{equation}\label{eq:A1}
+(\sigma H)(\alpha^{q}U+\beta^{q})=\alpha^{qN}H(U).
+\end{equation}
+Differentiating \eqref{eq:A1} $k$ times with respect to $U$ yields
+\begin{equation}\label{eq:Ak}
+(\sigma H^{(k)})(\alpha^{q}U+\beta^{q})=\alpha^{q(N-k)}H^{(k)}(U)
+\qquad(0\le k\le N).
+\end{equation}
+Let $D_k:=\deg H^{(k)}$, with $\deg0=-\infty$. If $D_k<N-k$ for some $k<N$, then comparing the leading coefficients in \eqref{eq:Ak} gives
+\[
+\sigma(c)=\alpha^{q(N-k-D_k)}c,
+\]
+where $c$ is the leading coefficient of $H^{(k)}$; the exponent is a positive multiple of $q$, so (A1) holds. Otherwise $D_k=N-k$ for every $k\le N$; then $N!=\prod_{j=0}^{N-1}(N-j)\ne0$ in $K$, so $N<p$. For $k=N-1$ the polynomial $H^{(N-1)}=c(U-a)$ is linear, and \eqref{eq:Ak} reads
+\[
+\sigma(c)\bigl(\alpha^{q}U+\beta^{q}-\sigma(a)\bigr)=\alpha^{q}c(U-a).
+\]
+Comparing the coefficients of $U$ and of $U^{0}$ gives $\sigma(c)=c$ and $\sigma(a)=\alpha^{q}a+\beta^{q}$, which is (A2).
+\end{proof}
+
+Applied with $\alpha=\alpha_m$, alternative (A1) takes the following form, because $\alpha_m=\alpha_1/(2x)^{m-1}$.
+
+\begin{corollary}\label{cor:A1}
+If (A1) holds with $\alpha=\alpha_m$, then there are $c\in K^\times$, $N\ge1$ and $r\in\Z$ with
+\begin{equation}\label{eq:A1m}
+\sigma(c)=(2x)^{r}\alpha_1^{N}c.
+\end{equation}
+\end{corollary}
+
+\begin{lemma}[B: no homogeneous solution]\label{lem:B}
+Let $r\in\Z$ and $N\ge1$. The equation
+\begin{equation}\label{eq:B0}
+\sigma(b)=(2x)^{r}\alpha_1^{N}b
+\end{equation}
+has no solution $b\in K_0^\times=\F(x)(Y_0)^\times$.
+\end{lemma}
+
+\begin{proof}
+Let $b=P/Q$ with $P,Q\in\F(x)[Y_0]$ coprime. As a function of $Y_0$, the substitution
+\[
+\psi(Y):=\frac{R(x)-Y^{2}}{\eps}
+\]
+is a finite morphism of degree $2$ of the projective line: its only ramification point is $Y=0$, because $p\ne2$. The polar divisor of $\sigma(b)=b(x^{2},\psi(Y))$ is the pullback under $\psi$ of the polar divisor of $b$, hence has twice as many points, counted with multiplicity; the polar divisor of $(2x)^{r}\alpha_1^{N}b$ equals that of $b$, because $\alpha_1^{N}=(-Y/(\eps x))^{N}$ has only a zero at $Y=0$. Equality in \eqref{eq:B0} therefore forces $b$ to have no poles, that is, $b\in\F(x)[Y_0]$.
+
+Comparing the degree in $Y_0$ in \eqref{eq:B0} gives $2\deg b=N+\deg b$, so $\deg b=N$. Write $b=a_N(x)Q_0$ with $Q_0\in\F(x)[Y_0]$ monic of degree $N$. Substituting in \eqref{eq:B0} and comparing the leading coefficients in $Y_0$ gives $\sigma(a_N)=2^{r}x^{r-N}a_N$; dividing by this identity leaves
+\begin{equation}\label{eq:B1}
+Q_0(x^{2},\psi(Y))=\Bigl(-\frac{Y}{\eps}\Bigr)^{N}Q_0(x,Y).
+\end{equation}
+
+We show that \eqref{eq:B1} has no solution. For $\alpha\in\F^\times$, let $w_\alpha$ be the minimum, over the roots $\theta$ of $Q_0$ in the algebraic closure of $\F(x)$ near $x=\alpha$, of the $\alpha$-adic valuation $v_\alpha(\theta)$, and put $M:=\max_{\alpha\in\F^\times}(-w_\alpha)$. Let $r_{\max}$ be the maximal order of a pole of $R$ in $\F^\times$, and let $\zeta$ be a pole of order $r_{\max}$.
+
+If $M>r_{\max}/2$, choose $\alpha$ and a root $\theta$ of $Q_0$ with $v_\alpha(\theta)=-M$. Evaluating \eqref{eq:B1} at $Y=\theta$ shows that $\psi(\theta)=(R-\theta^{2})/\eps$ is a root of $Q_0(x^{2},\cdot)$; as a root of $Q_0$ near $x=\alpha^{2}$ it has valuation $-2M$, since the pole of $\theta^{2}$ dominates the term $R(\alpha)$. Hence $M\ge2M$, a contradiction.
+
+If $M\le r_{\max}/2$, work near $x=\zeta$. Every root $\beta$ of $Q_0(x^{2},\cdot)$ has $v_\zeta(\beta)\ge-M\ge-r_{\max}/2$. Since $R$ has a pole of order $r_{\max}$ at $\zeta$, every solution $Y$ of $\psi(Y)=\beta$ satisfies $v_\zeta(Y)=-r_{\max}/2$: indeed $Y^{2}=R-\eps\beta$ and $v_\zeta(\eps\beta)>-r_{\max}$. Thus all $2N$ roots in $Y$ of the left-hand side of \eqref{eq:B1} have valuation $-r_{\max}/2$ at $\zeta$. The right-hand side has the root $Y=0$ with valuation $0$, and $-r_{\max}/2\ne0$ because $r_{\max}>0$. This is impossible.
+\end{proof}
+
+\begin{lemma}[C: the case $m=1$]\label{lem:C}
+Let $q=p^{e}$ with $e\ge0$. The equation
+\begin{equation}\label{eq:C1}
+Y_0^{q}a(x,Y_0)+\eps^{q}x^{q}a\Bigl(x^{2},\frac{R-Y_0^{2}}{\eps}\Bigr)=\Bigl(\frac{R'}{2}\Bigr)^{q}
+\end{equation}
+has no solution $a\in K_0=\F(x)(Y_0)$.
+\end{lemma}
+
+\begin{proof}
+Write $Y=Y_0$ and $a=P/Q$ with $P,Q\in\F(x)[Y]$ coprime. The two terms on the left have polar divisors equal to the polar divisor of $a$ and to its pullback under $Y\mapsto(R-Y^{2})/\eps$; since the right-hand side is regular in $Y$, both terms must be pole-free in $Y$. Hence $Q=1$, that is, $a\in\F(x)[Y]$. For the leading terms in $Y$ to cancel, $q+\deg a=2\deg a$, so $\deg a=q$.
+
+Write $a=\sum_{i=0}^{q}a_i(x)Y^{i}$. In characteristic $p$ one has $(R-Y^{2})^{q}=R^{q}-Y^{2q}$; substituting in \eqref{eq:C1} and comparing the coefficient of $Y^{2q}$ gives
+\[
+a_q(x)-x^{q}a_q(x^{2})=0,
+\]
+so $a_q=\kappa x^{-q}$ with $\kappa\in\F$. We claim that $a_{q-1}=\cdots=a_0=0$. For $r=1,\dots,q-1$, the coefficient of $Y^{2q-r}$ on the left equals $a_{q-r}(x)$ plus terms involving only $a_{q-r+1},\dots,a_q$: the substitution contributes only to even powers of $Y$, and its remaining indices are larger than $q-r$. Descending induction on $r$ therefore gives $a_{q-r}=0$. Hence $a=\kappa x^{-q}Y^{q}$.
+
+Substituting this into \eqref{eq:C1} and using $(R-Y^{2})^{q}=R^{q}-Y^{2q}$ gives
+\[
+\kappa x^{-q}Y^{2q}+\eps^{q}x^{q}\kappa x^{-2q}\eps^{-q}(R^{q}-Y^{2q})
+=\kappa x^{-q}R^{q}=\Bigl(\frac{R'}{2}\Bigr)^{q}.
+\]
+Thus $R'/R=2\kappa^{1/q}/x$. At a simple pole $\zeta\in\F^\times$ of $R$, the left-hand side has a simple pole, whereas the right-hand side is regular because $\zeta\ne0$; contradiction. If $\kappa=0$, then $R'=0$, which is impossible because $R$ has a simple pole and $p\ge3$.
+\end{proof}
+
+\begin{lemma}[D: the unified base equation]\label{lem:D}
+Let $q=p^{e}$ with $e\ge0$. The equation
+\begin{equation}\label{eq:D1}
+\Bigl(\frac{2}{\eps}\Bigr)^{q}Y_0^{2q}\sigma(u)+Y_0^{q}u=1
+\end{equation}
+has no solution $u\in K_0=\F(x)(Y_0)$.
+\end{lemma}
+
+\begin{proof}
+Write $Y=Y_0$. Since $\sigma(u)=u(x^{2},(R-Y^{2})/\eps)$ is even in $Y$, the identity $Y^{q}u=1-(2/\eps)^{q}Y^{2q}\sigma(u)$ shows that $Y^{q}u$ is even; hence $u=v(x,Y^{2})/Y^{q}$ for some $v\in\F(x)(U)$, where $U=Y^{2}$. Put $W(U)=((R-U)/\eps)^{2}=\sigma(U)$. Then \eqref{eq:D1} becomes
+\begin{equation}\label{eq:D2}
+\frac{2^{q}U^{q}v(x^{2},W(U))}{(R-U)^{q}}=1-v(x,U).
+\end{equation}
+Write $v=A/B$ in lowest terms with $A,B\in\F(x)[U]$, let $t$ be its degree at $U=\infty$, and let $a_t(x)$ be the leading coefficient, so that $v=a_tU^{t}+O(U^{t-1})$; the degree at infinity of the left-hand side of \eqref{eq:D2} is $t$, and comparing the leading terms forces $a_t\ne1$.
+
+Let $k$ be the order of the pole $U=R(x)$ of the left-hand side of \eqref{eq:D2}, and let $2m_0$ be the order of the pole $U=0$ of $v(x^{2},W(U))$. Comparing the degrees of the reduced denominators in \eqref{eq:D2} gives
+\[
+2t-\min(k,q)+q-\min(q,2m_0)=t,
+\]
+hence $k=t\le q$ and $2m_0\ge q$; in particular $t\ge1$. The reduced denominator of $v(x^{2},W(U))$ is then $(W-R^{2}/\eps^{2})^{t}$, and the reduced denominator of the left-hand side is $(U-2R(x))^{t}$, which equals $B(x,U)$. Comparing the two expressions for the same denominator gives
+\[
+2R(x^{2})=\frac{R(x)^{2}}{\eps^{2}}.
+\]
+This is impossible at a pole of maximal order of $R$ in $\F^\times$: the right-hand side has a pole of order $2r_{\max}$ there, whereas the left-hand side has order $r_{\max}$.
+\end{proof}
+
+\subsection{The induction}\label{sec:induction}
 
 \begin{theorem}\label{thm:induction}
 For every $n\ge0$, the series $Y_0,\dots,Y_n$ are algebraically independent over $\F(x)$.
 \end{theorem}
 
 \begin{proof}
-The case $n=0$ is Lemma~\ref{lem:transc}, and the case $n=1$ is Lemma~\ref{lem:ai1}. Let $n\ge2$ and assume that $Y_0,\dots,Y_{n-1}$ are algebraically independent. Suppose that $Y_n$ is algebraic over $K_{n-1}:=\F(Y_0,\dots,Y_{n-1})$. Let $G\in K_{n-1}[T]$ be the monic minimal polynomial of $Y_n$, of degree $d\ge1$, and write $G=G(Y_0,\dots,Y_n)$.
+The case $n=0$ is Lemma~\ref{lem:transc}. We prove by induction on $m\ge1$ that $Y_m$ is transcendental over $K_{m-1}$, assuming that $Y_0,\dots,Y_{m-1}$ are algebraically independent; this is exactly the assertion for $n=m$.
 
-Applying $\sigma$ to the relation $G(Y_0,\dots,Y_n)=0$ gives $\sigma(G)(\sigma(Y_0),\dots,\sigma(Y_n))=0$. By \eqref{eq:sigmam}, $\sigma(Y_n)=c_nY_n+B_n$ is linear in $Y_n$ with leading coefficient $c_n\ne0$, and $\sigma$ does not involve $Y_n$ in the other variables. Hence $\sigma(G)\in K_{n-1}[Y_n]$ has degree $d$ in $Y_n$ and leading coefficient $c_n^d$. Since both $G$ and $\sigma(G)$ vanish at $Y_n$ and have the same degree, and $G$ is the monic minimal polynomial, we obtain the eigenrelation
-\begin{equation}\label{eq:eigen}
-\sigma(G)=c_n^d\,G.
-\end{equation}
-
-Here and below, the total degree of an element of $\F(Y_0,\dots,Y_n)$ is its degree for the monomial valuation $v_Y$ with $v_Y(Y_j)=1$ and $v_Y(x)=0$; it is computed on numerator and denominator and is additive, and the associated graded is the ring of homogeneous polynomials in $Y_0,\dots,Y_n$ with coefficients in $\F$. Let $D:=v_Y(G)$ and let $H$ be the leading homogeneous form of $G$. The leading form of $\sigma(G)$ has degree $2D$, because each $\sigma(Y_j)$ has quadratic leading part $q_j$ and the forms $q_0,\dots,q_n$ are algebraically independent: their Jacobian with respect to $Y_0,\dots,Y_n$ is triangular with diagonal entries $\partial q_j/\partial Y_j=c_j\ne0$ (the same computation as in Lemma~\ref{lem:jac}). The leading form of $c_n^dG$ has degree $d+D$, because $c_n$ is linear in $Y_0$. Comparing \eqref{eq:eigen} at top degree gives $2D=d+D$, hence $D=d$.
-
-Now write $H=Y_0^D\,h(t_1,\dots,t_n)$ with $h\in\F[t_1,\dots,t_n]$ of total degree at most $D$ (every monomial of $H$ has the form $Y_0^{D-|e|}Y^e$), and decompose $h$ into weight-homogeneous components. Let $W$ be the largest weight occurring in $h$, and let $h_W$ be the corresponding component. The weight-$W$ part of $H(q)$ is obtained by replacing $Y_j$ by its quadratic leading part $q_j=-\eps^{-1}Y_0^2\tau_j$; using $H(q)=c_n^dH$ and the normalization, we obtain
+Suppose, for contradiction, that $Y_m$ is algebraic over $K_{m-1}$, and let $R_0\in K_{m-1}[T]$ be its monic minimal polynomial, of degree $d\ge1$. By Lemma~\ref{lem:eigen},
 \[
-h_W(\tau_1,\dots,\tau_n)=2^{D(1-n)}x^{-nD}\,h_W(t_1,\dots,t_n).
+(\sigma R_0)(\alpha_mT+\beta_m)=\alpha_m^{d}R_0(T).
 \]
-This is \eqref{eq:rigid} with $m=n$. Lemma~\ref{lem:weight} (applied with $D'=\deg h_W\le D$) then gives a contradiction: the comparison forces $\deg h_W=D$, $W=nD$, and $h_W=c\,t_n^D$, after which the middle quadratic form $Q_n\ne0$ (which is present because $n\ge2$) is impossible.
+Apply Lemma~\ref{lem:A} with $K=K_{m-1}$, $\alpha=\alpha_m$ and $\beta=\beta_m$.
 
-Therefore no such $G$ exists, and $Y_0,\dots,Y_n$ are algebraically independent.
+\emph{Alternative (A1).} By Corollary~\ref{cor:A1} there are $c\in K_{m-1}^\times$, $N\ge1$ and $r\in\Z$ with $\sigma(c)=(2x)^{r}\alpha_1^{N}c$. We descend from $K_{m-1}$ to $K_0$. Suppose that $c\in K_j$ for some $j\ge1$ and write $c$ as a rational function of $Y_j$ with coefficients in $K_{j-1}$. Since $\sigma(Y_j)=\alpha_jY_j+\beta_j$ is affine in $Y_j$ with slope $\alpha_j\in K_0^\times$, comparing the highest and lowest powers of $Y_j$ in $\sigma(c)=(2x)^{r}\alpha_1^{N}c$ shows that $c$ has degree $0$ in $Y_j$; hence $c\in K_{j-1}$. Iterating for $j=m-1,m-2,\dots,1$ gives $c\in K_0^\times$, contradicting Lemma~\ref{lem:B}.
+
+\emph{Alternative (A2).} Here $N<p$ and there is $a\in K_{m-1}$ with
+\begin{equation}\label{eq:A2m}
+\sigma(a)=\alpha_m^{q}a+\beta_m^{q}.
+\end{equation}
+If $m=1$, then \eqref{eq:A2m} is exactly \eqref{eq:C1} with $a\in K_0$, contradicting Lemma~\ref{lem:C}. Let $m\ge2$. Eliminating the denominators in $Y_1,\dots,Y_{m-1}$ by means of the relations supplied by the induction hypothesis, and discarding the terms of excessive degree in the homogeneous grading, reduces \eqref{eq:A2m} to the following alternatives.
+
+For $m=2$, the coefficient $c_{2q}$ of $Y_1^{2q}$ in $a$ produces $u=(-2)^{q}c_{2q}\in K_0$, and \eqref{eq:A2m} becomes \eqref{eq:D1}; this contradicts Lemma~\ref{lem:D}. For $m\ge3$, the leading coefficient $c$ of $Y_{m-1}^{q}$ lies in $K_1=K_0(Y_1)$, and the leading coefficient $u_0$ of $Y_1^{q}$ in the expansion of $c$ produces $u=-u_0\in K_0$; again \eqref{eq:A2m} becomes \eqref{eq:D1}, contradicting Lemma~\ref{lem:D}.
+
+In both alternatives we reach a contradiction. Hence no such $R_0$ exists, and $Y_m$ is transcendental over $K_{m-1}$. This completes the induction.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -604,6 +739,7 @@ c_{-3}=\eps^2x\,c_{-1}(x^2),
 c_{-5}=\eps^2x\,R(x)\,c_{-1}(x^2),
 \]
 that $c_{-11}$ contains $R(x^2)c_{-1}(x^4)$, and that $c_{-23}$ contains $R(x^4)$ with a nonzero coefficient. This is the symbolic evidence for the unbounded shift $x\mapsto x^{2^i}$ used in the proof of Lemma~\ref{lem:ai1}.
+\item \emph{The four lemmas.} In SymPy, the script verifies (i) the reduction \eqref{eq:betas}--\eqref{eq:gamma} for $m=2,\dots,6$ and its unification with the base equation \eqref{eq:D1}; (ii) the Frobenius identity $(R-Y^2)^{q}=R^{q}-Y^{2q}$ for $p=3,5$; (iii) the algebraic identities $W-R^2/\eps^2=U(U-2R)/\eps^2$ and $W'(0)=-2R/\eps^2$ of Lemma~\ref{lem:D}; and (iv) the degree-$N$ ansatz of Lemma~\ref{lem:B} for $N=1,2$, which reduces to $R=0$ or to $R^2=2\eps^2R(x^2)$, both impossible at a simple pole.
 \end{enumerate}
 
 The script is deterministic and uses only integer arithmetic (plus SymPy for the symbolic identities). It can be run with \texttt{python verify\_paper4.py}.

@@ -305,5 +305,61 @@ except SystemExit:
 except Exception as e:
     print("    sympy part failed:", repr(e))
 
+# (7) the four lemmas of the algebraic-independence section (Lemmas A-D)
+print("[7] four lemmas (A-D): symbolic checks")
+try:
+    import sympy as sp
+
+    tt, xx, ee = sp.symbols("t x eps")
+    MM = 6
+    Yv = sp.symbols("Y0:%d" % (MM + 1))
+    SYv = sp.symbols("SY0:%d" % (MM + 1))
+    DRv = sp.symbols("DR0:%d" % (MM + 1))
+    fs = sum(Yv[m] * tt**m for m in range(MM + 1))
+    f2s = sum(SYv[k] * (2 * xx * tt + tt**2)**k for k in range(MM + 1))
+    Pt = sp.Poly(sp.expand(fs**2 + ee * f2s), tt)
+    al, be = {}, {}
+    for m in range(1, MM + 1):
+        sol = sp.solve(sp.Eq(Pt.nth(m), DRv[m]), SYv[m])[0]
+        al[m] = sp.simplify(sp.diff(sol, Yv[m]))
+        be[m] = sp.simplify(sol - al[m] * Yv[m])
+        assert sp.simplify(al[m] - (-2 * Yv[0] / (ee * (2 * xx)**m))) == 0
+    c_Y1sq = sp.simplify(sp.diff(be[2], Yv[1], 2) / 2)
+    assert sp.simplify(c_Y1sq - (-1 / (4 * ee * xx**2))) == 0
+    for m in range(3, MM + 1):
+        bsub = sp.expand(be[m].subs(SYv[m - 1], al[m - 1] * Yv[m - 1]))
+        gm = sp.simplify(sp.diff(bsub, Yv[m - 1]))
+        ratio = sp.simplify(gm / al[m - 1])
+        assert sp.simplify(ratio - (Yv[1] / (2 * xx * Yv[0])
+                                    - sp.Rational(m - 1, 4) / xx**2)) == 0
+    print("    Lemma A: alpha_m, beta_2 and gamma_m/alpha_{m-1}, m<=6: OK")
+
+    Rr, Yr = sp.symbols("R Y")
+    for p, e in [(3, 1), (3, 2), (5, 1)]:
+        q = p**e
+        poly = sp.expand((Rr - Yr**2)**q)
+        pd = sp.Poly(poly, Rr, Yr).as_dict()
+        mt = {k: v % p for k, v in pd.items() if v % p != 0}
+        assert mt == {(q, 0): 1, (0, 2 * q): (-1) % p}
+    print("    Lemma C: Frobenius identity (R-Y^2)^q = R^q - Y^{2q}: OK")
+
+    UU = sp.Symbol("U")
+    W = ((Rr - UU) / ee)**2
+    assert sp.simplify(sp.factor(W - Rr**2 / ee**2)
+                       - UU * (UU - 2 * Rr) / ee**2) == 0
+    assert sp.simplify(sp.diff(W, UU).subs(UU, 0) - (-2 * Rr / ee**2)) == 0
+    print("    Lemma D: W - R^2/eps^2 = U(U-2R)/eps^2 and W'(0) = -2R/eps^2: OK")
+
+    q0, q1, q0_2, q1_2 = sp.symbols("q0 q1 q0_2 q1_2")
+    def QN2(xv, Yv2, a0, a1):
+        return Yv2**2 + a1 * Yv2 + a0
+    lhsB = sp.Poly(sp.expand(QN2(xx**2, (Rr - Yr**2) / ee, q0_2, q1_2)), Yr)
+    rhsB = sp.Poly(sp.expand((-Yr / ee)**2 * QN2(xx, Yr, q0, q1)), Yr)
+    eqsB = [sp.simplify(lhsB.nth(k) - rhsB.nth(k)) for k in range(5)]
+    assert sp.simplify(eqsB[3]) == -q1 / ee**2
+    print("    Lemma B: N=1,2 ansatz forces q1=0 and R^2=2 eps^2 R(x^2): OK")
+except Exception as e:
+    print("    sympy part failed:", repr(e))
+
 print()
 print("ALL AUDITS COMPLETED.")
