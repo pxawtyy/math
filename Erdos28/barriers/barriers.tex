@@ -46,8 +46,9 @@ $m=53,101,151$, the solvability of the mod-$2$ and mod-$4$ congruences, and the 
 of Singer and Bose--Chowla projections that pass the bulk difference-multiplicity and
 flat-spectrum tests. We also prove the exact $K=7$ moment identity and its error-norm
 consequence $\|E\|_2^2=4|S_4|+k\le 13k-12$, and we exhibit explicit bases with
-$1\le r_A\le 7$ at $m=13,19,23,65,81,89,91,101$. In particular $R_{101}\le 7$, so any
-assertion of the form ``$R_m\ge 8$ for all $m\ge m_0$'' must have $m_0\ge 102$.
+$1\le r_A\le 7$ at $m=13,19,23,65,81,89,91,101,113$. In particular $R_{101}\le 7$ and
+$R_{113}\le 7$, so any assertion of the form ``$R_m\ge 8$ for all $m\ge m_0$'' must have
+$m_0\ge 114$.
 \end{abstract}
 
 \maketitle
@@ -81,7 +82,7 @@ explicit witnesses that constrain the possible threshold.
 The paper is organised as follows. Section~\ref{sec:identity} proves the exact $K=7$
 moment identity and its consequences. Section~\ref{sec:barriers} states the five
 barriers. Section~\ref{sec:witnesses} gives the explicit witnesses and the bound
-$m_0\ge 102$. Section~\ref{sec:hierarchy} contains a short calibration of the moment
+$m_0\ge 114$. Section~\ref{sec:hierarchy} contains a short calibration of the moment
 hierarchy, and Section~\ref{sec:repro} describes the accompanying audit script.
 Statements labelled Theorem, Proposition, Lemma, or Corollary are proved in the text.
 Statements labelled Computation are finite numerical verifications. The checks of
@@ -402,7 +403,7 @@ attained by genuine difference-set reductions. Any proof of $R_m\ge8$ that uses 
 statistics must therefore supply an additional argument that uses the basis property or the
 exact pointwise bound on $r_A$.
 
-\section{Explicit witnesses and the threshold \texorpdfstring{$m_0\ge102$}{m0>=102}}
+\section{Explicit witnesses and the threshold \texorpdfstring{$m_0\ge114$}{m0>=114}}
 \label{sec:witnesses}
 
 \begin{table}[tbp]
@@ -420,6 +421,7 @@ $81$  & $17$ & $3.5679$ & $[1,7]$ & $101$ \\
 $89$  & $18$ & $3.6404$ & $[1,7]$ & $98$ \\
 $91$  & $18$ & $3.5604$ & $[1,7]$ & $106$ \\
 $101$ & $19$ & $3.5743$ & $[1,7]$ & $111$ \\
+$113$ & $20$ & $3.5398$ & $[1,7]$ & $92$ \\
 \bottomrule
 \end{tabular}
 \caption{Explicit bases with $1\le r_A\le7$. The last column is the exact error norm of
@@ -437,7 +439,9 @@ m=81:\quad &\{0,1,2,4,6,12,23,24,29,32,39,44,48,61,68,69,79\},\\
 m=89:\quad &\{5,9,12,13,17,25,27,38,44,45,48,53,54,55,57,68,79,82\},\\
 m=91:\quad &\{3,4,7,10,12,13,16,22,24,30,40,43,47,54,65,66,70,81\},\\
 m=101:\quad &\{1,12,13,15,17,23,28,30,31,51,54,58,\\
-&\qquad 63,70,71,80,89,95,96\}.
+&\qquad 63,70,71,80,89,95,96\},\\
+m=113:\quad &\{0,1,4,9,15,16,20,21,38,41,43,60,\\
+&\qquad 70,73,81,89,91,98,100,104\}.
 \end{align*}
 
 \begin{proposition}\label{prop:witnesses}
@@ -445,7 +449,7 @@ For every pair $(m,A)$ in Table~\ref{tab:witnesses}, the set $A$ is a basis of
 $\Z/m\Z$ with $1\le r_A\le7$. Consequently
 \[
   R_{13}\le5,\quad R_{19}\le6,\quad R_{23}\le7,\quad
-  R_{81}\le7,\quad R_{89}\le7,\quad R_{91}\le7,\quad R_{101}\le7 .
+  R_{81}\le7,\quad R_{89}\le7,\quad R_{91}\le7,\quad R_{101}\le7,\quad R_{113}\le7 .
 \]
 Since $R_m\ge6$ for $m\ge36$ by \cite{SandorYang2017}, the $m=65$ witness gives
 $R_{65}=6$.
@@ -458,23 +462,24 @@ verified on each witness; see \texttt{verify\_barriers.py}.
 \end{proof}
 
 \begin{corollary}\label{cor:m0}
-$R_{101}\le7$. Hence any assertion of the form
+$R_{101}\le7$ and $R_{113}\le7$. Hence any assertion of the form
 \[
   R_m\ge8\quad\text{for all }m\ge m_0
 \]
-requires $m_0\ge102$.
+requires $m_0\ge114$.
 \end{corollary}
 
 \begin{proof}
-The witness at $m=101$ has $r_A\le7$, so $R_{101}\le7$. If $m_0\le101$, the assertion
-would include $m=101$, contradicting $R_{101}\le7$.
+The witnesses at $m=101$ and $m=113$ have $r_A\le7$, so $R_{101}\le7$ and $R_{113}\le7$.
+If $m_0\le113$, the assertion would include $m=101$ or $m=113$, contradicting one of
+these bounds.
 \end{proof}
 
 We emphasise that Corollary~\ref{cor:m0} is a statement about the form of the theorem,
 not about its truth: it only says that no proof can claim the bound from a threshold at
-most $101$. The empirical transition found by the audit is that witnesses with
-$r_A\le7$ persist through $m=101$ and become hard to find from $m=113$ onwards; this is
-consistent with a threshold $m_0=102$ but does not establish one.
+most $113$. The empirical transition found by the audit is that witnesses with
+$r_A\le7$ persist through $m=113$ and become hard to find from $m=127$ onwards; this is
+consistent with a threshold $m_0=114$ but does not establish one.
 
 \section{A calibration of the moment hierarchy}\label{sec:hierarchy}
 

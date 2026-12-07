@@ -4,7 +4,7 @@ Checks
   1. the exact K=7 moment identity and the E-norm identity (exhaustively for
      odd m <= 13, and on the witnesses of Table 1);
   2. the explicit witnesses with 1 <= r_A <= 7 at m = 13, 19, 23, 65, 81,
-     89, 91, 101;
+     89, 91, 101, 113;
   3. the Paley signed-Fourier obstruction (exact convolution profile, flat
      spectrum, constant difference multiplicities, sign change);
   4. the two lifted-Singer layers at q = 11;
@@ -70,6 +70,7 @@ WIT = {
     89: [5, 9, 12, 13, 17, 25, 27, 38, 44, 45, 48, 53, 54, 55, 57, 68, 79, 82],
     91: [3, 4, 7, 10, 12, 13, 16, 22, 24, 30, 40, 43, 47, 54, 65, 66, 70, 81],
     101: [1, 12, 13, 15, 17, 23, 28, 30, 31, 51, 54, 58, 63, 70, 71, 80, 89, 95, 96],
+    113: [0, 1, 4, 9, 15, 16, 20, 21, 38, 41, 43, 60, 70, 73, 81, 89, 91, 98, 100, 104],
 }
 
 
@@ -108,7 +109,17 @@ for m, A in WIT.items():
     assert min(r) >= 1 and max(r) <= 7
     print(f"  m={m:3d}  k={len(A):2d}  mu={len(A) ** 2 / m:.4f}  "
           f"r in [{min(r)},{max(r)}]  |S4|={sum(1 for x in r if x == 4)}")
-ok("all eight witnesses are bases with 1 <= r_A <= 7")
+ok("all nine witnesses are bases with 1 <= r_A <= 7")
+
+# The m = 113 witness also pins down the exact error-norm data used in Table 1.
+A113 = WIT[113]
+r113 = rep(113, A113)
+k113 = len(A113)
+S4_113 = sum(1 for x in r113 if x == 4)
+assert k113 == 20 and min(r113) == 1 and max(r113) == 7
+assert S4_113 == 18 and 4 * S4_113 + k113 == 92 and 12 * k113 - 12 == 228
+assert r113[0] == 7
+ok("m=113: k=20, |S4|=18, 4|S4|+k=92, 12k-12=228, r_A(0)=7")
 
 # ---------------------------------------------------------------------------
 print()
