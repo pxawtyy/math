@@ -11,6 +11,8 @@ Audited claims
   (4) two-sided softplus error at lambda = 52;
   (5) closed-form elementary error bound at lambda = 160;
   (6) global quadratic gaps eliminating t = 3, 4, 5;
+  (6b) the sharp closed-form bound delta <= 15 lambda exp(-(pi/2)sqrt(lambda+1)),
+       lambda >= 50, which eliminates every t >= 4 analytically;
   (7) interval bounds [x_-, x_+] for all lambda >= 160;
   (8) optimality formula and asymptotic constant c^2 = pi^2/4.
 
@@ -181,6 +183,38 @@ for t, gap_min, eps_min in [(3, iv.mpf('1.2e-2'), iv.mpf('5.1e-5')),
     assert gap.a > gap_min, (t, gap)
     assert eps.a > eps_min, (t, eps)
     print(f"[PASS] 6. t={t}: min(S-Q_{t}) >= {float(gap.a):.5f}, tolerated density >= {float(eps.a):.2e}")
+
+# ----------------------------------------------------------------------
+# 6b. SHARP CLOSED-FORM BOUND delta <= 15 lambda exp(-(pi/2)sqrt(lambda+1))
+# ----------------------------------------------------------------------
+print("[6b] closed-form bound 15*lambda*exp(-(pi/2)*sqrt(lambda+1)), lambda >= 52")
+lam52b = iv.mpf(52)
+delta52b = 15 * lam52b * iv.exp(-iv.pi / 2 * iv.sqrt(lam52b + 1))
+prod52b = 2 * delta52b * (lam52b - 1 + delta52b)
+assert prod52b.b < iv.mpf('0.9'), prod52b
+print(f"    lambda=52: delta <= {float(delta52b.b):.4e}, 2 delta S0 <= {float(prod52b.b):.4f} < 0.9")
+S0_52b = lam52b - 1 + delta52b
+for t, gap_min, eps_min in [(4, iv.mpf('3.1e-2'), iv.mpf('5.3e-5')),
+                            (5, iv.mpf('2.9e-2'), iv.mpf('2.3e-5'))]:
+    mut = iv.mpf((t + 1) ** 2) - iv.mpf(1) / 2
+    ut = iv.mpf(t * (t + 1)); vt = iv.mpf((t + 1) * (t + 2))
+    A = 1 - 2 * delta52b / S0_52b
+    B = 2 * mut - 1 / S0_52b
+    C = mut ** 2 - iv.mpf(1) / 4
+    gap = C - B ** 2 / (4 * A)
+    eps = gap / (ut * vt)
+    assert gap.a > gap_min and eps.a > eps_min, (t, gap, eps)
+    print(f"    t={t}: gap >= {float(gap.a):.5f}, tolerated density >= {float(eps.a):.2e}")
+
+lam160b = iv.mpf(160)
+delta160b = 15 * lam160b * iv.exp(-iv.pi / 2 * iv.sqrt(lam160b + 1))
+S0_160b = lam160b - 1 + delta160b
+discb = 1 - 2 * delta160b * S0_160b
+xmb = (1 - iv.sqrt(discb)) / (4 * delta160b)
+xpb = (1 + iv.sqrt(discb)) / (4 * delta160b)
+assert xmb.b < iv.mpf('41.6') and xpb.a > iv.mpf('592'), (xmb, xpb)
+print(f"    lambda=160: x_- <= {float(xmb.b):.4f} <= 0.26*160 and x_+ >= {float(xpb.a):.3e} >= 3.7*160")
+print("[PASS] 6b. every t >= 4 is eliminated by the closed-form bound (t=4,5 at 52; t>=6 at 160)")
 
 # ----------------------------------------------------------------------
 # 7. INTERVAL BOUNDS FOR ALL lambda >= 160

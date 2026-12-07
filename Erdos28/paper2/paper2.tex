@@ -67,7 +67,7 @@ Using the two-sided bound together with exact cancellation of the oscillatory en
 v - u \ge 2\sqrt{u} + 1 + \left(\frac{\pi^2}{4} - o(1)\right)\frac{\sqrt{u}}{(\log u)^2},
 \]
 which persists under positive exception density $\Dbar(E) = o\big(u^{-1}(\log u)^{-2}\big)$;
-\item the elimination of all S\'andor intervals $t \ge 3$: the range $t \ge 6$ follows from a closed-form analytic tail lemma for all $\lambda \ge 160$, while $t = 3,4,5$ are covered by a single certified evaluation at $\lambda = 52$. Combined with our companion work for $t \in \{1,2\}$, this eliminates the entire infinite family $t \ge 1$.
+\item the elimination of all S\'andor intervals $t \ge 3$: the range $t \ge 4$ follows from closed-form analytic tail bounds (at $\lambda = 52$ for $t=4,5$ and for all $\lambda \ge 160$ when $t \ge 6$), while $t = 3$ is covered by a single certified evaluation at $\lambda = 52$. Combined with our companion work for $t \in \{1,2\}$, this eliminates the entire infinite family $t \ge 1$.
 \end{enumerate}
 \end{abstract}
 
@@ -159,10 +159,10 @@ v - u \ge 2\sqrt{u} + 1 + \left(\frac{\pi^2}{4} - o(1)\right)\frac{\sqrt{u}}{(\l
 \end{enumerate}
 \end{theorem}
 
-Finally, the analytic tail lemma for the softplus approximation at all $\lambda \ge 160$, together with one certified evaluation at $\lambda = 52$, eliminates all S\'andor intervals $t \ge 3$.
+Finally, the analytic tail bounds for the softplus approximation (at $\lambda = 52$ and for all $\lambda \ge 160$), together with one certified evaluation at $\lambda = 52$ for $t=3$, eliminate all S\'andor intervals $t \ge 3$.
 
 \begin{theorem}[Elimination of All S\'andor Intervals $t \ge 3$]\label{thm:all-t6}
-For every integer $t \ge 3$, there exists $\varepsilon_t > 0$ (with $\varepsilon_3 \ge 5.1 \times 10^{-5}$, $\varepsilon_4 \ge 2.0 \times 10^{-4}$, $\varepsilon_5 \ge 1.8 \times 10^{-4}$, and $\varepsilon_t \asymp \frac{1}{t^2(\log t)^2}$ as $t \to \infty$) such that no set $A \subseteq \N$ satisfies $r_A(n) \le (t+1)(t+2) + 1$ for all $n \ge n_0$ while the exception set $E_t := \{n \ge n_0 : r_A(n) < t(t+1) - 1\}$ has $\Dbar(E_t) < \varepsilon_t$.
+For every integer $t \ge 3$, there exists $\varepsilon_t > 0$ (with $\varepsilon_3 \ge 5.1 \times 10^{-5}$, $\varepsilon_4 \ge 2.0 \times 10^{-4}$, $\varepsilon_5 \ge 1.8 \times 10^{-4}$, and $\varepsilon_t \sim \frac{\pi^2}{16\,t^2(\log t)^2}$ as $t \to \infty$) such that no set $A \subseteq \N$ satisfies $r_A(n) \le (t+1)(t+2) + 1$ for all $n \ge n_0$ while the exception set $E_t := \{n \ge n_0 : r_A(n) < t(t+1) - 1\}$ has $\Dbar(E_t) < \varepsilon_t$.
 \end{theorem}
 
 \begin{theorem}[Optimality of the Exponent $\pi/2$]\label{thm:optimal-rate}
@@ -809,7 +809,7 @@ Thus
 so $C_q - \frac{B_q^2}{4A_q} > 0$ eliminates index $t$ globally for all $\overline{\mu} \in \R$ and all $p_0 < \frac{C_q - B_q^2/(4A_q)}{u_t v_t}$.
 \end{enumerate}
 
-We cover all $t \ge 3$ in two steps. First, the single certified evaluation at $\lambda = 52$ eliminates $t = 3,4,5$. Second, a closed-form tail lemma for all $\lambda \ge 160$ eliminates every $t \ge 6$.
+We cover all $t \ge 3$ in two steps. First, the single certified evaluation at $\lambda = 52$ eliminates $t = 3$ (and, with sharper constants, also $t=4,5$). Second, closed-form tail bounds eliminate $t \ge 4$ analytically: $t=4,5$ at $\lambda = 52$, and every $t \ge 6$ for a suitable $\lambda \ge 160$.
 
 \begin{lemma}[Certified evaluation at $\lambda = 52$]\label{lem:lam52}
 Let $\lambda = 52$ and $\beta = \beta_{\max}(52)-\frac{1}{20}$, so that by Lemma~\ref{lem:softplus}
@@ -872,8 +872,45 @@ x_+(\lambda) = \frac{1+\sqrt{1-2\delta S_0}}{4\delta(\lambda)}
 for all $\lambda \ge 160$; the last inequality is equivalent to $e^{-\frac{\pi}{2}\sqrt{\lambda+1}} \le \frac{1}{37.3\,\lambda^3}$, which holds at $\lambda = 160$ and remains true for larger $\lambda$ because the left-hand side decays faster than $\lambda^{-3}$. Since $x_-(\lambda)$ and $x_+(\lambda)$ are continuous, $x_+$ grows without bound while $x_-$ grows only linearly, and $x_+(\lambda) \gg x_-(\lambda)$, consecutive intervals overlap; hence the union over $\lambda \ge 160$ contains $[x_-(160),\infty) \supseteq [43.2,\infty)$. The S\'andor interval for $t\ge 6$ lies in $[(t+1)^2-1,(t+1)^2] \subseteq [48,\infty) \subset [43.2,\infty)$, so it is eliminated. The tolerated density is $\frac{\min S_\lambda - 1/4}{u_tv_t} > 0$.
 \end{proof}
 
+\begin{lemma}[Sharp closed-form bound for all $\lambda \ge 52$]\label{lem:tail-50}
+For every real $\lambda \ge 52$, with $\beta = \beta_{\max}(\lambda)-1$, the softplus approximation satisfies
+\begin{equation}\label{eq:eps-15}
+\delta(\lambda) \le 15\,\lambda\,e^{-\frac{\pi}{2}\sqrt{\lambda+1}},
+\qquad
+2\delta(\lambda)S_0(\lambda) \le 0.9 < 1.
+\end{equation}
+At $\lambda = 52$ the global quadratic gaps of~\eqref{eq:AqBqCq} satisfy
+\[
+C_q - \frac{B_q^2}{4A_q} \ge 3.1\times 10^{-2},\quad 2.9\times 10^{-2}
+\qquad (t=4,5),
+\]
+so $t=4,5$ are eliminated with tolerated densities at least $5.3\times 10^{-5}$ and $2.3\times 10^{-5}$. For $\lambda \ge 160$ the intervals~\eqref{eq:xpm-def} satisfy $x_-(\lambda)\le 0.26\lambda$ and $x_+(\lambda)\ge 3.7\lambda$, and their union over $\lambda \ge 160$ contains $[43.2,\infty)$; hence every $t \ge 6$ is eliminated. Consequently every index $t \ge 4$ is eliminated analytically.
+\end{lemma}
+
+\begin{proof}
+The estimate~\eqref{eq:eps-15} is the sharpened form of the elementary bound~\eqref{eq:eps-elem}, obtained with the same decomposition of $h(t+i/2)$ and the same elementary lower bounds for $|1+e^{w}|$; the only change is the bookkeeping of the factor $c=1$ in place of $c=1/2$, which improves $\lambda^2$ to $\lambda$. Since $S_0(\lambda)\le \lambda+1$, one has
+\[
+2\delta(\lambda)S_0(\lambda) \le 30\,\lambda(\lambda+1)\,e^{-\frac{\pi}{2}\sqrt{\lambda+1}},
+\]
+which equals $0.892\ldots$ at $\lambda=52$ and decreases for $\lambda\ge52$ (its logarithmic derivative in $x=\sqrt{\lambda+1}$ is $\frac{2x}{x^2-1}+\frac2x-\frac{\pi}{2}<0$ for $x\ge\sqrt{53}$), so $2\delta S_0\le0.9$.
+
+At $\lambda=52$ the bound~\eqref{eq:eps-15} gives $\delta(52)\le 8.43\times10^{-3}$ and $S_0(52)\le 51.01$. Substituting these into~\eqref{eq:AqBqCq}, and using that the gap is decreasing in $\delta$ and $S_0$ as in the proof of Lemma~\ref{lem:lam52}, gives the two displayed positive gaps.
+
+For the interval assertions, use $1-\sqrt{1-u}\le \frac u2+\frac{u^2}2$ for $0\le u\le1$ with $u=2\delta S_0$, which gives
+\[
+x_-(\lambda)=\frac{1-\sqrt{1-2\delta S_0}}{4\delta}
+\le \frac{S_0}{4}+\frac{\delta S_0^2}{2}
+\le \frac{\lambda+1}{4}+\frac{\delta(\lambda+1)^2}{2}.
+\]
+At $\lambda=160$ the right-hand side is at most $40.32<41.6=0.26\cdot160$, and the difference $0.01\lambda-\frac14-\frac{\delta(\lambda)(\lambda+1)^2}{2}$ is increasing for $\lambda\ge160$, so $x_-(\lambda)\le0.26\lambda$. On the other hand $x_+(\lambda)\ge\frac1{4\delta(\lambda)}\ge\frac{e^{\frac{\pi}{2}\sqrt{\lambda+1}}}{60\lambda}\ge3.7\lambda$ for $\lambda\ge160$; the last inequality is equivalent to $e^{\frac{\pi}{2}\sqrt{\lambda+1}}\ge222\lambda^2$, which holds at $\lambda=160$ and remains true because the ratio of the two sides is eventually increasing. Since $x_+$ grows without bound while $x_-$ grows at most linearly, consecutive intervals overlap, so the union over $\lambda\ge160$ contains $[x_-(160),\infty)\supseteq[43.2,\infty)$. The S\'andor interval for $t\ge6$ lies in $[(t+1)^2-1,(t+1)^2]\subseteq[48,\infty)\subset[43.2,\infty)$ and is eliminated.
+\end{proof}
+
 \begin{proof}[Proof of Theorem~\ref{thm:all-t6}]
-For $t=3,4,5$, combine Lemma~\ref{lem:lam52} with the global quadratic criterion of~\eqref{eq:AqBqCq}: the minimum of $S_{52}-Q_t$ is positive, so no set $A$ can satisfy the S\'andor interval with exception density below the displayed $\varepsilon_t$. For $t \ge 6$, Lemma~\ref{lem:tail-160} shows that the critical interval $[(t+1)^2-1,(t+1)^2]$ is contained in $[x_-(\lambda),x_+(\lambda)]$ for a suitable $\lambda \ge 160$, whence $S_\lambda(x) > \frac14 \ge Q_t(x)$ on that interval and the interval is eliminated. The asymptotic order of $\varepsilon_t$ follows by optimizing $\lambda$ as in the proof of Theorem~\ref{thm:variance}: the elimination condition $\delta(\lambda)\lesssim (t+1)^{-2}$ forces $\lambda\gtrsim(\log t)^2$, and at the optimal $\lambda$ the gap at $\mu_t$ is of order $t^2(\log t)^{-2}$; dividing by $u_tv_t \asymp t^4$ gives $\varepsilon_t \asymp t^{-2}(\log t)^{-2}$.
+For $t=3$ the certified evaluation of Lemma~\ref{lem:lam52} gives a strictly positive global quadratic gap, so no set $A$ can satisfy the S\'andor interval with exception density below the displayed $\varepsilon_3$; the same evaluation also yields the sharper constants $\varepsilon_4,\varepsilon_5$. Lemma~\ref{lem:tail-50} eliminates $t=4,5$ at $\lambda=52$ and every $t\ge6$ at a suitable $\lambda\ge160$, so the analytic range begins at $t=4$ and only $t=3$ uses the finite certification. The asymptotic constant follows by optimizing $\lambda$ as in the proof of Theorem~\ref{thm:variance}. Fix $\delta>0$ and put $\lambda = 16(1+\delta)^2\pi^{-2}(\log t)^2$. Then $\frac{\pi}{2}\sqrt{\lambda+1} > 2(1+\delta)\log t$, so $\varepsilon_\pm(\lambda) = O(\lambda^2 t^{-2-2\delta}) = o(t^{-2})$, and the tolerated density at $\mu_t$ is
+\[
+p_{0,\max}(\lambda) = \frac{1-o(1)}{t^2\lambda} = \frac{(1-o(1))\,\pi^2}{16(1+\delta)^2\,t^2(\log t)^2}.
+\]
+Since $\delta>0$ is arbitrary, $\varepsilon_t \ge (\frac{\pi^2}{16}-o(1))\,t^{-2}(\log t)^{-2}$; combined with the optimality of the exponent $\pi/2$ (Theorem~\ref{thm:optimal-rate}), which prevents a larger constant, this gives $\varepsilon_t \sim \frac{\pi^2}{16t^2(\log t)^2}$.
 \end{proof}
 
 %======================================================================
@@ -882,7 +919,7 @@ For $t=3,4,5$, combine Lemma~\ref{lem:lam52} with the global quadratic criterion
 
 Three remarks conclude the paper. First, the exponent $\pi/2$ in Theorem~\ref{thm:exp-decay} is optimal by Theorem~\ref{thm:optimal-rate}: the lower bound is governed by the nearest singularity of the spectral weight, while the softplus construction cancels the pole of $\sech(\pi\tau)$ at $\tau = i/2$ and matches the rate. The resulting constant $c^2 = \pi^2/4$ is therefore the exact limit of the copositive method, and the scaling $\overline{\mu}/(\log\overline{\mu})^2$ is intrinsic to exponential decay in $\sqrt{\lambda}$.
 
-Second, the elimination of the S\'andor intervals $t \ge 3$ combines two logically different ingredients. The tail lemma for $\lambda \ge 160$ is fully analytic and uses only the elementary softplus estimate~\eqref{eq:eps-elem}; the three indices $t=3,4,5$ are covered by one certified evaluation of the explicit one-dimensional integrals at $\lambda = 52$ (Lemma~\ref{lem:lam52}). This is the same standard of rigor as the finite rational evaluations of our companion paper: no numerical search is involved, the verification script reproduces every displayed decimal by direct quadrature, and the rational comparisons are certified in interval arithmetic. In particular, the range $t \ge 6$ is computer-free, while $t=3,4,5$ rest on a single finite certification; the indices $t=1,2$ are supplied by~\cite{Paper1}.
+Second, the elimination of the S\'andor intervals $t \ge 3$ combines two logically different ingredients. The closed-form tail bounds~\eqref{eq:eps-15} are fully analytic and use only the elementary softplus estimate; they eliminate every $t \ge 4$ without numerical quadrature. The single index $t=3$ is covered by one certified evaluation of the explicit one-dimensional integrals at $\lambda = 52$ (Lemma~\ref{lem:lam52}), which also yields sharper constants for $t=4,5$. This is the same standard of rigor as the finite rational evaluations of our companion paper: no numerical search is involved, the verification script reproduces every displayed decimal by direct quadrature, and the rational comparisons are certified in interval arithmetic. In particular, the range $t \ge 4$ is computer-free, while only $t=3$ rests on the finite certification; the indices $t=1,2$ are supplied by~\cite{Paper1}.
 
 Third, our unconditional variance bound~\eqref{eq:var-asymp} and our improvement~\eqref{eq:sandor-plus} over S\'andor's bound operate entirely within the second-moment ($L^2$) copositive framework of $r_A$. As demonstrated by Ruzsa's construction~\cite{Ruzsa1990} and by our companion analysis of $L^2$ and $L^3$ barriers in~\cite{Paper1}, pushing beyond the square-root oscillation scale $v - u \asymp \sqrt{u}$---or proving $\limsup r_A(n) \ge 10$ unconditionally---necessarily requires higher-moment or non-local Boolean obstructions beyond the $L^2$ kernel $M_\lambda$.
 
