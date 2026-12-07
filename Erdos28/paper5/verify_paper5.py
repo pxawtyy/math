@@ -20,6 +20,12 @@ Audits for the proposed Paper #5.
 
 [V4] classification of nonnegative integer matrices with row sums <= 3 and
      spectral radius sqrt(3), up to simultaneous permutation of states.
+
+[V5] the self-contained four-step proof of Theorem G (all M >= 1).
+
+[V6] eventually periodic {0,1} solutions of the free 2A congruence H1 over F_3:
+     the exact linear criterion, the minimal period M_min = 16, and the
+     explicit period-16 example with n_0 = 22.
 """
 
 import itertools
@@ -573,6 +579,181 @@ def check_G4_equivalence(p, M, trials=12):
     return bad
 
 
+# ---------------------------------------------------------------------------
+# [V6] eventually periodic {0,1} solutions of H1 over F_3
+# ---------------------------------------------------------------------------
+
+def _h1_cyc(b, r, M):
+    return sum(b[s] * b[(r - s) % M] for s in range(M)) % 3
+
+
+def _h1_low(b, r):
+    return sum(b[x] * b[r - x] for x in range(r + 1)) % 3
+
+
+def _h1_active(M, b):
+    """Residues r for which H1 really constrains the class n = qM + r."""
+    if M % 2 == 1:
+        return list(range(M))
+    out = []
+    for r in range(M):
+        if r % 2 == 1:
+            out.append(r)
+        else:
+            h = r // 2
+            if not (b[h] and b[(h + M // 2) % M]):
+                out.append(r)
+    return out
+
+
+def _solve3(A, rhs, n):
+    """Gaussian elimination over F_3; returns (consistent, particular, basis)."""
+    A = [row[:] for row in A]
+    rhs = rhs[:]
+    m = len(A)
+    row = 0
+    piv = []
+    for col in range(n):
+        q = None
+        for i in range(row, m):
+            if A[i][col] % 3:
+                q = i
+                break
+        if q is None:
+            continue
+        A[row], A[q] = A[q], A[row]
+        rhs[row], rhs[q] = rhs[q], rhs[row]
+        inv = pow(A[row][col] % 3, 1, 3)  # x^{-1} = x for x in F_3^*
+        A[row] = [(x * inv) % 3 for x in A[row]]
+        rhs[row] = (rhs[row] * inv) % 3
+        for i in range(m):
+            if i != row and A[i][col] % 3:
+                f = A[i][col] % 3
+                A[i] = [(A[i][j] - f * A[row][j]) % 3 for j in range(n)]
+                rhs[i] = (rhs[i] - f * rhs[row]) % 3
+        piv.append(col)
+        row += 1
+        if row == m:
+            break
+    for i in range(row, m):
+        if all(A[i][j] % 3 == 0 for j in range(n)) and rhs[i] % 3:
+            return False, None, None
+    part = [0] * n
+    for i, c in enumerate(piv):
+        part[c] = rhs[i] % 3
+    free = [j for j in range(n) if j not in piv]
+    basis = []
+    for j in free:
+        v = [0] * n
+        v[j] = 1
+        for i, c in enumerate(piv):
+            v[c] = (-A[i][j]) % 3
+        basis.append(v)
+    return True, part, basis
+
+
+def _periodic_scan(maxM=18):
+    """All B for which the exact prefix system is consistent over F_3^M."""
+    hits = []
+    for M in range(1, maxM + 1):
+        for mask in range(1 << M):
+            b = [(mask >> i) & 1 for i in range(M)]
+            act = _h1_active(M, b)
+            if not all(_h1_cyc(b, r, M) == 0 for r in act):
+                continue
+            A, rhs = [], []
+            for r in act:
+                A.append([(2 * b[(r - s) % M]) % 3 for s in range(M)])
+                rhs.append((2 - _h1_low(b, r)) % 3)
+            ok, part, basis = _solve3(A, rhs, M)
+            if ok:
+                hits.append((M, b, part, basis))
+    return hits
+
+
+def _example_period16(N=2000):
+    """Direct data for the explicit period-16 example of Section 7."""
+    M = 16
+    B = {0, 2, 3, 7, 8, 9, 10, 11, 13, 15}
+    P0 = {0, 1, 2, 3, 4, 5, 11, 12, 13, 15}
+    Bv = [1 if s in B else 0 for s in range(M)]
+
+    def a(n):
+        return n in P0 or (n >= M and (n % M) in B)
+
+    A = [n for n in range(N + 1) if a(n)]
+    r = [0] * (N + 1)
+    for x in A:
+        for y in A:
+            if x + y <= N:
+                r[x + y] += 1
+
+    bad = [n for n in range(22, N + 1)
+           if not (n % 2 == 0 and a(n // 2)) and r[n] % 3 != 2]
+    last = (r[21] % 3, 21 in {2 * a for a in A})
+    rec_bad = [n for n in range(32, N - 15)
+               if (r[n + 16] - r[n]) % 3 != _h1_cyc(Bv, n % 16, M)]
+    per_bad = [n for n in range(32, N - 47)
+               if (r[n + 48] - r[n]) % 3 != 0]
+    n_vals = {n: r[n] % 3 for n in range(32, N + 1)}
+    n_period = next(d for d in range(1, 100)
+                    if all(n_vals[n + d] == v for n, v in n_vals.items()
+                           if n + d in n_vals))
+    a_vals = {a: r[2 * a] % 3 for a in range(16, N // 2 + 1)}
+    a_period = next(d for d in range(1, 100)
+                    if all(a_vals[x + d] == v for x, v in a_vals.items()
+                           if x + d in a_vals))
+    three = [r[2 * a] % 3 for a in (16, 18, 19)]
+    return (not bad, last, not rec_bad, not per_bad, n_period, a_period,
+            three, len(A))
+
+
+def check_free2A_periodic(maxM=18, N=2000):
+    hits = _periodic_scan(maxM)
+    counts = {M: sum(1 for h in hits if h[0] == M)
+              for M in range(1, maxM + 1)}
+    ok = (counts.get(16, 0) == 32
+          and all(counts[M] == 0 for M in range(1, maxM + 1) if M != 16))
+    Bs = {tuple(h[1]) for h in hits}
+    # every surviving B has minimal period 16
+    min_periods = []
+    for b in Bs:
+        d = next(d for d in (1, 2, 4, 8, 16) if all(b[i] == b[i % d]
+                                                     for i in range(16)))
+        min_periods.append(d)
+    ok = ok and all(d == 16 for d in min_periods)
+    # the 32 sets are one orbit under rotations and reversals
+    B0 = tuple(int(x) for x in "1011000111110101")
+    def rot(b):
+        return b[1:] + b[:1]
+    def rev(b):
+        return tuple(reversed(b))
+    orbit = set()
+    for start in (B0, rev(B0)):
+        x = start
+        for _ in range(16):
+            orbit.add(x)
+            x = rot(x)
+    ok = ok and len(orbit) == 32 and orbit == Bs
+    # the explicit example is one of them
+    ok = ok and B0 in Bs
+    # its prefix vector satisfies the linear system
+    M = 16
+    b = list(B0)
+    v = [1 if p in {0, 1, 2, 3, 4, 5, 11, 12, 13, 15} else 0
+         for p in range(M)]
+    act = _h1_active(M, b)
+    ok = ok and all(
+        (2 * sum(v[s] * b[(r - s) % M] for s in range(M))) % 3
+        == (2 - _h1_low(b, r)) % 3 for r in act)
+    # direct verification of the example
+    direct = _example_period16(N=N)
+    ok = ok and all(direct[:4]) and direct[4] == 48 and direct[5] == 24 \
+        and sorted(direct[6]) == [0, 1, 2] and direct[7] > N // 2
+    msg = ("counts=%s, orbit=%d, direct(ok,last21,rec,per48,nper,aper,vals,K)="
+           "%s" % (counts, len(orbit), direct))
+    return ok, msg
+
 
 if __name__ == "__main__":
     print("=" * 78)
@@ -629,3 +810,7 @@ if __name__ == "__main__":
     for p, M in [(5, 4), (7, 4), (7, 6)]:
         bad = check_G4_equivalence(p, M)
         print("       p=%-2d M=%d : %-5s" % (p, M, "PASS" if not bad else "FAIL " + str(bad)))
+
+    print("\n[V6] eventually periodic solutions of H1 (free 2A, F_3)")
+    ok, msg = check_free2A_periodic()
+    print("   %-5s %s" % ("PASS" if ok else "FAIL", msg))

@@ -22,6 +22,8 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{computation}[theorem]{Computation}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -48,7 +50,7 @@ Let $p\ge3$ be prime, let $\F=\Fp$, let $M\ge1$ with $p\nmid M$, and let $\eps:\
 f(x)^2+\sum_{n\ge0}\eps(n\bmod M)\,a_nx^{2n}=R(x),
 \qquad R(x)=\frac{c}{1-x}+P(x),\quad c\ne0,\quad P\in\F[x].
 \]
-We prove that $f$ is transcendental whenever $\eps$ is nowhere zero. For $M$ odd and $\eps$ nowhere zero we prove that the family $\{f(x^u):u\ge1,\ \gcd(u,2Mp)=1\}$ is algebraically independent over $\F(x)$ and that $f$ is not $k$-Mahler for any $k\ge2$. For $M=2$ we treat \emph{all} nonzero $\eps$, including mixed zeros: we give the exact closed scalar Mahler equations for the even and odd parts, prove transcendence, algebraic independence, and non-$k$-Mahlerianity for every $k\ge2$, and prove Hasse--Schmidt hypertranscendence for the mixed-zero cases. For $M=3$ we treat all seven nonzero patterns ($p\ge5$). We also show that the hypothesis $p\nmid M$ is necessary: for $p=3$, $M=3$, $\eps=(0,0,1)$ the solution is $(1-x)^{-1/2}$. Finally, for the free $2A$ system over $\F_3$ we classify the transition matrices of spectral radius $\sqrt3$ and report an exhaustive search over all associated automata.
+We prove that $f$ is transcendental whenever $\eps$ is nowhere zero. For $M$ odd and $\eps$ nowhere zero we prove that the family $\{f(x^u):u\ge1,\ \gcd(u,2Mp)=1\}$ is algebraically independent over $\F(x)$ and that $f$ is not $k$-Mahler for any $k\ge2$. For $M=2$ we treat \emph{all} nonzero $\eps$, including mixed zeros: we give the exact closed scalar Mahler equations for the even and odd parts, prove transcendence, algebraic independence, and non-$k$-Mahlerianity for every $k\ge2$, and prove Hasse--Schmidt hypertranscendence for the mixed-zero cases. For $M=3$ we treat all seven nonzero patterns ($p\ge5$). We also show that the hypothesis $p\nmid M$ is necessary: for $p=3$, $M=3$, $\eps=(0,0,1)$ the solution is $(1-x)^{-1/2}$. Finally, for the free $2A$ system over $\F_3$ we classify the transition matrices of spectral radius $\sqrt3$, report an exhaustive search over all associated automata, and exhibit a dense eventually periodic $\{0,1\}$ solution of minimal period $16$.
 \end{abstract}
 
 \maketitle
@@ -150,6 +152,8 @@ Let $M$ be a nonnegative integer matrix of size at most $3$ with row sums at mos
 \end{enumerate}
 There are exactly $20$ permutation classes of reducible $3\times3$ matrices with row sums at most $3$ and spectral radius $\sqrt3$. An exhaustive search over all $3$-automata whose transition matrix is one of these $132$ labelled matrices, all compatible transition tables, all non-empty output masks and both digit orders finds no $A$ satisfying \eqref{eq:free2A} with a transient of length at most $60$.
 \end{theorem}
+
+The spectral-radius hypothesis is essential: in \S\ref{sec:free} we exhibit a dense eventually periodic $\{0,1\}$ solution of \eqref{eq:free2A} of minimal period $16$, with spectral radius $1$.
 
 \subsection{Status and organisation}
 
@@ -655,6 +659,98 @@ This is a finite computation, reproducible from the code described in Appendix~\
 
 Theorem~\ref{thm:E} now follows from Proposition~\ref{prop:class} and Proposition~\ref{prop:search}.
 
+\subsection{Eventually periodic solutions and the minimal period}
+
+The search of Proposition~\ref{prop:search} concerns $3$-automata of spectral radius $\sqrt3$. We now record the complementary phenomenon: the free $2A$ system has dense eventually periodic solutions, and the smallest possible period is $16$.
+
+Let $M\ge1$, $B\subseteq\Z/M\Z$, $L\ge1$, and let $P_0\subset[0,LM)$ be finite. Put
+\[
+A=P_0\cup\{m\ge LM:m\bmod M\in B\}.
+\]
+For $s\in\Z/M\Z$ put $v_s=|P_0\cap(s+M\Z)|\pmod3$. For $r\in\Z/M\Z$ put
+\[
+R_B(r)=|\{(b_1,b_2)\in B^2:b_1+b_2\equiv r\pmod M\}|\pmod3
+\]
+and
+\[
+R_B^{\mathrm{low}}(r)=|\{(b_1,b_2)\in B^2:b_1+b_2=r\}|\pmod3,
+\]
+where in the second count $r$ is represented by $0\le r<M$ and no wrap is allowed.
+
+\begin{lemma}\label{lem:rAperiodic}
+For $n=qM+r$ with $q\ge2L$ and $n>\max P_0+LM+M$,
+\begin{equation}\label{eq:rAperiodic}
+r_A(n)\equiv(q-2L)R_B(r)+R_B^{\mathrm{low}}(r)
++2\sum_{s\in\Z/M\Z}v_s\,\mathbf1_{(r-s)\bmod M\in B}\pmod3.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write an element of the tail as $LM+b+tM$ with $b\in B$ and $t\ge0$. If $b_1+b_2=r$, there are $q-2L+1$ choices of $(t_1,t_2)$; if $b_1+b_2=r+M$, there are $q-2L$. Since $0\le b_1,b_2<M$, these are the only possibilities, so the tail-tail contribution is
+\[
+(q-2L)\bigl(R_B^{\mathrm{low}}(r)+R_B^{\mathrm{high}}(r)\bigr)+R_B^{\mathrm{low}}(r)
+=(q-2L)R_B(r)+R_B^{\mathrm{low}}(r),
+\]
+where $R_B^{\mathrm{high}}(r)$ counts the pairs with $b_1+b_2=r+M$. For the mixed pairs, each $x\in P_0$ with $(r-x)\bmod M\in B$ gives exactly two ordered pairs, since $n-x>LM$ lies in the tail; there are no prefix-prefix pairs because $n>2\max P_0$. This proves \eqref{eq:rAperiodic}.
+\end{proof}
+
+Call $r\in\Z/M\Z$ \emph{active} if either $M$ is odd, or $r$ is odd, or $r$ is even and not both $r/2$ and $r/2+M/2$ belong to $B$.
+
+\begin{proposition}\label{prop:periodic}
+The set $A$ satisfies \eqref{eq:H1} for some $n_0$ if and only if
+\begin{enumerate}
+\item[\rm(i)] $R_B(r)=0$ for every active $r$;
+\item[\rm(ii)] the linear system
+\begin{equation}\label{eq:periodic}
+2\sum_{s\in\Z/M\Z}v_s\,\mathbf1_{(r-s)\bmod M\in B}
+\equiv 2-R_B^{\mathrm{low}}(r)\pmod3
+\end{equation}
+for the active $r$ has a solution $v\in\F_3^M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If (i) and (ii) hold for the given $P_0$ and $v$, then \eqref{eq:rAperiodic} gives $r_A(n)\equiv2$ for every active $r$ and all sufficiently large $q$. For an inactive $r$, every sufficiently large $n=qM+r$ lies in $2A$, so \eqref{eq:H1} imposes no condition. Hence $A$ satisfies \eqref{eq:H1} for some $n_0$.
+
+Conversely, suppose $A$ satisfies \eqref{eq:H1}. For an active $r$ there are infinitely many $q$ with $n=qM+r\notin2A$: for $M$ even and $r$ odd this is clear, for $M$ even and $r$ even it is the definition of active, and for $M$ odd the odd $n$ in the class $r$ are never in $2A$. For those $q$, \eqref{eq:rAperiodic} must be constant. If $R_B(r)\ne0$, the right-hand side changes by a nonzero multiple of $R_B(r)$ when $q$ is replaced by $q+1$ or $q+2$, a contradiction. Hence $R_B(r)=0$, and then \eqref{eq:rAperiodic} reduces to \eqref{eq:periodic}. This proves the criterion.
+
+Every solution $v$ of \eqref{eq:periodic} is realized by a finite $P_0$: use $0,1,2$ representatives in each class, and if $v_0=0$ use three representatives in the class of $0$, including $0$. Thus the criterion is not vacuous.
+\end{proof}
+
+\begin{computation}\label{comp:period16}
+The scan of all $B\subseteq\Z/M\Z$ for $1\le M\le18$, followed by Gaussian elimination of \eqref{eq:periodic} over $\F_3^M$, gives:
+\begin{itemize}
+\item no solution for $M\le15$ and for $M=17,18$;
+\item for $M=16$ exactly $32$ sets $B$, forming one orbit of size $32$ under rotations and reversals, all of minimal period $16$; the orbit is represented by
+\[
+B_0=\{0,2,3,7,8,9,10,11,13,15\}.
+\]
+\end{itemize}
+Consequently the minimal period of an eventually periodic $\{0,1\}$ solution of \eqref{eq:H1} is $M_{\min}=16$. This remains true when $v$ ranges over all of $\F_3^M$, not only over $\{0,1\}^M$.
+\end{computation}
+
+\begin{example}\label{ex:period16}
+Let
+\[
+B=\{0,2,3,7,8,9,10,11,13,15\},\qquad
+P_0=\{0,1,2,3,4,5,11,12,13,15\},
+\]
+and $A=P_0\cup\{m\ge16:m\bmod16\in B\}$. Then
+\[
+F_A(x)=P(x)+\frac{x^{16}B(x)}{1-x^{16}},\qquad
+P(x)=\sum_{p\in P_0}x^p,\quad B(x)=\sum_{b\in B}x^b,
+\]
+so $F_A$ is rational; hence $F_A$ is algebraic and $k$-automatic for every $k\ge2$. The set $A$ satisfies \eqref{eq:H1} for all $n\ge22$, and the last violation is $n=21$, where $r_A(21)=6\equiv0\pmod3$. For $n\ge32$,
+\[
+r_A(n+16)-r_A(n)\equiv R_B(n\bmod16)\pmod3,
+\]
+and $R_B(r)=0$ for every active $r$; the only nonzero value is $R_B(14)=1$, and $14$ is inactive because $7,15\in B$. The sequence $n\mapsto r_A(n)\pmod3$ has exact period $48$, and on the subsequence $n=2a$ it assumes all three values $0,1,2$ (for example at $a=16,18,19$). Thus dropping the $2A$ restriction destroys the congruence. The set is dense, $|A\cap[0,N]|=10N/16+O(1)$.
+\end{example}
+
+\begin{remark}\label{rem:period16}
+The example has $p\nmid M$ ($3\nmid16$), while the Mahler term is free on $2A$ (the $\eps=0$ regime); thus it shows that the non-vanishing hypothesis in Theorem~\ref{thm:G} cannot be relaxed in this free $2A$ setting. Moreover the exact period $48$ of $r_A(n)$ is divisible by $p=3$, so the derived $2A$-value sequence also falls outside the $p\nmid M$ regime. In this double sense the example justifies the $2A$ restriction. It does not contradict Theorem~\ref{thm:E}, whose automata have spectral radius $\sqrt3$; the present $A$ is eventually periodic, of spectral radius $1$. For comparison, the non-$\{0,1\}$ rational example of period $4$ is $f_0=(1+y)/(1-y)$, $f_1=1/(1+y)$, $f=f_0(x^2)+xf_1(x^2)$; the present example is stronger because $A$ is a set.
+\end{remark}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
@@ -679,6 +775,7 @@ All computations are exact, over $\F_p$ or over explicitly constructed finite fi
 \item \emph{Period two.} For $\eps=(1,0)$ over $\F_3$ the Hasse--Schmidt derivatives $D^{[0]}f_0,\dots,D^{[4]}f_0$ have full rank $280/280$ with total degree at most $4$ and $y$-degree at most $3$.
 \item \emph{Counterexample.} Theorem~\ref{thm:D} was verified to order $x^{150}$.
 \item \emph{Classification.} The enumeration of \S\ref{sec:free} was checked against a numerical eigenvalue computation; the two agree on all $132$ labelled matrices.
+\item \emph{Eventually periodic solutions.} The scan of \S\ref{sec:free} over all $B\subseteq\Z/M\Z$, $1\le M\le18$, the Gaussian elimination of \eqref{eq:periodic}, and the direct verification of Example~\ref{ex:period16} for $22\le n\le2000$ are reproduced by the \texttt{[V6]} section of \texttt{verify\_paper5.py}.
 \end{enumerate}
 
 %======================================================================
