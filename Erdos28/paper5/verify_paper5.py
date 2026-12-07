@@ -333,6 +333,247 @@ def classify(n):
     return irr, red
 
 
+# ---------------------------------------------------------------------------
+# [V5] the self-contained four-step proof of Theorem G (all M >= 1)
+# ---------------------------------------------------------------------------
+
+def _ff_modulus(p, d):
+    import sympy as sp
+    x = sp.Symbol("x")
+    for low in range(p ** d):
+        cs = [(low // p ** i) % p for i in range(d)] + [1]
+        if cs[0] == 0:
+            continue
+        if sp.Poly(list(reversed(cs)), x, modulus=p).is_irreducible:
+            return cs
+    raise RuntimeError("no irreducible modulus")
+
+
+class FFp:
+    """Small self-contained model of F_{p^d}; elements are coefficient tuples."""
+
+    def __init__(self, p, d):
+        self.p, self.d = p, d
+        self.q = p ** d
+        self.mod = _ff_modulus(p, d)
+        self.zero = tuple([0] * d)
+        self.one = tuple([1] + [0] * (d - 1))
+        self.g = self._primitive()
+
+    def add(self, a, b):
+        p = self.p
+        return tuple((a[i] + b[i]) % p for i in range(self.d))
+
+    def neg(self, a):
+        p = self.p
+        return tuple((-a[i]) % p for i in range(self.d))
+
+    def sub(self, a, b):
+        return self.add(a, self.neg(b))
+
+    def mul(self, a, b):
+        p, d, mod = self.p, self.d, self.mod
+        C = [0] * (2 * d - 1)
+        for i in range(d):
+            if a[i]:
+                for j in range(d):
+                    if b[j]:
+                        C[i + j] = (C[i + j] + a[i] * b[j]) % p
+        for i in range(len(C) - 1, d - 1, -1):
+            c = C[i] % p
+            if c:
+                for j in range(d):
+                    C[i - d + j] = (C[i - d + j] - c * mod[j]) % p
+                C[i] = 0
+        return tuple(C[i] % p for i in range(d))
+
+    def pow(self, a, e):
+        r = self.one
+        while e:
+            if e & 1:
+                r = self.mul(r, a)
+            a = self.mul(a, a)
+            e >>= 1
+        return r
+
+    def inv(self, a):
+        return self.pow(a, self.q - 2)
+
+    def from_int(self, n):
+        p, d = self.p, self.d
+        out = []
+        for _ in range(d):
+            out.append(n % p)
+            n //= p
+        return tuple(out)
+
+    def is_zero(self, a):
+        return a == self.zero
+
+    def _primitive(self):
+        qm1, n, primes = self.q - 1, self.q - 1, []
+        f = 2
+        while f * f <= n:
+            if n % f == 0:
+                primes.append(f)
+                while n % f == 0:
+                    n //= f
+            f += 1
+        if n > 1:
+            primes.append(n)
+        for e in range(1, self.q):
+            a = self.from_int(e)
+            if all(self.pow(a, qm1 // r) != self.one for r in primes):
+                return a
+        raise RuntimeError("no primitive element")
+
+    def rank(self, rows):
+        rows = [list(r) for r in rows]
+        nr, nc = len(rows), len(rows[0]) if rows else 0
+        rank = 0
+        for col in range(nc):
+            piv = None
+            for r in range(rank, nr):
+                if rows[r][col] != self.zero:
+                    piv = r
+                    break
+            if piv is None:
+                continue
+            rows[rank], rows[piv] = rows[piv], rows[rank]
+            inv = self.inv(rows[rank][col])
+            rows[rank] = [self.mul(inv, x) for x in rows[rank]]
+            for r in range(nr):
+                if r != rank and rows[r][col] != self.zero:
+                    fac = rows[r][col]
+                    rows[r] = [self.sub(x, self.mul(fac, y))
+                               for x, y in zip(rows[r], rows[rank])]
+            rank += 1
+            if rank == nr:
+                break
+        return rank
+
+
+def _ff_minimal_d(p, M):
+    d = 1
+    while (p ** d - 1) % (2 * M) != 0:
+        d += 1
+    return d
+
+
+def _ff_solve_f(F, M, eps, c, N):
+    """f^2 + sum_n eps(n mod M) a_n x^{2n} = c/(1-x), with a_0 = 1."""
+    f = [F.zero] * (N + 1)
+    f[0] = F.one
+    inv2 = F.inv(F.add(F.one, F.one))
+    for m in range(1, N + 1):
+        acc = F.zero
+        for i in range(1, m):
+            acc = F.add(acc, F.mul(f[i], f[m - i]))
+        rhs = F.sub(c, acc)
+        if m % 2 == 0:
+            rhs = F.sub(rhs, F.mul(eps[(m // 2) % M], f[m // 2]))
+        f[m] = F.mul(rhs, inv2)
+    return f
+
+
+def check_G4_identity(p, M, N=100):
+    d = _ff_minimal_d(p, M)
+    F = FFp(p, d)
+    omega = F.pow(F.g, (F.q - 1) // M)
+    xi = F.pow(F.g, (F.q - 1) // (2 * M))
+    assert F.pow(xi, 2) == omega
+    eps = [F.pow(F.g, 3 * j + 1) for j in range(M)]
+    assert all(not F.is_zero(e) for e in eps)
+    c = F.add(F.one, eps[0])
+    f = _ff_solve_f(F, M, eps, c, N)
+    invM = F.inv(F.from_int(M))
+
+    fsh, rsh = [], []
+    for s in range(2 * M):
+        z = F.pow(xi, s)
+        fsh.append([F.mul(f[n], F.pow(z, n)) for n in range(N + 1)])
+        rsh.append([F.mul(c, F.pow(z, n)) for n in range(N + 1)])
+
+    for a in (0, 1, M, M + 1):
+        T = [[F.zero] * M for _ in range(M)]
+        for r in range(M):
+            for k in range(M):
+                acc = F.zero
+                for j in range(M):
+                    acc = F.add(acc, F.mul(eps[j],
+                                            F.pow(omega, ((a + r - k) * j) % M)))
+                T[r][k] = F.mul(acc, invM)
+        for r in range(M):
+            s = (a + r) % (2 * M)
+            for n in range(N + 1):
+                sq = F.zero
+                for i in range(n + 1):
+                    sq = F.add(sq, F.mul(fsh[s][i], fsh[s][n - i]))
+                v = F.sub(rsh[s][n], sq)
+                acc = F.zero
+                for k in range(M):
+                    if n % 2 == 0:
+                        uk = F.mul(f[n // 2],
+                                   F.pow(omega, (k * n // 2) % M))
+                    else:
+                        uk = F.zero
+                    acc = F.add(acc, F.mul(T[r][k], uk))
+                if acc != v:
+                    return False, (p, M, a, r, n)
+    return True, (p, M, d)
+
+
+def check_G4_invertibility(p, M):
+    d = _ff_minimal_d(p, M)
+    F = FFp(p, d)
+    omega = F.pow(F.g, (F.q - 1) // M)
+    eps = [F.pow(F.g, 2 * j + 1) for j in range(M)]
+    invM = F.inv(F.from_int(M))
+    bad = []
+    for a in range(2 * M):
+        T = []
+        for r in range(M):
+            row = []
+            for k in range(M):
+                acc = F.zero
+                for j in range(M):
+                    acc = F.add(acc, F.mul(eps[j],
+                                           F.pow(omega, ((a + r - k) * j) % M)))
+                row.append(F.mul(acc, invM))
+            T.append(row)
+        if F.rank(T) != M:
+            bad.append(a)
+    return bad
+
+
+def check_G4_equivalence(p, M, trials=12):
+    d = _ff_minimal_d(p, M)
+    F = FFp(p, d)
+    omega = F.pow(F.g, (F.q - 1) // M)
+    invM = F.inv(F.from_int(M))
+    bad = []
+    import random
+    rng = random.Random(12345 + M)
+    for t in range(trials):
+        if t == 0:
+            base = [F.pow(F.g, j + 1) for j in range(M // 2)]
+            eps = base + base
+        else:
+            eps = [F.pow(F.g, rng.randrange(1, F.q - 1)) for _ in range(M)]
+        eps_hat = []
+        for r in range(M):
+            acc = F.zero
+            for j in range(M):
+                acc = F.add(acc, F.mul(eps[j], F.pow(omega, (r * j) % M)))
+            eps_hat.append(F.mul(acc, invM))
+        lhs = all(F.is_zero(eps_hat[r]) for r in range(1, M, 2))
+        rhs = all(eps[j] == eps[j + M // 2] for j in range(M // 2))
+        if lhs != rhs:
+            bad.append((t, lhs, rhs))
+    return bad
+
+
+
 if __name__ == "__main__":
     print("=" * 78)
     print("AUDITS FOR PAPER #5")
@@ -372,3 +613,19 @@ if __name__ == "__main__":
             print("        reducible reps:")
             for A in sorted(red):
                 print("          ", A)
+
+    print("\n[V5] four-step proof of Theorem G (all M >= 1)")
+    pairs = [(5, 4), (7, 4), (7, 6), (5, 3), (7, 5)]
+    print("   (a) isometry v_r^(a) = sum_k T f(omega^k x^2) mod x^100")
+    for p, M in pairs:
+        ok, info = check_G4_identity(p, M, N=100)
+        print("       p=%-2d M=%d : %-5s %s"
+              % (p, M, "PASS" if ok else "FAIL", info))
+    print("   (b) invertibility of T^(a) when eps(j) != 0")
+    for p, M in pairs:
+        bad = check_G4_invertibility(p, M)
+        print("       p=%-2d M=%d : %-5s" % (p, M, "PASS" if not bad else "FAIL " + str(bad)))
+    print("   (c) odd eps_hat vanish  <=>  eps(j+M/2) = eps(j)  (M even)")
+    for p, M in [(5, 4), (7, 4), (7, 6)]:
+        bad = check_G4_equivalence(p, M)
+        print("       p=%-2d M=%d : %-5s" % (p, M, "PASS" if not bad else "FAIL " + str(bad)))
