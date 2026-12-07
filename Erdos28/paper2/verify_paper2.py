@@ -12,9 +12,11 @@ Audited claims
   (5) closed-form elementary error bound at lambda = 160;
   (6) global quadratic gaps eliminating t = 3, 4, 5;
   (6b) the sharp closed-form bound delta <= 15 lambda exp(-(pi/2)sqrt(lambda+1)),
-       lambda >= 50, which eliminates every t >= 4 analytically;
+       lambda >= 52, which eliminates every t >= 4 analytically;
   (7) interval bounds [x_-, x_+] for all lambda >= 160;
-  (8) optimality formula and asymptotic constant c^2 = pi^2/4.
+  (8) optimality formula and asymptotic constant c^2 = pi^2/4;
+  (9) convergence of p0_max/[pi^2/(16 t^2 log^2 t)] to 1/(1+delta)^2,
+      confirming the exact constant pi^2/16 of Theorem 1.5.
 
 Symbolic work uses SymPy, the integral representations are evaluated with
 high-order Gauss--Legendre rules, and every rational comparison in (5)--(7)
@@ -249,5 +251,42 @@ for lam, rep in table:
 c2 = mp.pi ** 2 / 4
 assert abs(c2 - mp.mpf('2.4674011002723396547')) < mp.mpf('1e-18')
 print(f"[PASS] 8b. c^2 = pi^2/4 = {mp.nstr(c2, 15)}")
+
+# ----------------------------------------------------------------------
+# 8c. EXACT CONSTANT pi^2/16 OF THEOREM 1.5
+# ----------------------------------------------------------------------
+# Evaluate the exact quadratic gap at lambda = 16(1+delta)^2/pi^2 * log(t)^2
+# in the stable form of 4 A_q C_q - B_q^2, and compare with
+# pi^2/(16 t^2 log^2 t).  The ratio must tend to 1/(1+delta)^2.
+print("[8c] exact constant pi^2/16: p0_max / [pi^2/(16 t^2 log^2 t)]")
+old_dps = mp.mp.dps
+mp.mp.dps = 60
+
+
+def ratio_16(t, delta):
+    L = mp.log(t)
+    lam = 16 * (1 + delta) ** 2 / mp.pi ** 2 * L ** 2
+    eps = 15 * lam * mp.exp(-mp.pi / 2 * mp.sqrt(lam + 1))
+    S0 = lam - 1 + eps
+    u = 1 / S0
+    mu = (t + 1) ** 2 - mp.mpf(1) / 2
+    Aq = 1 - 2 * eps * u
+    num = u * (4 * mu + 2 * eps - 8 * eps * mu ** 2) - 1 - u ** 2
+    gap = num / (4 * Aq)
+    p0 = gap / (t * (t + 1) * (t + 1) * (t + 2))
+    ref = mp.pi ** 2 / (16 * t ** 2 * L ** 2)
+    return p0 / ref
+
+
+for delta in [mp.mpf('0.05'), mp.mpf('0.1'), mp.mpf('0.25'), mp.mpf('0.5')]:
+    lim = 1 / (1 + delta) ** 2
+    for k in (100, 200):
+        t = mp.mpf(10) ** k
+        r = ratio_16(t, delta)
+        assert abs(r - lim) < mp.mpf('2e-3'), (delta, k, r, lim)
+        print(f"    delta={float(delta):.2f}, t=10^{k}: ratio = {float(r):.9f} "
+              f"(limit {float(lim):.9f})")
+mp.mp.dps = old_dps
+print("[PASS] 8c. the ratio converges to 1/(1+delta)^2, hence the constant pi^2/16 is exact")
 
 print("\nALL AUDITS PASSED (Gauss--Legendre integrals, rational bounds in interval arithmetic).")
