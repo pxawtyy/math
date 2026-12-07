@@ -1,9 +1,12 @@
 import json
+import os
 import sys
 import time
 from fractions import Fraction
 import mpmath
 from mpmath import iv
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 iv.dps = 20  # 20 decimal digits of precision in rigorous interval arithmetic
 
@@ -91,6 +94,8 @@ def bound_pos_d2_subcell_iv(u_iv, v_iv, lam_iv, b4_iv, b2_iv, r_crits_iv):
 
 def verify_certificate_file(cert_path, theorems):
     t_start = time.time()
+    if not os.path.isabs(cert_path) and not os.path.exists(cert_path):
+        cert_path = os.path.join(SCRIPT_DIR, cert_path)
     with open(cert_path, "r") as f:
         cert = json.load(f)
 
@@ -120,7 +125,14 @@ def verify_certificate_file(cert_path, theorems):
     # PILLAR 1: P_rat = Q_rat @ Q_rat.T in EXACT integers (algebraic PSD)
     # ------------------------------------------------------------------
     P_scale2 = Q_scale * Q_scale
-    P_num = [[sum(Q_int[i][m] * Q_int[j][m] for m in range(R)) for j in range(n)] for i in range(n)]
+    P_num = [[0] * n for _ in range(n)]
+    for i in range(n):
+        Qi = Q_int[i]
+        for j in range(i, n):
+            Qj = Q_int[j]
+            val = sum(Qi[m] * Qj[m] for m in range(R))
+            P_num[i][j] = val
+            P_num[j][i] = val
     print(f"[PILLAR 1] Exact PSD: P = Q Q^T with Q in (1/{Q_scale}) Z^({n}x{R}) -> PASSED (algebraic identity)")
 
     # ------------------------------------------------------------------
@@ -309,7 +321,8 @@ def verify_certificate_file(cert_path, theorems):
             return iv.mpf([h_min_v, h_max_v]) / iv.sqrt(iv.mpf(2) * iv_sinh(D_pt))
         else:
             v1 = tail_H_pref / (iv_cosh(D_pt / iv.mpf(4)) * iv.sqrt(iv_cosh(D_pt / iv.mpf(2))))
-            return iv.mpf([min(v1.a, psi_iv[N_int].a / iv.sqrt(iv.mpf(2) * iv_sinh(D_pt)).b), v1.b])
+            psi_lo = min(psi_iv[N_int - 1].a, psi_iv[N_int].a)
+            return iv.mpf([min(v1.a, psi_lo / iv.sqrt(iv.mpf(2) * iv_sinh(D_pt)).b), v1.b])
 
     def eval_L_iv(D_pt):
         s = iv.mpf(0)
@@ -324,22 +337,26 @@ def verify_certificate_file(cert_path, theorems):
         init_pts.append(Fraction(k, 2))
     init_pts = sorted(set(init_pts))
 
-    stack_d = [(init_pts[k], init_pts[k + 1], 0) for k in range(len(init_pts) - 1)]
+    init_La = [eval_L_iv(iv_frac(pt.numerator, pt.denominator)) for pt in init_pts]
+    init_Hb = [eval_H_iv(iv_frac(pt.numerator, pt.denominator)) for pt in init_pts]
+    stack_d = [
+        (init_pts[k], init_La[k], init_pts[k + 1], init_Hb[k + 1], 0)
+        for k in range(len(init_pts) - 1)
+    ]
     checked_HL = 0
     max_depth = 18
     while stack_d:
-        a_f, b_f, dep = stack_d.pop()
-        Da = iv_frac(a_f.numerator, a_f.denominator)
-        Db = iv_frac(b_f.numerator, b_f.denominator)
-        Hb = eval_H_iv(Db)
-        La = eval_L_iv(Da)
+        a_f, La, b_f, Hb, dep = stack_d.pop()
         if (Hb - La).a > 0:
             checked_HL += 1
         else:
             assert dep < max_depth, f"PILLAR 5 FAILED on [{float(a_f)}, {float(b_f)}]: Hb.a={Hb.a}, La.b={La.b}"
             mid = (a_f + b_f) / 2
-            stack_d.append((a_f, mid, dep + 1))
-            stack_d.append((mid, b_f, dep + 1))
+            Dmid = iv_frac(mid.numerator, mid.denominator)
+            Hmid = eval_H_iv(Dmid)
+            Lmid = eval_L_iv(Dmid)
+            stack_d.append((a_f, La, mid, Hmid, dep + 1))
+            stack_d.append((mid, Lmid, b_f, Hb, dep + 1))
 
     L0_iv = sum(ck / bk for ck, bk in zip(c_iv, b_iv))
     print(
@@ -365,6 +382,7 @@ def verify_certificate_file(cert_path, theorems):
 
         slack_rat = eq_C - alpha_f * alpha_f
         assert slack_rat > 0, f"{name}: alpha^2 >= eq_C!"
+        assert eq_A >= 1, f"{name}: eq_A >= 1 required for monotonicity of RHS(omega)!"
 
         alpha_iv = iv_frac(alpha_f.numerator, alpha_f.denominator)
         eq_A_iv = iv_frac(eq_A.numerator, eq_A.denominator)
@@ -374,16 +392,18 @@ def verify_certificate_file(cert_path, theorems):
         rhs_6 = iv.mpf(2) * iv.pi * (eq_A_iv + iv.mpf(144)) * iv.exp(-iv.mpf(6) * iv.pi)
         assert (lhs_6 - rhs_6).a > 0, f"{name}: tail om >= 6 failed!"
 
-        # Adaptive bisection on [0, 6]
-        om_stack = [(Fraction(k, 4), Fraction(k + 1, 4), 0) for k in range(24)]
+        # Adaptive bisection on [0, 6] (reusing endpoint evaluations)
+        def eval_rhs_iv(om_pt):
+            return (eq_A_iv + iv.mpf(4) * om_pt * om_pt) * iv.pi / iv_cosh(iv.pi * om_pt)
+
+        om_pts = [Fraction(k, 4) for k in range(25)]
+        om_rhs = [eval_rhs_iv(iv_frac(pt.numerator, pt.denominator)) for pt in om_pts]
+        om_lhs = [iv.mpf(2) * alpha_iv * eval_Lhat_iv(iv_frac(pt.numerator, pt.denominator)) for pt in om_pts]
+        om_stack = [(om_pts[k], om_rhs[k], om_pts[k + 1], om_lhs[k + 1], 0) for k in range(24)]
         checked_om = 0
         min_gap_om = None
         while om_stack:
-            oa_f, ob_f, dep = om_stack.pop()
-            oa = iv_frac(oa_f.numerator, oa_f.denominator)
-            ob = iv_frac(ob_f.numerator, ob_f.denominator)
-            lhs_b = iv.mpf(2) * alpha_iv * eval_Lhat_iv(ob)
-            rhs_a = (eq_A_iv + iv.mpf(4) * oa * oa) * iv.pi / iv_cosh(iv.pi * oa)
+            oa_f, rhs_a, ob_f, lhs_b, dep = om_stack.pop()
             diff = lhs_b - rhs_a
             if diff.a > 0:
                 checked_om += 1
@@ -392,8 +412,11 @@ def verify_certificate_file(cert_path, theorems):
             else:
                 assert dep < 16, f"{name}: PILLAR 6 FAILED on [{float(oa_f)}, {float(ob_f)}]: diff.a={diff.a}"
                 mid = (oa_f + ob_f) / 2
-                om_stack.append((oa_f, mid, dep + 1))
-                om_stack.append((mid, ob_f, dep + 1))
+                omid = iv_frac(mid.numerator, mid.denominator)
+                rhs_mid = eval_rhs_iv(omid)
+                lhs_mid = iv.mpf(2) * alpha_iv * eval_Lhat_iv(omid)
+                om_stack.append((oa_f, rhs_a, mid, lhs_mid, dep + 1))
+                om_stack.append((mid, rhs_mid, ob_f, lhs_b, dep + 1))
 
         print(f"[PILLAR 6] {name}:")
         print(f"          alpha = {alpha_f} ({float(alpha_f):.6f}), EXACT slack = {slack_rat} ({float(slack_rat):+.6f} > 0)")

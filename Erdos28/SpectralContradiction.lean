@@ -32,7 +32,7 @@ structure VerifiedSpectralCert where
     - a nonnegative power spectrum `S : ℝ → ℝ` (in a family of windows `B → ∞`),
     - the limiting combinatorial/copositive inequality `(eqA) μ̄ + E_osc - eqC ≥ X^2 - ε`,
     - the spectral coupling `X ≥ ∫ L̂(ω) S(ω) dω - ε`,
-    and extracts an immediate contradiction as soon as `ε` drops below the positive gap `(eqC - α^2) / 3`. -/
+    and extracts an immediate contradiction as soon as `ε` drops below the positive gap `(eqC - α^2) / 2`. -/
 theorem master_spectral_contradiction
     (C : VerifiedSpectralCert)
     (muBar Eosc X : ℝ)
@@ -74,6 +74,23 @@ theorem gap_theorem_B2 : ((18307 : ℝ) / 2000) ^ 2 < (8379 : ℝ) / 100 := by n
 /-- Exact rational gap of **Theorem C**
 (`D̲_Abel({r_A ∈ {4,6}}) > 1/2 ⟹ limsup r_A(n) ≥ 10`, `λ = 8`). -/
 theorem gap_theorem_C : ((1183 : ℝ) / 100) ^ 2 < 140 := by norm_num
+
+/-! ### Exact Verification of the Five Sándor (2008) Critical Interval Gaps (`t = 2..6`) -/
+
+/-- Exact rational gap for Sándor critical interval `t = 2` (`λ = 20`, `C_2 = 1368`). -/
+theorem gap_sandor_t2 : ((3698 : ℝ) / 100) ^ 2 < 1368 := by norm_num
+
+/-- Exact rational gap for Sándor critical interval `t = 3` (`λ = 20`, `C_3 = 4560`). -/
+theorem gap_sandor_t3 : ((33763 : ℝ) / 500) ^ 2 < 4560 := by norm_num
+
+/-- Exact rational gap for Sándor critical interval `t = 4` (`λ = 44`, `C_4 = 25800`). -/
+theorem gap_sandor_t4 : ((160623 : ℝ) / 1000) ^ 2 < 25800 := by norm_num
+
+/-- Exact rational gap for Sándor critical interval `t = 5` (`λ = 44`, `C_5 = 54180`). -/
+theorem gap_sandor_t5 : ((232765 : ℝ) / 1000) ^ 2 < 54180 := by norm_num
+
+/-- Exact rational gap for Sándor critical interval `t = 6` (`λ = 44`, `C_6 = 101136`). -/
+theorem gap_sandor_t6 : ((318018 : ℝ) / 1000) ^ 2 < 101136 := by norm_num
 
 /-- **Abstract Closure of the Contradiction for Theorems A, B1, B2 and C**:
     Given the limit inequality for every sufficiently large window (`∀ ε > 0, ...`),

@@ -1,9 +1,12 @@
 import json
+import os
 import time
 from fractions import Fraction
 import numpy as np
 import sympy as sp
 from scipy.optimize import linprog
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
 def build_certificate(lam_int, N_int=72, z_max=12.0, filename="cert.json"):
@@ -249,7 +252,8 @@ def build_certificate(lam_int, N_int=72, z_max=12.0, filename="cert.json"):
         "beta_scale": beta_scale,
         "beta_int": b_act,
     }
-    with open(filename, "w") as f:
+    out_path = filename if os.path.isabs(filename) else os.path.join(SCRIPT_DIR, filename)
+    with open(out_path, "w") as f:
         json.dump(cert, f)
     return cert
 
