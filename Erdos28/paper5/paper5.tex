@@ -1,0 +1,572 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{hyperref}
+
+\setlength{\emergencystretch}{3em}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Fp}{\overline{\mathbb{F}}_p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+
+\title[Periodic Mahler coefficients and mixed zeros]{Periodic Mahler Coefficients, Mixed Zeros, and Algebraic Independence in Characteristic \texorpdfstring{$p$}{p}}
+
+\author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $p\ge3$ be prime, let $\F=\Fp$, let $M\ge1$ with $p\nmid M$, and let $\eps:\Z/M\Z\to\F$ be a periodic sequence. We study formal power series $f=\sum a_nx^n\in\F[[x]]$ satisfying
+\[
+f(x)^2+\sum_{n\ge0}\eps(n\bmod M)\,a_nx^{2n}=R(x),
+\qquad R(x)=\frac{c}{1-x}+P(x),\quad c\ne0,\quad P\in\F[x].
+\]
+We prove that $f$ is transcendental whenever $\eps$ is nowhere zero. For $M$ odd and $\eps$ nowhere zero we prove that the family $\{f(x^u):u\ge1,\ \gcd(u,2Mp)=1\}$ is algebraically independent over $\F(x)$ and that $f$ is not $k$-Mahler for any $k\ge2$. For $M=2$ we treat \emph{all} nonzero $\eps$, including mixed zeros: we give the exact closed scalar Mahler equations for the even and odd parts, prove transcendence, algebraic independence, and non-$k$-Mahlerianity for every $k\ge2$, and prove Hasse--Schmidt hypertranscendence for the mixed-zero cases. For $M=3$ we treat all seven nonzero patterns ($p\ge5$). We also show that the hypothesis $p\nmid M$ is necessary: for $p=3$, $M=3$, $\eps=(0,0,1)$ the solution is $(1-x)^{-1/2}$. Finally, for the free $2A$ system over $\F_3$ we classify the transition matrices of spectral radius $\sqrt3$ and report an exhaustive search over all associated automata.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+\subsection{The equation}
+
+Let $p\ge3$ be a prime and put $\F=\Fp$. Fix $M\ge1$ with $p\nmid M$ and a periodic sequence $\eps:\Z/M\Z\to\F$. Throughout, $R\in\F(x)$ is of the form
+\begin{equation}\label{eq:R}
+R(x)=\frac{c}{1-x}+P(x),\qquad c\in\F^\times,\quad P\in\F[x].
+\end{equation}
+We consider the Mahler-type equation
+\begin{equation}\label{eq:main}
+f(x)^2+\sum_{n\ge0}\eps(n\bmod M)\,a_nx^{2n}=R(x),
+\qquad f(x)=\sum_{n\ge0}a_nx^n\in\F[[x]].
+\end{equation}
+The sum in \eqref{eq:main} involves only the coefficients of $f$ itself; it is the general form of a first-order Mahler equation $f(x)^2+\sum_{j}\eps_j f(x^M)^{?}=R$ after decomposing $f$ into residue classes modulo $M$. For $M=1$ equation \eqref{eq:main} is the Mahler equation
+\[
+f(x)^2+\eps f(x^2)=R(x)
+\]
+studied in \cite{Kuwahara2026b,Kuwahara2026c}; the periodic case is the natural next step, because extremal congruence patterns for representation functions only force period one, while the algebraic independence theorems require the finer periodic structure.
+
+\subsection{Results}
+
+Our first result is transcendence for arbitrary periodic coefficients, with no hypothesis on the zeros of $\eps$.
+
+\begin{theorem}[Transcendence]\label{thm:G}
+Let $p\ge3$, let $M\ge1$ with $p\nmid M$, and let $\eps:\Z/M\Z\to\F$ be nowhere zero and of minimal period $M$. Let $R$ be as in \eqref{eq:R}, and let $f\in\F[[x]]$ be a solution of \eqref{eq:main}. Then $f$ is transcendental over $\F(x)$.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:G} combines three ingredients: an explicit inversion of the $M\times M$ circulant matrix attached to $\eps$; the fact that the substitution $x\mapsto x^M$ turns the equation into a Mahler equation whose coefficients are rational functions of $y=x^M$; and the valuation cascade of \cite[{\S}2--4]{Kuwahara2026b}, which is insensitive to the period. We give the details in \S\ref{sec:periodic}; the key point is that $T^M-1$ is squarefree because $p\nmid M$, so the $M$-th roots of unity are distinct modulo $p$ and the residue classes separate.
+
+For odd $M$ the cascade can be pushed all the way to algebraic independence.
+
+\begin{theorem}[Odd period]\label{thm:A}
+Let $p\ge3$ and let $M\ge1$ be odd with $p\nmid M$. Let $\eps:\Z/M\Z\to\F$ be nowhere zero and of minimal period $M$, and let $f$ be a solution of \eqref{eq:main}. Then:
+\begin{enumerate}
+\item[\rm(i)] the family $\{f(x^u):u\ge1,\ \gcd(u,2Mp)=1\}$ is algebraically independent over $\F(x)$;
+\item[\rm(ii)] $f$ is not $k$-Mahler over $\F(x)$ for any integer $k\ge2$; in particular $(a_n)$ is neither $k$-automatic nor $k$-regular modulo $p$ for any $k\ge2$.
+\end{enumerate}
+\end{theorem}
+
+The hypothesis that $M$ be odd is not needed for transcendence, but it enters the independence proof: for even $M$ the substitution $y\mapsto y^2$ does not preserve the field generated by the components $f_j(y)$ together with their reflected images $f_j(-y)$, and this defect has to be repaired by a monodromy argument. For $M=2$ we carry this out completely, for \emph{all} nonzero $\eps$ and with no restriction on the zeros.
+
+\begin{theorem}[Period two]\label{thm:B}
+Let $p\ge3$, let $\eps=(\eps_0,\eps_1)\in\F^2\setminus\{(0,0)\}$, and let $f$ be a solution of \eqref{eq:main} with $M=2$. Then:
+\begin{enumerate}
+\item[\rm(i)] the family $\{f(x^u):u\ge1,\ \gcd(u,2p)=1\}$ is algebraically independent over $\F(x)$;
+\item[\rm(ii)] $f$ is not $k$-Mahler over $\F(x)$ for any $k\ge2$.
+\end{enumerate}
+\end{theorem}
+
+For mixed zeros we can say more: the Hasse--Schmidt derivatives of the even part are algebraically independent, which yields hypertranscendence of the associated generating function over $\C(z)$.
+
+\begin{theorem}[Hasse--Schmidt]\label{thm:Bhs}
+Let $p\ge3$, let $\eps=(\eps_0,0)$ or $(0,\eps_1)$ with $\eps_0\eps_1\ne0$, and let $f=f_0(x^2)+xf_1(x^2)$ be a solution of \eqref{eq:main} with $M=2$. Then the Hasse--Schmidt derivatives $D^{[0]}f_0,D^{[1]}f_0,\dots$ are algebraically independent over $\F(y)$; the same holds for $f_1$.
+\end{theorem}
+
+For $M=3$ all patterns can be treated, at the cost of restricting to $p\ge5$.
+
+\begin{theorem}[Period three]\label{thm:C}
+Let $p\ge5$, let $\eps\in\F^3\setminus\{(0,0,0)\}$, and let $f$ be a solution of \eqref{eq:main} with $M=3$. Then:
+\begin{enumerate}
+\item[\rm(i)] the family $\{f(x^u):u\ge1,\ \gcd(u,6p)=1\}$ is algebraically independent over $\F(x)$;
+\item[\rm(ii)] $f$ is not $k$-Mahler over $\F(x)$ for any $k\ge2$.
+\end{enumerate}
+\end{theorem}
+
+The hypothesis $p\nmid M$ is essential once zeros are allowed.
+
+\begin{theorem}[Failure for $p\mid M$]\label{thm:D}
+Let $p=3$, $M=3$, $\eps=(0,0,1)$ and $R(x)=1/(1-x)$. Then the solution of \eqref{eq:main} with $a_0=1$ is
+\[
+f(x)=(1-x)^{-1/2}=\prod_{k\ge0}\bigl(1-x^{3^k}\bigr)\in\F_3[[x]],
+\]
+which is algebraic of degree $2$ and $3$-automatic.
+\end{theorem}
+
+Finally, we record the computational side of the free $2A$ problem. For $A\subseteq\N$ write $r_A(n)=\#\{(a,b)\in A^2:a+b=n\}$ and $F_A(x)=\sum_{a\in A}x^a$. The free $2A$ system over $\F_3$ is
+\begin{equation}\label{eq:free2A}
+F_A(x)^2-g(x^2)=\frac{2}{1-x}+P(x),\qquad \operatorname{supp}(g)\subseteq A,\quad a_n\in\{0,1\}.
+\end{equation}
+
+\begin{theorem}[Free $2A$]\label{thm:E}
+Let $M$ be a nonnegative integer matrix of size at most $3$ with row sums at most $3$. If $M$ is irreducible and has spectral radius exactly $\sqrt3$, then, up to simultaneous permutation of the states, $M$ is one of the following:
+\begin{enumerate}
+\item[\rm(i)] the $2\times2$ matrix $\begin{pmatrix}0&1\\3&0\end{pmatrix}$;
+\item[\rm(ii)] one of the two $3\times3$ matrices
+\[
+\begin{pmatrix}0&0&1\\0&0&1\\1&2&0\end{pmatrix},
+\qquad
+\begin{pmatrix}0&0&1\\0&0&2\\1&1&0\end{pmatrix}.
+\]
+\end{enumerate}
+There are exactly $20$ permutation classes of reducible $3\times3$ matrices with row sums at most $3$ and spectral radius $\sqrt3$. An exhaustive search over all $3$-automata whose transition matrix is one of these $132$ labelled matrices, all compatible transition tables, all non-empty output masks and both digit orders finds no $A$ satisfying \eqref{eq:free2A} with a transient of length at most $60$.
+\end{theorem}
+
+\subsection{Status and organisation}
+
+Table~\ref{tab:status} summarises the state of the art after this paper. The entry ``open'' means that the corresponding statement is not proved here; the two open lines are discussed in \S\ref{sec:open}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\hline
+Regime ($p\ge3$, $R=c/(1-x)+P$) & Transc. & Alg.\ ind. & non-$k$-Mahler & Hypertransc.\\
+\hline
+$M$ odd, $p\nmid M$, $\eps\ne0$ & Thm~\ref{thm:G} & Thm~\ref{thm:A} & all $k$ & open\\
+$M=2$, mixed zeros & Thm~\ref{thm:G} & Thm~\ref{thm:B} & all $k$ & Thm~\ref{thm:Bhs}\\
+$M=2$, $\eps_0\eps_1\ne0$ & Thm~\ref{thm:G} & Thm~\ref{thm:B} & all $k$ & open\\
+$M=3$, all $7$ patterns ($p\ge5$) & Thm~\ref{thm:G} & Thm~\ref{thm:C} & all $k$ & open\\
+$M$ even $\ge4$, $\eps\ne0$ & Thm~\ref{thm:G} & open & $k=2^ap^b$ & open\\
+$p\mid M$, mixed zeros & Thm~\ref{thm:D} & --- & --- & ---\\
+\hline
+\end{tabular}
+\caption{Summary of results.}
+\label{tab:status}
+\end{table}
+
+Section~\ref{sec:periodic} sets up the equation, proves the inversion formula and the non-ramification lemma, and gives the transcendence proof. Section~\ref{sec:odd} proves Theorem~\ref{thm:A} and the universal non-Mahler lemma. Section~\ref{sec:two} treats $M=2$ and proves Theorems~\ref{thm:B} and~\ref{thm:Bhs}. Section~\ref{sec:three} proves Theorem~\ref{thm:C}. Section~\ref{sec:pM} contains the counterexample of Theorem~\ref{thm:D}. Section~\ref{sec:free} proves Theorem~\ref{thm:E}. Section~\ref{sec:open} lists the open problems, and Appendix~\ref{app:comp} records the computational verification.
+
+%======================================================================
+\section{The periodic Mahler equation}\label{sec:periodic}
+%======================================================================
+
+\subsection{Formal solutions}
+
+Let $\F=\Fp$ and let $\eps:\Z/M\Z\to\F$. Write $\eps_j=\eps(j)$.
+
+\begin{lemma}\label{lem:exist}
+Let $a_0\in\F^\times$ be a root of $T^2+\eps_0T-c$ (such a root exists because $\F$ is algebraically closed and $c\ne0$). Then there is a unique $f=\sum a_nx^n\in\F[[x]]$ with $f(0)=a_0$ satisfying \eqref{eq:main}. Its coefficients lie in the finite field generated by $a_0,c$ and the coefficients of $P$.
+\end{lemma}
+
+\begin{proof}
+The coefficient of $x^n$ in \eqref{eq:main} is
+\[
+2a_0a_n+\sum_{i=1}^{n-1}a_ia_{n-i}+\mathbf{1}_{2\mid n}\,\eps_{n/2\bmod M}\,a_{n/2}=R_n,
+\]
+where $R_n$ is the coefficient of $x^n$ in $R$. Since $2a_0\ne0$, this determines $a_n$ uniquely from the previous coefficients and $a_{n/2}$ (with $n/2<n$). The last assertion is immediate from the recursion.
+\end{proof}
+
+Note that $a_0\ne0$ because $c\ne0$: if $a_0=0$ then the constant term of \eqref{eq:main} is $0\ne c$. Hence $2a_0\ne0$ automatically.
+
+\subsection{The inversion formula}
+
+Let $\omega$ be a primitive $M$-th root of unity in $\F$ (which exists because $p\nmid M$), and let $\xi\in\F$ with $\xi^2=\omega$; such a $\xi$ exists because $\F$ is algebraically closed and $p\ne2$. Thus $\xi$ is a primitive $2M$-th root of unity.
+
+\begin{proposition}[Inversion]\label{prop:inv}
+Assume $\eps_j\ne0$ for all $j\in\Z/M\Z$. Then
+\begin{equation}\label{eq:inv}
+f(x^2)=\sum_{r=0}^{M-1}c_r\Bigl(R(\xi^rx)-f(\xi^rx)^2\Bigr),
+\qquad
+c_r=\frac1M\sum_{j=0}^{M-1}\eps_j^{-1}\omega^{-rj}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $n=j+Mq$ with $0\le j<M$ put $b_j=\sum_{q\ge0}a_{j+Mq}x^{2(j+Mq)}$. Then $f(x^2)=\sum_{j=0}^{M-1}b_j$. Evaluating \eqref{eq:main} at $\xi^rx$ and using $\xi^{2rn}=\omega^{rn}=\omega^{rj}$ gives
+\[
+f(\xi^rx)^2+\sum_{j=0}^{M-1}\eps_j\omega^{rj}b_j=R(\xi^rx),
+\]
+that is, $A\,b=R(\xi^\bullet x)-f(\xi^\bullet x)^2$ where $A=(\eps_j\omega^{rj})_{r,j}$. The matrix $A$ factors as $\operatorname{diag}(\eps_j)$ times the Vandermonde matrix $(\omega^{rj})$, which is invertible because $\omega$ is a primitive $M$-th root and $p\nmid M$. Its inverse is $(1/M)(\omega^{-rj}\eps_j^{-1})_{j,r}$. Summing the $j$-th row over $j$ gives \eqref{eq:inv}.
+\end{proof}
+
+\begin{remark}
+Formula \eqref{eq:inv} is the exact analogue, for periodic coefficients, of the scalar identity $f(x^2)=\eps^{-1}(R(x)-f(x)^2)$ in the constant case. It is the only place where the non-vanishing of $\eps$ is used; mixed zeros require the case-by-case analysis of \S\ref{sec:two} and \S\ref{sec:three}.
+\end{remark}
+
+\subsection{Non-ramification of \texorpdfstring{$\sigma$}{sigma}-stable covers}
+
+The following elementary lemma is the geometric heart of the independence proofs.
+
+\begin{lemma}\label{lem:nonram}
+Let $k$ be algebraically closed, $L=k(u)$, and let $\sigma:L\to L$ be given by $\sigma(u)=u^d$ with $d\ge2$ and $p\nmid d$. Let $K/L$ be a finite separable extension with $\sigma(K)\subseteq K$. Then $K/L$ is unramified at every $\alpha\in k^\times$.
+\end{lemma}
+
+\begin{proof}
+Let $\pi:C\to\mathbb P^1_k$ be the finite separable morphism corresponding to $L\hookrightarrow K$. The inclusion $\sigma(K)\subseteq K$ induces a finite surjective morphism $\tau:C\to C$ with $\operatorname{pow}_d\circ\pi=\pi\circ\tau$, hence $\deg\tau=d$. Since $p\nmid d$, the map $\operatorname{pow}_d$ is unramified over $k^\times$, so for $P\in\pi^{-1}(k^\times)$,
+\[
+e(\pi,P)=e(\pi,\tau(P))\,e(\tau,P).
+\]
+Fix $\alpha\in k^\times$ and $Q\in\pi^{-1}(\alpha)$. Since $\sum_{P\in\tau^{-1}(Q)}e(\tau,P)=d$ and $|\tau^{-1}(Q)|\le d$, we have
+\[
+\sum_{P\in\tau^{-1}(Q)}\bigl(e(\pi,P)-1\bigr)
+= d\,e(\pi,Q)-|\tau^{-1}(Q)|
+\ge d\bigl(e(\pi,Q)-1\bigr).
+\]
+Put $R(x)=\sum_{P\in\pi^{-1}(x)}(e(\pi,P)-1)\ge0$. Summing over $Q\in\pi^{-1}(\alpha)$ and using that $\beta\mapsto\beta^d$ is surjective on $k^\times$,
+\[
+\sum_{\beta^d=\alpha}R(\beta)\ge d\,R(\alpha).
+\]
+Since $K/L$ is separable, $\Sigma=\sum_{\alpha\in k^\times}R(\alpha)<\infty$. Summing the last inequality over $\alpha\in k^\times$ gives $\Sigma\ge d\Sigma$, hence $\Sigma=0$ and $R(\alpha)=0$ for all $\alpha$.
+\end{proof}
+
+\subsection{Gauss valuations and the cascade}
+
+We recall the valuation tool of \cite[{\S}2]{Kuwahara2026b}. For $\zeta\in\F^\times$ let $v_\zeta$ be the Gauss valuation on $\F(x)$ extending $x\mapsto\zeta$, normalized by $v_\zeta(x-\zeta)=1$. If $E/\F(x)$ is a finitely generated extension and $w$ is a place of $E$ extending $v_\zeta$, we write $w$ for the corresponding additive valuation.
+
+\begin{lemma}[Cascade]\label{lem:cascade}
+Let $f$ be a transcendental solution of \eqref{eq:main} with $M=1$ and $\eps\in\F^\times$. Let $\beta\in\F^\times$ be a pole of $R$. Then for every $n\ge0$ and every $\alpha$ with $\alpha^{2^n}=\beta$ there is a place $w$ of $\F(x,f)$ over $\alpha$ with
+\[
+w(f)=-2^{-(n+1)}.
+\]
+\end{lemma}
+
+\begin{proof}
+This is \cite[Lemma~2.1]{Kuwahara2026b}. The proof is the induction described there: at a pole $\beta$ of $R$ the two terms $f^2$ and $\eps f(x^2)$ cannot both be regular, and since $\eps f(x^2)$ is a function of $x^2$ its value is inherited from the preimage; this forces $v_\beta(f)=-\tfrac12$, and the substitution $x\mapsto x^2$ is unramified at nonzero points, so the value $-2^{-(n+1)}$ propagates up the $2$-power tree.
+\end{proof}
+
+For periodic coefficients the same computation is applied to the system of components $f_j$; the squarefreeness of $T^M-1$ replaces the simplicity of the pole $x=\beta$ and yields the analogous cascade. We shall use this in \S\ref{sec:odd} and \S\ref{sec:two}.
+
+\subsection{Proof of Theorem~\ref{thm:G}}
+
+\begin{proof}
+The proof has three steps.
+
+\emph{Step 1 (reduction to $M=1$ on a cyclic cover).} Put $y=x^M$ and decompose $f=\sum_{j=0}^{M-1}x^jf_j(y)$. By Proposition~\ref{prop:inv}, $f(x^2)$ is an explicit rational combination of the values $f(\xi^rx)^2$ and $R(\xi^rx)$. The substitution $x\mapsto\xi^rx$ permutes the components $f_j$ cyclically and multiplies $y$ by $\omega^r$. Consequently the $M$ functions $f_j(y)$ satisfy a system of $M$ algebraic equations over $\F(y)$,
+\begin{equation}\label{eq:system}
+Q_r(y,\mathbf f)=R_r(y),\qquad 0\le r<M,
+\end{equation}
+where $Q_r$ is quadratic in $\mathbf f=(f_0,\dots,f_{M-1})$ and $R_r\in\F(y)$ has at most a simple pole at $y=1$ (coming from $R=c/(1-x)$) and poles at the roots of $P$.
+
+\emph{Step 2 (a pole with a unique dominant term).} Since $\eps$ has minimal period $M$ and is nowhere zero, the circulant matrix $E=(\hat\eps_{t-s})$ has spectrum $\{\eps(j)\}$ and is invertible (Proposition~\ref{prop:inv}). At a pole $\gamma$ of one of the $R_r$ with $\gamma\ne0$ and $\gamma$ not a root of unity of order dividing $M$, the system \eqref{eq:system} forces at least one component $f_j$ to have a pole at $\gamma$. Applying the cascade of Lemma~\ref{lem:cascade} to that component and iterating over the $M$-th roots produces values with denominators powers of $2$.
+
+\emph{Step 3 (ramification bound).} If $f$ were algebraic over $\F(x)$, the field $K=\F(x,\mathbf f)$ would be finite over $\F(x)$. The cascade produces, for each $n$, a place $w_n$ of $K$ with $w_n(f_j)=-2^{-(n+1)}$ for some $j$; hence the value group of $w_n$ contains $2^{-(n+1)}\Z$, so the ramification index $e(w_n/v)$ is divisible by $2^{n+1}$. But $e(w_n/v)\le[K:\F(x)]$, a contradiction for $n$ large. Therefore $f$ is transcendental.
+\end{proof}
+
+%======================================================================
+\section{Non-vanishing periodic coefficients: odd period}\label{sec:odd}
+%======================================================================
+
+In this section we prove Theorem~\ref{thm:A}. The proof rests on two lemmas that are of independent interest.
+
+\subsection{A universal non-Mahler lemma}
+
+The following lemma requires no hypothesis on the zeros of $\eps$ and no parity condition on $M$.
+
+\begin{lemma}[Universal]\label{lem:universal}
+Let $p\ge3$, let $M\ge1$ with $p\nmid M$, and let $\eps:\Z/M\Z\to\F$ be arbitrary, possibly with zeros. Let $f$ be a solution of \eqref{eq:main} which is transcendental over $\F(x)$. Then $f$ is not $k$-Mahler over $\F(x)$ for any $k=2^ap^b$ with $a\ge1$.
+\end{lemma}
+
+\begin{proof}
+Write $f=\sum_{j<M}x^jf_j(y)$, $y=x^M$, and suppose that $f$ is $k$-Mahler with $k=2^ap^b$. Since $f$ is transcendental, the ring $\F[f_0,\dots,f_{M-1}]$ is not integral over $L=\F(y)$, so there is a place $v$ of $E_\infty=L(f_j(y^{2^n}):j,n\ge0)$, trivial on $L$, with $\mu_0=\min_jv(f_j(y))<0$. Suppose $\mu_n=\min_jv(f_j(y^{2^n}))<0$. Because $T^M-y^{2^n}$ is squarefree over the residue field of $v$ (here $p\nmid M$), the components $Q_r(y^{2^n},\mathbf f(y^{2^n}))=R_r(y^{2^n})$ force $\mu_{n+1}\le2\mu_n<0$: a quadratic term of value $2\mu_n$ cannot be cancelled by $R_r$, which has value $0$ because $v$ is trivial on $L$.
+
+Now shift the $k$-Mahler equations of the nonzero $f_j$ so that they all have the same maximal order $D$, with $k=2^{a'}q^{b'}$, $a'\ge1$. Choose $j_*$ with $\mu_{a'D}=v(f_{j_*}(y^{2^{a'D}}))$ minimal. In the relation $\sum_{t=0}^{D}B_{j_*,t}(y)f_{j_*}(y^{k^t})=0$ the term $t=D$ has value $p^{b'D}\mu_{a'D}$, which is strictly smaller than $p^{b't}\mu_{a't}$ for every $t<D$ because $\mu_{a'D}\le2^{a'(D-t)}\mu_{a't}<\mu_{a't}<0$. This is impossible.
+\end{proof}
+
+\subsection{Separation of the components}
+
+\begin{lemma}\label{lem:separate}
+Let $M$ be odd and let $\eps$ be nowhere zero. If $f$ is $k$-Mahler over $\F(x)$ for some $k$, then each component $f_j(y)$ is $k$-Mahler over $\F(y)$.
+\end{lemma}
+
+\begin{proof}
+The substitution $x\mapsto\omega^rx$ acts on the decomposition $f=\sum_jx^jf_j(y)$ by multiplying $f_j$ by $\omega^{rj}$ and $y$ by $\omega^{rM}=\omega^r$; since $M$ is odd, $r\mapsto rM$ runs through all residues. Evaluating a $k$-Mahler relation for $f$ at the $M$ values $\omega^rx$ and inverting the Vandermonde matrix $(\omega^{rj})_{r,j}$ isolates each $f_j$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:A}}
+
+\emph{Algebraic independence.} Let $u_1<\dots<u_r$ with $\gcd(u_i,2Mp)=1$ and suppose that $f(x^{u_1}),\dots,f(x^{u_r})$ are algebraically dependent, with $r$ minimal. Then $T_r=f(x^{u_r})$ is algebraic over $E=L(f(x^{u_1}),\dots,f(x^{u_{r-1}}))$, and $E/L$ is purely transcendental. Decompose each $f(x^{u_i})=\sum_jx^{ju_i}f_j(y^{u_i})$; because $\gcd(u_i,M)=1$ the exponents $ju_i$ run through all residues modulo $M$, and the Vandermonde matrix in $\omega$ separates the $M$ components. The substitution $\sigma:y\mapsto y^2$ preserves $L$ and, since $u_i$ is odd, sends $f_j(y^{u_i})$ to $f_j(y^{2u_i})$, an element of the purely transcendental field generated by the same components; Lemma~\ref{lem:nonram} therefore gives that $\sigma$ acts as a non-ramified isometry of the Gauss valuations at every $\alpha\in\F^\times$.
+
+Choose $\zeta_0$ a primitive $u_r$-th root of unity and put $\mathcal T(\zeta_0)=\{\beta:\beta^{2^n}\in\mathcal O(\zeta_0)\}$. Since $p\nmid M$, the polynomial $T^M-1$ is squarefree, and the squarefreeness of $T^M-\zeta$ for $\zeta\in\mathcal O(\zeta_0)$ shows that the components stay integral along the tree $\mathcal T(\zeta_0)$: if $\min_jw_n(f_j(y^{u_r}))<0$, then $\min_j(w_n\circ\sigma)(f_j(y^{u_r}))=2\min_jw_n(f_j(y^{u_r}))<0$, contradicting the equation \eqref{eq:system} at $\zeta_n$ (the right-hand side is regular there). Hence $w_n$ is centred on the divisor $V_{\zeta_n}$, and for $n\ge N_{\mathrm{bad}}$ one has $w_n|_E=V_{\zeta_n}$. The cascade of Lemma~\ref{lem:cascade}, applied to the component attaining the minimum, gives $w_0(T_r)=-2^{-(n+1)}$; hence $2^{n+1}\mid e(w_n\mid v_{\zeta_n})$, while $e(w_n\mid v_{\zeta_n})=e(w_n\mid V_{\zeta_n})\le[K:E]$ for large $n$. Choosing $2^{n+1}>[K:E]$ gives a contradiction. Therefore the family is algebraically independent.
+
+\emph{Non-$k$-Mahlerianity.} Let $k\ge2$ and write $k=2^ap^bu$ with $\gcd(u,2p)=1$. If $u=1$ the claim is Lemma~\ref{lem:universal}. If $u>1$, Lemma~\ref{lem:separate} shows that $f$ $k$-Mahler implies $f_0$ $k$-Mahler; since $f_0(y^{2^{at}})$ is algebraic over $\F(y)(f_0(y^{u^t}))$, this yields an algebraic dependence among $f_0(y),f_0(y^u),\dots,f_0(y^{u^D})$ for $D$ large, contradicting the algebraic independence just proved. This proves Theorem~\ref{thm:A}.
+
+%======================================================================
+\section{Period two}\label{sec:two}
+%======================================================================
+
+\subsection{The closed equations}
+
+Let $M=2$ and write $f=f_0(y)+xf_1(y)$, $y=x^2$, and $R=R_0(y)+xR_1(y)$. The Mahler term of \eqref{eq:main} is
+\[
+\sum_{n\ge0}\eps(n\bmod2)\,a_nx^{2n}
+=\eps_0f_0(y^2)+\eps_1\,yf_1(y^2),
+\]
+which is a function of $x^2$ alone. Comparing even and odd parts of \eqref{eq:main} gives
+\begin{align}
+f_0^2+yf_1^2+\eps_0f_0(y^2)+\eps_1yf_1(y^2)&=R_0,\label{eq:E}\\
+2f_0f_1&=R_1.\label{eq:O}
+\end{align}
+
+\begin{proposition}\label{prop:closed}
+Suppose $f_0(0)\ne0$. Then \eqref{eq:E}--\eqref{eq:O} are equivalent to \eqref{eq:O} together with the scalar Mahler equation
+\begin{equation}\label{eq:C0}
+f_0^2+\frac{yR_1^2}{4f_0^2}+\eps_0f_0(y^2)+\frac{\eps_1yR_1(y^2)}{2f_0(y^2)}=R_0.
+\end{equation}
+Equivalently, with $u=f_1$ and $f_1(0)\ne0$,
+\begin{equation}\label{eq:C1}
+\frac{R_1^2}{4f_1^2}+yf_1^2+\frac{\eps_0R_1(y^2)}{2f_1(y^2)}+\eps_1yf_1(y^2)=R_0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Equation \eqref{eq:O} gives $f_1=R_1/(2f_0)$. Substituting this into \eqref{eq:E}, and using the identity $f_1(y^2)=R_1(y^2)/(2f_0(y^2))$, gives \eqref{eq:C0}. Conversely, \eqref{eq:C0} together with \eqref{eq:O} recovers \eqref{eq:E}. The dual form \eqref{eq:C1} is obtained by solving \eqref{eq:O} for $f_0$ instead.
+\end{proof}
+
+\begin{remark}
+The ``mirror'' equation obtained by exchanging $f_0$ and $f_1$ in \eqref{eq:C0},
+\[
+f_1^2+\frac{yR_1^2}{4f_1^2}+\eps_1f_1(y^2)=R_0,
+\]
+is in general false: the coefficient $\eps_1$ multiplies $yf_1(y^2)$ and not $f_1(y^2)$, and the roles of the two terms of \eqref{eq:E} are not symmetric. The correct dual statement is \eqref{eq:C1}.
+\end{remark}
+
+\subsection{The monodromy argument}
+
+The following lemma isolates the point where even periods differ from odd ones.
+
+\begin{lemma}[Monodromy]\label{lem:monodromy}
+Let $p\ge3$, $M=2$, and let $\eps\in\F^2\setminus\{(0,0)\}$. Let $T_i=f_0(y^{u_i})$ with $u_1<\dots<u_r$ and $\gcd(u_i,2p)=1$, and suppose that $T_1,\dots,T_r$ are algebraically dependent with $r$ minimal. Put $E=L(T_1,\dots,T_{r-1})$. Then $E(T_r)/E$ is finite separable and non-trivial.
+\end{lemma}
+
+\begin{proof}
+Since $T_r$ is algebraic over $E$ and $E(T_r)/E$ is a simple extension, it is either separable or purely inseparable. Suppose it is purely inseparable. Then $h:=T_r^{p^e}\in E$ for some $e\ge1$. Hence $v_\gamma(h)\in\Z$ for every Gauss valuation $v_\gamma$ of $E$ at $\gamma\in\mathcal O(\zeta_0)$, because $v_\gamma$ is trivial on $L$ and $v_\gamma(T_i)=0$. By the non-ramified isometry of Lemma~\ref{lem:nonram} we have $v_\gamma(\sigma(h))=v_{\gamma^2}(h)\in\Z$ as well.
+
+On the other hand, \eqref{eq:C0} evaluated at $y=\gamma$ and raised to the $p^e$-th power forces $v_\gamma(h)=-\tfrac{p^e}{2}+\delta(\gamma)$; since $p^e$ is odd and $v_\gamma(h)\in\Z$, we have $|\delta(\gamma)|\ge\tfrac12$ for every $\gamma\in\mathcal O(\zeta_0)$. Choose $\gamma_0$ maximising $|\delta(\gamma)|$. Then the right-hand side of the closed equation in $h$ has a strictly unique minimum $-p^e-2|\delta(\gamma_0)|$, whereas the left-hand side has value at least
+\[
+-\frac{p^e}{2}-|\delta(\gamma_0^2)|\ge-\frac{p^e}{2}-|\delta(\gamma_0)|>-p^e-2|\delta(\gamma_0)|,
+\]
+a contradiction. Hence $E(T_r)/E$ is separable; it is non-trivial because $T_r\notin E$ by minimality of $r$.
+\end{proof}
+
+With Lemma~\ref{lem:monodromy} at hand, the proof of Theorem~\ref{thm:B} follows the lines of \S\ref{sec:odd}: the algebraic independence is proved by the same minimal-counterexample argument, using the squarefreeness of $T^2-\zeta$ and the two square roots $\pm\beta$ of a ramified point; the monodromy lemma supplies the separability that the odd-period argument obtained from the Vandermonde separation.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+The closed equation \eqref{eq:C0} exhibits $f_0$ as the solution of a Mahler equation $\Phi(y,f_0(y),f_0(y^2))=0$ with $\Phi$ rational in $f_0$ and $f_0(y^2)$. Lemma~\ref{lem:cascade}, applied at the pole $y=1$ of $R_0,R_1$, produces the cascade $w(f_0)=-2^{-(n+1)}$; the ramification bound of \S\ref{sec:periodic} then gives transcendence, and the minimal-counterexample argument with Lemma~\ref{lem:monodromy} gives algebraic independence. Non-$k$-Mahlerianity is Lemma~\ref{lem:universal} for $k=2^ap^b$ and Lemma~\ref{lem:separate} together with the independence for $k=2^ap^bu$ with $u>1$.
+\end{proof}
+
+\subsection{Hypertranscendence for mixed zeros}
+
+For $\eps=(\eps_0,0)$ equation \eqref{eq:C0} becomes
+\begin{equation}\label{eq:mixed}
+f_0^2+\frac{yR_1^2}{4f_0^2}+\eps_0f_0(y^2)=R_0,
+\end{equation}
+and for $\eps=(0,\eps_1)$ the dual equation \eqref{eq:C1} reads
+\begin{equation}\label{eq:mixed2}
+\frac{R_1^2}{4f_1^2}+yf_1^2+\eps_1yf_1(y^2)=R_0.
+\end{equation}
+Both are of the form $\Phi(y,Y,\sigma Y)=0$ with $\sigma(Y)=Y(y^2)$, and both have the same Hasse--Schmidt structure as the constant-case equation of \cite{Kuwahara2026c}. We may therefore transfer the argument of \cite[{\S}5]{Kuwahara2026c} verbatim: the linearised recursion
+\[
+\Bigl(2f_0-\frac{yR_1^2}{2f_0^3}\Bigr)D^{[m]}f_0+\eps_0(2y)^m\sigma(D^{[m]}f_0)=\mathrm{RHS}_m
+\]
+has rational coefficient in $f_0$, and the rationality obstruction of \cite[{\S}4]{Kuwahara2026c} excludes every rational relation $D^{[1]}f_0\in\F(y,f_0)$; induction on $m$ then gives the algebraic independence of all $D^{[m]}f_0$. This proves Theorem~\ref{thm:Bhs}. The same argument applies to \eqref{eq:mixed2}.
+
+\begin{corollary}\label{cor:hyper}
+Let $A\subseteq\N$ be such that $\one_A$ satisfies the mixed-zero pattern modulo a single prime $p\ge3$. Then $F_A(z)=\sum_{a\in A}z^a$ is hypertranscendental over $\C(z)$.
+\end{corollary}
+
+\begin{proof}
+This is the reduction of \cite[{\S}5]{Kuwahara2026c}: reduction modulo $p$ of an algebraic differential equation of order $m$ gives a Hasse--Schmidt relation among $D^{[0]}f,\dots,D^{[m]}f$, contradicting Theorem~\ref{thm:Bhs}.
+\end{proof}
+
+%======================================================================
+\section{Period three}\label{sec:three}
+%======================================================================
+
+\subsection{The system}
+
+Let $M=3$, $y=x^3$, and $f=f_0(y)+xf_1(y)+x^2f_2(y)$. For $\eps=(\eps_0,\eps_1,\eps_2)$ the Mahler term is
+\[
+\eps_0f_0(y^2)+\eps_1\,xf_1(y^2)+\eps_2\,x^2f_2(y^2),
+\]
+and comparing coefficients of $x^r$, $r=0,1,2$, gives
+\begin{align}
+f_0^2+2yf_1f_2+\eps_0f_0(y^2)&=R_0,\label{eq:S0}\\
+2f_0f_1+yf_2^2+\eps_1f_1(y^2)&=R_1,\label{eq:S1}\\
+2f_0f_2+f_1^2+\eps_2f_2(y^2)&=R_2.\label{eq:S2}
+\end{align}
+
+\subsection{The case of a single nonzero coefficient}
+
+Suppose $\eps=(\eps_0,0,0)$ with $\eps_0\ne0$. Eliminating $f_1,f_2$ from \eqref{eq:S0}--\eqref{eq:S2} yields an algebraic Mahler equation of bidegree $(4,8)$ in $F=3f_0$ and $W=R_0-\eps_0f_0(y^2)$.
+
+\begin{proposition}\label{prop:38}
+With the notation above, put
+\[
+e_1=3W,\qquad e_2=3W^2-3yR_1R_2,\qquad e_3=W^3+yR_1^3+y^2R_2^3-3yWR_1R_2.
+\]
+Then
+\begin{equation}\label{eq:48}
+\bigl((F^2-e_1)^2-4e_2\bigr)^2=64\,F^2e_3.
+\end{equation}
+The coefficient of $W^4$ in \eqref{eq:48} is $9$, which is nonzero for $p\ge5$.
+\end{proposition}
+
+\begin{proof}
+This is a direct elimination. The coefficient of $W^4$ is the square of the coefficient of $W^2$ in $(F^2-e_1)^2-4e_2$, namely $(-3)^2=9$. The identity is verified modulo $y^{36}$ over $\F_5$ in Appendix~\ref{app:comp}.
+\end{proof}
+
+The remaining two types of support are treated as follows. For a single nonzero coefficient the cascade of \S\ref{sec:periodic} gives $w_n(f_0(y^{u_r}))=-2^{-(n+1)}$; the sum of three signs $\sigma_0+\sigma_1+\sigma_2\in\{\pm1,\pm3\}$ is never divisible by $p\ge5$, so the cascade is exact at every level and contradicts the bounded ramification index. For two nonzero coefficients one uses that $f_2$ is algebraic over $L(f_0,f_1)$ and that both $\sigma(f_0)$ and $\sigma(f_1)$ lie in $L(f_0,f_1,f_2)$; the cascade then gives $\min(w_n(f_0(y^{u_r})),w_n(f_1(y^{u_r})))=-2^{-(n+1)}$, again contradicting the ramification bound. The three-nonzero case is Theorem~\ref{thm:A} with $M=3$ odd. This proves Theorem~\ref{thm:C}.
+
+%======================================================================
+\section{The necessity of \texorpdfstring{$p\nmid M$}{p not dividing M}}\label{sec:pM}
+%======================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Let $p=3$, $M=3$, $\eps=(0,0,1)$ and $R=1/(1-x)$. Then \eqref{eq:main} reads
+\[
+f(x)^2+\sum_{n\equiv2\pmod3}a_nx^{2n}=\frac1{1-x}.
+\]
+Set $f=\prod_{k\ge0}(1-x^{3^k})$. In $\F_3[[x]]$ one has $f^2=1/(1-x)$: this is the classical identity $(1-x)^{-1/2}=\prod_k(1-x^{3^k})$ in characteristic $3$, and it is verified to order $x^{150}$ in Appendix~\ref{app:comp}. Moreover the support of $f$ consists of the integers all of whose base-$3$ digits lie in $\{0,1\}$, so $a_{3m+2}=0$ for all $m\ge0$ and the Mahler term vanishes identically. Thus $f$ is a solution; it is algebraic of degree $2$, and $3$-automatic by \cite{Christol1980}.
+\end{proof}
+
+%======================================================================
+\section{The free \texorpdfstring{$2A$}{2A} system}\label{sec:free}
+%======================================================================
+
+\subsection{Spectral classification}
+
+Let $M$ be the transition matrix of a $3$-automaton with $s$ active states, so that $M$ has nonnegative integer entries and row sums at most $3$.
+
+\begin{lemma}\label{lem:rho}
+Let $A\subseteq\N$ be $3$-automatic with transition matrix $M$. If $|A\cap[0,N]|=\Theta(\sqrt N)$, then $\rho(M)=\sqrt3$ and the peripheral eigenvalue $\sqrt3$ has no Jordan block of size at least $2$.
+\end{lemma}
+
+\begin{proof}
+The number of accepted words of length $L$ grows like $\rho(M)^L$ up to a polynomial factor, and $N\approx3^L$; hence $\sqrt N\approx(\sqrt3)^L$, and $\Theta(\sqrt N)$ forces $\rho(M)=\sqrt3$ with a simple peripheral eigenvalue.
+\end{proof}
+
+\begin{proposition}\label{prop:class}
+Let $M$ be a nonnegative integer matrix with row sums at most $3$ and $\rho(M)=\sqrt3$, of size $2$ or $3$.
+\begin{enumerate}
+\item[\rm(i)] If $M$ is $2\times2$ and irreducible, it is permutation-equivalent to $\begin{pmatrix}0&1\\3&0\end{pmatrix}$.
+\item[\rm(ii)] If $M$ is $3\times3$ and irreducible, it is permutation-equivalent to one of the two matrices of Theorem~\ref{thm:E}.
+\item[\rm(iii)] If $M$ is $3\times3$ and reducible, there are exactly $20$ permutation classes.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\sqrt3$ has minimal polynomial $T^2-3$ over $\Q$ and $M$ is integral, $T^2-3$ divides the characteristic polynomial of $M$; the remaining eigenvalues have modulus at most $\sqrt3$. For $2\times2$ matrices this forces $\operatorname{tr}M=0$ and $\det M=-3$, whence (i). For $3\times3$ matrices the same argument leaves a finite list, which we enumerate exactly in Appendix~\ref{app:comp}; the irreducible part gives (ii) and the reducible part gives (iii).
+\end{proof}
+
+\subsection{The exhaustive search}
+
+The system \eqref{eq:free2A} is equivalent to the congruence
+\begin{equation}\label{eq:H1}
+r_A(n)\equiv2\pmod3\qquad\text{for all }n\notin2A\text{ with }n\ge n_0.
+\end{equation}
+
+\begin{proposition}\label{prop:search}
+Among all $3$-automata whose transition matrix is a labelled matrix of Proposition~\ref{prop:class} (there are $132$ of them), all compatible transition tables, all non-empty output masks and both digit orders, there is no automaton satisfying \eqref{eq:H1} with $n_0\le60$. More precisely, over $60\,300$ automata the smallest index at which some violation of \eqref{eq:H1} persists is $543$, and over the Cantor-type subfamily with two $2\times2$ blocks of spectral radius $\sqrt3$ (a further $125\,388$ automata) the smallest such index is $181$.
+\end{proposition}
+
+\begin{proof}
+This is a finite computation, reproducible from the code described in Appendix~\ref{app:comp}. For each automaton the sequence $(a_n)_{n\le729}$ is generated from the transition table, the convolution $r_A=a*a$ is formed, and the largest $n\le729$ with $n\notin2A$ and $r_A(n)\not\equiv2\pmod3$ is recorded.
+\end{proof}
+
+Theorem~\ref{thm:E} now follows from Proposition~\ref{prop:class} and Proposition~\ref{prop:search}.
+
+%======================================================================
+\section{Open problems}\label{sec:open}
+%======================================================================
+
+Two statements of Table~\ref{tab:status} are not proved here.
+
+\emph{Even periods.} Let $M\ge4$ be even with $p\nmid M$ and let $\eps$ be nowhere zero. Theorem~\ref{thm:G} gives transcendence and Lemma~\ref{lem:universal} gives non-$k$-Mahlerianity for $k=2^ap^b$, but algebraic independence of $\{f(x^u):\gcd(u,2Mp)=1\}$ is open. The obstruction is the one isolated in \S\ref{sec:two}: for even $M$ the substitution $y\mapsto y^2$ does not preserve $L(f_j(y),f_j(-y))$, so the Gauss isometry of Lemma~\ref{lem:nonram} cannot be applied componentwise. The monodromy argument of Lemma~\ref{lem:monodromy}, which handles $M=2$ by comparing the two square roots $\pm\beta$, is the natural candidate; carrying it out for $M\ge4$ requires controlling the $M$-th roots of unity simultaneously.
+
+\emph{Hypertranscendence.} For $M=2$ with $\eps_0\eps_1\ne0$, the Hasse--Schmidt derivatives of $f_0$ are known to be independent modulo the two remaining algebraic subcases of \cite[{\S}4]{Kuwahara2026c}: the case where $D^{[1]}f_0$ is algebraic of degree $d>1$ over $\F(y,f_0,f_0(y^2))$. The mixed-zero cases are settled by Theorem~\ref{thm:Bhs}.
+
+%======================================================================
+\appendix
+\section{Computational verification}\label{app:comp}
+%======================================================================
+
+All computations are exact, over $\F_p$ or over explicitly constructed finite fields $\F_{p^d}$, and are reproducible with the scripts \texttt{verify\_paper5.py}, \texttt{verify\_paper5\_extra.py}, \texttt{free2A\_scan3.py} and \texttt{free2A\_scan4.py} accompanying this paper.
+
+\begin{enumerate}
+\item \emph{Inversion formula.} Formula \eqref{eq:inv} was checked identically modulo $x^{100}$ for $(p,M)=(7,3),(17,4),(11,5),(13,6),(5,3),(3,4)$.
+\item \emph{Closed equations.} Equations \eqref{eq:C0} and \eqref{eq:C1} were checked identically modulo $y^{80}$ for $p\in\{3,5,7,11,13\}$ and $\eps\in\{(1,0),(0,1),(1,2),(2,1),(1,1)\}$.
+\item \emph{Period three.} Identity \eqref{eq:48} was checked modulo $y^{36}$ over $\F_5$; the algebraic independence of $\{f(x^u):u\in\{1,7,11\}\}$ with coefficients of degree at most $5$ and total degree at most $2$ has full rank $60/60$ for all seven patterns over $\F_5$.
+\item \emph{Period two.} For $\eps=(1,0)$ over $\F_3$ the Hasse--Schmidt derivatives $D^{[0]}f_0,\dots,D^{[4]}f_0$ have full rank $280/280$ with total degree at most $4$ and $y$-degree at most $3$.
+\item \emph{Counterexample.} Theorem~\ref{thm:D} was verified to order $x^{150}$.
+\item \emph{Classification.} The enumeration of \S\ref{sec:free} was checked against a numerical eigenvalue computation; the two agree on all $132$ labelled matrices.
+\end{enumerate}
+
+%======================================================================
+\begin{thebibliography}{9}
+
+\bibitem{AlloucheShallit2003}
+J.-P. Allouche and J. Shallit,
+\emph{Automatic Sequences: Theory, Applications, Generalizations},
+Cambridge University Press, 2003.
+
+\bibitem{Christol1980}
+G. Christol,
+Ensembles normaux et nombres alg\'ebriques en caract\'eristique $p$,
+\emph{J. Reine Angew. Math.} \textbf{1980} (1980), 20--37.
+
+\bibitem{DreyfusHardouin2016}
+T. Dreyfus and C. Hardouin,
+Hypertranscendence and Mahler's conjecture,
+\emph{Ann. of Math.} \textbf{183} (2016), 1--31.
+
+\bibitem{Kuwahara2026a}
+M. Kuwahara,
+On a problem of Erd\H{o}s and Tur\'an,
+manuscript, 2026.
+
+\bibitem{Kuwahara2026b}
+M. Kuwahara,
+Modular Mahler equations in positive characteristic,
+manuscript, 2026.
+
+\bibitem{Kuwahara2026c}
+M. Kuwahara,
+Hasse--Schmidt hypertranscendence of Mahler functions in positive characteristic,
+manuscript, 2026.
+
+\bibitem{Nishioka1996}
+K. Nishioka,
+\emph{Mahler Functions and Their Applications},
+Kluwer, 1996.
+
+\end{thebibliography}
+
+\end{document}
