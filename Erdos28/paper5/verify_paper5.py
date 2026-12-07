@@ -32,9 +32,145 @@ import itertools
 import sys
 import os
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".local", "Erdos28"))
-from theoremG_audit import GF, poly_roots_quadratic  # tested field implementation
+
+# ---------------------------------------------------------------------------
+# Self-contained finite field F_{p^d} (previously imported from .local/)
+# ---------------------------------------------------------------------------
+class GF:
+    def __init__(self, p, d):
+        self.p = p
+        self.d = d
+        q = p ** d
+        self.q = q
+        mod = self._find_modulus()
+        self.mod = mod
+        self.modc = [(mod // p ** i) % p for i in range(d)]
+        self.ADD = [[self._add_raw(a, b) for b in range(q)] for a in range(q)]
+        self.MUL = [[self._mul_raw(a, b) for b in range(q)] for a in range(q)]
+        self.g = self._primitive()
+
+    def _add_raw(self, a, b):
+        p, d = self.p, self.d
+        out = 0
+        for i in range(d):
+            out += (((a // p ** i) + (b // p ** i)) % p) * p ** i
+        return out
+
+    def _mul_raw(self, a, b):
+        p, d, modc = self.p, self.d, self.modc
+        A = [(a // p ** i) % p for i in range(d)]
+        B = [(b // p ** i) % p for i in range(d)]
+        C = [0] * (2 * d - 1)
+        for i, ai in enumerate(A):
+            if ai:
+                for j, bj in enumerate(B):
+                    if bj:
+                        C[i + j] = (C[i + j] + ai * bj) % p
+        for i in range(len(C) - 1, d - 1, -1):
+            c = C[i] % p
+            if c:
+                for j in range(d):
+                    C[i - d + j] = (C[i - d + j] - c * modc[j]) % p
+                C[i] = 0
+        out = 0
+        for i in range(d):
+            out += (C[i] % p) * p ** i
+        return out
+
+    def _find_modulus(self):
+        p, d = self.p, self.d
+        q = p ** d
+        for low in range(p ** d):
+            coeffs = [(low // p ** i) % p for i in range(d)] + [1]
+            if coeffs[0] == 0:
+                continue
+
+            def mul(a, b):
+                A = [(a // p ** i) % p for i in range(d)]
+                B = [(b // p ** i) % p for i in range(d)]
+                C = [0] * (2 * d - 1)
+                for i, ai in enumerate(A):
+                    if ai:
+                        for j, bj in enumerate(B):
+                            if bj:
+                                C[i + j] = (C[i + j] + ai * bj) % p
+                for i in range(len(C) - 1, d - 1, -1):
+                    c = C[i] % p
+                    if c:
+                        for j in range(d):
+                            C[i - d + j] = (C[i - d + j] - c * coeffs[j]) % p
+                        C[i] = 0
+                out = 0
+                for i in range(d):
+                    out += (C[i] % p) * p ** i
+                return out
+
+            ok = True
+            for a in range(1, q):
+                if not any(mul(a, b) == 1 for b in range(1, q)):
+                    ok = False
+                    break
+            if ok:
+                return low
+        raise RuntimeError("no modulus")
+
+    def _primitive(self):
+        q = self.q
+        order = q - 1
+        n, pr = order, []
+        f = 2
+        while f * f <= n:
+            if n % f == 0:
+                pr.append(f)
+                while n % f == 0:
+                    n //= f
+            f += 1
+        if n > 1:
+            pr.append(n)
+        for e in range(1, q):
+            if all(self.pow(e, order // r) != 1 for r in pr):
+                return e
+        raise RuntimeError("no primitive element")
+
+    def pow(self, a, e):
+        r = 1
+        while e:
+            if e & 1:
+                r = self.MUL[r][a]
+            a = self.MUL[a][a]
+            e >>= 1
+        return r
+
+    def inv(self, a):
+        return self.pow(a, self.q - 2)
+
+    def add(self, a, b):
+        return self.ADD[a][b]
+
+    def mul(self, a, b):
+        return self.MUL[a][b]
+
+    def neg(self, a):
+        p, d = self.p, self.d
+        out = 0
+        for i in range(d):
+            out += ((-(a // p ** i)) % p) * p ** i
+        return out
+
+    def from_int(self, n):
+        p, d, out = self.p, self.d, 0
+        for i in range(d):
+            out += (n % p) * p ** i
+            n //= p
+        return out
+
+    def as_int(self, a):
+        return a
+
+
+def poly_roots_quadratic(F, b, c):
+    """Roots of X^2 + b X + c over F, brute force."""
+    return [x for x in range(F.q) if F.add(F.mul(x, x), F.add(F.mul(b, x), c)) == 0]
 
 # ---------------------------------------------------------------------------
 # series over F_p
