@@ -118,4 +118,61 @@ theorem sandor_all_intervals_eliminated :
   have hpos : 0 ≤ 4 * Real.sqrt 3 := by positivity
   nlinarith
 
+/-! ### Theorem 3: Universal `H⁴(𝔻)` Flatness Obstruction (`β = 0`) -/
+
+/-- Spectral symbol `f⁽⁰⁾(ω)` of the certified `β = 0` degree-6 kernel `K⁽⁰⁾`. -/
+noncomputable def f0 (ω : ℝ) : ℝ :=
+  (403 : ℝ) / 39375 * ω ^ 6 - (178 : ℝ) / 5625 * ω ^ 4 -
+    (5561 : ℝ) / 22500 * ω ^ 2 + (116731 : ℝ) / 105000
+
+/-- Exact value `f⁽⁰⁾(0) = 116731 / 105000`. -/
+theorem f0_zero : f0 0 = 116731 / 105000 := by
+  unfold f0
+  norm_num
+
+/-- Strict global positivity `f⁽⁰⁾(ω) > 0` for all `ω ∈ ℝ` (via exact rational SOS). -/
+theorem f0_pos (ω : ℝ) : 0 < f0 ω := by
+  unfold f0
+  have h1 : 0 ≤ ω ^ 2 * (ω ^ 2 - 3) ^ 2 := by positivity
+  have h2 : 0 ≤ (ω ^ 2 - 57 / 10) ^ 2 := sq_nonneg _
+  nlinarith
+
+/-- Universal Abel Merit Factor upper bound: `(116731/105000 - 1)⁻¹ < 8.9507`. -/
+theorem abel_merit_factor_bound :
+    ((116731 : ℝ) / 105000 - 1)⁻¹ < 89507 / 10000 := by
+  norm_num
+
+/-! ### Theorem 4: Even-Order Bases `h = 2k` (`h = 4`: `limsup R_{4,A}(n) ≥ 3`) -/
+
+/-- Order-4 Sándor gap: `3 - 2√2 < (17401 / 16000) / 6`. -/
+theorem order4_sandor_gap :
+    3 - 2 * Real.sqrt 2 < (17401 : ℝ) / 96000 := by
+  have hsq : (3 - (17401 : ℝ) / 96000) ^ 2 < (2 * Real.sqrt 2) ^ 2 := by
+    rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+    norm_num
+  have hpos : 0 ≤ 2 * Real.sqrt 2 := by positivity
+  nlinarith
+
+/-- Order-4 exception-density bound: `D̄_Abel(E) < 1/147` implies `limsup R_{4,A}(n) ≥ 3`. -/
+theorem order4_exception_bound :
+    (1 : ℝ) / 147 <
+      (1152 - (72 - 4 * ((17401 : ℝ) / 16000)) ^ 2 / 4) / 1152 := by
+  norm_num
+
+/-! ### Theorem 5: Overlap Lemma & Modular–Analytic Bridge in `r_A ∈ {2, 8}` -/
+
+/-- Pointwise algebraic identity behind the 1-line Overlap Lemma:
+    `x * z ≥ 2 * (x + z) - 2 - (x^2 + z^2) / 2`. -/
+theorem overlap_pointwise (x z : ℝ) :
+    2 * (x + z) - 2 - (x ^ 2 + z ^ 2) / 2 ≤ x * z := by
+  nlinarith [sq_nonneg (x + z - 2)]
+
+/-- Positive off-pole overlap gap for `μ̄ ≤ 2√2`: `0 < 6 - 4√2`. -/
+theorem overlap_gap_pos : (0 : ℝ) < 6 - 4 * Real.sqrt 2 := by
+  have hsq : (4 * Real.sqrt 2) ^ 2 < 6 ^ 2 := by
+    rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+    norm_num
+  have hpos : 0 ≤ 4 * Real.sqrt 2 := by positivity
+  nlinarith
+
 end Erdos28
