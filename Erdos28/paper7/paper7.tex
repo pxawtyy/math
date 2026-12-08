@@ -185,6 +185,26 @@ $c\in\{1,4\}$, $5$ values of $B_{\mathrm{gap}}$).
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Hermite--Laguerre $H^4$ Explosion and Moving Minor-Arc Peaks]\label{thm:X}
+For every $h \ge 3$ and every infinite $A \subseteq \N$ with
+$\limsup_{r\to 1^-} M_2(r_{h,A}; r) < \infty$, Hermite--Laguerre interpolation
+$H_{h-1}(z) \le z^{2h}$ of degree $h-1$ has strictly positive primitive-collision
+coefficients $D_j > 0$ ($2 \le j \le h-1$, verified to $50$ digits for
+$h = 3,\dots,12$) and yields unconditionally
+\[
+\frac{1}{2\pi}\int_{\Omega_\delta} |f(r e^{i\theta})|^{4h}\,d\theta
+\ge K_{\mathrm{GL}}(h)\,(h!)^2\,\frac{\mu_h(r)^2}{(1-r^2)^2}\,(1 - o(1)),
+\]
+where $K_{\mathrm{GL}}(h) := (h!)^{-2}\,\E_{\mathrm{GL}(h-1)}[Z^{2h}]
+\asymp 4^h / \sqrt{h}$ ($K_{\mathrm{GL}}(4) = 4.6944$, $K_{\mathrm{GL}}(6) = 76.8681$,
+$K_{\mathrm{GL}}(10) = 19286.49$, $K_{\mathrm{GL}}(15) = 1.862\times 10^7$).
+In particular, any counterexample to $\limsup R_{h,A}(n) \ge 5$ must exhibit
+exponential autocovariance energy and moving minor-arc spectral peaks
+$\sup_{\theta\in\Omega_\delta}|G_h(re^{i\theta})|/\|G_{h,r}\|_{H^2}
+= \Omega((2e)^{h/2} h^{-1/4})$, despite all fixed rational and irrational
+frequencies being suppressed to $O(2^{-h/2})$.
+\end{theorem}
+
 \section{Proofs and Formal Verification}
 
 \begin{proof}[Proof of Theorem~\ref{thm:laguerre}]
