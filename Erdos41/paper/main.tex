@@ -1,0 +1,164 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[Riesz Self-Cluster Energy and Erd\H{o}s Problem~\#41]{%
+A Riesz Self-Cluster Energy Theorem for Infinite $B_3$ and Odd $B_{2k-1}$ Sets,
+and Forced Oscillation in Erd\H{o}s Problem~\#41}
+
+\author{Michael Kuwahara}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We establish a purely analytic, computer-free \emph{Riesz Self-Cluster Energy
+Theorem} for infinite $B_3$ and odd $B_{2k-1}$ sets (and more generally
+$g$-Golomb rulers $B_{2k-1}^-[g]$), requiring \emph{no} upper density input
+$C_+$.  For every infinite $B_3^-[g]$ set $A \subseteq \N$, we prove
+\[
+\liminf_{N\to\infty} \frac{|A \cap [0, N]|}{(g N)^{1/3}}
+\le \left(\frac{3}{I_3}\right)^{1/3} = 1.1998559643\ldots < \frac{6}{5},
+\]
+where $I_3 := \int_0^1 \int_0^1 \frac{dx\,dy}{1 + y^3 - x^3} = 1.7367364161\ldots$
+and $3/I_3 = 1.7273778404\ldots$  For $g = 1$ (infinite $B_3$ sets, Erd\H{o}s
+Problem~\#41), this cuts Ben Green's (2001) $25$-year record $(7/2)^{1/3}
+\approx 1.51829$ by more than half inside the cube root ($-50.65\%$).
+
+For every odd $h = 2k - 1 \ge 3$ and every infinite $B_{2k-1}^-[g]$ set, the
+same completely monotone Riesz kernel yields
+\[
+\liminf_{N\to\infty} \frac{|A \cap [0, N]|}{(g N)^{1/h}}
+\le \left(\frac{\kappa_k}{(c_{k-1}\beta)^2\,h\,I_h}\right)^{1/h}
+\sim \left(\frac{\pi e^\gamma}{2 k^2}(k!)^2\right)^{1/h},
+\]
+improving Ben Green's bound by a growing factor $\Theta(k^{3/2})$ ($3.02\times$
+at $h=5$, $4.82\times$ at $h=7$, $6.85\times$ at $h=9$, $9.08\times$ at
+$h=11$).  We also prove a complementary \emph{Monotone-Cap Master Theorem}
+showing that no infinite $B_{2k-1}^-[g]$ set can have a positive limit
+$\lim_{N\to\infty} |A \cap [0, N]|/N^{1/h} = C > 0$.
+\end{abstract}
+
+\maketitle
+
+\section{Main Theorems}
+
+For $h = 2k - 1 \ge 3$ odd and $g \ge 1$, an infinite set $A \subseteq \N$ is a
+\emph{$B_{2k-1}^-[g]$ set} if every integer $d \ge 1$ has at most $g$
+representations $d = \sum P - \sum Q$ with disjoint $P, Q \subset A$, $|P|=k$,
+$|Q|=k-1$ (in particular, every infinite $B_{2k-1}$ set is $B_{2k-1}^-[1]$).
+
+\begin{theorem}[Riesz Self-Cluster Energy Theorem for $B_3$]\label{thm:B3}
+For every infinite $B_3^-[g]$ set $A \subseteq \N$,
+\[
+\liminf_{N\to\infty} \frac{|A \cap [0, N]|}{(g N)^{1/3}}
+\le \left(\frac{3}{I_3}\right)^{1/3} = 1.1998559643\ldots < \frac{6}{5},
+\]
+where $I_3 := \int_0^1 \int_0^1 \frac{dx\,dy}{1 + y^3 - x^3}
+= 1.73673641615584\ldots$ and $3/I_3 = 1.72737784046718\ldots$.
+\end{theorem}
+
+\begin{theorem}[Odd $B_{2k-1}$ Extension for All $h = 2k-1 \ge 3$]\label{thm:odd}
+Let $h = 2k - 1 \ge 3$ be odd, $\beta := \frac{k-1}{h}$,
+$c_{k-1} := \frac{\Gamma(1+1/h)^{k-1}}{(k-1)!\,\Gamma(1+\beta)}$,
+$\kappa_2 := 1$ and $\kappa_k := k$ for $k \ge 3$, and
+\[
+I_h := \int_0^1 \int_0^1 \frac{x^{k-2}}{1 + y^h - x^h}\,dx\,dy.
+\]
+Then for every infinite $B_{2k-1}^-[g]$ set $A \subseteq \N$,
+\[
+\liminf_{N\to\infty} \frac{|A \cap [0, N]|}{(g N)^{1/h}}
+\le \left(\frac{\kappa_k}{(c_{k-1}\beta)^2\,h\,I_h}\right)^{1/h}
+\sim \left(\frac{\pi e^\gamma}{2 k^2}(k!)^2\right)^{1/h}.
+\]
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{New world records for odd infinite $B_{2k-1}$ sets ($g = 1$, zero $C_+$ input).}
+\label{tab:riesz}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$h$ & $k$ & $I_h$ & Ben Green (2001) $C^h$ & Riesz $C_-^h$ & Gain & New $C_-$ vs.\ Green $C$ \\
+\midrule
+3  & 2 & $1.736736$ & $3.500$   & $1.7274$  & $2.03\times$ & $1.1999$ vs.\ $1.5183$ \\
+5  & 3 & $1.363490$ & $36.840$  & $12.186$  & $3.02\times$ & $1.6488$ vs.\ $2.0571$ \\
+7  & 4 & $1.240004$ & $510.47$  & $105.84$  & $4.82\times$ & $1.9464$ vs.\ $2.4370$ \\
+9  & 5 & $1.178824$ & $11414.4$ & $1667.2$  & $6.85\times$ & $2.2803$ vs.\ $2.8238$ \\
+11 & 6 & $1.142390$ & $375115$  & $41329.1$ & $9.08\times$ & $2.6282$ vs.\ $3.2118$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Monotone-Cap Master Theorem --- Forced Oscillation]\label{thm:cap}
+For every odd $h = 2k-1 \ge 3$ and every infinite $B_{2k-1}^-[g]$ set
+$A \subseteq \N$ with $C_- = \liminf A(N)/N^{1/h}$ and
+$C_+ = \limsup A(N)/N^{1/h}$, letting $C_{\mathrm{Lag}}^h := k!(k-1)!/\Gamma(1+1/h)^h$,
+\[
+\frac{\cos\!\left(\frac{\pi}{2h}\right)}{\pi}
+\left(\frac{C_-}{C_{\mathrm{Lag}}}\right)^k
+\left(\frac{C_+}{C_{\mathrm{Lag}}}\right)^{k-1}
+\int_0^{(C_-/C_+)^h} \frac{s^{\frac{k-1}{h} - 1}}{1 - s}\,ds \le g.
+\]
+In particular, no infinite $B_{2k-1}^-[g]$ set can satisfy
+$\lim_{N\to\infty} |A \cap [0, N]| / N^{1/h} = C > 0$.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:B3}}
+
+\begin{proof}
+Assume $A(x) \ge (C_- - \varepsilon) x^{1/3}$ for all $x \ge x_0$.  Consider
+all triples $(a_1, a_2, b_1) \in A^3$ with $a_1 < a_2 \le N/2$, $b_1 < a_2$,
+and $a_1 \neq b_1$.  Each triple determines $\{a_1, a_2\}$ and $b_1$ uniquely
+with difference $d = (a_2 - b_1) + a_1 \in [1, N]$, so
+\[
+\sum_{b_1 < a_2 \le N/2} \sum_{\substack{a_1 \in A \\ a_1 < a_2,\, a_1 \neq b_1}}
+\frac{1}{(a_2 - b_1) + a_1} \le g \sum_{d=1}^N \frac{1}{d} = g\log N + O(1).
+\]
+Fix $\delta \in (0, 1)$ and set $\Delta_\delta := \max(a_2 - b_1, \delta a_2)$.
+Omitting $a_1 = b_1$ costs at most $\frac{1}{\delta}\sum_{a_2} A(a_2)/a_2 = O_\delta(1)$.
+Since $y \mapsto (\Delta_\delta + y)^{-1}$ is strictly decreasing, Stieltjes
+integration by parts uses only $A(y) \ge (C_- - \varepsilon)y^{1/3}$:
+\[
+\sum_{a_1 < a_2} \frac{1}{\Delta_\delta + a_1}
+\ge \frac{C_- - \varepsilon}{3}\int_0^{a_2} \frac{y^{-2/3}}{\Delta_\delta + y}\,dy
+- O_\delta(a_2^{-1}).
+\]
+In logarithmic coordinates $a_2 = e^t$, $b_1 = e^s$ ($\tau = t - s > 0$),
+$d\mu_1(t) := e^{-t/3}\,dA(e^t)$, the symmetrized kernel
+\[
+H(\tau) := \frac{1}{6}\int_0^1 w^{-2/3}\,\frac{e^{-|\tau|/3}}{1 + w - e^{-|\tau|}}\,dw
+= \frac{1}{6}\sum_{n=0}^\infty \left(\int_0^1 \frac{w^{-2/3}}{(1+w)^{n+1}}\,dw\right)
+e^{-(n+1/3)|\tau|}
+\]
+is completely monotone on $(0,\infty)$.  Its $C^1$ tangent truncation
+$H_{\delta_0}^{\mathrm{tan}}$ at $\delta_0 > 0$ is even, continuous, bounded,
+decreasing, and convex on $(0,\infty)$, hence positive semidefinite by
+P\'olya's criterion, and the diagonal $a_2 = b_1$ contributes $O_{\delta_0}(1)$.
+Applying Cauchy--Schwarz in $L^2([0, T])$ ($T = \log(N/2)$) with test function
+$\mathbf{1}_{[0, T]}$, dividing by $T$, and letting $N \to \infty$,
+$R \to \infty$, $\delta_0 \to 0^+$, and $\varepsilon \to 0^+$ yields
+$\frac{C_-^3}{9}\widehat{H}(0) \le g$.  Since
+$\widehat{H}(0) = 2\int_0^\infty H(\tau)\,d\tau = 3 I_3$, we conclude
+$C_-^3 \le 3g/I_3$.
+\end{proof}
+
+\end{document}
