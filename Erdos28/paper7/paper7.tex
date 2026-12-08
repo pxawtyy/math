@@ -205,6 +205,32 @@ $\sup_{\theta\in\Omega_\delta}|G_h(re^{i\theta})|/\|G_{h,r}\|_{H^2}
 frequencies being suppressed to $O(2^{-h/2})$.
 \end{theorem}
 
+\begin{theorem}[Multiscale Short-Lag Obstruction and Coherent-Lag Rigidity]\label{thm:XII}
+Let $A \subseteq \N$ be a basis of order $h \ge 2$ with $R_{h,A}(n) \le 4$
+eventually and variance ratio $v/\mu = c_h$.  Put $A_h := (h!\,c_h)^{\frac{1}{h-1}} - 1$
+and $\varepsilon_{\mathrm{long}}(L) := 2\sum_{d>L} C_X(d)^2 / C_X(0)^2$.
+\begin{enumerate}
+\item Whenever $\mathrm{GAP}_h := A_h - \sqrt{A_h\,\varepsilon_{\mathrm{long}}(L)} > 0$
+(for $h \ge 3$; or $(2 R_{624}(G_r) - 1) - \sqrt{\varepsilon_{\mathrm{long}}(L)} > 0$
+for $h = 2$), every scale $L \in [n_0, N]$ satisfies
+\[
+\max_{1 \le d \le L} \frac{|C_X(d)|}{C_X(0)} \ge \frac{\mathrm{GAP}_h - o(1)}{2 C_h\,L^{1/h}}.
+\]
+In particular, at $L = 2^h\sqrt{N}$, this breaks incoherent piecewise-Bohr
+sequences (and i.i.d.\ $X_n \in \{-1,+2\}$) for every $h \ge 3$ by a
+polynomial margin $N^{\frac{1}{4}-\frac{1}{2h}}/\sqrt{\log N}$, and
+unconditionally for all $R_{h,A} \le 4$ when $h \ge 4$ ($A_4 \ge 1.7144$,
+$A_5 \ge 2.2237$).
+\item For every short lag $d_* \in [1, L]$ ($L = o(N)$) in the extremal regime
+$R_{h,A} \in \{1, 4\}$, H\"older on $W(\theta) = 1 - \cos(d_*\theta)$ yields
+\[
+\rho_{d_*}(r) \ge 1 - \left[h!\left(1 - \frac{C_X(d_*)}{C_X(0)}\right)\right]^{1/h} - o(1),
+\]
+ruling out strong short-lag torsion $C_X(d_*)/C_X(0) > 0.9307$ ($h=2$) and
+$> 0.9400$ ($h=3$).
+\end{enumerate}
+\end{theorem}
+
 \section{Proofs and Formal Verification}
 
 \begin{proof}[Proof of Theorem~\ref{thm:laguerre}]
