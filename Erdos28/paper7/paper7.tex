@@ -231,6 +231,31 @@ $> 0.9400$ ($h=3$).
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Bergman--Abrikosov Rigidity for $R_{624}$ and Breaking $c_3 = 2/3$]\label{thm:XIII}
+For every $\alpha > 0$, there exists a universal constant $\varepsilon(\alpha) > 0$
+such that every holomorphic function $G \in \mathrm{Hol}(\D)$ (real or complex)
+satisfying regular $L^2$ growth $\|G_r\|_2^2 = c(1-r^2)^{-\alpha}(1+o(1))$
+($c > 0$, $r \to 1^-$) obeys
+\[
+\limsup_{r\to 1^-} R_{624}(G_r)
+:= \limsup_{r\to 1^-} \frac{\|G_r\|_6^6\,\|G_r\|_2^2}{(\|G_r\|_4^4)^2}
+\ge 1 + \varepsilon(\alpha).
+\]
+(Proof via Hardy--Littlewood maximal scale selection, Helly's theorem,
+size-biased hyperbolic blow-up on $\mathbb{H}_{-1}$ with exact cancellation
+of $K_m(r_m)$, Montel--Prokhorov tightness, and harmonic rigidity
+$\Delta\log|\mathcal{F}| = 0 \implies 1 \le (1+y)^{-\alpha/2} < 1$.)
+Consequently:
+\begin{enumerate}
+\item For every asymptotic basis $A \subseteq \N$ of order $3$ with regular
+growth $f(r^2) \sim c(1-r^2)^{-1/3}$,
+$\limsup_{r\to 1^-} \mathrm{Var}_r(R_{3,A})/\lambda_3(r) \ge \frac{2}{3} + \frac{2}{3}\varepsilon(1/3) > \frac{2}{3}$,
+opening $A_3 > 1$ unconditionally for all $R_{3,A} \le 4$.
+\item In order $h = 2$, $\mathrm{GAP}_2(\varepsilon_{\mathrm{long}} = 1) \ge 2\varepsilon(1/2) > 0$,
+strictly excluding random piecewise-Bohr sequences for all locally regular bases.
+\end{enumerate}
+\end{theorem}
+
 \section{Proofs and Formal Verification}
 
 \begin{proof}[Proof of Theorem~\ref{thm:laguerre}]
