@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[hidelinks]{hyperref}
 \usepackage{booktabs}
+\setlength{\emergencystretch}{3em}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -33,60 +34,63 @@ for All Odd Infinite $B_{2k-1}$ Sets}
 
 \begin{abstract}
 We prove two purely analytic, computer-free master theorems on higher-order
-additive bases and infinite Sidon-type ($B_h[g]$) sets:
+additive bases and infinite Sidon-type ($B_h[g]$) sets.
 
-\begin{enumerate}
-\item \textbf{Laguerre Master Theorem.}  Combining our symmetric-difference
+First (\textbf{Laguerre Master Theorem}), combining a symmetric-difference
 decomposition of $(h-1)$-st additive energies with the Stieltjes--Hankel
 positivity of monic Laguerre polynomials $Q_h(z) \ge 0$ on $[0,\infty)$ and
 major-arc polar excision, we prove for every order $h \ge 3$ and every finite
 $F \subset \Q/\Z$ ($0 \in F$), pointwise as $r \to 1^-$:
-\[
-M_2(R_{h,A}; r) \ge \lambda_h(r)^2 \sum_{\alpha \in F} |\hat{\gamma}_r(\alpha)|^{2h}
+\begin{multline*}
+M_2(R_{h,A}; r) \ge \lambda_h(r)^2 \sum_{\alpha \in F} |\hat{\gamma}_r(\alpha)|^{2h} \\
 + \left(1 - \frac{1}{\binom{h}{\lfloor h/2\rfloor}}\right)\lambda_h(r)
 + \sum_{j=2}^{h-1} \gamma_{h,j}\,u_j(r)\,\lambda_h(r) - o(1),
-\]
-with every $\gamma_{h,j} > 0$.  This saturates the entire $L^2$ paradigm
+\end{multline*}
+with every $\gamma_{h,j} > 0$.  This saturates the $L^2$ paradigm
 exponentially fast ($c_h \to 1$ at rate $O(\sqrt{h}\,2^{-h})$), proves
 $\limsup R_{h,A}(n) \ge 4$ for every $h \ge 3$, and cuts Ben Green's (2001)
 $25$-year density record for every odd infinite $B_{2k-1}$ set ($h \ge 5$)
-by more than $50\%$ (by a growing factor $\Theta(\sqrt{k})$).
+by more than $50\%$.
 
-\item \textbf{Monotone-Cap Master Theorem (Erd\H{o}s Problem~\#41 \& $B_3$ Record).}
-For every odd $h = 2k-1 \ge 3$ and every infinite $B_{2k-1}$ set $A \subseteq \N$
-with $C_- = \liminf A(N)/N^{1/h}$ and $C_+ = \limsup A(N)/N^{1/h}$, we prove
-an exact integral inequality whose left-hand side diverges logarithmically as
-$C_-/C_+ \to 1^-$.  Consequently, \emph{no infinite $B_{2k-1}$ set can have a
-positive limit $\lim_{N\to\infty} A(N)/N^{1/h} = C > 0$}, and for infinite
-$B_3$ sets we obtain the new world record
-\[
-\liminf_{N\to\infty} \frac{|A \cap [0, N]|}{N^{1/3}}
-\le 1.36154 = (2.5240)^{1/3}
-\]
+Second (\textbf{Monotone-Cap Master Theorem}), for every odd $h = 2k-1 \ge 3$
+and every infinite $B_{2k-1}$ set $A \subseteq \N$ with
+$C_- = \liminf A(N)/N^{1/h}$ and $C_+ = \limsup A(N)/N^{1/h}$, we prove an
+exact integral inequality whose left-hand side diverges logarithmically as
+$C_-/C_+ \to 1^-$.  Consequently, no infinite $B_{2k-1}$ set can have a
+positive limit $\lim_{N\to\infty} A(N)/N^{1/h} = C > 0$ (Erd\H{o}s
+Problem~\#41), and for infinite $B_3$ sets we obtain
+$\liminf_{N\to\infty} |A \cap [0, N]| / N^{1/3} \le 1.36154 = (2.5240)^{1/3}$
 ($-27.9\%$ inside the cube root over Ben Green's $3.500$).
-\end{enumerate}
 
 We also include moving-average bounds with pair-correlation bonuses, a
-mod-$q$ intra-class variance inequality in order $2$, and global state-rigidity
-bridges in $\mathbb{F}_3[[x]]$ and $\mathbb{F}_5[[x]]$.  The algebraic core
-is formalized in Lean~4 (\texttt{Erdos28/PolarExcision.lean}).
+mod-$q$ intra-class variance inequality in order $2$, and global
+state-rigidity bridges in $\mathbb{F}_3[[x]]$ and $\mathbb{F}_5[[x]]$.
+The algebraic core is formalized in Lean~4 (\texttt{PolarExcision.lean}).
 \end{abstract}
 
 \maketitle
 
 \section{Main Theorems}
 
+Let $A \subseteq \N$ be infinite with $f(z) := \sum_{a\in A} z^a$.  For
+$h \ge 2$, let $r_{h,A}(n)$ and $R_{h,A}(n)$ be the ordered and unordered
+$h$-fold representation functions, with $\mu_h(r) := (1-r^2)f(r^2)^h$,
+$\lambda_h(r) := \mu_h(r)/h!$,
+$M_2(r) := (1-r^2)\sum_{n\ge 0} r_{h,A}(n)^2 r^{2n}$, and
+$\hat{\gamma}_r(\alpha) := f(r^2 e^{2\pi i\alpha})/f(r^2)$ ($\alpha \in \Q/\Z$).
+
 \begin{theorem}[Laguerre Master Theorem for All Orders $h \ge 3$]\label{thm:laguerre}
 Let $h \ge 3$ and $A \subseteq \N$ be infinite with $\limsup_{r\to 1^-} M_2(r) < \infty$.
 Define $Q_h(z) := (r!)^2 L_r(z)^2$ if $h = 2r$ is even and
 $Q_h(z) := (r!)^2 z L_r^{(1)}(z)^2$ if $h = 2r+1$ is odd.  Then for every
 finite $F \subset \Q/\Z$ with $0 \in F$, pointwise as $r \to 1^-$:
-\[
-M_2(R_{h,A}; r) \ge \lambda_h(r)^2 \sum_{\alpha \in F} |\hat{\gamma}_r(\alpha)|^{2h}
+\begin{multline*}
+M_2(R_{h,A}; r) \ge \lambda_h(r)^2 \sum_{\alpha \in F} |\hat{\gamma}_r(\alpha)|^{2h} \\
 + \left(1 - \frac{1}{\binom{h}{\lfloor h/2\rfloor}}\right)\lambda_h(r)
 + \sum_{j=2}^{h-1} \gamma_{h,j}\,u_j(r)\,\lambda_h(r) - o(1),
-\]
-where $u_j(r) := j!\,\mathcal{E}_j(r)/f(r^2)^j \ge 0$ and
+\end{multline*}
+where $u_j(r) := j!\,\mathcal{E}_j(r)/f(r^2)^j \ge 0$ are the primitive
+disjoint $j$-collision energies and
 $\gamma_{h,j} = \binom{h}{j} - I(h,j)/h! > 0$ for all $2 \le j \le h-1$.
 In particular:
 \begin{enumerate}
@@ -95,12 +99,31 @@ In particular:
 \item For every odd $h = 2k-1 \ge 5$ and every infinite $B_{2k-1}$ set,
 \[
 \liminf_{N\to\infty} \frac{|A \cap [0, N]|}{N^{1/h}}
-\le \left(\frac{k!(k-1)!}{\Gamma(1 + 1/h)^h}\right)^{1/h}
+\le \left(\frac{k!(k-1)!}{\Gamma(1 + 1/h)^h}\right)^{1/h}.
 \]
-(cutting Ben Green's (2001) $C^h$ bound by $50.1\%$ at $h=5$, $55.0\%$ at
-$h=7$, $58.8\%$ at $h=9$, and $66.3\%$ at $h=15$).
 \end{enumerate}
 \end{theorem}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Laguerre Master Theorem constants and odd infinite $B_{2k-1}$ records.}
+\label{tab:laguerre}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$h$ & $c_h = 1 - \binom{h}{\lfloor h/2\rfloor}^{-1}$ & $(1+\sqrt{c_h})^2$ &
+$p_{2,3} \le$ & Our $B_h$ ($C^h$) & Green (2001) \\
+\midrule
+3  & $2/3 \approx 0.6667$   & $3.2997$ & $0.3472$ & $2.5240$ (Thm.~\ref{thm:cap}) & $3.500$ \\
+4  & $5/6 \approx 0.8333$   & $3.6591$ & $0.1701$ & --- & --- \\
+5  & $9/10 = 0.9000$        & $3.7974$ & $0.1013$ & $18.389$ ($-50.1\%$) & $36.840$ \\
+6  & $19/20 = 0.9500$       & $3.8994$ & $0.0503$ & --- & --- \\
+7  & $34/35 \approx 0.9714$ & $3.9427$ & $0.0287$ & $229.75$ ($-55.0\%$) & $510.47$ \\
+9  & $125/126$              & $3.9841$ & $0.0079$ & $4703.1$ ($-58.8\%$) & $11414.4$ \\
+15 & $6434/6435$            & $3.9997$ & $0.00016$ & $3.432\times 10^8$ ($-66.3\%$) & $1.019\times 10^9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{theorem}[Monotone-Cap Master Theorem \& Erd\H{o}s Problem~\#41]\label{thm:cap}
 Let $h = 2k-1 \ge 3$ be odd, $\alpha = k/h$, $\beta = (k-1)/h$, and let
@@ -111,43 +134,69 @@ $C_- = \liminf A(N)/N^{1/h}$ and $C_+ = \limsup A(N)/N^{1/h}$.  Then
 \,\alpha\beta\, C_-^k C_+^{k-1}
 \int_0^{(C_-/C_+)^h} \frac{s^{\beta - 1}}{1 - s}\,ds \le 1.
 \]
-Consequently:
-\begin{enumerate}
-\item No infinite $B_{2k-1}$ set ($h = 3, 5, 7, \dots$) can satisfy
-$\lim_{N\to\infty} A(N)/N^{1/h} = C > 0$: every critical-density $B_{2k-1}$
-set is forced to oscillate with $C_+/C_- > 1$.
-\item Combining with Ben Green's finite bound $C_+ \le (7/2)^{1/3}$ in $h=3$
-yields the new density record for infinite $B_3$ sets:
+Consequently, no infinite $B_{2k-1}$ set ($h = 3, 5, 7, \dots$) can satisfy
+$\lim_{N\to\infty} A(N)/N^{1/h} = C > 0$, and for infinite $B_3$ sets
+(combining with $C_+ \le (7/2)^{1/3}$) we obtain
 \[
 \liminf_{N\to\infty} \frac{|A \cap [0, N]|}{N^{1/3}}
 \le 1.36154 = (2.5240)^{1/3}.
 \]
-\end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Moving Averages, Mod-$q$ Intra-Class Variance, and Global State Rigidity]\label{thm:bridges}
+\begin{theorem}[Moving Averages, Mod-$q$ Variance, and Global State Rigidity]\label{thm:bridges}
 \leavevmode
 \begin{enumerate}
-\item For $h \ge 3$ and $H \ge 1$, $\mathrm{Var}_{\mathrm{Abel}}(r_{h,A}^{(H)}; r)
-\ge \frac{\Lambda_h^2}{H}(1 + (h-1)S_H(r))\mu_h(r) - o(1)$, giving
-$\sup_{d\ge 1}\rho_d \le (\sqrt{33}-1)/8$ for $1 \le R_{3,A} \le 4$.
+\item For $h \ge 3$ and $H \ge 1$,
+$\mathrm{Var}_{\mathrm{Abel}}(r_{h,A}^{(H)}; r)
+\ge \frac{\Lambda_h^2}{H}(1 + (h-1)S_H(r))\mu_h(r) - o(1)$,
+giving $\sup_{d\ge 1}\rho_d \le (\sqrt{33}-1)/8$ for $1 \le R_{3,A} \le 4$.
 \item In order $h=2$, for every $q \ge 2$,
-$\frac{1}{q}\sum_{b=0}^{q-1} V_b \ge \bar{\mu}^2 \sum_{\alpha \notin \frac{1}{q}\Z} |\hat{\gamma}(\alpha)|^4
-+ \frac{17401}{16000}\bar{\mu}(1 + 2\sum_{d\ge 1}\rho_d^2)$; in particular,
-$r_A(n) = 2$ eventually on any $2$ of $3$ classes mod $3$ implies $\limsup r_A \ge 10$.
+\[
+\frac{1}{q}\sum_{b=0}^{q-1} V_b
+\ge \bar{\mu}^2 \sum_{\alpha \notin \frac{1}{q}\Z} |\hat{\gamma}(\alpha)|^4
++ \frac{17401}{16000}\,\bar{\mu}\left(1 + 2\sum_{d\ge 1}\rho_d^2\right);
+\]
+in particular, $r_A(n) = 2$ eventually on any $2$ of $3$ classes mod $3$
+implies $\limsup r_A \ge 10$.
 \item In $\mathbb{F}_3[[x]]$ and $\mathbb{F}_5[[x]]$, dominated convergence on
 Fej\'er kernels locks the $p$ local class means to their global values without
-equidistribution hypotheses on $\hat{\gamma}(j/p)$, giving
-$\bar{\mu}_{\mathrm{odd}} \ge 2\sqrt{3}$ ($p=3$, $3$ states) and
-$\bar{\mu}_{\mathrm{odd}} \ge 2.6\sqrt{5} \approx 5.8138$ ($p=5$, $c\in\{1,4\}$,
-$5$ values of $B_{\mathrm{gap}}$).
+equidistribution hypotheses on $\hat{\gamma}(j/p)$, yielding
+$\bar{\mu}_{\mathrm{odd}} \ge 2\sqrt{3}$ ($p=3$, $3$ gap states) and
+$\bar{\mu}_{\mathrm{odd}} \ge 2.6\sqrt{5} \approx 5.8138$ ($p=5$,
+$c\in\{1,4\}$, $5$ values of $B_{\mathrm{gap}}$).
 \end{enumerate}
 \end{theorem}
 
-\section{Formal Verification}
+\section{Proofs and Formal Verification}
 
+\begin{proof}[Proof of Theorem~\ref{thm:laguerre}]
+Decomposing each pair of $m$-subsets $X, Y \subset A$ with $\sum X = \sum Y$
+into $P = X \setminus Y$, $Q = Y \setminus X$ ($|P|=|Q|=j \neq 1$,
+$P \cap Q = \emptyset$) and $C = X \cap Y$ gives, for every $0 \le m \le h-1$,
+\[
+\frac{I_m(\Omega_\delta)}{f(r^2)^m}
+= m! \sum_{j=0}^m \binom{m}{j} u_j(r)\,\big(1 + o(1)\big).
+\]
+Since $Q_h(z) = z^h + \sum_{m=0}^{h-1} a_m z^m \ge 0$ on $[0,\infty)$, taking
+$\E_{\Omega_\delta}[Q_h(Z)] \ge 0$ yields
+$\E_{\Omega_\delta}[Z^h] \ge \sum_{j=0}^{h-1} c_{h,j} u_j(r) - o(1)$ with
+$c_{h,j} = h!\binom{h}{j} - I(h,j)$, where
+$I(h,j) := \int_0^\infty Q_h(z) L_j(z) e^{-z}\,dz$ by Rodrigues' formula.
+Using the generating function $\sum_{j\ge 0} L_j(z) t^j = (1-t)^{-1}e^{-zt/(1-t)}$
+and orthogonality in $L^2(e^{-w}dw)$ gives
+$(-1)^j I(2r, j) = (r!)^2 \sum_{m=0}^r \binom{r}{m}^2 \binom{2m}{2r-j}$
+and
+$(-1)^j I(2r+1, j) = (r!)^2 \sum_{m=0}^r (m+1)\binom{r+1}{m+1}^2 \binom{2m+1}{2r+1-j}$.
+At $j = 0$, only $m = r$ contributes, giving $I(h,0) = \lfloor h/2\rfloor!\lceil h/2\rceil!$
+and $c_{h,0}/h! = 1 - \binom{h}{\lfloor h/2\rfloor}^{-1}$.  For
+$1 \le j \le h-1$, Vandermonde's identity gives $|I(h,j)| < h!\binom{h}{j}$,
+hence $\gamma_{h,j} > 0$.  Combining with major-arc extraction on
+$\Pi_\delta(\alpha)$ completes the proof.
+\end{proof}
+
+\subsection{Lean~4 Formalization}
 The algebraic core and rational/real thresholds are formally verified with
-zero \texttt{sorry} and zero \texttt{native\_decide} in
-\texttt{Erdos28/PolarExcision.lean}.
+zero \texttt{sorry} and zero \texttt{native\_decide} in the Lean~4 module
+\texttt{PolarExcision.lean} (under \texttt{Erdos28/}).
 
 \end{document}

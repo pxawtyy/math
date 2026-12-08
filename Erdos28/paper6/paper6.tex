@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[hidelinks]{hyperref}
 \usepackage{booktabs}
+\setlength{\emergencystretch}{3em}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -252,13 +253,13 @@ $K^{(3)}$ verified in \texttt{verify\_laplace\_sos.py} certifies
 $C(4) = \frac{3389}{3000} = 1.129666\dots$.  Iterating $G \mapsto G^2 \mapsto \dots$
 for any real power series $G(z) = \sum_{n=0}^\infty g_n z^n \in \R[[z]]$ with
 regular $L^2$ growth gives
-\[
+\begin{multline*}
 \limsup_{r\to 1^-} \frac{\sup_{\theta \in [0,2\pi]} |G(r e^{i\theta})|}
-{\left(\frac{1}{2\pi}\int_0^{2\pi} |G(r e^{i\theta})|^2\,d\theta\right)^{1/2}}
+{\left(\frac{1}{2\pi}\int_0^{2\pi} |G(r e^{i\theta})|^2\,d\theta\right)^{1/2}} \\
 \ge \big(C(2)\,C(4)\big)^{1/4}
 = \left(\frac{116731}{105000}\cdot\frac{3389}{3000}\right)^{1/4}
 \approx 1.05861 > 1.
-\]
+\end{multline*}
 \end{theorem}
 
 \section{Proofs and Verification Artifacts}
