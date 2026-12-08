@@ -310,6 +310,32 @@ must use \emph{both} $g \le 1$ and $\sum g^2 = \sum g$ simultaneously.
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[{Witt-Carry Rigidity in $W_2(\mathbb{F}_3)[[x]]$ for $R_{3,A} \equiv 1 \pmod 3$}]\label{thm:XV}
+Let $A \subseteq \N$ be non-empty, $f(x) = \sum_{a \in A} x^a \in \{0,1\}[[x]]$,
+and $\delta_3(f) := (f(x)^3 - f(x^3))/3$.  The congruence $R_{3,A}(n) \equiv 1 \pmod 3$
+($\forall n \ge n_0$) is equivalent to
+$\delta_3(f)(x) + f(x^2)f(x) + f(x^3) \equiv 2(1-x)^{-1} + 2P_0(x) \pmod 3$,
+whose Cartier components $f(x) = f_0(x^3) + x f_1(x^3) + x^2 f_2(x^3)$ split into
+two carry-free $2$-Mahler equations $(C_1, C_2)$ and one self-similar Witt-carry
+equation $(C_0)$.  Moreover:
+\begin{enumerate}
+\item \emph{(Zero-branching.)} Translating $0 \in A' = A - \min(A)$,
+$R_{3,A'}(n) = a_n + R_{3, A'\cap[0,n-1]}(n)$ for all $n \ge \max(1, n_0')$:
+every prefix determines a unique formal solution in $\{-1,0,1\}[[x]]$, while in
+$\{0,1\}[[x]]$ there is zero branching after $n_0'$ (exhaustive propagation
+verifies $0$ survivors past $n = 58$ for all $524{,}288$ prefixes up to $n_0 = 20$).
+\item \emph{(Total non-periodicity and natural boundary.)} No infinite eventually
+periodic set $A \subseteq \N$ satisfies $R_{3,A}(n) \equiv c \pmod 3$ eventually
+(via $\Delta_{6M}\Delta_{2M} R_{3,A}(qM+r) = 2\,r_{3,B}^{\mathrm{ord}}(r \bmod M)$).
+By P\'olya--Carlson, every $\{0,1\}$ solution has $|z|=1$ as a natural boundary
+and is transcendental over $\C(z)$.
+\item \emph{(Strict necessity of $C_0$.)} The eventually periodic set
+$A = (3\N) \cup (3A_1+1) \cup (3A_1+2)$ with $A_1 = \{0,1,2,4,5,7\}$ satisfies
+$R_{3,A}(3m+1) \equiv R_{3,A}(3m+2) \equiv 1 \pmod 3$ for all $m \ge 15$,
+failing only in $C_0$.
+\end{enumerate}
+\end{theorem}
+
 \section{Proofs and Formal Verification}
 
 \begin{proof}[Proof of Theorem~\ref{thm:laguerre}]
