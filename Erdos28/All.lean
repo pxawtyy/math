@@ -4,3 +4,4 @@ import Erdos28.WindowReduction
 import Erdos28.SpectralContradiction
 import Erdos28.HyperbolicHierarchy
 import Erdos28.PolarExcision
+import Erdos28.OrderThreeCyclic

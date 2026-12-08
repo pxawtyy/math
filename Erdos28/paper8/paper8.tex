@@ -1,0 +1,153 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Fbar}{\overline{\mathbb{F}}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title[Witt-Carry Rigidity, Non-$3$-Automaticity, and $R_{3,m}\ge 4$]{Witt-Carry Rigidity in $W_2(\mathbb{F}_3)[[x]]$, Non-$3$-Automaticity of Order-$3$ Additive Bases, and $R_{3,m}\ge 4$}
+\author{Michael Kuwahara}
+\date{December 2026}
+
+\begin{document}
+\begin{abstract}
+For $A\subseteq\N$, let $R_{3,A}(n):=|\{\{a_1\le a_2\le a_3\}\subset A:a_1+a_2+a_3=n\}|$ and $f_A(x)=\sum_{a\in A}x^a\in\Z[[x]]$. Under $R_{3,A}(n)\equiv 1\pmod 3$ ($n\ge n_0$), $f_A$ satisfies the Witt-carry equation $\delta_3(f_A)+f_A(x^2)f_A(x)+f_A(x^3)\equiv\frac{2}{1-x}+2P_0(x)\pmod 3$ in $W_2(\F_3)[[x]]$, where $\delta_3(f):=(f(x)^3-f(x^3))/3$. We prove: (A) $A$ is non-periodic, hence $f_A(z)$ has $|z|=1$ as a natural boundary and is transcendental over $\C(z)$, with zero-branching and tightness of the $(C_0)$ section; (B) any $3$-DFAO yields an Artin--Schreier system $W=NW^{(3)}+B$ ($N=M(x^3)$), Krylov elimination gives $f_A(x^2)\in\Fbar_3(x,V,W)$ unconditionally, proving non-$3$-automaticity for all $s\le 2$, all $\det N=cx^k$, and all $\F_3(x)$-independent $3$-kernels under polar saturation; (C) tightness of linear independence via $g_{\mathrm{Teich}}=(v_0+w_0)-3(v_0\odot w_0)$; and (D) $R_{3,m}\ge 4$ for all $m\ge 142{,}587$ (computer-free SOS proof, formalized in Lean~4) and the universal quasi-Sidon law $\Delta_2\le(\sqrt{6}-2)/4$, $p_{2,3}\le 25/72$.
+\end{abstract}
+\maketitle
+
+\section{Introduction and Main Results}
+For an order-$3$ asymptotic basis $A\subseteq\N$, improving $\limsup R_{3,A}(n)\ge 4$ \cite{KuwaharaPaper7} toward $\ge 5$ forces any counterexample into the bimodal regime $R_{3,A}(n)\in\{1,4\}$, where
+\begin{equation}\label{eq:mod3}
+  R_{3,A}(n)\equiv 1\pmod 3 \qquad (\forall\, n\ge n_0).
+\end{equation}
+Unlike order $2$ \cite{KuwaharaPaper3,KuwaharaPaper4,KuwaharaPaper5}, reducing $f_A(x)^3$ modulo $3$ collapses to $f_A(x^3)$; the faithful invariant lies in $W_2(\F_3)[[x]]\cong(\Z/9\Z)[[x]]$ via $\delta_3(f):=(f(x)^3-f(x^3))/3$.
+
+\begin{proposition}[Exact Witt-Carry Identity]\label{prop:witt}
+For any $A\subseteq\N$ with $f(x)=\sum_{a\in A}x^a\in\{0,1\}[[x]]$,
+\begin{equation}\label{eq:witt-Z}
+  2\sum_{n=0}^{\infty}R_{3,A}(n)x^n = \delta_3(f)(x)+f(x^2)f(x)+f(x^3) \qquad \text{in }\Z[[x]].
+\end{equation}
+Hence \eqref{eq:mod3} holds for $n\ge n_0$ iff in $\F_3[[x]]$, with $P_0(x):=\sum_{n<n_0}(R_{3,A}(n)-1)x^n$,
+\begin{equation}\label{eq:O1}\tag{$O_1$}
+  \delta_3(f)(x)+f(x^2)f(x)+f(x^3)\equiv\frac{2}{1-x}+2P_0(x)\pmod 3.
+\end{equation}
+\end{proposition}
+
+\begin{theorem}[Theorem A]\label{thm:A}
+Let $A\subseteq\N$ be nonempty and satisfy \eqref{eq:mod3} for all $n\ge n_0$.
+\begin{enumerate}[label=\textup{(A\arabic*)}]
+  \item \emph{Zero-Branching \textup{(W1)}:} With $A':=A-\min A$ and $a_n:=\mathbf{1}_{A'}(n)$, $R_{3,A'}(n)=a_n+R_{3,A'\cap[0,n-1]}(n)$ for $n\ge 1$. Every prefix $A'\cap[0,n_0-1]$ uniquely determines the tail ($0/16{,}384$ survivors at $n_0=15$, max death $n=39$; $0/524{,}288$ past $n=58$ up to $n_0=20$).
+  \item \emph{Total Non-Periodicity \textup{(W2)}:} $A$ is not eventually periodic of any period $M\ge 1$, i.e., $f_A(x)\notin\F_3(x)$.
+  \item \emph{Natural Boundary and Transcendence:} $f_A(z)$ has $|z|=1$ as a natural boundary and is transcendental over $\C(z)$.
+  \item \emph{Tightness of $(C_0)$ \textup{(W3)}:} For $A_1=\{0,4,6\}$ ($m\ge 20$) and $A_1=\{0,1,2,4,5,7\}$ ($m\ge 23$), $A=3\N\cup(3A_1+1)\cup(3A_1+2)$ satisfies $R_{3,A}(3m+1)\equiv R_{3,A}(3m+2)\equiv 1\pmod 3$ for all $m\ge m_0$.
+\end{enumerate}
+\end{theorem}
+
+For a $3$-automatic set $A$ with $s$-state $3$-kernel $V=(v_1,\dots,v_s)^T\in\{0,1\}[[x]]^s$ ($v_1=f_A$), $V(x)=M(x)V(x)^{(3)}$ with $M(x)=A_0+xA_1+x^2A_2\in\F_3[x]^{s\times s}$. For an algebraic field $L/\Fbar_3(x)$, let $\Sigma(L)\subset\Fbar_3^\times$ denote its nonzero finite poles and ramification points, $e_2(\alpha):=v_2(\ord(\alpha))$, and $e_2(S):=\max_{\alpha\in S}e_2(\alpha)$.
+
+\begin{theorem}[Theorem B]\label{thm:B}
+Set $W:=(\delta_3(v_1),\dots,\delta_3(v_s))^T\in\F_3[[x]]^s$ and $N(x):=M(x^3)=M(x)^{(3)}$.
+\begin{enumerate}[label=\textup{(B\arabic*)}]
+  \item \emph{Artin--Schreier System \textup{$(O_2)$}:} $W(x)=N(x)W(x)^{(3)}+B(x)$ in $\F_3[[x]]^s$, where each $B_i$ is an explicit cubic polynomial in $x$ and $V^{(3)}$.
+  \item \emph{Krylov Elimination and Polar Amplification:} If $\det M\neq 0$, then $K:=\Fbar_3(x,V,W)$ is finite algebraic over $\Fbar_3(x)$ with $\Sigma(K)\subseteq\mathcal{Z}(\det M)\subset\Fbar_3^\times$, backward Krylov iteration gives $\sum_{k=0}^m c_k(x)W_1^{3^k}=H(x)\in\Fbar_3(x,V)$ ($1\le m\le s$), and \eqref{eq:O1} forces unconditionally
+  \begin{multline*}
+    f_A(x^2)=\frac{\frac{2}{1-x}+2P_0(x)-f_A(x)^3-W_1(x)}{f_A(x)}\in K,\\
+    \Sigma(f_A(x^2))\subseteq\Sigma(K)\subseteq\mathcal{Z}(\det M).
+  \end{multline*}
+  \item \emph{Non-$3$-Automaticity:} No $3$-automatic set satisfies \eqref{eq:mod3} if: \textup{(i)} $\det N(x)=cx^k$ ($c\in\F_3^\times$); \textup{(ii)} $s\le 2$ (all LSB/MSB $3$-DFAOs); or \textup{(iii)} $\{v_1,\dots,v_s\}$ is $\F_3(x)$-independent with $e_2(\Sigma(f_A))=e_2(\mathcal{Z}(\det M))$ (or $\Sigma(f_A)=\emptyset$ and $1\notin\mathcal{Z}(\det M)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Theorem C]\label{thm:C}
+For any $v_0,w_0\in\{0,1\}[[x]]$, $g_{\mathrm{Teich}}:=[v_0+w_0]\in W_2(\F_3)[[x]]$ satisfies $g_{\mathrm{Teich}}\equiv(v_0+w_0)-3(v_0\odot w_0)\pmod 9$, hence
+\[
+  \delta_3(g_{\mathrm{Teich}})\equiv\delta_3(v_0)+\delta_3(w_0)+v_0^2w_0+v_0w_0^2+(v_0\odot w_0)(x^3)\pmod 3.
+\]
+\end{theorem}
+
+For $A\subseteq\Z/m\Z$ ($|A|=k$), put $R_{3,m}:=\min\{\max_n R_{3,A}(n):R_{3,A}\ge 1\}$, $\Delta_2(A):=\frac{\sum_n r_2(n)^2-(2k^2-k)}{4k^2}\ge 0$, and $p_{2,3}(A):=\frac{1}{m}|\{n:R_{3,A}(n)\in\{2,3\}\}|$.
+
+\begin{theorem}[Theorem D]\label{thm:D}
+\textup{(D1)} For every integer $m\ge 142{,}587$, $R_{3,m}\ge 4$.
+\textup{(D2)} Any family of order-$3$ bases $A_m\subseteq\Z/m\Z$ ($m\to\infty$, or $A\subseteq\N$ in Abel density) with $1\le R_{3,A}\le 4$ eventually satisfies $\limsup\Delta_2\le(\sqrt{6}-2)/4\approx 0.11237$ and $\limsup p_{2,3}\le 25/72\approx 0.34722$.
+\end{theorem}
+
+\section{Proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:witt}]
+Split $R_{3,A}(n)=u_3(n)+u_{2,1}(n)+u_{1,1,1}(n)$ (distinct triples $\{a<b<c\}$, pairs $2a+b$ with $a\neq b$, and $\mathbf{1}_{3A}(n)$). Then $[x^n]f^3=6u_3+3u_{2,1}+u_{1,1,1}$, $[x^n]f(x^2)f(x)=u_{2,1}+u_{1,1,1}$, and $[x^n]f(x^3)=u_{1,1,1}$. Thus $6\sum R_{3,A}(n)x^n=f^3+3f(x^2)f(x)+2f(x^3)=3(\delta_3(f)+f(x^2)f(x)+f(x^3))$; dividing by $3$ gives \eqref{eq:witt-Z}, and reducing mod $3$ gives \eqref{eq:O1}.
+\end{proof}
+
+Writing $f(x)=f_0(y)+xf_1(y)+x^2f_2(y)$ ($y=x^3$) and using the Witt-carry addition law
+\begin{multline}\label{eq:witt-add}
+  \delta_3(X+Y+Z)\equiv\delta_3(X)+\delta_3(Y)+\delta_3(Z) \\
+  +X^2Y+XY^2+X^2Z+XZ^2+Y^2Z+YZ^2+2XYZ\pmod 3
+\end{multline}
+and $\delta_3(x^rh(x^3))=x^{3r}\delta_3(h)(x^3)$, every $\delta_3(f_r)$ and $f(x^3)$ lies in section $0$, splitting \eqref{eq:O1} into:
+\begin{align}
+  \delta_3(f_0)+y\delta_3(f_1)+y^2\delta_3(f_2)+f_0f_0(y^2)+yf_1f_1(y^2)\qquad\quad&\nonumber\\
+  {}+y^2f_2f_2(y^2)+2yf_0f_1f_2+f(y)&\equiv\tfrac{2}{1-y}+2P_{0,0},\tag{$C_0$}\\
+  (f_0^2+f_0(y^2))f_1+yf_0(f_2^2+f_2(y^2))+y(f_1^2+f_1(y^2))f_2&\equiv\tfrac{2}{1-y}+2P_{0,1},\tag{$C_1$}\\
+  (f_0^2+f_0(y^2))f_2+f_0(f_1^2+f_1(y^2))+yf_1(f_2^2+f_2(y^2))&\equiv\tfrac{2}{1-y}+2P_{0,2}.\tag{$C_2$}
+\end{align}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+\textbf{(A1)} Since $0\in A'$, any multiset $\{a_1\le a_2\le a_3\}\subset A'$ summing to $n\ge 1$ has $a_3\le n-1$ or $a_1=a_2=0,a_3=n$, giving $R_{3,A'}(n)=a_n+R_{3,A'\cap[0,n-1]}(n)$ and deterministic tail extension.
+\textbf{(A2)} If $A$ has minimal eventual period $M\ge 1$, write $f(x)=q(x)+p(x)/(1-x^M)$ with $p(x)=\sum_{b\in B}x^b$, $B\neq\emptyset$. Multiplying \eqref{eq:witt-Z} by $(1-x^{6M})(1-x^{2M})$ clears $f(x^3)$, $f(x^2)f(x)$, and $q$-cross terms, giving $\Delta_{6M}\Delta_{2M}R_{3,A}(n)=2\,r_{3,B}^{\mathrm{ord}}(n\bmod M)$ ($n\gg 1$). By \eqref{eq:mod3}, this vanishes mod $3$, so $p(x)^3\equiv p(x^3)\equiv 0\pmod{3,x^M-1}$. If $3\nmid M$, $b\mapsto 3b$ permutes $\Z/M\Z$, forcing $B=\emptyset$; if $M=3M'$, $[x^{3c}]p(x^3)\bmod(x^M-1)=|\{b\in B:b\equiv c\pmod{M'}\}|\in\{0,3\}$, contradicting minimality of $M$.
+\textbf{(A3)} By (A2) and P\'olya--Carlson \cite{Polya1921,Carlson1921}, $|z|=1$ is a natural boundary of $f_A(z)$, hence $f_A$ is transcendental over $\C(z)$.
+\textbf{(A4)} Set $f_0(y)=\frac{1}{1-y}$ and $f_1=f_2=\sum_{k\in A_1}y^k$. Since $f_0^2+f_0(y^2)=\frac{2}{(1-y)^2(1+y)}$ in $\F_3(y)$, whenever $(1-y^2)\mid f_1$ and $(f_1/(1-y^2))(1)\equiv 1\pmod 3$, $f_1(1)=0$ cancels $1-y$ in $(f_1^2+f_1(y^2))/(1-y)$ and $\frac{2f_1}{(1-y)^2(1+y)}\equiv\frac{2}{1-y}\pmod{\F_3[y]}$, verifying $(C_1)$--$(C_2)$ for $m>3\deg f_1+1$ ($A_1=\{0,4,6\}$, $\{0,1,2,4,5,7\}$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+\textbf{(B1)} Applying $\delta_3$ to $v_i=v_{\tau(i,0)}(x^3)+xv_{\tau(i,1)}(x^3)+x^2v_{\tau(i,2)}(x^3)$ via \eqref{eq:witt-add} yields $W=M(x^3)W^{(3)}+B=NW^{(3)}+B$.
+\textbf{(B2)} If $\det M\neq 0$, $V^{(3)}=M^{-1}V$ and $W^{(3)}=N^{-1}(W-B)$ give $[K:\Fbar_3(x)]\le 3^{2s}$. Iterating $\Phi(W)=N^{-1}W-N^{-1}B$ yields $\Phi^k(W)=C_kW+D_k$; a dependence among $e_1^TC_k$ gives the scalar Artin--Schreier equation for $W_1$. Since $f_A\neq 0$ by (A2), \eqref{eq:O1} gives $f_A(x^2)\in K$. For any place $v\mid\alpha\in\Fbar_3^\times\setminus\mathcal{Z}(\det M)$, $M^{-1},N^{-1}$ are regular, so $3\min v(V)\ge\min v(V)\Rightarrow v(V)\ge 0\Rightarrow v(B)\ge 0$ and $3\min v(W)\ge\min(\min v(W),0)\Rightarrow v(W)\ge 0$; since the Jacobians wrt $V,W$ equal $I_s$, $K/\Fbar_3(x)$ is \'etale over $\alpha$, proving $\Sigma(f_A(x^2))\subseteq\Sigma(K)\subseteq\mathcal{Z}(\det M)$.
+\textbf{(B3)} \emph{(i)} $\det N=cx^k\Rightarrow\mathcal{Z}(\det M)=\emptyset$, contradicting the pole at $x=1$ in \eqref{eq:O1}. \emph{(iii)} Independence forces $\det M\neq 0$; taking $\beta\in\Sigma(f_A)$ with $e_2(\beta)=e_2(\mathcal{Z}(\det M))$ and $\alpha^2=\beta$ yields $\alpha\in\Sigma(f_A(x^2))\setminus\mathcal{Z}(\det M)$, contradicting (B2). \emph{(ii)} $s=1$ is constant; for $s=2$ LSB-first ($16$ masks with $v_0(0)=1,v_1(0)=0$), masks $0,4,8,9,12,15$ have periodic $v_0$ (and $v_1$ in $4,8$ saturates $e_2$), $0$-sink masks $13,14$ have $1\notin\mathcal{Z}(\det M_{\mathrm{red}})$, masks $1,5,10,11$ saturate $e_2=0$ at $x=1$, masks $2,7$ saturate $e_2=1$ at $x=-1$ via Newton slope $+1/2$ of $(x-1)^9(x+1)^3v_0^8+(x-1)^2(x^3-x+1)v_0^2-x^4=0$, and masks $3,6$ saturate $e_2=3$ via $(v_0-v_1)^2=(1\pm x-x^2)^{-1}$. All $128$ MSB-first cases are ruled out in \texttt{verify\_paper8.py}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+In $\Z/9\Z$, $[a+b]\equiv(a+b)-3ab\pmod 9$ for $a,b\in\{0,1\}$, so $g_{\mathrm{Teich}}\equiv(v_0+w_0)-3(v_0\odot w_0)\pmod 9$. Using $\delta_3(A-3B)\equiv\delta_3(A)+B(x^3)\pmod 3$ and \eqref{eq:witt-add} gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+\textbf{(D1)} Assume $A\subseteq\Z/m\Z$ ($|A|=k\ge 1$) has $1\le R_{3,A}(n)\le 3$ for all $n$ (so $1\le k<m$). From $R_{3,A}=u_3+u_{2,1}+u_{1,1,1}$ and $r_3=6u_3+3u_{2,1}+u_{1,1,1}$,
+\begin{multline*}
+  36R_{3,A}(n)^2-r_3(n)^2=(3u_{2,1}+5u_{1,1,1})(12u_3+9u_{2,1}+7u_{1,1,1}) \\
+  \ge 27u_{2,1}(n)+35u_{1,1,1}(n),
+\end{multline*}
+and summing gives $36\sum R_{3,A}^2\ge\sum r_3^2+27k^2+8k$. Setting $Z_\xi:=|\sum_{a\in A}e^{-2\pi i\xi a/m}|^2$, Parseval yields $S_2:=\sum_{\xi\neq 0}Z_\xi=k(m-k)$, $S_4:=\sum_{\xi\neq 0}Z_\xi^2=m\sum r_2^2-k^4\ge m(2k^2-k)-k^4$, and $m\sum r_3^2=k^6+\sum_{\xi\neq 0}Z_\xi^3\ge k^6+S_4^2/S_2$ (Cauchy--Schwarz). Meanwhile $\sum R_{3,A}^2\le 4\sum R_{3,A}-3m=\frac{2}{3}k(k+1)(k+2)-3m$. Clearing $36m^2k(m-k)$ gives $kmQ(m,k)\le 0$, where $Q(m,k):=108m^2-k(20k^2+49k+147)m+k^2(k^4-4k^3+26k^2+45k+40)$. Yet for all integers $m\ge 142{,}587$ and $k\ge 1$:
+if $k=115+u\ge 115$, $432Q=(216m-k(20k^2+49k+147))^2+k^2(32u^4+11032u^3+1269791u^2+49034364u+27434556)>0$;
+if $k=114-v\le 114$ and $m=142{,}587+w$, $Q=v^2(v^2-340v+38543)^2+v^2(1313040+61961k)+494782593v+472374+w(108w+30798792-k(20k^2+49k+147))>0$ (since $k(20k^2+49k+147)\le 30{,}284{,}442<30{,}798{,}792$), a contradiction.
+
+\textbf{(D2)} Under $1\le R_{3,A}\le 4$, $(R_{3,A}-1)(R_{3,A}-4)=-2\cdot\mathbf{1}_{R_{3,A}\in\{2,3\}}$ gives $M_2\le 5\lambda-4-2p_{2,3}$, whereas $S_4=m(2k^2-k+4\Delta_2k^2)-k^4$ gives $M_2\ge\lambda^2+\frac{2}{3}(1+2\Delta_2)^2\lambda-o(1)$ (and identically in Abel density over $\N$ \cite{KuwaharaPaper7}). Comparing bounds yields
+\[
+  \tfrac{25}{36}-\big(\lambda-\tfrac{13}{6}\big)^2-2p_{2,3}-\tfrac{8}{3}\Delta_2(1+\Delta_2)\lambda+o(1)\ge 0\implies \limsup p_{2,3}\le\tfrac{25}{72},
+\]
+and $-(\lambda-2)^2+(1-\frac{2}{3}(1+2\Delta_2)^2)\lambda-2p_{2,3}+o(1)\ge 0\implies\limsup(1+2\Delta_2)^2\le\tfrac{3}{2}$, i.e., $\limsup\Delta_2\le(\sqrt{6}-2)/4$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Carlson1921} F.~Carlson, \emph{\"Uber Potenzreihen mit ganzzahligen Koeffizienten}, Math.\ Z.\ \textbf{9} (1921), 1--13.
+\bibitem{Polya1921} G.~P\'olya, \emph{\"Uber gewisse notwendige Determinantenkriterien f\"ur die Fortsetzbarkeit einer Potenzreihe}, Math.\ Ann.\ \textbf{84} (1921), 163--180.
+\bibitem{KuwaharaPaper3} M.~Kuwahara, \emph{Modular Mahler theory of order-$2$ additive bases in $\Fbar_p[[x]]$}, \texttt{Erdos28/paper3}, 2026.
+\bibitem{KuwaharaPaper4} M.~Kuwahara, \emph{Differential hypertranscendence of order-$2$ additive bases}, \texttt{Erdos28/paper4}, 2026.
+\bibitem{KuwaharaPaper5} M.~Kuwahara, \emph{Periodic Mahler coefficients and the free-$2A$ system}, \texttt{Erdos28/paper5}, 2026.
+\bibitem{KuwaharaPaper7} M.~Kuwahara, \emph{Laguerre polar excision and higher-order additive bases}, \texttt{Erdos28/paper7}, 2026.
+\end{thebibliography}
+\end{document}
