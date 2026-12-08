@@ -336,6 +336,38 @@ failing only in $C_0$.
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Cyclic $R_{3,m} \ge 4$, Universal Quasi-Sidon Law, and Bochner--$R_1^+$ Reduction]\label{thm:XVI}
+The following hold unconditionally for order-$3$ bases:
+\begin{enumerate}
+\item \emph{(Cyclic threshold $R_{3,m} \ge 4$.)} For every $A \subseteq \Z/m\Z$
+with $|A| = k$, Parseval on $Z(\xi) := |\widehat{1_A}(\xi)|^2/k$ ($\xi \neq 0$)
+and Cauchy--Schwarz $S_3 \ge S_2^2/S_1$ combined with the exact integer plane
+$r_3^2 \le 144t + 117w + 109v - 108$ (for $1 \le t+w+v \le 3$, asymptotic gap
+$(\lambda_3 - 5/3)^2 + 2/9 > 0$) yield
+\[
+R_{3,m} \ge 4 \qquad \text{for all } m \ge 142{,}587.
+\]
+\item \emph{(Universal Quasi-Sidon law for $1 \le R_{3,A} \le 4$.)} Both in
+$\Z/m\Z$ ($m \to \infty$) and in $\N$ ($r \to 1^-$), every basis with
+$1 \le R_{3,A} \le 4$ obeys $\frac{2}{3}(1 + 2\Delta_2)^2\lambda_3 - o(1)
+\le \mathrm{Var}(R_{3,A}) \le \lambda_3 - (\lambda_3 - 2)^2$, forcing
+\[
+\Delta_2 \le \frac{\sqrt{6} - 2}{4} \approx 0.11237,
+\qquad
+p_{2,3} \le \frac{25}{72} \approx 0.34722.
+\]
+\item \emph{(Bochner--$R_1^+$ reduction and lacunar cap.)} Via $z(z-2)^2 \ge (|z-1|-1)^2$,
+$\E_{\mathrm{nz}}[Z^3] \ge 4 + (1 - (R_1^+)^2) - o(1)$ where
+$R_1^+ := \sup_{p_d \ge 0} \|P\|_{L^1(\mathbb{T})}/\|P\|_{L^2(\mathbb{T})}$.
+In Theorem~\ref{thm:XIV}(2), the bilateral $0$-$1$ window forces
+$\max_{d \ge 1} c_d \le \rho_{\mathrm{XIV}} = 0.588228$ ($\rho_{\mathrm{XII}} = 0.568068$),
+forbidding the free Bochner extremizer ($\rho \approx 0.6850$, $\E[Z^3] \approx 4.4925$);
+conversely, lacunar triangular waves show that $1$D Bochner positivity alone
+cannot exceed $\E[Z^3] = 41/8 = 5.125$ ($c_3 = 41/48 \approx 0.8542$) even as
+$\rho_{\max} \to 0$.
+\end{enumerate}
+\end{theorem}
+
 \section{Proofs and Formal Verification}
 
 \begin{proof}[Proof of Theorem~\ref{thm:laguerre}]
