@@ -231,28 +231,49 @@ $> 0.9400$ ($h=3$).
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Bergman--Abrikosov Rigidity for $R_{624}$ and Breaking $c_3 = 2/3$]\label{thm:XIII}
-For every $\alpha > 0$, there exists a universal constant $\varepsilon(\alpha) > 0$
-such that every holomorphic function $G \in \mathrm{Hol}(\D)$ (real or complex)
-satisfying regular $L^2$ growth $\|G_r\|_2^2 = c(1-r^2)^{-\alpha}(1+o(1))$
-($c > 0$, $r \to 1^-$) obeys
-\[
-\limsup_{r\to 1^-} R_{624}(G_r)
-:= \limsup_{r\to 1^-} \frac{\|G_r\|_6^6\,\|G_r\|_2^2}{(\|G_r\|_4^4)^2}
-\ge 1 + \varepsilon(\alpha).
-\]
-(Proof via Hardy--Littlewood maximal scale selection, Helly's theorem,
-size-biased hyperbolic blow-up on $\mathbb{H}_{-1}$ with exact cancellation
-of $K_m(r_m)$, Montel--Prokhorov tightness, and harmonic rigidity
-$\Delta\log|\mathcal{F}| = 0 \implies 1 \le (1+y)^{-\alpha/2} < 1$.)
-Consequently:
+\begin{theorem}[Unconditional Bergman--Abrikosov Rigidity and Effective $R_{624}$ Bounds]\label{thm:XIII}
+The following hold for $R_{624}(G_r) := \|G_r\|_6^6\,\|G_r\|_2^2 / (\|G_r\|_4^4)^2$:
 \begin{enumerate}
-\item For every asymptotic basis $A \subseteq \N$ of order $3$ with regular
-growth $f(r^2) \sim c(1-r^2)^{-1/3}$,
-$\limsup_{r\to 1^-} \mathrm{Var}_r(R_{3,A})/\lambda_3(r) \ge \frac{2}{3} + \frac{2}{3}\varepsilon(1/3) > \frac{2}{3}$,
-opening $A_3 > 1$ unconditionally for all $R_{3,A} \le 4$.
-\item In order $h = 2$, $\mathrm{GAP}_2(\varepsilon_{\mathrm{long}} = 1) \ge 2\varepsilon(1/2) > 0$,
-strictly excluding random piecewise-Bohr sequences for all locally regular bases.
+\item \emph{(Bilateral growth, Theorem~XIII-A.)} For every $\alpha > 0$ and
+$\Lambda_0 \ge 1$, there exists a universal constant $\varepsilon(\alpha, \Lambda_0) > 0$
+such that every holomorphic function $G \in \mathrm{Hol}(\D)$ (real or complex)
+satisfying bilateral $L^2$ growth
+$c(1-r^2)^{-\alpha} \le \|G_r\|_2^2 \le \Lambda_0\,c(1-r^2)^{-\alpha}$ ($r \in [r_0, 1)$)
+obeys
+\[
+\limsup_{r\to 1^-} R_{624}(G_r) \ge 1 + \varepsilon(\alpha, \Lambda_0).
+\]
+(Proof via joint Hardy--Littlewood maximal scale selection on
+$d\Psi + d\Phi = d\log\|G_r\|_2^2 + d\log\|G_r\|_4^4$, Helly's theorem,
+size-biased hyperbolic blow-up on $\mathbb{H}_{-1}$ with exact cancellation
+of $\Psi_\infty$, Montel--Prokhorov tightness, and harmonic rigidity
+$\Delta\log|\mathcal{F}| = 0 \implies 1 \le \Lambda_0^{1/2}(1+y)^{-\alpha/2} \to 0$.)
+\item \emph{(Unconditional break of $c_3 = 2/3$ in $h = 3$, Theorem~XIII-B.)}
+There exists a universal constant $\eta_3 > 0$ such that for \emph{every}
+asymptotic additive basis $A \subseteq \N$ of order $3$ with $R_{3,A}(n) \le 4$
+eventually (with \emph{no} regular-growth or major-arc hypothesis),
+\[
+\limsup_{r\to 1^-} \frac{\mathrm{Var}_r(R_{3,A})}{\lambda_3(r)}
+\ge \frac{2}{3} + \eta_3 > \frac{2}{3},
+\]
+opening $A_3 = \sqrt{6c_3} - 1 > 1$ unconditionally in Theorem~\ref{thm:XII}.
+(Proof via Cauchy polar-arc bonus forcing automatic flatness of $\lambda_3(r(s))$
+on windows of width $\frac{1}{4}\log m$, followed by local Karamata vague
+convergence and direct hyperbolic blow-up.)
+\item \emph{(Zero-compactness effective bounds, Theorem~XIII-C.)}
+Under regular growth $\|G_r\|_2^2 \sim c(1-r^2)^{-\alpha}$ and local kurtosis
+stability $\kappa^{-1} \le K(r(y))/K(r_0) \le \kappa$ ($|y| \le R$), a direct
+Poisson--Cauchy and quantitative Poisson--Jensen argument in $D(0, \rho)$
+(certified in 30-digit \texttt{mpmath.iv} in
+\texttt{verify\_r624\_effective.py}) yields:
+\begin{itemize}
+\item $\alpha = 1/3$, $\kappa = 1.0001$: $\varepsilon_{\mathrm{eff}}(1/3) \ge 2.64416 \times 10^{-5}$,
+giving $c_3 \ge \frac{2}{3} + 1.76277 \times 10^{-5}$ (with
+$\sqrt{1 + \frac{3}{2}\eta_3} < 1.000014 < 1.0001$);
+\item $\alpha = 1/2$, $\kappa = 1$: $\varepsilon_{\mathrm{eff}}(1/2) \ge 3.64831 \times 10^{-5}$,
+giving $\mathrm{GAP}_2(\varepsilon_{\mathrm{long}} = 1) \ge 7.29663 \times 10^{-5} > 0$;
+\item $\alpha = 1$, $\kappa = 1$: $\varepsilon_{\mathrm{eff}}(1) \ge 4.83528 \times 10^{-5}$.
+\end{itemize}
 \end{enumerate}
 \end{theorem}
 
