@@ -277,6 +277,39 @@ giving $\mathrm{GAP}_2(\varepsilon_{\mathrm{long}} = 1) \ge 7.29663 \times 10^{-
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Bilateral Short-Lag Rigidity and Lifted Bose--Chowla Barrier]\label{thm:XIV}
+Let $A \subseteq \N$ be an asymptotic basis in the extremal regime $R_{h,A} \in \{1, 4\}$
+(without a major arc at $\theta = 0$).
+\begin{enumerate}
+\item \emph{(Scale floor.)} For all $h \ge 3$ and $L \ge 1$, Theorem~\ref{thm:X}
+forces $\varepsilon_{\mathrm{long}}(L) \ge K_{\mathrm{GL}}(h) - 1 - 2L$, so
+$\mathrm{GAP}_h(L) > 0$ requires $L \ge L_{\min}(h) := \frac{1}{2}(K_{\mathrm{GL}}(h) - 1 - A_h)
+\asymp 4^h / (2\sqrt{h})$.
+\item \emph{(Bilateral $0$-$1$ autocorrelation window.)} For every lag $d_* = o(N)$
+with overlap $\rho_{d_*} := \Delta_A(d_*; r)/f(r^2)$:
+\[
+\frac{C_X(d_*)}{C_X(0)} \ge -1 + \frac{17401}{32000}(1 + 2\rho_{d_*}) - o(1)
+\quad (h = 2),
+\]
+and, in order $h = 3$ (via Cauchy--Schwarz on $d\mu_\sigma = (1 - \sigma\cos(d_*\theta))\frac{d\theta}{2\pi}$),
+\[
+\frac{8\rho_{d_*}^2 + 5\rho_{d_*} - 1}{3(1 + \rho_{d_*})} - o(1)
+\;\le\; \frac{C_X(d_*)}{C_X(0)}
+\;\le\; 1 - \frac{(1 - \rho_{d_*})^3}{6} + o(1),
+\]
+tightening the $\rho_{d_*} = 0$ window to $[-1/3,\, 5/6]$ (forcing $\theta_{S_4}(d_*) \ge 1/27$
+and $C_X(d_*) > 0$ whenever $\rho_{d_*} > 0.16$).
+\item \emph{(Lifted Bose--Chowla dual barrier.)} For every $h \ge 2$, lifting a
+Bose--Chowla $B_h$-set $D \subset \Z/m'\Z$ to $M = tm'$ yields a positive weight
+$g_t$ with $R_{h, g_t} \in \{1, 4\}$ outside $O(M^{(h-1)/h})$ diagonal residues and
+$\gamma_h(t) := \sum g_t^2 / \sum g_t = (9/t^{h-1})^{1/h}\alpha/(h! + 3\alpha^h)^{1/h}$.
+In $h = 3$ ($\alpha = 1$), $t = 1$ achieves $\gamma_3(1) = 1$ exactly with
+$\|g_1\|_\infty = 3^{1/3} > 1$, while $t = 2$ achieves $\|g_2\|_\infty = (3/4)^{1/3} < 1$
+with $\gamma_3(2) = 4^{-1/3} < 1$.  Thus any proof refuting $R_{3,A} \in \{1, 4\}$
+must use \emph{both} $g \le 1$ and $\sum g^2 = \sum g$ simultaneously.
+\end{enumerate}
+\end{theorem}
+
 \section{Proofs and Formal Verification}
 
 \begin{proof}[Proof of Theorem~\ref{thm:laguerre}]
