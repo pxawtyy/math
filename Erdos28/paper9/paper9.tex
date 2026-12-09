@@ -1,0 +1,274 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+
+\title[Master Laguerre Theorem in Finite Abelian Groups]{The Master Laguerre Theorem in Finite Abelian Groups: $R_h(G)\ge 4$ for All $h\ge 3$, Exponential Quasi-$B_{h-1}$ Rigidity, and Explicit Thresholds}
+\author{Michael Kuwahara}
+\date{December 2026}
+
+\begin{document}
+\begin{abstract}
+Let $G$ be a finite abelian group of order $m=|G|$ and let $h\ge 3$. For $A\subseteq G$ of size $k=|A|$, denote by $R_{h,A}(n)$ the number of unordered $h$-tuples (multisets) from $A$ summing to $n\in G$, with mean $\lambda_h=\binom{k+h-1}{h}/m$ and second moment $M_2(R_{h,A})=\frac{1}{m}\sum_{n\in G}R_{h,A}(n)^2$. Unlike additive bases in $\N$, where the boundary at $0$ yields the continuous Laguerre kernel \cite{KuwaharaPaper7}, finite abelian groups have no boundary. Nevertheless, by decomposing the $2j$-fold additive energies $E_j(A)$ ($1\le j\le h-1$) into disjoint multiset remainders $D_r(A)$ and applying the nonnegative Laguerre polynomials $P_{2s}^{\mathrm{Lag}}(z)=(s!L_s(z))^2$ and $P_{2s+1}^{\mathrm{Lag}}(z)=z(s!L_s^{(1)}(z))^2$ to the normalized Fourier energies $Z_\xi=|\widehat{\mathbf{1}_A}(\xi)|^2/k$ ($\xi\neq 0$), we prove a completely elementary, computer-free \emph{Cyclic Master Laguerre Inequality}:
+\begin{multline*}
+  M_2(R_{h,A}) \;\ge\; \lambda_h^2 + \left(1-\binom{h}{\lfloor h/2\rfloor}^{-1}\right)\lambda_h\\
+  + \sum_{r=2}^{h-1}\frac{W_{h,r}}{2\cdot h!\,r!}\,d_r(A)\,\lambda_h - O_h\!\left(\frac{1}{k}+\frac{k^{h-1}}{m}\right)\lambda_h
+\end{multline*}
+with $d_r(A):=D_r(A)/k^r\ge 0$. The key positivity $W_{h,r}\ge \frac{h^2-1}{2h^2}\,h!\binom{h}{r}>0$ ($\forall\,0\le r\le h-1$) is proved in closed form via exact diagonal generating functions and Legendre--Jacobi binomial identities. As immediate consequences: \textup{(1)} $R_h(G):=\min\{\max_n R_{h,A}(n): hA=G\}\ge 4$ for every $h\ge 3$ and every finite abelian group $G$ with $|G|\ge m_0(h)$, extending \cite{KuwaharaPaper8} ($h=3$) to all orders $h\ge 3$ with explicit certified thresholds ($m_0(4)=52{,}602{,}166$, $m_0(5)=12{,}868{,}936{,}081$, $m_0(6)=8{,}840{,}685{,}347{,}209$, $m_0(7)=12{,}667{,}255{,}449{,}994{,}081$); \textup{(2)} the same bound holds even with an exceptional set $E=\{R_{h,A}=0\}$ of density up to $1-\bigl(3+\binom{h}{\lfloor h/2\rfloor}^{-1}\bigr)^2/12\to 1/4$; \textup{(3)} every order-$h$ basis with $1\le R_{h,A}\le 4$ obeys an exponential quasi-$B_{h-1}$ law $p_{2,3}\le O(\sqrt{h}\,2^{-h})$ and $d_r(A)\le O_h(2^{-h})$; and \textup{(4)} we recover and unify the Jia / Bose--Chowla upper bound for $B_h[g]$ sets in $G$.
+\end{abstract}
+\maketitle
+
+\section{Introduction and Main Results}
+
+For a finite abelian group $G$ of order $m=|G|$ and an integer $h\ge 2$, the \emph{order-$h$ Ruzsa number} of $G$ is
+\[
+  R_h(G) := \min\Bigl\{\max_{n\in G} R_{h,A}(n) : A\subseteq G,\; R_{h,A}(n)\ge 1 \ \forall\, n\in G\Bigr\},
+\]
+where $R_{h,A}(n):=|\{\{a_1,\dots,a_h\}\subseteq A : a_1+\dots+a_h=n\}|$ counts unordered $h$-element multisets from $A$ summing to $n$. For $h=2$ in cyclic groups $\Z/m\Z$, S\'andor--Yang \cite{SandorYang2017} proved $r_A\ge 6$ for $m\ge 36$, while Ding--Sun--Zhao \cite{DingSunZhao2026} established the uniform upper bound $r_A\le 128$ (and witnesses with $r_A\le 7$ are known up to $m=113$ \cite{KuwaharaBarriers}). For $h=3$, we recently proved $R_3(\Z/m\Z)\ge 4$ for all $m\ge 142{,}587$ \cite{KuwaharaPaper8}.
+
+In the integer setting $A\subseteq\N$, the Master Laguerre Theorem of \cite{KuwaharaPaper7} achieves the sharp $L^2$-variance constant $c_h:=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$ by exploiting the half-line boundary at $0$ via Laplace--Laguerre orthogonality on $[0,\infty)$. A finite abelian group $G$ has no boundary, so that mechanism does not apply directly.
+
+The purpose of this paper is to show that the \emph{exact same} optimal constant $c_h=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$ holds in \emph{every} finite abelian group $G$ and for \emph{every} order $h\ge 3$, by a purely algebraic--combinatorial duality between the $2j$-fold additive energies
+\[
+  E_j(A) := \bigl|\{(a_1,\dots,a_j,b_1,\dots,b_j)\in A^{2j} : a_1+\dots+a_j=b_1+\dots+b_j\}\bigr|
+\]
+and the nonnegative Laguerre polynomials evaluated on the Fourier spectrum $Z_\xi:=|\widehat{\mathbf{1}_A}(\xi)|^2/k$ ($\xi\in\widehat{G}\setminus\{0\}$).
+
+For $r\ge 0$, let $D_r(A)$ denote the number of ordered $2r$-tuples $(a_1,\dots,a_r;b_1,\dots,b_r)\in A^{2r}$ such that $\sum_{i=1}^r a_i=\sum_{i=1}^r b_i$ and the multisets $\{a_1,\dots,a_r\}$ and $\{b_1,\dots,b_r\}$ are \emph{disjoint} ($D_0(A):=1$, $D_1(A)=0$), and set $d_r(A):=D_r(A)/k^r\ge 0$.
+
+\begin{theorem}[Master Laguerre Inequality in Finite Abelian Groups]\label{thm:master}
+Let $h\ge 3$ and set $c_h:=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$. There exist explicit constants $k_0(h), C(h)>0$ such that for every finite abelian group $G$ of order $m=|G|$ and every $A\subseteq G$ of size $k=|A|\ge k_0(h)$ with $k^{h-1}\le m$,
+\begin{equation}\label{eq:master}
+  M_2(R_{h,A}) \;\ge\; \lambda_h^2 + c_h\lambda_h + \sum_{r=2}^{h-1}\frac{W_{h,r}}{2\cdot h!\,r!}\,d_r(A)\,\lambda_h - C(h)\!\left(\frac{1}{k}+\frac{k^{h-1}}{m}\right)\lambda_h,
+\end{equation}
+where $\lambda_h:=\frac{1}{m}\binom{k+h-1}{h}$ and the Laguerre weights $W_{h,r}$ satisfy
+\begin{equation}\label{eq:W-bound}
+  W_{h,r} \;\ge\;
+  \begin{cases}
+    \dfrac{1}{2}\,h!\binom{h}{r}, & h \text{ even},\\[6pt]
+    \dfrac{h^2-1}{2h^2}\,h!\binom{h}{r}, & h \text{ odd},
+  \end{cases}
+  \qquad (\forall\,0\le r\le h-1).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[$R_h(G)\ge 4$ for All $h\ge 3$ and Exception Tolerance]\label{cor:Rh4}
+Let $h\ge 3$ and set
+\[
+  p_0^*(h) := 1 - \frac{(4-c_h)^2}{12} = 1 - \frac{\bigl(3+\binom{h}{\lfloor h/2\rfloor}^{-1}\bigr)^2}{12}.
+\]
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every $h\ge 3$ and every $\delta>0$, there exists $m_0(h,\delta)$ such that if $|G|\ge m_0(h,\delta)$ and $A\subseteq G$ has exceptional set $E:=\{n\in G: R_{h,A}(n)=0\}$ satisfying $|E|/|G|\le p_0^*(h)-\delta$, then $\max_{n\in G} R_{h,A}(n)\ge 4$. Note that $p_0^*(3)=2/27\approx 7.41\%$, $p_0^*(4)=71/432\approx 16.44\%$, $p_0^*(5)=239/1200\approx 19.92\%$, and $p_0^*(h)\to 1/4$ as $h\to\infty$.
+  \item In particular, $R_h(G)\ge 4$ for every finite abelian group $G$ with $|G|\ge m_0(h)$. Effective certified thresholds are $m_0(4)=52{,}602{,}166$, $m_0(5)=12{,}868{,}936{,}081$, $m_0(6)=8{,}840{,}685{,}347{,}209$, and $m_0(7)=12{,}667{,}255{,}449{,}994{,}081$ (and $m_0(3)=142{,}587$ in \cite{KuwaharaPaper8}).
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[{Exponential Quasi-$B_{h-1}$ Law and $B_h[g]$ Unification}]\label{cor:quasiBh}
+Let $h\ge 3$ and $|G|=m\to\infty$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $A\subseteq G$ satisfies $1\le R_{h,A}(n)\le 4$ for all $n\in G$, then the fraction $p_{2,3}:=|\{n\in G: R_{h,A}(n)\in\{2,3\}\}|/m$ and the disjoint remainder energies $d_r(A)$ ($2\le r\le h-1$) satisfy
+  \[
+    p_{2,3} \;\le\; \frac{(5-c_h)^2-16}{8} + o_h(1) \;=\; \frac{1}{2\binom{h}{\lfloor h/2\rfloor}} + \frac{1}{8\binom{h}{\lfloor h/2\rfloor}^2} + o_h(1),
+  \]
+  and $\sum_{r=2}^{h-1} \frac{W_{h,r}}{2\cdot h!\,r!}\,d_r(A) \le \binom{h}{\lfloor h/2\rfloor}^{-1} + o_h(1)$. Thus $A$ is exponentially close to a $B_{h-1}$ set and $R_{h,A}$ is exponentially bimodal in $\{1,4\}$.
+  \item If $A\subseteq G$ is a $B_h[g]$ set (i.e.\ $R_{h,A}(n)\le g$ for all $n\in G$), then $\lambda_h\le g - c_h + o_h(1)$. For $g=1$ ($B_h$ sets in $G$), this recovers the classical Jia / Bose--Chowla bound $|A|\le \bigl(\lfloor h/2\rfloor!\lceil h/2\rceil!\,m\bigr)^{1/h}(1+o_h(1))$.
+\end{enumerate}
+\end{corollary}
+
+\section{Exact Multiset Decomposition of $E_j(A)$}
+
+\begin{lemma}[Uniform Two-Sided Energy Decomposition]\label{lem:decomp}
+Let $G$ be any abelian group, $A\subseteq G$ a finite subset of size $k=|A|$, and $j\ge 1$. Then
+\begin{multline}\label{eq:decomp}
+  j!\sum_{r=0}^{j}\binom{j}{r}\frac{(k-2r)^{\underline{j-r}}}{k^{j-r}}\,\frac{d_r(A)}{r!}
+  \;\le\; \frac{E_j(A)}{k^j}\\
+  \le\; j!\sum_{r=0}^{j}\binom{j}{r}\frac{(k+j-r-1)^{\underline{j-r}}}{k^{j-r}}\,\frac{d_r(A)}{r!},
+\end{multline}
+where $x^{\underline{n}}:=x(x-1)\cdots(x-n+1)$ (and for $r=0$, the lower factor is $k^{\underline{j}}/k^j$).
+\end{lemma}
+
+\begin{proof}
+Every ordered $2j$-tuple $(a_1,\dots,a_j;b_1,\dots,b_j)\in A^{2j}$ with $\sum a_i=\sum b_i$ determines two multisets $M_1=\{a_1,\dots,a_j\}$ and $M_2=\{b_1,\dots,b_j\}$ of size $j$. Let $S:=M_1\cap M_2$ be their multiset intersection (with multiplicity $\min(m_{M_1}(x),m_{M_2}(x))$), of size $|S|=j-r$ ($0\le r\le j$), and set $R_1:=M_1\setminus S$, $R_2:=M_2\setminus S$. Then $(R_1,R_2)$ is a uniquely determined ordered pair of disjoint multisets of size $r$ with $\sum R_1=\sum R_2$ (note $r\neq 1$, since $a=b$ contradicts $R_1\cap R_2=\emptyset$).
+
+Fix such a pair $(R_1,R_2)$ with support size $u:=|\mathrm{supp}(R_1)\cup\mathrm{supp}(R_2)|\le 2r$, and let $\mu(R_1,R_2):=\bigl(r!/\prod m_{R_1}(x)!\bigr)\bigl(r!/\prod m_{R_2}(x)!\bigr)$ be the number of ordered $2r$-tuples realizing $(R_1,R_2)$, so that $D_r(A)=\sum_{(R_1,R_2)}\mu(R_1,R_2)$.
+\begin{itemize}
+  \item \emph{Lower bound:} Restricting $S$ to consist of $j-r$ \emph{distinct} elements of $A\setminus(\mathrm{supp}(R_1)\cup\mathrm{supp}(R_2))$, there are $\binom{k-u}{j-r}\ge \binom{k-2r}{j-r}$ choices of $S$. For each such $S$, the elements of $S$ have multiplicity $1$ in $R_1\cup S$ and $R_2\cup S$, so there are exactly $(j!/r!)^2\mu(R_1,R_2)$ ordered $2j$-tuples with multisets $(R_1\cup S,R_2\cup S)$.
+  \item \emph{Upper bound:} Allowing $S$ to be \emph{any} multiset of size $j-r$ from $A$, there are $\binom{k+j-r-1}{j-r}$ choices of $S$. For each such $S$, any repeated element only increases the factorial denominators $\prod m_{R_i\cup S}(x)!$, so the number of ordered $2j$-tuples is at most $(j!/r!)^2\mu(R_1,R_2)$.
+\end{itemize}
+Since $\binom{x}{j-r}(j!/r!)^2 = \frac{j!}{r!}\binom{j}{r}x^{\underline{j-r}}$, summing over all $(R_1,R_2)$ and $r\in\{0,\dots,j\}$ and dividing by $k^j$ yields \eqref{eq:decomp}.
+\end{proof}
+
+\section{Laguerre Polynomials and Closed-Form Positivity of $W_{h,r}$}
+
+For $\alpha\in\{0,1\}$ and $s\ge 0$, let $L_s^{(\alpha)}(z):=\sum_{j=0}^{s}(-1)^j\binom{s+\alpha}{s-j}\frac{z^j}{j!}$ be the generalized Laguerre polynomial, with $L_s:=L_s^{(0)}$. Define the monic polynomial $P_h^{\mathrm{Lag}}(z)=z^h+\sum_{j=0}^{h-1}c_jz^j$, nonnegative on $[0,\infty)$, by
+\[
+  P_{2s}^{\mathrm{Lag}}(z) := \bigl(s!\,L_s(z)\bigr)^2, \qquad P_{2s+1}^{\mathrm{Lag}}(z) := z\bigl(s!\,L_s^{(1)}(z)\bigr)^2.
+\]
+For $0\le r\le h-1$, define the Laguerre weights
+\begin{equation}\label{eq:W-def}
+  W_{h,r} := -\sum_{j=r}^{h-1} c_j\,j!\binom{j}{r} = h!\binom{h}{r} - \sum_{j=r}^{h} c_j\,j!\binom{j}{r}.
+\end{equation}
+
+\begin{lemma}[Exact Legendre--Jacobi Identities and Sharp Lower Bounds for $W_{h,r}$]\label{lem:weights}
+For all $s\ge 1$,
+\begin{align}
+  I_{s,r} &:= (-1)^r\int_0^\infty L_s(z)^2 L_r(z)\,e^{-z}\,dz
+    = \sum_{j=0}^{\lfloor r/2\rfloor}\binom{s}{j}^2\binom{2s-2j}{r-2j}, \label{eq:Isr}\\
+  \begin{split}
+  J_{s,r} &:= (-1)^r\int_0^\infty z\bigl(L_s^{(1)}(z)\bigr)^2 L_r(z)\,e^{-z}\,dz\\
+    &\phantom{:}= (s+1)\sum_{j=0}^{\lfloor r/2\rfloor}\binom{s}{j}\binom{s+1}{j}\binom{2s+1-2j}{r-2j},
+  \end{split} \label{eq:Jsr}
+\end{align}
+for $0\le r\le 2s$ and $0\le r\le 2s+1$, respectively.
+Consequently, $W_{2s,r}=(2s)!\binom{2s}{r}-(s!)^2I_{s,r}$ and $W_{2s+1,r}=(2s+1)!\binom{2s+1}{r}-(s!)^2J_{s,r}$ satisfy \eqref{eq:W-bound}, with $W_{h,0}/h!=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$.
+\end{lemma}
+
+\begin{proof}
+First, for any polynomial $P(z)=\sum_{j=0}^{h}c_jz^j$, integrating by parts $r$ times using Rodrigues' formula $L_r(z)=\frac{e^z}{r!}\frac{d^r}{dz^r}(z^re^{-z})$ gives
+\[
+  \sum_{j=r}^{h}c_j\,j!\binom{j}{r} = \frac{1}{r!}\int_0^\infty P^{(r)}(z)\,z^r e^{-z}\,dz = (-1)^r\int_0^\infty P(z)L_r(z)\,e^{-z}\,dz.
+\]
+Hence $W_{2s,r}=(2s)!\binom{2s}{r}-(s!)^2I_{s,r}$ and $W_{2s+1,r}=(2s+1)!\binom{2s+1}{r}-(s!)^2J_{s,r}$.
+
+To prove \eqref{eq:Isr}--\eqref{eq:Jsr}, use the generating function $\sum_{n\ge 0}L_n^{(\alpha)}(z)x^n=(1-x)^{-\alpha-1}e^{-zx/(1-x)}$. Multiplying by $x^ay^b(-t)^r$ and integrating against $e^{-z}dz$ (resp.\ $ze^{-z}dz$) yields
+\[
+  \sum_{a,b,r\ge 0} x^ay^b t^r\,(-1)^r\!\int_0^\infty L_aL_bL_r\,e^{-z}\,dz = \frac{1}{1-xy+t(x+y-2xy)},
+\]
+and
+\[
+  \sum_{a,b,r\ge 0} x^ay^b t^r\,(-1)^r\!\int_0^\infty z\,L_a^{(1)}L_b^{(1)}L_r\,e^{-z}\,dz = \frac{1+t}{\bigl(1-xy+t(x+y-2xy)\bigr)^2}.
+\]
+Extracting the diagonal $a=b=s$ via $x=\sqrt{u}\,e^{i\theta}$, $y=\sqrt{u}\,e^{-i\theta}$ and $\frac{1}{2\pi}\int_0^{2\pi}\frac{d\theta}{A+B\cos\theta}=(A^2-B^2)^{-1/2}$, $\frac{1}{2\pi}\int_0^{2\pi}\frac{d\theta}{(A+B\cos\theta)^2}=A(A^2-B^2)^{-3/2}$ (with $A=1-(1+2t)u$, $B=2t\sqrt{u}$, $A^2-B^2=(1-u)(1-(1+2t)^2u)=:D(u)$), we obtain
+\[
+  \sum_{s,r\ge 0}I_{s,r}u^st^r = \frac{1}{\sqrt{D(u)}}, \qquad \sum_{s,r\ge 0}J_{s,r}u^st^r = \frac{(1+t)\bigl(1-(1+2t)u\bigr)}{D(u)^{3/2}}.
+\]
+Now set $a:=t^2$ and $b:=(1+t)^2$, so $a+b=1+2t+2t^2$, $b-a=1+2t$, and $D(u)=(1-(a+b)u)^2-4abu^2$. For small $|u|$, Cauchy's residue theorem on $|z|=1$ gives
+\begin{align*}
+  \frac{1}{2\pi i}\oint_{|z|=1}\frac{dz}{z\bigl(1-(a+b)u-auz-buz^{-1}\bigr)} &= \frac{1}{\sqrt{D(u)}},\\
+  \frac{1}{2\pi i}\oint_{|z|=1}\frac{(1+z^{-1})\,dz}{z\bigl(1-(a+b)u-auz-buz^{-1}\bigr)^2} &= \frac{1-(b-a)u}{D(u)^{3/2}}.
+\end{align*}
+On the other hand, writing $a+b+az+bz^{-1}=(az+b)(1+z^{-1})$ and expanding in powers of $u$, the coefficient of $u^s$ in the first integral is $[z^0](az+b)^s(1+z^{-1})^s=\sum_{j=0}^{s}\binom{s}{j}^2 a^j b^{s-j}$, and in the second is $(s+1)[z^0](az+b)^s(1+z^{-1})^{s+1}=(s+1)\sum_{j=0}^{s}\binom{s}{j}\binom{s+1}{j}a^j b^{s-j}$. Substituting $a=t^2$, $b=(1+t)^2$ and extracting $[t^r]$ proves \eqref{eq:Isr} and \eqref{eq:Jsr}.
+
+Finally, for $h=2s$ and $0\le r\le 2s-1$, every $j\ge 0$ satisfies
+\[
+  \frac{\binom{2s-2j}{r-2j}}{\binom{2s}{r}} = \prod_{i=0}^{2j-1}\frac{r-i}{2s-i} \le \prod_{i=0}^{2j-1}\frac{2s-1-i}{2s-i} = 1 - \frac{j}{s}.
+\]
+Summing against $\binom{s}{j}^2$ and using the symmetry $j\leftrightarrow s-j$ yields
+\[
+  \frac{I_{s,r}}{\binom{2s}{r}} \le \sum_{j=0}^{s}\binom{s}{j}^2\left(1-\frac{j}{s}\right) = \frac{1}{2}\sum_{j=0}^{s}\binom{s}{j}^2 = \frac{1}{2}\binom{2s}{s},
+\]
+so $(s!)^2I_{s,r}\le \frac{1}{2}(2s)!\binom{2s}{r}$ and $W_{2s,r}\ge \frac{1}{2}(2s)!\binom{2s}{r}$. Similarly, for $h=2s+1$ and $0\le r\le 2s$, $\binom{2s+1-2j}{r-2j}/\binom{2s+1}{r}\le 1-\frac{2j}{2s+1}$. Since $\sum_{j=0}^{s}\binom{s}{j}\binom{s+1}{j}=\binom{2s+1}{s}$ and $\sum_{j=0}^{s}j\binom{s}{j}\binom{s+1}{j}=s\binom{2s}{s-1}=\frac{s^2}{2s+1}\binom{2s+1}{s}$, we obtain
+\[
+  \frac{J_{s,r}}{\binom{2s+1}{r}} \le (s+1)\left(1-\frac{2s^2}{(2s+1)^2}\right)\binom{2s+1}{s} = (s+1)\frac{h^2+1}{2h^2}\binom{2s+1}{s},
+\]
+whence $(s!)^2J_{s,r}\le \frac{h^2+1}{2h^2}\,h!\binom{h}{r}$ and $W_{h,r}\ge \frac{h^2-1}{2h^2}\,h!\binom{h}{r}$. At $r=0$, $I_{s,0}=1$ and $J_{s,0}=s+1$, giving $W_{h,0}/h!=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:master} and Corollaries}
+
+\begin{proof}[Proof of Theorem~\ref{thm:master}]
+For $\xi\in\widehat{G}$, let $\widehat{\mathbf{1}_A}(\xi):=\sum_{a\in A}\overline{\xi(a)}$ and $Z_\xi:=|\widehat{\mathbf{1}_A}(\xi)|^2/k\ge 0$. By Parseval's identity, for every $j\ge 1$,
+\[
+  \frac{1}{m}\sum_{\xi\neq 0} Z_\xi^j = \frac{E_j(A)}{k^j} - \frac{k^j}{m}.
+\]
+Since $P_h^{\mathrm{Lag}}(Z_\xi)\ge 0$ for all $\xi\neq 0$, summing over $\xi\neq 0$ and dividing by $m$ gives
+\begin{multline}\label{eq:fourier-step}
+  \frac{1}{m}\sum_{\xi\neq 0} Z_\xi^h \;\ge\; -c_0\frac{m-1}{m} - \sum_{j=1}^{h-1} c_j\!\left(\frac{E_j(A)}{k^j}-\frac{k^j}{m}\right)\\
+  = \left(-\sum_{j=0}^{h-1} c_j\frac{E_j(A)}{k^j}\right) + \frac{c_0}{m} + \sum_{j=1}^{h-1} c_j\frac{k^j}{m},
+\end{multline}
+where $E_0(A):=1$ and $c_0=P_h^{\mathrm{Lag}}(0)\ge 0$. Substituting the lower bound of Lemma~\ref{lem:decomp} whenever $-c_j>0$ and the upper bound whenever $-c_j<0$, the coefficient of $d_r(A)/r!$ ($0\le r\le h-1$) in $-\sum_{j=0}^{h-1}c_j E_j(A)/k^j$ is bounded below by the explicit rational function
+\begin{multline}\label{eq:Whr-k}
+  W_{h,r}(k) := \sum_{\substack{r\le j\le h-1 \\ -c_j>0}} (-c_j)\,j!\binom{j}{r}\frac{(k-2r)^{\underline{j-r}}}{k^{j-r}}\\
+  + \sum_{\substack{r\le j\le h-1 \\ -c_j<0}} (-c_j)\,j!\binom{j}{r}\frac{(k+j-r-1)^{\underline{j-r}}}{k^{j-r}}.
+\end{multline}
+For every $0\le r\le h-1$, $W_{h,r}(k)$ is strictly increasing in $k$ for $k\ge 2h$ and converges to $W_{h,r}$ as $k\to\infty$, with $|W_{h,r}(k)-W_{h,r}|\le C_1(h)/k$. By Lemma~\ref{lem:weights}, $W_{h,r}>0$ for all $0\le r\le h-1$; hence there exists $k_0(h)$ such that $W_{h,r}(k)\ge \frac{1}{2}W_{h,r}>0$ for all $k\ge k_0(h)$ and $2\le r\le h-1$.
+
+Now let $r_{h,A}(n):=(\mathbf{1}_A^{*h})(n)$ be the ordered representation count, with mean $\lambda_{\mathrm{ord}}:=k^h/(h!\,m)$. Every unordered $h$-tuple has at most $h!$ orderings, so $r_{h,A}(n)\le h!\,R_{h,A}(n)$ pointwise, and therefore
+\[
+  M_2(R_{h,A}) \;\ge\; \frac{1}{(h!)^2}\E[r_{h,A}^2] = \lambda_{\mathrm{ord}}^2 + \frac{\lambda_{\mathrm{ord}}}{h!}\left(\frac{1}{m}\sum_{\xi\neq 0} Z_\xi^h\right).
+\]
+Since $\lambda_{\mathrm{ord}}/\lambda_h = k^h/(k+h-1)^{\underline{h}} = 1 - O_h(1/k)$ and $\sum_{j=1}^{h-1}|c_j|k^j/m = O_h(k^{h-1}/m)$, combining with \eqref{eq:fourier-step}--\eqref{eq:Whr-k} yields \eqref{eq:master}.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:Rh4} and~\ref{cor:quasiBh}]
+\textbf{Corollary~\ref{cor:Rh4}(i):} If $R_{h,A}(n)\in\{0,1,2,3\}$ for all $n\in G$ with $|E|/m=p_0$, then pointwise $(R_{h,A}-1)(R_{h,A}-3)=3\cdot\mathbf{1}_E - \mathbf{1}_{\{R=2\}}\le 3\cdot\mathbf{1}_E$, so $M_2(R_{h,A})\le 4\lambda_h - 3(1-p_0)$. Also $1-p_0\le \lambda_h\le 3$, so $k=\Theta_h(m^{1/h})$ and $k^{h-1}/m=O_h(m^{-1/h})$. Theorem~\ref{thm:master} then forces
+\[
+  \lambda_h^2 - (4-c_h)\lambda_h + 3(1-p_0) \le o_h(1),
+\]
+contradicting $3(1-p_0)>(4-c_h)^2/4 \iff p_0<p_0^*(h)$ for $m$ large.
+
+\textbf{Corollary~\ref{cor:Rh4}(ii) (Effective certification):} Suppose $1\le R_{h,A}(n)\le 3$ for all $n\in G$. Then $m\le \binom{k+h-1}{h}\le 3m$, so $k^h/m\le 3\,h!$ and $k^j/m\le 3\,h!/k^{h-j}$ for all $1\le j\le h-1$. Setting $\rho(k):=k^h/(k+h-1)^{\underline{h}}$ and
+\[
+  c_{\mathrm{eff}}(k) := \frac{1}{h!}\left(W_{h,0}(k) + \sum_{\substack{1\le j\le h-1\\ c_j<0}} c_j\,\frac{3\,h!}{k^{h-j}}\right),
+\]
+whenever $W_{h,r}(k)\ge 0$ for all $2\le r\le h-1$, \eqref{eq:fourier-step} gives $M_2(R_{h,A})\ge \rho(k)^2\lambda_h^2 + \rho(k)c_{\mathrm{eff}}(k)\lambda_h$. Comparing with $M_2(R_{h,A})\le 4\lambda_h - 3$, a contradiction holds for all $\lambda_h\in\R$ whenever
+\begin{equation}\label{eq:eff-cond}
+  4 - \rho(k)c_{\mathrm{eff}}(k) > 0 \qquad\text{and}\qquad \bigl(4-\rho(k)c_{\mathrm{eff}}(k)\bigr)^2 < 12\,\rho(k)^2.
+\end{equation}
+Because $\rho(k)$, every $W_{h,r}(k)$, and $c_{\mathrm{eff}}(k)$ are strictly increasing in $k$ for $k\ge 2h$, verifying $W_{h,r}(k_1)\ge 0$ ($2\le r\le h-1$) and \eqref{eq:eff-cond} at a single integer $k_1$ certifies the contradiction for \emph{all} $k\ge k_1$. Finally, $|G|=m\ge m_0(h):=\binom{k_1+h-2}{h}+1$ forces $\binom{k+h-1}{h}\ge m > \binom{k_1+h-2}{h}$, hence $k\ge k_1$. Exact rational verification in \texttt{verify\_paper9.py} certifies the values in Table~\ref{tab:thresholds}.
+
+\textbf{Corollary~\ref{cor:quasiBh}:} For \textup{(i)}, $1\le R_{h,A}\le 4$ gives $M_2(R_{h,A})\le 5\lambda_h - 4 - 2p_{2,3}$. Subtracting \eqref{eq:master} yields
+\begin{multline*}
+  2p_{2,3} + \sum_{r=2}^{h-1}\frac{W_{h,r}}{2\cdot h!\,r!}\,d_r(A)\,\lambda_h
+  \le -\lambda_h^2 + (5-c_h)\lambda_h - 4 + o_h(1)\\
+  \le \frac{(5-c_h)^2-16}{4} + o_h(1),
+\end{multline*}
+and completing the square around $\lambda_h=2$ gives $\lambda_h=2+O(h^{1/4}2^{-h/2})$. For \textup{(ii)}, $R_{h,A}\le g$ implies $M_2(R_{h,A})\le g\lambda_h$, so \eqref{eq:master} yields $\lambda_h^2 + c_h\lambda_h \le g\lambda_h + o_h(1)$, i.e.\ $\lambda_h\le g-c_h+o_h(1)$.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Exact certified thresholds $k_1(h), m_0(h)$ for $R_h(G)\ge 4$, asymptotic exception tolerance $p_0^*(h)$, and quasi-$B_{h-1}$ bound $p_{2,3}^{\max}(h)$ (audited in pure \texttt{Fraction} arithmetic by \texttt{verify\_paper9.py}).}\label{tab:thresholds}
+{\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$h$ & $c_h$ & $k_1(h)$ & $m_0(h)$ & $p_0^*(h)$ & $p_{2,3}^{\max}(h)$ \\
+\midrule
+$3$ & $2/3$ & $195$ & $1{,}235{,}781$ & $2/27\ (7.41\%)$ & $25/72\ (0.347)$ \\
+$4$ & $5/6$ & $188$ & $52{,}602{,}166$ & $71/432\ (16.44\%)$ & $49/288\ (0.170)$ \\
+$5$ & $9/10$ & $273$ & $12{,}868{,}936{,}081$ & $239/1200\ (19.92\%)$ & $81/800\ (0.101)$ \\
+$6$ & $19/20$ & $429$ & $8{,}840{,}685{,}347{,}209$ & $1079/4800\ (22.48\%)$ & $161/3200\ (0.050)$ \\
+$7$ & $34/35$ & $673$ & $12{,}667{,}255{,}449{,}994{,}081$ & $866/3675\ (23.56\%)$ & $281/9800\ (0.029)$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{remark}[Poisson Saturation and the $M_4$ Barrier]
+For a random subset $A\subseteq G$ of size $k\sim(h!\lambda_h m)^{1/h}$, $R_{h,A}(n)$ is asymptotically $\mathrm{Poisson}(\lambda_h)$, which has variance $\lambda_h$ (i.e.\ $c=1$). Thus Theorem~\ref{thm:master} saturates the $L^2$ barrier exponentially fast ($1-c_h=\binom{h}{\lfloor h/2\rfloor}^{-1}\sim\sqrt{\pi h/2}\,2^{-h}$). Pushing past $R_h(G)\ge 4$ to $R_h(G)\ge 5$ hits exact tangency with $\mathrm{Poisson}(2)$ at $\lambda_h=2$, where the bimodal $\{1,4\}$ distribution ($p_1=2/3,p_4=1/3$) matches $\mathrm{Poisson}(2)$ in its first three moments $(M_1,M_2,M_3)=(2,6,22)$, separating only at $M_4$ ($86$ vs.\ $94$).
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{DingSunZhao2026}
+Y.~Ding, Y.-C.~Sun, and L.~Zhao, \emph{Representation functions of additive bases in $\Z/m\Z$}, arXiv:2607.06167 (2026).
+
+\bibitem{KuwaharaBarriers}
+M.~Kuwahara, \emph{Seven barriers for $R_m\ge 8$ in $\Z/m\Z$ and witnesses up to $m=113$}, Erdos28/barriers/barriers.tex (2026).
+
+\bibitem{KuwaharaPaper7}
+M.~Kuwahara, \emph{Polar excision, the Master Laguerre Theorem, and higher-order additive bases}, Erdos28/paper7/paper7.tex (2026).
+
+\bibitem{KuwaharaPaper8}
+M.~Kuwahara, \emph{Witt-Carry rigidity in $W_2(\mathbb{F}_3)[[x]]$, non-$3$-automaticity of order-$3$ additive bases, and $R_{3,m}\ge 4$}, Erdos28/paper8/paper8.tex (2026).
+
+\bibitem{SandorYang2017}
+C.~S\'andor and Q.-H.~Yang, \emph{A lower bound of Ruzsa's number related to the Erd\H{o}s--Tur\'an conjecture}, Acta Arith.\ \textbf{180} (2017), 161--169.
+\end{thebibliography}
+\end{document}
