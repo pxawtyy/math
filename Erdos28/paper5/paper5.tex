@@ -542,24 +542,55 @@ Suppose that $n\ge1$. Since $K_1\subseteq K_n$, the coefficients $c_j$ and $\alp
 by Lemma~\ref{lem:tower}. Since $\sigma$ is injective, $c_j\in K_{n-1}$ for every $j$, contradicting the minimality of $n$. Therefore $n=0$, i.e.\ $H_\infty\in K_0[T]$. A polynomial over $K_0$ that is irreducible over $K_\infty\supseteq K_1$ is irreducible over $K_0$, so the minimal polynomial over $K_0$ remains irreducible over $K_1$.
 \end{proof}
 
-\begin{remark}\label{rem:mgeq2}
-Theorem~\ref{thm:descent} eliminates the subcase in which the minimal polynomial of $D^{[1]}f_0$ drops degree over $K_1$. Two steps remain for full hypertranscendence in the case $\eps_0\eps_1\ne0$. First, the terminal case $n=0$ of the descent: here $H\in K_0[T]$ and
-\[
-(\sigma H)(\alpha T+\beta)=\alpha^{d}H(T).
-\]
-Writing $H=T^d+c_{d-1}T^{d-1}+\cdots$ and comparing coefficients of $T^{d-1}$ gives
-\[
-d\beta+\sigma(c_{d-1})=\alpha c_{d-1}.
-\]
-If $p\nmid d$ this determines $\beta$; if $p\mid d$ it reduces to $\sigma(c_{d-1})=\alpha c_{d-1}$, so $\alpha\in K_0$ whenever $c_{d-1}\ne0$ and the affine action degenerates into the Frobenius dynamics. A parity argument in the degree $d$, the exact analogue of the $p\mid d$ alternative of \cite[Lemma~A]{Kuwahara2026c}, is still required to exclude this terminal case. Second, the passage to the higher Hasse--Schmidt derivatives $D^{[m]}f_0$, $m\ge2$; the tower supplies the same valuation control at the place $y=-1$ that is used there, but the reduction of the higher recursion is not carried out here (see \S\ref{sec:open}).
-\end{remark}
+\begin{theorem}[Terminal case $n=0$ and transcendence of $D^{[1]}f_0$]\label{thm:terminal}
+Under the hypotheses of Lemma~\ref{lem:tower}, assume further that $R_0,R_1\not\equiv0$, $R_0'\not\equiv0$, and $R_0(y)^2/(yR_1(y)^2)\notin\F(y^p)$ (which holds whenever $R_0,R_1$ have simple poles at $y=1$ and $v_0(R_0^2/(yR_1^2))\not\equiv0\pmod p$). Then:
+\begin{enumerate}
+\item[\rm(i)] \emph{Homogeneous branch ($p\mid d$):} For every integer $N\ge1$, the separated equation
+\begin{equation}\label{eq:HN}
+g\bigl(y^2,\Phi(y^2,Z)\bigr)\,B(y,Z)^N=g\bigl(y,R_0(y)-\Psi(Z)\bigr)\,\bigl(-A(y^2,Z)\bigr)^N
+\end{equation}
+admits no nonzero rational solution $g(y,W)\in\F(y,W)$.
+\item[\rm(ii)] \emph{Non-homogeneous branch ($p\nmid d$):} For every odd prime power $q=p^e$ ($e\ge0$), the separated equation
+\begin{equation}\label{eq:NHq}
+B(y,Z)^q\Bigl[D_Y(y^2,Z)^q-g\bigl(y^2,\Phi(y^2,Z)\bigr)\Bigr]
+=A(y^2,Z)^q\Bigl[g\bigl(y,R_0(y)-\Psi(Z)\bigr)+D_Z(y,Z)^q\Bigr],
+\end{equation}
+where $D_Y(y,Y):=-\partial_y\Phi(y,Y)$ and $D_Z(y,Z):=R_0'(y)-\partial_y\Psi(y,Z)$, admits no rational solution $g(y,W)\in\F(y,W)$.
+\end{enumerate}
+Consequently, combining with Theorem~\ref{thm:descent}, the first Hasse--Schmidt derivative $Y_1=D^{[1]}f_0$ is transcendental over $K_\infty$ (and in particular over $\F(y,f_0)$) for every $M=2$ with $\eps_0\eps_1\ne0$.
+\end{theorem}
 
-\begin{remark}[The terminal case at $N=1$]\label{rem:n1}
-In the terminal case of Theorem~\ref{thm:descent} the unknown coefficient may be written as $c=g(W)/(-A)^N$ with $W=\Phi(U)$, $\Phi(Y)=Y^2+\frac{yR_1(y)^2}{4Y^2}$, $A=\Phi'(U)$, and $g\in\F(y)[W]$ of degree $N$ in $W$. The resulting identity in $K_1$ is
+\begin{proof}
+Write $\Phi(y,Y)=Y^2+\frac{yR_1(y)^2}{4Y^2}$, $\Psi(Z)=\eps_0Z+\eps_0C(y)/Z$ with $C(y)=\eps_1yR_1(y^2)/(2\eps_0)$, $A=\partial_Y\Phi$, and $B=2y\partial_Z\Psi=2y\eps_0(1-C(y)/Z^2)$. In both \eqref{eq:HN} and \eqref{eq:NHq}, write $g(y,W)=P(y,W)/Q(y,W)$ in reduced form over $\F(y)[W]$ with $Q$ monic of degree $D:=\deg_W Q\ge0$.
+
+\emph{Step 1: Elimination of finite poles ($D=0$).} Neither $D_Y(y^2,Z)=-\frac{(yR_1^2)'(y^2)}{4Z^2}$ nor $D_Z(y,Z)=R_0'(y)-\frac{\eps_0C'(y)}{Z}$ has any poles in $Z\in\mathbb G_m:=\overline{\F(y)}^\times$. As rational maps in $Z$, $\Phi(y^2,Z)$ has degree $4$ and $R_0(y)-\Psi(Z)$ has degree $2$, both sending $Z\in\{0,\infty\}$ to $W=\infty$. Thus $g(y^2,\Phi(y^2,Z))$ has exactly $4D$ poles in $\mathbb G_m$ (counted with multiplicity), while $g(y,R_0(y)-\Psi(Z))$ has at most $2D$ poles in $\mathbb G_m$.
+
+\emph{Case 1 ($\eps_1=s\eps_0$, $s\in\{\pm1\}$).} Here $C(y)=\frac{s}{2}yR_1(y^2)$, $B(y,Z)=2y\eps_0(Z^2-C)/Z^2$, and $A(y^2,Z)=2(Z^2-C)(Z^2+C)/Z^3$. Cancelling $(2(Z^2-C)/Z^3)^N$ from \eqref{eq:HN} (resp.\ with $q$ in \eqref{eq:NHq}) leaves the factor $(y\eps_0Z)^N$ on the left, which is zero-free on $\mathbb G_m$, and $(-(Z^2+C))^N$ on the right, which is pole-free on $\mathbb G_m$. Counting poles in $\mathbb G_m$ gives $4D\le 2D$, hence $D=0$.
+
+\emph{Case 2 ($\eps_1^2\ne\eps_0^2$).} Here $B(y,Z)$ vanishes simply at $Z=\pm\sqrt{C(y)}$, where $A(y^2,\pm\sqrt{C})\ne0$, so $\Phi(y^2,\cdot)$ is unramified there. The value $w_B(y):=\Phi(y^2,\pm\sqrt{C(y)})=\frac{\eps_0^2+\eps_1^2}{2\eps_0\eps_1}yR_1(y^2)$ therefore has four distinct preimages in $\mathbb G_m$, only two of which are zeros of $B$. If $r_B:=\operatorname{ord}_{W=w_B(y)}Q(y^2,W)$, then the left-hand side has exactly $4D-2\min(r_B,N)$ poles in $\mathbb G_m$ (with $q$ in place of $N$ for \eqref{eq:NHq}), whereas the right-hand side has at most $2D$. Hence $4D-2\min(r_B,N)\le 2D$, forcing $D\le r_B\le D$, i.e.\ $r_B=D$ and $Q(y^2,W)=(W-w_B(y))^D$. If $D\ge1$, then $w_B(y)\in\F(y^2)$ must be an even function of $y$. Since $yR_1(y^2)$ is strictly odd in $y$, this forces $\eps_0^2+\eps_1^2=0$ and $w_B\equiv0$, so $Q(y,W)=W^D$. Then the two surviving poles of the left-hand side lie at $Z^2=-C(y)$, where $\Psi(Z)^2=\eps_0^2(Z+C/Z)^2=0$; thus $R_0(y)-\Psi(Z)=R_0(y)\ne0$, so these points are not poles of the right-hand side, a contradiction. Hence $D=0$ in all cases.
+
+\emph{Step 2: Closure of the polynomial case ($D=0$) in (i).} Under $Z\mapsto -Z$, $\Phi(y^2,Z)$ and $B(y,Z)$ are even while $A(y^2,Z)$ and $\Psi(Z)$ are odd; hence \eqref{eq:HN} forces $g(y,R_0(y)-U)=(-1)^Ng(y,R_0(y)+U)$. Comparing $\deg_Z$ at $Z\to\infty$ gives $2\deg_W g=N+\deg_W g$, so $\deg_W g=N$. At any root $Z_0$ of $A(y^2,Z)=0$ with $B(y,Z_0)\ne0$ (both $Z_0^2=\pm\frac12yR_1(y^2)$ when $\eps_1^2\ne\eps_0^2$, and $Z_0^2=-C=-\frac{s}{2}yR_1(y^2)$ when $\eps_1=s\eps_0$), $\Phi(y^2,\cdot)$ has ramification index $2$, so $g(y^2,W)$ vanishes to order at least $\lceil N/2\rceil$ at $w_0=\Phi(y^2,Z_0)$.
+\begin{itemize}
+\item If $N$ is odd, parity gives an extra root at $W=R_0(y^2)$, plus order $\ge(N+1)/2$ at both $w_0$ and $2R_0(y^2)-w_0$, totalling $\ge N+2>N=\deg_W g$ roots, a contradiction.
+\item If $N$ is even and $\eps_1^2\ne\eps_0^2$, $g(y^2,W)$ vanishes to order $\ge N/2$ at both $\pm yR_1(y^2)$, so $g(y^2,W)=\lambda(y^2)(W^2-y^2R_1(y^2)^2)^{N/2}$, which is even about $W=0$ rather than $W=R_0(y^2)\ne0$, a contradiction.
+\item If $N$ is even and $\eps_1=s\eps_0$, parity forces $g(y^2,W)=\lambda(y^2)\bigl((W-R_0(y^2))^2-(-syR_1(y^2)-R_0(y^2))^2\bigr)^{N/2}$, so $(-syR_1(y^2)-R_0(y^2))^2\in\F(y^2)$; its odd part in $y$ is $2syR_0(y^2)R_1(y^2)\ne0$, a contradiction.
+\end{itemize}
+
+\emph{Step 3: Closure of the polynomial case ($D=0$) in (ii).} Since $q=p^e$ is an odd prime power, $D_Z(y,Z)^q+D_Z(y,-Z)^q=2R_0'(y)^q$ in characteristic $p$, so parity under $Z\mapsto -Z$ in \eqref{eq:NHq} forces $g(y,R_0(y)+U)=-R_0'(y)^q+h(y,U)$ with $h(y,-U)=-h(y,U)$ odd in $U$. Comparing $\deg_Z$ at $Z\to\infty$ gives either $M:=\deg_W g=0$ (with $g(y,W)=-R_0'(y)^q$) or $M=q$.
+
+If $M=0$, taking $q$-th roots in \eqref{eq:NHq} gives $B(y,Z)[D_Y(y^2,Z)+R_0'(y^2)]=-\frac{\eps_0C'(y)}{Z}A(y^2,Z)$. Evaluating at a root $Z_0^2=\pm\frac12yR_1(y^2)$ with $B(y,Z_0)\ne0$ yields $R_0'(y^2)=-D_Y(y^2,Z_0)=\pm\frac{(yR_1^2)'(y^2)}{2yR_1(y^2)}$, which is impossible since the left-hand side is even in $y$ while the right-hand side is strictly odd and $R_0'\not\equiv0$.
+
+If $M=q$, let $Z_0$ be a root of $A(y^2,Z)=0$ with $B(y,Z_0)\ne0$, and put $w_0:=\Phi(y^2,Z_0)=\pm yR_1(y^2)$, $u_0:=w_0-R_0(y^2)\ne0$. Since $D_Y(y^2,Z)^q=D_Y(y^2,Z_0)^q+O((Z-Z_0)^q)$ in characteristic $p$ and $\Phi(y^2,\cdot)$ has ramification index $2$ at $Z_0$, \eqref{eq:NHq} forces $g(y^2,W)-D_Y(y^2,Z_0)^q$ to vanish to order at least $(q+1)/2$ at $W=w_0$. Differentiating with respect to $W$, the even polynomial $h'(y^2,U)$ has degree at most $q-2$ (since $q=0$ in $\F_p$ kills the $U^q$ term) yet vanishes to order at least $(q-1)/2$ at both $+u_0$ and $-u_0$ (total order $q-1>q-2$), hence $h'(y^2,U)\equiv0$. Thus $h(y^2,U)=\tilde h(y^2,U^p)$, and by induction on $e$ we obtain $h(y^2,U)=c_q(y^2)U^q$. Taking $q$-th roots reduces \eqref{eq:NHq} to $q=1$ with $g(y^2,W)=-R_0'(y^2)+c_1(y^2)(W-R_0(y^2))$. Evaluating at $Z_0^2=\pm\frac12yR_1(y^2)$ with $B(y,Z_0)\ne0$ gives
 \[
-g\bigl(y^2,\Phi(y^2,Z)\bigr)\,B(y,Z)^N=g\bigl(y,R_0-\Psi(Z)\bigr)\,(-A(y^2,Z))^N,
+-R_0'(y^2)+c_1(y^2)\bigl(\pm yR_1(y^2)-R_0(y^2)\bigr)=\mp\frac{(yR_1^2)'(y^2)}{2yR_1(y^2)}.
 \]
-where $B=2y\Psi'(Z)$ and $\Psi(Z)=\eps_0Z+\eps_0C/Z$ with $C=\eps_1yR_1(y^2)/(2\eps_0)$. On the divisor $A(y^2,Z)=0$ one has $Z^2=\pm\frac12yR_1(y^2)$ and $\Phi(y^2,Z)=\pm yR_1(y^2)$. If $\eps_1^2\ne\eps_0^2$, then $B$ does not vanish on this divisor, so the identity with $N=1$ forces $g(y^2,\pm yR_1(y^2))=0$; a degree-one polynomial cannot have two distinct roots. If $\eps_1^2=\eps_0^2$ the two divisors share a component and the leading-order argument degenerates; in the model $R_0=R_1=1/(1-y)$, $\eps_0=\eps_1=1$ the comparison of the coefficients of $Z^2$ and $Z^3$ gives $g_0(y)=2/(y(1-y))$ and $g_0(y^2)=2/(y(y^2-1))$, which are incompatible. For $N\ge2$ the polynomial $g$ may have finite poles; this is exactly the remaining obstruction.
+Separating the even and odd parts in $y$ yields $c_1(y^2)=-R_0'(y^2)/R_0(y^2)$ and $c_1(y^2)=-(yR_1^2)'(y^2)/(2y^2R_1(y^2)^2)$, whence $\frac{d}{du}\log\bigl(R_0(u)^2/(uR_1(u)^2)\bigr)=0$, i.e.\ $R_0(u)^2/(uR_1(u)^2)\in\F(u^p)$, contradicting our hypothesis.
+
+Finally, by Theorem~\ref{thm:descent} any algebraic dependence of $Y_1$ over $K_\infty$ descends to a minimal polynomial $H\in K_0[T]$ of degree $d$ satisfying $(\sigma H)(\alpha T+\beta)=\alpha^d H(T)$. The $T^{d-1}$ coefficient yields $d\beta+\sigma(c_{d-1})=\alpha c_{d-1}$; writing $d=p^ed_0$ with $p\nmid d_0$ leads to \eqref{eq:NHq} (with $q=p^e$) when $p\nmid d$ and to the homogeneous equation \eqref{eq:HN} (from the first non-vanishing coefficient $c_{d-N}$) when $p\mid d$. Both are excluded by (i)--(ii), so $Y_1$ is transcendental over $K_\infty$.
+\end{proof}
+
+\begin{remark}\label{rem:mgeq2}
+Theorem~\ref{thm:descent} and Theorem~\ref{thm:terminal} together close the $m=1$ stage completely for $M=2$, $\eps_0\eps_1\ne0$: the first Hasse--Schmidt derivative $D^{[1]}f_0$ is transcendental over $K_\infty$. Only the passage to the higher Hasse--Schmidt derivatives $D^{[m]}f_0$, $m\ge2$, remains for full hypertranscendence in the non-vanishing $M=2$ case (see \S\ref{sec:open}).
 \end{remark}
 
 %======================================================================
@@ -757,9 +788,9 @@ The example has $p\nmid M$ ($3\nmid16$), while the Mahler term is free on $2A$ (
 
 Two statements of Table~\ref{tab:status} are not proved here.
 
-\emph{Even periods.} Let $M\ge4$ be even with $p\nmid M$ and let $\eps$ be nowhere zero. Theorem~\ref{thm:G} gives transcendence and Lemma~\ref{lem:universal} gives non-$k$-Mahlerianity for $k=2^ap^b$, but algebraic independence of $\{f(x^u):\gcd(u,2Mp)=1\}$ is open. The obstruction is the one isolated in \S\ref{sec:two}: for even $M$ the substitution $y\mapsto y^2$ does not preserve $L(f_j(y),f_j(-y))$, so the Gauss isometry of Lemma~\ref{lem:nonram} cannot be applied componentwise. The monodromy argument of Lemma~\ref{lem:monodromy}, which handles $M=2$ by comparing the two square roots $\pm\beta$, is the natural candidate; carrying it out for $M\ge4$ requires controlling the $M$-th roots of unity simultaneously.
+\emph{Even periods.} Let $M=2m\ge4$ be even with $p\nmid M$ and let $\eps$ be nowhere zero. Theorem~\ref{thm:G} gives transcendence and Lemma~\ref{lem:universal} gives non-$k$-Mahlerianity for $k=2^ap^b$, but algebraic independence of $\{f(x^u):\gcd(u,2Mp)=1\}$ in full generality remains open. Setting $t=x^2$ and splitting $f(x)=F_{\mathrm{even}}(t)+xF_{\mathrm{odd}}(t)$, the odd part of \eqref{eq:main} eliminates $F_{\mathrm{odd}}(t)=R_{\mathrm{odd}}(t)/(2F_{\mathrm{even}}(t))$ for every even $M=2m$, reducing the system to a closed equation in $F_{\mathrm{even}}(\zeta_m^k t^2)$ ($\zeta_m=\omega^2$ of order $m$) with Mahler matrices $\widehat{E}_{\mathrm{even}}$ and $\widehat{E}_{\mathrm{odd}}$. When $m$ is odd and $\eps_{\mathrm{odd}}=c\,\eps_{\mathrm{even}}$ (so $\widehat{E}_{\mathrm{even}}^{-1}\widehat{E}_{\mathrm{odd}}=cI$), no cancellation between $F_{\mathrm{even}}$ and $1/F_{\mathrm{even}}$ can occur along the valuation cascade; for general $\eps$ with $\widehat{E}_{\mathrm{even}}^{-1}\widehat{E}_{\mathrm{odd}}$ non-diagonal, controlling simultaneous cancellations between $F_{\mathrm{even}}$ and $1/F_{\mathrm{even}}$ across the $m$-th roots of unity remains open.
 
-\emph{Hypertranscendence.} For $M=2$ with $\eps_0\eps_1\ne0$, Theorem~\ref{thm:descent} removes the $K_1$-factored subcase: the minimal polynomial of $D^{[1]}f_0$ cannot drop degree over $K_1$. What remains is (i) the terminal case $n=0$, where $H\in K_0[T]$ and $(\sigma H)(\alpha T+\beta)=\alpha^dH(T)$; the coefficient identity $d\beta+\sigma(c_{d-1})=\alpha c_{d-1}$ isolates the $p\mid d$ degeneration, but the parity argument excluding it has yet to be supplied. For the ansatz of Remark~\ref{rem:n1} the case $N=1$ is excluded (for $\eps_1^2\ne\eps_0^2$ by the two-root argument, and in the symmetric model by the explicit computation), while $N\ge2$ remains open because $g$ may have finite poles. Also remaining is (ii) the passage to the higher Hasse--Schmidt derivatives $D^{[m]}f_0$, $m\ge2$. The mixed-zero cases are settled by Theorem~\ref{thm:Bhs}.
+\emph{Hypertranscendence.} For $M=2$ with $\eps_0\eps_1\ne0$, Theorems~\ref{thm:descent} and~\ref{thm:terminal} now close the entire $m=1$ stage: the $K_1$-factored subcase and the terminal case $n=0$ (both the homogeneous $p\mid d$ branch for all $N\ge1$ with arbitrary finite poles in $W$, and the non-homogeneous $p\nmid d$ branch for all $q=p^e$) are completely eliminated, establishing transcendence of $D^{[1]}f_0$ over $K_\infty$. What remains is solely the inductive passage to the higher Hasse--Schmidt derivatives $D^{[m]}f_0$, $m\ge2$. The mixed-zero cases are settled by Theorem~\ref{thm:Bhs}.
 
 %======================================================================
 \appendix

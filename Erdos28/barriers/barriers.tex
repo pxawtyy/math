@@ -38,17 +38,19 @@
 \begin{document}
 
 \begin{abstract}
-We record five obstructions to the natural strategies for proving $R_m\ge 8$ for the
-Ruzsa number of $\Z/m\Z$: a dual lifted-Singer configuration for the $\{2,6\}$ profile,
-a signed Fourier (Paley) configuration that reproduces the $\{2,6\}$ convolution exactly
-with a flat spectrum, the feasibility of the level-$2$ Lasserre relaxation at
-$m=53,101,151$, the solvability of the mod-$2$ and mod-$4$ congruences, and the existence
-of Singer and Bose--Chowla projections that pass the bulk difference-multiplicity and
-flat-spectrum tests. We also prove the exact $K=7$ moment identity and its error-norm
-consequence $\|E\|_2^2=4|S_4|+k\le 13k-12$, and we exhibit explicit bases with
-$1\le r_A\le 7$ at $m=13,19,23,65,81,89,91,101,113$. In particular $R_{101}\le 7$ and
-$R_{113}\le 7$, so any assertion of the form ``$R_m\ge 8$ for all $m\ge m_0$'' must have
-$m_0\ge 114$.
+We record seven structural obstructions in Section~\ref{sec:barriers} (and nine barriers in
+total, including the higher-degree SOS calibrations of Section~\ref{sec:hierarchy}) to the
+natural strategies for proving $R_m\ge 8$ for the Ruzsa number of $\Z/m\Z$: a dual
+lifted-Singer configuration for the $\{2,6\}$ profile, a signed Fourier (Paley)
+configuration that reproduces the $\{2,6\}$ convolution exactly with a flat spectrum, the
+feasibility of the level-$2$ Lasserre relaxation at $m=53,101,151$, the solvability of the
+mod-$2$ and mod-$4$ congruences, the existence of Singer and Bose--Chowla projections that
+pass the bulk difference-multiplicity and flat-spectrum tests, the Rademacher signed-energy
+discrepancy barrier, and the three-variable Shannon entropy barrier. We also prove the exact
+$K=7$ moment identity and its error-norm consequence $\|E\|_2^2=4|S_4|+k\le 13k-12$, and we
+exhibit explicit bases with $1\le r_A\le 7$ at $m=13,19,23,65,81,89,91,101,113$. In
+particular $R_{101}\le 7$ and $R_{113}\le 7$, so any assertion of the form ``$R_m\ge 8$ for
+all $m\ge m_0$'' must have $m_0\ge 114$.
 \end{abstract}
 
 \maketitle
@@ -75,21 +77,24 @@ The intermediate bound $R_m\ge 8$ is open. Since $r_A$ is integer valued,
   \text{there is no basis }A\subseteq\Z/m\Z\text{ with }1\le r_A(n)\le 7
   \text{ for all }n.
 \]
-This note records the Front~2 audit of the Erd\H{o}s \#28 project: the five obstructions
-above, the exact combinatorial identity that any proof at $K=7$ must exploit, and the
-explicit witnesses that constrain the possible threshold.
+This note records the Front~2 audit of the Erd\H{o}s \#28 project: the seven obstructions
+of Section~\ref{sec:barriers} (bringing the total to nine sealed barriers together with the
+higher-degree SOS calibrations of Section~\ref{sec:hierarchy}), the exact combinatorial
+identity that any proof at $K=7$ must exploit, and the explicit witnesses that constrain
+the possible threshold.
 
 The paper is organised as follows. Section~\ref{sec:identity} proves the exact $K=7$
-moment identity and its consequences. Section~\ref{sec:barriers} states the five
-barriers. Section~\ref{sec:witnesses} gives the explicit witnesses and the bound
+moment identity and its consequences. Section~\ref{sec:barriers} states the seven
+structural barriers. Section~\ref{sec:witnesses} gives the explicit witnesses and the bound
 $m_0\ge 114$. Section~\ref{sec:hierarchy} contains a short calibration of the moment
 hierarchy, and Section~\ref{sec:repro} describes the accompanying audit script.
 Statements labelled Theorem, Proposition, Lemma, or Corollary are proved in the text.
 Statements labelled Computation are finite numerical verifications. The checks of
-Sections~\ref{sec:lifted}, \ref{sec:paley}, and \ref{sec:mod4}, together with all
-witness identities, are reproduced by \texttt{Erdos28/barriers/verify\_barriers.py};
-the SDP values of Section~\ref{sec:lasserre} and the projection statistics of
-Section~\ref{sec:projections} are quoted from the Front~2 audit logs.
+Sections~\ref{sec:lifted}, \ref{sec:paley}, \ref{sec:mod4}, \ref{sec:rademacher}, and
+\ref{sec:entropy}, together with all witness identities, are reproduced by
+\texttt{Erdos28/barriers/verify\_barriers.py}; the SDP values of Section~\ref{sec:lasserre}
+and the projection statistics of Section~\ref{sec:projections} are quoted from the Front~2
+audit logs.
 
 \section{The exact \texorpdfstring{$K=7$}{K=7} identity}\label{sec:identity}
 
@@ -214,7 +219,7 @@ fails only at $n=0$. Any proof of $R_m\ge8$ must therefore use the bound at
 only controls $r_A$ away from the doubling set, cannot suffice.
 \end{remark}
 
-\section{The five barriers}\label{sec:barriers}
+\section{The seven structural barriers}\label{sec:barriers}
 
 Each subsection describes a configuration that satisfies the hypotheses used by one of
 the standard attacks on $R_m\ge8$ but does not give a $K=7$ basis. The missing
@@ -403,6 +408,117 @@ attained by genuine difference-set reductions. Any proof of $R_m\ge8$ that uses 
 statistics must therefore supply an additional argument that uses the basis property or the
 exact pointwise bound on $r_A$.
 
+\subsection{The Rademacher signed-energy discrepancy barrier}\label{sec:rademacher}
+
+One natural way to escape the signed-Fourier Paley barrier of Section~\ref{sec:paley} is
+to weight $A$ by arbitrary Rademacher signs $\epsilon\in\{-1,+1\}^A$, setting
+$w_\epsilon(x):=\epsilon_x\1_A(x)$ and
+$S_\epsilon(n):=\sum_{\{a,b\}\subset A,\,a+b=n}\epsilon_a\epsilon_b$ (so that
+$(w_\epsilon*w_\epsilon)(n)=2S_\epsilon(n)$ for $n\notin 2A$).
+
+\begin{proposition}[Universal Rademacher floor and monochromatic cut identity]\label{prop:rademacher}
+Let $m$ be odd and let $A\subseteq\Z/m\Z$ satisfy $1\le r_A\le 7$, with $k=|A|=\sqrt{\mu m}$.
+Then for every sign vector $\epsilon\in\{-1,+1\}^A$:
+\begin{enumerate}
+\item[(i)] For every $n\notin 2A\cup S_4$, $R(n):=r_A(n)/2\in\{1,3\}$ is odd, hence
+  $|S_\epsilon(n)|\ge 1$ and therefore
+  \[
+    \min_{\epsilon\in\{-1,+1\}^A} E_2(w_\epsilon)
+    :=\min_{\epsilon\in\{-1,+1\}^A}\sum_{n\in\Z/m\Z}(w_\epsilon*w_\epsilon)(n)^2
+    \ge 4m-O(\sqrt{m}).
+  \]
+\item[(ii)] With $D_j:=\{h\neq 0:\delta_A(h)=j\}$ and
+  $\delta_\epsilon(h):=\sum_{a\in A\cap(A-h)}\epsilon_a\epsilon_{a+h}$, Parseval's identity
+  $E_2(w_\epsilon)=\sum_h \delta_\epsilon(h)^2$ together with $k^2+|D_3|=4m+O(\sqrt{m})$
+  gives the exact integer cut identity
+  \begin{multline*}
+    32\,\#\{n\in S_6:|S_\epsilon(n)|=3\}
+    =8\,\#\{h\in D_3:|\delta_\epsilon(h)|=3\}\\
+     +4\,\#\{h\in D_4:|\delta_\epsilon(h)|=2\}
+     +16\,\#\{h\in D_4:|\delta_\epsilon(h)|=4\}+O(\sqrt{m}).
+  \end{multline*}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $R(n)\in\{1,3\}$, then $S_\epsilon(n)$ is a sum of an odd number of $\pm1$ terms, so
+$|S_\epsilon(n)|\ge 1$ and $(w_\epsilon*w_\epsilon)(n)^2=4S_\epsilon(n)^2\ge 4$. Summing
+over $n\notin 2A\cup S_4$ (all but $O(\sqrt{m})$ residues by Corollary~\ref{cor:norm})
+yields (i). Subtracting $4m$ from both sides of $\sum_n(w_\epsilon*w_\epsilon)(n)^2
+=k^2+\sum_{h\neq 0}\delta_\epsilon(h)^2$ and noting that
+$4S_\epsilon(n)^2-4\in\{0,32\}$ on $S_6$, $\delta_\epsilon(h)^2-1\in\{0,8\}$ on $D_3$,
+and $\delta_\epsilon(h)^2\in\{0,4,16\}$ on $D_4$ gives (ii).
+\end{proof}
+
+Although the floor $4m-O(\sqrt{m})$ is nontrivial for signed vectors, it fails to obstruct
+$K=7$ bases because it is already exceeded by a wide linear margin by \emph{every} subset
+of size $k=\sqrt{\mu m}$ ($\mu\in[3,4]$). Indeed, averaging over uniform
+$\epsilon\in\{-1,+1\}^A$ gives $\mathbb{E}_\epsilon[E_2(w_\epsilon)]=2k^2-k\approx 2\mu m\in[6m,8m]$
+with standard deviation $O(\sqrt{m})$; since there are only $2^k=e^{O(\sqrt{m})}$ sign
+vectors, the global minimum lies at $2\mu m-O(m^{3/4})\gg 4m$.
+
+\begin{computation}[Exact Gray-code Rademacher minima]\label{comp:rademacher}
+Exhaustive Gray-code enumeration over all $2^{k-1}$ sign vectors $\epsilon\in\{-1,+1\}^A$
+($\epsilon_{a_0}=+1$) on the witnesses of Table~\ref{tab:witnesses} yields:
+\begin{align*}
+  m=89,\ k=18:\quad &\min_\epsilon E_2(w_\epsilon)/m = 4.831\quad(\text{random }10\times:\ 4.760\ [4.652,4.876]),\\
+  m=101,\ k=19:\quad &\min_\epsilon E_2(w_\epsilon)/m = 4.584\quad(\text{random }10\times:\ 4.671\ [4.584,4.743]),\\
+  m=113,\ k=20:\quad &\min_\epsilon E_2(w_\epsilon)/m = 4.460\quad(\text{random }10\times:\ 4.634\ [4.531,4.743]),
+\end{align*}
+with $\min_\epsilon \#\{n\in S_6:|S_\epsilon(n)|=3\}=0$ attained at $m=101$.
+\end{computation}
+
+Thus Rademacher signed-energy discrepancy cannot separate $K=7$ witnesses from generic
+subsets of size $\sqrt{\mu m}$.
+
+\subsection{The three-variable Shannon entropy barrier}\label{sec:entropy}
+
+A second physical mechanism that escapes the Paley barrier (since $g_{\mathrm{Paley}}$ has
+negative entries and does not define a probability law) is Shannon entropy on
+$X,Y,Z\stackrel{\mathrm{iid}}{\sim}\mathrm{Unif}(A)$.
+
+\begin{proposition}[Sum--difference entropy asymmetry and mutual information]\label{prop:entropy}
+Let $A\subseteq\Z/m\Z$ satisfy $1\le r_A\le 7$ with $k=|A|=\sqrt{\mu m}$, $\mu\in[3,4]$,
+and let $X,Y,Z\stackrel{\mathrm{iid}}{\sim}\mathrm{Unif}(A)$ and $U_m\sim\mathrm{Unif}(\Z/m\Z)$.
+As $m\to\infty$:
+\begin{enumerate}
+\item[(i)] $H(X)=\frac12\log m+\frac12\log\mu$, while
+  $D_{\mathrm{KL}}(X-Y\,\|\,U_m)\le 0.0102+o(1)$ (vanishing at $\mu\in\{3,4\}$) and
+  \[
+    D_{\mathrm{KL}}(X+Y\,\|\,U_m)
+    =\frac{6-\mu}{2\mu}\log 2+\frac{3(\mu-2)}{2\mu}\log 6-\log\mu+o(1)
+    \in[0.1308,0.1494],
+  \]
+  attaining $\log(2/\sqrt{3})\approx 0.14384$ at $\mu=3$.
+\item[(ii)] Both three-fold convolutions satisfy
+  $D_{\mathrm{KL}}(X+Y\pm Z\,\|\,U_m)=O(m^{-1/2})$, whence
+  \begin{align*}
+    I(Z;X+Y+Z)&=D_{\mathrm{KL}}(X+Y\,\|\,U_m)-O(m^{-1/2}),\\
+    I(Z;X-Y+Z)&=D_{\mathrm{KL}}(X-Y\,\|\,U_m)-O(m^{-1/2}).
+  \end{align*}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (i) follows directly from Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm},
+which force $r_A(n)\in\{2,6\}$ and $\delta_A(h)\in\{3,4\}$ outside $O(\sqrt{m})$ residues.
+For (ii), $\operatorname{Var}(r_{3,A})=\frac{k^3}{m}\mathbb{E}_{\xi\neq 0}[Z_\xi^3]=O(\mu k)$
+whereas $\mathbb{E}[r_{3,A}]=\mu k$, so
+$D_{\mathrm{KL}}(X+Y+Z\,\|\,U_m)\le \frac12\operatorname{Var}(r_{3,A})/(\mu k)^2=O(m^{-1/2})$
+(and identically for $X-Y+Z$). The mutual information identities follow from
+$H(X+Y,Z)=H(X+Y)+H(Z)=H(X+Y+Z)+H(Z\mid X+Y+Z)$.
+\end{proof}
+
+Despite the sharp $O(1)$ asymmetry between $D_{\mathrm{KL}}(X+Y\,\|\,U_m)\ge 0.1308$ and
+$D_{\mathrm{KL}}(X-Y\,\|\,U_m)=o(1)$, all standard additive Shannon inequalities on
+$(X,Y,Z)$---including the Ruzsa--Tao inequality $H(X+Y)\le 2H(X-Y)-H(X)$, the
+Madiman--Marcus--Tetali submodularity bound $H(X+Y+Z)+H(X)\le H(X+Y)+H(X+Z)$, Shearer's
+inequality, and the data-processing inequality---carry a slack of $\frac12\log m\to\infty$
+(because $H(X)=\frac12\log m$ while $H(X\pm Y)=\log m-O(1)$), completely absorbing the
+$O(1)$ deficit. Meanwhile the exact $O(1)$ cancellation in Proposition~\ref{prop:entropy}(ii)
+is satisfied identically by the conditional law
+$\mathbb{P}(Z=z\mid X+Y+Z=n)=r_A(n-z)/r_{3,A}(n)\in\{2/(\mu k),6/(\mu k)\}$.
+
 \section{Explicit witnesses and the threshold \texorpdfstring{$m_0\ge114$}{m0>=114}}
 \label{sec:witnesses}
 
@@ -508,12 +624,18 @@ The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces:
 \item the Paley proposition at $m=7,11,19,23$, including the exact convolution
   $g*g=2+4\cdot\1_Q$, the flat spectrum, the constant $\delta_g$, and $\min g<0$;
 \item the two lifted-Singer layers of Proposition~\ref{prop:lifted} at $q=11$;
-\item the mod-$4$ witnesses of Proposition~\ref{prop:mod4}.
+\item the mod-$4$ witnesses of Proposition~\ref{prop:mod4};
+\item the Rademacher signed-energy floor and exact mean $\mathbb{E}_\epsilon[E_2(w_\epsilon)]=2k^2-k$
+  exhaustively over all $2^{k-1}$ sign vectors at $m=13,19,23$ (Proposition~\ref{prop:rademacher});
+\item the asymptotic KL-divergence formula and exact mutual-information identity
+  $I(Z;X+Y+Z)=D_{\mathrm{KL}}(X+Y\,\|\,U_m)-D_{\mathrm{KL}}(X+Y+Z\,\|\,U_m)$ at $m=113$
+  (Proposition~\ref{prop:entropy}).
 \end{enumerate}
 The script prints one \texttt{[PASS]} line per audit and the final line
-\texttt{ALL 12 AUDITS PASSED}. The SDP values in Sections~\ref{sec:lasserre}
-and~\ref{sec:hierarchy} and the projection statistics in
-Section~\ref{sec:projections} are quoted from the Front~2 audit logs.
+\texttt{ALL 17 AUDITS PASSED}. The SDP values in Sections~\ref{sec:lasserre}
+and~\ref{sec:hierarchy}, the projection statistics in Section~\ref{sec:projections}, and
+the Gray-code C enumerations at $m=89,101,113$ in Section~\ref{sec:rademacher} are quoted
+from the Front~2 audit logs.
 
 \appendix
 

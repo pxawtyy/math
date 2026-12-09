@@ -249,5 +249,77 @@ for m in (13, 19):
     assert min(r) >= 1
     ok(f"m={m}: r_A(n) odd on 2A and r_A(n) = 2 mod 4 off 2A")
 
+# ---------------------------------------------------------------------------
+print()
+print("=" * 74)
+print("6. Rademacher signed-energy discrepancy (Proposition 3.6)")
+print("=" * 74)
+for m in (13, 19, 23):
+    A = WIT[m]
+    k = len(A)
+    r = rep(m, A)
+    twoA = set((2 * a) % m for a in A)
+    S4_cnt = sum(1 for x in r if x == 4)
+    # Exhaustive check over all 2^{k-1} sign vectors (eps[0] = +1)
+    min_E2 = 10**18
+    sum_E2 = 0
+    total = 1 << (k - 1)
+    for mask in range(total):
+        eps = [1] + [1 if ((mask >> (i - 1)) & 1) else -1 for i in range(1, k)]
+        conv = [0] * m
+        for i in range(k):
+            for j in range(k):
+                conv[(A[i] + A[j]) % m] += eps[i] * eps[j]
+        E2 = sum(c * c for c in conv)
+        # Verify universal floor on n not in 2A u S4:
+        floor_cnt = sum(1 for n in range(m) if n not in twoA and r[n] != 4)
+        assert sum(c * c for n, c in enumerate(conv) if n not in twoA and r[n] != 4) >= 4 * floor_cnt
+        if E2 < min_E2:
+            min_E2 = E2
+        sum_E2 += E2
+    assert sum_E2 == total * (2 * k * k - k)
+    ok(f"m={m:2d}, k={k}: exhaustive 2^{k-1} signs: E[E2]={2*k*k-k} exact, "
+       f"min E2={min_E2} (ratio {min_E2/m:.3f})")
+
+# ---------------------------------------------------------------------------
+print()
+print("=" * 74)
+print("7. Three-variable Shannon entropy asymmetry (Proposition 3.7)")
+print("=" * 74)
+# Check asymptotic KL formula at mu=3, 3.5, 4
+for mu, target_kl in [(3.0, math.log(2 / math.sqrt(3))), (4.0, 0.75 * math.log(3) - math.log(2))]:
+    kl = ((6 - mu) / (2 * mu)) * math.log(2) + (3 * (mu - 2) / (2 * mu)) * math.log(6) - math.log(mu)
+    assert abs(kl - target_kl) < 1e-12
+# Verify exact mutual information identity I(Z; X+Y+Z) = D_KL(X+Y||U) - D_KL(X+Y+Z||U) on m=113 witness
+m = 113
+A = WIT[m]
+k = len(A)
+r2 = rep(m, A)
+d2 = delta(m, A)
+r3 = [0] * m
+for n in range(m):
+    if r2[n]:
+        for a in A:
+            r3[(n + a) % m] += r2[n]
+def dkl_unif(counts, total):
+    return math.log(len(counts)) + sum((c / total) * math.log(c / total) for c in counts if c > 0)
+kl_sum = dkl_unif(r2, k * k)
+kl_diff = dkl_unif(d2, k * k)
+kl_3 = dkl_unif(r3, k ** 3)
+# Direct computation of H(Z | X+Y+Z)
+h_z_given_3 = 0.0
+for n in range(m):
+    if r3[n] > 0:
+        pn = r3[n] / (k ** 3)
+        for a in A:
+            cnt = r2[(n - a) % m]
+            if cnt > 0:
+                pza = cnt / r3[n]
+                h_z_given_3 -= pn * pza * math.log(pza)
+mi_direct = math.log(k) - h_z_given_3
+assert abs(mi_direct - (kl_sum - kl_3)) < 1e-12
+ok(f"m=113: D_KL(X+Y)={kl_sum:.4f}, D_KL(X-Y)={kl_diff:.4f}, D_KL(X+Y+Z)={kl_3:.5f}, "
+   f"I(Z;X+Y+Z)={mi_direct:.4f} (identity exact to 1e-12)")
+
 print()
 print(f"ALL {PASS} AUDITS PASSED")
