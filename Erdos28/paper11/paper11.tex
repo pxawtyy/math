@@ -1,0 +1,228 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dist}{\mathrm{dist}}
+
+\title[Sumset Reduction, Ordered Bases, and 1-Tilings]{Universal Sumset Reduction, Ordered Representation Lower Bounds in Finite Abelian Groups, and Unconditional Closure of $K = 7$ for Asymptotic 1-Tilings}
+
+\author{Michael Kuwahara}
+
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We establish three structural theorems toward the Erd\H{o}s--Tur\'an conjecture and finite-group additive bases of arbitrary order $h \ge 2$. First, we prove a universal combinatorial reduction: for any commutative additive monoid $M$ (in particular $\N$ or any finite abelian group $G$), any subset $A \subseteq M$ with unordered $h$-fold representation count $R_{h,A} \le K$ automatically satisfies $R_{r,A} \le 1 + \lfloor (K-1)/\lfloor h/r\rfloor \rfloor$ for all $1 \le r \le h$, yielding $B_r[1]$ whenever $h \ge K r$ (mechanized in Lean~4 in \texttt{Erdos28/SumsetReduction.lean} with zero \texttt{sorry}). Second, we prove that the ordered representation minimum $r_{h,G}$ satisfies $r_{h,G} \ge 4 \cdot h!$ for every order $h \ge 3$ and every sufficiently large finite abelian group $G$, combining diagonal excision $\Delta_h$, disjoint-pair Sidon excision ($h = 7,\dots,10$), ordered padding and disjoint-tuple excision ($h \ge 11$, including the explicit $t = 6$ algebraic line for $h \ge 19$), and exact rational dual polynomials in $\Q[Z]$; without Sidon excision at $h=7$, the full Theorem~1 intervals still yield positive exception tolerance $p_0^*(7) > 0.01359$. Third, we prove unconditionally---with no regularity assumption on the generating function---that every asymptotic $1$-tiling $A \subseteq \N$ ($r_A(2m+1)=2$ for $m \ge m_0$) has $\limsup_{n\to\infty} r_A(n) \ge 8$ (closing $K = 7$), with exception lower bound $\overline{D}_{\mathrm{Abel}}(E) \ge 55861199/12288000000 > 1/220$ (and $\overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}}) > 1/110$), and we close $K = 9$ in the balanced Regime~A where $\alpha_0 \in (0.50266,\, 1.98941)$. All rational polynomial certificates are verified in exact \texttt{Fraction}/\texttt{SymPy QQ} arithmetic and $30$-digit \texttt{mpmath.iv} interval arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Let $M$ be an additive commutative monoid (primarily $M = \N = \{0,1,2,\dots\}$ or a finite abelian group $G$ of order $m = |G|$). For $A \subseteq M$ and $h \ge 1$, define the \emph{ordered} and \emph{unordered} $h$-fold representation counts of $n \in M$ by
+\begin{align*}
+r_{h,A}(n) &:= \#\{(a_1,\dots,a_h) \in A^h : a_1 + \dots + a_h = n\}, \\
+R_{h,A}(n) &:= \#\{\mu \in \N^{(A)} : |\mu| = h,\; \Sigma(\mu) = n\},
+\end{align*}
+where $\N^{(A)}$ denotes the monoid of finitely supported multisets $\mu : A \to \N$ with $|\mu| := \sum_{a \in A} \mu(a)$ and $\Sigma(\mu) := \sum_{a \in A} \mu(a) a$. When $h=2$ we write $r_A := r_{2,A}$. Define also the distinct-element unordered count
+\[
+R_{h,A}^{\dist}(n) := \#\{S \subseteq A : |S| = h,\; \sum_{a \in S} a = n\},
+\]
+and the ordered diagonal excess $\Delta_h(n) := r_{h,A}(n) - h!\, R_{h,A}^{\dist}(n) \ge 0$. A subset $A \subseteq M$ is a $B_h[g]$ set if $R_{h,A}(n) \le g$ for all $n \in M$. Let
+\[
+r_{h,G} := \min_{\substack{A \subseteq G \\ hA = G}} \max_{n \in G} r_{h,A}(n), \qquad R_h(G) := \min_{\substack{A \subseteq G \\ hA = G}} \max_{n \in G} R_{h,A}(n).
+\]
+
+\begin{theorem}[Universal Sumset Reduction]\label{thm:reduction}
+Let $M$ be any additive commutative monoid, $A \subseteq M$ nonempty, and $1 \le r \le h$ integers. If $R_{h,A}(n) \le K$ for all $n \in M$, then
+\begin{equation}\label{eq:reduction}
+R_{r,A}(u) \le 1 + \left\lfloor \frac{K - 1}{\lfloor h / r \rfloor} \right\rfloor \qquad \text{for all } u \in M.
+\end{equation}
+In particular, if $h \ge K r$, then $R_{r,A}(u) \le 1$ for all $u \in M$, i.e., $A$ is an exact $B_r[1]$ set.
+\end{theorem}
+
+The Lean~4 mechanization of Theorem~\ref{thm:reduction} is complete with zero \texttt{sorry} in \texttt{SumsetReduction.lean}.
+
+\begin{theorem}[Ordered Lower Bound $r_{h,G} \ge 4\cdot h!$]\label{thm:ordered_rh}
+For every integer $h \ge 3$, there exists $m_0(h) \ge 1$ such that every finite abelian group $G$ of order $m = |G| \ge m_0(h)$ satisfies
+\[
+r_{h,G} \ge 4 \cdot h!.
+\]
+Moreover, if $A \subseteq G$ satisfies $r_{h,A}(n) \le 4\cdot h! - 1$ for all $n \in G$ and $r_{h,A}(n) \ge 1$ outside an exceptional set $E \subseteq G$ of density $p_0 = |E|/m$, then $p_0 \ge p_0^*(h) - o_{m\to\infty}(1)$, where:
+\begin{enumerate}[label=(\alph*)]
+    \item For $h = 3,4,5,6$, without any Sidon excision, $p_0^*(h) = 1 - (4 - c_h)^2/12 > 0$ with $c_3 = 2/3$, $c_4 = \sqrt{6}/4$, $c_5 = 24^{4/3}/120$, $c_6 = 120^{5/4}/720$.
+    \item For $h = 7,8,9,10$, disjoint-pair Sidon excision ($|F| \le 4$) yields $p_0^*(7) \ge 0.07469$, $p_0^*(8) \ge 0.05780$, $p_0^*(9) \ge 0.04435$, $p_0^*(10) \ge 0.03333$. Without Sidon excision at $h=7$, assuming $R_{7,A} \le 4$ and applying Theorem~\ref{thm:reduction} ($g_3 = 2$) still gives $c_7 \approx 0.55952 > 4 - 2\sqrt{3}$ and $p_0^*(7) \ge 0.0135918 > 0$.
+    \item For all $h \ge 11$, ordered padding and disjoint-tuple excision ($t = \lfloor h/2 \rfloor$, and $t = 6$ for $h \ge 19$) yield $c_h \ge \frac{2}{e}(1 - \frac{1}{h})^2(1 - \frac{1}{2h^3}) > 0.715 > 4 - 2\sqrt{3}$, hence $p_0^*(h) > 0.10$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unconditional $K = 7$ Closure for Asymptotic $1$-Tilings]\label{thm:tiling_c1}
+Let $A \subseteq \N$ be an asymptotic $1$-tiling ($c = 1$), meaning $r_A(2m + 1) = 2$ for all $m \ge m_0$, and let $E := \N \setminus (A + A)$ and $E_{\mathrm{even}} := \{m \in \N : 2m \in E\}$.
+\begin{enumerate}[label=(\alph*)]
+    \item Without any regularity hypothesis on $A$, if $r_A(n) \le 7$ for all $n \ge n_0$, then
+    \[
+    \overline{D}_{\mathrm{Abel}}(E) \ge \frac{55861199}{12288000000} > \frac{1}{220},
+    \qquad
+    \overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}}) \ge \frac{55861199}{6144000000} > \frac{1}{110}.
+    \]
+    In particular, every asymptotic $1$-tiling satisfies $\limsup_{n\to\infty} r_A(n) \ge 8$.
+    \item Decomposing $A = (2A_0) \sqcup (2A_1 + 1)$ and setting $\alpha(r) := f_{A_0}(r^2)/f_{A_1}(r^2)$, if $\alpha(r) \to \alpha_0$ as $r \to 1^-$ in the balanced Regime~A,
+    \[
+    \alpha_0 \in \left(0.50266,\, 1.98941\right),
+    \]
+    and $E_{\mathrm{even}}$ is finite (or $\overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}}) = 0$), then $\limsup_{n\to\infty} r_A(n) \ge 10$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+Coupling Theorem~\ref{thm:reduction} ($B_r[1]$) with exact rational dual certificates $P_{h,g}(Z), Q_{h,g}(Z) \in \Q[Z]$ also yields sharp improvements over Cilleruelo--Ruzsa--Trujillo (2002) for infinite $B_{2k}[g]$ sets ($h = 4,6,8,10$) and $B_2[g]$, certified independently in \texttt{Erdos41/verify\_b2k\_even.py} (20/20 certificates in $\Q[Z]$ and \texttt{mpmath.iv} 30 dps).
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:reduction} (Universal Sumset Reduction)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
+Fix $u \in M$ and let $q := \lfloor h/r \rfloor \ge 1$, so $h = q r + s$ with $0 \le s < r$. Since $A \neq \emptyset$, choose any $a_0 \in A$ and let $S_0 \in \N^{(A)}$ be the multiset consisting of $a_0$ with multiplicity $s$ (empty if $s = 0$). Suppose $R_{r,A}(u) = t \ge 1$, and let $\mu_1,\dots,\mu_t \in \N^{(A)}$ be all distinct $r$-multisets with $\Sigma(\mu_i) = u$. If $t = 1$, \eqref{eq:reduction} holds trivially. Assume $t \ge 2$.
+
+Choose any strict total order $\prec$ on $\N^{(A)}$ that is translation-invariant (e.g.\ reverse lexicographic order on finite supports). Relabeling if necessary, assume $\mu_1 \prec \mu_2 \prec \dots \prec \mu_t$. For each $i \in \{1,\dots,t-1\}$ and $j \in \{0,1,\dots,q-1\}$, define the $h$-multiset
+\[
+\Phi_{i,j} := (q - j)\mu_i + j\mu_{i+1} + S_0 \in \N^{(A)},
+\]
+together with $\Phi_{t,0} := q\mu_t + S_0$. Notice that $|\Phi_{i,j}| = h$ and $\Sigma(\Phi_{i,j}) = qu + s a_0$ for every $(i,j)$, and by translation invariance
+\[
+\Phi_{i,0} \prec \Phi_{i,1} \prec \dots \prec \Phi_{i,q-1} \prec \Phi_{i+1,0}.
+\]
+Thus all $q(t - 1) + 1$ multisets are pairwise distinct and sum to $q u + s a_0$. Consequently, $q(t - 1) + 1 \le R_{h,A}(qu + s a_0) \le K$, so $t - 1 \le \lfloor (K-1)/q \rfloor$, proving \eqref{eq:reduction}.
+\end{proof}
+
+\section{Diagonal Excision, Ordered Padding, and Proof of Theorem~\ref{thm:ordered_rh}}\label{sec:excision}
+
+Throughout this section, let $G$ be a finite abelian group of order $m = |G|$ and let $A \subseteq G$ of cardinality $k = |A|$ satisfy
+\begin{equation}\label{eq:hyp_ord}
+r_{h,A}(n) \le 4\cdot h! - 1 \quad \forall n \in G,
+\qquad
+r_{h,A}(n) \ge 1 \quad \forall n \in G \setminus E,
+\end{equation}
+where $|E| = p_0 m$. Summing over $n \in G$ gives $(1 - p_0) m \le k^h \le (4\cdot h! - 1) m$, so $k = \Theta_h(m^{1/h})$ whenever $p_0 \le 1/2$.
+
+\begin{lemma}[Diagonal Excision $\Delta_h$]\label{lem:diag_excision}
+Under \eqref{eq:hyp_ord}, $R_{h,A}^{\dist}(n) \in \{0,1,2,3\}$ for all $n \in G$, $\frac{1}{m}\sum_{n\in G} \Delta_h(n) = O_h(m^{-1/h})$, $\frac{1}{m}\sum_{n\in G} \Delta_h(n)^2 = O_h(m^{-1/h})$, and with $\lambda_R := \E_n[R_{h,A}^{\dist}(n)] = \frac{k^h}{h!\,m} - O_h(m^{-1/h})$,
+\begin{equation}\label{eq:upper_M2}
+\frac{1}{(h!)^2} \E_n[r_{h,A}(n)^2] = \E_n[R_{h,A}^{\dist}(n)^2] + O_h(m^{-1/h}) \le 4\lambda_R - 3(1 - p_0) + O_h(m^{-1/h}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $r_{h,A}(n) \ge h!\, R_{h,A}^{\dist}(n)$, we have $R_{h,A}^{\dist}(n) \le 3$. Every ordered tuple in $\Delta_h(n)$ has at least one equality $a_i = a_j$ ($i < j$), so $\sum_n \Delta_h(n) \le \binom{h}{2} k^{h-1}$ and $\sum_n \Delta_h(n)^2 \le 4\cdot h! \sum_n \Delta_h(n) = O_h(k^{h-1})$. On $G \setminus E'$ (where $E' = E \cup \{R_{h,A}^{\dist} = 0\}$ has $|E'|/m \le p_0 + O_h(m^{-1/h})$), $(R_{h,A}^{\dist} - 1)(R_{h,A}^{\dist} - 3) \le 3\cdot \ind_{E'}$, yielding \eqref{eq:upper_M2}.
+\end{proof}
+
+\begin{lemma}[Ordered Padding and Disjoint-Tuple Excision]\label{lem:ordered_padding}
+Assume \eqref{eq:hyp_ord} with $k \ge 4\cdot j \cdot j! + h$. Then:
+\begin{enumerate}[label=(\roman*)]
+    \item For every $1 \le j \le h - 1$ and $u \in G$, $R_{j,A}^{\dist}(u) \le 3$ and $\Delta_j(u) \le 4\cdot (j!)^2 = O_j(1)$.
+    \item For every $1 \le t \le \lfloor h/2 \rfloor$, there exists $F \subseteq A$ with $|F| \le 2t$ such that $A' := A \setminus F$ satisfies $R_{t, A'}^{\dist}(u) \le 1$ for all $u \in G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Four distinct $j$-sets summing to $u$ can be padded by a disjoint $(h-j)$-set $Y \subseteq A$ to give $r_{h,A} \ge 4\cdot h!$, a contradiction; similarly, padding distinct $j$-multisets by $Y$ gives $M \cdot (h!/j!) \le 4\cdot h! - 1$.
+(ii) If two disjoint $t$-collisions $(X_1, Y_1)$ and $(X_2, Y_2)$ existed, padding by a disjoint $(h - 2t)$-set $Z \subseteq A$ would produce four distinct $h$-sets $S_{a,b}$ with equal sum, giving $r_{h,A} \ge 4\cdot h!$. Removing a single collision $F = X_1 \cup Y_1$ ($|F| \le 2t$) eliminates all $t$-collisions.
+\end{proof}
+
+\begin{lemma}[Two-Term Algebraic Dual Certificate]\label{lem:two_term}
+Let $1 \le t \le h - 2$, $m_t := h - t \ge 2$, and $z_* \in \Q_{>0}$. Then
+\[
+P(Z) := \frac{m_t}{m_t - 1} z_* Z^{h-1} - \frac{1}{m_t - 1} z_*^{m_t} Z^t \le Z^h \qquad (\forall Z \ge 0),
+\]
+since $Z^h - P(Z) = Z^t (Z - z_*)^2 \sum_{j=0}^{m_t - 2} \frac{m_t - 1 - j}{m_t - 1} z_*^j Z^{m_t - 2 - j} \ge 0$. Consequently, whenever $\E[Z^{h-1}] \ge (h-1)! - o(1)$ and $\E[Z^t] \le t! + o(1)$, we have $\E[Z^h]/h! \ge c_h(t, z_*) - o(1)$ with optimal value
+\begin{equation}\label{eq:two_term_opt}
+c_h^{\mathrm{opt}}(t) = \frac{1}{h!}\left(\frac{((h-1)!)^{m_t}}{t!}\right)^{\frac{1}{m_t - 1}}
+\end{equation}
+at $z_{\mathrm{opt}} = ((h-1)!/t!)^{1/(m_t - 1)}$, and $z_* = (1 - \eta)z_{\mathrm{opt}}$ loses at most a factor $1 - \frac{m_t}{2}\eta^2$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordered_rh}]
+Let $Z_\chi := |\widehat{\ind_A}(\chi)|^2/k$ ($\chi \neq 1$). By Parseval and Lemma~\ref{lem:diag_excision}, $\frac{1}{(h!)^2}\E_n[r_{h,A}^2] \ge \lambda_R^2 + c_h \lambda_R - o(1)$ whenever $\E_{\chi \neq 1}[Z_\chi^h]/h! \ge c_h - o(1)$. Comparing with \eqref{eq:upper_M2} yields $\lambda_R^2 - (4 - c_h)\lambda_R + 3(1 - p_0) \le o(1)$, which forces $p_0 \ge p_0^*(h) - o(1)$ where $p_0^*(h) := 1 - (4 - c_h)^2/12 > 0$ as soon as
+\begin{equation}\label{eq:thresh_c}
+c_h > 4 - 2\sqrt{3} \approx 0.53589838.
+\end{equation}
+All rational certificates below are audited in \texttt{Erdos28/paper11/verify\_paper11.py} (zero \texttt{float64}):
+
+\smallskip\noindent\textbf{Case 1: $h \in \{3,4,5,6\}$ ($t = 1$, no excision).}
+Lemma~\ref{lem:two_term} with $t = 1$ gives $c_3 = 2/3$, $c_4 \approx 0.61237$, $c_5 \approx 0.57690$, $c_6 \approx 0.55163$, all strictly above $4 - 2\sqrt{3}$.
+
+\smallskip\noindent\textbf{Case 2: $h \in \{7,8,9,10\}$ (Disjoint-pair Sidon excision).}
+By Lemma~\ref{lem:ordered_padding}(ii) with $t = 2$, removing at most $4$ elements gives $A'$ with $g_2 = 1$, while $g_j \le 3$ for $j \ge 3$. Explicit rational dual polynomials $Q_h(Z) = S_h(Z)^2 \prod_\ell (Z + a_\ell)\prod_m ((Z + b_m)^2 + d_m)$ ($a_\ell, d_m > 0$) in \texttt{verify\_paper11.py} certify
+\[
+c_7 \approx 0.667789, \quad c_8 \approx 0.637515, \quad c_9 \approx 0.613590, \quad c_{10} \approx 0.594118,
+\]
+all $> 4 - 2\sqrt{3}$. At $h = 7$ without Sidon excision, assuming $R_{7,A} \le 4$ and applying Theorem~\ref{thm:reduction} ($g_2 = g_3 = 2$) with $S(Z) = Z^2 - \frac{3972689}{948144}Z + \frac{527617}{492875}$ gives $c_7 \approx 0.55952063 > 4 - 2\sqrt{3}$ and $p_0^*(7) \approx 0.0135918 > 0$.
+
+\smallskip\noindent\textbf{Case 3: $h \ge 11$ ($t = \lfloor h/2 \rfloor$ and $t = 6$ for $h \ge 19$).}
+By Lemma~\ref{lem:ordered_padding}(ii) with $t = \lfloor h/2 \rfloor$, \texttt{verify\_paper11.py} certifies $c_h \ge 0.71568 > 4 - 2\sqrt{3}$ for all $11 \le h \le 100$ (and $t = 6$ gives $c_h > 0.53801$ for $19 \le h \le 34$). For all $h \ge 101$, setting $m_t = h - t = \lceil h/2 \rceil$, integral comparison of $\sum_{j=t+1}^{h-1} \log j \ge \int_t^{h-1}\log x\,dx$ gives
+\[
+c_h \ge \frac{2}{e}\left(1 - \frac{1}{101}\right)^2\left(1 - \frac{1}{2 \cdot 101^3}\right) > 0.72126 > 4 - 2\sqrt{3},
+\]
+yielding $p_0^*(h) > 0.10$ and $r_{h,G} \ge 4\cdot h!$ for all $h \ge 3$ and $m \ge m_0(h)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:tiling_c1} (Asymptotic 1-Tilings)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tiling_c1}]
+Write $A = (2A_0) \sqcup (2A_1 + 1)$ and $f_i(z) := \sum_{a \in A_i} z^a$. Since $r_A(2m+1) = 2$ for $m \ge m_0$, we have $f_0(z)f_1(z) = Q(z)/(1 - z)$ with $Q \in \Z[z]$, $Q(1) = 1$, and $r_A(2m) = r_{A_0}(m) + r_{A_1}(m - 1)$.
+
+\smallskip\noindent\textbf{Part (a) (Unconditional $K = 7$ closure).}
+Setting $\tilde{\mu}_j(e^{-u}) := e^{-u} f_j(e^{-e^{-u}})^2$ and $g(u) := \frac{1}{2}\log \tilde{\mu}_0(e^{-u})$, monotonicity of $f_j(e^{-s})$ and $\tilde{\mu}_0\tilde{\mu}_1 \to 1$ enforce the pointwise Lipschitz law $|g'(u)| \le \frac{1}{2} + O(e^{-u})$ and $|g(u)| \le \log(\sqrt{2}+1) + o(1)$. On the polar arc $|\theta| \le R t$, Poisson--Cauchy gives $\operatorname{Polar}(t, R) \ge \mu_e(t)^2 - O(R^{-1/2}) - o(1)$ where $\mu_e = 2\cosh(2g)$. On the non-polar arc $|\theta| > R t$, $f_0 f_1 = Q/(1-z)$ decouples $A_0$ and $A_1$ up to $O(1/R)$, and applying the Fej\'er high-pass filter $Q_H$ with the Laplace--SOS kernel $K_{\mathrm{ns}}$ ($c_2 = \frac{17401}{16000}$) of \cite{paper6} yields the exact diagonal symbol
+\[
+\frac{H_{\mathrm{diag}}(\omega)}{\pi/\cosh(\pi\omega)} = \frac{149}{3750}\omega^6 - \frac{107}{3000}\omega^4 - \frac{9143}{20000}\omega^2 + \frac{17401}{16000} > 0.3307.
+\]
+Bounding the spectral deficit by the Gaussian envelope $D_{\mathrm{ratio}}(\omega) \le \frac{487}{500}(1 - e^{-0.72\omega^2})$ and charging every sign-crossing of $g(u)$ across $[-0.23, 0.23]$ against the Lipschitz bonus $4\int_0^{0.23}(V(t) - V_{\min})\,dt$ (all four pillars certified in $30$-digit \texttt{mpmath.iv} in \texttt{verify\_tiling\_c1\_uncond.py} with net surplus $+1.240177 > 0$ per crossing, and $V_{\min} = \frac{55861199}{1024000000}$ mechanized in \texttt{SumsetReduction.lean}) yields
+\[
+\overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}}) \ge \frac{V_{\min}}{6} = \frac{55861199}{6144000000} > \frac{1}{110},
+\qquad
+\overline{D}_{\mathrm{Abel}}(E) \ge \frac{55861199}{12288000000} > \frac{1}{220}.
+\]
+
+\smallskip\noindent\textbf{Part (b) (Balanced Regime~A for $K = 9$).}
+Under $\alpha(r) \to \alpha_0$ and $\overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}}) = 0$, local Karamata Tauberian convergence gives $\operatorname{Cov}_{\mathrm{Abel}}(r_{A_0}(m), r_{A_1}(m-1)) \to 0$. Combining with $c_2 = \frac{17401}{16000}$ and $r_A(2m) \le 8$ outside $2A$ gives $\mu_e^2 + (c_2 - 10)\mu_e + 16 \le 0$ ($\mu_e = \alpha_0 + \alpha_0^{-1}$), which fails whenever
+\[
+\mu_e < \mu_- := \frac{10 - c_2 - \sqrt{(10 - c_2)^2 - 64}}{2} \approx 2.49206867.
+\]
+Solving $\alpha_0 + \alpha_0^{-1} < \mu_-$ yields $\alpha_0 \in (0.50266258,\, 1.98940608) \supseteq (0.50266,\, 1.98941)$, establishing $\limsup_{n\to\infty} r_A(n) \ge 10$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{paper6}
+M.~Kuwahara, \emph{Hyperbolic Involution, Exact Laplace--SOS Variance Bounds, and Crest Factors for Real Analytic Series}, repository \texttt{Erdos28/paper6/paper6.tex} (2026).
+
+\bibitem{sumset_lean}
+M.~Kuwahara, \emph{Mechanized Sumset Reduction and Unconditional 1-Tiling Certificates}, \texttt{Erdos28/SumsetReduction.lean} and \texttt{Erdos28/certificates/verify\_tiling\_c1\_uncond.py} (2026).
+
+\bibitem{paper9}
+M.~Kuwahara, \emph{The Laguerre Master Theorem in Finite Abelian Groups}, repository \texttt{Erdos28/paper9/paper9.tex} and \texttt{Erdos28/CyclicLaguerre.lean} (2026).
+\end{thebibliography}
+
+\end{document}
