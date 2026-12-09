@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-verify_paper11.py — Verificador autocontido (Fraction + SymPy QQ + mpmath.iv 30 dps,
-zero float64) dos certificados polinomiais e cotas exatas do Artigo #11:
-  - Teorema 2: h = 3..6 (t=1), h = 7..10 (excisao Sidon B_2[1]),
-               h = 7 com excecoes (g=4, g_3=2, p_0*(7) > 0.01359),
-               h >= 11 (t = floor(h/2)) e linha algebrica t = 6 / floor(h/3) para h >= 19
-  - Teorema 3: 1-tilagens c = 1 (55861199/12288000000 > 1/220 e Regime A)
+verify_paper11.py — Self-contained verifier (Fraction + SymPy QQ + mpmath.iv 30 dps,
+zero float64) for all polynomial certificates and exact bounds in Paper #11:
+  - Theorem 2: h = 3..6 (t=1), h = 7..10 (Sidon B_2[1] excision),
+               h = 7 with exceptions (g=4, g_3=2, p_0*(7) > 0.01359),
+               h >= 11 (t = floor(h/2)) and algebraic line t = 6 / floor(h/3) for h >= 19
+  - Theorem 3: c = 1 asymptotic 1-tilings (55861199/12288000000 > 1/220 and Regime A)
 """
 
 from fractions import Fraction as F
@@ -117,9 +117,9 @@ def run_all():
     print("=" * 78)
 
     thresh_iv = iv.mpf(4) - iv.mpf(2) * iv.sqrt(iv.mpf(3))
-    print(f"Limiar c_h > 4 - 2*sqrt(3) = {mp.nstr(thresh_iv.b, 10)}")
+    print(f"Threshold c_h > 4 - 2*sqrt(3) = {mp.nstr(thresh_iv.b, 10)}")
 
-    print("\n[1] Ordem h = 3, 4, 5, 6 (t = 1 algebrico):")
+    print("\n[1] Order h = 3, 4, 5, 6 (algebraic t = 1):")
     for h in [3, 4, 5, 6]:
         z_star = approx_opt_zstar_iv(h, 1)
         c_frac = check_two_term_cert(h, 1, z_star)
@@ -128,7 +128,7 @@ def run_all():
         p0_iv = iv.mpf(1) - ((iv.mpf(4) - c_iv) ** 2) / iv.mpf(12)
         print(f"  h={h}: z*={z_star}, c_{h} >= {mp.nstr(c_iv.a, 8)}, p_0* >= {mp.nstr(p0_iv.a, 6)} [PASS]")
 
-    print("\n[2] Ordem h = 7, 8, 9, 10 (excisao Sidon B_2[1], QQ[Z]):")
+    print("\n[2] Order h = 7, 8, 9, 10 (Sidon B_2[1] excision, QQ[Z]):")
     for h, zr, S_asc, lin_a, quad_bd in R2_CERTS:
         g_list_ord = [1, 1, 1] + [3] * (h - 3)
         V_frac, c_frac = check_sos_cert(h, zr, S_asc, lin_a, quad_bd, r_free=2, g_list=g_list_ord)
@@ -137,7 +137,7 @@ def run_all():
         p0_iv = iv.mpf(1) - ((iv.mpf(4) - c_iv) ** 2) / iv.mpf(12)
         print(f"  h={h:2d}: c_{h} = {mp.nstr(c_iv.a, 8)}, p_0* = {mp.nstr(p0_iv.a, 6)} [PASS]")
 
-    print("\n[3] Ordem h = 7 com excecoes (g = 4 => g_3 = 2 via Teorema 1):")
+    print("\n[3] Order h = 7 with exceptions (g = 4 => g_3 = 2 via Theorem 1):")
     h7, g7, zr7, S7, L7, Q7 = H7_EXC_CERT
     g_list_7 = [1] + [1 + (g7 - 1) // (h7 // j) for j in range(1, h7)]
     V7_frac, c7_frac = check_sos_cert(h7, zr7, S7, L7, Q7, r_free=1, g_list=g_list_7)
@@ -146,7 +146,7 @@ def run_all():
     assert c7_iv.a > thresh_iv.b and p0_7_iv.a > iv.mpf("0.01359")
     print(f"  h=7 (g=4): g_list={g_list_7}, c_7 = {mp.nstr(c7_iv.a, 8)}, p_0*(7) = {mp.nstr(p0_7_iv.a, 7)} > 0.01359 [PASS]")
 
-    print("\n[4] Ordem h >= 11 (preenchimento ordenado) e linha algebrica t >= 6 para h >= 19:")
+    print("\n[4] Order h >= 11 (ordered padding) and algebraic line t >= 6 for h >= 19:")
     min_c_t6 = None
     for h in range(19, 35):
         z_star = approx_opt_zstar_iv(h, 6)
@@ -157,10 +157,10 @@ def run_all():
             V_frac = F(m, m - 1) * z_star * math.factorial(h - 1) - F(1, m - 1) * (z_star ** m) * math.factorial(6)
             c_frac = V_frac / math.factorial(h)
         c_iv = iv_from_frac(c_frac)
-        assert c_iv.a > thresh_iv.b, f"Falhou t=6 em h={h}"
+        assert c_iv.a > thresh_iv.b, f"Failed t=6 at h={h}"
         if min_c_t6 is None or c_iv.a < min_c_t6.a:
             min_c_t6 = c_iv
-    print(f"  Linha algebrica t=6 (h=19..34): min c_h = {mp.nstr(min_c_t6.a, 8)} > {mp.nstr(thresh_iv.b, 8)} [PASS]")
+    print(f"  Algebraic line t=6 (h=19..34): min c_h = {mp.nstr(min_c_t6.a, 8)} > {mp.nstr(thresh_iv.b, 8)} [PASS]")
 
     min_c_t3 = None
     for h in range(19, 101):
@@ -173,10 +173,10 @@ def run_all():
             V_frac = F(m, m - 1) * z_star * math.factorial(h - 1) - F(1, m - 1) * (z_star ** m) * math.factorial(t)
             c_frac = V_frac / math.factorial(h)
         c_iv = iv_from_frac(c_frac)
-        assert c_iv.a > thresh_iv.b, f"Falhou t=floor(h/3) em h={h}"
+        assert c_iv.a > thresh_iv.b, f"Failed t=floor(h/3) at h={h}"
         if min_c_t3 is None or c_iv.a < min_c_t3.a:
             min_c_t3 = c_iv
-    print(f"  Familia t=floor(h/3) >= 6 (h=19..100): min c_h = {mp.nstr(min_c_t3.a, 8)} > {mp.nstr(thresh_iv.b, 8)} [PASS]")
+    print(f"  Family t=floor(h/3) >= 6 (h=19..100): min c_h = {mp.nstr(min_c_t3.a, 8)} > {mp.nstr(thresh_iv.b, 8)} [PASS]")
 
     min_c_half = None
     for h in range(11, 101):
@@ -192,21 +192,21 @@ def run_all():
         assert c_iv.a > thresh_iv.b
         if min_c_half is None or c_iv.a < min_c_half.a:
             min_c_half = c_iv
-    print(f"  Familia t=floor(h/2) (h=11..100): min c_h = {mp.nstr(min_c_half.a, 8)} > {mp.nstr(thresh_iv.b, 8)} [PASS]")
+    print(f"  Family t=floor(h/2) (h=11..100): min c_h = {mp.nstr(min_c_half.a, 8)} > {mp.nstr(thresh_iv.b, 8)} [PASS]")
 
     h0 = iv.mpf(101)
     tail_exact_iv = (iv.mpf(2) / iv.e) * ((iv.mpf(1) - iv.mpf(1) / h0) ** 2) * (iv.mpf(1) - iv.mpf(1) / (iv.mpf(2) * (h0 ** 3)))
     assert tail_exact_iv.a > thresh_iv.b
-    print(f"  Cauda analitica (todo h >= 101): c_h >= {mp.nstr(tail_exact_iv.a, 8)} > {mp.nstr(thresh_iv.b, 8)} [PASS]")
+    print(f"  Analytic tail (all h >= 101): c_h >= {mp.nstr(tail_exact_iv.a, 8)} > {mp.nstr(thresh_iv.b, 8)} [PASS]")
 
-    print("\n[5] Teorema 3 (1-tilagens c = 1, K = 7 e Regime A K = 9):")
+    print("\n[5] Theorem 3 (c = 1 asymptotic 1-tilings, K = 7 and Regime A K = 9):")
     c2 = F(17401, 16000)
     mu_star = (8 - c2) / 2
     val_min = mu_star ** 2 + (c2 - 8) * mu_star + 12
     p0_t3 = val_min / 12
     assert p0_t3 == F(55861199, 12288000000)
     assert p0_t3 > F(1, 220)
-    print(f"  D_bar_Abel(E) >= {p0_t3} > 1/220 (e D_bar_Abel(E_even) >= {val_min/6} > 1/110) [PASS]")
+    print(f"  D_bar_Abel(E) >= {p0_t3} > 1/220 (and D_bar_Abel(E_even) >= {val_min/6} > 1/110) [PASS]")
 
     c2_iv = iv_from_frac(c2)
     disc_iv = (iv.mpf(10) - c2_iv) ** 2 - iv.mpf(64)
@@ -216,7 +216,7 @@ def run_all():
     assert a_low.b < iv.mpf("0.50267") and a_high.a > iv.mpf("1.98940")
     print(f"  Regime A K=9: alpha_0 in ({mp.nstr(a_low.b, 6)}, {mp.nstr(a_high.a, 6)}) [PASS]")
 
-    print("\n[PASS] TODOS OS CERTIFICADOS DO ARTIGO #11 VERIFICADOS COM SUCESSO.")
+    print("\n[PASS] ALL PAPER #11 CERTIFICATES VERIFIED SUCCESSFULLY.")
 
 
 if __name__ == "__main__":

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-verify_b2k_even.py — Verificador autocontido (zero float64) para os recordes
-em B_{2k}[g] infinitos (h = 4, 6, 8, 10) e B_2[g], acoplando:
-  - Teorema 1 (Reducao Universal R_{h,A} <= g => R_{j,A} <= g_j, SumsetReduction.lean)
-  - Certificados polinomiais duais exatos P_{h,g}(Z), Q_{h,g}(Z) em Q[Z]
-  - Verificacao algebrica exata em SymPy (QQ[Z]) e fractions.Fraction
-  - Cotas rigorosas em aritmetica intervalar mpmath.iv (30 dps)
+verify_b2k_even.py — Self-contained verifier (zero float64) for the infinite
+B_{2k}[g] (h = 4, 6, 8, 10) and B_2[g] records, coupling:
+  - Theorem 1 (Universal Reduction R_{h,A} <= g => R_{j,A} <= g_j, SumsetReduction.lean)
+  - Exact rational dual polynomial certificates P_{h,g}(Z), Q_{h,g}(Z) in Q[Z]
+  - Exact algebraic verification in SymPy (QQ[Z]) and fractions.Fraction
+  - Rigorous bounds in mpmath.iv interval arithmetic (30 dps)
 
-Uso estrito: apenas fractions.Fraction, math (inteiros), sympy (QQ) e mpmath.iv.
+Strict usage: only fractions.Fraction, math (integers), sympy (QQ), and mpmath.iv.
 """
 
 from fractions import Fraction as F
@@ -37,13 +37,13 @@ def gamma_denom_iv(h: int):
 
 
 def thm1_gj(h: int, g: int, j: int) -> int:
-    # Teorema 1 (SumsetReduction.lean): R_{h,A} <= g => R_{j,A} <= 1 + floor((g-1)/floor(h/j))
+    # Theorem 1 (SumsetReduction.lean): R_{h,A} <= g => R_{j,A} <= 1 + floor((g-1)/floor(h/j))
     assert 1 <= j <= h
     return 1 + (g - 1) // (h // j)
 
 
 CERTIFICATES = [
-    # h = 2 (universal para todo g >= 2: P_{2,g}(Z) = 2Z - 1, Q_{2,g}(Z) = (Z - 1)^2)
+    # h = 2 (universal for all g >= 2: P_{2,g}(Z) = 2Z - 1, Q_{2,g}(Z) = (Z - 1)^2)
     (2, 2, None, False, False, [F(-1), F(1)], [], []),
 
     # h = 4
@@ -115,24 +115,24 @@ def verify_certificate(cert):
         if zero_root:
             Q_asc = [F(0)] + Q_asc
         for a in lin_a:
-            assert a > 0, f"Fator linear nao positivo: a={a}"
+            assert a > 0, f"Non-positive linear factor: a={a}"
             Q_asc = poly_mul_frac(Q_asc, [a, F(1)])
         for b, d in quad_bd:
-            assert d > 0, f"Fator SOS quadratico nao estritamente positivo: d={d}"
+            assert d > 0, f"Non-strictly-positive quadratic SOS factor: d={d}"
             Q_asc = poly_mul_frac(Q_asc, [b * b + d, 2 * b, F(1)])
         P_expected = None
 
     assert len(Q_asc) == h + 1, f"len(Q_asc)={len(Q_asc)} != {h+1}"
-    assert Q_asc[h] == F(1), f"Q_asc nao monico: {Q_asc[h]}"
+    assert Q_asc[h] == F(1), f"Q_asc not monic: {Q_asc[h]}"
     P_asc = [-Q_asc[j] for j in range(h)]
 
     if P_expected is not None:
-        assert P_asc == P_expected, f"Identidade universal falhou para h={h}"
+        assert P_asc == P_expected, f"Universal identity failed for h={h}"
 
     sym_Q = to_sympy_qq(Q_asc, Z)
     sym_P = to_sympy_qq(P_asc, Z)
     sym_Zh = sp.Poly(Z ** h, Z, domain=sp.QQ)
-    assert sym_P + sym_Q == sym_Zh, f"Identidade P + Q == Z^h falhou para h={h}, g_min={g_min}"
+    assert sym_P + sym_Q == sym_Zh, f"Identity P + Q == Z^h failed for h={h}, g_min={g_min}"
 
     if is_univ:
         z_sp = sp.Rational(z_star.numerator, z_star.denominator)
@@ -147,7 +147,7 @@ def verify_certificate(cert):
         for b, d in quad_bd:
             expr_f *= ((Z + sp.Rational(b.numerator, b.denominator)) ** 2 + sp.Rational(d.numerator, d.denominator))
         factored_sp = sp.Poly(expr_f, Z, domain=sp.QQ)
-    assert factored_sp == sym_Q, f"Fatoracao SymPy falhou para h={h}, g_min={g_min}"
+    assert factored_sp == sym_Q, f"SymPy factorization failed for h={h}, g_min={g_min}"
 
     return P_asc, Q_asc
 
@@ -169,7 +169,7 @@ def eval_V_frac(h: int, g: int, P_asc):
 
 def run_all():
     print("=" * 84)
-    print("VERIFICACAO RIGOROSA (Fraction + SymPy QQ + mpmath.iv 30 dps, ZERO float64)")
+    print("RIGOROUS VERIFICATION (Fraction + SymPy QQ + mpmath.iv 30 dps, ZERO float64)")
     print("=" * 84)
 
     cert_map = {}
@@ -177,19 +177,19 @@ def run_all():
         h, g_min, g_max = cert[0], cert[1], cert[2]
         P_asc, Q_asc = verify_certificate(cert)
         cert_map.setdefault(h, []).append((g_min, g_max, cert[3], P_asc, Q_asc))
-    print(f"[PASS] Todos os {len(CERTIFICATES)} certificados P_{{h,g}}(Z), Q_{{h,g}}(Z) verificados em QQ[Z].")
+    print(f"[PASS] All {len(CERTIFICATES)} certificates P_{{h,g}}(Z), Q_{{h,g}}(Z) verified in QQ[Z].")
 
     for h in [2, 4, 6, 8, 10]:
         segs = sorted(cert_map[h], key=lambda x: x[0])
         assert segs[0][0] == 2
         for idx in range(len(segs) - 1):
-            assert segs[idx][1] + 1 == segs[idx + 1][0], f"Lacuna em h={h}"
+            assert segs[idx][1] + 1 == segs[idx + 1][0], f"Gap at h={h}"
         assert segs[-1][1] is None
-    print("[PASS] Cobertura completa de todo g >= 2 para h in {2, 4, 6, 8, 10}.")
+    print("[PASS] Complete coverage of all g >= 2 for h in {2, 4, 6, 8, 10}.")
 
     g_test_list = [2, 3, 4, 5, 6, 8, 10, 12, 20, 100]
-    print("\n--- TABELA COMPLETA B_2[g] e B_{2k}[g] (lim inf |A cap [0,N]|^h / (g N)) ---")
-    header = f"{'h':>2s} | {'g':>4s} | {'r_B1':>4s} | {'V_{h,g} (iv)':>14s} | {'Lam_{h,g}/h!':>12s} | {'B_h[g] <= (iv)':>15s} | {'CRT (2002)':>12s} | {'Corte':>8s}"
+    print("\n--- COMPLETE TABLE B_2[g] and B_{2k}[g] (lim inf |A cap [0,N]|^h / (g N)) ---")
+    header = f"{'h':>2s} | {'g':>4s} | {'r_B1':>4s} | {'V_{h,g} (iv)':>14s} | {'Lam_{h,g}/h!':>12s} | {'B_h[g] <= (iv)':>15s} | {'CRT (2002)':>12s} | {'Cut':>8s}"
     print(header)
     print("-" * len(header))
 
@@ -236,7 +236,7 @@ def run_all():
         print(f"{h:2d} |  inf |    1 |   const_h=O(1) |            g | {iv.nstr(lead_iv.b, 7):>15s} | {iv.nstr(crt.a, 7):>12s} | {iv.nstr(cut_inf.b, 4):>7s}%")
         print("-" * len(header))
 
-    print("\n--- BONUS B_2[g] VIA TEOREMA 2B (Laplace-SOS Grau 6, c_2 = 17401/16000) ---")
+    print("\n--- BONUS B_2[g] VIA THEOREM 2B (Degree-6 Laplace-SOS, c_2 = 17401/16000) ---")
     c2_thm2b = F(17401, 16000)
     gam2 = gamma_denom_iv(2)
     crt2 = crt_2002_iv(2)
@@ -245,13 +245,13 @@ def run_all():
         bnd2_iv = iv_from_frac(Lam2_frac) / (iv.mpf(g) * gam2)
         cut2_iv = (bnd2_iv / crt2 - iv.mpf(1)) * iv.mpf(100)
         pnp_str = iv.nstr(b2_table[g].b, 7) if g in b2_table else "-"
-        print(f"g={g:3d}: PNP P_{{2,g}} <= {pnp_str:>9s} | Thm 2B <= {iv.nstr(bnd2_iv.b, 7):>9s} | CRT = {iv.nstr(crt2.a, 6)} | Corte Thm2B = {iv.nstr(cut2_iv.b, 4)}%")
+        print(f"g={g:3d}: PNP P_{{2,g}} <= {pnp_str:>9s} | Thm 2B <= {iv.nstr(bnd2_iv.b, 7):>9s} | CRT = {iv.nstr(crt2.a, 6)} | Thm2B Cut = {iv.nstr(cut2_iv.b, 4)}%")
 
     assert b2k_g2[4].b < iv.mpf("20.7417"), f"B_4[2] upper = {b2k_g2[4].b}"
     assert b2k_g2[6].b < iv.mpf("655.720"), f"B_6[2] upper = {b2k_g2[6].b}"
     assert b2k_g2[8].b < iv.mpf("37160.9"), f"B_8[2] upper = {b2k_g2[8].b}"
     assert b2k_g2[10].b < iv.mpf("3389500"), f"B_10[2] upper = {b2k_g2[10].b}"
-    print("\n[PASS] Todos os recordes mundiais B_4[2], B_6[2], B_8[2], B_10[2] e B_2[g] certificados em mpmath.iv (30 dps).")
+    print("\n[PASS] All world records B_4[2], B_6[2], B_8[2], B_10[2], and B_2[g] certified in mpmath.iv (30 dps).")
 
 
 if __name__ == "__main__":
