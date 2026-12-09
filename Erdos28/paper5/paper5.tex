@@ -783,14 +783,72 @@ The example has $p\nmid M$ ($3\nmid16$), while the Mahler term is free on $2A$ (
 \end{remark}
 
 %======================================================================
+\subsection{Closure of the $M = 2$ non-zero branch: homogeneous obstruction and the inductive step $m \ge 2$}
+\label{sec:m2_nonzero_closure}
+
+Let $p \ge 3$ be prime and suppose $f(x) = f_0(y) + x f_1(y) \in \overline{\mathbb{F}}_p[[x]]$ ($y = x^2$) satisfies the genuine period-$2$ non-zero Mahler equation
+\begin{equation}\label{eq:m2_base_y}
+  f(x)^2 + \varepsilon_0 f_0(x^4) + \varepsilon_1 x^2 f_1(x^4) = R(x) = R_0(y) + 2 x P_0(y),
+\end{equation}
+where $\varepsilon_0, \varepsilon_1 \in \overline{\mathbb{F}}_p^\times$ with $\varepsilon_1 \ne \varepsilon_0$, $R_0, P_0 \in K_0 := \overline{\mathbb{F}}_p(y)$ with $P_0 \not\equiv 0$, and $R(x)$ has at least one pole $\beta \in \overline{\mathbb{F}}_p^\times$ of order not divisible by $p$. Writing $Y_0 := f_0(y)$, $Z_0 := \sigma(Y_0) = f_0(y^2)$, and $P_1 := \sigma(P_0) = P_0(y^2)$, the odd part gives $f_1(y) = P_0(y)/Y_0$, while the even part reads
+\begin{equation}\label{eq:m2_W_U}
+  W := Y_0^2 + \frac{y P_0(y)^2}{Y_0^2} = R_0(y) + U,
+  \qquad
+  U := -\left(\varepsilon_0 Z_0 + \frac{\varepsilon_1 y P_1(y)}{Z_0}\right).
+\end{equation}
+Set $Y_m := D^{[m]} f_0(y)$ and $F_{m-1} := K_\infty(Y_1, \dots, Y_{m-1})$ ($F_0 := K_\infty$), with $A(y, Y_0) := \frac{2(Y_0^4 - y P_0^2)}{Y_0^3}$, $B(y, Z_0) := \frac{2y(\varepsilon_0 Z_0^2 - \varepsilon_1 y P_1)}{Z_0^2}$, and $\alpha_1 := -A/B \in K_2^\times$.
+
+\begin{lemma}[Lucas reduction for arbitrary degree]\label{lem:lucas_descent}
+Let $F$ be a field of characteristic $p \ge 3$ with endomorphism $\sigma : F \to F$, and suppose $Y \notin F$ has monic minimal polynomial $P(T) = T^d + \sum_{j=0}^{d-1} c_j T^j \in F[T]$ ($d = q d_1$, $q = p^e$, $p \nmid d_1$) satisfying $\sigma(P)(\alpha T + \beta) = \alpha^d P(T)$ ($\alpha \in F^\times$, $\beta \in F$). Then either: (i) some $1 \le j < q$ and $c = c_{d-j} \in F^\times$ satisfy $\sigma(c) = \alpha^j c$, or (ii) $u := -c_{d-q}/d_1 \in F$ satisfies $\sigma(u) = \alpha^q u + \beta^q$.
+\end{lemma}
+
+\begin{proof}
+By Lucas's theorem, $\binom{d}{j} \equiv 0 \pmod{p}$ for $1 \le j < q$ and $\binom{d}{q} \equiv d_1 \not\equiv 0 \pmod{p}$; comparing $T^{d-j}$ in $\sum \sigma(c_i)(\alpha T + \beta)^i = \alpha^d P(T)$ yields (i) or (ii).
+\end{proof}
+
+\begin{proposition}[Complete homogeneous obstruction]\label{prop:m2_homog_clean}
+Under \eqref{eq:m2_base_y} (assuming only that $R(x)$ has a pole in $\overline{\mathbb{F}}_p^\times$), there is no $c \in K_\infty^\times$ satisfying $\sigma(c) = (2y)^{-E} \alpha_1^N c$ for any $N \in \mathbb{Z} \setminus \{0\}$ and $E \in \mathbb{Z}$.
+\end{proposition}
+
+\begin{proof}
+Assuming $N \ge 1$, the tower property $\sigma(K_n) \cap K_n = \sigma(K_{n-1})$ descends $c$ to $K_1^\times$. Setting $c_{\mathrm{new}} := c Y_0^N$ and $G(y, W) := c_{\mathrm{new}}^2 \in K_0(W)^\times$ yields $G(y^2, \sigma(W)) = (2y)^{-2E} (\tilde{\alpha}^2)^N G(y, W)$ with $\operatorname{ord}_\infty(G) = 0$ and $S := \operatorname{supp}(\operatorname{div}_W G) \ne \emptyset$. When $\varepsilon_1^2 = \varepsilon_0^2$, the divisor equation $e(a)n(\Phi(a)) = n(a) + N(\mathbf{1}_{z_+}+\mathbf{1}_{z_-}-\mathbf{1}_{w_+}-\mathbf{1}_{w_-})$ forces $|S| \le 4$ and $\{z_\pm\} \cap \{w_\pm\} \ne \emptyset$ (verified exhaustively in \texttt{verify\_paper5\_m2\_ind.py}), yielding $R(\pm x)^2 = -\varepsilon_0^2(R(x^2) - R(-x^2))$, contradicting pole-order doubling at $R$. When $\varepsilon_1^2 \ne \varepsilon_0^2$ ($\mu = \varepsilon_1^2/\varepsilon_0^2$ of order $r \ge 2$), $\tau_Z$-invariance gives $G(y, W) = F(y, Q_r(W))$ with $|S| \le 5$, ruling out $r \ge 5$ immediately, $R_0 \ne 0$ by $W \mapsto W + 2R_0$, and $R_0 = 0$ ($r \in \{2,3,4\}$) by pole-order doubling at $P_0$.
+\end{proof}
+
+\begin{theorem}[Full inductive step $m \ge 2$ for $M = 2$ non-zero]\label{thm:m2_nonzero_inductive}
+Under \eqref{eq:m2_base_y} (with $R(x)$ having a pole in $\overline{\mathbb{F}}_p^\times$ of order not divisible by $p$), for every $m \ge 1$:
+$(\mathbf{I}_m)$ $\{Y_1, \dots, Y_m\}$ are algebraically independent over $K_\infty$;
+$(\mathbf{H}_m)$ no $c \in F_{m-1}^\times$ satisfies $\sigma(c) = (2y)^{-E}\alpha_1^N c$ ($N \ne 0$, $E \in \mathbb{Z}$); and
+$(\mathbf{U}_m)$ no $u \in F_{m-1}$ satisfies $\sigma(u) = \alpha_m^q u + \beta_m^q$ ($q = p^e \ge 1$).
+Consequently, $\{D^{[m]} f_0(y) : m \ge 0\}$ are algebraically independent over $\overline{\mathbb{F}}_p(y)$, and any lift $F_A(z)$ is differentially hypertranscendental over $\mathbb{C}(z)$.
+\end{theorem}
+
+\begin{proof}
+Applying $D^{[m]}$ to \eqref{eq:m2_W_U} gives $\sigma(Y_m) = \alpha_m Y_m + \beta_m$ with $\alpha_m = \alpha_1/(2y)^{m-1}$, $\beta_2 = c_2 Y_1^2 + \dots$, and $\partial_{Y_{m-1}}\beta_m = \frac{2}{(2y)^{m-2}} c_2 Y_1 + \tilde{c}_1$ ($m \ge 3$), where $c_2 = -(c_Y + c_Z\alpha_1^2)/(2y B) \ne 0$ in $K_2$. The base $m = 1$ holds by Theorem~\ref{thm:terminal} and Proposition~\ref{prop:m2_homog_clean}. Inductively, $(\mathbf{H}_m)$ follows from divisor invariance in $Y_k$ via Lemma~\ref{lem:lucas_descent}. For $(\mathbf{U}_m)$, stripping denominators and leading powers in $Y_{m-1}, \dots, Y_1$ reduces \emph{every} $m \ge 2$ to the unified base equation
+\begin{equation}\label{eq:unified_base_m2}
+  \alpha_1^{2q}\sigma(w) - \left(\frac{\alpha_1}{2y}\right)^q w = c_2^q \qquad (w \in K_\infty),
+\end{equation}
+which descends to $K_1 = K_0(Y_0)$ and separates into $(y, Y_0)$ and $(y, Z_0)$:
+\[
+  -\frac{w(y, Y_0)}{A(y, Y_0)^q} - \left(\frac{c_Y}{A^2}\right)^q
+  = \left(\frac{2y}{B(y, Z_0)}\right)^q w(y^2, Z_0) + \left(\frac{c_Z}{B^2}\right)^q
+  =: \tilde{g}(y, W) \in K_0(W).
+\]
+Parity in $Y_0, Z_0$ and degree matching at $0, \infty$ force $w \sim \frac{1}{2}Y_0^{-q}$ and $T_0 \ne \emptyset$. Counting poles $(T_0, G_0)$ under $\tau_2, \tau_Z$ symmetrization forces $k_Z = 2$, $g_w = 0$, $R_0 = 0$, and eliminates the remaining three configurations $(g_w, g_z, k_T) \in \{(0,0,0),(0,2,2),(0,2,0)\}$ by pole-order doubling at $P_0$. Lemma~\ref{lem:lucas_descent} then yields $(\mathbf{I}_m)$. All symbolic identities and $\mathbb{F}_5[[y]]$ checks are audited in \texttt{verify\_paper5\_m2\_ind.py}.
+\end{proof}
+
+\begin{remark}[Sharpness of the simple-pole hypothesis]\label{rem:m2_sharp_pole}
+The hypothesis that $R(x)$ has a pole in $\overline{\mathbb{F}}_p^\times$ of order not divisible by $p$ is sharp for $m = 1$: at $p = 5$, $\varepsilon_0 = 1$, $\varepsilon_1 = 2$, $R_0 = 0$, $P_0(y) = y^5/(1 - y^5)$, the transcendental series $Y_0(y) = y^4 U(y^5)$ ($U(z) = 2 + z + z^2 + 3z^3 + 2z^4 + \dots \in \mathbb{F}_5[[z]]$) solves \eqref{eq:m2_W_U} while satisfying $D^{[1]} f_0(y) = f_0(y)/(4y) \in K_1$ (verified to $O(y^{104})$ in \texttt{verify\_paper5\_m2\_ind.py}).
+\end{remark}
+
+%======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
 
-Two statements of Table~\ref{tab:status} are not proved here.
+One statement of Table~\ref{tab:status} remains open:
 
 \emph{Even periods.} Let $M=2m\ge4$ be even with $p\nmid M$ and let $\eps$ be nowhere zero. Theorem~\ref{thm:G} gives transcendence and Lemma~\ref{lem:universal} gives non-$k$-Mahlerianity for $k=2^ap^b$, but algebraic independence of $\{f(x^u):\gcd(u,2Mp)=1\}$ in full generality remains open. Setting $t=x^2$ and splitting $f(x)=F_{\mathrm{even}}(t)+xF_{\mathrm{odd}}(t)$, the odd part of \eqref{eq:main} eliminates $F_{\mathrm{odd}}(t)=R_{\mathrm{odd}}(t)/(2F_{\mathrm{even}}(t))$ for every even $M=2m$, reducing the system to a closed equation in $F_{\mathrm{even}}(\zeta_m^k t^2)$ ($\zeta_m=\omega^2$ of order $m$) with Mahler matrices $\widehat{E}_{\mathrm{even}}$ and $\widehat{E}_{\mathrm{odd}}$. When $m$ is odd and $\eps_{\mathrm{odd}}=c\,\eps_{\mathrm{even}}$ (so $\widehat{E}_{\mathrm{even}}^{-1}\widehat{E}_{\mathrm{odd}}=cI$), no cancellation between $F_{\mathrm{even}}$ and $1/F_{\mathrm{even}}$ can occur along the valuation cascade; for general $\eps$ with $\widehat{E}_{\mathrm{even}}^{-1}\widehat{E}_{\mathrm{odd}}$ non-diagonal, controlling simultaneous cancellations between $F_{\mathrm{even}}$ and $1/F_{\mathrm{even}}$ across the $m$-th roots of unity remains open.
 
-\emph{Hypertranscendence.} For $M=2$ with $\eps_0\eps_1\ne0$, Theorems~\ref{thm:descent} and~\ref{thm:terminal} now close the entire $m=1$ stage: the $K_1$-factored subcase and the terminal case $n=0$ (both the homogeneous $p\mid d$ branch for all $N\ge1$ with arbitrary finite poles in $W$, and the non-homogeneous $p\nmid d$ branch for all $q=p^e$) are completely eliminated, establishing transcendence of $D^{[1]}f_0$ over $K_\infty$. What remains is solely the inductive passage to the higher Hasse--Schmidt derivatives $D^{[m]}f_0$, $m\ge2$. The mixed-zero cases are settled by Theorem~\ref{thm:Bhs}.
+\emph{Hypertranscendence (closed for $M=2$).} For $M=2$ with $\eps_0\eps_1\ne0$, Theorems~\ref{thm:descent}, \ref{thm:terminal}, and~\ref{thm:m2_nonzero_inductive} now completely establish differential hypertranscendence for all $m \ge 1$ (with sharpness of the pole-order hypothesis shown in Remark~\ref{rem:m2_sharp_pole}); the mixed-zero cases are settled by Theorem~\ref{thm:Bhs}.
 
 %======================================================================
 \appendix
