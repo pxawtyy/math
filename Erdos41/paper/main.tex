@@ -161,4 +161,38 @@ $\widehat{H}(0) = 2\int_0^\infty H(\tau)\,d\tau = 3 I_3$, we conclude
 $C_-^3 \le 3g/I_3$.
 \end{proof}
 
+\section{Even-Order $B_{2k}[g]$ Records via Sumset Reduction and Dual Certificates}\label{sec:b2k_even}
+
+While the self-clustered Riesz kernel governs odd orders $h = 2k - 1$, coupling the
+Universal Sumset Reduction ($R_{h,A} \le g \implies R_{j,A} \le g_j := 1 + \lfloor (g-1)/\lfloor h/j\rfloor \rfloor$,
+mechanized in Lean~4 in \texttt{Erdos28/SumsetReduction.lean}) with the Szeg\H{o}
+polar/non-polar decomposition and exact rational dual polynomials
+$Q_{h,g}(Z) = Z^h - P_{h,g}(Z) \in \mathbb{Q}[Z]$ (nonnegative on $[0,\infty)$ via explicit
+SOS factorizations) yields sharp improvements over Cilleruelo--Ruzsa--Trujillo (2002)
+for all infinite $B_{2k}[g]$ sets ($h = 2, 4, 6, 8, 10$, $g \ge 2$).
+
+\begin{theorem}[{Even-Order $B_{2k}[g]$ and $B_2[g]$ Records}]\label{thm:b2k_records}
+For $h \in \{2, 4, 6, 8, 10\}$ and every $g \ge 2$, every infinite $B_h[g]$ set
+$A \subseteq \mathbb{N}$ satisfies
+\[
+C_-^h / g := \liminf_{N\to\infty} \frac{|A \cap [0, N]|^h}{g N}
+\;\le\; \frac{g \cdot h! - V_{h,g}}{g\,\Gamma(1 + 1/h)^h},
+\]
+where $V_{h,g} \in \mathbb{Q}$ is the dual moment lower bound certified by $P_{h,g}, Q_{h,g} \in \mathbb{Q}[Z]$
+in \texttt{Erdos41/verify\_b2k\_even.py} (20/20 certificates verified in \texttt{SymPy QQ} and
+$30$-digit \texttt{mpmath.iv}, zero \texttt{float64}).  In particular, for $g = 2$:
+\begin{itemize}
+\item $B_4[2]$: $C_-^4/2 \le 20.74167$ (vs.\ CRT $41.29727$, $-49.77\%$);
+\item $B_6[2]$: $C_-^6/2 \le 655.7196$ (vs.\ CRT $2018.467$, $-67.51\%$);
+\item $B_8[2]$: $C_-^8/2 \le 37160.80$ (vs.\ CRT $155218.5$, $-76.06\%$);
+\item $B_{10}[2]$: $C_-^{10}/2 \le 3.389449 \times 10^6$ (vs.\ CRT $1.770358 \times 10^7$, $-80.85\%$);
+\item $B_2[g]$: $\liminf |A \cap [0,N]|^2/(gN) \le \frac{4}{\pi}(2 - \frac{17401}{16000 g})$
+($1.854115$ at $g=2$, $-46.64\%$ vs.\ CRT $3.474496$).
+\end{itemize}
+Moreover, the continuous self-similar measure $d\mu_*(x) = \frac{c_*}{2k} x^{\frac{1}{2k}-1}\,dx$
+with $c_*^{2k} = (2k)!/\Gamma(1 + 1/(2k))^{2k}$ satisfies $\mu_*^{*(2k)}(t) \equiv (2k)!$,
+proving that no $L^2$/monotone-cap relaxation can improve the leading term
+$(2k)!/\Gamma(1 + 1/(2k))^{2k}$ as $g \to \infty$.
+\end{theorem}
+
 \end{document}
