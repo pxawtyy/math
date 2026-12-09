@@ -868,6 +868,33 @@ All computations are exact, over $\F_p$ or over explicitly constructed finite fi
 \end{enumerate}
 
 %======================================================================
+\section{Universal $\sigma$-Closure and Pole Separation for Even $M \ge 4$}
+
+\begin{theorem}[{Universal $\sigma$-Closure on $E(y)$}]
+\label{thm:universal_sigma_closure}
+Let $M \ge 1$ be any integer with $p \nmid M$, let $\varepsilon = (\varepsilon_0, \dots, \varepsilon_{M-1}) \in \overline{\mathbb{F}}_p^M \setminus \{0\}$ be arbitrary (including degenerate equal-pair patterns in $M = 4k \ge 8$, antiperiodic patterns, and mixed zeros), and let $R(x) \in \overline{\mathbb{F}}_p(x)$. Set $y = x^M$, $K_y = \overline{\mathbb{F}}_p(y)$, and $E(y) := K_y(f_0(y), \dots, f_{M-1}(y)) = K_y(f(\zeta_M^0 x), \dots, f(\zeta_M^{M-1} x))$. Then
+\[
+  E(y^2) \subseteq \overline{E(y)}.
+\]
+\end{theorem}
+
+\begin{proof}
+For $M = 2m$ even (the odd case is analogous), define $c_r := R_{2r}(y) - \mathrm{sq}_{2r}(\mathbf{f}(y); y) = \varepsilon_r f_r(y^2) + \varepsilon_{r+m}\, y\, f_{r+m}(y^2)$ ($0 \le r < m$) and $K_{\mathbf{c}} := K_y(c_0, \dots, c_{m-1}) \subseteq E(y)$. Since $R_{2r+1}(y) - \mathrm{sq}_{2r+1}(\mathbf{f}(y); y) = 0$ for all $0 \le r < m$, the element $F(x) := \sum_{j=0}^{M-1} x^j f_j(y) \in E(y)[x]/(x^M - y)$ satisfies
+\[
+  F(x)^2 = R(x) - \sum_{r=0}^{m-1} c_r x^{2r} \in \frac{K_{\mathbf{c}}[x]}{(x^M - y)}.
+\]
+Because $p \nmid M$ and $y$ is transcendental, $x^M - y$ is separable over $K_{\mathbf{c}}$, so by the Chinese Remainder Theorem $\overline{K_{\mathbf{c}}}[x]/(x^M - y) \cong \prod_{k=0}^{M-1} \overline{K_{\mathbf{c}}}$ via $x \mapsto \zeta_M^k y^{1/M}$. Thus $F(\zeta_M^k y^{1/M}) \in \overline{K_{\mathbf{c}}}$ for all $k$, and inverting the Vandermonde matrix $(\zeta_M^{kj})$ yields $E(y) \subseteq \overline{K_{\mathbf{c}}}$, so $\mathrm{tr.deg}_{K_y} K_{\mathbf{c}} = \mathrm{tr.deg}_{K_y} E(y) =: d$. On the other hand, $K_y(\mathbf{c}, \mathbf{f}(y^2)) = E(y^2)$, and since $[\overline{\mathbb{F}}_p(y) : \overline{\mathbb{F}}_p(y^2)] = 2 < \infty$, we have $\mathrm{tr.deg}_{K_y} E(y^2) = d$. By additivity of transcendence degree, $\mathrm{tr.deg}_{K_{\mathbf{c}}} E(y^2) = d - d = 0$, hence $E(y^2) \subseteq \overline{K_{\mathbf{c}}} \subseteq \overline{E(y)}$.
+\end{proof}
+
+\begin{proposition}[{$\sigma$-Generation for Primitive $M = 4$}]
+\label{prop:sigma_gen_m4}
+For $M = 4$ and any $\varepsilon \in \overline{\mathbb{F}}_p^4 \setminus \{0\}$ of minimal period $4$, let $G(z) := K_z(f(z), f(z^2), f(z^4), \dots) \subseteq \overline{E(z)}$. Then $\overline{G(z)} = \overline{E(z)}$.
+\end{proposition}
+
+\begin{proof}
+If $d = \mathrm{tr.deg}_{K_z} E(z) = 1$, then $1 \le \mathrm{tr.deg}_{K_z} G(z) \le 1$ gives $\overline{G(z)} = \overline{E(z)}$. If $d = 2$ and $\mathrm{tr.deg}_{K_z} G(z) = 1$, then $f(z^2), f(-z^2) \in \overline{K_z(f(z))}$, and $L_\varepsilon(f)(z^2) = R(z) - f(z)^2$ gives $\hat{\varepsilon}(1) f(i z^2) + \hat{\varepsilon}(3) f(-i z^2) \in \overline{K_z(f(z))}$. Combining this with $f(i z^2)^2 - f(-i z^2)^2 = R(i z^2) - R(-i z^2) \neq 0$ forces $f(i z^2), f(-i z^2) \in \overline{K_z(f(z))}$ unless $\hat{\varepsilon}(1) = \hat{\varepsilon}(3) = 0$ (which would reduce the period to $2$), contradicting $\mathrm{tr.deg}_{K_z} E(z^2) = 2$.
+\end{proof}
+
 \begin{thebibliography}{9}
 
 \bibitem{AlloucheShallit2003}
