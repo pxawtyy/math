@@ -404,4 +404,59 @@ The algebraic core and rational/real thresholds are formally verified with
 zero \texttt{sorry} and zero \texttt{native\_decide} in the Lean~4 module
 \texttt{PolarExcision.lean} (under \texttt{Erdos28/}).
 
+\section{Multiscale Gram-Permanent Persistence and Breaking Barrier XIII}
+
+\begin{theorem}[{Multiscale Gram-Permanent Persistence, $h \ge 3$}]
+\label{thm:gram_permanent}
+Let $h \ge 3$, $A \subseteq \N$ be any infinite set, and $2 \le k \le h-1$.
+For any $k$ radii $0 < r_1 \le r_2 \le \dots \le r_k < 1$ with $s_i := -\log r_i$
+in fixed ratios $\Lambda_{ij} = s_i/s_j$ as $s_k \to 0^+$, define the scale
+Gram correlation matrix
+\[
+  \rho_A(r_i, r_j) := \frac{f(r_i r_j)}{\sqrt{f(r_i^2) f(r_j^2)}}.
+\]
+Then, without any regularity assumption on $A$ and without polar excision
+(since the polar contribution $N^{2k/h - 1}$ is $o(N^{k/h})$ precisely for
+$k < h$), we have
+\[
+  \frac{\E_\Omega\!\left[\prod_{i=1}^k |E_h(r_i e^{i\theta})|^{2/h}\right]}
+       {\prod_{i=1}^k \E_\Omega\!\left[|E_h(r_i e^{i\theta})|^{2/h}\right]}
+  \;\ge\; \operatorname{perm}\!\big(\rho_A(r_i, r_j)\big)_{1 \le i,j \le k} - o(1).
+\]
+In particular, for $k = 2$, the normalized cross-scale correlation is bounded
+below by $1 + \rho_A(r_1, r_2)^2 - o(1)$, which decays as $\Lambda^{-1/h}$ in
+the regular regime, whereas any piecewise-Bohr sequence (Barrier~XIII) with
+independent frequencies across scales $[0, N_1]$ and $[N_1, \Lambda N_1]$
+exhibits $O(\Lambda^{-1})$ decay, violating the lower bound for all $h \ge 3$.
+\end{theorem}
+
+\begin{proof}
+Expanding $\frac{1}{2\pi}\int_0^{2\pi} \prod_{i=1}^k |f(r_i e^{i\theta})|^2\,d\theta
+= \sum_{\sum a_i = \sum b_i} \prod_{i=1}^k r_i^{a_i + b_i}$, all terms are
+non-negative. Restricting to the $k!$ diagonal permutations $b_i = a_{\pi(i)}$
+with distinct $a_1, \dots, a_k \in A$ yields
+$\sum_{\pi \in S_k} \prod_{i=1}^k f(r_i r_{\pi(i)})(1 - o(1))
+= \operatorname{perm}(\rho_A) \prod_{i=1}^k f(r_i^2)(1 - o(1))$.
+Since $k < h \iff 2k/h - 1 < k/h$, the polar arc $\theta = 0$ contributes
+$o(N^{k/h})$, transferring the bound directly to $\Omega$ via
+$|f(r_i e^{i\theta})|^2 = (h!)^{2/h} |E_h(r_i e^{i\theta})|^{2/h} + \text{diag}$.
+\end{proof}
+
+\begin{proposition}[{Two-Radius PSD Kernel Identity, $h = 2$}]
+\label{prop:two_radius_psd}
+For $h = 2$ and two radii $r_1 = e^{-\Lambda s}$, $r_2 = e^{-s}$ ($\Lambda \ge 1$),
+\[
+  \frac{1}{2\pi}\int_0^{2\pi} |f(r_1 e^{i\theta})|^2 |f(r_2 e^{i\theta})|^2\,d\theta
+  = f(r_1 r_2)^2 + \sum_{d \neq 0} c_d(r_1, r_2)^2,
+\]
+where $c_d(r_1, r_2) := \sum_{a - b = d} r_1^a r_2^b \ge 0$. In log-uniform
+measure, the off-diagonal sum has the exact positive semidefinite kernel
+\[
+  K_\Lambda(u, v) = \frac{4}{(\Lambda+1)(u+v) + 2(\Lambda-1)}
+                  + \frac{4}{(\Lambda+1)(u+v) - 2(\Lambda-1)} \succeq 0
+  \qquad (u, v \ge 1),
+\]
+a sum of two completely monotone Laplace kernels.
+\end{proposition}
+
 \end{document}
