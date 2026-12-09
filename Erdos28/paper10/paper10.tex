@@ -1,0 +1,200 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{computation}[theorem]{Computation}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+
+\title[Free-$2A$ Congruences, de Bruijn Obstructions, and Sparse $2$-Automata]{Sparse Free-$2A$ Congruences, de Bruijn Tiling Obstructions, Finite-Perturbation Stability, and Sparse $2$-Automata}
+\author{Michael Kuwahara}
+\date{December 2026}
+
+\begin{document}
+\begin{abstract}
+In connection with the Erd\H{o}s--Tur\'an conjecture for order-$2$ additive bases with $1\le r_A(n)\le 9$, relaxing the congruence $r_A(n)\equiv 2\pmod 3$ on the doubling set $2A$ yields the \emph{free-$2A$ system}
+\[
+  r_A(n)\equiv 2\pmod 3 \qquad (\forall\, n\notin 2A,\ n\ge n_0).
+\]
+In \cite{KuwaharaPaper5}, we showed that this system admits dense eventually periodic $\{0,1\}$ solutions of minimal period $M_{\min}=16$ (density $10/16=0.625$, exact phase transition at $n_0=22$), while no sparse $3$-DFAO of spectral radius $\sqrt{3}$ with $s\le 3$ states satisfies it. Here we investigate the \emph{sparse} regime $|A\cap[0,N]|=\Theta(\sqrt{N})$ through exact tilings and $2$-automata. First, for every exact tiling $S\oplus T=\N$ (classified by de Bruijn via mixed radices $g_0,g_1,\dots\ge 2$), the sparse set $A=(2S)\cup(2T+1)$ solves the odd half of the free-$2A$ congruence identically ($r_A(2m+1)=2$ for all $m\ge 0$), yet we prove a \emph{de Bruijn Obstruction Theorem} stable under \emph{arbitrary finite perturbations}: for any finite sets $F_1,F_2\subset\N$, the perturbed set $A'=(A\setminus F_1)\cup F_2$ has $r_{A'}(2m_k)=0$ (hence $2m_k\notin 2A'$, violating the free-$2A$ congruence) along an explicit infinite family $m_k$. Second, we establish a \emph{hole-density dichotomy}: for bounded $(g_i)$ the hole set $E_A=\N\setminus(A+A)$ has density $1/2$, whereas for the exotic sequence $g_{2j}=4^{j+1}$, $g_{2j+1}=2$ we have $D(S+S)=\prod_{j=0}^\infty(1-\frac{1}{2\cdot 4^{j+1}})=0.838845\ldots>5/6$ ($D(E_A)<0.0806$), yet the infinite family of even holes $r_{A'}(2m_k)=0$ persists. Third, we classify and exhaustively scan all sparse $2$-DFAOs of spectral radius $\sqrt{2}$ with $s\le 4$ active states ($102{,}630$ automata across $2+69+153$ matrix classes), finding $0$ solutions to the full free-$2A$ congruence and showing that the unique odd-part survivors are the binary de Bruijn set, its $S\leftrightarrow T$ swap, and finite shifts.
+\end{abstract}
+\maketitle
+
+\section{Introduction and Main Results}
+
+For $A\subseteq\N$, let $r_A(n):=|\{(a,b)\in A^2:a+b=n\}|$ be the ordered representation function. In the bimodal regime $r_A(n)\in\{2,8\}$ (the extremal profile for $\limsup r_A(n)\ge 10$ in the Erd\H{o}s--Tur\'an conjecture), reducing modulo $3$ away from the doubling set $2A:=\{2a:a\in A\}$ yields the \emph{free-$2A$ congruence}:
+\begin{equation}\label{eq:H1}
+  r_A(n)\equiv 2\pmod 3 \qquad (\forall\, n\notin 2A,\ n\ge n_0).
+\end{equation}
+In \cite{KuwaharaPaper3,KuwaharaPaper4,KuwaharaPaper5}, we proved that when $r_A(2a)\bmod 3$ is constrained to be constant or periodic (of period $M$ with $p\nmid M$), the generating series $f_A(x)=\sum_{a\in A}x^a\in\F_p[[x]]$ is transcendental, non-$k$-Mahler, and hypertranscendental. By contrast, when $2A$ is left completely free as in \eqref{eq:H1}, \cite[\S 7]{KuwaharaPaper5} exhibited an explicit dense eventually periodic $\{0,1\}$ solution of minimal period $M_{\min}=16$ and density $10/16=0.625$ (with exact phase transition at $n_0=22$).
+
+A natural question is whether \eqref{eq:H1} admits any \emph{sparse} solution with Erd\H{o}s--Tur\'an growth $|A\cap[0,N]|=\Theta(\sqrt{N})$. Splitting $A=(2S)\cup(2T+1)$ separates \eqref{eq:H1} into an \emph{odd part}
+\[
+  r_A(2m+1)=2\,|\{(s,t)\in S\times T: s+t=m\}|\equiv 2\pmod 3
+\]
+(which is never in $2A$) and an \emph{even part} $r_A(2m)=r_S(m)+r_T(m-1)\equiv 2\pmod 3$ for $m\notin S$. The canonical sparse solutions of the odd part are the \emph{exact tilings} $S\oplus T=\N$ (meaning every $m\in\N$ has a unique representation $m=s+t$ with $s\in S$, $t\in T$), which give $r_A(2m+1)=2$ for \emph{every} $m\ge 0$.
+
+By de Bruijn's classical classification \cite{deBruijn1956}, every exact tiling $S\oplus T=\N$ arises from an infinite sequence of radices $g=(g_0,g_1,g_2,\dots)$ with $g_i\ge 2$: setting $G_0:=1$ and $G_{i+1}:=g_i G_i$, every $n\in\N$ has a unique mixed-radix expansion $n=\sum_{i\ge 0} d_i G_i$ ($0\le d_i<g_i$), and (up to exchanging $S$ and $T$)
+\begin{equation}\label{eq:debruijn}
+  S := \{n\in\N : d_{2j+1}(n)=0\ \forall\,j\ge 0\}, \qquad
+  T := \{n\in\N : d_{2j}(n)=0\ \forall\,j\ge 0\}.
+\end{equation}
+
+Our first main theorem proves that \emph{no} de Bruijn tiling---and \emph{no} finite perturbation thereof---can satisfy the free-$2A$ congruence \eqref{eq:H1} (nor even be an asymptotic additive basis of $\N$).
+
+\begin{theorem}[de Bruijn Obstruction and Finite-Perturbation Stability]\label{thm:debruijn}
+Let $g=(g_0,g_1,\dots)$ be any sequence of integers $g_i\ge 2$, let $S,T$ be given by \eqref{eq:debruijn}, and set $A:=(2S)\cup(2T+1)$. Let $F_1,F_2\subset\N$ be arbitrary finite sets, put $M_0:=\max(F_1\cup F_2\cup\{0\})$, and define the perturbed set
+\[
+  A' := (A\setminus F_1)\cup F_2.
+\]
+Then for every integer $k\ge 1$ such that $G_{2k}>M_0+1$, the integer
+\begin{equation}\label{eq:mk}
+  m_k := (M_0+1) + (g_{2k}-1)G_{2k} + G_{2k+1} + (g_{2k+3}-1)G_{2k+3} + G_{2k+4}
+\end{equation}
+satisfies $r_{A'}(2m_k)=0$. In particular $m_k\notin A'$, $2m_k\notin 2A'$, and $A'$ violates \eqref{eq:H1} (and fails to cover $2m_k$) at infinitely many even integers.
+\end{theorem}
+
+Second, we show that this obstruction is genuinely structural rather than a mere density artifact: depending on the growth of $(g_i)$, the hole set $E_A:=\N\setminus(A+A)$ can have density $1/2$ or density strictly below $0.081$.
+
+\begin{theorem}[Hole-Density Dichotomy]\label{thm:dichotomy}
+Let $A=(2S)\cup(2T+1)$ be as in Theorem~\ref{thm:debruijn}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every $K\ge 1$, the exact density of $S+S$ in $[0,G_{2K})$ is
+  \begin{equation}\label{eq:exact-dens}
+    \frac{|(S+S)\cap[0,G_{2K})|}{G_{2K}} = \prod_{j=0}^{K-1}\frac{2g_{2j}-1}{g_{2j}\,g_{2j+1}}.
+  \end{equation}
+  \item \emph{Bounded radices:} If $g_i\le B$ for all $i\ge 0$, then $D(S+S)=D(T+T)=0$, hence $D(E_A)=1/2$ (asymptotically $100\%$ of even integers are holes).
+  \item \emph{Exotic unbounded radices:} For $g_{2j}=4^{j+1}$ and $g_{2j+1}=2$ ($j\ge 0$),
+  \[
+    D(S+S) = \prod_{j=0}^{\infty}\left(1-\frac{1}{2\cdot 4^{j+1}}\right) = 0.838845\ldots > \frac{5}{6},
+  \]
+  so $\overline{D}(E_A)\le \frac{1}{2}(1-D(S+S))<0.0806$, yet Theorem~\ref{thm:debruijn} still forces $r_{A'}(2m_k)=0$ for infinitely many $k$.
+\end{enumerate}
+\end{theorem}
+
+Third, we complement the sparse $3$-DFAO scan of \cite{KuwaharaPaper5} ($0/185{,}688$ automata of spectral radius $\sqrt{3}$) with an exhaustive classification and scan of all sparse $2$-DFAOs of spectral radius $\sqrt{2}$ up to $s\le 4$ active states.
+
+\begin{theorem}[Exhaustive Sparse $2$-DFAO Scan for $s\le 4$]\label{thm:2dfao}
+Let $A\subseteq\N$ be $2$-automatic with transition matrix $M$ of size $s\le 4$ and $|A\cap[0,N]|=\Theta(\sqrt{N})$. Then $\rho(M)=\sqrt{2}$ with a simple peripheral eigenvalue, and the nonnegative integer matrices with row sums at most $2$ and $\rho(M)=\sqrt{2}$ classify into:
+\begin{itemize}
+  \item $s=2$: $2$ matrices ($48$ automata); $0$ odd-part survivors, $0$ full \eqref{eq:H1} survivors;
+  \item $s=3$: $69$ matrices ($45$ with $\operatorname{tr}=0$ and $24$ with $\operatorname{tr}=1$, $\det=-2$; $10{,}080$ automata); $2$ distinct odd-part supports (binary de Bruijn type), $0$ full \eqref{eq:H1} survivors ($n_0\le 60$);
+  \item $s=4$: $153$ permutation classes under $S_4$ ($5$ irreducible, $148$ reducible), yielding $92{,}502$ automata ($6{,}793$ distinct sequences); $4$ odd-part survivors (the binary de Bruijn set, its $S\leftrightarrow T$ swap, and finite shifts), $0$ full \eqref{eq:H1} survivors ($n_0\le 40$).
+\end{itemize}
+In total, across all $102{,}630$ sparse $2$-DFAOs with $s\le 4$, none satisfies \eqref{eq:H1}.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:debruijn}}
+
+We isolate the carry obstruction in mixed-radix addition.
+
+\begin{lemma}[Mixed-Radix Carry Obstruction]\label{lem:carry}
+Let $S,T$ be given by \eqref{eq:debruijn}, and let $n\in\N$ have mixed-radix digits $d_i=d_i(n)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If there exists $j\ge 1$ such that $(d_{2j},d_{2j+1})=(g_{2j}-1,1)$, then $n\notin S+S$.
+  \item If there exists $j\ge 1$ such that $(d_{2j-1},d_{2j})=(g_{2j-1}-1,1)$, then $n\notin T+T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For \textup{(i)}, suppose $n=a+b$ with $a,b\in S$. By \eqref{eq:debruijn}, $d_{2i+1}(a)=d_{2i+1}(b)=0$ for every $i\ge 0$. At any odd position $2i-1$, the carry entering position $2i-1$ is at most $1$ (since in base-$g$ addition of two numbers, carries are always in $\{0,1\}$), so the sum at position $2i-1$ is $0+0+c_{\mathrm{in}}\le 1 < 2\le g_{2i-1}$. Hence the carry out of every odd position is $0$: in particular, the carry into position $2j$ is $0$.
+
+Now consider position $2j+1$. Since $d_{2j+1}(a)=d_{2j+1}(b)=0$, the only way to obtain $d_{2j+1}(n)=1$ is for a carry of $1$ to exit position $2j$. Because the carry into position $2j$ is $0$, this forces $d_{2j}(a)+d_{2j}(b)\ge g_{2j}$. On the other hand, $d_{2j}(a)\le g_{2j}-1$ and $d_{2j}(b)\le g_{2j}-1$, so
+\[
+  d_{2j}(n) = d_{2j}(a)+d_{2j}(b)-g_{2j} \le 2(g_{2j}-1)-g_{2j} = g_{2j}-2,
+\]
+contradicting $d_{2j}(n)=g_{2j}-1$. This proves \textup{(i)}. The proof of \textup{(ii)} is identical with even and odd positions interchanged (using $j\ge 1$ so position $2j-2\ge 0$ exists and has carry out $0$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:debruijn}]
+Fix $k\ge 1$ with $G_{2k}>M_0+1$, and let $m_k$ be given by \eqref{eq:mk}. Since $0<M_0+1<G_{2k}$, the low digits $d_0,\dots,d_{2k-1}$ of $m_k$ encode $M_0+1$, while the higher digits of $m_k$ are
+\begin{align*}
+  d_{2k}(m_k)&=g_{2k}-1, & d_{2k+1}(m_k)&=1,\\
+  d_{2k+3}(m_k)&=g_{2k+3}-1, & d_{2k+4}(m_k)&=1,
+\end{align*}
+and all other digits at positions $\ge 2k$ are $0$. Notice also that $m_k-1$ has low part $M_0\in[0,G_{2k}-2]$, so its digits at all positions $\ge 2k$ are \emph{identical} to those of $m_k$.
+
+Suppose for contradiction that $2m_k=x+y$ with $x,y\in A'=(A\setminus F_1)\cup F_2$. We check the three parity/perturbation cases:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Both $x,y\in A$:} Then $x$ and $y$ have the same parity. If $x=2s_1,y=2s_2\in 2S$, then $s_1+s_2=m_k$, contradicting Lemma~\ref{lem:carry}\textup{(i)} at $j=k$ since $(d_{2k}(m_k),d_{2k+1}(m_k))=(g_{2k}-1,1)$. If $x=2t_1+1,y=2t_2+1\in 2T+1$, then $t_1+t_2=m_k-1$, contradicting Lemma~\ref{lem:carry}\textup{(ii)} at $j=k+2$ since $(d_{2k+3}(m_k-1),d_{2k+4}(m_k-1))=(g_{2k+3}-1,1)$.
+  \item \emph{Both $x,y\in F_2$:} Then $x+y\le 2M_0 < 2(M_0+1) < 2m_k$, impossible.
+  \item \emph{One element in $F_2$ and one in $A$:} Without loss of generality $x\in F_2$ ($0\le x\le M_0$) and $y=2m_k-x\in A$. Write $x=2u$ (if $x$ is even) or $x=2u+1$ (if $x$ is odd), so $0\le u\le \lfloor M_0/2\rfloor \le M_0$.
+  \begin{itemize}
+    \item If $x=2u$ is even, then $y=2(m_k-u)\in 2S$, so $m_k-u\in S$. Since $0\le u\le M_0 < M_0+1$, subtracting $u$ from $m_k$ produces no borrow across position $2k$; hence $d_{2k+1}(m_k-u)=d_{2k+1}(m_k)=1\neq 0$, contradicting $m_k-u\in S$.
+    \item If $x=2u+1$ is odd, then $y=2(m_k-u-1)+1\in 2T+1$, so $m_k-u-1\in T$. Since $0\le u+1\le M_0+1$, subtracting $u+1$ from $m_k$ leaves the low part $(M_0+1)-(u+1)\in[0,M_0]\subset[0,G_{2k}-1]$ without borrowing across position $2k$; hence $d_{2k}(m_k-u-1)=g_{2k}-1\ge 1$, contradicting $m_k-u-1\in T$.
+  \end{itemize}
+\end{enumerate}
+Therefore $r_{A'}(2m_k)=0$. In particular $m_k\notin A'$ (otherwise $r_{A'}(2m_k)\ge 1$), so $2m_k\notin 2A'$ and $r_{A'}(2m_k)=0\not\equiv 2\pmod 3$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:dichotomy} and Verification of Theorem~\ref{thm:2dfao}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dichotomy}]
+By Lemma~\ref{lem:carry}'s carry analysis, in $S+S$ the carry into every even position $2j$ is $0$, while position $2j$ receives two arbitrary digits $a_{2j},b_{2j}\in\{0,\dots,g_{2j}-1\}$ whose sum $a_{2j}+b_{2j}$ ranges independently over $\{0,1,\dots,2g_{2j}-2\}$. Since $2g_{2j}-2 < 2g_{2j}\le g_{2j}g_{2j+1}$, the pair of digits $(d_{2j},d_{2j+1})$ of $a+b\in S+S$ ranges independently over exactly $2g_{2j}-1$ out of the $g_{2j}g_{2j+1}$ pairs in $\{0,\dots,g_{2j}-1\}\times\{0,\dots,g_{2j+1}-1\}$. Multiplying over $j=0,\dots,K-1$ gives \eqref{eq:exact-dens}.
+
+If $g_i\le B$ for all $i$, then each factor satisfies
+\[
+  \frac{2g_{2j}-1}{g_{2j}g_{2j+1}} \le \frac{2g_{2j}-1}{2g_{2j}} = 1 - \frac{1}{2g_{2j}} \le 1 - \frac{1}{2B} < 1,
+\]
+so the product in \eqref{eq:exact-dens} tends to $0$ as $K\to\infty$; hence $D(S+S)=0$, and symmetrically $D(T+T)=0$. Since every even integer in $A+A$ lies in $2(S+S)\cup(2(T+T)+2)$, $D((A+A)\cap 2\N)=0$, while $r_A(2m+1)=2\ge 1$ covers all odd integers; thus $D(E_A)=1/2$.
+
+For $g_{2j}=4^{j+1}$ and $g_{2j+1}=2$, \eqref{eq:exact-dens} becomes $\prod_{j=0}^{K-1}(1-\frac{1}{2\cdot 4^{j+1}})$, whose infinite product converges to $0.838845\ldots > 5/6$ (certified rigorously in \texttt{verify\_paper10.py} via exact rational arithmetic on the first $4$ factors plus the geometric tail bound). Since $2(S+S)\subseteq A+A$, at most $\frac{1}{2}(1-D(S+S))<0.0806$ of all integers can be missing from $A+A$.
+\end{proof}
+
+\begin{proof}[Proof and Computation for Theorem~\ref{thm:2dfao}]
+By the spectral radius argument of \cite[Lemma~7.1]{KuwaharaPaper5} adapted to base $2$, $|A\cap[0,N]|=\Theta(\sqrt{N})$ forces $\rho(M)=\sqrt{2}$ with no Jordan block of size $\ge 2$ at $\sqrt{2}$. For $s=2$ this requires $\operatorname{tr}(M)=0$ and $\det(M)=-2$ ($2$ matrices, $48$ automata); for $s=3$ the characteristic polynomial is $(T^2-2)(T-\operatorname{tr}M)$ with $|\operatorname{tr}M|\le 1$, i.e.\ $c_2=-2$ and $\det(M)=-2\operatorname{tr}(M)$ ($69$ matrices: $45$ with $\operatorname{tr}=0$ and $24$ with $\operatorname{tr}=1$; $10{,}080$ automata); for $s=4$, exact enumeration modulo $S_4$ permutation equivalence yields $5$ irreducible classes ($4{,}309$ automata, $1{,}908$ distinct sequences) and $148$ reducible classes ($88{,}193$ automata, $4{,}885$ new distinct sequences), totalling $92{,}502$ automata ($6{,}793$ distinct sequences).
+
+For each automaton (in both LSB and MSB digit orders and over all nonempty output masks), the sequence $(a_n)$ is generated and $r_A=a*a$ is checked against the odd part $r_A(2m+1)\equiv 2\pmod 3$ and against full \eqref{eq:H1}. At $s=2$, $0$ automata pass the odd part. At $s=3$, only $2$ distinct supports pass the odd part (binary de Bruijn type, failing \eqref{eq:H1} at $n=14$ and $2m_k=218,866,\dots$). At $s=4$, $0$ irreducible automata pass the odd part, and only $4$ reducible automata pass it (the binary de Bruijn set, its $S\leftrightarrow T$ swap, and finite shifts), with $0$ full \eqref{eq:H1} survivors.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Exhaustive sparse $2$-DFAO scan ($\rho(M)=\sqrt{2}$, $s\le 4$).}\label{tab:scan}
+{\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+States $s$ & Matrix classes & Automata tested & Odd-part supports & Full \eqref{eq:H1} \\
+\midrule
+$2$ & $2$ & $48$ & $0$ & $0$ \\
+$3$ & $69$ & $10{,}080$ & $2$ (de Bruijn) & $0$ \\
+$4$ (irred.) & $5$ & $4{,}309$ & $0$ & $0$ \\
+$4$ (red.) & $148$ & $88{,}193$ & $4$ (de Bruijn) & $0$ \\
+\midrule
+Total & $224$ & $102{,}630$ & --- & $0$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{remark}[Reproducibility]
+The accompanying script \texttt{verify\_paper10.py} reproduces in exact integer and rational arithmetic: \textup{[S1]} $25/25$ base de Bruijn cases across $5$ mixed-radix sequences up to $2\times 10^6$; \textup{[S2]} $73/73$ finite-perturbation stability cases with worst-case $F_2=[0,M_0]$; \textup{[S3]} exact finite-window densities \eqref{eq:exact-dens} and the rational lower bound $D(S+S)>5/6$; and \textup{[S4]} the complete exhaustive $2$-DFAO scan for $s=2$ ($48$ automata) and $s=3$ ($69$ matrices, $10{,}080$ automata). The full $s=4$ scan ($92{,}502$ automata, $36.97$\,s) is archived in the local script \texttt{scan\_2dfao\_s4.py}.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{deBruijn1956}
+N.~G.~de~Bruijn, \emph{On number systems}, Nieuw Arch.\ Wisk.\ (3) \textbf{4} (1956), 15--17.
+
+\bibitem{KuwaharaPaper3}
+M.~Kuwahara, \emph{Modular Mahler theory for additive bases modulo odd primes}, Erdos28/paper3/paper3.tex (2026).
+
+\bibitem{KuwaharaPaper4}
+M.~Kuwahara, \emph{Differential hypertranscendence of additive bases modulo odd primes}, Erdos28/paper4/paper4.tex (2026).
+
+\bibitem{KuwaharaPaper5}
+M.~Kuwahara, \emph{Periodic Mahler coefficients, transcendence, and the free-$2A$ system}, Erdos28/paper5/paper5.tex (2026).
+\end{thebibliography}
+\end{document}
