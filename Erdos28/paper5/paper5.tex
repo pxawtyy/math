@@ -841,34 +841,8 @@ The hypothesis that $R(x)$ has a pole in $\overline{\mathbb{F}}_p^\times$ of ord
 \end{remark}
 
 %======================================================================
-\section{Open problems}\label{sec:open}
+\section{Universal $\sigma$-Closure and Pole Separation for Even $M \ge 4$}\label{sec:even_closure}
 %======================================================================
-
-One statement of Table~\ref{tab:status} remains open:
-
-\emph{Even periods.} Let $M=2m\ge4$ be even with $p\nmid M$ and let $\eps$ be nowhere zero. Theorem~\ref{thm:G} gives transcendence and Lemma~\ref{lem:universal} gives non-$k$-Mahlerianity for $k=2^ap^b$, but algebraic independence of $\{f(x^u):\gcd(u,2Mp)=1\}$ in full generality remains open. Setting $t=x^2$ and splitting $f(x)=F_{\mathrm{even}}(t)+xF_{\mathrm{odd}}(t)$, the odd part of \eqref{eq:main} eliminates $F_{\mathrm{odd}}(t)=R_{\mathrm{odd}}(t)/(2F_{\mathrm{even}}(t))$ for every even $M=2m$, reducing the system to a closed equation in $F_{\mathrm{even}}(\zeta_m^k t^2)$ ($\zeta_m=\omega^2$ of order $m$) with Mahler matrices $\widehat{E}_{\mathrm{even}}$ and $\widehat{E}_{\mathrm{odd}}$. When $m$ is odd and $\eps_{\mathrm{odd}}=c\,\eps_{\mathrm{even}}$ (so $\widehat{E}_{\mathrm{even}}^{-1}\widehat{E}_{\mathrm{odd}}=cI$), no cancellation between $F_{\mathrm{even}}$ and $1/F_{\mathrm{even}}$ can occur along the valuation cascade; for general $\eps$ with $\widehat{E}_{\mathrm{even}}^{-1}\widehat{E}_{\mathrm{odd}}$ non-diagonal, controlling simultaneous cancellations between $F_{\mathrm{even}}$ and $1/F_{\mathrm{even}}$ across the $m$-th roots of unity remains open.
-
-\emph{Hypertranscendence (closed for $M=2$).} For $M=2$ with $\eps_0\eps_1\ne0$, Theorems~\ref{thm:descent}, \ref{thm:terminal}, and~\ref{thm:m2_nonzero_inductive} now completely establish differential hypertranscendence for all $m \ge 1$ (with sharpness of the pole-order hypothesis shown in Remark~\ref{rem:m2_sharp_pole}); the mixed-zero cases are settled by Theorem~\ref{thm:Bhs}.
-
-%======================================================================
-\appendix
-\section{Computational verification}\label{app:comp}
-%======================================================================
-
-All computations are exact, over $\F_p$ or over explicitly constructed finite fields $\F_{p^d}$, and are reproducible with the scripts \texttt{verify\_paper5.py}, \texttt{verify\_paper5\_extra.py}, \texttt{free2A\_scan3.py} and \texttt{free2A\_scan4.py} accompanying this paper.
-
-\begin{enumerate}
-\item \emph{Inversion formula.} Formula \eqref{eq:inv} was checked identically modulo $x^{100}$ for $(p,M)=(7,3),(17,4),(11,5),(13,6),(5,3),(3,4)$.
-\item \emph{Closed equations.} Equations \eqref{eq:C0} and \eqref{eq:C1} were checked identically modulo $y^{80}$ for $p\in\{3,5,7,11,13\}$ and $\eps\in\{(1,0),(0,1),(1,2),(2,1),(1,1)\}$.
-\item \emph{Period three.} Identity \eqref{eq:48} was checked modulo $y^{36}$ over $\F_5$; the algebraic independence of $\{f(x^u):u\in\{1,7,11\}\}$ with coefficients of degree at most $5$ and total degree at most $2$ has full rank $60/60$ for all seven patterns over $\F_5$.
-\item \emph{Period two.} For $\eps=(1,0)$ over $\F_3$ the Hasse--Schmidt derivatives $D^{[0]}f_0,\dots,D^{[4]}f_0$ have full rank $280/280$ with total degree at most $4$ and $y$-degree at most $3$.
-\item \emph{Counterexample.} Theorem~\ref{thm:D} was verified to order $x^{150}$.
-\item \emph{Classification.} The enumeration of \S\ref{sec:free} was checked against a numerical eigenvalue computation; the two agree on all $132$ labelled matrices.
-\item \emph{Eventually periodic solutions.} The scan of \S\ref{sec:free} over all $B\subseteq\Z/M\Z$, $1\le M\le18$, the Gaussian elimination of \eqref{eq:periodic}, and the direct verification of Example~\ref{ex:period16} for $22\le n\le2000$ are reproduced by the \texttt{[V6]} section of \texttt{verify\_paper5.py}.
-\end{enumerate}
-
-%======================================================================
-\section{Universal $\sigma$-Closure and Pole Separation for Even $M \ge 4$}
 
 \begin{theorem}[{Universal $\sigma$-Closure on $E(y)$}]
 \label{thm:universal_sigma_closure}
@@ -911,6 +885,33 @@ Write $M = 2^a M_{\mathrm{odd}}$ with $M_{\mathrm{odd}}$ odd and $t_0 := \mathrm
 \begin{proof}
 Using $f(\zeta z)^2 - f(-\zeta z)^2 = R(\zeta z) - R(-\zeta z)$, both $f(\pm \zeta_M^{r_0} z^2)$ are algebraic of degree at most $2$ over $K_z(f(z))$. Iterating $t_0$ times returns the odd-part roots of unity $\mu_{M_{\mathrm{odd}}}$ to $1$ (since $\eta^{2^{t_0}-1} = 1$), leaving only the $\mu_{2^a}$-orbit.
 \end{proof}
+
+%======================================================================
+\section{Open problems}\label{sec:open}
+%======================================================================
+
+One statement of Table~\ref{tab:status} remains partially open:
+
+\emph{Even periods.} Let $M=2m\ge4$ be even with $p\nmid M$ and let $\eps\ne0$. Theorem~\ref{thm:universal_sigma_closure} now settles universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$ for all $M\ge1$ and all $\eps\ne0$, Proposition~\ref{prop:sigma_gen_m4} proves $\sigma$-generation for primitive $M=4$, and Theorem~\ref{thm:case1_closure} eliminates the $\gcd(u_s,M_{\mathrm{odd}})>1$ obstruction in Case~I. What remains open for full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ is (i) uniform fiber regularity ($\Sigma_{\mathrm{bad}}=\emptyset$) for general $M=2^a$ with mixed zeros, and (ii) $\sigma$-generation $\overline{G(z)}=\overline{E(z)}$ in Case~II ($\mathrm{supp}(\hat{\eps})$ meeting $\ge 2$ cosets of $\mu_2$) for composite $M\ge6$.
+
+\emph{Hypertranscendence (closed for $M=2$).} For $M=2$ with $\eps_0\eps_1\ne0$, Theorems~\ref{thm:descent}, \ref{thm:terminal}, and~\ref{thm:m2_nonzero_inductive} now completely establish differential hypertranscendence for all $m \ge 1$ (with sharpness of the pole-order hypothesis shown in Remark~\ref{rem:m2_sharp_pole}); the mixed-zero cases are settled by Theorem~\ref{thm:Bhs}.
+
+%======================================================================
+\appendix
+\section{Computational verification}\label{app:comp}
+%======================================================================
+
+All computations are exact, over $\F_p$ or over explicitly constructed finite fields $\F_{p^d}$, and are reproducible with the scripts \texttt{verify\_paper5.py}, \texttt{verify\_paper5\_extra.py}, \texttt{verify\_paper5\_m2\_ind.py}, \texttt{free2A\_scan3.py} and \texttt{free2A\_scan4.py} accompanying this paper.
+
+\begin{enumerate}
+\item \emph{Inversion formula.} Formula \eqref{eq:inv} was checked identically modulo $x^{100}$ for $(p,M)=(7,3),(17,4),(11,5),(13,6),(5,3),(3,4)$.
+\item \emph{Closed equations.} Equations \eqref{eq:C0} and \eqref{eq:C1} were checked identically modulo $y^{80}$ for $p\in\{3,5,7,11,13\}$ and $\eps\in\{(1,0),(0,1),(1,2),(2,1),(1,1)\}$.
+\item \emph{Period three.} Identity \eqref{eq:48} was checked modulo $y^{36}$ over $\F_5$; the algebraic independence of $\{f(x^u):u\in\{1,7,11\}\}$ with coefficients of degree at most $5$ and total degree at most $2$ has full rank $60/60$ for all seven patterns over $\F_5$.
+\item \emph{Period two.} For $\eps=(1,0)$ over $\F_3$ the Hasse--Schmidt derivatives $D^{[0]}f_0,\dots,D^{[4]}f_0$ have full rank $280/280$ with total degree at most $4$ and $y$-degree at most $3$.
+\item \emph{Counterexample.} Theorem~\ref{thm:D} was verified to order $x^{150}$.
+\item \emph{Classification.} The enumeration of \S\ref{sec:free} was checked against a numerical eigenvalue computation; the two agree on all $132$ labelled matrices.
+\item \emph{Eventually periodic solutions.} The scan of \S\ref{sec:free} over all $B\subseteq\Z/M\Z$, $1\le M\le18$, the Gaussian elimination of \eqref{eq:periodic}, and the direct verification of Example~\ref{ex:period16} for $22\le n\le2000$ are reproduced by the \texttt{[V6]} section of \texttt{verify\_paper5.py}.
+\end{enumerate}
 
 \begin{thebibliography}{9}
 
