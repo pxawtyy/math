@@ -48,9 +48,9 @@ mod-$2$ and mod-$4$ congruences, the existence of Singer and Bose--Chowla projec
 pass the bulk difference-multiplicity and flat-spectrum tests, the Rademacher signed-energy
 discrepancy barrier, and the three-variable Shannon entropy barrier. We also prove the exact
 $K=7$ moment identity and its error-norm consequence $\|E\|_2^2=4|S_4|+k\le 13k-12$, and we
-exhibit explicit bases with $1\le r_A\le 7$ at $m=13,19,23,65,81,89,91,101,113,115,119,123,127,129$. In
-particular $R_{127}\le 7$ and $R_{129}\le 7$, so any assertion of the form ``$R_m\ge 8$ for
-all $m\ge m_0$'' must have $m_0\ge 130$.
+exhibit explicit bases with $1\le r_A\le 7$ at $m=13,19,23,65,81,89,91,101,113,115,119,123,127,129,131$. In
+particular $R_{129}\le 7$ and $R_{131}\le 7$, so any assertion of the form ``$R_m\ge 8$ for
+all $m\ge m_0$'' must have $m_0\ge 132$.
 \end{abstract}
 
 \maketitle
@@ -86,7 +86,7 @@ the possible threshold.
 The paper is organised as follows. Section~\ref{sec:identity} proves the exact $K=7$
 moment identity and its consequences. Section~\ref{sec:barriers} states the seven
 structural barriers. Section~\ref{sec:witnesses} gives the explicit witnesses and the bound
-$m_0\ge 130$. Section~\ref{sec:hierarchy} contains a short calibration of the moment
+$m_0\ge 132$. Section~\ref{sec:hierarchy} contains a short calibration of the moment
 hierarchy, and Section~\ref{sec:repro} describes the accompanying audit script.
 Statements labelled Theorem, Proposition, Lemma, or Corollary are proved in the text.
 Statements labelled Computation are finite numerical verifications. The checks of
@@ -519,7 +519,7 @@ $O(1)$ deficit. Meanwhile the exact $O(1)$ cancellation in Proposition~\ref{prop
 is satisfied identically by the conditional law
 $\mathbb{P}(Z=z\mid X+Y+Z=n)=r_A(n-z)/r_{3,A}(n)\in\{2/(\mu k),6/(\mu k)\}$.
 
-\section{Explicit witnesses and the threshold \texorpdfstring{$m_0\ge130$}{m0>=130}}
+\section{Explicit witnesses and the threshold \texorpdfstring{$m_0\ge132$}{m0>=132}}
 \label{sec:witnesses}
 
 \begin{table}[tbp]
@@ -543,6 +543,7 @@ $119$ & $21$ & $3.7059$ & $[1,7]$ & $141$ \\
 $123$ & $21$ & $3.5854$ & $[1,7]$ & $153$ \\
 $127$ & $21$ & $3.4724$ & $[1,7]$ & $129$ \\
 $129$ & $22$ & $3.7519$ & $[1,7]$ & $138$ \\
+$131$ & $22$ & $3.6947$ & $[1,7]$ & $150$ \\
 \bottomrule
 \end{tabular}
 \caption{Explicit bases with $1\le r_A\le7$. The last column is the exact error norm of
@@ -572,15 +573,17 @@ m=123:\quad &\{5,7,8,10,17,18,25,31,36,40,42,\\
 m=127:\quad &\{1,20,28,29,35,39,53,56,57,61,62,\\
 &\qquad 73,75,76,78,86,93,105,117,121,126\},\\
 m=129:\quad &\{0,3,6,13,18,28,30,31,36,42,44,\\
-&\qquad 61,63,65,72,74,79,106,120,121,125,126\}.
+&\qquad 61,63,65,72,74,79,106,120,121,125,126\},\\
+m=131:\quad &\{2,3,6,7,9,16,33,54,56,59,60,\\
+&\qquad 67,76,90,92,98,100,105,110,119,122,129\}.
 \end{align*}
 
 \begin{proposition}\label{prop:witnesses}
 For every pair $(m,A)$ in Table~\ref{tab:witnesses}, the set $A$ is a basis of
 $\Z/m\Z$ with $1\le r_A\le7$. Consequently
 \begin{align*}
-  R_{13}\le5,\quad R_{19}\le6,\quad R_{23}\le7,\quad R_{81}\le7,\quad R_{89}\le7,\quad R_{91}\le7,\\
-  R_{101}\le7,\quad R_{113}\le7,\quad R_{115}\le7,\quad R_{119}\le7,\quad R_{123}\le7,\quad R_{127}\le7,\quad R_{129}\le7 .
+  R_{13}\le5,\quad R_{19}\le6,\quad R_{23}\le7,\quad R_{81}\le7,\quad R_{89}\le7,\quad R_{91}\le7,\quad R_{101}\le7,\\
+  R_{113}\le7,\quad R_{115}\le7,\quad R_{119}\le7,\quad R_{123}\le7,\quad R_{127}\le7,\quad R_{129}\le7,\quad R_{131}\le7 .
 \end{align*}
 Since $R_m\ge6$ for $m\ge36$ by \cite{SandorYang2017}, the $m=65$ witness gives
 $R_{65}=6$.
@@ -593,23 +596,23 @@ verified on each witness; see \texttt{verify\_barriers.py}.
 \end{proof}
 
 \begin{corollary}\label{cor:m0}
-$R_{127}\le7$ and $R_{129}\le7$. Hence any assertion of the form
+$R_{129}\le7$ and $R_{131}\le7$. Hence any assertion of the form
 \[
   R_m\ge8\quad\text{for all }m\ge m_0
 \]
-requires $m_0\ge130$.
+requires $m_0\ge132$.
 \end{corollary}
 
 \begin{proof}
-The witnesses at $m=127$ and $m=129$ have $r_A\le7$, so $R_{127}\le7$ and $R_{129}\le7$.
-If $m_0\le129$, the assertion would include $m=127$ or $m=129$, contradicting one of
+The witnesses at $m=129$ and $m=131$ have $r_A\le7$, so $R_{129}\le7$ and $R_{131}\le7$.
+If $m_0\le131$, the assertion would include $m=129$ or $m=131$, contradicting one of
 these bounds.
 \end{proof}
 
 We emphasise that Corollary~\ref{cor:m0} is a statement about the form of the theorem,
 not about its truth: it only says that no proof can claim the bound from a threshold at
-most $129$. The empirical transition found by the audit is that witnesses with
-$r_A\le7$ persist through $m=129$, consistent with the first-moment entropic threshold
+most $131$. The empirical transition found by the audit is that witnesses with
+$r_A\le7$ persist through the prime $m=131$, consistent with the first-moment entropic threshold
 $m_{\mathrm{ent}}\approx 445$.
 
 \section{A calibration of the moment hierarchy}\label{sec:hierarchy}
