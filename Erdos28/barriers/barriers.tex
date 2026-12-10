@@ -738,11 +738,25 @@ restricted operator norms on $A$ or $A \cup (-A)$ suffice in isolation:
   $\widetilde{M} := m^{-1/2}M$ satisfies $\widetilde{M}^2 = I$, $\widetilde{M}\1_A = \1_A$,
   $\|\widetilde{M}_{A,A}\|_F^2 = 4 = 8-\mu$, and $\|W_A\|_F^2 = 3 = 12/\mu$ \emph{exactly}.
   It fails only the Hankel translation law $T_t H T_t = H$ in $\Z/m\Z$ ($m$ prime).
+\item \emph{Barrier~13 (Double-Singer barrier, prime $m = q^2+q+1$, $\mu = 4$):}
+  Let $D \subset \Z/m\Z$ be a Singer difference set ($|D| = q+1$) and pick $t \ne 0$
+  with $-t \notin D + D$. Set $A := D \cup (D + t)$ and $S := S_2(D) + t$.
+  Then $|A| = 2q + 1$, $\mu = 4 - 3/m \in [3, 4]$, $r_A(0) \le 4 \le 7$,
+  $|S| = (m-1)/2$, and $R_1(S) = 1 - O(m^{-1/2}) > 0.93301$. Because
+  $\alpha_\xi = 2\cos(\pi\xi t/m)\zeta^{-\xi t/2}\widehat{\1_D}(\xi) - \zeta^{-\xi x_0}$
+  has real amplitude $c_\xi = 2\cos(\pi\xi t/m)$ that cancels upon squaring, we obtain
+  $F_{\mathrm{PD}}(A) \le \|u_A - h_S\|_2^2 \le (4+2\pi)m^{-1/4} + O(m^{-3/8}) \to 0$
+  (and $\mathbb{E}[y_A^4] \approx 1.002$), while satisfying \emph{both} the non-clique
+  Frobenius law ($\|\widetilde{H}_{A,A}\|_F^2 = 4$, $\|W_A\|_F^2 = 3 = 12/\mu$) and
+  the prime-modulus Hankel translation law ($T_s U_S T_s = U_S$, $\|U_S v - v\|_2^2 = O(1)$).
+  Double-Singer fails only spectral flatness ($\operatorname{Var}(Z_\xi) = 1/2 \gg 0.07180$,
+  from $\delta_A(\pm t) = q+2$) and develops a rank-$2$ spike $\lambda_{\min}(\widetilde{H}_{A,A}) = -1$.
 \end{itemize}
-Hence any operator-theoretic proof of $R_m \ge 8$ must combine simultaneously the
-non-clique regime $\mu \in [3,4]$ and the prime-modulus Hankel translation law, e.g.\ by
-establishing a strict lower bound $F_{\mathrm{PD}}(A) \ge c_0 > 0.06815$ for $|A| = \sqrt{\mu m}$
-($\mu \in [3,4]$) and $|S| \in [m/4, m/2]$.
+Barriers~5 (Singer projection: $\operatorname{Var}(Z_\xi) \approx 0.051$, $F_{\mathrm{PD}}$ large)
+and~13 (Double-Singer: $F_{\mathrm{PD}} \to 0$, $\operatorname{Var}(Z_\xi) = 1/2$) form an exact
+dual pair in prime $\Z/m\Z$ at $\mu \in [3, 4]$. Hence any proof of $R_m \ge 8$ must couple
+$F_{\mathrm{PD}}(A) \le 0.06815$ simultaneously with $\operatorname{Var}(Z_\xi) \le 0.07180$
+(or the Wigner-bulk condition $\|W_A\|_{\mathrm{op}} = o(1)$) and the integrality of $r_A$.
 
 \section{Reproducibility}\label{sec:repro}
 
