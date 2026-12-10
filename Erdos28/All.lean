@@ -8,3 +8,4 @@ import Erdos28.OrderThreeCyclic
 import Erdos28.CyclicLaguerre
 import Erdos28.SumsetReduction
 import Erdos28.ScaleDecoupling
+import Erdos28.QuarticPhase
