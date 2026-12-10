@@ -297,4 +297,22 @@ the left-hand side is at least $4\,\langle \sigma_0, K_{\mathrm{sph}}^{(3)} \sig
 yielding $4 \le \frac{31}{8} + o(1)$, a contradiction (exact margin $-1/8$).
 \end{proof}
 
+\begin{theorem}[{Band-Limited Forced Oscillation for Zero-Regularity $1$-Tilings (Theorem~T5)}]
+\label{thm:t5_bandlimited}
+Let $A_0, A_1 \subseteq \N$ be any asymptotic $1$-tiling ($r_{A_0, A_1}(m) = 1$ for
+$m \ge m_0$) with no regularity assumption and no upper bound $K$. For the
+logarithmic spectral matrix $\mathbf{S}(\omega) \succeq 0$ of $d\alpha_i = \sum_{a \in A_i} a^{-1/2}\delta_{\log a}$
+and the spectral excess $\delta_i := \frac{1}{2\pi}\int_{\omega \neq 0} \Phi_3(\omega) S_{ii}(\omega)\,d\omega \ge 0$,
+we have unconditionally:
+\begin{enumerate}
+\item $\sqrt{\delta_0 \delta_1} \ge 0.01573$ (via $K_{\mathrm{sph}}^{(3)}$) and
+      $\sqrt{\delta_0 \delta_1} \ge 0.02213$ (via $K_{\mathrm{ns}}$);
+\item No pure high-frequency oscillation at $\omega \ge 27.9$ ($K_{\mathrm{sph}}^{(3)}$)
+      or $\omega \ge 19.5$ ($K_{\mathrm{ns}}$) can satisfy the hyperbolic identity
+      (and under Bochner positivity, single modes are excluded for $\omega \ge 12$);
+      under $K = 9$, low frequencies $\omega \le 0.15$ are also excluded, confining
+      any zero-regularity $K = 9$ counterexample to the de~Bruijn band $\omega \in (0.15, 12)$.
+\end{enumerate}
+\end{theorem}
+
 \end{document}
