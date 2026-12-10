@@ -319,4 +319,19 @@ whereas any counterexample $1 \le R_{h,A} \le 4$ must achieve $1 + O(\sqrt{h}\,2
 (a $5\times$ destructive phase-locking cancellation in $h \arg f(re^{i\theta})$).
 \end{remark}
 
+\begin{remark}[{Barrier~XVII (Piecewise Sidon Tiling for Decoupled $1_S * 1_U$)}]
+Decoupling the incidence convolution $1_{A_S} * 1_{U_B}$ into an arbitrary Sidon set
+$S$ and an arbitrary set $U$ does not obstruct $1 \le X \le 4$ or $\kappa_4 = -6$:
+taking any Sidon set $\{b_0, \dots, b_{K-1}\} \subset [0, O(K^2)]$ ($K \ge 4$),
+$S := \{r + 3K b_r : 0 \le r < K\} \subset [0, O(K^3)]$ is strictly $B_2[1]$ and
+tiles $\Z$ by $K\Z$ ($S \oplus K\Z = \Z$). Setting
+$U := (K\Z) \cup ((K\Z + \{1,2,3\}) \cap I)$ on a block $I$ of length $M/3$ in
+$\Z/M\Z$ ($K \mid M \gg K^3$) yields $1 \le 1_S * 1_U \le 4$ everywhere and
+$\E[(X-1)^2(X-4)^2] = O(K^3/M) \to 0$ ($\mu \to 2$, $\operatorname{Var} \to 2$, $\kappa_4 \to -6$).
+Crucially, this construction hides $1 - O(1/K)$ of the $L^2$ energy of $U$ at the
+exact zeros of $\widehat{1_S}$ ($\xi = jM/K$), which is impossible when
+$U_{h-1} \approx (h-1)A$ comes from the same set $A$
+($\widehat{1_{U_{h-1}}}(\theta) \approx \frac{1}{(h-1)!}\widehat{1_A}(\theta)^{h-1}$).
+\end{remark}
+
 \end{document}
