@@ -687,6 +687,63 @@ The genuine remaining route is the non-local quadratic phase-locking coupling
 $\arg(\widehat{\1_{S_6^*}}(\xi)) = 2\arg(\widehat{\1_A}(\xi)) + O(m^{-1/4})$ between sparse
 $A$ and flat dense $S_6^*$.
 
+\subsection{Operator-theoretic linearization and Barriers~11--12 (Singer and Bush--Hadamard)}\label{sec:operator_barriers}
+
+Multiplying $\alpha_\xi^2 = 4\beta_\xi + \gamma_\xi$ ($\xi \ne 0$) by $\overline{\alpha_\xi}$
+eliminates the square-root sign ambiguity and yields two symmetric real Hankel operators
+on $\mathbf{1}^\perp \subset \R^m$: the unitary phase-doubling involution
+$U_{x,y} := u_S(x+y)$ ($U^2 = I_{\mathbf{1}^\perp}$, $\widehat{Uv}(\xi) = e^{i\arg(\beta_\xi)}\overline{\widehat{v}(\xi)}$)
+and the normalized binary Hankel operator
+$\widetilde{H}_{x,y} := (\1_{S_6^*}(x+y) - \rho)/\sigma$
+($\rho = |S_6^*|/m \approx (\mu-2)/4$, $\sigma = \sqrt{\rho(1-\rho)m}$).
+
+\begin{theorem}[Operator linearization and phase-doubling bimodality functional]\label{thm:op_linearization}
+Let $A \subset \Z/m\Z$ have $|A| = k = \sqrt{\mu m}$ ($\mu \in [3,4]$) and $1 \le r_A \le 7$,
+and set $v := \1_A - \frac{k}{m}\1$, $W_A := P_\perp \widetilde{H}_{A,A} P_\perp$
+($P_\perp = I_k - \frac{1}{k}J_k$), and $R := \widetilde{H}_{A^c, A}$. Then:
+\begin{enumerate}
+\item[(i)] \emph{(Sparse eigenvector and Frobenius decomposition):}
+  $\|Uv - v\|_2^2 / \|v\|_2^2 = O(m^{-1/2})$,
+  $\lambda_{\max}(U_{A,A}) \ge 1 - O(m^{-1/2})$,
+  $\sigma_{\min}(R) \le \sqrt{7 - 4\sqrt{3}} + O(m^{-1/4}) \approx 0.26795$,
+  $\|\widetilde{H}_{A,A}\|_F^2 = 8 - \mu + O(m^{-1/2})$, and
+  $\|W_A\|_F^2 = 12/\mu + O(m^{-1/2}) \in [3, 4]$
+  (saturating the Expander Mixing Lemma at $\mu \in \{3, 4\}$).
+\item[(ii)] \emph{(Elimination of $S_6^*$):} For the pure phase-doubling kernel
+  $u_A(x) := \frac{1}{m}\sum_{\xi=1}^{m-1} (\alpha_\xi^2/|\alpha_\xi|^2)\zeta^{\xi x}$
+  (which satisfies $U_A v = v$ identically for every $A$), the minimum distance to a
+  binary Hankel vector $h_S = (\1_S - \rho)/\sigma$ is
+  \[
+    F_{\mathrm{PD}}(A)
+    := \min_{\emptyset \ne S \subsetneq \Z/m\Z} \|u_A - h_S\|_2^2
+    = 2 - \frac{1}{m} - 2\max_{1 \le s \le m-1} \frac{\sum_{j=1}^s u_A^{(j)}}{\sqrt{s(m-s)/m}},
+  \]
+  which must collapse from the random Gaussian value $2 - 2\sqrt{2/\pi} \approx 0.40423$
+  to $F_{\mathrm{PD}}(A) \le 2 - (\sqrt{6}+\sqrt{2})/2 + o(1) \approx 0.06815$.
+\end{enumerate}
+\end{theorem}
+
+Two exact infinite constructions show that neither the phase-doubling functional nor
+restricted operator norms on $A$ or $A \cup (-A)$ suffice in isolation:
+\begin{itemize}
+\item \emph{Barrier~11 (Singer phase-doubling barrier, $\mu = 1$):} For prime
+  $m = q^2 + q + 1$, the Singer pair $(D, S_2(D))$ ($|D| = q+1$, $\rho \to 1/2$) satisfies
+  $R_1(S) \to 1$, $F_{\mathrm{PD}}(D) \to 0$ ($0.05588 < 0.06815$ at $m = 307$),
+  $\|U_S v - v\|_2^2/\|v\|_2^2 \to 0$, and $\sigma_{\min}((\widetilde{H}_S)_{D^c,D}) \to 0$.
+  The sole separation is that $D$ is a clique in $G_S$ ($\|W_D\|_F^2 = O(m^{-1/2}) \to 0$),
+  whereas $R_m \le 7$ forces the non-clique regime $\mu \in [3, 4]$ with $\|W_A\|_F^2 = 12/\mu \in [3,4]$.
+\item \emph{Barrier~12 (Bush--Hadamard non-Hankel barrier, $\mu = 4$):} For any symmetric
+  Bush-type Hadamard matrix $M \in \{-1,+1\}^{m \times m}$ of order $m = 4t^2$ and
+  $A := C_1 \sqcup C_2$ (union of two diagonal $+J_{2t}$ blocks, $|A| = 2\sqrt{m}$),
+  $\widetilde{M} := m^{-1/2}M$ satisfies $\widetilde{M}^2 = I$, $\widetilde{M}\1_A = \1_A$,
+  $\|\widetilde{M}_{A,A}\|_F^2 = 4 = 8-\mu$, and $\|W_A\|_F^2 = 3 = 12/\mu$ \emph{exactly}.
+  It fails only the Hankel translation law $T_t H T_t = H$ in $\Z/m\Z$ ($m$ prime).
+\end{itemize}
+Hence any operator-theoretic proof of $R_m \ge 8$ must combine simultaneously the
+non-clique regime $\mu \in [3,4]$ and the prime-modulus Hankel translation law, e.g.\ by
+establishing a strict lower bound $F_{\mathrm{PD}}(A) \ge c_0 > 0.06815$ for $|A| = \sqrt{\mu m}$
+($\mu \in [3,4]$) and $|S| \in [m/4, m/2]$.
+
 \section{Reproducibility}\label{sec:repro}
 
 The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces:
