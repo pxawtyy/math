@@ -895,6 +895,23 @@ For $M = 4$ and any $\varepsilon \in \overline{\mathbb{F}}_p^4 \setminus \{0\}$ 
 If $d = \mathrm{tr.deg}_{K_z} E(z) = 1$, then $1 \le \mathrm{tr.deg}_{K_z} G(z) \le 1$ gives $\overline{G(z)} = \overline{E(z)}$. If $d = 2$ and $\mathrm{tr.deg}_{K_z} G(z) = 1$, then $f(z^2), f(-z^2) \in \overline{K_z(f(z))}$, and $L_\varepsilon(f)(z^2) = R(z) - f(z)^2$ gives $\hat{\varepsilon}(1) f(i z^2) + \hat{\varepsilon}(3) f(-i z^2) \in \overline{K_z(f(z))}$. Combining this with $f(i z^2)^2 - f(-i z^2)^2 = R(i z^2) - R(-i z^2) \neq 0$ forces $f(i z^2), f(-i z^2) \in \overline{K_z(f(z))}$ unless $\hat{\varepsilon}(1) = \hat{\varepsilon}(3) = 0$ (which would reduce the period to $2$), contradicting $\mathrm{tr.deg}_{K_z} E(z^2) = 2$.
 \end{proof}
 
+\begin{theorem}[{General Case I Closure for $M = 2^a M_{\mathrm{odd}}$}]
+\label{thm:case1_closure}
+Suppose $\mathrm{supp}(\hat{\varepsilon})$ is contained in a single point $\{r_0\}$ or a $\mu_2$-coset $\{r_0, r_0 + M/2\}$, so that the Mahler equation takes the form
+\[
+  f(z)^2 + c_1 f(\zeta_M^{r_0} z^2) + c_2 f(-\zeta_M^{r_0} z^2) = R(z).
+\]
+Write $M = 2^a M_{\mathrm{odd}}$ with $M_{\mathrm{odd}}$ odd and $t_0 := \mathrm{ord}_{M_{\mathrm{odd}}}(2)$. Then:
+\begin{enumerate}
+\item If $a \in \{0, 1\}$, then $f(z^{2^{t_0}}) \in \overline{K_z(f(z))}$ directly.
+\item If $a \ge 2$ ($4 \mid M$), the $2$-power subfield $E_{2^a}(z) := K_z(f(\zeta_{2^a}^0 z), \dots, f(\zeta_{2^a}^{2^a-1} z))$ is $\sigma^{t_0}$-stable: $\sigma^{t_0}(E_{2^a}(z)) \subseteq \overline{E_{2^a}(z)}$. Since every $u_i$ with $\gcd(u_i, 2p) = 1$ is odd ($\gcd(u_i, 2^a) = 1$), rotating $x \mapsto \zeta_{2^a}^k x$ places $E_{2^a}(x^{u_s}) \subseteq \overline{E_{2^a}(x^{u_1}) \cdots E_{2^a}(x^{u_{s-1}})}$, completely eliminating the $\gcd(u_s, M_{\mathrm{odd}}) > 1$ obstruction in Case~I.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Using $f(\zeta z)^2 - f(-\zeta z)^2 = R(\zeta z) - R(-\zeta z)$, both $f(\pm \zeta_M^{r_0} z^2)$ are algebraic of degree at most $2$ over $K_z(f(z))$. Iterating $t_0$ times returns the odd-part roots of unity $\mu_{M_{\mathrm{odd}}}$ to $1$ (since $\eta^{2^{t_0}-1} = 1$), leaving only the $\mu_{2^a}$-orbit.
+\end{proof}
+
 \begin{thebibliography}{9}
 
 \bibitem{AlloucheShallit2003}
