@@ -616,14 +616,158 @@ for every $0 \le r \le h - 1$, we have
 \]
 \end{proof}
 
-\begin{remark}[{Elimination of Disjoint-Support $R$-Blocks for $h \ge 6$}]
-Combined with Theorems~\ref{thm:s1_sunflower} and~\ref{thm:coarse_graining},
-Theorem~\ref{thm:sidon_micro_var} closes the entire intermediate corridor $m \gg h$
-(all $R$-block models with $R \gg (5h)^h$, complementing Laguerre on major arcs $R = O_h(1)$)
-against any hot-block construction with individually flat convolutions $F_I$
-(de~Bruijn / disjoint Fourier supports). The sole remaining theoretical escape for $R$-blocks
-at $h \ge 6$ is destructive phase interference between multiple distinct cluster tuples
-$F_I, F_{I'}$ landing on the same hot block.
+\begin{proposition}[{Cross-Cluster Refinement and Global $B_2[1]$ Difference Lock}]\label{prop:cross_sidon_lock}
+Fix integers $h \ge 2$, $1 \le b \le M/h$, and let $A \subseteq \Z/M\Z$
+have $|A| = K$ and $R_{h,A}(n) \le 4$ for all $n \in \Z/M\Z$.
+Set $\lambda_h := K^h/(h!M)$ and $g_b := P_b \circledast ((M/K)1_A)$ as in
+Theorem~\ref{thm:coarse_graining}.
+\begin{enumerate}
+\item[(a)] \emph{(Cross-cluster cap, refined coarse-graining, and bounded multiplicity):}
+For any $h$ pairwise disjoint intervals $I_1, \dots, I_h \subseteq \Z/M\Z$
+of length $b$,
+\[
+\prod_{r=1}^h |A \cap I_r| \;\le\; 4hb.
+\]
+In particular, if $C_1, \dots, C_m$ are clusters in pairwise disjoint intervals of length $b$
+with cardinalities $k_1 \ge \dots \ge k_m$, then $k_{(h)} := k_h \le (4hb)^{1/h}$, and
+for any hot block $H \subseteq \Z/M\Z$ with $|H| \le \kappa hb$
+($\kappa hb \le M$), the collection $\mathcal{I}(H) \subseteq \binom{[m]}{h}$ of $h$-tuples
+of clusters with $|C_j| \ge c(hb)^{1/h}$ whose $h$-fold sumsets land in $H$ satisfies
+$|\mathcal{I}(H)| \le 4\kappa / c^h = O_h(1)$ (and $|\mathcal{I}(H)| \le 4/c^h$ for $|H| = hb$).
+Moreover, outside an exceptional set $E \subseteq \Z/M\Z$ of size
+$|E| \le (h-1)(2b-1)$,
+\[
+g_b(x) \;\le\; \left(\frac{4}{\lambda_h (h-1)!}\right)^{\!1/h}
+\!\left(\frac{M}{b}\right)^{\!1-\frac{1}{h}},
+\]
+improving the upper bound of Theorem~\ref{thm:coarse_graining}(a) by the factor $(h!)^{1/h}$
+via
+\[
+\E[g_b^2]
+\;\le\; \left(\frac{4}{\lambda_h (h-1)!}\right)^{\!1/h}\!\left(\frac{M}{b}\right)^{\!1-\frac{1}{h}}
++ \frac{2(h-1)b}{M}\|g_b\|_\infty^2.
+\]
+\item[(b)] \emph{(Global $B_2[1]$ lock):}
+Suppose in addition that $A$ is Sidon ($B_2[1]$) in $\Z/M\Z$, and let
+$C_j := (A \cap (x_j + [0,b))) - x_j \subseteq \{0, \dots, b-1\}$ ($1 \le j \le m$) for
+pairwise disjoint intervals $x_j + [0,b)$ in $\Z/M\Z$, with $k_j := |C_j|$.
+Then $\sum_{j=1}^m \delta_{C_j}(d) \le 1$ for every $d \in \{1, \dots, b-1\}$, where
+$\delta_{C_j}(d) := |C_j \cap (C_j + d)|$, and consequently:
+\begin{enumerate}
+\item[(i)] \emph{(Scale cutoff):} If $\sum_{j=1}^m k_j = \theta K$ with average cluster
+size $\theta K/m \ge 2$, then $m(b-1) \ge (\theta K)^2 / 4$. In the $R$-block clustering
+regime $b = cM/R$ and $m \le C_1 R^{1/h}$ of Theorem~\ref{thm:coarse_graining}(b),
+\[
+R \;\le\; \left(\frac{4 c C_1}{\theta^2 (\lambda_h h!)^{2/h}}\right)^{\!\frac{h}{h-1}}
+M^{\frac{h-2}{h-1}} \;=\; O_h\!\left(M^{\frac{h-2}{h-1}}\right).
+\]
+\item[(ii)] \emph{(Exact pairwise spectral orthogonality):} Setting $L := hb$ and
+$u_j(\xi) := |\widehat{1_{C_j}}(\xi)|^2 / k_j$ on $\Z/L\Z$ (for $k_j \ge 1$),
+\[
+\langle u_i - 1,\; u_j - 1 \rangle_{L^2(\Z/L\Z)}
+\;:=\; \frac{1}{L}\sum_{\xi \in \Z/L\Z} (u_i(\xi) - 1)(u_j(\xi) - 1)
+\;=\; 0 \qquad (\forall\, i \neq j).
+\]
+\item[(iii)] \emph{(No shared-$(h-1)$ bundle cancellation):} Let
+$\psi_1, \dots, \psi_{M_b}$ be nonnegative functions supported on $[0, L_0 - 1]$
+($L_0 \ge b$), where each $\psi_r = \sum_{s=1}^{q_r} 1_{y_{r,s} + C_{r,s}}$ is a sum of
+$q_r \le q$ translates of nonempty Sidon sets $C_{r,s} \subseteq [0, b-1]$ with total mass
+$K_r := \|\psi_r\|_1$. Set $L' := hL_0 \ge 2b$, $K_{\max} := \max_r K_r < L'$,
+$\alpha_{\mathrm{tot}} := (L' - K_{\max})/(L' - 1)$, and
+$\mu_I := \frac{1}{L'}\prod_{r \in I} K_r$. Then for every $t \in (0, \alpha_{\mathrm{tot}})$,
+\[
+\frac{1}{\binom{M_b}{h}}\sum_{|I|=h}
+\frac{\operatorname{Var}(\psi_{j_1} * \dots * \psi_{j_h})}{\mu_I}
+\;\ge\; \frac{L' - 1}{L'}\,\frac{t^h}{\binom{M_b}{h}}\,
+\Phi_h\!\left(\frac{M_b(\alpha_{\mathrm{tot}} - t)^2}{2q^2}\cdot\frac{L' - 1}{L'}\right),
+\]
+which is strictly positive whenever $M_b > \frac{2q^2(h-1)}{\alpha_{\mathrm{tot}}^2}\frac{L'}{L'-1}$.
+In particular, grouping $q = O(1)$ tuples sharing $h-1$ clusters cannot cancel the
+microscopic variance of Theorem~\ref{thm:sidon_micro_var} once $m \gg_h q^3$.
+\end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part~(a).} Because $I_1, \dots, I_h$ are pairwise disjoint, every tuple
+$(a_1, \dots, a_h) \in \prod_{r=1}^h (A \cap I_r)$ defines a distinct unordered $h$-subset
+of $A$ whose sum lies in $I_1 + \dots + I_h$, an interval of length at most
+$h(b-1) + 1 \le hb \le M$. Since $R_{h,A} \le 4$, we get $\prod_{r=1}^h |A \cap I_r| \le 4hb$.
+Thus $k_h^h \le \prod_{r=1}^h k_r \le 4hb$, giving $k_{(h)} \le (4hb)^{1/h}$. Likewise,
+distinct $I \in \mathcal{I}(H)$ generate disjoint families of unordered $h$-subsets of $A$
+summing into $H$, so $|\mathcal{I}(H)| c^h hb \le \sum_{I \in \mathcal{I}(H)} \prod_{j\in I}|C_j|
+\le \sum_{n \in H} R_{h,A}(n) \le 4|H| \le 4\kappa hb$, whence $|\mathcal{I}(H)| \le 4\kappa/c^h$.
+
+For the refined coarse-graining bound, let $E := \{x \in \Z/M\Z :
+|A \cap (x - [0,b))| > (4hb)^{1/h}\}$ and pick a maximal collection of pairwise disjoint
+windows $x_1 - [0,b), \dots, x_s - [0,b)$ with $x_r \in E$. The cross-cluster bound forces
+$s \le h - 1$. By maximality, every $x \in E$ has $(x - [0,b)) \cap (x_r - [0,b)) \neq \emptyset$
+for some $r$, so $x \in \bigcup_{r=1}^s (x_r + \{-(b-1), \dots, b-1\})$, yielding
+$|E| \le (h-1)(2b-1)$. For $x \notin E$, dividing $|A \cap (x - [0,b))| \le (4hb)^{1/h}$
+by $Kb/M$ with $K^h = \lambda_h h! M$ gives
+$g_b(x) \le \bigl(4/(\lambda_h (h-1)!)\bigr)^{1/h}(M/b)^{1-1/h}$, and splitting
+$\E[g_b^2]$ over $E^c$ and $E$ using $\E[g_b] = 1$ proves~(a).
+
+\emph{Part~(b).} For any $d \in \{1, \dots, b-1\}$ ($d \not\equiv 0 \pmod M$), each pair
+$(c, c') \in C_j^2$ with $c - c' = d$ lifts to $(x_j + c, x_j + c') \in A^2$ with difference
+$d \pmod M$. Disjointness of the intervals $x_j + [0,b)$ makes these pairs distinct across
+$j$, so the $B_2[1]$ property of $A$ gives $\sum_{j=1}^m \delta_{C_j}(d) \le 1$.
+
+For~(i), summing over $d = 1, \dots, b-1$ yields $\sum_{j=1}^m \binom{k_j}{2} \le b - 1$.
+By convexity of $t \mapsto t(t-1)/2$ and $k_{\mathrm{avg}} := \theta K/m \ge 2$,
+\[
+b - 1 \;\ge\; m\,\frac{k_{\mathrm{avg}}(k_{\mathrm{avg}} - 1)}{2}
+\;\ge\; \frac{(\theta K)^2}{4m}.
+\]
+Substituting $K = (\lambda_h h! M)^{1/h}$, $b = cM/R$, and $m \le C_1 R^{1/h}$ gives
+$R^{1-1/h} \le \frac{4cC_1}{\theta^2(\lambda_h h!)^{2/h}} M^{1-2/h}$, proving~(i).
+
+For~(ii), for every $\xi \in \Z/L\Z$ we have
+$u_j(\xi) - 1 = \frac{2}{k_j}\sum_{d=1}^{b-1}\delta_{C_j}(d)\cos(2\pi\xi d/L)$.
+Since $L = hb \ge 2b > 2(b-1)$, we have $0 < d + d' < L$ and $|d - d'| < L$ for all
+$1 \le d, d' \le b - 1$, so $\frac{1}{L}\sum_{\xi \in \Z/L\Z}
+\cos(2\pi\xi d/L)\cos(2\pi\xi d'/L) = \frac{1}{2}\mathbf{1}_{d=d'}$. Therefore,
+for all $i \neq j$,
+\[
+\langle u_i - 1,\; u_j - 1 \rangle_{L^2(\Z/L\Z)}
+\;=\; \frac{2}{k_i k_j}\sum_{d=1}^{b-1}\delta_{C_i}(d)\delta_{C_j}(d) \;=\; 0.
+\]
+
+For~(iii), set $\Omega' := (\Z/L'\Z)\setminus\{0\}$ and
+$u_r(\xi) := |\widehat{\psi_r}(\xi)|^2 / K_r$. Because $\psi_r(n) \in \Z_{\ge 0}$,
+we have $\sum_n \psi_r(n)^2 \ge \sum_n \psi_r(n) = K_r$, so Parseval gives
+$\E_{\xi \in \Omega'}[u_r] \ge (L' - K_r)/(L' - 1) \ge \alpha_{\mathrm{tot}}$.
+Moreover, since $L' \ge 2b > 2(b-1)$, each $C_{r,s}$ suffers no wrap-around in
+$\Z/L'\Z$ and has $E_2(C_{r,s}) < 2|C_{r,s}|^2$. By Minkowski's inequality
+in $L^4(\Z/L'\Z)$ and Cauchy--Schwarz,
+\[
+\left(\frac{1}{L'}\sum_{\xi \in \Z/L'\Z} |\widehat{\psi_r}(\xi)|^4\right)^{\!1/4}
+\;\le\; \sum_{s=1}^{q_r} E_2(C_{r,s})^{1/4}
+\;<\; 2^{1/4}\sum_{s=1}^{q_r} |C_{r,s}|^{1/2}
+\;\le\; 2^{1/4}\sqrt{q K_r}.
+\]
+Raising to the fourth power and dividing by $K_r^2$ yields
+$\frac{1}{L'}\sum_{\xi \in \Z/L'\Z} u_r(\xi)^2 < 2q^2$, hence
+$\E_{\xi \in \Omega'}[u_r^2] < 2q^2 L'/(L' - 1)$. Repeating the Paley--Zygmund
+and Jensen argument of Theorem~\ref{thm:sidon_micro_var} verbatim with this second-moment
+bound completes the proof.
+\end{proof}
+
+\begin{remark}[{Exact Remaining Frontier for $R$-Block Profiles in $h \ge 6$}]\label{rem:disjoint_tuples_frontier}
+Combining Theorem~\ref{thm:coarse_graining}, Theorem~\ref{thm:sidon_micro_var}, and
+Proposition~\ref{prop:cross_sidon_lock} eliminates every $R$-block mechanism for
+$1 \le R_{h,A} \le 4$ ($h \ge 6$) except one sharply localized configuration:
+$q \in [2, O_h(1)]$ \emph{pairwise disjoint} $h$-tuples
+$I_1, \dots, I_q \in \binom{[m]}{h}$ ($I_s \cap I_{s'} = \emptyset$) landing in the same
+hot block $H$ at intermediate scale $1 \ll R \lesssim_h M^{\frac{h-2}{h-1}}$.
+Indeed, while Theorem~\ref{thm:sidon_micro_var} forces positive microscopic variance on
+each individual $F_{I_s}$ and Proposition~\ref{prop:cross_sidon_lock}(b)(ii)--(iii) rules
+out both shift-cancellation and shared-$(h-1)$ bundling, non-negativity alone only yields
+$\operatorname{Cov}(F_{I_s}, F_{I_{s'}}) \ge -\mu_{I_s}\mu_{I_{s'}}$, whose total negative
+budget $-\mu_H^2(1 - 1/q)$ can absorb $\sum_{s=1}^q \operatorname{Var}(F_{I_s})$ once
+$\mu_H \approx 3$ and $q \ge 2$. Ruling out destructive phase interference among
+$q = O_h(1)$ pairwise disjoint Sidon $h$-tuples is therefore the exact remaining
+microscopic obstruction in this regime.
 \end{remark}
 
 \begin{remark}[{Strategic Implication for $h \ge 6$}]

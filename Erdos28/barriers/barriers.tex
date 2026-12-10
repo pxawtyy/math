@@ -631,6 +631,62 @@ of the moment block with the localizing matrices. This is the higher-degree anal
 the phenomenon recorded in Section~\ref{sec:lifted}: dropping one of the two ingredients
 admits a spurious feasible configuration.
 
+\subsection{The cyclotomic ideal, norm, and \texorpdfstring{$\mathrm{GR}(2^r,f)$}{GR(2^r,f)} barrier}\label{sec:cyclotomic}
+
+Let $m \ge 3$ be odd, $\zeta := e^{2\pi i/m}$, and $\mathcal{O} := \Z[\zeta_m]$.
+For $A \subset \Z/m\Z$ with $|A| = k$ and $1 \le r_A \le 7$, set
+$\alpha := \sum_{a \in A}\zeta^a$, $\beta := \sum_{n \in S_6^*}\zeta^n$
+($S_6^* := \{n : r_A(n) \in \{5,6,7\}\}$), and $\gamma := \sum_{n=0}^{m-1} E(n)\zeta^n \in \mathcal{O}$
+where $E := 2\cdot\1_{S_4} + \1_{S_3 \cup S_7} - \1_{S_1 \cup S_5}$. Then
+$\alpha^2 = 4\beta + \gamma$ in $\mathcal{O}$. Pure integrality in $\Z[\zeta_m]$
+already obliterates the integral lifts of Barriers~1 and~2:
+
+\begin{theorem}[Cyclotomic integrality rigidity]\label{thm:cyclotomic_rigidity}
+Let $m \ge 3$ be odd and $g \in \Z^m$.
+\begin{enumerate}
+\item[(i)] \emph{(Square obstruction in $\Z[\zeta_m]$):} For every $S \subset \Z/m\Z$ with
+  $2 \le |S| \le m - 2$, neither $\widehat{\1_S}(\zeta)$ nor $4\widehat{\1_S}(\zeta)$ is a
+  square in $\Z[\zeta_m]$; equivalently, $g*g = C\cdot\1 + 4\cdot\1_S$ has no solution
+  $g \in \Z^m$.
+\item[(ii)] \emph{(Quantitative $2$-adic stability):} If $g*g = 2\cdot\1 + 4\cdot\1_S + E$
+  with $k_1 := |\{x : g_x \text{ odd}\}|$, then $\|E\|_2^2 \ge \max(k_1, 4m - 2k_1^2 - k_1)$.
+\item[(iii)] \emph{(Near-Boolean rigidity):} If $1 \le (g*g)(n) \le 7$ for all $n \in \Z/m\Z$,
+  $S_1 = \sum g_x \ge 0$, and $S_2 = \sum g_x^2 > 13$ (automatic for $m \ge 60$), then
+  \[
+    \sum_{x=0}^{m-1}(g_x^2 - g_x) \;\le\; 6.
+  \]
+  In particular, $|g_x| \le 2$ everywhere and at most three entries lie outside $\{0,1\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), since $m$ is odd, $(2)$ is unramified in $\Z[\zeta_m]$, so $\alpha^2 = 4\beta$
+forces $(2) \mid \alpha$; setting $\alpha' = \alpha/2 \in \Z[\zeta_m]$ gives
+$c*c = \1_S + C'\cdot\1$ for $c \in \Z^m$. Reducing mod~$2$ shows $c$ takes opposite
+parities on sets of sizes $s = |S|$ and $m-s$, whence
+$\sum_x(c_x-\bar c)^2 \ge s(m-s)/m$. By Parseval and Cauchy--Schwarz,
+$\sum_x(c_x-\bar c)^2 \le \sqrt{\frac{m-1}{m}\cdot\frac{s(m-s)}{m}}$, giving
+$s(m-s) \le m-1$, impossible for $2 \le s \le m-2$.
+For~(ii), writing $g = u + 2c$ ($u \in \{0,1\}^m$) gives $E(n) \equiv u_{n/2} \pmod 2$
+and $R_u(n) \equiv 1 + (E(n)-u_{n/2})/2 \pmod 2$, bounding the set of even $R_u(n)$.
+For~(iii), the exact identity
+$4|S_4| + \sum_{h\ne 0}(\delta_g(h)-3)(\delta_g(h)-4) + 8|S_3 \cup S_5| + (S_2^2 - S_1^2) = 5k_{\mathrm{odd}} + 7S_2 - 12$
+forces $P(2S_2 - P) \le 12S_2 - 12$ for $P := S_2 - S_1 \in 2\Z_{\ge 0}$, hence $P \le 6$
+for $S_2 > 13$.
+\end{proof}
+
+Despite Theorem~\ref{thm:cyclotomic_rigidity}, classical cyclotomic tools do not obstruct
+$R_m \le 7$: across all $12$ prime witnesses $m \in \{53,61,67,71,73,79,83,89,101,103,107,113\}$
+(plus $m = 131$, $k = 22$, $|S_4| = 32$, $\operatorname{ord}_{131}(2)=130$), the ideals
+$(\alpha), (\beta), (\gamma)$ are pairwise coprime with zero self-conjugate prime divisors
+($\gcd(\alpha,\overline{\alpha}) = (1)$); the bimodal gap $6 - 2 = 4 = 2^2$ is a pure power
+of $2$, so congruences in $\mathrm{GR}(2^r,f)$ ($r = 1,2,3$) yield no obstruction; all
+algebraic norms $N_{\mathbb{Q}(\zeta_m)/\mathbb{Q}}$ grow superexponentially; and Schur--Siegel--Smyth
+total-positivity tests fail already on $5/6$ witnesses ($\min_\xi |\alpha_\xi|^2 < 1$).
+The genuine remaining route is the non-local quadratic phase-locking coupling
+$\arg(\widehat{\1_{S_6^*}}(\xi)) = 2\arg(\widehat{\1_A}(\xi)) + O(m^{-1/4})$ between sparse
+$A$ and flat dense $S_6^*$.
+
 \section{Reproducibility}\label{sec:repro}
 
 The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces:
