@@ -225,4 +225,42 @@ M.~Kuwahara, \emph{Mechanized Sumset Reduction and Unconditional 1-Tiling Certif
 M.~Kuwahara, \emph{The Laguerre Master Theorem in Finite Abelian Groups}, repository \texttt{Erdos28/paper9/paper9.tex} and \texttt{Erdos28/CyclicLaguerre.lean} (2026).
 \end{thebibliography}
 
+\section{Sharpened $K = 9$ Closure and Four-Radius Elliptic Law for $1$-Tilings}
+
+\begin{theorem}[{Analytic Closure of $\alpha_0 > 5.012403$ for $K = 9$ in $1$-Tilings}]
+\label{thm:t1_tiling}
+Let $A = (2A_0) \cup (2A_1 + 1)$ be an asymptotic $1$-tiling ($r_{A_0,A_1}(m) = 1$
+for $m \ge m_0$) of regular growth $\alpha_0 \alpha_1 = 1$, satisfying
+$1 \le r_A(2m) \le 9$ for $m \ge m_0$. Then
+\[
+  \alpha_0 \;\le\; \alpha_0^{\max} \;=\; 5.012403110363\dots,
+\]
+shrinking the surviving $K = 9$ window from $[2.85, 5.55]$ to $[2.85, 5.012403]$.
+\end{theorem}
+
+\begin{proof}
+For any $r_0, r_1 \ge 0$ with $2 \le r_0 + r_1 \le 8$ and any $w_1 = s^2 \ge 1$,
+the exact identity
+$r_0^2 + w_1 r_1^2 = 10r_0 + (8w_1 + 2)r_1 - (w_1 + 1)r_0 r_1 - 16 - (r_0+r_1-2)(8-r_0-r_1) - (w_1-1)r_1(8-r_0-r_1)$
+coupled with $\E[r_0 r_1] = 1 + o(1)$ and weighted difference-set disjunction
+($\theta_0 + \theta_1 \le 1$, $c_{2B} = 17401/16000$) yields a gap strictly
+negative above the unique root $\alpha_0^{\max}$ of the exact rational quintic
+$256000000\,\alpha_0^5 - 4051168000\,\alpha_0^4 + 20123306801\,\alpha_0^3 - 32876512000\,\alpha_0^2 + 7891168000\,\alpha_0 - 512000000 = 0$
+(verified in \texttt{verify\_quartic\_phase.py}).
+\end{proof}
+
+\begin{theorem}[{Four-Radius Identity and Elliptic Cross-Scale Law}]
+\label{thm:t2_four_radius}
+For any asymptotic $1$-tiling and any $s_1, s_2, s_3, s_4 > 0$,
+\[
+  \frac{1}{2\pi}\int_0^{2\pi} f_0(e^{-s_1+i\theta}) f_1(e^{-s_2+i\theta})
+  \overline{f_0(e^{-s_3+i\theta}) f_1(e^{-s_4+i\theta})}\,d\theta
+  = f_0(e^{-(s_1+s_3)}) f_1(e^{-(s_2+s_4)}) + O(1).
+\]
+Setting $s_1 = s_3 = \kappa s$ and $s_2 = s_4 = s/\kappa$ ($\kappa \ge 1$) yields
+the off-pole elliptic law
+$\frac{1}{2\pi}\int_\Omega Y_0(\kappa s, \theta) Y_1(s/\kappa, \theta)\,d\theta
+= 1 - \frac{2}{\pi\kappa} K(1 - \kappa^{-4}) + o(1)$.
+\end{theorem}
+
 \end{document}

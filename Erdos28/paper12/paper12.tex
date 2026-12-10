@@ -232,4 +232,38 @@ of order $h$ satisfies unconditionally:
 \end{itemize}
 \end{theorem}
 
+\section{Quartic Platykurtic Phase Transition at $h = 6$ and Quartic Barriers}
+
+\begin{theorem}[{Quartic Phase Transition and Universal $27/32$ Ceiling}]
+\label{thm:q1_quartic}
+Let $R$ be any random variable on $\{1, 2, 3, 4\}$ with mean $\lambda = \E[R]$
+and variance $\operatorname{Var}(R) \ge c\lambda$ ($c \in [2/3, 1]$), and set
+$\lambda_0(c) := \frac{5 - c - \sqrt{(5-c)^2 - 16}}{2} \in [4/3, 2]$. Then:
+\begin{enumerate}
+\item $\kappa_4(R) \le -3(\lambda_0 - 4)(\lambda_0 - 1)(2\lambda_0^2 - 10\lambda_0 + 11)$,
+  with equality if and only if $R \in \{1, 4\}$ a.s.\ and $\lambda = \lambda_0(c)$.
+\item \emph{(Platykurtic phase transition at $h = 6$):}
+  $\kappa_4(R) < 0$ is forced if and only if $c > c_* := \frac{15 + 3\sqrt{3}}{22} \approx 0.918007$.
+  In particular, for every $h \ge 6$, the Laguerre floor $c_h \ge 19/20 = 0.95 > c_*$
+  unconditionally forces $\kappa_4(R_{h,A}) \le -1.191452 < 0$ for every asymptotic
+  basis with $1 \le R_{h,A} \le 4$.
+\item \emph{(Universal factorial-moment ceiling):}
+  $\E[R_{h,A}^{\underline{4}}]/\lambda_h^4 \le 8(\lambda_0(c_h)-1)/\lambda_0(c_h)^4 \le 27/32 = 0.84375 < 1$,
+  strictly broken below $27/32$ in $h = 3$ by Theorem~\ref{thm:k_chain_zeroreg}
+  ($c_3 \ge 0.67537357 > 2/3$).
+\end{enumerate}
+All rational identities are certified in \texttt{verify\_quartic\_phase.py}.
+\end{theorem}
+
+\begin{remark}[{Quartic Barriers XIV and XV}]
+Two quartic obstructions bound direct degree-$4$ attacks:
+(i) \emph{Barrier~XIV (Greedy $B_3[4]$):} the genuine $0$--$1$ greedy $B_3[4]$ set in $\N$
+already satisfies $\kappa_4(R_3) = -0.3793 < 0$ and $\E[R_3^{\underline{4}}]/\lambda_3^4 = 0.2758 < 0.5$,
+so any degree-$4$ refutation must use the lower bound $R_{h,A} \ge 1$ (e.g.\ via the
+witness $P_4(R) = (R-1)(R-2)(R-3)(R-4)$);
+(ii) \emph{Barrier~XV (Balanced $2a+2b$ Bessel Asymmetry):} regrouping $8$-tuples as
+$(a_1,a_2;b_3,b_4)$ vs.\ $(a_3,a_4;b_1,b_2)$ reproduces the exact same universal Bessel
+asymmetry constant $\frac{8}{\pi^4}\int_0^\infty K_0(s)^4\,ds = 2.23730\dots$.
+\end{remark}
+
 \end{document}
