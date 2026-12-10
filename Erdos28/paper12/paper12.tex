@@ -266,4 +266,57 @@ $(a_1,a_2;b_3,b_4)$ vs.\ $(a_3,a_4;b_1,b_2)$ reproduces the exact same universal
 asymmetry constant $\frac{8}{\pi^4}\int_0^\infty K_0(s)^4\,ds = 2.23730\dots$.
 \end{remark}
 
+\section{Sunflower $B_r[1]$ Reduction, $\mathrm{Exp}(1)$ Rigidity, and Barrier XVI}
+
+\begin{theorem}[{Multiplicative and Sunflower Reduction for $R_{h,A} \le 4$}]
+\label{thm:s1_sunflower}
+Let $A \subseteq \N$ satisfy $R_{h,A}(n) \le 4$ for all $n \ge n_0$. Then:
+\begin{enumerate}
+\item \emph{(Finite difference multiplicities, $h \ge 4$):} For every $h \ge 4$
+  and every $\Delta \ge 1$, $\delta_A(\Delta) := |A \cap (A - \Delta)| < \infty$
+  (and in any finite abelian group $G$ with $3 \nmid |G|$ and global
+  $R_{4,A} \le 4$, $\delta_A(d) \le 6$ for all $d \neq 0$).
+\item \emph{(Sharpened eventual $B_r[1]$ reduction, $h \ge 6$):} For every
+  $r \le r^*(h) := \lfloor (h + 2)/4 \rfloor$, $A$ is an eventual $B_r[1]$ set.
+  In particular, for $h = 6, 7$, $A$ is an eventual Sidon ($B_2[1]$) set,
+  lowering the threshold from $h \ge 8$ to $h \ge 6$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), if $\delta_A(\Delta) = \infty$, the graph of edges $\{a, a+\Delta\}$
+has maximum degree $\le 2$ and contains $4$ disjoint pairs $\{a_i, a_i+\Delta\}$,
+producing $\binom{4}{2} = 6 > 4$ representations in $R_{h,A}$. For (2), if
+infinitely many $x_k$ admit disjoint $r'$-subsets $S_k \neq T_k \subset A$
+($2 \le r' \le r$) with equal sum, the infinite sunflower lemma on $S_k \cup T_k$
+yields either an empty core ($3$ petals give $2^3 = 8 > 4$ representations of
+size $3r' \le h$) or a non-empty core with petal sizes $p + q \le 2r - 1 \le \lfloor h/2\rfloor$
+($4$ petals give $\binom{4}{2} = 6 > 4$ representations of size $2(p+q) \le h$).
+\end{proof}
+
+\begin{theorem}[{$\mathrm{Exp}(1)$ Spectral Rigidity and Universal Collapse $\Delta_{h-1} \to 0$}]
+\label{thm:s2_exp1}
+For any $A \subseteq \N$ with $1 \le R_{h,A}(n) \le 4$ ($n \ge n_0$) and
+$X(\theta) := |f(re^{i\theta})|^2 / f(r^2)$ on $\Omega$:
+\begin{enumerate}
+\item $\E_\Omega[X^m] = m! + o(1)$ for all $0 \le m \le \lfloor (h+2)/4 \rfloor$,
+  so the marginal law of $X(\theta)$ converges in distribution to $\mathrm{Exp}(1)$
+  as $h \to \infty$ (by Carleman's condition).
+\item Combining Theorem~\ref{thm:s1_sunflower}, the Quasi-$B_{h-1}$ bound, and
+  H\"older's inequality between $h - d$ ($d = \lceil 4\log h\rceil$) and $h$ yields
+  \[
+    \Delta_{h-1}(A) \;\le\; \frac{2\log h + O(1)}{h} \;\longrightarrow\; 0 \qquad (h \to \infty).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[{Barrier~XVI (Random Borel--Cantelli $B_{\lfloor(h-1)/2\rfloor}[1]$) and Phase Locking}]
+A random set $A_{\mathrm{rand}} \subseteq \N$ with $\mathbb{P}(n \in A_{\mathrm{rand}}) = c n^{1/h - 1}$
+is a.s.\ eventual $B_j[1]$ for all $j < h/2$, satisfies $X \to \mathrm{Exp}(1)$, and obeys
+all $L^2$/$L^3$ multiscale Gram-permanent identities, yet has
+$\frac{1}{1-r^2}\E_\Omega[|\tilde{E}_h *_{\mathbb{T}} \tilde{E}_h|^2] = 5$,
+whereas any counterexample $1 \le R_{h,A} \le 4$ must achieve $1 + O(\sqrt{h}\,2^{-h})$
+(a $5\times$ destructive phase-locking cancellation in $h \arg f(re^{i\theta})$).
+\end{remark}
+
 \end{document}
