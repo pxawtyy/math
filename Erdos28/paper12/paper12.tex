@@ -521,6 +521,111 @@ $|S|/M \le 2/\E[g_b^2]$ follows immediately from Markov's inequality on
 $\E[g_b] = 1$.
 \end{proof}
 
+\begin{theorem}[{Sidon Microscopic Variance Floor}]\label{thm:sidon_micro_var}
+Fix integers $h \ge 2$, $b \ge 1$, and set $L := hb$. Let $C_1, \dots, C_m \subseteq \{0, 1, \dots, b-1\}$
+be nonempty Sidon ($B_2[1]$) sets with cardinalities $k_j := |C_j| \ge 1$ and
+$k_{\max} := \max_{1 \le j \le m} k_j < L$, and put $\alpha := (L - k_{\max})/(L - 1) \in (0, 1]$.
+For each $h$-subset $I = \{j_1, \dots, j_h\} \in \binom{[m]}{h}$, let
+$F_I := 1_{C_{j_1}} * \dots * 1_{C_{j_h}}$ be the $h$-fold convolution on $\Z/L\Z$
+(which coincides with the $\Z$-convolution since $\operatorname{supp}(F_I) \subseteq [0, h(b-1)]$),
+with mean $\mu_I := \frac{1}{L}\prod_{j \in I} k_j$. Define the convex extension
+\[
+\Phi_h(x) \;:=\;
+\begin{cases}
+0, & 0 \le x \le h - 1,\\
+\binom{x}{h} = \frac{1}{h!}\prod_{r=0}^{h-1}(x - r), & x > h - 1.
+\end{cases}
+\]
+Then for every threshold $t \in (0, \alpha)$,
+\begin{equation}\label{eq:sidon_fano_general}
+\frac{1}{\binom{m}{h}}\sum_{|I|=h} \frac{\operatorname{Var}(F_I)}{\mu_I}
+\;\ge\; \frac{L - 1}{L}\,\frac{t^h}{\binom{m}{h}}\,\Phi_h\!\left(\frac{m(\alpha - t)^2}{2}\right).
+\end{equation}
+In particular:
+\begin{enumerate}
+\item[(a)] \emph{(Exact positivity threshold):} Whenever $m > 2(h-1)/\alpha^2$, the average
+microscopic Fano ratio is strictly positive (no $m$ Sidon clusters can achieve pairwise
+disjoint or mutually annihilating Fourier profiles).
+\item[(b)] \emph{(Uniform lower bound):} Taking $t = \alpha/3$ yields, for all $m \ge 9(h-1)/(2\alpha^2)$,
+\[
+\frac{1}{\binom{m}{h}}\sum_{|I|=h} \frac{\operatorname{Var}(F_I)}{\mu_I}
+\;\ge\; \frac{L - 1}{L}\left(\frac{2\alpha^3}{27}\right)^{\!h}
+\left(1 - \frac{9(h - 1)}{2\alpha^2 m}\right)^{\!h}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For each $j \in \{1, \dots, m\}$ and $\xi \in \Omega := (\Z/L\Z)\setminus\{0\}$,
+set $u_j(\xi) := |\widehat{1_{C_j}}(\xi)|^2 / k_j \ge 0$, and let $\E_\xi$ denote the
+uniform expectation over $\Omega$ ($|\Omega| = L - 1$). By Parseval's identity on $\Z/L\Z$,
+for every $I \in \binom{[m]}{h}$,
+\[
+\frac{\operatorname{Var}(F_I)}{\mu_I}
+\;=\; \frac{1}{\mu_I L^2}\sum_{\xi \in \Omega} \prod_{j \in I} |\widehat{1_{C_j}}(\xi)|^2
+\;=\; \frac{1}{L}\sum_{\xi \in \Omega} \prod_{j \in I} u_j(\xi),
+\]
+so summing over $|I| = h$ gives the exact identity
+\begin{equation}\label{eq:fano_eh}
+\frac{1}{\binom{m}{h}}\sum_{|I|=h} \frac{\operatorname{Var}(F_I)}{\mu_I}
+\;=\; \frac{L - 1}{L}\,\frac{1}{\binom{m}{h}}\,\E_\xi\big[e_h(u_1(\xi), \dots, u_m(\xi))\big].
+\end{equation}
+For each $j$, Parseval gives $\E_\xi[u_j] = (L - k_j)/(L - 1) \ge \alpha$. Moreover,
+since $C_j \subseteq [0, b-1]$ and $2(b - 1) < hb = L$, modular sums $a + a' \pmod L$ with
+$a, a' \in C_j$ suffer no wrap-around, so $C_j$ remains $B_2[1]$ in $\Z/L\Z$
+and its additive energy is $E_2(C_j) = 2k_j^2 - k_j$. Separating $\xi = 0$ yields
+\[
+\E_\xi[u_j^2]
+\;=\; \frac{L E_2(C_j) - k_j^4}{(L - 1)k_j^2}
+\;=\; 2 - \frac{L/k_j + k_j^2 - 2}{L - 1}
+\;<\; 2
+\qquad (\text{as } L \ge 2,\; k_j \ge 1).
+\]
+Fix $t \in (0, \alpha)$ and let $I_j(\xi) := \mathbf{1}_{\{u_j(\xi) \ge t\}}$ and
+$N_t(\xi) := \sum_{j=1}^m I_j(\xi) \in \{0, 1, \dots, m\}$. By Cauchy--Schwarz,
+\[
+\alpha - t \;\le\; \E_\xi[u_j] - t \;\le\; \E_\xi[u_j I_j]
+\;\le\; \sqrt{\E_\xi[I_j]\,\E_\xi[u_j^2]} \;<\; \sqrt{2\,\E_\xi[I_j]},
+\]
+whence $\E_\xi[N_t] = \sum_{j=1}^m \E_\xi[I_j] > m(\alpha - t)^2 / 2$.
+Since $u_j(\xi) \ge t I_j(\xi)$ pointwise and $e_h$ is coordinatewise non-decreasing on
+$\mathbb{R}_{\ge 0}^m$, we obtain
+\[
+e_h(u_1(\xi), \dots, u_m(\xi)) \;\ge\; t^h\, e_h(I_1(\xi), \dots, I_m(\xi))
+\;=\; t^h \binom{N_t(\xi)}{h} \;=\; t^h\, \Phi_h(N_t(\xi)).
+\]
+Now $\Phi_h$ is non-decreasing and convex on $[0, \infty)$: it vanishes on $[0, h-1]$ with
+right derivative $\Phi_h'((h-1)^+) = 1/h > 0$, and on $(h-1, \infty)$ we have
+$\Phi_h''(x) = \frac{1}{h!}\sum_{a \neq b}\prod_{r \neq a, b}(x - r) > 0$. Applying Jensen's
+inequality to $\Phi_h(N_t(\xi))$ and monotonicity of $\Phi_h$ gives
+\[
+\E_\xi\big[e_h(u_1, \dots, u_m)\big]
+\;\ge\; t^h\, \Phi_h(\E_\xi[N_t])
+\;\ge\; t^h\, \Phi_h\!\left(\frac{m(\alpha - t)^2}{2}\right),
+\]
+which combined with~\eqref{eq:fano_eh} proves~\eqref{eq:sidon_fano_general}.
+
+Part~(a) follows immediately by choosing any $t \in (0, \alpha - \sqrt{2(h-1)/m})$. For~(b),
+set $t = \alpha/3$ and $x := 2\alpha^2 m / 9 \ge h - 1$; since $(x - r)/(m - r) \ge (x - h + 1)/m$
+for every $0 \le r \le h - 1$, we have
+\[
+\frac{t^h\,\Phi_h(x)}{\binom{m}{h}}
+\;\ge\; \left(\frac{\alpha}{3}\right)^{\!h}\!\left(\frac{x - (h-1)}{m}\right)^{\!h}
+\;=\; \left(\frac{2\alpha^3}{27}\right)^{\!h}
+\left(1 - \frac{9(h-1)}{2\alpha^2 m}\right)^{\!h}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[{Elimination of Disjoint-Support $R$-Blocks for $h \ge 6$}]
+Combined with Theorems~\ref{thm:s1_sunflower} and~\ref{thm:coarse_graining},
+Theorem~\ref{thm:sidon_micro_var} closes the entire intermediate corridor $m \gg h$
+(all $R$-block models with $R \gg (5h)^h$, complementing Laguerre on major arcs $R = O_h(1)$)
+against any hot-block construction with individually flat convolutions $F_I$
+(de~Bruijn / disjoint Fourier supports). The sole remaining theoretical escape for $R$-blocks
+at $h \ge 6$ is destructive phase interference between multiple distinct cluster tuples
+$F_I, F_{I'}$ landing on the same hot block.
+\end{remark}
+
 \begin{remark}[{Strategic Implication for $h \ge 6$}]
 Theorem~\ref{thm:four_wave_wall} forces any bimodal counterexample ($J(X) \to 0$)
 away from $\pm 1/3$ to carry $\Omega(1)$ negative non-paired four-wave energy on $\mathcal{F}$,
