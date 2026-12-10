@@ -462,6 +462,65 @@ Conversely, Cauchy--Schwarz on $\mathcal{F}$ gives
 and substituting $\frac{1}{M}\sum_{\xi\in\mathcal{F}} Z(\xi)^h \ge (1-\eta)h!$ proves the final bound.
 \end{proof}
 
+\begin{theorem}[{Coarse-Graining Rigidity and Macroscopic Clustering}]\label{thm:coarse_graining}
+Fix $h \ge 2$ and let $A \subseteq \Z/M\Z$ have $|A| = K$ and
+$R_{h,A}(n) \le 4$ for all $n \in \Z/M\Z$. Set $\lambda_h := K^h/(h! M)$,
+$g_0 := (M/K) 1_A$, and $W := \lambda_h(g_0^{\circledast h} - 1)$ (where $\circledast$
+denotes normalized convolution on $\Z/M\Z$). For any smoothing scale
+$1 \le b \le M/h$, define $P_b := (M/b)1_{[0,b)}$, $g_b := P_b \circledast g_0$,
+$W_b := P_b^{\circledast h} \circledast W$, and
+$\delta_b := \max_{\xi \neq 0} |\widehat{W_b}(\xi)|^2 \le \max_{\xi \neq 0}|\widehat{W}(\xi)|^2 =: \delta$.
+Then:
+\begin{enumerate}
+\item[(a)] \emph{(Exact two-sided rigidity):}
+\[
+1 + \frac{\operatorname{Var}(W_b)}{\lambda_h^2}
+\left(\frac{\lambda_h^2}{\delta_b}\right)^{\!1-\frac{1}{h}}
+\;\le\; \E[g_b^2]
+\;\le\; \|g_b\|_\infty
+\;\le\; \left(\frac{4h}{\lambda_h}\right)^{\!1/h}\!\left(\frac{M}{b}\right)^{\!1-\frac{1}{h}}
++ \frac{(h-1)M}{Kb}.
+\]
+\item[(b)] \emph{(Forced macroscopic clustering):} Let $S := \{x \in \Z/M\Z :
+g_b(x) \ge \tfrac{1}{2}\E[g_b^2]\}$. Then
+\[
+\E[g_b \, 1_S] \;\ge\; \frac{\E[g_b^2]}{2\|g_b\|_\infty},
+\qquad
+\frac{|S|}{M} \;\le\; \frac{2}{\E[g_b^2]}.
+\]
+In particular, if $\operatorname{Var}(W_b) = \Omega(1)$ and $\delta = O(1/R)$ at scale
+$b = c M/R$ ($R \ll M/e^h$), then $\delta \ge \delta_b = \Omega_h(b/M)$ and a positive
+constant fraction $\Omega_h(1)$ of $A$ concentrates on a set $S$ of measure
+$O_h(R^{-(1-1/h)})$ (i.e., $O_h(R^{1/h})$ saturated clusters of width $b$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\widehat{W_b}(\xi) = \lambda_h \widehat{g_b}(\xi)^h$ holds identically for all
+$\xi \neq 0$ and $g_b \ge 0$ with $\E[g_b] = 1$, applying the proof of
+Proposition~\ref{prop:barrier_xviii}(a) to $(g_b, W_b)$ yields the first two inequalities
+of~(a). For the upper bound on $\|g_b\|_\infty$, fix $x \in \Z/M\Z$ and set
+$m := |A \cap (x - [0,b))|$. Every unordered $h$-subset of $A \cap (x - [0,b))$ sums into
+$hx - [0, h(b-1)]$, which has at most $hb \le M$ residues; since $R_{h,A} \le 4$,
+\[
+\frac{(m - h + 1)_+^h}{h!} \;\le\; \binom{m}{h} \;\le\; 4hb
+\;\implies\;
+m \;\le\; (4h!\,hb)^{1/h} + h - 1.
+\]
+Dividing by $Kb/M$ and substituting $K^h = \lambda_h h! M$ gives the final inequality of~(a).
+
+For~(b), set $t := \tfrac{1}{2}\E[g_b^2]$. Splitting into $S = \{g_b \ge t\}$ and
+$S^c = \{g_b < t\}$ gives
+\[
+\E[g_b^2]
+\;\le\; \|g_b\|_\infty\,\E[g_b\, 1_S] + t\,\E[g_b]
+\;=\; \|g_b\|_\infty\,\E[g_b\, 1_S] + \tfrac{1}{2}\E[g_b^2],
+\]
+whence $\E[g_b\,1_S] \ge \E[g_b^2]/(2\|g_b\|_\infty)$. The measure bound
+$|S|/M \le 2/\E[g_b^2]$ follows immediately from Markov's inequality on
+$\E[g_b] = 1$.
+\end{proof}
+
 \begin{remark}[{Strategic Implication for $h \ge 6$}]
 Theorem~\ref{thm:four_wave_wall} forces any bimodal counterexample ($J(X) \to 0$)
 away from $\pm 1/3$ to carry $\Omega(1)$ negative non-paired four-wave energy on $\mathcal{F}$,
