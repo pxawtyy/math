@@ -315,4 +315,37 @@ we have unconditionally:
 \end{enumerate}
 \end{theorem}
 
+\begin{proposition}[{Exact Mehler--Fock Moments, Single-Mode Closure, and Beta--Mellin Obstructions}]
+\label{prop:t5_zero_reg_cert}
+In the Gamma-$p$ ($p \to \infty$) Beta--Mellin framework with $s = (g_0+g_1)/2$,
+$h = (g_0-g_1)/2$, $S = d_0(s *_\beta s)$, $H = d_0(h *_\beta h)$, $C = d_0(s *_\beta h) = C_0 + C_1$:
+\begin{enumerate}
+\item \emph{(Exact odd-integer moments and Hilbert margin):}
+  The moments $\nu_k := \langle \sigma_0, (4\tau^2)^k K_0 \sigma_0 \rangle$ are exact odd integers
+  $(\nu_0,\dots,\nu_8) = (1,1,3,23,371,10515,461869,28969177,2454072147)$, with
+  $\eta_3^2 = \langle \sigma_0, (1 - f_3)^2 K_0 \sigma_0 \rangle = 341/18496$.
+  For $K_\theta = (1-\theta)K_{\mathrm{sph}}^{(3)} + \theta K_0$, completing the square gives
+  the exact universal margin $\mathrm{NET}(K_{3/5}) \ge 263/8670 > 0.030334$, and a Sturm-certified
+  degree-$4$ majorant $P(x) \ge 1/f_{2/5}(x)$ on $[0,\infty)$ yields
+  $\mathrm{NET}(K_{2/5}) \ge 0.046768381006$ (all certified zero-\texttt{float64} in
+  \texttt{Erdos28/certificates/verify\_tiling\_zero\_reg.py}).
+\item \emph{(Exact single-mode antiphase closure):}
+  Unconditionally, $\E[H^2] \le \E[C^2]$ and $d_0\langle \sigma_0, K_0 \bar{\nu}_h\rangle = \E[C_0^2]$.
+  For any single-mode antiphase perturbation at any frequency $\omega > 0$, all complex Gamma
+  factors cancel identically to
+  \[
+    \Gamma_{\mathrm{sign}}(\omega)
+    = \frac{\overline{\mathcal{M}(0,\omega)}\,\mathcal{M}(2\omega,-\omega)\,\mathcal{M}(\omega,\omega)}{\mathcal{M}(0,2\omega)}
+    = \frac{\sinh(\pi\omega)}{\pi\omega\cosh^2(\pi\omega)} > 0,
+  \]
+  forcing $\E[C_0^2] - \E[C^2] < 0$ and closing $K = 9$ for all single-mode $1$-tilings without regularity.
+\item \emph{(Exact multi-harmonic obstructions):}
+  For general asymmetric multi-harmonic pairs $(g_0, g_1 \ge 0)$ satisfying $g_0 *_\beta g_1 \equiv 1$
+  (equivalently $(\tilde{r}_0 *_{\mathrm{unif}} \tilde{r}_1)(y) \equiv 1$), two pure stability
+  inequalities fail: (i) $V_1/V_0$ can be arbitrarily large (e.g.\ $V_1/V_0 = 625$ even under
+  $2 \le m_0\tilde{r}_0 + m_1\tilde{r}_1 \le 8$), and (ii) $\E[C_0^2] - \E[C^2]$ can be strictly
+  positive ($\approx +0.10\,\operatorname{Var}(S)$) for multi-harmonic profiles.
+\end{enumerate}
+\end{proposition}
+
 \end{document}
