@@ -1174,6 +1174,56 @@ each pair satisfies $(B_\eta c)_{t_0} \neq 0$, hence $M_\eta c \neq 0$. Finally,
 $\varepsilon \in \{0,1\}^{2^a}$ and $p \neq 2$, $m$-antiperiodicity forces $\varepsilon \equiv 0$.
 \end{proof}
 
+\begin{theorem}[$\zeta$-Shift Ramification Survival for $M = 2^a$]\label{thm:zeta_shift_ramification}
+Let $p \ge 3$ be prime, $a \ge 2$, $M := 2^a$, $m := 2^{a-1}$, $\zeta \in \overline{\mathbb{F}}_p^\times$ a primitive $M$-th root of unity, and $R \in \overline{\mathbb{F}}_p(x)$ with $R(-x) \not\equiv R(x)$. Let $Z(\varepsilon) := \{t \in \{0,\dots,M-1\} : \varepsilon_t = 0\}$, and assume either $Z(\varepsilon) = \emptyset$ (zero-free) or $Z(\varepsilon)$ has a single parity ($Z_{\mathrm{even}} = \emptyset$ or $Z_{\mathrm{odd}} = \emptyset$, covering all $1$-zero patterns such as $(1,1,1,1,1,1,1,0)$). For any $\alpha \in T(\beta_0)$ at depth $n \ge a$ such that $\alpha, \zeta\alpha$ and their square roots are not poles of $R(\zeta^r x)$, and any $r \ge 0$, if $g_0, \dots, g_{M-1} \in L_r(\gamma) := \overline{\mathbb{F}}_p(((x-\gamma)^{1/2^r}))$ at all four square roots $\gamma$ of $\alpha$ and $\zeta\alpha$, then $g_0, \dots, g_{M-1} \in L_r(\alpha)$. Thus no ramification branch of index $> 2^r$ can be annihilated at depth $n + 1 \ge a + 1$.
+\end{theorem}
+
+\begin{proof}
+Write $f(x) = \sum_{t=0}^{M-1} f_t(x)$ ($f_t$ supported on $n \equiv t \pmod M$), $h_t := \varepsilon_t f_t + \varepsilon_{t+m} f_{t+m}$, and $k_t := \varepsilon_t f_t - \varepsilon_{t+m} f_{t+m}$. Since $g_j(x)^2 + \sum_{t=0}^{m-1}\omega^{jt} h_t(x^2) = R(\zeta^j x)$ with $W = (\omega^{jt}) \in \mathrm{GL}_m(\overline{\mathbb{F}}_p)$ and $\zeta\alpha \in T(\beta_0)$ at depth $n \ge a$, inverting $W$ yields $h_t(y), h_t(\zeta y) \in L_r(\alpha)$. By the exact shift identity $h_t(\zeta y) = \zeta^t k_t(y)$, we also get $k_t \in L_r(\alpha)$, whence $f_t \in L_r(\alpha)$ for all $t \notin Z(\varepsilon)$ (closing $Z(\varepsilon) = \emptyset$ immediately). If $Z_{\mathrm{even}} = \emptyset$ (and symmetrically for $Z_{\mathrm{odd}} = \emptyset$), then $E_j := \frac{1}{2}(g_j + g_{j+m}) = \sum_{u=0}^{m-1}\omega^{ju} f_{2u} \in L_r(\alpha)$ for all $j$. From $4\zeta^j E_j O_j = g_j^2 - g_{j+m}^2 = \Delta_j \in L_0(\alpha)^\times$ (since $R(-x) \not\equiv R(x)$), dividing in the field $L_r(\alpha)$ gives $O_j = \Delta_j/(4\zeta^j E_j) \in L_r(\alpha)$, and inverting $(\omega^{ju})$ yields $f_{2u+1} \in L_r(\alpha)$ for all $u$, hence $g_0, \dots, g_{M-1} \in L_r(\alpha)$.
+\end{proof}
+
+\subsection{General $\sigma$-Generation Theory in Case~II for $M = 2M_{\mathrm{odd}}$ ($M_{\mathrm{odd}} \ge 3$)}
+\label{subsec:m2odd-case2}
+
+Let $M = 2m$ with $m = M_{\mathrm{odd}} \ge 3$ odd and $p \nmid 2m$, and fix a primitive $m$-th root of unity $\zeta \in \overline{\mathbb{F}}_p^\times$. Put $u_j(x) := f(\zeta^j x)$, $v_j(x) := f(-\zeta^j x)$, $R_j^\pm := R(\pm \zeta^j x)$, and $D_j(x) := R_j^+ - R_j^- \in K := \overline{\mathbb{F}}_p(x)$ for $j \in \mathbb{Z}/m\mathbb{Z}$. Let $K_\sigma := K(f(x^{2^n}) : n \ge 0)$, $F := \overline{K_\sigma}$, $\mathcal{E} := F \cdot E(x)$, and $\mathcal{E}_2 := F \cdot E(x^2)$. Write $a_r := \hat{\varepsilon}(\zeta^r)$, $b_r := \hat{\varepsilon}(-\zeta^r)$, $\alpha_r := \frac{a_r + b_r}{2}$, $\beta_r := \frac{a_r - b_r}{2}$, and let $S := \{r \in \mathbb{Z}/m\mathbb{Z} : (\alpha_r, \beta_r) \neq (0,0)\}$.
+
+\begin{theorem}[Automorphism Closure, Subgroup Structure, and Non-Pure $|S'|=2$ Collapse (Theorems~M1--M2)]
+\label{thm:M1M2}
+For every $M = 2m$ ($m \ge 3$ odd, $p \nmid 2m$) and $\varepsilon \neq 0$:
+\begin{enumerate}
+  \item $\sigma(F) = F$ is a field automorphism of $F$, and $\tau : x \mapsto -x$ satisfies $\tau(F) = F$.
+  \item $H_F := \{j \in \mathbb{Z}/m\mathbb{Z} : u_j(x) \in F\}$ is a subgroup of $\mathbb{Z}/m\mathbb{Z}$, with $j \in H_F \iff \rho_j(F) = F \iff u_j, v_j \in F \iff L_j(x^2) \in F$. For every prime $m \ge 3$, either $H_F = \mathbb{Z}/m\mathbb{Z}$ or $H_F = \{0\}$.
+  \item Assume $D_r(x)/D_{r'}(x) \notin \overline{\mathbb{F}}_p$ ($r \not\equiv r' \pmod m$). Whenever $j \in H_F$ has $|(2j + S) \setminus H_F| = 2$ with both $\alpha|_{S'_j} \neq 0$ and $\beta|_{S'_j} \neq 0$, one has $S'_j \subseteq H_F$. For prime $m \ge 3$, this closes all non-pure patterns with $|S| = 2$, and with $|S| = 3$ and $0 \in S$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $\overline{K_\sigma^{(n)}} \subseteq \overline{E(x)}$ has finite transcendence degree over $\overline{K}$ preserved by $\sigma$, $\sigma(F) = F$; similarly $\tau(F) = F$. (2) $j \in H_F \implies \rho_j(K_\sigma) \subseteq F \implies \rho_j(F) = F$, so $H_F \le \mathbb{Z}/m\mathbb{Z}$. (3) Applying $\tau$ to $L_j(x^2) \in F$ in $T_k = u_k(x^2)+v_k(x^2)$ yields two independent equations in $(T_{r_1}, T_{r_2})$ (unless $D_{r_1}/D_{r_2} \in \overline{\mathbb{F}}_p$), forcing $T_{r_1}, T_{r_2} \in F$.
+\end{proof}
+
+\begin{theorem}[Universal Weight-$1$ and Weight-$2$ $\sigma$-Generation (Theorem~M4)]
+\label{thm:M4-wt2}
+Let $M = 2m$ ($m \ge 3$ odd, $p \nmid 2m$), $R(x) \in K$ not even, and $w(\varepsilon) := |\{r \in \mathbb{Z}/M\mathbb{Z} : \varepsilon_r \neq 0\}|$. If $w(\varepsilon) = 1$, or if $w(\varepsilon) = 2$ with nonzero entries $\varepsilon_{r_1}, \varepsilon_{r_2}$ satisfying $\gcd(r_1 - r_2, m) = 1$, then $E(x) \subseteq F$ unconditionally.
+\end{theorem}
+
+\begin{proof}
+For $w(\varepsilon) = 1$, $L_j(x^2) = \zeta^{2jr_0} L_0(x^2) \in F$. For $w(\varepsilon) = 2$, setting $W := \varepsilon_{r_1} f_{r_1}(x^2)$ gives $L_j(x^2) = A_j W + B_j$ with $A_j = \zeta^{2jr_1} - \zeta^{2jr_2} \neq 0$ and $B_j = \zeta^{2jr_2} L_0(x^2) \in F$. If $W \notin F$, Kummer linear independence over the UFD $F[W]$ forces a simple zero collision $z_j^+ = z_{j'}^{\delta'}$ ($j' \neq j$), solving $C_{j,j'} L_0(x^2) = A_{j'} R_j^+ - A_j R_{j'}^{\delta'} \in K$ with $C_{j,j'} \neq 0$, whence $f(x)^2 = R(x) - L_0(x^2) \in K$, contradicting Theorem~G.
+\end{proof}
+
+\begin{theorem}[Dynamic Classification of $1$-Dimensional Counterexamples (Theorem~M3)]
+\label{thm:M3-dyn}
+Let $M = 2m$ ($m \ge 3$ odd, $p \nmid 2m$) and assume $H_F = \{0\}$ with $d := \operatorname{tr.deg}_F \mathcal{E} \ge 1$.
+\begin{enumerate}
+  \item For every discrete valuation $\nu$ of $\mathcal{E}/F$ restricting to $w = \nu|_{\mathcal{E}_2}$, $e(\nu \mid w) \in \{1, 2\}$ and $2 M_0(\nu) \le M_1(\nu) = e(\nu \mid w) M_0(w \circ \sigma) \le 2 M_0(w \circ \sigma)$. If $C(\eta) := (a_{k-2j} + \eta_k b_{k-2j})_{0 \le j \le m-1,\, 1 \le k \le m-1}$ has full column rank $m - 1$ for all $\eta \in \{\pm 1\}^{m-1}$, then $[\mathcal{E} : \mathcal{E}_2] \ge 2$ in every dimension $d \ge 1$.
+  \item If $d = 1$, then $D := [\mathcal{E} : \mathcal{E}_2] \in \{2, 4\}$ and $g(C) = 0$ ($\mathcal{E} = F(w)$ is rational).
+  \item For $d = 1$ and $D = 2$, $S_{\mathrm{poles}} \subseteq \{0, \infty\}$ and $t_j(x) = c_j w^{n_j}$ (pure monomials); in the equal-exponent case $|n_1| = \dots = |n_{m-1}|$, the resulting overdetermined projective system in $\mathbb{P}^{m-2}$ is inconsistent (for $m = 5$, Gr\"obner basis $[1]$ for all $16/16$ sign vectors in \texttt{Erdos28/certificates/verify\_paper5\_m10.py}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Follows from $u_j^2 = R_j^+ - L_j(x^2)$ and tame Kummer inertia $e(\nu \mid w) \in \{1, 2\}$; if $\mathcal{E} = \mathcal{E}_2$, backward iteration $\nu \circ \sigma^{-n}$ produces a valuation with $M_0 = 0 < M_1$, yielding a nonzero vector in $\ker C(\eta)$. (2) At a global maximum $P_*$ of $M_0$, $e(P_* \mid Q_*) = 2$, so Riemann--Hurwitz forces $g(C) = 0$ and $D \in \{2, 4\}$. (3) Summing $2 M_0(P) \le e(P) M_0(f(P))$ over $\mathbb{P}^1$ forces complete invariance $f^{-1}(S_{\mathrm{poles}}) = S_{\mathrm{poles}}$, whence $S_{\mathrm{poles}} \subseteq \{0, \infty\}$ and $t_j = c_j w^{n_j}$.
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
