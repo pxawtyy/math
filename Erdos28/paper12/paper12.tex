@@ -2079,6 +2079,209 @@ $\big(\frac{c_0 - o_N(1)}{2 C_\chi} K_0 M L\big)^2 \le \big(M\sum_{j\in\mathcal{
 \big(\frac{12 C_{\mathrm{St}}}{s^{3/2}} K_0 M L\big)$. Dividing by $2K_0 L = |B|^2/M$ yields~\eqref{eq:block_var_explosion}.
 \end{proof}
 
+\subsection{The Cantor-Block Balance Barrier and Barrier~XX (Non-Block-Localized Regime~II)}
+\label{subsec:q3_b20_cantor}
+
+Theorem~\ref{thm:q3_stanley} closes the entire piecewise-localized Regime~II corridor
+$e^{-1.39 h} \lesssim \alpha_{\mathrm{block}} \lesssim e^{-h}$ for every basis $A$ whose
+$m$-fold sumset $B = mA'$ is balanced at scale $L \asymp \sqrt{N}$. Two natural questions arise:
+(1) can the single-scale cap $r_B(n) \le 4K_0$ together with Laguerre Spectral Excision eliminate
+the block-balance hypothesis $\sum_j |B_j|^2 / (|B|^2/M) \le O(1)$? and
+(2) what structure remains beyond spatially localized blocks? We resolve both questions via two
+sharp barriers.
+
+\begin{proposition}[Cantor-Block Balance Barrier at Scale $L \asymp \sqrt{N}$]
+\label{prop:cantor_block_barrier}
+Let $h = 2m \ge 6$ be even, $K_0 = \binom{2m}{m}$, and $N = M L$ with $L \asymp \sqrt{N}$.
+\begin{enumerate}
+  \item[\emph{(1)}] \textbf{(Fej\'er--Laguerre coarse-graining bound)}
+  Using the Fej\'er triangle kernel $\Delta_{2L}(n) = (1 - |n|/(2L))_+$ (which satisfies
+  $\Delta_{2L}(a-b) \ge 1/2$ on $J_j \times J_j$), Parseval's identity and the Laguerre Spectral
+  Excision bound $\int_{\Omega \cap \{|\xi| \le R/L\}} |w(\xi)|^4\,d\xi = K_0 \int_{|\xi|\le R/L}|v(\xi)|^2\,d\xi
+  \le 1 + o_N(1)$ yield
+  \[
+    \frac{\sum_{j=0}^{M-1} |B_j|^2}{|B|^2 / M}
+    \;\le\; 4 + O\!\left(\sqrt{\frac{M}{K_0}}\right).
+  \]
+  \item[\emph{(2)}] \textbf{(Sharpness via Cantor-block $m$-fold sumsets)}
+  At a single scale $N = ML$, neither $K_0 \le (B*B)(n) \le 4K_0$, nor $\operatorname{Var}_{|\xi|\le 1/L}(B*B)=0$,
+  nor $B = mA_N$ forces $\sum_{j=0}^{M-1} |B_j|^2 / (|B|^2/M) = O(1)$. Indeed, if $A_N \subset [0, N]$
+  is supported on $Q = \Theta(M^{1/h})$ blocks of length $L$ (each containing $\Theta(L^{1/h})$ elements)
+  whose $h$-fold block-index sumset is a flat basis of $\{0,\dots,M-1\}$, then $|A_N| \asymp N^{1/h}$,
+  $B = mA_N$ is supported on $M_1 = Q^m = \Theta(\sqrt{M})$ blocks with $|B_j| \asymp \sqrt{2K_0 L}$,
+  $B*B$ is flat on scale $L$ ($\operatorname{Var}_{|\xi|\le 1/L}(B*B) = 0$), and
+  \[
+    \frac{\sum_{j=0}^{M-1} |B_j|^2}{|B|^2 / M} \;=\; \Theta(\sqrt{M}) \;\longrightarrow\; \infty.
+  \]
+\end{enumerate}
+Hence removing the scale-$L$ balance hypothesis in Theorem~\ref{thm:q3_stanley} genuinely requires
+multiscale coupling of $A$ across scales $x \in [L, N]$.
+\end{proposition}
+
+\begin{proposition}[Barrier~XX: Residue-Class / Spatially Homogeneous Regime~II Realization]
+\label{prop:barrier20}
+Let $h = 2m \ge 6$ be even, $K_0 = \binom{2m}{m}$, and $\alpha_0 := \frac{1}{K_0}(2/e)^h \le \sqrt{2h}\,e^{-h}$.
+For $N = M L$ with $M = \lfloor \alpha_0^{1/2}\sqrt{N}\rfloor$ and $L = \lceil \alpha_0^{-1/2}\sqrt{N}\rceil$,
+partition $\mathbb{Z}/N\mathbb{Z}$ into the $M$ residue classes $E_j := \{Mt + j : 0 \le t < L\}$
+($0 \le j < M$), and define $X(Mt + j) := 3\mathbf{1}_{\{t\theta_j\} \in [-1/6, 1/6]} - 1 \in \{-1, +2\}$
+with generic (Sidon-separated) frequencies $\theta_0, \dots, \theta_{M-1} \in \mathbb{T}$.
+Then $X^2 = X + 2$ identically, and its phase-doubled completion $B = B_0 + B_{\mathcal{W}} + B_{\mathcal{P}}$
+(constructed as in Proposition~\ref{prop:barrier19}) satisfies:
+\begin{enumerate}
+  \item[\emph{(1)}] \textbf{(Complete spatial homogeneity)}
+  Every residue class $E_j$ is uniformly distributed across every spatial interval $I_s$ of length $L$,
+  so $\max_{\theta \neq 0} |\widehat{X\mathbf{1}_{I_s}}(\theta)|/L = O(M^{-1/2}) \to 0$, completely
+  evading Theorem~\ref{thm:q3_stanley} and Theorem~\ref{thm:q3_quad}(3);
+  \item[\emph{(2)}] \textbf{(Dispersed coset spectrum passing Q3-E and Q3-Cascade)}
+  The spectral peak set $\mathcal{P} = \bigcup_{j=0}^{M-1} \big(\frac{\theta_j}{M} + \frac{1}{M}\mathbb{Z}/\mathbb{Z}\big)$
+  (width $1/N$ per atom) has Haar measure $|\mathcal{P}|/N = M^2/N = \alpha_0 \le \sqrt{2h}\,e^{-h}$
+  and additive energy
+  \[
+    \frac{E(\mathcal{P})}{|\mathcal{P}|^3} \;\le\; \frac{2}{M} \;=\; \frac{2}{\sqrt{\alpha_0 N}}
+    \;\longrightarrow\; 0 \qquad (N \to \infty),
+  \]
+  satisfying Theorem~\ref{thm:q3_energy} for every $h$, while simultaneously realizing
+  $\|w_{\mathcal{P}}\|_{L^2}^2 \le (2/e)^m$, $\operatorname{Var}(B_{\mathcal{W}}*B_{\mathcal{W}})/K_0^2 \le 2/K_0$,
+  $J_{\mathrm{4W}}(\mathcal{P}^c) \to -8$, and $J_{\mathrm{4W}}(\mathcal{P}) \to +2$.
+\end{enumerate}
+An explicit zero-float64 witness at $N = 270$ ($M = 3, L = 90, K_0 = \binom{4}{2} = 6$,
+$|\mathcal{P}|/N = 26/135$) with $\delta_w \le 0.93382 < 1$, $\operatorname{Var}(r_{B_{\mathcal{W}}})/K_0^2 \le 0.0018164 \le 2/K_0$,
+$J_{\mathrm{4W}}(\mathcal{P}^c) \le -4.5948 < 0$, $J_{\mathrm{4W}}(\mathcal{P}) \ge 0.25437 > 0$,
+$\min_n B(n) \le -0.96298 < 0$, and spatial suppression $\ge 1.9405\times$ relative to Barrier~XIX
+is certified in \texttt{verify\_q3\_b20\_cantor.py} (\texttt{[C1]--[C4]}).
+\end{proposition}
+
+\subsection{Unified Elimination of All 1D Bohr / Progression Regime~II Partitions (Barrier~XX) and the Multiscale $B_r[1]$ Cantor-Block Barrier}
+\label{subsec:q3_bohr1d}
+
+Barrier~XX (Proposition~\ref{prop:barrier20}) evades the spatial-interval formulation of
+Theorem~\ref{thm:q3_stanley} by localizing the $M$ frequencies $\theta_0,\dots,\theta_{M-1}$ onto
+the $M$ residue classes $E_j = \{Mt + j : 0 \le t < L\}$ rather than spatial intervals. We now
+show that physical non-negativity $B \ge 0$, $B = mA'$, and $B*B \le 4K_0$ \emph{also} shatter
+Barrier~XX---and, uniformly, every 1D Bohr / arithmetic-progression partition $\pi_q$ of
+$\mathbb{Z}/N\mathbb{Z}$---via a modular wrap-around version of Stanley's antichain bound.
+
+\begin{theorem}[Theorem~Q3-Bohr-1D: Unified Obstruction to All 1D Bohr and Residue-Class Regime~II Realizations]
+\label{thm:q3_bohr1d}
+Let $h = 2m \ge 18$ be even, $K_0 := \binom{2m}{m}$, and suppose $A \subseteq \mathbb{N}$ satisfies
+$1 \le R_{2m,A}(n) \le 4$ for all $n \ge n_0$. For $N = M L$ with $M = \Theta_h(\sqrt{N})$, let
+$q \in (\mathbb{Z}/N\mathbb{Z})^\times$ be any dilation (or let $q = L$ for exact residue classes
+modulo $M$), and partition $\mathbb{Z}/N\mathbb{Z}$ into the $M$ 1D Bohr cells
+\[
+  E_j^{(q)} \;:=\; \begin{cases}
+    \{n \in \mathbb{Z}/N\mathbb{Z} : n \equiv j \pmod M\}, & \text{exact residue-class case } (q = L), \\
+    \{n \in \mathbb{Z}/N\mathbb{Z} : qn \bmod N \in [jL, (j+1)L)\}, & \text{general 1D Bohr case } q \in (\mathbb{Z}/N\mathbb{Z})^\times.
+  \end{cases}
+\]
+Write $B = R_{m, A_N} = \sum_{j=0}^{M-1} B_j^{(q)}$ with $B_j^{(q)} := B \mathbf{1}_{E_j^{(q)}} \ge 0$,
+and let $b_j^{(q)}(t)$ ($0 \le t < L$) be its coordinates along the progression $E_j^{(q)}$.
+Suppose $(B*B)\mathbf{1}_{E_s^{(q)}}$ exhibits Regime~II oscillations along each cell $E_s^{(q)}$
+at $1/L$-separated frequencies $\theta_0,\dots,\theta_{M-1} \in \mathbb{T}$ with amplitude $\ge c_0 K_0 L$
+(with smooth cutoff $\|\hat{\chi}\|_{L^1} \le C_\chi$ in the general case, and $C_\chi = 1$ with
+zero boundary error in the exact residue-class case). Set $s := \lfloor h/9\rfloor \ge 2$ and
+$q_0 := 2s$ ($q_0/h \le 2/9 < 1/4$). Then for all sufficiently large $N$:
+\begin{enumerate}
+  \item[\emph{(1)}] \textbf{(Vanishing contaminated cell mass)}
+  Letting $\mathcal{J}_{\mathrm{contam}}^{(q)}$ denote the cells $j$ whose double $2j \bmod M$
+  meets any $2m$-sum $\sum U$ ($U \in \binom{A_N}{2m}$) having fewer than $q_0$ elements in pairwise
+  distinct cells (resp.\ $L$-separated residues in $qA_N \bmod N$), we have
+  $|\mathcal{J}_{\mathrm{contam}}^{(q)}| = O_h(N^{q_0/h})$, $\max_j |b_j^{(q)}| \le \sqrt{8 K_0 L}$, and
+  \[
+    \frac{\sum_{j \in \mathcal{J}_{\mathrm{contam}}^{(q)}} |b_j^{(q)}|}{|B|}
+    \;=\; O_h\!\left(N^{-1/36}\right) \;\longrightarrow\; 0.
+  \]
+  \item[\emph{(2)}] \textbf{(Modular Stanley antichain cap on clean cells)}
+  For every clean cell $j \in \mathcal{J}_{\mathrm{clean}}^{(q)}$ and every $n$ in the doubled cell,
+  \begin{equation}
+  \label{eq:mod_stanley_cap}
+    r_{B_j^{(q)}}(n) \;\le\; \frac{4 C_{\mathrm{mod}}}{\sqrt{s}}\,K_0,
+    \qquad
+    E(b_j^{(q)}) \;\le\; \frac{4 C_{\mathrm{mod}}}{\sqrt{s}}\,K_0 |b_j^{(q)}|^2,
+  \end{equation}
+  where $C_{\mathrm{mod}} > 0$ is an absolute constant ($H_{\mathrm{mod}}(m,s) \le 0.942809\,s^{-1/2}$
+  for $s \le 10$ and $\le (\sqrt{3/\pi} + o(1))s^{-1/2}$ as $s \to \infty$).
+  \item[\emph{(3)}] \textbf{(Unconditional cell-variance explosion and elimination of Barrier~XX)}
+  For the general 1D Bohr partition $\pi_q$ (resp.\ exact residue classes mod $M$),
+  \begin{equation}
+  \label{eq:bohr1d_explosion}
+    \frac{\sum_{j \in \mathcal{J}_{\mathrm{clean}}^{(q)}} |b_j^{(q)}|^2}{|B|^2 / M}
+    \;\ge\; \frac{c_0^2}{96 C_\chi^2 C_{\mathrm{mod}}}\,\sqrt{s} - o_N(1)
+    \qquad
+    \left(\text{resp.\ } \ge \frac{c_0^2}{24 C_{\mathrm{mod}}}\,\sqrt{s} - o_N(1)\right).
+  \end{equation}
+  In particular, for every basis $A$ whose $m$-fold sumset $B = mA'$ is balanced across the cells
+  $E_j^{(q)}$ ($\sum_j |b_j^{(q)}|^2 \le C_{\mathrm{bal}} |B|^2/M$), both Barrier~XIX ($q=1$) and
+  Barrier~XX ($q=L$)---and every 1D Bohr / progression Regime~II realization---are impossible for all
+  sufficiently large $h$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We give the proof in the exact residue-class case $E_j = \{Mt + j\}$ (the general case
+$q \in (\mathbb{Z}/N\mathbb{Z})^\times$ follows identically after applying the automorphism
+$x \mapsto qx \bmod N$ of $\mathbb{Z}/N\mathbb{Z}$, with the smooth window $\chi_s$ and carry
+factor~$2$ as in Theorem~\ref{thm:q3_stanley}).
+
+\emph{(1)} Since $B^{(j)}*B^{(j)}$ is supported inside the single residue class $2j \bmod M$
+(at most $2L$ integers in $[0, 2N]$) and $r_{B^{(j)}}(n) \le r_B(n) \le 4K_0$, we have
+$|b_j|^2 = \sum_{n \equiv 2j \pmod M} r_{B^{(j)}}(n) \le 8 K_0 L$. Because $|A_N| = k \asymp_h N^{1/h}$,
+$A_N$ occupies at most $k$ residue classes modulo $M$; choosing $< q_0$ of them and assigning the
+$2m$ elements of $U$ fixes $\sum U \bmod M$ to at most $q_0^h k^{q_0} = O_h(N^{q_0/h})$ values.
+Hence $|\mathcal{J}_{\mathrm{contam}}| = O_h(N^{q_0/h})$ and
+$\sum_{j \in \mathcal{J}_{\mathrm{contam}}} |b_j|/|B| = O_h(N^{q_0/h}/\sqrt{M}) = O_h(N^{-1/36}) \to 0$.
+
+\emph{(2)} Fix a clean residue class $j \in \mathcal{J}_{\mathrm{clean}}$ and $n \equiv 2j \pmod M$,
+and let $U \in \binom{A_N}{2m}$ be any of the $R_{2m,A'}(n) \le 4$ representations of $n$.
+By cleanliness, $U$ contains $2s = q_0$ elements with pairwise distinct residues modulo $M$.
+Lift these $2s$ residues to their unique integer representatives
+$0 \le \tilde{u}_1 < \tilde{u}_2 < \dots < \tilde{u}_{2s} < M$.
+For any $a \in \{1, \dots, 2s - 1\}$ and any target residue $c \bmod M$, the integer sum
+$\sum_{i \in S_0} \tilde{u}_i$ of an $a$-subset $S_0 \subset \{1,\dots,2s\}$ lies in $[0, aM)$,
+so $\sum_{i \in S_0} \tilde{u}_i \equiv c \pmod M$ holds only for the $a$ integer lifts
+$c + tM$ ($0 \le t < a$). For each fixed integer lift $c + tM$, the valid $a$-subsets $S_0$ form
+an antichain in Young's lattice $L(a, 2s - a)$ (since strict componentwise dominance increases
+$\sum \tilde{u}_i$ by at least~$1$), of size at most $M(a, 2s - a) = [q^{\lfloor a(2s-a)/2\rfloor}]\binom{2s}{a}_q$
+by Stanley's theorem~\cite{Stanley1980}. Replacing $S_0$ by its complement gives the symmetric cap
+$(2s - a)M(a, 2s - a)$, hence at most $\min\big(\binom{2s}{a},\, \min(a, 2s-a)M(a, 2s-a)\big)$
+valid splits for each $a$ (verified exhaustively across 43 modular configurations in
+\texttt{verify\_q3\_bohr1d.py}, \texttt{[B3]}). Averaging against the hypergeometric weights
+$\binom{2m-2s}{m-a}/\binom{2m}{m}$ yields $H_{\mathrm{mod}}(m,s) \le C_{\mathrm{mod}} s^{-1/2}$
+(\texttt{verify\_q3\_bohr1d.py}, \texttt{[B1]}), proving~\eqref{eq:mod_stanley_cap}.
+
+\emph{(3)} For $B_{\mathrm{clean}} = \sum_{j \in \mathcal{J}_{\mathrm{clean}}} B^{(j)}$, modular
+convolution modulo $M$ is exact with zero carry error:
+$\sum_t (B_{\mathrm{clean}}*B_{\mathrm{clean}})(Mt + s)e^{2\pi i t\theta_s}
+= \sum_j e^{2\pi i \epsilon_{j,s}\theta_s}\widehat{b_j}(\theta_s)\widehat{b_{s-j}}(\theta_s)$
+($\epsilon_{j,s} \in \{0,1\}$). By Cauchy--Schwarz over $j$, summing over $s \in \mathbb{Z}/M\mathbb{Z}$,
+applying weighted Cauchy--Schwarz with weight $|b_j|$ ($\alpha = 2$), and bounding
+$\sum_{s=0}^{M-1}|\widehat{b_j}(\theta_s)|^4 \le 3L\,E(b_j) \le 12 C_{\mathrm{mod}} s^{-1/2} K_0 L |b_j|^2$
+by the Montgomery--Vaughan Large Sieve gives
+\[
+  (c_0 - o_N(1))^2 K_0^2 M^2 L^2
+  \;\le\; \left(M \sum_{j \in \mathcal{J}_{\mathrm{clean}}} |b_j|^2\right)
+          \left(\frac{12 C_{\mathrm{mod}}}{\sqrt{s}}\,K_0 M L\right),
+\]
+and dividing by $2K_0 L = |B|^2/M$ yields~\eqref{eq:bohr1d_explosion} (\texttt{[B2]}).
+\end{proof}
+
+\begin{proposition}[Multiscale Squaring-Scale {$B_r[1]$} Cantor-Block Barrier]
+\label{prop:multiscale_cantor}
+Let $h = 2m \ge 6$ be even and $r := \lfloor h/3\rfloor$. Along the squaring hierarchy
+$N_{k+1} = N_k^2$ ($L_{k+1} = M_{k+1} = N_k$), choosing independent random subsets of size
+$\Theta(N_k^{1/h})$ inside $Q_{k+1} = \Theta(N_k^{1/h})$ blocks of length $N_k$ whose $h$-fold
+block-index sumset covers $\{0,\dots,N_k-1\}$ uniformly yields a global infinite $B_r[1]$-set
+$A \subseteq \mathbb{N}$ (the expected $B_r[1]$ collision count at scale $N_{k+1}$ is
+$O(N_{k+1}^{2r/h - 1}) = O(N_{k+1}^{-1/3})$, which is Borel--Cantelli summable over $N_0^{2^k}$)
+satisfying $|A \cap [0, N_k]| \asymp N_k^{1/h}$ at every scale $N_k$, zero coarse-grained
+low-frequency variance at scale $N_k$, and yet
+\[
+  \frac{\sum_{j=0}^{M_{k+1}-1} |B_j|^2}{|B|^2 / M_{k+1}} \;=\; \Theta\!\left(\sqrt{M_{k+1}}\right) \;\longrightarrow\; \infty
+\]
+at every scale $N_{k+1}$ (\texttt{verify\_q3\_bohr1d.py}, \texttt{[B4]}). Thus eliminating the
+cell-balance hypothesis in Theorems~\ref{thm:q3_stanley} and~\ref{thm:q3_bohr1d} requires coupling
+the pointwise basis bounds $1 \le R_{h,A}(n) \le 4$ across intermediate scales $x \in [N_k, N_k^2]$.
+\end{proposition}
+
 \begin{thebibliography}{9}
 \bibitem{Stanley1980} R.~P.~Stanley, \emph{Weyl groups, the hard Lefschetz theorem, and the Sperner property}, SIAM J. Algebraic Discrete Methods \textbf{1} (1980), no.~2, 168--184.
 \end{thebibliography}
