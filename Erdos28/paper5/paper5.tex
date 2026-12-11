@@ -1224,6 +1224,46 @@ Let $M = 2m$ ($m \ge 3$ odd, $p \nmid 2m$) and assume $H_F = \{0\}$ with $d := \
 (1) Follows from $u_j^2 = R_j^+ - L_j(x^2)$ and tame Kummer inertia $e(\nu \mid w) \in \{1, 2\}$; if $\mathcal{E} = \mathcal{E}_2$, backward iteration $\nu \circ \sigma^{-n}$ produces a valuation with $M_0 = 0 < M_1$, yielding a nonzero vector in $\ker C(\eta)$. (2) At a global maximum $P_*$ of $M_0$, $e(P_* \mid Q_*) = 2$, so Riemann--Hurwitz forces $g(C) = 0$ and $D \in \{2, 4\}$. (3) Summing $2 M_0(P) \le e(P) M_0(f(P))$ over $\mathbb{P}^1$ forces complete invariance $f^{-1}(S_{\mathrm{poles}}) = S_{\mathrm{poles}}$, whence $S_{\mathrm{poles}} \subseteq \{0, \infty\}$ and $t_j = c_j w^{n_j}$.
 \end{proof}
 
+\begin{theorem}[Unconditional $\sigma$-Generation for Split Weight-$3$ Patterns in $M = 10, 14$ (Theorem~M5)]
+\label{thm:M5-split3}
+Let $M = 2m$ ($m \ge 3$ odd, $p \nmid 2m$), assume $D_r(x)/D_{r'}(x) \notin \overline{\mathbb{F}}_p$ ($r \not\equiv r' \pmod m$), and denote $w_{\mathrm{even}}(\varepsilon) := |\{t : \varepsilon_{2t} \neq 0\}|$, $w_{\mathrm{odd}}(\varepsilon) := |\{t : \varepsilon_{2t+1} \neq 0\}|$.
+\begin{enumerate}
+  \item If $(w_{\mathrm{even}}, w_{\mathrm{odd}}) = (1, 1)$, then $L_j(x^2) = \zeta^{4jt_0} L_0^{\mathrm{even}}(x^2) + \zeta^{2j(2s_0+1)} L_0^{\mathrm{odd}}(x^2) \in F$ for all $j$, so $E(x) \subseteq F$ unconditionally.
+  \item If $(w_{\mathrm{even}}, w_{\mathrm{odd}}) \in \{(1, 2), (2, 1)\}$ with same-parity indices $r_1, r_2$ satisfying $\gcd(r_1 - r_2, m) = 1$, and $p$ does not divide $N_{\mathbb{Q}(\zeta_m)/\mathbb{Q}}(\det V_3)$ for any $3 \times 3$ generalized Vandermonde matrix $V_3 = (\zeta_m^{a_u j_v})$, then $E(x) \subseteq F$ unconditionally.
+  \item For $M = 10$ ($m = 5$, all $40$ minors have norm $5^3$) and $M = 14$ ($m = 7$, all $700$ minors have norm in $\{7^3, 2^3 \cdot 7^3\}$), there are \emph{no} exceptional primes $p \nmid 2m$, closing all $(1,1), (1,2), (2,1)$ patterns unconditionally (\texttt{verify\_paper5\_m10\_complete.py} \texttt{[M5-1]--[M5-2]}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete Maximal-Dimension Closure on $S = \mathcal{H}_+ \cap \mathcal{H}_-$ for $M = 10$ (Theorem~M6)]
+\label{thm:M6-surface}
+Let $M = 10$ ($m = 5$, $p \nmid 10$) and assume $D_r(x)/D_{r'}(x) \notin \overline{\mathbb{F}}_p$ ($r \not\equiv r' \pmod 5$). For all $900/900$ non-pure $\{0,1\}$-patterns in $M = 10$, $\operatorname{tr.deg}_F \mathcal{E}$ cannot equal the maximal surface dimension $2$ on $S = \mathcal{H}_+ \cap \mathcal{H}_-$: $30$ have odd period $5$ (Theorem~G$+$), $20$ $(1,1)$ and $100$ $(1,2)/(2,1)$ close unconditionally (Theorem~\ref{thm:M5-split3}), $740$ have all six pairs $(L_{j_1}, L_{j_2})$ linearly independent on $S$, and the remaining $10$ primitive $(2,2)$ patterns have two disjoint proportional pairs forcing $D_{j_1} = \pm \gamma D_{j_2}$ (\texttt{verify\_paper5\_m10\_complete.py} \texttt{[M5-3]--[M5-4]}).
+\end{theorem}
+
+\subsection{Universal $2$-Primary $\sigma$-Generation, Block Structure of $C_{2^a}(\eta)$, and Resolution of $M = 8$}
+\label{subsec:m2a-general}
+
+\begin{theorem}[Universal $2$-Primary $\sigma$-Generation for All $M = 2^a M_{\mathrm{odd}}$ (Theorem~P1)]
+\label{thm:P1-2primary}
+Let $M = 2^a M_{\mathrm{odd}}$ ($a \ge 0$, $M_{\mathrm{odd}}$ odd, $p \nmid M$), $\varepsilon \in \overline{\mathbb{F}}_p^M$ arbitrary, and $F := \overline{K_\sigma}$. Then for every $\xi \in \mu_{2^a} \subseteq \mu_M$, $f(\xi x) \in F$ and $\rho_\xi(F) = F$. In particular, for every power of two $M = 2^a$ ($a \ge 1$) and every $\varepsilon \in \overline{\mathbb{F}}_p^{2^a}$, full $\sigma$-generation holds unconditionally: $E(x) \subseteq \overline{K_\sigma}$.
+\end{theorem}
+
+\begin{proof}
+By induction on $r \in \{0,\dots,a\}$: if $\xi \in \mu_{2^{r+1}}$, then $\xi^2 \in \mu_{2^r}$ so $\rho_{\xi^2}(F) = F$. Since $\sigma(F) = F$, $L_0(x) = \sigma^{-1}(L_0(x^2)) \in F$, whence $L_\xi(x) = \rho_{\xi^2}(L_0(x)) \in F$, $L_\xi(x^2) = \sigma(L_\xi(x)) \in F$, and $f(\xi x) \in F$. Moreover $\rho_\xi(f(x^{2^n})) = \sigma^n(f(\xi^{2^n}x)) \in F$ for $n \ge 1$, giving $\rho_\xi(F) = F$.
+\end{proof}
+
+\begin{theorem}[Block Decomposition of $C_{2^a}(\eta)$, Closed-Form $M = 8$ Resolution, and Nilpotency (Theorems~P2--P3)]
+\label{thm:P2P3}
+Let $M = 2^a$ ($a \ge 2$), $H := 2^{a-1}$, $Q := 2^{a-2}$, and $C_{2^a}(\eta)_{j,k} := \hat{\varepsilon}(k - 2j) + \eta_k \hat{\varepsilon}(k + H - 2j)$.
+\begin{enumerate}
+  \item $C_{2^a}(\eta)_{j+Q,k} = \eta_k C_{2^a}(\eta)_{j,k}$, block-diagonalizing $C_{2^a}(\eta) \sim 2(\alpha_{k-2j})_{j < Q, k \in K_+} \oplus 2(\beta_{k-2j})_{j < Q, k \in K_-}$. For $M = 8$, $\varepsilon = (1,1,1,1,1,1,1,0)$, this explains the exact $7/8$ rank drop, while $g_j := R(\zeta_8^j x) - f(\zeta_8^j x)^2 \in E(x)$ yields the explicit rational identities
+  \[
+    f_7(x^2) = \frac{D_0(x^2) - (g_0^2 - g_2^2)}{2(g_0 + g_2)}
+             = \frac{(g_1^2 - g_3^2) - D_1(x^2)}{2i(g_1 + g_3)} \in E(x).
+  \]
+  \item On any finite $2$-cycle $\mathcal{O}$ of length $L$, $(T_{\mathcal{O}}\mathbf{v})_{\xi,i} = \sum_\omega \hat{\varepsilon}(\omega) v_{\omega\xi^2, i+1}$ has exact characteristic polynomial $\chi_{T_{\mathcal{O}}}(\lambda) = \lambda^{(2^a-1)L}(\lambda^L - \varepsilon_0^L)$, and at Step~$2$ for $M = 8$, $(1,1,1,1,1,1,1,0)$, $0/256$ sign branches annihilate $L^{(2)}$ (\texttt{verify\_paper5\_m2a.py} \texttt{[P1]--[P5]}).
+\end{enumerate}
+\end{theorem}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
