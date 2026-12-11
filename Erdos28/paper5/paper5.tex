@@ -1054,6 +1054,126 @@ those three $\mu_2$-cosets. Together with Case~I, Theorem~\ref{thm:m6_case2} com
 $\sigma$-generation unconditionally for all nonzero $\varepsilon$ at $M = 6$.
 \end{remark}
 
+\begin{proposition}[Block Factorization and Rank Obstruction in $M = 2^a$]\label{prop:m2a_block_factor}
+Let $p \ge 3$ be an odd prime, $a \ge 2$, $M := 2^a$, $m := 2^{a-1}$, and
+$\zeta \in \overline{\mathbb{F}}_p^\times$ a primitive $M$-th root of unity with
+$\omega := \zeta^2$. Given $\varepsilon = (\varepsilon_0, \dots, \varepsilon_{M-1}) \in \overline{\mathbb{F}}_p^M$,
+let $\hat{\varepsilon}(k) := \frac{1}{M}\sum_{t=0}^{M-1} \varepsilon_t \zeta^{-kt}$.
+For any sign vector $\eta = (\eta_0, \dots, \eta_{m-1}) \in \{\pm 1\}^m$, define the
+$m \times m$ leading-term transition matrix $M_\eta$ by
+\[
+(M_\eta)_{j, r} \;:=\; \hat{\varepsilon}(r - 2j) + \eta_r \hat{\varepsilon}(r + m - 2j)
+\qquad (0 \le j, r \le m - 1).
+\]
+Then:
+\begin{enumerate}
+\item[(a)] \emph{(Exact block factorization):} One has $M_\eta = \frac{1}{m} W B_\eta$,
+where $W = (\omega^{tj})_{0 \le j, t \le m-1} \in \mathrm{GL}_m(\overline{\mathbb{F}}_p)$
+is the DFT matrix on $\mathbb{Z}/m\mathbb{Z}$ and
+\[
+(B_\eta)_{t, r} \;=\;
+\begin{cases}
+\zeta^{-tr}\bigl(\varepsilon_t + (-1)^r \varepsilon_{t+m}\bigr), & (-1)^t = \eta_r,\\
+0, & (-1)^t \neq \eta_r.
+\end{cases}
+\]
+Consequently, $B_\eta$ splits into two independent blocks: $B_\eta^+$ on even rows
+($t \in 2\mathbb{Z}$) and columns $S_+(\eta) := \{r : \eta_r = +1\}$, and $B_\eta^-$ on
+odd rows ($t \in 2\mathbb{Z}+1$) and columns $S_-(\eta) := \{r : \eta_r = -1\}$.
+In particular, $\operatorname{rank}(M_\eta) = \operatorname{rank}(B_\eta^+) + \operatorname{rank}(B_\eta^-)$,
+and $\det(M_\eta) \neq 0$ requires $\eta$ to be balanced ($\sum_{r=0}^{m-1} \eta_r = 0$).
+
+\item[(b)] \emph{(Necessary rank condition for general $M = 2^a$):} Define the pair counts
+\[
+z_\pm := |\{t \equiv \tfrac{1\mp 1}{2}\!\!\pmod 2 : \varepsilon_t = \varepsilon_{t+m} = 0\}|,
+\quad
+e_\pm := |\{t \equiv \tfrac{1\mp 1}{2}\!\!\pmod 2 : \varepsilon_t = \varepsilon_{t+m} \neq 0\}|,
+\]
+and $a_\pm := |\{t \equiv \tfrac{1\mp 1}{2}\pmod 2 : \varepsilon_t = -\varepsilon_{t+m} \neq 0\}|$.
+If $\det(M_\eta) \neq 0$ for some $\eta \in \{\pm 1\}^m$, then necessarily
+\[
+z_+ = z_- = 0, \qquad e_+ + e_- \le \frac{m}{2}, \qquad a_+ + a_- \le \frac{m}{2}.
+\]
+
+\item[(c)] \emph{(Exact classification of binary patterns in $M = 8$):}
+For $M = 8$ ($m = 4$) and any primitive binary pattern $\varepsilon \in \{0, 1\}^8$
+(so $a_+ = a_- = 0$), there exists $\eta \in \{\pm 1\}^4$ with $\det(M_\eta) \neq 0$
+if and only if $z_+ = z_- = 0$ and $e_+ + e_- \le 2$. This partitions the $240$
+primitive binary patterns into exactly $72$ patterns admitting a full-rank balanced $\eta$
+(specifically $16, 32, 16, 8$ patterns with $6, 5, 4, 1$ full-rank balanced $\eta$,
+corresponding to $\{e_+, e_-\} = \{0,0\}, \{1,0\}, \{1,1\}, \{2,0\}$) and $168$ patterns
+($160$ with $z_+ + z_- \ge 1$ and $8$ with $z_+ = z_- = 0$ and $e_+ + e_- = 3$, including
+$(1,1,1,1,1,1,1,0)$) for which $\det(M_\eta) = 0$ for all $16$ sign vectors $\eta$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(a), substituting $\hat{\varepsilon}(k) = \frac{1}{2m}\sum_{t=0}^{2m-1} \varepsilon_t \zeta^{-kt}$
+and using $\zeta^{-tm} = (-1)^t$ gives
+\[
+(M_\eta)_{j,r}
+\;=\; \frac{1}{2m}\sum_{t=0}^{2m-1} \varepsilon_t \zeta^{-t(r-2j)}\bigl(1 + \eta_r (-1)^t\bigr).
+\]
+Since $a \ge 2$, $m = 2^{a-1}$ is even, so $t + m \equiv t \pmod 2$ and
+$\zeta^{-(t+m)(r-2j)} = (-1)^r \zeta^{-t(r-2j)}$. Pairing $t$ with $t + m$ ($0 \le t < m$)
+and noting that $1 + \eta_r (-1)^t = 2\,\mathbf{1}_{(-1)^t = \eta_r}$ and $\zeta^{2tj} = \omega^{tj}$
+yields $(M_\eta)_{j,r} = \frac{1}{m}\sum_{t=0}^{m-1} \omega^{tj} (B_\eta)_{t,r}$, proving
+$M_\eta = \frac{1}{m} W B_\eta$. Because $p \nmid m$ and $\omega$ has exact order $m$,
+$W \in \mathrm{GL}_m(\overline{\mathbb{F}}_p)$, and the block decomposition of $B_\eta$ follows
+immediately from the support condition $(-1)^t = \eta_r$.
+
+For~(b), any zero pair ($\varepsilon_t = \varepsilon_{t+m} = 0$) makes row $t$ of $B_\eta$
+identically zero, forcing $z_+ = z_- = 0$. Any equal nonzero pair ($\varepsilon_t = \varepsilon_{t+m} \neq 0$)
+makes $(B_\eta)_{t,r} = 0$ for all odd $r$, so the $e_\pm$ corresponding rows of $B_\eta^\pm$
+are supported solely on $S_\pm(\eta) \cap 2\mathbb{Z}$; full rank therefore requires
+$|S_\pm(\eta) \cap 2\mathbb{Z}| \ge e_\pm$, and summing gives
+$e_+ + e_- \le |2\mathbb{Z}/m\mathbb{Z}| = m/2$. Symmetrically, anti-equal nonzero pairs
+vanish on all even $r$, giving $a_+ + a_- \le m/2$.
+
+For~(c), necessity follows from~(b). Conversely, suppose $M = 8$, $\varepsilon \in \{0,1\}^8$
+satisfies $z_+ = z_- = 0$ and $e_+ + e_- \le 2$, and choose a balanced $\eta$ with
+$|S_+(\eta) \cap \{0,2\}| \ge e_+$ and $|S_-(\eta) \cap \{0,2\}| \ge e_-$. Each $2 \times 2$
+block $B_\eta^\pm$ (after factoring out $\zeta^{-r}$ from column $r$ in $B_\eta^-$) has the form
+\[
+\begin{pmatrix} d_{0, r_1} & d_{0, r_2} \\ \omega^{-r_1} d_{2, r_1} & \omega^{-r_2} d_{2, r_2} \end{pmatrix}
+\qquad \text{(resp.\ indices $1, 3$)},
+\]
+with $d_{t,r} := \varepsilon_t + (-1)^r \varepsilon_{t+4}$.
+If $r_1, r_2$ have the same parity, then $d_{t, r_1} = d_{t, r_2} \neq 0$ (since $e_\pm = 0$ when
+both are odd) and $\omega^{-r_1} = -\omega^{-r_2}$, so the determinant is
+$-2\omega^{-r_1} d_{0, r_1} d_{2, r_1} \neq 0$.
+If $r_1 \in \{0, 2\}$ and $r_2 \in \{1, 3\}$, then for $e_\pm = 1$ one entry in column $r_2$
+vanishes while the other three entries are nonzero (triangular with nonzero determinant),
+and for $e_\pm = 0$ both pairs are antipodal ($d_{t, r_1} = 1$, $d_{t, r_2} = s_t \in \{\pm 1\}$),
+giving determinant $s_2 \omega^{-r_2} - s_0 \omega^{-r_1} \neq 0$ because
+$(\omega^{-r_2})^2 = -1 \neq +1 = (\omega^{-r_1})^2$ in $\overline{\mathbb{F}}_p$ ($p \neq 2$).
+Counting valid choices of $(e_+, e_-)$ and balanced $\eta$ yields the stated partition
+$16 + 32 + 16 + 8 = 72$ and $240 - 72 = 168$.
+\end{proof}
+
+\begin{lemma}[Universal Sign-Flip Non-Annihilation in $M = 2^a$]\label{lem:sign_flip}
+Under the hypotheses of Proposition~\ref{prop:m2a_block_factor}, assume that $\varepsilon$
+is neither $m$-periodic ($\varepsilon_{t+m} = \varepsilon_t$ for all $t$) nor $m$-antiperiodic
+($\varepsilon_{t+m} = -\varepsilon_t$ for all $t$). Then for every nonzero vector
+$c = (c_0, \dots, c_{m-1}) \in \overline{\mathbb{F}}_p^m \setminus \{0\}$, at least
+$2^{m-1}$ of the $2^m$ sign vectors $\eta \in \{\pm 1\}^m$ satisfy $M_\eta c \neq 0$.
+In particular, this holds for every primitive binary pattern $\varepsilon \in \{0,1\}^{2^a}$.
+\end{lemma}
+
+\begin{proof}
+Since $W \in \mathrm{GL}_m(\overline{\mathbb{F}}_p)$, we have $M_\eta c = 0 \iff B_\eta c = 0$.
+Pick $r_0 \in \{0, \dots, m-1\}$ with $c_{r_0} \neq 0$. If $r_0$ is even, non-antiperiodicity
+provides $t_0 \in \{0, \dots, m-1\}$ with $\varepsilon_{t_0} + \varepsilon_{t_0+m} \neq 0$;
+if $r_0$ is odd, non-periodicity provides $t_0 \in \{0, \dots, m-1\}$ with
+$\varepsilon_{t_0} - \varepsilon_{t_0+m} \neq 0$. In either case,
+$v := \zeta^{-t_0 r_0}(\varepsilon_{t_0} + (-1)^{r_0}\varepsilon_{t_0+m}) c_{r_0} \neq 0$.
+Partition $\{\pm 1\}^m$ into $2^{m-1}$ pairs $\{\eta, \eta'\}$ differing solely at coordinate
+$r_0$. Because $(B_\eta c)_{t_0} = \sum_{r : \eta_r = (-1)^{t_0}} \zeta^{-t_0 r}(\varepsilon_{t_0} + (-1)^r\varepsilon_{t_0+m})c_r$,
+we have $(B_\eta c)_{t_0} - (B_{\eta'} c)_{t_0} = \pm v \neq 0$, so at least one member of
+each pair satisfies $(B_\eta c)_{t_0} \neq 0$, hence $M_\eta c \neq 0$. Finally, for
+$\varepsilon \in \{0,1\}^{2^a}$ and $p \neq 2$, $m$-antiperiodicity forces $\varepsilon \equiv 0$.
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
