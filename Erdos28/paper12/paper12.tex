@@ -1150,4 +1150,433 @@ Let $X_S := |f_S|^2/f_S(r^2)$, $X_L := |f_L|^2/f_L(r^2)$, and $u_L \overline{u_S
 Because $\mathbb{E}_{\mathrm{Exp}(1)}[x Q_{h-1}(x)] / (h!/(k'!)^2) = \varepsilon_{h-1}$ identically for both parities ($2k+1$ for $h=2k+1$; $2k^2$ for $h=2k$) and every disjoint-core coefficient of $x P_{h-1}(x)$ is strictly positive, the two factors are bounded by $\frac{(h-1)!}{(k'!)^2}(\operatorname{Var}(V)/\lambda_L - c_{h-1})$ and $\frac{h!}{(k'!)^2}(\operatorname{Var}(W)/\lambda_S - c_{h-1})$, respectively. Multiplying by $\sqrt{\lambda_L\lambda_S}/\sqrt{h!(h-1)!/(k'!)^4}$ gives~\eqref{eq:dscov_cs}. Combining~\eqref{eq:dscov_cs} with $\operatorname{Var}(V+W) = c_{h-1}(\lambda_L+\lambda_S) + x + y + 2\operatorname{Cov}(V,W) \le \lambda_L + \lambda_S$ yields $2\varepsilon_{h-1} \ge x + y - 2\sqrt{xy} = (\sqrt{x}-\sqrt{y})^2$ and~\eqref{eq:dscov_lock}.
 \end{proof}
 
+\section{Approximate-Subgroup and Bohr-Set Obstruction for the Theorem~Q3 Peak Set}
+\label{sec:q3_approx_subgroup}
+
+By Theorem~Q3, whenever an asymptotic basis $A \subseteq \mathbb{N}$ of order $h$ satisfies
+$1 \le R_{h,A}(n) \le 4$ for all $n \ge n_0$, the off-pole variance of $X(n) := R_{h,A}(n) - 2$
+concentrates on a spectral peak set $\mathcal{S} \subset \Omega_r \subset \mathbb{T}$ of exponentially
+small Haar measure $|\mathcal{S}| = O(h^{1/4} 2^{-h/2})$, and the convolution $\hat{X} * \hat{X}$
+is exponentially self-trapped inside $\mathcal{S}$ with contrast
+$\mathcal{R}_{\mathrm{trap}}(h) \gtrsim \frac{1}{2}\binom{h}{\lfloor h/2\rfloor}$.
+A priori, two competing mechanisms could sustain this self-trapping:
+\begin{enumerate}
+  \item[\textbf{Regime~I}] \emph{(Geometric self-trapping / approximate subgroup):}
+  $\mathcal{S}$ has small doubling $|\mathcal{S}+\mathcal{S}| \le K|\mathcal{S}|$ (e.g., $\mathcal{S}$ is
+  contained in a low-dimensional Bohr set or a thickened subgroup $\frac{1}{d}\mathbb{Z}/\mathbb{Z}+[-\frac{\alpha}{2d},\frac{\alpha}{2d}]$),
+  so $\mathcal{S}+\mathcal{S}$ largely stays inside $\mathcal{S}$.
+  \item[\textbf{Regime~II}] \emph{(Destructive phase cancellation on an expanding sumset):}
+  $|\mathcal{S}+\mathcal{S}| \gg |\mathcal{S}|$, and the off-support diagonal energy of $\hat{X}*\hat{X}$
+  is cancelled by destructive four-wave interference on $(\mathcal{S}+\mathcal{S})\setminus\mathcal{S}$.
+\end{enumerate}
+
+In this section we completely eliminate \textbf{Regime~I} for all sufficiently large $h$
+(explicitly every $h \ge 102$, and first at $h = 78$).
+The proof combines four self-contained ingredients: (i) a sharp binary sunflower reduction improving
+Theorem~S1 from $r = \lfloor(h+2)/4\rfloor$ to $r = \lfloor h/3\rfloor$;
+(ii) uniform Fourier decoupling of the normalized $2m$-th moments $Z_r(\xi)^m$ up to $M_0 = \lfloor h/6\rfloor$
+across \emph{all} lags $d \in \mathbb{Z}\setminus\{0\}$ simultaneously;
+(iii) a Hermite--Gauss--Laguerre polynomial minorant establishing spectral equidistribution on the
+Wiener algebra $A(\mathbb{T})$ with an explicit Stieltjes variance floor $\Lambda_{\mathrm{St}}(h) \sim
+(e^{2/3}/3)^h \gg 2^{-h} \sim \varepsilon_h$; and
+(iv) Bourgain--Sanders--Green--Ruzsa Bohr-set covering on $\mathbb{T}$.
+
+Throughout, we write $\varepsilon_h := \binom{h}{\lfloor h/2\rfloor}^{-1}$,
+$f_r(\xi) := \sum_{a \in A'} r^a e^{2\pi i a \xi}$,
+$Z_r(\xi) := |f_r(\xi)|^2 / f(r^2)$,
+$v_r(\xi) := f_r(\xi)^h / \big(\sqrt{h!}\,f(r^2)^{h/2}\big)$,
+and $d\nu_r(\xi) := |v_r(\xi)|^2\,d\xi = \frac{Z_r(\xi)^h}{h!}\,d\xi$ on the off-pole domain
+$\Omega_r = \{\xi \in \mathbb{T} : |\xi| > K(1-r)\}$ as $r \to 1^-$.
+Recall from the Master Laguerre Theorem that $\lambda_h(r) = 2 + O(\sqrt{\varepsilon_h})$ and
+$\nu_r(\Omega_r) = \operatorname{Var}_r(R_{h,A})/\lambda_h(r) \in [1-\varepsilon_h - o_r(1),\, 1 + o_r(1)]$.
+
+\subsection{Sharp Binary Sunflower Reduction}
+
+\begin{theorem}[Theorem~S1-Sharp: Binary Sunflower Reduction]
+\label{thm:s1_sharp}
+Let $h \ge 3$ and $K \ge 1$ be integers, and suppose $A \subseteq \mathbb{N}$ satisfies
+$R_{h,A}(n) \le K$ for all $n \ge n_0$. Set
+\[
+  r \;:=\; \left\lfloor \frac{h}{\lceil \log_2(K+1)\rceil} \right\rfloor.
+\]
+Then there exists a finite subset $F \subset A$ such that $A' := A \setminus F$ is a $B_r[1]$-set
+(all unordered $r$-multiset sums in $A'$ are distinct). In particular, for $K = 4$, $A'$ is
+$B_r[1]$ with $r = \lfloor h/3 \rfloor$.
+\end{theorem}
+
+\begin{proof}
+Let $t := \lceil \log_2(K+1)\rceil$, so $2^t \ge K+1$ and $t r \le h$.
+Assume for contradiction that for every finite $F \subset A$, the set $A \setminus F$ fails to be
+$B_r[1]$. Set $F_0 := A \cap [0, n_0]$. We construct inductively $t$ pairs $(S'_i, T'_i)$
+($i = 1, \dots, t$) of nonempty, disjoint $r_i$-multisets ($1 \le r_i \le r$) supported in $A \setminus F_0$
+with $\sum S'_i = \sum T'_i$ as follows. Given $F_{i-1}$, since $A \setminus F_{i-1}$ is not $B_r[1]$,
+there exist distinct $r$-multisets $S_i, T_i$ supported in $A \setminus F_{i-1}$ with $\sum S_i = \sum T_i$.
+Cancelling their common multiset intersection yields nonempty, disjoint $r_i$-multisets
+$S'_i := S_i \setminus (S_i \cap T_i)$ and $T'_i := T_i \setminus (S_i \cap T_i)$ with $1 \le r_i \le r$
+and $\sum S'_i = \sum T'_i$. Put $F_i := F_{i-1} \cup \operatorname{supp}(S'_i) \cup \operatorname{supp}(T'_i)$,
+which remains finite.
+
+Since $\sum_{i=1}^t r_i \le t r \le h$ and $A$ is infinite, choose a set $C \subset A \setminus F_t$
+of cardinality $h - \sum_{i=1}^t r_i$. For each $\epsilon = (\epsilon_1,\dots,\epsilon_t) \in \{0,1\}^t$,
+define the $h$-multiset
+\[
+  U(\epsilon) \;:=\; C + \sum_{i=1}^t U_i(\epsilon_i),
+  \qquad U_i(0) := S'_i, \quad U_i(1) := T'_i.
+\]
+Because the $2t+1$ sets $C, \operatorname{supp}(S'_1), \operatorname{supp}(T'_1), \dots,
+\operatorname{supp}(S'_t), \operatorname{supp}(T'_t)$ are pairwise disjoint and each $S'_i, T'_i$ is
+nonempty, the $2^t$ multisets $U(\epsilon)$ are pairwise distinct (the restriction of $U(\epsilon)$ to
+$\operatorname{supp}(S'_i)$ recovers $\epsilon_i$), and all share the same sum
+$n = \sum C + \sum_{i=1}^t \sum S'_i > n_0$. Thus $R_{h,A}(n) \ge 2^t \ge K+1$, contradicting
+$R_{h,A}(n) \le K$. For $K = 4$ we have $t = \lceil \log_2 5\rceil = 3$, giving $r = \lfloor h/3\rfloor$.
+\end{proof}
+
+\begin{remark}
+The same proof applies verbatim if $R_{h,A}(n)$ counts unordered $h$-subsets without repetition,
+yielding an eventual $B_r[1]$-set for distinct $r$-subsets with $r = \lfloor h/3\rfloor$.
+Removing the finite set $F$ perturbs $f_r(\xi)/\sqrt{f(r^2)}$ by $O_F(f(r^2)^{-1/2}) = o_r(1)$
+uniformly on $\mathbb{T}$ and alters $R_{h,A}(n)$ on a set of Abel density $O_F((1-r)^{1/h}) \to 0$.
+Henceforth we work with $A' = A \setminus F$.
+\end{remark}
+
+\subsection{Uniform Fourier Decoupling and Wiener-Algebra Equidistribution}
+
+\begin{theorem}[Theorem~UFD: Uniform Fourier Decoupling up to $M_0 = \lfloor h/6\rfloor$]
+\label{thm:ufd}
+Let $A' \subseteq \mathbb{N}$ be a $B_r[1]$-set with $r = \lfloor h/3\rfloor$, and set
+$M_0 := \lfloor r/2\rfloor = \lfloor h/6\rfloor$. Then for every integer $1 \le m \le M_0$,
+uniformly over all $d \in \mathbb{Z}\setminus\{0\}$,
+\begin{equation}
+\label{eq:ufd}
+  \sup_{d \in \mathbb{Z}\setminus\{0\}}
+  \left|\int_{\Omega_r} Z_r(\xi)^m e^{2\pi i d \xi}\,d\xi\right|
+  \;\le\; \frac{m(m!)^2}{f(r^2)} + O_m\!\left((1-r)^{1-m/h}\right)
+  \;\longrightarrow\; 0 \qquad (r \to 1^-).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Parseval's identity on $\mathbb{T}$,
+\[
+  f(r^2)^m \int_{\mathbb{T}} Z_r(\xi)^m e^{2\pi i d \xi}\,d\xi
+  \;=\; \sum_{\substack{a_1,\dots,a_m, b_1,\dots,b_m \in A' \\ (b_1+\dots+b_m)-(a_1+\dots+a_m)=d}}
+        r^{a_1+\dots+a_m+b_1+\dots+b_m}.
+\]
+For any $2m$-tuple $(\mathbf{a},\mathbf{b}) \in (A')^{2m}$ in the sum, view $\mathbf{a},\mathbf{b}$
+as $m$-multisets, let $C := \mathbf{a} \cap \mathbf{b}$ be their multiset intersection of size
+$m - s$, and set $S' := \mathbf{a}\setminus C$ and $T' := \mathbf{b}\setminus C$.
+Since $d \neq 0$, we have $1 \le s \le m \le M_0$, $S' \cap T' = \emptyset$, and
+$\sum T' - \sum S' = d$.
+
+We claim that for fixed $s \in \{1,\dots,m\}$ and $d \neq 0$, there is \emph{at most one} pair
+$(S', T')$ of disjoint $s$-multisets in $A'$ with $\sum T' - \sum S' = d$.
+Indeed, suppose $(S'_1, T'_1)$ and $(S'_2, T'_2)$ both satisfy this relation. Then
+$U := T'_1 + S'_2$ and $V := T'_2 + S'_1$ are $(2s)$-multisets in $A'$ with the same sum
+$\sum U = \sum V$. If $U = V$ as multisets, then for every $x \in \operatorname{supp}(T'_1)$
+we have $\operatorname{mult}_{S'_1}(x) = 0$ (since $S'_1 \cap T'_1 = \emptyset$), whence
+\[
+  \operatorname{mult}_{T'_1}(x) + \operatorname{mult}_{S'_2}(x)
+  \;=\; \operatorname{mult}_{U}(x) \;=\; \operatorname{mult}_{V}(x)
+  \;=\; \operatorname{mult}_{T'_2}(x),
+\]
+so $\operatorname{mult}_{T'_1}(x) \le \operatorname{mult}_{T'_2}(x)$ for all $x$.
+Since $|T'_1| = |T'_2| = s$, this forces $T'_1 = T'_2$ and consequently $S'_1 = S'_2$.
+Because $2s \le 2M_0 \le r$ and $A'$ is $B_r[1]$, no distinct pair of $(2s)$-multisets can share the
+same sum, establishing uniqueness of $(S', T')$.
+
+For this unique pair $(S', T')$, we have $r^{\sum S' + \sum T'} \le 1$; there are at most $(m!)^2$
+orderings of $\mathbf{a} = C + S'$ and $\mathbf{b} = C + T'$; and summing $r^{2\sum C}$ over all
+$(m-s)$-multisets $C$ in $A'$ is bounded by $f(r^2)^{m-s} \le f(r^2)^{m-1}$.
+Summing over $1 \le s \le m$ and dividing by $f(r^2)^m$ gives at most $m(m!)^2/f(r^2)$,
+completely independent of $d$. Finally, on the polar arc $\mathbb{T}\setminus\Omega_r$ of width
+$2K(1-r)$, $|e^{2\pi i d\xi}| = 1$ yields
+\[
+  \left|\int_{\mathbb{T}\setminus\Omega_r} Z_r(\xi)^m e^{2\pi i d \xi}\,d\xi\right|
+  \;\le\; 2K(1-r)\frac{f(r)^{2m}}{f(r^2)^m}
+  \;=\; O_m\!\left((1-r)^{1 - m/h}\right),
+\]
+uniformly in $d$, since $f(r) \asymp f(r^2) \asymp (1-r)^{-1/h}$.
+\end{proof}
+
+\begin{theorem}[Theorem~WSE: Wiener-Algebra Spectral Equidistribution and Stieltjes Floor]
+\label{thm:wse}
+Let $h \ge 6$, $M_0 := \lfloor h/6\rfloor$, and define the exact Stieltjes--Laguerre constant
+\[
+  \Lambda_{\mathrm{St}}(h) \;:=\;
+  \begin{cases}
+    \displaystyle\sum_{i=1}^q w_i \frac{x_i^h}{h!}, & M_0 = 2q-1 \text{ odd}, \\[12pt]
+    \displaystyle\sum_{i=1}^q \frac{w_i^{(1)}}{x_i} \frac{x_i^h}{h!}, & M_0 = 2q \text{ even},
+  \end{cases}
+\]
+where $(x_i, w_i)_{i=1}^q$ are the $q$-point Gauss--Laguerre nodes and weights for $e^{-x}\,dx$
+(roots of $L_q(x)$), and $(x_i, w_i^{(1)})_{i=1}^q$ are the $q$-point Gauss--Laguerre nodes and
+weights for $x e^{-x}\,dx$ (roots of $L_q^{(1)}(x)$).
+\begin{enumerate}
+  \item[\emph{(a)}] \textbf{(Wiener-algebra equidistribution)}
+  For every family of nonnegative functions $\psi_r \in A(\mathbb{T})$ with Wiener norm
+  $\|\widehat{\psi_r}\|_{\ell^1} := \sum_{d \in \mathbb{Z}} |\widehat{\psi_r}(d)| = o\big((1-r)^{-1/h}\big)$
+  and mean $\widehat{\psi_r}(0) = \int_{\mathbb{T}} \psi_r(\xi)\,d\xi > 0$,
+  \begin{equation}
+  \label{eq:wse}
+    \liminf_{r \to 1^-} \frac{\int_{\Omega_r} \psi_r(\xi)\,d\nu_r(\xi)}{\widehat{\psi_r}(0)}
+    \;\ge\; \Lambda_{\mathrm{St}}(h).
+  \end{equation}
+  \item[\emph{(b)}] \textbf{(Elementary analytic lower bound and exponential gap)}
+  Setting $q := \lfloor(M_0+1)/2\rfloor$ (so $2q-1 \le M_0$), for every $q \ge 4$ we have
+  \begin{equation}
+  \label{eq:analytic_st}
+    \Lambda_{\mathrm{St}}(h)
+    \;\ge\; \frac{1}{q}\,\frac{x_{\mathrm{lb}}^h e^{-x_{\mathrm{lb}}}}{h!},
+    \qquad x_{\mathrm{lb}} := 4q - 3(\pi^2 q)^{1/3}.
+  \end{equation}
+  Consequently,
+  \[
+    \lim_{h \to \infty} \frac{1}{h}\log \Lambda_{\mathrm{St}}(h)
+    \;=\; \frac{2}{3} - \ln 3 \;\approx\; -0.431946
+    \;>\; -\ln 2 \;\approx\; -0.693147
+    \;=\; \lim_{h \to \infty} \frac{1}{h}\log \varepsilon_h,
+  \]
+  and $\Lambda_{\mathrm{St}}(h)/\varepsilon_h = \exp\!\big((\frac{2}{3}-\ln\frac{3}{2}-o(1))h\big)
+  \approx (1.298489)^h$.
+  More explicitly (certified in \texttt{verify\_q3\_approx\_subgroup.py}):
+  $\Lambda_{\mathrm{St}}(h) > 2\varepsilon_h$ at $h = 78$ and for \textbf{all} $h \ge 102$;
+  $\Lambda_{\mathrm{St}}(h) > 4\varepsilon_h$ at $h = 84$ and for \textbf{all} $h \ge 108$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).}
+Assume first that $M_0 = 2q-1$ is odd. Let $P_{h,M_0}(z)$ be the unique Hermite interpolating
+polynomial of degree $\le 2q-1 = M_0$ matching $g(z) := z^h/h!$ and $g'(z)$ at the $q$ positive
+roots $0 < x_1 < \dots < x_q$ of $L_q(z)$. By the Hermite interpolation remainder formula, for
+every $z \ge 0$ there exists $\zeta > 0$ such that
+\[
+  \frac{z^h}{h!} - P_{h,M_0}(z)
+  \;=\; \frac{g^{(2q)}(\zeta)}{(2q)!} \prod_{i=1}^q (z - x_i)^2
+  \;=\; \frac{\zeta^{h - 2q}}{(h - 2q)!(2q)!} \prod_{i=1}^q (z - x_i)^2 \;\ge\; 0,
+\]
+since $2q \le M_0 + 1 < h$. When $M_0 = 2q$ is even, interpolating $g(0)=0$ to order~$1$ and
+$g(x_i), g'(x_i)$ to order~$2$ at the roots of $L_q^{(1)}(z)$ yields
+$\frac{z^h}{h!} - P_{h,M_0}(z) = \frac{\zeta^{h-2q-1}}{(h-2q-1)!(2q+1)!}\,z\prod_{i=1}^q (z-x_i)^2 \ge 0$
+for all $z \ge 0$.
+
+Write $P_{h,M_0}(z) = \sum_{m=0}^{M_0} c_m z^m$. Since $\psi_r \ge 0$, we have
+\[
+  \int_{\Omega_r} \psi_r(\xi)\,\frac{Z_r(\xi)^h}{h!}\,d\xi
+  \;\ge\; \sum_{m=0}^{M_0} c_m \int_{\Omega_r} \psi_r(\xi) Z_r(\xi)^m\,d\xi.
+\]
+For $0 \le m \le M_0$, expanding $\psi_r(\xi) = \widehat{\psi_r}(0) + \sum_{d\neq 0}\widehat{\psi_r}(d)e^{2\pi i d\xi}$
+and applying Theorem~\ref{thm:ufd} together with $\int_{\Omega_r} Z_r(\xi)^m\,d\xi = m! + o_r(1)$
+(Theorem~S2) yields
+\[
+  \int_{\Omega_r} \psi_r(\xi) Z_r(\xi)^m\,d\xi
+  \;=\; \widehat{\psi_r}(0)\,m! + O_m\!\left(\|\widehat{\psi_r}\|_{\ell^1}(1-r)^{1/h}\right) + o_r(\widehat{\psi_r}(0)).
+\]
+Therefore,
+\[
+  \frac{\int_{\Omega_r} \psi_r(\xi)\,d\nu_r(\xi)}{\widehat{\psi_r}(0)}
+  \;\ge\; \sum_{m=0}^{M_0} c_m m! - o_r(1)
+  \;=\; \int_0^\infty P_{h,M_0}(z) e^{-z}\,dz - o_r(1)
+  \;=\; \Lambda_{\mathrm{St}}(h) - o_r(1),
+\]
+where the last equality is exactness of $q$-point Gauss--Laguerre (resp.\ Gauss--Radau--Laguerre)
+quadrature on polynomials of degree $\le M_0$.
+
+\emph{Part (b).}
+Since $2q - 1 \le M_0$, the monotonicity of the Stieltjes lower bound in $M_0$ gives
+$\Lambda_{\mathrm{St}}(h) \ge \sum_{i=1}^q w_i x_i^h/h! \ge w_q x_q^h/h!$, where $x_q$ is the
+largest root of $L_q(x)$ and $w_q$ is its Gauss--Laguerre weight. We bound $x_q$ and $w_q$ from below
+by two three-line arguments:
+\begin{itemize}
+  \item \emph{Rayleigh bound for $x_q$:} The roots of $L_q$ are the eigenvalues of the symmetric
+  tridiagonal Jacobi matrix $A_q$ with $(A_q)_{k,k} = 2k+1$ ($0 \le k \le q-1$) and
+  $(A_q)_{k,k+1} = k+1$ ($0 \le k \le q-2$). For any integer $1 \le m \le q$, test the vector
+  $v \in \mathbb{R}^q$ supported on the last $m$ coordinates with $v_{q-m+j} = \sin\!\big(\frac{\pi(j+1)}{m+1}\big)$
+  ($0 \le j \le m-1$). By reflection symmetry $j \leftrightarrow m-1-j$ (and $j \leftrightarrow m-2-j$),
+  the averages of $2(q-m+j)+1$ and $2(q-m+j+1)$ against $v_{q-m+j}^2$ and $v_{q-m+j}v_{q-m+j+1}$ both equal
+  $2q - m$, giving the exact identity
+  \[
+    x_q \;=\; \lambda_{\max}(A_q) \;\ge\; \frac{v^T A_q v}{\|v\|^2}
+    \;=\; 2(2q - m)\cos^2\!\left(\frac{\pi}{2(m+1)}\right)
+    \;\ge\; 4q - 2m - \frac{q\pi^2}{(m+1)^2}.
+  \]
+  For $q \ge 4$, choosing $m := \lfloor(\pi^2 q)^{1/3}\rfloor \in [1, q]$ gives $m \le (\pi^2 q)^{1/3} < m+1$,
+  whence $x_q > 4q - 3(\pi^2 q)^{1/3} = x_{\mathrm{lb}}$. Moreover, Gershgorin's circle theorem on
+  $A_q$ gives $x_q \le 4q - 2 < h$.
+  \item \emph{Bargmann--Fock unitary bound for $w_q$:} On Bargmann--Fock space $\mathcal{F}(\mathbb{C})$
+  with inner product $\langle F, G\rangle = \frac{1}{\pi}\int_{\mathbb{C}} F(z)\overline{G(z)}e^{-|z|^2}d^2z$
+  and orthonormal basis $e_j(z) = z^j/\sqrt{j!}$, the Weyl displacement operator
+  $(U_\alpha F)(z) := e^{-|\alpha|^2/2 + \bar{\alpha} z} F(z-\alpha)$ is unitary by the shift $w = z-\alpha$.
+  Expanding $(z-\alpha)^j$ and $e^{\bar{\alpha} z}$ yields
+  $\langle U_{\sqrt{x}} e_j, e_j\rangle = e^{-x/2}\sum_{r=0}^j \binom{j}{r}\frac{(-x)^r}{r!} = e^{-x/2} L_j(x)$,
+  so $|L_j(x)| \le e^{x/2}$ for all $x \ge 0$ and $j \ge 0$. By the Christoffel--Darboux formula
+  for orthonormal polynomials,
+  \[
+    w_q \;=\; \left(\sum_{j=0}^{q-1} L_j(x_q)^2\right)^{-1} \;\ge\; \frac{1}{q}\,e^{-x_q}.
+  \]
+\end{itemize}
+Since $x \mapsto x^h e^{-x}$ is strictly increasing on $[0, h]$ and $x_{\mathrm{lb}} < x_q < h$,
+we conclude~\eqref{eq:analytic_st}. As $q = h/12 + O(1)$, we have $x_{\mathrm{lb}}/h = 1/3 - O(h^{-2/3})$,
+so $\frac{1}{h}\log\Lambda_{\mathrm{St}}(h) \ge \frac{2}{3} - \ln 3 - o(1)$, while the matching upper
+bound follows from $x_q < 4q \le h/3 + 4$ and $\sum w_i = 1$.
+Finally, for all $h \ge 400$, $x_{\mathrm{lb}}/h \ge \alpha_{400} > 0.277608$, so Robbins's bound
+$h! \le e\sqrt{h}(h/e)^h$, $\binom{h}{\lfloor h/2\rfloor} \ge 2^h/\sqrt{2h}$, and $q \le (h+6)/12$ yield
+$\Lambda_{\mathrm{St}}(h)/\varepsilon_h \ge \frac{12}{e\sqrt{2}\,h(h+6)}(2\alpha_{400}e^{1-\alpha_{400}})^h
+\ge 3.63 \times 10^{18} > 4$ (monotonically increasing for $h \ge 400$).
+The remaining finite range $h \in [78, 400]$ is certified in pure 30-digit interval arithmetic by
+\texttt{verify\_q3\_approx\_subgroup.py}.
+\end{proof}
+
+\subsection{Elimination of Regime~I: Total Bohr-Set and Approximate-Subgroup Obstruction}
+
+\begin{theorem}[Theorem~Q3-AS: Approximate-Subgroup and Bohr-Set Obstruction for $\mathcal{S}_\delta$]
+\label{thm:q3_as}
+Let $A \subseteq \mathbb{N}$ satisfy $1 \le R_{h,A}(n) \le 4$ for all $n \ge n_0$.
+\begin{enumerate}
+  \item[\emph{(1)}] \textbf{(Universal all-lag autocorrelation gap)}
+  For every $h \ge 6$, uniformly across all nonzero integer lags $d \in \mathbb{Z}\setminus\{0\}$
+  (including lags $d = d(r) \to \infty$ arbitrarily fast),
+  \begin{equation}
+  \label{eq:all_lag_gap}
+    \inf_{d \in \mathbb{Z}\setminus\{0\}} \left(1 - \frac{C_{X,r}(d)}{C_{X,r}(0)}\right)
+    \;\ge\; \Lambda_{\mathrm{St}}(h) - o_r(1).
+  \end{equation}
+  \item[\emph{(2)}] \textbf{(Total Bohr-set exclusion for $\mathcal{S}_\delta$)}
+  Suppose $h \ge 108$ (or $h \in \{84, 90, 96, 102, \dots\}$ with $\Lambda_{\mathrm{St}}(h) > 4\varepsilon_h$).
+  Set $\delta := \frac{1}{4}\Lambda_{\mathrm{St}}(h)$, $T_\delta := \delta/\sqrt{\varepsilon_h}$, and
+  define the spectral peak set $\mathcal{S}_\delta := \{\xi \in \Omega_r : |v_r(\xi)| > T_\delta\}$.
+  Then as $r \to 1^-$, $\mathcal{S}_\delta$ captures $\nu_r(\mathcal{S}_\delta) \ge 1 - \frac{1}{4}\Lambda_{\mathrm{St}}(h) - o_r(1)$
+  and has Haar measure strictly bounded from both sides independently of $r$:
+  \begin{equation}
+  \label{eq:S_measure_bounds}
+    0 \;<\; \alpha_{\min}(h) \;\le\; |\mathcal{S}_\delta| \;\le\;
+    \frac{4\varepsilon_h}{\Lambda_{\mathrm{St}}(h)}(1 + o_r(1))
+    \;=\; \exp\!\big(-(0.261201\ldots - o_h(1))h\big).
+  \end{equation}
+  For every $r$ sufficiently close to $1^-$, $\mathcal{S}_\delta$ \textbf{cannot be covered} by any
+  union $\mathcal{U} = \bigcup_{j=1}^L (t_j + \mathcal{B}_0)$ of $L$ translates of a regular Bohr set
+  $\mathcal{B}_0 = \mathcal{B}(d_1,\dots,d_D; \rho) \subset \mathbb{T}$ with total measure
+  $L|\mathcal{B}_0| \le \frac{1}{4}$ and parameters $(L, D, \rho)$ independent of $r$---even when the
+  frequencies $d_1(r),\dots,d_D(r) \in \mathbb{Z}$ and shifts $t_1(r),\dots,t_L(r) \in \mathbb{T}$
+  vary arbitrarily with $r$.
+  \item[\emph{(3)}] \textbf{(Superpolynomial doubling explosion of $\mathcal{S}_\delta$)}
+  There exists an absolute constant $c_1 > 0$ such that, for all sufficiently large $h$ and all $r$
+  sufficiently close to $1^-$,
+  \begin{equation}
+  \label{eq:doubling_explosion}
+    \frac{|\mathcal{S}_\delta + \mathcal{S}_\delta|}{|\mathcal{S}_\delta|}
+    \;\ge\; \exp\!\left(c_1 h^{1/4}\right).
+  \end{equation}
+  \item[\emph{(4)}] \textbf{(Exclusion of exponential-sum level sets)}
+  For every $h \ge 6$ and every finite set $D \subset \mathbb{Z}$ of size $|D| \ge 2h$
+  (with arbitrary cardinality $|D|$ and arbitrary elements depending on $r$), letting
+  $K_D(\xi) := |D|^{-1}\sum_{d \in D} e^{2\pi i d\xi}$,
+  \[
+    \nu_r\!\left(\left\{\xi \in \Omega_r : |K_D(\xi)| < \tfrac{3}{4}\right\}\right)
+    \;\ge\; \frac{1}{2}\Lambda_{\mathrm{St}}(h) - 2^{-h} - o_r(1).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} Apply Theorem~\ref{thm:wse}(a) to $\psi(\xi) := 1 - \cos(2\pi d\xi) \ge 0$, which satisfies
+$\hat{\psi}(0) = 1$ and $\|\hat{\psi}\|_{\ell^1} = 2$ independently of $d$ and $r$, noting that
+$\int_{\Omega_r} (1 - \cos(2\pi d\xi))\,d\nu_r(\xi) = (1 - C_{X,r}(d)/C_{X,r}(0))\nu_r(\Omega_r) + o_r(1)$.
+
+\emph{(2)} By Theorem~S2, $\int_{\Omega_r} Z_r(\xi)^m\,d\xi = m! + o_r(1)$ for all $m \le h - 1$.
+Hence for even $h = 2m$, $\int_{\Omega_r} |v_r(\xi)|\,d\xi = \frac{m!}{\sqrt{(2m)!}}(1+o_r(1)) = \sqrt{\varepsilon_h}(1+o_r(1))$;
+for odd $h = 2m+1$, Cauchy--Schwarz gives
+$(\int_{\Omega_r} |v_r(\xi)|\,d\xi)^2 \le \frac{1}{h!}(\int_{\Omega_r} Z_r^m)(\int_{\Omega_r} Z_r^{m+1})
+= \binom{2m+1}{m}^{-1}(1+o_r(1)) = \varepsilon_h(1+o_r(1))$.
+Thus on $\mathcal{S}_\delta = \{|v_r| > T_\delta\}$ with $T_\delta = \delta/\sqrt{\varepsilon_h}$:
+\[
+  \nu_r(\mathcal{S}_\delta^c)
+  \;\le\; T_\delta \int_{\Omega_r} |v_r|\,d\xi
+  \;\le\; \delta(1 + o_r(1)) \;=\; \frac{1}{4}\Lambda_{\mathrm{St}}(h)(1 + o_r(1)),
+\]
+and by Markov's inequality $|\mathcal{S}_\delta| \le T_\delta^{-1}\int_{\Omega_r}|v_r|\,d\xi
+\le \frac{4\varepsilon_h}{\Lambda_{\mathrm{St}}(h)}(1+o_r(1))$.
+The $r$-independent lower bound $|\mathcal{S}_\delta| \ge \alpha_{\min}(h) > 0$ follows directly from
+the Laguerre Spectral Excision Theorem (since $\nu_r(\mathcal{S}_\delta) \ge 1 - \frac{1}{4}\Lambda_{\mathrm{St}}(h) > 1/2$).
+
+Now suppose for contradiction that $\mathcal{S}_\delta \subseteq \mathcal{U} = \bigcup_{j=1}^L (t_j + \mathcal{B}_0)$
+for a regular Bohr set $\mathcal{B}_0 = \mathcal{B}(d_1,\dots,d_D; \rho)$ with $L|\mathcal{B}_0| \le 1/4$.
+By regularity of $\mathcal{B}_0$, pick $\epsilon = \epsilon(D) > 0$ so that
+$|\mathcal{B}(d_1,\dots,d_D; (1+\epsilon)\rho)| \le 2|\mathcal{B}_0|$.
+Choose a smooth bump $\phi \in C^\infty(\mathbb{T}^D)$ with $0 \le \phi \le 1$, $\phi \equiv 1$ on
+$[-\rho,\rho]^D$, and $\phi \equiv 0$ outside $[-(1+\epsilon)\rho, (1+\epsilon)\rho]^D$, so
+$W := \|\hat{\phi}\|_{\ell^1(\mathbb{Z}^D)} < \infty$ depends only on $(D, \rho, \epsilon)$.
+Define $\phi_j(\xi) := \phi(d_1(\xi - t_j),\dots,d_D(\xi - t_j))$ and
+\[
+  \psi_r(\xi) \;:=\; \prod_{j=1}^L \big(1 - \phi_j(\xi)\big) \;\ge\; 0.
+\]
+Then $\psi_r \equiv 0$ on $\mathcal{U} \supseteq \mathcal{S}_\delta$, so $\psi_r \le \mathbf{1}_{\mathcal{S}_\delta^c}$
+pointwise. Pulling back by $\xi \mapsto (d_1\xi,\dots,d_D\xi)$ and translating by $t_j$ never increases
+the $\ell^1$ Fourier norm (even if $d_1,\dots,d_D$ are $\mathbb{Z}$-linearly dependent), so by the
+Banach-algebra property of $A(\mathbb{T})$,
+\[
+  \|\widehat{\psi_r}\|_{\ell^1(\mathbb{Z})}
+  \;\le\; \prod_{j=1}^L \left(1 + \|\widehat{\phi_j}\|_{\ell^1(\mathbb{Z})}\right)
+  \;\le\; (1 + W)^L \;=\; O_{L,D,\rho}(1),
+\]
+uniformly as $r \to 1^-$. Moreover, by the union bound,
+\[
+  \widehat{\psi_r}(0) \;=\; \int_{\mathbb{T}} \psi_r(\xi)\,d\xi
+  \;\ge\; 1 - \sum_{j=1}^L \int_{\mathbb{T}} \phi_j(\xi)\,d\xi
+  \;\ge\; 1 - L|\mathcal{B}(d_1,\dots,d_D; (1+\epsilon)\rho)|
+  \;\ge\; 1 - 2L|\mathcal{B}_0| \;\ge\; \frac{1}{2}.
+\]
+Applying Theorem~\ref{thm:wse}(a) to $\psi_r$ yields
+$\nu_r(\mathcal{S}_\delta^c) \ge \int_{\Omega_r} \psi_r\,d\nu_r \ge \frac{1}{2}\Lambda_{\mathrm{St}}(h) - o_r(1)$,
+contradicting $\nu_r(\mathcal{S}_\delta^c) \le \frac{1}{4}\Lambda_{\mathrm{St}}(h)(1+o_r(1))$ for $r$
+sufficiently close to $1^-$.
+
+\emph{(3)} Suppose $|\mathcal{S}_\delta + \mathcal{S}_\delta| \le K |\mathcal{S}_\delta|$.
+Since $|\mathcal{S}_\delta| \ge \alpha_{\min}(h) > 0$ independently of $r$, the Green--Ruzsa / Sanders
+Bogolyubov--Ruzsa covering theorem on the compact abelian group $\mathbb{T}$ yields a regular Bohr set
+$\mathcal{B}_0 = \mathcal{B}(d_1,\dots,d_D; \rho) \subset \mathbb{T}$ of dimension $D = O(\log^4(2K))$
+and radius $\rho = \rho(K, \alpha_{\min}(h)) > 0$ (both independent of $r$), together with
+$L \le \exp(O(\log^4(2K)))$ translates $t_1,\dots,t_L \in \mathbb{T}$ covering $\mathcal{S}_\delta$
+with total measure $L|\mathcal{B}_0| \le \exp(C_0 \log^4(2K))\,|\mathcal{S}_\delta|$.
+By part~(2), we must have $\exp(C_0 \log^4(2K))\,|\mathcal{S}_\delta| > 1/4$.
+Substituting~\eqref{eq:S_measure_bounds} gives
+$C_0 \log^4(2K) \ge (0.2612 - o_h(1))h$, whence $K \ge \exp(c_1 h^{1/4})$.
+
+\emph{(4)} Apply Theorem~\ref{thm:wse}(a) to $\psi_r(\xi) := (1 - |K_D(\xi)|^2)^h \ge 0$.
+Since $\|K_D\|_{A(\mathbb{T})} = 1$, we have $\|\widehat{\psi_r}\|_{\ell^1} \le 2^h$ independently of
+$|D|$ and $r$, and by Bernoulli's inequality $\widehat{\psi_r}(0) \ge 1 - h\int_{\mathbb{T}}|K_D|^2 = 1 - h/|D| \ge 1/2$.
+Splitting $\Omega_r$ at $|K_D(\xi)| < 3/4$ versus $|K_D(\xi)| \ge 3/4$ (where $1 - |K_D|^2 \le 7/16 < 1/2$,
+so $\psi_r \le 2^{-h}$) gives the claim.
+\end{proof}
+
+\begin{remark}[Exact Four-Wave Isolation of the Remaining Regime~II Frontier]
+\label{rem:regime2_frontier}
+Let $\nu(\xi) := |\hat{X}(\xi)|^2/\operatorname{Var}(X)$ on $\Omega$ and
+$\tau := (\nu * \nu)(\mathcal{S}_\delta \cup \{0\}) \in [0, 1]$.
+Expanding $|(\hat{X} * \hat{X})(\xi)|^2 = 2(|\hat{X}|^2 * |\hat{X}|^2)(\xi) + J_{\mathrm{4W}}(\xi) - |\hat{X}(\xi/2)|^4$
+and combining $\sum_{\xi\neq 0}|(\hat{X}*\hat{X})(\xi)|^2 = 2 + O(\sqrt{\varepsilon_h})$ with
+Theorem~Q3 ($\sum_{\xi \in \mathcal{S}_\delta^c\setminus\{0\}} |(\hat{X}*\hat{X})(\xi)|^2 = O(\delta)$)
+yields the exact four-wave partition identity
+\[
+  \sum_{\xi \in \mathcal{S}_\delta^c \setminus \{0\}} J_{\mathrm{4W}}(\xi) \;=\; -8(1-\tau) + O(\delta),
+  \qquad
+  \sum_{\xi \in \mathcal{S}_\delta} J_{\mathrm{4W}}(\xi) \;=\; 2 - 8\tau + O(\delta).
+\]
+By Theorem~\ref{thm:q3_as}(3), $\mathcal{S}_\delta$ cannot be an approximate subgroup:
+$(\mathcal{S}_\delta + \mathcal{S}_\delta)\setminus\mathcal{S}_\delta$ has measure at least
+$(\exp(c_1 h^{1/4}) - 1)|\mathcal{S}_\delta|$. Thus the exponential self-trapping of Theorem~Q3
+cannot be geometric and is forced entirely into \textbf{Regime~II}: massive off-support destructive
+phase cancellation ($J_{\mathrm{4W}}(\mathcal{S}_\delta^c) \approx -8$) paired with constructive
+on-support interference ($J_{\mathrm{4W}}(\mathcal{S}_\delta) \approx +2$), analogous to Barrier~XIII.
+For even $h = 2m$, the exact quadratic factorization
+\[
+  v(\xi) \;=\; \binom{2m}{m}^{-1/2} w(\xi)^2,
+  \qquad w(\xi) \;:=\; \frac{u(\xi)^m}{\sqrt{m!}},
+\]
+where $B = mA$ is almost Sidon ($\Delta_m(A) \le 2\varepsilon_{2m}$) and satisfies
+$r_B(n) \in \{\binom{2m}{m},\, 4\binom{2m}{m}\}$ outside density $\varepsilon_{2m}$, couples the
+phases of $\hat{X}(\xi) \propto w(\xi)^2$ via phase doubling $\arg(\hat{X}) = 2\arg(w)$, providing
+the natural direct target to obstruct Regime~II.
+\end{remark}
+
 \end{document}
