@@ -903,15 +903,56 @@ Under the hypotheses of Proposition~\ref{prop:order-s-orthog}, let $H(\theta) = 
 Part~(a) follows from Proposition~\ref{prop:order-s-orthog}(ii). Part~(b) follows from Minkowski's inequality in $L^4(\mathbb{T})$, Proposition~\ref{prop:order-s-orthog}(iii), and Cauchy--Schwarz (and for pairwise disjoint $U_{\mathbf{a}_r}$, Proposition~\ref{prop:order-s-orthog}(iv) leaves only diagonal and paired terms, giving $2^s \|H\|_2^4$). Part~(c) follows immediately from~(b) via H\"older, Paley--Zygmund, Cauchy--Schwarz, and $|H(\theta)|^2 \le \|H\|_2^2 \sum_{r=1}^q |S_r| \le q(4h\cdot h!)^{s/h} b^{s/h} \|H\|_2^2$ on $|\theta| \le \eta/b$.
 \end{proof}
 
+\subsection{Laguerre Spectral Excision: Unconditional Elimination of All $R$-Block Profiles and Zero-Density Spectral Supports for Every $h \ge 3$}
+\label{subsec:laguerre-excision}
+
+We now close the entire $R$-block and coherent-block frontier of Remark~\ref{rem:disjoint_tuples_frontier}---including arbitrary numbers $q$ of pairwise disjoint cluster $h$-tuples, arbitrary periodic modulations, and arbitrary zero-density spectral supports---for \emph{every} order $h \ge 3$, via a four-line spectral excision argument using only the pointwise non-negativity of the Laguerre polynomial $D_h(z)$.
+
+\begin{theorem}[{Laguerre Spectral Excision and Macroscopic Equidistribution, $\forall h \ge 3$}]\label{thm:laguerre_excision}
+Fix any integer $h \ge 3$, set $p := \lfloor h/2 \rfloor$, $S_h := \lfloor h^2/2 \rfloor$, and let $r_p(h) < S_h/2$ denote the largest root of $D_h(z)$ (i.e.\ the largest root of $L_p(z)$ for $h = 2p$ or $L_p^{(1)}(z)$ for $h = 2p+1$). Let $A \subseteq \Z/M\Z$ (resp.\ $A \subseteq \N$ on $\Omega_s$) be an order-$h$ basis with $1 \le R_{h,A}(n) \le 4$ for all $n$ (resp.\ $n \ge n_0$), with $|A| = K$ and $\lambda_h := K^h/(h! M)$ (so $\operatorname{Var}(R_{h,A})/\lambda_h \le 1 - (\lambda_h - 2)^2/\lambda_h \le 1$). Then:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Universal spectral excision):} For every subset $\mathcal{F} \subseteq (\Z/M\Z)\setminus\{0\}$ of density $\alpha := |\mathcal{F}|/M$ (resp.\ measurable $\mathcal{F} \subseteq \Omega_s$ of normalized measure $\alpha = |\mathcal{F}|/(2\pi)$) and every threshold $T > r_p(h)$,
+\begin{equation}\label{eq:laguerre_excision}
+\frac{\operatorname{Var}_{\mathcal{F}}(R_{h,A})}{\lambda_h}
+\;\le\; \alpha\,\frac{T^h}{h!} \;+\; \frac{T^h}{D_h(T)}\,\binom{h}{\lfloor h/2 \rfloor}^{-1} \;+\; o(1).
+\end{equation}
+For $T \ge 2 S_h$, Bernoulli's inequality yields $T^h / D_h(T) \le (1 - S_h/T)^{-1} \le 1 + 2S_h/T$. In particular, for \emph{every} zero-density spectral set ($\alpha \to 0$)---including every periodic modulation modulo any fixed $q$ and every $R$-block low-frequency band $|\xi| \le R$ with $R = o(M)$---
+\[
+\limsup \frac{\operatorname{Var}_{\mathcal{F}}(R_{h,A})}{\lambda_h} \;\le\; \binom{h}{\lfloor h/2 \rfloor}^{-1}.
+\]
+\item[\textup{(b)}] \emph{(Forced positive spectral support density):} Any frequency set $\mathcal{F}$ carrying a fraction $\theta > \binom{h}{\lfloor h/2 \rfloor}^{-1}$ of $\operatorname{Var}(R_{h,A})/\lambda_h$ has strictly positive density
+\[
+\alpha \;\ge\; \sup_{T > r_p(h)} \frac{h!}{T^h}\left(\theta - \frac{T^h}{D_h(T)}\binom{h}{\lfloor h/2 \rfloor}^{-1}\right)_{\!+} - o(1) \;>\; 0.
+\]
+\item[\textup{(c)}] \emph{(Unconditional death of all $R$-block profiles and macroscopic equidistribution):} For every smoothing scale $1 \le b \le M/h$, the box-averaged count $R_b := P_b \circledast R_{h,A}$ and the $h$-fold coarse-grained profile $W_b := P_b^{\circledast h} \circledast W$ of Theorem~\ref{thm:coarse_graining} satisfy
+\begin{align*}
+\frac{\operatorname{Var}(R_b)}{\lambda_h} &\;\le\; \binom{h}{\lfloor h/2 \rfloor}^{-1} + O_h\!\left(b^{-\frac{2}{2h+3}}\right) + o_{M\to\infty}(1), \\
+\frac{\operatorname{Var}(W_b)}{\lambda_h} &\;\le\; \binom{h}{\lfloor h/2 \rfloor}^{-1} + O_h\!\left(b^{-\frac{2h}{2h^2+2h+1}}\right) + o_{M\to\infty}(1).
+\end{align*}
+Consequently, no $R$-block profile with $1 \ll b \ll M$ (regardless of $q$, and regardless of whether cluster $h$-tuples are disjoint or overlapping) can carry macroscopic variance $> \lambda_h \binom{h}{\lfloor h/2 \rfloor}^{-1} + o(1)$. For $h \ge 6$ (where $R_{h,A} \in \{1,4\}$ outside $p_{2,3} = O(\sqrt{h}\,2^{-h})$), the local $4$-density $p_b(n) := \frac{1}{b}\#\{t \in [0,b) : R_{h,A}(n+t) = 4\}$ is macroscopically equidistributed at every scale $b \to \infty$ with $\operatorname{Var}(p_b) \le \frac{2}{9}\binom{h}{\lfloor h/2 \rfloor}^{-1} + o(1)$ (at most $1/90$ at $h=6$, $20\times$ below the $R$-block value $2/9$, and at most $1/1134$ at $h=10$, $252\times$ below $2/9$), forcing at least $1 - \binom{h}{\lfloor h/2 \rfloor}^{-1}$ of the variance ($95\%$ at $h=6$, $99.6\%$ at $h=10$) onto microscopic frequencies $|\xi| = \Theta(M)$.
+\end{enumerate}
+All rational identities, Sturm tail certifications, and $30$-digit \texttt{mpmath.iv} density bounds for $h = 3,\dots,12$ are verified zero-\texttt{float64} in \texttt{Erdos28/certificates/verify\_laguerre\_excision.py}.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:disjoint_core} and the exact variance cap $\E[Z^h]/h! = \operatorname{Var}(R_{h,A})/\lambda_h + o(1) \le 1 + o(1)$, we have
+\[
+\E[D_h(Z)] \;\le\; \E[Z^h] - L_h - \sum_{j=2}^{h-1} \gamma_{h,j} v_j + o(1) \;\le\; h! - L_h + o(1) \;=\; \frac{h!}{\binom{h}{\lfloor h/2 \rfloor}} + o(1).
+\]
+Because all $p$ positive roots $0 < r_1 < \dots < r_p$ of $D_h(z)$ satisfy $\sum_{i=1}^p r_i = S_h/2$ (where $S_{2p} = 2p^2$ and $S_{2p+1} = 2p(p+1)$, i.e.\ $S_h = \lfloor h^2/2 \rfloor$), we have $D_h(z)/z^h = \prod_{i=1}^p (1 - r_i/z)^2$, which is strictly positive and strictly increasing for all $z > r_p(h)$. Thus, for every $T > r_p(h)$ and every $z \ge T$, $z^h \le \frac{T^h}{D_h(T)} D_h(z)$. Splitting $\mathcal{F}$ at $Z(\xi) \le T$ vs.\ $Z(\xi) > T$ and using $D_h(Z) \ge 0$ everywhere gives
+\begin{align*}
+\frac{1}{M}\sum_{\xi \in \mathcal{F}} Z(\xi)^h
+&\;\le\; \alpha T^h + \frac{T^h}{D_h(T)}\,\frac{1}{M}\sum_{\xi \in \mathcal{F},\, Z(\xi) > T} D_h(Z(\xi)) \\
+&\;\le\; \alpha T^h + \frac{T^h}{D_h(T)}\,\E[D_h(Z)]
+\;\le\; \alpha T^h + \frac{T^h}{D_h(T)}\,\frac{h!}{\binom{h}{\lfloor h/2 \rfloor}} + o(1).
+\end{align*}
+Dividing by $h!$ proves~\eqref{eq:laguerre_excision}. For $T \ge 2 S_h$, Bernoulli's inequality gives $\prod_{i=1}^p (1 - r_i/T)^2 \ge 1 - \frac{2}{T}\sum_{i=1}^p r_i = 1 - S_h/T \ge 1/2$, proving the rest of~(a) and~(b).
+
+For~(c), let $m \in \{1, h\}$, pick $K_0 \in [1, b/2]$, and set $\mathcal{F} := \{1 \le |\xi| \le K_0 M/b\}$ ($\alpha \le 2K_0/b$). Since $|\widehat{P_b}(\xi)| \le \min(1, M/(2b|\xi|))$, the frequencies outside $\mathcal{F}$ contribute at most $(2K_0)^{-2m}\operatorname{Var}(W) \le \lambda_h (2K_0)^{-2m}$, while $\mathcal{F}$ contributes at most $\operatorname{Var}_{\mathcal{F}}(W)$ bounded by~(a) with $T = \Theta_h((b/K_0)^{1/(h+1)})$. Optimizing $K_0 = \Theta_h(b^{1/(2m(h+1)+1)})$ yields the stated exponents for $m = 1$ ($R_b$) and $m = h$ ($W_b$), and the $p_b$ bound follows from $R_b = 1 + 3p_b + O(p_{2,3})$.
+\end{proof}
+
 \begin{remark}[{Strategic Implication for $h \ge 6$}]
-Theorem~\ref{thm:four_wave_wall} forces any bimodal counterexample ($J(X) \to 0$)
-away from $\pm 1/3$ to carry $\Omega(1)$ negative non-paired four-wave energy on $\mathcal{F}$,
-which in minor arcs requires coherent blocks ($\alpha \asymp L/B \to 0$).
-Proposition~\ref{prop:barrier_xviii}(b) then shows that $\mathcal{F}$ is spectrally invisible
-to every sub-$h$ moment $Z^r$ ($1 \le r < h$, including $L^2$ and the $B_r[1]$ energies of
-Theorem~\ref{thm:s1_sunflower}), pinpointing that breaking $R_{h,A} \ge 5$ must act either on
-the super-$h$ tail ($p > h$, controlling $K_{\mathrm{GL}}(h)$ from above) or via physical-space
-positivity ($1_A \ge 0$).
+Theorem~\ref{thm:laguerre_excision} unconditionally eliminates the entire coherent-block / $R$-block / periodic-modulation regime ($\alpha \to 0$) for all $h \ge 3$, closing the $q$ disjoint-tuple frontier of Remark~\ref{rem:disjoint_tuples_frontier} without any dependence on $q$ or clustering assumptions. Combined with Theorem~\ref{thm:four_wave_wall}, any surviving bimodal counterexample $1 \le R_{h,A} \le 4$ ($h \ge 6$) must be macroscopically equidistributed at every scale $b \to \infty$, carry at least $1 - \binom{h}{\lfloor h/2 \rfloor}^{-1}$ of its variance at microscopic frequencies $|\xi| = \Theta(M)$ on a positively dense support $\mathcal{F}$ ($\alpha = \Omega_h(1)$), and exhibit $O(1)$ negative non-paired four-wave energy on $\mathcal{F}$ while remaining spectrally invisible to every sub-$h$ moment $Z^r$ ($1 \le r < h$).
 \end{remark}
 
 \end{document}
