@@ -348,4 +348,90 @@ $h = (g_0-g_1)/2$, $S = d_0(s *_\beta s)$, $H = d_0(h *_\beta h)$, $C = d_0(s *_
 \end{enumerate}
 \end{proposition}
 
+\subsection{Cross-Difference Uniqueness, Log-Scale Disjointness, and Orthogonal Pole Splitting}
+\label{subsec:tiling-cross-uniq}
+
+Let $A = 2A_0 \cup (2A_1 + 1) \subseteq \N$ be an asymptotic $1$-tiling, meaning that $r_{A_0, A_1}(m) = 1$ for all $m \ge m_0$, with no regularity assumption on $A_0$ or $A_1$. Define the log-scale counting measures
+\[
+  d\alpha_j(u) := \sum_{\substack{a \in A_j \\ a \ge 1}} a^{-1/2} \delta_{\log a}(u) \qquad (j \in \{0,1\}),
+\]
+their local averages $G_j^{(h)}(x) := \frac{1}{h} \int_x^{x+h} d\alpha_j$ at log-scale $h > 0$, and let $\rho_{01}$ (resp.\ $S(\omega) = \begin{psmallmatrix} S_0(\omega) & S_{01}(\omega) \\ \overline{S_{01}(\omega)} & S_1(\omega) \end{psmallmatrix} \succeq 0$) denote any weak-$*$ limit of the log-windowed cross-correlation (resp.\ spectral density matrix) along windows $[X_1, X_2]$ with $X_2 - X_1 \to \infty$.
+
+\begin{theorem}[Cross-Difference Uniqueness and Log-Scale Disjointness (Theorem~T6)]
+\label{thm:T6}
+Let $A_0, A_1 \subseteq \N$ satisfy $r_{A_0, A_1}(m) = 1$ for all $m \ge m_0$ (with no upper bound on $r_A(2m)$ and no regularity assumption). Then:
+\begin{enumerate}
+  \item \emph{(Cross-hyperbolic law.)} Every $d' \in \Z \setminus \{0\}$ has at most one representation $d' = a - b$ ($a \in A_0, b \in A_1$) with $a + b \ge m_0$. Consequently,
+  \begin{equation}
+  \label{eq:cross-hyp}
+    \int_{-\infty}^{\infty} \frac{d\rho_{01}(\Delta)}{2\cosh(\Delta/2)} = 1,
+    \qquad
+    \int_{-\infty}^{\infty} \frac{d\rho_{01}(\Delta)}{2\sinh(|\Delta|/2)} \le 2.
+  \end{equation}
+  Equivalently, for the probability measure $dP(\Delta) := \frac{d\rho_{01}(\Delta)}{2\cosh(\Delta/2)}$, one has $\E_P[\coth(|\Delta|/2)] \le 2$. Equality holds in the binary de Bruijn tiling $A_0 = \{\sum \epsilon_j 4^j\}$, $A_1 = 2A_0$, where $\max \coth(|\Delta|/2) = 5$.
+
+  \item \emph{(Multiscale log-disjointness.)} Along every limiting log-window,
+  \begin{equation}
+  \label{eq:log-disjoint}
+    \sum_{k=0}^{\infty} \E_x\!\left[G_0^{(2^{-k})}(x)\,G_1^{(2^{-k})}(x)\right] \le 3\sinh\!\left(\tfrac{1}{2}\right),
+    \qquad
+    \int_0^1 \E_x\!\left[G_0^{(h)}(x)\,G_1^{(h)}(x)\right]\frac{dh}{h} \le 4\sinh\!\left(\tfrac{1}{2}\right).
+  \end{equation}
+  In particular, $\lim_{h \to 0^+} \E_x[G_0^{(h)} G_1^{(h)}] = 0$. Every weak-$*$ limiting density $(g_0, g_1) \in L^2_{\mathrm{loc}}(\R)^2$ satisfies $g_0(x) g_1(x) = 0$ almost everywhere. In particular, no regular asymptotic $1$-tiling exists in $\N$ (giving a $K$-free proof of Theorem~\ref{thm:t4_nonexistence}), and every overlapping multi-harmonic solution of $g_0 *_\beta g_1 \equiv 1$ violates~\eqref{eq:cross-hyp}.
+
+  \item \emph{(Exact log-period floor.)} If $\rho_{01}$ is $L$-periodic with $L > 0$, then $R(L) \le 2$, where
+  \[
+    R(L) := \frac{\sum_{n=0}^{\infty} \operatorname{csch}\!\big((n + \frac{1}{2})\frac{L}{2}\big)}{\sum_{n=0}^{\infty} \operatorname{sech}\!\big((n + \frac{1}{2})\frac{L}{2}\big)}.
+  \]
+  Consequently, $L \ge L_{\min} \in [1.228229175,\, 1.228229177]$ ($e^{L_{\min}} > 3.41517$) and the fundamental frequency satisfies $\omega = 2\pi/L \le \omega_{\max} \in [5.115645699,\, 5.115645708]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) If $a - b = c - e = d'$ with $a, c \in A_0$, $b, e \in A_1$, and $a + e \ge m_0$, then $a + e = c + b$, so uniqueness of $r_{A_0,A_1}$ forces $a = c$ and $b = e$. Writing $\Delta = \log(a/b)$, we have $(a+b)^{-1} = (ab)^{-1/2}(2\cosh(\Delta/2))^{-1}$ and $|a-b|^{-1} = (ab)^{-1/2}(2\sinh(|\Delta|/2))^{-1}$. Summing $(a+b)^{-1}$ over $a+b \in [N_1, N_2]$ gives $1 + o(1)$ since $r_{A_0,A_1}(m) = 1$ ($m \ge m_0$), while summing $|a-b|^{-1}$ over $|a-b| \in [D_1, D_2]$ gives at most $2 + o(1)$, yielding~\eqref{eq:cross-hyp}.
+(2) For any $h > 0$, $\E_x[G_0^{(h)}(x)G_1^{(h)}(x)] = \frac{1}{h}\int_{-h}^{h}(1 - |\Delta|/h)\,d\rho_{01}(\Delta)$. For $\Delta \in [2^{-(m+1)}, 2^{-m}]$ ($m \ge 0$), $\Delta \sum_{k=0}^\infty 2^k (1 - 2^k\Delta)_+ \le \frac{3}{4}\frac{2^{m+1}-1}{2^{m+1}+1} < \frac{3}{4}$, and $2\sinh(\Delta/2)/\Delta \le 2\sinh(1/2)$ on $(0,1]$ yields the dyadic bound; similarly $\int_0^1 h^{-2}(1 - |\Delta|/h)_+\,dh \le \frac{1}{2|\Delta|}\ind_{|\Delta|\le 1}$ yields the continuous bound.
+(3) Decomposing $\R$ into translates of $[0,L)$ gives $I_{\sinh}/I_{\cosh} \ge R(L)$, attained at $u = L/2$; interval certification (\texttt{verify\_tiling\_cross\_uniq.py} \texttt{[V2]}) gives $R(1.228229175) > 2 > R(1.228229177)$.
+\end{proof}
+
+\begin{theorem}[Sharp Universal Oscillation Law for Asymptotic $1$-Tilings (Theorem~T7)]
+\label{thm:T7}
+For every asymptotic $1$-tiling $A_0 \oplus A_1 \approx \N$ (without regularity or upper-bound hypotheses),
+\begin{equation}
+\label{eq:sharp-osc}
+  \frac{1}{2\pi} \int_{\omega \neq 0} \left(1 - \frac{1}{\cosh(\pi\omega)}\right)\big(-\operatorname{Re} S_{01}(\omega)\big)_+ \, d\omega \ge \frac{1}{\pi}.
+\end{equation}
+In particular, $\sigma_0 \sigma_1 \ge \frac{1}{\pi} \approx 0.31831$, where $\sigma_j^2 := \frac{1}{2\pi}\int_{\omega \neq 0} S_j(\omega)\,d\omega$ (sharp in the binary de Bruijn tiling). Moreover, $\widehat{W}_4(\omega) := \sum_{k=0}^{3} \frac{2k+1}{(k+\frac{1}{2})^2 + \omega^2} - \frac{2\pi}{\cosh(\pi\omega)} > 0$ for all $\omega \in \R$ and satisfies $\frac{1}{2\pi}\int_{\R} \widehat{W}_4(\omega)\operatorname{Re} S_{01}(\omega)\,d\omega \le 0$. If $\rho_{01}(0) = 0$, then also $\frac{1}{2\pi}\int_{\omega \neq 0} D(\omega)(-\operatorname{Re} S_{01}(\omega))\,d\omega \le 2$ with $D(\omega) := 2\operatorname{Re}(\psi(\frac{1}{2}+i\omega)-\psi(\frac{1}{2}))$.
+\end{theorem}
+
+\begin{proof}
+For $N \ge 1$, $\sum_{k=0}^{N-1} e^{-(k+1/2)|\Delta|} \le \frac{1}{2\sinh(|\Delta|/2)}$. Writing $K_N(\omega) := \sum_{k=0}^{N-1}\frac{2k+1}{(k+1/2)^2+\omega^2}$ and eliminating the zero-frequency atom $c_{01} = \bar{g}_0\bar{g}_1$ between the two Parseval forms of~\eqref{eq:cross-hyp} gives $\frac{1}{2\pi}\int_{\omega \neq 0}\Phi_N(\omega)(-\operatorname{Re} S_{01}(\omega))\,d\omega \ge \frac{K_N(0)}{\pi} - 2$ with $\Phi_N(\omega) := K_N(\omega) - K_N(0)/\cosh(\pi\omega)$. Since $\pi^2/2 > 4$, $\cosh(\pi\omega) \ge 1 + 4\omega^2 \ge 1 + \omega^2/(k+\frac{1}{2})^2$ gives $0 \le \Phi_N(\omega)/K_N(0) \le 1 - \operatorname{sech}(\pi\omega)$ term-by-term; dividing by $K_N(0) \to \infty$ yields~\eqref{eq:sharp-osc}. Positivity of $\widehat{W}_4$ is certified in \texttt{verify\_tiling\_cross\_uniq.py} \texttt{[V3]}.
+\end{proof}
+
+\begin{theorem}[Zero-Regularity Orthogonal Pole/Off-Pole Splitting and Exact $K_A$ Gram Form (Theorem~T8)]
+\label{thm:T8}
+Let $A = 2A_0 \cup (2A_1 + 1)$ be an asymptotic $1$-tiling satisfying $1 \le r_A(2m) \le 9$ for all $m \ge m_0$, and let $R_h(x)$ denote the log-scale average of $r_A(2m)$ at any fixed smoothing scale $h > 0$. Then:
+\begin{enumerate}
+  \item \emph{(Exact Mellin--Pole identity.)} For every $K > 0$ and $\omega \in \R$,
+  \[
+    \frac{|\Gamma(1 + i\omega)|^2}{\pi} \int_{-K}^{K} \frac{e^{-2\omega \arctan u}}{1 + u^2}\,du
+    = \frac{\sinh(2\omega \arctan K)}{\sinh(\pi\omega)} \xrightarrow{K \to \infty} 1.
+  \]
+  \item \emph{(Orthogonal splitting at $|\theta| = t^{1/2}$.)} Splitting Parseval at $|\theta| = t^{1/2}$ yields $\bar{M}_{2,\mathrm{even}} \ge \E_x[R_h(x)^2] + \bar{\mu}_{\mathrm{even}} + 2 - o(1)$, whence $\operatorname{Var}_x(R_h(x)) \le \frac{9}{4} - (\bar{\mu}_{\mathrm{even}} - \frac{9}{2})^2 \le \frac{9}{4}$ for every fixed $h > 0$.
+  \item \emph{(Exact $K_A$ spectral Gram form.)} For $j \in \{0,1\}$, with $L_k(S_j) := \frac{1}{2\pi}\int_{\R}\frac{2k+1}{(k+1/2)^2+\omega^2}S_j(\omega)\,d\omega$,
+  \[
+    \langle \bar{\nu}_j, K_A \bar{\nu}_j \rangle
+    = \frac{1}{2}\sum_{k=0}^{\infty} L_k(S_j)^2
+    = \iint_{\R^2} G(\omega_1, \omega_2) S_j(\omega_1) S_j(\omega_2)\,\frac{d\omega_1\,d\omega_2}{(2\pi)^2},
+  \]
+  where $G(\omega_1, \omega_2) = \frac{\pi}{\omega_2^2 - \omega_1^2}(\omega_2\tanh(\pi\omega_2) - \omega_1\tanh(\pi\omega_1))$. In particular,
+  \[
+    \bar{M}_{2,0} + \bar{M}_{2,1} \ge \bar{\mu}_{\mathrm{even}} + \left(\sqrt{\langle S_0, G S_0 \rangle} + \sqrt{\langle S_1, G S_1 \rangle}\right)^2 - o(1).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Substituting $v = \arctan u$ evaluates the integral directly. (2) Since $r_{A_j} \le 9$, Cauchy--Schwarz on $|\theta| \le t^{1/2}$ bounds $\frac{1}{2\pi}\int_{|\theta|\le t^{1/2}}|f_j|^2\,d\theta = O(t^{-1/4}) = o(t^{-1/2})$, so $\Omega = \{|\theta| > t^{1/2}\}$ retains $100\%$ of $f_j(e^{-2t})$ with $\E_\Omega[Y_0 Y_1] \to 0$, while $|\theta| \le t^{1/2}$ captures $\E_x[R_h(x)^2]$ by (1). (3) The exact identity $\frac{4}{(\coth x + \coth y)\sinh x\sinh y} = \frac{4}{\sinh(x+y)} = 8\sum_{k=0}^\infty e^{-(2k+1)(x+y)}$ (certified in \texttt{verify\_tiling\_cross\_uniq.py} \texttt{[V4]}) gives $\langle \bar{\nu}_j, K_A \bar{\nu}_j\rangle = \frac{1}{2}\sum_{k=0}^\infty L_k(S_j)^2 = \langle S_j, G S_j\rangle$, and Cauchy--Schwarz over disjoint $D_0, D_1$ yields the final inequality.
+\end{proof}
+
 \end{document}

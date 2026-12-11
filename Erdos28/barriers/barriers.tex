@@ -758,6 +758,38 @@ dual pair in prime $\Z/m\Z$ at $\mu \in [3, 4]$. Hence any proof of $R_m \ge 8$ 
 $F_{\mathrm{PD}}(A) \le 0.06815$ simultaneously with $\operatorname{Var}(Z_\xi) \le 0.07180$
 (or the Wigner-bulk condition $\|W_A\|_{\mathrm{op}} = o(1)$) and the integrality of $r_A$.
 
+\subsection{Coupled Operator--Phase Rigidity Beyond Barriers~5, 11, and~13}\label{subsec:coupled-op-phase}
+
+For any nonempty $A \subset \Z/m\Z$ ($m$ odd, $k = |A|$, $\mu = k^2/m$), set $Z_\xi := |\widehat{\1_A}(\xi)|^2 / k$ and $u_\xi := \widehat{\1_A}(\xi)^2 / |\widehat{\1_A}(\xi)|^2$ ($\xi \ne 0$), and define $\Psi_A(n) := \frac{1}{\sqrt{m}}\sum_{\xi \neq 0} u_\xi e^{2\pi i n\xi/m}$. Let $P := I_k - \frac{1}{k}\mathbf{1}\mathbf{1}^T$ on $\mathbb{C}^k$, and define
+\[
+  T_A := \frac{1}{k}\,P\big(r_A(a+b)\big)_{a,b \in A}P,
+  \qquad
+  W_A := \frac{1}{\sqrt{m}}\,P\big(\Psi_A(a+b)\big)_{a,b \in A}P.
+\]
+
+\begin{theorem}[Coupled Operator--Phase Rigidity (Theorem~O3)]\label{thm:O3}
+Let $A \subset \Z/m\Z$ ($m$ odd, $k = |A|$, $\mu = k^2/m$).
+\begin{enumerate}
+  \item \emph{(Universal spectral ball.)} For every $v \in \mathbb{C}^k$ with $v \perp \mathbf{1}$ and $\|v\|_2 = 1$, $v^T W_A v = \frac{1}{m}\sum_{\xi \neq 0} u_\xi \widehat{v}(-\xi)^2$ and $v^T T_A v = \frac{1}{m}\sum_{\xi \neq 0} Z_\xi u_\xi \widehat{v}(-\xi)^2$; in particular $\|W_A\|_{\mathrm{op}} \le 1$ unconditionally.
+  \item \emph{(Centered phase-doubling bound.)} Under $1 \le r_A \le 7$, $\mu \in [3,4] + O(m^{-1/2})$ and
+  \[
+    F_{\mathrm{PD}}^{\mathrm{ctr}}(A) := \frac{1}{m}\sum_{n \in \Z/m\Z} \left(\left|\frac{\sqrt{\mu}}{2}\Psi_A(n) + \frac{\mu - 4}{2}\right| - 1\right)^2
+    \le \frac{\mu}{4}\operatorname{Var}(Z_\xi) + O(m^{-1/2})
+    \le \frac{1}{16}.
+  \]
+  \item \emph{(Frobenius coupling $T_A$ vs.\ $W_A$.)} Under $1 \le r_A \le 7$,
+  \[
+    \|T_A - W_A\|_F^2 \le 6\operatorname{Var}(Z_\xi) + O(m^{-1/2}) \le 42 - 24\sqrt{3} \approx 0.430781,
+  \]
+  and hence $J_{\mathrm{op}}(A) := F_{\mathrm{PD}}^{\mathrm{ctr}}(A) + \|T_A - W_A\|_F^2 \le \big(6 + \frac{\mu}{4}\big)(7 - \mu - \frac{12}{\mu}) + O(m^{-1/2}) < 0.49300$ (vanishing at $\mu \in \{3, 4\}$, certified in \texttt{verify\_tiling\_cross\_uniq.py} \texttt{[V6]}).
+  \item \emph{(Simultaneous collapse of Barriers~5, 11, and~13.)} For Double-Singer $A = D \cup (D+t)$ ($m = q^2+q+1$, $\mu \to 4$), $\|T_A - W_A\|_F^2 \to \frac{7}{4} = 1.75$ and $\lambda_{\min}(W_A) \to -1$. Thus $J_{\mathrm{op}}$ simultaneously eliminates Barrier~5 ($J_{\mathrm{op}} \approx 0.5440$), Barrier~11 ($F_{\mathrm{PD}}^{\mathrm{ctr}} \approx 0.4861$), Barrier~13 ($J_{\mathrm{op}} \to 1.75$), and random sets ($J_{\mathrm{op}} \approx 3.15$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Follows directly from Parseval on $v^T W_A v$ and $|u_\xi| \le 1$. (2) Setting $f(n) := (r_A(n)-4)/2$ (with $|f(n)| = 1$ outside $S_4 \cup 2A$) and $g(n) := \frac{\sqrt{\mu}}{2}\Psi_A(n) + \frac{\mu-4}{2}$, the triangle inequality $||g|-1| \le |g-f|$ and Parseval give $F_{\mathrm{PD}}^{\mathrm{ctr}}(A) \le \frac{\mu}{4}\operatorname{Var}(Z_\xi) + O(m^{-1/2}) \le (\mu-3)(4-\mu)/4 + O(m^{-1/2}) \le 1/16$. (3) Setting $\Delta(n) := r_A(n) - \mu - \sqrt{\mu}\Psi_A(n)$ ($\frac{1}{m}\sum \Delta^2 = \mu\operatorname{Var}(Z_\xi)$), orthogonality of $P$ and $r_A \le 6$ outside $2A$ give $\|T_A - W_A\|_F^2 \le \frac{1}{k^2}\sum_n r_A(n)\Delta(n)^2 \le 6\operatorname{Var}(Z_\xi) + O(m^{-1/2})$. (4) For Double-Singer, $\Delta(n) = (r_D(n)-1) + (r_D(n-2t)-1) + O_{L^2}(m^{-1/4})$ contributes $1/4$ from block means and $3/2$ from within-block variances on $A \times A$, giving $7/4$; testing $v = (2q)^{-1/2}(\1_D - \1_{D+t})$ in~(1) yields $v^T W_A v \to -1$.
+\end{proof}
+
 \section{Reproducibility}\label{sec:repro}
 
 The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces:
