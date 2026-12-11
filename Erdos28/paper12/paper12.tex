@@ -1069,4 +1069,85 @@ In particular:
 \end{enumerate}
 \end{theorem}
 
+\section{Off-Support Convolution Annihilation, Shifted Four-Wave Rigidity, and Disjoint-Scale Covariance Locking}
+\label{sec:q3_q4_dscov}
+
+Theorem~\ref{thm:ae_q2plus} (Theorem~Q2+) establishes that any basis $A$ with $1 \le R_{h,A}(n) \le 4$ ($h \ge 6$) must sustain a sharp destructive four-wave gap $-J_{\mathrm{4W}}(X) \ge \Phi_h^+ \to 6$. In this section we sharpen this quartic obstruction in three directions: \textup{(i)} an exponential self-trapping contrast law for the spectral convolution $\hat{X} * \hat{X}$, \textup{(ii)} shifted four-wave identities for $R_{h,A}(n) + R_{h,A}(n+d)$, and \textup{(iii)} a Laguerre covariance lock across disjoint scale cuts $A = S \sqcup L$. All algebraic identities and $30$-digit interval enclosures are independently audited by \texttt{verify\_q3\_dscov.py}.
+
+\begin{theorem}[Off-Support Convolution Annihilation and Exponential Self-Trapping Contrast (Theorem Q3)]
+\label{thm:q3}
+Let $h \ge 6$ and suppose $A$ satisfies $1 \le R_{h,A}(n) \le 4$ eventually. Let $\mathring{X}(n) := R_{h,A}(n) - \lambda_h$, let $Y(\xi) := \widehat{\mathring{X}^2}(\xi) = (\hat{X} * \hat{X})(\xi)$ ($\xi \ne 0$), and define the $L^1/L^2$ localization ratio $R_1(\hat{X}) := (\mathbb{E}[|\hat{X}|])^2 / \sigma^2$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{Unconditional $L^1/L^2$ spectral cap.} By the closed-form disjoint-core bounds of Theorem~\ref{thm:lshift}\textup{(a)},
+\[
+R_1(\hat{X}) \le R_1^{\max}(h) := \frac{\varepsilon_h}{c_h}\bigl(1 + \kappa_h \varepsilon_h\bigr)^2,
+\qquad
+\kappa_h := \begin{cases} 2, & h \text{ even},\\ 9/4, & h \text{ odd}.\end{cases}
+\]
+\item[\textup{(b)}] \emph{Exponential self-trapping contrast.} Setting $\eta_h := \sqrt{R_1^{\max}(h)}$ and $\mathcal{S} := \{\xi \ne 0 : |\hat{X}(\xi)| \ge \eta_h \sigma^2 / \mathbb{E}[|\hat{X}|]\}$, the peak set $\mathcal{S}$ has normalized measure $\alpha \le \eta_h = O(h^{1/4} 2^{-h/2})$ while $Y = \hat{X} * \hat{X}$ satisfies the off-support annihilation and exponential contrast bounds
+\begin{equation}\label{eq:q3_contrast}
+\mathcal{R}_{\mathrm{trap}}(h)
+:= \frac{\mathbb{E}_{\xi \in \mathcal{S}}\bigl[|(\hat{X} * \hat{X})(\xi)|^2\bigr]}{\mathbb{E}_{\xi \in \mathcal{S}^c}\bigl[|(\hat{X} * \hat{X})(\xi)|^2\bigr]}
+\ge \inf_{\lambda \in [\lambda_-(c_h), \lambda_+(c_h)]} \frac{1 - \eta_h}{\eta_h}\left(\frac{M(\lambda)\sqrt{1 - \eta_h} - \delta(\lambda)}{M(\lambda)\sqrt{\eta_h} + \delta(\lambda)}\right)^2,
+\end{equation}
+where $M(\lambda) := (5 - 2\lambda)\sqrt{c_h\lambda}$ and $\delta(\lambda) := \sqrt{2(\varepsilon_h\lambda - (\lambda - 2)^2)}$. In particular, $\mathcal{R}_{\mathrm{trap}}(h) > 1$ for all $h \ge 7$ and grows asymptotically as $\frac{1}{2}\binom{h}{\lfloor h/2\rfloor} \sim \frac{2^{h-1}}{\sqrt{\pi h/2}}$ (compared to $\mathcal{R}_{\mathrm{trap}} = 1$ for any random $B_{\lfloor(h-1)/2\rfloor}[1]$ set):
+\begin{center}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$h$ & $7$ & $8$ & $9$ & $10$ & $12$ & $15$ & $20$ \\
+\midrule
+Peak density $\alpha \le$ & $0.1825$ & $0.1238$ & $0.0910$ & $0.0636$ & $0.0330$ & $0.0125$ & $0.00233$ \\
+Off-support fraction $\le$ & $0.9767$ & $0.4285$ & $0.2493$ & $0.1429$ & $0.0575$ & $0.0173$ & $0.00267$ \\
+\textbf{Contrast $\mathcal{R}_{\mathrm{trap}}(h) \ge$} & $\mathbf{3.44}$ & $\mathbf{14.03}$ & $\mathbf{35.87}$ & $\mathbf{95.79}$ & $\mathbf{491.99}$ & $\mathbf{4507.8}$ & $\mathbf{160072}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textup{(a)} For $h = 2k_0$, Theorem~\ref{thm:lshift}\textup{(a)} gives $\gamma_{2k_0,r} \ge \frac{1}{2}\binom{2k_0}{r}/r! \ge \frac{1}{2}\binom{k_0}{r}/r!$ ($2 \le r \le k_0$), while $\sum_{r=2}^{2k_0-1}\gamma_{2k_0,r}D_r(0) \le \varepsilon_{2k_0}$ under $\operatorname{Var}(R) \le \lambda$. Hence $\mathbb{E}_\Omega[X^{k_0}]/k_0! = 1 + \sum_{r=2}^{k_0}\frac{\binom{k_0}{r}}{r!}D_r(0) \le 1 + 2\varepsilon_{2k_0}$, yielding $R_1(\hat{X}) = (\mathbb{E}[X^{k_0}])^2 / \mathbb{E}[X^{2k_0}] \le \varepsilon_h(1+2\varepsilon_h)^2/c_h$. For $h = 2k_0+1$, Cauchy--Schwarz $\mathbb{E}[X^{k_0+1/2}]^2 \le \mathbb{E}[X^{k_0}]\mathbb{E}[X^{k_0+1}]$ with $\gamma_{2k_0+1,r} \ge \frac{4}{9}\binom{2k_0+1}{r}/r!$ gives the same bound with $\kappa_h = 9/4$.
+
+\textup{(b)} Since $(R - 1)(R - 4) = -2\mathbf{1}_{S_2 \cup S_3}$, substituting $R = \mathring{X} + \lambda_h$ and taking Fourier modes $\xi \ne 0$ gives $Y(\xi) = (5 - 2\lambda_h)\hat{X}(\xi) - 2\widehat{\mathbf{1}_{S_2 \cup S_3}}(\xi)$, with $\|Y - (5-2\lambda_h)\hat{X}\|_{L^2}^2 = 4p_{23}(1-p_{23}) \le 2((\lambda_h-1)(4-\lambda_h) - \sigma^2) \le \delta(\lambda_h)^2$. By $L^1$ Markov, $\alpha \le \mathbb{E}[|\hat{X}|]/\tau = R_1(\hat{X})/\eta_h \le \eta_h$, while $\sum_{\xi \notin \mathcal{S}} |\hat{X}(\xi)|^2 \le \tau\,\mathbb{E}[|\hat{X}|] = \eta_h\sigma^2$. Applying the reverse and direct triangle inequalities on $\mathcal{S}$ and $\mathcal{S}^c$ gives $\|Y\|_{L^2(\mathcal{S})} \ge (5-2\lambda_h)\sigma\sqrt{1-\eta_h} - \delta$ and $\|Y\|_{L^2(\mathcal{S}^c)} \le (5-2\lambda_h)\sigma\sqrt{\eta_h} + \delta$. Since $\eta_h < 1/2$, the ratio $(M\sqrt{1-\eta_h}-\delta)/(M\sqrt{\eta_h}+\delta)$ is increasing in $M = (5-2\lambda_h)\sigma \ge M(\lambda_h)$ and decreasing in $\delta \le \delta(\lambda_h)$, proving~\eqref{eq:q3_contrast}. The certified values follow from interval subdivision over $[\lambda_-(c_h), \lambda_+(c_h)]$ in \texttt{verify\_q3\_dscov.py} \texttt{[A2]}.
+\end{proof}
+
+\begin{theorem}[Shifted Four-Wave Rigidity (Theorem Q4)]
+\label{thm:q4}
+Let $h \ge 6$ and suppose $1 \le R_{h,A}(n) \le 4$ eventually. For every nonzero shift $d \ne 0$, let $C(d) := \operatorname{Cov}(R_{h,A}(n), R_{h,A}(n+d))/\operatorname{Var}(R_{h,A})$ (satisfying $C(d) \ge -\varepsilon_h - o(1)$ by Theorem~\ref{thm:lshift}\textup{(b)}). Then the shifted four-wave cumulants $J_{\mathrm{4W}}^{(1)}(d) := \mathbb{E}[\mathring{X}(n)^3\mathring{X}(n+d)] - 3\sigma^2\operatorname{Cov}(d)$ and $J_{\mathrm{4W}}^{(2)}(d) := \mathbb{E}[\mathring{X}(n)^2\mathring{X}(n+d)^2] - \mathbb{E}[\tilde{X}(n)^2\tilde{X}(n+d)^2]$ satisfy
+\begin{align*}
+J_{\mathrm{4W}}^{(1)}(d) &= -6 C(d) + O(\sqrt{\varepsilon_h}),
+&
+J_{\mathrm{4W}}^{(2)}(d) &= 2 C(d) - 8 C(d)^2 + O(\sqrt{\varepsilon_h}),\\
+-J_{\mathrm{4W}}\bigl(R_{h,A}(n) + R_{h,A}(n+d)\bigr) &= 12 + 36 C(d) + 48 C(d)^2 + O(\sqrt{\varepsilon_h}).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Outside the density-$O(\varepsilon_h)$ set $S_2 \cup S_3$, $\mathring{X} \in \{-1, +2\}$ obeys $\mathring{X}^2 = \mathring{X} + 2$ and $\mathring{X}^3 = 3\mathring{X} + 2$, whence $\mathbb{E}[\mathring{X}(n)^3\mathring{X}(n+d)] = 3\gamma(d) = 6C(d)$ and $\mathbb{E}[\mathring{X}(n)^2\mathring{X}(n+d)^2] = 4 + \gamma(d) = 4 + 2C(d)$. Subtracting the phase-randomized Wick terms (whose atomic $L^4$ corrections are $O(S_{\max}^2) = O(\varepsilon_h^2)$ by Theorem~\ref{thm:ae_q2plus}\textup{(a)}) yields the three identities, verified symbolically in \texttt{verify\_q3\_dscov.py} \texttt{[A3]}.
+\end{proof}
+
+\begin{theorem}[Disjoint-Scale Laguerre Covariance Lock (Theorem DS-Cov)]
+\label{thm:dscov}
+Let $h \ge 3$ and partition $A = S \sqcup L$ across any scale cutoff $M$ ($S := A \cap [0, M]$, $L := A \cap (M, N]$), so that on any interval where $n < 2M$ every $h$-representation uses at most one element of $L$, giving the exact decomposition $R_{h,A}(n) = V(n) + W(n)$ with $V := \mathbf{1}_L * R_{h-1, S}$ and $W := R_{h, S}$. Assume $c_{h,r}^{(\mathrm{DS})} := \operatorname{coeff}_{D_r}(x P_{h-1}(x)) > 0$ for $1 \le r \le h - 1$ (certified in \texttt{SymPy QQ} for all $3 \le h \le 12$ in \texttt{verify\_q3\_dscov.py} \texttt{[A1]}). Then
+\begin{equation}\label{eq:dscov_cs}
+\bigl|\operatorname{Cov}(V, W)\bigr|
+\le \sqrt{\bigl(\operatorname{Var}(V) - c_{h-1}\lambda_L\bigr)\bigl(\operatorname{Var}(W) - c_{h-1}\lambda_S\bigr)} + O(\varepsilon_{h-1}).
+\end{equation}
+In particular, under $1 \le R_{h,A}(n) \le 4$, setting $x := \operatorname{Var}(V) - c_{h-1}\lambda_L \ge 0$ and $y := \operatorname{Var}(W) - c_{h-1}\lambda_S \ge 0$, we obtain
+\begin{equation}\label{eq:dscov_lock}
+\bigl(\sqrt{x} - \sqrt{y}\bigr)^2 \le 2\varepsilon_{h-1} + O(\varepsilon_h),
+\qquad
+\operatorname{Cov}(V, W) = -\sqrt{xy} + O(\sqrt{\varepsilon_{h-1}}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $X_S := |f_S|^2/f_S(r^2)$, $X_L := |f_L|^2/f_L(r^2)$, and $u_L \overline{u_S} := f_L \overline{f_S}/\sqrt{f_L(r^2)f_S(r^2)}$. Writing $\operatorname{Re}(u_L\overline{u_S})X_S^{h-1}/(k'!)^2 = \operatorname{Re}(u_L\overline{u_S})Q_{h-1}(X_S) + \operatorname{Re}(u_L\overline{u_S})P_{h-1}(X_S)$ (with $k' = \lfloor(h-1)/2\rfloor$), disjointness $L \cap S = \emptyset$ kills both $D_0^{(L,S)}$ and $D_1^{(L,S)}$, while all $r \ge 2$ terms are absorbed into $D_r(0) \le O(\varepsilon_h)$ (and polar terms vanish since $\deg P_{h-1} = h - 2$). Applying Cauchy--Schwarz $|\operatorname{Re}(u_L\overline{u_S})| \le \sqrt{X_L X_S}$ with weight $Q_{h-1}(X_S) \ge 0$ yields
+\[
+\Bigl|\mathbb{E}_\Omega\bigl[\operatorname{Re}(u_L\overline{u_S})Q_{h-1}(X_S)\bigr]\Bigr|
+\le \sqrt{\mathbb{E}_\Omega\bigl[X_L Q_{h-1}(X_S)\bigr]\,\mathbb{E}_\Omega\bigl[X_S Q_{h-1}(X_S)\bigr]}.
+\]
+Because $\mathbb{E}_{\mathrm{Exp}(1)}[x Q_{h-1}(x)] / (h!/(k'!)^2) = \varepsilon_{h-1}$ identically for both parities ($2k+1$ for $h=2k+1$; $2k^2$ for $h=2k$) and every disjoint-core coefficient of $x P_{h-1}(x)$ is strictly positive, the two factors are bounded by $\frac{(h-1)!}{(k'!)^2}(\operatorname{Var}(V)/\lambda_L - c_{h-1})$ and $\frac{h!}{(k'!)^2}(\operatorname{Var}(W)/\lambda_S - c_{h-1})$, respectively. Multiplying by $\sqrt{\lambda_L\lambda_S}/\sqrt{h!(h-1)!/(k'!)^4}$ gives~\eqref{eq:dscov_cs}. Combining~\eqref{eq:dscov_cs} with $\operatorname{Var}(V+W) = c_{h-1}(\lambda_L+\lambda_S) + x + y + 2\operatorname{Cov}(V,W) \le \lambda_L + \lambda_S$ yields $2\varepsilon_{h-1} \ge x + y - 2\sqrt{xy} = (\sqrt{x}-\sqrt{y})^2$ and~\eqref{eq:dscov_lock}.
+\end{proof}
+
 \end{document}

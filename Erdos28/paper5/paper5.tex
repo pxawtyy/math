@@ -1334,13 +1334,95 @@ which factors over $\mathbb{Z}$ into two lines: Line~1 ($y_1 = -y_0, y_3 = -y_2$
 All $255$ nonzero support patterns of $M = 8$ are therefore closed.
 \end{proof}
 
+\subsection{Universal Ramification Survival ($\Sigma_{\mathrm{bad}} = \emptyset$), Polar Regularity, and $\sigma$-Orbit Full-Rank Theorems}
+\label{subsec:r1_r2_m7_m8}
+
+We now remove the single-parity-zero restriction in Theorem~\ref{thm:zeta_shift_ramification} for all even periods $M = 2m$ (in particular all $M = 2^a$, $a \ge 1$) and extend the cyclotomic full-rank closure of Theorem~\ref{thm:M5-split3} from $M \in \{10, 14\}$ to all odd $m \ge 5$ (weight $3$) and all primes $m$ with $\operatorname{ord}_m(2) = m - 1$ (arbitrary proper support). All finite-field and symbolic checks are verified by \texttt{verify\_paper5\_closure.py}.
+
+\begin{theorem}[Universal Circulant Subgroup Lemma and $\Sigma_{\mathrm{bad}} = \emptyset$ (Theorem R1)]
+\label{thm:r1}
+Let $p \ge 3$ be an odd prime, let $M = 2m \ge 2$ be any even integer with $p \nmid M$, and let $\varepsilon = (\varepsilon_0,\dots,\varepsilon_{M-1}) \in \overline{\mathbb{F}}_p^M \setminus \{0\}$ be arbitrary (allowing mixed-parity zeros). Let $\zeta \in \overline{\mathbb{F}}_p^\times$ be a primitive $M$-th root of unity, $h_r(y) := \varepsilon_r f_r(y) + \varepsilon_{r+m} f_{r+m}(y)$ ($0 \le r < m$), and let $K \supseteq \overline{\mathbb{F}}_p(y)$ be any field extension. If $\tau \in \operatorname{Gal}\bigl(\widetilde{E(y) \cdot K} / K \cdot E(y^2)\bigr)$ fixes $h_r(y)$ and $h_r(\zeta y)$ for all $0 \le r < m$, then $\tau = \mathrm{id}_{E(y)}$. In particular, $\Sigma_{\mathrm{bad}} = \emptyset$ for every $M = 2^a$ ($a \ge 1$) and every $\varepsilon \ne 0$.
+\end{theorem}
+
+\begin{proof}
+Since $\tau$ fixes $K \cdot E(y^2)$, the Mahler equations $f(\zeta^s y)^2 = R(\zeta^s y) - \sum_{r=0}^{m-1}\zeta^{2sr}h_r(y^2)$ imply $\tau(f(\zeta^s y)^2) = f(\zeta^s y)^2$, so $\tau(f(\zeta^s y)) = \sigma_s f(\zeta^s y)$ with $\sigma_s \in \{-1, +1\}$ for each $s \in \mathbb{Z}/M\mathbb{Z}$. Set $\mathcal{S}_- := \{s \in \mathbb{Z}/M\mathbb{Z} : \sigma_s = -1\}$ and $\hat{\mathbf{1}}_{\mathcal{S}_-}(d) := \sum_{s \in \mathcal{S}_-} \zeta^{sd} \in \overline{\mathbb{F}}_p$.
+
+From $h_r(\zeta y) = \zeta^r(\varepsilon_r f_r(y) - \varepsilon_{r+m} f_{r+m}(y))$ and $p \ne 2$, the hypothesis $\tau(h_r(y)) = h_r(y)$ and $\tau(h_r(\zeta y)) = h_r(\zeta y)$ yields $\tau(f_j(y)) = f_j(y)$ for all $j \in \operatorname{supp}(\varepsilon)$. Let $J_f := \{u \in \mathbb{Z}/M\mathbb{Z} : f_u(y) \not\equiv 0\}$. By Theorem~G ($f$ is transcendental over $\overline{\mathbb{F}}_p(y)$), we cannot have $J_f \cap \operatorname{supp}(\varepsilon) = \emptyset$ (else $f(y)^2 = R(y)$), so choose $j_0 \in J_f \cap \operatorname{supp}(\varepsilon)$. Using $f_t(y) = \frac{1}{M}\sum_{s=0}^{M-1}\zeta^{-st}f(\zeta^s y)$ and $\sigma_s = 1 - 2\mathbf{1}_{s \in \mathcal{S}_-}$, we obtain for every $t \in \mathbb{Z}/M\mathbb{Z}$:
+\[
+\tau(f_t(y)) - f_t(y) = -\frac{2}{M}\sum_{s \in \mathcal{S}_-}\zeta^{-st}f(\zeta^s y) = -\frac{2}{M}\sum_{u \in J_f} \hat{\mathbf{1}}_{\mathcal{S}_-}(u - t)\,f_u(y).
+\]
+Because the series $\{f_u(y) : u \in J_f\}$ have pairwise disjoint supports modulo $M$ in $\overline{\mathbb{F}}_p[[y]]$, they are $\overline{\mathbb{F}}_p$-linearly independent. Since $2/M \ne 0$ in $\overline{\mathbb{F}}_p$:
+\begin{enumerate}
+\item[\textup{(1)}] For every $t \notin J_f$, $0 = \tau(f_t) - f_t$ gives $\hat{\mathbf{1}}_{\mathcal{S}_-}(u - t) = 0$ for all $u \in J_f$.
+\item[\textup{(2)}] For $j_0 \in J_f \cap \operatorname{supp}(\varepsilon)$, $0 = \tau(f_{j_0}) - f_{j_0}$ gives $\hat{\mathbf{1}}_{\mathcal{S}_-}(u - j_0) = 0$ for all $u \in J_f$.
+\end{enumerate}
+Suppose for contradiction that $\mathcal{S}_- \ne \emptyset$. Since $p \nmid M$, Fourier inversion on $\mathbb{Z}/M\mathbb{Z}$ guarantees that $D_{\mathrm{nz}} := \{d \in \mathbb{Z}/M\mathbb{Z} : \hat{\mathbf{1}}_{\mathcal{S}_-}(d) \ne 0\}$ is nonempty. Condition~\textup{(1)} states that $u - d \in J_f$ for every $u \in J_f$ and $d \in D_{\mathrm{nz}}$. Because $\mathbb{Z}/M\mathbb{Z}$ is finite, $J_f$ is closed under translation by $+d$ as well. Picking any $d \in D_{\mathrm{nz}}$ gives $u := j_0 + d \in J_f$, whence condition~\textup{(2)} forces $\hat{\mathbf{1}}_{\mathcal{S}_-}(d) = \hat{\mathbf{1}}_{\mathcal{S}_-}(u - j_0) = 0$, contradicting $d \in D_{\mathrm{nz}}$. Thus $\mathcal{S}_- = \emptyset$ and $\tau = \mathrm{id}_{E(y)}$.
+\end{proof}
+
+\begin{theorem}[Uniform Polar Regularity in $\overline{\mathbb{F}}_p^\times$ (Theorem R2)]
+\label{thm:r2}
+Let $p \ge 3$ be odd, $M \ge 1$ with $p \nmid M$, and $\varepsilon \in \overline{\mathbb{F}}_p^M \setminus \{0\}$. Every pole $\gamma \in \overline{\mathbb{F}}_p^\times$ of any component $f_j(x)$ (equivalently, of $E(x)$) satisfies $\gamma^{2^k} \in \mu_M \cdot \operatorname{Poles}(R)$ for some $k \ge 0$.
+\end{theorem}
+
+\begin{proof}
+Suppose $\gamma \in \overline{\mathbb{F}}_p^\times$ satisfies $\gamma^{2^k} \notin \mu_M \cdot \operatorname{Poles}(R)$ for all $k \ge 0$, and set $y_k := \gamma^{2^k}$ and $-e_k := \min_{j \in \mathbb{Z}/M\mathbb{Z}} v_{y_k}(f_j) = \min_{s \in \mathbb{Z}/M\mathbb{Z}} v_{y_k}(f(\zeta^s y))$. Assume $e_0 > 0$. At each $y_k$, $R(\zeta^s y)$ is regular for all $s$; when $M = 2m$ is even, $f(\zeta^s y)^2 - f(-\zeta^s y)^2 = R(\zeta^s y) - R(-\zeta^s y)$ is also regular at $y_k$, so $\min_{0 \le s < m} v_{y_k}(f(\zeta^s y)^2) = -2e_k$. By invertibility of the $m \times m$ DFT $(\zeta^{2sr})$ (resp.\ $M \times M$ DFT for $M$ odd), $\min_r v_{y_k}(h_r(y^2)) = -2e_k$, so at least one $f_j(y^2)$ has valuation $\le -2e_k$ at $y_k$. Since $y \mapsto y^2$ is unramified at $y_k \ne 0$ ($p \ne 2$), this gives $e_{k+1} \ge 2e_k$ for all $k \ge 0$. However, every element of $\overline{\mathbb{F}}_p^\times = \bigcup_{N \ge 1}\mathbb{F}_{p^N}^\times$ is a root of unity, so the forward $2$-orbit $\{y_k\}_{k \ge 0}$ is finite: $y_{k_2} = y_{k_1}$ for some $0 \le k_1 < k_2$. Then $e_{k_1} = e_{k_2} \ge 2^{k_2 - k_1} e_{k_1} \ge 2 e_{k_1} > e_{k_1}$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Universal right-kernel elimination of $L_k^{(0)}$ for $M = 2^a$]\label{thm:m2a_kernel_elim}
+Let $M = 2^a$ ($a \ge 2$), $m = M/2$, $p \ge 3$, and $\varepsilon \in \bar{\mathbb{F}}_p^M \setminus \{0\}$ with support $S(\varepsilon)$ and active block index set $T := \{r \bmod m : r \in S(\varepsilon)\}$. At any point $\alpha$ where all $f_r$ ($r \in S(\varepsilon)$) are unramified, set $x_k := \eta_k\sqrt{-\Lambda_k}$ for $k \in S$ and let $C \in \bar{\mathbb{F}}_p^{|S(\varepsilon)| \times |T|}$ be the matrix of coefficients of the constant terms $\phi_t^{(0)}$ in the $[t^{-w}]f_r = 0$ equations:
+\[
+  C_{r,t} := \sum_{k \in E_r} \frac{\zeta^{-kr}\omega^{kt}}{x_k} \qquad (r \in S(\varepsilon),\; t \in T),
+\]
+where $E_r = E_+$ for $r$ even and $E_r = E_-$ for $r$ odd. Then $C\phi = 0$ identically; in particular $\operatorname{rank}(C) \le |T| - 1 < |S(\varepsilon)|$, so there exists a nonzero vector $\mathbf{v} = (v_r)_{r \in S(\varepsilon)} \in \ker(C^T)$ eliminating all $L_k^{(0)}$ simultaneously:
+\[
+  \sum_{k \in E_+} \frac{2 V_{\mathrm{ev}}(k)\bar{R}_k(\alpha) + V_{\mathrm{odd}}(k)\Delta_k(\alpha)}{4 x_k}
+  + \sum_{k \in E_-} \frac{2 V_{\mathrm{odd}}(k)\bar{R}_k(\alpha) + V_{\mathrm{ev}}(k)\Delta_k(\alpha)}{4 x_k} = 0,
+\]
+where $V_{\mathrm{ev}}(k) := \sum_{r \in S_{\mathrm{ev}}} v_r \zeta^{-kr}$ and $V_{\mathrm{odd}}(k) := \sum_{r \in S_{\mathrm{odd}}} v_r \zeta^{-kr}$.
+\end{theorem}
+
+\begin{proof}
+Since $\Lambda_k = -x_k^2 = \sum_{t \in T} \omega^{kt}\phi_t$, multiplying $C$ on the right by $\phi = (\phi_t)_{t \in T} \ne 0$ yields $(C\phi)_r = \sum_{k \in E_r} \frac{\zeta^{-kr}\Lambda_k}{x_k} = -\sum_{k \in E_r} \zeta^{-kr} x_k = 0$ ($\forall r \in S(\varepsilon)$) by the $[t^w]f_r = 0$ equations. As $|T| \le |S(\varepsilon)|$, $\operatorname{rank}(C) \le |T| - 1$ and $\dim\ker(C^T) \ge |S(\varepsilon)| - |T| + 1 \ge 1$.
+\end{proof}
+
+\begin{theorem}[Opposite-parity weight-$2$ patterns for all $M = 2^a$]\label{thm:m2a_weight2_opp}
+Let $M = 2^a$ ($a \ge 2$), $p \ge 3$, and $R(x) \in \bar{\mathbb{F}}_p(x)$ have a simple pole $\gamma_0 \in \bar{\mathbb{F}}_p^\times$ isolated in its $\mu_M$-orbit. If $\operatorname{supp}(\varepsilon) = \{r_1, r_2\}$ with $r_1$ even and $r_2$ odd, then ramification survives at all but finitely many points $\alpha$ in any backward orbit of $\gamma_0$.
+\end{theorem}
+
+\begin{proof}
+Write $t_i := r_i \bmod m$. If $\phi_{t_1} = 0$ or $\phi_{t_2} = 0$, Theorem~\ref{thm:m2a_weight1} applies. Otherwise set $\lambda := \phi_{t_2}/\phi_{t_1} \in \bar{\mathbb{F}}_p^\times$. If $S \ne \mathbb{Z}/m\mathbb{Z}$, then $\Lambda_{k_0} = 0$ fixes $\lambda = -\omega^{k_0(t_1 - t_2)}$. If $S = \mathbb{Z}/m\mathbb{Z}$, pick $E_{r_i} \ne \emptyset$; since $\gcd(t_1 - t_2, m) = 1$, the $m$ branch points $\lambda_k = -\omega^{k(t_1 - t_2)}$ are pairwise distinct, so Kummer independence over $\bar{\mathbb{F}}_p(\lambda)$ restricts $\lambda$ to a finite set of constants. By Theorem~\ref{thm:m2a_kernel_elim}, this yields a nonzero constant vector $\mathbf{v} = (v_{r_1}, v_{r_2}) \in \ker(C^T)$, whose residues at $\pm\zeta^{-k}\gamma_0$ cannot both vanish ($p \ne 2$), leaving at most finitely many exceptional $\alpha$.
+\end{proof}
+
+\begin{theorem}[Universal Weight-$3$ $\sigma$-Orbit Full Rank (Theorem M7)]
+\label{thm:m7}
+Let $m \ge 5$ be any odd integer, $p \ge 3$ any odd prime with $p \nmid m$, $\omega \in \overline{\mathbb{F}}_p^\times$ a primitive $m$-th root of unity, and $L := \operatorname{ord}_m(2)$. For every $3$-subset $J = \{a, b, c\} \subseteq \mathbb{Z}/m\mathbb{Z}$ that is not a $\mu_3$-coset (i.e.\ not of the form $\{a, a + m/3, a + 2m/3\}$ when $3 \mid m$), the $L \times 3$ $\sigma$-orbit matrix $M_\sigma(J) := (\omega^{2^i j})_{0 \le i < L,\, j \in J}$ has full rank $3$ over $\overline{\mathbb{F}}_p$ (with zero exceptional primes).
+\end{theorem}
+
+\begin{proof}
+Set $(x, y, w) := (\omega^a, \omega^b, \omega^c)$, which are pairwise distinct in $\mu_m \subset \overline{\mathbb{F}}_p^\times$. The first $3 \times 3$ minor factors identically as
+\[
+\Delta_{0,1,2} := \det\begin{pmatrix} x & y & w \\ x^2 & y^2 & w^2 \\ x^4 & y^4 & w^4 \end{pmatrix}
+= xyw(y - x)(w - x)(w - y)(x + y + w).
+\]
+If $m = 7$ ($L = 3$), then $N_{\mathbb{Q}(\zeta_7)/\mathbb{Q}}(\Delta_{0,1,2}) \in \{7^3, 2^3 7^3\}$, which is nonzero modulo every odd prime $p \ne 7$. For every odd $m \ge 5$ with $m \ne 7$, we have $L = \operatorname{ord}_m(2) \ge 4$, so both $\Delta_{0,1,2}$ and the shifted minor $\Delta_{1,2,3} = x^2y^2w^2(y^2-x^2)(w^2-x^2)(w^2-y^2)(x^2+y^2+w^2)$ occur in $M_\sigma(J)$. Since $m$ is odd, $x^2, y^2, w^2$ are also pairwise distinct, so $\Delta_{0,1,2} = \Delta_{1,2,3} = 0$ in $\overline{\mathbb{F}}_p$ holds if and only if $x + y + w = 0$ and $x^2 + y^2 + w^2 = 0$. Since $p \ne 2$, Newton's identity gives $2(xy + yw + wx) = (x+y+w)^2 - (x^2+y^2+w^2) = 0$, hence $(T - x)(T - y)(T - w) = T^3 - xyw$. Therefore $(y/x)^3 = (w/x)^3 = 1$, forcing $3 \mid m$ and $J = \{a, a + m/3, a + 2m/3\}$.
+\end{proof}
+
+\begin{theorem}[Universal Primitive-Root-$2$ Full Rank (Theorem M8)]
+\label{thm:m8}
+Let $m$ be an odd prime such that $\operatorname{ord}_m(2) = m - 1$ (e.g.\ $m \in \{3, 5, 11, 13, 19, 29, 37, 53, 59, 61, \dots\}$), and let $p \ge 3$ be any odd prime with $p \ne m$. Then for every proper nonempty subset $J \subsetneq \mathbb{Z}/m\mathbb{Z}$ ($1 \le |J| \le m - 1$), the $(m - 1) \times |J|$ $\sigma$-orbit matrix $M_\sigma(J) := (\omega^{2^i j})_{0 \le i < m-1,\, j \in J}$ has full rank $|J|$ over $\overline{\mathbb{F}}_p$ (with zero exceptional primes).
+\end{theorem}
+
+\begin{proof}
+Because $\operatorname{ord}_m(2) = m - 1$, the exponents $\{2^i \bmod m : 0 \le i < m - 1\}$ exhaust $(\mathbb{Z}/m\mathbb{Z}) \setminus \{0\}$. Any vector $(c_j)_{j \in J} \in \ker_{\overline{\mathbb{F}}_p}(M_\sigma(J))$ defines a polynomial $P(T) := \sum_{j \in J} c_j T^j \in \overline{\mathbb{F}}_p[T]$ of degree $\le m - 1$ vanishing at all $m - 1$ primitive $m$-th roots of unity $\omega, \omega^2, \dots, \omega^{m-1}$. Thus the cyclotomic polynomial $\Phi_m(T) = 1 + T + \dots + T^{m-1}$ divides $P(T)$ in $\overline{\mathbb{F}}_p[T]$. Since $\deg P \le m - 1 = \deg \Phi_m$, $P(T)$ is a scalar multiple of $\Phi_m(T)$; as $|J| \le m - 1$ while $\Phi_m$ has $m$ nonzero coefficients, $P(T) \equiv 0$ and hence $c_j = 0$ for all $j \in J$.
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
 
 One statement of Table~\ref{tab:status} remains partially open:
 
-\emph{Even periods.} Let $M=2m\ge4$ be even with $p\nmid M$ and let $\eps\ne0$. Theorem~\ref{thm:universal_sigma_closure} now settles universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$ for all $M\ge1$ and all $\eps\ne0$, Theorem~\ref{thm:P1-2primary} proves universal $\sigma$-generation for all $M=2^a$, Theorem~\ref{thm:m8_mixed_complete} closes ramification survival completely for all $255$ nonzero patterns in $M=8$ (for all $p\ge3$), Theorem~\ref{thm:case1_closure} eliminates the $\gcd(u_s,M_{\mathrm{odd}})>1$ obstruction in Case~I, and Theorem~\ref{thm:m6_case2} closes Case~II completely for $M=6$ (and order-$3$ subgroups). What remains open for full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ is (i) uniform fiber regularity ($\Sigma_{\mathrm{bad}}$ finite) for general $M=2^a$ ($a\ge4$) with mixed zeros, and (ii) $\sigma$-generation $\overline{G(z)}=\overline{E(z)}$ in Case~II for composite $M\ge10$ with $\ge 3$ active $\mu_2$-cosets.
+\emph{Even periods.} Let $M=2m\ge4$ be even with $p\nmid M$ and let $\eps\ne0$. Theorem~\ref{thm:universal_sigma_closure} settles universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$ for all $M\ge1$ and all $\eps\ne0$, Theorem~\ref{thm:P1-2primary} proves universal $\sigma$-generation for all $M=2^a$, Theorems~\ref{thm:r1}--\ref{thm:r2} close uniform ramification survival ($\Sigma_{\mathrm{bad}}=\emptyset$) and polar regularity for all even $M=2m$ and all $\eps\ne0$, Theorem~\ref{thm:case1_closure} eliminates the $\gcd(u_s,M_{\mathrm{odd}})>1$ obstruction in Case~I, Theorem~\ref{thm:m6_case2} closes Case~II completely for $M=6$, and Theorems~\ref{thm:m7}--\ref{thm:m8} establish universal full rank for weight-$3$ ($m\ge5$) and all proper supports whenever $\operatorname{ord}_m(2)=m-1$. What remains open for full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ is $\sigma$-generation $\overline{G(z)}=\overline{E(z)}$ in Case~II for composite $M=2m\ge10$ (specifically $D=4$, $d_{\max}\ge2$ in $M=10$, and higher-dimensional varieties $d\ge2$ for $M\ge14$).
 
 \emph{Hypertranscendence (closed for $M=2$).} For $M=2$ with $\eps_0\eps_1\ne0$, Theorems~\ref{thm:descent}, \ref{thm:terminal}, and~\ref{thm:m2_nonzero_inductive} now completely establish differential hypertranscendence for all $m \ge 1$ (with sharpness of the pole-order hypothesis shown in Remark~\ref{rem:m2_sharp_pole}); the mixed-zero cases are settled by Theorem~\ref{thm:Bhs}.
 
