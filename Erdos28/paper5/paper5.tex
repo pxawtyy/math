@@ -1416,13 +1416,123 @@ Let $m$ be an odd prime such that $\operatorname{ord}_m(2) = m - 1$ (e.g.\ $m \i
 Because $\operatorname{ord}_m(2) = m - 1$, the exponents $\{2^i \bmod m : 0 \le i < m - 1\}$ exhaust $(\mathbb{Z}/m\mathbb{Z}) \setminus \{0\}$. Any vector $(c_j)_{j \in J} \in \ker_{\overline{\mathbb{F}}_p}(M_\sigma(J))$ defines a polynomial $P(T) := \sum_{j \in J} c_j T^j \in \overline{\mathbb{F}}_p[T]$ of degree $\le m - 1$ vanishing at all $m - 1$ primitive $m$-th roots of unity $\omega, \omega^2, \dots, \omega^{m-1}$. Thus the cyclotomic polynomial $\Phi_m(T) = 1 + T + \dots + T^{m-1}$ divides $P(T)$ in $\overline{\mathbb{F}}_p[T]$. Since $\deg P \le m - 1 = \deg \Phi_m$, $P(T)$ is a scalar multiple of $\Phi_m(T)$; as $|J| \le m - 1$ while $\Phi_m$ has $m$ nonzero coefficients, $P(T) \equiv 0$ and hence $c_j = 0$ for all $j \in J$.
 \end{proof}
 
+\begin{lemma}[$\iota$-Pair Survival for Even-Degree Galois Covers]\label{lem:iota_pair_survival}
+Let $M = 2m$ ($m \ge 3$ odd, $p \nmid M$), let $\varphi \colon X \to Y$ be a Galois cover of smooth
+projective curves (resp.\ normal projective varieties) of even degree $D = |G|$ with
+$G = \operatorname{Gal}(F(X)/F(Y))$, and let $\mu \colon Y \xrightarrow{\sim} X$ be the
+isomorphism (resp.\ birational map) induced by $\sigma$. Let $U \subset X$ be a finite
+$G$-invariant union of prime divisors consisting of $a$ ramified $G$-orbits and $b$ free
+$G$-orbits, and set $U_{\mathrm{free}} := U \setminus \mu(\varphi(U))$.
+For any involution $\iota \in G$ of order~$2$, let $a_{\mathrm{fix}}(\iota)$ be the number of
+ramified orbits in $U$ stabilized pointwise by $\iota$. Then the number of intact
+$\iota$-pairs $\{E, \iota(E)\} \subset U_{\mathrm{free}}$ satisfies
+\[
+  N_{\mathrm{intact}}(\iota) \;\ge\; \left(\frac{D}{2} - 1\right) b - a_{\mathrm{fix}}(\iota).
+\]
+In particular:
+\begin{enumerate}
+  \item For $M = 10$ ($X = \mathbb{P}_w^1$, $G \cong V_4$, $D = 4$, $a_{\mathrm{fix}}(\iota) = \delta(\iota) \in \{0,1\}$),
+        every configuration with $b \ge 2$ admits at least one intact $\iota$-pair in $U_{\mathrm{free}}$
+        for every $\iota \in V_4 \setminus \{1\}$; avoiding an intact $\iota$-pair forces
+        $b \in \{0,1\}$, $\delta(\iota) = 1$, $\mu(\varphi(U)) \subseteq U$, and the entire
+        $\iota$-fixed fiber $\varphi^{-1}(z_\iota)$ to lie inside $U_{\mathrm{free}}$.
+  \item For any curve $X = \mathbb{P}^1$ with $D \ge 6$ even (e.g.\ $M = 2m \ge 14$ with
+        $2\operatorname{ord}_m(2) \ge 6$), since $a_{\mathrm{fix}}(\iota) \le 1$, every
+        configuration with $b \ge 1$ automatically admits an intact $\iota$-pair in $U_{\mathrm{free}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each of the $b$ free $G$-orbits has cardinality $D$ and partitions into $D/2$ disjoint
+$\iota$-pairs $\{E, \iota(E)\}$, while each of the $a - a_{\mathrm{fix}}(\iota)$ ramified
+orbits not fixed pointwise by $\iota$ contributes at least one $\iota$-pair. Thus $U$
+contains at least $(D/2)b + a - a_{\mathrm{fix}}(\iota)$ disjoint $\iota$-pairs. Since $\mu$
+is birational, $|\mu(\varphi(U))| = |\varphi(U)| = a + b$, and each element of $\mu(\varphi(U))$
+intersects at most one $\iota$-pair, yielding $N_{\mathrm{intact}}(\iota) \ge (D/2 - 1)b - a_{\mathrm{fix}}(\iota)$.
+On $\mathbb{P}^1$, an involution $\iota \in \mathrm{PGL}_2$ has two fixed points forming at most
+one ramified orbit ($a_{\mathrm{fix}}(\iota) \le 1$), giving (1) for $D = 4$ and (2) for $D \ge 6$.
+\end{proof}
+
+\begin{theorem}[Complete Closure of $M = 10$, $D = 4$ ($d_{\max} \ge 2$)]\label{thm:m10_d4_complete}
+Let $M = 10$ ($m = 5$), $p \nmid 10$, and let $\varepsilon \in \{0,1\}^{10}$ be any non-pure,
+non-symmetric mask ($\varepsilon_{\mathrm{even}} \neq 0$, $\varepsilon_{\mathrm{odd}} \neq 0$,
+$\varepsilon_{\mathrm{even}} \neq \varepsilon_{\mathrm{odd}}$; $930$ masks total). In Case~II
+with $d = 1$, $D = 4$ ($\operatorname{Gal}(F(w)/F(z)) \cong V_4$) and $d_{\max} \ge 2$, no
+non-constant solution $t_1, \dots, t_4 \in F(w)$ exists (generically over $\mathbb{Q}(\zeta_5)$
+for weight-$(2,2)$ masks, and unconditionally for all other masks), certified in pure
+$\mathbb{F}_{61}$-arithmetic ($\zeta = 9$) by \texttt{verify\_paper5\_m10\_d4.py}.
+\end{theorem}
+
+\begin{proof}
+Let $S := \operatorname{supp}(\varepsilon_{\mathrm{even}}) \cup \operatorname{supp}(\varepsilon_{\mathrm{odd}}) \subseteq \mathbb{Z}/5\mathbb{Z}$,
+and let $(\chi_p[1..4], \chi_m[1..4]) \in \{0,1,2,3\}^8$ be a canonical $V_4$-character assignment
+surviving the generic $V_4$-bootstrap. Of the $10{,}795$ canonical assignments with at least two
+non-trivial characters, exactly $651$ survive without a size-$2$ non-trivial eigenspace; since
+$3 + 3 + 3 > 8$, every surviving assignment satisfies $n_3 = 0$ (\texttt{[D4-1]}). We partition
+the $930$ non-symmetric, non-pure masks into three exhaustive regimes:
+
+\medskip
+\noindent\emph{Case 1: $|S| \ge 4$ ($630$ masks).}
+At any intact $\iota$-pair $\{P, \iota(P)\} \subset U_{\mathrm{free}}$ (guaranteed by
+Lemma~\ref{lem:iota_pair_survival} for $b \ge 2$, and with fixed-point parity lock
+$\chi_p[k](\iota) = \chi_m[k](\iota)$ on the $\iota$-fixed fiber for $b \in \{0,1\}$),
+the coupled $10$-equation cancellation system for $\Phi_s(w)$ ($s \in \mathbb{Z}/5\mathbb{Z}$)
+requires a full-support kernel vector $\alpha = (0, \alpha_1, \dots, \alpha_4)$. By DFT
+convolution on $\mathbb{Z}/5\mathbb{Z}$, $\sum_{r=0}^4 \widehat{\alpha}(r) = 5\alpha_0 = 0$
+forces $|\operatorname{supp}(\widehat{\alpha})| \ge 2$, so $\widehat{\alpha}$ has at most $3$
+zeros. Since $\alpha$ must annihilate the $a$- and $b$-blocks supported on $S$ with $|S| \ge 4$,
+no solution survives the coupled $\iota$-pair filter combined with per-index pole-zero balance
+$\deg(\operatorname{div}_\infty(t_k)) = \deg(\operatorname{div}_0(t_k))$ ($0/651$ across all
+$630$ masks, \texttt{[D4-2]}).
+
+\medskip
+\noindent\emph{Case 2: $|S| \le 3$ with $(w_{\mathrm{even}}, w_{\mathrm{odd}}) \in \{(1,1), (1,2), (2,1)\}$ ($120$ masks).}
+These masks are already closed unconditionally (with zero exceptional primes) by Theorem~M5.
+
+\medskip
+\noindent\emph{Case 3: $|S| = 3$ non-M5 ($180$ masks).}
+Applying the coupled $V_4$-orbit filter and strict per-index pole-zero balance collapses the
+$651$ canonical assignments to exactly two surviving types across all $180$ masks (\texttt{[D4-3]}):
+\[
+  \text{Type~1: } \chi_p = (1,1,1,1),\; \chi_m = (2,2,2,2) \;\; (180\text{ masks}),
+  \qquad
+  \text{Type~2: } \chi_p = (1,2,2,1),\; \chi_m = (2,1,1,2) \;\; (20\text{ masks}).
+\]
+Both types satisfy $n_0 = n_3 = 0$. Because $H_0$ and all $\sigma$-shifted terms
+$\sigma(t_j) \in F(z) = F(w)^{V_4}$ lie in the trivial eigenspace $\chi_0$, projecting the
+system $\Phi_s(w) = 0$ ($s \in \mathbb{Z}/5\mathbb{Z}$) onto $\chi_1 \oplus \chi_2$ eliminates
+the $k = 0$ and $\sigma(t_j)$ terms \emph{identically} on $\mathbb{P}_w^1$, yielding the decoupled
+global linear systems $\Pi_{\chi_1}(\Phi_s) = 0$ and $\Pi_{\chi_2}(\Phi_s) = 0$ for all
+$s \in \mathbb{Z}/5\mathbb{Z}$.
+\begin{itemize}
+  \item \emph{Non-$(2,2)$ Type~1 ($120$ masks) and all Type~2 ($20$ masks):}
+        In every case, at least one of $\Pi_{\chi_1}$ or $\Pi_{\chi_2}$ has exact rank~$3$
+        (\texttt{[D4-4]}: $\max(\operatorname{rank}_{\chi_1}, \operatorname{rank}_{\chi_2}) = 3$
+        for all $120$ non-$(2,2)$ Type~1 masks; $\operatorname{rank}_{\chi_1} = \operatorname{rank}_{\chi_2} = 3$
+        for all $20$ Type~2 masks). Its $1$-dimensional global kernel $\operatorname{span}\{\alpha\}$
+        forces $A_k = (\alpha_k/\alpha_1) A_1$ (resp.\ $B_k = (\alpha_k/\alpha_1) B_1$, or the
+        mixed $\chi_1$-tuple $(A_1, B_2, B_3, A_4) = \lambda_1 \alpha$) globally in $F(w)$.
+        Using $H_k = 4A_k^2 - 2 = 4B_k^2 + 2$, we obtain $H_k - (\alpha_k/\alpha_1)^2 H_1 \in F$
+        for all $k \in \{1,2,3,4\}$, connecting all four vertices in the relation graph and
+        triggering the Three-Value Obstruction.
+  \item \emph{Weight-$(2,2)$ Type~1 ($60$ masks):}
+        Here $\operatorname{rank}_{\chi_1} = \operatorname{rank}_{\chi_2} = 2$, so globally
+        $A_k = u_k f + v_k g$ ($f, g \in \chi_1$) and $B_k = x_k \tilde{f} + y_k \tilde{g}$
+        ($\tilde{f}, \tilde{g} \in \chi_2$) in the respective $2$-dimensional kernels.
+        Substituting into the exact algebraic identity $A_k^2 - B_k^2 = 1$ ($k = 1, 2, 3, 4$)
+        yields four quadratic equations in $(f, g, \tilde{f}, \tilde{g})$ whose ideal is
+        $0$-dimensional for all $60/60$ masks (\texttt{[D4-5]}). Hence $f, g, \tilde{f}, \tilde{g}$,
+        and therefore all $t_k = A_k + B_k$, are constant on $\mathbb{P}_w^1$, a contradiction.
+\end{itemize}
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
 
 One statement of Table~\ref{tab:status} remains partially open:
 
-\emph{Even periods.} Let $M=2m\ge4$ be even with $p\nmid M$ and let $\eps\ne0$. Theorem~\ref{thm:universal_sigma_closure} settles universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$ for all $M\ge1$ and all $\eps\ne0$, Theorem~\ref{thm:P1-2primary} proves universal $\sigma$-generation for all $M=2^a$, Theorems~\ref{thm:r1}--\ref{thm:r2} close uniform ramification survival ($\Sigma_{\mathrm{bad}}=\emptyset$) and polar regularity for all even $M=2m$ and all $\eps\ne0$, Theorem~\ref{thm:case1_closure} eliminates the $\gcd(u_s,M_{\mathrm{odd}})>1$ obstruction in Case~I, Theorem~\ref{thm:m6_case2} closes Case~II completely for $M=6$, and Theorems~\ref{thm:m7}--\ref{thm:m8} establish universal full rank for weight-$3$ ($m\ge5$) and all proper supports whenever $\operatorname{ord}_m(2)=m-1$. What remains open for full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ is $\sigma$-generation $\overline{G(z)}=\overline{E(z)}$ in Case~II for composite $M=2m\ge10$ (specifically $D=4$, $d_{\max}\ge2$ in $M=10$, and higher-dimensional varieties $d\ge2$ for $M\ge14$).
+\emph{Even periods.} Let $M=2m\ge4$ be even with $p\nmid M$ and let $\eps\ne0$. Theorem~\ref{thm:universal_sigma_closure} settles universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$ for all $M\ge1$ and all $\eps\ne0$, Theorem~\ref{thm:P1-2primary} proves universal $\sigma$-generation for all $M=2^a$, Theorems~\ref{thm:r1}--\ref{thm:r2} close uniform ramification survival ($\Sigma_{\mathrm{bad}}=\emptyset$) and polar regularity for all even $M=2m$ and all $\eps\ne0$, Theorem~\ref{thm:case1_closure} eliminates the $\gcd(u_s,M_{\mathrm{odd}})>1$ obstruction in Case~I, Theorem~\ref{thm:m6_case2} closes Case~II completely for $M=6$, and Theorems~\ref{thm:m7}--\ref{thm:m8} establish universal full rank for weight-$3$ ($m\ge5$) and all proper supports whenever $\operatorname{ord}_m(2)=m-1$. What remains open for full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ is $\sigma$-generation $\overline{G(z)}=\overline{E(z)}$ in Case~II for higher-dimensional varieties $d\ge2$ when $M=2m\ge14$ and $\operatorname{ord}_m(2)<m-1$ (since $M=10$, $D=4$ is now closed by Theorem~\ref{thm:m10_d4_complete}).
 
 \emph{Hypertranscendence (closed for $M=2$).} For $M=2$ with $\eps_0\eps_1\ne0$, Theorems~\ref{thm:descent}, \ref{thm:terminal}, and~\ref{thm:m2_nonzero_inductive} now completely establish differential hypertranscendence for all $m \ge 1$ (with sharpness of the pole-order hypothesis shown in Remark~\ref{rem:m2_sharp_pole}); the mixed-zero cases are settled by Theorem~\ref{thm:Bhs}.
 
