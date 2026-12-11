@@ -1853,4 +1853,234 @@ applying the Montgomery--Vaughan Large Sieve inequality ($\sum_{s=1}^M |\widehat
 Rearranging for $L$ and $\alpha_{\mathrm{block}} = N/L^2$ yields~\eqref{eq:ls_ceiling}.
 \end{proof}
 
+\subsection{Barrier~XIX and the Stanley Antichain Obstruction via Physical Non-Negativity}
+\label{subsec:q3_stanley_b19}
+
+Theorem~\ref{thm:q3_quad} squeezes any piecewise-localized Regime~II realization into the
+exponentially narrow corridor $e^{-1.39 h} \lesssim \alpha_{\mathrm{block}} \lesssim e^{-h}$,
+requiring simultaneously that $B_{\mathcal{P}}$ carry at most $(2/e)^m$ of $\|B\|_{\ell^2}^2$ while
+generating $100\%$ of the bimodal variance of $B*B$, and that its doubled phases $2\arg(w_{\mathcal{P}})$
+realize the four-wave partition $\sum_{\mathcal{P}^c} J_{\mathrm{4W}} = -8(1-\tau)$ and
+$\sum_{\mathcal{P}} J_{\mathrm{4W}} = 2 - 8\tau$.
+We now establish a sharp structural dichotomy:
+\begin{enumerate}
+  \item[\emph{(A)}] Without physical non-negativity $B \ge 0$ and the $m$-fold sumset structure $B = mA'$,
+  these constraints are \emph{explicitly realizable} right at the ceiling $\alpha_{\mathrm{block}} \asymp \sqrt{h}\,e^{-h}$
+  by a signed function $B = B_0 + B_{\mathcal{W}} + B_{\mathcal{P}}$ (\textbf{Barrier~XIX}); moreover,
+  pure $Z$-moments up to degree $h$ cannot raise $\alpha_{\min}(h)$ above $(2e)^{-h} = e^{-(1+\ln 2)h}$.
+  \item[\emph{(B)}] Restoring physical non-negativity $B \ge 0$, the representation structure $B = mA'$,
+  and the upper cap $B*B \le 4K_0$ shatters Barrier~XIX via Stanley's $L(m,m)$ antichain theorem
+  and the weighted Large Sieve (\textbf{Theorem~Q3-Stanley}), closing the entire $\alpha_{\mathrm{block}}$
+  corridor for every scale-$L$ balanced basis and unconditionally forcing macroscopic block-density
+  fluctuations of ratio $\Omega(h^{3/2}) \to \infty$.
+\end{enumerate}
+
+\begin{proposition}[Barrier~XIX: Signed Phase-Doubled Regime~II Realization]
+\label{prop:barrier19}
+Let $h = 2m \ge 6$ be even, $K_0 := \binom{2m}{m}$, and fix any $\varepsilon \in (0, 1/4)$.
+Set $\alpha_0 := \frac{1}{K_0}(2/e)^h \le \sqrt{2h}\,e^{-h}$. For every sufficiently large
+$N = M L$ with $M = \lfloor \alpha_0^{1/2}\sqrt{N}\rfloor$ and $L = \lceil \alpha_0^{-1/2}\sqrt{N}\rceil$,
+there exists an explicit real-valued function $B = B_0 + B_{\mathcal{W}} + B_{\mathcal{P}} : \mathbb{Z}/N\mathbb{Z} \to \mathbb{R}$
+with $\sum_n B(n) = \sum_n B(n)^2 = \sqrt{2K_0 N}(1 + O(N^{-1/2}))$ and Fourier transform
+$w = |B|^{-1/2}\widehat{B} = w_0 + w_{\mathcal{W}} + w_{\mathcal{P}}$ supported on $\Omega = \mathcal{W}\sqcup\mathcal{P}$
+such that:
+\begin{enumerate}
+  \item[\emph{(i)}] \textbf{(Bulk--peak $L^2$-disjointness)}
+  $|\mathcal{P}|/N \le O_\varepsilon(\alpha_0)$, $\|w_{\mathcal{P}}\|_{L^2(\Omega)}^2 \le \sqrt{K_0|\mathcal{P}|/N}
+  = O_\varepsilon((2/e)^m)$ (with exact constant $(2/e)^m$ at $|\mathcal{P}|/N = \alpha_0$),
+  $\|w\|_{L^2(\Omega)}^2 = 1$, and $\operatorname{Var}(B_{\mathcal{W}}*B_{\mathcal{W}})/K_0^2 \le 2/K_0$;
+  \item[\emph{(ii)}] \textbf{(Bimodal phase-doubled Regime~II partition)}
+  $X_B := (B*B)/K_0 - 2$ satisfies $\mathbb{E}[(X_B^2 - X_B - 2)^2] \le \varepsilon + 2/K_0$,
+  $\widehat{X_B}(\xi) = \sqrt{2/K_0}\,w_{\mathcal{P}}(\xi)^2$ on $\mathcal{P}$ (exact doubled phases
+  $2\arg(w_{\mathcal{P}})$), $\tau = (\nu*\nu)(\mathcal{P}\cup\{0\}) = O_\varepsilon(\alpha_0) \to 0$,
+  $\sum_{\mathcal{P}^c\setminus\{0\}} J_{\mathrm{4W}} = -8(1-\tau) + O(\varepsilon^{1/2})$,
+  $\sum_{\mathcal{P}} J_{\mathrm{4W}} = 2 - 8\tau + O(\varepsilon^{1/2})$, and
+  $E(\mathcal{P}) \ll \exp(-c_2 h^{1/4})|\mathcal{P}|^3$.
+\end{enumerate}
+However, $B(n)$ takes strictly negative values on a positive fraction of $\mathbb{Z}/N\mathbb{Z}$.
+An explicit zero-float64 discrete realization at $N = 270$ ($M = 3, L = 90, K_0 = \binom{4}{2} = 6$,
+$|\mathcal{P}|/N = 26/135$) with $\delta_w \le 0.91661 < 1$, $\operatorname{Var}(r_{B_{\mathcal{W}}})/K_0^2 \le 0.002884 \le 2/K_0$,
+$J_{\mathrm{4W}}(\mathcal{P}^c) \le -2.908 < 0$, $J_{\mathrm{4W}}(\mathcal{P}) \ge 0.38134 > 0$, and
+$\min_n B(n) \le -1.1741 < 0$ is certified in \texttt{verify\_q3\_stanley\_b19.py} (\texttt{[S4]}).
+\end{proposition}
+
+\begin{proof}
+Take a Barrier~XIII piecewise-Bohr sequence $X : \mathbb{Z}/N\mathbb{Z} \to \{-1, +2\}$ on $M$
+disjoint blocks of length $L$ with generic (Sidon-separated) frequencies $\theta_1,\dots,\theta_M \in \mathbb{T}$,
+so $X^2 = X + 2$ identically, $\operatorname{Var}(X) = 2$, and the peak set $\mathcal{P} = \{|\hat{X}_N| > T\}$
+capturing $1 - \varepsilon/8$ of $\operatorname{Var}(X)$ has density $|\mathcal{P}|/N = O_\varepsilon(M/L) = O_\varepsilon(\alpha_0)$
+and additive energy $E(\mathcal{P}) \ll \exp(-c_2 h^{1/4})|\mathcal{P}|^3$.
+On $\mathcal{P}$, define the conjugate-symmetric pointwise square root
+\[
+  w_{\mathcal{P}}(\xi) \;:=\; \left(\frac{K_0}{2}\right)^{1/4}\sqrt{|\hat{X}_N(\xi)|}\,
+  \exp\!\left(\frac{i}{2}\arg \hat{X}_N(\xi)\right)\mathbf{1}_{\mathcal{P}}(\xi)
+\]
+(taking $\arg\hat{X}_N(-\xi) = -\arg\hat{X}_N(\xi)$ so $B_{\mathcal{P}}$ is real-valued). By Cauchy--Schwarz,
+\[
+  \|w_{\mathcal{P}}\|_{L^2(\Omega)}^2
+  \;=\; \sqrt{\frac{K_0}{2}}\,\frac{1}{N}\sum_{\xi \in \mathcal{P}} |\hat{X}_N(\xi)|
+  \;\le\; \sqrt{\frac{K_0}{2}}\left(\frac{|\mathcal{P}|}{N}\right)^{1/2}\operatorname{Var}(X)^{1/2}
+  \;=\; \sqrt{K_0\,\frac{|\mathcal{P}|}{N}}.
+\]
+Adjusting the constant in $\alpha_0$ so $\delta_w := \|w_{\mathcal{P}}\|_{L^2}^2 \le (2/e)^m < 1$,
+complete $w$ on $\mathcal{W} = \Omega\setminus\mathcal{P}$ by a conjugate-symmetric flat-modulus
+function $|w_{\mathcal{W}}(\xi)| \equiv \sqrt{(1-\delta_w)/(1 - |\mathcal{P}|/N)}$ with generic
+phases, and set $w_0(0) = (2K_0 N)^{1/4}$. Since $\mathcal{W}\cap\mathcal{P} = \emptyset$,
+$w^2 = w_0^2 + w_{\mathcal{W}}^2 + w_{\mathcal{P}}^2$ on $\Omega$, with
+$\operatorname{Var}(B_{\mathcal{W}}*B_{\mathcal{W}})/K_0^2 = \frac{2}{K_0}\|w_{\mathcal{W}}\|_{L^4}^4 \le 2/K_0$,
+while $(B_{\mathcal{P}}*B_{\mathcal{P}})/K_0$ reproduces $X$ up to $L^2$-error $O(\varepsilon^{1/2})$,
+inheriting the exact Regime~II four-wave partition. Since $|w_{\mathcal{W}}|$ is flat with zero mean
+and RMS $\sim (2K_0/N)^{1/4} \gg \overline{B} = (2K_0/N)^{1/2}$, $B$ is necessarily signed.
+\end{proof}
+
+\begin{remark}[$Z$-Moment Lower-Bound Barrier for $\alpha_{\min}(h)$]
+\label{rem:zmoment_barrier}
+Pure $Z$-moments up to degree $h$ (including Laguerre Spectral Excision) cannot raise the lower
+bound $\alpha_{\min}(h)$ above $(2e)^{-h} = e^{-(1+\ln 2)h} \approx e^{-1.69315 h}$ to collide with
+the upper ceiling $e^{-h}$ of Theorem~\ref{thm:q3_quad}(3). Indeed, at the largest root $x_m \sim 4m = 2h$
+of $L_m(z)$ ($h = 2m$), an atom of mass $\alpha = h!/x_m^h \sim (2e)^{-h}$ contributes $0$ to
+$\mathbb{E}[L_m(Z)^2]$, full unit mass to $\mathbb{E}[Z^h/h!]$, and strictly less than $(h-1)!$
+to $\mathbb{E}[Z^{h-1}]$ since $\alpha x_m^{h-1}/(h-1)! = h/x_m < 1$ (certified at $m = 10, 20, 30$
+in \texttt{verify\_q3\_stanley\_b19.py}, \texttt{[S5]}). Closing the corridor therefore requires
+physical non-negativity $B \ge 0$ and the $m$-fold sumset structure $B = mA'$.
+\end{remark}
+
+\begin{theorem}[Theorem~Q3-Stanley: Antichain and Weighted Large-Sieve Obstruction to Piecewise Regime~II]
+\label{thm:q3_stanley}
+Let $h = 2m \ge 18$ be even, $K_0 := \binom{2m}{m}$, and suppose $A \subseteq \mathbb{N}$ satisfies
+$1 \le R_{2m,A}(n) \le 4$ for all $n \ge n_0$. In the finite-window model $A_N := A' \cap [0, N]$
+($k = |A_N| \sim (2h! N)^{1/h}$, $B = R_{m, A_N} \ge 0$, $|B| \sim \sqrt{2K_0 N}$), partition $[0, N]$
+into $M$ disjoint intervals $J_0, \dots, J_{M-1}$ of length $L = N/M$ with $M = \Theta_h(\sqrt{N})$
+(as required by Theorem~\ref{thm:q3_quad}(3)), and set $B_j := B\mathbf{1}_{J_j}$.
+Suppose $B * B$ exhibits piecewise-coherent Regime~II oscillations on $M$ intervals $I_1,\dots,I_M$
+of length $L$ at $1/L$-separated frequencies $\theta_1,\dots,\theta_M \in \mathbb{T}$ in the sense that
+\[
+  \left|\sum_{n} \chi_s(n)\,(B * B)(n)\,e^{2\pi i n\theta_s}\right| \;\ge\; c_0 K_0 L
+  \qquad (1 \le s \le M),
+\]
+for smooth bumps $\chi_s(n) = \chi((n - sL)/L)$ supported on $I_s$ with $\|\hat{\chi}\|_{L^1} \le C_\chi$.
+Set $s := \lfloor h/9\rfloor \ge 2$ and $q_0 := 2s$ (so $q_0/h \le 2/9 < 1/4$). Then, for all
+sufficiently large $N$:
+\begin{enumerate}
+  \item[\emph{(1)}] \textbf{(Vanishing contaminated block mass)}
+  Let $\mathcal{I}_{\mathrm{contam}} \subset \{1,\dots,M\}$ be the set of target blocks $I_s$
+  containing at least one $2m$-sum $\sum U$ ($U \in \binom{A_N}{2m}$) having fewer than $q_0$
+  pairwise $L$-separated elements, and let $\mathcal{J}_{\mathrm{contam}} := \{j : 2J_j \cap
+  \bigcup_{s \in \mathcal{I}_{\mathrm{contam}}} I_s \neq \emptyset\}$. Then
+  $|\mathcal{J}_{\mathrm{contam}}| = O_h(N^{q_0/h})$ and
+  \begin{equation}
+  \label{eq:contam_vanish}
+    \max_{0 \le j < M} |B_j| \;\le\; \sqrt{8 K_0 L},
+    \qquad
+    \frac{\sum_{j \in \mathcal{J}_{\mathrm{contam}}} |B_j|}{|B|}
+    \;=\; O_h\!\left(\frac{N^{q_0/h}}{\sqrt{M}}\right)
+    \;=\; O_h\!\left(N^{-1/36}\right) \;\longrightarrow\; 0.
+  \end{equation}
+  \item[\emph{(2)}] \textbf{(Stanley $L(m,m)$ antichain cap on clean blocks)}
+  For every clean block $j \in \mathcal{J}_{\mathrm{clean}} := \{0,\dots,M-1\}\setminus\mathcal{J}_{\mathrm{contam}}$
+  and every $n \in 2J_j$,
+  \begin{equation}
+  \label{eq:stanley_cap}
+    r_{B_j}(n) \;:=\; (B_j * B_j)(n) \;\le\; \frac{4 C_{\mathrm{St}}}{s^{3/2}}\,K_0,
+    \qquad
+    E(B_j) \;:=\; \sum_{n \in 2J_j} r_{B_j}(n)^2 \;\le\; \frac{4 C_{\mathrm{St}}}{s^{3/2}}\,K_0 |B_j|^2,
+  \end{equation}
+  where $C_{\mathrm{St}} > 0$ is an absolute constant ($H(m,s) \le 1.0163\,s^{-3/2}$ for $s \le 10$
+  and $H(m,s) \le (\sqrt{3/\pi} + o(1))s^{-3/2}$ as $s \to \infty$).
+  \item[\emph{(3)}] \textbf{(Unconditional block-variance explosion and closure of the balanced corridor)}
+  Consequently,
+  \begin{equation}
+  \label{eq:block_var_explosion}
+    \frac{\sum_{j \in \mathcal{J}_{\mathrm{clean}}} |B_j|^2}{|B|^2 / M}
+    \;\ge\; \frac{c_0^2}{96 C_\chi^2 C_{\mathrm{St}}}\,s^{3/2} - o_N(1)
+    \;=\; \Omega\!\left(\frac{c_0^2}{C_\chi^2}\,h^{3/2}\right) \;\longrightarrow\; \infty.
+  \end{equation}
+  In particular, for every basis $A$ with scale-$L$ block balance $\sum_{j=0}^{M-1} |B_j|^2 \le C_{\mathrm{bal}} |B|^2/M$
+  (including every regular basis $|A \cap [0,x]| \asymp x^{1/h}$), piecewise-coherent Regime~II
+  is \textbf{completely impossible} for all sufficiently large $h$ (closing the entire corridor
+  $e^{-1.39 h} \lesssim \alpha_{\mathrm{block}} \lesssim e^{-h}$ to the empty set).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} Since $B_j \ge 0$ is supported on $J_j$ of length $L$ and $r_{B_j}(n) \le r_B(n) \le 4K_0$
+for all $n \in 2J_j$ (an interval of length $2L$), summing over $2J_j$ gives
+$|B_j|^2 = \sum_{n \in 2J_j} r_{B_j}(n) \le 8 K_0 L$, proving the first bound in~\eqref{eq:contam_vanish}.
+If $U \in \binom{A_N}{2m}$ has fewer than $q_0$ pairwise $L$-separated elements, then a maximal
+$L$-separated subset $\{a_1,\dots,a_r\} \subseteq U$ has size $r < q_0$ and every element of $U$ lies
+within distance $L$ of some $a_i$. For each of the at most $k^{q_0}$ choices of $(a_1,\dots,a_r)$
+and $r^{2m} \le q_0^h$ assignments of the $2m$ elements of $U$ to those intervals, $\sum U$ lies
+within distance $2mL$ of a fixed sum, hitting at most $4m+1$ blocks $I_s$. Thus
+$|\mathcal{I}_{\mathrm{contam}}| \le (4m+1)q_0^h k^{q_0} = O_h(N^{q_0/h})$, and
+$|\mathcal{J}_{\mathrm{contam}}| \le 2|\mathcal{I}_{\mathrm{contam}}| = O_h(N^{q_0/h})$.
+Since $|B| \sim \sqrt{2K_0 N} = \sqrt{M}\sqrt{2K_0 L}$ and $M = \Theta_h(\sqrt{N})$, we obtain
+$\sum_{j \in \mathcal{J}_{\mathrm{contam}}} |B_j|/|B| \le O_h(N^{q_0/h}/\sqrt{M}) = O_h(N^{q_0/h - 1/4})
+= O_h(N^{-1/36}) \to 0$.
+
+\emph{(2)} Fix $j \in \mathcal{J}_{\mathrm{clean}}$ and $n \in 2J_j$. Every representation $n = \sum S + \sum T$
+contributing to $r_{B_j}(n)$ (apart from $o(1)$ overlapping diagonal terms) arises from a split
+$U = S \sqcup T$ ($|S| = |T| = m$) of one of the $R_{2m,A'}(n) \le 4$ representations $U$ of $n$,
+with $\sum S \in J_j$. Because $j \in \mathcal{J}_{\mathrm{clean}}$, $U$ contains $2s = q_0$
+pairwise $L$-separated elements $u_1 < u_2 < \dots < u_{2s}$ ($u_{i+1} - u_i > L$).
+Fix any choice of $m - a$ elements from the remaining $2m - 2s$ elements of $U$ to place into $S$
+($0 \le a \le 2s$; there are $\binom{2m-2s}{m-a}$ such choices). The remaining $a$ elements chosen
+from $\{u_1,\dots,u_{2s}\}$ form a subset $S_0 = \{u_{i_1} < \dots < u_{i_a}\}$ whose sum $\sum S_0$
+must lie in a fixed interval of length $L$. Under componentwise dominance
+$\{i_1<\dots<i_a\} \prec \{j_1<\dots<j_a\}$, we have $\sum u_{j_t} - \sum u_{i_t} \ge \min_i(u_{i+1}-u_i) > L$,
+so the valid subsets $S_0$ form an \emph{antichain} in Young's lattice $L(a, 2s - a)$.
+By Stanley's theorem~\cite{Stanley1980}, $L(a, 2s - a)$ is Sperner, so every antichain has size at
+most the middle Gaussian binomial coefficient $M(a, 2s - a) := [q^{\lfloor a(2s-a)/2\rfloor}]\binom{2s}{a}_q$.
+Summing over $a$ gives at most $H(m, s)\,K_0$ valid splits per $U$, where
+\[
+  H(m, s) \;:=\; \frac{1}{\binom{2m}{m}}\sum_{a=0}^{2s} \binom{2m - 2s}{m - a}\,M(a, 2s - a).
+\]
+For $|a - s| \le s/2$, both $a, 2s-a \ge s/2$, so $M(a, 2s-a)/\binom{2s}{a} \le C_0 s^{-3/2}$ by the
+Tak\'acs--Proctor local limit bound; for $|a - s| > s/2$, $M(a,2s-a) \le \binom{2s}{a}$ and the
+Chv\'atal--Hoeffding hypergeometric tail is at most $2e^{-s/4} \ll s^{-3/2}$
+(\texttt{verify\_q3\_stanley\_b19.py}, \texttt{[S1]--[S2]}). Thus $H(m, s) \le C_{\mathrm{St}} s^{-3/2}$,
+and multiplying by $R_{2m,A'}(n) \le 4$ gives $r_{B_j}(n) \le 4 C_{\mathrm{St}} s^{-3/2} K_0$.
+Summing $r_{B_j}(n)^2 \le (\max r_{B_j}) r_{B_j}(n)$ over $n \in 2J_j$ yields~\eqref{eq:stanley_cap}.
+
+\emph{(3)} Write $B = B_{\mathrm{clean}} + B_{\mathrm{contam}}$ with
+$B_{\mathrm{clean}} := \sum_{j \in \mathcal{J}_{\mathrm{clean}}} B_j$. By~\eqref{eq:contam_vanish}
+and $B \ge 0$, the total $\ell^1$-mass of $B*B - B_{\mathrm{clean}}*B_{\mathrm{clean}}$ is at most
+$2|B_{\mathrm{contam}}||B| = O_h(N^{-1/36} K_0 N) = o_N(K_0 N)$. Hence
+\[
+  \sum_{s=1}^M \left|\sum_n \chi_s(n)\,(B_{\mathrm{clean}}*B_{\mathrm{clean}})(n)\,e^{2\pi i n\theta_s}\right|
+  \;\ge\; (c_0 - o_N(1)) K_0 M L.
+\]
+Expanding $\chi_s$ via its Fourier transform $\hat{\chi}_s$ (with $\int|\hat{\chi}_s| \le C_\chi$)
+and applying Cauchy--Schwarz across $j \in \mathcal{J}_{\mathrm{clean}}$ gives
+\[
+  \frac{c_0 - o_N(1)}{2 C_\chi}\,K_0 M L
+  \;\le\; \int_{\mathbb{T}} \frac{|\hat{\chi}(\xi)|}{C_\chi}
+          \sum_{s=1}^M \sum_{j \in \mathcal{J}_{\mathrm{clean}}} \left|\widehat{B_j}(\theta_s + \xi)\right|^2 d\xi.
+\]
+Applying \emph{weighted} Cauchy--Schwarz with weight $|B_j|$ to
+$|\widehat{B_j}|^2 = |B_j| \cdot (|\widehat{B_j}|^2 / |B_j|)$ over $(s, j, \xi)$ yields
+\[
+  \left(\frac{c_0 - o_N(1)}{2 C_\chi}\,K_0 M L\right)^2
+  \;\le\; \left(M \sum_{j \in \mathcal{J}_{\mathrm{clean}}} |B_j|^2\right)
+          \int_{\mathbb{T}} \frac{|\hat{\chi}(\xi)|}{C_\chi}
+          \sum_{j \in \mathcal{J}_{\mathrm{clean}}} \frac{1}{|B_j|^2}
+          \sum_{s=1}^M \left|\widehat{B_j}(\theta_s + \xi)\right|^4 d\xi.
+\]
+For every fixed $\xi \in \mathbb{T}$, the shifted frequencies $\theta_1+\xi,\dots,\theta_M+\xi$ remain
+$1/L$-separated. Applying the Montgomery--Vaughan Large Sieve to the degree-$2L$ polynomial
+$\widehat{B_j}(\theta)^2$ and inserting~\eqref{eq:stanley_cap} cancels $|B_j|^2$ term by term:
+\[
+  \frac{1}{|B_j|^2}\sum_{s=1}^M \left|\widehat{B_j}(\theta_s + \xi)\right|^4
+  \;\le\; \frac{3L\,E(B_j)}{|B_j|^2}
+  \;\le\; \frac{12 C_{\mathrm{St}}}{s^{3/2}}\,K_0 L
+  \qquad (\forall j \in \mathcal{J}_{\mathrm{clean}}).
+\]
+Summing over at most $M$ clean blocks $j$ gives
+$\big(\frac{c_0 - o_N(1)}{2 C_\chi} K_0 M L\big)^2 \le \big(M\sum_{j\in\mathcal{J}_{\mathrm{clean}}}|B_j|^2\big)
+\big(\frac{12 C_{\mathrm{St}}}{s^{3/2}} K_0 M L\big)$. Dividing by $2K_0 L = |B|^2/M$ yields~\eqref{eq:block_var_explosion}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Stanley1980} R.~P.~Stanley, \emph{Weyl groups, the hard Lefschetz theorem, and the Sperner property}, SIAM J. Algebraic Discrete Methods \textbf{1} (1980), no.~2, 168--184.
+\end{thebibliography}
+
 \end{document}
