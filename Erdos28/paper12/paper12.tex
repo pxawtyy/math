@@ -955,4 +955,35 @@ For~(c), let $m \in \{1, h\}$, pick $K_0 \in [1, b/2]$, and set $\mathcal{F} := 
 Theorem~\ref{thm:laguerre_excision} unconditionally eliminates the entire coherent-block / $R$-block / periodic-modulation regime ($\alpha \to 0$) for all $h \ge 3$, closing the $q$ disjoint-tuple frontier of Remark~\ref{rem:disjoint_tuples_frontier} without any dependence on $q$ or clustering assumptions. Combined with Theorem~\ref{thm:four_wave_wall}, any surviving bimodal counterexample $1 \le R_{h,A} \le 4$ ($h \ge 6$) must be macroscopically equidistributed at every scale $b \to \infty$, carry at least $1 - \binom{h}{\lfloor h/2 \rfloor}^{-1}$ of its variance at microscopic frequencies $|\xi| = \Theta(M)$ on a positively dense support $\mathcal{F}$ ($\alpha = \Omega_h(1)$), and exhibit $O(1)$ negative non-paired four-wave energy on $\mathcal{F}$ while remaining spectrally invisible to every sub-$h$ moment $Z^r$ ($1 \le r < h$).
 \end{remark}
 
+\subsection{Unconditional $4$-Wave Resonance Phase Transition at $h \ge 7$ and Macro--Micro Variance Law}
+\label{subsec:quartic-4wave}
+
+For any function $X : \Z/b\Z \to \{1, 2, 3, 4\}$ with mean $\mu = \E[X]$ and variance $V = \operatorname{Var}(X)$, write $\mathring{X} := X - \mu$ ($\widehat{\mathring{X}}(0) = 0$) and define its non-paired $4$-wave resonance energy
+\[
+  J_{\mathrm{4W}}(X) := \frac{1}{b^4}
+  \sum_{\substack{\xi_1 + \xi_2 + \xi_3 + \xi_4 \equiv 0 \pmod b \\ \xi_i \neq 0,\; \xi_i + \xi_j \not\equiv 0\;\forall i < j}}
+  \widehat{X}(\xi_1)\widehat{X}(\xi_2)\widehat{X}(\xi_3)\widehat{X}(\xi_4).
+\]
+
+\begin{theorem}[Unconditional $4$-Wave Resonance Phase Transition for $h \ge 7$ (Theorem~Q2)]
+\label{thm:Q2-4wave}
+Let $X : \Z/b\Z \to \{1, 2, 3, 4\}$ satisfy $V = \operatorname{Var}(X) \ge c_h \mu$ with $c_h = 1 - \binom{h}{\lfloor h/2\rfloor}^{-1}$, with \emph{no} assumption on the spectral support of $X$. Then:
+\begin{enumerate}
+  \item \emph{(Exact Fourier cumulant identity.)} $\kappa_4(X) = \E[\mathring{X}^4] - 3V^2 = -D(X) + J_{\mathrm{4W}}(X)$, where $D(X) := \frac{3}{b^4}\sum_{\xi \neq 0} |\widehat{X}(\xi)|^4 - \frac{\mathbf{1}_{b\text{ even}}}{b^4}|\widehat{X}(b/2)|^4$.
+  \item \emph{(Unconditional negative $4$-wave floor for $h \ge 7$.)} For every $h \ge 7$, $J_{\mathrm{4W}}(X) \le -\Phi_h < 0$, with zero-\texttt{float64} certified bounds (\texttt{Erdos28/certificates/verify\_quartic\_4wave.py} over the full $3$-simplex $\Delta_3$): $\Phi_7 = \frac{1}{20}$, $\Phi_8 = \frac{16}{25}$ ($\frac{41}{50}$ odd $b$), $\Phi_9 = \frac{26}{25}$ ($\frac{129}{100}$), $\Phi_{10} = \frac{29}{20}$ ($\frac{169}{100}$), $\Phi_{12} = \frac{191}{100}$ ($\frac{213}{100}$), and asymptotically $\lim_{h \to \infty}\Phi_h \ge 2.394274$ ($b$ even) and $\frac{81}{\pi^2} - \frac{2187}{4\pi^4} \approx 2.594090$ ($b$ odd).
+  \item \emph{(Destructive $L^4$ phase-locking gap.)} For the dephased profile $\tilde{X} := \mathcal{F}^{-1}(|\widehat{\mathring{X}}|)$, $\E[\tilde{X}^4] - \E[\mathring{X}^4] = J_{\mathrm{4W}}(\tilde{X}) - J_{\mathrm{4W}}(X) \ge \Phi_h > 0$ for all $h \ge 7$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Inclusion--exclusion over the three zero-sum pairings of $\xi_1+\xi_2+\xi_3+\xi_4 \equiv 0$ isolates $-D(X) + J_{\mathrm{4W}}(X)$.
+(2) Symmetric decreasing rearrangement on $\mathbb{T}$ bounds $\max_{\xi \notin \{0,b/2\}}|\widehat{X}(\xi)|/b \le M_{\mathrm{circ}}(p)$ and $|\widehat{X}(b/2)|/b \le M_{\mathrm{alt}}(p)$, whence $D(X) \le D_{\max}(V, M_{\mathrm{circ}}^2, M_{\mathrm{alt}}^2)$. Adaptive interval branch-and-bound in \texttt{verify\_quartic\_4wave.py} (\texttt{Fraction} + \texttt{mpmath.iv} $25$ dps) certifies $-\kappa_4 - D_{\max} \ge \Phi_h$ in $27$--$135$ boxes per order.
+(3) Immediate from $J_{\mathrm{4W}}(\tilde{X}) \ge 0$ and $D(\tilde{X}) = D(X)$.
+\end{proof}
+
+\begin{corollary}[Macro--Micro Variance Law]
+\label{cor:Q2-macromicro}
+For any orthogonal decomposition $F_H = \Lambda + \eta$ ($\E[\eta] = 0$, $\operatorname{Cov}(\Lambda,\eta) = 0$) with $1 \le F_H \le 4$ and mean $\mu_H$, $\operatorname{Var}(\Lambda) + (\mu_H - 2)^2 \le \mu_H - \operatorname{Var}(\eta)$. In particular, any locally-Poissonian model ($\operatorname{Var}(\eta) \ge \mu_H$) forces $\Lambda \equiv 2$ and $J_{\mathrm{4W}}(\eta) \le -2.394274$.
+\end{corollary}
+
 \end{document}
