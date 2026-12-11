@@ -434,4 +434,66 @@ Let $A = 2A_0 \cup (2A_1 + 1)$ be an asymptotic $1$-tiling satisfying $1 \le r_A
 (1) Substituting $v = \arctan u$ evaluates the integral directly. (2) Since $r_{A_j} \le 9$, Cauchy--Schwarz on $|\theta| \le t^{1/2}$ bounds $\frac{1}{2\pi}\int_{|\theta|\le t^{1/2}}|f_j|^2\,d\theta = O(t^{-1/4}) = o(t^{-1/2})$, so $\Omega = \{|\theta| > t^{1/2}\}$ retains $100\%$ of $f_j(e^{-2t})$ with $\E_\Omega[Y_0 Y_1] \to 0$, while $|\theta| \le t^{1/2}$ captures $\E_x[R_h(x)^2]$ by (1). (3) The exact identity $\frac{4}{(\coth x + \coth y)\sinh x\sinh y} = \frac{4}{\sinh(x+y)} = 8\sum_{k=0}^\infty e^{-(2k+1)(x+y)}$ (certified in \texttt{verify\_tiling\_cross\_uniq.py} \texttt{[V4]}) gives $\langle \bar{\nu}_j, K_A \bar{\nu}_j\rangle = \frac{1}{2}\sum_{k=0}^\infty L_k(S_j)^2 = \langle S_j, G S_j\rangle$, and Cauchy--Schwarz over disjoint $D_0, D_1$ yields the final inequality.
 \end{proof}
 
+\subsection{Unconditional Zero-Regularity Closure of $K = 9$ for All Asymptotic $1$-Tilings}
+\label{subsec:tiling-k9-uncond}
+
+We now close the $K = 9$ problem unconditionally for every asymptotic $1$-tiling in $\N$, with no regularity assumption and with an explicit quantitative tolerance to even-integer exceptions.
+
+\begin{theorem}[Unconditional Closure of $K = 9$ for Asymptotic $1$-Tilings (Theorem~T9)]
+\label{thm:T9}
+Let $A = 2A_0 \cup (2A_1 + 1) \subseteq \N$ be an asymptotic $1$-tiling, meaning that $r_{A_0, A_1}(m) = 1$ for all $m \ge m_0$, with no regularity assumption on $A_0$ or $A_1$. Let $E_{\mathrm{even}} := \{m \in \N : r_A(2m) = 0\}$. If $r_A(2m) \le 9$ for all $m \ge m_0$, then
+\begin{equation}
+\label{eq:T9-holes}
+  \overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}}) \ge \frac{C_{\mathrm{gap}}}{16} > 0.013031 > \frac{1}{77},
+\end{equation}
+where $C_{\mathrm{gap}} \in [0.208498939,\, 0.208498940]$. In particular, every asymptotic $1$-tiling $A \subseteq \N$ with $\overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}}) < \frac{1}{77}$ (hence every asymptotic additive basis of order $2$ which is an asymptotic $1$-tiling) satisfies
+\[
+  \limsup_{n \to \infty} r_A(n) \ge 10.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose $r_A(2m) \le 9$ for all $m \ge m_0$, and set $\bar{p}_0 := \overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}})$. Define the signed indicator sequence $\tilde{a}_n := \ind_{A_0}(n) - \ind_{A_1}(n) \in \{-1, 0, 1\}$, its generating function $\tilde{f}(z) := \sum_{n=0}^{\infty} \tilde{a}_n z^n = f_0(z) - f_1(z)$, and the signed representation function
+\[
+  \tilde{r}(m) := [z^m]\,\tilde{f}(z)^2 = r_{A_0}(m) + r_{A_1}(m) - 2 r_{A_0, A_1}(m) = r_{A_0}(m) + r_{A_1}(m) - 2 \qquad (m \ge m_0).
+\]
+
+\emph{Step 1 (Finiteness of $A_0 \cap A_1$ and exact $d=0$ term).}
+If $a < b$ both belong to $A_0 \cap A_1$ with $a + b \ge m_0$, then $(a,b)$ and $(b,a)$ yield two distinct representations in $A_0 + A_1$, contradicting $r_{A_0, A_1}(a+b) = 1$. Hence $|A_0 \cap A_1| < \infty$, so $\tilde{a}_n^2 = \ind_{A_0}(n) + \ind_{A_1}(n)$ for all sufficiently large $n$. Thus $\tilde{c}_0(e^{-t}) := \sum_{n=0}^{\infty} \tilde{a}_n^2 e^{-2nt} = f_0(e^{-2t}) + f_1(e^{-2t}) + O(1)$, and since $(2t)f_0(e^{-2t})f_1(e^{-2t}) = 1 + O(t)$, writing $\mu_j(t) := (2t)f_j(e^{-2t})^2$ and $\mu_{\mathrm{even}}(t) := \mu_0(t) + \mu_1(t)$ gives
+\begin{equation}
+\label{eq:T9-diag}
+  (2t)\,\tilde{c}_0(e^{-t})^2 = \mu_{\mathrm{even}}(t) + 2 + O(\sqrt{t}).
+\end{equation}
+
+\emph{Step 2 (Shift invariance and upper bound).}
+Since $f_0(z) f_1(z) = (1-z)^{-1} + P(z)$ ($P \in \Z[z]$), on the circle $z = e^{-t+i\theta}$ we have $\big||f_0^2 + f_1^2|^2 - |f_0^2 + e^{i\theta} f_1^2|^2\big| \le 2|1 - e^{-i\theta}|\,|f_0(z) f_1(z)|^2 = O(|\theta|/(t^2+\theta^2))$, so integrating against $\frac{2t}{2\pi}\,d\theta$ yields $(2t)\sum (r_{A_0}(m)+r_{A_1}(m))^2 e^{-2mt} = (2t)\sum r_A(2m)^2 e^{-2mt} + O(t\log(1/t))$. Outside $2A$, $r_A(2m) \in \{0,2,4,6,8\}$ satisfies $(r_A(2m)-2)(r_A(2m)-8) \le 16\,\ind_{r_A(2m)=0}$, whence expanding $\tilde{r}(m)^2 = (r_{A_0}(m)+r_{A_1}(m))^2 - 4(r_{A_0}(m)+r_{A_1}(m)) + 4$ gives
+\begin{equation}
+\label{eq:T9-lhs}
+  (2t)\sum_{m=0}^{\infty} \tilde{r}(m)^2 e^{-2mt}
+  \le 6\mu_{\mathrm{even}}(t) - 12 + 16\,(2t)\sum_{m \in E_{\mathrm{even}}} e^{-2mt} + O(\sqrt{t}).
+\end{equation}
+
+\emph{Step 3 (Exact quadruple identity $(I_1)$ for $\tilde{f}$ and log-averaging).}
+For any real sequence $(\tilde{a}_n)_{n \ge 0}$, the quadruple identity $(I_1)$ holds identically: $(2t)\sum \tilde{r}(m)^2 e^{-2mt} = (2t)\tilde{c}_0(e^{-t})^2 + 2(2t)\sum_{d=1}^\infty \tilde{c}_d(e^{-t})^2$. Since $|\tilde{a}_n| \le \ind_U(n)$ where $U := A_0 \cup A_1$ satisfies $r_U(m) \le 20$ ($m \ge m_0$), we have $|\tilde{c}_d(e^{-t})| \le c_{d,U}(e^{-t})$ pointwise, so tail truncation on $[T_1, T_2]$ ($T_2 = B T_1 \to 0^+$, $B \to \infty$) is $O((\log B)^{-1/2})$ uniformly. Because $K_A(u,v) = 4\int_0^\infty e^{-s(u+v)}\,ds$ is PSD on all signed real measures, Jensen's inequality and Theorem~\ref{thm:T8}(3) applied to $S_{\tilde{h}}^{(B)}(\omega) := (\log B)^{-1}|\widehat{\alpha_0}^{[X_1,X_2]}(\omega) - \widehat{\alpha_1}^{[X_1,X_2]}(\omega)|^2 \ge 0$, combined with~\eqref{eq:T9-diag}, \eqref{eq:T9-lhs}, and $\bar{\mu}_{\mathrm{even}} = 2 + \frac{1}{2\pi}\int_{\R} k_c(\omega) S_{\tilde{h}}^{(B)}(\omega)\,d\omega + o(1)$ ($k_c(\omega) := \pi/\cosh(\pi\omega)$), give
+\begin{equation}
+\label{eq:T9-master}
+  16\,\bar{p}_0 \ge \langle S_{\tilde{h}}^{(B)},\, G S_{\tilde{h}}^{(B)} \rangle
+  - \frac{5}{2\pi}\int_{\R} k_c(\omega) S_{\tilde{h}}^{(B)}(\omega)\,d\omega + 4 - o(1).
+\end{equation}
+
+\emph{Step 4 (Three-rational closed-form dual certificate).}
+Write $r(\omega) := \operatorname{Re} S_{01}^{(B)}(\omega) = r_+(\omega) - r_-(\omega)$ ($r_\pm \ge 0$). Since $S_0^{(B)} + S_1^{(B)} \ge 2|r| = 2(r_+ + r_-)$, we have $S_{\tilde{h}}^{(B)} = 4 r_- + s_{\mathrm{ex}}$ with $s_{\mathrm{ex}} \ge 0$. Choose the two-atom test measure $v = a\,\delta_0 + b\,\delta_4$ with
+\[
+  a := \frac{343}{500}, \qquad b := \frac{279}{200}, \qquad \lambda_2 := \frac{15}{4},
+  \qquad \lambda_1 := \frac{\lambda_2 K_{12}(0)}{\pi} = \frac{15}{4\pi}\cdot\frac{2977423552}{334639305}.
+\]
+Using $\langle S_{\tilde{h}}^{(B)}, G S_{\tilde{h}}^{(B)} \rangle \ge 2\langle v, G S_{\tilde{h}}^{(B)} \rangle - \langle v, G v \rangle$ together with $\frac{1}{2\pi}\int k_c r = 1 + o(1)$ and $\frac{1}{2\pi}\int K_{12} r \le 2 + o(1)$ (Theorem~\ref{thm:T6}(1)) yields
+\begin{equation}
+\label{eq:T9-dual}
+  16\,\bar{p}_0 \ge C_{\mathrm{gap}} + \frac{1}{2\pi}\int_{\R}
+  \Big[ F_s(\omega)\,s_{\mathrm{ex}}(\omega) + F_p(\omega)\,r_+(\omega) + F_m(\omega)\,r_-(\omega) \Big]\,d\omega - o(1),
+\end{equation}
+where $C_{\mathrm{gap}} := 4 - (a^2 G(0,0) + 2ab G(0,4) + b^2 G(4,4)) + \lambda_1 - 2\lambda_2$, $F_s(\omega) := 2(a G(0,\omega) + b G(4,\omega)) - 5 k_c(\omega)$, $F_p(\omega) := \frac{15}{4}\Phi_{12}(\omega) \ge 0$, and $F_m(\omega) := 4 F_s(\omega) - F_p(\omega)$. All four pillars ($C_{\mathrm{gap}} > 0.2084$, $F_p \ge 0$, $F_s, F_m > 0$ on $[0, 20]$ in $230$ monotone boxes, and analytic tail on $[20, \infty)$) are certified zero-\texttt{float64} in \texttt{Erdos28/certificates/verify\_tiling\_k9\_uncond.py} (\texttt{Fraction} + \texttt{mpmath.iv} at $40$ dps), giving $16\bar{p}_0 \ge C_{\mathrm{gap}} - o(1)$ and proving~\eqref{eq:T9-holes}.
+\end{proof}
+
 \end{document}
