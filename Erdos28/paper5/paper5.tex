@@ -886,13 +886,181 @@ Write $M = 2^a M_{\mathrm{odd}}$ with $M_{\mathrm{odd}}$ odd and $t_0 := \mathrm
 Using $f(\zeta z)^2 - f(-\zeta z)^2 = R(\zeta z) - R(-\zeta z)$, both $f(\pm \zeta_M^{r_0} z^2)$ are algebraic of degree at most $2$ over $K_z(f(z))$. Iterating $t_0$ times returns the odd-part roots of unity $\mu_{M_{\mathrm{odd}}}$ to $1$ (since $\eta^{2^{t_0}-1} = 1$), leaving only the $\mu_{2^a}$-orbit.
 \end{proof}
 
+\begin{lemma}[$\mu_2$-Pair Elimination]\label{lem:mu2_elim}
+Let $p \ge 5$ be prime, $\omega \in \overline{\mathbb{F}}_p^\times$ a primitive cube root
+of unity, and $R \in \overline{\mathbb{F}}_p(x)$ satisfy $R(x) \neq R(-x)$, so that
+$\Delta_c(z) := R(-\omega^c z) - R(\omega^c z) \not\equiv 0$ for all $c \in \mathbb{Z}/3\mathbb{Z}$.
+Set $u_c(z) := f(\omega^c z)$, $\tilde{u}_c(z) := f(-\omega^c z)$, and
+$F := \overline{K_\sigma}$, where $K_\sigma := \overline{\mathbb{F}}_p(x)(f(x^{2^n}) : n \ge 0)$.
+Then for any $c \in \mathbb{Z}/3\mathbb{Z}$, $n \ge 0$, and $(a, b) \in \overline{\mathbb{F}}_p^2 \setminus \{(0,0)\}$,
+\[
+a u_c(x^{2^n}) + b \tilde{u}_c(x^{2^n}) \in F
+\;\implies\;
+u_c(x^{2^n}),\, \tilde{u}_c(x^{2^n}) \in F.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $z = x^{2^n}$ and $s := a u_c(z) + b \tilde{u}_c(z) \in F$. Since
+$\tilde{u}_c(z)^2 - u_c(z)^2 = \Delta_c(z) \in \overline{\mathbb{F}}_p(x)^\times \subset F^\times$,
+eliminating $\tilde{u}_c(z)$ from $b\tilde{u}_c(z) = s - a u_c(z)$ yields
+\[
+(a^2 - b^2) u_c(z)^2 - 2 a s\, u_c(z) + \bigl(s^2 - b^2 \Delta_c(z)\bigr) \;=\; 0.
+\]
+If $a^2 \neq b^2$, then $u_c(z)$ is quadratic over $F$, hence $u_c(z) \in F$.
+If $a^2 = b^2$, then $a, b \neq 0$, and we cannot have $s = 0$ (which would force
+$b^2 \Delta_c(z) = 0$); since $p \neq 2$, we have $2as \neq 0$, so
+$u_c(z) = (s^2 - b^2 \Delta_c(z))/(2as) \in F$. In both cases,
+$\tilde{u}_c(z)^2 = u_c(z)^2 + \Delta_c(z) \in F$ gives $\tilde{u}_c(z) \in F$.
+\end{proof}
+
+\begin{theorem}[Complete Case~II $\sigma$-Generation for $M = 6$]\label{thm:m6_case2}
+Let $p \ge 5$ be prime, $M = 6$, $\zeta \in \overline{\mathbb{F}}_p^\times$ a primitive
+$6$th root of unity, $\omega := \zeta^2$, and $R \in \overline{\mathbb{F}}_p(x)$ with
+$R(x) \neq R(-x)$. Suppose $f \in \overline{\mathbb{F}}_p[[x]]$ satisfies
+$f(x)^2 + \sum_{k=0}^5 \hat{\varepsilon}(k) f(\zeta^k x^2) = R(x)$, where
+$\operatorname{supp}(\hat{\varepsilon})$ meets at least two $\mu_2$-cosets in
+$\mathbb{Z}/6\mathbb{Z}$ (Case~II). Then $\overline{E(x)} = F := \overline{K_\sigma}$.
+\end{theorem}
+
+\begin{proof}
+For each $r \in \mathbb{Z}/3\mathbb{Z}$, set $a_r := \hat{\varepsilon}(2r \bmod 6)$,
+$b_r := \hat{\varepsilon}((2r + 3) \bmod 6)$, and
+$B_r(z) := a_r u_r(z) + b_r \tilde{u}_r(z)$. Replacing $x \mapsto \omega^c x$ ($c \in \mathbb{Z}/3\mathbb{Z}$)
+gives the three coset equations
+\begin{equation}\label{eq:m6_coset}
+u_c(z)^2 + \sum_{r \in \mathbb{Z}/3\mathbb{Z}}
+\bigl(a_r u_{2c+r}(z^2) + b_r \tilde{u}_{2c+r}(z^2)\bigr) \;=\; R(\omega^c z),
+\end{equation}
+and $u_0(x^{2^n}) = f(x^{2^n}) \in F$ implies $\tilde{u}_0(x^{2^n}) \in F$ for all $n \ge 0$.
+In particular,~\eqref{eq:m6_coset} for $c = 0$ yields
+$B_1(z) + B_2(z) = S(z) \in F$ for all $z = x^{2^n}$ ($n \ge 1$), where
+$S(z) := R(z^{1/2}) - u_0(z^{1/2})^2 - a_0 u_0(z) - b_0 \tilde{u}_0(z)$.
+Moreover, once $u_1(x^4), u_2(x^4) \in F$, equations~\eqref{eq:m6_coset} at $z = x^2$ and
+$z = x$ immediately give $u_c(x^2), u_c(x) \in F$ for all $c$, whence $\overline{E(x)} = F$.
+
+\emph{Subcase~1: $(a_1, b_1) = (0,0)$ or $(a_2, b_2) = (0,0)$.}
+By symmetry ($\omega \leftrightarrow \omega^2$), assume $(a_2, b_2) = (0,0)$. Since
+$\operatorname{supp}(\hat{\varepsilon})$ meets at least two $\mu_2$-cosets, both
+$(a_0, b_0) \neq (0,0)$ and $(a_1, b_1) \neq (0,0)$. Then $B_1(x^2) = S(x^2) \in F$ and
+$B_1(x^4) = S(x^4) \in F$, so Lemma~\ref{lem:mu2_elim} yields
+$u_1(x^2), u_1(x^4), \tilde{u}_1(x^4) \in F$. Equation~\eqref{eq:m6_coset} for $c = 1$
+at $z = x^2$ then reads
+$a_0 u_2(x^4) + b_0 \tilde{u}_2(x^4) = R(\omega x^2) - u_1(x^2)^2 - a_1 u_0(x^4) - b_1 \tilde{u}_0(x^4) \in F$,
+so Lemma~\ref{lem:mu2_elim} gives $u_2(x^4) \in F$, hence $\overline{E(x)} = F$.
+
+\emph{Subcase~2: $(a_1, b_1) \neq (0,0)$ and $(a_2, b_2) \neq (0,0)$.}
+Assume for contradiction that $\overline{E(x)} \neq F$. Then $w := B_1(x^4) \notin F$
+(otherwise $B_2(x^4) = S(x^4) - w \in F$ and Lemma~\ref{lem:mu2_elim} yields
+$u_1(x^4), u_2(x^4) \in F$), so $w$ is transcendental over the algebraically closed field $F$.
+Set $W_1 := w$, $W_2 := s_4 - w$ ($s_4 := S(x^4) \in F$), $d_r := \Delta_r(x^4) \in F^\times$,
+$e_r := \Delta_r(x^2) \in F^\times$, and $s_2 := S(x^2) \in F$.
+Let $L := F(w, u_1(x^4), \tilde{u}_1(x^4), u_2(x^4), \tilde{u}_2(x^4))$.
+From $a_r u_r(x^4) + b_r \tilde{u}_r(x^4) = W_r$ and $\tilde{u}_r(x^4)^2 - u_r(x^4)^2 = d_r$:
+\begin{itemize}
+\item if $b_r = \eta_r a_r$ ($\eta_r \in \{\pm 1\}$, \emph{Type~A}), then
+$u_r(x^4) = \frac{1}{2}\bigl(\frac{W_r}{a_r} - \frac{a_r d_r}{W_r}\bigr)$ and
+$\tilde{u}_r(x^4) = \frac{\eta_r}{2}\bigl(\frac{W_r}{a_r} + \frac{a_r d_r}{W_r}\bigr)$
+lie in $F(w)$ with simple poles only at $W_r = 0$ and $w = \infty$;
+\item if $\delta_r := a_r^2 - b_r^2 \neq 0$ (\emph{Type~B}), then
+$u_r(x^4) = (a_r W_r + b_r \sigma_r)/\delta_r$ and
+$\tilde{u}_r(x^4) = (-b_r W_r - a_r \sigma_r)/\delta_r$, where
+$\sigma_r := \sqrt{W_r^2 + \delta_r d_r}$ is integral over $F[w]$ (no finite poles).
+\end{itemize}
+Since $p \neq 2$, $\sqrt{1 + \delta_r d_r W_r^{-2}} \in F((w^{-1}))$, so $w = \infty$
+splits completely in $L / F(w)$ into $[L : F(w)] \in \{1, 2, 4\}$ unramified places
+$P$ indexed by valid signs $\varepsilon_r \in \{\pm 1\}$ (with $\varepsilon_r = \eta_r$
+fixed for Type~A, and $\sigma_r/W_r \to -\varepsilon_r$ for Type~B), where
+$u_r(x^4) = W_r/(a_r + \varepsilon_r b_r) + O(w^{-1})$ and
+$\tilde{u}_r(x^4) = \varepsilon_r W_r/(a_r + \varepsilon_r b_r) + O(w^{-1})$.
+
+By~\eqref{eq:m6_coset} for $c = 1, 2$ at $z = x^2$, we have
+$u_1(x^2)^2 = -\Phi_1$ and $u_2(x^2)^2 = -\Phi_2$, where
+\[
+\Phi_1 := (a_2 u_1 + b_2 \tilde{u}_1)(x^4) + (a_0 u_2 + b_0 \tilde{u}_2)(x^4) + \gamma_1,
+\quad
+\Phi_2 := (a_0 u_1 + b_0 \tilde{u}_1)(x^4) + (a_1 u_2 + b_1 \tilde{u}_2)(x^4) + \gamma_2
+\]
+lie in $L$ ($\gamma_1, \gamma_2 \in F$). Neither $\Phi_1$ nor $\Phi_2$ lies in $F$: if
+$\Phi_1 \in F$, then $u_1(x^2) \in F$, hence $B_1(x^2) \in F$ and $B_2(x^2) = s_2 - B_1(x^2) \in F$,
+so Lemma~\ref{lem:mu2_elim} yields $u_2(x^2) \in F$ and $\overline{E(x)} = F$ (and
+symmetrically for $\Phi_2$). Substituting into $B_1(x^2) + B_2(x^2) = s_2$ gives
+\begin{equation}\label{eq:m6_kummer}
+a_1 \sqrt{-\Phi_1} + b_1 \sqrt{-\Phi_1 + e_1} + a_2 \sqrt{-\Phi_2} + b_2 \sqrt{-\Phi_2 + e_2} \;=\; s_2 \in F.
+\end{equation}
+We claim that $s_2 = 0$. Since $\operatorname{char}(L) = p \neq 2$, Kummer linear
+independence of square roots over $L$ implies $s_2 = 0$ whenever no active radicand in
+$\mathcal{S} := \{-\Phi_1, -\Phi_1 + e_1, -\Phi_2, -\Phi_2 + e_2\}$ lies in $(L^\times)^2$.
+At every place $P \mid \infty$, $v_P(\Phi_i) \ge -1$, and at any finite pole $Q$ of $\Phi_i$,
+$v_Q(\Phi_i) \ge -e(Q \mid w_0)$.
+\begin{itemize}
+\item In \emph{Type~BB}, $\Phi_1, \Phi_2$ have no finite poles; since $\Phi_i \notin F$, each
+has at least one simple pole $P \mid \infty$, so $v_P(-\Phi_i) = v_P(-\Phi_i + e_i) = -1$
+(odd) and no element of $\mathcal{S}$ is a square in $L$.
+\item In \emph{Type~AA}, $L = F(w)$ is unramified, so every pole of $\Phi_1, \Phi_2$ (at
+$0, s_4, \infty$) is simple, and again no element of $\mathcal{S}$ is a square in $L$.
+\item In \emph{Type~AB} (and symmetrically \emph{Type~BA}), $L = F(w, \sigma_2)$ and the
+only possible finite pole is at $w = 0$. If $w = 0$ is unramified in $L / F(w)$, all poles
+are simple and we conclude as above. If $w = 0$ is ramified, then $s_4^2 + \delta_2 d_2 = 0$,
+so $s_4 \neq 0$ and the only ramified points of $L/F(w)$ are $w = 0$ and $w = 2s_4$.
+At the two places $P_{\varepsilon_2} \mid \infty$ ($\varepsilon_2 \in \{\pm 1\}$), the
+coefficient of $w$ in $\Phi_2$ is
+$\lambda_2(\varepsilon_2) = \frac{a_0 + \eta_1 b_0}{2a_1} - \frac{a_1(1 + \varepsilon_2\eta_1)}{a_2 + \varepsilon_2 b_2}$,
+satisfying $\lambda_2(\eta_1) - \lambda_2(-\eta_1) = -2a_1/(a_2 + \eta_1 b_2) \neq 0$;
+hence $\Phi_2$ has a simple pole at $P_+$ or $P_-$, so $-\Phi_2, -\Phi_2 + e_2 \notin (L^\times)^2$.
+For $\Phi_1$ to avoid simple poles at $P_\pm$, its leading coefficients
+$\lambda_1(\varepsilon_2) = \frac{a_2 + \eta_1 b_2}{2a_1} - \frac{a_0 + \varepsilon_2 b_0}{a_2 + \varepsilon_2 b_2}$
+must vanish for both $\varepsilon_2 = \pm 1$, forcing $(a_0, b_0) = \kappa(a_2, b_2)$ with
+$\kappa = (a_2 + \eta_1 b_2)/(2a_1) \neq 0$, whence $\Phi_1 = c/w + \gamma$ with
+$c := \frac{1}{2}a_1 d_1(\eta_1 b_2 - a_2) \neq 0$ and $\gamma \in F$.
+Since $v_{P_\pm}(c/w) = +1$ (odd) and for $\gamma \notin \{0, e_1\}$ the two zeros
+$-c/\gamma \neq c/(e_1 - \gamma)$ cannot both equal $2s_4$, at most one of
+$-\Phi_1, -\Phi_1 + e_1$ lies in $(L^\times)^2$. If one did (say $g^2$), it would be the
+unique square among the four radicands of~\eqref{eq:m6_kummer}, so Kummer independence
+would force $a_1 g = s_2 \in F$ or $b_1 g = s_2 \in F$, giving $\Phi_1 \in F$, a contradiction.
+\end{itemize}
+Thus $s_2 = 0$ in all cases. This yields the power-series identity
+$a_1 f(\omega z) + b_1 f(-\omega z) + a_2 f(\omega^2 z) + b_2 f(-\omega^2 z) = 0$
+in $\overline{\mathbb{F}}_p[[z]]$ ($z = x^2$). Splitting $f = f_{\mathrm{even}} + f_{\mathrm{odd}}$
+into even and odd powers of $z$ separates this into
+\[
+(a_1 + b_1) f_{\mathrm{even}}(\omega z) + (a_2 + b_2) f_{\mathrm{even}}(\omega^2 z) = 0,
+\qquad
+(a_1 - b_1) f_{\mathrm{odd}}(\omega z) + (a_2 - b_2) f_{\mathrm{odd}}(\omega^2 z) = 0.
+\]
+Whenever $(a_1 + b_1, a_2 + b_2) \neq (0,0)$, comparing coefficients of $z^{2m}$ shows
+that $((a_1 + b_1) + (a_2 + b_2)\omega^{2m})[z^{2m}]f(z) = 0$ vanishes for at most one
+residue class $m \bmod 3$, so $f_{\mathrm{even}}(\omega z) = \omega^{2r_0} f_{\mathrm{even}}(z) \in F$
+(as $f_{\mathrm{even}}(z) = (u_0(z) + \tilde{u}_0(z))/2 \in F$); symmetrically,
+$(a_1 - b_1, a_2 - b_2) \neq (0,0)$ gives $f_{\mathrm{odd}}(\omega z) = \omega^{2r_1+1} f_{\mathrm{odd}}(z) \in F$.
+Since $p \neq 2$ and $(a_1, b_1) \neq (0,0)$, at least one of these two pairs is nonzero:
+\begin{itemize}
+\item if both are nonzero, then $u_1(z) = f_{\mathrm{even}}(\omega z) + f_{\mathrm{odd}}(\omega z) \in F$,
+so $w = B_1(x^4) \in F$;
+\item if $(a_1 + b_1, a_2 + b_2) = (0,0)$ (resp.\ $(a_1 - b_1, a_2 - b_2) = (0,0)$), then
+$B_1(z) = 2a_1 f_{\mathrm{odd}}(\omega z) \in F$ (resp.\ $2a_1 f_{\mathrm{even}}(\omega z) \in F$),
+again forcing $w = B_1(x^4) \in F$.
+\end{itemize}
+Every branch contradicts the transcendence of $w$ over $F$, completing the proof.
+\end{proof}
+
+\begin{remark}[Extension to Order-$3$ Subgroups of General Composite $M$]\label{rem:m6_general}
+The proof of Theorem~\ref{thm:m6_case2} depends only on the fact that the active
+$\mu_2$-cosets lie in a subgroup of $\mathbb{Z}/(M/2)\mathbb{Z}$ of order $3$ (which is
+preserved under $c \mapsto 2c$ and satisfies $3r \equiv 0$). Thus the exact same argument
+proves $u_c(x) \in F$ for all $c$ in the order-$3$ subgroup whenever $M = 2^a M_{\mathrm{odd}}$
+with $3 \mid M_{\mathrm{odd}}$ and $\operatorname{supp}(\hat{\varepsilon})$ is contained in
+those three $\mu_2$-cosets. Together with Case~I, Theorem~\ref{thm:m6_case2} completes
+$\sigma$-generation unconditionally for all nonzero $\varepsilon$ at $M = 6$.
+\end{remark}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
 
 One statement of Table~\ref{tab:status} remains partially open:
 
-\emph{Even periods.} Let $M=2m\ge4$ be even with $p\nmid M$ and let $\eps\ne0$. Theorem~\ref{thm:universal_sigma_closure} now settles universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$ for all $M\ge1$ and all $\eps\ne0$, Proposition~\ref{prop:sigma_gen_m4} proves $\sigma$-generation for primitive $M=4$, and Theorem~\ref{thm:case1_closure} eliminates the $\gcd(u_s,M_{\mathrm{odd}})>1$ obstruction in Case~I. What remains open for full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ is (i) uniform fiber regularity ($\Sigma_{\mathrm{bad}}=\emptyset$) for general $M=2^a$ with mixed zeros, and (ii) $\sigma$-generation $\overline{G(z)}=\overline{E(z)}$ in Case~II ($\mathrm{supp}(\hat{\eps})$ meeting $\ge 2$ cosets of $\mu_2$) for composite $M\ge6$.
+\emph{Even periods.} Let $M=2m\ge4$ be even with $p\nmid M$ and let $\eps\ne0$. Theorem~\ref{thm:universal_sigma_closure} now settles universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$ for all $M\ge1$ and all $\eps\ne0$, Proposition~\ref{prop:sigma_gen_m4} proves $\sigma$-generation for primitive $M=4$, and Theorem~\ref{thm:case1_closure} eliminates the $\gcd(u_s,M_{\mathrm{odd}})>1$ obstruction in Case~I, and Theorem~\ref{thm:m6_case2} closes Case~II completely for $M=6$ (and order-$3$ subgroups). What remains open for full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ is (i) uniform fiber regularity ($\Sigma_{\mathrm{bad}}=\emptyset$) for general $M=2^a$ ($a\ge3$) with mixed zeros, and (ii) $\sigma$-generation $\overline{G(z)}=\overline{E(z)}$ in Case~II for composite $M\ge10$ with $\ge 3$ active $\mu_2$-cosets.
 
 \emph{Hypertranscendence (closed for $M=2$).} For $M=2$ with $\eps_0\eps_1\ne0$, Theorems~\ref{thm:descent}, \ref{thm:terminal}, and~\ref{thm:m2_nonzero_inductive} now completely establish differential hypertranscendence for all $m \ge 1$ (with sharpness of the pole-order hypothesis shown in Remark~\ref{rem:m2_sharp_pole}); the mixed-zero cases are settled by Theorem~\ref{thm:Bhs}.
 
