@@ -790,6 +790,134 @@ Let $A \subset \Z/m\Z$ ($m$ odd, $k = |A|$, $\mu = k^2/m$).
 (1) Follows directly from Parseval on $v^T W_A v$ and $|u_\xi| \le 1$. (2) Setting $f(n) := (r_A(n)-4)/2$ (with $|f(n)| = 1$ outside $S_4 \cup 2A$) and $g(n) := \frac{\sqrt{\mu}}{2}\Psi_A(n) + \frac{\mu-4}{2}$, the triangle inequality $||g|-1| \le |g-f|$ and Parseval give $F_{\mathrm{PD}}^{\mathrm{ctr}}(A) \le \frac{\mu}{4}\operatorname{Var}(Z_\xi) + O(m^{-1/2}) \le (\mu-3)(4-\mu)/4 + O(m^{-1/2}) \le 1/16$. (3) Setting $\Delta(n) := r_A(n) - \mu - \sqrt{\mu}\Psi_A(n)$ ($\frac{1}{m}\sum \Delta^2 = \mu\operatorname{Var}(Z_\xi)$), orthogonality of $P$ and $r_A \le 6$ outside $2A$ give $\|T_A - W_A\|_F^2 \le \frac{1}{k^2}\sum_n r_A(n)\Delta(n)^2 \le 6\operatorname{Var}(Z_\xi) + O(m^{-1/2})$. (4) For Double-Singer, $\Delta(n) = (r_D(n)-1) + (r_D(n-2t)-1) + O_{L^2}(m^{-1/4})$ contributes $1/4$ from block means and $3/2$ from within-block variances on $A \times A$, giving $7/4$; testing $v = (2q)^{-1/2}(\1_D - \1_{D+t})$ in~(1) yields $v^T W_A v \to -1$.
 \end{proof}
 
+\section{Pure-Phase Doubling Functional, Circulant Operator Duality, and Reverse Stability}
+\label{sec:phase_doubling_pd}
+
+Theorem~O3 eliminates $S_6^*$ via the operator functional $J_{\mathrm{op}}(A) = F_{\mathrm{PD}}^{\mathrm{ctr}}(A) + \|T_A - W_A\|_F^2 < 0.49300$. In this section we eliminate $D_4$, all Fourier amplitudes $|\widehat{\mathbf{1}_A}(\xi)|$, and the matrices $T_A, W_A$ as well, reducing the obstruction for $R_{2,m} \ge 8$ to a single non-polynomial functional living exclusively on the unit phase torus $\omega \in (S^1)^{(m-1)/2}$. All exact rational identities and $30$-digit interval enclosures are independently audited (zero \texttt{float64}) by \texttt{verify\_phase\_doubling\_pd.py}.
+
+Let $m \ge 5$ be odd. For any conjugate-symmetric phase vector $\omega = (\omega_\xi)_{\xi=1}^{m-1} \in (S^1)^{m-1}$ ($\omega_{-\xi} = \overline{\omega_\xi}$), define the real zero-mean signals
+\[
+h_1(x) := \frac{1}{\sqrt{m}}\sum_{\xi=1}^{m-1} \omega_\xi e\!\left(\frac{\xi x}{m}\right),
+\qquad
+h_2(x) := \frac{1}{\sqrt{m}}\sum_{\xi=1}^{m-1} \omega_\xi^2 e\!\left(\frac{\xi x}{m}\right),
+\]
+satisfying $\mathbb{E}_x[h_1^2] = \mathbb{E}_x[h_2^2] = 1 - 1/m$ and $(h_1 * h_1)(x) = \sqrt{m}\,h_2(x)$. Equivalently, the $m \times m$ real orthogonal circulant matrix $U_{x,y} := \frac{1}{m} + \frac{1}{\sqrt{m}}h_1(x-y)$ satisfies $U^T U = I_m$, $U\mathbf{1}_m = \mathbf{1}_m$, and $(U^2)_{x,y} = \frac{1}{m} + \frac{1}{\sqrt{m}}h_2(x-y)$.
+
+For an integer $1 \le k < m$, let $\tilde{\mathbf{1}}_S(x) := \frac{m}{\sqrt{k(m-k)}}(\mathbf{1}_S(x) - k/m)$ denote the standardized indicator of a $k$-subset $S \subset \mathbb{Z}/m\mathbb{Z}$, and let $h_1^{(1)} \ge \dots \ge h_1^{(m)}$ be the descending order statistics of $h_1$. Define the \emph{Ky Fan top-$k$ defect} of $h_1$, the \emph{exact $2$-means binary defect} of $h_2$, and their sum:
+\begin{align*}
+\mathcal{D}_k(\omega) &:= \min_{|S|=k} \mathbb{E}_x\!\Bigl[\bigl(h_1(x) - \tilde{\mathbf{1}}_S(x)\bigr)^2\Bigr]
+= 2 - \frac{1}{m} - \frac{2}{\sqrt{k(m-k)}}\sum_{j=1}^k h_1^{(j)},\\
+\mathcal{D}_{\mathrm{bin}}(\omega^2) &:= \min_{a,b \in \mathbb{R}} \frac{1}{m}\sum_{x=0}^{m-1}\min\!\Bigl((h_2(x)-a)^2,\; (h_2(x)-b)^2\Bigr),\\
+\mathcal{J}_{\mathrm{PD}}(\omega; k) &:= \mathcal{D}_k(\omega) + \mathcal{D}_{\mathrm{bin}}(\omega^2).
+\end{align*}
+Because $\omega_\xi = \widehat{\mathbf{1}_A}(\xi)/|\widehat{\mathbf{1}_A}(\xi)|$, the Ky Fan sum, and the $2$-means projection are non-polynomial in $\mathbf{1}_A$, $\mathcal{J}_{\mathrm{PD}}$ lies structurally outside the degree-$\le 8$ Lasserre/SOS barriers (\#3, \#6, \#7).
+
+\begin{theorem}[Pure-Phase Doubling Ceiling (Theorem PD1)]
+\label{thm:pd1}
+Let $m \ge 5$ be odd and let $A \subset \mathbb{Z}/m\mathbb{Z}$ ($|A| = k$, $\mu = k^2/m$) satisfy $1 \le r_A(n) \le 7$ for all $n \in \mathbb{Z}/m\mathbb{Z}$. Set $Z_\xi := |\widehat{\mathbf{1}_A}(\xi)|^2/k$, $\omega_\xi := \widehat{\mathbf{1}_A}(\xi)/|\widehat{\mathbf{1}_A}(\xi)|$ ($\xi \ne 0$, setting $\omega_\xi = 1$ if $\widehat{\mathbf{1}_A}(\xi) = 0$), and
+\[
+\rho(A) := \frac{m - k}{\sqrt{m\sum_{\xi=1}^{m-1} Z_\xi^2}} \in (0, 1].
+\]
+Then for every finite odd $m$,
+\begin{equation}\label{eq:pd1_finite}
+\mathcal{D}_k(\omega) \le 2 - \frac{1}{m} - 2\rho(A),
+\qquad
+\sqrt{\mathcal{D}_{\mathrm{bin}}(\omega^2)} \le \sqrt{1 - \frac{1}{m} - \rho(A)^2} + \frac{m\,\rho(A)^2}{m - k}\,\frac{\sqrt{13k - 12}}{k}.
+\end{equation}
+As $m \to \infty$ with $\mu \in [3, 4]$, one has $\rho(A) \ge (1 + v(\mu))^{-1/2} - O(m^{-1/2}) \ge \rho_{\min} := \frac{\sqrt{6}+\sqrt{2}}{4} = \cos(\pi/12)$ where $v(\mu) = (\mu-3)(4-\mu)/\mu \le 7 - 4\sqrt{3}$, yielding the sharp uniform ceiling (vanishing at $\mu \in \{3, 4\}$)
+\begin{equation}\label{eq:pd1_asymp}
+\limsup_{m \to \infty} \mathcal{J}_{\mathrm{PD}}(\omega; k)
+\le (1 - \rho_{\min})(3 + \rho_{\min})
+= \frac{10 - 2\sqrt{6} - 2\sqrt{2} - \sqrt{3}}{4}
+< 0.135136.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Parseval, $\mathcal{D}_k(\omega) \le \mathbb{E}_x[(h_1 - \tilde{\mathbf{1}}_A)^2] = 2 - \frac{1}{m} - \frac{2}{\sqrt{m(m-k)}}\sum_{\xi=1}^{m-1}\sqrt{Z_\xi}$. Applying the pointwise tangent-parabola inequality
+\[
+u - \Bigl(\frac{3}{2u_0}u^2 - \frac{1}{2u_0^3}u^4\Bigr) = \frac{u}{2u_0^3}(u - u_0)^2(u + 2u_0) \ge 0 \qquad (u = \sqrt{Z_\xi} \ge 0)
+\]
+at $u_0 = (\sum Z_\xi^2 / \sum Z_\xi)^{1/2}$ (equivalently H\"older's inequality $\sum Z_\xi \le (\sum \sqrt{Z_\xi})^{2/3}(\sum Z_\xi^2)^{1/3}$) yields $\sum_{\xi=1}^{m-1}\sqrt{Z_\xi} \ge (m-k)^{3/2}/(\sum_{\xi=1}^{m-1} Z_\xi^2)^{1/2}$ and thus the first bound in~\eqref{eq:pd1_finite}.
+
+For the second bound, write $r_A = 2 + 4\mathbf{1}_{S_6^*} + E$, where $\|E\|_2^2 = 4|S_4| + k \le 13k - 12$. Setting $u_\xi := \omega_\xi^2/\sqrt{m}$, $w_\xi := Z_\xi\omega_\xi^2/\sqrt{m}$, $v_{S,\xi} := \frac{4}{k\sqrt{m}}\widehat{\mathbf{1}_{S_6^*}}(\xi) = w_\xi - e_\xi$ ($\|e\|_2 \le \sqrt{13k-12}/k$), and $c_* := \langle u, w\rangle/\|w\|_2^2 = \frac{m}{m-k}\rho(A)^2$, the triangle inequality gives
+\[
+\sqrt{\mathcal{D}_{\mathrm{bin}}(\omega^2)} \le \|u - c_* v_S\|_2 \le \|u - c_* w\|_2 + c_*\|e\|_2
+= \sqrt{1 - \frac{1}{m} - \rho(A)^2} + \frac{m\,\rho(A)^2}{m-k}\frac{\sqrt{13k-12}}{k}.
+\]
+Finally, the Master Identity gives $\sum_{\xi=1}^{m-1} Z_\xi^2 \le m(8 - \mu - 12/\mu + 5/k)$, whose maximum on $\mu \in [3, 4]$ occurs at $\mu = 2\sqrt{3}$ with $8 - 4\sqrt{3} = (\sqrt{6}-\sqrt{2})^2$, giving $\rho_{\min} = (\sqrt{6}+\sqrt{2})/4$, $2 - 2\rho_{\min} = 2 - \frac{\sqrt{6}+\sqrt{2}}{2} \approx 0.068148$, $1 - \rho_{\min}^2 = \frac{2-\sqrt{3}}{4} \approx 0.066987$, and~\eqref{eq:pd1_asymp}.
+\end{proof}
+
+\begin{theorem}[Simultaneous Closed-Form Collapse of Barriers \#1--\#13 (Theorem PD2)]
+\label{thm:pd2}
+Let $k = \lfloor \sqrt{\mu m} \rfloor$ with $\mu \in [3, 4]$ and let $C_{\mathrm{PD}} := \frac{10 - 2\sqrt{6} - 2\sqrt{2} - \sqrt{3}}{4} \approx 0.135136$. As $m \to \infty$, every barrier family violates~\eqref{eq:pd1_asymp} strictly:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{Barriers \#1A (Lifted Singer $g_1$) and \#11 (Singer $D$, $\mu_D = 1$):} $\mathcal{D}_k(\omega_D) \to 2 - 2\mu^{-1/4} \ge 2 - 2\cdot 3^{-1/4} \approx 0.480329 > C_{\mathrm{PD}}$ ($2 - \sqrt{2} \approx 0.585786$ at $\mu = 4$).
+\item[\textup{(b)}] \emph{Barrier \#1B (Lifted Singer $g_2$ on $2D + H_2$, even $M = 2m'$):} $\mathcal{D}_k(\omega_{g_2}) \to 2 - 2(2/\mu)^{1/4} \ge 2 - 2(2/3)^{1/4} \approx 0.192796 > C_{\mathrm{PD}}$ ($2 - 2^{3/4} \approx 0.318207$ at $\mu = 4$).
+\item[\textup{(c)}] \emph{Barrier \#2 (Signed Paley $g$):} $\mathcal{D}_{\mathrm{bin}}(\omega) \to 1 - 2/\pi \approx 0.363380 > C_{\mathrm{PD}}$ and $\mathcal{D}_k(\omega) \to 2$.
+\item[\textup{(d)}] \emph{Barrier \#5 (Singer projection mod $(q^2+q+1)/3$, $\mu = 3$):} $h_2$ converges in law to standardized $\mathrm{Bin}(3, \tfrac{1}{2})$, whose exact $2$-means error is $\mathcal{D}_{\mathrm{bin}}(\omega^2) \to \frac{1}{4} = 0.250000 > C_{\mathrm{PD}}$ (vs.\ $0$ at $\mu = 3$).
+\item[\textup{(e)}] \emph{Barrier \#13 (Double-Singer $D \cup (D+t)$, $\mu = 4$):} even for the unperturbed multiset $\mathbf{1}_D + \mathbf{1}_{D+t}$ (for which $\omega_{\mathrm{DS}}^2 = e(-2\pi t\xi/m)\omega_D^2$ gives $\mathcal{D}_{\mathrm{bin}}(\omega^2) \to 0$), the modulation $\operatorname{sgn}(\cos(\pi t\xi/m))e(-\pi t\xi/m)$ yields the odd-harmonic Fourier series $\frac{2}{\pi}\frac{(-1)^r}{r+1/2}$, forcing $\mathcal{D}_k(\omega_{\mathrm{DS}}) \to 2 - \frac{4\sqrt{2}}{\pi} \approx 0.199367 > C_{\mathrm{PD}}$ (vs.\ $0$ at $\mu = 4$; deduplicated $0$-$1$ Double-Singer gives $\mathcal{J}_{\mathrm{PD}} \approx 0.4454$).
+\item[\textup{(f)}] \emph{Barrier \#12 (Non-Hankel Bush--Hadamard):} excluded structurally because $\mathcal{J}_{\mathrm{PD}}$ acts on $\widehat{\mathbb{Z}/m\mathbb{Z}}$.
+\item[\textup{(g)}] \emph{Random subsets $A \subset \mathbb{Z}/m\mathbb{Z}$ ($\mu \in [3, 4]$):} $\mathcal{J}_{\mathrm{PD}}(\omega; k) \to 3 - \sqrt{\pi} - \frac{2}{\pi} \approx 0.590926 > C_{\mathrm{PD}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Difference-Set Rigidity (Theorem PD3)]
+\label{thm:pd3}
+Let $m \ge 5$ be odd.
+\begin{enumerate}
+\item[\textup{(a)}] If $A \subset \mathbb{Z}/m\mathbb{Z}$ ($|A| = k \ge 4$) satisfies $1 \le r_A(n) \le 7$ and $\delta_A(h) \in \{3, 4\}$ for all $h \ne 0$ (in particular, any exact $(m, k, 3)$ or $(m, k, 4)$ cyclic difference set), then $S_4 = \emptyset$ is impossible; specifically, $|S_4| \ge k - 3$.
+\item[\textup{(b)}] If an exact $(m, k, \lambda)$ cyclic difference set has binary sumset $r_A(n) \in \{c_1, c_2\}$ ($c_2 - c_1 = \Delta \in 2\mathbb{Z}_{>0}$) outside $2A$, then $S = \{n : r_A(n) = c_2\}$ is asymptotically a cyclic difference set of density $p$ satisfying $p(1-p) = \lambda/\Delta^2$, forcing $\Delta \ge 2\sqrt{\lambda}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~\textup{(a)}, when $\delta_A(h) \in \{3, 4\}$ ($\forall h \ne 0$), the Master Identity reduces to $4|S_4| + 8|S_3 \cup S_5| = 12k - 12$. Since $S_3 \cup S_5 \subseteq 2A$ has size at most $k$, we obtain $4|S_4| \ge 4k - 12$. Part~\textup{(b)} follows from $\Delta^2|\widehat{\mathbf{1}_S}(\xi)|^2 = |\widehat{\mathbf{1}_A}(\xi)|^4 = (k - \lambda)^2 \sim \lambda m$ and Parseval $\frac{1}{m}\sum_{\xi\ne 0}|\widehat{\mathbf{1}_S}(\xi)|^2 = p(1-p)m$.
+\end{proof}
+
+\begin{theorem}[Circulant Operator Duality, Carath\'eodory--Toeplitz Concavity, and Quantitative Reverse Stability (Theorem PD4)]
+\label{thm:pd4}
+Let $m \ge 5$ be odd and $1 \le k < m$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{Carath\'eodory--Toeplitz hull and concavity.} The exact convex hull of $\{(e^{i\theta}, e^{2i\theta}) : \theta \in \mathbb{T}\}$ is the $3 \times 3$ Hermitian Toeplitz spectrahedron
+\[
+\mathcal{K}_{\mathrm{PD}} = \bigl\{(z_1, z_2) \in \mathbb{C}^2 : |z_1| \le 1,\; |z_2 - z_1^2| \le 1 - |z_1|^2\bigr\},
+\]
+whose determinant factors as $\det M(z_1, z_2) = (1 - |z_1|^2)^2 - |z_2 - z_1^2|^2$. Because $\mathcal{D}_k(h_1)$ and $\mathcal{D}_{\mathrm{bin}}(h_2)$ are both concave in $(z_1, z_2)$, Bauer's Maximum Principle implies
+\[
+\min_{(z_1, z_2) \in \mathcal{K}_{\mathrm{PD}}^{(m-1)/2}} \mathcal{J}_{\mathrm{PD}}(z_1, z_2; k)
+= \min_{\omega \in (S^1)^{(m-1)/2}} \mathcal{J}_{\mathrm{PD}}(\omega; k),
+\]
+so no first-order convex Lagrangian dual over $\mathcal{K}_{\mathrm{PD}}$ can separate the phase torus from its convex hull. Individually, von Neumann's trace inequality gives $\min_\omega \mathcal{D}_k(\omega) = 2 - \frac{2}{m}\max_{|S|=k}\|C_S\|_{S_1} \to 0$ (achieved by Singer projection at $\mu = 3$), while $\min_\omega \mathcal{D}_{\mathrm{bin}}(\omega^2) = 0$ (achieved by Paley).
+\item[\textup{(b)}] \emph{Quantitative reverse stability (no zero-loss pure-phase Barrier \#15).} For \emph{every} $\omega \in (S^1)^{(m-1)/2}$, let $S \subset \mathbb{Z}/m\mathbb{Z}$ ($|S| = k$) and $T \subset \mathbb{Z}/m\mathbb{Z}$ be the optimal top-$k$ and $2$-means subsets achieving $\mathcal{D}_k(\omega)$ and $\mathcal{D}_{\mathrm{bin}}(\omega^2)$, with standardized Fourier coefficients $\widehat{\tilde{\mathbf{1}}_S}(\xi)/\sqrt{m} = \sqrt{Z_{S,\xi}}e^{i\alpha_\xi}$ and $\widehat{\tilde{\mathbf{1}}_T}(\xi)/\sqrt{m} = \sqrt{W_{T,\xi}}e^{i\beta_\xi}$ (oriented so $\mathbb{E}[h_2\tilde{\mathbf{1}}_T] \ge 0$). Then:
+\begin{equation}\label{eq:pd4_nuclear}
+\frac{1}{m}\|U^2 - C_S^2\|_{S_1} \le \sqrt{\mathcal{D}_k(\omega)\bigl(4 - \mathcal{D}_k(\omega)\bigr)},
+\end{equation}
+and moreover
+\begin{equation}\label{eq:pd4_reverse}
+\mathcal{J}_{\mathrm{PD}}(\omega; k)
+\ge \mathcal{A}(S) + \frac{1}{2}\mathcal{A}(T)
++ \frac{1}{m}\sum_{\xi=1}^{m-1}\frac{2\sqrt{Z_{S,\xi} W_{T,\xi}}}{\sqrt{Z_{S,\xi}} + 2\sqrt{W_{T,\xi}}}\sin^2\!\left(\frac{\beta_\xi - 2\alpha_\xi}{2}\right) - \frac{1}{2m},
+\end{equation}
+where $\mathcal{A}(S) := \frac{1}{m}\sum_{\xi=1}^{m-1}(\sqrt{Z_{S,\xi}} - 1)^2$ and $\mathcal{A}(T) := \frac{1}{m}\sum_{\xi=1}^{m-1}(\sqrt{W_{T,\xi}} - 1)^2$. In particular, no sequence $\omega^{(m)} \in (S^1)^{(m-1)/2}$ can satisfy $\mathcal{J}_{\mathrm{PD}}(\omega^{(m)}; \lfloor\sqrt{\mu m}\rfloor) \to 0$ unless its rounded $0$-$1$ projections $(S_m, T_m)$ form an asymptotically flat pair of almost-difference sets ($\mathcal{A}(S_m), \mathcal{A}(T_m) \to 0$) with non-local phase-doubling alignment $\beta_\xi \approx 2\alpha_\xi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~\textup{(a)} follows from the Carath\'eodory--Toeplitz theorem and the fact that both $\mathcal{D}_k$ and $\mathcal{D}_{\mathrm{bin}}$ are constants minus suprema of affine/convex functionals. For~\eqref{eq:pd4_nuclear}, $U^2 - C_S^2 = U(U - C_S) + (U - C_S)C_S$ and Schatten--H\"older give $\frac{1}{m}\|U^2 - C_S^2\|_{S_1} = \frac{1}{m}\sum_{\xi=1}^{m-1}|\omega_\xi^2 - Z_{S,\xi}e^{2i\alpha_\xi}| \le (\frac{1}{m}\sum|\omega_\xi - \sqrt{Z_{S,\xi}}e^{i\alpha_\xi}|^2)^{1/2}(\frac{1}{m}\sum|\omega_\xi + \sqrt{Z_{S,\xi}}e^{i\alpha_\xi}|^2)^{1/2} = \sqrt{\mathcal{D}_k(\omega)(4 - \mathcal{D}_k(\omega))}$.
+
+For~\eqref{eq:pd4_reverse}, write $r_{1,\xi} := \sqrt{Z_{S,\xi}}$, $r_{2,\xi} := \sqrt{W_{T,\xi}}$, $c_1 := \frac{1}{m}\sum_{\xi=1}^{m-1} r_{1,\xi}\cos(\theta_\xi - \alpha_\xi)$, and $c_2 := \frac{1}{m}\sum_{\xi=1}^{m-1} r_{2,\xi}\cos(2\theta_\xi - \beta_\xi) \in [0, 1)$. Then $\mathcal{D}_k(\omega) = \mathcal{A}(S) + \frac{4}{m}\sum_{\xi=1}^{m-1} r_{1,\xi}\sin^2\frac{\theta_\xi - \alpha_\xi}{2}$, while $1 - c_2^2 \ge 1 - c_2$ yields $\mathcal{D}_{\mathrm{bin}}(\omega^2) \ge \frac{1}{2}\mathcal{A}(T) - \frac{1}{2m} + \frac{2}{m}\sum_{\xi=1}^{m-1} r_{2,\xi}\sin^2(\theta_\xi - \frac{\beta_\xi}{2})$. Setting $\phi := \theta_\xi - \alpha_\xi$, $\Delta := \beta_\xi - 2\alpha_\xi$, $u := |\sin(\phi/2)|$, and $v := |\sin(\phi - \Delta/2)|$, we have $|\sin(\Delta/2)| = |\sin(\phi - (\phi - \Delta/2))| \le |\sin\phi| + v \le 2u + v$. Applying the exact algebraic identity
+\[
+4 r_1 u^2 + 2 r_2 v^2 - \frac{2 r_1 r_2}{r_1 + 2 r_2}(2u + v)^2 = \frac{4(r_1 u - r_2 v)^2}{r_1 + 2 r_2} \ge 0
+\]
+termwise for each $\xi = 1, \dots, m - 1$ establishes~\eqref{eq:pd4_reverse}.
+\end{proof}
+
+\begin{remark}[No Barrier \#15 under Singer sign-modulations, product phases, or torus MM]
+\label{rem:no_b15}
+Testing for a pure-phase Barrier \#15 breaking $C_{\mathrm{PD}} \approx 0.135136$ on $(S^1)^{(m-1)/2}$ confirms Theorem~\ref{thm:pd4}\textup{(b)}: \textup{(i)} every shift-filter sign modulation $\omega_\xi = s(2\pi\xi/m)\omega_{D,\xi}$ ($s \in \{-1,+1\}$ even, forcing $\mathcal{D}_{\mathrm{bin}}(\omega^2) \to 0$) satisfies $\mathcal{D}_k(\omega) \ge 2 - \frac{2}{3\sqrt{3}} - \frac{4}{\pi} \approx 0.34186$ at $\mu = 3$ and $\ge 0.34601$ at $\mu = 4$ (and $\ge 2 - \sqrt{2} \approx 0.58579$ for odd $s_\xi = \pm i$); \textup{(ii)} product phases on odd composites $M = t m'$ ($t \in \{3,\dots,15\}$ and exact difference sets $(11,6,3), (15,7,3), (19,9,4)$) all satisfy $\mathcal{J}_{\mathrm{PD}} \ge 0.416$; and \textup{(iii)} decoupled exact Majorization--Minimization on $(S^1)^{(m-1)/2}$ ($m = 31,\dots,307$, $\mu \in [3.2, 4.0]$) yields $\min \mathcal{J}_{\mathrm{PD}}$ rising monotonically from $0.303$ ($m = 31$) to $0.447$ ($m = 307$). Consequently, proving $R_{2,m} \ge 8$ for large odd $m$ is now cleanly equivalent to ruling out coupled $(S, T)$ almost-difference pairs with $|S| = \lfloor\sqrt{\mu m}\rfloor$ ($\mu \in [3, 4]$) and phase-doubling alignment $\beta_\xi \approx 2\alpha_\xi$ in~\eqref{eq:pd4_reverse}.
+\end{remark}
+
 \section{Reproducibility}\label{sec:repro}
 
 The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces:
