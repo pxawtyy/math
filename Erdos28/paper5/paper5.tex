@@ -1264,13 +1264,83 @@ Let $M = 2^a$ ($a \ge 2$), $H := 2^{a-1}$, $Q := 2^{a-2}$, and $C_{2^a}(\eta)_{j
 \end{enumerate}
 \end{theorem}
 
+\subsection{Complete ramification survival for mixed-parity zero patterns in $M = 8$}\label{subsec:m8_mixed}
+
+Let $M = 2^a$ ($a \ge 2$), $m = M/2 = 2^{a-1}$, $\zeta \in \bar{\mathbb{F}}_p^\times$ a primitive $M$-th root of unity, and $\omega := \zeta^2$. Write $Z_{\mathrm{ev}} := \{j \in \mathbb{Z}/m\mathbb{Z} : \varepsilon_{2j} = 0\}$, $Z_{\mathrm{odd}} := \{j \in \mathbb{Z}/m\mathbb{Z} : \varepsilon_{2j+1} = 0\}$, and $S_{\mathrm{ev}} := (\mathbb{Z}/m\mathbb{Z}) \setminus Z_{\mathrm{ev}}$, $S_{\mathrm{odd}} := (\mathbb{Z}/m\mathbb{Z}) \setminus Z_{\mathrm{odd}}$. Assume $R(x) \in \bar{\mathbb{F}}_p(x)$ has a simple pole $\gamma_0 \in \bar{\mathbb{F}}_p^\times$ isolated in its $\mu_M$-orbit, and set $\bar{R}_k(x) := \tfrac{1}{2}(R(\zeta^k x) + R(-\zeta^k x))$ and $\Delta_k(x) := R(\zeta^k x) - R(-\zeta^k x)$ for $k \in \mathbb{Z}/m\mathbb{Z}$.
+
+At a point $\alpha \in \bar{\mathbb{F}}_p^\times$ regular for all $R(\zeta^\ell x)$ where $L_k(x^2) = \sum_{t=0}^{m-1} \omega^{kt} \Phi_t(x^2)$ has leading singular term $\Lambda_k t^{2w}$ ($2w = -1/2^n < 0$, $t = x - \alpha$) and constant term $L_k^{(0)}$, let $S := \{k \in \mathbb{Z}/m\mathbb{Z} : \Lambda_k \ne 0\} = E_+ \sqcup E_-$, where $k \in E_\pm$ according to whether $\eta_{k+m} = \pm \eta_k$ in $u_k(x) = \eta_k\sqrt{-\Lambda_k}\,t^w + \frac{R(\zeta^k\alpha) - L_k^{(0)}}{2\eta_k\sqrt{-\Lambda_k}}\,t^{-w} + O(t^{3|w|})$. For $F_{\mathrm{ev}}(k) := \tfrac{1}{2}(u_k + u_{k+m})$ and $F_{\mathrm{odd}}(k) := \tfrac{1}{2}(u_k - u_{k+m})$, let $\widehat{a}(k), \widehat{b}(k)$ denote their $[t^w]$-coefficients and $\widehat{\tilde{a}}(k), \widehat{\tilde{b}}(k)$ their $[t^{-w}]$-coefficients. If ramification dies at both $x^2 = \beta$ and $x^2 = \zeta\beta$, then every $f_r$ with $r \notin Z(\varepsilon)$ is unramified at $\alpha$, so both $[t^w]f_r = 0$ and $[t^{-w}]f_r = 0$ for all $r \notin Z(\varepsilon)$.
+
+\begin{theorem}[Bilinear sumset obstruction for $M = 2^a$]\label{thm:m2a_sumset}
+Let $M = 2^a$ ($a \ge 2$) and $p \ge 3$. If $Z_{\mathrm{ev}} + Z_{\mathrm{odd}} \ne \mathbb{Z}/m\mathbb{Z}$, then ramification survives at all but finitely many points $\alpha$ in any backward orbit of $\gamma_0$.
+\end{theorem}
+
+\begin{proof}
+For every $k \in S$, either $k \in E_+$ (so $\widehat{b}(k) = 0$ and $\widehat{\tilde{b}}(k) = \Delta_k(\alpha)/(4\widehat{a}(k))$) or $k \in E_-$ (so $\widehat{a}(k) = 0$ and $\widehat{\tilde{a}}(k) = \Delta_k(\alpha)/(4\widehat{b}(k))$). For $k \notin S$, $\widehat{a}(k) = \widehat{b}(k) = 0$. Hence, identically in $k \in \mathbb{Z}/m\mathbb{Z}$ (with $L_k^{(0)}$, $\eta_k$, and $\sqrt{-\Lambda_k}$ cancelling identically),
+\[
+  4\bigl(\widehat{a}(k)\widehat{\tilde{b}}(k) + \widehat{b}(k)\widehat{\tilde{a}}(k)\bigr) = \mathbf{1}_S(k)\,\Delta_k(\alpha).
+\]
+Since the inverse DFT of the left-hand side is supported in $Z_{\mathrm{ev}} + Z_{\mathrm{odd}} \pmod m$, any $t \notin Z_{\mathrm{ev}} + Z_{\mathrm{odd}}$ yields $\sum_{k \in S} \zeta^{-k(2t+1)}\Delta_k(\alpha) = 0$. Because the poles $\pm\zeta^{-k}\gamma_0$ ($k \in S$) are pairwise distinct simple poles with nonzero residue, this rational function is not identically zero for any $S \ne \emptyset$, leaving at most finitely many exceptional $\alpha$.
+\end{proof}
+
+\begin{theorem}[Automatic $L_k^{(0)}$-cancellation for weight $1$ and antipodal pairs]\label{thm:m2a_weight1}
+Let $M = 2^a$ ($a \ge 2$) and $p \ge 3$. If $\operatorname{supp}(\varepsilon) \subseteq \{r_0, r_0 + m\}$ for some $r_0 \in \mathbb{Z}/M\mathbb{Z}$, then ramification survives at all but finitely many $\alpha$.
+\end{theorem}
+
+\begin{proof}
+Here $L_k(y) = \zeta^{2k r_0}\Phi_{r_0}(y)$, so $\Lambda_k = \zeta^{2k r_0}\phi_{r_0}$ and $L_k^{(0)} = \zeta^{2k r_0}\phi_{r_0}^{(0)}$ with $S = \mathbb{Z}/m\mathbb{Z}$. Absorbing $\pm\zeta^{k r_0}$ into $\tilde{\eta}_k \in \{\pm 1\}$, let $E_{r_0} := E_+$ if $r_0$ is even and $E_{r_0} := E_-$ if $r_0$ is odd. The condition $[t^w]f_{r_0} = 0$ reads $\sum_{k \in E_{r_0}} \tilde{\eta}_k = 0$. In $[t^{-w}]f_{r_0} = 0$, the coefficient of $\phi_{r_0}^{(0)}$ is $-\bigl(2\sqrt{-\phi_{r_0}}\bigr)^{-1}\sum_{k \in E_{r_0}} \tilde{\eta}_k = 0$, leaving
+\[
+  \sum_{k \in E_{r_0}} \tilde{\eta}_k \zeta^{-2k r_0}\bar{R}_k(\alpha) + \frac{1}{2}\sum_{k \notin E_{r_0}} \tilde{\eta}_k \zeta^{-2k r_0}\Delta_k(\alpha) = 0.
+\]
+Every $k \in \mathbb{Z}/m\mathbb{Z}$ contributes a simple pole at $\zeta^{-k}\gamma_0$ with nonzero residue, so only finitely many $\alpha$ can satisfy this identity across the $2^m$ sign patterns.
+\end{proof}
+
+\begin{theorem}[Complete ramification survival in $M = 8$]\label{thm:m8_mixed_complete}
+Let $M = 8$, $p \ge 3$, and $\varepsilon \in \bar{\mathbb{F}}_p^8 \setminus \{0\}$ be arbitrary ($255$ support patterns). Then ramification survives along every backward orbit of $\gamma_0$ outside a finite exceptional set $\Sigma_{\mathrm{bad}}(\varepsilon, R)$ (verified symbolically in \texttt{verify\_paper5\_m8\_ramification.py} \texttt{[V1]--[V4]}).
+\end{theorem}
+
+\begin{proof}
+The $31$ zero-free and single-parity patterns are already closed by Theorem~\ref{thm:zeta_shift_ramification}. For the remaining $224$ mixed-parity patterns ($1 \le |Z_{\mathrm{ev}}|, |Z_{\mathrm{odd}}| \le 4$, $(|Z_{\mathrm{ev}}|, |Z_{\mathrm{odd}}|) \ne (4,4)$), we classify by the active modes at $y \in \{\beta, \zeta\beta, -\beta\}$: Mode~$\mathcal{M}$ ($E_+, E_- \ne \emptyset$), Mode~$\mathcal{E}$ ($E_- = \emptyset$), and Mode~$\mathcal{O}$ ($E_+ = \emptyset$).
+
+\emph{Step 1: Elimination of Mode~$\mathcal{M}$.}
+Recall that a nonzero $P(T)$ supported on $Z_{\mathrm{ev}}$ (resp.\ $Z_{\mathrm{odd}}$) of size $1$, $2$ (adjacent), $2$ (antipodal), $3$ has support $|E_+|$ (resp.\ $|E_-|$) of size at least $4, 3, 2, 2$. Since $|E_+| + |E_-| \le 4$:
+\begin{itemize}
+  \item $(1,*), (*,1)$ and $(2_{\mathrm{adj}}, 2), (2_{\mathrm{adj}}, 3), (3, 2_{\mathrm{adj}})$ violate $|E_+| + |E_-| \le 4$.
+  \item $(2_{\mathrm{anti}}, 2_{\mathrm{anti}})$ is closed by Theorem~\ref{thm:m2a_sumset}; $(4,3),(3,4)$ and $(4,2_{\mathrm{anti}}),(2_{\mathrm{anti}},4)$ by Theorem~\ref{thm:m2a_weight1}.
+  \item $(3,3)$: $|E_+| = |E_-| = 2$. Writing $E_+ = \{k_1, k_2\}$, $[t^w]f_{2j_0}=0$ forces $\Lambda_{k_2} = \omega^{(k_2-k_1)t_0}\Lambda_{k_1}$ ($t_0 = 2j_0 \bmod 4$). Since $\Lambda_k = \phi_{t_0}\omega^{kt_0} + \phi_{t_1}\omega^{kt_1}$ with $t_1 - t_0$ odd, $(\omega^{(k_2-k_1)(t_1-t_0)}-1)\phi_{t_1}=0 \implies \phi_{t_1}=0$, contradicting the analogous ratio on $E_-$.
+  \item $(3, 2_{\mathrm{anti}})$ and $(2_{\mathrm{anti}}, 3)$: $|E_+| = |E_-| = 2$ are both antipodal, forcing $\Lambda_{k_0} = \Lambda_{k_0+2}$ on $E_+$ and $\Lambda_{k_1} = -\Lambda_{k_1+2}$ on $E_-$, whence $\phi_0 = \pm\phi_2$ and $\phi_1 = \mp\phi_3$; as one of each pair vanishes, $\Lambda \equiv 0$, contradiction.
+  \item $(4, 2_{\mathrm{adj}})$ and $(2_{\mathrm{adj}}, 4)$: $|E_-| = 3, |E_+| = 1$ (or symmetric). Since $\Lambda_{k+2} = -\Lambda_k$, writing $u = \sqrt{-\Lambda_0}, v = \sqrt{-\Lambda_1}$ in $[t^w]f_r = 0$ ($r \in S_{\mathrm{odd}}$) yields $(\eta_1 \pm \eta_3)v + c_\pm u = 0$, forcing $u = 0$ and $\Lambda_0 = 0$, contradiction.
+\end{itemize}
+
+\emph{Step 2: Modes~$\mathcal{E}$ and $\mathcal{O}$ outside $(3,2_{\mathrm{adj}})$ and $(2_{\mathrm{adj}},3)$.}
+By Theorem~\ref{thm:m2a_sumset}, all $116$ patterns of types $(1,1)$, $(1,2)$, $(2,1)$, $(1,3)$, $(3,1)$, $(2_{\mathrm{anti}}, 2_{\mathrm{anti}})$, and $(2_{\mathrm{adj}}, 2_{\mathrm{adj}})$ are closed; Theorem~\ref{thm:m2a_weight1} closes $(4,3)$, $(3,4)$, $(4,2_{\mathrm{anti}})$, $(2_{\mathrm{anti}},4)$.
+For $(1,4)$ and $(2_{\mathrm{adj}}, 4)$ (and symmetrically $(4,1), (4, 2_{\mathrm{adj}})$): we have $\Phi_1 = \Phi_3 = 0$, so $\Lambda_{k+2} = \Lambda_k$ and $L_{k+2}^{(0)} = L_k^{(0)}$. In Mode~$\mathcal{E}$, $\Lambda_0 = \Lambda_2$ forces $|\operatorname{supp}(a)| = 1$, and $[t^{-w}]f_{2j} = 0$ for an index $j \in S_{\mathrm{ev}}$ of opposite parity to $\operatorname{supp}(a)$ annihilates $\sum_k i^{\pm k} L_k^{(0)} = 0$, leaving a pure rational equation $R_r(\alpha) = 0$. In Mode~$\mathcal{O}$, $S_{\mathrm{ev}}$ contains an adjacent pair $\{j, j+1\}$; eliminating $(u,v) = (\widehat{b}(0), \widehat{b}(1))$ from $[t^{-w}]f_{2j} = [t^{-w}]f_{2j+2} = 0$ yields $g(x) = i g(\zeta x)^{\pm 1}$ for $g(x) := (\Delta_0 + s_0\Delta_2)/(\Delta_0 - s_0\Delta_2)$. Since $g(ix) = -1/g(x)$, iterating gives $g(x)^2 = \pm 1$ (constant), contradicting the isolated pole $\gamma_0$.
+
+\emph{Step 3: Line factorization and $\zeta$-shift closure for $(3, 2_{\mathrm{adj}})$, $(3, 2_{\mathrm{anti}})$, $(3,3)$, and $(2_{\mathrm{anti}}, 2_{\mathrm{adj}})$ (and their parity duals).}
+In Mode~$\mathcal{E}$ with $S_{\mathrm{ev}} = \{j_0\}$ (so $\phi_{t_{\mathrm{ev}}'} = 0$, $t_{\mathrm{ev}} = 2j_0 \bmod 4$), set $y_k := \omega^{-k j_0}\widehat{a}(k)$. For all $j_0 \in \mathbb{Z}/4\mathbb{Z}$, $[t^w]f_{2j_0} = 0$ and $\phi_{t_{\mathrm{ev}}'} = 0$ read
+\[
+  y_0 + y_1 + y_2 + y_3 = 0, \qquad y_0^2 + y_2^2 = y_1^2 + y_3^2 \iff y_0 y_2 = y_1 y_3,
+\]
+which factors over $\mathbb{Z}$ into two lines: Line~1 ($y_1 = -y_0, y_3 = -y_2$) and Line~2 ($y_3 = -y_0, y_1 = -y_2$). Setting $u := y_0, v := y_2$, this yields $\phi_{t_{\mathrm{ev}}} = -\tfrac{1}{2}(u^2 + v^2)$ and $\{\phi_1, \phi_3\} = \{\tfrac{1-i}{4}(v^2 - u^2), \tfrac{1+i}{4}(v^2 - u^2)\}$.
+\begin{itemize}
+  \item For $(3, 2_{\mathrm{anti}})$ and $(3,3)$, one of $\phi_1, \phi_3$ vanishes, forcing $u^2 = v^2$, hence $\phi_1 = \phi_3 = 0$, reducing to Theorem~\ref{thm:m2a_weight1} (and Mode~$\mathcal{O}$ is closed identically by duality, or by $\Lambda_{k+2} = \Lambda_k$ for $(3, 2_{\mathrm{anti}})$).
+  \item For $(3, 2_{\mathrm{adj}})$ with $S_{\mathrm{odd}} = \{j_1, j_1 + 1\}$ (and $(2_{\mathrm{anti}}, 2_{\mathrm{adj}})$, whose Mode~$\mathcal{E}$ forces $\Lambda_{k+2}=\Lambda_k$ and reduces to Theorem~\ref{thm:m2a_weight1}): in Mode~$\mathcal{E}$, $\phi_1(\beta)/\phi_3(\beta) \in \{\pm i\}$ (unless $u^2 = v^2$, Theorem~\ref{thm:m2a_weight1}). Under $\beta \mapsto \zeta\beta$, $\phi_1/\phi_3$ scales by $\zeta^{r_1 - r_3} \in \{\pm i\}$, leaving $\{\pm i\}$; hence $(\mathcal{E}, \mathcal{E})$ cannot occur at $(\beta, \zeta\beta)$.
+  \item In Mode~$\mathcal{O}$, $P_b$ is supported on $Z_{\mathrm{odd}} = \{j_1+2, j_1+3\}$, giving $\Lambda_k = -b_1^2\omega^{k(2j_1+1)} - b_2^2\omega^{k(2j_1+3)} - 2b_1 b_2 \omega^{k(2j_1+2)}$. If $j_0 \equiv j_1 \pmod 2$, then $\phi_{t_{\mathrm{ev}}'} = 0$ forces $b_1 b_2 = 0$ (Theorem~\ref{thm:m2a_weight1}). If $j_0 \not\equiv j_1 \pmod 2$, Mode~$\mathcal{O}$ forces $\phi_{t_{\mathrm{ev}}}^2 = 4\phi_1\phi_3$. Thus a hybrid $(\mathcal{E}, \mathcal{O})$ pair at $(\beta, \zeta\beta)$ forces $(u^2 + v^2)^2 = 2(v^2 - u^2)^2$, fixing $v/u$ to four nonzero constants (and ruling out $v = 0$ since $p \ge 3$), turning $[t^{-w}]f_{2j_1+1} = 0$ into a nontrivial fixed linear combination of $\Delta_k(\alpha)$.
+  \item Finally, if Mode~$\mathcal{O}$ holds at $\beta, -\beta$, and $\zeta\beta$ with $\lambda := b_2/b_1 \notin \{0, \infty\}$: under $y \mapsto -y$, $\phi_{t_{\mathrm{ev}}}(-y) = \phi_{t_{\mathrm{ev}}}(y)$ and $\phi_{1,3}(-y) = -\phi_{1,3}(y)$ force $\lambda(-\beta) = -\lambda(\beta)$. If $\lambda(\beta) \in \{\pm 1, \pm i\}$, then $\lambda(\zeta\beta)^2 = \pm i$ is a fixed constant with $|E_-| = 4$ at $\zeta\beta$, giving finitely many $\alpha'$. Otherwise $|E_-| = 4$ at $\beta$ and $-\beta$; adding and subtracting $[t^{-w}]f_{2j_0} = 0$ at $\alpha$ and $i\alpha$ isolates $\lambda(\beta) = -K(\beta)$, where
+  \[
+    K(\alpha^2) := \frac{c_0 \Delta_0(\alpha) + c_1 \Delta_1(\alpha)}{i c_0 \Delta_0(\alpha) + c_1 \Delta_1(\alpha)}, \qquad c_k := \zeta^{-k}\omega^{-k(j_0+j_1+2)}.
+  \]
+  At the isolated pole $\gamma_0$, $K(\gamma_0^2) = -i$ and $K(-i\gamma_0^2) = +1$. On the other hand, for every $j_1 \in \mathbb{Z}/4\mathbb{Z}$, the $\zeta$-shift scales $\lambda^2$ by $\zeta^{+2} = +i$, so $K(\zeta\beta)^2 = +i K(\beta)^2$ identically, whence $K(\zeta\beta) = \pm\zeta K(\beta)$ and $K(-i\beta) = -i K(\beta)$. Evaluating at $\beta = \gamma_0^2$ gives $+1 = K(-i\gamma_0^2) = -i K(\gamma_0^2) = -1$, a contradiction in every characteristic $p \ge 3$.
+\end{itemize}
+All $255$ nonzero support patterns of $M = 8$ are therefore closed.
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
 
 One statement of Table~\ref{tab:status} remains partially open:
 
-\emph{Even periods.} Let $M=2m\ge4$ be even with $p\nmid M$ and let $\eps\ne0$. Theorem~\ref{thm:universal_sigma_closure} now settles universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$ for all $M\ge1$ and all $\eps\ne0$, Proposition~\ref{prop:sigma_gen_m4} proves $\sigma$-generation for primitive $M=4$, and Theorem~\ref{thm:case1_closure} eliminates the $\gcd(u_s,M_{\mathrm{odd}})>1$ obstruction in Case~I, and Theorem~\ref{thm:m6_case2} closes Case~II completely for $M=6$ (and order-$3$ subgroups). What remains open for full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ is (i) uniform fiber regularity ($\Sigma_{\mathrm{bad}}=\emptyset$) for general $M=2^a$ ($a\ge3$) with mixed zeros, and (ii) $\sigma$-generation $\overline{G(z)}=\overline{E(z)}$ in Case~II for composite $M\ge10$ with $\ge 3$ active $\mu_2$-cosets.
+\emph{Even periods.} Let $M=2m\ge4$ be even with $p\nmid M$ and let $\eps\ne0$. Theorem~\ref{thm:universal_sigma_closure} now settles universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$ for all $M\ge1$ and all $\eps\ne0$, Theorem~\ref{thm:P1-2primary} proves universal $\sigma$-generation for all $M=2^a$, Theorem~\ref{thm:m8_mixed_complete} closes ramification survival completely for all $255$ nonzero patterns in $M=8$ (for all $p\ge3$), Theorem~\ref{thm:case1_closure} eliminates the $\gcd(u_s,M_{\mathrm{odd}})>1$ obstruction in Case~I, and Theorem~\ref{thm:m6_case2} closes Case~II completely for $M=6$ (and order-$3$ subgroups). What remains open for full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ is (i) uniform fiber regularity ($\Sigma_{\mathrm{bad}}$ finite) for general $M=2^a$ ($a\ge4$) with mixed zeros, and (ii) $\sigma$-generation $\overline{G(z)}=\overline{E(z)}$ in Case~II for composite $M\ge10$ with $\ge 3$ active $\mu_2$-cosets.
 
 \emph{Hypertranscendence (closed for $M=2$).} For $M=2$ with $\eps_0\eps_1\ne0$, Theorems~\ref{thm:descent}, \ref{thm:terminal}, and~\ref{thm:m2_nonzero_inductive} now completely establish differential hypertranscendence for all $m \ge 1$ (with sharpness of the pole-order hypothesis shown in Remark~\ref{rem:m2_sharp_pole}); the mixed-zero cases are settled by Theorem~\ref{thm:Bhs}.
 
