@@ -986,4 +986,87 @@ Let $X : \Z/b\Z \to \{1, 2, 3, 4\}$ satisfy $V = \operatorname{Var}(X) \ge c_h \
 For any orthogonal decomposition $F_H = \Lambda + \eta$ ($\E[\eta] = 0$, $\operatorname{Cov}(\Lambda,\eta) = 0$) with $1 \le F_H \le 4$ and mean $\mu_H$, $\operatorname{Var}(\Lambda) + (\mu_H - 2)^2 \le \mu_H - \operatorname{Var}(\eta)$. In particular, any locally-Poissonian model ($\operatorname{Var}(\eta) \ge \mu_H$) forces $\Lambda \equiv 2$ and $J_{\mathrm{4W}}(\eta) \le -2.394274$.
 \end{corollary}
 
+\section{Shifted Laguerre Positivity, Sharp Four-Wave Locking at $h \ge 6$, and Bohr-Cell Rigidity}
+\label{sec:lshift_q2plus}
+
+All algebraic reductions in this section are purely analytical and are independently audited in exact arithmetic (\texttt{SymPy QQ}, Sturm root counting, \texttt{Fraction}) and $30$-digit interval arithmetic (\texttt{mpmath.iv}) by \texttt{Erdos28/certificates/verify\_laguerre\_shift\_q2plus.py}.
+
+Throughout, let $h \ge 2$, $k_0 := \lfloor h/2 \rfloor$, $\varepsilon_h := \binom{h}{k_0}^{-1}$, $c_h := 1 - \varepsilon_h$,
+\[
+Q_h(x) := \begin{cases}
+L_{k_0}(x)^2, & h = 2k_0,\\
+x\,\bigl(L_{k_0}^{(1)}(x)\bigr)^2, & h = 2k_0+1,
+\end{cases}
+\qquad
+P_h(x) := \frac{x^h}{(k_0!)^2} - Q_h(x),
+\]
+$c_{\mathrm{norm}}(h) := h!/(k_0!)^2$, and $S_{\max} := \operatorname{Var}(R_{h,A}) - c_h \lambda_h \ge 0$.
+
+\begin{theorem}[Shifted Laguerre Positivity and Universal Autocorrelation Floor (Theorem L-Shift)]
+\label{thm:lshift}
+Let $h \ge 2$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Closed-form Rodrigues--Laguerre positivity.)} Expanding $P_h(X)e^{id\theta}$ ($d \ne 0$) into disjoint cores $D_r(d)$ yields coefficients $c_{h,r} := \operatorname{coeff}_{D_r}(P_h)$ ($1 \le r \le h - 1$) satisfying
+\[
+c_{2k_0, r} \ge \frac{1}{2}\,\frac{\binom{2k_0}{k_0}\binom{2k_0}{r}}{r!} > 0,
+\qquad
+c_{2k_0+1, r} \ge \frac{2k_0(k_0+1)}{(2k_0+1)^2}\,\frac{(k_0+1)\binom{2k_0+1}{k_0}\binom{2k_0+1}{r}}{r!} > 0,
+\]
+with equality at $r = h - 1$.
+\item[\textup{(b)}] \emph{(Universal exponential autocorrelation floor.)} For every $d \ne 0$,
+$\operatorname{Cov}(R_{h,A}(n), R_{h,A}(n+d)) \ge -S_{\max} + \lambda_h \sum_{r=1}^{h-1} \gamma_{h,r} D_r(d) - o(1) \ge -\binom{h}{\lfloor h/2\rfloor}^{-1}\lambda_h - o(1)$
+(under $1 \le R_{h,A} \le 4$, where $\gamma_{h,r} := c_{h,r}/c_{\mathrm{norm}}(h)$).
+\item[\textup{(c)}] \emph{(Universal subset-sum variance inequality.)} For any finite pattern $B \subset \Z$,
+$\operatorname{Var}(\sum_{b \in B} R_{h,A}(n+b)) \ge |B| c_h \lambda_h + \lambda_h \sum_{r=1}^{h-1} \gamma_{h,r} \sum_d \delta_B(d) D_r(d) - o(1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Integration by parts $r$ times with Rodrigues' formula gives $\operatorname{coeff}_{D_r}(P) = \frac{(-1)^r}{r!}\int_0^\infty P(x) L_r(x)e^{-x}\,dx$, and the triple Laguerre generating functions $(1 - tu - tv - uv - 2tuv)^{-1}$ (even) and $(1+v)(1 - tu - tv - uv - 2tuv)^{-2}$ (odd) yield~(a) directly (\texttt{[V1]}). Parts~(b) and~(c) follow from $Q_h(X) \ge 0$ by pairing $X^h/(k_0!)^2 = Q_h(X) + P_h(X)$ against $\cos(d\theta)$ and $K_B(\theta) = |\sum_{b\in B} e^{ib\theta}|^2 \ge 0$.
+\end{proof}
+
+\begin{theorem}[Sharp Difference-Set Phase Transition for $S_4$ at $h \ge 6$ (Theorem S4-Diff)]
+\label{thm:s4diff}
+Let $h \ge 6$ and suppose $1 \le R_{h,A}(n) \le 4$ eventually, with $S_4 := \{n : R_{h,A}(n) = 4\}$. Then for every $d \ne 0$,
+\[
+D\bigl(S_4 \cap (S_4 + d)\bigr)
+\ge \frac{7\lambda_h^2 - (32 - 6c_h)\lambda_h + 25}{9} - o(1)
+\ge \frac{175 - (16 - 3c_h)^2}{63} - o(1) > 0,
+\]
+strictly positive precisely for $c_h > (16 - 5\sqrt{7})/3 \approx 0.923750$ (all $h \ge 6$), giving $S_4 - S_4 = \Z \setminus \{0\}$ with uniform lower density $\ge \frac{277}{8400} \approx 0.032976$ ($h = 6$), $\ge \frac{1537}{25725}$ ($h = 7$), $\ge \frac{2659}{34300}$ ($h = 8$), and $\to \frac{1}{9}$ as $h \to \infty$ (\texttt{[V2]} and \texttt{Erdos28/QuarticPhase.lean}).
+\end{theorem}
+
+\begin{proof}
+The exact pointwise inequality $9\,\mathbf{1}_{x=y=4} \ge 3(x^2+y^2) + xy - 16(x+y) + 25$ on $\{1,2,3,4\}^2$ combined with $\E[R^2] \ge c_h\lambda_h + \lambda_h^2$ and Theorem~\ref{thm:lshift}(b) yields $9 D(S_4 \cap (S_4+d)) \ge 7\lambda_h^2 - (32-6c_h)\lambda_h + 25 - o(1)$, and completing the square gives the global lower bound.
+\end{proof}
+
+\begin{theorem}[H\"older--Laguerre Atomic Excision and Sharp Four-Wave Transition at $h \ge 6$ (Theorem AE + Q2+)]
+\label{thm:ae_q2plus}
+Let $h \ge 3$ and suppose $1 \le R_{h,A}(n) \le 4$ eventually (zero regularity).
+\begin{enumerate}
+\item[\textup{(a)}] For any measurable frequency set $\mathcal{F}$ of measure $\alpha \in (0,1)$, $\operatorname{Var}_{\mathcal{F}}(R_{h,A}) \le S_{\max} + C_h \alpha^{1/h}\lambda_h + o(1)$, whence $\limsup_{M \to \infty}(3\sum_{\xi \ne 0, M/2}|\hat{X}_M(\xi)|^4 + 2|\hat{X}_M(M/2)|^4) \le 2 S_{\max}^2$.
+\item[\textup{(b)}] For every $h \ge 6$ (without any hypothesis on the spectral support), the unpaired four-wave resonance sum satisfies the zero-loss lower bound
+\[
+-J_{\mathrm{4W}}(X) = \E[\tilde{X}^4] - \E[\mathring{X}^4] \ge \Phi_h^+ := 3 s_h (2 s_h - 3) > 0,
+\qquad s_h := c_h \lambda_-(c_h),
+\]
+lowering Theorem~\ref{thm:Q2-4wave} to the exact cumulant threshold $h \ge 6$ ($\Phi_6^+ \approx 1.19145$, $\Phi_7^+ \approx 2.31828$, $\Phi_8^+ \approx 3.38830$, $\Phi_{10}^+ \approx 4.63309$, $\lim_{h \to \infty}\Phi_h^+ = 6$; audited in \texttt{[V3]} and \texttt{Erdos28/QuarticPhase.lean}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) integrates $X^h/(k_0!)^2 = Q_h(X) + P_h(X)$ over $\mathcal{F}$ via $Q_h \ge 0$ and H\"older's inequality on $\deg P_h = h - 1$. Part~(b) minimizes $F(p) = -\kappa_4(p) - 2(\sigma^2 - c_h\lambda)^2$ on $\Delta_3$: the face $p_1 = 0$ is infeasible (discriminant $\le -2599/400 < 0$), reducing to $p_3 = 0$; on $p_3 = 0$, $F$ is strictly increasing in $s \ge c_h\lambda$ so $2(s - c_h\lambda)^2 = 0$ at the minimum; and Sturm certification over $\mathbb{Q}$ shows $\partial_\lambda G(\lambda, c_h) > 12 > 0$, giving the unique minimum $3 s_h (2 s_h - 3)$ at $\lambda = \lambda_-(c_h)$.
+\end{proof}
+
+\begin{theorem}[Bohr-Cell Equidistribution and Order-$h$ $q$-Tiling Closure (Theorem BT)]
+\label{thm:bt}
+Let $h \ge 3$ and $1 \le R_{h,A}(n) \le 4$ eventually. For any finite partition $\N = B_1 \sqcup \dots \sqcup B_q$ into periodic or Bohr sets of densities $\alpha_j > 0$,
+$\sum_{j=1}^q \alpha_j [(\mu_{B_j} - 2)^2 + 2\mathbb{P}(R_{h,A} \in \{2,3\} \mid B_j)] \le \varepsilon_h \lambda_h + o(1)$.
+In particular:
+\begin{enumerate}
+\item[\textup{(a)}] No Bohr set of density $1/q$ can satisfy $R_{h,A}(n) = c \in \{1,2,3,4\}$ eventually whenever $q < 1 + \frac{4c(1-\varepsilon_h)}{\varepsilon_h(8+\varepsilon_h)}$ (excluding $c=1$ for $q \le 3, 5, 10, 17, 35, 126$ at $h = 4, 5, 6, 7, 8, 10$, and $c=2$ for $q \le 2, 5, 19, 251$ at $h = 3, 4, 6, 10$; and for $h = 3$ regular with $\tilde{c}_3 = 0.67557578 > 7 - 2\sqrt{10}$, $q_{\max} \ge 2.000614 > 2$ excludes regular mod-$2$ $1$-tilings of order $3$).
+\item[\textup{(b)}] At $h = 3$, no Bohr set of density $> 25/57 < 1/2$ can satisfy $R_{3,A}(n) \ge 2$ eventually, unconditionally excluding $R_{3,A}(2m+1) \ge 2$ (\texttt{[V4]}).
+\end{enumerate}
+\end{theorem}
+
 \end{document}
