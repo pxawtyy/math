@@ -770,6 +770,139 @@ $q = O_h(1)$ pairwise disjoint Sidon $h$-tuples is therefore the exact remaining
 microscopic obstruction in this regime.
 \end{remark}
 
+\subsection{The $B_{2s}[1]$ Upgrade for $R$-Blocks: Scale Cutoff, Order-$s$ Spectral Orthogonality, and Death of Cancellation}
+\label{subsec:B2s-Rblocks}
+
+Throughout this subsection, let $h \ge 6$ be an integer and let $A \subset \N$ be an asymptotic additive basis of order $h$ satisfying $1 \le R_{h,A}(n) \le 4$ for all $n \ge n_0$. Let $s \ge 1$ be any integer satisfying
+\begin{equation}\label{eq:s-range}
+2s \;\le\; \left\lfloor \frac{h + 2}{4} \right\rfloor
+\qquad (\text{so } h \ge 8s - 2;\; \text{in particular } s = 1 \text{ for all } h \ge 6).
+\end{equation}
+By the Sunflower Reduction (Theorem~\ref{thm:s1_sunflower}), there exists a threshold $N_0 = N_0(A, h) \ge n_0$ such that the tail $A' := A \cap [N_0, \infty)$ is a $B_{2s}[1]$ set: every integer $n$ has at most one representation as an unordered sum of $2s$ elements of $A'$. Note that $B_{2s}[1]$ immediately implies $B_r[1]$ for every $1 \le r \le 2s$ (by adding $2s - r$ copies of a fixed element $a_0 \in A'$ to both sides of any $r$-sum collision).
+
+Let $[N, N + M)$ ($N \ge N_0$) be a macroscopic window partitioned into $R$ consecutive blocks
+\[
+I_j := [N + j b,\; N + (j + 1)b), \qquad b := \frac{M}{R} \in \N, \qquad j \in \{0, 1, \dots, R - 1\},
+\]
+and set $A_j := A \cap I_j$, $k_j := |A_j|$, $N_A := |A \cap [N, N + M)| = \sum_{j=0}^{R-1} k_j$, $\bar{k} := N_A / R$, and $g_b(j) := k_j / \bar{k}$. For each block we write $F_j(\theta) := \sum_{a \in A_j} e(a\theta)$ ($\theta \in \mathbb{T} := \mathbb{R}/\Z$, $e(t) := e^{2\pi i t}$). Recall from the Coarse-Graining Rigidity Theorem (Theorem~\ref{thm:coarse_graining}) that on any window with $N_A \in [c_h M^{1/h}, C_h M^{1/h}]$ where the coarse-grained fluctuation variance forces macroscopic clustering at scale $b$, there exists a constant $\gamma_h > 0$ (depending only on $h$ and the spectral variance parameter) such that
+\begin{equation}\label{eq:cg-clustering}
+\E[g_b^2] \;=\; \frac{1}{R}\sum_{j=0}^{R-1} g_b(j)^2 \;\ge\; \gamma_h\, R^{1 - 1/h},
+\qquad\text{and}\qquad
+k_j \;\le\; \big(4 h \cdot h!\, b\big)^{1/h} \quad (0 \le j \le R - 1),
+\end{equation}
+where the pointwise upper bound follows immediately from $\binom{k_j + h - 1}{h} \le \sum_{n \in h A_j} R_{h,A}(n) \le 4 h b$ since $h A_j$ lies in an interval of length at most $h b$.
+
+\subsubsection{Macroscopic scale cutoff via $B_{2s}[1]$ difference packing}
+
+\begin{theorem}[{$B_{2s}[1]$ Macroscopic Scale Cutoff}]\label{thm:B2s-scale-cutoff}
+Let $h \ge 6$ and let $s \ge 1$ satisfy \eqref{eq:s-range}. Assume that $A \cap [N, N + M)$ ($N \ge N_0$) satisfies $N_A \ge c_h M^{1/h}$ and the macroscopic clustering lower bound $\E[g_b^2] \ge \gamma_h R^{1 - 1/h}$ of \eqref{eq:cg-clustering} at block width $b = M/R$. Then there exist explicit constants $b_0 = b_0(h, s, \gamma_h, c_h) > 0$ and $K = K(h, s, \gamma_h, c_h) > 0$ such that whenever $b \ge b_0$,
+\begin{equation}\label{eq:R-cutoff}
+R \;\le\; K\, M^{\frac{h - 2s}{h + 1 - 2s}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For each block $j \in \{0, \dots, R - 1\}$, let
+\[
+\mathcal{P}_s(A_j) := \big\{(X, Y) : X, Y \subset A_j,\; |X| = |Y| = s,\; X \cap Y = \emptyset\big\},
+\]
+so that $|\mathcal{P}_s(A_j)| = \binom{k_j}{s}\binom{k_j - s}{s}$ (understood as $0$ if $k_j < 2s$). Define the intra-block $s$-difference map
+\[
+\Phi : \bigsqcup_{j=0}^{R-1} \mathcal{P}_s(A_j) \longrightarrow \Z,
+\qquad
+\Phi(X, Y) := \sum_{x \in X} x - \sum_{y \in Y} y.
+\]
+Since $X, Y \subset I_j = [N + j b, N + (j + 1)b)$ are disjoint $s$-element sets of integers, the block offset $j b$ cancels and $|\Phi(X, Y)| \le s(b - 1) \le s b$. Moreover, $\Phi(X, Y) \ne 0$: otherwise $\sum_{x \in X} x = \sum_{y \in Y} y$, which by the $B_s[1]$ property of $A'$ forces $X = Y$, contradicting $X \cap Y = \emptyset$ and $s \ge 1$. Hence $\Phi$ maps into $([-sb, sb] \cap \Z) \setminus \{0\}$, a set of cardinality $2 s b$.
+
+We claim that $\Phi$ is injective. Suppose $\Phi(X, Y) = \Phi(X', Y')$ with $(X, Y) \in \mathcal{P}_s(A_j)$ and $(X', Y') \in \mathcal{P}_s(A_{j'})$. Rearranging gives an equality of two $2s$-fold sums in $A'$:
+\[
+\sum_{x \in X} x + \sum_{y' \in Y'} y' \;=\; \sum_{x' \in X'} x' + \sum_{y \in Y} y.
+\]
+Since $A'$ is $B_{2s}[1]$, this forces equality of $2s$-multisets: $X \uplus Y' = X' \uplus Y$. If $j \ne j'$, then $A_j \cap A_{j'} = \emptyset$, so intersecting with $A_j$ yields $X = Y$, impossible since $X \cap Y = \emptyset$. Thus $j = j'$. Because $X \cap Y = \emptyset$, every $x \in X$ has multiplicity $\ge 1$ in $X' \uplus Y$ and $0$ in $Y$, hence $X \subseteq X'$; since $|X| = |X'| = s$, we get $X = X'$ and $Y = Y'$. Injectivity of $\Phi$ yields
+\begin{equation}\label{eq:packing-B2s}
+\sum_{j=0}^{R-1} \binom{k_j}{s}\binom{k_j - s}{s} \;\le\; 2 s b.
+\end{equation}
+
+For every integer $k \ge 2s$ and $0 \le r \le 2s - 1$, $k - r \ge \frac{2s - r}{2s}\,k$, whence
+\[
+\binom{k}{s}\binom{k - s}{s}
+\;=\; \frac{1}{(s!)^2}\prod_{r=0}^{2s-1}(k - r)
+\;\ge\; c_s\, k^{2s},
+\qquad c_s := \frac{\binom{2s}{s}}{(2s)^{2s}}.
+\]
+On the other hand, \eqref{eq:cg-clustering} gives $\sum_{j=0}^{R-1} k_j^2 = (N_A^2 / R)\,\E[g_b^2] \ge \gamma_h N_A^2 R^{-1/h}$. By H\"older's inequality (trivial for $s = 1$; with conjugate exponents $\frac{2s-1}{2s-2}$ and $2s - 1$ for $s \ge 2$),
+\begin{equation}\label{eq:holder-2s}
+\sum_{j=0}^{R-1} k_j^{2s}
+\;\ge\; \frac{\left(\sum_{j=0}^{R-1} k_j^2\right)^{2s - 1}}{N_A^{2s - 2}}
+\;\ge\; \gamma_h^{2s - 1} N_A^{2s} R^{-\frac{2s - 1}{h}}.
+\end{equation}
+Light blocks with $k_j < 2s$ satisfy $\sum_{k_j < 2s} k_j^{2s} \le (2s - 1)^{2s - 1} N_A$, so for $b \ge b_0 := \big(2(2s - 1)^{2s - 1} \gamma_h^{-(2s-1)} c_h^{-(2s-1)}\big)^{\frac{h}{2s - 1}}$ we have $\sum_{k_j \ge 2s} k_j^{2s} \ge \frac{1}{2}\sum_{j=0}^{R-1} k_j^{2s}$. Combining \eqref{eq:packing-B2s} and \eqref{eq:holder-2s} with $N_A \ge c_h R^{1/h} b^{1/h}$ gives
+\[
+2 s b \;\ge\; \frac{c_s}{2}\,\gamma_h^{2s - 1} c_h^{2s}\, R^{1/h} b^{2s / h}
+\;\Longleftrightarrow\;
+R \;\le\; K\, M^{\frac{h - 2s}{h + 1 - 2s}},
+\qquad
+K := \left(\frac{4 s}{c_s \gamma_h^{2s - 1} c_h^{2s}}\right)^{\frac{h}{h + 1 - 2s}}. \qedhere
+\]
+\end{proof}
+
+\subsubsection{Order-$s$ spectral orthogonality and exact $L^4$ energy}
+
+For any $s$-tuple $\mathbf{a} = (a_1, \dots, a_s)$ of pairwise distinct block indices in $\{0, \dots, R - 1\}$ with $k_{a_u} \ge 1$ ($1 \le u \le s$), define $S_{\mathbf{a}} := A_{a_1} + \dots + A_{a_s}$ and $U_{\mathbf{a}} := \{a_1, \dots, a_s\}$.
+
+\begin{proposition}[{Order-$s$ Spectral Orthogonality and Exact $B_{2s}[1]$ Energy}]\label{prop:order-s-orthog}
+Let $A' = A \cap [N_0, \infty)$ be $B_{2s}[1]$, and let $\mathbf{a}_1, \dots, \mathbf{a}_q$ be pairwise distinct $s$-element sets of nonempty block indices in $\{0, \dots, R - 1\}$, writing $\mathbf{a}_r = (a_{r,1}, \dots, a_{r,s})$ and $S_r := S_{\mathbf{a}_r}$. Then:
+\begin{enumerate}
+\item[\textup{(i)}] \emph{(Multiplicity-freeness):} Every $y \in S_r$ has a unique representation $y = x_1 + \dots + x_s$ with $x_u \in A_{a_{r,u}}$, so $|S_r| = \prod_{u=1}^s k_{a_{r,u}}$ and $\widehat{\mathbf{1}_{S_r}}(\theta) = \prod_{u=1}^s F_{a_{r,u}}(\theta)$.
+\item[\textup{(ii)}] \emph{(Order-$s$ spectral orthogonality):} For all $1 \le r \ne r' \le q$, $S_r \cap S_{r'} = \emptyset$, hence $\langle \widehat{\mathbf{1}_{S_r}}, \widehat{\mathbf{1}_{S_{r'}}} \rangle_{L^2(\mathbb{T})} = 0$.
+\item[\textup{(iii)}] \emph{(Exact $L^4$ additive energy):} For every $1 \le r \le q$,
+\begin{equation}\label{eq:E2-exact}
+\big\|\widehat{\mathbf{1}_{S_r}}\big\|_{L^4(\mathbb{T})}^4
+\;=\; E_2(S_r)
+\;=\; \prod_{u=1}^s \left(2 k_{a_{r,u}}^2 - k_{a_{r,u}}\right)
+\;<\; 2^s |S_r|^2.
+\end{equation}
+\item[\textup{(iv)}] \emph{(Order-$2s$ four-tuple orthogonality and cross-energy):} For any $r_1, r_2, r_3, r_4 \in \{1, \dots, q\}$,
+$\int_{\mathbb{T}} \widehat{\mathbf{1}_{S_{r_1}}}\widehat{\mathbf{1}_{S_{r_2}}}\overline{\widehat{\mathbf{1}_{S_{r_3}}}\widehat{\mathbf{1}_{S_{r_4}}}}\,d\theta = 0$
+whenever $U_{\mathbf{a}_{r_1}} \uplus U_{\mathbf{a}_{r_2}} \ne U_{\mathbf{a}_{r_3}} \uplus U_{\mathbf{a}_{r_4}}$.
+In particular, for every $r \ne r'$,
+\[
+E_2(S_r, S_{r'})
+\;=\; |S_r|\,|S_{r'}| \prod_{v \in U_{\mathbf{a}_r} \cap U_{\mathbf{a}_{r'}}} \left(2 - \frac{1}{k_v}\right)
+\;\le\; 2^{|U_{\mathbf{a}_r} \cap U_{\mathbf{a}_{r'}}|} |S_r|\,|S_{r'}|.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(i)--(ii).} If $x_1 + \dots + x_s = x'_1 + \dots + x'_s$ with $x_u \in A_{a_{r,u}}$ and $x'_u \in A_{a_{r',u}}$, $B_s[1]$ forces equality of $s$-multisets, and disjointness of the blocks $A_j$ forces $U_{\mathbf{a}_r} = U_{\mathbf{a}_{r'}}$, hence $r = r'$ and $x_u = x'_u$.
+\emph{(iii)--(iv).} By Parseval, the $L^4$ integral counts solutions to $y_1 + y_2 = y_3 + y_4$, which by $B_{2s}[1]$ forces equality of the $2s$-multisets of elements of $A'$. Projecting onto the pairwise disjoint blocks decouples the identity coordinatewise, giving $2k_v^2 - k_v$ choices on each shared block $v$ and $k_u$ diagonal choices on each unshared block $u$.
+\end{proof}
+
+\subsubsection{Death of cancellation for $q = O(1)$ tuples sharing $h - s$ clusters}
+
+For any family of $q$ distinct cluster $h$-tuples sharing $h - s$ common clusters $\mathbf{c} = (c_1, \dots, c_{h-s})$ and differing in pairwise distinct $s$-element subsets $\mathbf{a}_r$ ($1 \le r \le q$), any weighted superposition factorizes as $T(\theta) = G(\theta) H(\theta)$ with $G(\theta) := \prod_{i=1}^{h-s} F_{c_i}(\theta)$ and $H(\theta) := \sum_{r=1}^q \omega_r \widehat{\mathbf{1}_{S_r}}(\theta)$ ($\omega_r \in \mathbb{C}^\times$).
+
+\begin{theorem}[{Death of Cancellation for $q = O(1)$ Tuples Sharing $h - s$ Clusters}]\label{thm:death-cancellation}
+Under the hypotheses of Proposition~\ref{prop:order-s-orthog}, let $H(\theta) = \sum_{r=1}^q \omega_r \widehat{\mathbf{1}_{S_r}}(\theta)$ with $\omega_1, \dots, \omega_q \in \mathbb{C}^\times$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact $L^2$-isometry):} $\|H\|_{L^2(\mathbb{T})}^2 = \sum_{r=1}^q |\omega_r|^2 |S_r|$.
+\item[\textup{(b)}] \emph{(Strict $L^4/L^2$ hypercontractivity):} $\|H\|_{L^4(\mathbb{T})}^4 < 2^s q^2\, \|H\|_{L^2(\mathbb{T})}^4$, sharpening independently of $q$ to $\|H\|_{L^4(\mathbb{T})}^4 < 2^s\, \|H\|_{L^2(\mathbb{T})}^4$ when $U_{\mathbf{a}_1}, \dots, U_{\mathbf{a}_q}$ are pairwise disjoint.
+\item[\textup{(c)}] \emph{(Anti-cancellation, spectral non-localization, and high-frequency survival):}
+  $\|H\|_{L^1(\mathbb{T})} > 2^{-s/2} q^{-1} \|H\|_{L^2(\mathbb{T})}$;
+  for every $\varepsilon \in (0,1)$, $\operatorname{meas}\{\theta : |H(\theta)|^2 \ge \varepsilon \|H\|_2^2\} > (1-\varepsilon)^2/(2^s q^2)$;
+  for every $\mathcal{E} \subset \mathbb{T}$, $\int_{\mathcal{E}} |H|^2\,d\theta < 2^{s/2} q\,\operatorname{meas}(\mathcal{E})^{1/2}\|H\|_2^2$;
+  and for every $0 < \eta < b/2$,
+  \[
+    \int_{|\theta| > \eta/b} |H(\theta)|^2\, d\theta \;\ge\; \left(1 - 2\eta q\,(4 h \cdot h!)^{s/h}\, b^{-(1 - s/h)}\right) \|H\|_{L^2(\mathbb{T})}^2.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) follows from Proposition~\ref{prop:order-s-orthog}(ii). Part~(b) follows from Minkowski's inequality in $L^4(\mathbb{T})$, Proposition~\ref{prop:order-s-orthog}(iii), and Cauchy--Schwarz (and for pairwise disjoint $U_{\mathbf{a}_r}$, Proposition~\ref{prop:order-s-orthog}(iv) leaves only diagonal and paired terms, giving $2^s \|H\|_2^4$). Part~(c) follows immediately from~(b) via H\"older, Paley--Zygmund, Cauchy--Schwarz, and $|H(\theta)|^2 \le \|H\|_2^2 \sum_{r=1}^q |S_r| \le q(4h\cdot h!)^{s/h} b^{s/h} \|H\|_2^2$ on $|\theta| \le \eta/b$.
+\end{proof}
+
 \begin{remark}[{Strategic Implication for $h \ge 6$}]
 Theorem~\ref{thm:four_wave_wall} forces any bimodal counterexample ($J(X) \to 0$)
 away from $\pm 1/3$ to carry $\Omega(1)$ negative non-paired four-wave energy on $\mathcal{F}$,
