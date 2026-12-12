@@ -1995,11 +1995,21 @@ for $T_l$ gives signs $\eta_l$ with
 \[
  u+\lambda_l^2 D_l^2 v=-4\eta_l\lambda_l c_{s-2l}\in k.
 \]
-If $v\ne0$, subtracting the equation for $l=0$ from those for $l=1,2$
-gives two nonzero constants whose ratio makes the corresponding
-differences of $\lambda_l^2 D_l^2$ proportional over $k$. This contradicts
-their linear independence before subtraction. Thus $v=0$ for every
-coordinate, forcing $T_0^{-1}\in K$, an impossibility.
+If $v\ne0$, subtracting the equation for $l=0$ from those for $l=1,2$ yields
+\[
+(\lambda_l^2D_l^2-\lambda_0^2D_0^2)v=\kappa_l\in k\qquad(l=1,2),
+\]
+where $\kappa_l$ is the difference of the right-hand sides; it lies in
+$k$ because $\lambda_l\in k^\times$, $\eta_l=\pm1$ and $c_{s-2l}\in k$.
+If $\kappa_1=0$, then $(\lambda_1^2D_1^2-\lambda_0^2D_0^2)v=0$ with
+$v\ne0$ forces $\lambda_1^2D_1^2-\lambda_0^2D_0^2=0$. If $\kappa_1\ne0$,
+eliminating $v$ between the cases $l=1,2$ gives
+$\kappa_2(\lambda_1^2D_1^2-\lambda_0^2D_0^2)
+-\kappa_1(\lambda_2^2D_2^2-\lambda_0^2D_0^2)=0$, in which $D_2^2$ has
+nonzero coefficient $-\kappa_1\lambda_2^2\in k^\times$. In either case
+this is a nontrivial $k$-linear relation among $D_0^2,D_1^2,D_2^2$,
+contradicting their $k$-linear independence from Step~2. Thus $v=0$ for
+every coordinate, forcing $T_0^{-1}\in K$, an impossibility.
 
 We have $j=i$. If $b^4\ne1$, the same two equations imply $T_i\in W$,
 where $h^2$ acts trivially, contradicting $h^2(T_i)=b^4 T_i$.
@@ -2105,6 +2115,119 @@ Corollary~\ref{cor:m10_all}; the composite case $m=9$ is
 Theorem~\ref{thm:m12}. No finite sieve is used.
 \end{proof}
 
+\begin{theorem}[Vosper extension, Theorem M11+]\label{thm:m11_vosper}
+Assume the hypotheses on $R$ in Theorem~\ref{thm:m10_orbit}.
+Let $m\ge5$ and $p\ge3$ be odd primes with $p\ne m$, let
+$d=\operatorname{ord}_m(p)$, and put
+\[
+r=\left\lfloor\frac{m-d}{2d}\right\rfloor,\qquad T_{\max}=dr.
+\]
+For every binary mask of period $2m$ which is not $2$-periodic, one
+has $\overline{G(x)}=\overline{E(x)}$ whenever one of the following
+holds:
+\begin{enumerate}
+\item[\rm(i)] $4p>m+1$;
+\item[\rm(ii)] $d\ge\frac{m-1}{2}$;
+\item[\rm(iii)] $4p\le m+1$ and
+$4^{(m-1)/2}p^{m-1-T_{\max}}>(m+1)^{(m-1)/2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Case (i) is Theorem~\ref{thm:m11_support}. Assume $4p\le m+1$ and
+use the notation of its proof: $T\subseteq\Z/m\Z$ is the nonzero
+Fourier support of a nonconstant parity word, $t=|T|$, and $pT=T$.
+Suppose the covering condition of Theorem~\ref{thm:m10_orbit} fails
+at some $z\ne0$. Since $T\subseteq S$, we have
+$z\notin T\cup(2\cdot T+T)$; replacing $T$ by $z^{-1}T$ preserves
+$t$, $p$-invariance and the norm inequality below, so assume $z=1$.
+The disjointness of $T$ and $1-2\cdot T$ there gives
+$t\le(m-1)/2$, and $0\notin T$.
+
+Under $4p\le m+1$ one has $p\not\equiv\pm1\pmod m$: otherwise $m$
+divides $p-1$ or $p+1$, both positive and $<m$. Hence $d\ge3$, since
+over the field $\Z/m\Z$ one has $p^2=1$ if and only if $p=\pm1$.
+Every $p$-orbit on $(\Z/m\Z)^\times$ has size $d$ (from $p^ix=x$
+with $x\ne0$ follows $p^i\equiv1$), and $pT=T$ with $0\notin T$, so
+$d\mid t$; Fourier inversion gives $T$ nonempty, whence
+$t\ge d\ge3$.
+
+Put $U=2\cdot T+T=(2\cdot T)+T$. Cauchy--Davenport
+\cite{Vosper1964} gives $|U|\ge\min(m,2t-1)=2t-1$, since
+$|2\cdot T|=t$ ($2$ is invertible modulo $m$) and
+$2t-1\le m-2$.
+
+Suppose first that $|U|=2t-1\le m-2$. By Vosper's inverse theorem
+for critical pairs in $\Z/m\Z$ \cite{Vosper1964}, $T$ and $2\cdot T$
+are arithmetic progressions with the same difference up to sign.
+The difference of an arithmetic progression of length $t$ with
+$2\le t\le(m-1)/2$ is unique up to sign: after translation and
+dilation assume it is $\{0,\dots,t-1\}$ with difference $1$; then
+$|A\cap(A-h)|=t-j$ for $h=\pm j$, $1\le j\le t-1$, and $0$ otherwise
+(the two length-$t$ arcs do not meet around the circle, as
+$2t\le m-1$), while any other difference $c'$ would give
+$|A\cap(A-c')|=t-1$, forcing $c'=\pm1$. Let $c\ne0$ be the
+difference of $T$ supplied by Vosper's theorem. The sumset $2\cdot T$
+has the natural difference $2c$, but Vosper gives it difference
+$\pm c$; uniqueness for $2\cdot T$ therefore yields
+$2c\equiv\pm c\pmod m$, i.e.\ $2\equiv\pm1\pmod m$, impossible for
+$m\ge5$. Thus $|U|=2t-1$ cannot occur.
+
+Hence $|U|\ge2t$. Multiplication by $p$ permutes $U$, since
+$p(2x+y)=2px+py$, so it also permutes the complement of $U$. The
+complement contains $1\notin U$, hence contains the $d$ distinct
+residues $1,p,\dots,p^{d-1}$; therefore $|U|\le m-d$ and
+$2t\le m-d$. Writing $t=ds$ gives $s\le(m-d)/(2d)$, so $s\le r$ and
+$t\le T_{\max}$.
+
+If (ii) holds, then $m<3d$, since $3d\ge3(m-1)/2>m$ for $m>3$; hence
+$r=0$ and $t\le T_{\max}=0$, contradicting $t\ge d\ge3$. If (iii)
+holds, the norm inequality in the proof of
+Theorem~\ref{thm:m11_support} gives, with $n=(m-1)/2$,
+$4^n p^{m-1-t}\le(m+1)^n$ under the failure assumption; but
+$t\le T_{\max}$ gives $p^{m-1-t}\ge p^{m-1-T_{\max}}$, contradicting
+(iii). Thus the covering condition cannot fail, and
+Theorem~\ref{thm:m10_orbit} gives the conclusion.
+\end{proof}
+
+\begin{corollary}[Safe primes, primes at most $29$, and a list below $200$]
+\label{cor:m11_safe_and_29}
+Assume the hypotheses on $R$ in Theorem~\ref{thm:m10_orbit}. Then
+$\overline{G(x)}=\overline{E(x)}$ holds for every binary mask of
+period $2m$ which is not $2$-periodic in each of the following
+cases:
+\begin{enumerate}
+\item[\rm(a)] $m=2q+1$ is a safe prime, $q$ prime with $q\ge3$;
+\item[\rm(b)] $m\le29$ is prime, or
+$m\in\{37,47,53,59,79,83,89,97,107,131,137,139,167,173,179\}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Fix such an $m$ and an odd prime $p\ne m$, so $p\nmid2m$. For
+$m=3$, the hypothesis $4p>m+1$ of Theorem~\ref{thm:m11_support}
+always holds. Let $m\ge5$. If $4p>m+1$, Theorem~\ref{thm:m11_vosper}(i)
+applies. Assume $4p\le m+1$, so $p\not\equiv\pm1\pmod m$ and
+$d=\operatorname{ord}_m(p)\ge3$ as in the proof above.
+
+In case (a), $d\mid m-1=2q$ excludes $d\in\{1,2\}$; the divisors of
+$2q$ are $1,2,q,2q$, so $d\in\{q,2q\}$ and
+$d\ge q=(m-1)/2$, which is Theorem~\ref{thm:m11_vosper}(ii).
+
+In case (b) the exact integer checks [V2] and [V3] in
+\texttt{verify\_paper5\_m11\_vosper.py} verify (ii) or (iii) for
+every pair: for odd primes $m\le29$ there are $10$ pairs with
+$4p\le m+1$, the only ones with $r\ge1$ being $(13,3)$ and
+$(29,7)$, both closed by (iii); for each prime in the displayed
+list every pair is likewise closed by (ii) or (iii). Hence
+Theorem~\ref{thm:m11_vosper} applies in all cases.
+
+For scale, the census [V4] over odd prime pairs with
+$5\le m\le500$, $p\ge3$, $p\ne m$ and $4p\le m+1$ finds $1203$ of
+$1415$ pairs closed by (ii) or (iii) ($85.0\%$; $964$ by (ii) and
+$239$ additional pairs by (iii) alone).
+\end{proof}
+
 \begin{corollary}[Period ten with at least two active pairs]
 Under the same hypotheses on $R$, for $m=5$ and $p\nmid10$ the
 conclusion holds for any mask over $\Fp$ with $|S|\ge2$.
@@ -2156,7 +2279,15 @@ $p$. The check [S3] in $\F_{p^3}$ ($p=3,5,17$) gives Fourier
 support of size $(m+1)/2$, whose nonzero part $T$ satisfies
 $T\sqcup(-T)=(\Z/m\Z)^\times$. Hence, by Graham--MacWilliams,
 the cyclic code over $\F_p$ has dimension
-$(p+1)p/2+1=(m+1)/2$ ($154$ at $m=307$). The general
+$(p+1)p/2+1=(m+1)/2$ ($154$ at $m=307$). For $(307,17)$ itself,
+the Fourier support of $\one_D$ satisfies the covering condition
+of Theorem~\ref{thm:m10_orbit}: the nonzero support $T$ of
+$\widehat{\one_D}$ in characteristic $17$ has
+$|T|=153=(m-1)/2>T_{\max}(307,17)=150$ (here $d=3$), is
+$17$-invariant, and
+$\{0\}\cup T\cup(2\cdot T+T)=\Z/307\Z$ by exact set counting [V5].
+Hence the obstruction is the dimension $(m+1)/2$ of the ambient
+cyclic code, not the vector $\one_D$. The general
 $M=2m$, $\operatorname{ord}_m(p)=3$ case needs a conceptual
 obstruction, not enumeration [S1]--[S3].
 \end{remark}
@@ -2385,13 +2516,29 @@ $\rho_\ell$ fixes $b^2\in k$. Composing the first $r$ of these
 conjugates, for $r=0,1,2$, gives automorphisms, fixing $K$ and
 diagonal by signs on the $\sigma(w_s)$,
 sending $T_i$ to $\lambda^{(r)}T_{i+r\delta}$ with
-$\lambda^{(r)}=b^{2r}\in k^\times$. In the coefficient comparison the
-relevant terms $(\lambda^{(r)})^2D_{i+r\delta}^2$ are therefore
-nonzero $k$-multiples of the three squared pole differences, which
-are linearly independent over $k$ by their distinct poles. The
-subtraction argument is thus over $k$ and gives the same
-contradiction. Step~5 now applies by the displayed covering
-identity.
+$\lambda^{(r)}=b^{2r}\in k^\times$. In the coefficient comparison at
+a fixed coordinate $\sigma(w_s)$, write $u,v\in K$ for the
+coefficients of $T_i,T_i^{-1}$ as in Step~4 of
+Theorem~\ref{thm:m10_orbit}. For $r=0,1,2$ the comparison gives
+$u+(\lambda^{(r)})^2D_{i+r\delta}^2v\in k$, the right-hand side being
+$-4\eta_r\lambda^{(r)}c_{s-2(i+r\delta)}$ after the same reindexing,
+with sign $\eta_r=\pm1$. Subtracting the case $r=0$ yields
+$((\lambda^{(r)})^2D_{i+r\delta}^2-(\lambda^{(0)})^2D_i^2)v
+=\kappa_r\in k$ for $r=1,2$, where $\kappa_r\in k$ because
+$\lambda^{(r)}\in k^\times$, $\eta_r=\pm1$ and
+$c_{s-2(i+r\delta)}\in k$. If $v\ne0$ and $\kappa_1=0$, this forces
+$(\lambda^{(1)})^2D_{i+\delta}^2-D_i^2=0$, since $\lambda^{(0)}=1$; if
+$\kappa_1\ne0$, eliminating $v$ gives
+$\kappa_2((\lambda^{(1)})^2D_{i+\delta}^2-D_i^2)
+-\kappa_1((\lambda^{(2)})^2D_{i+2\delta}^2-D_i^2)=0$, where
+$D_{i+2\delta}^2$ has coefficient $-\kappa_1(\lambda^{(2)})^2\ne0$.
+Either relation contradicts the $k$-linear independence of
+$D_i^2,D_{i+\delta}^2,D_{i+2\delta}^2$, whose poles are distinct since
+$\delta\ne0$ in $\Z/9\Z$ gives three distinct indices
+$i,i+\delta,i+2\delta$. Hence $v=0$ for every coordinate, so
+$T_i^{-1}\in K$, the same impossibility as in
+Theorem~\ref{thm:m10_orbit}. Step~5 now applies by the displayed
+covering identity.
 \end{proof}
 
 
@@ -2481,11 +2628,27 @@ fixes $b^2\in k$. Composing the first $r$ of these conjugates, for
 $r=0,1,2$, gives $K$-fixing automorphisms, diagonal by signs on the
 $\sigma(w_s)$, sending $T_i$ to $\lambda^{(r)}T_{i+r\delta}$ with
 $\lambda^{(r)}=b^{2r}\in k^\times$; these $\lambda^{(r)}$ play the
-role of the $\lambda_l$ in Theorem~\ref{thm:m10_orbit}. Hence the
-three coefficients $(\lambda^{(r)})^2D_{i+r\delta}^2$, $r=0,1,2$, are
-nonzero $k$-multiples of squared pole differences with distinct
-poles, so are linearly independent over $k$; the same subtraction,
-now with ratios in $k$, forces $T_i^{-1}\in K$.
+role of the $\lambda_l$ in Theorem~\ref{thm:m10_orbit}. In the
+coefficient comparison at a fixed coordinate $\sigma(w_s)$, write
+$u,v\in K$ for the coefficients of $T_i,T_i^{-1}$ as in Step~4 of
+Theorem~\ref{thm:m10_orbit}. For $r=0,1,2$ the comparison gives
+$u+(\lambda^{(r)})^2D_{i+r\delta}^2v\in k$, the right-hand side being
+$-4\eta_r\lambda^{(r)}c_{s-2(i+r\delta)}$ after the same reindexing,
+with sign $\eta_r=\pm1$. Subtracting the case $r=0$ yields
+$((\lambda^{(r)})^2D_{i+r\delta}^2-(\lambda^{(0)})^2D_i^2)v
+=\kappa_r\in k$ for $r=1,2$, where $\kappa_r\in k$ because
+$\lambda^{(r)}\in k^\times$, $\eta_r=\pm1$ and
+$c_{s-2(i+r\delta)}\in k$. If $v\ne0$ and $\kappa_1=0$, this forces
+$(\lambda^{(1)})^2D_{i+\delta}^2-D_i^2=0$, since $\lambda^{(0)}=1$; if
+$\kappa_1\ne0$, eliminating $v$ gives
+$\kappa_2((\lambda^{(1)})^2D_{i+\delta}^2-D_i^2)
+-\kappa_1((\lambda^{(2)})^2D_{i+2\delta}^2-D_i^2)=0$, where
+$D_{i+2\delta}^2$ has coefficient $-\kappa_1(\lambda^{(2)})^2\ne0$.
+Either relation contradicts the $k$-linear independence of
+$D_i^2,D_{i+\delta}^2,D_{i+2\delta}^2$, whose poles are distinct: the
+indices are distinct because $\delta\ne0$ and, $m$ being odd,
+$2\delta\ne0$ in $\Z/m\Z$. Hence $v=0$ for every coordinate, forcing
+$T_i^{-1}\in K$.
 The remaining steps of Theorem~\ref{thm:m10_orbit} apply verbatim.
 \end{proof}
 
@@ -2640,7 +2803,7 @@ following exact integer checks from the repository root:
 The script checks the norm tables, support saturation at period $14$
 and the two composite examples. The field argument is proved above.
 
-{\raggedright For Corollary~\ref{cor:m10_all}, run \texttt{verify\_paper5\_m10\_orbit.py} in the same directory. The rotation check is \texttt{verify\_paper5\_rotation.py}. For Remark~\ref{rem:singer_obstruction} and Remark~\ref{rem:sieve_sharpness}, run \texttt{verify\_paper5\_singer\_obstruction.py} (checks [S1]--[S4]). The computations below use exact arithmetic over $\F_p$ or explicit
+{\raggedright For Corollary~\ref{cor:m10_all}, run \texttt{verify\_paper5\_m10\_orbit.py} in the same directory. The rotation check is \texttt{verify\_paper5\_rotation.py}. For Remark~\ref{rem:singer_obstruction} and Remark~\ref{rem:sieve_sharpness}, run \texttt{verify\_paper5\_singer\_obstruction.py} (checks [S1]--[S4]). For Theorem~\ref{thm:m11_vosper} and Corollary~\ref{cor:m11_safe_and_29}, run \texttt{verify\_paper5\_m11\_vosper.py} (checks [V1]--[V5], including the Singer covering check [V5] used in Remark~\ref{rem:singer_obstruction}). The computations below use exact arithmetic over $\F_p$ or explicit
 extensions $\F_{p^d}$. The accompanying scripts are
 \texttt{verify\_paper5.py}, \texttt{verify\_paper5\_extra.py},
 \texttt{verify\_paper5\_m2\_ind.py}, \texttt{free2A\_scan3.py}
@@ -2692,6 +2855,12 @@ manuscript, 2026.
 K. Nishioka,
 \emph{Mahler Functions and Their Applications},
 Kluwer, 1996.
+
+\bibitem{Vosper1964}
+F.~J. Vosper,
+The critical pairs of subsets of a group of prime order,
+\emph{Journal of the London Mathematical Society} \textbf{39}
+(1964), 200--204.
 
 \end{thebibliography}
 
