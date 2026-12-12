@@ -22,13 +22,13 @@
 \newcommand{\Fbar}{\overline{\mathbb{F}}}
 \newcommand{\ord}{\operatorname{ord}}
 
-\title[Witt-Carry Rigidity, Non-$3$-Automaticity, and $R_{3,m}\ge 4$]{Witt-Carry Rigidity in $W_2(\mathbb{F}_3)[[x]]$, Non-$3$-Automaticity of Order-$3$ Additive Bases, and $R_{3,m}\ge 4$}
+\title[Witt-Carry Rigidity and Non-$3$-Automaticity]{Witt-Carry Rigidity in $W_2(\mathbb{F}_3)[[x]]$ and Non-$3$-Automaticity of Order-$3$ Additive Bases}
 \author{Michael Kuwahara}
 \date{December 2026}
 
 \begin{document}
 \begin{abstract}
-For $A\subseteq\N$, let $R_{3,A}(n):=|\{\{a_1\le a_2\le a_3\}\subset A:a_1+a_2+a_3=n\}|$ and $f_A(x)=\sum_{a\in A}x^a\in\Z[[x]]$. Under $R_{3,A}(n)\equiv 1\pmod 3$ ($n\ge n_0$), $f_A$ satisfies the Witt-carry equation $\delta_3(f_A)+f_A(x^2)f_A(x)+f_A(x^3)\equiv\frac{2}{1-x}+2P_0(x)\pmod 3$ in $W_2(\F_3)[[x]]$, where $\delta_3(f):=(f(x)^3-f(x^3))/3$. We prove: (A) $A$ is non-periodic, hence $f_A(z)$ has $|z|=1$ as a natural boundary and is transcendental over $\C(z)$, with zero-branching and tightness of the $(C_0)$ section; (B) any $3$-DFAO yields an Artin--Schreier system $W=NW^{(3)}+B$ ($N=M(x^3)$), Krylov elimination gives $f_A(x^2)\in\Fbar_3(x,V,W)$ unconditionally, proving non-$3$-automaticity for all $s\le 2$, all $\det N=cx^k$, and all $\F_3(x)$-independent $3$-kernels under polar saturation; (C) tightness of linear independence via $g_{\mathrm{Teich}}=(v_0+w_0)-3(v_0\odot w_0)$; and (D) $R_{3,m}\ge 4$ for all $m\ge 142{,}587$ (computer-free SOS proof, formalized in Lean~4) and the universal quasi-Sidon law $\Delta_2\le(\sqrt{6}-2)/4$, $p_{2,3}\le 25/72$.
+For $A\subseteq\N$, let $R_{3,A}(n):=|\{\{a_1\le a_2\le a_3\}\subset A:a_1+a_2+a_3=n\}|$ and $f_A(x)=\sum_{a\in A}x^a\in\Z[[x]]$. Under $R_{3,A}(n)\equiv 1\pmod 3$ ($n\ge n_0$), $f_A$ satisfies the Witt-carry equation $\delta_3(f_A)+f_A(x^2)f_A(x)+f_A(x^3)\equiv\frac{2}{1-x}+2P_0(x)\pmod 3$ in $W_2(\F_3)[[x]]$, where $\delta_3(f):=(f(x)^3-f(x^3))/3$. We prove: (A) $A$ is non-periodic, hence $f_A(z)$ has $|z|=1$ as a natural boundary and is transcendental over $\C(z)$, with zero-branching and tightness of the $(C_0)$ section; (B) any $3$-DFAO yields an Artin--Schreier system $W=NW^{(3)}+B$ ($N=M(x^3)$), Krylov elimination gives $f_A(x^2)\in\Fbar_3(x,V,W)$ unconditionally, proving non-$3$-automaticity for all $s\le 2$, all $\det N=cx^k$, and all $\F_3(x)$-independent $3$-kernels under polar saturation; (C) tightness of linear independence via $g_{\mathrm{Teich}}=(v_0+w_0)-3(v_0\odot w_0)$. The finite-group consequences $R_{3,m}\ge4$ and the quasi-Sidon law are proved in the companion finite-group manuscript \cite{KuwaharaPaper9}.
 \end{abstract}
 \maketitle
 
@@ -82,13 +82,6 @@ For any $v_0,w_0\in\{0,1\}[[x]]$, $g_{\mathrm{Teich}}:=[v_0+w_0]\in W_2(\F_3)[[x
 \]
 \end{theorem}
 
-For $A\subseteq\Z/m\Z$ ($|A|=k$), put $R_{3,m}:=\min\{\max_n R_{3,A}(n):R_{3,A}\ge 1\}$, $\Delta_2(A):=\frac{\sum_n r_2(n)^2-(2k^2-k)}{4k^2}\ge 0$, and $p_{2,3}(A):=\frac{1}{m}|\{n:R_{3,A}(n)\in\{2,3\}\}|$.
-
-\begin{theorem}[Theorem D]\label{thm:D}
-\textup{(D1)} For every integer $m\ge 142{,}587$, $R_{3,m}\ge 4$.
-\textup{(D2)} Any family of order-$3$ bases $A_m\subseteq\Z/m\Z$ ($m\to\infty$, or $A\subseteq\N$ in Abel density) with $1\le R_{3,A}\le 4$ eventually satisfies $\limsup\Delta_2\le(\sqrt{6}-2)/4\approx 0.11237$ and $\limsup p_{2,3}\le 25/72\approx 0.34722$.
-\end{theorem}
-
 \section{Proofs}
 
 \begin{proof}[Proof of Proposition~\ref{prop:witt}]
@@ -125,22 +118,12 @@ and $\delta_3(x^rh(x^3))=x^{3r}\delta_3(h)(x^3)$, every $\delta_3(f_r)$ and $f(x
 In $\Z/9\Z$, $[a+b]\equiv(a+b)-3ab\pmod 9$ for $a,b\in\{0,1\}$, so $g_{\mathrm{Teich}}\equiv(v_0+w_0)-3(v_0\odot w_0)\pmod 9$. Using $\delta_3(A-3B)\equiv\delta_3(A)+B(x^3)\pmod 3$ and \eqref{eq:witt-add} gives the result.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:D}]
-\textbf{(D1)} Assume $A\subseteq\Z/m\Z$ ($|A|=k\ge 1$) has $1\le R_{3,A}(n)\le 3$ for all $n$ (so $1\le k<m$). From $R_{3,A}=u_3+u_{2,1}+u_{1,1,1}$ and $r_3=6u_3+3u_{2,1}+u_{1,1,1}$,
-\begin{multline*}
-  36R_{3,A}(n)^2-r_3(n)^2=(3u_{2,1}+5u_{1,1,1})(12u_3+9u_{2,1}+7u_{1,1,1}) \\
-  \ge 27u_{2,1}(n)+35u_{1,1,1}(n),
-\end{multline*}
-and summing gives $36\sum R_{3,A}^2\ge\sum r_3^2+27k^2+8k$. Setting $Z_\xi:=|\sum_{a\in A}e^{-2\pi i\xi a/m}|^2$, Parseval yields $S_2:=\sum_{\xi\neq 0}Z_\xi=k(m-k)$, $S_4:=\sum_{\xi\neq 0}Z_\xi^2=m\sum r_2^2-k^4\ge m(2k^2-k)-k^4$, and $m\sum r_3^2=k^6+\sum_{\xi\neq 0}Z_\xi^3\ge k^6+S_4^2/S_2$ (Cauchy--Schwarz). Meanwhile $\sum R_{3,A}^2\le 4\sum R_{3,A}-3m=\frac{2}{3}k(k+1)(k+2)-3m$. Clearing $36m^2k(m-k)$ gives $kmQ(m,k)\le 0$, where $Q(m,k):=108m^2-k(20k^2+49k+147)m+k^2(k^4-4k^3+26k^2+45k+40)$. Yet for all integers $m\ge 142{,}587$ and $k\ge 1$:
-if $k=115+u\ge 115$, $432Q=(216m-k(20k^2+49k+147))^2+k^2(32u^4+11032u^3+1269791u^2+49034364u+27434556)>0$;
-if $k=114-v\le 114$ and $m=142{,}587+w$, $Q=v^2(v^2-340v+38543)^2+v^2(1313040+61961k)+494782593v+472374+w(108w+30798792-k(20k^2+49k+147))>0$ (since $k(20k^2+49k+147)\le 30{,}284{,}442<30{,}798{,}792$), a contradiction.
-
-\textbf{(D2)} Under $1\le R_{3,A}\le 4$, $(R_{3,A}-1)(R_{3,A}-4)=-2\cdot\mathbf{1}_{R_{3,A}\in\{2,3\}}$ gives $M_2\le 5\lambda-4-2p_{2,3}$, whereas $S_4=m(2k^2-k+4\Delta_2k^2)-k^4$ gives $M_2\ge\lambda^2+\frac{2}{3}(1+2\Delta_2)^2\lambda-o(1)$ (and identically in Abel density over $\N$ \cite{KuwaharaPaper7}). Comparing bounds yields
-\[
-  \tfrac{25}{36}-\big(\lambda-\tfrac{13}{6}\big)^2-2p_{2,3}-\tfrac{8}{3}\Delta_2(1+\Delta_2)\lambda+o(1)\ge 0\implies \limsup p_{2,3}\le\tfrac{25}{72},
-\]
-and $-(\lambda-2)^2+(1-\frac{2}{3}(1+2\Delta_2)^2)\lambda-2p_{2,3}+o(1)\ge 0\implies\limsup(1+2\Delta_2)^2\le\tfrac{3}{2}$, i.e., $\limsup\Delta_2\le(\sqrt{6}-2)/4$.
-\end{proof}
+\begin{remark}[Finite-group consequences]
+The order-$3$ threshold $R_{3,m}\ge4$ for $m\ge142{,}587$ and the
+quasi-Sidon law are proved in the companion finite-group manuscript
+\cite{KuwaharaPaper9}; the present paper retains only the Witt--Carry and
+automaticity analysis.
+\end{remark}
 
 \begin{thebibliography}{9}
 \bibitem{Carlson1921} F.~Carlson, \emph{\"Uber Potenzreihen mit ganzzahligen Koeffizienten}, Math.\ Z.\ \textbf{9} (1921), 1--13.
@@ -149,5 +132,7 @@ and $-(\lambda-2)^2+(1-\frac{2}{3}(1+2\Delta_2)^2)\lambda-2p_{2,3}+o(1)\ge 0\imp
 \bibitem{KuwaharaPaper4} M.~Kuwahara, \emph{Differential hypertranscendence of order-$2$ additive bases}, \texttt{Erdos28/paper4}, 2026.
 \bibitem{KuwaharaPaper5} M.~Kuwahara, \emph{Periodic Mahler coefficients and the free-$2A$ system}, \texttt{Erdos28/paper5}, 2026.
 \bibitem{KuwaharaPaper7} M.~Kuwahara, \emph{Laguerre polar excision and higher-order additive bases}, \texttt{Erdos28/paper7}, 2026.
+
+\bibitem{KuwaharaPaper9} M.~Kuwahara, \emph{The Master Laguerre Theorem and ordered representation bounds in finite abelian groups}, \texttt{Erdos28/paper9/paper9.tex}, 2026.
 \end{thebibliography}
 \end{document}
