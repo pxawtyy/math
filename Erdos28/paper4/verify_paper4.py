@@ -240,10 +240,17 @@ print("    (D0..D3) total degree <=2, coef deg <=10: rank %d/%d" % (r, c))
 print("[5] Q -> Z -> F_p reduction (C(z) corollary)")
 q = 3
 coeffs = [36, -24]  # P = Y3^2 - z Y4  ->  Ptilde = 36 Z3^2 - 24 z Z4
-v = min(next(k for k in range(50) if c % q ** k != 0) for c in [abs(c) for c in coeffs])
-red = [(c // q ** v) % q for c in coeffs]
+def _vp_int(c, p=q):
+    c = abs(c); t = 0
+    while c % p == 0:
+        c //= p; t += 1
+    return t
+v = min(_vp_int(c) for c in coeffs)
+qcoeffs = [c // q ** v for c in coeffs]
+red = [c % q for c in qcoeffs]
+assert v == 1 and qcoeffs == [12, -8] and red == [0, 1] and any(red)
 print("    P = Y3^2 - z Y4 ; tildeP = 36 Z3^2 - 24 z Z4 ; v_3 = %d" % v)
-print("    tildeQ mod 3 coefficients (Z3^2, z Z4):", red, "-> nonzero:", any(red))
+print("    Q = 12 Z3^2 - 8 z Z4 ; tildeQ mod 3 coefficients (Z3^2, z Z4):", red, "-> z Z4 != 0:", any(red))
 
 # (6) symbolic recursion of the rationality obstruction (m = 1 case)
 print("[6] rationality obstruction: negative coefficients c_{-k} (sympy)")
@@ -357,7 +364,24 @@ try:
     rhsB = sp.Poly(sp.expand((-Yr / ee)**2 * QN2(xx, Yr, q0, q1)), Yr)
     eqsB = [sp.simplify(lhsB.nth(k) - rhsB.nth(k)) for k in range(5)]
     assert sp.simplify(eqsB[3]) == -q1 / ee**2
-    print("    Lemma B: N=1,2 ansatz forces q1=0 and R^2=2 eps^2 R(x^2): OK")
+    a0, a0s = sp.symbols("a0 a0s")
+    lhs1 = sp.Poly(sp.expand((Rr - Yr**2) / ee + a0s), Yr)
+    rhs1 = sp.Poly(sp.expand((-Yr / ee) * (Yr + a0)), Yr)
+    assert sp.simplify(lhs1.nth(1) - rhs1.nth(1)) == a0 / ee
+    assert sp.simplify(lhs1.nth(2) - rhs1.nth(2)) == 0
+    print("    Lemma B: N=1,2 ansatz coefficient checks: OK")
+
+    cc, uu0 = sp.symbols("C U0")
+    for qv in (3, 5):
+        alpha1 = -Yv[0] / (ee * xx)
+        alpha2 = alpha1 / (2 * xx)
+        SCexpr = (alpha2**qv * cc + (-1 / (4 * ee * xx**2))**qv) / alpha1**(2 * qv)
+        assert sp.simplify((2 / ee)**qv * Yv[0]**(2 * qv) * (-2**qv * SCexpr)
+                           + Yv[0]**qv * (-2**qv * cc) - 1) == 0
+        SUexpr = ((2 * xx)**(-qv) * uu0 + (2 * xx * Yv[0])**(-qv)) / alpha1**qv
+        assert sp.simplify((2 / ee)**qv * Yv[0]**(2 * qv) * (-SUexpr)
+                           + Yv[0]**qv * (-uu0) - 1) == 0
+    print("    Reduction to eq:D1 (m=1 and m>=2, q=3,5): OK")
 except Exception as e:
     print("    sympy part failed:", repr(e))
 
