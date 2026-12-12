@@ -2391,6 +2391,501 @@ Whenever $R_{h,A}(n) = 1$ (Abel density $2/3 - o(1)$), we have $R^{(-)}(n) \in \
 $R^{(-)}(n)^2 = 1$, giving $\mathbb{E}_{\mathrm{Abel}}[R^{(-)}(n)^2] \ge 2/3 - o(1)$ and~(2).
 \end{proof}
 
+\begin{theorem}[$L^4$ Binomial Slice Laws \& Rademacher $H^4$ Explosion]\label{thm:slice_l4_rademacher}
+Let $h \ge 2$ and $A \subseteq \mathbb{N}$ be an infinite set. For any bipartition
+$A = A_1 \sqcup A_2$, let $R^{(j)}(n)$ count unordered $h$-subsets of $A$ summing to $n$
+with $j$ elements in $A_1$, and set $R^{(-)}(n) := \sum_{j=0}^h (-1)^j R^{(j)}(n)$.
+\begin{enumerate}
+  \item \emph{Alternating $L^4$ Identity \& Cumulant Sign Dichotomy:}
+        Suppose $h \ge 4$ and $1 \le R_{h,A}(n) \le 4$ ($n \ge n_0$) with $\lambda_h(r) = 2 + o(1)$
+        and $R_{h,A}(n) \in \{1, 4\}$ away from an Abel-null set. Let
+        $q_4 := \mathbb{P}_{\mathrm{Abel}}(|R^{(-)}(n)| = 4 \mid S_4)$. Then
+        \[
+          \mathbb{E}_{\mathrm{Abel}}\bigl[R^{(-)}(n)^4\bigr]
+          \;=\; 4\,\mathbb{E}_{\mathrm{Abel}}\bigl[R^{(-)}(n)^2\bigr] - 2 + 64 q_4 + o(1).
+        \]
+        Consequently, if $q_4 = 0$ then the centered fourth cumulant satisfies
+        $\kappa_4(R^{(-)}) := \mathbb{E}[R^{(-)^4}] - 3(\mathbb{E}[R^{(-)^2}])^2 \le -2/3 + o(1) < 0$
+        throughout $\mathbb{E}[R^{(-)^2}] \in [2/3, 2]$, whereas at the Rademacher level
+        $\mathbb{E}[R^{(-)^2}] = 2$ we have $\kappa_4(R^{(-)}) = 64 q_4 - 6 + o(1)$,
+        which changes sign at the exact threshold $q_4 = 3/32$.
+  \item \emph{Unsigned Slice $L^4$ Floor:}
+        Under the same hypotheses, letting $p_{3,1}$ and $p_4$ denote the conditional Abel
+        densities on $S_4$ of slice partitions $(3,1)$ and $(4)$,
+        \[
+          \mathbb{E}_{\mathrm{Abel}}\!\left[\sum_{j=0}^h R^{(j)}(n)^4\right]
+          \;=\; 7\,\mathbb{E}_{\mathrm{Abel}}\!\left[\sum_{j=0}^h R^{(j)}(n)^2\right]
+                - 12 + 12 p_{3,1} + 56 p_4 + o(1)
+          \;\ge\; 2 + \frac{14}{3}\,\mathbb{E}_{\mathrm{Abel}}[C_{\mathrm{same}} \mid S_4] - o(1).
+        \]
+  \item \emph{Exact Rademacher $4$-Wave Sign Flip:}
+        Let $\epsilon = (\epsilon_a)_{a \in A}$ be i.i.d.\ uniform on $\{-1, +1\}$ and set
+        $R_\epsilon(n) := \sum_{T \in \binom{A}{h},\; \Sigma T = n} \prod_{a \in T} \epsilon_a$.
+        Then for \emph{every} $n \in \mathbb{N}$ (with no disjointness or regularity hypothesis),
+        \[
+          \mathbb{E}_\epsilon\bigl[R_\epsilon(n)^2\bigr] = R_{h,A}(n),
+          \qquad
+          \mathbb{E}_\epsilon\bigl[R_\epsilon(n)^4\bigr] = 3 R_{h,A}(n)^2 - 2 R_{h,A}(n) + 24 Q_4(n),
+        \]
+        where $Q_4(n) \ge 0$ counts unordered $4$-tuples $\{T_1, T_2, T_3, T_4\}$ of distinct
+        representations of $n$ with empty symmetric difference $T_1 \triangle T_2 \triangle T_3 \triangle T_4 = \emptyset$.
+        In the extremal $K = 4$ regime ($R_{h,A} \in \{1, 4\}$, $\lambda_h = 2$), this forces
+        an unconditional $4$-wave cumulant sign flip:
+        \[
+          \mathbb{E}_\epsilon\mathbb{E}_{\mathrm{Abel}}\bigl[R_\epsilon^4\bigr]
+          - 3\Bigl(\mathbb{E}_\epsilon\mathbb{E}_{\mathrm{Abel}}\bigl[R_\epsilon^2\bigr]\Bigr)^2
+          \;=\; 2 + 8\,\mathbb{E}_{\mathrm{Abel}}[Q_4 \mid S_4] + o(1) \;\ge\; 2 - o(1) \;>\; 0
+        \]
+        (in contrast to $\kappa_4(R_{h,A} - 2) = -6 < 0$).
+  \item \emph{Exact Rademacher $H^4$ Kurtosis Explosion (Zero Regularity, Zero Pole Subtraction):}
+        Let $R_\epsilon(z) := \sum_{n \ge 0} R_\epsilon(n) z^n$. For every $r \in (0, 1)$,
+        \[
+          \mathbb{E}_\epsilon\bigl[\|R_\epsilon(r e^{i\theta})\|_{H^2(\mathbb{T})}^2\bigr]
+          = e_h(r^{2A}),
+          \qquad
+          \mathbb{E}_\epsilon\bigl[\|R_\epsilon(r e^{i\theta})\|_{H^4(\mathbb{T})}^4\bigr]
+          \;\ge\; \binom{2h}{h}^2 e_{2h}(r^{2A}),
+        \]
+        where $e_k(r^{2A}) := \sum_{U \in \binom{A}{k}} r^{2\Sigma U}$. Since
+        $\max_{a \in A} r^{2a} / f_A(r^2) \to 0$ as $r \to 1^-$ for every infinite $A$,
+        $e_{2h}(r^{2A}) / e_h(r^{2A})^2 \to \binom{2h}{h}^{-1}$, yielding
+        \[
+          \liminf_{r \to 1^-}
+          \frac{\mathbb{E}_\epsilon\bigl[\|R_\epsilon(r e^{i\theta})\|_{H^4(\mathbb{T})}^4\bigr]}
+               {\Bigl(\mathbb{E}_\epsilon\bigl[\|R_\epsilon(r e^{i\theta})\|_{H^2(\mathbb{T})}^2\bigr]\Bigr)^2}
+          \;\ge\; \binom{2h}{h} \;\sim\; \frac{4^h}{\sqrt{\pi h}}.
+        \]
+\end{enumerate}
+All identities and exact rational bounds are certified in pure integer/$\mathbb{Q}$ arithmetic
+by \texttt{verify\_slice\_l4\_rademacher.py} (\texttt{[S4-1]}--\texttt{[S4-5]}).
+\end{theorem}
+
+\begin{proof}
+For~(1), on $S_1$ (density $2/3$) we have $R^{(-)}(n)^2 = R^{(-)}(n)^4 = 1$, while on $S_4$
+(density $1/3$) we have $|R^{(-)}(n)| \in \{0, 2, 4\}$ with conditional probabilities
+$(q_0, q_2, q_4)$. Thus $\mathbb{E}[R^{(-)^2}] = \frac{2}{3} + \frac{1}{3}(4 q_2 + 16 q_4)$
+and $\mathbb{E}[R^{(-)^4}] = \frac{2}{3} + \frac{1}{3}(16 q_2 + 256 q_4) = 4\mathbb{E}[R^{(-)^2}] - 2 + 64 q_4$.
+When $q_4 = 0$, $\kappa_4(R^{(-)}) = -3(x - 2/3)^2 - 2/3 \le -2/3$ for all $x = \mathbb{E}[R^{(-)^2}]$.
+For~(2), direct inspection of the five integer partitions of $4$ gives
+$\sum_j R^{(j)}(n)^4 = 7\sum_j R^{(j)}(n)^2 - 24 + 36\cdot\mathbf{1}_{(3,1)} + 168\cdot\mathbf{1}_{(4)}$
+on $S_4$; averaging with weight $2/3$ on $S_1$ (where $1 - 7 = -6$) and $1/3$ on $S_4$, and
+substituting $\mathbb{E}[\sum_j R^{(j)^2}] = 2 + \frac{2}{3}\mathbb{E}[C_{\mathrm{same}} \mid S_4]$
+from Theorem~\ref{thm:slice_variance}, yields~(2).
+
+For~(3), write $\chi(T) := \prod_{a \in T} \epsilon_a$. Distinct subsets $T_1 \neq T_2$ have
+non-empty symmetric difference, so $\mathbb{E}_\epsilon[\chi(T_1)\chi(T_2)] = \mathbf{1}_{T_1 = T_2}$,
+giving $\mathbb{E}_\epsilon[R_\epsilon(n)^2] = R_{h,A}(n)$. Expanding $R_\epsilon(n)^4$,
+$\mathbb{E}_\epsilon[\prod_{i=1}^4 \chi(T_i)] = 1$ if and only if
+$T_1 \triangle T_2 \triangle T_3 \triangle T_4 = \emptyset$; paired quadruples contribute
+$R + 3R(R - 1) = 3R^2 - 2R$, and each unordered $4$-tuple of distinct representations with
+empty symmetric difference contributes $4! = 24$, proving~(3).
+
+For~(4), Parseval gives $\|R_\epsilon(re^{i\theta})\|_{H^2(\mathbb{T})}^2 = \sum_n R_\epsilon(n)^2 r^{2n}$
+and $\|R_\epsilon(re^{i\theta})\|_{H^4(\mathbb{T})}^4 = \sum_m ((R_\epsilon * R_\epsilon)(m))^2 r^{2m}$.
+Taking $\mathbb{E}_\epsilon$ in $H^2$ yields $\sum_n R_{h,A}(n) r^{2n} = e_h(r^{2A})$.
+In $H^4$, expanding
+\[
+  (R_\epsilon * R_\epsilon)(m)
+  = \sum_{\substack{T_1, T_2 \in \binom{A}{h} \\ \Sigma T_1 + \Sigma T_2 = m}} \chi(T_1 \triangle T_2)
+  = \sum_{U \subseteq A} c(m; U)\,\chi(U)
+\]
+and using orthonormality of $\{\chi(U)\}_{U \subseteq A}$, we have
+$\mathbb{E}_\epsilon[((R_\epsilon * R_\epsilon)(m))^2] = \sum_U c(m; U)^2$. Restricting to
+$|U| = 2h$ (disjoint pairs $T_1 \cap T_2 = \emptyset$, $T_1 \cup T_2 = U$, $\Sigma U = m$),
+every such $U$ has exact multiplicity $c(m; U) = \binom{2h}{h}$. Summing against $r^{2m}$
+gives $\mathbb{E}_\epsilon[\|R_\epsilon\|_{H^4}^4] \ge \binom{2h}{h}^2 e_{2h}(r^{2A})$.
+Since $f_A(r^2) \to \infty$ as $r \to 1^-$ while $\sup_{a \in A} r^{2a} \le 1$, Newton's
+identities imply $e_k(r^{2A}) = \frac{1}{k!} f_A(r^2)^k (1 - o(1))$ for every fixed $k$, whence
+$e_{2h}(r^{2A}) / e_h(r^{2A})^2 \to \binom{2h}{h}^{-1}$ and the ratio lower bound $\binom{2h}{h}$ follows.
+\end{proof}
+
+\section{Permanent--Shift Master Inequality, Multi-Harmonic Excision, and Elimination of Barrier~XXI}
+\label{sec:perm_shift_mh}
+
+In this section we replace the superpolynomial Regime~I chain
+(\textsf{S1-Sharp} $\to$ \textsf{UFD} $\to$ \textsf{WSE} $\to$ \textsf{BSG/Sanders})
+by a four-line exact non-asymptotic inequality coupling arbitrary frequency shifts to
+the representation ceiling $R_{h,A}(n) \le K$. This upgrades all Regime~I bounds from
+superpolynomial $\exp(\pm c h^{1/4})$ to sharp exponential $2^{\pm h}$, lowers the
+unconditional major-arc closure threshold from $h \ge 108$ to $h \ge 10$ (and $h \ge 4$
+off major arcs), and extends to arbitrary fixed $K \ge 1$. Coupling this inequality with
+a five-line Multi-Harmonic Excision principle then eliminates every finite-dimensional
+Bohr, piecewise-Bohr, tensor-product, and block-localized realization of Regime~II
+(including unbalanced Cantor blocks) without any cell-balance or regularity hypothesis.
+
+\subsection{The Exact Permanent--Shift Master Inequality}
+
+For a finite subset $A$ of a finite abelian group $G$ of order $N$, write
+$f_A(\xi) := \sum_{a \in A} e^{-2\pi i \xi(a)}$,
+$\gamma_A(\xi) := f_A(\xi)/|A|$, and $Z_A(\xi) := |f_A(\xi)|^2 / |A|$.
+For an infinite set $A \subseteq \mathbb{N}$ and $r \in (0,1)$, write
+$f(r e^{2\pi i \xi}) := \sum_{a \in A} r^a e^{2\pi i a \xi}$,
+$\gamma_r(\theta) := f(r^2 e^{2\pi i \theta}) / f(r^2)$, and
+$Z_r(\xi) := |f(r e^{2\pi i \xi})|^2 / f(r^2)$.
+Throughout, $R_{h,A}(n)$ denotes the number of unordered $h$-multisets of elements of $A$
+summing to $n$.
+
+\begin{theorem}[Permanent--Shift Master Inequality (PS-1)]
+\label{thm:ps1}
+Let $h \ge 2$ and $K \ge 1$.
+\begin{enumerate}
+\item[(i)] \emph{(Finite abelian groups, exact).}
+If $A \subseteq G$ satisfies $\max_{n \in G} R_{h,A}(n) \le K$, then for every
+$h$-tuple of characters $(\alpha_1,\dots,\alpha_h) \in \widehat{G}^h$,
+\begin{equation}\label{eq:ps1_finite}
+\frac{1}{N} \sum_{\xi \in \widehat{G}} \prod_{j=1}^h Z_A(\xi + \alpha_j)
+\;\le\;
+K \cdot \operatorname{perm}\!\Big(\gamma_A(\alpha_j - \alpha_\ell)\Big)_{1 \le j,\ell \le h}.
+\end{equation}
+\item[(ii)] \emph{(Abel weights on $\mathbb{N}$, zero radius mismatch).}
+If $A \subseteq \mathbb{N}$ satisfies $R_{h,A}(n) \le K$ for all $n \ge n_0$, then for
+every $(\alpha_1,\dots,\alpha_h) \in \mathbb{T}^h$,
+\begin{equation}\label{eq:ps1_abel}
+\int_{\mathbb{T}} \prod_{j=1}^h Z_r(\xi + \alpha_j)\,d\xi
+\;\le\;
+K \cdot \operatorname{perm}\!\Big(\gamma_r(\alpha_j - \alpha_\ell)\Big)_{1 \le j,\ell \le h}
+\;+\; O_{n_0,h}\!\big(f(r^2)^{-h}\big).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove (i); the proof of (ii) is identical upon inserting the weight $r^{2n}$ (noting
+that $|r e^{2\pi i(\xi+\alpha_j)}| = r$ for every $j$, so no radius mismatch occurs) and
+isolating the finite prefix $n < n_0$. Expand
+\[
+F_{\vec{\alpha}}(\xi) := \prod_{j=1}^h f_A(\xi + \alpha_j)
+= \sum_{n \in G} \left( \sum_{\substack{(x_1,\dots,x_h) \in A^h \\ x_1+\dots+x_h = n}}
+\prod_{j=1}^h e^{-2\pi i \alpha_j(x_j)} \right) e^{-2\pi i \xi(n)}.
+\]
+Grouping ordered $h$-tuples by their underlying unordered multiset $M = \{x_1,\dots,x_h\}$
+with element multiplicities $m_1,\dots,m_s$ ($\sum m_i = h$), the inner sum equals
+$\sum_{M : \sum M = n} (\prod m_i!)^{-1} \operatorname{perm}(M;\vec{\alpha})$, where
+$\operatorname{perm}(M;\vec{\alpha}) := \sum_{\pi \in S_h} \prod_{j=1}^h e^{-2\pi i \alpha_j(x_{\pi(j)})}$.
+By Parseval's identity, Cauchy--Schwarz over the $R_{h,A}(n) \le K$ multisets $M$ summing to $n$,
+and the elementary inequality $(\prod m_i!)^{-2} \le (\prod m_i!)^{-1}$,
+\[
+\frac{1}{N} \sum_{\xi \in \widehat{G}} \prod_{j=1}^h |f_A(\xi + \alpha_j)|^2
+\;\le\;
+K \sum_{M} \frac{1}{\prod m_i!} |\operatorname{perm}(M;\vec{\alpha})|^2.
+\]
+Since each unordered multiset $M$ arises from exactly $h!/\prod m_i!$ ordered $h$-tuples
+in $A^h$, the right-hand side equals
+\[
+\frac{K}{h!} \sum_{(x_1,\dots,x_h) \in A^h} \sum_{\pi,\sigma \in S_h}
+\prod_{j=1}^h e^{-2\pi i (\alpha_{\pi(j)} - \alpha_{\sigma(j)})(x_j)}
+= K |A|^h \sum_{\tau \in S_h} \prod_{j=1}^h \gamma_A(\alpha_j - \alpha_{\tau(j)})
+= K |A|^h \operatorname{perm}\!\big(\gamma_A(\alpha_j - \alpha_\ell)\big).
+\]
+Dividing both sides by $|A|^h$ yields \eqref{eq:ps1_finite}.
+\end{proof}
+
+\subsection{Exponential $L^\infty$ Convolution Flatness and Regime~I Closure from $h \ge 4$}
+
+For a two-block shift vector $\vec{\alpha} = (0,\dots,0,\alpha,\dots,\alpha)$ with $a$ zeros
+and $b = h - a$ copies of $\alpha$, the block permanent evaluates explicitly to
+\begin{equation}\label{eq:block_perm}
+\operatorname{perm}\!\big(\gamma(\alpha_j - \alpha_\ell)\big)
+\;=\; a!\,b!\,\Lambda_{a,b}\!\big(|\gamma(\alpha)|^2\big),
+\qquad
+\Lambda_{a,b}(\rho) := \sum_{j=0}^{\min(a,b)} \binom{a}{j}\binom{b}{j}\rho^j.
+\end{equation}
+Set $a = \lfloor h/2 \rfloor$, $b = \lceil h/2 \rceil$,
+$\varepsilon_h := \binom{h}{\lfloor h/2 \rfloor}^{-1}$, and
+$\Lambda_h(\rho) := \Lambda_{a,b}(\rho)$. Let $v_r(\xi)$ be the normalized Fourier transform
+of $X = R_{h,A} - \lambda_h$ on $\Omega_r$, so $|v_r(\xi)| = \sqrt{\lambda_h / h!}\,Z_r(\xi)^{h/2}$
+and $(|v_r|*|v_r|)(0) = \int_{\Omega_r} |v_r|^2 = \lambda_h \int_{\Omega_r} d\nu_r$,
+where $d\nu_r(\xi) := (Z_r(\xi)^h / h!)\,d\xi$.
+
+\begin{theorem}[$L^\infty$ Flatness of $|v_r|*|v_r|$ and Major-Arc Collapse (PS-2)]
+\label{thm:ps2}
+Suppose $1 \le R_{h,A}(n) \le 4$ for all $n \ge n_0$. Then:
+\begin{enumerate}
+\item[(i)] For every $\alpha \in \mathbb{T}$ separated from $0$ by $|\alpha| \gg 1-r$,
+\begin{equation}\label{eq:ps2_conv}
+\frac{(|v_r| * |v_r|)(\alpha)}{(|v_r| * |v_r|)(0)}
+\;\le\;
+\frac{4\,\varepsilon_h\,\Lambda_h\!\big(|\gamma_r(\alpha)|^2\big)}{1 - \varepsilon_h} + o_r(1).
+\end{equation}
+\item[(ii)] On every minor arc ($\gamma_r(\alpha) = o_r(1)$), the ratio \eqref{eq:ps2_conv} is at most
+$4 / \big(\binom{h}{\lfloor h/2 \rfloor} - 1\big) < 1$ for all $h \ge 4$ (and
+$(|v_r|*|v_r|)(\alpha) \le 8\varepsilon_h + o_r(1)$, at most $4\times$ its global mean $2\varepsilon_h$).
+\item[(iii)] Unconditionally over \emph{all} $\alpha \in \mathbb{T}$ with $|\alpha| \gg 1-r$
+(including every rational or irrational major arc), the Master Laguerre bound gives
+$|\gamma_r(\alpha)|^2 \le \rho_{\max}(h) + o_r(1)$ with
+$\rho_{\max}(h) := (\varepsilon_h/2 + \varepsilon_h^2/16)^{1/h} \to 1/2$, whence
+\begin{equation}\label{eq:ps2_major}
+\sup_{|\alpha| \gg 1-r} \frac{(|v_r| * |v_r|)(\alpha)}{(|v_r| * |v_r|)(0)}
+\;\le\;
+\frac{4\,\varepsilon_h\,\Lambda_h(\rho_{\max}(h))}{1 - \varepsilon_h} + o_r(1)
+\;<\; 1
+\qquad \text{for all } h \ge 10,
+\end{equation}
+with decay rate $O(\sqrt{h}\,((1 + 1/\sqrt{2})/2)^h) = O(\sqrt{h}\cdot 0.8536^h)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), Cauchy--Schwarz gives
+$\int_{\mathbb{T}} Z_r(\xi)^{h/2} Z_r(\alpha - \xi)^{h/2}\,d\xi \le
+\int_{\mathbb{T}} Z_r(\xi)^a Z_r(\alpha - \xi)^b\,d\xi$
+(an equality for even $h$, and by symmetry of $\xi \mapsto \alpha - \xi$ for odd $h$).
+Applying Theorem~\ref{thm:ps1} with $K=4$ and \eqref{eq:block_perm}, multiplying by
+$\lambda_h / h!$, and dividing by $(|v_r|*|v_r|)(0) \ge (1 - \varepsilon_h)\lambda_h - o_r(1)$
+(from the Master Laguerre lower bound) cancels $\lambda_h$ identically and yields \eqref{eq:ps2_conv}.
+For (ii), $\binom{h}{\lfloor h/2\rfloor} \ge 6 > 5$ for all $h \ge 4$.
+For (iii), the Master Laguerre inequality
+$\lambda_h^2 \sum_{\alpha \ne 0} |\gamma_r(\alpha)|^{2h} \le -(\lambda_h - 2)^2 + \varepsilon_h \lambda_h + o_r(1)$
+maximized over $\lambda_h > 0$ yields $\sup_{\alpha \ne 0} |\gamma_r(\alpha)|^{2h} \le \varepsilon_h/2 + \varepsilon_h^2/16 + o_r(1)$.
+The bound \eqref{eq:ps2_major} is certified in 30-digit interval arithmetic (\texttt{verify\_q3\_perm\_mh\_b21.py} \texttt{[V2]})
+for $10 \le h \le 40$ (at $h=10$: $\le 0.96915 < 1$; at $h=20$: $\le 0.21236$; at $h=40$: $\le 0.009602$).
+For all $h \ge 41$, using $\binom{h}{\lfloor h/2 \rfloor} \ge 2^h/(h+1)$, we have
+$\rho_{\max}(h) \le \frac{1}{2}\big(\frac{h+1}{2}(1 + \varepsilon_{41}/8)\big)^{1/h} \le 0.53855$
+and $\Lambda_h(\rho) \le (1 + \sqrt{\rho})^h$ (as the diagonal sum of $(1+\sqrt{\rho})^a(1+\sqrt{\rho})^b$),
+so $4\varepsilon_h \Lambda_h(\rho_{\max}(h))/(1-\varepsilon_h) \le 4(h+1)(0.86693)^h/(1-\varepsilon_{41}) \le 0.48150 < 1$
+and is strictly decreasing for all $h \ge 41$.
+\end{proof}
+
+\begin{theorem}[Exponential Doubling, Additive Energy Decay, and $k$-Fold Intersections (PS-3)]
+\label{thm:ps3}
+Let $h \ge 4$ and let $A \subseteq \mathbb{N}$ satisfy $R_{h,A}(n) \le K$ for all $n \ge n_0$
+(for any fixed $K \ge 1$). Let $\mathcal{S} \subseteq \Omega_r \cap \{Z_r(\xi) \in [t_1 h, t_2 h]\}$
+be any measurable spectral shell ($0 < t_1 \le t_2$) carrying $\nu_r(\mathcal{S}) > 0$. Then:
+\begin{enumerate}
+\item[(i)] \emph{(Exponential doubling).}
+$\displaystyle \frac{|\mathcal{S} + \mathcal{S}|}{|\mathcal{S}|}
+\;\ge\; \frac{\nu_r(\mathcal{S})}{K}\left(\frac{t_1}{t_2}\right)^h \binom{h}{\lfloor h/2 \rfloor} - o_r(1)$.
+\item[(ii)] \emph{(Exponential additive energy decay).}
+$\displaystyle \frac{E(\mathcal{S})}{|\mathcal{S}|^3}
+\;\le\; \frac{K}{\nu_r(\mathcal{S})}\left(\frac{t_2}{t_1}\right)^h \binom{h}{\lfloor h/2 \rfloor}^{-1} + o_r(1)$.
+\item[(iii)] \emph{($k$-fold translate intersections).}
+For any $k \ge 2$ shifts $\alpha_1,\dots,\alpha_k \in \mathbb{T}$ with pairwise minor-arc
+differences ($\gamma_r(\alpha_i - \alpha_j) = o_r(1)$ for $i \ne j$),
+\[
+\left|\bigcap_{j=1}^k (\mathcal{S} - \alpha_j)\right|
+\;\le\; K \frac{\prod_{j=1}^k a_j!}{(t_1 h)^h} + o_r(1)
+\;\sim\; K \left(\frac{2\pi h}{k}\right)^{k/2} (k e t_1)^{-h}
+\qquad \Big(\sum_{j=1}^k a_j = h,\; a_j \in \{\lfloor h/k \rfloor, \lceil h/k \rceil\}\Big).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any $\eta > 0$, the major-arc set $\mathcal{M}_\eta := \{\alpha \in \mathbb{T} : |\gamma_r(\alpha)|^2 \ge \eta\}$
+satisfies $|\mathcal{M}_\eta| = O_\eta(1-r) \to 0$ as $r \to 1^-$.
+For every $\alpha \notin \mathcal{M}_\eta$, Theorem~\ref{thm:ps1} with $a = \lfloor h/2 \rfloor$, $b = \lceil h/2 \rceil$ gives
+\[
+(\mathbf{1}_{\mathcal{S}} * \mathbf{1}_{\mathcal{S}})(\alpha)
+\;\le\; \frac{1}{(t_1 h)^h} \int_{\mathbb{T}} Z_r(\xi)^a Z_r(\alpha - \xi)^b\,d\xi
+\;\le\; \frac{K\,a!\,b!}{(t_1 h)^h}\big(1 + O_h(\eta)\big).
+\]
+Since $\nu_r(\mathcal{S}) \le \frac{(t_2 h)^h}{h!} |\mathcal{S}|$, we have
+$(t_1 h)^{-h} \le (\nu_r(\mathcal{S})\,h!)^{-1} (t_2/t_1)^h |\mathcal{S}|$, so
+$(\mathbf{1}_{\mathcal{S}} * \mathbf{1}_{\mathcal{S}})(\alpha) \le \frac{K}{\nu_r(\mathcal{S})} (t_2/t_1)^h \varepsilon_h |\mathcal{S}| (1 + O_h(\eta))$
+for all $\alpha \notin \mathcal{M}_\eta$, while $(\mathbf{1}_{\mathcal{S}} * \mathbf{1}_{\mathcal{S}})(\alpha) \le |\mathcal{S}|$ on $\mathcal{M}_\eta$.
+Integrating $\mathbf{1}_{\mathcal{S}} * \mathbf{1}_{\mathcal{S}}$ over $\mathcal{S} + \mathcal{S}$ gives (i);
+integrating $(\mathbf{1}_{\mathcal{S}} * \mathbf{1}_{\mathcal{S}})^2$ over $\mathbb{T}$ gives (ii) upon letting $r \to 1^-$ and $\eta \to 0^+$.
+Part (iii) follows identically from Theorem~\ref{thm:ps1} applied to $k$ blocks of sizes $a_1,\dots,a_k$, where the permanent equals $\prod_{j=1}^k a_j! + o_r(1)$.
+\end{proof}
+
+\begin{theorem}[Exponential Harmonic-Mean Cascade (PS-4)]
+\label{thm:ps4}
+Under the hypotheses of Theorem~\ref{thm:ps3}, let $\mathcal{S}_i \subseteq \Omega_r \cap \{Z_r(\xi) \in [t_i h, (t_i + \epsilon) h]\}$
+for $i = 1, 2, 3$ ($t_i > 0$). Then
+\begin{equation}\label{eq:ps4_cascade}
+\iint_{\mathcal{S}_1 \times \mathcal{S}_2} \mathbf{1}_{\mathcal{S}_3}(\xi_1 + \xi_2)\,d\nu_r(\xi_1)\,d\nu_r(\xi_2)
+\;\le\;
+C K \sqrt{h} \left(\frac{t_1 t_2}{(t_1 + t_2) t_3}\right)^h \left(1 + \frac{\epsilon}{t_1}\right)^h \left(1 + \frac{\epsilon}{t_2}\right)^h \nu_r(\mathcal{S}_3) + o_r(1).
+\end{equation}
+In particular, on the high-probability band $Z_r \in [0.5 h, 6 h]$, with $(\nu_r \times \nu_r)$-probability
+$1 - O(h^3) e^{-c(\epsilon) h}$ we have
+\[
+Z_r(\xi_1 + \xi_2) \;\le\; \left(\frac{1}{Z_r(\xi_1)} + \frac{1}{Z_r(\xi_2)}\right)^{-1} + \epsilon h,
+\qquad
+|v_r(\xi_1 + \xi_2)| \;\le\; \left(\frac{1}{2} + \epsilon\right)^{h/2} \sqrt{|v_r(\xi_1)|\,|v_r(\xi_2)|}.
+\]
+\end{theorem}
+
+\begin{proof}
+For $\alpha \in \mathcal{S}_3 \setminus \mathcal{M}_\eta$, applying Theorem~\ref{thm:ps1} with
+$b = \lfloor \frac{t_2}{t_1 + t_2} h \rfloor$ and $a = h - b$ bounds
+\[
+\nu_r(\mathcal{S}_1 \cap (\alpha - \mathcal{S}_2))
+\;\le\; \frac{((t_1+\epsilon)h)^h}{h!} \cdot \frac{K\,a!\,b!\,(1 + O_h(\eta))}{(t_1 h)^a (t_2 h)^b}
+\;\le\; C K \sqrt{h} \left(\frac{t_1}{t_1 + t_2}\right)^h \left(1 + \frac{\epsilon}{t_1}\right)^h.
+\]
+Multiplying by $\max_{\xi_2 \in \mathcal{S}_2} \frac{Z_r(\xi_2)^h}{h!} = \frac{((t_2+\epsilon)h)^h}{h!}$
+and integrating over $\alpha \in \mathcal{S}_3$ using $|\mathcal{S}_3| \le \frac{h!}{(t_3 h)^h} \nu_r(\mathcal{S}_3)$
+cancels $h!$ and yields \eqref{eq:ps4_cascade}. Since $\frac{t_1 t_2}{t_1 + t_2} \le \frac{1}{2}\sqrt{t_1 t_2}$
+by AM--GM, taking $t_3 > \frac{t_1 t_2}{t_1 + t_2} + \epsilon$ and summing over $O(h^3)$ shells
+proves the exponential cascade.
+\end{proof}
+
+\subsection{Multi-Harmonic Excision and Random 3-AP Rigidity of $S_4$}
+
+\begin{theorem}[Multi-Harmonic Excision (MH-1)]
+\label{thm:mh1}
+Let $A \subseteq \mathbb{N}$ satisfy $R_{h,A}(n) \le K$ for all $n \ge n_0$, and set
+$A_N := A \cap [0, N]$ (or $A \subseteq \mathbb{Z}/N\mathbb{Z}$), $Z_N(\xi) := |f_{A_N}(\xi)|^2 / |A_N|$.
+\begin{enumerate}
+\item[(i)] For every tuple $(a_1,\dots,a_L) \in \mathbb{Z}_{\ge 0}^L$ with $\sum_{\ell=1}^L \ell a_\ell \le h$,
+\begin{equation}\label{eq:mh1_moment}
+\limsup_{N \to \infty} \int_{\mathbb{T}} \prod_{\ell=1}^L Z_N(\ell \xi)^{a_\ell}\,d\xi
+\;\le\; K \prod_{\ell=1}^L (a_\ell!).
+\end{equation}
+\item[(ii)] For every integer $\ell \ge 2$, every $t > 0$, and every $\delta \in (0, 1)$, let
+$\beta_* \in (0, 1/\ell)$ be the unique solution of $\beta_* / (1 - \ell \beta_*)^\ell = \delta / t^{\ell - 1}$.
+Then
+\begin{equation}\label{eq:mh1_exp}
+E_\ell^*(t, \delta) \;:=\; (\ell - 1)\beta_* + \log(1 - \ell \beta_*) \;<\; -\beta_* \;<\; 0,
+\end{equation}
+and for any thin shell $\mathcal{S} = \{Z_N(\xi) \in [t h, (t + \epsilon) h]\}$,
+\[
+\limsup_{N \to \infty} \int_{\{\xi \in \mathcal{S} : Z_N(\ell\xi) \ge \delta Z_N(\xi)\}} \frac{Z_N(\xi)^h}{h!}\,d\xi
+\;\le\; C K \sqrt{h} \left(1 + \frac{\epsilon}{t}\right)^h \exp\!\big(h\,E_\ell^*(t,\delta)\big).
+\]
+\item[(iii)] \emph{(Random 3-AP and linear-pattern rigidity of $S_4$).}
+If $1 \le R_{h,A}(n) \le 4$ eventually and $L \ge 2$ is fixed, then for $1 - O_L(e^{-c_L h})$
+of the $L^2$-mass of $v = \widehat{R_{h,A} - 2}$, one has $|v(\ell\xi)| \le 2^{-h}|v(\xi)|$
+simultaneously for all $2 \le \ell \le L$. In particular, $S_4 := \{n : R_{h,A}(n) = 4\}$
+has exact random 3-term arithmetic progression density
+\[
+\Lambda_3(S_4) := \mathbb{E}_{x,d}\big[\mathbf{1}_{S_4}(x)\mathbf{1}_{S_4}(x+d)\mathbf{1}_{S_4}(x+2d)\big]
+\;=\; \frac{1}{27} + O(e^{-c h}),
+\]
+and every 3-point pattern $(x, x+d, x+(k+1)d)$ ($1 \le k \le L-1$) has density $\frac{1}{27} + O_k(e^{-c_k h})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), expand $\prod_{\ell=1}^L f_{A_N}(\ell \xi)^{a_\ell} = \sum_n (c^{\mathrm{dist}}(n) + c^{\mathrm{rep}}(n)) e^{2\pi i n\xi}$,
+where $c^{\mathrm{dist}}(n)$ counts ordered tuples of $\sum a_\ell$ \emph{pairwise distinct} elements of $A_N$
+satisfying $\sum_{\ell=1}^L \ell \sum_{i=1}^{a_\ell} x_i^{(\ell)} = n$. Each such tuple determines an unordered
+$(\sum \ell a_\ell)$-multiset in which the elements of multiplicity $\ell$ are uniquely identified as $\{x_i^{(\ell)}\}$,
+so each multiset arises from exactly $\prod_{\ell=1}^L a_\ell!$ distinct tuples. Padding by $h - \sum \ell a_\ell$
+fixed elements shows $c^{\mathrm{dist}}(n) \le K \prod a_\ell!$ for $n \ge n_0$, so
+$\sum_n c^{\mathrm{dist}}(n)^2 \le K (\prod a_\ell!) |A_N|^{\sum a_\ell}$. The repeated-element tuples satisfy
+$\sum c^{\mathrm{rep}}(n) = O_h(|A_N|^{\sum a_\ell - 1})$ and $c^{\mathrm{rep}}(n) \le K h!$, contributing
+$O_h(|A_N|^{-1}) \to 0$ after dividing by $|A_N|^{\sum a_\ell}$.
+
+For (ii), apply Markov's inequality to (i) with $b = \lfloor \beta_* h \rfloor$ and $a = h - \ell b$:
+Stirling's formula gives the logarithmic rate
+$E_\ell(t,\delta;\beta) = (\ell-1)\beta\log t + (\ell-1)\beta + (1-\ell\beta)\log(1-\ell\beta) + \beta\log(\beta/\delta)$,
+whose unique stationary point $\beta_* / (1-\ell\beta_*)^\ell = \delta / t^{\ell-1}$ yields \eqref{eq:mh1_exp};
+since $\log(1 - \ell\beta_*) < -\ell\beta_*$, we have $E_\ell^*(t,\delta) < -\beta_* < 0$ unconditionally.
+
+For (iii), choosing $\delta = 1/4$ (so $(Z_N(\ell\xi)/Z_N(\xi))^{h/2} \le 2^{-h}$) across $O(h)$ shells
+in $[0.5 h, 6 h]$ (the complement carrying $O(0.83^h)$ mass by Laguerre--Gershgorin) yields
+$|v(\ell\xi)| \le 2^{-h}|v(\xi)|$ on $1 - O_L(e^{-c_L h})$ of $\|v\|_{L^2}^2$.
+Finally, $27\Lambda_3(S_4) - 1 = \sum_{\xi \ne 0} v(\xi)^2 \overline{v(2\xi)} + O(\sqrt{\varepsilon_h})$,
+and the triangle inequality together with $\ell = 2$ excision bounds $|\sum_{\xi \ne 0} v(\xi)^2 \overline{v(2\xi)}| \le O(e^{-ch})$.
+\end{proof}
+
+\begin{remark}[Instant elimination of smooth/Bohr harmonics]
+Because $|v(\xi)|^2 \propto Z_N(\xi)^h$, any realization of $X = 3\cdot\mathbf{1}_{S_4} - 1$
+having a fixed positive harmonic ratio $|v(\ell\xi)|^2 / |v(\xi)|^2 = c > 0$ forces
+$Z_N(\ell\xi)/Z_N(\xi) = c^{1/h} \to 1$, violating Theorem~\ref{thm:mh1}(ii) for all large $h$.
+This immediately rules out all 1D and $d$-dimensional smooth Bohr sets (e.g., the 2D hexagonal Bohr set
+of area $1/3$ has $c = 0.0328 \implies c^{1/100} = 0.9664$), all periodic/Rademacher waves, and
+all piecewise-$d$-D Bohr models (Barriers~XIII, XIX, XX) without any cell-balance hypothesis.
+\end{remark}
+
+\subsection{Barrier~XXI ($p$-Adic $\mathbb{Z}/3\mathbb{Z}$ Character Product) and Its Triple Elimination}
+
+Standalone Multi-Harmonic Excision is nevertheless sharp as a purely Boolean Fourier constraint:
+
+\begin{proposition}[Barrier~XXI: $p$-Adic $\mathbb{Z}/3\mathbb{Z}$ Character-Product Barrier]
+\label{prop:b21}
+Let $L \ge 2$ and choose $K > \log_2 L$. For each prime $p \le L$, let $\phi_p : \mathbb{T} \to \mathbb{Z}/3\mathbb{Z}$
+be a balanced function ($\mathbb{P}(\phi_p = c) = 1/3$ for $c \in \mathbb{Z}/3\mathbb{Z}$) depending only on
+base-$p$ digits at positions $0, K, 2K, \dots$ (so $v_p(k) \equiv 0 \pmod K$ for every $k \in \mathrm{supp}(\widehat{\omega^{\phi_p}})\setminus\{0\}$,
+where $\omega = e^{2\pi i / 3}$). Then for independent frequencies $(\alpha_p)_{p \le L}$,
+\begin{equation}\label{eq:b21}
+X(n) \;:=\; 2\operatorname{Re}\!\left(\prod_{p \le L} \omega^{\phi_p(\alpha_p n)}\right)
+\;=\; 3\cdot \mathbf{1}_{\{\sum_{p \le L} \phi_p(\alpha_p n) \equiv 0 \pmod 3\}} - 1
+\;\in\; \{-1, +2\}
+\end{equation}
+has exact moments $(0, 2, 2, 6)$, exact random 3-AP density $\Lambda_3 = 1/27$, and is
+\emph{strictly $L$-dilation-free}: $\widehat{X}(\xi)\cdot \widehat{X}(\ell\xi) = 0$ for all $\xi \ne 0$
+and all $2 \le \ell \le L$. Explicitly, on $\mathbb{Z}/(4^r \cdot 9)\mathbb{Z}$ ($r \ge 1$) with
+$\phi_2$ depending on the $r$ even-indexed binary bits and $\phi_3(x_3) = \lfloor x_3 / 3 \rfloor$,
+one obtains exact moments $(0,2,2,6)$, zero $\ell=3$ overlap, and exact $\ell=2$ residual $4^{-r} \to 0$.
+\end{proposition}
+
+Crucially, however, Barrier~XXI dies three independent analytic deaths as soon as we restore
+either physical positivity ($v = K_0^{-1/2} w^2$ with $\check{w} \ge 0$, or $v = K_3^{-1/2} u^3$ with $\check{u} \ge 0$)
+or Theorem~\ref{thm:ps2}:
+
+\begin{theorem}[Triple Elimination of Barrier~XXI and Block-Localization Impossibility]
+\label{thm:b21_kill}
+Let $X \in \{-1, +2\}$ ($\mathbb{E}[X] = 0$, $\|X\|_{L^2}^2 = 2$) with Fourier transform $v = \widehat{X}$.
+\begin{enumerate}
+\item[(i)] \emph{(Death~1: Physical positivity for all $q$-fold convolution roots).}
+Suppose $f \ge 0$ satisfies $f^{*q} = 2 + X$ ($q \ge 2$, normalized so $\mathbb{E}[f] = 2^{1/q}$)
+and $\widehat{X}(\xi) = 0$ whenever $3 \mid k_3$ ($k_3 \ne 0$, as in Barrier~XXI with $\phi_3(x_3) = \lfloor 3 x_3 \rfloor$).
+Then $\widehat{f}(\xi) = 0$ whenever $3 \mid k_3$ ($k_3 \ne 0$), whence
+$f(n) + f(n + N/3) + f(n + 2N/3) = 3 \cdot 2^{1/q}$, forcing $0 \le f(n) \le 3 \cdot 2^{1/q}$ and
+\begin{equation}\label{eq:pos_wiener}
+\sum_{\xi \ne 0} |v(\xi)|^{2/q}
+\;=\; \mathbb{E}[f^2] - 2^{2/q}
+\;\le\; 2 \cdot 2^{2/q}
+\qquad \big(4 \text{ for } q = 2;\; 2^{5/3} \approx 3.1748 \text{ for } q = 3\big).
+\end{equation}
+Barrier~XXI violates \eqref{eq:pos_wiener} already at $r = 1$ ($N=36$: $\sum|v| \ge 5.4717 > 4$,
+$\sum|v|^{2/3} \ge 7.9607 > 3.1748$), diverges as $r \to \infty$, and therefore admits
+\emph{no} non-negative $q$-th convolution root for any $q \ge 2$ (regardless of phase choices).
+
+\item[(ii)] \emph{(Death~2: Single-coordinate shift via PS-2, arbitrary dimension $d$).}
+For \emph{any} separable unit-modulus product $X(n) = 2\operatorname{Re}\prod_{j=1}^d g_j(\alpha_j n)$
+($|g_j| \equiv 1$, $\mathbb{E}[g_j] = 0$, arbitrary dimension $d \ge 1$ and arbitrary $p$-adic valuations
+$v_p(k_p) \equiv 0 \pmod K$), shifting a single coordinate by $\alpha = a_1 \alpha_1$ ($a_1 \ne 0$)
+leaves all remaining $d-1$ Parseval factors $\sum_{k_j} |\widehat{g_j}(k_j)|^2 = 1$ intact, yielding
+\begin{equation}\label{eq:tensor_shift}
+\frac{(|v| * |v|)(a_1 \alpha_1)}{\|v\|_{L^2}^2}
+\;\ge\; \frac{1}{2}\,(|\widehat{g_1}| * |\widehat{g_1}|)(a_1)
+\;\ge\; \frac{1}{2} \max_{k_1 \ne 0} |\widehat{g_1}(k_1)|^2 \;>\; 0
+\end{equation}
+\emph{uniformly in $d$ and $h$}. For Barrier~XXI ($\phi_3$), this lower bound is
+$\ge \frac{27}{8\pi^2} \approx 0.34196$ (and $\ge 0.30427$ even for the non-separable even-$v_3$
+factor on $\mathbb{Z}/81\mathbb{Z}$), contradicting Theorem~\ref{thm:ps2} for all $h \ge 18$
+(and all $h \ge 6$ on minor arcs).
+
+\item[(iii)] \emph{(Death~3: Block-Localization Impossibility via PS-2, zero regularity and zero cell balance).}
+Let $X = \sum_{j=1}^M Y_j(\cdot - t_j)$ be any decomposition into spatial blocks $I_j = [t_j - L_j/2, t_j + L_j/2]$
+of maximum length $L_{\max} = o(N)$ (including arbitrary unbalanced or Cantor-weighted blocks)
+whose block spectra $v_j(\xi) = e^{-2\pi i t_j \xi} \widehat{Y_j}(\xi)$ have pairwise disjoint supports.
+Setting $\alpha := \frac{1}{100 L_{\max}}$ (so $\alpha N \to \infty$, strictly outside the global pole),
+the rapid phases $e^{-2\pi i t_j \xi}$ cancel in $|v_j(\xi)| = |\widehat{Y_j}(\xi)|$, and the
+block-wise triangle inequality yields
+\begin{equation}\label{eq:block_loc}
+\frac{(|v| * |v|)(\alpha)}{\|v\|_{L^2}^2}
+\;=\; \frac{1}{\|v\|_{L^2}^2} \sum_{j=1}^M \int_{\mathbb{T}} |\widehat{Y_j}(\xi)|\,|\widehat{Y_j}(\xi - \alpha)|\,d\xi
+\;\ge\; \cos\!\left(\frac{\pi}{100}\right) \;>\; 0.999506,
+\end{equation}
+contradicting Theorem~\ref{thm:ps2}(iii) ($\le 0.96915$) for \emph{every} $h \ge 10$
+(and Theorem~\ref{thm:ps2}(ii) for every $h \ge 4$ on minor arcs).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), $\widehat{f}(\xi)^q = \widehat{X}(\xi) = 0$ on $3 \mid k_3$ ($k_3 \ne 0$) forces
+$\widehat{f}(\xi) = 0$ on the same subgroup, hence the coset sum $f(n) + f(n+N/3) + f(n+2N/3)$
+is constant and equal to $3\mathbb{E}[f] = 3 \cdot 2^{1/q}$. Since $f \ge 0$, each summand is
+$\le 3 \cdot 2^{1/q}$, so $\mathbb{E}[f^2] \le \|f\|_\infty \mathbb{E}[f] \le 3 \cdot 2^{2/q}$;
+Parseval gives $\mathbb{E}[f^2] = 2^{2/q} + \sum_{\xi \ne 0} |v(\xi)|^{2/q}$, yielding \eqref{eq:pos_wiener}.
+For (ii), writing $v(\vec{k}) = \widehat{g}(\vec{k}) + \overline{\widehat{g}(-\vec{k})}$ with
+$\widehat{g}(\vec{k}) = \prod_{j=1}^d \widehat{g_j}(k_j)$ and evaluating $(|\widehat{g}| * |\widehat{g}|)$
+at $\vec{\alpha} = (a_1, 0, \dots, 0)$ factors out $\prod_{j=2}^d \sum_{k_j} |\widehat{g_j}(k_j)|^2 = 1$,
+giving \eqref{eq:tensor_shift}.
+For (iii), disjointness of $\mathrm{supp}(v_j)$ implies $|v| = \sum_{j=1}^M |\widehat{Y_j}|$ and
+$\int_{\mathbb{T}} |\widehat{Y_j}(\xi)|\,|\widehat{Y_j}(\xi - \alpha)|\,d\xi \ge
+\operatorname{Re}\big(\frac{1}{N} \sum_{|m| \le L_j/2} Y_j(m)^2 e^{-2\pi i \alpha m}\big) \ge
+\cos(\pi \alpha L_{\max}) \|v_j\|_{L^2}^2 = \cos(\pi/100) \|v_j\|_{L^2}^2$. Summing over $j$
+gives \eqref{eq:block_loc}, which exceeds the certified major-arc ceiling $0.96915$ of Theorem~\ref{thm:ps2}(iii)
+for all $h \ge 10$. All numerical bounds in (i)--(iii) are independently certified in 30-digit interval
+arithmetic in \texttt{verify\_q3\_perm\_mh\_b21.py} \texttt{[V6]}.
+\end{proof}
+
 \begin{thebibliography}{9}
 \bibitem{Stanley1980} R.~P.~Stanley, \emph{Weyl groups, the hard Lefschetz theorem, and the Sperner property}, SIAM J. Algebraic Discrete Methods \textbf{1} (1980), no.~2, 168--184.
 \end{thebibliography}
