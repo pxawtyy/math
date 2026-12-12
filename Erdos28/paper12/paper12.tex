@@ -992,23 +992,24 @@ the sign conclusions above are not a closure of Regime II.
 \end{remark}
 
 \begin{remark}[Scale barrier for amplitude-only bounds]
-In the notation of Section~\ref{sec:perm_shift_mh} ($G=\Z/N\Z$,
-$f_P=\widehat{\mathbf 1_P}$ with the unnormalized Fourier transform, $\E$ the
-uniform mean), replacing $f_P$ by its amplitude $|f_P|$ on $\widehat G$ and
-forming the unnormalized cyclic convolution $*$ gives, by Parseval,
+Let $G=\Z/N\Z$ as in Section~\ref{sec:perm_shift_mh}, $X:G\to\R$ with $\E X=0$, $\E X^2=2$,
+$\E X^4=6$, $v=\widehat X$ unnormalized on $\widehat G$, $P\subset\widehat G$ a frequency set,
+$v_P=v\mathbf1_P$, $m:=|P|$ its cardinality, $\theta=\|v_P\|_{2,\#}^2/\|v\|_{2,\#}^2$ (counting
+norms on $\widehat G$, unnormalized cyclic $*$). Parseval at $0$ and
+$\|v*v\|_{2,\#}^2=N^3\sum_nX(n)^4=6N^4$ give
 \[
-\E_\xi\bigl||f_P|*|f_P|(\xi)\bigr|^2
-= \frac{1}{N^2}\sum_n\bigl|\widehat{|f_P|}(n)\bigr|^4
-\ge \frac{1}{N^2}\bigl|\widehat{|f_P|}(0)\bigr|^4
-= \frac{1}{N^2}\|f_P\|_1^4,
+\frac{\||v_P|*|v_P|\|_{2,\#}^2}{\|v*v\|_{2,\#}^2}\ge
+\frac{N^{-1}\|v_P\|_{1,\#}^4}{6N^4}=\frac23\theta^2\mathcal R_{1,\#}^2/N,\qquad
+\mathcal R_{1,\#}:=\|v_P\|_{1,\#}^2/\|v_P\|_{2,\#}^2\le m .
 \]
-with $\|\cdot\|_1$ the counting $\ell^1$ norm on $\widehat G$. Under the
-flat-spectrum hypothesis $\|f_P\|_1\asymp N|P|^{1/2}$, the $n=0$ term alone is
-$\asymp N^2|P|^2$ in $\E$-normalization ($\asymp N^3|P|^2$ in counting
-$\ell^2$), dwarfing the $O(N)$ counting energy budget ($6N$ counting units)
-as soon as $N|P|\gg1$ --- in particular throughout $N\gg|P|^{-2}$ with
-$|P|\to\infty$; phases and positivity are therefore indispensable, and no
-amplitude-only bound closes Regime~II.
+Writing $|P|_{\mathbb T}=m/N$ and $R_1=\mathcal R_{1,\#}/N\le |P|_{\mathbb T}$, the floor is
+$\frac23\theta^2NR_1^2$; for $\theta\asymp1$ and flat $|v_P|$ it is $\asymp m^2/N$, hence can
+exceed $1$ only if $m^2\gg N$ (i.e.\ $N|P|_{\mathbb T}^2\gg1$), not from $m\to\infty$ alone.
+For a $2$-separated symmetric Sidon $P=S$, $M=|S|\to\infty$, $M^2/N\to0$ (e.g.\ a greedy
+$M\asymp N^{1/3}$), flat $|v_P|\equiv A$ gives $|v_P|*|v_P|=A^2r_{S+S}$ with $r_{S+S}(0)=M$,
+$r_{S+S}(\eta)\le2$ ($\eta\ne0$); with $MA^2=2\theta N^2$, $\sum_\eta r_{S+S}(\eta)^2<3M^2$ gives
+full ratio $<2\theta^2\le2$. Thus the $n=0$ amplitude floor alone forces no blow-up;
+phases/positivity remain indispensable, with no closure of Regime~II.
 \end{remark}
 
 \section{Shifted Laguerre Positivity and Sharp Four-Wave Transition at $h \ge 6$}
