@@ -46,42 +46,20 @@ An Unconditional Lower Bound $\limsup r_A(n) \ge 8$ for Asymptotic Additive Base
 Let $A \subseteq \N$ be an asymptotic additive basis of order $2$, and let
 $r_A(n) := |\{(a,b) \in A^2 : a+b = n\}|$ be its ordered representation function.
 The Erd\H{o}s--Tur\'an conjecture (1941) asserts that $\limsup_{n\to\infty} r_A(n) = \infty$.
-Until now, the best unconditional lower bound for asymptotic bases has remained
-$\limsup_{n\to\infty} r_A(n) \ge 6$ (Grekos--Haddad--Helou--Pihko, 2003), while recent work
-of Li and Zhang (2026) established $\limsup r_A(n) \ge 6$ whenever the exceptional set
-$E = \N \setminus (A+A)$ has upper density $D(E) < \frac{7}{32}$, and obtained
-$\limsup r_A(n) \ge 8$ conditionally on the lower Abel density of $\{n : r_A(n)=4\}$ exceeding
-$\frac{1}{16} + 3D(E)$.
+We prove unconditionally that $\limsup_{n\to\infty} r_A(n) \ge 8$ for every such $A$
+(in fact whenever $\dAbel(E) < \frac{1}{400}$ for $E = \N \setminus (A+A)$), improve the
+threshold for $\limsup r_A(n) \ge 6$ to $\dAbel(E) < \frac{1}{4}$, establish
+$\limsup r_A(n) \ge 10$ whenever $\ldAbel(\{n : r_A(n) \in \{4,6\}\}) > \frac{1}{2}$,
+and eliminate S\'andor's critical windows $t=2,\dots,6$.
 
-In this paper, we prove unconditionally that $\limsup_{n\to\infty} r_A(n) \ge 8$ for every asymptotic
-additive basis of order $2$, and in fact whenever $\dAbel(E) < \frac{1}{400}$.
-By the same method, we improve the exceptional-set threshold for $\limsup r_A(n) \ge 6$ from
-$\frac{7}{32} = 0.21875$ to $\dAbel(E) < \frac{1}{4}$, and we establish $\limsup r_A(n) \ge 10$
-whenever $\ldAbel(\{n : r_A(n) \in \{4,6\}\}) > \frac{1}{2}$ (improving the classical $L^2$ threshold $\frac{17}{32}$).
-As a further application of the same criterion, we close the S\'andor (2008) critical windows
-$[t(t+1)-1,(t+1)(t+2)+1]$ for $t=2,\dots,6$.
-
-Our proof introduces a new analytic-combinatorial mechanism that combines:
-(i) two exact combinatorial quadruple identities expressing both $\sum r_A(n)^2 e^{-2nt}$ and the
-Dirichlet-energy sum $\sum n^2 r_A(n)^2 e^{-2nt}$ purely in terms of difference-set Laplace transforms $c_d(e^{-t})$;
-(ii) a continuous copositive decomposition $M_\lambda = P_{\mathrm{cont}} + N_{\mathrm{cont}}$ on $[1,\infty)^2$
-($P_{\mathrm{cont}} \succeq 0$, $N_{\mathrm{cont}} \ge 0$ pointwise) constructed via linear splines with an
-exponential tail and rational Gram factors $\widetilde{P} = Q Q^T$; and
-(iii) an explicit exponential minorant $L(\Delta)$ in logarithmic scale that eliminates arbitrary
-oscillations of the Abel mean $\mu(r)$ via Plancherel's theorem.
-All finite inequalities in the rational certificates are independently verified in 20-digit rigorous
-interval arithmetic (\texttt{mpmath.iv}), with the algebraic and analytic core formalized in Lean~4.
-Finally, we prove an exact barrier showing why $\limsup r_A(n) \ge 8$ is the natural ceiling of the
-purely $L^2$ quadruple paradigm, and we derive an exact $L^p$ generalization of the Dirichlet-energy
-identity for all $p \ge 2$ together with a holomorphic $L^4$ obstruction for $K=9$. Along the way we
-obtain an exact $p=3$ closed form and an $L^p$ Bessel asymmetry, prove a universal closed
-$L^p$ inequality valid for every $p\ge3$, and isolate the next obstructions:
-a third-moment barrier, a lifted Singer dual barrier, and the degree-six/degree-eight local SDP
-frontier at $m=23$ and $m=29$. We also prove a universal transcendence theorem for the
-Mahler equation $f(x)^2+\varepsilon f(x^2)=R(x)$ with simple poles over $\overline{\F}_p$,
-a multi-base independence theorem excluding $k$-automaticity for every $k=2^ap^b>1$, a
-Cartier--Vandermonde lower bound for algebraic square roots in $\F_p[[x]]$, and extend
-the $\F_3$ modular rigidity from $243$ to $262$ of the $301$ primes $m\le2000$.
+The proof combines exact quadruple identities for $\sum r_A(n)^2 e^{-2nt}$ and the
+Dirichlet-energy sum $\sum n^2 r_A(n)^2 e^{-2nt}$ via difference-set Laplace transforms;
+a continuous copositive decomposition $M_\lambda = P_{\mathrm{cont}} + N_{\mathrm{cont}}$ on
+$[1,\infty)^2$ from linear splines, an exponential tail, and rational Gram factors
+$\widetilde{P} = Q Q^T$; and spectral elimination of oscillations of $\mu(r)$ via Plancherel's
+theorem and an explicit exponential minorant $L(\Delta)$. All finite inequalities in the
+rational certificates are independently verified in 20-digit rigorous interval arithmetic
+(\texttt{mpmath.iv}), with the algebraic and analytic core formalized in Lean~4.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A38, 90C22}
@@ -91,23 +69,13 @@ the $\F_3$ modular rigidity from $243$ to $262$ of the $301$ primes $m\le2000$.
 \enlargethispage{3pt}
 
 \section*{Note on the current version and precedence}
-The results of this paper are retained for the independent copositive and
-Dirichlet-energy method and for its explicit certificates.  After this
-manuscript was written, the purely PSD degree-$6$ Laplace--SOS kernel of
-\cite[Theorem~2B]{Paper6} was found to give stronger bounds.  In particular,
-it yields $\dAbel(E)<1/220$ in place of $1/400$ in Theorem~\ref{thm:B}, and a direct optimization
-of the same variance bound gives the threshold $0.4822357\ldots$ for
-$\ldAbel(S_{4,6})$ in Theorem~\ref{thm:C}, below both the continuous optimum
-$0.4835$ and $1/2$.  Thus Theorems~\ref{thm:B} and~\ref{thm:C} should be
-regarded as superseded as applications, while the method and its certificates
-remain of independent interest.  The threshold $1/4$ in
-Theorem~\ref{thm:A} is \emph{not} superseded by \cite[Theorem~2B]{Paper6}:
-the latter gives $0.2458736\ldots$, short of $1/4$.  The degree-$2$
-quadratic-variance results based on $M_\lambda$ and its copositive spline
-are likewise superseded by the degree-$6$ purely PSD kernel of
-\cite[Theorem~2B]{Paper6} (constant $c=\frac{17401}{16000}$), and the
-threshold $\dAbel(E)<\frac14$ for $\limsup r_A\ge6$ ($K=5$) is reached by
-the degree-$6$ copositive corollary in the Appendix of \cite{Paper6}.
+Theorems~\ref{thm:B} and~\ref{thm:C} and Corollary~\ref{cor:sandor} are superseded as
+applications by \cite[Theorem~2B]{Paper6} and its S\'andor corollary, which give
+$\dAbel(E)<1/220$, the threshold $0.4822\ldots$ for $\ldAbel(S_{4,6})$, and all windows
+$t\ge1$. Theorem~\ref{thm:A} ($\dAbel(E)<\frac14$) is not superseded by Theorem~2B
+(which gives $0.2459\ldots$), but is matched by the degree-$6$ copositive corollary in
+the Appendix of \cite{Paper6}. The present paper remains for its continuous copositive
+method and independent certificates.
 
 % ==============================================================================
 \section{Introduction and Main Results}
@@ -187,8 +155,8 @@ $\frac{1}{400}$, $\frac{1}{4}$, and $\frac{1}{2}$ with generous safety margins.
 \end{remark}
 
 As a further application of the spectral criterion, we close the S\'andor critical windows
-for $t=2,\dots,6$. S\'andor \cite{Sandor2008} proved that if $\limsup_{n\to\infty} r_A(n) = A$ for some
-positive integer $A$, then $\liminf_{n\to\infty} r_A(n) \le A - 2\sqrt A + 1$. If $r_A$ is
+for $t=2,\dots,6$. S\'andor \cite{Sandor2008} proved that if $\limsup_{n\to\infty} r_A(n) = K$ for some
+positive integer $K$, then $\liminf_{n\to\infty} r_A(n) \le K - 2\sqrt K + 1$. If $r_A$ is
 eventually confined to an interval $[d,K]$, this bound is inconclusive exactly when
 $d \le K - 2\sqrt K + 1$. In particular, it does not exclude the windows
 $[t(t+1)-1,(t+1)(t+2)+1]$. The case $t=1$ is the $p_0=0$ case of Theorem~\ref{thm:B};
@@ -225,20 +193,12 @@ simultaneously in terms of the nonnegative power spectrum $S_\alpha(\omega)$ of 
 measure $d\alpha(x) = \sum_{a \in A} a^{-1/2} \delta_{\log a}(x)$, closing the contradiction unconditionally
 for all $\omega \in \R$ via an explicit exponential minorant $L(\Delta)$.
 
-Finally, in Section~\ref{sec:beyond} we investigate the natural boundary of this $L^2$ framework: we exhibit
-an infinite deterministic sequence $A = \{\lfloor \frac{\pi}{4\mu}(k+\pi)^2 \rfloor\}$ achieving
-$V/\mu \approx 0.823 < 0.9444 = \frac{4.25}{4.5}$, proving that no purely $(\mu,V)$ argument can establish
-$\limsup r_A(n) \ge 10$. We then establish an exact $L^p$ generalization of our Dirichlet-energy identity
-for all $p \ge 2$, including a closed $p=3$ form and a Bessel asymmetry, deduce a universal
-closed $L^p$ inequality for every $p\ge3$, isolate the structural $L^4$
-obstruction for $K=9$, and map the next barriers: a third-moment barrier, a lifted Singer dual barrier,
-and the degree-six/degree-eight local SDP frontier at $m=23$ and $m=29$.
-We also record the exact Hessian of the weighted $L^2$ copositive functional at $w\equiv1$,
-a spectral obstruction for the $\{4,6\}$-free regime, and a modular rigidity in $\F_3$ that
-excludes the bimodal extreme for $262$ of the $301$ primes $m\le2000$. Finally, we prove a
-universal Mahler transcendence theorem in $\F_p[[x]]$, a multi-base independence theorem
-ruling out $k$-automatic configurations for every $k=2^ap^b>1$, and a Cartier--Vandermonde
-support bound.
+Finally, in Section~\ref{sec:beyond} we record the point at which this $L^2$ framework
+stops: Ruzsa's \cite{Ruzsa1990} basis with bounded mean square shows that no argument using
+only the first two moments $(\mu,V)$ can prove $\limsup r_A(n) = \infty$; the hierarchy
+$K_{2m,c}$ leads to a point-process bootstrap constraint, and the exact $L^p$
+Dirichlet-energy identity (Proposition~\ref{prop:Lp}) gives a closed $p=3$ inequality
+that is still too weak to exclude $K=9$.
 
 % ==============================================================================
 \section{Exact Quadruple Identities and Log-Uniform Window Reduction}\label{sec:quadruples}
@@ -307,7 +267,7 @@ For $n \ge n_0$ with $n \notin 2A$, $r_A(n)$ is even, and the following pointwis
 \begin{itemize}
   \item ($K=5$, $r_A \in \{0,2,4\}$): $r_A^2 = 6 r_A - 8 + 8 \cdot \1_{r_A = 0}$.
   \item ($K=7$, $r_A \in \{0,2,4,6\}$): $r_A^2 \le 8 r_A - 12 + 12 \cdot \1_{r_A = 0}$.
-  \item ($K=9$, $r_A \in \{2,4,6,8\}$): $r_A^2 = 10 r_A - 16 - 8 \cdot \1_{r_A \in \{4,6\}}$.
+  \item ($K=9$, $r_A \in \{2,4,6,8\}$; here $r_A \ge 1$ eventually by the asymptotic-basis hypothesis of Theorem~\ref{thm:C}, and $r_A$ is even off $2A$, hence $r_A \ge 2$): $r_A^2 = 10 r_A - 16 - 8 \cdot \1_{r_A \in \{4,6\}}$.
 \end{itemize}
 
 \subsection{Log-Uniform Window Averaging and Tail Control}
@@ -348,7 +308,7 @@ $\sum_{n=1}^{\infty} \frac{1}{n}((2nT)^2 + 2(2nT))e^{-2nT} = \sum_{n=1}^{\infty}
 uniformly in $T > 0$, we conclude $|\mathcal{L}_2 - 2\mathcal{L}_1| = O_K((\log B)^{-1} + T_2)$.
 \end{proof}
 
-Now fix a parameter $\lambda \in \{6, 8\}$ and take the linear combination
+Now fix a parameter $\lambda \ge 3$ and take the linear combination
 $(\lambda + 1) \cdot \text{Avg}[2t \cdot \eqref{eq:I1}] - \text{Avg}[(2t)^3 \cdot \eqref{eq:I2}]$.
 By Lemma~\ref{lem:L2-2L1}, the left-hand side equals $(\lambda - 1)\mathcal{L}_1 + O((\log B)^{-1} + T_2)$.
 Using $2t \sum_{n \ge 0} r_A(n) e^{-2nt} = 2t c_0(e^{-t})^2$ and $2t \sum_{n \ge 0} e^{-2nt} = \frac{2t}{1-e^{-2t}} = 1 + O(T_2)$,
@@ -389,16 +349,17 @@ The full integral $M_\lambda(u,v) := M_\lambda^{[0,\infty)}(u,v)$ evaluates in c
 where $K_A(u,v) = \frac{4}{u+v}$ and $K_B(u,v) = 4\frac{8 + 8uv - (u+v)^2}{(u+v)^3}$.
 
 \begin{lemma}[Window Tail Control]\label{lem:tails}
-Let $\lambda \in \{6, 8\}$ and suppose $r_A(n) \le K$ for $n \ge n_0$.
-Set $R := \sqrt{\log B}$ and $W_{\mathrm{in}} := [\log(2T_2^{-1}) + R,\, \log(T_1^{-1}) - R]$.
+Let $\lambda \ge 3$ and suppose $r_A(n) \le K$ for $n \ge n_0$.
+Put $C_\lambda := \lceil\sqrt{\lambda+1}\rceil$ ($\ge 2$), $R := \sqrt{\log B}$, and
+$W_{\mathrm{in}} := [\log(C_\lambda T_2^{-1}) + R,\, \log(T_1^{-1}) - R]$.
 For each $d \ge 1$, let $\nu_d^{\mathrm{in}}$ be the restriction of $\nu_d$ to the atoms
 $u = 1 + 2b/d$ with $\log b,\, \log(b+d) \in W_{\mathrm{in}}$, and define the empirical mean measure
 \[
-  \bar{\nu}_{\mathrm{in}} := \frac{1}{\log B} \sum_{2 T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d} \nu_d^{\mathrm{in}}.
+  \bar{\nu}_{\mathrm{in}} := \frac{1}{\log B} \sum_{C_\lambda T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d} \nu_d^{\mathrm{in}}.
 \]
 Then the right-hand side of \eqref{eq:rhs-window} is bounded below by
 \[
-  \frac{1}{\log B} \sum_{2 T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d}
+  \frac{1}{\log B} \sum_{C_\lambda T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d}
     \langle \nu_d^{\mathrm{in}}, M_\lambda \nu_d^{\mathrm{in}} \rangle
   \;-\; O_{K,\lambda}\!\left((\log B)^{-1}\right).
 \]
@@ -412,22 +373,22 @@ $C^2 - 2(1+uv) = u^2 + v^2 - 2 \ge 0$, so $1 + uv \le C^2/2$ and
 \]
 Moreover, $h_{\lambda,u,v}(s) = 4\bigl[(\lambda+1) - 4s^2(1+uv)\bigr]e^{-sC}$ is positive on
 $[0, s_*(u,v))$ and negative on $(s_*(u,v), \infty)$, where
-$s_*(u,v) = \frac{\sqrt{\lambda+1}}{2\sqrt{1+uv}} \le \frac{3}{2\sqrt{2}} < 2$.
+$s_*(u,v) = \frac{\sqrt{\lambda+1}}{2\sqrt{1+uv}} \le \frac{\sqrt{\lambda+1}}{2\sqrt2} < \sqrt{\lambda+1} \le C_\lambda$.
 
-Call a pair $(u,v)$ of atoms of $\nu_d$ \emph{internal} if $d \in [2T_2^{-1}, T_1^{-1}]$ and
+Call a pair $(u,v)$ of atoms of $\nu_d$ \emph{internal} if $d \in [C_\lambda T_2^{-1}, T_1^{-1}]$ and
 $u, v \in \operatorname{supp}\nu_d^{\mathrm{in}}$. Given atoms $u = 1 + 2b_1/d$, $v = 1 + 2b_2/d$,
 put $a_i := b_i + d$ and $n := a_1 + b_2 = a_2 + b_1$; then $C = 2n/d$. Let
-$A := \int_0^{dT_1} h_{\lambda,u,v}(s)\,ds$ and $B_{\mathrm{up}} := \int_{dT_2}^\infty h_{\lambda,u,v}(s)\,ds$,
-so that $M^{(d)}(u,v) = M_\lambda(u,v) - A - B_{\mathrm{up}}$.
+$I_{\mathrm{low}} := \int_0^{dT_1} h_{\lambda,u,v}(s)\,ds$ and $U_{\mathrm{up}} := \int_{dT_2}^\infty h_{\lambda,u,v}(s)\,ds$,
+so that $M^{(d)}(u,v) = M_\lambda(u,v) - I_{\mathrm{low}} - U_{\mathrm{up}}$.
 Since $h_{\lambda,u,v}(s) \le 4(\lambda+1)e^{-sC} \le 4(\lambda+1)$ for all $s \ge 0$, we always have
-$A \le 4(\lambda+1) d T_1$.
+$I_{\mathrm{low}} \le 4(\lambda+1) d T_1$.
 
 \emph{Case 1: $2T_1 n \le 1$.}
 If $d T_2 \le s_*(u,v)$, then $h_{\lambda,u,v} \ge 0$ on $[dT_1, dT_2]$ and hence $M^{(d)}(u,v) \ge 0$.
-Otherwise $d T_2 > s_*(u,v)$, so $h_{\lambda,u,v} \le 0$ on $[dT_2, \infty)$, whence $B_{\mathrm{up}} \le 0$
-and $M^{(d)}(u,v) \ge M_\lambda(u,v) - A \ge M_\lambda(u,v) - 4(\lambda+1)dT_1$.
+Otherwise $d T_2 > s_*(u,v)$, so $h_{\lambda,u,v} \le 0$ on $[dT_2, \infty)$, whence $U_{\mathrm{up}} \le 0$
+and $M^{(d)}(u,v) \ge M_\lambda(u,v) - I_{\mathrm{low}} \ge M_\lambda(u,v) - 4(\lambda+1)dT_1$.
 In particular, every internal pair satisfies $b_i, a_i \le e^{-R}/T_1$ (hence $2T_1 n \le 4e^{-R} \le 1$
-for large $B$) and $dT_2 \ge 2 > s_*(u,v)$, so $M^{(d)}(u,v) \ge M_\lambda(u,v) - 4(\lambda+1)dT_1$,
+for large $B$) and $dT_2 \ge C_\lambda > s_*(u,v)$, so $M^{(d)}(u,v) \ge M_\lambda(u,v) - 4(\lambda+1)dT_1$,
 whereas every non-internal pair with $2T_1 n \le 1$ satisfies $M^{(d)}(u,v) \ge -4(\lambda+1)dT_1$
 (since $M_\lambda \ge 0$).
 
@@ -474,7 +435,7 @@ Define the rescaled kernel
 \]
 where $r(z,w) := \frac{2\sqrt{\cosh z \cosh w}}{\cosh z + \cosh w} \in (0, 1]$.
 
-Fix $N = 72$, $z_{\max} = 12$, $h = \frac{1}{6}$, and rational nodes $z_k = \frac{k}{6}$ ($k = 0,1,\dots,N$).
+Fix an integer $N \ge 1$, put $z_{\max} = 12$ and $h = 12/N$, and take rational nodes $z_k = kh$ ($k = 0,1,\dots,N$), so $z_N = z_{\max} = 12$. The certificates below use $(\lambda,N) = (6,72), (8,72), (20,96), (44,216)$.
 Let $\phi_0, \dots, \phi_N : [0,\infty) \to [0,1]$ be the linear hat functions on $[0, z_N]$ with an
 exponential tail attached to the last node:
 \[
@@ -524,7 +485,8 @@ $\widetilde{M}_\lambda(z_N,z_N) e^{z_N} \le \widetilde{M}_\lambda(z,z) e^z \le \
 \end{proof}
 
 \begin{proposition}[Reduction to finite grid inequalities]\label{prop:grid}
-Let $E_{ab} := \frac{h^2}{8}\bigl(\sup_{R_{ab}}|\partial_{zz}\widetilde{M}_\lambda| + \sup_{R_{ab}}|\partial_{ww}\widetilde{M}_\lambda|\bigr)$
+Let $E_{ab} := \frac{h^2}{8}\bigl(\sup_{R_{ab}}\max(0,\partial_{zz}\widetilde{M}_\lambda)
++ \sup_{R_{ab}}\max(0,\partial_{ww}\widetilde{M}_\lambda)\bigr)$
 on each cell $R_{ab} = [z_a, z_{a+1}] \times [z_b, z_{b+1}]$ ($0 \le a,b < N$), and let
 $\delta_{ij} := \max \{E_{ab} : (z_i, z_j) \in R_{ab}\}$.
 If $\lambda \ge 3$ and
@@ -537,9 +499,17 @@ then $P_{\mathrm{cont}}(u,v) \le M_\lambda(u,v)$ for all $(u,v) \in [1,\infty)^2
 
 \begin{proof}
 Equivalently, $\sum_{i,j=0}^N \widetilde{P}_{ij} \phi_i(z)\phi_j(w) \le \widetilde{M}_\lambda(z,w)$ for all $z,w \ge 0$.
-On $[0, z_N]^2$, the left-hand side is the bilinear interpolant $I_{\mathrm{bilin}}[\widetilde{P}](z,w)$ on each
-cell $R_{ab}$; by the standard 2D bilinear interpolation error bound (reducing to the 1D remainder $\frac{h^2}{8}\|g''\|_\infty$
-via nonnegativity of the linear weights summing to $1$) and \eqref{eq:node-cond},
+On $[0, z_N]^2$, the left-hand side is the bilinear interpolant $I_{\mathrm{bilin}}[\widetilde{P}]$ on each
+cell $R_{ab}$. In one variable the linear interpolant satisfies
+$I_1g(x)-g(x) = -\frac{g''(\xi)}{2}(x-z_a)(x-z_{a+1})$ for some $\xi$ in the interval, with
+$-(x-z_a)(x-z_{a+1}) \in [0,h^2/4]$; hence
+$I_1g-g \le \frac{h^2}{8}\sup\max(0,g'')$ (the secant majorizes a convex function, and only the
+positive part of $g''$ can make the interpolant exceed $g$). Applying this in $w$ and then in $z$
+(the second step is a convex combination, with nonnegative weights summing to $1$) gives
+$I_{\mathrm{bilin}}[\widetilde{M}_\lambda](z,w) \le \widetilde{M}_\lambda(z,w) + E_{ab}$ on $R_{ab}$.
+At the four corners the node condition gives $\widetilde{P} \le \widetilde{M}_\lambda - \delta_{\mathrm{corner}}$
+with $\delta_{\mathrm{corner}} \ge E_{ab}$ (since $R_{ab}$ is an incident cell at each corner); taking the
+same convex combination yields
 $I_{\mathrm{bilin}}[\widetilde{P}] \le I_{\mathrm{bilin}}[\widetilde{M}_\lambda] - E_{ab} \le \widetilde{M}_\lambda$ on $R_{ab}$.
 On the cross-strip $z \in [z_a, z_{a+1}],\, w \ge z_N$, we have
 $\bigl(\frac{z_{a+1}-z}{h}\widetilde{P}_{a,N} + \frac{z-z_a}{h}\widetilde{P}_{a+1,N}\bigr) e^{-(w-z_N)/2}
@@ -548,7 +518,7 @@ Finally, on $[z_N,\infty)^2$, $\widetilde{P}_{NN} e^{-(z+w-2z_N)/2} \le \widetil
 by Lemma~\ref{lem:tail-mono}(b).
 \end{proof}
 
-To bound $|\partial_{zz}\widetilde{M}_\lambda(z,w)|$ rigorously in interval arithmetic, we use
+To bound $\sup\max(0,\partial_{zz}\widetilde{M}_\lambda)$ rigorously in interval arithmetic, we use
 $\partial_{zz} = u\partial_u + (u^2-1)\partial_{uu}$ ($u=\cosh z, v=\cosh w$) to obtain the exact rational decomposition
 \[
   \partial_{zz}\widetilde{M}_\lambda(z,w)
@@ -558,9 +528,10 @@ $\partial_{zz} = u\partial_u + (u^2-1)\partial_{uu}$ ($u=\cosh z, v=\cosh w$) to
 where $t = \frac{u}{u+v} \in (0,1)$, $s = 1-t$, and the Bernstein polynomials are exact integer combinations:
 \begin{align*}
   p_2(t,s) &= -8 s^2 - 112 ts + 280 t^2, \\
-  p_4^{(6)}(t,s) &= 7 s^4 + 80 ts^3 - 178 t^2 s^2 + 296 t^3 s - 221 t^4, \\
-  p_4^{(8)}(t,s) &= 9 s^4 + 96 ts^3 - 158 t^2 s^2 + 296 t^3 s - 227 t^4.
+  p_4^{(\lambda)}(t,s) &= (\lambda+1)s^4 + (8\lambda+32)ts^3 + (10\lambda-238)t^2s^2 + 296t^3s - (3\lambda+203)t^4,
 \end{align*}
+i.e.\ $p_4^{(\lambda)} = p_4^{(6)} + (\lambda-6)(s^4+8ts^3+10t^2s^2-3t^4)$, with
+$p_4^{(6)} = 7s^4+80ts^3-178t^2s^2+296t^3s-221t^4$.
 
 % ==============================================================================
 \section{Unconditional Spectral Elimination of Oscillating \texorpdfstring{$\mu(r)$}{mu(r)}}\label{sec:spectral}
@@ -568,12 +539,12 @@ where $t = \frac{u}{u+v} \in (0,1)$, $s = 1-t$, and the Bernstein polynomials ar
 
 Assume Proposition~\ref{prop:grid} holds, so that $N_{\mathrm{cont}} \ge 0$ on $[1,\infty)^2$,
 where $N_{\mathrm{cont}} := M_\lambda - P_{\mathrm{cont}}$. Since
-$\sum_{2T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d \log B} = 1 - \frac{\log 2 + O(T_2)}{\log B} \le 1$,
+$\sum_{C_\lambda T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d \log B} = 1 - \frac{\log C_\lambda + O(T_2)}{\log B} \le 1$ (note $\log C_\lambda/\log B = O_\lambda((\log B)^{-1})$),
 Cauchy--Schwarz (Jensen's inequality) for $P_{\mathrm{cont}} \succeq 0$ gives
 \begin{align*}
-  \frac{1}{\log B} \sum_{2T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d}
+  \frac{1}{\log B} \sum_{C_\lambda T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d}
     \langle \nu_d^{\mathrm{in}}, M_\lambda \nu_d^{\mathrm{in}} \rangle
-  &\ge \frac{1}{\log B} \sum_{2T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d}
+  &\ge \frac{1}{\log B} \sum_{C_\lambda T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d}
     \langle \nu_d^{\mathrm{in}}, P_{\mathrm{cont}} \nu_d^{\mathrm{in}} \rangle \\
   &\ge \langle \bar{\nu}_{\mathrm{in}}, P_{\mathrm{cont}} \bar{\nu}_{\mathrm{in}} \rangle.
 \end{align*}
@@ -590,7 +561,7 @@ $P_{\mathrm{cont}} \succeq 0$,
 \end{equation}
 
 We now pass to the logarithmic coordinate $x = \log a$. With $R = \sqrt{\log B}$ and
-$W_{\mathrm{in}} = [\log(2T_2^{-1}) + R,\, \log(T_1^{-1}) - R]$ as in Lemma~\ref{lem:tails},
+$W_{\mathrm{in}} = [\log(C_\lambda T_2^{-1}) + R,\, \log(T_1^{-1}) - R]$ as in Lemma~\ref{lem:tails},
 consider the finite positive measure
 \[
   d\alpha(x) := \sum_{\substack{a \in A,\, a \ge 1 \\ \log a \in W_{\mathrm{in}}}} \frac{1}{\sqrt{a}}\, \delta_{\log a}(x), \qquad
@@ -598,7 +569,7 @@ consider the finite positive measure
 \]
 For $t \in [e^{2R}T_1, e^{-2R}T_2]$, replacing $c_0(e^{-t})$ by the inner-window sum
 $c_0^{\mathrm{in}}(e^{-t}) := \sum_{\log a \in W_{\mathrm{in}}} e^{-2ta}$ incurs an error
-$O_K(e^{-R/2} t^{-1/2})$ from the lower tail $a < 2e^R T_2^{-1}$ and $O_K(e^{-e^R} t^{-1/2})$
+$O_K(e^{-R/2} t^{-1/2})$ from the lower tail $a < C_\lambda e^R T_2^{-1}$ and $O_K(e^{-e^R} t^{-1/2})$
 from the upper tail $a > e^{-R} T_1^{-1}$, while the two boundary strips of width $2R$ in $\log t$
 each contribute $O_K(R/\log B)$ (and similarly for $c_0'(e^{-t})$). After the log-uniform average,
 the total truncation error is $O_K(R/\log B + e^{-R/2}) = O_K((\log B)^{-1/2})$.
@@ -629,14 +600,14 @@ writing $b_k = (\widetilde{\psi}_{k+1} - \widetilde{\psi}_k)/h$, direct differen
 \[
   H_*'(\Delta) < 0 \iff \widetilde{\psi}(z) + 2 b_k \frac{\cosh z \sinh z}{\cosh^2 z + 1} > 0,
 \]
-which holds strictly on all $72$ intervals in our certificates, establishing that $H_*$ is strictly
+which holds strictly on all $N$ intervals in our certificates, establishing that $H_*$ is strictly
 decreasing on $(0,\infty)$.
 
 Now let $L(\Delta) := \sum_{j=1}^{J} c_j e^{-\beta_j \Delta}$ ($c_j > 0$, $\beta_1 = \frac{1}{2} < \beta_2 < \dots < \beta_J$)
 be a rational exponential minorant satisfying $L(\Delta) < H_*(\Delta)$ for all $\Delta \in (0,\infty)$.
 Since every pair $(a,b)$ contributes nonnegatively, dropping pairs with $\Delta < e^{-R/2}$ (total weight
 $O(e^{-R/4})$ via dyadic block counting $|A \cap J_m| \le \sqrt{2K D}$) or $\Delta > R$ (weight $O(e^{-R/2})$),
-and restoring the diagonal $a=b$ (weight $L(0) \frac{1}{\log B}\sum_{a \ge 2T_2^{-1}} a^{-1} = O(\sqrt{T_2})$),
+and restoring the diagonal $a=b$ (weight $\frac12 L(0) \frac{1}{\log B}\sum_{\substack{a\in A\\ \log a\in W_{\mathrm{in}}}} a^{-1} = O_\lambda(\sqrt{T_2})$, the factor $\frac12$ being that of the symmetric extension $L(|\Delta|)$ in \eqref{eq:X-lower}),
 we obtain by Parseval:
 \begin{equation}\label{eq:X-lower}
 \begin{aligned}
@@ -649,7 +620,7 @@ we obtain by Parseval:
 \end{equation}
 
 \begin{theorem}[Spectral Contradiction Criterion]\label{thm:criterion}
-Suppose $(\lambda, \mathsf{A}, \mathsf{C})$ corresponds to Theorems~\ref{thm:B}, \ref{thm:A}, or \ref{thm:C},
+Suppose $\lambda \ge 3$ and $(\lambda, \mathsf{A}, \mathsf{C})$ corresponds to Theorems~\ref{thm:B}, \ref{thm:A}, or \ref{thm:C},
 and suppose there exist a rational matrix $Q \in \Q^{(N+1)\times R}$, an exponential minorant $L(\Delta) < H_*(\Delta)$,
 and a rational constant $\alpha > 0$ such that:
 \begin{enumerate}
@@ -738,9 +709,9 @@ Theorem~\ref{thm:C} ($\ldAbel(S_{4,6}) > \frac{1}{2} \Rightarrow \ge 10$) & $8$ 
   \item \texttt{cert\_lam44.json}:\\
         \texttt{7b007102eba717edd88b81cbeb49239fd67b467448e7800010dc791411015c63}
   \item \texttt{verify\_certificates\_iv.py}:\\
-        \texttt{48e5be365ebd648ac43fe7acb3e396cafb30fbaa2ef080c74e157b24c3a363ce}
+        \texttt{5494cc77630d15b11d9412e895e1095b309766c2de36b12981e46636a1527f4e}
   \item \texttt{generate\_certificates.py}:\\
-        \texttt{088a5f1fa6482abbb4ec5dacad9e2186b6487e97722c79c97007b40a6a957aff}
+        \texttt{7c0776d5aa7ae3e3b1ef1666e7dbe636baf5cbc42a7fc5c83e232215ebb1db8e}
 \end{itemize}
 The six artifacts above (in \texttt{Erdos28/certificates/}) and the Lean~4
 development in \texttt{Erdos28/} are available at
@@ -752,8 +723,8 @@ Together with Theorem~\ref{thm:criterion}, Table~\ref{tab:cert} completes the pr
 
 \subsection{S\'andor's critical windows}\label{sec:sandor}
 
-S\'andor \cite{Sandor2008} proved that if $\limsup_{n\to\infty} r_A(n)=A$ for some positive
-integer $A$, then $\liminf_{n\to\infty} r_A(n)\le A-2\sqrt A+1$. For a representation function
+S\'andor \cite{Sandor2008} proved that if $\limsup_{n\to\infty} r_A(n)=K$ for some positive
+integer $K$, then $\liminf_{n\to\infty} r_A(n)\le K-2\sqrt K+1$. For a representation function
 eventually confined to an interval $[d,K]$, this bound is inconclusive exactly when
 $d\le K-2\sqrt K+1$. In particular, it does not exclude the windows
 $[t(t+1)-1,(t+1)(t+2)+1]$. The case $t=1$ is the $p_0=0$ case of Theorem~\ref{thm:B};
@@ -769,7 +740,7 @@ for all sufficiently large $n$.
 \end{corollary}
 
 \begin{proof}
-Fix $t$, put $u_t:=t(t+1)$ and $v_t:=(t+1)(t+2)$, and choose $\lambda>1$. Since $u_t$ and
+Fix $t$, put $u_t:=t(t+1)$ and $v_t:=(t+1)(t+2)$, and choose $\lambda\ge3$. Since $u_t$ and
 $v_t$ are even and $r_A(n)$ is even for $n\notin 2A$, the hypothesis gives
 $u_t\le r_A(n)\le v_t$ for every sufficiently large $n\notin2A$. For such an $r$,
 \[
@@ -838,14 +809,17 @@ $t$ & $\lambda$ & $\mathsf A_t$ & $\mathsf C_t$ & $\alpha$ & $\mathsf C_t-\alpha
 \end{table}
 
 % ==============================================================================
-\section{Exact Barrier of the \texorpdfstring{$L^2$}{L2} Paradigm and Higher-Order Directions}\label{sec:beyond}
+\section{The \texorpdfstring{$L^2$}{L2} Barrier and an \texorpdfstring{$L^p$}{Lp} Identity}\label{sec:beyond}
 % ==============================================================================
 
-It is natural to ask whether higher-order quadruple identities can push the unconditional lower bound
-to $\limsup r_A(n) \ge 10$. We establish a hierarchy of structural results showing precisely why $\ge 8$
-is the natural limit of the $L^2$ paradigm and isolating the next obstructions.
+It is natural to ask whether higher-order identities can push the unconditional lower bound
+to $\limsup r_A(n) \ge 10$. For purely $L^2$ quantities the answer is negative in a rigorous
+sense: Ruzsa \cite{Ruzsa1990} constructed an asymptotic additive basis in $\N$ with
+$\sum_{n \le N} r_A(n)^2 = O(N)$, i.e.\ with bounded Abel second moment. Hence no argument
+using only the first two moments $(\mu,V)$ can establish $\limsup r_A(n) = \infty$; this
+Ruzsa example is the $L^2$ barrier.
 
-\subsection{Infinite \texorpdfstring{$L^2$}{L2} Hierarchy and Deterministic Barrier for \texorpdfstring{$K=9$}{K=9}}
+\subsection{The \texorpdfstring{$K_{2m,c}$}{K2m,c} hierarchy and point-process bootstrap}
 In Lemma~\ref{lem:quadruples}, the involution $c \leftrightarrow e$ exchanges $d = a - c$ with
 $d' = a - e = \frac{(a+c)-(b+e)}{2}$ while fixing $n = a+b$. This yields an infinite family of
 exact kernels for every $m \ge 1$:
@@ -857,14 +831,11 @@ exact kernels for every $m \ge 1$:
 \end{aligned}
 \]
 Even incorporating the unit-mass integrality $\nu_d(\{u\}) \in \{0,1\}$ (which cancels the diagonal
-contribution $\bigl((2m-1)!!\bigr)^2\mu$ and leads to a point-process bootstrap $X = \mu^{-1}\delta_{\sigma_0} + h_2 \succeq 0$,
-$h_2 \ge -1$, $\langle K_{2m,c}, h_2\rangle = 0$), the minimum achievable excess variance $V$ at $\mu = 4.5$
-remains $V \approx 0.41 \ll 4.25$. More decisively, the explicit deterministic infinite sequence
-\[
-  A_{\pi,\mu} := \left\{\left\lfloor \frac{\pi}{4\mu}(k + \pi)^2 \right\rfloor : k \ge 0\right\}
-\]
-exhibits $\mu \approx 4.47$ and $V/\mu \approx 0.823 < 0.9444 = \frac{4.25}{4.5}$ (verified on $[30{,}000, 60{,}000]$),
-demonstrating that no argument relying solely on the first two moments $(\mu, V)$ can rule out $r_A(n) \le 9$.
+contribution $\bigl((2m-1)!!\bigr)^2\mu$ and leads to a point-process bootstrap
+$X = \mu^{-1}\delta_{\sigma_0} + h_2 \succeq 0$,
+$h_2 \ge -1$, $\langle K_{2m,c}, h_2\rangle = 0$ for all $m$), the resulting constraints do not
+by themselves exclude bounded $r_A$: by Ruzsa's example no $(\mu,V)$-only criterion can.
+Excluding $K=9$ requires genuinely higher-order input.
 
 \subsection{Exact \texorpdfstring{$L^p$}{Lp} Dirichlet-Energy Identity and Involution Obstruction}
 To transcend the $L^2$ barrier (and Ruzsa's $L^2$-bounded basis \cite{Ruzsa1990}), consider $2p$-tuples
@@ -905,860 +876,6 @@ $\rho(x)\,dx=\sqrt{\mu/(\pi x)}\,dx$ gives
 for $p=2,\dots,6$. This Bessel asymmetry at the boundary $x=0$ shows that no
 direct symmetrization of the off-diagonal terms can avoid an $O(\mu^p)$ loss.
 
-\subsection{A Universal Closed \texorpdfstring{$L^p$}{Lp} Inequality for All \texorpdfstring{$p\ge3$}{p>=3}}\label{sec:Lpuniversal}
-
-The closed $p=3$ form is the first member of a family indexed by $p$. Fix $p\ge2$ and a
-$2p$-tuple $(a_1,\dots,a_p,b_1,\dots,b_p)\in A^{2p}$ with $a_i+b_i=n$. Put
-$x:=\sum_{i=1}^p a_i$, $y:=\sum_{i=1}^p b_i=pn-x$, and
-$D^2:=\frac{1}{p-1}\sum_{1\le i<j\le p}(a_i-a_j)^2$. Multiplying the two identities of
-Proposition~\ref{prop:Lp} by $pt$ and $4pt^3$, respectively, and averaging against $dt/t$,
-each tuple contributes the kernels
-\begin{equation}\label{eq:ApCp}
-  A_p:=\frac1n,\qquad
-  C_p:=\frac{8}{p^2n^3}\Bigl(x(pn-x)+\frac1{p-1}\sum_{1\le i<j\le p}(a_i-a_j)^2\Bigr),
-\end{equation}
-and a direct expansion using $x+y=pn$ gives
-\begin{equation}\label{eq:4ApCp}
-  4A_p-C_p=\frac{4p\,(x^2+y^2-2D^2)}{(x+y)^3}\ge0.
-\end{equation}
-
-Group the $p$-tuples by the partition of $\{1,\dots,p\}$ according to equality of
-coordinates. If the distinct values $\tilde a_1,\dots,\tilde a_m\in A$ occur with
-multiplicities $\mathbf w=(w_1,\dots,w_m)$, $\sum_{r=1}^m w_r=p$, write
-$S_2(\mathbf w):=\sum_{r=1}^m w_r^2$. Let $C_m$ denote the all-distinct kernel $C_p$ with
-$p=m$ and $w_r\equiv1$, and let $\bar C_p(\mathbf w)$ be the average of $C_p$ over the
-$m!$ assignments of the multiset $\{w_1,\dots,w_m\}$ to $(\tilde a_1,\dots,\tilde a_m)$.
-
-\begin{lemma}[Partition defect]\label{lem:partition}
-For all real $\tilde a_1,\dots,\tilde a_m$ and all multiplicities $\mathbf w$ with
-$\sum_r w_r=p\ge m\ge2$,
-\begin{equation}\label{eq:partition}
-  C_m(\tilde a_1,\dots,\tilde a_m;n)-\bar C_p(\mathbf w;\tilde a_1,\dots,\tilde a_m;n)
-  =\frac{8\,(S_2(\mathbf w)-p)}{m(m-1)\,p(p-1)\,n^3}\sum_{1\le r<s\le m}(\tilde a_r-\tilde a_s)^2\ge0.
-\end{equation}
-\end{lemma}
-
-Summing \eqref{eq:partition} over all distinct tuples and all partitions of $p$ into $m$
-blocks, and using $\sum_{m=1}^p S(p,m)F_m=M_p$ with $S(p,m)$ the Stirling numbers, the
-aggregate defects
-\[
-  \Delta_{m,p}:=\frac{1}{\log B}\sum_{\pi\in\Pi(p,m)}\sum_{\text{distinct}}
-  \bigl[C_m-\bar C_p(\mathbf w(\pi))\bigr]\ge0
-\]
-are nonnegative. Writing $F_m:=\E[r_A(n)^{\underline m}]$ for the falling factorial and
-$E_m$ for the corresponding average of $C_m$, \eqref{eq:4ApCp} gives $E_m\le4F_m$.
-
-\begin{theorem}[Universal closed $L^p$ inequality]\label{thm:Lpuniversal}
-For every $A\subseteq\N$ and every integer $p\ge3$,
-\begin{equation}\label{eq:Lpuniv}
-  M_p-(2^{p-1}-1)M_2+3(2^{p-2}-1)\mu-(2^{p-2}-1)E_{\mathrm{osc}}
-  \;\ge\;\frac{2^{p-2}-1}{2}\,\mu^2,
-\end{equation}
-equivalently $\dfrac{M_p-M_2}{2^{p-2}-1}\ge 2M_2-3\mu+E_{\mathrm{osc}}+\tfrac12\mu^2$.
-The inequality is sharp at $r_A\equiv2$ for every $p\ge3$.
-\end{theorem}
-
-\begin{proof}
-Decompose the $2p$-tuples by the partition of $\{1,\dots,p\}$ into $m$ equal-coordinate
-blocks. The two averaged identities of Proposition~\ref{prop:Lp} give
-\[
-  2M_p=(\mu+E_{\mathrm{osc}})+(2^{p-1}-1)E_2-64(2^{p-2}-1)J_1
-  +\sum_{m=3}^p\bigl(S(p,m)E_m-\Delta_{m,p}\bigr),
-\]
-where $E_2=2M_2-\mu-E_{\mathrm{osc}}$ and
-$J_1:=\frac{1}{\log B}\sum_{d\ge1}\frac1d\langle\nu_d,(u+v)^{-3}\nu_d\rangle
-\ge\langle\sigma_0,(u+v)^{-3}\sigma_0\rangle\mu^2=\frac1{64}\mu^2$.
-By Lemma~\ref{lem:partition}, $\Delta_{m,p}\ge0$; by \eqref{eq:4ApCp}, $E_m\le4F_m$; and
-$\sum_{m=3}^p S(p,m)F_m=M_p-\mu-(2^{p-1}-1)(M_2-\mu)$. Substituting these three bounds
-and simplifying, with $2^{p-1}-2=2(2^{p-2}-1)$, yields \eqref{eq:Lpuniv}. Sharpness at
-$r_A\equiv2$ follows from $M_p=2^p$, $\mu=2$, $E_{\mathrm{osc}}=0$.
-\end{proof}
-
-\subsection{Holomorphic \texorpdfstring{$L^4$}{L4} Obstruction for \texorpdfstring{$K=9$}{K=9}}
-Extending \eqref{eq:I1} to complex $w = z^2 \in \D$ with $g_d(w) := \sum_{b \in B_d} w^b$ gives
-\[
-  Q(w) := \sum_{n=0}^{\infty} \bigl(r_A(n)^2 - 10 r_A(n) + 16\bigr) w^n
-  = 2 \sum_{d=1}^{\infty} w^d g_d(w)^2 - 9 f(w)^2 + \frac{16}{1-w}.
-\]
-When $r_A(n) \in \{2,4,6,8\}$, $q(n) = -8 \cdot \1_{r_A(n) \in \{4,6\}}$ satisfies $\operatorname{Var}(q) \le 16$,
-whereas both random bases ($\operatorname{Var}(q) \approx 160$) and the $L^2$-barrier set $A_{\pi, 4.5}$
-($\operatorname{Var}(q) \approx 137$) violate this bound by nearly an order of magnitude. Moreover, in the
-bimodal extreme $r_A \in \{2,8\}$ (the sole regime surviving Theorem~\ref{thm:C}), setting $S_8 = \{n : r_A(n)=8\}$
-and $G_{S_8}(w) = \sum_{n \in S_8} w^n$, the concentration forced by $|f|^2 \approx 6|G_{S_8}|$ is
-\[
-\frac{(\E_\Omega|G_{S_8}|)^2}{\E_\Omega[|G_{S_8}|^2]}
-=\frac{4.5}{8.75}=0.5143<\frac{\pi}{4},
-\]
-while log-convexity of moments (two applications of Cauchy--Schwarz) gives the normalized fourth-moment
-bound
-\[
-\frac{\E_\Omega[|G_{S_8}|^4]}{(\E_\Omega[|G_{S_8}|^2])^2}
-\ge \frac{8.75}{4.5}=1.9444,
-\]
-which is below the random-set value $2$. For the square-root identity $F'=2ff'$ one also obtains
-\[
-\frac{(\E_\Omega|F'|)^2}{\E_\Omega[|F'|^2]}
-\le \frac{3\mu}{2(\mu+V)}=0.7714<\frac{\pi}{4}.
-\]
-These are genuine quantitative discrepancies, but neither yields a pointwise contradiction.
-Establishing an unconditional lower bound $\operatorname{Var}(q) > 16$ via phase control of the cross-terms
-$d_1 \ne d_2$ in $Q(w)$ remains an intriguing open problem for pushing the bound to
-$\limsup r_A(n) \ge 10$.
-
-\subsection{Third-Moment and Lifted Singer Barriers}
-The first two moments are not the only obstruction. For $r_A(n)\in\{2,4,6,8\}$ let
-$p_j:=\Pr(r_A=j)$ and $M_j:=\E[r_A^j]$. The two cubic polynomials
-\[
-C_1:=\E[(r_A-2)(r_A-4)(r_A-8)]=-16p_6\le0,\qquad
-C_2:=\E[(r_A-2)(r_A-6)(r_A-8)]=16p_4\ge0
-\]
-already constrain the first three moments. The deterministic sequence
-$A_{\pi,4.1}:=\{\lfloor \pi(k+\pi)^2/(4\cdot4.1)\rfloor:k\ge0\}$ has
-$\mu=4.0871$, $C_1=-0.290<0$, and $C_2=0.513>0$, with weights
-$(0.6248,0.0320,0.0181,0.3251)$ on $\{2,4,6,8\}$ (computed on
-$[150{,}000,300{,}000]$). Hence no argument using only $(\mu,V,M_3)$ can
-exclude $r_A\le9$. At degree four, the polynomial
-\[
-P_4(r)=(r-2)(r-4)(r-6)(r-8)=q(r)^2+8q(r),\qquad q(r)=(r-2)(r-8),
-\]
-is nonnegative and vanishes exactly on $\{2,4,6,8\}$; the same sequence gives
-$\E[P_4]=113.91>0$, so a fourth-degree test is genuinely stronger.
-
-A complementary obstruction appears in finite cyclic groups. Let $Q$ be a prime
-power, $m'=Q^2+Q+1$, let $D\subset\Z/m'\Z$ be a Singer difference set, put
-$H_t=\{0,m',\ldots,(t-1)m'\}\subset\Z/M\Z$ with $M=tm'$, and lift
-$D_{\mathrm{lift}}=tD+H_t$. For $t\ge3$ define
-\[
-g_t(x)=\sqrt{\frac3t}\,\1_{D_{\mathrm{lift}}}(x)+\frac{\sqrt5-\sqrt3}{\sqrt M}.
-\]
-Then $(g_t*g_t)(n)\in\{2,8\}$ outside $O(\sqrt M)$ residues,
-$\mu=5$, and $\E_{\mathrm{out}}[q^2]=O(M^{-1/2})\to0$, where
-$q(n)=r_A(n)^2-10r_A(n)+16$, while $\|g_t\|_\infty=\sqrt{3/t}\le1$. The defect
-from the integrality condition is
-$\gamma_t:=(\sum g_t^2)/(\sum g_t)=3/\sqrt{5t}\le\sqrt{3/5}$. On the other
-hand, the $Q=3$ coclass construction
-$g=\sqrt3\,\1_{3D}+(\sqrt3-1)/\sqrt M>0$ has $\mu=3$, $\gamma=1$, and
-$\|g\|_\infty=\sqrt3>1$. Thus the two halves of the $\{0,1\}$ constraint
-$0\le g\le1$ and $g^2=g$ are both essential: relaxing either one produces a
-$\{2,8\}$-valued convolution. Matching both would require
-$t=9/5\notin\N$.
-
-\subsection{Degree-Six and Degree-Eight Frontier at \texorpdfstring{$m=23$}{m=23} and \texorpdfstring{$m=29$}{m=29}}
-The next obstruction is already visible in high-precision SDP computations on
-$\Z/m\Z$. At the first prime where the second-moment interval bound crosses
-the threshold, $m=23$ with $k=10$, the Lasserre level-3 relaxation (degree $6$
-in $g\in\{0,1\}^m$, reduced by $\operatorname{Aff}(\mathbb F_m)$) remains
-feasible with $F^*=1.4\times10^{-27}$; adding the cubic inequality
-$R_0(R_0-1)(R_0-4)\le0$ lowers the optimum to $7.5\times10^{-28}$, although
-CP-SAT proves infeasibility in $1.34$ s. Extending the hierarchy by the
-symmetric pair block of degree $8$ supported at the single sum $n=0$ does not
-remove the feasibility: for $k=10,11$ the optima remain at machine zero (below
-$10^{-26}$). The pair block therefore reproduces the local marginal on
-$\{2,8\}$ and translation invariance up to degree $6$, but it does not couple
-the quadratic defects $q_{n_1}$ and $q_{n_2}$ for $n_1\ne n_2$.
-
-\begin{table}[tbp]
-\centering
-\small
-\begin{tabular}{lcc}
-\toprule
- & $k=10$ & $k=11$ \\
-\midrule
-$F^*$                                 & $3.784\times10^{-3}$ & $1.385\times10^{-3}$ \\
-$2F^*$                                & $7.568\times10^{-3}$ & $2.769\times10^{-3}$ \\
-box error                             & $3.137\times10^{-6}$ & $1.371\times10^{-6}$ \\
-dual margin                           & $7.565\times10^{-3}$ & $2.768\times10^{-3}$ \\
-\midrule
-$L_3(h_1)$ energy                     & $67.6\%$             & $32.3\%$ \\
-$L_3(h_2)$ energy                     & $20.1\%$             & $57.5\%$ \\
-$L_2(h_3)$ energy, $h_3=Q_0+2g_0$     & $12.1\%$             & $10.1\%$ \\
-$M_3$ energy                          & $0.13\%$             & $0.12\%$ \\
-$M_{\mathrm{pair}}$ energy            & $<10^{-3}\%$         & $<10^{-3}\%$ \\
-global Fourier energy                 & $<10^{-3}\%$         & $<10^{-3}\%$ \\
-\bottomrule
-\end{tabular}
-\caption{Degree-$8$ multi-sum SOS certificate at $m=23$. Top: objective, box
-error, and rigorous dual margin $2F^*-\text{box error}$. Bottom: fraction
-$\|Z_b\|_F^2/(2F^*)$ of the dual energy by block family, with
-$Q_0=(R_0-1)(R_0-4)$. Negative margins would be inconclusive; both margins are
-positive.}
-\label{tab:m23deg8}
-\end{table}
-
-Coupling those defects at degree $8$ does suffice. Augment the level-3 moment
-matrix by the degree-$8$ localizer blocks $L_3(h_1)$ and $L_3(h_2)$, where
-\[
-  h_1=R_0+g_0-1,\qquad h_2=4-R_0,
-\]
-$g_i=\1_{i\in A}$, $g_0=\1_{0\in A}$,
-$R_0=\sum_{i=1}^{(m-1)/2}g_ig_{-i}$ is the quadratic pair count, and the SOS
-multipliers range over all monomials of degree at most $3$ (so that distinct
-sums are coupled). These localizers encode $1\le r_A(0)\le 9$ together with
-the vanishing of the $\{4,6\}$ coefficient at $n=0$. The convex
-distance-to-PSD objective then acquires the values $F^*=3.784\times10^{-3}$ at
-$k=10$ and $F^*=1.385\times10^{-3}$ at $k=11$. The associated dual multipliers
-$Z_b\succeq0$ give the bounds $2F^*=7.568\times10^{-3}$ and
-$2.769\times10^{-3}$, while the box error
-$\max_{0\le y\le1}\langle w,y-y^*\rangle$ is at most $3.14\times10^{-6}$ and
-$1.37\times10^{-6}$. The dual margins are therefore $7.565\times10^{-3}$ and
-$2.768\times10^{-3}$, both positive, so the degree-$8$ relaxation is infeasible
-in the two cases. Table~\ref{tab:m23deg8} records the energy distribution: the
-certificate is carried almost entirely by the $L_3(h_1)$ and $L_3(h_2)$
-blocks (with $L_2(h_3)$ contributing the remainder), while the pair block and
-the global multi-sum Fourier block contribute less than $10^{-3}$ of the
-total. Thus the multi-sum degree-$\ge8$ coupling predicted
-above is exactly what the SOS hierarchy needs, and at $m=23$ it already closes
-the $k=10,11$ cases with a wide margin. These SDP computations remain
-diagnostic and are not used in the proof of Theorems~\ref{thm:B}--\ref{thm:C}.
-
-The same hierarchy, scaled to the next prime, settles the degree-$8$ layer at $m=29$.
-At $k=11$ the reduced certificate formed by $L_3(h_1)+L_3(h_2)+L_2(h_3)$ alone already
-certifies infeasibility, with dual margin $2F^*-\text{box error}=9.77\times10^{-6}$
-(and $5.19\times10^{-6}$ at a different penalty weight); both are positive, so the
-degree-$8$ relaxation is infeasible. At $k=12$ the relaxation remains feasible even after
-adjoining the localizer $L_2(h_4)$ with $h_4=4g_0-Q_0$: the objective decays to
-$1.8\times10^{-15}$ at two penalty weights, so $L_2(h_4)$ does not close the gap.
-
-An exact CP-SAT computation, using the lossless reduction by $\operatorname{Aff}(\Z/29\Z)$,
-identifies the true combinatorial threshold. It proves that $c_{4,6}=0$ is infeasible for
-$k=11,12,13,14$ and feasible for $k=15$; the explicit witness at $k=15$ satisfies
-$r_A(n)\in\{1,7,8,9\}$ for all $n$. Table~\ref{tab:m29deg8} summarizes the comparison.
-Thus $k-8\le3$ is exactly the reach of the degree-$8$ hierarchy, not the combinatorial
-threshold; the relaxation gap at $k=12$ requires a higher Lasserre level.
-
-\begin{table}[tbp]
-\centering
-\small
-\begin{tabular}{lccc}
-\toprule
-$k$ & exact CP-SAT ($c_{4,6}=0$) & degree-$8$ SOS & dual margin \\
-\midrule
-$11$ & infeasible & infeasible & $+9.77\times10^{-6}$ \\
-$12$ & infeasible & feasible (gap) & --- \\
-$13$ & infeasible & not tested & --- \\
-$14$ & infeasible & not tested & --- \\
-$15$ & feasible (witness) & not tested & --- \\
-\bottomrule
-\end{tabular}
-\caption{Degree-$8$ layer at $m=29$. The SOS column uses the reduced certificate
-$L_3(h_1)+L_3(h_2)+L_2(h_3)$ (plus $L_2(h_4)$ at $k=12$). At $k=12$ the relaxation is
-feasible although the exact problem is not, so the gap closes only at a higher Lasserre
-level. The witness at $k=15$ has all representation values in $\{1,7,8,9\}$.}
-\label{tab:m29deg8}
-\end{table}
-
-\subsection{Weighted \texorpdfstring{$L^2$}{L2} Copositive Hessian}\label{sec:hessian}
-
-The copositive decomposition of Section~\ref{sec:kernel} can be probed by nonnegative
-weights $w:A\to\R_{\ge0}$. We record the exact Hessian of the weighted second moment at
-$w\equiv1$. Let $A\subseteq\Z/m\Z$ with $M=|A|$ and $\mu=M^2/m$, and for $h\in\Z/m\Z$ set
-\[
-  \delta_A(h):=|A\cap(A-h)|=\#\{(x,y)\in A^2:x-y=h\},\qquad
-  r_A(n):=\#\{(a,b)\in A^2:a+b=n\}.
-\]
-Writing $a_1,\dots,a_M$ for the elements of $A$, define
-\[
-  (B_1)_{ij}:=\frac1m\delta_A(a_i-a_j),\qquad
-  (B_2)_{ij}:=\frac1m r_A(a_i+a_j),\qquad
-  H_A:=M(4B_1+2B_2).
-\]
-
-\begin{lemma}[Hessian at $w\equiv1$]\label{lem:hessian}
-$B_1=V^TV\succeq0$, where $V$ has columns $m^{-1/2}\1_{A+a_i}$. For
-$w(a)=1+\varepsilon\phi(a)$ with $\sum_{a\in A}\phi(a)=0$ and
-$\frac1M\sum_{a\in A}\phi(a)^2=1$, and $\psi:=\phi/\sqrt M\in\1^\perp$ of unit norm,
-\[
-  \frac12\left.\frac{d^2}{d\varepsilon^2}\right|_{\varepsilon=0}
-  \frac1m\sum_{n}r_w(n)^2=\psi^T H_A\psi .
-\]
-Moreover, with $M_2:=\frac1m\sum_n r_A(n)^2$ and
-$\bar r_{2A}:=\frac1M\sum_{a\in A}r_A(2a)$,
-\[
-  \operatorname{Tr}\bigl(H_A|_{\1^\perp}\bigr)=4M\mu+2\mu\bar r_{2A}-6M_2,
-  \qquad
-  \bar\lambda\bigl(H_A|_{\1^\perp}\bigr)=4\mu+O(M^{-1}).
-\]
-\end{lemma}
-
-Table~\ref{tab:hessian} evaluates $H_A$ on random sets of density $\mu\approx4.5$, with
-one seed at each modulus. At $m=4001$ the smallest eigenvalue exceeds the copositive
-threshold $\frac{16}{7}\mu$, so $w\equiv1$ is a strict local minimizer of the weighted
-functional; for the smaller moduli it is not yet. The negative part is carried by $2B_2$,
-whose eigenvalue shrinks in magnitude with $m$, while $4B_1\succeq0$ dominates.
-
-\begin{table}[tbp]
-\centering
-\small
-\begin{tabular}{lccccccc}
-\toprule
-$m$ & $M$ & $\mu$ & $\tfrac{16}{7}\mu$ & $\lambda_{\min}(4MB_1)$ & $\lambda_{\min}(2MB_2)$
-  & $\lambda_{\min}(H_A)$ & $\operatorname{med}$ \\
-\midrule
-$101$  & $21$  & $4.366$ & $9.980$  & $6.546$  & $-9.447$ & $5.754$  & $11.525$ \\
-$503$  & $48$  & $4.581$ & $10.470$ & $9.063$  & $-6.950$ & $8.480$  & $14.874$ \\
-$1511$ & $82$  & $4.450$ & $10.172$ & $10.581$ & $-5.936$ & $9.625$  & $15.836$ \\
-$4001$ & $134$ & $4.488$ & $10.258$ & $12.195$ & $-4.543$ & $11.172$ & $16.566$ \\
-\bottomrule
-\end{tabular}
-\caption{Hessian $H_A=M(4B_1+2B_2)$ on random sets, restricted to $\1^\perp$, with
-$\mu=M^2/m$. The copositive threshold for the coefficient of $\varepsilon^2$ is
-$\frac{16}{7}\mu$. The entries are numerical eigenvalues of the matrix in
-Lemma~\ref{lem:hessian}.}
-\label{tab:hessian}
-\end{table}
-
-Consequently, on pseudo-random sets the weighted $L^2$ copositive machine does not by
-itself close $K=9$: $w\equiv1$ is a local minimum in the large-$m$ regime, and the gain
-from nonuniform weights is limited by the threshold $\frac{16}{7}\mu$. We also observed
-numerically that lifted Singer difference sets give $\lambda_{\min}(H_A)=0$ to machine
-precision, because a nontrivial character of the lift subgroup annihilates
-$\phi*\1_A$; this anti-periodicity effect is not used in the proofs of
-Theorems~\ref{thm:B}--\ref{thm:C}.
-
-\subsection{Spectral Anatomy of \texorpdfstring{$p_{4,6}$}{p4,6} Extremizers}\label{sec:p46}
-
-Finally we record a numerical obstruction for the $\{4,6\}$-free regime. In
-$\Z/m\Z$ with $1\le r_A\le9$ and $c_{4,6}=0$, the fraction of residues with
-$r_A(n)\in\{4,6\}$ cannot be driven to zero while keeping a flat spectrum: the extremizers
-of $\min p_{4,6}$ found by simulated annealing have an almost flat Fourier transform, with
-\[
-  \E_{\xi\ne0}\Bigl[\bigl(|\hat\1_A(\xi)|^2/k\bigr)^2\Bigr]\in[1.02,\,1.30]
-  \qquad (48\le m\le307),
-\]
-whereas the bimodal extreme $\{2,8\}$ requires $1.944$. In $\N$ on $[0,600]$ the best
-annealed set has $|A|=67$ and even-part fraction $0.5372$. These finite cyclic fractions
-are not comparable to the Abel-density threshold $0.4835$ of Theorem~\ref{thm:C}; the
-invariant statement is the spectral collapse.
-
-For the boolean curvature of $S_8=\{n:r_A(n)=8\}$ under the constraint
-$R_1(S):=(\E|\hat\1_S|)^2/\E|\hat\1_S|^2\le0.5143$, annealing gives
-$\operatorname{Kurt}(S)\ge3.88$ at $m=101$ and $\ge3.78$ at $m=251$, far above the
-log-convexity bound $1.944$ and the random-set value $2$. Thus the concentration forced by
-$|f|^2\approx6|G_{S_8}|$ forces $S_8$ away from both a Gaussian and a bimodal spectral
-profile on the boolean cube.
-
-\subsection{Modular Rigidity in \texorpdfstring{$\F_3$}{F3} for the Bimodal Extreme}\label{sec:f3}
-
-The bimodal regime $r_A\in\{2,8\}$ admits a purely algebraic obstruction that is invisible
-to real SOS relaxations of fixed degree. Over $\R$, excluding the values $\{4,6\}$ at a
-single sum $n$ requires the degree-$5$ condition
-$(1-g_{n/2})(R_n-1)(R_n-4)=0$. Over $\F_3$, since $R_n-4\equiv R_n-1$, it collapses to
-the degree-$3$ condition
-\[
-  (1-g_{n/2})(R_n-1)\equiv0 \pmod 3,
-\]
-equivalently $r_A(n)\equiv2\pmod3$ for every $n\notin2A$, where $r_A(n)=2R_n+g_{n/2}$.
-
-Write $f(x)=\sum_{a\in A}x^a\in\F_3[x]/(x^m-1)$ and $\Phi_m(x)=\sum_{j=0}^{m-1}x^j$.
-Requiring $r_A(n)\equiv2\pmod3$ outside $2A$ together with a constant value
-$c\in\{0,1\}$ of $r_A(2a)\bmod3$ on $2A$ is equivalent to the exact identities
-\[
-  f(x)^2-f(x^2)=2\Phi_m(x)\quad(c=0),\qquad
-  f(x)^2+f(x^2)=2\Phi_m(x)\quad(c=1).
-\]
-
-\begin{theorem}[Modular rigidity]\label{thm:f3}
-Let $m\ge5$ be prime and $A\subset\Z/m\Z$ with $1<|A|<m-1$. Then $A$ cannot satisfy
-$r_A(n)\equiv2\pmod3$ for all $n\notin2A$ with $r_A(2a)\bmod3$ constant on $2A$ in either
-of the following cases:
-\begin{enumerate}
-\item $m\equiv2\pmod3$;
-\item $m\equiv1\pmod3$, $\langle2,3\rangle=\F_m^\times$, and $G(m)=m$, where $G(m)$ is the
-part of $\gcd(2^{o_2}-1,\,|3^{b_0}-2^{a_0}|)$ coprime to $6$, with
-$o_2=\operatorname{ord}_m(2)$ and $b_0\ge1$ minimal such that
-$3^{b_0}\equiv2^{a_0}\pmod m$.
-\end{enumerate}
-The statement holds with no upper bound on $r_A$; it excludes even
-$R_n\in\{1,4,7,10,\dots\}$.
-\end{theorem}
-
-\begin{proof}
-For (1), evaluate at $x=1$. For $c=0,1$ this gives $k(k\mp1)\equiv2m\equiv1\pmod3$, while
-$k(k\mp1)\in\{0,2\}\pmod3$, a contradiction. For $c=2$ the identity $f^2=2\Phi_m$ forces
-$f(\zeta)=0$ at every primitive $m$-th root $\zeta$, hence $\Phi_m\mid f$; since
-$\deg f<m$ and $f\in\{0,1\}^m$, this gives $|A|\in\{0,m\}$, contradicting $1<|A|<m-1$.
-For (2), let $\tilde f=f$ or $-f$ according to the sign, so that
-$\tilde f(\zeta^2)=\tilde f(\zeta)^2$ at every primitive root. Frobenius in characteristic
-$3$ gives $\tilde f(\zeta^3)=\tilde f(\zeta)^3$, hence
-$\tilde f(\zeta^{2^a3^b})=\tilde f(\zeta)^{2^a3^b}$ for all $a,b\ge0$. The lattice
-$L_m=\{(a,b):2^a3^b\equiv1\pmod m\}$ then yields $\tilde f(\zeta)^{G(m)}\in\{0,1\}$.
-As $G(m)=m$ and $\langle2,3\rangle=\F_m^\times$, either $\tilde f(\zeta)=0$ or
-$\tilde f(\zeta)=\zeta^s$; the inverse DFT over $\F_3[x]/(x^m-1)$ then gives
-$\tilde f\equiv x^s+c\Phi_m$ (or $c\Phi_m$), whose $\{0,1\}$-solutions satisfy
-$|A|\in\{0,1,m-1,m\}$.
-\end{proof}
-
-The same Fourier analysis covers a subgroup of index two.
-
-\begin{proposition}[Index-two extension]\label{prop:index2}
-Let $m\equiv1\pmod3$ be prime with $[\F_m^\times:\langle2,3\rangle]=2$ and $G(m)=m$.
-Then no $A\subset\Z/m\Z$ with $1<|A|<m-1$ satisfies $r_A(n)\equiv2\pmod3$ for all
-$n\notin2A$ with $r_A(2a)\bmod3$ constant on $2A$.
-\end{proposition}
-
-\begin{proof}
-Since $\langle2,3\rangle$ has index two, it is the subgroup $\mathrm{QR}_m$ of squares,
-so $2,3\in\mathrm{QR}_m$. As $m\equiv1\pmod3$, $2\in\mathrm{QR}_m$ forces
-$m\equiv\pm1\pmod8$ and $3\in\mathrm{QR}_m$ forces $m\equiv\pm1\pmod{12}$, whence
-$m\equiv1\pmod{24}$. Thus $-1\in\mathrm{QR}_m$, and the quadratic Gauss sum
-$\tau=\sum_t(\frac tm)\zeta^t$ satisfies $\tau^2=(\frac{-1}m)m=m$ in $\Z[\zeta]$.
-Reducing modulo $3$ gives $\tau^2\equiv m\equiv1$, so $\tau=\pm1$, and the periods
-$\eta_0=\sum_{t\in\mathrm{QR}}\zeta^t$, $\eta_1=\sum_{t\in\mathrm{NQR}}\zeta^t$ satisfy
-$\eta_0+\eta_1=-1$ and $\eta_0-\eta_1=\tau$, hence $\eta_0,\eta_1\in\{0,-1\}\subset\F_3$.
-
-Let $\hat f(t)=\sum_n f(n)\zeta^{nt}$ and choose $\tilde f=f$ or $-f$ so that
-$\hat{\tilde f}(2t)=\hat{\tilde f}(t)^2$ for $t\ne0$; this is possible because the two
-signs are exchanged by $\varepsilon\mapsto-\varepsilon$, and then
-$\tilde f^2-\tilde f(x^2)=2\Phi_m$. Frobenius gives
-$\hat{\tilde f}(3t)=\hat{\tilde f}(t)^3$, and since $G(m)=m$, iterating along
-$\langle2,3\rangle=\mathrm{QR}_m$ yields $\hat{\tilde f}(t)\in\langle\zeta\rangle$.
-Hence there are $s_0,s_1\in\Z/m\Z$, or one branch identically zero, with
-\[
-  \hat{\tilde f}(t)=\zeta^{s_0t}\quad(t\in\mathrm{QR}),\qquad
-  \hat{\tilde f}(t)=\zeta^{s_1t}\quad(t\in\mathrm{NQR}).
-\]
-Inverting the Fourier transform,
-\[
-  \tilde f(n)=\frac1m\Bigl(\sum_{t\in\mathrm{QR}}\zeta^{(s_0-n)t}
-  +\sum_{t\in\mathrm{NQR}}\zeta^{(s_1-n)t}\Bigr).
-\]
-For $d=s_j-n$ the inner sum equals $\eta_0$, $\eta_1$, or $(m-1)/2$ according as
-$d\in\mathrm{QR}$, $d\in\mathrm{NQR}$, or $d=0$. Thus $\tilde f(n)\in\{0,1,2\}$ for all
-$n$. If $s_0=s_1$, then
-$\tilde f(n)=\frac1m\sum_{t\ne0}\zeta^{(s_0-n)t}=\1_{n=s_0}-1$, so
-$|A|\in\{0,1,m-1,m\}$. If one branch vanishes, then $\tilde f$ is supported on a coset,
-so $|A|=(m-1)/2\equiv0\pmod3$; evaluating $\tilde f^2-\tilde f(x^2)=2\Phi_m$ at $x=1$
-gives $0\equiv2m\equiv2$, a contradiction. If $s_0\ne s_1$, the exact order-two
-cyclotomic numbers
-\[
-  N(d)=\#\{(x,y)\in\mathrm{QR}^2:x+y=d\}\in\Bigl\{\frac{m-5}4,\frac{m-1}4\Bigr\}
-  \quad(d\ne0)
-\]
-show that each of the three values $0,1,2$ is attained by $\tilde f(n)$ at least
-$(m-5)/4\ge17$ times for $m\ge73$, so $\tilde f$ is not $\{0,\pm1\}$-valued. Therefore
-$|A|\in\{0,1,m-1,m\}$, and no $A$ with $1<|A|<m-1$ exists.
-\end{proof}
-
-For $5\le m\le2000$, case~(1) covers all $153$ primes $m\equiv2\pmod3$, case~(2) a
-further $90$ of the $148$ primes $m\equiv1\pmod3$, and Proposition~\ref{prop:index2}
-$19$ more (the primes with $[\F_m^\times:\langle2,3\rangle]=2$ and $G(m)=m$, namely
-$73,193,241,313,433,457,673,1009,\dots,1993$), for a total of $262$ of the $301$ primes
-in that range. Both hypotheses are sharp: Table~\ref{tab:f3counter} lists exact
-counterexamples obtained by convolution in $\Z/m\Z$ when either $G(m)=m$ or the index
-bound is relaxed.
-
-Table~\ref{tab:f3} records an independent exhaustive/CP-SAT check of the weaker congruence
-alone, with $2A$ free and \emph{without} the bound $1\le r_A\le9$. The listed cases
-$(13,8)$, $(17,9)$, $(19,9)$, $(23,10)$, $(23,11)$, $(29,10)$ are all infeasible, while at
-$m=29,k=15$ the congruence is feasible; the obstruction is therefore genuinely confined to
-the bimodal range.
-
-\begin{table}[tbp]
-\centering
-\small
-\begin{tabular}{lcl}
-\toprule
-$(m,k)$ & method & result \\
-\midrule
-$(13,8)$ & exhaustive & infeasible \\
-$(17,9)$ & exhaustive & infeasible \\
-$(19,9)$ & CP-SAT & infeasible \\
-$(23,10)$ & CP-SAT & infeasible \\
-$(23,11)$ & CP-SAT & infeasible \\
-$(29,10)$ & CP-SAT & infeasible \\
-$(29,15)$ & CP-SAT & feasible (witness) \\
-\bottomrule
-\end{tabular}
-\caption{The mod-$3$ congruence $r_A(n)\equiv2\pmod3$ for $n\notin2A$, with $2A$ free and
-no upper bound on $r_A$. The infeasible rows are excluded by Theorem~\ref{thm:f3} or by the
-exhaustive/CP-SAT check; the feasible row at $m=29,k=15$ satisfies the congruence with
-$r_A$ ranging up to $15$.}
-\label{tab:f3}
-\end{table}
-
-\begin{table}[tbp]
-\centering
-\small
-\begin{tabular}{llccc}
-\toprule
-relaxed hypothesis & $m$ & $A$ & $|A|$ & $r_A\bmod3$ (outside / on $2A$) \\
-\midrule
-$G(m)>m$, index $1$ & $607$ & $\F_{607}^\times\setminus(\F_{607}^\times)^6$ & $505$ & $\{2\}\,/\,\{1\}$ \\
- & $751$ & $\F_{751}^\times\setminus(\F_{751}^\times)^6$ & $625$ & $\{2\}\,/\,\{1\}$ \\
-index $3$, $G(m)=m$ & $439,727,997$ & $(\F_m^\times)^3$ & $(m-1)/3$ & $\{2\}\,/\,\{0\}$ \\
-index $3$, $G(m)=m$ & $499,643,1021,1093$ & $\F_m^\times\setminus(\F_m^\times)^3$ & $2(m-1)/3$ & $\{2\}\,/\,\{0\}$ \\
-\bottomrule
-\end{tabular}
-\caption{Exact cyclotomic counterexamples showing that neither $G(m)=m$ nor the index
-bound $[\F_m^\times:\langle2,3\rangle]\le2$ can be dropped. The representation ranges
-are $[404,427]$, $[500,524]$ in the first two rows, $[44,146]$, $[75,242]$, $[104,332]$
-for the cubes, and $[218,332]$, $[279,428]$, $[447,680]$, $[477,728]$ for the
-non-cubes.}
-\label{tab:f3counter}
-\end{table}
-
-\begin{remark}[The congruence without the bimodal bound]
-The mod-$3$ congruence alone, with $2A$ free, is not confined to the bimodal range. At
-$m=17$ it is infeasible for every $2\le k\le10$ and becomes feasible at $k=11$ and $k=12$
-(witnesses $A=\{0,1,2,4,5,7,8,10,14,15,16\}$ with $r_A\in[5,9]$, and
-$A=\{0,1,2,5,6,7,10,12,13,14,15,16\}$ with $r_A\in[7,11]$). Since $11\equiv8$ and
-$12\equiv9\pmod3$, the feasible sizes lie in the same residue classes modulo $3$ as the
-infeasible sizes $8$ and $9$; hence the congruence alone, even augmented by the value of
-$|A|\bmod3$, cannot exclude the range $k\sim\sqrt{\mu m}$ when $2A$ is free. For symmetric sets $A=-A$ with
-$m=2t^2+2t+1$ and $k=2t+1$, the exact condition $r_A(n)=2$ for $n\notin2A$ has solutions
-only at $m=5$ (two: $\{0,\pm1\}$ and $\{0,\pm2\}$) and $m=13$ (three, e.g.\
-$\{0,\pm1,\pm5\}$), and none at $m=25,41,61$.
-\end{remark}
-
-\begin{remark}[Frobenius identities with free $2A$]\label{rem:route2}
-In $\F_3[x]/(x^m-1)$ suppose $f^2-2\Phi_m=g(x^2)$ with
-$\operatorname{supp}(g)\subseteq A$ and $|A|=k$. Since $f(x)^3=f(x^3)$,
-$\Phi_mf=k\Phi_m$, and $\Phi_m^2=m\Phi_m$, multiplying by $f$ and squaring give
-\[
-  f(x)g(x^2)-f(x^3)=k\Phi_m(x),\qquad
-  f(x)f(x^3)-g(x^2)^2=(k^2-m)\Phi_m(x).
-\]
-For $k\equiv0\pmod3$ the first identity is the exact sparse product
-$f(x)g(x^2)=f(x^3)$ of weight $k$. For $m\equiv2\pmod3$ the coefficient $k^2-m$ in the
-second identity is never $0\pmod3$. These identities are exact, but the CP-SAT result
-above shows that they do not by themselves enforce the real size constraint $k\ll m$.
-\end{remark}
-
-\begin{remark}[Towards $\N$]
-For $A\subseteq\N$ with $r_A(n)\in\{2,8\}$ outside $2A$, splitting
-$f(x)=f_0(x^2)+xf_1(x^2)$ gives the exact identity $(1-y)f_0(y)f_1(y)=P(y)$ in
-$\F_3[[y]]$ with $\deg P\le n_0/2$, together with the Mahler-type equation
-$f(x)^2\mp f(x^2)=\frac{2}{1-x}+P(x)$ in $\F_3[[x]]$. An exhaustive search over all
-$2^{12}$ prefixes up to $n=120$ leaves no survivor for either sign. The next theorem shows
-that every formal solution---in particular every $\{0,1\}$-solution---is transcendental;
-combined with Christol's theorem \cite{Christol1980} this excludes all $3$-automatic
-configurations; Theorem~\ref{thm:multibase} below extends the exclusion to every
-$k=2^a3^b>1$. The existence of a non-automatic $\{0,1\}$-solution, and hence the full
-$\N$-statement, remains open.
-\end{remark}
-
-\subsection{Algebraic Square Roots in \texorpdfstring{$\F_p[[x]]$}{Fp[[x]]}}\label{sec:cartier}
-
-The following elementary bound converts eventual periodicity modulo $p$ into a density
-statement for $A$.
-
-\begin{theorem}[Cartier--Vandermonde bound]\label{thm:cartier}
-Let $p\ge3$ be prime and let $f(x)=\sum_{n\ge0}a_nx^n\in\F_p[[x]]$ have infinite support
-and satisfy $f(x)^2\in\F_p(x)$. Then either $f\in\F_p(x)$, or there is $c>0$ such that
-\[
-  |\{0\le n<N:a_n\ne0\}|\ \ge\ c\,N^{\log_p((p+1)/2)}\qquad(N\ge1).
-\]
-The exponent is optimal: for $f(x)=(1-x)^{-1/2}$ one has $f^2=(1-x)^{-1}\in\F_p(x)$,
-$f\notin\F_p(x)$, and the support is exactly the set of $n$ all of whose base-$p$ digits
-are at most $(p-1)/2$, so the count is $\asymp N^{\log_p((p+1)/2)}$.
-\end{theorem}
-
-\begin{proof}
-Shifting the index we may assume $f(0)\ne0$. Write $f^2=A/B$ with $\gcd(A,B)=1$ and
-$A(0)B(0)\ne0$. If $f^2$ is a square in $\F_p(x)$, then $f\in\F_p(x)$; so assume
-$AB=S^2C$ with $C\in\F_p[x]$ squarefree of degree at least $1$. Since
-$C(0)=(B(0)f(0)/S(0))^2$ is a nonzero square, $C$ has a simple root
-$\alpha\in\overline{\F}_p^\times$. Put $h=\sqrt C\in\F_p[[x]]^\times$ and
-$g=Bf=\pm Sh$.
-
-Let $m=(p-1)/2$. Since $h^p=h(x^p)$ and $C^p=C(x^p)$,
-\[
-  h=\frac{h(x^p)}{C(x^p)}\,C(x)^{m+1}.
-\]
-For the Cartier operators $\Lambda_r(\sum c_nx^n)=\sum c_{pn+r}x^n$ this gives
-\[
-  \Lambda_r\Bigl(\frac{U}{C}h\Bigr)=\frac{\Lambda_r(UC^m)}{C}h.
-\]
-Starting from $U_{0,0}=SC$, the recursion
-$U_{k+1,r+p^kj}=\Lambda_j(U_{k,r}C^m)$ satisfies
-\[
-  g_{k,r}:=\sum_n[x^{p^kn+r}]g\,x^n=\pm\frac{U_{k,r}}Ch
-\]
-and preserves the degree bound $\deg U_{k,r}\le D_0:=\max(\deg(SC),\deg C)$, because
-\[
-  \frac{D_0+m\deg C}{p}\le\frac{p+1}{2p}D_0<D_0.
-\]
-
-We claim that along the Frobenius orbit of $\alpha$ the minimal multiplicity drops. For
-the base-$p$ decomposition $W=UC^m=\sum_{r=0}^{p-1}x^rU_r(x^p)$ of a polynomial $W$, let
-$\ell=\nu_\alpha(U)$ and $q'=\min_r\nu_{\alpha^p}(U_r)$. Since $\nu_\alpha(C)=1$,
-$\nu_\alpha(W)=\ell+m$. Factoring $(x-\alpha)^{pq'}$ and reducing modulo $(x-\alpha)^p$
-gives a nonzero polynomial of degree less than $p$ with order
-$\delta\in\{0,\dots,p-1\}$ at $\alpha$, so $\ell+m=pq'+\delta$ and
-$q'=\lfloor(\ell+m)/p\rfloor<\ell$ for $\ell\ge1$. Iterating along
-$\alpha\mapsto\alpha^p$ (all roots of the squarefree $C$), after at most $\ell$ steps we
-reach some $U$ with $U(\beta)\ne0$.
-
-At such a $\beta$, $\ell=0$, $q'=0$ and $\nu_\beta(W)=m<p$. The polynomial
-$P_W(x)=\sum_{r=0}^{p-1}U_r(\beta^p)x^r$ is nonzero of degree less than $p$ and divisible
-by $(x-\beta)^m$. If it had $s\le m$ nonzero terms, substituting $x=\beta t$ and using
-$P_W^{(j)}(1)=0$ for $0\le j<s$ would give an $s\times s$ Vandermonde system with
-determinant $\prod_{a<b}(r_b-r_a)\not\equiv0\pmod p$, a contradiction. Hence at least
-$m+1=(p+1)/2$ of the children $U_{k+1,r+p^kj}$ are nonzero.
-
-Thus at depth $k$ there are at least $((p+1)/2)^{k-k_0}$ indices $r\in[0,p^k)$ with
-$U_{k,r}\ne0$ and $\deg U_{k,r}\le D_0$. Since $h/C$ is a unit at $0$,
-$\operatorname{ord}_0(g_{k,r})=\operatorname{ord}_0(U_{k,r})\le D_0$, so $g$ has at least
-that many nonzero coefficients in $[0,p^k(D_0+1))$. As
-$|\operatorname{supp}(Bf)\cap[0,N)|\le(\deg B+1)|\operatorname{supp}(f)\cap[0,N)|$,
-the bound follows.
-
-For optimality, $(1-x)^{-1/2}=\prod_{k\ge0}(1-x^{p^k})^{(p-1)/2}$ in $\F_p[[x]]$,
-because $(1-x)^{p^k}=1-x^{p^k}$ and $\sum_{k\ge0}p^k=-1/(p-1)$ in $\Z_p$. The $k$-th
-factor contributes only the $k$-th base-$p$ digit, with the $(p+1)/2$ choices
-$0,\dots,(p-1)/2$, and all binomial coefficients $\binom{(p-1)/2}{d}$ are nonzero
-modulo $p$.
-\end{proof}
-
-\begin{corollary}[Density from eventual periodicity]\label{cor:periodic}
-Let $p\ge3$ be prime and let $A\subseteq\N$ be infinite with $r_A(n)\bmod p$ eventually
-periodic. Then $|\{a\in A:a<N\}|\gg_p N^{\log_p((p+1)/2)}$. In particular, if $r_A$ is
-bounded, then $r_A(n)\bmod p$ cannot be eventually periodic.
-\end{corollary}
-
-\begin{proof}
-If $r_A(n)\equiv s(n)\pmod p$ with $s$ eventually periodic, then
-$f^2=\sum_nr_A(n)x^n$ equals the rational series $\sum_ns(n)x^n$ in $\F_p[[x]]$, so
-$f^2\in\F_p(x)$ and Theorem~\ref{thm:cartier} applies. If $f\in\F_p(x)$, then $A$ is
-eventually periodic, hence has positive density; otherwise the support bound holds. If
-$r_A$ is bounded by $K$, then
-$|\{a\in A:a<N\}|^2\le\sum_{n<2N}r_A(n)\le2KN$, contradicting
-$N^{\log_p((p+1)/2)}\gg N^{1/2+\delta_p}$.
-\end{proof}
-
-\subsection{Transcendence in \texorpdfstring{$\F_p[[x]]$}{Fp[[x]]} and Non-Automaticity}\label{sec:f3n}
-
-The finite rigidity of Theorem~\ref{thm:f3} cannot by itself reach $\N$, because a finite
-polynomial $P$ can absorb finitely many exceptions. The following valuation argument shows
-that no finite $P$ produces an algebraic, hence automatic, solution. It is convenient to
-state it for an arbitrary odd prime $p$.
-
-\begin{theorem}[Universal Mahler transcendence]\label{thm:transc}
-Let $p\ge3$ be prime, $\varepsilon\in\overline{\F}_p^\times$, and let
-$R(x)\in\overline{\F}_p(x)$ have at least one pole in $\overline{\F}_p^\times$, all of
-whose poles in $\overline{\F}_p^\times$ are simple. Then every formal solution
-$f\in\overline{\F}_p[[x]]$ of
-\[
-  f(x)^2+\varepsilon f(x^2)=R(x)
-\]
-is transcendental over $\overline{\F}_p(x)$.
-\end{theorem}
-
-\begin{proof}
-Assume $f$ algebraic, and set $K=\overline{\F}_p(x,f(x))$,
-$d=[K:\overline{\F}_p(x)]<\infty$, $F_2=\overline{\F}_p(x^2,f(x^2))$. The substitution
-$\sigma:x\mapsto x^2$ is an isomorphism $\overline{\F}_p((x))\to\overline{\F}_p((x^2))$
-carrying $K$ onto $F_2$, so $[F_2:\overline{\F}_p(x^2)]=d$. Since
-$[\overline{\F}_p(x):\overline{\F}_p(x^2)]=2$ and
-$x\notin F_2\subset\overline{\F}_p((x^2))$, we get $[K:F_2]=2$ and $K=F_2(x)$ with
-minimal polynomial $T^2-x^2$.
-
-Fix $\alpha\in\overline{\F}_p^\times$ and a place $w$ of $K$ over $x=\alpha^2$, and
-normalize places by $v(x-\alpha)=1$. Put $w'=\sigma(w)$. In the completion of $F_2$ at
-$w'$, the polynomial $T^2-x^2$ has the two distinct roots $\pm\alpha$ (as
-$\operatorname{char}\F_p=p\ne2$ and $\alpha\ne0$), so by Hensel $w'$ splits into two
-unramified places $v_\pm$ of $K$ over $x=\pm\alpha$, and
-\begin{equation}\label{eq:star}
-  v_+(f(x^2))=v_-(f(x^2))=w'(f(x^2))=w(f(x)).
-\end{equation}
-
-For $\beta\in\overline{\F}_p^\times$ let $\mu(\beta)=\min_{v\mid\beta}v(f)$ and
-$Q=\{\beta:\mu(\beta)<0\}$. Since $f$ has finitely many poles, $Q$ is finite. It is
-nonempty: let $\beta_0$ be a pole of $R$; if $\mu(\beta_0)<0$ then $\beta_0\in Q$, while
-if $\mu(\beta_0)\ge0$, then at $v\mid\beta_0$ we have $v(f^2)\ge0$ and $v(R)=-1$, so
-$v(f(x^2))=-1$; as $\beta_0\ne0$, $v$ induces a place $u\mid\beta_0^2$ with
-$v_u(f)=v(f(x^2))=-1$, hence $\mu(\beta_0^2)\le-1<0$.
-
-Let $M=\min_{\beta\in Q}\mu(\beta)<0$ and choose $\beta^*$ with $\mu(\beta^*)=M$. We
-claim that $\beta^*$ is a simple pole of $R$ and $M=-1/2$. If $\beta^*$ is not a pole,
-then at $v\mid\beta^*$ with $v(f)=M$ we have $v(R)\ge0$, so
-$v(\varepsilon f(x^2))=v(R-f^2)=2M$, and the induced place over $(\beta^*)^2$ gives
-$\mu((\beta^*)^2)\le2M<M$, a contradiction. Hence $\beta^*$ is a pole and $v(R)=-1$. If
-$M<-1/2$, then $2M<-1=v(R)$ and the same argument gives
-$\mu((\beta^*)^2)\le2M<M$. If $M>-1/2$, then $2M>-1=v(R)$, so
-$v(f(x^2))=\min(2M,-1)=-1$ and $\mu((\beta^*)^2)\le-1<M$. Therefore $M=-1/2$.
-
-For $k\ge0$ let $\mathcal T_k=\{\alpha:\alpha^{2^k}=\beta^*\}$, a set of $2^k$ points.
-For $\alpha\in\mathcal T_k$, let $d(\alpha)$ be the number of steps from $\alpha$ to the
-nearest pole of $R$ in the chain $\alpha,\alpha^2,\dots,\alpha^{2^k}=\beta^*$, counting
-$\alpha$ itself and $\beta^*$. We prove that for every $\alpha\in\mathcal T_k$ there is a
-place $v$ over $x=\alpha$ with
-\begin{equation}\label{eq:tree}
-  v(f)=-2^{-(d(\alpha)+1)}.
-\end{equation}
-For $k=0$ this is $M=-1/2$. For the induction let $\gamma=\alpha^2$, and let $v'$ be the
-place over $\gamma$ furnished by the induction. By \eqref{eq:star} applied over
-$\gamma=\alpha^2$, there is a place $v\mid\alpha$ with
-$v(f(x^2))=v'(f)=-2^{-(d(\gamma)+1)}$. If $\alpha$ is a pole of $R$, then $d(\alpha)=0$
-and $v(R)=-1>-2^{-(d(\gamma)+1)}$, so $v(f^2)=-1$ and $v(f)=-1/2$. If $\alpha$ is not a
-pole, then $v(R)\ge0$ and $v(f^2)=v(f(x^2))$, so
-$v(f)=-2^{-(d(\gamma)+2)}=-2^{-(d(\alpha)+1)}$.
-
-For $\alpha\in\mathcal T_k$ let $h(\alpha)$ be the largest $j\in\{0,\dots,k\}$ with
-$\alpha^{2^{k-j}}$ a pole of $R$; this is well defined because $\alpha^{2^k}=\beta^*$ is a
-pole, and $d(\alpha)=k-h(\alpha)$. We claim that a fixed constant $I$ works for all $k$:
-fewer than $2^k$ points of $\mathcal T_k$ satisfy $h(\alpha)>I$. For a pole $\beta$ of $R$
-write $\operatorname{ord}(\beta)=2^so$ with $o$ odd; then $\beta^{2^j}$ is eventually
-periodic in $j$ with period $T_\beta\mid\operatorname{ord}_o(2)$, so beyond an initial
-segment the set $J_\beta=\{j\ge0:\beta^{2^j}=\beta^*\}$ is a union of residue classes
-modulo $T_\beta$. Fix $I$ exceeding all these initial segments and such that
-$|\mathcal P|\,2^{1-I}<1$, where $\mathcal P$ is the set of poles of $R$ in
-$\overline\F_p^\times$. For $j\in J_\beta$ with $j>I$, the smallest such $j$ lies in
-$(I,I+T_\beta]$, so
-\[
-  \sum_{j\in J_\beta,\ I<j\le k}2^{k-j}\le\frac{2^{k-I}}{1-2^{-T_\beta}}\le2^{k-I+1}.
-\]
-Since the number of $\alpha\in\mathcal T_k$ with $\alpha^{2^{k-j}}=\beta$ equals $2^{k-j}$,
-the number of $\alpha\in\mathcal T_k$ with $h(\alpha)>I$ is at most
-$|\mathcal P|\,2^{k-I+1}<2^k$. Hence some $\alpha\in\mathcal T_k$ has $h(\alpha)\le I$, so
-$d(\alpha)\ge k-I$. By \eqref{eq:tree} the corresponding place satisfies
-$e(v)\ge2^{d(\alpha)+1}\ge2^{k-I+1}$, and for $k>I+\log_2d$ this exceeds $d$, contradicting
-$e(v)\le d$. Hence $f$ is transcendental.
-\end{proof}
-
-\begin{corollary}[Non-$p$-automaticity]\label{cor:auto}
-Let $p\ge3$ be prime and $A\subseteq\N$. Suppose that for all $n\ge n_0$,
-$r_A(n)\equiv2\pmod p$ whenever $n\notin2A$, and $r_A(2a)\equiv c\pmod p$ for all
-$a\in A$ with $2a\ge n_0$, where $c\in\F_p\setminus\{2\}$. Then $A$ is not $p$-automatic.
-In particular, for $p=3$ the bimodal regime $r_A(n)\in\{2,8\}$ for $n\notin2A$ with
-$r_A(2a)\in\{3,9\}$ (so $c=0$) is not realised by any $3$-automatic asymptotic basis.
-\end{corollary}
-
-\begin{proof}
-With $f=\sum_{a\in A}x^a$, the congruences give
-$f^2+(2-c)f(x^2)=2/(1-x)+P$ with $\deg P<n_0$. Since $c\ne2$ and $p\ge3$, the coefficient
-$\varepsilon=2-c$ is nonzero, and $R=2/(1-x)+P$ has only the simple pole $x=1$ in
-$\overline{\F}_p^\times$. Theorem~\ref{thm:transc} makes $f$ transcendental over
-$\overline{\F}_p(x)$. If $A$ were $p$-automatic, Christol's theorem \cite{Christol1980} would make $f$
-algebraic over $\F_p(x)$, hence over $\overline{\F}_p(x)$, a contradiction.
-\end{proof}
-
-\begin{theorem}[Multi-base independence]\label{thm:multibase}
-Let $p\ge3$ be prime, $\varepsilon\in\F_p^\times$, and let $R(x)\in\F_p(x)$ have at least
-one pole in $\overline{\F}_p^\times$, all of whose poles in $\overline{\F}_p^\times$ are
-simple. Let $f(x)=\sum_{n\ge0}a_nx^n\in\F_p[[x]]$ satisfy
-$f(x)^2+\varepsilon f(x^2)=R(x)$. Then:
-\begin{enumerate}
-\item[(i)] the family
-$\{1\}\cup\{f(x^{2^ap^b}):a,b\in\Z_{\ge0}\}$ is linearly independent over
-$\overline{\F}_p(x)$;
-\item[(ii)] for every $k=2^ap^b>1$, $f$ satisfies no nontrivial linear $k$-Mahler
-equation
-\[
-  \sum_{j=0}^dc_j(x)f(x^{k^j})=c_{-1}(x),\qquad c_j\in\overline{\F}_p(x);
-\]
-in particular, $(a_n)$ is not $k$-automatic.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-(i) Define $G_0(x,Y)=Y$ and
-$G_{a+1}(x,Y)=\varepsilon^{-1}\bigl(R(x^{2^a})-G_a(x,Y)^2\bigr)\in\F_p(x)[Y]$.
-By induction $\deg_YG_a=2^a$, the leading coefficient is $1$ for $a=0$ and
-$-\varepsilon^{-(2^a-1)}$ for $a\ge1$, and $G_a(x,f(x))=f(x^{2^a})$ in $\F_p[[x]]$.
-Since $f$ has coefficients in $\F_p$, Frobenius gives
-$f(x^{2^ap^b})=f(x^{2^a})^{p^b}=G_a(x,f(x))^{p^b}$. As a polynomial in $Y$,
-$G_a(x,Y)^{p^b}$ has degree $2^ap^b$ and nonzero leading coefficient, and the integers
-$2^ap^b$ are pairwise distinct. If
-$\sum_{a,b}c_{a,b}(x)f(x^{2^ap^b})+c_0(x)=0$ were a nontrivial relation, choose
-$(a_*,b_*)$ with $c_{a_*,b_*}\ne0$ and $2^{a_*}p^{b_*}$ maximal. Then
-\[
-  H(x,Y):=c_0(x)+\sum_{a,b}c_{a,b}(x)G_a(x,Y)^{p^b}
-\]
-is a nonzero polynomial in $Y$ with $H(x,f(x))=0$, so $f$ would be algebraic over
-$\overline{\F}_p(x)$, contradicting Theorem~\ref{thm:transc}.
-
-(ii) Let $k=2^ap^b>1$ and suppose
-$\sum_{j=0}^dc_j(x)f(x^{k^j})=c_{-1}(x)$ is a nontrivial $k$-Mahler equation. Then
-$c_{-1}(x)-\sum_{j=0}^dc_j(x)f(x^{2^{aj}p^{bj}})=0$ is a nontrivial linear relation
-among $1$ and the series in (i), a contradiction. For the automaticity assertion, recall
-that $(a_n)$ is $k$-automatic if and only if its $k$-kernel \cite{AS2003}
-\[
-  K_k=\bigl\{(a_{k^en+r})_{n\ge0}:e\ge0,\ 0\le r<k^e\bigr\}
-\]
-is finite. If $K_k$ is finite, choose a basis $u_1,\dots,u_D$ of its $\F_p$-span
-containing $(a_n)$, and put $U_i(x)=\sum_{n\ge0}u_i(n)x^n$. Splitting $n=km+r$ gives
-\[
-  U_i(x)=\sum_{r=0}^{k-1}x^rU_{i,r}(x^k),
-\]
-where $(u_i(km+r))_m\in K_k$ is a linear combination of $u_1,\dots,u_D$. Hence
-$\mathbf U(x)=M(x)\mathbf U(x^k)$ with $M\in M_D(\F_p[x])$. With
-$\mathbf w_j=\mathbf e^TM(x^{k^j})\cdots M(x^{k^{D-1}})$ for $0\le j\le D-1$ and
-$\mathbf w_D=\mathbf e^T$, the $D+1$ row vectors $\mathbf w_j\in\F_p(x)^D$ are linearly
-dependent, and a nontrivial relation $\sum_{j=0}^Dc_j(x)\mathbf w_j=0$ gives
-$\sum_{j=0}^Dc_j(x)f(x^{k^j})=0$, a nontrivial $k$-Mahler equation, again a
-contradiction.
-\end{proof}
-
-\begin{corollary}[Non-$k$-automaticity]\label{cor:kauto}
-In the setting of Corollary~\ref{cor:auto}, the set $A$ is not $k$-automatic for any
-$k=2^ap^b>1$.
-\end{corollary}
-
-\begin{proof}
-The proof of Corollary~\ref{cor:auto} produces
-$f^2+\varepsilon f(x^2)=R$ with $\varepsilon=2-c\in\F_p^\times$ and
-$R=2/(1-x)+P\in\F_p(x)$, whose only pole is the simple pole $x=1$. Apply
-Theorem~\ref{thm:multibase}(ii).
-\end{proof}
-
-\begin{remark}[The mixed $2A$ case]
-The Mahler equation isolates the even part of $A$. For the mixed case one still has exact
-Frobenius identities. Multiplying $f^2+\varepsilon f(x^2)=R$ by $f$ and using
-$f^3=f(x^3)$ gives
-\[
-  f(x^3)+\varepsilon f(x)f(x^2)=R(x)f(x),
-\]
-so $r_{1,2}(n)\equiv2\varepsilon|A\cap[0,n]|\pmod p$ outside
-$3A\cup(A+[0,\deg P])$. A second multiplication gives
-\[
-  f(x)f(x^3)+\varepsilon f(x^4)-\varepsilon R(x)f(x^2)=R(x)^2+R(x^2),
-\]
-whence
-$r_{1,3}(n)\equiv2\varepsilon|A\cap[0,\lfloor n/2\rfloor]|+(n+1)+2\1_{2\mid n}+P(1)$
-$\pmod p$ outside $O(\sqrt N)$ exceptions. These identities are exact in $\F_p[[x]]$;
-they couple the odd and even parts, but the resulting second-moment bound still leaves a
-factor of about three and does not by itself close $K=9$.
-\end{remark}
-
-\begin{remark}[Sharpness of the constant hypothesis]
-For $m\equiv7\pmod{24}$ prime, the Paley set $A=\{0\}\cup\mathrm{QR}_m$ satisfies $2A=A$,
-$r_A(n)=t+1$ for $n\notin2A$, $r_A(2a)=t+2$ for $a\ne0$, and $r_A(0)=1$, where $m=4t+3$.
-At $m=31$ this gives $r_A\in\{1,8,9\}$, the last Paley configuration admissible for $K=9$;
-the values were checked exactly for $m=7,31,79,103$.
-Over $\F_3[x]/(x^m-1)$ one has $f^2-f(x^2)=2\Phi_m+1$, so a single exceptional value at
-$0$ already forces the polynomial correction; in $\F_3[[x]]$ the arbitrary $P$ absorbs
-finitely many such exceptions. The remaining value $c=2$ reduces to the quadratic equation
-$f^2=2/(1-x)+P$; it is not covered by Theorem~\ref{thm:transc}, but
-Corollary~\ref{cor:periodic} forces $\limsup r_A=\infty$ in this case.
-\end{remark}
-
-\subsection{Multiscale Diagnostics in \texorpdfstring{$\N$}{N}}\label{sec:Ndiag}
-
-We record two numerical diagnostics supporting the picture above. First, maximizing directly
-the excess $M_2-M_{2,\mathrm{lb}}(\mu)$ of Theorem~\ref{thm:C} under $1\le r_A\le9$ by
-simulated annealing on $[0,N]$ gives
-\[
-  \begin{aligned}
-  N=300:&\ \mathrm{EXCESS}=-0.110,\qquad N=500:\ -0.265,\\
-  N=700:&\ -0.104,\qquad N=1000:\ +0.041,
-  \end{aligned}
-\]
-so with no violations the excess stays below the floor and only turns positive once
-violations appear ($14$ at $N=1000$).
-
-Second, splitting $r_A=X+Y$ on $[N,2N]$ with $X=2(\1_{A_1}*\1_{A_2})$ and
-$Y=\1_{A_2}*\1_{A_2}$, where $A_1=A\cap[0,M]$, $A_2=A\cap(M,2N]$, and $M=\alpha N$, one
-finds for the annealed set with $1\le r_A\le9$ a strong anticorrelation between scales,
-\[
-  \frac{\operatorname{Var}(X)}{2\mu_X}\approx0.57,\qquad
-  \operatorname{corr}(X,Y)\approx-0.20,\qquad 2\operatorname{Cov}(X,Y)\approx-1.23,
-\]
-against $\operatorname{Var}(X)/(2\mu_X)\approx1.01$ and
-$\operatorname{corr}(X,Y)\approx-0.01$ for a random set of the same density. Thus the
-extremal configurations develop a negative cross-scale covariance
-$\operatorname{Cov}_d(\delta_{A_1},\delta_{A_2})<0$.
-
 % ==============================================================================
 \section*{AI Declaration}
 The author used the generative AI system Gemini 4 Neon as a research assistant
@@ -1774,20 +891,10 @@ the self-contained interval-arithmetic verifier \texttt{verify\_certificates\_iv
 % ==============================================================================
 \begin{thebibliography}{99}
 
-\bibitem{AS2003}
-J.-P. Allouche and J.~Shallit,
-\emph{Automatic Sequences: Theory, Applications, Generalizations},
-Cambridge University Press, Cambridge, 2003.
-
 \bibitem{BCC2006}
 P.~Borwein, S.~Choi, and F.~Chu,
 \emph{An old conjecture of Erd\H{o}s--Tur\'an on additive bases},
 Math. Comp. \textbf{75} (2006), no.~253, 475--484.
-
-\bibitem{Christol1980}
-G.~Christol, T.~Kamae, M.~Mend\`es France, and G.~Rauzy,
-\emph{Suites automatiques et s\'eries alg\'ebriques},
-C. R. Acad. Sci. Paris S\'er. A-B \textbf{291} (1980), no.~8, A443--A446.
 
 \bibitem{DSZ2026}
 Y.~Ding, Y.-C.~Sun, and L.~Zhao,
