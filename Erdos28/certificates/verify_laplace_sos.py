@@ -9,10 +9,18 @@ Checks with ZERO floating-point arithmetic (pure SymPy exact Rationals):
   - Exact symbolic kernel identity:
         K_0^(e)(u,v) + sum_k a_k A_k^(e)(u,v)
           == int_0^inf (s^e Phi(s,u)^T M Phi(s,v) + s^(1+e) Psi(s,u)^T N Psi(s,v)) e^{-s(u+v)} ds
+  - Exact spectral symbols f_3, f_ns, f^(0) (SymPy over QQ), their positivity
+    (factorization for f_3; interval-arithmetic critical point for f_ns, f^(0))
+  - Exact spectral-absorption thresholds mu_min(f) = 3*a1/pi^2 and the final
+    rational floors, certified with mpmath interval arithmetic (40 dps);
+    no float64 is used in any check below (int / Fraction / SymPy QQ / mp.iv only).
 """
 
 import math
 import time
+from fractions import Fraction
+
+import mpmath as mp
 import sympy as sp
 
 PHI_IDX = [(0, 0), (1, 0), (1, 1), (2, 0), (2, 1), (2, 2), (3, 0), (3, 1), (3, 2), (3, 3)]
@@ -156,8 +164,125 @@ def verify_certificate(name, e, a_vec, M_int, M_den, N_int, N_den):
     print(f"  [PASS] Exact symbolic identity K_sos(u,v) == K_target(u,v) in Q(u,v): ZERO RESIDUAL ({time.time()-t0:.2f}s)")
 
 
+# ---------------------------------------------------------------------------
+# Certificate 4: spectral absorption at d = 0 (paper6, Lemma "Spectral
+# Absorption").  For each even symbol
+#     f(w) = f0 - a1*w^2 - a2*w^4 + b*w^6        (a1, a2, b > 0, w = omega)
+# the required pointwise inequality at a floor mu >= 0 is
+#     g_mu(w) := f(w) - f0 + 2*mu*(sinh(pi*w)/(pi*w) - 1) >= 0   for all w.
+# With x = w^2 the power series of sinh gives, term by term,
+#     g_mu = c1*x + c2*x^2 + (b + mu*pi^6/2520)*x^3
+#            + sum_{k>=4} 2*mu*pi^{2k}/(2k+1)! * x^k,
+#     c1 = -a1 + mu*pi^2/3,   c2 = -a2 + mu*pi^4/60.
+# Every coefficient from x^3 on is > 0 for mu >= 0, b > 0, so the finitely
+# many interval checks c1 > 0, c2 > 0 at the floor certify g_mu >= 0 on the
+# whole real line (tail included; no truncation is used).  The exact
+# threshold is mu_min(f) = 3*a1/pi^2: if mu < mu_min then c1 < 0 and
+# g_mu(w)/w^2 -> c1 < 0 as w -> 0, while at mu = mu_min one has c1 = 0 and
+# c2 >= 0 because mu_min >= 60*a2/pi^4 (checked below), hence
+# mu_min(f) = sup_w [f0 - f(w)]_+ / (2*(sinh(pi*w)/(pi*w) - 1))
+# with the continuous extension 3*a1/pi^2 at w = 0.
+# Polynomials are checked exactly over QQ; pi-dependent quantities are
+# checked with mpmath.iv at 40 dps.  No float64 anywhere in this section.
+# ---------------------------------------------------------------------------
+
+# (name, f0, a1, a2, b, certified floor, superseded floor or None)
+SPECTRAL_SYMBOLS = [
+    ("f_3  (Theorem 2A, spherical M=3)", Fraction(17, 16), Fraction(13, 60),
+     Fraction(19, 255), Fraction(4, 255), Fraction(1, 15), Fraction(61, 1000)),
+    ("f_ns (Theorem 2B, degree 6)", Fraction(17401, 16000), Fraction(9143, 20000),
+     Fraction(107, 3000), Fraction(149, 3750), Fraction(7, 50), Fraction(31, 250)),
+    ("f^(0) (Theorem H4, beta = 0)", Fraction(116731, 105000), Fraction(5561, 22500),
+     Fraction(178, 5625), Fraction(403, 39375), Fraction(2, 25), None),
+]
+
+
+def _sp_rational(fr):
+    return sp.Rational(fr.numerator, fr.denominator)
+
+
+def _iv_rational(fr):
+    """Interval enclosure of an exact Fraction (int/int in mp.iv)."""
+    return mp.iv.mpf(fr.numerator) / mp.iv.mpf(fr.denominator)
+
+
+def verify_spectral_absorption():
+    mp.iv.dps = 40
+    iv = mp.iv
+    pi = iv.pi
+    w = sp.symbols("w")
+    x = w**2
+    print("=" * 78)
+    print("AUDIT: Spectral absorption at d = 0 (f_3, f_ns, f^(0); exact QQ + mp.iv 40 dps)")
+    print("=" * 78)
+    for name, f0, a1, a2, b, floor, old_floor in SPECTRAL_SYMBOLS:
+        # Exact polynomial f(w) = f0 - a1 w^2 - a2 w^4 + b w^6 over QQ.
+        poly = _sp_rational(f0) - _sp_rational(a1) * x - _sp_rational(a2) * x**2 + _sp_rational(b) * x**3
+        coeffs = sp.Poly(poly, w).all_coeffs()
+        expected = [_sp_rational(b), 0, -_sp_rational(a2), 0, -_sp_rational(a1), 0, _sp_rational(f0)]
+        assert coeffs == expected, f"{name}: coefficient transcription mismatch {coeffs}"
+        assert poly.subs(w, 0) == _sp_rational(f0), f"{name}: f(0) mismatch"
+        assert a1 > 0 and a2 > 0 and b > 0 and f0 > 0, f"{name}: sign pattern mismatch"
+        print(f"  [PASS] {name}: f(w) = {f0} - ({a1})w^2 - ({a2})w^4 + ({b})w^6 exact in QQ")
+
+        # Positivity of the symbol.
+        if name.startswith("f_3"):
+            factored = (4 * x - 17) ** 2 * (4 * x + 15) / 4080
+            assert sp.expand(factored - poly) == 0, "f_3: factored/expanded forms differ"
+            print("  [PASS] f_3 == (4w^2-17)^2 (4w^2+15)/4080 >= 0 on R (min 0 at w^2 = 17/4), exact in QQ")
+        else:
+            # f as a function of x = w^2 >= 0: phi(x) = b x^3 - a2 x^2 - a1 x + f0.
+            # phi'(x) = 3b x^2 - 2 a2 x - a1 has roots
+            # x_pm = (a2 +- sqrt(a2^2 + 3 b a1)) / (3b), with x_- < 0 < x_+.
+            disc = _iv_rational(a2) ** 2 + 3 * _iv_rational(b) * _iv_rational(a1)
+            root_disc = iv.sqrt(disc)
+            x_minus = (_iv_rational(a2) - root_disc) / (3 * _iv_rational(b))
+            x_star = (_iv_rational(a2) + root_disc) / (3 * _iv_rational(b))
+            assert x_minus.b < 0, f"{name}: negative critical point is not < 0: {x_minus}"
+            assert x_star.a > 0, f"{name}: positive critical point is not > 0: {x_star}"
+            phi_min = (_iv_rational(b) * x_star**3 - _iv_rational(a2) * x_star**2
+                       - _iv_rational(a1) * x_star + _iv_rational(f0))
+            quarter = _iv_rational(Fraction(1, 4))
+            assert phi_min.a > quarter.a, f"{name}: certified min {phi_min} is not > 1/4"
+            print(f"  [PASS] {name}: unique critical point x* = w^2 in {x_star},")
+            print(f"         certified min on R lies in {phi_min} (in particular > 1/4)")
+
+        # Exact threshold mu_min = 3 a1 / pi^2 and the second series threshold.
+        mu_min = 3 * _iv_rational(a1) / pi**2
+        mu_second = 60 * _iv_rational(a2) / pi**4
+        assert mu_second.b < mu_min.a, f"{name}: second threshold {mu_second} not below mu_min {mu_min}"
+        assert mu_min.b < _iv_rational(floor).a, f"{name}: mu_min {mu_min} not below floor {floor}"
+        c1_floor = -_iv_rational(a1) + _iv_rational(floor) * pi**2 / 3
+        c2_floor = -_iv_rational(a2) + _iv_rational(floor) * pi**4 / 60
+        assert c1_floor.a > 0, f"{name}: c1(floor) = {c1_floor} not > 0"
+        assert c2_floor.a > 0, f"{name}: c2(floor) = {c2_floor} not > 0"
+        print(f"  [PASS] {name}: mu_min = 3*a1/pi^2 in {mu_min},")
+        print(f"         second threshold 60*a2/pi^4 in {mu_second} (below mu_min),")
+        print(f"         floor mu >= {floor} certifies absorption: c1 = {c1_floor} > 0, c2 = {c2_floor} > 0")
+
+        if old_floor is not None:
+            c1_old = -_iv_rational(a1) + _iv_rational(old_floor) * pi**2 / 3
+            assert c1_old.b < 0, f"{name}: c1(old floor) = {c1_old} not < 0"
+            # Finite witness at w = 1/10: ratio [f0-f]/[2(sinh(pi w)/(pi w)-1)] > old floor.
+            z = pi * _iv_rational(Fraction(1, 10))
+            sinh_z = (iv.exp(z) - iv.exp(-z)) / 2
+            xx = _iv_rational(Fraction(1, 100))
+            numer = _iv_rational(a1) * xx + _iv_rational(a2) * xx**2 - _iv_rational(b) * xx**3
+            ratio = numer / (2 * (sinh_z / z - 1))
+            assert ratio.a > _iv_rational(old_floor).a, f"{name}: witness ratio {ratio} not above old floor {old_floor}"
+            print(f"         superseded floor {old_floor} FAILS absorption: c1 = {c1_old} < 0,")
+            print(f"         and ratio at w = 1/10 lies in {ratio} (above {old_floor})")
+
+        if name.startswith("f^(0)"):
+            # H4 is scale-invariant: after rescaling G the Abel mean is 1.
+            c1_norm = -_iv_rational(a1) + pi**2 / 3
+            assert c1_norm.a > 0, f"f^(0): c1(normalized mu=1) = {c1_norm} not > 0"
+            print(f"         H4 normalization mu = 1 also certified: c1(1) = {c1_norm} > 0")
+
+
 if __name__ == "__main__":
     verify_certificate("Certificate 1: beta = 1/2 (Theorems 2B & 4, 17401/16000)", 0, A_HALF, M_HALF_INT, M_HALF_DEN, N_HALF_INT, N_HALF_DEN)
     verify_certificate("Certificate 2: beta = 0   (Theorem 3, 116731/105000)", 1, A_ZERO, M_ZERO_INT, M_ZERO_DEN, N_ZERO_INT, N_ZERO_DEN)
     verify_certificate("Certificate 3: alpha = 4  (Theorem 11, 3389/3000)", 3, A_A4, M_A4_INT, M_A4_DEN, N_A4_INT, N_A4_DEN)
-    print("\nALL EXACT RATIONAL LAPLACE-SOS CERTIFICATES VERIFIED WITH ZERO ERROR!")
+    verify_spectral_absorption()
+    print("\nALL EXACT RATIONAL LAPLACE-SOS CERTIFICATES AND SPECTRAL ABSORPTION CHECKS VERIFIED WITH ZERO ERROR!")

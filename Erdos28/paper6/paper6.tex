@@ -45,11 +45,14 @@ $\Omega(\bar{\mu})$, breaking the $(\log\bar{\mu})^{-2}$ barrier of
 copositive $M=1$ methods with zero copositivity and zero spline approximation.
 
 Specifically: (i) a five-line spherical proof at $M=3$ gives
-$\bar{M}_2 \ge \bar{\mu}^2 + \frac{17}{16}\bar{\mu}$ unconditionally;
+$\bar{M}_2 \ge \bar{\mu}^2 + \frac{17}{16}\bar{\mu}$ whenever
+$\bar{\mu} \ge \frac{1}{15}$ (in particular for every additive basis, where
+$\bar{\mu} \ge 1$);
 (ii) an explicit degree-$6$ non-spherical kernel $K_{\mathrm{ns}}$ certified
 exactly in $\mathbb{Q}$ by a Laplace--SOS decomposition gives
-$\bar{M}_2 \ge \bar{\mu}^2 + \frac{17401}{16000}\bar{\mu}$, yielding the first
-improvement on S\'andor's (2008) leading constant $2\sqrt{u}$
+$\bar{M}_2 \ge \bar{\mu}^2 + \frac{17401}{16000}\bar{\mu}$ whenever
+$\bar{\mu} \ge \frac{7}{50}$ (again in particular for every additive basis),
+yielding the first improvement on S\'andor's (2008) leading constant $2\sqrt{u}$
 ($v - u \ge 2.08572\sqrt{u} + 1.08756$), a two-line computer-free elimination
 of all S\'andor critical intervals $t \ge 1$ with exception tolerance
 $\varepsilon_t = \Omega(t^{-2})$, and a purely PSD proof of
@@ -123,8 +126,9 @@ globally nonnegative Mehler--Fock symbol
 f_3(\tau) = \frac{(4\tau^2 - 17)^2(4\tau^2 + 15)}{4080} \ge 0 \quad (\forall \tau \in \R),
 \qquad f_3(0) = \frac{17}{16}.
 \]
-Hence $K_{\mathrm{sph}}^{(3)} \succeq 0$ on $[1,\infty)^2$, and unconditionally
-for every $A \subseteq \N$ with $\bar{\mu} \ge 0.061$,
+Hence $K_{\mathrm{sph}}^{(3)} \succeq 0$ on $[1,\infty)^2$, and for every
+$A \subseteq \N$ with $\bar{\mu} \ge \frac{1}{15}$ (see
+Lemma~\ref{lem:absorption} below),
 \[
 \bar{M}_2 \ge \bar{\mu}^2 + \frac{17}{16}\,\bar{\mu} = \bar{\mu}^2 + 1.0625\,\bar{\mu}.
 \]
@@ -159,8 +163,10 @@ exact Sylvester minors over $\Q$.  Its $d=0$ spectral symbol
 f_{\mathrm{ns}}(\omega) = \frac{149}{3750}\omega^6 - \frac{107}{3000}\omega^4
 - \frac{9143}{20000}\omega^2 + \frac{17401}{16000}
 \]
-is strictly positive on $\R$ ($\min_\R f_{\mathrm{ns}} \approx 0.330784 > 0$).
-Consequently, unconditionally for every $A \subseteq \N$ with $\bar{\mu} \ge 0.124$,
+is strictly positive on $\R$ ($\min_\R f_{\mathrm{ns}} \approx 0.330784 > 0$,
+interval-certified in \texttt{verify\_laplace\_sos.py}).
+Consequently, for every $A \subseteq \N$ with $\bar{\mu} \ge \frac{7}{50}$
+(see Lemma~\ref{lem:absorption} below),
 \[
 \bar{M}_2 \ge \bar{\mu}^2 + \frac{17401}{16000}\,\bar{\mu}
 = \bar{\mu}^2 + 1.0875625\,\bar{\mu}.
@@ -168,7 +174,10 @@ Consequently, unconditionally for every $A \subseteq \N$ with $\bar{\mu} \ge 0.1
 \end{theorem}
 
 \begin{corollary}[S\'andor's Constant, All Critical Intervals, and Purely PSD $\limsup r_A \ge 8$]\label{cor:sandor}
-Let $c_* := \frac{17401}{16000}$.
+Let $c_* := \frac{17401}{16000}$ and assume $\bar{\mu} \ge \frac{7}{50}$
+(the absorption floor of Lemma~\ref{lem:absorption}; it holds in particular
+if $A$ is an asymptotic basis, where $r_A(n) \ge 1$ eventually and hence
+$\bar{\mu} \ge 1$).
 \begin{enumerate}
 \item \emph{(First improvement on S\'andor's leading constant $2\sqrt{u}$)}
 For any $A \subseteq \N$ with $u = \liminf r_A(n)$ and $v = \limsup r_A(n)$,
@@ -178,11 +187,14 @@ v - u \ge 2\sqrt{c_*}\,\sqrt{u} + c_* > 2.08572\,\sqrt{u} + 1.08756.
 \item \emph{(Unified computer-free elimination of all S\'andor intervals $t \ge 1$)}
 Since $8 - 4\sqrt{3} < c_*$, no set $A \subseteq \N$ satisfies
 $t(t+1)-1 \le r_A(n) \le (t+1)(t+2)+1$ eventually for any $t \ge 1$, with
-exception tolerance $\varepsilon_t = \Omega(t^{-2})$.
+exception tolerance $\varepsilon_t = \Omega(t^{-2})$.  (Here the floor is
+automatic: such an $A$ has $r_A(n) \ge 1$ eventually, hence $\bar{\mu} \ge 1$.)
 \item \emph{(Purely PSD proof of $\limsup r_A(n) \ge 8$)}
 Setting $\alpha = \frac{8 - c_*}{2} = \frac{110599}{32000}$ ($\alpha^2 < 12$),
 every $A \subseteq \N$ with $\bar{D}_{\mathrm{Abel}}(E) < \frac{12-\alpha^2}{12}
-\approx 0.004546 > \frac{1}{220}$ satisfies $\limsup_{n\to\infty} r_A(n) \ge 8$.
+\approx 0.004546 > \frac{1}{220}$ satisfies $\limsup_{n\to\infty} r_A(n) \ge 8$
+(here $\bar{\mu} \ge 1 - \bar{D}_{\mathrm{Abel}}(E) > \frac{7}{50}$, so the
+absorption floor is satisfied).
 \end{enumerate}
 \end{corollary}
 
@@ -204,6 +216,18 @@ In particular, every real Littlewood sequence $g \in \{-1,+1\}^\N$ has Abel
 Merit Factor $F_{\mathrm{Abel}}(g) \le 8.9506$.
 \end{theorem}
 
+\noindent\emph{Normalization note for Theorem~\ref{thm:H4}.}
+The ratio in Theorem~\ref{thm:H4} is homogeneous of degree zero: replacing
+$G$ by $tG$ ($t > 0$) multiplies both numerator and denominator by $t^4$,
+while the quadratic Abel mean scales by $t^2$.  Since $\sigma > 0$, $G$ may
+therefore be rescaled to normalized Abel mean $1$.  For the symbol
+$f^{(0)}(\omega) = \frac{403}{39375}\omega^6 - \frac{178}{5625}\omega^4
+- \frac{5561}{22500}\omega^2 + \frac{116731}{105000}$ of
+Lemma~\ref{lem:absorption} one has
+$\mu_{\min}(f^{(0)}) = \frac{5561}{7500\pi^2} \approx 0.07513 < 1$
+(certified $< \frac{2}{25}$ in \texttt{verify\_laplace\_sos.py}), so the
+absorption floor imposes no extra condition in the original scale.
+
 \begin{theorem}[Even-Order Additive Bases $h = 2k$ and $\limsup R_{4,A}(n) \ge 3$]\label{thm:even}
 For every asymptotic additive basis $A \subseteq \N$ of even order $h = 2k \ge 2$
 with unordered representation function $R_{2k,A}(n)$ (mean $\bar{\lambda}_{2k}$),
@@ -211,6 +235,10 @@ with unordered representation function $R_{2k,A}(n)$ (mean $\bar{\lambda}_{2k}$)
 \bar{M}_2(R_{2k,A}) \ge \bar{\lambda}_{2k}^2
 + \frac{17401/16000}{\binom{2k}{k}}\,\bar{\lambda}_{2k}.
 \]
+Here $R_{2k,A}(n) \ge 1$ eventually, hence $\bar{\lambda}_{2k} \ge 1$; the
+deduction passes through the scale-invariant $H^{2k}$ normalization of
+Theorem~\ref{thm:H4}, in which the normalized mean is $1 > \frac{7}{50}$, so
+the absorption floor of Lemma~\ref{lem:absorption} is met.
 In particular, for order $h = 4$ ($\binom{4}{2} = 6$), since
 $\frac{17401}{96000} > 3 - 2\sqrt{2}$, every $A \subseteq \N$ with
 $\bar{D}_{\mathrm{Abel}}(E_4) < 1/147$ satisfies $\limsup_{n\to\infty} R_{4,A}(n) \ge 3$
@@ -220,7 +248,9 @@ $\bar{D}_{\mathrm{Abel}}(E_4) < 1/147$ satisfies $\limsup_{n\to\infty} R_{4,A}(n
 \section{Shifted Quadruples, Major Arcs, and the $H^{2^k}(\D)$ Tower}
 
 \begin{theorem}[Master Spectral Inequality, Moving Averages, and Major Arcs]\label{thm:master}
-Let $A \subseteq \N$ have pair-correlation fractions
+Let $A \subseteq \N$ with $\bar{\mu} \ge \frac{7}{50}$ (the absorption floor
+of Lemma~\ref{lem:absorption}; satisfied by every asymptotic basis, where
+$\bar{\mu} \ge 1$) have pair-correlation fractions
 $\rho_d := \lim_{r\to 1^-} c_d(r)/c_0(r) \in [0,1]$ ($\rho_0 = 1$) and rational
 Fourier biases $\widehat{\gamma}(\alpha) := \lim_{r\to 1^-} f(r e^{2\pi i\alpha})/f(r)$
 for $\alpha \in \Q/\Z$.
@@ -264,6 +294,143 @@ regular $L^2$ growth gives
 
 \section{Proofs and Verification Artifacts}
 
+\subsection{Spectral Absorption at $d=0$}
+We use the companion notation: $\bar{\nu}$ is the log-averaged damped
+measure, $d\sigma_0(u) = du/(\pi\sqrt{u^2-1})$ on $[1,\infty)$,
+$S(\omega) \ge 0$ is its limiting power spectrum, and
+$w_0(\omega) := \pi/\cosh(\pi\omega)$, so that the Plancherel identity of
+the companion papers reads
+$\bar{\mu} = \frac{1}{2\pi}\int_\R w_0(\omega) S(\omega)\,d\omega + o(1)$
+(the $o(1)$ terms below are those in the companion spectral identities and
+vanish along the windows used there).
+
+\begin{lemma}[Spectral Absorption at $d=0$]\label{lem:absorption}
+Let $K$ be one of the kernels of Theorems~\ref{thm:2A}, \ref{thm:2B} or
+\ref{thm:H4}, with even degree-six $d=0$ symbol
+$f(\omega) = f(0) - a_1\omega^2 - a_2\omega^4 + b\omega^6$ with
+$a_1, a_2, b > 0$, namely
+\[
+\begin{array}{lccc}
+ & (a_1,\,a_2,\,b) & \mu_{\min}(f) := \frac{3a_1}{\pi^2} & \text{floor} \\ \hline
+f_3 & \left(\frac{13}{60},\,\frac{19}{255},\,\frac{4}{255}\right)
+  & \frac{13}{20\pi^2} \approx 0.065859 & \frac{1}{15} \\
+f_{\mathrm{ns}} & \left(\frac{9143}{20000},\,\frac{107}{3000},\,\frac{149}{3750}\right)
+  & \frac{27429}{20000\pi^2} \approx 0.138957 & \frac{7}{50} \\
+f^{(0)} & \left(\frac{5561}{22500},\,\frac{178}{5625},\,\frac{403}{39375}\right)
+  & \frac{5561}{7500\pi^2} \approx 0.075126 & \frac{2}{25}\ \text{(normalized }1\text{)} \\
+\end{array}
+\]
+(in particular, expanding the factored form in Theorem~\ref{thm:2A},
+$f_3(\tau) = \frac{17}{16} - \frac{13}{60}\tau^2 - \frac{19}{255}\tau^4
++ \frac{4}{255}\tau^6$).  Define, with the continuous extension at
+$\omega = 0$,
+\[
+\mu_{\min}(f) = \sup_{\omega \in \R}\,
+\frac{[f(0)-f(\omega)]_+}{2\bigl(\frac{\sinh(\pi\omega)}{\pi\omega}-1\bigr)}.
+\]
+If $\bar{\mu} \ge \mu_{\min}(f)$ then, for every $\omega \in \R$,
+\[
+f(\omega) + 2\bar{\mu}\left(\frac{\sinh(\pi\omega)}{\pi\omega}-1\right) \ge f(0),
+\]
+and hence, with the companion window identity in the normalization of
+Theorems~\ref{thm:2A} and \ref{thm:2B},
+$\bar{M}_2 \ge \bar{\mu}^2 + f(0)\bar{\mu}$ in the limiting form.
+The floors $\frac{1}{15}$ ($f_3$) and $\frac{7}{50}$ ($f_{\mathrm{ns}}$)
+therefore suffice in Theorems~\ref{thm:2A} and \ref{thm:2B}; for $f^{(0)}$
+the scale-invariant normalization $\bar{\mu} = 1$ of Theorem~\ref{thm:H4}
+suffices.
+\end{lemma}
+
+\begin{proof}
+\emph{Spectral representations and the $K_0$ slack.}
+By Theorem~\ref{thm:involution}, item~(3), the diagonal symbol of $K$ is
+$\widehat{h_0}(\omega) = f(\omega)w_0(\omega)$, so
+$\langle\bar{\nu}, K\bar{\nu}\rangle
+= \frac{1}{2\pi}\int_\R f(\omega)w_0(\omega)S(\omega)\,d\omega + o(1)$.
+The companion window identity, in the normalization of
+Theorems~\ref{thm:2A} and \ref{thm:2B}, reads
+\begin{equation}\label{eq:window-id}
+\bar{M}_2 - \bar{\mu}^2
+= \langle\bar{\nu}, K\bar{\nu}\rangle
++ \bigl(\langle\bar{\nu}, K_0\bar{\nu}\rangle - \bar{\mu}^2\bigr) + o(1).
+\end{equation}
+For the cross term with $\sigma_0$ the companion Legendre identity gives
+$\langle\bar{\nu}, K_0\sigma_0\rangle
+= \frac{1}{2\pi}\int_\R \widehat{H_{K_0}}(\omega)S(\omega)\,d\omega + o(1)$
+with $\widehat{H_{K_0}}(\omega) = \frac{\tanh(\pi\omega)}{\omega}
+= \frac{\sinh(\pi\omega)}{\pi\omega}w_0(\omega)$, and
+$\langle\sigma_0, K_0\sigma_0\rangle = 1$.  Write
+$\bar{\nu} = \bar{\mu}\sigma_0 + \rho$.  Since $K_0 \succeq 0$ (its diagonal
+symbol $w_0$ is positive), expanding the quadratic form gives
+\begin{align*}
+\langle\bar{\nu}, K_0\bar{\nu}\rangle - \bar{\mu}^2
+&= 2\bar{\mu}\bigl(\langle\bar{\nu}, K_0\sigma_0\rangle - \bar{\mu}\bigr)
++ \langle\rho, K_0\rho\rangle \\
+&\ge 2\bar{\mu}\bigl(\langle\bar{\nu}, K_0\sigma_0\rangle - \bar{\mu}\bigr) \\
+&= 2\bar{\mu}\,\frac{1}{2\pi}\int_\R
+\left(\frac{\sinh(\pi\omega)}{\pi\omega}-1\right)w_0(\omega)S(\omega)\,d\omega
++ o(1),
+\end{align*}
+where the last step uses $\bar{\mu}
+= \frac{1}{2\pi}\int_\R w_0 S\,d\omega + o(1)$.  Inserting this and the
+diagonal representation into \eqref{eq:window-id} yields
+\begin{equation}\label{eq:absorption-reduction}
+\begin{aligned}
+\bar{M}_2 - \bar{\mu}^2 - f(0)\bar{\mu}
+&\ge \frac{1}{2\pi}\int_\R
+\left[f(\omega)-f(0)
++ 2\bar{\mu}\left(\frac{\sinh(\pi\omega)}{\pi\omega}-1\right)\right] \\
+&\qquad\qquad \times w_0(\omega)S(\omega)\,d\omega + o(1).
+\end{aligned}
+\end{equation}
+Thus it remains to prove the pointwise inequality in brackets; this is
+exactly where the floor on $\bar{\mu}$ enters.
+
+\emph{Pointwise absorption via the power series.}
+Put $x = \omega^2 \ge 0$ and
+$g_{\bar{\mu}}(\omega) := f(\omega)-f(0)
++ 2\bar{\mu}\bigl(\frac{\sinh(\pi\omega)}{\pi\omega}-1\bigr)$.
+Expanding $\frac{\sinh z}{z}-1 = \sum_{k\ge1} \frac{z^{2k}}{(2k+1)!}$ at
+$z = \pi\omega$ gives the globally convergent expansion
+\begin{align*}
+g_{\bar{\mu}}(\omega)
+&= \left(-a_1 + \bar{\mu}\frac{\pi^2}{3}\right)x
++ \left(-a_2 + \bar{\mu}\frac{\pi^4}{60}\right)x^2
++ \left(b + \bar{\mu}\frac{\pi^6}{2520}\right)x^3 \\
+&\qquad + \sum_{k\ge4} 2\bar{\mu}\frac{\pi^{2k}}{(2k+1)!}\,x^k .
+\end{align*}
+Every coefficient from $x^3$ on is nonnegative for $\bar{\mu} \ge 0$ and
+$b > 0$, for all $x \ge 0$; no separate tail estimate is needed (the series
+argument is global, and in particular covers the bounded set where
+$f(\omega) < f(0)$).  The $x$-coefficient is $\ge 0$ iff
+$\bar{\mu} \ge \frac{3a_1}{\pi^2} = \mu_{\min}(f)$, and the $x^2$-coefficient
+is $\ge 0$ at $\bar{\mu} = \mu_{\min}(f)$ iff
+$\mu_{\min}(f) \ge \frac{60a_2}{\pi^4}$, i.e.\ iff
+$\frac{a_2}{a_1} \le \frac{\pi^2}{20}$.  For the three symbols
+$\frac{a_2}{a_1} \in \{\frac{76}{221}, \frac{2140}{27429}, \frac{712}{5561}\}
+\approx \{0.344, 0.078, 0.128\} < \frac{\pi^2}{20} \approx 0.493$,
+interval-certified in \texttt{verify\_laplace\_sos.py}; hence at
+$\bar{\mu} = \mu_{\min}(f)$ every coefficient above is $\ge 0$ and
+$g_{\bar{\mu}} \ge 0$ on $\R$, while for $\bar{\mu} < \mu_{\min}(f)$ one has
+$g_{\bar{\mu}}(\omega)/\omega^2 \to -a_1 + \bar{\mu}\pi^2/3 < 0$ as
+$\omega \to 0$, so $g_{\bar{\mu}} < 0$ for small $\omega \ne 0$.  This proves
+$\mu_{\min}(f) = \frac{3a_1}{\pi^2}$ is the exact threshold in the lemma
+statement (the ratio there tends to $\frac{3a_1}{\pi^2}$ as $\omega \to 0$
+and is $\le 0$ where $f(\omega) \ge f(0)$).  Finally,
+$\mu_{\min}(f_3) < \frac{1}{15}$ iff $\pi^2 > \frac{39}{4} = 9.75$,
+$\mu_{\min}(f_{\mathrm{ns}}) < \frac{7}{50}$ iff
+$\pi^2 > \frac{27429}{2800} \approx 9.796$, and
+$\mu_{\min}(f^{(0)}) < \frac{2}{25}$ iff $\pi^2 > \frac{5561}{600}$;
+all follow from the interval-certified $\pi > 3.14$ in the verification
+script, and the script also certifies $c_1 > 0$ and $c_2 > 0$ at each floor
+above.  (Positivity of the symbols themselves: $f_3 \ge 0$ by its factored
+form, and $\min_\R f_{\mathrm{ns}} \approx 0.330784$,
+$\min_\R f^{(0)} \approx 0.271603$, both $> \frac14$, are interval-certified
+at the unique critical point in $x = \omega^2$.)  Since
+$w_0(\omega)S(\omega) \ge 0$, the integrand in
+\eqref{eq:absorption-reduction} is nonnegative, which completes the proof.
+\end{proof}
+
 \subsection{Hyperbolic Involution and Theorem~\ref{thm:2A}}
 For any quadruple $(a,b,c,e) \in A^4$ with $a+b=c+e=n$, the swap
 $c \leftrightarrow e$ exchanges $D = (a-c)^2$ and $T = (a-e)^2$ while fixing
@@ -274,7 +441,11 @@ the Mehler--Fock eigenfunction $P_{-1/2+i\tau}(u)$ with eigenvalue
 $\lambda(\tau) = -(4\tau^2+1)/4$, substituting $\lambda(\tau)$ into the
 Laplacian polynomial of $K_{\mathrm{sph}}^{(3)}$ yields
 $f_3(\tau) = (4\tau^2-17)^2(4\tau^2+15)/4080 \ge 0$ identically, proving
-$K_{\mathrm{sph}}^{(3)} \succeq 0$ and Theorem~\ref{thm:2A}.
+$K_{\mathrm{sph}}^{(3)} \succeq 0$.  Expanding,
+$f_3(\tau) = \frac{17}{16} - \frac{13}{60}\tau^2 - \frac{19}{255}\tau^4
++ \frac{4}{255}\tau^6$, so Lemma~\ref{lem:absorption} applies with
+$\mu_{\min}(f_3) = \frac{13}{20\pi^2} < \frac{1}{15}$ and gives
+Theorem~\ref{thm:2A} at the floor $\bar{\mu} \ge \frac{1}{15}$.
 
 \subsection{Exact Rational Laplace--SOS Certificates (Theorems~\ref{thm:2B} and~\ref{thm:H4})}
 Let $\Phi(s,u) = (s^p u^q)_{0\le q\le p\le 3}$ ($10$ monomials) and
@@ -285,7 +456,17 @@ identities for both $\beta=1/2$ ($e=0$, $K_{\mathrm{ns}}$) and $\beta=0$
 minors of $(\mathbf{M}_q, \mathbf{N}_q)$ over $\Z/\Q$ are independently
 verified with zero floating-point arithmetic in the script
 \texttt{verify\_laplace\_sos.py} (under \texttt{Erdos28/certificates/}, total
-runtime $< 1\text{ s}$).
+runtime a few seconds).  The same script certifies the spectral symbols
+$f_3$, $f_{\mathrm{ns}}$ and $f^{(0)}$ over $\mathbb{Q}$, their positivity
+(minima above), the exact thresholds $\mu_{\min}(f) = 3a_1/\pi^2$ and the
+absorption inequalities at the floors $\frac{1}{15}$, $\frac{7}{50}$ and
+$\frac{2}{25}$ (normalized $1$ for $f^{(0)}$) of Lemma~\ref{lem:absorption},
+using exact rational arithmetic and interval arithmetic at $40$ decimal
+digits for the $\pi$-dependent quantities only; it also records that the
+superseded floors $0.061$ and $0.124$ fail absorption ($c_1 < 0$).
+Together with Lemma~\ref{lem:absorption} this gives Theorem~\ref{thm:2B} at
+the floor $\bar{\mu} \ge \frac{7}{50}$ and Theorem~\ref{thm:H4} via its
+scale-invariant normalization.
 
 \subsection{Lean~4 Formalization}
 The algebraic core of Theorems~\ref{thm:involution}--\ref{thm:even}---including
