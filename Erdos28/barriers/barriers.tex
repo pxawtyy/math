@@ -347,7 +347,7 @@ Let $k = \lfloor \sqrt{\mu m} \rfloor$ with $\mu \in [3, 4]$ and let $C_{\mathrm
 \end{theorem}
 
 \begin{proof}
-The values in \textup{(a)}--\textup{(g)} are the asymptotic defects of the configurations listed in Table~\ref{tab:barriers}; each is obtained by the explicit Fourier computation recorded in the full version of this manuscript. Every displayed lower bound is strictly larger than $C_{\mathrm{PD}}$, so each family violates \eqref{eq:pd1_asymp}. Barriers \#3, \#4, and \#6--\#10 do not reduce to a phase vector; Table~\ref{tab:barriers} records how they are bypassed.
+The values in \textup{(a)}--\textup{(g)} are the asymptotic defects of the configurations listed in Table~\ref{tab:barriers}; each is obtained by the explicit Fourier computation recorded in the full version, preserved in the git history prior to commit $5850f91$. Every displayed lower bound is strictly larger than $C_{\mathrm{PD}}$, so each family violates \eqref{eq:pd1_asymp}. Barriers \#3, \#4, and \#6--\#10 do not reduce to a phase vector; Table~\ref{tab:barriers} records how they are bypassed.
 \end{proof}
 
 
@@ -528,7 +528,7 @@ $m\gtrsim1.26\times10^4$.
 
 \section{Reproducibility}\label{sec:repro}
 
-The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces the exact identity of Theorem~\ref{thm:identity} and the norm formula \eqref{eq:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, and on each witness of Table~\ref{tab:witnesses}. It also checks the basis property and the range of $r_A$ for the witnesses, together with the finite configurations underlying Table~\ref{tab:barriers} (Paley, lifted Singer, mod-$4$, Rademacher, and entropy) and the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4. Detailed derivations of the barrier configurations are recorded in the full version of this manuscript.
+The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces the exact identity of Theorem~\ref{thm:identity} and the norm formula \eqref{eq:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, and on each witness of Table~\ref{tab:witnesses}. It also checks the basis property and the range of $r_A$ for the witnesses, together with the finite configurations underlying Table~\ref{tab:barriers} (Paley, lifted Singer, mod-$4$, Rademacher, and entropy) and the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4. Detailed derivations of the barrier configurations are recorded in the full version, preserved in the git history prior to commit $5850f91$.
 
 \appendix
 

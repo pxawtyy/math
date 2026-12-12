@@ -2,7 +2,7 @@
 """
 verify_paper11.py - Self-contained verifier (Fraction + SymPy QQ + mpmath.iv 30 dps,
 zero float64) for all polynomial certificates and exact bounds in the archived
-full version of Paper #11 (paper11_full.tex):
+full version of Paper #11 (preserved in the git history prior to commit 5850f91):
   - Theorem 2: h = 3..6 (t=1), h = 7..10 (Sidon B_2[1] excision),
                h = 7 with exceptions (g=4, g_3=2, p_0*(7) > 0.01359),
                h >= 11 (t = floor(h/2)) and algebraic line t = 6 / floor(h/3) for h >= 19
