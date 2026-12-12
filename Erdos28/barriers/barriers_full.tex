@@ -618,9 +618,18 @@ these bounds.
 
 We emphasise that Corollary~\ref{cor:m0} is a statement about the form of the theorem,
 not about its truth: it only says that no proof can claim the bound from a threshold at
-most $131$. The empirical transition found by the audit is that witnesses with
-$r_A\le7$ persist through the prime $m=131$, consistent with the first-moment entropic threshold
-$m_{\mathrm{ent}}\approx 445$.
+most $131$.
+
+\begin{remark}[Pre-asymptotic scale of the $m\le131$ witnesses]
+\label{rem:scale}
+The witnesses of Table~\ref{tab:witnesses} are pre-asymptotic: by
+Corollary~\ref{cor:norm}, $4|S_4|\le12k-12$, so at $(m,k)=(131,22)$ the bound allows
+$|S_4|\le63=63/131\approx48\%$ of the whole group (actual $|S_4|=32$), and a relative
+fluctuation scale $3\sqrt{\mu/m}$ falls below $5\%$ only for $m\ge3600\mu$
+($m\ge12600$ at $\mu=7/2$; $m\ge1742400/131>13300$ at $\mu=484/131$; uniformly
+$m\ge14400$ for $\mu\le4$). Searches at $m\le131$ thus give only the empirical bound
+$m_0\ge132$ and do not test the asymptotic regime $m\gtrsim1.26\times10^4$.
+\end{remark}
 
 \section{A calibration of the moment hierarchy}\label{sec:hierarchy}
 
@@ -941,10 +950,13 @@ The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces:
   exhaustively over all $2^{k-1}$ sign vectors at $m=13,19,23$ (Proposition~\ref{prop:rademacher});
 \item the asymptotic KL-divergence formula and exact mutual-information identity
   $I(Z;X+Y+Z)=D_{\mathrm{KL}}(X+Y\,\|\,U_m)-D_{\mathrm{KL}}(X+Y+Z\,\|\,U_m)$ at $m=113$
-  (Proposition~\ref{prop:entropy}).
+  (Proposition~\ref{prop:entropy});
+\item the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale}:
+  $4|S_4|\le12k-12$ on every witness row, $|S_4|\le63$ at $(131,22)$, and the
+  threshold $m\ge3600\mu$ for $3\sqrt{\mu/m}\le1/20$, all in \texttt{Fraction}s.
 \end{enumerate}
 The script prints one \texttt{[PASS]} line per audit and the final line
-\texttt{ALL 17 AUDITS PASSED}. The SDP values in Sections~\ref{sec:lasserre}
+\texttt{ALL 18 AUDITS PASSED}. The SDP values in Sections~\ref{sec:lasserre}
 and~\ref{sec:hierarchy}, the projection statistics in Section~\ref{sec:projections}, and
 the Gray-code C enumerations at $m=89,101,113$ in Section~\ref{sec:rademacher} are quoted
 from the Front~2 audit logs.

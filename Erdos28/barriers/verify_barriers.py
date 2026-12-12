@@ -8,7 +8,9 @@ Checks
   3. the Paley signed-Fourier obstruction (exact convolution profile, flat
      spectrum, constant difference multiplicities, sign change);
   4. the two lifted-Singer layers at q = 11;
-  5. the mod-4 witnesses at m = 13 and m = 19.
+  5. the mod-4 witnesses at m = 13 and m = 19;
+  6. [scale] the exact pre-asymptotic scale arithmetic for the witnesses
+     (4|S4| <= 12k-12 on every table row; threshold 3600*mu), in Fractions.
 
 The level-2 Lasserre runs of Section 3.3 and the projection statistics of
 Section 3.5 are not reproduced here; they are recorded in the Front 2 audit.
@@ -18,6 +20,7 @@ Run:  python Erdos28/barriers/verify_barriers.py
 import cmath
 import math
 from collections import Counter
+from fractions import Fraction
 
 PASS = 0
 
@@ -326,6 +329,49 @@ mi_direct = math.log(k) - h_z_given_3
 assert abs(mi_direct - (kl_sum - kl_3)) < 1e-12
 ok(f"m=113: D_KL(X+Y)={kl_sum:.4f}, D_KL(X-Y)={kl_diff:.4f}, D_KL(X+Y+Z)={kl_3:.5f}, "
    f"I(Z;X+Y+Z)={mi_direct:.4f} (identity exact to 1e-12)")
+
+# ---------------------------------------------------------------------------
+print()
+print("=" * 74)
+print("8. [scale] Pre-asymptotic scale of the m <= 131 witnesses (exact)")
+print("=" * 74)
+# Exact ||E||^2 values printed in Table 1 / tab:witnesses.
+EXPECTED_ENORM = {13: 5, 19: 6, 23: 20, 65: 62, 81: 101, 89: 98, 91: 106,
+                  101: 111, 113: 92, 115: 105, 119: 141, 123: 153, 127: 129,
+                  129: 138, 131: 150}
+S4_BY_M = {}
+for m, A in WIT.items():
+    r = rep(m, A)
+    k = len(A)
+    S4 = sum(1 for x in r if x == 4)
+    S4_BY_M[m] = S4
+    assert 4 * S4 + k == EXPECTED_ENORM[m], (m, S4, k)
+    assert 4 * S4 <= 12 * k - 12, (m, S4, k)
+    assert S4 <= 3 * k - 3, (m, S4, k)
+# Largest witness: (m, k) = (131, 22) gives |S4| <= (12*22-12)/4 = 63.
+assert len(WIT[131]) == 22 and Fraction(12 * 22 - 12, 4) == 63
+assert S4_BY_M[131] == 32
+assert Fraction(48, 100) < Fraction(63, 131) < Fraction(49, 100)
+# At m=127, k=21: bound 60, actual |S4| = 27.
+assert len(WIT[127]) == 21 and Fraction(12 * 21 - 12, 4) == 60
+assert S4_BY_M[127] == 27
+assert Fraction(47, 100) < Fraction(60, 127) < Fraction(48, 100)
+# Relative fluctuation scale: 3*sqrt(mu/m) <= 1/20  <=>  9*mu/m <= 1/400
+# <=> m >= 3600*mu. Checked by exact cross-multiplication, no square roots.
+assert 3600 * Fraction(7, 2) == 12600
+mu_wit = Fraction(484, 131)
+thr_wit = 3600 * mu_wit
+assert thr_wit == Fraction(1742400, 131)
+assert 13300 < thr_wit < 13400
+assert -(-thr_wit.numerator // thr_wit.denominator) == 13301
+assert 3600 * 4 == 14400
+for mu in (Fraction(7, 2), mu_wit, Fraction(4)):
+    assert Fraction(9) * mu / (3600 * mu) == Fraction(1, 400)
+assert 131 < 12600 < 13301 < 14400
+ok("[scale] 4|S4|<=12k-12 on all witness rows; (131,22): |S4|<=63=63/131 "
+   "of the group (actual 32), (127,21): <=60 (actual 27); "
+   "3*sqrt(mu/m)<=1/20 iff m>=3600*mu: mu=7/2 -> 12600, "
+   "mu=484/131 -> 1742400/131 (ceil 13301), uniform mu<=4 -> 14400")
 
 print()
 print(f"ALL {PASS} AUDITS PASSED")

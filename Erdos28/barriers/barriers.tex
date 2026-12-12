@@ -503,13 +503,32 @@ these bounds.
 
 We emphasise that Corollary~\ref{cor:m0} is a statement about the form of the theorem,
 not about its truth: it only says that no proof can claim the bound from a threshold at
-most $131$. The empirical transition found by the audit is that witnesses with
-$r_A\le7$ persist through the prime $m=131$, consistent with the first-moment entropic threshold
-$m_{\mathrm{ent}}\approx 445$.
+most $131$.
+
+\begin{remark}[Pre-asymptotic scale of the $m\le131$ witnesses]
+\label{rem:scale}
+The witnesses in Table~\ref{tab:witnesses} are finite, pre-asymptotic examples, and
+the searches that produced the largest ones (at $m=127$ and $m=131$) should not be
+read as tests of the asymptotic regime. Indeed, Corollary~\ref{cor:norm} gives
+$4|S_4|\le12k-12$, i.e.\ $|S_4|\le3k-3$. For the largest witness, $m=131$, $k=22$,
+this bound is $|S_4|\le(12\cdot22-12)/4=63$, so the exceptional set $S_4$ is allowed
+by the identity to occupy up to $63/131\approx48\%$ of the whole group (the actual
+witness has $|S_4|=32$, since $\|E\|_2^2=150=4|S_4|+22$); at $m=127$, $k=21$, the
+bound is likewise $60/127\approx47\%$ (actual $|S_4|=27$). Thus $O(\sqrt m)$-scale
+exceptional sets are not negligible at these moduli. Correspondingly, a relative
+fluctuation scale of order $3\sqrt{\mu/m}$, with $\mu=k^2/m$, falls below $5\%$ only
+when $3\sqrt{\mu/m}\le1/20$, i.e.\ when $m\ge3600\mu$: at $\mu=7/2$ this threshold is
+$m\ge12600$, at the $m=131$ witness value $\mu=484/131$ it is
+$m\ge1742400/131>13300$, and uniformly for $\mu\le4$ it is clean and safe to take
+$m\ge14400$. Tabu/simulated-annealing searches at $m\le131$ therefore establish only
+the empirical lower bound $m_0\ge132$ of Corollary~\ref{cor:m0}; they do not test
+whether $K=7$ bases persist into, or disappear before, the asymptotic regime
+$m\gtrsim1.26\times10^4$.
+\end{remark}
 
 \section{Reproducibility}\label{sec:repro}
 
-The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces the exact identity of Theorem~\ref{thm:identity} and the norm formula \eqref{eq:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, and on each witness of Table~\ref{tab:witnesses}. It also checks the basis property and the range of $r_A$ for the witnesses, together with the finite configurations underlying Table~\ref{tab:barriers} (Paley, lifted Singer, mod-$4$, Rademacher, and entropy). The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4. Detailed derivations of the barrier configurations are recorded in the full version of this manuscript.
+The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces the exact identity of Theorem~\ref{thm:identity} and the norm formula \eqref{eq:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, and on each witness of Table~\ref{tab:witnesses}. It also checks the basis property and the range of $r_A$ for the witnesses, together with the finite configurations underlying Table~\ref{tab:barriers} (Paley, lifted Singer, mod-$4$, Rademacher, and entropy) and the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4. Detailed derivations of the barrier configurations are recorded in the full version of this manuscript.
 
 \appendix
 
