@@ -158,12 +158,8 @@ Q:=\{\alpha\in\Fp^\times:\mu(\alpha)<0\}.
 Assume that $f$ is algebraic over $K$, and let $L_0:=K(f)$, $d:=[L_0:K]$. Then:
 \begin{enumerate}
 \item[(a)] $Q$ is finite and nonempty.
-\item[(b)] For every $\beta\in Q$, $\mu(\beta)=-\frac12$ and $\beta$ is a simple pole of $R$.
-\item[(c)] For every $k\ge0$ and every $\alpha\in\Fp^\times$ with $\alpha^{2^k}\in Q$, there is a place $v$ of $L_0$ above $x=\alpha$ with
-\[
-v(f)=-2^{-(d(\alpha)+1)},
-\]
-where $d(\alpha)$ is the number of steps from $\alpha$ to the nearest pole of $R$ in the chain $\alpha,\alpha^2,\dots,\alpha^{2^k}$.
+\item[(b)] Let $M:=\min_{\beta\in Q}\mu(\beta)$ and choose $\beta^*\in Q$ with $\mu(\beta^*)=M$. Then $M=-\frac12$ and $\beta^*$ is a simple pole of $R$.
+\item[(c)] For every $k\ge0$ and every $\alpha\in\Fp^\times$ with $\alpha^{2^k}=\beta^*$, there is a place $v$ of $L_0$ above $x=\alpha$ with $v(f)=-2^{-(d(\alpha)+1)}$, where $d(\alpha)$ is the number of steps from $\alpha$ to the nearest pole of $R$ in the chain $\alpha,\alpha^2,\dots,\alpha^{2^k}=\beta^*$.
 \end{enumerate}
 \end{lemma}
 
@@ -178,13 +174,13 @@ Conversely, every place $v$ of $L_0$ over $x=\alpha$ restricts to a place $w$ of
 
 Part~(a) follows immediately: $f$ has finitely many poles, and if $\beta_0\in\Fp^\times$ is a pole of $R$ with $\mu(\beta_0)\ge0$, then at any place $v\mid\beta_0$ we have $v(f^2)\ge0$ and $v(R)=-1$, hence $v(f(x^2))=-1$, so the induced place $u\mid\beta_0^2$ gives $\mu(\beta_0^2)\le-1<0$.
 
-For~(b), let $M:=\min_{\beta\in Q}\mu(\beta)<0$ and pick $\beta^*\in Q$ with $\mu(\beta^*)=M$. At a place $v\mid\beta^*$ with $v(f)=M$: if $\beta^*$ is not a pole of $R$, then $v(R)\ge0$ and $v(\varepsilon f(x^2))=v(R-f^2)=2M$, whence $\mu((\beta^*)^2)\le2M<M$, contradicting minimality. Thus $\beta^*$ is a pole of $R$, so $v(R)=-1$. If $M<-\frac12$, then $2M<-1=v(R)$ gives $\mu((\beta^*)^2)\le2M<M$; if $M>-\frac12$, then $2M>-1=v(R)$ gives $v(f(x^2))=-1$ and $\mu((\beta^*)^2)\le-1<M$. Hence $M=-\frac12$. Now let $\beta\in Q$ be arbitrary and put $m:=\mu(\beta)\in[-\frac12,0)$. If $m>-\frac12$, then $\beta$ cannot be a pole of $R$ (else $\mu(\beta^2)\le-1<M$), so $v(R)\ge0$ and $\mu(\beta^2)\le2m<0$; iterating yields $\mu(\beta^{2^j})\le2^jm\to-\infty$, contradicting $\mu\ge M$ on $Q$. Therefore $m=-\frac12$, and $\beta$ must be a pole of $R$ (else $\mu(\beta^2)\le2m=-1<M$).
+For~(b), let $M:=\min_{\beta\in Q}\mu(\beta)<0$ and pick $\beta^*\in Q$ with $\mu(\beta^*)=M$. At a place $v\mid\beta^*$ with $v(f)=M$: if $\beta^*$ is not a pole of $R$, then $v(R)\ge0$ and $v(\varepsilon f(x^2))=v(R-f^2)=2M$, whence $\mu((\beta^*)^2)\le2M<M$, contradicting minimality. Thus $\beta^*$ is a pole of $R$, so $v(R)=-1$. If $M<-\frac12$, then $2M<-1=v(R)$ gives $\mu((\beta^*)^2)\le2M<M$; if $M>-\frac12$, then $2M>-1=v(R)$ gives $v(f(x^2))=-1$ and $\mu((\beta^*)^2)\le-1<M$. Hence $M=-\frac12$.
 
-For~(c), we induct on $k$. For $k=0$, $\alpha\in Q$ is a pole of $R$ by~(b), so $d(\alpha)=0$ and there is $v\mid\alpha$ with $v(f)=-\frac12$. For $k\ge1$, put $\gamma:=\alpha^2$; then $\gamma^{2^{k-1}}\in Q$, so by induction there is a place $v'\mid\gamma$ with $v'(f)=-2^{-(d(\gamma)+1)}$. By~\eqref{eq:split-val}, there is a place $v\mid\alpha$ with $v(f(x^2))=v'(f)=-2^{-(d(\gamma)+1)}$. If $\alpha$ is a pole of $R$, then $d(\alpha)=0$ and $v(R)=-1<-2^{-(d(\gamma)+1)}$ (as $d(\gamma)\ge0$), so the ultrametric inequality gives $v(f^2)=-1$ and hence $v(f)=-\frac12=-2^{-(d(\alpha)+1)}$. If $\alpha$ is not a pole of $R$, then $v(R)\ge0>-2^{-(d(\gamma)+1)}$, so $v(f^2)=v(\varepsilon f(x^2))=-2^{-(d(\gamma)+1)}$ and $v(f)=-2^{-(d(\gamma)+2)}=-2^{-(d(\alpha)+1)}$.
+For~(c), we induct on $k$. For $k=0$, $\alpha=\beta^*$ is a pole of $R$ by~(b), so $d(\alpha)=0$ and there is $v\mid\alpha$ with $v(f)=-\frac12$. For $k\ge1$, put $\gamma:=\alpha^2$; then $\gamma^{2^{k-1}}=\beta^*$, so by induction there is a place $v'\mid\gamma$ with $v'(f)=-2^{-(d(\gamma)+1)}$. By~\eqref{eq:split-val}, there is a place $v\mid\alpha$ with $v(f(x^2))=v'(f)=-2^{-(d(\gamma)+1)}$. If $\alpha$ is a pole of $R$, then $d(\alpha)=0$ and $v(R)=-1<-2^{-(d(\gamma)+1)}$ (as $d(\gamma)\ge0$), so the ultrametric inequality gives $v(f^2)=-1$ and hence $v(f)=-\frac12=-2^{-(d(\alpha)+1)}$. If $\alpha$ is not a pole of $R$, then $v(R)\ge0>-2^{-(d(\gamma)+1)}$, so $v(f^2)=v(\varepsilon f(x^2))=-2^{-(d(\gamma)+1)}$ and $v(f)=-2^{-(d(\gamma)+2)}=-2^{-(d(\alpha)+1)}$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:transc}]
-Suppose first that $f$ is algebraic over $K$, with $L_0=K(f)$ and $d=[L_0:K]$. Fix $\beta^*\in Q$ (a pole of $R$ by Lemma~\ref{lem:local}(b)) and put $\mathcal T_k:=\{\alpha\in\Fp^\times:\alpha^{2^k}=\beta^*\}$, a set of $2^k$ points. For $\alpha\in\mathcal T_k$, let $h(\alpha)$ be the largest $j\in\{0,\dots,k\}$ such that $\alpha^{2^{k-j}}$ is a pole of $R$; this is well defined since $\alpha^{2^k}=\beta^*$ is a pole, and $d(\alpha)=k-h(\alpha)$.
+Suppose first that $f$ is algebraic over $K$, with $L_0=K(f)$ and $d=[L_0:K]$. Let $\beta^*\in Q$ be the minimizer from Lemma~\ref{lem:local}(b) and put $\mathcal T_k:=\{\alpha\in\Fp^\times:\alpha^{2^k}=\beta^*\}$, a set of $2^k$ points. For $\alpha\in\mathcal T_k$, let $h(\alpha)$ be the largest $j\in\{0,\dots,k\}$ such that $\alpha^{2^{k-j}}$ is a pole of $R$; this is well defined since $\alpha^{2^k}=\beta^*$ is a pole, and $d(\alpha)=k-h(\alpha)$.
 
 Let $\mathcal P$ be the finite set of poles of $R$ in $\Fp^\times$. For each $\beta\in\mathcal P$, write $\operatorname{ord}(\beta)=2^{s_\beta}o_\beta$ with $o_\beta$ odd. For $j\ge s_\beta$, the powers $\beta^{2^j}$ have order $o_\beta$ and are purely periodic in $j$ with minimal period $T_\beta:=\operatorname{ord}_{o_\beta}(2)\ge1$, taking pairwise distinct values within each period. Hence $J_\beta\cap[s_\beta,\infty)$, where $J_\beta:=\{j\ge0:\beta^{2^j}=\beta^*\}$, is either empty or a single residue class modulo $T_\beta$. Fix an integer $I\ge\max_{\beta\in\mathcal P}s_\beta$ such that $|\mathcal P|\,2^{-I}<1$. For any $\beta\in\mathcal P$, the smallest $j\in J_\beta$ with $j>I$ (if any) satisfies $j\ge I+1$, so
 \[
