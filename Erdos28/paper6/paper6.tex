@@ -205,7 +205,37 @@ Consequently no purely spherical PSD kernel in this $\J$-anti-invariant
 hierarchy of degree $M \le 15$ crosses the threshold
 $8 - 4\sqrt{3} \approx 1.0717968$; the non-spherical perturbation in
 Theorem~\ref{thm:2B} (constant $\frac{17401}{16000}$) is strictly necessary.
+The bound $< 8 - 4\sqrt{3}$ is asserted only for polynomial degrees
+$M \le 15$; for $M = \infty$ (the whole spherical cone, polynomial or not)
+no crossing of $8 - 4\sqrt{3}$ is asserted (numerical evidence indicates a
+ceiling $\approx 1.070744$, not proved).
 \end{proposition}
+
+\begin{remark}[The case $M=\infty$ remains open]
+No proof is claimed here for the limiting spherical cone $M=\infty$:
+whether $c_{\mathrm{sph}}^{(\infty)} < 8 - 4\sqrt{3}$ remains open, and the
+numerical value $\approx 1.070744$ above is evidence only, not a bound.
+\end{remark}
+
+\begin{corollary}[Degree-6 Copositive Kernel]\label{cor:deg6copositive}
+For the degree-$6$ kernel
+$M_{\mathrm{deg6}} := K_0 - \frac14 A_1 - \frac1{10} A_{3a} - 3A_{3b}$
+with diagonal symbol
+$f_M(\omega) = \frac{37}{32} - \frac{1339}{1800}\omega^2
++ \frac{11}{90}\omega^4 - \frac{2}{225}\omega^6$,
+the certificate in \texttt{verify\_deg6\_copositive.py} (exact
+$\mathbf{Q}$ Gram matrix $P=QQ^{\mathsf T}\succeq0$, Peano nodal
+inequalities for a spline minorant $P_{\mathrm{cont}}\le M_{\mathrm{deg6}}$,
+and $H_* > L$ on $[0,\infty)$, all in \texttt{mpmath.iv}) applies the
+spectral criterion of paper1 with $(a-f_M(\omega),\,b(1-\bar D(E)))$ in
+place of $(A+4\omega^2,\,C)$: with $(a,b)=(6,8)$ and
+$\alpha=\frac{2449}{1000}$ ($\alpha^2<6$), every $A\subseteq\N$ with
+$\bar D_{\mathrm{Abel}}(E)<\frac14$ satisfies
+$\limsup_{n\to\infty} r_A(n)\ge6$; with $(a,b)=(8,12)$ and
+$\alpha=\frac{173}{50}$ ($\alpha^2<12\cdot\frac{424}{425}$), every
+$A\subseteq\N$ with $\bar D_{\mathrm{Abel}}(E)<\frac1{425}$ satisfies
+$\limsup_{n\to\infty} r_A(n)\ge8$.
+\end{corollary}
 
 \begin{corollary}[S\'andor's Constant, All Critical Intervals, and Purely PSD $\limsup r_A \ge 8$]\label{cor:sandor}
 Let $c_* := \frac{17401}{16000}$ and assume $\bar{\mu} \ge \frac{7}{50}$
@@ -337,6 +367,19 @@ the companion papers reads
 $\bar{\mu} = \frac{1}{2\pi}\int_\R w_0(\omega) S(\omega)\,d\omega + o(1)$
 (the $o(1)$ terms below are those in the companion spectral identities and
 vanish along the windows used there).
+Two different transforms of a kernel $L$ must not be conflated.
+The \emph{diagonal} $d=0$ symbol $\widehat{h_0}(\omega)=f_L(\omega)w_0(\omega)$
+is the one representing $\langle\bar{\nu},L\bar{\nu}\rangle$ below.
+The \emph{cross} symbol of the companion paper2, defined by
+$\psi_L(u)=\int L(u,v)\,d\sigma_0(v)$,
+$H_L(\Delta)=\psi_L(\coth(\Delta/2))/(2\sinh(\Delta/2))$ and
+$\widehat{H_L}(\omega)=\int_0^\infty H_L(\Delta)\cos(\omega\Delta)\,d\Delta$,
+represents $\langle\bar{\nu},L\sigma_0\rangle$.  In general
+$\widehat{H_L}\ne f_L\widehat{H_{K_0}}$ (for example paper2's $K_C$ has
+diagonal Mehler--Fock factor $1+4\omega^2$ but cross factor
+$2/(1+\omega^2)$), and the proof below uses the cross symbol only for
+$L=K_0$, where $\widehat{H_{K_0}}(\omega)=\tanh(\pi\omega)/\omega
+=\frac{\sinh(\pi\omega)}{\pi\omega}w_0(\omega)$ exactly.
 
 \begin{lemma}[Spectral Absorption at $d=0$]\label{lem:absorption}
 Let $K$ be one of the kernels of Theorems~\ref{thm:2A}, \ref{thm:2B} or
@@ -377,25 +420,39 @@ suffices.
 
 \begin{proof}
 \emph{Spectral representations and the $K_0$ slack.}
-By Theorem~\ref{thm:involution}, item~(3), the diagonal symbol of $K$ is
-$\widehat{h_0}(\omega) = f(\omega)w_0(\omega)$, so
+We quote two companion identities, in the normalization of
+Theorems~\ref{thm:2A} and \ref{thm:2B} (spherical case:
+Theorem~\ref{thm:involution}, item~(3); the $d=0$ symbols of
+Theorems~\ref{thm:2B} and~\ref{thm:H4} are those stated there).
+First, the diagonal representation for the quadratic form of $K$ itself:
+$\widehat{h_0}(\omega) = f(\omega)w_0(\omega)$, hence
 $\langle\bar{\nu}, K\bar{\nu}\rangle
 = \frac{1}{2\pi}\int_\R f(\omega)w_0(\omega)S(\omega)\,d\omega + o(1)$.
-The companion window identity, in the normalization of
-Theorems~\ref{thm:2A} and \ref{thm:2B}, reads
+Second, the companion window identity reads
 \begin{equation}\label{eq:window-id}
 \bar{M}_2 - \bar{\mu}^2
 = \langle\bar{\nu}, K\bar{\nu}\rangle
 + \bigl(\langle\bar{\nu}, K_0\bar{\nu}\rangle - \bar{\mu}^2\bigr) + o(1).
 \end{equation}
-For the cross term with $\sigma_0$ the companion Legendre identity gives
+No derivation of \eqref{eq:window-id} is attempted here, and no cross
+term for $K$ enters the present argument: the first term on the right
+is used only through the diagonal representation just displayed, and
+the expansion about $\sigma_0$ below is applied only to the second
+term, the $K_0$ quadratic form.  In particular the proof uses neither
+$\langle\bar{\nu}, K\sigma_0\rangle \ge
+\langle\bar{\nu}, K_0\sigma_0\rangle$, nor
+$\widehat{H_K} \ge \widehat{H_{K_0}}$, nor any term involving
+$(K-K_0)\sigma_0$; the slack comes solely from $K_0$.
+For that $K_0$ cross term the companion Legendre identity (paper2,
+Lemma~legendre) gives
 $\langle\bar{\nu}, K_0\sigma_0\rangle
 = \frac{1}{2\pi}\int_\R \widehat{H_{K_0}}(\omega)S(\omega)\,d\omega + o(1)$
 with $\widehat{H_{K_0}}(\omega) = \frac{\tanh(\pi\omega)}{\omega}
 = \frac{\sinh(\pi\omega)}{\pi\omega}w_0(\omega)$, and
 $\langle\sigma_0, K_0\sigma_0\rangle = 1$.  Write
 $\bar{\nu} = \bar{\mu}\sigma_0 + \rho$.  Since $K_0 \succeq 0$ (its diagonal
-symbol $w_0$ is positive), expanding the quadratic form gives
+symbol $w_0$ is positive; this is the step where $\langle\rho,K_0\rho\rangle
+\ge 0$ is dropped), expanding the $K_0$ quadratic form gives
 \begin{align*}
 \langle\bar{\nu}, K_0\bar{\nu}\rangle - \bar{\mu}^2
 &= 2\bar{\mu}\bigl(\langle\bar{\nu}, K_0\sigma_0\rangle - \bar{\mu}\bigr)
