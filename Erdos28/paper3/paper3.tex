@@ -109,7 +109,7 @@ In the setting of Theorem~\ref{thm:transc}, for \emph{every} integer $k\ge2$ the
 If $k$ is not of the form $2^ap^b$, the family $\{f(x^{k^j}):j\ge0\}$ is in fact algebraically independent over $K$.
 \end{theorem}
 
-The next result is the arithmetic input that converts eventual periodicity modulo $p$ into density statements; it is the Cartier-operator bound of~\cite[Theorem~1.3]{Kuwahara2026}.
+The next result is the arithmetic input that converts eventual periodicity modulo $p$ into density statements; it is the Cartier-operator bound in Theorem~\ref{thm:cartier} below.
 
 \begin{theorem}[Cartier--Vandermonde bound]\label{thm:cartier}
 Let $p\ge3$ be prime and let $f(x)=\sum_{n\ge0}a_nx^n\in\F_p[[x]]$ have infinite support and satisfy $f(x)^2\in\F_p(x)$. Then either $f\in\F_p(x)$, or there is $c>0$ such that
@@ -138,7 +138,7 @@ is not realised by any $k$-automatic set for any $k\ge2$.
 
 \subsection{Strategy and organisation}
 
-The proof of Theorem~\ref{thm:transc} is the valuation cascade of~\cite{Kuwahara2026}: at a pole $\beta$ of $f$, the two terms of~\eqref{eq:mahler} have comparable size, forcing the unique value $v_\beta(f)=-\frac12$, and the $2$-power preimages of $\beta$ then carry values $-2^{-(n+1)}$; a ramification bound contradicts algebraicity. Theorem~\ref{thm:algind} upgrades this from one series to an entire algebraically independent family. The new ingredient is a CRT construction (\S\ref{sec:crt}) that, for a fixed index $u_s$, produces a pole $\zeta_0$ whose $u_s$-th root has prescribed odd order, so that the substitution $x\mapsto x^{u_s}$ is the only one that sees the pole; the remaining generators are regular there and define a Gauss valuation. The map $\sigma(g)=g(x^2)$ is an isometry of this valuation (\S\ref{sec:iso}), and the cascade then propagates along the reverse $2$-tower until the ramification index exceeds $[L:K_{s-1}]$. Theorem~\ref{thm:linind} is deduced from Theorem~\ref{thm:algind} by grouping the indices $m=2^ap^bu$. Theorems~\ref{thm:allk} and~\ref{cor:erdos} are formal consequences.
+The proof of Theorem~\ref{thm:transc} is the valuation cascade of Section~\ref{sec:cascade}: at a pole $\beta$ of $f$, the two terms of~\eqref{eq:mahler} have comparable size, forcing the unique value $v_\beta(f)=-\frac12$, and the $2$-power preimages of $\beta$ then carry values $-2^{-(n+1)}$; a ramification bound contradicts algebraicity. Theorem~\ref{thm:algind} upgrades this from one series to an entire algebraically independent family. The new ingredient is a CRT construction (\S\ref{sec:crt}) that, for a fixed index $u_s$, produces a pole $\zeta_0$ whose $u_s$-th root has prescribed odd order, so that the substitution $x\mapsto x^{u_s}$ is the only one that sees the pole; the remaining generators are regular there and define a Gauss valuation. The map $\sigma(g)=g(x^2)$ is an isometry of this valuation (\S\ref{sec:iso}), and the cascade then propagates along the reverse $2$-tower until the ramification index exceeds $[L:K_{s-1}]$. Theorem~\ref{thm:linind} is deduced from Theorem~\ref{thm:algind} by grouping the indices $m=2^ap^bu$. Theorems~\ref{thm:allk} and~\ref{cor:erdos} are formal consequences.
 
 Section~\ref{sec:cascade} proves Theorem~\ref{thm:transc}, Section~\ref{sec:algind} proves Theorem~\ref{thm:algind}, Section~\ref{sec:linind} proves Theorem~\ref{thm:linind}, Section~\ref{sec:cartier} proves Theorem~\ref{thm:cartier}, and Section~\ref{sec:erdos} proves Theorem~\ref{thm:allk} and Corollary~\ref{cor:erdos}. Section~\ref{sec:remarks} records the $d$-th power generalisation, the mixed $2A$ case, and the sharpness of the constant hypothesis.
 
@@ -171,7 +171,7 @@ For (b), let $M=\min_{\beta\in Q}\mu(\beta)<0$ and pick $\beta^*$ with $\mu(\bet
 
 Now let $\beta\in Q$ be arbitrary and put $m:=\mu(\beta)<0$. Since $M=-\frac12$ is the minimum of $\mu$ on $Q$, we have $m\ge-\frac12$. Suppose that $m>-\frac12$. If $\beta$ is a pole of $R$, then $2m>-1=v(R)$, so the computation above gives $\mu(\beta^2)\le-1<-\frac12=M$, a contradiction. Hence $\beta$ is not a pole, so $v(R)\ge0$ and $\mu(\beta^2)\le2m<0$. Iterating, all $\beta^{2^j}$ are non-poles and $\mu(\beta^{2^j})\le2^jm\to-\infty$, contradicting $\mu\ge M=-\frac12$ on $Q$. Therefore $m=-\frac12$. Finally, $\beta$ is a pole: if it were not, then $\mu(\beta^2)\le2m=-1<M$, again a contradiction.
 
-For (c), we prove by induction on $k$ that for every $\alpha$ with $\alpha^{2^k}=\beta^*$ there is a place $v$ over $\alpha$ with $v(f)=-2^{-(d(\alpha)+1)}$. For $k=0$ this is (b). For the induction step put $\gamma=\alpha^2$ and let $v'$ be the place over $\gamma$ given by the induction hypothesis. The substitution $\sigma:g\mapsto g(x^2)$ is an isomorphism $\Fp((x))\to\Fp((x^2))$; over the completion at $v'$ the polynomial $T^2-x^2$ has the two distinct roots $\pm\alpha$ (here $\alpha\ne0$ and $p\ne2$), so $v'$ splits into two unramified places $v_\pm$ over $x=\pm\alpha$, and $v_\pm(f(x^2))=v'(f)$. If $\alpha$ is a pole of $R$, then $d(\alpha)=0$ and $v_\alpha(R)=-1>-2^{-(d(\gamma)+1)}$, so $v_\alpha(f^2)=-1$ and $v_\alpha(f)=-\frac12$. If $\alpha$ is not a pole, then $v_\alpha(R)\ge0$ and $v_\alpha(f^2)=v_\alpha(f(x^2))=v'(f)$, whence $v_\alpha(f)=-2^{-(d(\gamma)+2)}=-2^{-(d(\alpha)+1)}$.
+For (c), we prove by induction on $k$ that for every $\alpha$ with $\alpha^{2^k}=\beta^*$ there is a place $v$ over $\alpha$ with $v(f)=-2^{-(d(\alpha)+1)}$. For $k=0$ this is (b). For the induction step put $\gamma=\alpha^2$ and let $v'$ be the place over $\gamma$ given by the induction hypothesis. The substitution $\sigma:g\mapsto g(x^2)$ is an isomorphism $\Fp((x))\to\Fp((x^2))$; over the completion at $v'$ the polynomial $T^2-x^2$ has the two distinct roots $\pm\alpha$ (here $\alpha\ne0$ and $p\ne2$), so $v'$ splits into two unramified places $v_\pm$ over $x=\pm\alpha$, and $v_\pm(f(x^2))=v'(f)$. If $\alpha$ is a pole of $R$, then $d(\alpha)=0$ and $v_\alpha(R)=-1<-2^{-(d(\gamma)+1)}$ (since $d(\gamma)\ge0$ gives $-2^{-(d(\gamma)+1)}\ge-\frac12>-1$, so the ultrametric inequality forces $v_\alpha(f^2)=-1$), hence $v_\alpha(f)=-\frac12$. If $\alpha$ is not a pole, then $v_\alpha(R)\ge0$ and $v_\alpha(f^2)=v_\alpha(f(x^2))=v'(f)$, whence $v_\alpha(f)=-2^{-(d(\gamma)+2)}=-2^{-(d(\alpha)+1)}$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:transc}]
@@ -462,7 +462,7 @@ The hypothesis $c\ne2$ (equivalently $\varepsilon\ne0$) is essential for the cas
 
 \subsection{The mixed $2A$ case}
 
-The Mahler equation isolates the even part of $A$. Multiplying~\eqref{eq:mahler} by $f$ and using $f^3=f(x^3)$ gives
+Assume $p=3$, so $f\in\F_3[[x]]$ and $\varepsilon\in\F_3^\times$ (hence $\varepsilon^2=1$ and $2\varepsilon=-\varepsilon$). The Mahler equation isolates the even part of $A$. Multiplying~\eqref{eq:mahler} by $f$ and using $f^3=f(x^3)$ gives
 \[
 f(x^3)+\varepsilon f(x)f(x^2)=R(x)f(x),
 \]
@@ -470,7 +470,7 @@ so $r_{1,2}(n)\equiv2\varepsilon|A\cap[0,n]|\pmod p$ outside $3A\cup(A+[0,\deg P
 \[
 f(x)f(x^3)+\varepsilon f(x^4)-\varepsilon R(x)f(x^2)=R(x)^2+R(x^2).
 \]
-These identities are exact in $\F_p[[x]]$ and couple the odd and even parts, but they do not by themselves remove the hypothesis on $r_A(2a)$; doing so remains an open problem.
+These identities are exact in $\F_3[[x]]$ and couple the odd and even parts, but they do not by themselves remove the hypothesis on $r_A(2a)$; doing so remains an open problem.
 
 \begin{thebibliography}{9}
 
@@ -493,11 +493,6 @@ C. R. Acad. Sci. Paris S\'er. A-B \textbf{291} (1980), no.~8, A443--A446.
 P.~Erd\H{o}s and P.~Tur\'an,
 \emph{On a problem of Sidon in additive number theory, and on some related problems},
 J. London Math. Soc. \textbf{16} (1941), 212--215.
-
-\bibitem{Kuwahara2026}
-M.~Kuwahara,
-\emph{An unconditional lower bound $\limsup r_A(n)\ge8$ for asymptotic additive bases of order~$2$},
-Preprint (2026), \url{https://github.com/pxawtyy/math}.
 
 \bibitem{LiZhang2026}
 H.~Li and Z.~Zhang,
