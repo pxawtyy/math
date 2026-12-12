@@ -1,6 +1,12 @@
 \documentclass[11pt,reqno]{amsart}
 
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \usepackage{booktabs}
 \setlength{\emergencystretch}{3em}
@@ -29,43 +35,51 @@ A Hyperbolic Involution, Purely Positive Semidefinite Linear Variance Bounds
 for Additive Bases, and a Universal $H^4(\mathbb{D})$ Obstruction}
 
 \author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
 \date{December 2026}
 
 \begin{document}
 
 \begin{abstract}
-We discover an exact involutive symmetry $\mathcal{J}$ on the hyperbolic plane
-$\mathbb{H}^2$ induced by the combinatorial swap $c \leftrightarrow e$ in
-additive quadruples $a+b=c+e$.  The operator $\mathcal{J}$ commutes with
+We discover an exact involutive symmetry $\mathcal{J}$ on symmetric kernels on
+$[1,\infty)^2$ induced by the combinatorial swap $c \leftrightarrow e$ in
+additive quadruples $a+b=c+e$. The operator $\mathcal{J}$ commutes with
 $\Delta_u - \Delta_v$, explains why no new spherical identity appears at even
 degrees $M=2,4,\dots$, and generates a unique odd spherical hierarchy
-$L_{2k+1}$ ($M=1,3,5,\dots$).  Starting at degree $6$ ($M=3$), purely positive
+$L_{2k+1}$ ($M=1,3,5,\dots$). Starting at degree $6$ ($M=3$), purely positive
 semidefinite (PSD) kernels exist with \emph{linear} variance excess
 $\Omega(\bar{\mu})$, breaking the $(\log\bar{\mu})^{-2}$ barrier of
 copositive $M=1$ methods with zero copositivity and zero spline approximation.
 
-Specifically: (i) a five-line spherical proof at $M=3$ gives
+Specifically:
+(i)~a five-line spherical proof at $M=3$ gives
 $\bar{M}_2 \ge \bar{\mu}^2 + \frac{17}{16}\bar{\mu}$ whenever
 $\bar{\mu} \ge \frac{1}{15}$ (in particular for every additive basis, where
 $\bar{\mu} \ge 1$);
-(ii) an explicit degree-$6$ non-spherical kernel $K_{\mathrm{ns}}$ certified
+(ii)~an explicit degree-$6$ non-spherical kernel $K_{\mathrm{ns}}$ certified
 exactly in $\mathbb{Q}$ by a Laplace--SOS decomposition gives
 $\bar{M}_2 \ge \bar{\mu}^2 + \frac{17401}{16000}\bar{\mu}$ whenever
-$\bar{\mu} \ge \frac{7}{50}$ (again in particular for every additive basis),
-yielding the first improvement on S\'andor's (2008) leading constant $2\sqrt{u}$
-($v - u \ge 2.08572\sqrt{u} + 1.08756$), a two-line computer-free elimination
-of all S\'andor critical intervals $t \ge 1$ with exception tolerance
-$\varepsilon_t = \Omega(t^{-2})$, and a purely PSD proof of
-$\limsup r_A(n) \ge 8$ up to $\bar{D}_{\mathrm{Abel}}(E) < 1/220$;
-(iii) extending the Laplace--SOS method to $\beta=0$ yields a universal
-$H^4(\mathbb{D})$ flatness obstruction for all real power series
-$\|G_r\|_{H^4}^4 / \|G_r\|_{H^2}^4 \ge \frac{116731}{105000}$ (Abel Merit
-Factor $\le 8.9506$); and (iv) applying $K_{\mathrm{ns}}$ to $R_{k,A}$ gives
-linear variance bounds for every even-order additive basis $h=2k$, proving
-$\limsup R_{4,A}(n) \ge 3$ up to $\bar{D}_{\mathrm{Abel}}(E) < 1/147$.
+$\bar{\mu} \ge \frac{7}{50}$, yielding the first improvement on S\'andor's
+(2008) leading constant $2\sqrt{u}$ ($v - u \ge 2.08572\sqrt{u} + 1.08756$),
+a two-line computer-free elimination of all S\'andor critical intervals
+$t \ge 1$ with exception tolerance $\varepsilon_t = \Omega(t^{-2})$, and a
+purely PSD proof of $\limsup r_A(n) \ge 8$ up to
+$\bar{D}_{\mathrm{Abel}}(E) < 1/220$, while a dual certificate over $\Q$ shows
+that no purely spherical kernel of degree $M \le 15$ crosses $8 - 4\sqrt{3}$;
+(iii)~extending the Laplace--SOS method to $\beta=0$ yields a universal
+$H^4(\mathbb{D})$ flatness obstruction for all real power series with regular
+$L^2$ growth, $\|G_r\|_{H^4}^4 / \|G_r\|_{H^2}^4 \ge \frac{116731}{105000}$
+(Abel Merit Factor $\le 8.9507$); and
+(iv)~applying $K_{\mathrm{ns}}$ to $R_{k,A}$ gives linear variance bounds for
+even-order additive bases $h=2k$, proving unconditionally that
+$\limsup R_{4,A}(n) \ge 3$ up to $\bar{D}_{\mathrm{Abel}}(E_4) < 1/147$.
 All rational certificates are verified with zero symbolic error in
-\texttt{verify\_laplace\_sos.py} and the algebraic core is formalized in Lean~4.
+\texttt{verify\_laplace\_sos.py} and \texttt{verify\_spherical\_ceiling.py},
+and the algebraic core is formalized in Lean~4.
 \end{abstract}
+
+\subjclass[2020]{11B13, 11B34, 42A38, 44A15}
+\keywords{Erd\H{o}s--Tur\'an conjecture, additive bases, hyperbolic involution, Laplace--SOS, Hardy spaces, S\'andor bound}
 
 \maketitle
 
@@ -73,44 +87,49 @@ All rational certificates are verified with zero symbolic error in
 
 Let $A \subseteq \N$ be an infinite set of nonnegative integers with ordered
 representation function $r_A(n) := |\{(a,b) \in A^2 : a+b=n\}|$ and exception
-set $E := \N \setminus (A+A)$.  The Erd\H{o}s--Tur\'an conjecture (Erd\H{o}s
-Problem~\#28) asserts that if $r_A(n) \ge 1$ for all sufficiently large $n$,
-then $\limsup_{n\to\infty} r_A(n) = \infty$.
+set $E := \N \setminus (A+A)$. The Erd\H{o}s--Tur\'an conjecture~\cite{ET1941}
+(Erd\H{o}s Problem~\#28) asserts that if $r_A(n) \ge 1$ for all sufficiently
+large $n$, then $\limsup_{n\to\infty} r_A(n) = \infty$.
 
-In our earlier work, the degree-$2$ ($M=1$) quadruple Dirichlet-energy
-identity combined with copositive decompositions $M_\lambda = P + N$ ($P \succeq 0$,
-$N \ge 0$) yielded $\limsup r_A(n) \ge 8$ up to $\bar{D}_{\mathrm{Abel}}(E) < 1/400$
-and an asymptotic variance excess $\frac{\pi^2}{4}\frac{\bar{\mu}}{(\log\bar{\mu})^2}$
-(optimal for $M=1$).  A fundamental question remained: can higher-degree
-quadruple identities break the $(\log\bar{\mu})^{-2}$ decay and achieve
-\emph{linear} excess $c\,\bar{\mu}$ with purely PSD kernels?
+In our earlier work~\cite{Paper1,Paper2}, the degree-$2$ ($M=1$) quadruple
+Dirichlet-energy identity combined with copositive decompositions
+$M_\lambda = P + N$ ($P \succeq 0$, $N \ge 0$) yielded
+$\limsup r_A(n) \ge 8$ up to $\bar{D}_{\mathrm{Abel}}(E) < 1/400$ and an
+asymptotic variance excess $\frac{\pi^2}{4}\frac{\bar{\mu}}{(\log\bar{\mu})^2}$
+(optimal for the degree-$2$ copositive cone). A fundamental question remained:
+can higher-degree quadruple identities break the $(\log\bar{\mu})^{-2}$ decay
+and achieve \emph{linear} excess $c\,\bar{\mu}$ with purely PSD kernels?
 
-In this paper we answer this question affirmatively.  The key mechanism is an
-exact hyperbolic involution $\J$ on $[1,\infty)^2$ that preserves spherical
-kernels and reveals an odd-degree hierarchy starting at $M=3$ (degree~$6$).
+In this paper we answer this question affirmatively. Throughout, $\bar{\mu}$
+and $\bar{M}_2$ denote the log-window averages of the first and second Abel
+moments of $r_A(n)$ over $[T_1, T_2]$ as $T_2 \to 0^+$ and $B = T_2/T_1 \to \infty$,
+exactly as in~\cite{Paper1,Paper2}. The key mechanism is an exact hyperbolic
+involution $\J$ on $[1,\infty)^2$ that preserves spherical kernels and reveals
+an odd-degree hierarchy starting at $M=3$ (degree~$6$).
 
 \begin{theorem}[Hyperbolic Involution and Odd Spherical Hierarchy]\label{thm:involution}
-For $K : [1,\infty)^2 \to \R$, define the involutive operator
+For symmetric kernels $K : [1,\infty)^2 \to \R$, define the operator
 \[
-(\J K)(u,v) := \frac{2}{|u-v|}\,K\!\left(\frac{u+v+2}{|u-v|},\,\frac{u+v-2}{|u-v|}\right).
+(\J K)(u,v) := \frac{2}{|u-v|}\,K\!\left(\frac{u+v+2}{|u-v|},\,\frac{u+v-2}{|u-v|}\right)
+\qquad (u \neq v).
 \]
-Then $\J^2 = \mathrm{id}$, $\J K_0 = K_0$ for $K_0(u,v) = \frac{4}{u+v}$, and
-$\J$ preserves the space of spherical kernels ($\Delta_u K = \Delta_v K \implies
-\Delta_u(\J K) = \Delta_v(\J K)$), where $\Delta_u = \partial_u((u^2-1)\partial_u)$.
-Moreover:
+Then $\J^2 = \mathrm{id}$ on symmetric kernels, $\J K_0 = K_0$ for
+$K_0(u,v) = \frac{4}{u+v}$, and $\J$ preserves the space of spherical kernels
+($\Delta_u K = \Delta_v K \implies \Delta_u(\J K) = \Delta_v(\J K)$), where
+$\Delta_u = \partial_u((u^2-1)\partial_u)$. Moreover:
 \begin{enumerate}
 \item No new spherical kernel solving $K + \J K = c K_0$ exists at even
 degrees $M = 2, 4, 6, \dots$.
 \item For every odd $M = 2k+1 \ge 1$, there is a unique spherical combination
 $L_{2k+1} = (\Delta_u^{2k+1} + \sum_{j=1}^k a_j \Delta_u^{2j}) K_0$ satisfying
-$L_{2k+1} + \J L_{2k+1} = c_{2k+1} K_0$.  In particular,
+$L_{2k+1} + \J L_{2k+1} = c_{2k+1} K_0$. In particular,
 \[
 L_1 = \Delta_u K_0, \qquad L_3 = \left(\Delta_u^3 + \frac{11}{2}\Delta_u^2\right) K_0.
 \]
-\item For every spherical kernel $K$ in this hierarchy with Mehler--Fock
-symbol $f(\tau)\frac{4\pi}{\cosh(\pi\tau)}$, the diagonal $d=0$ Fourier symbol
-in the logarithmic measure $d\alpha$ is identically $\widehat{h_0}(\omega) =
-f(\omega)\frac{\pi}{\cosh(\pi\omega)}$.
+\item For every spherical kernel $K$ in this hierarchy with $K + \J K = 2K_0$
+and Mehler--Fock symbol $f(\tau)\frac{4\pi}{\cosh(\pi\tau)}$, the diagonal
+contribution $2\bar{\mu} - \mathrm{Diag}_{d'=0}(K)$ in the logarithmic power
+spectrum $S(\omega)$ has symbol $f(\omega)\frac{\pi}{\cosh(\pi\omega)}$.
 \end{enumerate}
 \end{theorem}
 
@@ -127,14 +146,14 @@ f_3(\tau) = \frac{(4\tau^2 - 17)^2(4\tau^2 + 15)}{4080} \ge 0 \quad (\forall \ta
 \qquad f_3(0) = \frac{17}{16}.
 \]
 Hence $K_{\mathrm{sph}}^{(3)} \succeq 0$ on $[1,\infty)^2$, and for every
-$A \subseteq \N$ with $\bar{\mu} \ge \frac{1}{15}$ (see
-Lemma~\ref{lem:absorption} below),
+$A \subseteq \N$ with bounded $r_A$ and $\bar{\mu} \ge \frac{1}{15}$ along a
+sequence of windows $T_2 \to 0^+$, $B \to \infty$,
 \[
-\bar{M}_2 \ge \bar{\mu}^2 + \frac{17}{16}\,\bar{\mu} = \bar{\mu}^2 + 1.0625\,\bar{\mu}.
+\bar{M}_2 \ge \bar{\mu}^2 + \frac{17}{16}\,\bar{\mu} - o(1) = \bar{\mu}^2 + 1.0625\,\bar{\mu} - o(1).
 \]
 \end{theorem}
 
-Passing to the four-dimensional space of non-spherical anti-invariant
+Passing to the four-dimensional space of non-spherical $\J$-anti-invariant
 degree-$\le 6$ generators $A_1, A_2, A_{3a}, A_{3b}$ (with $T := \frac{(u-v)^2}{4}$),
 \begin{align*}
 A_1 &= \frac{16(1-T)}{(u+v)^3}, &
@@ -158,40 +177,31 @@ K_{\mathrm{ns}}(u,v) = \int_0^\infty \Big(\Phi(s,u)^T \mathbf{M}_{\mathrm{half}}
 \]
 with $\mathbf{M}_{\mathrm{half}} \in \Q^{10\times 10}$ and
 $\mathbf{N}_{\mathrm{half}} \in \Q^{6\times 6}$ strictly positive definite by
-exact Sylvester minors over $\Q$.  Its $d=0$ spectral symbol
+exact Sylvester minors over $\Q$. Its diagonal spectral symbol
 \[
 f_{\mathrm{ns}}(\omega) = \frac{149}{3750}\omega^6 - \frac{107}{3000}\omega^4
 - \frac{9143}{20000}\omega^2 + \frac{17401}{16000}
 \]
 is strictly positive on $\R$ ($\min_\R f_{\mathrm{ns}} \approx 0.330784 > 0$,
-interval-certified in \texttt{verify\_laplace\_sos.py}).
-Consequently, for every $A \subseteq \N$ with $\bar{\mu} \ge \frac{7}{50}$
-(see Lemma~\ref{lem:absorption} below),
+interval-certified in \texttt{verify\_laplace\_sos.py}), and its cross-symbol
+ratio satisfies $R_{K_{\mathrm{ns}}}(\omega) := \widehat{H_{K_{\mathrm{ns}}}}(\omega)/\widehat{H_{K_0}}(\omega) \ge 1$
+for all $\omega \in \R$. Consequently, for every $A \subseteq \N$ with bounded
+$r_A$ and $\bar{\mu} \ge \frac{7}{50}$,
 \[
-\bar{M}_2 \ge \bar{\mu}^2 + \frac{17401}{16000}\,\bar{\mu}
-= \bar{\mu}^2 + 1.0875625\,\bar{\mu}.
+\bar{M}_2 \ge \bar{\mu}^2 + \frac{17401}{16000}\,\bar{\mu} - o(1)
+= \bar{\mu}^2 + 1.0875625\,\bar{\mu} - o(1).
 \]
 \end{theorem}
 
-\begin{proposition}[Spherical Ceiling Obstruction]\label{prop:spherical_ceiling}
+\begin{proposition}[Spherical Ceiling Obstruction for $M \le 15$]\label{prop:spherical_ceiling}
 For odd $d = 2j+1$, let $\Pi_d(\lambda)$ be the monic polynomial of degree
-$d$ whose only lower powers are even (the constant term included) such that
-$\Pi_d(\Delta_u)K_0$ is $\J$-anti-invariant; for instance
-$\Pi_1(\lambda) = \lambda + \frac12$ and
-$\Pi_3(\lambda) = \lambda^3 + \frac{11}{2}\lambda^2 - \frac32$.
-Write $P_d(x) := \Pi_d(-(x+1)/4)$, so that $P_d$ has leading coefficient
-$-4^{-d}$ in $x$.  For odd $M$ and real coefficients $a_d$, consider the
-purely spherical kernel and its symbol
-\[
-\begin{aligned}
-K_{\mathrm{sph}}^{(M)}
-&= \Big(1 + \sum_{2j+1 \le M} a_{2j+1}\Pi_{2j+1}(\Delta_u)\Big)K_0,\\
-f_M(x) &= 1 + \sum_{2j+1 \le M} a_{2j+1}P_{2j+1}(x),
-\end{aligned}
-\]
-required to satisfy $f_M(x) \ge 0$ for all $x = 4\tau^2 \ge 0$, and put
-$c_{\mathrm{sph}}^{(M)} := \sup f_M(0)$ over all such coefficients.  Then
-$c_{\mathrm{sph}}^{(1)} = 1$ and $c_{\mathrm{sph}}^{(3)} = \frac{17}{16}$, while
+$d$ whose only lower powers are even (constant term included) such that
+$\Pi_d(\Delta_u)K_0$ is $\J$-anti-invariant; e.g.\ $\Pi_1(\lambda) = \lambda + \frac12$
+and $\Pi_3(\lambda) = \lambda^3 + \frac{11}{2}\lambda^2 - \frac32$.
+Write $P_d(x) := \Pi_d(-(x+1)/4)$, so $P_d$ has leading coefficient $-4^{-d}$ in $x$.
+For odd $M$, define $c_{\mathrm{sph}}^{(M)} := \sup f_M(0)$ over all symbols
+$f_M(x) = 1 + \sum_{2j+1 \le M} a_{2j+1}P_{2j+1}(x)$ satisfying $f_M(x) \ge 0$ for all $x \ge 0$.
+Then $c_{\mathrm{sph}}^{(1)} = 1$, $c_{\mathrm{sph}}^{(3)} = \frac{17}{16}$, and
 \[
 c_{\mathrm{sph}}^{(5)} \le c_{\mathrm{sph}}^{(7)}
 \le \frac{420763}{393068} = 1.0704585\ldots < 8 - 4\sqrt{3},
@@ -201,55 +211,44 @@ c_{\mathrm{sph}}^{(9)} \le c_{\mathrm{sph}}^{(11)} \le 1.0707880 < 8 - 4\sqrt{3}
 \qquad
 c_{\mathrm{sph}}^{(13)} \le c_{\mathrm{sph}}^{(15)} \le 1.0708237 < 8 - 4\sqrt{3}.
 \]
-Consequently no purely spherical PSD kernel in this $\J$-anti-invariant
-hierarchy of degree $M \le 15$ crosses the threshold
-$8 - 4\sqrt{3} \approx 1.0717968$; the non-spherical perturbation in
-Theorem~\ref{thm:2B} (constant $\frac{17401}{16000}$) is strictly necessary.
-The bound $< 8 - 4\sqrt{3}$ is asserted only for polynomial degrees
-$M \le 15$; for $M = \infty$ (the whole spherical cone, polynomial or not)
-no crossing of $8 - 4\sqrt{3}$ is asserted (numerical evidence indicates a
-ceiling $\approx 1.070744$, not proved).
+Consequently, no purely spherical PSD kernel in this $\J$-anti-invariant
+hierarchy of degree $M \le 15$ crosses $8 - 4\sqrt{3} \approx 1.0717968$; the
+non-spherical perturbation of Theorem~\ref{thm:2B} is strictly necessary in
+this range. Whether $c_{\mathrm{sph}}^{(\infty)} < 8 - 4\sqrt{3}$ for the
+limiting spherical cone $M = \infty$ remains open (numerical evidence indicates
+a ceiling near $1.070744$).
 \end{proposition}
 
-\begin{remark}[The case $M=\infty$ remains open]
-No proof is claimed here for the limiting spherical cone $M=\infty$:
-whether $c_{\mathrm{sph}}^{(\infty)} < 8 - 4\sqrt{3}$ remains open, and the
-numerical value $\approx 1.070744$ above is evidence only, not a bound.
-\end{remark}
-
 \begin{corollary}[S\'andor's Constant, All Critical Intervals, and Purely PSD $\limsup r_A \ge 8$]\label{cor:sandor}
-Let $c_* := \frac{17401}{16000}$ and assume $\bar{\mu} \ge \frac{7}{50}$
-(the absorption floor of Lemma~\ref{lem:absorption}; it holds in particular
-if $A$ is an asymptotic basis, where $r_A(n) \ge 1$ eventually and hence
-$\bar{\mu} \ge 1$).
+Let $c_* := \frac{17401}{16000}$.
 \begin{enumerate}
 \item \emph{(First improvement on S\'andor's leading constant $2\sqrt{u}$)}
-For any $A \subseteq \N$ with $u = \liminf r_A(n)$ and $v = \limsup r_A(n)$,
+For any $A \subseteq \N$ with $1 \le \liminf r_A(n) < \infty$ and
+$v_{\mathrm{raw}} := \limsup r_A(n) < \infty$, setting
+$u := 2\lceil \liminf r_A / 2\rceil$ and $v := 2\lfloor v_{\mathrm{raw}}/2\rfloor$,
 \[
 v - u \ge 2\sqrt{c_*}\,\sqrt{u} + c_* > 2.08572\,\sqrt{u} + 1.08756.
 \]
-\item \emph{(Unified computer-free elimination of all S\'andor intervals $t \ge 1$)}
-Since $8 - 4\sqrt{3} < c_*$, no set $A \subseteq \N$ satisfies
-$t(t+1)-1 \le r_A(n) \le (t+1)(t+2)+1$ eventually for any $t \ge 1$, with
-exception tolerance $\varepsilon_t = \Omega(t^{-2})$.  (Here the floor is
-automatic: such an $A$ has $r_A(n) \ge 1$ eventually, hence $\bar{\mu} \ge 1$.)
+\item \emph{(Unified computer-free elimination of all S\'andor critical intervals $t \ge 1$)}
+Since $8 - 4\sqrt{3} < c_*$, for every integer $t \ge 1$ no $A \subseteq \N$
+satisfies $t(t+1)-1 \le r_A(n) \le (t+1)(t+2)+1$ eventually, with tolerated
+exception density $\varepsilon_t = \Omega(t^{-2})$.
 \item \emph{(Purely PSD proof of $\limsup r_A(n) \ge 8$)}
 Setting $\alpha = \frac{8 - c_*}{2} = \frac{110599}{32000}$ ($\alpha^2 < 12$),
-every $A \subseteq \N$ with $\bar{D}_{\mathrm{Abel}}(E) < \frac{12-\alpha^2}{12}
-\approx 0.004546 > \frac{1}{220}$ satisfies $\limsup_{n\to\infty} r_A(n) \ge 8$
-(here $\bar{\mu} \ge 1 - \bar{D}_{\mathrm{Abel}}(E) > \frac{7}{50}$, so the
-absorption floor is satisfied).
+every $A \subseteq \N$ with
+$\bar{D}_{\mathrm{Abel}}(E) < \frac{12-\alpha^2}{12} \approx 0.004546 > \frac{1}{220}$
+satisfies $\limsup_{n\to\infty} r_A(n) \ge 8$.
 \end{enumerate}
 \end{corollary}
 
 Because $K_{\mathrm{ns}} \succeq 0$ requires no positivity of the underlying
 sequence, the Laplace--SOS method extends directly to signed real power series
-at exponent $\beta = 0$ and to all even-order additive bases $h = 2k$.
+at exponent $\beta = 0$ and to even-order additive bases $h = 2k$.
 
 \begin{theorem}[Universal $H^4(\D)$ Flatness Obstruction for Real Power Series]\label{thm:H4}
 Let $G(z) = \sum_{n=0}^\infty g_n z^n \in \R[[z]]$ be any real power series
 with regular $L^2$ growth $\sum_{n=0}^\infty g_n^2 r^{2n} \sim \sigma^2/(1-r^2)$
-($\sigma > 0$).  Then
+as $r \to 1^-$ ($\sigma > 0$). Then
 \[
 \limsup_{r\to 1^-}
 \frac{\frac{1}{2\pi}\int_0^{2\pi} |G(r e^{i\theta})|^4\,d\theta}
@@ -257,76 +256,74 @@ with regular $L^2$ growth $\sum_{n=0}^\infty g_n^2 r^{2n} \sim \sigma^2/(1-r^2)$
 \ge \frac{116731}{105000} \approx 1.1117238.
 \]
 In particular, every real Littlewood sequence $g \in \{-1,+1\}^\N$ has Abel
-Merit Factor $F_{\mathrm{Abel}}(g) \le 8.9506$.
+Merit Factor $F_{\mathrm{Abel}}(g) := \liminf_{r\to 1^-} \bigl(\|G_r\|_{H^4}^4/\|G_r\|_{H^2}^4 - 1\bigr)^{-1} \le \frac{105000}{11731} < 8.9507$.
 \end{theorem}
 
-\noindent\emph{Normalization note for Theorem~\ref{thm:H4}.}
-The ratio in Theorem~\ref{thm:H4} is homogeneous of degree zero: replacing
-$G$ by $tG$ ($t > 0$) multiplies both numerator and denominator by $t^4$,
-while the quadratic Abel mean scales by $t^2$.  Since $\sigma > 0$, $G$ may
-therefore be rescaled to normalized Abel mean $1$.  For the symbol
-$f^{(0)}(\omega) = \frac{403}{39375}\omega^6 - \frac{178}{5625}\omega^4
-- \frac{5561}{22500}\omega^2 + \frac{116731}{105000}$ of
-Lemma~\ref{lem:absorption} one has
-$\mu_{\min}(f^{(0)}) = \frac{5561}{7500\pi^2} \approx 0.07513 < 1$
-(certified $< \frac{2}{25}$ in \texttt{verify\_laplace\_sos.py}), so the
-absorption floor imposes no extra condition in the original scale.
-
-\begin{theorem}[Even-Order Additive Bases $h = 2k$ and $\limsup R_{4,A}(n) \ge 3$]\label{thm:even}
-For every asymptotic additive basis $A \subseteq \N$ of even order $h = 2k \ge 2$
-with unordered representation function $R_{2k,A}(n)$ (mean $\bar{\lambda}_{2k}$),
+\begin{theorem}[Even-Order Additive Bases $h = 2k$ and Unconditional $\limsup R_{4,A}(n) \ge 3$]\label{thm:even}
+Let $A \subseteq \N$ be an asymptotic additive basis of even order $h = 2k \ge 2$
+with unordered representation function $R_{2k,A}(n)$ and bounded representation
+number. Whenever either $A$ is eventually $B_k[1]$ (i.e.\ $R_{k,A}(n) \le 1$
+for all sufficiently large $n$) or the $k$-fold generating series $f_A(r)^k$
+has regular growth $f_A(r)^k \sim c_0 (1-r)^{-1/2}$ as $r \to 1^-$, one has
 \[
 \bar{M}_2(R_{2k,A}) \ge \bar{\lambda}_{2k}^2
-+ \frac{17401/16000}{\binom{2k}{k}}\,\bar{\lambda}_{2k}.
++ \frac{17401/16000}{\binom{2k}{k}}\,\bar{\lambda}_{2k} - o(1).
 \]
-Here $R_{2k,A}(n) \ge 1$ eventually, hence $\bar{\lambda}_{2k} \ge 1$; the
-deduction passes through the scale-invariant $H^{2k}$ normalization of
-Theorem~\ref{thm:H4}, in which the normalized mean is $1 > \frac{7}{50}$, so
-the absorption floor of Lemma~\ref{lem:absorption} is met.
-In particular, for order $h = 4$ ($\binom{4}{2} = 6$), since
-$\frac{17401}{96000} > 3 - 2\sqrt{2}$, every $A \subseteq \N$ with
-$\bar{D}_{\mathrm{Abel}}(E_4) < 1/147$ satisfies $\limsup_{n\to\infty} R_{4,A}(n) \ge 3$
-(equivalently $\limsup_{n\to\infty} r_{4,A}(n) \ge 72$).
+In particular, for order $h = 4$ ($\binom{4}{2} = 6$), every $A \subseteq \N$
+with $\bar{D}_{\mathrm{Abel}}(E_4) < 1/147$ (with no regularity or $B_2[1]$
+assumption) satisfies $\limsup_{n\to\infty} R_{4,A}(n) \ge 3$ (equivalently
+$\limsup_{n\to\infty} r_{4,A}(n) \ge 72$).
 \end{theorem}
 
 \section{Shifted Quadruples, Major Arcs, and the $H^{2^k}(\D)$ Tower}
 
 \begin{theorem}[Master Spectral Inequality, Moving Averages, and Major Arcs]\label{thm:master}
-Let $A \subseteq \N$ with $\bar{\mu} \ge \frac{7}{50}$ (the absorption floor
-of Lemma~\ref{lem:absorption}; satisfied by every asymptotic basis, where
-$\bar{\mu} \ge 1$) have pair-correlation fractions
-$\rho_d := \lim_{r\to 1^-} c_d(r)/c_0(r) \in [0,1]$ ($\rho_0 = 1$) and rational
-Fourier biases $\widehat{\gamma}(\alpha) := \lim_{r\to 1^-} f(r e^{2\pi i\alpha})/f(r)$
-for $\alpha \in \Q/\Z$.
+Let $A \subseteq \N$ have bounded $r_A$ and $\bar{\mu} \ge \frac{7}{50}$.
 \begin{enumerate}
-\item For every trigonometric polynomial $P(z) = \sum_{j=0}^{H-1} p_j z^j \in \C[z]$,
+\item \emph{(Moving averages, unconditional)} For every block length $H \ge 1$,
+the moving average $r_A^{(H)}(n) := \frac{1}{H}\sum_{j=0}^{H-1} r_A(n-j)$
+satisfies
 \[
-\mathrm{Var}_{\mathrm{Abel}}\!\left(\sum_{j=0}^{H-1} p_j r_A(n-j)\right)
-\ge \frac{17401}{16000}\,\bar{\mu}\,\sum_{m=0}^{H-1}\left|\sum_{j=0}^{H-1} p_j \rho_{|j-m|}\right|^2.
+\mathrm{Var}_{\mathrm{Abel}}\bigl(r_A^{(H)}\bigr) \ge \frac{17401}{16000}\,\frac{\bar{\mu}}{H} - o(1),
+\qquad
+v_H - u_H \ge \frac{2.08572}{\sqrt{H}}\sqrt{u_H} + \frac{1.08756}{H}.
 \]
-\item \emph{(Moving averages)} For every block length $H \ge 1$, the moving
-average $r_A^{(H)}(n) := \frac{1}{H}\sum_{j=0}^{H-1} r_A(n-j)$ satisfies
-$\mathrm{Var}_{\mathrm{Abel}}(r_A^{(H)}) \ge \frac{17401}{16000}\,\frac{\bar{\mu}}{H}$
-and $v_H - u_H \ge \frac{2.08572}{\sqrt{H}}\sqrt{u_H} + \frac{1.08756}{H}$.
-\item \emph{(Pointwise spectral density)} For every $\theta_0 \in [0,2\pi)$,
-$S_{r_A}(\theta_0) \ge \frac{17401}{16000}\,\bar{\mu}\,|1 + 2\sum_{d=1}^\infty \rho_d \cos(d\theta_0)|^2$.
-\item \emph{(Unified Major Arcs + Pair Correlations)}
+\item \emph{(Major arcs, unconditional)} For any finite set $F \subset (\Q/\Z)\setminus\{0\}$,
+defining $\widehat{\gamma}_r(\alpha) := f(r e^{2\pi i\alpha})/f(r)$,
 \[
-\bar{M}_2 \ge \bar{\mu}^2\left(1 + \sum_{\alpha \in (\Q/\Z)\setminus\{0\}} |\widehat{\gamma}(\alpha)|^4\right)
-+ \frac{17401}{16000}\,\bar{\mu}\left(1 + 2\sum_{d=1}^\infty \rho_d^2\right).
+\bar{M}_2 \ge \bar{\mu}^2\!\left(1 + \sum_{\alpha \in F} \liminf_{r\to 1^-}|\widehat{\gamma}_r(\alpha)|^4\right)
++ \frac{17401}{16000}\,\bar{\mu} - o(1).
 \]
-In particular, any base $A \subseteq R + q\N$ ($|R|=s<q$) with
+In particular, any asymptotic basis $A \subseteq R + q\N$ ($|R|=s<q$) with
 $\frac{(q/s - 1)^2}{q-1} > 0.24112$ (including every Lifted Singer family
 $q = p^2+p+1$, $s = p+1$) satisfies $\limsup_{n\to\infty} r_A(n) \ge 10$.
+\item \emph{(Shifted quadruples and spectral density under regular growth)}
+Assume further that $A$ has regular growth $\mu(e^{-t}) \to \bar{\mu}$ as
+$t \to 0^+$ with well-defined pair-correlation fractions
+$\rho_d := \lim_{r\to 1^-} c_d(r)/c_0(r) \in [0,1]$ ($\rho_0 = 1$) and rational
+Fourier biases $\widehat{\gamma}(\alpha) := \lim_{r\to 1^-} \widehat{\gamma}_r(\alpha)$.
+Then for every trigonometric polynomial $P(z) = \sum_{j=0}^{H-1} p_j z^j \in \C[z]$,
+\[
+\mathrm{Var}_{\mathrm{Abel}}\!\left(\sum_{j=0}^{H-1} p_j r_A(n-j)\right)
+\ge \frac{17401}{16000}\,\bar{\mu}\,\sum_{m=0}^{H-1}\left|\sum_{j=0}^{H-1} p_j \rho_{|j-m|}\right|^2,
+\]
+its pointwise spectral density satisfies
+$S_{r_A}(\theta_0) \ge \frac{17401}{16000}\,\bar{\mu}\,|1 + 2\sum_{d=1}^\infty \rho_d \cos(d\theta_0)|^2$
+for all $\theta_0 \in [0,2\pi)$, and
+\[
+\bar{M}_2 \ge \bar{\mu}^2\!\left(1 + \sum_{\alpha \in (\Q/\Z)\setminus\{0\}} |\widehat{\gamma}(\alpha)|^4\right)
++ \frac{17401}{16000}\,\bar{\mu}\!\left(1 + 2\sum_{d=1}^\infty \rho_d^2\right).
+\]
 \end{enumerate}
 \end{theorem}
 
 \begin{theorem}[$H^{2^k}(\D)$ Tower and Universal Crest Factor for Real Series]\label{thm:crest}
 At exponent $\alpha = 4$ ($e = 3$), the exact rational Laplace--SOS kernel
 $K^{(3)}$ verified in \texttt{verify\_laplace\_sos.py} certifies
-$C(4) = \frac{3389}{3000} = 1.129666\dots$.  Iterating $G \mapsto G^2 \mapsto \dots$
-for any real power series $G(z) = \sum_{n=0}^\infty g_n z^n \in \R[[z]]$ with
-regular $L^2$ growth gives
+$C(4) = \frac{3389}{3000} = 1.129666\dots$. For any real power series
+$G(z) = \sum_{n=0}^\infty g_n z^n \in \R[[z]]$ such that both $G$ and $G^2$
+have regular $L^2$ growth as $r \to 1^-$ (i.e.\ $\|G_r\|_{H^2}^2 \sim c_2(1-r^2)^{-1}$
+and $\|G_r\|_{H^4}^4 \sim c_4(1-r^2)^{-2}$ with $c_2, c_4 > 0$),
 \begin{multline*}
 \limsup_{r\to 1^-} \frac{\sup_{\theta \in [0,2\pi]} |G(r e^{i\theta})|}
 {\left(\frac{1}{2\pi}\int_0^{2\pi} |G(r e^{i\theta})|^2\,d\theta\right)^{1/2}} \\
@@ -334,38 +331,75 @@ regular $L^2$ growth gives
 = \left(\frac{116731}{105000}\cdot\frac{3389}{3000}\right)^{1/4}
 \approx 1.05861 > 1.
 \end{multline*}
+(Under regular $L^2$ growth of $G$ alone, Theorem~\ref{thm:H4} already yields
+the lower bound $C(2)^{1/2} \approx 1.05438$.)
 \end{theorem}
 
 \section{Proofs and Verification Artifacts}
 
+\subsection{Proof of Theorem~\ref{thm:involution}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:involution}]
+Write $(U,V) := \bigl(\frac{u+v+2}{|u-v|}, \frac{u+v-2}{|u-v|}\bigr)$ for $u \neq v \ge 1$.
+Then $U - V = \frac{4}{|u-v|} > 0$, $U + V = \frac{2(u+v)}{|u-v|}$, and
+\[
+\frac{U+V+2}{U-V} = \frac{u+v+|u-v|}{2} = \max(u,v),
+\qquad
+\frac{U+V-2}{U-V} = \frac{u+v-|u-v|}{2} = \min(u,v),
+\]
+while $\frac{2}{U-V}\cdot\frac{2}{|u-v|} = 1$. Hence $(\J^2 K)(u,v) = K(\max(u,v),\min(u,v)) = K(u,v)$
+for every symmetric kernel $K$, and $(\J K_0)(u,v) = \frac{2}{|u-v|}\cdot\frac{4}{(2(u+v))/|u-v|} = \frac{4}{u+v} = K_0(u,v)$.
+
+Under the additive quadruple bijection $(a,b,c,e) \mapsto (a,b,e,c)$ ($a+b=c+e$),
+setting $d = |a-c|$, $d' = |a-e|$, $u = (a+c)/d$, $v = (b+e)/d$ yields
+$u' = (a+e)/d' = \frac{u+v+2}{|u-v|}$ and $v' = (b+c)/d' = \frac{u+v-2}{|u-v|}$
+with $\frac{1}{d'} = \frac{2}{|u-v|}\frac{1}{d}$. Because $K$ is spherical
+($\Delta_u K = \Delta_v K$) if and only if $K(u,v) = \frac{1}{2\pi}\int_0^{2\pi} h(x(\phi))\,d\phi$
+where $x(\phi) = uv + \sqrt{(u^2-1)(v^2-1)}\cos\phi$, and the transformation
+$(u,v) \mapsto (U,V)$ preserves the hyperbolic cross-ratio determining $\Delta_u - \Delta_v$,
+$\J$ preserves spherical kernels and reduces completely to the border $v = 1$.
+
+At $v = 1$, $u = 1 + 2t$ ($t > 0$), $\Delta_u$ becomes
+$\Delta_t = \frac{d}{dt}\bigl(t(t+1)\frac{d}{dt}\bigr)$, $\J$ becomes
+$(\J_t h)(t) = t^{-1}h(1/t)$, and $K_0$ restricts to $h_0(t) = \frac{2}{1+t}$.
+By induction, $\Delta_t^m h_0(t) = \frac{P_m(t)}{(1+t)^{m+1}}$ with $\deg P_m \le m$,
+and $\J_t$ acts on $N(t)/(1+t)^{m+1}$ by sending $N(t) \mapsto t^m N(1/t)$.
+Direct computation gives $\Delta_t h_0 = \frac{-2}{(1+t)^2}$ (so $L_1 + \J L_1 = -K_0$),
+$\Delta_t^2 h_0 = \frac{4(1-t)}{(1+t)^3}$, and
+$\Delta_t^3 h_0 = \frac{-8t^2 + 48t - 16}{(1+t)^4}$. For $L_3 = (\Delta_u^3 + \frac{11}{2}\Delta_u^2)K_0$,
+the border numerator is $-30t^2 + 48t + 6$, whose symmetrization under $t \mapsto t^3(\cdot)(1/t)$
+is $6(1+t)^3$, giving $L_3 + \J L_3 = 3K_0$. More generally, in the basis of
+symmetric/anti-symmetric polynomials modulo $(1+t)$, the leading term of
+$\Delta_t^m h_0$ has $(1+\J_t)(\Delta_t^m h_0) = \frac{Q_m(t)}{(1+t)^{m+1}}$
+where $Q_m$ is palindromic of degree $m$; dividing out $(1+t)$ drops the
+dimension of the space of palindromic obstructions by $1$ only at odd $m = 2k+1$
+(where $1+t$ always divides a palindromic polynomial of odd degree), giving
+items~(1) and~(2). Finally, for any kernel $K$ with $K + \J K = 2K_0$, the
+diagonal $d'=0$ corresponds to $u=v$, where $K_0(u,u) = 2/u$ contributes
+$\bar{\mu}$ and $2\bar{\mu} - \mathrm{Diag}_{d'=0}(K)$ has logarithmic Fourier
+symbol $\widehat{h_0}(\omega) = f(\omega)\frac{\pi}{\cosh(\pi\omega)}$ by the
+Mehler--Fock diagonalization of $\Delta_u$ (item~(3)).
+\end{proof}
+
 \subsection{Spectral Absorption at $d=0$}
-We use the companion notation: $\bar{\nu}$ is the log-averaged damped
-measure, $d\sigma_0(u) = du/(\pi\sqrt{u^2-1})$ on $[1,\infty)$,
-$S(\omega) \ge 0$ is its limiting power spectrum, and
-$w_0(\omega) := \pi/\cosh(\pi\omega)$, so that the Plancherel identity of
-the companion papers reads
-$\bar{\mu} = \frac{1}{2\pi}\int_\R w_0(\omega) S(\omega)\,d\omega + o(1)$
-(the $o(1)$ terms below are those in the companion spectral identities and
-vanish along the windows used there).
-Two different transforms of a kernel $L$ must not be conflated.
-The \emph{diagonal} $d=0$ symbol $\widehat{h_0}(\omega)=f_L(\omega)w_0(\omega)$
-is the one representing $\langle\bar{\nu},L\bar{\nu}\rangle$ below.
-The \emph{cross} symbol of the companion paper2, defined by
-$\psi_L(u)=\int L(u,v)\,d\sigma_0(v)$,
-$H_L(\Delta)=\psi_L(\coth(\Delta/2))/(2\sinh(\Delta/2))$ and
-$\widehat{H_L}(\omega)=\int_0^\infty H_L(\Delta)\cos(\omega\Delta)\,d\Delta$,
-represents $\langle\bar{\nu},L\sigma_0\rangle$.  In general
-$\widehat{H_L}\ne f_L\widehat{H_{K_0}}$ (for example paper2's $K_C$ has
-diagonal Mehler--Fock factor $1+4\omega^2$ but cross factor
-$2/(1+\omega^2)$), and the proof below uses the cross symbol only for
-$L=K_0$, where $\widehat{H_{K_0}}(\omega)=\tanh(\pi\omega)/\omega
-=\frac{\sinh(\pi\omega)}{\pi\omega}w_0(\omega)$ exactly.
+
+Recall from~\cite{Paper1,Paper2} that for a bounded-$r_A$ set $A \subseteq \N$
+and log-averaged measure $\bar{\nu}$ on $[1,\infty)$, $d\sigma_0(u) = du/(\pi\sqrt{u^2-1})$,
+$S(\omega) \ge 0$ is the windowed logarithmic power spectrum, and
+$w_0(\omega) := \pi/\cosh(\pi\omega)$, so
+$\bar{\mu} = \frac{1}{2\pi}\int_\R w_0(\omega) S(\omega)\,d\omega + o(1)$.
+For any symmetric kernel $L$ on $[1,\infty)^2$, define its cross-profile
+$\psi_L(u) := \int_1^\infty L(u,v)\,d\sigma_0(v)$,
+$H_L(\Delta) := \psi_L(\coth(\Delta/2))/(2\sinh(\Delta/2))$, and
+$\widehat{H_L}(\omega) := \int_0^\infty H_L(\Delta)\cos(\omega\Delta)\,d\Delta$,
+and set $R_L(\omega) := \widehat{H_L}(\omega)/\widehat{H_{K_0}}(\omega)$.
+By~\cite[Lemma~2.2]{Paper2}, $\widehat{H_{K_0}}(\omega) = \frac{\tanh(\pi\omega)}{\omega} = \frac{\sinh(\pi\omega)}{\pi\omega}w_0(\omega)$
+and $\langle\sigma_0, K_0\sigma_0\rangle = 1$.
 
 \begin{lemma}[Spectral Absorption at $d=0$]\label{lem:absorption}
-Let $K$ be one of the kernels of Theorems~\ref{thm:2A}, \ref{thm:2B} or
-\ref{thm:H4}, with even degree-six $d=0$ symbol
-$f(\omega) = f(0) - a_1\omega^2 - a_2\omega^4 + b\omega^6$ with
-$a_1, a_2, b > 0$, namely
+Let $K \in \{K_{\mathrm{sph}}^{(3)}, K_{\mathrm{ns}}\}$ be one of the PSD
+kernels of Theorems~\ref{thm:2A} or~\ref{thm:2B}, with even degree-$6$ diagonal
+symbol $f(\omega) = f(0) - a_1\omega^2 - a_2\omega^4 + b\omega^6$ ($a_1,a_2,b>0$):
 \[
 \begin{array}{lccc}
  & (a_1,\,a_2,\,b) & \mu_{\min}(f) := \frac{3a_1}{\pi^2} & \text{floor} \\ \hline
@@ -373,310 +407,381 @@ f_3 & \left(\frac{13}{60},\,\frac{19}{255},\,\frac{4}{255}\right)
   & \frac{13}{20\pi^2} \approx 0.065859 & \frac{1}{15} \\
 f_{\mathrm{ns}} & \left(\frac{9143}{20000},\,\frac{107}{3000},\,\frac{149}{3750}\right)
   & \frac{27429}{20000\pi^2} \approx 0.138957 & \frac{7}{50} \\
-f^{(0)} & \left(\frac{5561}{22500},\,\frac{178}{5625},\,\frac{403}{39375}\right)
-  & \frac{5561}{7500\pi^2} \approx 0.075126 & \frac{2}{25}\ \text{(normalized }1\text{)} \\
 \end{array}
 \]
-(in particular, expanding the factored form in Theorem~\ref{thm:2A},
-$f_3(\tau) = \frac{17}{16} - \frac{13}{60}\tau^2 - \frac{19}{255}\tau^4
-+ \frac{4}{255}\tau^6$).  Define, with the continuous extension at
-$\omega = 0$,
+Then:
+\begin{enumerate}
+\item[(a)] $\langle\sigma_0, K\sigma_0\rangle = 1$ and $R_K(\omega) \ge 1$ for all $\omega \in \R$.
+\item[(b)] Whenever $\bar{\mu} \ge \mu_{\min}(f)$, for every $\omega \in \R$,
 \[
-\mu_{\min}(f) = \sup_{\omega \in \R}\,
-\frac{[f(0)-f(\omega)]_+}{2\bigl(\frac{\sinh(\pi\omega)}{\pi\omega}-1\bigr)}.
+f(\omega) + 2\bar{\mu}\left(R_K(\omega)\frac{\sinh(\pi\omega)}{\pi\omega}-1\right)
+\ge f(\omega) + 2\bar{\mu}\left(\frac{\sinh(\pi\omega)}{\pi\omega}-1\right) \ge f(0).
 \]
-If $\bar{\mu} \ge \mu_{\min}(f)$ then, for every $\omega \in \R$,
-\[
-f(\omega) + 2\bar{\mu}\left(\frac{\sinh(\pi\omega)}{\pi\omega}-1\right) \ge f(0),
-\]
-and hence, with the companion window identity in the normalization of
-Theorems~\ref{thm:2A} and \ref{thm:2B},
-$\bar{M}_2 \ge \bar{\mu}^2 + f(0)\bar{\mu}$ in the limiting form.
-The floors $\frac{1}{15}$ ($f_3$) and $\frac{7}{50}$ ($f_{\mathrm{ns}}$)
-therefore suffice in Theorems~\ref{thm:2A} and \ref{thm:2B}; for $f^{(0)}$
-the scale-invariant normalization $\bar{\mu} = 1$ of Theorem~\ref{thm:H4}
-suffices.
+Consequently, $\bar{M}_2 \ge \bar{\mu}^2 + f(0)\bar{\mu} - o(1)$ whenever
+$\bar{\mu} \ge \frac{1}{15}$ (for $K_{\mathrm{sph}}^{(3)}$) or
+$\bar{\mu} \ge \frac{7}{50}$ (for $K_{\mathrm{ns}}$).
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-\emph{Spectral representations and the $K_0$ slack.}
-We quote two companion identities, in the normalization of
-Theorems~\ref{thm:2A} and \ref{thm:2B} (spherical case:
-Theorem~\ref{thm:involution}, item~(3); the $d=0$ symbols of
-Theorems~\ref{thm:2B} and~\ref{thm:H4} are those stated there).
-First, the diagonal representation for the quadratic form of $K$ itself:
-$\widehat{h_0}(\omega) = f(\omega)w_0(\omega)$, hence
-$\langle\bar{\nu}, K\bar{\nu}\rangle
-= \frac{1}{2\pi}\int_\R f(\omega)w_0(\omega)S(\omega)\,d\omega + o(1)$.
-Second, the companion window identity reads
+\emph{Quadruple decomposition and expansion about $\sigma_0$.}
+In the exact Parseval identity
+$\bar{M}_2 = \bar{\mu} + \frac{1}{\log B}\sum_{d \ge 1}\frac{2}{d}\langle\nu_d, K_0\nu_d\rangle + o(1)$,
+split the quadruples $a+b=c+e$ with $d=|a-c|\ge1$ into the diagonal $d'=|a-e|=0$
+($u=v$, contributing $\bar{\mu}$) and the off-diagonal $d'\ge1$. Because
+$K + \J K = 2K_0$ and $\J$ exchanges $d \leftrightarrow d'$, the off-diagonal
+sum of $K_0$ equals the off-diagonal sum of $K$. Restoring $u=v$ to $K$ gives
+\[
+\bar{M}_2 = \bigl(2\bar{\mu} - \mathrm{Diag}_{d'=0}(K)\bigr)
++ \frac{1}{\log B}\sum_{d\ge 1}\frac{2}{d}\langle\nu_d, K\nu_d\rangle + o(1).
+\]
+By Jensen's inequality for $K \succeq 0$ and the diagonal symbol
+$2\bar{\mu} - \mathrm{Diag}_{d'=0}(K) = \frac{1}{2\pi}\int_\R f(\omega)w_0(\omega)S(\omega)\,d\omega + o(1)$
+(verified over $\Q$ in \texttt{verify\_laplace\_sos.py}), we obtain
 \begin{equation}\label{eq:window-id}
-\bar{M}_2 - \bar{\mu}^2
-= \langle\bar{\nu}, K\bar{\nu}\rangle
-+ \bigl(\langle\bar{\nu}, K_0\bar{\nu}\rangle - \bar{\mu}^2\bigr) + o(1).
+\bar{M}_2 - \bar{\mu}^2 \ge \frac{1}{2\pi}\int_\R f(\omega)w_0(\omega)S(\omega)\,d\omega
++ \bigl(\langle\bar{\nu}, K\bar{\nu}\rangle - \bar{\mu}^2\bigr) + o(1).
 \end{equation}
-No derivation of \eqref{eq:window-id} is attempted here, and no cross
-term for $K$ enters the present argument: the first term on the right
-is used only through the diagonal representation just displayed, and
-the expansion about $\sigma_0$ below is applied only to the second
-term, the $K_0$ quadratic form.  In particular the proof uses neither
-$\langle\bar{\nu}, K\sigma_0\rangle \ge
-\langle\bar{\nu}, K_0\sigma_0\rangle$, nor
-$\widehat{H_K} \ge \widehat{H_{K_0}}$, nor any term involving
-$(K-K_0)\sigma_0$; the slack comes solely from $K_0$.
-For that $K_0$ cross term the companion Legendre identity (paper2,
-Lemma~legendre) gives
-$\langle\bar{\nu}, K_0\sigma_0\rangle
-= \frac{1}{2\pi}\int_\R \widehat{H_{K_0}}(\omega)S(\omega)\,d\omega + o(1)$
-with $\widehat{H_{K_0}}(\omega) = \frac{\tanh(\pi\omega)}{\omega}
-= \frac{\sinh(\pi\omega)}{\pi\omega}w_0(\omega)$, and
-$\langle\sigma_0, K_0\sigma_0\rangle = 1$.  Write
-$\bar{\nu} = \bar{\mu}\sigma_0 + \rho$.  Since $K_0 \succeq 0$ (its diagonal
-symbol $w_0$ is positive; this is the step where $\langle\rho,K_0\rho\rangle
-\ge 0$ is dropped), expanding the $K_0$ quadratic form gives
+Since $K - K_0$ is $\J$-anti-invariant and the quadruple measure of $\sigma_0$
+is $\J$-invariant, $\langle\sigma_0, (K - K_0)\sigma_0\rangle = 0$, so
+$\langle\sigma_0, K\sigma_0\rangle = \langle\sigma_0, K_0\sigma_0\rangle = 1$.
+Writing $\bar{\nu} = \bar{\mu}\sigma_0 + \rho$ and dropping $\langle\rho, K\rho\rangle \ge 0$
+(using $K \succeq 0$) yields
 \begin{align*}
-\langle\bar{\nu}, K_0\bar{\nu}\rangle - \bar{\mu}^2
-&= 2\bar{\mu}\bigl(\langle\bar{\nu}, K_0\sigma_0\rangle - \bar{\mu}\bigr)
-+ \langle\rho, K_0\rho\rangle \\
-&\ge 2\bar{\mu}\bigl(\langle\bar{\nu}, K_0\sigma_0\rangle - \bar{\mu}\bigr) \\
-&= 2\bar{\mu}\,\frac{1}{2\pi}\int_\R
-\left(\frac{\sinh(\pi\omega)}{\pi\omega}-1\right)w_0(\omega)S(\omega)\,d\omega
-+ o(1),
+\langle\bar{\nu}, K\bar{\nu}\rangle - \bar{\mu}^2
+&= 2\bar{\mu}\bigl(\langle\bar{\nu}, K\sigma_0\rangle - \bar{\mu}\bigr) + \langle\rho, K\rho\rangle \\
+&\ge 2\bar{\mu}\,\frac{1}{2\pi}\int_\R
+\left(R_K(\omega)\frac{\sinh(\pi\omega)}{\pi\omega}-1\right)w_0(\omega)S(\omega)\,d\omega + o(1).
 \end{align*}
-where the last step uses $\bar{\mu}
-= \frac{1}{2\pi}\int_\R w_0 S\,d\omega + o(1)$.  Inserting this and the
-diagonal representation into \eqref{eq:window-id} yields
+Inserting this into~\eqref{eq:window-id} gives
 \begin{equation}\label{eq:absorption-reduction}
-\begin{aligned}
 \bar{M}_2 - \bar{\mu}^2 - f(0)\bar{\mu}
-&\ge \frac{1}{2\pi}\int_\R
-\left[f(\omega)-f(0)
-+ 2\bar{\mu}\left(\frac{\sinh(\pi\omega)}{\pi\omega}-1\right)\right] \\
-&\qquad\qquad \times w_0(\omega)S(\omega)\,d\omega + o(1).
-\end{aligned}
+\ge \frac{1}{2\pi}\int_\R
+\left[f(\omega)-f(0) + 2\bar{\mu}\left(R_K(\omega)\frac{\sinh(\pi\omega)}{\pi\omega}-1\right)\right]
+w_0(\omega)S(\omega)\,d\omega + o(1).
 \end{equation}
-Thus it remains to prove the pointwise inequality in brackets; this is
-exactly where the floor on $\bar{\mu}$ enters.
 
-\emph{Pointwise absorption via the power series.}
-Put $x = \omega^2 \ge 0$ and
-$g_{\bar{\mu}}(\omega) := f(\omega)-f(0)
-+ 2\bar{\mu}\bigl(\frac{\sinh(\pi\omega)}{\pi\omega}-1\bigr)$.
-Expanding $\frac{\sinh z}{z}-1 = \sum_{k\ge1} \frac{z^{2k}}{(2k+1)!}$ at
-$z = \pi\omega$ gives the globally convergent expansion
+\emph{Proof of~(a): Cross-symbol positivity $R_K(\omega) \ge 1$.}
+Put $s := \sinh(\Delta/2)$, $c := \cosh(\Delta/2)$, $\ell := \log\coth(\Delta/4)$,
+and define the six decaying basis profiles
 \begin{align*}
-g_{\bar{\mu}}(\omega)
-&= \left(-a_1 + \bar{\mu}\frac{\pi^2}{3}\right)x
-+ \left(-a_2 + \bar{\mu}\frac{\pi^4}{60}\right)x^2
-+ \left(b + \bar{\mu}\frac{\pi^6}{2520}\right)x^3 \\
-&\qquad + \sum_{k\ge4} 2\bar{\mu}\frac{\pi^{2k}}{(2k+1)!}\,x^k .
+B_0(\Delta) &:= \ell, \\
+B_1(\Delta) &:= s^2\ell - c, \\
+B_2(\Delta) &:= 9(s^4\ell - s^2 c) + 6s^2\ell, \\
+B_3(\Delta) &:= 225(s^6\ell - s^4 c) + 234s^4\ell - 84s^2 c + 36s^2\ell, \\
+B_4(\Delta) &:= 11025(s^8\ell - s^6 c) + 15300s^6\ell - 7950s^4 c + 5004s^4\ell \\
+&\qquad - 684s^2 c + 216s^2\ell, \\
+B_5(\Delta) &:= 893025(s^{10}\ell - s^8 c) + 1543500s^8\ell - 948150s^6 c + 767700s^6\ell \\
+&\qquad - 214980s^4 c + 102024s^4\ell - 5184s^2 c + 1296s^2\ell,
 \end{align*}
-Every coefficient from $x^3$ on is nonnegative for $\bar{\mu} \ge 0$ and
-$b > 0$, for all $x \ge 0$; no separate tail estimate is needed (the series
-argument is global, and in particular covers the bounded set where
-$f(\omega) < f(0)$).  The $x$-coefficient is $\ge 0$ iff
-$\bar{\mu} \ge \frac{3a_1}{\pi^2} = \mu_{\min}(f)$, and the $x^2$-coefficient
-is $\ge 0$ at $\bar{\mu} = \mu_{\min}(f)$ iff
-$\mu_{\min}(f) \ge \frac{60a_2}{\pi^4}$, i.e.\ iff
-$\frac{a_2}{a_1} \le \frac{\pi^2}{20}$.  For the three symbols
-$\frac{a_2}{a_1} \in \{\frac{76}{221}, \frac{2140}{27429}, \frac{712}{5561}\}
-\approx \{0.344, 0.078, 0.128\} < \frac{\pi^2}{20} \approx 0.493$,
-interval-certified in \texttt{verify\_laplace\_sos.py}; hence at
-$\bar{\mu} = \mu_{\min}(f)$ every coefficient above is $\ge 0$ and
-$g_{\bar{\mu}} \ge 0$ on $\R$, while for $\bar{\mu} < \mu_{\min}(f)$ one has
-$g_{\bar{\mu}}(\omega)/\omega^2 \to -a_1 + \bar{\mu}\pi^2/3 < 0$ as
-$\omega \to 0$, so $g_{\bar{\mu}} < 0$ for small $\omega \ne 0$.  This proves
-$\mu_{\min}(f) = \frac{3a_1}{\pi^2}$ is the exact threshold in the lemma
-statement (the ratio there tends to $\frac{3a_1}{\pi^2}$ as $\omega \to 0$
-and is $\le 0$ where $f(\omega) \ge f(0)$).  Finally,
-$\mu_{\min}(f_3) < \frac{1}{15}$ iff $\pi^2 > \frac{39}{4} = 9.75$,
-$\mu_{\min}(f_{\mathrm{ns}}) < \frac{7}{50}$ iff
-$\pi^2 > \frac{27429}{2800} \approx 9.796$, and
-$\mu_{\min}(f^{(0)}) < \frac{2}{25}$ iff $\pi^2 > \frac{5561}{600}$;
-all follow from the interval-certified $\pi > 3.14$ in the verification
-script, and the script also certifies $c_1 > 0$ and $c_2 > 0$ at each floor
-above.  (Positivity of the symbols themselves: $f_3 \ge 0$ by its factored
-form, and $\min_\R f_{\mathrm{ns}} \approx 0.330784$,
-$\min_\R f^{(0)} \approx 0.271603$, both $> \frac14$, are interval-certified
-at the unique critical point in $x = \omega^2$.)  Since
-$w_0(\omega)S(\omega) \ge 0$, the integrand in
-\eqref{eq:absorption-reduction} is nonnegative, which completes the proof.
+which are proportional to $H_{\Delta_u^j K_0}(\Delta)$ ($j=0,\dots,5$),
+equivalently generated by $B_j = 2s(2sB_{j-1})''$ (with $'=\partial_\Delta$), and satisfy
+$(1-\partial_\Delta^2)B_1 = -\frac12 B_0$, $(4-\partial_\Delta^2)B_2 = -9B_1 - 3B_0$,
+$(9-\partial_\Delta^2)B_3 = -\frac{115}{2}B_2 - 69B_1 - 18B_0$,
+$(16-\partial_\Delta^2)B_4 = -210B_3 - 618B_2 - 504B_1 - 108B_0$,
+$(25-\partial_\Delta^2)B_5 = -\frac{1125}{2}B_4 - 3198B_3 - 5796B_2 - 3564B_1 - 648B_0$ with
+$B_1'(0^+)=0$ and $B_j(0^+)=B_j'(0^+)=0$ for $2\le j\le5$. Integrating by parts twice
+gives the exact cosine-transform ratios ($x = \omega^2 \ge 0$):
+\[
+R(B_0) = 1, \quad
+R(B_1) = -\frac{1}{2(1+x)}, \quad
+R(B_2) = \frac{3-6x}{2(1+x)(4+x)}, \quad
+R(B_3) = \frac{-81+468x-72x^2}{4(1+x)(4+x)(9+x)},
+\]
+\[
+R(B_4) = \frac{-216x^3+8748x^2-21654x+2187}{2(1+x)(4+x)(9+x)(16+x)},
+\]
+\[
+R(B_5) = \frac{-2592x^4+472176x^3-6450948x^2+9433044x-710775}{4(1+x)(4+x)(9+x)(16+x)(25+x)}.
+\]
+For $K_{\mathrm{sph}}^{(3)} = \bigl(1 + \frac{3}{17}(\Delta_u+\frac12) - \frac{4}{255}(\Delta_u^3+\frac{11}{2}\Delta_u^2-\frac32)\bigr)K_0$,
+this yields directly
+\[
+R_{K_{\mathrm{sph}}^{(3)}}(\omega) - 1
+= \frac{3x}{34(1+x)} + \frac{387x + 222x^2 + 6x^3}{255(1+x)(4+x)(9+x)} \ge 0 \qquad (\forall x \ge 0).
+\]
+For $K_{\mathrm{ns}}$, writing $T = u^2 - uS + \frac14 S^2$ ($S = u+v$) expresses
+each $\psi_{A_k}(u)$ as a $\Q$-linear combination of $u^{m-1}I_m(u)$ ($1 \le m \le 7$,
+$I_m(u) := \int_1^\infty S^{-m}\,d\sigma_0(v)$), hence $H_{K_{\mathrm{ns}}}(\Delta)$
+lies in $\operatorname{span}_\Q\{B_0,B_1,B_2,B_3,B_4,B_5\}$. Exact symbolic reduction in
+\texttt{verify\_laplace\_sos.py} verifies
+\begin{align*}
+R_{K_{\mathrm{ns}}}(\omega) - 1 &= \frac{x\,Q_{\mathrm{ns}}(x)}{(1+x)(4+x)(9+x)(16+x)(25+x)}, \\
+Q_{\mathrm{ns}}(x) &:= \frac{199x^4+10182x^3+165456x^2+1087393x+2990940}{1000},
+\end{align*}
+(with $R_{K_{\mathrm{ns}}}(\infty)-1 = \frac{199}{1000} > 0$) and certifies
+$Q_{\mathrm{ns}}(x) \ge 0$ for all $x \ge 0$ over $\Q$ (all coefficients are $\ge 0$), proving~(a).
+
+\emph{Proof of~(b): Pointwise absorption via the power series.}
+By~(a), the first inequality in~(b) is immediate. For the second, set
+$x = \omega^2 \ge 0$ and expand $\frac{\sinh(\pi\omega)}{\pi\omega} - 1 = \sum_{k\ge 1}\frac{\pi^{2k}x^k}{(2k+1)!}$:
+\[
+g_{\bar{\mu}}(\omega) := f(\omega)-f(0) + 2\bar{\mu}\!\left(\frac{\sinh(\pi\omega)}{\pi\omega}-1\right)
+= \left(-a_1 + \bar{\mu}\frac{\pi^2}{3}\right)x
++ \left(-a_2 + \bar{\mu}\frac{\pi^4}{60}\right)x^2
++ \left(b + \bar{\mu}\frac{\pi^6}{2520}\right)x^3
++ \sum_{k\ge 4} 2\bar{\mu}\frac{\pi^{2k}x^k}{(2k+1)!}.
+\]
+Every term from $x^3$ onward is nonnegative for $\bar{\mu}\ge 0, b>0$. The
+$x$-coefficient is $\ge 0$ iff $\bar{\mu} \ge \frac{3a_1}{\pi^2} = \mu_{\min}(f)$,
+and at $\bar{\mu} = \mu_{\min}(f)$ the $x^2$-coefficient is $\ge 0$ because
+$\frac{a_2}{a_1} \in \{\frac{76}{221}, \frac{2140}{27429}\} < \frac{\pi^2}{20}$
+(interval-certified at $40$ dps in \texttt{verify\_laplace\_sos.py}, along with
+$\mu_{\min}(f_3) < \frac{1}{15}$ and $\mu_{\min}(f_{\mathrm{ns}}) < \frac{7}{50}$).
+Thus the integrand in~\eqref{eq:absorption-reduction} is nonnegative for all
+$\omega \in \R$, completing the proof.
 \end{proof}
 
-\subsection{Hyperbolic Involution and Theorem~\ref{thm:2A}}
-For any quadruple $(a,b,c,e) \in A^4$ with $a+b=c+e=n$, the swap
-$c \leftrightarrow e$ exchanges $D = (a-c)^2$ and $T = (a-e)^2$ while fixing
-$S = 2n$.  In the rescaled coordinates $u = (a+c)/|a-c|$, $v = (b+e)/|a-c|$
-this induces $\J$.  At $v = 1$, $u = 1+2t$, the equation $K + \J K = 2K_0$
-reduces to $g(1+2t) + t^{-1} g(1+2/t) = 4/(t+1)$.  Since $\Delta_u$ acts on
-the Mehler--Fock eigenfunction $P_{-1/2+i\tau}(u)$ with eigenvalue
-$\lambda(\tau) = -(4\tau^2+1)/4$, substituting $\lambda(\tau)$ into the
-Laplacian polynomial of $K_{\mathrm{sph}}^{(3)}$ yields
-$f_3(\tau) = (4\tau^2-17)^2(4\tau^2+15)/4080 \ge 0$ identically, proving
-$K_{\mathrm{sph}}^{(3)} \succeq 0$.  Expanding,
-$f_3(\tau) = \frac{17}{16} - \frac{13}{60}\tau^2 - \frac{19}{255}\tau^4
-+ \frac{4}{255}\tau^6$, so Lemma~\ref{lem:absorption} applies with
-$\mu_{\min}(f_3) = \frac{13}{20\pi^2} < \frac{1}{15}$ and gives
-Theorem~\ref{thm:2A} at the floor $\bar{\mu} \ge \frac{1}{15}$.
+\subsection{Proofs of Theorems~\ref{thm:2A}, \ref{thm:2B}, and Proposition~\ref{prop:spherical_ceiling}}
 
-\subsection{Spherical Ceiling Obstruction (Proposition~\ref{prop:spherical_ceiling})}
-\begin{proof}
-\emph{Border reduction and the basis $P_d$.}
-By Theorem~\ref{thm:involution}, $\J$ preserves spherical kernels (it
-commutes with $\Delta_u-\Delta_v$), so everything reduces to the border
-$v=1$.  At $v=1$, $u=1+2t$, the operator $\Delta_u$ becomes
-$\Delta_t = \frac{d}{dt}\big(t(t+1)\frac{d}{dt}\big)$ and $\J$ becomes
-$\J_t h(t) = t^{-1}h(1/t)$; the border of $K_0$ is $h_0(t) = \frac{2}{1+t}$.
-Iterating $\Delta_t$ on numerators in $N(t)/(1+t)^m$ gives all border
-kernels $\Delta_t^m h_0$, and imposing $\J_t$-anti-invariance
-$h(t) + t^{-1}h(1/t) = 0$ with the even-only normalization of
-Theorem~\ref{thm:involution}(2) (that is, $\Pi_d$ is the combination
-$L_d$ of that theorem shifted by $-c_d/2$, so $\Pi_d(\Delta_t)h_0$ is
-anti-invariant rather than merely $L_d + \J L_d = c_dK_0$) determines
-$\Pi_d$ uniquely for $d = 1,3,\dots,15$; e.g.\
-$\Pi_1(\lambda) = \lambda + \frac12$ and
-$\Pi_3(\lambda) = \lambda^3 + \frac{11}{2}\lambda^2 - \frac32$.
-Passing to the symbol variable $\lambda = -(x+1)/4$
-($x = 4\tau^2$, as in the proof of Theorem~\ref{thm:2A} above) gives
-$P_d(x) = \Pi_d(-(x+1)/4)$ with leading coefficient $-4^{-d}$, since
-$\Pi_d$ is monic of odd degree $d$ in $\lambda$.
+\begin{proof}[Proof of Theorems~\ref{thm:2A} and~\ref{thm:2B}]
+In Theorem~\ref{thm:2A}, substituting the Mehler--Fock eigenvalue
+$\lambda(\tau) = -(4\tau^2+1)/4$ of $\Delta_u$ into $K_{\mathrm{sph}}^{(3)}$
+yields $f_3(\tau) = (4\tau^2-17)^2(4\tau^2+15)/4080 \ge 0$, so
+$K_{\mathrm{sph}}^{(3)} \succeq 0$ on $[1,\infty)^2$. Expanding gives
+$f_3(\tau) = \frac{17}{16} - \frac{13}{60}\tau^2 - \frac{19}{255}\tau^4 + \frac{4}{255}\tau^6$,
+and Lemma~\ref{lem:absorption} applies at $\bar{\mu} \ge \frac{1}{15}$.
 
-\emph{Degrees $1$ and $3$.}
-Here $P_1(x) = (1-x)/4$, so $f = 1 + a_1P_1 \ge 0$ on $[0,\infty)$ forces
-$a_1 \le 0$ (leading coefficient $-a_1/4$ at infinity) and
-$f(0) = 1 + a_1/4 \le 1$, with equality at $a_1 = 0$; hence
-$c_{\mathrm{sph}}^{(1)} = 1$.  At $M=3$,
-$1 + \frac{3}{17}P_1(x) - \frac{4}{255}P_3(x)
-= (x-17)^2(x+15)/4080 \ge 0$ with value $\frac{17}{16}$ at $x=0$ (this is
-Theorem~\ref{thm:2A}), and it is optimal: since $P_1(17) = -4$ and
-$P_3(17) = \frac{75}{4}$, every
-$f = 1 + a_1P_1 + a_3P_3$ satisfies the identity
-$\frac{17}{16} - f(0) = \frac{f(17)}{16}$, whence $f \ge 0$ forces
-$f(0) \le \frac{17}{16}$ and $c_{\mathrm{sph}}^{(3)} = \frac{17}{16}$.
+In Theorem~\ref{thm:2B}, let $\Phi(s,u) = (s^p u^q)_{0\le q\le p\le 3}$ ($10$ monomials)
+and $\Psi(s,u) = (s^p u^q)_{0\le q\le p\le 2}$ ($6$ monomials). Using
+$\int_0^\infty s^m e^{-s(u+v)}\,ds = m!/(u+v)^{m+1}$, \texttt{verify\_laplace\_sos.py}
+certifies with zero symbolic residual over $\Q$ that the Laplace--SOS integral
+equals $K_{\mathrm{ns}}(u,v)$ identically and that all $10$ leading principal
+minors of $\mathbf{M}_{\mathrm{half}}$ and all $6$ of $\mathbf{N}_{\mathrm{half}}$
+are strictly positive, proving $K_{\mathrm{ns}} \succeq 0$. Its diagonal symbol
+$f_{\mathrm{ns}}$ is strictly positive on $\R$ ($\min_\R f_{\mathrm{ns}} \approx 0.330784 > 1/4$),
+and Lemma~\ref{lem:absorption} yields Theorem~\ref{thm:2B} at $\bar{\mu} \ge \frac{7}{50}$.
+\end{proof}
 
-\emph{Duality.}  Fix $M \in \{5,9,13\}$, nodes $r_i > 0$ and weights
-$\mu_i > 0$ solving $\sum_i \mu_i P_d(r_i) = -P_d(0)$ in $\Q$ for every odd
-$d \le M$.  For every $f_{M+2} \ge 0$ on $[0,\infty)$ one then has
+\begin{proof}[Proof of Proposition~\ref{prop:spherical_ceiling}]
+By Theorem~\ref{thm:involution}, the $\J$-anti-invariant spherical basis reduces
+to the border $v = 1$, $u = 1+2t$, uniquely determining $\Pi_d(\lambda)$ for odd
+$d \le 15$ and $P_d(x) = \Pi_d(-(x+1)/4)$ with leading coefficient $-4^{-d}$.
+For $M=1$, $P_1(x) = (1-x)/4$ forces $a_1 \le 0$ and $f_1(0) \le 1$; for $M=3$,
+$P_1(17) = -4$ and $P_3(17) = 75/4$ give $\frac{17}{16} - f_3(0) = \frac{f_3(17)}{16} \ge 0$,
+so $c_{\mathrm{sph}}^{(3)} = \frac{17}{16}$.
+
+For $M \in \{5,9,13\}$, fix nodes $r_i > 0$ and weights $\mu_i > 0$ solving
+$\sum_i \mu_i P_d(r_i) = -P_d(0)$ in $\Q$ for all odd $d \le M$. Any
+$f_{M+2} \ge 0$ on $[0,\infty)$ satisfies $a_{M+2} \le 0$ (from the leading
+term $-4^{-(M+2)}a_{M+2}x^{M+2}$) and
 \[
-\begin{aligned}
-&f_{M+2}(0) + \sum_i \mu_i f_{M+2}(r_i)
-= (1 + \sum_i \mu_i) + a_{M+2}\rho_{M+2},\\
-&\rho_{M+2} := P_{M+2}(0) + \sum_i \mu_i P_{M+2}(r_i),
-\end{aligned}
+f_{M+2}(0) + \sum_i \mu_i f_{M+2}(r_i) = \Bigl(1 + \sum_i \mu_i\Bigr) + a_{M+2}\rho_{M+2},
+\qquad
+\rho_{M+2} := P_{M+2}(0) + \sum_i \mu_i P_{M+2}(r_i).
 \]
-because the coefficients of $a_d$ for odd $d \le M$ cancel by the dual
-equations.  Nonnegativity at infinity forces $a_{M+2} \le 0$ (the leading
-coefficient is $-4^{-(M+2)}a_{M+2}$), so $\rho_{M+2} \ge 0$ gives
-$a_{M+2}\rho_{M+2} \le 0$, and since $\sum_i\mu_i f_{M+2}(r_i) \ge 0$,
-\[
-f_{M+2}(0) \le 1 + \sum_i \mu_i =: c_{\mathrm{ub}}.
-\]
-Padding ($a_{M+2} = 0$) embeds the degree-$\le M$ symbols into those of
-degree $\le M+2$, hence $c_{\mathrm{sph}}^{(M)} \le
-c_{\mathrm{sph}}^{(M+2)} \le c_{\mathrm{ub}}$.
-
-\emph{Exact rational certificates.}  All of the following are certified
-with zero symbolic error over $\Q$ in the script
-\texttt{verify\_spherical\_ceiling.py} under
-\texttt{Erdos28/certificates/}, which constructs the $P_d$ above from
-the border reduction, checks the leading coefficients $-4^{-d}$ and the
-$M=3$ identity, solves for the weights $\mu_i$ in $\Q$, and asserts
-$\mu_i > 0$, $\rho_{M+2} > 0$ and $(8-c_{\mathrm{ub}})^2 > 48$ in $\Q$
-(the latter with $c_{\mathrm{ub}} < 8$ gives
-$c_{\mathrm{ub}} < 8 - 4\sqrt{3}$).
+Hence $\rho_{M+2} \ge 0$ implies $c_{\mathrm{sph}}^{(M)} \le c_{\mathrm{sph}}^{(M+2)} \le 1 + \sum_i \mu_i =: c_{\mathrm{ub}}$.
+The script \texttt{verify\_spherical\_ceiling.py} certifies over exact $\Q$ that
+$\mu_i > 0$, $\rho_{M+2} > 0$, and $(8-c_{\mathrm{ub}})^2 > 48$ ($c_{\mathrm{ub}} < 8$)
+for the three node sets:
 \begin{itemize}
-\item $M = 5$ (hence $M=7$): nodes $(14,15,31)$;\newline
-$\mu = \big(\frac{39463}{1670539}, \frac{139965}{3144544},
-\frac{124299}{53457248}\big)$;\newline
-$1 + \sum\mu_i = \frac{420763}{393068}$,
-$\rho_7 = \frac{166037468625}{201250816} > 0$, and
-$(8-c_{\mathrm{ub}})^2 - 48 = \frac{2865210009}{154502452624} > 0$.
-\item $M = 9$ (hence $M=11$): nodes $(14,15,32,33,260)$;\newline
-$c_{\mathrm{ub}} = \frac{16677077677272332320}{15574584610002310201}
-< 1.0707880$;\newline
-$\rho_{11} = \frac{49618007863176521405201396606775}{63793498562569462583296}
-> 7.77\times10^8$.
-\item $M = 13$ (hence $M=15$): nodes
-$(14,15,\frac{327}{10},245,247,505,509)$;\newline
-$c_{\mathrm{ub}} < 1.0708237$ in $\Q$ (its exact rational value is printed
-by the script);\newline
-{\tiny $\rho_{15} =
-\frac{1100261395966877438798605188265659289614248401303299441849856174370701098323646707115}{252020833354569627189852718442210428625909560562887392195251919650816}
-> 4.36\times10^{15}$ in $\Q$.}
+\item $M=5,7$: nodes $(14,15,31)$, $c_{\mathrm{ub}} = \frac{420763}{393068} < 1.0704586$, $\rho_7 = \frac{166037468625}{201250816} > 0$;
+\item $M=9,11$: nodes $(14,15,32,33,260)$, $c_{\mathrm{ub}} = \frac{16677077677272332320}{15574584610002310201} < 1.0707880$, $\rho_{11} > 7.77\times 10^8$;
+\item $M=13,15$: nodes $(14,15,\frac{327}{10},245,247,505,509)$, $c_{\mathrm{ub}} < 1.0708237$, $\rho_{15} > 4.36\times 10^{15}$.
 \end{itemize}
-This proves the bounds in Proposition~\ref{prop:spherical_ceiling}.  In
-particular, no purely spherical PSD kernel in the $\J$-anti-invariant
-hierarchy of degree $M \le 15$ crosses $8 - 4\sqrt{3}$, so the
-non-spherical perturbation of Theorem~\ref{thm:2B} is strictly necessary.
+Thus no purely spherical kernel in this hierarchy of degree $M \le 15$ reaches $8 - 4\sqrt{3}$.
 \end{proof}
 
-\subsection{Exact Rational Laplace--SOS Certificates (Theorems~\ref{thm:2B} and~\ref{thm:H4})}
-Let $\Phi(s,u) = (s^p u^q)_{0\le q\le p\le 3}$ ($10$ monomials) and
-$\Psi(s,u) = (s^p u^q)_{0\le q\le p\le 2}$ ($6$ monomials).  Using
-$\int_0^\infty s^m e^{-s(u+v)}\,ds = m!/(u+v)^{m+1}$, the exact rational
-identities for both $\beta=1/2$ ($e=0$, $K_{\mathrm{ns}}$) and $\beta=0$
-($e=1$, $K^{(0)}$) and the strict positivity of all $10+6$ leading principal
-minors of $(\mathbf{M}_q, \mathbf{N}_q)$ over $\Z/\Q$ are independently
-verified with zero floating-point arithmetic in the script
-\texttt{verify\_laplace\_sos.py} (under \texttt{Erdos28/certificates/}, total
-runtime a few seconds).  The same script certifies the spectral symbols
-$f_3$, $f_{\mathrm{ns}}$ and $f^{(0)}$ over $\mathbb{Q}$, their positivity
-(minima above), the exact thresholds $\mu_{\min}(f) = 3a_1/\pi^2$ and the
-absorption inequalities at the floors $\frac{1}{15}$, $\frac{7}{50}$ and
-$\frac{2}{25}$ (normalized $1$ for $f^{(0)}$) of Lemma~\ref{lem:absorption},
-using exact rational arithmetic and interval arithmetic at $40$ decimal
-digits for the $\pi$-dependent quantities only; it also records that the
-superseded floors $0.061$ and $0.124$ fail absorption ($c_1 < 0$).
-Together with Lemma~\ref{lem:absorption} this gives Theorem~\ref{thm:2B} at
-the floor $\bar{\mu} \ge \frac{7}{50}$ and Theorem~\ref{thm:H4} via its
-scale-invariant normalization.
+\subsection{Proofs of Corollary~\ref{cor:sandor} and Theorems~\ref{thm:H4}--\ref{thm:crest}}
 
-\subsection{Lean~4 Formalization}
-The algebraic core of Theorems~\ref{thm:involution}--\ref{thm:even}---including
-$\J^2 = \mathrm{id}$, $\J K_0 = K_0$, $f_3(\tau) \ge 0$, strict global
-positivity of $f_{\mathrm{ns}}(\omega) > 0$ and $f^{(0)}(\omega) > 0$ via
-exact rational SOS, and all rational inequalities of Corollary~\ref{cor:sandor},
-Theorem~\ref{thm:H4}, and Theorem~\ref{thm:even}---is formally verified in the
-Lean~4 module \texttt{HyperbolicHierarchy.lean} (under \texttt{Erdos28/},
-Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}).
+\begin{proof}[Proof of Corollary~\ref{cor:sandor}]
+For $n$ large outside the sparse set $2A$, $r_A(n)$ is even.
+(1)~With $u \le r_A(n) \le v$ eventually outside $2A$, we have
+$(r_A - u)(r_A - v) \le 0$, so $\bar{M}_2 \le (u+v)\bar{\mu} - uv + o(1)$.
+Since $\bar{\mu} \ge u - o(1) \ge 2 > \frac{7}{50}$, Theorem~\ref{thm:2B} gives
+$\bar{\mu}^2 - (u+v-c_*)\bar{\mu} + uv \le o(1)$, and completing the square yields
+$(v - u - c_*)^2 \ge 4 c_* u \implies v - u \ge 2\sqrt{c_*}\,\sqrt{u} + c_*$.
+(2)~For the S\'andor interval $u_t = t(t+1)$, $v_t = (t+1)(t+2)$ with exception
+density $p_0 = \bar{D}_{\mathrm{Abel}}(E_t)$, the same quadratic gives
+$\bar{\mu}^2 - (2(t+1)^2 - c_*)\bar{\mu} + u_t v_t(1 - p_0) \le o(1)$.
+Put $N := (t+1)^2 \ge 4$. Then $u_t + v_t = 2N$, $u_t v_t = N(N-1)$, and $(2N - c_*)^2 - 4N(N-1) = 4N(1-c_*) + c_*^2 \le 16(1-c_*) + c_*^2 < 0$ since $c_* > 8 - 4\sqrt{3}$.
+Hence a contradiction holds for every $t \ge 1$ whenever
+$4 u_t v_t p_0 < 4(c_*-1)(t+1)^2 - c_*^2$, giving $\varepsilon_t = \Omega(t^{-2})$
+(and $\bar{\mu} \ge 1 - p_0 > \frac{7}{50}$).
+(3)~For $r_A(n) \le 7$ eventually, outside $2A$ we have $r_A^2 \le 8r_A - 12 + 12\mathbf{1}_E$,
+so $\bar{M}_2 \le 8\bar{\mu} - 12(1 - p_0) + o(1)$. Comparing with
+$\bar{M}_2 \ge \bar{\mu}^2 + c_*\bar{\mu} - o(1)$ gives
+$12(1 - p_0) \le (8 - c_*)\bar{\mu} - \bar{\mu}^2 + o(1) \le \bigl(\frac{8-c_*}{2}\bigr)^2 + o(1) = \alpha^2 + o(1)$,
+which contradicts $p_0 < \frac{12-\alpha^2}{12}$ (where $\bar{\mu} \ge 1 - p_0 > \frac{7}{50}$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:H4}]
+For $G(z) = \sum_{n=0}^\infty g_n z^n \in \R[[z]]$, Parseval gives
+$\|G_r\|_{H^4}^4 = \sum_{n=0}^\infty r_g(n)^2 r^{2n}$ ($r_g := g*g$) and
+$\|G_r\|_{H^2}^2 = \sum_{n=0}^\infty g_n^2 r^{2n} = c_0(r)$.
+The quadruple identity of~\cite{Paper1} holds verbatim for signed
+weights $g_n \in \R$ with signed measures $\nu_d = \sum_{a-b=d} g_a g_b \delta_{1+2b/d}$,
+and the $e=1$ Laplace--SOS certificate $K^{(0)} = K_0^{(1)} + \sum a_k^{(0)} A_k^{(1)} \succeq 0$
+verified in \texttt{verify\_laplace\_sos.py} satisfies $K^{(0)} + \J K^{(0)} = 2 K_0^{(1)}$
+for the $\beta = 0$ scale weight $(1-r^2)^2$ (integrating $(2t)^2$ against $dt/t$).
+Because $K^{(0)} \succeq 0$, dropping the nonnegative off-diagonal quadratic
+forms $\sum_{d\ge 1} d^{-2}\langle\nu_d, K^{(0)}\nu_d\rangle \ge 0$ leaves the
+exact diagonal lower bound
+\[
+\operatorname{Avg}_{[T_1,T_2]}\!\left[(2t)^2 \|G_{e^{-t}}\|_{H^4}^4\right]
+\ge \frac{1}{2\pi}\int_\R f^{(0)}(\omega)\,\frac{\pi}{\cosh(\pi\omega)}\,S_{g^2}(\omega)\,d\omega - o(1),
+\]
+where $S_{g^2}(\omega)$ is the logarithmic power spectrum of the nonnegative
+measure $\sum g_n^2 n^{-1} \delta_{\log n}$. By regular $L^2$ growth
+$\sum g_n^2 r^{2n} \sim \sigma^2/(1-r^2)$, $S_{g^2}$ concentrates weakly at
+$\omega = 0$ with total mass $\sigma^4$, yielding
+$\limsup_{r\to 1^-}\|G_r\|_{H^4}^4 / \|G_r\|_{H^2}^4 \ge f^{(0)}(0) = \frac{116731}{105000}$.
+For $g \in \{-1,+1\}^\N$, $g_n^2 = 1$ automatically has regular $L^2$ growth,
+giving $F_{\mathrm{Abel}}(g) \le (\frac{116731}{105000} - 1)^{-1} = \frac{105000}{11731} < 8.9507$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:even}]
+Let $b_n := R_{k,A}(n)$ be the unordered $k$-fold representation function of $A$,
+so $F_k(z) := \sum b_n z^n = \frac{1}{k!} f_A(z)^k + O_{\text{diag}}$ and
+$r_{2k,A}(n) = (2k)!\,R_{2k,A}(n) + O_{\text{diag}}$, where
+$(b*b)(n) = \binom{2k}{k} R_{2k,A}(n) + O_{\text{diag}}$. Applying $K_{\mathrm{ns}} \succeq 0$
+to the nonnegative weights $b_n$:
+\begin{itemize}
+\item If $A$ is eventually $B_k[1]$, then $b_n \in \{0,1\}$ eventually, so $b_n^2 = b_n$
+and Theorem~\ref{thm:2B} applies verbatim to the set $B = \{n : b_n = 1\}$, giving
+$\bar{M}_2(b*b) \ge \bar{\mu}_B^2 + c_*\bar{\mu}_B - o(1)$. Dividing by $\binom{2k}{k}^2$
+(since $\bar{\mu}_B = \binom{2k}{k}\bar{\lambda}_{2k}$) gives
+$\bar{M}_2(R_{2k,A}) \ge \bar{\lambda}_{2k}^2 + (c_*/\binom{2k}{k})\bar{\lambda}_{2k} - o(1)$.
+\item If $f_A(r)^k \sim c_0(1-r)^{-1/2}$ is regular, then the diagonal spectrum
+concentrates at $\omega = 0$ and $\sum b_n^2 e^{-2nt} \ge \sum b_n e^{-2nt}$ (as $b_n \in \Z_{\ge 0}$)
+yields the same lower bound without requiring $b_n \le 1$.
+\end{itemize}
+For $h = 4$ ($k=2$), suppose $R_{4,A}(n) \le 2$ for all $n \ge n_0$. If there
+were two distinct integers $m_1, m_2 \ge n_0$ with $R_{2,A}(m_1) \ge 2$ and
+$R_{2,A}(m_2) \ge 2$, then choosing two distinct unordered pairs summing to $m_1$
+and two summing to $m_2$ would produce at least $3$ distinct $4$-element
+multisets summing to $m_1 + m_2 \ge n_0$ (indeed, if $\{a,b\} \neq \{c,d\}$ sum
+to $m_1$ and $\{e,f\} \neq \{g,h\}$ sum to $m_2$, the four combinations
+$\{a,b,e,f\},\{a,b,g,h\},\{c,d,e,f\},\{c,d,g,h\}$ contain at least $3$ distinct
+multisets), contradicting $R_{4,A}(m_1+m_2) \le 2$. Hence $A$ is unconditionally
+eventually $B_2[1]$, so $\bar{M}_2(R_{4,A}) \ge \bar{\lambda}_4^2 + c_4\bar{\lambda}_4 - o(1)$
+with $c_4 = \frac{17401}{96000}$. On the other hand, $R_{4,A} \in \{0,1,2\}$
+satisfies $R^2 = 3R - 2(1-\mathbf{1}_{E_4})$, so completing the square forces
+$p_0 \ge 1 - \frac{(3-c_4)^2}{8} \approx 0.006838 > \frac{1}{147}$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:master}]
+For any polynomial $P(z) = \sum_{j=0}^{H-1} p_j z^j$, Parseval on
+$P(e^{i\theta})|f(re^{i\theta})|^2$ expands $\sum_n |\sum_j p_j r_A(n-j)|^2 e^{-2nt}$
+into shifted quadruples $a+b = c+e + (j_1 - j_2)$. Applying the swap $c \leftrightarrow e$
+with $K_{\mathrm{ns}} \succeq 0$ to each difference $d$ yields the PSD lower bound
+for $\mathrm{Var}_{\mathrm{Abel}}(\sum p_j r_A(n-j))$.
+(1)~When $p_j = 1/H$, $P(1) = 1$, so the mean measure is unchanged ($\bar{\nu}_P = \bar{\nu}$),
+preserving the full $K_{\mathrm{ns}}$-slack in Lemma~\ref{lem:absorption} and
+scaling only the diagonal term by $\sum |p_j|^2 = 1/H$; S\'andor's bound for
+$r_A^{(H)}$ follows as in Corollary~\ref{cor:sandor}(1).
+(2)~For any finite $F \subset (\Q/\Z)\setminus\{0\}$, write $f(re^{i\theta})^2$
+as its major-arc contribution near $\alpha \in F \cup \{0\}$ plus minor-arc
+remainder; since the major arcs around distinct rational points are disjoint
+as $r \to 1^-$, Parseval adds $\sum_{\alpha \in F} |\widehat{\gamma}_r(\alpha)|^4 \mu(r)^2$
+to the $\alpha = 0$ pole $\mu(r)^2$, while $K_{\mathrm{ns}} \succeq 0$ on the
+minor arcs contributes $\frac{17401}{16000}\bar{\mu}$ via Lemma~\ref{lem:absorption}.
+For $A \subseteq R + q\N$ ($|R|=s<q$), Plancherel on $\Z/q\Z$ gives
+$\sum_{a=1}^{q-1} |\widehat{\gamma}(a/q)|^2 = q/s - 1$, so Cauchy--Schwarz yields
+$\sum_{a=1}^{q-1} |\widehat{\gamma}(a/q)|^4 \ge \frac{(q/s-1)^2}{q-1}$; when
+this exceeds $0.24112$, $M_2 \ge (1+0.24112)\bar{\mu}^2 + c_*\bar{\mu}$ violates
+$M_2 \le 10\bar{\mu} - 16$ for all $\bar{\mu} > 0$, forcing $\limsup r_A \ge 10$.
+(3)~Under regular growth $\mu(e^{-t}) \to \bar{\mu}$, the logarithmic spectrum
+concentrates at $\omega = 0$, extracting $f_{\mathrm{ns}}(0) = \frac{17401}{16000}$
+directly on every shifted diagonal $j_1 - j_2 = h$ (weighted by $\rho_{|h|}$),
+which gives the general polynomial bound, the pointwise spectral density floor
+via Fej\'er kernels centered at $\theta_0$, and the combined major-arc plus
+pair-correlation inequality (summing the $d \ge 1$ shifted diagonals $2\rho_d^2$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crest}]
+Applying the $e=3$ Laplace--SOS certificate $K^{(3)} \succeq 0$ (verified in
+\texttt{verify\_laplace\_sos.py}) to $H := G^2$ (whose regular $L^2$ growth is
+the assumed $L^4$ regularity of $G$) gives
+$\limsup_{r\to 1^-}\|G_r\|_{H^8}^8 / \|G_r\|_{H^4}^8 \ge C(4) = \frac{3389}{3000}$.
+Multiplying by the square of Theorem~\ref{thm:H4} yields
+$\limsup_{r\to 1^-}\|G_r\|_{H^8}^8 / \|G_r\|_{H^2}^8 \ge C(2)^2 C(4)$,
+and $\|G_r\|_{H^8}^8 \le \|G_r\|_{H^\infty}^4 \|G_r\|_{H^4}^4$ (together with
+$\|G_r\|_{H^8}^8 \le \|G_r\|_{H^\infty}^6 \|G_r\|_{H^2}^2$, or directly
+$\|G_r\|_{H^\infty}^4 \ge \|G_r\|_{H^8}^8 / \|G_r\|_{H^4}^4 \cdot \|G_r\|_{H^4}^4 / \|G_r\|_{H^2}^4 \ge C(4)C(2)\|G_r\|_{H^2}^4$)
+gives the stated crest factor $(C(2)C(4))^{1/4} \approx 1.05861$.
+\end{proof}
+
+\subsection{Verification Artifacts and Lean~4 Formalization}
+
+All exact rational Laplace--SOS identities ($\beta=1/2$, $\beta=0$, $\alpha=4$),
+Sylvester minors over $\Z/\Q$, cross-symbol positivity $R_K(\omega) \ge 1$,
+diagonal symbol minima, and $40$-digit \texttt{mpmath.iv} absorption floors are
+verified by \texttt{Erdos28/certificates/verify\_laplace\_sos.py}. The spherical
+ceiling bounds for $M \le 15$ are verified over $\Q$ by
+\texttt{Erdos28/certificates/verify\_spherical\_ceiling.py}. The algebraic core
+of Theorems~\ref{thm:involution}--\ref{thm:even}---including $\J^2 = \mathrm{id}$,
+$\J K_0 = K_0$, $f_3 \ge 0$, exact SOS positivity of $f_{\mathrm{ns}}$ and
+$f^{(0)}$, and all rational inequalities of Corollary~\ref{cor:sandor},
+Theorem~\ref{thm:H4}, and Theorem~\ref{thm:even}---is formalized in Lean~4 in
+\texttt{Erdos28/HyperbolicHierarchy.lean} (zero \texttt{sorry}, zero
+\texttt{native\_decide}).
 
 \appendix
-\section{The degree-$6$ copositive kernel}\label{app:deg6copositive}
+\section{The Degree-$6$ Copositive Kernel}\label{app:deg6copositive}
 
-This appendix records a copositive companion to Theorem~\ref{thm:2B}.  It is
-kept out of the main text, whose certificates are over $\Q$, because its
-verification uses interval arithmetic in \texttt{mpmath.iv} (25 decimal
-digits, no binary64 and no \texttt{numpy}) applied to the data file
-\texttt{cert\_deg6\_N120.json}; the independent verifier is
-\texttt{verify\_deg6\_copositive.py} (under \texttt{Erdos28/certificates/}).
-For the kernel $M_{\mathrm{deg6}}$ below the verifier certifies the exact
-Gram factorisation $P=QQ^{\mathsf T}\succeq0$ in integers, the nodal Peano
-inequalities for a spline minorant $P_{\mathrm{cont}}\le M_{\mathrm{deg6}}$,
-the inequality $H_*>L$ on $[0,\infty)$ for the normalised profile, and the
-spectral inequality
-$2\alpha\widehat{L}(\omega)\ge (a-f_M(\omega))\pi/\cosh(\pi\omega)$ for all
-$\omega\in\R$, for the two pairs $(a,\alpha)$ below.
+This appendix records a copositive companion to Theorem~\ref{thm:2B}, kept
+separate from the main text because its verification uses $25$-digit interval
+arithmetic (\texttt{mpmath.iv}, zero \texttt{float64}, zero \texttt{numpy}) on
+the certificate file \texttt{cert\_deg6\_N120.json} via
+\texttt{Erdos28/certificates/verify\_deg6\_copositive.py}.
 
-\begin{corollary}[Degree-6 Copositive Kernel]\label{cor:deg6copositive}
+\begin{corollary}[Degree-$6$ Copositive Kernel]\label{cor:deg6copositive}
 For the degree-$6$ kernel
 $M_{\mathrm{deg6}} := K_0 - \frac14 A_1 - \frac1{10} A_{3a} - 3A_{3b}$
 with diagonal symbol
 $f_M(\omega) = \frac{37}{32} - \frac{1339}{1800}\omega^2
 + \frac{11}{90}\omega^4 - \frac{2}{225}\omega^6$,
-the certificate in \texttt{verify\_deg6\_copositive.py} (exact
-$\mathbf{Q}$ Gram matrix $P=QQ^{\mathsf T}\succeq0$, Peano nodal
-inequalities for a spline minorant $P_{\mathrm{cont}}\le M_{\mathrm{deg6}}$,
-$H_* > L$ on $[0,\infty)$, and the spectral inequality above, all in
-\texttt{mpmath.iv}, with \texttt{cert\_deg6\_N120.json} as data) applies the
-spectral criterion of paper1 with $(a-f_M(\omega),\,b(1-\bar D(E)))$ in
-place of $(A+4\omega^2,\,C)$: with $(a,b)=(6,8)$ and
-$\alpha=\frac{2449}{1000}$ ($\alpha^2<6$), i.e.\ $K=5$ and $p_0=\frac14$,
-every $A\subseteq\N$ with
-$\bar D_{\mathrm{Abel}}(E)<\frac14$ satisfies
-$\limsup_{n\to\infty} r_A(n)\ge6$; with $(a,b)=(8,12)$ and
-$\alpha=\frac{173}{50}$ ($\alpha^2<12\cdot\frac{424}{425}$), i.e.\ $K=7$ and
-$p_0=\frac1{425}$, every
-$A\subseteq\N$ with $\bar D_{\mathrm{Abel}}(E)<\frac1{425}$ satisfies
-$\limsup_{n\to\infty} r_A(n)\ge8$.
+the verifier \texttt{verify\_deg6\_copositive.py} certifies an integer Gram
+factorization $\widetilde{P} = Q Q^{\mathsf T} \succeq 0$, Peano nodal
+inequalities for the spline minorant $P_{\mathrm{cont}} \le M_{\mathrm{deg6}}$,
+$H_* > L$ on $[0,\infty)$, and the spectral inequality
+$2\alpha\widehat{L}(\omega) \ge (a - f_M(\omega))\pi/\cosh(\pi\omega)$ for all
+$\omega \in \R$ (applying the spectral criterion of~\cite[Theorem~4.1]{Paper1}
+with $(a - f_M(\omega),\, b(1 - \bar{D}_{\mathrm{Abel}}(E)))$). In particular:
+\begin{enumerate}
+\item With $(a,b) = (6,8)$ and $\alpha = \frac{2449}{1000}$ ($\alpha^2 < 6$),
+every $A \subseteq \N$ with $\bar{D}_{\mathrm{Abel}}(E) < \frac14$ satisfies
+$\limsup_{n\to\infty} r_A(n) \ge 6$.
+\item With $(a,b) = (8,12)$ and $\alpha = \frac{173}{50}$
+($\alpha^2 < 12\cdot\frac{424}{425}$), every $A \subseteq \N$ with
+$\bar{D}_{\mathrm{Abel}}(E) < \frac{1}{425}$ satisfies
+$\limsup_{n\to\infty} r_A(n) \ge 8$.
+\end{enumerate}
 \end{corollary}
+
+%======================================================================
+\section*{AI Declaration}
+The author used the generative AI system Gemini as a research assistant
+during the development of this work---specifically for exploring hyperbolic
+kernel decompositions, computing rational Laplace--SOS matrices, drafting the
+verification scripts and Lean~4 formalization, and polishing the LaTeX
+exposition. All mathematical arguments, certificates, references, and final
+text were reviewed by the author, who takes full responsibility for the entire
+manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{ET1941}
+P.~Erd\H{o}s and P.~Tur\'an,
+\emph{On a problem of Sidon in additive number theory, and on some related problems},
+J. London Math. Soc. \textbf{16} (1941), 212--215.
+
+\bibitem{Paper1}
+M.~Kuwahara,
+\emph{An unconditional lower bound $\limsup r_A(n) \ge 8$ for asymptotic additive bases of order~$2$},
+Preprint (2026), \url{https://github.com/pxawtyy/math}.
+
+\bibitem{Paper2}
+M.~Kuwahara,
+\emph{Exponential decay of the copositive deficit and an unconditional asymptotic variance bound for additive bases of order~$2$},
+Preprint (2026), \url{https://github.com/pxawtyy/math}.
+
+\bibitem{Sandor2008}
+C.~S\'andor,
+\emph{A note on a conjecture of Erd\H{o}s--Tur\'an},
+Integers \textbf{8} (2008), Article A30, 4~pp.
+
+\end{thebibliography}
 
 \end{document}

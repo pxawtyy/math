@@ -280,9 +280,148 @@ def verify_spectral_absorption():
             print(f"         H4 normalization mu = 1 also certified: c1(1) = {c1_norm} > 0")
 
 
+def verify_cross_symbol_positivity():
+    """Exact Q verification of R_K(w) = H_hat_K(w) / H_hat_{K_0}(w) >= 1 on R
+    for both K_sph^(3) (Theorem 2A) and K_ns (Theorem 2B). Zero float64."""
+    print("=" * 78)
+    print("AUDIT: Cross-symbol positivity R_K(w) >= 1 on R (exact SymPy QQ)")
+    print("=" * 78)
+    s, c, l, x = sp.symbols("s c l x")
+
+    def reduce_c2(expr):
+        expr = sp.expand(expr)
+        p = sp.Poly(expr, c)
+        res = sp.Integer(0)
+        for (deg_c,), coeff in p.terms():
+            q, rem = divmod(deg_c, 2)
+            res += coeff * (1 + s**2) ** q * (c if rem else 1)
+        return sp.expand(res)
+
+    def d_delta(expr):
+        raw = (
+            sp.diff(expr, s) * c / 2
+            + sp.diff(expr, c) * s / 2
+            + sp.diff(expr, l) * (-1 / (2 * s))
+        )
+        return reduce_c2(sp.cancel(raw))
+
+    B0 = l
+    B1 = s**2 * l - c
+    B2 = 9 * (s**4 * l - s**2 * c) + 6 * s**2 * l
+    B3 = 225 * (s**6 * l - s**4 * c) + 234 * s**4 * l - 84 * s**2 * c + 36 * s**2 * l
+    B4 = (11025 * (s**8 * l - s**6 * c) + 15300 * s**6 * l - 7950 * s**4 * c
+          + 5004 * s**4 * l - 684 * s**2 * c + 216 * s**2 * l)
+    B5 = (893025 * (s**10 * l - s**8 * c) + 1543500 * s**8 * l - 948150 * s**6 * c
+          + 767700 * s**6 * l - 214980 * s**4 * c + 102024 * s**4 * l
+          - 5184 * s**2 * c + 1296 * s**2 * l)
+
+    # Triangular normalization: Bj := 2s(2s B_{j-1})'' ('' = d_delta^2) reproduces
+    # B1..B3 exactly from B0 and defines B4,B5; all mixed s*c*l monomials cancel
+    # (the result is the pure s^{2i}l / s^{2i}c combination Bj above).  The ODE
+    # plus Bj(0+) = Bj'(0+) = 0 alone would still allow adding B2..B_{j-1}; the
+    # recurrence is the normalization fixing those lower coefficients and Nj:
+    # N1=1, N2=9, N3=225, N4=11025=((2*4-1)!!)^2, N5=893025=((2*5-1)!!)^2.
+    for Bj, Bprev in [(B1, B0), (B2, B1), (B3, B2), (B4, B3), (B5, B4)]:
+        assert sp.simplify(2 * s * d_delta(d_delta(2 * s * Bprev)) - Bj) == 0
+    print("  [PASS] Recurrence Bj = 2s(2s B_{j-1})'' verified for j=1..5 in QQ (mixed terms cancel)")
+
+    assert sp.simplify(B1 - d_delta(d_delta(B1)) + sp.Rational(1, 2) * B0) == 0
+    assert sp.simplify(4 * B2 - d_delta(d_delta(B2)) + 9 * B1 + 3 * B0) == 0
+    assert sp.simplify(9 * B3 - d_delta(d_delta(B3)) + sp.Rational(115, 2) * B2 + 69 * B1 + 18 * B0) == 0
+    assert sp.simplify(16 * B4 - d_delta(d_delta(B4)) + 210 * B3 + 618 * B2 + 504 * B1 + 108 * B0) == 0
+    assert sp.simplify(25 * B5 - d_delta(d_delta(B5)) + sp.Rational(1125, 2) * B4 + 3198 * B3 + 5796 * B2 + 3564 * B1 + 648 * B0) == 0
+    # Boundary coefficients at Delta=0+: coeff of l is a0 (its absence gives a
+    # finite derivative tending to 0) and coeff of c is Bj(0+) (s->0, c->1).
+    for Bj in [B1, B2, B3, B4, B5]:
+        assert sp.Poly(Bj, s, c, l).coeff_monomial(l) == 0
+    for Bj in [B2, B3, B4, B5]:
+        assert sp.Poly(Bj, s, c, l).coeff_monomial(c) == 0
+    print("  [PASS] Decaying profile basis B0..B5 ODEs verified with zero residual in QQ")
+
+    RB0 = sp.Integer(1)
+    RB1 = -sp.Rational(1, 2) / (1 + x)
+    RB2 = (-9 * RB1 - 3) / (4 + x)
+    RB3 = (-sp.Rational(115, 2) * RB2 - 69 * RB1 - 18) / (9 + x)
+    RB4 = (-210 * RB3 - 618 * RB2 - 504 * RB1 - 108) / (16 + x)
+    RB5 = (-sp.Rational(1125, 2) * RB4 - 3198 * RB3 - 5796 * RB2 - 3564 * RB1 - 648) / (25 + x)
+    R_basis = [RB0, RB1, RB2, RB3, RB4, RB5]
+    RB4_expected = (-216 * x**3 + 8748 * x**2 - 21654 * x + 2187) / (2 * (1 + x) * (4 + x) * (9 + x) * (16 + x))
+    RB5_expected = (-2592 * x**4 + 472176 * x**3 - 6450948 * x**2 + 9433044 * x - 710775) / (4 * (1 + x) * (4 + x) * (9 + x) * (16 + x) * (25 + x))
+    assert sp.simplify(RB4 - RB4_expected) == 0
+    assert sp.simplify(RB5 - RB5_expected) == 0
+    print("  [PASS] R(B4), R(B5) from (j^2+x)R(Bj) = sum a_ji R(Bi) match the explicit rational formulas")
+
+    R_sph3 = sp.cancel(1 + sp.Rational(3, 17) * (RB1 + sp.Rational(1, 2))
+                       - sp.Rational(4, 255) * (RB3 + sp.Rational(11, 2) * RB2 - sp.Rational(3, 2)))
+    R_sph3_expected = sp.cancel(
+        1 + 3 * x / (34 * (1 + x)) + (387 * x + 222 * x**2 + 6 * x**3) / (255 * (1 + x) * (4 + x) * (9 + x))
+    )
+    assert sp.simplify(R_sph3 - R_sph3_expected) == 0
+    print("  [PASS] R_{K_sph^(3)}(w) - 1 == 3x/(34(1+x)) + (387x+222x^2+6x^3)/(255(1+x)(4+x)(9+x)) >= 0")
+
+    I = {1: s * l}
+    for m in range(1, 7):
+        I[m + 1] = reduce_c2(sp.cancel(2 * s**2 * d_delta(I[m]) / m))
+
+    u_sym, S_sym = sp.symbols("u_sym S_sym")
+    T_sym = u_sym**2 - u_sym * S_sym + S_sym**2 / 4
+
+    def cross_profile(poly_in_u_S, deg_S):
+        poly_exp = sp.Poly(sp.expand(poly_in_u_S), S_sym)
+        psi = sp.Integer(0)
+        for (pow_S,), coeff_u in poly_exp.terms():
+            m = deg_S - pow_S
+            psi += coeff_u.subs(u_sym, c / s) * I[m]
+        return reduce_c2(sp.cancel(psi / (4 * s)))
+
+    H_K0 = cross_profile(4, 1)
+    assert sp.simplify(H_K0 - B0) == 0
+
+    H_A1 = cross_profile(16 * (1 - T_sym), 3)
+    H_A2 = cross_profile(64 * (1 - T_sym**2), 5)
+    H_A3a = cross_profile(256 * (1 - T_sym**3), 7)
+    H_A3b = cross_profile(256 * T_sym * (1 - T_sym), 7)
+
+    H_ns = reduce_c2(
+        H_K0 + A_HALF[0] * H_A1 + A_HALF[1] * H_A2 + A_HALF[2] * H_A3a + A_HALF[3] * H_A3b
+    )
+
+    a0, a1, a2, a3, a4, a5 = sp.symbols("a0 a1 a2 a3 a4 a5")
+    diff_ns = sp.expand(H_ns - (a0 * B0 + a1 * B1 + a2 * B2 + a3 * B3 + a4 * B4 + a5 * B5))
+    monoms = [l, s**2 * l, s**4 * l, s**6 * l, s**8 * l, s**10 * l,
+              c, s**2 * c, s**4 * c, s**6 * c, s**8 * c]
+    poly_diff = sp.Poly(diff_ns, s, c, l)
+    eqs = [poly_diff.coeff_monomial(mon) for mon in monoms]
+    sol = sp.solve(eqs, [a0, a1, a2, a3, a4, a5], dict=True)
+    assert len(sol) == 1, f"Basis decomposition failed: {sol}"
+    alphas = [sol[0][v] for v in (a0, a1, a2, a3, a4, a5)]
+    assert sp.expand(H_ns - sum(al * Bj for al, Bj in zip(alphas, [B0, B1, B2, B3, B4, B5]))) == 0
+    print(f"  [PASS] H_{{K_ns}} decomposition in span_Q{{B0..B5}} with alphas = {alphas} (zero residual)")
+
+    R_ns_minus_1 = sp.cancel(sum(al * RBj for al, RBj in zip(alphas, R_basis)) - 1)
+    assert R_ns_minus_1.subs(x, 0) == 0, "R_{K_ns}(0) != 1"
+    Q_ns = sp.Poly(sp.cancel(R_ns_minus_1 * (1 + x) * (4 + x) * (9 + x) * (16 + x) * (25 + x) / x), x)
+    Q_ns_expected = (199 * x**4 + 10182 * x**3 + 165456 * x**2 + 1087393 * x + 2990940) / 1000
+    assert sp.simplify(Q_ns.as_expr() - Q_ns_expected) == 0
+    assert sp.limit(R_ns_minus_1, x, sp.oo) == sp.Rational(199, 1000)
+    print(f"  [PASS] R_{{K_ns}}(0) = 1 and R_{{K_ns}}(oo) - 1 = 199/1000 (so R_{{K_ns}}(oo) = 1199/1000)")
+    print(f"  [PASS] Q_ns(x) = {Q_ns.as_expr()}")
+
+    q_coeffs = Q_ns.all_coeffs()
+    if all(co >= 0 for co in q_coeffs):
+        print(f"  [PASS] R_{{K_ns}}(w) - 1 = x*({Q_ns.as_expr()})/((1+x)(4+x)(9+x)(16+x)(25+x)) >= 0 (all coeffs >= 0)")
+    else:
+        n_pos_roots = sp.count_roots(Q_ns, 0, None)
+        assert n_pos_roots == 0 and Q_ns.eval(0) > 0 and Q_ns.LC() > 0, (
+            f"Q_ns(x) not positive on [0, oo): {Q_ns.as_expr()}, roots={n_pos_roots}"
+        )
+        print(f"  [PASS] R_{{K_ns}}(w) - 1 = x*({Q_ns.as_expr()})/((1+x)(4+x)(9+x)(16+x)(25+x)) > 0 on (0, oo) (Sturm: 0 roots)")
+
+
 if __name__ == "__main__":
     verify_certificate("Certificate 1: beta = 1/2 (Theorems 2B & 4, 17401/16000)", 0, A_HALF, M_HALF_INT, M_HALF_DEN, N_HALF_INT, N_HALF_DEN)
     verify_certificate("Certificate 2: beta = 0   (Theorem 3, 116731/105000)", 1, A_ZERO, M_ZERO_INT, M_ZERO_DEN, N_ZERO_INT, N_ZERO_DEN)
     verify_certificate("Certificate 3: alpha = 4  (Theorem 11, 3389/3000)", 3, A_A4, M_A4_INT, M_A4_DEN, N_A4_INT, N_A4_DEN)
     verify_spectral_absorption()
+    verify_cross_symbol_positivity()
     print("\nALL EXACT RATIONAL LAPLACE-SOS CERTIFICATES AND SPECTRAL ABSORPTION CHECKS VERIFIED WITH ZERO ERROR!")
