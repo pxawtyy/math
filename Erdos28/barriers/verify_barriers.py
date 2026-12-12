@@ -11,6 +11,10 @@ Checks
   5. the mod-4 witnesses at m = 13 and m = 19;
   6. [scale] the exact pre-asymptotic scale arithmetic for the witnesses
      (4|S4| <= 12k-12 on every table row; threshold 3600*mu), in Fractions.
+  7. [entropic] the Poisson first-moment threshold (max of
+     Pr(Pois(lambda) in {1,2,3}) at lambda^3 = 6, and the sign of
+     log C(m,k) + m log p_max at m = 340, 345, 346, 350), in mpmath.iv
+     at 40 dps; no float64 is used in this item.
 
 The level-2 Lasserre runs of Section 3.3 and the projection statistics of
 Section 3.5 are not reproduced here; they are recorded in the Front 2 audit.
@@ -372,6 +376,59 @@ ok("[scale] 4|S4|<=12k-12 on all witness rows; (131,22): |S4|<=63=63/131 "
    "of the group (actual 32), (127,21): <=60 (actual 27); "
    "3*sqrt(mu/m)<=1/20 iff m>=3600*mu: mu=7/2 -> 12600, "
    "mu=484/131 -> 1742400/131 (ceil 13301), uniform mu<=4 -> 14400")
+
+# ---------------------------------------------------------------------------
+print()
+print("=" * 74)
+print("9. [entropic] Poisson first-moment threshold (mpmath.iv, 40 dps)")
+print("=" * 74)
+# No float64 in this item: every quantity is an mpmath.iv interval at
+# 40 dps or an exact Fraction.  For f(l) = Pr(Pois(l) in {1,2,3})
+# = e^{-l}(l + l^2/2 + l^3/6) one has f'(l) = e^{-l}(1 - l^3/6), i.e. the
+# log-derivative -1 + (1 + l + l^2/2)/(l + l^2/2 + l^3/6) vanishes exactly
+# at l^3 = 6; f' > 0 before and f' < 0 after, so this is the global max.
+from mpmath import iv
+
+iv.dps = 40
+LAM_LO = "1.817120592832139658891211756327"
+LAM_HI = "1.817120592832139658891211756328"
+lam = iv.mpf([LAM_LO, LAM_HI])
+assert iv.mpf(LAM_LO) ** 3 < iv.mpf(6)
+assert iv.mpf(6) < iv.mpf(LAM_HI) ** 3
+assert iv.mpf(6) in lam ** 3
+fprime_lo = iv.exp(-iv.mpf(LAM_LO)) * (1 - iv.mpf(LAM_LO) ** 3 / 6)
+fprime_hi = iv.exp(-iv.mpf(LAM_HI)) * (1 - iv.mpf(LAM_HI) ** 3 / 6)
+assert iv.mpf(0) < fprime_lo
+assert fprime_hi < iv.mpf(0)
+p_max = iv.exp(-lam) * (lam + lam ** 2 / 2 + lam ** 3 / 6)
+assert p_max.a > iv.mpf("0.72603223609049760578223740163")
+assert p_max.b < iv.mpf("0.72603223609049760578223740164")
+assert p_max.b - p_max.a < iv.mpf("1e-29")
+log_p_max = iv.log(p_max)
+# Heuristic parametrization of Remark [entropic] in barriers.tex:
+# unordered-representation Poisson mean lambda = mu/2 with mu = k^2/m, so
+# at the maximizer mu = 2*6^{1/3} and k = floor(sqrt(mu*m)).  The exact
+# Fraction bracket for lambda certifies k = 35 for each m below.
+lam_lo_f = Fraction(LAM_LO)
+lam_hi_f = Fraction(LAM_HI)
+entropic_signs = {}
+for m, expected_positive in ((340, True), (345, True), (346, False), (350, False)):
+    k = 35
+    assert Fraction(k * k) < 2 * lam_lo_f * m
+    assert 2 * lam_hi_f * m < Fraction((k + 1) * (k + 1))
+    log_comb = sum(iv.log(iv.mpf(m - k + i)) - iv.log(iv.mpf(i))
+                   for i in range(1, k + 1))
+    value = log_comb + m * log_p_max
+    entropic_signs[m] = value
+    if expected_positive:
+        assert iv.mpf(0) < value, (m, value)
+    else:
+        assert value < iv.mpf(0), (m, value)
+ok("[entropic] f'(lambda)=e^{-lambda}(1-lambda^3/6) changes + to - at "
+   f"lambda^3=6, lambda in [{LAM_LO}, {LAM_HI}]; p_max in {p_max}; "
+   "logC(m,k)+m*log(p_max) > 0 at (m,k)=(340,35) and (345,35), < 0 at "
+   f"(346,35) and (350,35): {entropic_signs[345]} at m=345, "
+   f"{entropic_signs[346]} at m=346")
 
 print()
 print(f"ALL {PASS} AUDITS PASSED")

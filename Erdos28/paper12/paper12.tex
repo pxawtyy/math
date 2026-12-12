@@ -991,6 +991,26 @@ $\mathbb{F}_3[[x]]$ structure. No certified signed block $B$ is asserted here, a
 the sign conclusions above are not a closure of Regime II.
 \end{remark}
 
+\begin{remark}[Scale barrier for amplitude-only bounds]
+In the notation of Section~\ref{sec:perm_shift_mh} ($G=\Z/N\Z$,
+$f_P=\widehat{\mathbf 1_P}$ with the unnormalized Fourier transform, $\E$ the
+uniform mean), replacing $f_P$ by its amplitude $|f_P|$ on $\widehat G$ and
+forming the unnormalized cyclic convolution $*$ gives, by Parseval,
+\[
+\E_\xi\bigl||f_P|*|f_P|(\xi)\bigr|^2
+= \frac{1}{N^2}\sum_n\bigl|\widehat{|f_P|}(n)\bigr|^4
+\ge \frac{1}{N^2}\bigl|\widehat{|f_P|}(0)\bigr|^4
+= \frac{1}{N^2}\|f_P\|_1^4,
+\]
+with $\|\cdot\|_1$ the counting $\ell^1$ norm on $\widehat G$. Under the
+flat-spectrum hypothesis $\|f_P\|_1\asymp N|P|^{1/2}$, the $n=0$ term alone is
+$\asymp N^2|P|^2$ in $\E$-normalization ($\asymp N^3|P|^2$ in counting
+$\ell^2$), dwarfing the $O(N)$ counting energy budget ($6N$ counting units)
+as soon as $N|P|\gg1$ --- in particular throughout $N\gg|P|^{-2}$ with
+$|P|\to\infty$; phases and positivity are therefore indispensable, and no
+amplitude-only bound closes Regime~II.
+\end{remark}
+
 \section{Shifted Laguerre Positivity and Sharp Four-Wave Transition at $h \ge 6$}
 \label{sec:lshift_q2plus}
 
