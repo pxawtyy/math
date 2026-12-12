@@ -916,6 +916,81 @@ Let $X : \Z/b\Z \to \{1, 2, 3, 4\}$ satisfy $V = \operatorname{Var}(X) \ge c_h \
 For any orthogonal decomposition $F_H = \Lambda + \eta$ ($\E[\eta] = 0$, $\operatorname{Cov}(\Lambda,\eta) = 0$) with $1 \le F_H \le 4$ and mean $\mu_H$, $\operatorname{Var}(\Lambda) + (\mu_H - 2)^2 \le \mu_H - \operatorname{Var}(\eta)$. In particular, any locally-Poissonian model ($\operatorname{Var}(\eta) \ge \mu_H$) forces $\Lambda \equiv 2$ and $J_{\mathrm{4W}}(\eta) \le -2.394274$.
 \end{corollary}
 
+\begin{proposition}[Cubic/Quintic Sign Phase at $h \ge 5$]
+\label{prop:quintic_phase_h5}
+Let $R$ be supported on $\{1,2,3,4\}$, with mean $\mu = \frac52 - \varepsilon$,
+central moments $m_j := \E[(R-\mu)^j]$, $s := \Pr(\{2,3\})$, $\delta := \Pr(3) - \Pr(2)$,
+and fifth cumulant $\kappa_5 := m_5 - 10 m_2 m_3$. Suppose $m_2 \ge c\mu$ for some
+$c > 9/10$. Then:
+\begin{enumerate}
+  \item[(i)] $\varepsilon \in (0, 9/10)$ and $0 \le 2s < \frac{9\varepsilon}{10} - \varepsilon^2$
+    (in particular $s \le s_{\max} := (9\varepsilon - 10\varepsilon^2)/20$ on the closure);
+  \item[(ii)] $m_3 \ge \frac{\varepsilon}{20}\bigl(20(\varepsilon - \frac{11}{10})^2 + \frac{284}{5}\bigr) > 0$;
+  \item[(iii)] $\kappa_5 \le \frac{\varepsilon}{20} Q(\varepsilon) \le -\frac{59616}{2500}\varepsilon < 0$,
+    where $Q(\varepsilon) := 120\varepsilon^4 + 100\varepsilon^3 - 686\varepsilon^2 + 1519\varepsilon - 1440$.
+\end{enumerate}
+In application, Theorem~\ref{thm:universal_scale_decoupling} and
+Table~\ref{tab:scale_decoupling} give the certified zero-regularity value
+$c_5 \ge 0.90006848 > 9/10$ at $h = 5$, while for $h \ge 6$ the Laguerre floor
+$1 - \binom{h}{\lfloor h/2\rfloor}^{-1} \ge 19/20 > 9/10$. Hence every asymptotic basis
+of order $h \ge 5$ with $1 \le R_{h,A} \le 4$ has $m_3 > 0$ and $\kappa_5 < 0$:
+one step before the quartic transition at $h \ge 6$.
+\end{proposition}
+
+\begin{proof}
+Write $p_2 = (s-\delta)/2$, $p_3 = (s+\delta)/2$, so $|\delta| \le s$, and solve
+$p_1 + p_4 = 1 - s$ and $p_1 + 4p_4$ from $\E[R] = \mu$. Direct expansion in
+$\mathbb{Q}$ gives
+\[
+  m_2 = (4-\mu)(\mu-1) - 2s = \frac94 - \varepsilon^2 - 2s.
+\]
+If $\varepsilon \le 0$ then $\mu \ge 5/2$ and $m_2 \ge c\mu > 9/4 \ge m_2$,
+impossible; if $\varepsilon \ge 5/2$ then $m_2 \le 9/4 - \varepsilon^2 < 0$,
+also impossible. Thus $0 < \varepsilon < 5/2$ and $\mu > 0$, and
+$\frac{9}{10}\mu < c\mu \le m_2$ becomes
+$\varepsilon(\varepsilon - \frac{9}{10}) + 2s = \frac{9}{10}\mu - m_2 < 0$,
+proving (i).
+
+The same expansion gives $m_3 = -\delta - 6\varepsilon s - 2\varepsilon^3 + \frac{9\varepsilon}{2}$,
+so $\partial_\delta m_3 = -1$ and the minimum at fixed $s$ is at $\delta = s$.
+Along $\delta = s$, $m_3 = -(1 + 6\varepsilon)s + \frac{9\varepsilon}{2} - 2\varepsilon^3$
+is decreasing in $s$, hence minimized on the closure at $s = s_{\max}$.
+Substitution gives $20 m_{3,\mathrm{worst}}/\varepsilon = 20\varepsilon^2 - 44\varepsilon + 81
+= 20(\varepsilon - \frac{11}{10})^2 + \frac{284}{5} > 0$, proving (ii).
+
+For $\kappa_5$, expansion gives $\partial_\delta \kappa_5 = 20(1 - \varepsilon^2 - s)$.
+On the domain $\varepsilon^2 < 81/100$ and $s \le s_{\max} \le 81/800$, the latter since
+$\frac{81}{800} - s_{\max} = (20\varepsilon - 9)^2/800 \ge 0$; hence
+$\partial_\delta \kappa_5 \ge 20(1 - \frac{81}{100} - \frac{81}{800}) = 71/40 > 0$ and
+$\kappa_5$ is maximized at $\delta = s$. At $\delta = s$, $\kappa_5$ is a concave
+quadratic in $s$ with $s^2$-coefficient $-20(6\varepsilon + 1)$, and its derivative at
+$s_{\max}$ is $2D(\varepsilon)$ where $D(\varepsilon) := -54\varepsilon^2 + 91\varepsilon + 10$;
+equivalently the vertex $s_*$ satisfies $s_* - s_{\max} = D(\varepsilon)/(20(6\varepsilon+1))$.
+Sturm counting gives $\#\{\text{roots of } D \text{ in } [0,1]\} = 0$ with $D(0) = 10 > 0$,
+so $D > 0$ and $\kappa_5(s,s)$ is increasing on $[0, s_{\max}]$. Its value at $s_{\max}$
+is $\varepsilon Q(\varepsilon)/20$. Finally $Q'$ has no root in $[0, 9/10]$
+($\mathrm{count\_roots}(Q', [0,9/10]) = 0$) and $Q'(0) = 1519 > 0$, so $Q' > 0$,
+$Q$ is increasing, and $Q(\varepsilon) \le Q(9/10) = -59616/125 < 0$. Therefore
+$\kappa_5 \le \frac{\varepsilon}{20} Q(\varepsilon) \le -\frac{59616}{2500}\varepsilon < 0$,
+proving (iii). All steps are certified in exact arithmetic in
+\texttt{Erdos28/certificates/verify\_regime2\_c5\_qblock.py} \texttt{[C1a][C1b]}.
+\end{proof}
+
+\begin{remark}[What this does not close: Regime II]
+The exact $3$-block $B_r[1]$ ($r = \lfloor h/3 \rfloor$, defect $0$) improves the
+Markov $L^2$ tail base from $(2/e)^{1/2} \approx 0.8578$ to
+$(3/e^2)^{1/3} \approx 0.7405$; the inequality $(3/e^2)^{1/3} < (2/e)^{1/2}$ itself is
+certified by \texttt{[C2]} of the same verifier (raising to the sixth power reduces it
+to $9/e^4 < 8/e^3$, i.e.\ $e > 9/8$, checked in \texttt{mpmath.iv} at $40$ dps).
+However, $R^{\underline{5}} = 0$ together with the isolated information
+$B * B * B \in \{1,4\}$ does not close Regime II: $\{1,4\}$-valued sequences satisfy
+$R^{\underline{5}} = 0$ trivially (\texttt{[C3]}: $R(R-1)(R-2)(R-3)(R-4) = 0$ in
+$\mathbb{Z}$ for both $R = 1$ and $R = 4$), and modulo-$3$ rigidity with
+$O(2^{-h})$ exceptions is logically just $p_{2,3} = O(2^{-h})$, in the absence of
+$\mathbb{F}_3[[x]]$ structure. No certified signed block $B$ is asserted here, and
+the sign conclusions above are not a closure of Regime II.
+\end{remark}
+
 \section{Shifted Laguerre Positivity and Sharp Four-Wave Transition at $h \ge 6$}
 \label{sec:lshift_q2plus}
 
