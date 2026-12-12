@@ -157,7 +157,7 @@ The spectral-radius hypothesis is essential: in \S\ref{sec:free} we exhibit a de
 
 \subsection{Status and organisation}
 
-Table~\ref{tab:status} summarises the state of the art after this paper. The entry ``open'' means that the corresponding statement is not proved here; the two open lines are discussed in \S\ref{sec:open}.
+Table~\ref{tab:status} summarises the state of the art after this paper. The entry ``open'' means that the corresponding statement is not proved here; the outstanding cases are discussed in \S\ref{sec:open}.
 
 \begin{table}[ht]
 \centering
@@ -168,7 +168,7 @@ Regime ($p\ge3$, $R=c/(1-x)+P$) & Transc. & Alg.\ ind. & non-$k$-Mahler & Hypert
 \hline
 $M$ odd, $p\nmid M$, $\eps\ne0$ & Thm~\ref{thm:G} & Thm~\ref{thm:A} & all $k$ & open\\
 $M=2$, mixed zeros & Thm~\ref{thm:G} & Thm~\ref{thm:B} & all $k$ & Thm~\ref{thm:Bhs}\\
-$M=2$, $\eps_0\eps_1\ne0$ & Thm~\ref{thm:G} & Thm~\ref{thm:B} & all $k$ & open\\
+$M=2$, $\eps_0\eps_1\ne0$ & Thm~\ref{thm:G} & Thm~\ref{thm:B} & all $k$ & Thm~\ref{thm:m2_nonzero_inductive}\\
 $M=3$, all $7$ patterns ($p\ge5$) & Thm~\ref{thm:G} & Thm~\ref{thm:C} & all $k$ & open\\
 $M$ even $\ge4$, $\eps\ne0$ & Thm~\ref{thm:G} & open & $k=2^ap^b$ & open\\
 $p\mid M$, mixed zeros & Thm~\ref{thm:D} & --- & --- & ---\\
@@ -1187,19 +1187,116 @@ Write $f(x) = \sum_{t=0}^{M-1} f_t(x)$ ($f_t$ supported on $n \equiv t \pmod M$)
 
 Let $M = 2m$ with $m = M_{\mathrm{odd}} \ge 3$ odd and $p \nmid 2m$, and fix a primitive $m$-th root of unity $\zeta \in \overline{\mathbb{F}}_p^\times$. Put $u_j(x) := f(\zeta^j x)$, $v_j(x) := f(-\zeta^j x)$, $R_j^\pm := R(\pm \zeta^j x)$, and $D_j(x) := R_j^+ - R_j^- \in K := \overline{\mathbb{F}}_p(x)$ for $j \in \mathbb{Z}/m\mathbb{Z}$. Let $K_\sigma := K(f(x^{2^n}) : n \ge 0)$, $F := \overline{K_\sigma}$, $\mathcal{E} := F \cdot E(x)$, and $\mathcal{E}_2 := F \cdot E(x^2)$. Write $a_r := \hat{\varepsilon}(\zeta^r)$, $b_r := \hat{\varepsilon}(-\zeta^r)$, $\alpha_r := \frac{a_r + b_r}{2}$, $\beta_r := \frac{a_r - b_r}{2}$, and let $S := \{r \in \mathbb{Z}/m\mathbb{Z} : (\alpha_r, \beta_r) \neq (0,0)\}$.
 
-\begin{theorem}[Automorphism Closure, Subgroup Structure, and Non-Pure $|S'|=2$ Collapse (Theorems~M1--M2)]
+\begin{theorem}[Rotation stabilizers and two-pair elimination, M1--M2]
 \label{thm:M1M2}
-For every $M = 2m$ ($m \ge 3$ odd, $p \nmid 2m$) and $\varepsilon \neq 0$:
-\begin{enumerate}
-  \item $\sigma(F) = F$ is a field automorphism of $F$, and $\tau : x \mapsto -x$ satisfies $\tau(F) = F$.
-  \item $H_F := \{j \in \mathbb{Z}/m\mathbb{Z} : u_j(x) \in F\}$ is a subgroup of $\mathbb{Z}/m\mathbb{Z}$, with $j \in H_F \iff \rho_j(F) = F \iff u_j, v_j \in F \iff L_j(x^2) \in F$. For every prime $m \ge 3$, either $H_F = \mathbb{Z}/m\mathbb{Z}$ or $H_F = \{0\}$.
-  \item Assume $D_r(x)/D_{r'}(x) \notin \overline{\mathbb{F}}_p$ ($r \not\equiv r' \pmod m$). Whenever $j \in H_F$ has $|(2j + S) \setminus H_F| = 2$ with both $\alpha|_{S'_j} \neq 0$ and $\beta|_{S'_j} \neq 0$, one has $S'_j \subseteq H_F$. For prime $m \ge 3$, this closes all non-pure patterns with $|S| = 2$, and with $|S| = 3$ and $0 \in S$.
-\end{enumerate}
+In the notation above, with $R$ as in~\eqref{eq:R}, let $\rho_j$ denote
+rotation by $\zeta^j$. Then $\sigma(F)=F$ and $\tau(F)=F$ for
+$\tau:x\mapsto-x$. Define
+\[
+ H_F=\{j:u_j\in F\},\qquad H_{\rm rot}=\{j:\rho_j(F)=F\}.
+\]
+One has $j\in H_F$ if and only if $u_j,v_j\in F$, equivalently
+$L_j(x^2)\in F$, where $L_j(x^2)=R_j^+-u_j^2$.
+The subgroup $H_{\rm rot}$ is given by
+\[
+ H_{\rm rot}=\{j:2^n j\in H_F\text{ for every }n\ge0\}.
+\]
+If $j\in H_F$, the set $(2j+S)\setminus H_F$ cannot consist of
+two indices $r_1,r_2$ with both vectors
+$(\alpha_{r_i-2j})_{i=1,2}$ and $(\beta_{r_i-2j})_{i=1,2}$ nonzero.
 \end{theorem}
 
 \begin{proof}
-(1) Since $\overline{K_\sigma^{(n)}} \subseteq \overline{E(x)}$ has finite transcendence degree over $\overline{K}$ preserved by $\sigma$, $\sigma(F) = F$; similarly $\tau(F) = F$. (2) $j \in H_F \implies \rho_j(K_\sigma) \subseteq F \implies \rho_j(F) = F$, so $H_F \le \mathbb{Z}/m\mathbb{Z}$. (3) Applying $\tau$ to $L_j(x^2) \in F$ in $T_k = u_k(x^2)+v_k(x^2)$ yields two independent equations in $(T_{r_1}, T_{r_2})$ (unless $D_{r_1}/D_{r_2} \in \overline{\mathbb{F}}_p$), forcing $T_{r_1}, T_{r_2} \in F$.
+The field argument in Step~1 of Theorem~\ref{thm:m9_filtered} uses
+neither primality of $m$ nor a restriction on the mask. The equivalence
+follows from $u_j^2-v_j^2=D_j\in K^\times$ and algebraic closedness
+of $F$. On series,
+$\rho_j\sigma^n(f)=\sigma^n(u_{2^nj})$.
+Thus the doubling condition is equivalent to $\rho_j(F)\subseteq F$,
+which implies equality by the finite order of rotation on series
+(and hence on their relatively algebraically closed generated fields).
+The stabilizer is a subgroup.
+
+For the last assertion first apply $\sigma^{-1}$ to $L_j(x^2)$,
+then take its even and odd parts using $\tau$. Removing the terms
+known to lie in $F$ gives, for $T_i=u_{r_i}+v_{r_i}$,
+\[
+ a_1T_1+a_2T_2=A,\qquad b_1D_{r_1}/T_1+b_2D_{r_2}/T_2=B
+ \qquad(A,B\in F),
+\]
+where $a_i=\alpha_{r_i-2j}$ and $b_i=\beta_{r_i-2j}$.
+All $T_i$ are nonzero. A zero coefficient would immediately put one
+$T_i$ in $F$, contrary to the definition of $r_i$. Otherwise substitute
+$T_2=(A-a_1T_1)/a_2$ into the second equation. After clearing
+denominators the constant term is $b_1D_{r_1}A$; if $A=0$ the linear
+coefficient is $a_2b_2D_{r_2}-a_1b_1D_{r_1}\ne0$ by distinct poles.
+Thus $T_1$ is algebraic over $F$, again a contradiction.
 \end{proof}
+
+\begin{example}[A single Fourier pair and a nonadditive membership set]
+\label{ex:rotation_counter}
+Take $p=29$, $m=7$, $\zeta=16\in\F_{29}$ of order seven,
+$\eps_n=(-\zeta)^n$ of minimal period fourteen, and $R(x)=2/(1-x)$.
+The equation $f(x)^2+f(-\zeta x^2)=R(x)$ has a unique formal solution
+with $f(0)=1$: in each positive degree the new coefficient has multiplier
+$2$ and all remaining terms are known. Here
+\[
+ H_F=\{0,1,3\},\quad H_{\rm rot}=\{0\},\quad
+ \operatorname{tr.deg}_F F E(x)=4.
+\]
+This example belongs to Case~I. It limits the scope of the subgroup
+assertion and does not contradict the single-pair iterate closure.
+
+\begin{proof}[Proof of Example~\ref{ex:rotation_counter}]
+Write $b(j)=2j+1\bmod7$. The identities
+\[
+ v_{b(j)}(x^2)=R(-\zeta^j x)-v_j(x)^2
+\]
+have $b^3=\mathrm{id}$. We first show that the seven $v_j$ are
+algebraically independent over $K$. Otherwise choose a minimal
+dependent set of indices $I$, a target $i\in I$, and a polynomial
+relation $P(x,(v_j)_{j\in I})=0$ over $k=\Fp$ of positive degree
+in the target variable. The other variables are algebraically
+independent over $K$.
+
+Choose $N$ arbitrarily large and $\gamma$ with
+$\gamma^{2^N}=-\zeta^{-b^N(i)}$. Its multiplicative order has
+$2$-part $2^{N+1}$. Exclude the finitely many $\gamma$ where the
+leading coefficient in the target specializes to the zero polynomial
+in the other variables. Extend the $(x-\gamma)$-adic Gauss valuation
+on $K(v_j:j\in I\setminus\{i\})$ to the finite extension obtained by
+adjoining $v_i$. The other variables have algebraically independent
+residues over $k$; the unit leading coefficient makes $v_i$ integral.
+
+At step $r$ of the recurrence starting at $j$, the rational term is
+$R(-\zeta^{b^r(j)}x^{2^r})$. It has a pole exactly when $r=N$ and
+$j=i$, by the $2$-part of the order and bijectivity of $b^N$.
+That pole is simple since $p$ is odd. Thus at step $t>N$,
+$v_{b^t(i)}(x^{2^t})$ has value $-2^{t-N-1}$, while the other
+iterated variables have algebraically independent residues, being
+nonconstant univariate polynomials in their respective initial residues.
+
+Take arbitrarily large multiples $t$ of three and substitute $x^{2^t}$
+for $x$ in $P$. The indices have returned to $I$. Each nonzero
+coefficient of the resulting polynomial in the target has value
+between zero and $\deg_x P$: for its individual polynomial coefficients
+in $x^{2^t}$ this follows from unramified substitution at $\gamma$,
+and the terms of minimum value cannot cancel by residue independence.
+For $2^{t-N-1}>\deg_x P$ the leading term has strictly smallest value,
+an impossibility.
+
+Finally the recurrence gives
+$\overline{K(v_j)}=\overline{K(\sigma(v_{b(j)}))}$.
+Iteration with $j=b^{-n}(0)$ and
+$\overline{K(v_0)}=\overline{K(f)}$ shows that
+$F=\overline{K(v_j:j\in\{0,1,3\})}$.
+The asserted conclusions follow from independence and the stabilizer
+formula. The script \texttt{verify\_paper5\_rotation.py} checks the
+finite orbit, truncated identities and pole indexing.
+\end{proof}
+\end{example}
+
+
 
 \begin{theorem}[Universal Weight-$1$ and Weight-$2$ $\sigma$-Generation (Theorem~M4)]
 \label{thm:M4-wt2}
@@ -1708,13 +1805,540 @@ counterexample to $\sigma$-generation.
 
 
 
+\subsection{Two-step propagation of the Fourier support}\label{subsec:m10_orbit}
+
+In this subsection $R$ has the form~\eqref{eq:R}. Retain the notation
+of Theorem~\ref{thm:m9_filtered}, with $m$ an odd prime, and write
+$k=\Fp$. Define the paired Fourier support by
+\[
+ S=\{i\in\Z/m\Z:(c_i,c_{i+m})\ne(0,0)\},\qquad
+ 2\cdot S+S=\{2i+j:i,j\in S\}.
+\]
+Here $2\cdot S$ denotes dilation. The distinction between the two
+members of each pair will be important.
+
+\begin{theorem}[Orbit propagation, Theorem M10]\label{thm:m10_orbit}
+Suppose $p\nmid 2m$. If
+\begin{equation}\label{eq:m10_cover}
+ \{0\}\cup S\cup(2\cdot S+S)=\Z/m\Z,
+\end{equation}
+then $\overline{G(x)}=\overline{E(x)}$ in every dimension.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. Signs fixing the next layer.}
+Use $F,A,B,d$ from Steps~1--2 of Theorem~\ref{thm:m9_filtered}
+and suppose $d>0$. Set $U=\operatorname{Frac}(A)$,
+$V=\sigma(U)$ and $C=\operatorname{Frac}(B)$. Both $U$ and $V$
+are finite over $C$: this follows for $U$ by squaring, and for $V$
+by $C\subseteq V$, equality of transcendence degrees over $F$, and
+finite generation. Put $r=[V:C]$. Choose a $C$-basis of $V$ in
+$\sigma(A_b)$ for some $b$; this is possible since the $C$-span
+of $\sigma(A)$ is a finite-dimensional domain over $C$, hence a field.
+Multiplying this basis by $B_n\subseteq\sigma(A_n)$ gives
+$r\dim_F B_n\le\dim_F A_{n+b}$. Inserting this in the estimate of
+Step~2 there yields
+\[
+ 2^d\le [U:C]/r=[UV:V]/[UV:U]\le [UV:V].
+\]
+The extension $UV/V$ is multiquadratic. Take a nonidentity sign
+automorphism over $V$, and extend it to the ambient algebraically
+closed field. Denote the extension by $g$ and its signs on $w_s$
+by $e_s$. It fixes $F$, so $e_0=e_m=1$.
+
+\emph{Step 2. The absolute sign group.}
+Write $E=E(x)$, $N=K\sigma(E)$ and $H=\operatorname{Gal}(EN/N)$.
+Restriction gives a nonidentity element of $H$ from $g$.
+Rotation $x\mapsto\xi x$ preserves $E$ and $N$ and cyclically shifts
+the sign coordinates by conjugation. Each coordinate character of $H$
+is therefore nontrivial. Two indices have equal characters exactly
+when their difference is a common period of the sign words in $H$.
+The least common positive period divides $2m$ and cannot be $1$ or $2$
+since $e_0=e_m=1$ and $g$ is nontrivial on the twists. Thus either
+all characters are distinct or their classes are exactly the pairs
+$\{i,i+m\}$.
+
+Write $R_i=R(\xi^i x)$, $D_i=R_i-R_{i+m}$ and $A_i^*=R_i+R_{i+m}$.
+Both rational functions $D_i,A_i^*$ have simple poles at the two
+points $\pm\xi^{-i}$. In particular the $D_i^2$ for distinct pair
+indices are linearly independent over $k$. Every $w_i$ is transcendental
+over $K$ by rotation and $d>0$. The two members of a pair are
+$K$-linearly independent since $w_i^2-w_{i+m}^2=D_i\ne0$.
+Character projection over $H$ now proves that $1$ and all the $w_i$
+are $K$-linearly independent: the group order is a power of two.
+Applying $\sigma$ first gives independence of $1,\sigma(w_i)$ over
+$\sigma(K)$. We need this independence over $K$ as well. It follows
+by separating even and odd powers of $x$ after writing each coefficient
+in the basis $1,x$ of $K/\sigma(K)$.
+
+Twists in distinct pairs are algebraically independent over $K$.
+Indeed, algebraic dependence of two transcendental elements is
+equivalent to equality of the algebraic closures of their simple
+extensions of $K$. This equivalence already identifies the members
+of each pair by their difference of squares. Rotation propagates
+any further identification to all pairs since $m$ is prime. This
+would give $\operatorname{tr.deg}_K E=1$ and hence $d=0$, since
+$w_0\in F$ is transcendental over $K$.
+
+\emph{Step 3. Transport of conjugates.}
+Let $h=\sigma g\sigma^{-1}$. It fixes $F$ pointwise, preserves $N$
+and sends $\sigma(w_s)$ to $e_s\sigma(w_s)$. For $a=0,1$ put
+$L_a=(L(x)+(-1)^aL(-x))/2\in F$. The $N$-conjugates of $L_a$ are
+exactly its $H$-orbit, by normality of $EN/N$. Since $h(N)=N$
+and $h(L_a)=L_a$, it permutes this orbit, by conjugation of the
+ambient automorphisms fixing $N$. In particular it preserves its
+$k$-linear span. This argument does not assume $h(EN)=EN$.
+
+In the distinct-character case, projection shows that this span is
+generated by the individual twists occurring with nonzero coefficient
+in $L_a$. Each such $h(w_i)$ has square in $N$, so is an eigenvector
+for $H$ in this span. Thus $h(w_i)=b w_j$ for some $b\in k^\times$.
+Comparing the rational components of~\eqref{eq:m9_twists} gives
+$R_i=b^2R_j$. The poles force $i=j$ modulo $2m$ and $b^2=1$.
+Consequently $h(w_i^2)=w_i^2$ for each active pair $i\in S$,
+since the two parity forms together detect precisely those pairs.
+
+In the paired-character case fix $a$ and write
+$t_i=w_i+(-1)^a w_{i+m}$, using one representative of each pair.
+Changing representatives changes at most a sign. The orbit span is
+now generated by the $t_i$ occurring in $L_a$, again by character
+projection. They satisfy
+\[
+ w_i-(-1)^a w_{i+m}=D_i/t_i,\qquad
+ t_i^2+D_i^2/t_i^2=2A_i^*-4\sum_s c_s\sigma(w_{s+2i}).
+\]
+Each $t_i$ is transcendental and different pairs give algebraically
+independent $t_i$ by Step~2. For an active $t_i$, put $y=h(t_i)$.
+The last equation shows that all $H$-conjugates of $y$ belong to
+$\{\pm y,\pm D_i/y\}$. If $y$ had at least two nonzero components
+in its expansion in the $t_j$, the corresponding distinct nontrivial
+sign characters would be independent over $\F_2$. The orbit would
+have at least four elements, hence exactly four, including $-y$.
+The characters occurring would then belong to a group of rank two.
+At most two of its three nontrivial characters can simultaneously
+take the value $-1$ on a given element. Hence $y=b t_j+b' t_l$
+with $j\ne l$ and $bb'\ne0$. Flipping just the second component
+gives $b t_j-b't_l=\pm D_i/y$, contradicting algebraic independence.
+Thus $h(t_i)=b t_j$ with $b\in k^\times$.
+
+\emph{Step 4. Rigidity of the pair index.}
+Put $T_i=t_i^2$ and $W=K+\sum_s K\sigma(w_s)$, a direct sum by Step~2.
+Suppose $h(T_i)=b^2T_j$ with $j\ne i$ modulo $m$. Applying $h$ to the
+equation for $T_i$ and using the equation for $T_j$ gives
+\[
+ b^2T_j+b^{-2}D_i^2/T_j\in W,\qquad T_j+D_j^2/T_j\in W.
+\]
+The determinant is nonzero by the distinct poles. Thus $T_j,T_j^{-1}$
+belong to $W$. Rotation preserves $W$, giving the same conclusion for
+every pair. Conjugating $h$ by rotations sends $T_{i+l}$ to $b^2T_{j+l}$
+for every $l$ and acts diagonally by signs on the $\sigma(w_s)$,
+fixing $K$. Since $j-i$ generates $\Z/m\Z$, compositions give for
+each $l$ an automorphism sending $T_0$ to $\lambda_l T_l$,
+$\lambda_l\in k^\times$, and still diagonal by signs on $W$.
+
+Fix a coordinate $\sigma(w_s)$, and let $u,v\in K$ be its coefficients
+in $T_0,T_0^{-1}$ respectively. Comparing this coordinate in the equation
+for $T_l$ gives signs $\eta_l$ with
+\[
+ u+\lambda_l^2 D_l^2 v=-4\eta_l\lambda_l c_{s-2l}\in k.
+\]
+If $v\ne0$, subtracting the equation for $l=0$ from those for $l=1,2$
+gives two nonzero constants whose ratio makes the corresponding
+differences of $\lambda_l^2 D_l^2$ proportional over $k$. This contradicts
+their linear independence before subtraction. Thus $v=0$ for every
+coordinate, forcing $T_0^{-1}\in K$, an impossibility.
+
+We have $j=i$. If $b^4\ne1$, the same two equations imply $T_i\in W$,
+where $h^2$ acts trivially, contradicting $h^2(T_i)=b^4 T_i$.
+If $b^2=-1$, the left side $T_i+D_i^2/T_i$ is negated whereas its
+nonzero rational component $2A_i^*$ is fixed. Hence $b^2=1$.
+Since $4w_i^2=T_i+2D_i+D_i^2/T_i$, we again have $h(w_i^2)=w_i^2$
+for every pair occurring in either parity form.
+
+\emph{Step 5. Propagation.}
+From $g(L)=L$ and $g(L(-x))=L(-x)$, linear independence forces both
+signs in each pair of $S$ to be positive. For $i\in S$, applying $h$
+to~\eqref{eq:m9_twists} gives $e_{s+2i}=1$ whenever $c_s\ne0$.
+Repeat the argument with $\tau g\tau^{-1}$: it fixes $V$ pointwise
+because $\tau$ preserves $F$ and fixes every $\sigma(w_s)$, and its
+signs are $e_{s+m}$. Thus both signs are positive on $2\cdot S+S$.
+Condition~\eqref{eq:m10_cover} contradicts the choice of $g$.
+\end{proof}
+
+\begin{corollary}[All binary masks of minimal periods $22$ and $26$]
+\label{cor:m10_all}
+For $m=11,13$, every non-$2$-periodic binary mask of period $2m$
+satisfies $\overline{G(x)}=\overline{E(x)}$ for all $p\nmid 2m$
+under~\eqref{eq:R}.
+\end{corollary}
+
+\begin{proof}
+Put $Z=(\Z/m\Z)^\times\setminus S$. By adding and subtracting $c_i$
+and $c_{i+m}$, membership of $i$ in $Z$ is equivalent to simultaneous
+vanishing of the two original parity words at $\xi^{-2i}$. In particular
+$Z$ is stable under multiplication by $p$. At least one of the two
+words is nonconstant. Its multiplication matrix from
+Corollary~\ref{cor:m9_binary} has nullity at least $|Z|$ modulo $p$,
+by diagonalization at the distinct roots of $\Phi_m$. Hence $p^{|Z|}$
+divides its nonzero determinant, by Smith normal form.
+
+The maximal admissible bounds on $|Z|$ from the determinant lists are
+$5$ at $(m,p)=(11,3)$, $6$ at $(13,3)$, $4$ at $(13,5)$,
+$1$ at the other listed primes and $0$ elsewhere.
+If $|Z|\le1$, the nonzero part of $S$ has size greater than $m/2$,
+so it meets each translate of its negative double. For the other
+three cases, enumerate unions of the orbits of multiplication by $p$
+on the nonzero residues. The following counts exclude the empty union.
+\[
+\begin{array}{c|c|c|c|c}
+(m,p)&\text{orbit size}&\text{bound}&\text{unions}&
+\text{failures of }Z\subseteq 2\cdot S'+S'\\ \hline
+(11,3)&5&5&2&0\\
+(13,3)&3&6&10&0\\
+(13,5)&4&4&3&0
+\end{array}
+\]
+Here $S'=(\Z/m\Z)^\times\setminus Z$. Explicitly, for each union
+and each $z\in Z$, test whether $z-2i\in S'$ for some $i\in S'$.
+The integer verifier \texttt{verify\_paper5\_m10\_orbit.py} reproduces
+these tests and also checks every singleton at the remaining listed
+primes. Thus~\eqref{eq:m10_cover} holds in all cases.
+\end{proof}
+
+
+
+\begin{theorem}[Binary support sieve, Theorem M11]
+\label{thm:m11_support}
+Assume the hypotheses on $R$ in Theorem~\ref{thm:m10_orbit}.
+For odd primes $m,p$ with $p\ne m$ and either $m\le293$ or $4p>m+1$, and every
+binary mask of period $2m$ which is not $2$-periodic, one has
+$\overline{G(x)}=\overline{E(x)}$.
+\end{theorem}
+\begin{proof}
+Choose a nonconstant parity word $a=(a_0,\ldots,a_{m-1})$ of the
+mask and put $P(T)=\sum_j a_j T^j$. With $\omega=\xi^{-2}$ define
+$B_i=P(\omega^i)$ and $T=\{i\ne0:B_i\ne0\}$ in $\Z/m\Z$.
+Fourier inversion makes $T$ nonempty. Adding and subtracting
+$c_i,c_{i+m}$ shows $T\subseteq S$. Assume the covering condition
+of Theorem~\ref{thm:m10_orbit} fails at $z\ne0$. Replacing $\omega$
+by $\omega^z$ scales $T$ by $z^{-1}$, so that $1\notin T$ and
+$1\notin 2\cdot T+T$. In particular $T$ and $1-2\cdot T$ are disjoint,
+whence $|T|\le n=(m-1)/2$. Frobenius gives $pT=T$.
+
+Let $\zeta$ be a complex primitive $m$-th root and $w=\sum_j a_j$
+over the integers. The absolute norm $N$ of $P(\zeta)$ is positive
+since $P$ is not a multiple of $\Phi_m$. By Parseval and the
+arithmetic--geometric mean inequality,
+\[
+ N=\left(\prod_{i=1}^{m-1}|P(\zeta^i)|^2\right)^{1/2}
+ \le\left(\frac{mw-w^2}{m-1}\right)^n
+ \le\left(\frac{m+1}{4}\right)^n.
+\]
+The multiplication matrix modulo $\Phi_m$ has nullity $m-1-|T|$
+modulo $p$, as is seen over the splitting field. By Smith normal
+form $p^{m-1-|T|}$ divides $N$. Thus $4p\le m+1$ and
+\[
+             4^n p^{m-1-|T|}\le(m+1)^n.
+\]
+Finally, $a_j^2=a_j$ gives $\sum_i B_i B_{k-i}=m B_k$.
+For $k\ne0$ outside $T$ the two terms involving $B_0$ vanish.
+There cannot be exactly one unordered representation of $k$ by
+elements of $T$ allowing repetition: its contribution would be a
+nonzero product times $1$ or $2$ in odd characteristic.
+
+This already proves the assertion when $4p>m+1$, for arbitrarily
+large $m$. For $m\le293$ the integer check \texttt{verify\_paper5\_m11\_support.py}
+exhausts the $590$ admissible pairs $(m,p)$ for the $61$ odd primes
+$m\le293$ after the bound $4p\le m+1$. For each pair it partitions
+the nonzero residues into $p$-orbits, discarding orbits containing
+$1$ or containing $i,j$ with $2i+j=1$. It branches on omission or
+inclusion of each remaining orbit. Inclusion discards incompatible
+orbits in both orders. A branch with current union $U$ and $b$
+available orbits of size $r$ is discarded if the norm inequality
+fails even at $\min(n,|U|+br)$. This is valid by monotonicity.
+Exactly $49$ nonempty terminal sets pass these tests, of which $48$
+are excluded by the unique representation test. The remaining case
+has $(m,p)=(223,7)$ and $T$ a single orbit of size $37$.
+
+For completeness we give the finite recurrence argument for this
+orbit. Let $g$ be the following monic polynomial of degree $37$
+over $\F_7$, specified by its coefficients in descending order:
+\[
+\begin{gathered}
+(1,0,0,2,0,2,3,-1,-3,-3,1,-2,3,-2,-1,-3,0,-3,3,\\
+ 1,1,2,0,2,-3,0,-3,-1,3,-2,3,-1,-2,-2,1,-1,2,-1).
+\end{gathered}
+\]
+The check below verifies $q(X)=(X-1)g(X)\mid X^{223}-1$ and
+$\operatorname{ord}_{223}(7)=37$. Hence the roots of $g$ form
+one orbit of primitive roots. By inversion the word is a linear
+combination of the constant sequence and the sequences
+$(\omega^{-ij})_j$ for $i\in T$. A permutation $j\mapsto uj$
+with $u$ a unit modulo $223$ carries the latter bases to the roots
+of $g$, since the nonzero indices form a single orbit under all
+dilations. The permuted word therefore satisfies the recurrence
+$q(E)a=0$ for the shift $(Ea)_j=a_{j+1}$.
+
+The first $38$ bits uniquely determine the remaining $185$ entries.
+To exhaust these bits, divide them into two blocks of $19$ and
+tabulate the contribution of each block to the remaining entries by
+linearity over $\F_7$. Index the first table by the first seven
+contributions, keeping all collisions. For each second block and each
+of the $2^7$ possible binary targets, look up the target minus the
+second contribution in this index. Each compatible pair occurs exactly
+once because it determines its target. Testing the other $178$ entries
+of all $42\,724\,670$ matches leaves precisely the two constant words.
+The exact verifier is \texttt{verify\_paper5\_m11\_223.c}.
+This contradiction establishes the covering condition.
+Theorem~\ref{thm:m10_orbit} gives the result.
+\end{proof}
+
+\begin{corollary}[Period ten with at least two active pairs]
+Under the same hypotheses on $R$, for $m=5$ and $p\nmid10$ the
+conclusion holds for any mask over $\Fp$ with $|S|\ge2$.
+\end{corollary}
+\begin{proof}
+If $S$ contains two distinct nonzero residues, scale the first to
+$1$. Each of $\{1,2\},\{1,3\},\{1,4\}$ satisfies the covering
+condition modulo $5$. Otherwise $S$ has exactly one nonzero
+residue $j$ since a mask supported in Fourier space on $0,5$
+is $2$-periodic. Subtract the contributions of $w_0,w_5$ from
+$L(x),L(-x)\in F$ and take the sum or difference to obtain
+$w_j+w_{j+5}$ or $w_j-w_{j+5}$ in $F$ with a nonzero coefficient.
+Their product is $D_j\ne0$, so both twists lie in $F$.
+We now have $S=\{0,j\}$.
+For each known $w_l\in F$, the form
+$\sum_s c_s w_{s+2l}$ belongs to $F$ by~\eqref{eq:m9_twists},
+as does its image under $\tau$. Under the assumption $d>0$,
+Steps~3--5 of Theorem~\ref{thm:m10_orbit} apply to these two forms:
+the orbit span uses their shifted support, whereas the equations
+for the individual twists still have the original coefficients.
+Thus the signs of $g$ on both members of every pair in
+$(2l+S)\cup(4l+2\cdot S+S)$ are positive. Taking $l=0,j$ covers
+all residues modulo $5$, a contradiction.
+\end{proof}
+
+\begin{proposition}[A multiplier at the lower endpoint for $m=307$]
+\label{prop:m307_multiplier}
+Let $m=307$, $p=17$ and let $T$ be the nonzero Fourier support
+of one nonconstant binary word as in Theorem~\ref{thm:m11_support}.
+Then $|T|\ge72$. If $|T|=72$, its weight after possible complementation
+lies between $138$ and $153$, and after cyclic translation the word
+is invariant under multiplication of indices by $17$. In particular
+the translated Fourier coefficients lie in $\F_{17}$.
+\end{proposition}
+
+\begin{proof}
+Keep the notation $P,\zeta,N$ of the sieve. The exact integer bounds
+\[
+ 76^{153}<17^{234}\le77^{153}<6\cdot17^{234}
+\]
+give the support bound by divisibility. At equality write
+$N=c\,17^{234}$ with $1\le c\le5$. Reducing the product over the
+$306$ embeddings modulo $1-\zeta$ gives $N\equiv w^{306}=1\bmod307$,
+where $w$ is the weight. Since $17^3\equiv1\bmod307$, we obtain $c=1$.
+The weight bound follows by testing
+$[w(307-w)]^{153}\ge306^{153}N$ for $1\le w\le153$ after
+complementation, which preserves the nonzero support and norm.
+
+Put $R_0=\Z[\zeta]$ and $u=P(\zeta)$. The multiplication matrix of
+$u$ has determinant $17^{234}$ and nullity $234$ modulo $17$, so
+its Smith factors are all $1$ or $17$. Thus $17R_0\subseteq uR_0$.
+Since $P(\zeta^{17})\equiv u^{17}\pmod{17R_0}$,
+$\alpha=P(\zeta^{17})/u$ belongs to $R_0$.
+
+For $1\le i\le306$ set $x_i=|P(\zeta^i)|^2$. Denote averaging over
+these indices by $\mathbb E$ and put $G=N^{1/153}$, the geometric
+mean of the $x_i$. Then $76<G\le\mathbb E x_i\le77$ and
+$\mathbb E\sqrt{x_i}\ge\sqrt G$. Cauchy--Schwarz gives
+\[
+ \mathbb E|x_i-G|
+ \le\sqrt{(\mathbb E x_i+G)^2-4G(\mathbb E\sqrt{x_i})^2}
+ \le\sqrt{(\mathbb E x_i-G)(\mathbb E x_i+3G)}<18 .
+\]
+Consequently $\mathbb E|x_{17i}-x_i|<36$ with indices modulo $307$.
+If $\alpha\overline\alpha-1\ne0$, its absolute norm is a positive
+integer. Its $306$-th root is the geometric mean of
+$|x_{17i}-x_i|/x_i$, at most $36/G<1$, impossible.
+
+Write $\alpha=\sum_{j=0}^{306} b_j\zeta^j$ with integral $b_j$.
+All conjugates have absolute value one, so Parseval gives
+$\sum_{j<l}(b_j-b_l)^2=306$. If the minimum occurs $r$ times,
+then $r(307-r)\le306$, forcing $r=1$ or $306$; equality requires
+the two values to differ by one. Hence $\alpha=\pm\zeta^b$.
+The sign is positive because $\alpha(1)=P(1)/P(1)=1$.
+For this sign the difference is constant and has sum zero,
+so $17A=A+b$ for the set $A$ of occupied indices. Translating $A$
+by $-b/16$ modulo $307$ gives the asserted symmetry. Frobenius
+then fixes each Fourier coefficient.
+\end{proof}
+
+\begin{remark}
+The script \texttt{verify\_paper5\_307.py} checks the numerical bounds
+and gives a size-$72$ set passing the necessary support tests of M11.
+Realizability by a binary word is a separate question. The proposition
+does not exclude larger supports.
+\end{remark}
+
+
+
+\subsection{The first odd prime square}
+
+\begin{lemma}[Nonvanishing of the six residue components]\label{lem:m12_six}
+Suppose $p\nmid 6$, $R$ is as in~\eqref{eq:R}, and $f$ is a
+transcendental solution with a mask of period dividing six.
+Every residue modulo six occurs in the support of $f$.
+\end{lemma}
+
+\begin{proof}
+Write $B=\overline{k(x)}$, $k=\Fp$, choose a primitive sixth root
+$\xi$, and put $w_s=f(\xi^s x)$. Set $U=B(w_s:s\bmod 6)$,
+$C=B(w_s^2:s\bmod 6)$ and $t=\operatorname{tr.deg}_B U\ge1$.
+Steps~1--2 of Theorem~\ref{thm:m9_filtered} apply to the filtered
+rings with ground field $B$ since $\sigma(B)=B$. Thus $C\subseteq
+\sigma(U)$ and $[U:C]\ge2^t$. In fact Step~1 of
+Theorem~\ref{thm:m10_orbit} gives $[U:C]\ge2^t[\sigma(U):C]$.
+
+Suppose some component is missing. As in Step~3 of
+Theorem~\ref{thm:m9_filtered}, each Fourier frequency of any sign
+word of $\operatorname{Gal}(U/C)$ is a period of the residue support.
+This argument only uses the zero components. The support meets both
+parities, so cannot be invariant under translation by two. Hence
+the only possible frequencies are $0,3$.
+
+\emph{Constant signs.} If all words are constant, then $t=1$,
+$[U:C]=2$ and $C=\sigma(U)$. On the smooth projective curve of $U/B$,
+let $P$ be the pole divisor of the tuple $(w_s)_s$, taking the maximum
+pole order at each point. The inclusion $\sigma(U)\subset U$ induces
+a separable degree-two map to the coefficient twist of the curve.
+By~\eqref{eq:m9_twists} the pullback of the twisted $P$ dominates
+$2P$. These divisors have equal degree, hence coincide. If $r$ is
+the size of the support of $P$, the total ramification over its twist
+is $2r-r=r$. Riemann--Hurwitz bounds this by $2-2g$, where $g$ is
+the genus. For $i=0,1,2$ write
+\[
+ t_i=w_i+w_{i+3},\quad D_i=R(\xi^ix)-R(-\xi^ix),\quad
+ A_i=R(\xi^ix)+R(-\xi^ix).
+\]
+Both $t_i$ and $D_i/t_i=w_i-w_{i+3}$ are nonconstant functions
+with poles supported on $P$. Thus $r\ge2$, so $g=0$ and $r=2$.
+Choose a parameter $z$ with these points at zero and infinity.
+All $t_i$ are scalar multiples over $B$ of nonzero powers of $z$,
+and $\sigma(z)$ is a scalar multiple of $z^{\pm2}$ by the pullback
+identity. But adding the two twist equations gives
+\begin{equation}\label{eq:m12_sum}
+ t_i^2+D_i^2/t_i^2=2A_i-4\sum_s c_s\sigma(w_{s+2i}).
+\end{equation}
+The constant Laurent coefficient on the left is zero and that on
+the right is $2A_i\ne0$, a contradiction.
+
+\emph{Nonconstant signs.} Frequency three must occur, so a missing
+residue entails a missing pair modulo three. Put $\omega=\xi^2$.
+For the three representatives $w_{2j}$ and their mates $w_{2j+3}$
+we use the same notation $t_{2j},D_{2j},A_{2j}$ as above, extending
+the indices modulo six. The missing class $b$ gives
+\[
+ \sum_{j=0}^2\omega^{-bj}t_{2j}=0,\qquad
+ \sum_{j=0}^2\omega^{-bj}D_{2j}/t_{2j}=0 .
+\]
+Indeed the corresponding Fourier sums of $f(\omega^j x)$ and
+$f(-\omega^j x)$ both vanish. Put $z=t_0$. Dividing the first
+relation by $z$ expresses $t_4/z$ as a linear polynomial in $t_2/z$
+with nonzero constant and linear coefficients. Multiplying the second
+relation by $z$ and clearing denominators gives a nonzero quadratic
+in $t_2/z$ (its leading coefficient comes from $D_0$).
+Hence $t_{2j}=a_j z$ with $a_j\in B^\times$, $a_0=1$.
+
+The left sides of~\eqref{eq:m12_sum} now have coefficient rows
+$(a_j^2,D_{2j}^2/a_j^2)$ in $z^2,z^{-2}$. If two rows are independent,
+then $1,z^2,z^{-2}$ and $1,\sigma(z),1/\sigma(z)$ span the same
+three-dimensional $B$-space. In particular $\sigma(z)$ and its
+inverse are Laurent polynomials in $z^2$, hence monomials with
+nonzero exponent. The same constant-term contradiction follows.
+Otherwise every row is $a_j^2$ times the first. Comparing the
+constant components on the right in the independent family
+$1,\sigma(z),1/\sigma(z)$ gives $A_{2j}=a_j^2 A_0$.
+At any extension to $B$ of the place $x=1$, $A_0$ has a simple pole
+whereas $A_2,A_4$ are regular. Thus $a_1,a_2$ have positive valuation,
+contradicting $\sum_j\omega^{-bj}a_j=0$.
+\end{proof}
+
+\begin{theorem}[Binary period eighteen, Theorem M12]\label{thm:m12}
+Under~\eqref{eq:R}, for $p\nmid18$ and every binary mask of minimal
+period $18$, one has $\overline{G(x)}=\overline{E(x)}$.
+\end{theorem}
+
+\begin{proof}
+Use the notation of Theorems~\ref{thm:m9_filtered}
+and~\ref{thm:m10_orbit} with $m=9$. Assume $d>0$, so $f$ is
+transcendental. Step~1 of Theorem~\ref{thm:m10_orbit} still gives
+a nonidentity sign word $e$ fixing $F$ and the next layer, with
+$e_0=e_9=1$. We first prove that the residue support $J$ modulo
+$18$ is full.
+
+Otherwise no Fourier frequency of $e$ can generate a subgroup
+containing $2$, by the period argument and the presence of both
+parities. Thus all frequencies are divisible by three, and $e$ has
+period dividing six. Some frequency is outside $\{0,9\}$ because
+$e_0=e_9=1$ and the word is nonconstant. Its subgroup contains six,
+so $J+6=J$. Choose $s$ with $e_s=-1$. Then $3\nmid s$ since
+$e_0=e_9=1$. Both effective parity polynomials~\eqref{eq:m9_words}
+vanish at $\xi^{-2(s+6j)}$ for $j=0,1,2$, by Step~3 of
+Theorem~\ref{thm:m9_filtered}. These are the three distinct cube
+roots of a primitive cube root $\beta$. Writing each polynomial as
+$\sum_{l=0}^2 X^l Q_l(X^3)$ gives $Q_l(\beta)=0$ for every $l$.
+A binary triple vanishes there only if constant, since a proper
+nonempty sum of the three cube roots of unity is nonzero. Thus the
+effective mask $\eps_r\one_{r\in J}$ has period dividing six and
+gives exactly the same equation for $f$. Since $J+6=J$, a missing
+class modulo $18$ now contradicts Lemma~\ref{lem:m12_six}.
+
+At least one original parity word of length nine is not periodic
+modulo three. Its multiplication determinant modulo
+$\Phi_9=X^6+X^3+1$ belongs to $\{1,3,9,19\}$. Indeed, enumeration
+of all $512$ words gives respectively $234,108,54,108$ occurrences,
+and the eight remaining words of period dividing three give zero.
+The verifier \texttt{verify\_paper5\_m12.py} uses
+$X^{6+i}=-X^i-X^{3+i}$ for $0\le i<3$ and $X^9=1$.
+By the nullity argument of Corollary~\ref{cor:m10_all}, at most one
+primitive ninth root is lost. Thus $S$ contains at least five of the
+six units modulo nine. Directly, for each deletion of one unit,
+\[
+ \{0\}\cup S\cup(2\cdot S+S)=\Z/9\Z,\qquad
+ S+\{0,3,6\}\supseteq(\Z/9\Z)^\times .
+\]
+
+We detail the changes needed in the orbit proof.
+The word $e$ cannot have period dividing six: otherwise the same
+three-root argument with full $J$ would contradict minimality.
+The common period of the absolute sign group must therefore be
+nine or eighteen. The character separation and linear independence
+of Step~2 follow as before. If two distinct pairs are algebraically
+dependent, rotation propagates dependence to each translate of their
+difference. Its generated subgroup contains $3$ and $6$. Thus
+$w_3,w_6$ and their mates lie in $F$. For $l=0,3,6$ the form
+$\sum_s c_s w_{s+2l}$ lies in $F$ by~\eqref{eq:m9_twists} and
+$\sigma(F)=F$. Its image under $\tau$ also lies there. Linear
+independence forces both signs positive on $2l+S$. Together with
+the known pairs this exhausts all indices, a contradiction.
+
+Consequently distinct pairs are algebraically independent. Step~3
+applies unchanged. In Step~4 a putative displacement $j-i\ne0$
+need only generate three distinct indices: start at $i$ and use
+$i,i+(j-i),i+2(j-i)$ in the coefficient comparison, with $T_i$
+as the initial function. The three squared pole differences are
+linearly independent by their distinct poles, so the same contradiction
+holds. Step~5 now applies by the displayed covering identity.
+\end{proof}
+
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
 
 One statement of Table~\ref{tab:status} remains partially open:
 
-\emph{Even periods.} Let $M=2m\ge4$ be even with $p\nmid M$ and let $\eps\ne0$. Theorem~\ref{thm:universal_sigma_closure} settles universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$ for all $M\ge1$ and all $\eps\ne0$, Theorem~\ref{thm:P1-2primary} proves universal $\sigma$-generation for all $M=2^a$, Theorems~\ref{thm:r1}--\ref{thm:r2} close uniform ramification survival ($\Sigma_{\mathrm{bad}}=\emptyset$) and polar regularity for all even $M=2m$ and all $\eps\ne0$, Theorem~\ref{thm:case1_closure} eliminates the $\gcd(u_s,M_{\mathrm{odd}})>1$ obstruction in Case~I, Theorem~\ref{thm:m6_case2} closes Case~II completely for $M=6$, and Theorems~\ref{thm:m7}--\ref{thm:m8} establish universal full rank for weight-$3$ ($m\ge5$) and all proper supports whenever $\operatorname{ord}_m(2)=m-1$. Theorem~\ref{thm:m9_filtered} and Corollary~\ref{cor:m9_binary} settle $\sigma$-generation in every dimension for the indicated masks and characteristics, including every binary mask of minimal period $14$. Outside these cases, what remains open for full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ is $\sigma$-generation $\overline{G(z)}=\overline{E(z)}$ in Case~II for higher-dimensional varieties $d\ge2$ when $M=2m\ge14$ and $\operatorname{ord}_m(2)<m-1$ (since $M=10$, $D=4$ is now closed by Theorem~\ref{thm:m10_d4_complete}).
+\emph{Even periods.} Let $M=2m\ge4$ be even with $p\nmid M$ and let $\eps\ne0$. Theorem~\ref{thm:universal_sigma_closure} settles universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$ for all $M\ge1$ and all $\eps\ne0$, Theorem~\ref{thm:P1-2primary} proves universal $\sigma$-generation for all $M=2^a$, Theorems~\ref{thm:r1}--\ref{thm:r2} close uniform ramification survival ($\Sigma_{\mathrm{bad}}=\emptyset$) and polar regularity for all even $M=2m$ and all $\eps\ne0$, Theorem~\ref{thm:case1_closure} eliminates the $\gcd(u_s,M_{\mathrm{odd}})>1$ obstruction in Case~I, Theorem~\ref{thm:m6_case2} closes Case~II completely for $M=6$, and Theorems~\ref{thm:m7}--\ref{thm:m8} establish universal full rank for weight-$3$ ($m\ge5$) and all proper supports whenever $\operatorname{ord}_m(2)=m-1$. Theorem~\ref{thm:m9_filtered} and Corollary~\ref{cor:m9_binary} settle $\sigma$-generation in every dimension for the indicated masks and characteristics, including every binary mask of minimal period $14$. Theorem~\ref{thm:m10_orbit} gives the two-step support criterion, and Corollary~\ref{cor:m10_all} removes all characteristic exceptions for binary periods $22$ and $26$. Theorem~\ref{thm:m11_support} extends the binary conclusion to every odd prime $m\le293$ and to all odd primes $m$ when $4p>m+1$. Theorem~\ref{thm:m12} also settles binary masks of minimal period $18$. Example~\ref{ex:rotation_counter} shows why one must distinguish membership from rotation stability in Case~I. Outside these cases, a remaining task for full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ is $\sigma$-generation $\overline{G(z)}=\overline{E(z)}$ in Case~II for higher-dimensional varieties $d\ge2$ when $M=2m\ge14$ and $\operatorname{ord}_m(2)<m-1$ (since $M=10$, $D=4$ is now closed by Theorem~\ref{thm:m10_d4_complete}).
 
 \emph{Hypertranscendence (closed for $M=2$).} For $M=2$ with $\eps_0\eps_1\ne0$, Theorems~\ref{thm:descent}, \ref{thm:terminal}, and~\ref{thm:m2_nonzero_inductive} now completely establish differential hypertranscendence for all $m \ge 1$ (with sharpness of the pole-order hypothesis shown in Remark~\ref{rem:m2_sharp_pole}); the mixed-zero cases are settled by Theorem~\ref{thm:Bhs}.
 
@@ -1731,7 +2355,7 @@ following exact integer checks from the repository root:
 The script checks the norm tables, support saturation at period $14$
 and the two composite examples. The field argument is proved above.
 
-{\raggedright The computations below use exact arithmetic over $\F_p$ or explicit
+{\raggedright For Corollary~\ref{cor:m10_all}, run \texttt{verify\_paper5\_m10\_orbit.py} in the same directory. The support and rotation checks are \texttt{verify\_paper5\_m11\_support.py} and \texttt{verify\_paper5\_rotation.py}, respectively. The computations below use exact arithmetic over $\F_p$ or explicit
 extensions $\F_{p^d}$. The accompanying scripts are
 \texttt{verify\_paper5.py}, \texttt{verify\_paper5\_extra.py},
 \texttt{verify\_paper5\_m2\_ind.py}, \texttt{free2A\_scan3.py}
