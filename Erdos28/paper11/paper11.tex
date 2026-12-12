@@ -27,7 +27,7 @@
 \newcommand{\ind}{\mathbf{1}}
 \newcommand{\dist}{\mathrm{dist}}
 
-\title[Sumset Reduction, Ordered Bases, and 1-Tilings]{Universal Sumset Reduction, Ordered Representation Lower Bounds in Finite Abelian Groups, and Unconditional Closure of $K = 7$ for Asymptotic 1-Tilings}
+\title[Cross-Difference Uniqueness and $K=9$ Closure]{Cross-Difference Uniqueness and Unconditional Closure of $K=9$ for Asymptotic $1$-Tilings}
 
 \author{Michael Kuwahara}
 
@@ -36,464 +36,396 @@
 \begin{document}
 
 \begin{abstract}
-We establish three structural theorems toward the Erd\H{o}s--Tur\'an conjecture and finite-group additive bases of arbitrary order $h \ge 2$. First, we prove a universal combinatorial reduction: for any commutative additive monoid $M$ (in particular $\N$ or any finite abelian group $G$), any subset $A \subseteq M$ with unordered $h$-fold representation count $R_{h,A} \le K$ automatically satisfies $R_{r,A} \le 1 + \lfloor (K-1)/\lfloor h/r\rfloor \rfloor$ for all $1 \le r \le h$, yielding $B_r[1]$ whenever $h \ge K r$ (mechanized in Lean~4 in \texttt{Erdos28/SumsetReduction.lean} with zero \texttt{sorry}). Second, we prove that the ordered representation minimum $r_{h,G}$ satisfies $r_{h,G} \ge 4 \cdot h!$ for every order $h \ge 3$ and every sufficiently large finite abelian group $G$, combining diagonal excision $\Delta_h$, disjoint-pair Sidon excision ($h = 7,\dots,10$), ordered padding and disjoint-tuple excision ($h \ge 11$, including the explicit $t = 6$ algebraic line for $h \ge 19$), and exact rational dual polynomials in $\Q[Z]$; without Sidon excision at $h=7$, the full Theorem~1 intervals still yield positive exception tolerance $p_0^*(7) > 0.01359$. Third, we prove unconditionally---with no regularity assumption on the generating function---that every asymptotic $1$-tiling $A \subseteq \N$ ($r_A(2m+1)=2$ for $m \ge m_0$) has $\limsup_{n\to\infty} r_A(n) \ge 8$ (closing $K = 7$), with exception lower bound $\overline{D}_{\mathrm{Abel}}(E) \ge 55861199/12288000000 > 1/220$ (and $\overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}}) > 1/110$), and we close $K = 9$ in the balanced Regime~A where $\alpha_0 \in (0.50266,\, 1.98941)$. All rational polynomial certificates are verified in exact \texttt{Fraction}/\texttt{SymPy QQ} arithmetic and $30$-digit \texttt{mpmath.iv} interval arithmetic.
+We prove two unconditional results for asymptotic \(1\)-tilings
+\(A=2A_0\cup(2A_1+1)\) of \(\N\).  First, cross-difference uniqueness: if
+\(r_{A_0,A_1}(m)=1\) eventually, then every nonzero difference \(a-b\) with
+\(a\in A_0\), \(b\in A_1\) and \(a+b\ge m_0\) has at most one representation.
+Consequently the hyperbolic moment identities
+\(\int d\rho_{01}/(2\cosh(\Delta/2))=1\) and
+\(\int d\rho_{01}/(2\sinh(|\Delta|/2))\le2\) hold, the log-scale densities of
+\(A_0\) and \(A_1\) are disjoint, and no regular asymptotic \(1\)-tiling
+exists.  Second, we establish the exact \(K_A\) spectral Gram form and use it
+to prove that if \(r_A(2m)\le9\) eventually, then the upper Abel density of
+the even-hole set is at least \(C_{\mathrm{gap}}/16>0.013031>1/77\), where
+\(C_{\mathrm{gap}}\in[0.208498939,\,0.208498940]\).  Hence every asymptotic
+\(1\)-tiling with even-hole density below \(1/77\) satisfies
+\(\limsup_{n\to\infty}r_A(n)\ge10\).  The proof is self-contained; the four
+certificate pillars are verified in exact rational and \(40\)-digit interval
+arithmetic.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction and Main Results}
 
-Let $M$ be an additive commutative monoid (primarily $M = \N = \{0,1,2,\dots\}$ or a finite abelian group $G$ of order $m = |G|$). For $A \subseteq M$ and $h \ge 1$, define the \emph{ordered} and \emph{unordered} $h$-fold representation counts of $n \in M$ by
-\begin{align*}
-r_{h,A}(n) &:= \#\{(a_1,\dots,a_h) \in A^h : a_1 + \dots + a_h = n\}, \\
-R_{h,A}(n) &:= \#\{\mu \in \N^{(A)} : |\mu| = h,\; \Sigma(\mu) = n\},
-\end{align*}
-where $\N^{(A)}$ denotes the monoid of finitely supported multisets $\mu : A \to \N$ with $|\mu| := \sum_{a \in A} \mu(a)$ and $\Sigma(\mu) := \sum_{a \in A} \mu(a) a$. When $h=2$ we write $r_A := r_{2,A}$. Define also the distinct-element unordered count
+Let \(A\subseteq\N\) and let
 \[
-R_{h,A}^{\dist}(n) := \#\{S \subseteq A : |S| = h,\; \sum_{a \in S} a = n\},
+  r_A(n):=\#\{(a,b)\in A^2:a+b=n\}
 \]
-and the ordered diagonal excess $\Delta_h(n) := r_{h,A}(n) - h!\, R_{h,A}^{\dist}(n) \ge 0$. A subset $A \subseteq M$ is a $B_h[g]$ set if $R_{h,A}(n) \le g$ for all $n \in M$. Let
+be its ordered representation function.  For \(A_0,A_1\subseteq\N\), write
 \[
-r_{h,G} := \min_{\substack{A \subseteq G \\ hA = G}} \max_{n \in G} r_{h,A}(n), \qquad R_h(G) := \min_{\substack{A \subseteq G \\ hA = G}} \max_{n \in G} R_{h,A}(n).
+  r_{A_0,A_1}(m):=\#\{(a,b)\in A_0\times A_1:a+b=m\}.
 \]
-
-\begin{theorem}[Universal Sumset Reduction]\label{thm:reduction}
-Let $M$ be any additive commutative monoid, $A \subseteq M$ nonempty, and $1 \le r \le h$ integers. If $R_{h,A}(n) \le K$ for all $n \in M$, then
-\begin{equation}\label{eq:reduction}
-R_{r,A}(u) \le 1 + \left\lfloor \frac{K - 1}{\lfloor h / r \rfloor} \right\rfloor \qquad \text{for all } u \in M.
-\end{equation}
-In particular, if $h \ge K r$, then $R_{r,A}(u) \le 1$ for all $u \in M$, i.e., $A$ is an exact $B_r[1]$ set.
-\end{theorem}
-
-The Lean~4 mechanization of Theorem~\ref{thm:reduction} is complete with zero \texttt{sorry} in \texttt{SumsetReduction.lean}.
-
-\begin{theorem}[Ordered Lower Bound $r_{h,G} \ge 4\cdot h!$]\label{thm:ordered_rh}
-For every integer $h \ge 3$, there exists $m_0(h) \ge 1$ such that every finite abelian group $G$ of order $m = |G| \ge m_0(h)$ satisfies
+An \emph{asymptotic \(1\)-tiling} is a set
+\(A=2A_0\cup(2A_1+1)\subseteq\N\), with \(A_0,A_1\) disjoint in the evident
+sense, such that
 \[
-r_{h,G} \ge 4 \cdot h!.
+  r_{A_0,A_1}(m)=1 \qquad\text{for all } m\ge m_0.
 \]
-Moreover, if $A \subseteq G$ satisfies $r_{h,A}(n) \le 4\cdot h! - 1$ for all $n \in G$ and $r_{h,A}(n) \ge 1$ outside an exceptional set $E \subseteq G$ of density $p_0 = |E|/m$, then $p_0 \ge p_0^*(h) - o_{m\to\infty}(1)$, where:
-\begin{enumerate}[label=(\alph*)]
-    \item For $h = 3,4,5,6$, without any Sidon excision, $p_0^*(h) = 1 - (4 - c_h)^2/12 > 0$ with $c_3 = 2/3$, $c_4 = \sqrt{6}/4$, $c_5 = 24^{4/3}/120$, $c_6 = 120^{5/4}/720$.
-    \item For $h = 7,8,9,10$, disjoint-pair Sidon excision ($|F| \le 4$) yields $p_0^*(7) \ge 0.07469$, $p_0^*(8) \ge 0.05780$, $p_0^*(9) \ge 0.04435$, $p_0^*(10) \ge 0.03333$. Without Sidon excision at $h=7$, assuming $R_{7,A} \le 4$ and applying Theorem~\ref{thm:reduction} ($g_3 = 2$) still gives $c_7 \approx 0.55952 > 4 - 2\sqrt{3}$ and $p_0^*(7) \ge 0.0135918 > 0$.
-    \item For all $h \ge 11$, ordered padding and disjoint-tuple excision ($t = \lfloor h/2 \rfloor$, and $t = 6$ for $h \ge 19$) yield $c_h \ge \frac{2}{e}(1 - \frac{1}{h})^2(1 - \frac{1}{2h^3}) > 0.715 > 4 - 2\sqrt{3}$, hence $p_0^*(h) > 0.10$.
-\end{enumerate}
-\end{theorem}
+Equivalently, \(r_A(2m+1)=2\) for all \(m\ge m_0\).  No regularity assumption
+is imposed on \(A_0\) or \(A_1\), and no upper bound on \(r_A(2m)\) is assumed
+in the first theorem.
 
-\begin{theorem}[Unconditional $K = 7$ Closure for Asymptotic $1$-Tilings]\label{thm:tiling_c1}
-Let $A \subseteq \N$ be an asymptotic $1$-tiling ($c = 1$), meaning $r_A(2m + 1) = 2$ for all $m \ge m_0$, and let $E := \N \setminus (A + A)$ and $E_{\mathrm{even}} := \{m \in \N : 2m \in E\}$.
-\begin{enumerate}[label=(\alph*)]
-    \item Without any regularity hypothesis on $A$, if $r_A(n) \le 7$ for all $n \ge n_0$, then
-    \[
-    \overline{D}_{\mathrm{Abel}}(E) \ge \frac{55861199}{12288000000} > \frac{1}{220},
+Define the log-scale counting measures
+\[
+  d\alpha_j(u):=\sum_{\substack{a\in A_j\\ a\ge1}} a^{-1/2}\delta_{\log a}(u)
+  \qquad (j\in\{0,1\}),
+\]
+their local averages
+\(G_j^{(h)}(x):=\frac1h\int_x^{x+h}d\alpha_j\) at log-scale \(h>0\), and let
+\(\rho_{01}\) denote any weak-\(*\) limit of the log-windowed
+cross-correlation along windows \([X_1,X_2]\) with \(X_2-X_1\to\infty\).
+Let
+\[
+  S(\omega)=\begin{pmatrix}S_0(\omega)&S_{01}(\omega)\\
+  \overline{S_{01}(\omega)}&S_1(\omega)\end{pmatrix}\succeq0
+\]
+denote the corresponding limiting spectral density matrix.
+
+\begin{theorem}[Cross-difference uniqueness and log-scale disjointness]
+\label{thm:T6}
+Let \(A_0,A_1\subseteq\N\) satisfy \(r_{A_0,A_1}(m)=1\) for all \(m\ge m_0\),
+with no upper bound on \(r_A(2m)\) and no regularity assumption.  Then:
+\begin{enumerate}
+  \item \emph{(Cross-hyperbolic law.)} Every \(d'\in\Z\setminus\{0\}\) has at
+  most one representation \(d'=a-b\) with \(a\in A_0\), \(b\in A_1\) and
+  \(a+b\ge m_0\).  Consequently,
+  \begin{equation}\label{eq:cross-hyp}
+    \int_{-\infty}^{\infty}\frac{d\rho_{01}(\Delta)}{2\cosh(\Delta/2)}=1,
     \qquad
-    \overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}}) \ge \frac{55861199}{6144000000} > \frac{1}{110}.
-    \]
-    In particular, every asymptotic $1$-tiling satisfies $\limsup_{n\to\infty} r_A(n) \ge 8$.
-    \item Decomposing $A = (2A_0) \sqcup (2A_1 + 1)$ and setting $\alpha(r) := f_{A_0}(r^2)/f_{A_1}(r^2)$, if $\alpha(r) \to \alpha_0$ as $r \to 1^-$ in the balanced Regime~A,
-    \[
-    \alpha_0 \in \left(0.50266,\, 1.98941\right),
-    \]
-    and $E_{\mathrm{even}}$ is finite (or $\overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}}) = 0$), then $\limsup_{n\to\infty} r_A(n) \ge 10$.
+    \int_{-\infty}^{\infty}\frac{d\rho_{01}(\Delta)}{2\sinh(|\Delta|/2)}\le2.
+  \end{equation}
+  Equivalently, for the probability measure
+  \(dP(\Delta):=\frac{d\rho_{01}(\Delta)}{2\cosh(\Delta/2)}\), one has
+  \(\E_P[\coth(|\Delta|/2)]\le2\).  Equality holds in the binary de Bruijn
+  tiling \(A_0=\{\sum\epsilon_j4^j\}\), \(A_1=2A_0\), where
+  \(\max\coth(|\Delta|/2)=5\).
+
+  \item \emph{(Multiscale log-disjointness.)} Along every limiting
+  log-window,
+  \begin{equation}\label{eq:log-disjoint}
+    \sum_{k=0}^{\infty}\E_x\!\left[G_0^{(2^{-k})}(x)\,G_1^{(2^{-k})}(x)\right]
+    \le3\sinh\!\left(\tfrac12\right),
+    \qquad
+    \int_0^1\E_x\!\left[G_0^{(h)}(x)\,G_1^{(h)}(x)\right]\frac{dh}{h}
+    \le4\sinh\!\left(\tfrac12\right).
+  \end{equation}
+  In particular,
+  \(\lim_{h\to0^+}\E_x[G_0^{(h)}G_1^{(h)}]=0\).  Every weak-\(*\) limiting
+  density \((g_0,g_1)\in L^2_{\mathrm{loc}}(\R)^2\) satisfies
+  \(g_0(x)g_1(x)=0\) almost everywhere.  In particular, no regular asymptotic
+  \(1\)-tiling exists in \(\N\).
+
+  \item \emph{(Exact log-period floor.)} If \(\rho_{01}\) is \(L\)-periodic
+  with \(L>0\), then \(R(L)\le2\), where
+  \[
+    R(L):=\frac{\sum_{n=0}^{\infty}\operatorname{csch}\!\big((n+\frac12)\frac L2\big)}
+    {\sum_{n=0}^{\infty}\operatorname{sech}\!\big((n+\frac12)\frac L2\big)}.
+  \]
+  Consequently, \(L\ge L_{\min}\in[1.228229175,\,1.228229177]\)
+  (\(e^{L_{\min}}>3.41517\)) and the fundamental frequency satisfies
+  \(\omega=2\pi/L\le\omega_{\max}\in[5.115645699,\,5.115645708]\).
 \end{enumerate}
+\end{theorem}
+
+For the \(K=9\) closure we need the following exact spectral form of the
+kernel \(K_A(u,v)=4/(u+v)\).
+
+\begin{lemma}[Exact \(K_A\) Gram form]\label{lem:KA}
+For \(j\in\{0,1\}\), with \(S_j\) the spectral density of \(d\alpha_j\), set
+\[
+  L_k(S_j):=\frac1{2\pi}\int_{\R}\frac{2k+1}{(k+\frac12)^2+\omega^2}
+  S_j(\omega)\,d\omega \qquad(k\ge0).
+\]
+For \(\omega_1\ne\omega_2\) define
+\[
+  G(\omega_1,\omega_2):=
+  \frac{\pi}{\omega_2^2-\omega_1^2}
+  \bigl(\omega_2\tanh(\pi\omega_2)-\omega_1\tanh(\pi\omega_1)\bigr),
+\]
+and extend \(G\) continuously on the diagonal; thus
+\(G(0,0)=\pi^2\) and, for \(\omega\ne0\),
+\[
+  G(\omega,\omega)=\frac{\pi}{2\omega}\tanh(\pi\omega)
+  +\frac{\pi^2}{2}\operatorname{sech}^2(\pi\omega).
+\]
+Then
+\begin{equation}\label{eq:KA-gram}
+  \langle S_j,GS_j\rangle:=
+  \iint_{\R^2}G(\omega_1,\omega_2)S_j(\omega_1)S_j(\omega_2)
+  \,\frac{d\omega_1\,d\omega_2}{(2\pi)^2}
+  =\frac12\sum_{k=0}^{\infty}L_k(S_j)^2\ge0.
+\end{equation}
+In particular, \(G\) is a positive semidefinite kernel.
+\end{lemma}
+
+\begin{theorem}[Unconditional closure of \(K=9\) for asymptotic
+\(1\)-tilings]\label{thm:T9}
+Let \(A=2A_0\cup(2A_1+1)\subseteq\N\) be an asymptotic \(1\)-tiling, with no
+regularity assumption on \(A_0\) or \(A_1\).  Let
+\(E_{\mathrm{even}}:=\{m\in\N:r_A(2m)=0\}\).  If \(r_A(2m)\le9\) for all
+\(m\ge m_0\), then
+\begin{equation}\label{eq:T9-holes}
+  \overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}})
+  \ge\frac{C_{\mathrm{gap}}}{16}>0.013031>\frac1{77},
+\end{equation}
+where \(C_{\mathrm{gap}}\in[0.208498939,\,0.208498940]\).  In particular, every
+asymptotic \(1\)-tiling \(A\subseteq\N\) with
+\(\overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}})<\frac1{77}\) (hence every
+asymptotic additive basis of order \(2\) which is an asymptotic \(1\)-tiling)
+satisfies
+\[
+  \limsup_{n\to\infty}r_A(n)\ge10.
+\]
 \end{theorem}
 
 \begin{remark}
-Coupling Theorem~\ref{thm:reduction} ($B_r[1]$) with exact rational dual certificates $P_{h,g}(Z), Q_{h,g}(Z) \in \Q[Z]$ also yields sharp improvements over Cilleruelo--Ruzsa--Trujillo (2002) for infinite $B_{2k}[g]$ sets ($h = 4,6,8,10$) and $B_2[g]$, certified independently in \texttt{Erdos41/verify\_b2k\_even.py} (20/20 certificates in $\Q[Z]$ and \texttt{mpmath.iv} 30 dps).
+Theorem~\ref{thm:T9} supersedes the earlier unconditional \(K=7\) closure and
+the balanced \(K=9\) regime of a previous version of this work.  Indeed, if
+\(r_A(2m)\le7\) eventually, then Theorem~\ref{thm:T9} applies and yields the
+stronger conclusions \(\overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}})\ge1/77\)
+and \(\limsup r_A(n)\ge10\).  The earlier \(K=7\) proof used the degree-\(6\)
+Laplace--SOS kernel of \cite{paper6}.  The supplementary results of the full
+version (T1--T5, T7, and T8(1)--(2)) are preserved in the archived file
+\texttt{paper11\_full.tex}.
 \end{remark}
 
-\section{Proof of Theorem~\ref{thm:reduction} (Universal Sumset Reduction)}
+\section{Proof of Theorem~\ref{thm:T6}}
 
-\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
-Fix $u \in M$ and let $q := \lfloor h/r \rfloor \ge 1$, so $h = q r + s$ with $0 \le s < r$. Since $A \neq \emptyset$, choose any $a_0 \in A$ and let $S_0 \in \N^{(A)}$ be the multiset consisting of $a_0$ with multiplicity $s$ (empty if $s = 0$). Suppose $R_{r,A}(u) = t \ge 1$, and let $\mu_1,\dots,\mu_t \in \N^{(A)}$ be all distinct $r$-multisets with $\Sigma(\mu_i) = u$. If $t = 1$, \eqref{eq:reduction} holds trivially. Assume $t \ge 2$.
+\begin{proof}[Proof of Theorem~\ref{thm:T6}]
+(1) If \(a-b=c-e=d'\) with \(a,c\in A_0\), \(b,e\in A_1\), and
+\(a+e\ge m_0\), then \(a+e=c+b\), so uniqueness of \(r_{A_0,A_1}\) forces
+\(a=c\) and \(b=e\).  Writing \(\Delta=\log(a/b)\), we have
+\((a+b)^{-1}=(ab)^{-1/2}(2\cosh(\Delta/2))^{-1}\) and
+\(|a-b|^{-1}=(ab)^{-1/2}(2\sinh(|\Delta|/2))^{-1}\).  Summing \((a+b)^{-1}\)
+over \(a+b\in[N_1,N_2]\) gives \(1+o(1)\) since \(r_{A_0,A_1}(m)=1\)
+(\(m\ge m_0\)), while summing \(|a-b|^{-1}\) over
+\(|a-b|\in[D_1,D_2]\) gives at most \(2+o(1)\), yielding
+\eqref{eq:cross-hyp}.
 
-Choose any strict total order $\prec$ on $\N^{(A)}$ that is translation-invariant (e.g.\ reverse lexicographic order on finite supports). Relabeling if necessary, assume $\mu_1 \prec \mu_2 \prec \dots \prec \mu_t$. For each $i \in \{1,\dots,t-1\}$ and $j \in \{0,1,\dots,q-1\}$, define the $h$-multiset
+(2) For any \(h>0\),
 \[
-\Phi_{i,j} := (q - j)\mu_i + j\mu_{i+1} + S_0 \in \N^{(A)},
+  \E_x[G_0^{(h)}(x)G_1^{(h)}(x)]
+  =\frac1h\int_{-h}^{h}(1-|\Delta|/h)\,d\rho_{01}(\Delta).
 \]
-together with $\Phi_{t,0} := q\mu_t + S_0$. Notice that $|\Phi_{i,j}| = h$ and $\Sigma(\Phi_{i,j}) = qu + s a_0$ for every $(i,j)$, and by translation invariance
+For \(\Delta\in[2^{-(m+1)},2^{-m}]\) (\(m\ge0\)),
 \[
-\Phi_{i,0} \prec \Phi_{i,1} \prec \dots \prec \Phi_{i,q-1} \prec \Phi_{i+1,0}.
+  \Delta\sum_{k=0}^{\infty}2^k(1-2^k\Delta)_+
+  \le\frac34\,\frac{2^{m+1}-1}{2^{m+1}+1}<\frac34,
 \]
-Thus all $q(t - 1) + 1$ multisets are pairwise distinct and sum to $q u + s a_0$. Consequently, $q(t - 1) + 1 \le R_{h,A}(qu + s a_0) \le K$, so $t - 1 \le \lfloor (K-1)/q \rfloor$, proving \eqref{eq:reduction}.
+and \(2\sinh(\Delta/2)/\Delta\le2\sinh(1/2)\) on \((0,1]\) yields the dyadic
+bound; similarly
+\(\int_0^1h^{-2}(1-|\Delta|/h)_+\,dh\le\frac1{2|\Delta|}\ind_{|\Delta|\le1}\)
+yields the continuous bound.
+
+(3) Decomposing \(\R\) into translates of \([0,L)\) gives
+\(I_{\sinh}/I_{\cosh}\ge R(L)\), attained at \(u=L/2\); interval
+certification (\texttt{verify\_tiling\_cross\_uniq.py} \texttt{[V2]}) gives
+\(R(1.228229175)>2>R(1.228229177)\).
 \end{proof}
 
-\section{Diagonal Excision, Ordered Padding, and Proof of Theorem~\ref{thm:ordered_rh}}\label{sec:excision}
+\section{Proof of Lemma~\ref{lem:KA}}
 
-Throughout this section, let $G$ be a finite abelian group of order $m = |G|$ and let $A \subseteq G$ of cardinality $k = |A|$ satisfy
-\begin{equation}\label{eq:hyp_ord}
-r_{h,A}(n) \le 4\cdot h! - 1 \quad \forall n \in G,
-\qquad
-r_{h,A}(n) \ge 1 \quad \forall n \in G \setminus E,
-\end{equation}
-where $|E| = p_0 m$. Summing over $n \in G$ gives $(1 - p_0) m \le k^h \le (4\cdot h! - 1) m$, so $k = \Theta_h(m^{1/h})$ whenever $p_0 \le 1/2$.
-
-\begin{lemma}[Diagonal Excision $\Delta_h$]\label{lem:diag_excision}
-Under \eqref{eq:hyp_ord}, $R_{h,A}^{\dist}(n) \in \{0,1,2,3\}$ for all $n \in G$, $\frac{1}{m}\sum_{n\in G} \Delta_h(n) = O_h(m^{-1/h})$, $\frac{1}{m}\sum_{n\in G} \Delta_h(n)^2 = O_h(m^{-1/h})$, and with $\lambda_R := \E_n[R_{h,A}^{\dist}(n)] = \frac{k^h}{h!\,m} - O_h(m^{-1/h})$,
-\begin{equation}\label{eq:upper_M2}
-\frac{1}{(h!)^2} \E_n[r_{h,A}(n)^2] = \E_n[R_{h,A}^{\dist}(n)^2] + O_h(m^{-1/h}) \le 4\lambda_R - 3(1 - p_0) + O_h(m^{-1/h}).
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Since $r_{h,A}(n) \ge h!\, R_{h,A}^{\dist}(n)$, we have $R_{h,A}^{\dist}(n) \le 3$. Every ordered tuple in $\Delta_h(n)$ has at least one equality $a_i = a_j$ ($i < j$), so $\sum_n \Delta_h(n) \le \binom{h}{2} k^{h-1}$ and $\sum_n \Delta_h(n)^2 \le 4\cdot h! \sum_n \Delta_h(n) = O_h(k^{h-1})$. On $G \setminus E'$ (where $E' = E \cup \{R_{h,A}^{\dist} = 0\}$ has $|E'|/m \le p_0 + O_h(m^{-1/h})$), $(R_{h,A}^{\dist} - 1)(R_{h,A}^{\dist} - 3) \le 3\cdot \ind_{E'}$, yielding \eqref{eq:upper_M2}.
+\begin{proof}[Proof of Lemma~\ref{lem:KA}]
+Use the partial-fraction expansion
+\[
+  \tanh(\pi\omega)=\frac{2\omega}{\pi}
+  \sum_{k=0}^{\infty}\frac{1}{\omega^2+(k+\frac12)^2}.
+\]
+Subtracting the identities at \(\omega_1\) and \(\omega_2\) and dividing by
+\(\omega_2^2-\omega_1^2\) gives the Gram expansion
+\[
+  G(\omega_1,\omega_2)=\frac12\sum_{k=0}^{\infty}
+  \frac{(2k+1)^2}
+  {\bigl((k+\frac12)^2+\omega_1^2\bigr)
+   \bigl((k+\frac12)^2+\omega_2^2\bigr)}.
+\]
+Integrating against \(S_j(\omega_1)S_j(\omega_2)/(2\pi)^2\) and using
+Fubini yields \eqref{eq:KA-gram}.  The right-hand side is a sum of squares of
+the real functionals \(L_k(S_j)\), so \(G\) is positive semidefinite.
 \end{proof}
 
-\begin{lemma}[Ordered Padding and Disjoint-Tuple Excision]\label{lem:ordered_padding}
-Assume \eqref{eq:hyp_ord} with $k \ge 4\cdot j \cdot j! + h$. Then:
-\begin{enumerate}[label=(\roman*)]
-    \item For every $1 \le j \le h - 1$ and $u \in G$, $R_{j,A}^{\dist}(u) \le 3$ and $\Delta_j(u) \le 4\cdot (j!)^2 = O_j(1)$.
-    \item For every $1 \le t \le \lfloor h/2 \rfloor$, there exists $F \subseteq A$ with $|F| \le 2t$ such that $A' := A \setminus F$ satisfies $R_{t, A'}^{\dist}(u) \le 1$ for all $u \in G$.
-\end{enumerate}
-\end{lemma}
+\section{Proof of Theorem~\ref{thm:T9}}
 
-\begin{proof}
-(i) Four distinct $j$-sets summing to $u$ can be padded by a disjoint $(h-j)$-set $Y \subseteq A$ to give $r_{h,A} \ge 4\cdot h!$, a contradiction; similarly, padding distinct $j$-multisets by $Y$ gives $M \cdot (h!/j!) \le 4\cdot h! - 1$.
-(ii) If two disjoint $t$-collisions $(X_1, Y_1)$ and $(X_2, Y_2)$ existed, padding by a disjoint $(h - 2t)$-set $Z \subseteq A$ would produce four distinct $h$-sets $S_{a,b}$ with equal sum, giving $r_{h,A} \ge 4\cdot h!$. Removing a single collision $F = X_1 \cup Y_1$ ($|F| \le 2t$) eliminates all $t$-collisions.
-\end{proof}
-
-\begin{lemma}[Two-Term Algebraic Dual Certificate]\label{lem:two_term}
-Let $1 \le t \le h - 2$, $m_t := h - t \ge 2$, and $z_* \in \Q_{>0}$. Then
+For \(j\in\{0,1\}\) put \(f_j(z):=\sum_{a\in A_j}z^a\), and define the
+log-window averages
 \[
-P(Z) := \frac{m_t}{m_t - 1} z_* Z^{h-1} - \frac{1}{m_t - 1} z_*^{m_t} Z^t \le Z^h \qquad (\forall Z \ge 0),
+  \mu_j(t):=(2t)f_j(e^{-2t})^2,\qquad
+  \mu_{\mathrm{even}}(t):=\mu_0(t)+\mu_1(t),
 \]
-since $Z^h - P(Z) = Z^t (Z - z_*)^2 \sum_{j=0}^{m_t - 2} \frac{m_t - 1 - j}{m_t - 1} z_*^j Z^{m_t - 2 - j} \ge 0$. Consequently, whenever $\E[Z^{h-1}] \ge (h-1)! - o(1)$ and $\E[Z^t] \le t! + o(1)$, we have $\E[Z^h]/h! \ge c_h(t, z_*) - o(1)$ with optimal value
-\begin{equation}\label{eq:two_term_opt}
-c_h^{\mathrm{opt}}(t) = \frac{1}{h!}\left(\frac{((h-1)!)^{m_t}}{t!}\right)^{\frac{1}{m_t - 1}}
-\end{equation}
-at $z_{\mathrm{opt}} = ((h-1)!/t!)^{1/(m_t - 1)}$, and $z_* = (1 - \eta)z_{\mathrm{opt}}$ loses at most a factor $1 - \frac{m_t}{2}\eta^2$.
-\end{lemma}
+with \(\bar\mu_{\mathrm{even}}\) denoting the average of
+\(\mu_{\mathrm{even}}\) over the log-window \([T_1,T_2]\), \(T_2/T_1=B\).
 
-\begin{proof}[Proof of Theorem~\ref{thm:ordered_rh}]
-Let $Z_\chi := |\widehat{\ind_A}(\chi)|^2/k$ ($\chi \neq 1$). By Parseval and Lemma~\ref{lem:diag_excision}, $\frac{1}{(h!)^2}\E_n[r_{h,A}^2] \ge \lambda_R^2 + c_h \lambda_R - o(1)$ whenever $\E_{\chi \neq 1}[Z_\chi^h]/h! \ge c_h - o(1)$. Comparing with \eqref{eq:upper_M2} yields $\lambda_R^2 - (4 - c_h)\lambda_R + 3(1 - p_0) \le o(1)$, which forces $p_0 \ge p_0^*(h) - o(1)$ where $p_0^*(h) := 1 - (4 - c_h)^2/12 > 0$ as soon as
-\begin{equation}\label{eq:thresh_c}
-c_h > 4 - 2\sqrt{3} \approx 0.53589838.
-\end{equation}
-All rational certificates below are audited in \texttt{Erdos28/paper11/verify\_paper11.py} (zero \texttt{float64}):
-
-\smallskip\noindent\textbf{Case 1: $h \in \{3,4,5,6\}$ ($t = 1$, no excision).}
-Lemma~\ref{lem:two_term} with $t = 1$ gives $c_3 = 2/3$, $c_4 \approx 0.61237$, $c_5 \approx 0.57690$, $c_6 \approx 0.55163$, all strictly above $4 - 2\sqrt{3}$.
-
-\smallskip\noindent\textbf{Case 2: $h \in \{7,8,9,10\}$ (Disjoint-pair Sidon excision).}
-By Lemma~\ref{lem:ordered_padding}(ii) with $t = 2$, removing at most $4$ elements gives $A'$ with $g_2 = 1$, while $g_j \le 3$ for $j \ge 3$. Explicit rational dual polynomials $Q_h(Z) = S_h(Z)^2 \prod_\ell (Z + a_\ell)\prod_m ((Z + b_m)^2 + d_m)$ ($a_\ell, d_m > 0$) in \texttt{verify\_paper11.py} certify
+\begin{proof}[Proof of Theorem~\ref{thm:T9}]
+Suppose \(r_A(2m)\le9\) for all \(m\ge m_0\), and set
+\(\bar p_0:=\overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}})\).  Define the
+signed indicator sequence
+\(\tilde a_n:=\ind_{A_0}(n)-\ind_{A_1}(n)\in\{-1,0,1\}\), its generating
+function \(\tilde f(z):=\sum_{n=0}^{\infty}\tilde a_nz^n=f_0(z)-f_1(z)\), and
+the signed representation function
 \[
-c_7 \approx 0.667789, \quad c_8 \approx 0.637515, \quad c_9 \approx 0.613590, \quad c_{10} \approx 0.594118,
-\]
-all $> 4 - 2\sqrt{3}$. At $h = 7$ without Sidon excision, assuming $R_{7,A} \le 4$ and applying Theorem~\ref{thm:reduction} ($g_2 = g_3 = 2$) with $S(Z) = Z^2 - \frac{3972689}{948144}Z + \frac{527617}{492875}$ gives $c_7 \approx 0.55952063 > 4 - 2\sqrt{3}$ and $p_0^*(7) \approx 0.0135918 > 0$.
-
-\smallskip\noindent\textbf{Case 3: $h \ge 11$ ($t = \lfloor h/2 \rfloor$ and $t = 6$ for $h \ge 19$).}
-By Lemma~\ref{lem:ordered_padding}(ii) with $t = \lfloor h/2 \rfloor$, \texttt{verify\_paper11.py} certifies $c_h \ge 0.71568 > 4 - 2\sqrt{3}$ for all $11 \le h \le 100$ (and $t = 6$ gives $c_h > 0.53801$ for $19 \le h \le 34$). For all $h \ge 101$, setting $m_t = h - t = \lceil h/2 \rceil$, integral comparison of $\sum_{j=t+1}^{h-1} \log j \ge \int_t^{h-1}\log x\,dx$ gives
-\[
-c_h \ge \frac{2}{e}\left(1 - \frac{1}{101}\right)^2\left(1 - \frac{1}{2 \cdot 101^3}\right) > 0.72126 > 4 - 2\sqrt{3},
-\]
-yielding $p_0^*(h) > 0.10$ and $r_{h,G} \ge 4\cdot h!$ for all $h \ge 3$ and $m \ge m_0(h)$.
-\end{proof}
-
-\section{Proof of Theorem~\ref{thm:tiling_c1} (Asymptotic 1-Tilings)}
-
-\begin{proof}[Proof of Theorem~\ref{thm:tiling_c1}]
-Write $A = (2A_0) \sqcup (2A_1 + 1)$ and $f_i(z) := \sum_{a \in A_i} z^a$. Since $r_A(2m+1) = 2$ for $m \ge m_0$, we have $f_0(z)f_1(z) = Q(z)/(1 - z)$ with $Q \in \Z[z]$, $Q(1) = 1$, and $r_A(2m) = r_{A_0}(m) + r_{A_1}(m - 1)$.
-
-\smallskip\noindent\textbf{Part (a) (Unconditional $K = 7$ closure).}
-Setting $\tilde{\mu}_j(e^{-u}) := e^{-u} f_j(e^{-e^{-u}})^2$ and $g(u) := \frac{1}{2}\log \tilde{\mu}_0(e^{-u})$, monotonicity of $f_j(e^{-s})$ and $\tilde{\mu}_0\tilde{\mu}_1 \to 1$ enforce the pointwise Lipschitz law $|g'(u)| \le \frac{1}{2} + O(e^{-u})$ and $|g(u)| \le \log(\sqrt{2}+1) + o(1)$. On the polar arc $|\theta| \le R t$, Poisson--Cauchy gives $\operatorname{Polar}(t, R) \ge \mu_e(t)^2 - O(R^{-1/2}) - o(1)$ where $\mu_e = 2\cosh(2g)$. On the non-polar arc $|\theta| > R t$, $f_0 f_1 = Q/(1-z)$ decouples $A_0$ and $A_1$ up to $O(1/R)$, and applying the Fej\'er high-pass filter $Q_H$ with the Laplace--SOS kernel $K_{\mathrm{ns}}$ ($c_2 = \frac{17401}{16000}$) of \cite{paper6} yields the exact diagonal symbol
-\[
-\frac{H_{\mathrm{diag}}(\omega)}{\pi/\cosh(\pi\omega)} = \frac{149}{3750}\omega^6 - \frac{107}{3000}\omega^4 - \frac{9143}{20000}\omega^2 + \frac{17401}{16000} > 0.3307.
-\]
-Bounding the spectral deficit by the Gaussian envelope $D_{\mathrm{ratio}}(\omega) \le \frac{487}{500}(1 - e^{-0.72\omega^2})$ and charging every sign-crossing of $g(u)$ across $[-0.23, 0.23]$ against the Lipschitz bonus $4\int_0^{0.23}(V(t) - V_{\min})\,dt$ (all four pillars certified in $30$-digit \texttt{mpmath.iv} in \texttt{verify\_tiling\_c1\_uncond.py} with net surplus $+1.240177 > 0$ per crossing, and $V_{\min} = \frac{55861199}{1024000000}$ mechanized in \texttt{SumsetReduction.lean}) yields
-\[
-\overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}}) \ge \frac{V_{\min}}{6} = \frac{55861199}{6144000000} > \frac{1}{110},
-\qquad
-\overline{D}_{\mathrm{Abel}}(E) \ge \frac{55861199}{12288000000} > \frac{1}{220}.
+  \tilde r(m):=[z^m]\tilde f(z)^2
+  =r_{A_0}(m)+r_{A_1}(m)-2r_{A_0,A_1}(m)
+  =r_{A_0}(m)+r_{A_1}(m)-2 \qquad(m\ge m_0).
 \]
 
-\smallskip\noindent\textbf{Part (b) (Balanced Regime~A for $K = 9$).}
-Under $\alpha(r) \to \alpha_0$ and $\overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}}) = 0$, local Karamata Tauberian convergence gives $\operatorname{Cov}_{\mathrm{Abel}}(r_{A_0}(m), r_{A_1}(m-1)) \to 0$. Combining with $c_2 = \frac{17401}{16000}$ and $r_A(2m) \le 8$ outside $2A$ gives $\mu_e^2 + (c_2 - 10)\mu_e + 16 \le 0$ ($\mu_e = \alpha_0 + \alpha_0^{-1}$), which fails whenever
-\[
-\mu_e < \mu_- := \frac{10 - c_2 - \sqrt{(10 - c_2)^2 - 64}}{2} \approx 2.49206867.
-\]
-Solving $\alpha_0 + \alpha_0^{-1} < \mu_-$ yields $\alpha_0 \in (0.50266258,\, 1.98940608) \supseteq (0.50266,\, 1.98941)$, establishing $\limsup_{n\to\infty} r_A(n) \ge 10$.
-\end{proof}
-
-\begin{thebibliography}{9}
-\bibitem{paper6}
-M.~Kuwahara, \emph{Hyperbolic Involution, Exact Laplace--SOS Variance Bounds, and Crest Factors for Real Analytic Series}, repository \texttt{Erdos28/paper6/paper6.tex} (2026).
-
-\bibitem{sumset_lean}
-M.~Kuwahara, \emph{Mechanized Sumset Reduction and Unconditional 1-Tiling Certificates}, \texttt{Erdos28/SumsetReduction.lean} and \texttt{Erdos28/certificates/verify\_tiling\_c1\_uncond.py} (2026).
-
-\bibitem{paper9}
-M.~Kuwahara, \emph{The Laguerre Master Theorem in Finite Abelian Groups}, repository \texttt{Erdos28/paper9/paper9.tex} and \texttt{Erdos28/CyclicLaguerre.lean} (2026).
-\end{thebibliography}
-
-\section{Sharpened $K = 9$ Closure and Four-Radius Elliptic Law for $1$-Tilings}
-
-\begin{theorem}[{Analytic Closure of $\alpha_0 > 5.012403$ for $K = 9$ in $1$-Tilings}]
-\label{thm:t1_tiling}
-Let $A = (2A_0) \cup (2A_1 + 1)$ be an asymptotic $1$-tiling ($r_{A_0,A_1}(m) = 1$
-for $m \ge m_0$) of regular growth $\alpha_0 \alpha_1 = 1$, satisfying
-$1 \le r_A(2m) \le 9$ for $m \ge m_0$. Then
-\[
-  \alpha_0 \;\le\; \alpha_0^{\max} \;=\; 5.012403110363\dots,
-\]
-shrinking the surviving $K = 9$ window from $[2.85, 5.55]$ to $[2.85, 5.012403]$.
-\end{theorem}
-
-\begin{proof}
-For any $r_0, r_1 \ge 0$ with $2 \le r_0 + r_1 \le 8$ and any $w_1 = s^2 \ge 1$,
-the exact identity
-$r_0^2 + w_1 r_1^2 = 10r_0 + (8w_1 + 2)r_1 - (w_1 + 1)r_0 r_1 - 16 - (r_0+r_1-2)(8-r_0-r_1) - (w_1-1)r_1(8-r_0-r_1)$
-coupled with $\E[r_0 r_1] = 1 + o(1)$ and weighted difference-set disjunction
-($\theta_0 + \theta_1 \le 1$, $c_{2B} = 17401/16000$) yields a gap strictly
-negative above the unique root $\alpha_0^{\max}$ of the exact rational quintic
-$256000000\,\alpha_0^5 - 4051168000\,\alpha_0^4 + 20123306801\,\alpha_0^3 - 32876512000\,\alpha_0^2 + 7891168000\,\alpha_0 - 512000000 = 0$
-(verified in \texttt{verify\_quartic\_phase.py}).
-\end{proof}
-
-\begin{theorem}[{Four-Radius Identity and Elliptic Cross-Scale Law}]
-\label{thm:t2_four_radius}
-For any asymptotic $1$-tiling and any $s_1, s_2, s_3, s_4 > 0$,
-\[
-  \frac{1}{2\pi}\int_0^{2\pi} f_0(e^{-s_1+i\theta}) f_1(e^{-s_2+i\theta})
-  \overline{f_0(e^{-s_3+i\theta}) f_1(e^{-s_4+i\theta})}\,d\theta
-  = f_0(e^{-(s_1+s_3)}) f_1(e^{-(s_2+s_4)}) + O(1).
-\]
-Setting $s_1 = s_3 = \kappa s$ and $s_2 = s_4 = s/\kappa$ ($\kappa \ge 1$) yields
-the off-pole elliptic law
-$\frac{1}{2\pi}\int_\Omega Y_0(\kappa s, \theta) Y_1(s/\kappa, \theta)\,d\theta
-= 1 - \frac{2}{\pi\kappa} K(1 - \kappa^{-4}) + o(1)$.
-\end{theorem}
-
-\begin{theorem}[{Non-Existence of Regular Asymptotic $1$-Tilings in $\N$ (Theorem~T4)}]
-\label{thm:t4_nonexistence}
-There exists no pair of subsets $A_0, A_1 \subseteq \N$ satisfying simultaneously:
-\begin{enumerate}
-\item $r_{A_0, A_1}(m) = 1$ for all $m \ge m_0$ (asymptotic $1$-tiling);
-\item $\lim_{r \to 1^-} (1 - r^2) f_0(r^2)^2 = \alpha_0 > 0$ and
-      $\lim_{r \to 1^-} (1 - r^2) f_1(r^2)^2 = \alpha_1 > 0$ (regular growth, with $\alpha_0 \alpha_1 = 1$).
-\end{enumerate}
-In particular, no asymptotic basis $A = (2A_0) \cup (2A_1 + 1)$ with $r_A(2m+1) = 2$
-($m \ge m_0$) and regular growth in $A_0, A_1$ exists for any finite $K < \infty$,
-completely closing $K = 9$ (and all $K < \infty$) for regular $1$-tilings, and
-forcing log-periodic/anticorrelated oscillations in every asymptotic $1$-tiling of $\N$.
-\end{theorem}
-
-\begin{proof}
-Since $r_{A_0, A_1}(m) = 1$ for $m \ge m_0$, both $A_0 \cap A_1$ and
-$D_0 \cap D_1$ are finite ($D_0 \cap D_1 \subseteq [0, m_0 - 1]$). Applying the
-hyperbolic parallelogram law to $g_\pm(z) = f_0(z) \pm \eta f_1(z)$ and
-extracting the $\eta^2$-coefficient in the purely PSD spherical kernel
-$K_{\mathrm{sph}}^{(3)} = K_0 + \frac{3}{34} A_1 - \frac{4}{255} A_3 \succeq 0$
-(where $J(A_1) = -A_1$, $J(A_3) = -A_3$, $\langle \sigma_0, K_{\mathrm{sph}}^{(3)} \sigma_0\rangle = 1$,
-and $\frac{3}{34} I_{A_1} - \frac{4}{255} I_{A_3} = -\frac{1}{16}$) yields
-\[
-  \frac{1}{\log B}\sum_{d \ge 1} \frac{1}{d}\langle \nu_{01,d}, K_{\mathrm{sph}}^{(3)} \nu_{01,d}\rangle
-  = 2\,\E[r_0 r_1] + 4\,\E[r_{A_0, A_1}^2] - \frac{17}{8} + o(1).
-\]
-By Parseval, $\E[r_0 r_1] \le \E[r_{A_0, A_1}^2] = 1 + o(1)$, so the right-hand
-side is at most $2 + 4 - \frac{17}{8} + o(1) = \frac{31}{8} + o(1) = 3.875 + o(1)$.
-On the other hand, by PSD Jensen on $K_{\mathrm{sph}}^{(3)} \succeq 0$ and
-regular growth ($d\bar{\nu}_{01} = 2\sqrt{\alpha_0\alpha_1}\,d\sigma_0 = 2\,d\sigma_0$),
-the left-hand side is at least $4\,\langle \sigma_0, K_{\mathrm{sph}}^{(3)} \sigma_0\rangle = 4$,
-yielding $4 \le \frac{31}{8} + o(1)$, a contradiction (exact margin $-1/8$).
-\end{proof}
-
-\begin{theorem}[{Band-Limited Forced Oscillation for Zero-Regularity $1$-Tilings (Theorem~T5)}]
-\label{thm:t5_bandlimited}
-Let $A_0, A_1 \subseteq \N$ be any asymptotic $1$-tiling ($r_{A_0, A_1}(m) = 1$ for
-$m \ge m_0$) with no regularity assumption and no upper bound $K$. For the
-logarithmic spectral matrix $\mathbf{S}(\omega) \succeq 0$ of $d\alpha_i = \sum_{a \in A_i} a^{-1/2}\delta_{\log a}$
-and the spectral excess $\delta_i := \frac{1}{2\pi}\int_{\omega \neq 0} \Phi_3(\omega) S_{ii}(\omega)\,d\omega \ge 0$,
-we have unconditionally:
-\begin{enumerate}
-\item $\sqrt{\delta_0 \delta_1} \ge 0.01573$ (via $K_{\mathrm{sph}}^{(3)}$) and
-      $\sqrt{\delta_0 \delta_1} \ge 0.02213$ (via $K_{\mathrm{ns}}$);
-\item No pure high-frequency oscillation at $\omega \ge 27.9$ ($K_{\mathrm{sph}}^{(3)}$)
-      or $\omega \ge 19.5$ ($K_{\mathrm{ns}}$) can satisfy the hyperbolic identity
-      (and under Bochner positivity, single modes are excluded for $\omega \ge 12$);
-      under $K = 9$, low frequencies $\omega \le 0.15$ are also excluded, confining
-      any zero-regularity $K = 9$ counterexample to the de~Bruijn band $\omega \in (0.15, 12)$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proposition}[{Exact Mehler--Fock Moments, Single-Mode Closure, and Beta--Mellin Obstructions}]
-\label{prop:t5_zero_reg_cert}
-In the Gamma-$p$ ($p \to \infty$) Beta--Mellin framework with $s = (g_0+g_1)/2$,
-$h = (g_0-g_1)/2$, $S = d_0(s *_\beta s)$, $H = d_0(h *_\beta h)$, $C = d_0(s *_\beta h) = C_0 + C_1$:
-\begin{enumerate}
-\item \emph{(Exact odd-integer moments and Hilbert margin):}
-  The moments $\nu_k := \langle \sigma_0, (4\tau^2)^k K_0 \sigma_0 \rangle$ are exact odd integers
-  $(\nu_0,\dots,\nu_8) = (1,1,3,23,371,10515,461869,28969177,2454072147)$, with
-  $\eta_3^2 = \langle \sigma_0, (1 - f_3)^2 K_0 \sigma_0 \rangle = 341/18496$.
-  For $K_\theta = (1-\theta)K_{\mathrm{sph}}^{(3)} + \theta K_0$, completing the square gives
-  the exact universal margin $\mathrm{NET}(K_{3/5}) \ge 263/8670 > 0.030334$, and a Sturm-certified
-  degree-$4$ majorant $P(x) \ge 1/f_{2/5}(x)$ on $[0,\infty)$ yields
-  $\mathrm{NET}(K_{2/5}) \ge 0.046768381006$ (all certified zero-\texttt{float64} in
-  \texttt{Erdos28/certificates/verify\_tiling\_zero\_reg.py}).
-\item \emph{(Exact single-mode antiphase closure):}
-  Unconditionally, $\E[H^2] \le \E[C^2]$ and $d_0\langle \sigma_0, K_0 \bar{\nu}_h\rangle = \E[C_0^2]$.
-  For any single-mode antiphase perturbation at any frequency $\omega > 0$, all complex Gamma
-  factors cancel identically to
-  \[
-    \Gamma_{\mathrm{sign}}(\omega)
-    = \frac{\overline{\mathcal{M}(0,\omega)}\,\mathcal{M}(2\omega,-\omega)\,\mathcal{M}(\omega,\omega)}{\mathcal{M}(0,2\omega)}
-    = \frac{\sinh(\pi\omega)}{\pi\omega\cosh^2(\pi\omega)} > 0,
-  \]
-  forcing $\E[C_0^2] - \E[C^2] < 0$ and closing $K = 9$ for all single-mode $1$-tilings without regularity.
-\item \emph{(Exact multi-harmonic obstructions):}
-  For general asymmetric multi-harmonic pairs $(g_0, g_1 \ge 0)$ satisfying $g_0 *_\beta g_1 \equiv 1$
-  (equivalently $(\tilde{r}_0 *_{\mathrm{unif}} \tilde{r}_1)(y) \equiv 1$), two pure stability
-  inequalities fail: (i) $V_1/V_0$ can be arbitrarily large (e.g.\ $V_1/V_0 = 625$ even under
-  $2 \le m_0\tilde{r}_0 + m_1\tilde{r}_1 \le 8$), and (ii) $\E[C_0^2] - \E[C^2]$ can be strictly
-  positive ($\approx +0.10\,\operatorname{Var}(S)$) for multi-harmonic profiles.
-\end{enumerate}
-\end{proposition}
-
-\subsection{Cross-Difference Uniqueness, Log-Scale Disjointness, and Orthogonal Pole Splitting}
-\label{subsec:tiling-cross-uniq}
-
-Let $A = 2A_0 \cup (2A_1 + 1) \subseteq \N$ be an asymptotic $1$-tiling, meaning that $r_{A_0, A_1}(m) = 1$ for all $m \ge m_0$, with no regularity assumption on $A_0$ or $A_1$. Define the log-scale counting measures
-\[
-  d\alpha_j(u) := \sum_{\substack{a \in A_j \\ a \ge 1}} a^{-1/2} \delta_{\log a}(u) \qquad (j \in \{0,1\}),
-\]
-their local averages $G_j^{(h)}(x) := \frac{1}{h} \int_x^{x+h} d\alpha_j$ at log-scale $h > 0$, and let $\rho_{01}$ (resp.\ $S(\omega) = \begin{psmallmatrix} S_0(\omega) & S_{01}(\omega) \\ \overline{S_{01}(\omega)} & S_1(\omega) \end{psmallmatrix} \succeq 0$) denote any weak-$*$ limit of the log-windowed cross-correlation (resp.\ spectral density matrix) along windows $[X_1, X_2]$ with $X_2 - X_1 \to \infty$.
-
-\begin{theorem}[Cross-Difference Uniqueness and Log-Scale Disjointness (Theorem~T6)]
-\label{thm:T6}
-Let $A_0, A_1 \subseteq \N$ satisfy $r_{A_0, A_1}(m) = 1$ for all $m \ge m_0$ (with no upper bound on $r_A(2m)$ and no regularity assumption). Then:
-\begin{enumerate}
-  \item \emph{(Cross-hyperbolic law.)} Every $d' \in \Z \setminus \{0\}$ has at most one representation $d' = a - b$ ($a \in A_0, b \in A_1$) with $a + b \ge m_0$. Consequently,
-  \begin{equation}
-  \label{eq:cross-hyp}
-    \int_{-\infty}^{\infty} \frac{d\rho_{01}(\Delta)}{2\cosh(\Delta/2)} = 1,
-    \qquad
-    \int_{-\infty}^{\infty} \frac{d\rho_{01}(\Delta)}{2\sinh(|\Delta|/2)} \le 2.
-  \end{equation}
-  Equivalently, for the probability measure $dP(\Delta) := \frac{d\rho_{01}(\Delta)}{2\cosh(\Delta/2)}$, one has $\E_P[\coth(|\Delta|/2)] \le 2$. Equality holds in the binary de Bruijn tiling $A_0 = \{\sum \epsilon_j 4^j\}$, $A_1 = 2A_0$, where $\max \coth(|\Delta|/2) = 5$.
-
-  \item \emph{(Multiscale log-disjointness.)} Along every limiting log-window,
-  \begin{equation}
-  \label{eq:log-disjoint}
-    \sum_{k=0}^{\infty} \E_x\!\left[G_0^{(2^{-k})}(x)\,G_1^{(2^{-k})}(x)\right] \le 3\sinh\!\left(\tfrac{1}{2}\right),
-    \qquad
-    \int_0^1 \E_x\!\left[G_0^{(h)}(x)\,G_1^{(h)}(x)\right]\frac{dh}{h} \le 4\sinh\!\left(\tfrac{1}{2}\right).
-  \end{equation}
-  In particular, $\lim_{h \to 0^+} \E_x[G_0^{(h)} G_1^{(h)}] = 0$. Every weak-$*$ limiting density $(g_0, g_1) \in L^2_{\mathrm{loc}}(\R)^2$ satisfies $g_0(x) g_1(x) = 0$ almost everywhere. In particular, no regular asymptotic $1$-tiling exists in $\N$ (giving a $K$-free proof of Theorem~\ref{thm:t4_nonexistence}), and every overlapping multi-harmonic solution of $g_0 *_\beta g_1 \equiv 1$ violates~\eqref{eq:cross-hyp}.
-
-  \item \emph{(Exact log-period floor.)} If $\rho_{01}$ is $L$-periodic with $L > 0$, then $R(L) \le 2$, where
-  \[
-    R(L) := \frac{\sum_{n=0}^{\infty} \operatorname{csch}\!\big((n + \frac{1}{2})\frac{L}{2}\big)}{\sum_{n=0}^{\infty} \operatorname{sech}\!\big((n + \frac{1}{2})\frac{L}{2}\big)}.
-  \]
-  Consequently, $L \ge L_{\min} \in [1.228229175,\, 1.228229177]$ ($e^{L_{\min}} > 3.41517$) and the fundamental frequency satisfies $\omega = 2\pi/L \le \omega_{\max} \in [5.115645699,\, 5.115645708]$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-(1) If $a - b = c - e = d'$ with $a, c \in A_0$, $b, e \in A_1$, and $a + e \ge m_0$, then $a + e = c + b$, so uniqueness of $r_{A_0,A_1}$ forces $a = c$ and $b = e$. Writing $\Delta = \log(a/b)$, we have $(a+b)^{-1} = (ab)^{-1/2}(2\cosh(\Delta/2))^{-1}$ and $|a-b|^{-1} = (ab)^{-1/2}(2\sinh(|\Delta|/2))^{-1}$. Summing $(a+b)^{-1}$ over $a+b \in [N_1, N_2]$ gives $1 + o(1)$ since $r_{A_0,A_1}(m) = 1$ ($m \ge m_0$), while summing $|a-b|^{-1}$ over $|a-b| \in [D_1, D_2]$ gives at most $2 + o(1)$, yielding~\eqref{eq:cross-hyp}.
-(2) For any $h > 0$, $\E_x[G_0^{(h)}(x)G_1^{(h)}(x)] = \frac{1}{h}\int_{-h}^{h}(1 - |\Delta|/h)\,d\rho_{01}(\Delta)$. For $\Delta \in [2^{-(m+1)}, 2^{-m}]$ ($m \ge 0$), $\Delta \sum_{k=0}^\infty 2^k (1 - 2^k\Delta)_+ \le \frac{3}{4}\frac{2^{m+1}-1}{2^{m+1}+1} < \frac{3}{4}$, and $2\sinh(\Delta/2)/\Delta \le 2\sinh(1/2)$ on $(0,1]$ yields the dyadic bound; similarly $\int_0^1 h^{-2}(1 - |\Delta|/h)_+\,dh \le \frac{1}{2|\Delta|}\ind_{|\Delta|\le 1}$ yields the continuous bound.
-(3) Decomposing $\R$ into translates of $[0,L)$ gives $I_{\sinh}/I_{\cosh} \ge R(L)$, attained at $u = L/2$; interval certification (\texttt{verify\_tiling\_cross\_uniq.py} \texttt{[V2]}) gives $R(1.228229175) > 2 > R(1.228229177)$.
-\end{proof}
-
-\begin{theorem}[Sharp Universal Oscillation Law for Asymptotic $1$-Tilings (Theorem~T7)]
-\label{thm:T7}
-For every asymptotic $1$-tiling $A_0 \oplus A_1 \approx \N$ (without regularity or upper-bound hypotheses),
-\begin{equation}
-\label{eq:sharp-osc}
-  \frac{1}{2\pi} \int_{\omega \neq 0} \left(1 - \frac{1}{\cosh(\pi\omega)}\right)\big(-\operatorname{Re} S_{01}(\omega)\big)_+ \, d\omega \ge \frac{1}{\pi}.
-\end{equation}
-In particular, $\sigma_0 \sigma_1 \ge \frac{1}{\pi} \approx 0.31831$, where $\sigma_j^2 := \frac{1}{2\pi}\int_{\omega \neq 0} S_j(\omega)\,d\omega$ (sharp in the binary de Bruijn tiling). Moreover, $\widehat{W}_4(\omega) := \sum_{k=0}^{3} \frac{2k+1}{(k+\frac{1}{2})^2 + \omega^2} - \frac{2\pi}{\cosh(\pi\omega)} > 0$ for all $\omega \in \R$ and satisfies $\frac{1}{2\pi}\int_{\R} \widehat{W}_4(\omega)\operatorname{Re} S_{01}(\omega)\,d\omega \le 0$. If $\rho_{01}(0) = 0$, then also $\frac{1}{2\pi}\int_{\omega \neq 0} D(\omega)(-\operatorname{Re} S_{01}(\omega))\,d\omega \le 2$ with $D(\omega) := 2\operatorname{Re}(\psi(\frac{1}{2}+i\omega)-\psi(\frac{1}{2}))$.
-\end{theorem}
-
-\begin{proof}
-For $N \ge 1$, $\sum_{k=0}^{N-1} e^{-(k+1/2)|\Delta|} \le \frac{1}{2\sinh(|\Delta|/2)}$. Writing $K_N(\omega) := \sum_{k=0}^{N-1}\frac{2k+1}{(k+1/2)^2+\omega^2}$ and eliminating the zero-frequency atom $c_{01} = \bar{g}_0\bar{g}_1$ between the two Parseval forms of~\eqref{eq:cross-hyp} gives $\frac{1}{2\pi}\int_{\omega \neq 0}\Phi_N(\omega)(-\operatorname{Re} S_{01}(\omega))\,d\omega \ge \frac{K_N(0)}{\pi} - 2$ with $\Phi_N(\omega) := K_N(\omega) - K_N(0)/\cosh(\pi\omega)$. Since $\pi^2/2 > 4$, $\cosh(\pi\omega) \ge 1 + 4\omega^2 \ge 1 + \omega^2/(k+\frac{1}{2})^2$ gives $0 \le \Phi_N(\omega)/K_N(0) \le 1 - \operatorname{sech}(\pi\omega)$ term-by-term; dividing by $K_N(0) \to \infty$ yields~\eqref{eq:sharp-osc}. Positivity of $\widehat{W}_4$ is certified in \texttt{verify\_tiling\_cross\_uniq.py} \texttt{[V3]}.
-\end{proof}
-
-\begin{theorem}[Zero-Regularity Orthogonal Pole/Off-Pole Splitting and Exact $K_A$ Gram Form (Theorem~T8)]
-\label{thm:T8}
-Let $A = 2A_0 \cup (2A_1 + 1)$ be an asymptotic $1$-tiling satisfying $1 \le r_A(2m) \le 9$ for all $m \ge m_0$, and let $R_h(x)$ denote the log-scale average of $r_A(2m)$ at any fixed smoothing scale $h > 0$. Then:
-\begin{enumerate}
-  \item \emph{(Exact Mellin--Pole identity.)} For every $K > 0$ and $\omega \in \R$,
-  \[
-    \frac{|\Gamma(1 + i\omega)|^2}{\pi} \int_{-K}^{K} \frac{e^{-2\omega \arctan u}}{1 + u^2}\,du
-    = \frac{\sinh(2\omega \arctan K)}{\sinh(\pi\omega)} \xrightarrow{K \to \infty} 1.
-  \]
-  \item \emph{(Orthogonal splitting at $|\theta| = t^{1/2}$.)} Splitting Parseval at $|\theta| = t^{1/2}$ yields $\bar{M}_{2,\mathrm{even}} \ge \E_x[R_h(x)^2] + \bar{\mu}_{\mathrm{even}} + 2 - o(1)$, whence $\operatorname{Var}_x(R_h(x)) \le \frac{9}{4} - (\bar{\mu}_{\mathrm{even}} - \frac{9}{2})^2 \le \frac{9}{4}$ for every fixed $h > 0$.
-  \item \emph{(Exact $K_A$ spectral Gram form.)} For $j \in \{0,1\}$, with $L_k(S_j) := \frac{1}{2\pi}\int_{\R}\frac{2k+1}{(k+1/2)^2+\omega^2}S_j(\omega)\,d\omega$,
-  \[
-    \langle \bar{\nu}_j, K_A \bar{\nu}_j \rangle
-    = \frac{1}{2}\sum_{k=0}^{\infty} L_k(S_j)^2
-    = \iint_{\R^2} G(\omega_1, \omega_2) S_j(\omega_1) S_j(\omega_2)\,\frac{d\omega_1\,d\omega_2}{(2\pi)^2},
-  \]
-  where $G(\omega_1, \omega_2) = \frac{\pi}{\omega_2^2 - \omega_1^2}(\omega_2\tanh(\pi\omega_2) - \omega_1\tanh(\pi\omega_1))$. In particular,
-  \[
-    \bar{M}_{2,0} + \bar{M}_{2,1} \ge \bar{\mu}_{\mathrm{even}} + \left(\sqrt{\langle S_0, G S_0 \rangle} + \sqrt{\langle S_1, G S_1 \rangle}\right)^2 - o(1).
-  \]
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-(1) Substituting $v = \arctan u$ evaluates the integral directly. (2) Since $r_{A_j} \le 9$, Cauchy--Schwarz on $|\theta| \le t^{1/2}$ bounds $\frac{1}{2\pi}\int_{|\theta|\le t^{1/2}}|f_j|^2\,d\theta = O(t^{-1/4}) = o(t^{-1/2})$, so $\Omega = \{|\theta| > t^{1/2}\}$ retains $100\%$ of $f_j(e^{-2t})$ with $\E_\Omega[Y_0 Y_1] \to 0$, while $|\theta| \le t^{1/2}$ captures $\E_x[R_h(x)^2]$ by (1). (3) The exact identity $\frac{4}{(\coth x + \coth y)\sinh x\sinh y} = \frac{4}{\sinh(x+y)} = 8\sum_{k=0}^\infty e^{-(2k+1)(x+y)}$ (certified in \texttt{verify\_tiling\_cross\_uniq.py} \texttt{[V4]}) gives $\langle \bar{\nu}_j, K_A \bar{\nu}_j\rangle = \frac{1}{2}\sum_{k=0}^\infty L_k(S_j)^2 = \langle S_j, G S_j\rangle$, and Cauchy--Schwarz over disjoint $D_0, D_1$ yields the final inequality.
-\end{proof}
-
-\subsection{Unconditional Zero-Regularity Closure of $K = 9$ for All Asymptotic $1$-Tilings}
-\label{subsec:tiling-k9-uncond}
-
-We now close the $K = 9$ problem unconditionally for every asymptotic $1$-tiling in $\N$, with no regularity assumption and with an explicit quantitative tolerance to even-integer exceptions.
-
-\begin{theorem}[Unconditional Closure of $K = 9$ for Asymptotic $1$-Tilings (Theorem~T9)]
-\label{thm:T9}
-Let $A = 2A_0 \cup (2A_1 + 1) \subseteq \N$ be an asymptotic $1$-tiling, meaning that $r_{A_0, A_1}(m) = 1$ for all $m \ge m_0$, with no regularity assumption on $A_0$ or $A_1$. Let $E_{\mathrm{even}} := \{m \in \N : r_A(2m) = 0\}$. If $r_A(2m) \le 9$ for all $m \ge m_0$, then
-\begin{equation}
-\label{eq:T9-holes}
-  \overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}}) \ge \frac{C_{\mathrm{gap}}}{16} > 0.013031 > \frac{1}{77},
-\end{equation}
-where $C_{\mathrm{gap}} \in [0.208498939,\, 0.208498940]$. In particular, every asymptotic $1$-tiling $A \subseteq \N$ with $\overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}}) < \frac{1}{77}$ (hence every asymptotic additive basis of order $2$ which is an asymptotic $1$-tiling) satisfies
-\[
-  \limsup_{n \to \infty} r_A(n) \ge 10.
-\]
-\end{theorem}
-
-\begin{proof}
-Suppose $r_A(2m) \le 9$ for all $m \ge m_0$, and set $\bar{p}_0 := \overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}})$. Define the signed indicator sequence $\tilde{a}_n := \ind_{A_0}(n) - \ind_{A_1}(n) \in \{-1, 0, 1\}$, its generating function $\tilde{f}(z) := \sum_{n=0}^{\infty} \tilde{a}_n z^n = f_0(z) - f_1(z)$, and the signed representation function
-\[
-  \tilde{r}(m) := [z^m]\,\tilde{f}(z)^2 = r_{A_0}(m) + r_{A_1}(m) - 2 r_{A_0, A_1}(m) = r_{A_0}(m) + r_{A_1}(m) - 2 \qquad (m \ge m_0).
-\]
-
-\emph{Step 1 (Finiteness of $A_0 \cap A_1$ and exact $d=0$ term).}
-If $a < b$ both belong to $A_0 \cap A_1$ with $a + b \ge m_0$, then $(a,b)$ and $(b,a)$ yield two distinct representations in $A_0 + A_1$, contradicting $r_{A_0, A_1}(a+b) = 1$. Hence $|A_0 \cap A_1| < \infty$, so $\tilde{a}_n^2 = \ind_{A_0}(n) + \ind_{A_1}(n)$ for all sufficiently large $n$. Thus $\tilde{c}_0(e^{-t}) := \sum_{n=0}^{\infty} \tilde{a}_n^2 e^{-2nt} = f_0(e^{-2t}) + f_1(e^{-2t}) + O(1)$, and since $(2t)f_0(e^{-2t})f_1(e^{-2t}) = 1 + O(t)$, writing $\mu_j(t) := (2t)f_j(e^{-2t})^2$ and $\mu_{\mathrm{even}}(t) := \mu_0(t) + \mu_1(t)$ gives
-\begin{equation}
-\label{eq:T9-diag}
-  (2t)\,\tilde{c}_0(e^{-t})^2 = \mu_{\mathrm{even}}(t) + 2 + O(\sqrt{t}).
+\emph{Step 1 (Finiteness of \(A_0\cap A_1\) and exact \(d=0\) term).}
+If \(a<b\) both belong to \(A_0\cap A_1\) with \(a+b\ge m_0\), then \((a,b)\)
+and \((b,a)\) yield two distinct representations in \(A_0+A_1\), contradicting
+\(r_{A_0,A_1}(a+b)=1\).  Hence \(|A_0\cap A_1|<\infty\), so
+\(\tilde a_n^2=\ind_{A_0}(n)+\ind_{A_1}(n)\) for all sufficiently large \(n\).
+Thus
+\(\tilde c_0(e^{-t}):=\sum_{n=0}^{\infty}\tilde a_n^2e^{-2nt}
+=f_0(e^{-2t})+f_1(e^{-2t})+O(1)\), and since
+\((2t)f_0(e^{-2t})f_1(e^{-2t})=1+O(t)\), we obtain
+\begin{equation}\label{eq:T9-diag}
+  (2t)\,\tilde c_0(e^{-t})^2=\mu_{\mathrm{even}}(t)+2+O(\sqrt t).
 \end{equation}
 
 \emph{Step 2 (Shift invariance and upper bound).}
-Since $f_0(z) f_1(z) = (1-z)^{-1} + P(z)$ ($P \in \Z[z]$), on the circle $z = e^{-t+i\theta}$ we have $\big||f_0^2 + f_1^2|^2 - |f_0^2 + e^{i\theta} f_1^2|^2\big| \le 2|1 - e^{-i\theta}|\,|f_0(z) f_1(z)|^2 = O(|\theta|/(t^2+\theta^2))$, so integrating against $\frac{2t}{2\pi}\,d\theta$ yields $(2t)\sum (r_{A_0}(m)+r_{A_1}(m))^2 e^{-2mt} = (2t)\sum r_A(2m)^2 e^{-2mt} + O(t\log(1/t))$. Outside $2A$, $r_A(2m) \in \{0,2,4,6,8\}$ satisfies $(r_A(2m)-2)(r_A(2m)-8) \le 16\,\ind_{r_A(2m)=0}$, whence expanding $\tilde{r}(m)^2 = (r_{A_0}(m)+r_{A_1}(m))^2 - 4(r_{A_0}(m)+r_{A_1}(m)) + 4$ gives
-\begin{equation}
-\label{eq:T9-lhs}
-  (2t)\sum_{m=0}^{\infty} \tilde{r}(m)^2 e^{-2mt}
-  \le 6\mu_{\mathrm{even}}(t) - 12 + 16\,(2t)\sum_{m \in E_{\mathrm{even}}} e^{-2mt} + O(\sqrt{t}).
+Since \(f_0(z)f_1(z)=(1-z)^{-1}+P(z)\) with \(P\in\Z[z]\), on the circle
+\(z=e^{-t+i\theta}\) we have
+\[
+  \bigl||f_0^2+f_1^2|^2-|f_0^2+e^{i\theta}f_1^2|^2\bigr|
+  \le2|1-e^{-i\theta}|\,|f_0(z)f_1(z)|^2
+  =O\!\left(\frac{|\theta|}{t^2+\theta^2}\right),
+\]
+so integrating against \(\frac{2t}{2\pi}\,d\theta\) yields
+\[
+  (2t)\sum_m(r_{A_0}(m)+r_{A_1}(m))^2e^{-2mt}
+  =(2t)\sum_mr_A(2m)^2e^{-2mt}+O(t\log(1/t)).
+\]
+Outside \(2A\), \(r_A(2m)\in\{0,2,4,6,8\}\) satisfies
+\((r_A(2m)-2)(r_A(2m)-8)\le16\,\ind_{r_A(2m)=0}\), whence expanding
+\(\tilde r(m)^2=(r_{A_0}(m)+r_{A_1}(m))^2-4(r_{A_0}(m)+r_{A_1}(m))+4\)
+gives
+\begin{equation}\label{eq:T9-lhs}
+  (2t)\sum_{m=0}^{\infty}\tilde r(m)^2e^{-2mt}
+  \le6\mu_{\mathrm{even}}(t)-12
+  +16\,(2t)\sum_{m\in E_{\mathrm{even}}}e^{-2mt}+O(\sqrt t).
 \end{equation}
 
-\emph{Step 3 (Exact quadruple identity $(I_1)$ for $\tilde{f}$ and log-averaging).}
-For any real sequence $(\tilde{a}_n)_{n \ge 0}$, the quadruple identity $(I_1)$ holds identically: $(2t)\sum \tilde{r}(m)^2 e^{-2mt} = (2t)\tilde{c}_0(e^{-t})^2 + 2(2t)\sum_{d=1}^\infty \tilde{c}_d(e^{-t})^2$. Since $|\tilde{a}_n| \le \ind_U(n)$ where $U := A_0 \cup A_1$ satisfies $r_U(m) \le 20$ ($m \ge m_0$), we have $|\tilde{c}_d(e^{-t})| \le c_{d,U}(e^{-t})$ pointwise, so tail truncation on $[T_1, T_2]$ ($T_2 = B T_1 \to 0^+$, $B \to \infty$) is $O((\log B)^{-1/2})$ uniformly. Because $K_A(u,v) = 4\int_0^\infty e^{-s(u+v)}\,ds$ is PSD on all signed real measures, Jensen's inequality and Theorem~\ref{thm:T8}(3) applied to $S_{\tilde{h}}^{(B)}(\omega) := (\log B)^{-1}|\widehat{\alpha_0}^{[X_1,X_2]}(\omega) - \widehat{\alpha_1}^{[X_1,X_2]}(\omega)|^2 \ge 0$, combined with~\eqref{eq:T9-diag}, \eqref{eq:T9-lhs}, and $\bar{\mu}_{\mathrm{even}} = 2 + \frac{1}{2\pi}\int_{\R} k_c(\omega) S_{\tilde{h}}^{(B)}(\omega)\,d\omega + o(1)$ ($k_c(\omega) := \pi/\cosh(\pi\omega)$), give
-\begin{equation}
-\label{eq:T9-master}
-  16\,\bar{p}_0 \ge \langle S_{\tilde{h}}^{(B)},\, G S_{\tilde{h}}^{(B)} \rangle
-  - \frac{5}{2\pi}\int_{\R} k_c(\omega) S_{\tilde{h}}^{(B)}(\omega)\,d\omega + 4 - o(1).
+\emph{Step 3 (Exact quadruple identity \((I_1)\) and log-averaging).}
+For any real sequence \((\tilde a_n)_{n\ge0}\), the quadruple identity
+\((I_1)\) of \cite{paper1} holds identically:
+\[
+  (2t)\sum_m\tilde r(m)^2e^{-2mt}
+  =(2t)\tilde c_0(e^{-t})^2
+  +2(2t)\sum_{d=1}^{\infty}\tilde c_d(e^{-t})^2.
+\]
+Since \(|\tilde a_n|\le\ind_U(n)\), where \(U:=A_0\cup A_1\) satisfies
+\(r_U(m)\le20\) for \(m\ge m_0\), we have
+\(|\tilde c_d(e^{-t})|\le c_{d,U}(e^{-t})\) pointwise, so tail truncation on
+\([T_1,T_2]\) (\(T_2=BT_1\to0^+\), \(B\to\infty\)) is
+\(O((\log B)^{-1/2})\) uniformly.  Because
+\(K_A(u,v)=4\int_0^\infty e^{-s(u+v)}\,ds\) is PSD on all signed real
+measures, Jensen's inequality and Lemma~\ref{lem:KA} applied to
+\[
+  S_{\tilde h}^{(B)}(\omega):=(\log B)^{-1}
+  \bigl|\widehat{\alpha_0}^{[X_1,X_2]}(\omega)
+  -\widehat{\alpha_1}^{[X_1,X_2]}(\omega)\bigr|^2\ge0,
+\]
+combined with \eqref{eq:T9-diag}, \eqref{eq:T9-lhs}, and
+\[
+  \bar\mu_{\mathrm{even}}
+  =2+\frac1{2\pi}\int_{\R}k_c(\omega)S_{\tilde h}^{(B)}(\omega)\,d\omega+o(1),
+  \qquad k_c(\omega):=\frac{\pi}{\cosh(\pi\omega)},
+\]
+give
+\begin{equation}\label{eq:T9-master}
+  16\bar p_0\ge\langle S_{\tilde h}^{(B)},GS_{\tilde h}^{(B)}\rangle
+  -\frac5{2\pi}\int_{\R}k_c(\omega)S_{\tilde h}^{(B)}(\omega)\,d\omega
+  +4-o(1).
 \end{equation}
 
 \emph{Step 4 (Three-rational closed-form dual certificate).}
-Write $r(\omega) := \operatorname{Re} S_{01}^{(B)}(\omega) = r_+(\omega) - r_-(\omega)$ ($r_\pm \ge 0$). Since $S_0^{(B)} + S_1^{(B)} \ge 2|r| = 2(r_+ + r_-)$, we have $S_{\tilde{h}}^{(B)} = 4 r_- + s_{\mathrm{ex}}$ with $s_{\mathrm{ex}} \ge 0$. Choose the two-atom test measure $v = a\,\delta_0 + b\,\delta_4$ with
+Write \(r(\omega):=\operatorname{Re}S_{01}^{(B)}(\omega)=r_+(\omega)-r_-(\omega)\)
+with \(r_\pm\ge0\), where \(S_{01}^{(B)}\) is the cross-spectral density of
+the log-windowed measures.  Since
+\(S_0^{(B)}+S_1^{(B)}\ge2|r|=2(r_++r_-)\), we have
+\(S_{\tilde h}^{(B)}=4r_-+s_{\mathrm{ex}}\) with \(s_{\mathrm{ex}}\ge0\).
+Set
 \[
-  a := \frac{343}{500}, \qquad b := \frac{279}{200}, \qquad \lambda_2 := \frac{15}{4},
-  \qquad \lambda_1 := \frac{\lambda_2 K_{12}(0)}{\pi} = \frac{15}{4\pi}\cdot\frac{2977423552}{334639305}.
+  K_{12}(\omega):=\sum_{k=0}^{11}\frac{2k+1}{(k+\frac12)^2+\omega^2},
+  \qquad
+  \Phi_{12}(\omega):=K_{12}(\omega)-\frac{K_{12}(0)}{\cosh(\pi\omega)}.
 \]
-Using $\langle S_{\tilde{h}}^{(B)}, G S_{\tilde{h}}^{(B)} \rangle \ge 2\langle v, G S_{\tilde{h}}^{(B)} \rangle - \langle v, G v \rangle$ together with $\frac{1}{2\pi}\int k_c r = 1 + o(1)$ and $\frac{1}{2\pi}\int K_{12} r \le 2 + o(1)$ (Theorem~\ref{thm:T6}(1)) yields
-\begin{equation}
-\label{eq:T9-dual}
-  16\,\bar{p}_0 \ge C_{\mathrm{gap}} + \frac{1}{2\pi}\int_{\R}
-  \Big[ F_s(\omega)\,s_{\mathrm{ex}}(\omega) + F_p(\omega)\,r_+(\omega) + F_m(\omega)\,r_-(\omega) \Big]\,d\omega - o(1),
+Since \(\cosh(\pi\omega)\ge1+4\omega^2\) (as \(\pi^2/2>4\)) and
+\(K_{12}(\omega)\ge K_{12}(0)/(1+4\omega^2)\), we have
+\(\Phi_{12}\ge0\).  Choose the two-atom test measure
+\(v=a\,\delta_0+b\,\delta_4\) with
+\[
+  a:=\frac{343}{500},\qquad b:=\frac{279}{200},\qquad
+  \lambda_2:=\frac{15}{4},\qquad
+  \lambda_1:=\frac{\lambda_2K_{12}(0)}{\pi}
+  =\frac{15}{4\pi}\cdot\frac{2977423552}{334639305}.
+\]
+Using
+\(\langle S_{\tilde h}^{(B)},GS_{\tilde h}^{(B)}\rangle
+\ge2\langle v,GS_{\tilde h}^{(B)}\rangle-\langle v,Gv\rangle\)
+together with \(\frac1{2\pi}\int k_cr=1+o(1)\) and
+\(\frac1{2\pi}\int K_{12}r\le2+o(1)\) (Theorem~\ref{thm:T6}(1)) yields
+\begin{equation}\label{eq:T9-dual}
+  16\bar p_0\ge C_{\mathrm{gap}}+\frac1{2\pi}\int_{\R}
+  \bigl[F_s(\omega)s_{\mathrm{ex}}(\omega)
+  +F_p(\omega)r_+(\omega)+F_m(\omega)r_-(\omega)\bigr]\,d\omega-o(1),
 \end{equation}
-where $C_{\mathrm{gap}} := 4 - (a^2 G(0,0) + 2ab G(0,4) + b^2 G(4,4)) + \lambda_1 - 2\lambda_2$, $F_s(\omega) := 2(a G(0,\omega) + b G(4,\omega)) - 5 k_c(\omega)$, $F_p(\omega) := \frac{15}{4}\Phi_{12}(\omega) \ge 0$, and $F_m(\omega) := 4 F_s(\omega) - F_p(\omega)$. All four pillars ($C_{\mathrm{gap}} > 0.2084$, $F_p \ge 0$, $F_s, F_m > 0$ on $[0, 20]$ in $230$ monotone boxes, and analytic tail on $[20, \infty)$) are certified zero-\texttt{float64} in \texttt{Erdos28/certificates/verify\_tiling\_k9\_uncond.py} (\texttt{Fraction} + \texttt{mpmath.iv} at $40$ dps), giving $16\bar{p}_0 \ge C_{\mathrm{gap}} - o(1)$ and proving~\eqref{eq:T9-holes}.
+where
+\[
+  C_{\mathrm{gap}}:=4-(a^2G(0,0)+2abG(0,4)+b^2G(4,4))+\lambda_1-2\lambda_2,
+\]
+\begin{align*}
+  F_s(\omega)&:=2(aG(0,\omega)+bG(4,\omega))-5k_c(\omega),
+  & F_p(\omega)&:=\frac{15}{4}\Phi_{12}(\omega)\ge0,\\
+  F_m(\omega)&:=4F_s(\omega)-F_p(\omega).
+\end{align*}
+All four pillars (\(C_{\mathrm{gap}}>0.2084\), \(F_p\ge0\),
+\(F_s,F_m>0\) on \([0,20]\) in \(230\) monotone boxes, and the analytic tail on
+\([20,\infty)\)) are certified zero-\texttt{float64} in
+\texttt{Erdos28/certificates/}
+(\texttt{verify\_tiling\_k9\_uncond.py};
+\texttt{Fraction} and \texttt{mpmath.iv} at \(40\) dps), giving
+\(16\bar p_0\ge C_{\mathrm{gap}}-o(1)\) and proving \eqref{eq:T9-holes}.
 \end{proof}
+
+\section{Certification}
+
+The two numerical inputs are certified without IEEE-754 arithmetic.  The
+period floor \(L_{\min}\), the positivity of \(\widehat W_4\), and the exact
+kernel identity of Lemma~\ref{lem:KA} are checked in
+\texttt{verify\_tiling\_cross\_uniq.py} (\texttt{[V2]}--\texttt{[V4]},
+\texttt{Fraction}/\texttt{SymPy} \texttt{QQ} with \texttt{mpmath.iv} at
+\(40\) dps).  The four pillars of Theorem~\ref{thm:T9} are checked in
+\texttt{verify\_tiling\_k9\_uncond.py} (\texttt{[T9-1]}--\texttt{[T9-4]},
+\texttt{Fraction} with \texttt{mpmath.iv} at \(40\) dps).  Both scripts exit
+successfully and print explicit rational or interval witnesses for every
+constant appearing in \eqref{eq:T9-holes} and in the proof of
+Theorem~\ref{thm:T9}.
+
+\begin{thebibliography}{9}
+\bibitem{paper1}
+M.~Kuwahara,
+\emph{An unconditional lower bound \(\limsup r_A(n)\ge8\) for asymptotic
+additive bases of order \(2\)},
+repository \texttt{Erdos28/paper/main.tex} (2026),
+\url{https://github.com/pxawtyy/math}.
+
+\bibitem{paper6}
+M.~Kuwahara,
+\emph{A hyperbolic involution, purely positive semidefinite linear variance
+bounds for additive bases, and a universal \(H^4(\mathbb{D})\) obstruction},
+repository \texttt{Erdos28/paper6/paper6.tex} (2026),
+\url{https://github.com/pxawtyy/math}.
+\end{thebibliography}
 
 \end{document}
