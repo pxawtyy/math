@@ -217,26 +217,6 @@ whether $c_{\mathrm{sph}}^{(\infty)} < 8 - 4\sqrt{3}$ remains open, and the
 numerical value $\approx 1.070744$ above is evidence only, not a bound.
 \end{remark}
 
-\begin{corollary}[Degree-6 Copositive Kernel]\label{cor:deg6copositive}
-For the degree-$6$ kernel
-$M_{\mathrm{deg6}} := K_0 - \frac14 A_1 - \frac1{10} A_{3a} - 3A_{3b}$
-with diagonal symbol
-$f_M(\omega) = \frac{37}{32} - \frac{1339}{1800}\omega^2
-+ \frac{11}{90}\omega^4 - \frac{2}{225}\omega^6$,
-the certificate in \texttt{verify\_deg6\_copositive.py} (exact
-$\mathbf{Q}$ Gram matrix $P=QQ^{\mathsf T}\succeq0$, Peano nodal
-inequalities for a spline minorant $P_{\mathrm{cont}}\le M_{\mathrm{deg6}}$,
-and $H_* > L$ on $[0,\infty)$, all in \texttt{mpmath.iv}) applies the
-spectral criterion of paper1 with $(a-f_M(\omega),\,b(1-\bar D(E)))$ in
-place of $(A+4\omega^2,\,C)$: with $(a,b)=(6,8)$ and
-$\alpha=\frac{2449}{1000}$ ($\alpha^2<6$), every $A\subseteq\N$ with
-$\bar D_{\mathrm{Abel}}(E)<\frac14$ satisfies
-$\limsup_{n\to\infty} r_A(n)\ge6$; with $(a,b)=(8,12)$ and
-$\alpha=\frac{173}{50}$ ($\alpha^2<12\cdot\frac{424}{425}$), every
-$A\subseteq\N$ with $\bar D_{\mathrm{Abel}}(E)<\frac1{425}$ satisfies
-$\limsup_{n\to\infty} r_A(n)\ge8$.
-\end{corollary}
-
 \begin{corollary}[S\'andor's Constant, All Critical Intervals, and Purely PSD $\limsup r_A \ge 8$]\label{cor:sandor}
 Let $c_* := \frac{17401}{16000}$ and assume $\bar{\mu} \ge \frac{7}{50}$
 (the absorption floor of Lemma~\ref{lem:absorption}; it holds in particular
@@ -658,5 +638,45 @@ exact rational SOS, and all rational inequalities of Corollary~\ref{cor:sandor},
 Theorem~\ref{thm:H4}, and Theorem~\ref{thm:even}---is formally verified in the
 Lean~4 module \texttt{HyperbolicHierarchy.lean} (under \texttt{Erdos28/},
 Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}).
+
+\appendix
+\section{The degree-$6$ copositive kernel}\label{app:deg6copositive}
+
+This appendix records a copositive companion to Theorem~\ref{thm:2B}.  It is
+kept out of the main text, whose certificates are over $\Q$, because its
+verification uses interval arithmetic in \texttt{mpmath.iv} (25 decimal
+digits, no binary64 and no \texttt{numpy}) applied to the data file
+\texttt{cert\_deg6\_N120.json}; the independent verifier is
+\texttt{verify\_deg6\_copositive.py} (under \texttt{Erdos28/certificates/}).
+For the kernel $M_{\mathrm{deg6}}$ below the verifier certifies the exact
+Gram factorisation $P=QQ^{\mathsf T}\succeq0$ in integers, the nodal Peano
+inequalities for a spline minorant $P_{\mathrm{cont}}\le M_{\mathrm{deg6}}$,
+the inequality $H_*>L$ on $[0,\infty)$ for the normalised profile, and the
+spectral inequality
+$2\alpha\widehat{L}(\omega)\ge (a-f_M(\omega))\pi/\cosh(\pi\omega)$ for all
+$\omega\in\R$, for the two pairs $(a,\alpha)$ below.
+
+\begin{corollary}[Degree-6 Copositive Kernel]\label{cor:deg6copositive}
+For the degree-$6$ kernel
+$M_{\mathrm{deg6}} := K_0 - \frac14 A_1 - \frac1{10} A_{3a} - 3A_{3b}$
+with diagonal symbol
+$f_M(\omega) = \frac{37}{32} - \frac{1339}{1800}\omega^2
++ \frac{11}{90}\omega^4 - \frac{2}{225}\omega^6$,
+the certificate in \texttt{verify\_deg6\_copositive.py} (exact
+$\mathbf{Q}$ Gram matrix $P=QQ^{\mathsf T}\succeq0$, Peano nodal
+inequalities for a spline minorant $P_{\mathrm{cont}}\le M_{\mathrm{deg6}}$,
+$H_* > L$ on $[0,\infty)$, and the spectral inequality above, all in
+\texttt{mpmath.iv}, with \texttt{cert\_deg6\_N120.json} as data) applies the
+spectral criterion of paper1 with $(a-f_M(\omega),\,b(1-\bar D(E)))$ in
+place of $(A+4\omega^2,\,C)$: with $(a,b)=(6,8)$ and
+$\alpha=\frac{2449}{1000}$ ($\alpha^2<6$), i.e.\ $K=5$ and $p_0=\frac14$,
+every $A\subseteq\N$ with
+$\bar D_{\mathrm{Abel}}(E)<\frac14$ satisfies
+$\limsup_{n\to\infty} r_A(n)\ge6$; with $(a,b)=(8,12)$ and
+$\alpha=\frac{173}{50}$ ($\alpha^2<12\cdot\frac{424}{425}$), i.e.\ $K=7$ and
+$p_0=\frac1{425}$, every
+$A\subseteq\N$ with $\bar D_{\mathrm{Abel}}(E)<\frac1{425}$ satisfies
+$\limsup_{n\to\infty} r_A(n)\ge8$.
+\end{corollary}
 
 \end{document}
