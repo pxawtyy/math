@@ -50,7 +50,7 @@ Let $p\ge3$ be prime, let $\F=\Fp$, let $M\ge1$ with $p\nmid M$, and let $\eps:\
 f(x)^2+\sum_{n\ge0}\eps(n\bmod M)\,a_nx^{2n}=R(x),
 \qquad R(x)=\frac{c}{1-x}+P(x),\quad c\ne0,\quad P\in\F[x].
 \]
-We prove that $f$ is transcendental whenever $\eps$ is nowhere zero. For $M$ odd and $\eps$ nowhere zero we prove that the family $\{f(x^u):u\ge1,\ \gcd(u,2Mp)=1\}$ is algebraically independent over $\F(x)$ and that $f$ is not $k$-Mahler for any integer $k\ge2$ with $\gcd(k,M)=1$. For $M=2$ we treat \emph{all} nonzero $\eps$, including mixed zeros: we give exact closed scalar Mahler equations for the even and odd parts, prove transcendence, algebraic independence, non-$k$-Mahlerianity for every $k\ge2$, and full Hasse--Schmidt hypertranscendence (for both mixed-zero and nowhere-zero patterns). For $M=3$ we treat all seven nonzero patterns ($p\ge5$). We show that $p\nmid M$ is necessary: for $p=3$, $M=3$, $\eps=(0,0,1)$ the solution is $(1-x)^{-1/2}$. For the free $2A$ system over $\F_3$ we classify the transition matrices of spectral radius $\sqrt3$, report an exhaustive search over all associated automata, and exhibit a dense eventually periodic $\{0,1\}$ solution of minimal period $16$. Finally, for general even periods $M=2m\ge4$ ($p\nmid M$) we establish universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$, universal $2$-primary $\sigma$-generation (closing all $M=2^a$), universal ramification survival ($\Sigma_{\mathrm{bad}}=\emptyset$), and a unified two-step Fourier-orbit and Vosper criterion closing $\sigma$-generation for all binary masks of minimal period $2m$ when $m$ is a safe prime, $m\le29$ is prime, $4p>m+1$, or $m\in\{9,15,21,25,35,49\}$.
+We prove that $f$ is transcendental whenever $\eps$ is nowhere zero. For $M$ odd and $\eps$ nowhere zero we prove that the family $\{f(x^u):u\ge1,\ \gcd(u,2Mp)=1\}$ is algebraically independent over $\F(x)$ and that $f$ is not $k$-Mahler for any integer $k\ge2$ with $\gcd(k,M)=1$. For $M=2$ we treat \emph{all} nonzero $\eps$, including mixed zeros: we give exact closed scalar Mahler equations for the even and odd parts, prove transcendence, algebraic independence, non-$k$-Mahlerianity for every $k\ge2$, and full Hasse--Schmidt hypertranscendence (for both mixed-zero and nowhere-zero patterns). For $M=3$ we treat all seven nonzero patterns ($p\ge5$). We show that $p\nmid M$ is necessary: for $p=3$, $M=3$, $\eps=(0,0,1)$ the solution is $(1-x)^{-1/2}$. For the free $2A$ system over $\F_3$ we classify the transition matrices of spectral radius $\sqrt3$, report an exhaustive search over all associated automata, and exhibit a dense eventually periodic $\{0,1\}$ solution of minimal period $16$. Finally, for general even periods $M=2m\ge4$ ($p\nmid M$) we establish universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$, universal $2$-primary $\sigma$-generation (closing all $M=2^a$), universal ramification survival ($\Sigma_{\mathrm{bad}}=\emptyset$), and a unified two-step Fourier-orbit and Vosper criterion closing $\sigma$-generation for all binary masks of minimal period $2m$ when $m$ is a safe prime, $m\le29$ is prime, $4p>m+1$, or $m\in\{9,15,21,25,35,49\}$. Theorems M14--M19 further give full algebraic independence in Case~I (dropping $\gcd(u,M)=1$), explicit unconditional Case~II families with $M-2$ zeros, infinite transcendence degree under $c_{2j+1}\ne0$, complete closure of all $15$ binary masks of period $4$, and non-$k$-Mahlerianity for every $k\ne2^ap^b$ ($a\ge1$); the Jacobi criterion (M11-Jacobi) covers general masks with index $e<m^{1/4}+\frac32$.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B85, 11J81, 11J85, 12H10}
@@ -159,7 +159,7 @@ Table~\ref{tab:status} summarises the state of the art established in this paper
 \begin{table}[ht]
 \centering
 \small
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}p{0.27\textwidth}p{0.13\textwidth}p{0.21\textwidth}p{0.15\textwidth}p{0.10\textwidth}@{}}
 \hline
 Regime ($p\ge3$, $R=c/(1-x)+P$) & Transc. & Alg.\ ind. & non-$k$-Mahler & Hypertransc.\\
 \hline
@@ -167,7 +167,8 @@ $M$ odd, $p\nmid M$, $\eps$ nowhere zero & Thm~\ref{thm:G} & Thm~\ref{thm:A} & $
 $M=2$, mixed zeros & Thm~\ref{thm:B} & Thm~\ref{thm:B} & all $k\ge2$ & Thm~\ref{thm:Bhs}\\
 $M=2$, $\eps_0\eps_1\ne0$ & Thm~\ref{thm:G} & Thm~\ref{thm:B} & all $k\ge2$ & Thm~\ref{thm:m2_nonzero_inductive}\\
 $M=3$, all $7$ patterns ($p\ge5$) & Thm~\ref{thm:C} & Thm~\ref{thm:C} & $\gcd(k,3)=1$ & open\\
-$M$ even $\ge4$, $\eps$ nowhere zero & Thm~\ref{thm:G} & \S\ref{sec:even_closure} (partial) & $k=p^b$ & open\\
+$M=4$, all $15$ binary masks ($p\ge5$, $R=\frac{1}{1-x}$; $11/15$ for all $p\ge3$, all $R$) & Thms~\ref{thm:m18_four}, \ref{thm:m19_four_binary} & weight $1,2_{\text{ant}},4$ full; others $\infty$ tr.deg. & all $k\ne2^ap^b$ ($a\ge1$) & open\\
+$M=2m\ge4$, $p\nmid M$ (general) & Thm~\ref{thm:G}; \S\ref{sec:even_closure} & Case~I (Cor~\ref{cor:m14_case_one}); Case~II (Thms~\ref{thm:m15_cofinite}, \ref{thm:m16_full}, \ref{thm:m17_rank}) & $k\ne2^ap^b$ ($a\ge1$) under~\eqref{eq:m15_odd} & open\\
 $p\mid M$, mixed zeros & Thm~\ref{thm:D} & --- & --- & ---\\
 \hline
 \end{tabular}
@@ -831,7 +832,7 @@ Take $p=29$, $m=7$, $\zeta=16\in\F_{29}$ of order~$7$, $\eps_n=(-\zeta)^n$ (mini
 \end{example}
 
 \begin{theorem}[Exact transcendence degrees for character masks $\eps_n = \eta^n$, all odd $m \ge 3$]\label{thm:a3_composite}
-Let $p \ge 3$ be prime, $k = \mathbb{F}_p$, $m \ge 3$ be \emph{any} odd integer (prime
+Let $p \ge 3$ be prime, $k = \overline{\mathbb{F}}_p$, $m \ge 3$ be \emph{any} odd integer (prime
 or composite) with $p \nmid 2m$, $\xi \in k^\times$ a primitive $2m$-th root of
 unity, $\omega := \xi^2$, and $\eta \in \{\omega, -\omega\}$. Let $f \in k[[x]]$
 solve $f(x)^2 + f(\eta x^2) = R(x)$ with $R$ as in~\eqref{eq:R}. Setting
@@ -1439,7 +1440,7 @@ Theorem~\ref{thm:m14_scalar} therefore applies.
 \label{cor:m14_antipodal}
 Let $M = 2m$ with $p \nmid M$ ($p \ge 3$), $\xi \in k^\times$ a primitive
 $M$-th root of unity, and let $f \in k[[x]]$ be a transcendental solution
-of~\eqref{eq:R} with periodic mask $\varepsilon \in k^M$ satisfying
+of~\eqref{eq:main} with periodic mask $\varepsilon \in k^M$ satisfying
 $\emptyset \ne \operatorname{supp}(\varepsilon) \subseteq \{r, r+m\}$ for some
 $r \in \mathbb{Z}/M\mathbb{Z}$. Then $\{f(x^u) : u \ge 1,\ \gcd(u, 2p) = 1\}$
 is algebraically independent over $k(x)$.
@@ -2679,6 +2680,199 @@ In every case $\mathcal{R}_p \cap (-\mathcal{R}_p) = \emptyset$,
 contradicting Lemma~\ref{lem:m18_opposite_ratio}.
 \end{proof}
 
+\subsection{Complete closure of period-four binary masks and non-$k$-Mahlerianity (Theorem~M19)}
+\label{subsec:m19}
+
+Retain $M = 4$, $p \ge 3$, $k = \overline{\mathbb{F}}_p$, $i := \xi$ ($i^2 = -1$),
+and $R$ as in~\eqref{eq:R}. Put $y_j(x) := f(i^j x)$ ($j \in \mathbb{Z}/4\mathbb{Z}$),
+$U_+(x) := \sum_{j=0}^3 c_j y_j(x)$, $U_-(x) := \sum_{j=0}^3 c_{j-2} y_j(x)$,
+$E := K(y_0, y_1, y_2, y_3)$, and $H := K(U_+, U_-) \subseteq E$.
+By~\eqref{eq:m9_twists},
+\begin{equation}\label{eq:m19_quad}
+  y_0^2 = R(x) - U_+(x^2),\quad
+  y_2^2 = R(-x) - U_+(x^2),\quad
+  y_1^2 = R(ix) - U_-(x^2),\quad
+  y_3^2 = R(-ix) - U_-(x^2),
+\end{equation}
+and Fourier inversion on $\varepsilon = (\varepsilon_0, \varepsilon_1, \varepsilon_2, \varepsilon_3) \in k^4$ gives
+\begin{align}
+  U_+ + U_- &= \frac{\varepsilon_0 + \varepsilon_2}{2}(y_0 + y_2)
+             + \frac{\varepsilon_0 - \varepsilon_2}{2}(y_1 + y_3), \label{eq:m19_sum}\\
+  U_+ - U_- &= \frac{\varepsilon_1 + \varepsilon_3}{2}(y_0 - y_2)
+             - i\,\frac{\varepsilon_1 - \varepsilon_3}{2}(y_1 - y_3). \label{eq:m19_diff}
+\end{align}
+
+\begin{theorem}[Weight-three and adjacent weight-two masks of period four, Theorem~M19]
+\label{thm:m19_four_binary}
+Let $p \ge 3$ be any odd prime (including $p = 3$), $M = 4$, and $R$ as in~\eqref{eq:R}.
+\begin{enumerate}
+\item[\rm(a)] \emph{(Weight-$3$ and antipodal-equal masks.)}
+  Suppose $\varepsilon \in k^4$ satisfies any of the four conditions
+  \textup{(i)} $\varepsilon_0 = \varepsilon_2 \ne 0$, $\varepsilon_1 \ne \varepsilon_3$;
+  \textup{(ii)} $\varepsilon_0 = -\varepsilon_2 \ne 0$, $\varepsilon_1 \ne -\varepsilon_3$;
+  \textup{(iii)} $\varepsilon_1 = \varepsilon_3 \ne 0$, $\varepsilon_0 \ne \varepsilon_2$; or
+  \textup{(iv)} $\varepsilon_1 = -\varepsilon_3 \ne 0$, $\varepsilon_0 \ne -\varepsilon_2$
+  (in particular, all four binary masks of weight $3$). Then $E = H$,
+  $\sigma(H) \subseteq H$, and every solution $f \in k[[x]]$ of~\eqref{eq:main}
+  is transcendental over $K = k(x)$. Moreover, in cases~\textup{(i)} and~\textup{(iii)}
+  (hence for all four binary weight-$3$ masks), $c_1, c_3 \ne 0$, so
+  Theorem~\ref{thm:m15_cofinite} and Corollary~\ref{cor:m15_infinite} apply.
+\item[\rm(b)] \emph{(Adjacent weight-$2$ masks.)}
+  Suppose $\varepsilon \in k^4$ is any cyclic rotation of $(a, a, 0, 0)$ with
+  $a \in k^\times$ (in particular, any of the four adjacent binary masks of
+  weight $2$). Then every solution $f \in k[[x]]$ of~\eqref{eq:main} is
+  transcendental over $K$, and $c_1, c_3 \ne 0$, so
+  Theorem~\ref{thm:m15_cofinite} and Corollary~\ref{cor:m15_infinite} apply.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $\Delta_0 := R(x) - R(-x) \in K^\times$ and
+$\Delta_1 := R(ix) - R(-ix) \in K^\times$ (nonzero as $p \ne 2$).
+
+\emph{Proof of~\rm(a).}
+In case~(i),~\eqref{eq:m19_sum} gives $U_+ + U_- = \varepsilon_0(y_0 + y_2) \in H$,
+so $y_0 + y_2 \in H$. From $y_0^2 - y_2^2 = \Delta_0 \in K^\times$, we get
+$y_0 + y_2 \ne 0$ and $y_0 - y_2 = \Delta_0/(y_0 + y_2) \in H$, whence
+$y_0, y_2 \in H$ ($p \ne 2$). Substituting $y_0 - y_2 \in H$ into~\eqref{eq:m19_diff}
+gives $-i\frac{\varepsilon_1 - \varepsilon_3}{2}(y_1 - y_3) \in H$, hence
+$y_1 - y_3 \in H^\times$, $y_1 + y_3 = \Delta_1/(y_1 - y_3) \in H$, and
+$y_1, y_3 \in H$. Cases~(ii)--(iv) are identical upon swapping the roles of
+\eqref{eq:m19_sum} and~\eqref{eq:m19_diff}. Thus $E = H$ identically, and
+\eqref{eq:m19_quad} gives $U_+(x^2), U_-(x^2) \in H$, i.e.\ $\sigma(H) \subseteq H$.
+If $f$ were algebraic over $K$, then $H/K$ would be finite and separable (as
+$H \subseteq k((x))$ is linearly disjoint from $K^{1/p}$ over $K$), hence
+unramified over $x = 1$ by Lemma~\ref{lem:nonram}. Yet Lemma~\ref{lem:isolated_pole}
+produces a valuation $v$ over $x = 1$ (normalized by $v(x-1) = 1$) with
+$v(y_0) = -1/2 \notin \mathbb{Z}$, a contradiction. Finally, in cases~(i)
+and~(iii), $4c_1 = (\varepsilon_0 - \varepsilon_2) + i(\varepsilon_3 - \varepsilon_1)$
+and $4c_3 = (\varepsilon_0 - \varepsilon_2) - i(\varepsilon_3 - \varepsilon_1)$
+are nonzero (in particular $c_1, c_3 \in \{\pm\frac14, \pm\frac{i}{4}\}$ for
+binary weight-$3$ masks), verifying~\eqref{eq:m15_odd}.
+
+\emph{Proof of~\rm(b).}
+Replacing $f$ by $a^{-1} f$ and $R$ by $a^{-2} R$ (which preserves~\eqref{eq:R}),
+we may assume $a = 1$. Across all four cyclic rotations of $(1, 1, 0, 0)$, the
+DFT satisfies $c_0 = \frac12$, $c_2 = 0$, and
+$c_1, c_3 \in \bigl\{\frac{\pm 1 \pm i}{4}\bigr\} \subset k^\times$ with
+\[
+  c_1^2 - c_3^2 = \pm\frac{i}{4} \ne 0,
+  \qquad
+  c_1 \delta_1 + c_3 \delta_3,\; c_3 \delta_1 + c_1 \delta_3
+  \in \left\{\pm\frac12,\, \pm\frac{i}{2}\right\} \subset k^\times
+  \quad (\forall\, \delta_1, \delta_3 \in \{\pm 1\}).
+\]
+Thus $U_+ = \frac12 y_0 + c_1 y_1 + c_3 y_3$ and
+$U_- = \frac12 y_2 + c_3 y_1 + c_1 y_3$, and~\eqref{eq:m15_odd} holds.
+
+Suppose for contradiction that $f$ is algebraic over $K$, so $E/K$ and $H/K$
+are finite separable extensions. Fix a valuation $v$ over $x = 1$ with local
+parameter $q$ ($q^8 = 1 - x$, $v(q) = 1$), and write
+$y_{j,t} := y_j(x^{2^t})$, $U_{\pm,t} := U_\pm(x^{2^t})$. By finiteness of
+$E/K$ and unramifiedness of $x \mapsto x^{2^t}$ at $x = 1$ ($p \ne 2$),
+$P_t := \max_j \{0, -v(y_{j,t})\}$ is uniformly bounded over $t \ge 0$. Since
+$R(x^{2^t}) = c\,2^{-t} q^{-8} + O(1)$ and $R(i^s x^{2^t}) = O(1)$ ($s \ne 0$),
+contraction $P_t \le \frac12\max\{8, P_{t+1}\}$ yields $P_t \le 4$ for all
+$t \ge 0$. Hence $y_{0,t} = L_t q^{-4} + O(1)$ ($L_t^2 = c\,2^{-t} \ne 0$),
+$v(y_{j,t}) \ge -2$ ($j = 1, 2, 3$), and therefore
+$U_{+,t} = \frac12 L_t q^{-4} + O(q^{-2})$, forcing
+$y_{2,t} = D_t q^{-2} + O(1)$ with $D_t^2 = -\frac12 L_{t+1} \ne 0$.
+
+Now put $Q_t := \max\{0, -v(y_{1,t}), -v(y_{3,t})\} \le 2$. From
+$U_{-,t} = \frac12 y_{2,t} + c_3 y_{1,t} + c_1 y_{3,t}$ we get
+$-v(U_{-,t}) \le \max\{2, Q_t\} = 2$ for every $t \ge 0$; substituting into
+$y_{1,t}^2, y_{3,t}^2 = O(1) - U_{-,t+1}$ immediately drops $Q_t \le 1$ for
+all $t \ge 0$. Consequently $U_{-,t} = \frac12 D_t q^{-2} + O(q^{-1})$, and
+factoring differences of squares gives
+\[
+  y_{1,t} = \delta_{1,t} E_t q^{-1} + O(1),
+  \qquad
+  y_{3,t} = \delta_{3,t} E_t q^{-1} + O(1)
+  \qquad \bigl(E_t^2 = -\tfrac12 D_{t+1} \ne 0,\ \delta_{1,t}, \delta_{3,t} \in \{\pm 1\}\bigr).
+\]
+Using $v(y_{1,1}), v(y_{3,1}) \ge -1$, we have
+$U_{+,1} = \frac12 L_1 q^{-4} + O(q^{-1})$, which sharpens $y_{0,0}$ and
+$y_{2,0}$ to
+\[
+  y_{0,0} = L_0 q^{-4} - \frac{L_1}{4 L_0} + O(q^3),
+  \qquad
+  y_{2,0} = D_0 q^{-2} + O(q);
+\]
+in particular, neither $y_{0,0}$ nor $y_{2,0}$ contributes at order $q^{-1}$.
+
+Let $\iota : E \hookrightarrow \overline{K}$ be any $H$-embedding (extended
+to $\overline{K}$, images denoted by primes). Comparing $U_{\pm,0} = U'_{\pm,0}$
+at orders $q^{-4}$ and $q^{-2}$ gives $L_0 = L'_0$ and $D_0 = D'_0$; at order
+$q^{-1}$, it yields the nonsingular $2 \times 2$ linear system
+$\bigl(\begin{smallmatrix} c_1 & c_3 \\ c_3 & c_1 \end{smallmatrix}\bigr)
+\bigl(\begin{smallmatrix} \delta_{1,0} E_0 - \delta'_{1,0} E'_0 \\ \delta_{3,0} E_0 - \delta'_{3,0} E'_0 \end{smallmatrix}\bigr) = 0$
+(determinant $c_1^2 - c_3^2 \ne 0$), forcing $\delta_{1,0} E_0 = \delta'_{1,0} E'_0$
+and $\delta_{3,0} E_0 = \delta'_{3,0} E'_0$. Thus all four leading terms of
+$y_{j,0}$ and $y'_{j,0}$ coincide, so $v(y_{j,0} + y'_{j,0}) = (-4, -1, -2, -1)$
+($p \ne 2$). Putting $\Delta_\pm := U_{\pm,1} - U'_{\pm,1}$ and substituting
+$y_{j,0} - y'_{j,0} = -\Delta_\pm / (y_{j,0} + y'_{j,0})$ into
+$U_{\pm,0} - U'_{\pm,0} = 0$ yields
+\[
+  \begin{pmatrix}
+    \dfrac{1/2}{y_{0,0}+y'_{0,0}} & \dfrac{c_1}{y_{1,0}+y'_{1,0}} + \dfrac{c_3}{y_{3,0}+y'_{3,0}} \\[10pt]
+    \dfrac{1/2}{y_{2,0}+y'_{2,0}} & \dfrac{c_3}{y_{1,0}+y'_{1,0}} + \dfrac{c_1}{y_{3,0}+y'_{3,0}}
+  \end{pmatrix}
+  \begin{pmatrix} \Delta_+ \\ \Delta_- \end{pmatrix}
+  = \begin{pmatrix} 0 \\ 0 \end{pmatrix}.
+\]
+Because $c_1 \delta_{1,0} + c_3 \delta_{3,0}$ and
+$c_3 \delta_{1,0} + c_1 \delta_{3,0}$ are nonzero, the $v$-valuations of the
+four matrix entries are exactly $\bigl(\begin{smallmatrix} 4 & 1 \\ 2 & 1 \end{smallmatrix}\bigr)$.
+Its determinant has strict valuation $\min(4+1, 2+1) = 3 < \infty$, hence is
+nonzero, forcing $\Delta_+ = \Delta_- = 0$. Matching leading signs then give
+$y_{j,0} = y'_{j,0}$ for every $j$. By separability, $E = H$, hence
+$\sigma(H) \subseteq H$; Lemma~\ref{lem:nonram} makes $H/K$ unramified over
+$x = 1$, contradicting $v_{x-1}(U_{+,0}) = -4/8 = -1/2 \notin \mathbb{Z}$.
+\end{proof}
+
+\begin{corollary}[Non-$k$-Mahlerianity from cofinite separation]
+\label{cor:m15_mahler}
+Under the hypotheses of Theorem~\ref{thm:m15_cofinite} (in particular, for all
+families of Proposition~\ref{prop:m16_explicit}, Remark~\ref{rem:m15_case_two},
+Corollary~\ref{cor:m17_sparse}, Corollary~\ref{cor:m14_antipodal} with
+$\varepsilon_r \ne \varepsilon_{r+m}$, Theorem~\ref{thm:m18_four}, and
+Theorem~\ref{thm:m19_four_binary}), $f$ is not $k$-Mahler over $K = k(x)$
+(hence $(a_n)$ is neither $k$-automatic nor $k$-regular modulo $p$) for any
+integer $k \ge 2$ not of the form $2^a p^b$ ($a \ge 1$, $b \ge 0$), with no
+coprimality hypothesis $\gcd(k, M) = 1$.
+
+In particular, for $M = 4$, all $11$ nonzero binary masks of weight
+$w \in \{2, 3, 4\}$ (for every prime $p \ge 3$ and every $R$ as in~\eqref{eq:R})
+and all $15/15$ nonzero binary masks (for every prime $p \ge 5$ and
+$R(x) = 1/(1 - x)$) produce transcendental solutions that are not $k$-Mahler
+for any $k \ge 2$ outside $\{2^a p^b : a \ge 1,\, b \ge 0\}$ (and for all
+$k \ge 2$ when $w = 4$ or $w = 2$ antipodal).
+\end{corollary}
+
+\begin{proof}
+Write $k = 2^a p^b u$ with $a, b \ge 0$ and $\gcd(u, 2p) = 1$. If $u = 1$,
+then $a = 0$ and $b \ge 1$, which is settled by Lemma~\ref{lem:universal}{\rm(i)}.
+Assume $u > 1$, and suppose for contradiction that $f$ is $k$-Mahler over $K$.
+By Lemma~\ref{lem:exist}, $f \in \mathbb{F}_{p^r}[[x]]$ for some $r \ge 1$.
+Passing to $k_1 := k^r = 2^{a'} p^{r b'} U$ ($a' := ra$, $b' := b$,
+$U := u^r > 1$, $\gcd(U, 2p) = 1$), $f$ satisfies a nontrivial $k_1$-Mahler
+equation of minimal order $D \ge 1$, so
+$f(x^{k_1^t}) \in K(f(x), f(x^{k_1}), \dots, f(x^{k_1^{D-1}}))$ for all
+$t \ge 0$. Set $V := \{1, U, \dots, U^{D-1}\}$. As in~\eqref{eq:m16_closure},
+$\overline{K \cdot \sigma(L_V)} = \overline{L_V}$; since $[K : \sigma(K)] = 2$
+and $\sigma(\overline{L_V})$ is algebraically closed, we have
+$\sigma(\overline{L_V}) = \overline{L_V}$. For every $0 \le t < D$,
+$f(x^{k_1^t}) = \bigl(\sigma^{a' t}(f(x^{U^t}))\bigr)^{p^{r b' t}} \in \overline{L_V}$,
+hence $f(x^{k_1^t}) \in \overline{L_V}$ for all $t \ge 0$. Extracting
+$p^{r b' t}$-th roots and applying $\sigma^{-a' t}$ inside $\overline{L_V}$
+yields $f(x^{U^t}) \in \overline{L_V}$ for every $t \ge 0$, contradicting
+Theorem~\ref{thm:m15_cofinite} once $t$ is large enough. (For
+Corollary~\ref{cor:m14_antipodal} with $\varepsilon_r = \varepsilon_{r+m}$,
+and for Corollary~\ref{cor:m14_case_one} when $v_2(\operatorname{ord}(\lambda)) \le 1$,
+the same conclusion follows directly from $\sigma^{t_0}(\overline{K(f(x))}) = \overline{K(f(x))}$
+and algebraic independence of $\{f(x^u)\}$.)
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
@@ -2686,7 +2880,7 @@ contradicting Lemma~\ref{lem:m18_opposite_ratio}.
 Two questions from Table~\ref{tab:status} remain open:
 
 \begin{enumerate}
-\item \emph{Even periods $M=2m\ge14$ in Case~II.} While Theorem~\ref{thm:universal_sigma_closure} establishes universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$, Theorem~\ref{thm:r1} proves $\Sigma_{\mathrm{bad}}=\emptyset$ for all even $M$, Theorem~\ref{thm:P1-2primary} closes all $M=2^a$, Theorem~\ref{thm:m6_case2} closes $M=6$, and Theorems~\ref{thm:m9_filtered}, \ref{thm:m13}, \ref{thm:m11_vosper}, and Corollary~\ref{cor:m11_m13_all} close all binary masks for $4p>m+1$, safe primes, primes $m\le29$, and $m\in\{9,15,21,25,35,49\}$, proving $\sigma$-generation for general binary masks in the small-order regime $4p\le m+1$, $\operatorname{ord}_m(p)\le6$ (Remark~\ref{rem:singer_obstruction})---and upgrading $\sigma$-generation to full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ for even $M\ge4$---remains open. Notice that for arbitrary non-binary $\eps\in k^M$, $\sigma$-generation can genuinely fail: for $M=2m$ with $m$ odd and $\eps_n=\eta^n$ ($\eta\in\{\omega,-\omega\}$ as in Theorem~\ref{thm:a3_composite}), one has $\operatorname{tr.deg}_{k(x)}(F)=\operatorname{ord}_m(2)<m=\operatorname{tr.deg}_{k(x)}(E(x))$ for every odd $m\ge3$ (prime or composite), by Theorem~\ref{thm:a3_composite}(iii).
+\item \emph{Even periods $M=2m\ge14$ in Case~II.} While Theorem~\ref{thm:universal_sigma_closure} establishes universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$, Theorem~\ref{thm:r1} proves $\Sigma_{\mathrm{bad}}=\emptyset$ for all even $M$, Theorem~\ref{thm:P1-2primary} closes all $M=2^a$, Theorem~\ref{thm:m6_case2} closes $M=6$, and Theorems~\ref{thm:m9_filtered}, \ref{thm:m13}, \ref{thm:m11_vosper}, and Corollary~\ref{cor:m11_m13_all} close all binary masks for $4p>m+1$, safe primes, primes $m\le29$, and $m\in\{9,15,21,25,35,49\}$, proving $\sigma$-generation for general binary masks in the small-order regime $4p\le m+1$, $\operatorname{ord}_m(p)\le6$ (Remark~\ref{rem:singer_obstruction})---and upgrading $\sigma$-generation to full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ for even $M\ge4$---remains open. Notice that for arbitrary non-binary $\eps\in k^M$, $\sigma$-generation can genuinely fail: for $M=2m$ with $m$ odd and $\eps_n=\eta^n$ ($\eta\in\{\omega,-\omega\}$ as in Theorem~\ref{thm:a3_composite}), one has $\operatorname{tr.deg}_{k(x)}(F)=\operatorname{ord}_m(2)<m=\operatorname{tr.deg}_{k(x)}(E(x))$ for every odd $m\ge3$ (prime or composite), by Theorem~\ref{thm:a3_composite}(iii). What remains open for $M=2m\ge4$ is: (a) binary $\sigma$-generation in the small-order regime $4p\le m+1$, $\operatorname{ord}_m(p)\le6$; (b) full algebraic independence for binary Case-II masks of rank $r\ge2$ without~\eqref{eq:m17_maxrank}; and (c) excluding $k=2^ap^b$ ($a\ge1$) for $M\ge4$.
 \item \emph{Hasse--Schmidt hypertranscendence for $M\ge3$.} Theorem~\ref{thm:Bhs} (and Theorem~\ref{thm:m2_nonzero_inductive}) settles hypertranscendence completely for all nonzero patterns at $M=2$; extending this to $M\ge3$ remains open.
 \end{enumerate}
 
@@ -2712,6 +2906,11 @@ All accompanying verification scripts reside in \texttt{Erdos28/certificates/} a
 \item \texttt{verify\_paper5\_rotation.py}, \texttt{verify\_paper5\_m14\_descent.py}: Example~\ref{ex:rotation_counter} and the $m=7$ norm table in Theorem~\ref{thm:m9_filtered}.
 \item \texttt{verify\_paper5\_m11\_vosper.py} (\texttt{[V1]--[V5]}), \texttt{verify\_paper5\_m12.py}, \texttt{verify\_paper5\_composite.py}, \texttt{verify\_paper5\_singer\_obstruction.py} (\texttt{[S1]--[S4]}): Corollary~\ref{cor:m11_m13_all} and Remark~\ref{rem:singer_obstruction}.
 \item \texttt{verify\_paper5\_jacobi.py} (\texttt{[J1]--[J3]}): Theorem~\ref{thm:m11_jacobi} and Remark~\ref{rem:singer_obstruction}.
+\item \texttt{verify\_paper5\_scalar\_descent.py}: Theorem~M14 (scalar pole separation, Theorem~\ref{thm:m14_scalar}).
+\item \texttt{verify\_paper5\_m15.py}: Theorem~M15 (cofinite separation, Theorem~\ref{thm:m15_cofinite}).
+\item \texttt{verify\_paper5\_m16.py}, \texttt{verify\_m16\_forward.py}: Theorem~M16 (full algebraic independence via finite Fourier projections, Theorem~\ref{thm:m16_full}).
+\item \texttt{verify\_m17\_rank.py}: Theorem~M17 (residual dimension and singular Fourier projections, Theorem~\ref{thm:m17_rank}).
+\item \texttt{verify\_m18\_audit.py}, \texttt{verify\_m18\_five.py}: Theorem~M18 (binary weight-one masks of period four, Theorem~\ref{thm:m18_four}).
 \end{itemize}
 
 \begin{thebibliography}{9}
