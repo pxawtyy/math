@@ -214,9 +214,7 @@ c_{\mathrm{sph}}^{(13)} \le c_{\mathrm{sph}}^{(15)} \le 1.0708237 < 8 - 4\sqrt{3
 Consequently, no purely spherical PSD kernel in this $\J$-anti-invariant
 hierarchy of degree $M \le 15$ crosses $8 - 4\sqrt{3} \approx 1.0717968$; the
 non-spherical perturbation of Theorem~\ref{thm:2B} is strictly necessary in
-this range. Whether $c_{\mathrm{sph}}^{(\infty)} < 8 - 4\sqrt{3}$ for the
-limiting spherical cone $M = \infty$ remains open (numerical evidence indicates
-a ceiling near $1.070744$).
+this range. Appendix~\ref{app:spherical_inf} extends this obstruction to the full non-polynomial spherical cone $M = \infty$, proving $c_{\mathrm{sph}}^{(\infty)} \le 1.07177416 < 8 - 4\sqrt{3}$ via an Arb ball-arithmetic certificate.
 \end{proposition}
 
 \begin{corollary}[S\'andor's Constant, All Critical Intervals, and Purely PSD $\limsup r_A \ge 8$]\label{cor:sandor}
@@ -749,6 +747,145 @@ $\bar{D}_{\mathrm{Abel}}(E) < \frac{1}{425}$ satisfies
 $\limsup_{n\to\infty} r_A(n) \ge 8$.
 \end{enumerate}
 \end{corollary}
+
+\section{The Asymptotic Spherical Ceiling at $M = \infty$}\label{app:spherical_inf}
+
+This appendix extends Proposition~\ref{prop:spherical_ceiling} from polynomial
+degrees $M \le 15$ to the entire cone of integrable spherical PSD kernels.
+It is placed in an appendix because, unlike the $\Q$-pure main text, its finite
+bounds are verified in $128$-bit Arb ball arithmetic (\texttt{python-flint})
+via \texttt{Erdos28/certificates/verify\_spherical\_inf\_iv.py} on the rational
+certificate \texttt{cert\_spherical\_inf.json} (SHA-256 prefix \texttt{ed250ca0}).
+
+\begin{theorem}[Asymptotic Spherical Ceiling at $M = \infty$]\label{thm:spherical-ceiling-inf}
+Let $K$ be any spherical positive semidefinite kernel on $[1,\infty)^2$ with
+$K(1,1) < \infty$ and Mehler--Fock symbol $f(\tau) \ge 0$ relative to $K_0$,
+satisfying $\J(K - K_0) = -(K - K_0)$ (in particular, any polynomial spherical
+kernel of arbitrary odd degree $M \ge 1$). Then
+\[
+  c_{\mathrm{sph}}^{(M)} \;\le\; c_{\mathrm{sph}}^{(\infty)}
+  \;\le\; 1.07177416 \;<\; 8 - 4\sqrt{3} \approx 1.07179677.
+\]
+Consequently, the non-spherical perturbation of Theorem~\ref{thm:2B}
+($c_{\mathrm{ns}} = \frac{17401}{16000}$) is structurally necessary to cross
+$8 - 4\sqrt{3}$ across the full spherical cone.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Boundary duality and adjoint involution.}
+Restricting to the $\J$-invariant line $v = 1$ with $t = \frac{2}{u+1} \in (0,1)$
+and $K(u,1) = 2t\,\psi(t)$ transforms $\J(K-K_0)=-(K-K_0)$ into
+$\psi(t)+\psi(1-t)=2$ and $\Delta_u$ into $\mathcal{L}(t^n) = n(n+1)t^n - (n+1)^2 t^{n+1}$.
+The Mehler--Fock transform reads $f(\tau) = \int_0^1 \psi(t)w_\tau(t)\,dt$ and
+$\psi(t) = \int_0^\infty f(\tau)\rho_{\mathbf{1}}(\tau)w_\tau(t)\,d\tau$, with
+$w_\tau(t) = \frac{\cosh(\pi\tau)}{\pi t}P_{-1/2+i\tau}(2/t-1)$ and
+$\rho_{\mathbf{1}}(\tau) = \frac{2\pi^2\tau\tanh(\pi\tau)}{\cosh^2(\pi\tau)}$.
+Under $t = (1+e^x)^{-1}$, the symmetric kernel
+$I(s,\tau) := \int_{-\infty}^\infty P_{-1/2+is}(1+2e^{-x})P_{-1/2+i\tau}(1+2e^x)\,dx$
+satisfies Mellin--Parseval for every $c \in (0,\frac12)$:
+\[
+I(s,\tau) = \frac{1}{2\pi}\int_{-\infty}^\infty \mathcal{M}[f_s](c+i\xi)\mathcal{M}[f_\tau](c+i\xi)\,d\xi,
+\quad
+\mathcal{M}[f_s](z) = \frac{\cosh(\pi s)}{\pi}\frac{\Gamma(z)\Gamma(\frac12-z-is)\Gamma(\frac12-z+is)}{\Gamma(1-z)}.
+\]
+The adjoint involution $(\mathcal{T}\sigma)(\tau) := \frac{2\tau\tanh(\pi\tau)}{\cosh(\pi\tau)}\int_{[0,\infty)}\cosh(\pi s)I(s,\tau)\,d\sigma(s)$
+satisfies $\mathcal{T}^2 = \mathrm{Id}$ and preserves total mass.
+
+Given an even rational polynomial $S_{\mathrm{poly}}(t) = \sum_{k=0}^{12} a_k P_{2k}(2t-1)$
+(with exact $\mathcal{L}$-symbol $Q_{\mathrm{leg}}(4\tau^2) \in \Q[\tau^2]$ of degree $24$ in $4\tau^2$)
+and an entire even Gaussian combination
+$u_{\mathrm{tot}}(s) = s^2\sum_{j=1}^{77} v_j\bigl(e^{-(s-a_j)^2/(2b_j^2)} + e^{-(s+a_j)^2/(2b_j^2)}\bigr)$
+($0 < a_j \le 12.8$, $0.06 \le b_j \le 0.28$), define
+$R_0(\tau) := 2\tau\tanh(\pi\tau)I(0,\tau)$,
+$P_{\mathrm{leg}}(\tau) := \frac{2\pi^2\tau\tanh(\pi\tau)}{\cosh(\pi\tau)}Q_{\mathrm{leg}}(4\tau^2)$,
+$(\widetilde{\mathcal{T}}u_{\mathrm{tot}})(\tau) := 2\tau\tanh(\pi\tau)\int_0^\infty u_{\mathrm{tot}}(s)I(s,\tau)\,ds$,
+and $\Delta(\tau) := R_0(\tau) - P_{\mathrm{leg}}(\tau) - u_{\mathrm{tot}}(\tau) - (\widetilde{\mathcal{T}}u_{\mathrm{tot}})(\tau)$.
+If $\Delta(\tau) \ge 0$ for all $\tau > 0$, then $\nu(\tau) := \Delta(\tau)/\cosh(\pi\tau) \ge 0$
+makes $\delta_0 + \nu$ exactly $\mathcal{T}$-invariant. Since $u_{\mathrm{tot}} \in L^1(0,\infty)$,
+$|P_{-1/2+i\tau}| \le P_{-1/2}$, and $K(1,1) < \infty$, Fubini yields
+\[
+f(0) + \int_0^\infty f(\tau)\nu(\tau)\,d\tau
+= 2 - a_0 - 2\int_0^\infty \frac{u_{\mathrm{tot}}(s)}{\cosh(\pi s)}\,ds =: C_{\mathrm{cert}},
+\]
+whence $f \ge 0$ implies $f(0) \le C_{\mathrm{cert}}$.
+
+\emph{Step 2: Five certified pillars (\texttt{verify\_spherical\_inf\_iv.py}).}
+Using \texttt{cert\_spherical\_inf.json}, the Arb verifier first certifies
+global $L^1$ strip budgets on $\int_\R |u_{\mathrm{tot}}(t+iy)|\,dt$ at
+$y \in \{0, \frac18, \frac{9}{40}\}$ and pointwise strip bounds on
+$|\pi^2 Q_{\mathrm{leg}}(4z^2)/\cosh(\pi z)|$ on $[0,17]\times[-0.20,0.20]$
+and $[15,161]\times[-0.22,0.22]$, then verifies:
+\begin{enumerate}
+\item \emph{Dual bound ($C_{\mathrm{cert}}$).} Trapezoidal quadrature on
+$h = \frac{1}{80}$, $t \le 17$ (holomorphic in $|\operatorname{Im} z| < \frac12$,
+strip error $< 10^{-40}$, tail $< 10^{-25}$, enclosed in $\pm 10^{-18}$) certifies
+$C_{\mathrm{cert}} \in 1.071774151600178 \pm 5\times 10^{-18}$, with margin
+$(8 - 4\sqrt{3}) - C_{\mathrm{cert}} > 2.2618\times 10^{-5} > 0$.
+
+\item \emph{Cauchy-residue lower bound on $R_0(\tau)$ ($\tau \ge 160$).}
+Shifting $\operatorname{Re} z : \frac14 \to \frac34$ yields a double pole at
+$z = \frac12$ contributing $\frac{4}{\pi}(\operatorname{Re}\psi(1+i\tau)+\gamma_E+4\log 2)$
+($\operatorname{Re}\psi(1+i\tau) \ge \log\tau - \frac{1}{20\tau}$ by Binet),
+simple poles at $\frac12 \pm i\tau$ bounded by $10^{-30}$, and a line integral on
+$\operatorname{Re} z = \frac34$. Using Euler's reflection identity
+$|\Gamma(\frac14-ix)|^{-2} = |\Gamma(\frac34+ix)|^2\cosh(2\pi x)/(2\pi^2)$,
+monotonicity of $|\Gamma(\frac34+ix)|$, and Binet's bound on $\Gamma(-\frac14+iy)$
+(factor $\le 2.0065 < 2.02$ at $\tau \ge 160$), the upper Riemann sum on $[0,6]$
+($h = \frac{1}{500}$) plus the analytic tail $\xi \ge 6$ ($< 10^{-7}$) certifies
+$C_{3/4} < 0.29684 < 0.525$, giving
+\[
+R_0(\tau) \ge \frac{4}{\pi}\Bigl(\log(16\tau) + \gamma_E - \frac{1}{20\tau}\Bigr)
+- \frac{0.525}{\sqrt{\tau}} - 10^{-30} \qquad (\forall \tau \ge 160),
+\]
+and in particular $R_0(e^{18}) > 27.1833$.
+
+\item \emph{Infinite tail $\tau \in [e^{18}, \infty)$.}
+Deforming $(\widetilde{\mathcal{T}}u_{\mathrm{tot}})(\tau)$ to
+$\operatorname{Re} z = \frac12^-$ on $|\xi| \le \tau/2$ and shifting the
+inner $s$-contour to $\operatorname{Im} s = \frac18$ eliminates the real pole
+at $s = \xi$:
+\[
+J(\xi) = \frac{i}{2}\xi\,\tilde u(\xi)\cosh(\pi\xi)\Gamma(1-2i\xi)
++ \frac{1}{2}\int_{-\infty}^\infty u_{\mathrm{tot}}(t+\tfrac{i}{8})\frac{\cosh(\pi(t+\frac{i}{8}))}{\pi}
+\Gamma(\tfrac18-i(t+\xi))\Gamma(-\tfrac18+i(t-\xi))\,dt,
+\]
+where $\tilde u(\xi) := u_{\mathrm{tot}}(\xi)/\xi^2$ and $J(-\xi)=\overline{J(\xi)}$.
+Evaluating $J(m/192)$ ($0 \le m \le 26\cdot 192 + 16$) via $h_t = \frac{1}{96}$
+on $[-17,17]$ (strip error $< 10^{-15} \ll 10^{-10}$) and integrating the
+degree-$32$ central Lagrange interpolants on each pair of cells (using
+$\max_{u\in[-1,1]}|\prod_{j=-16}^{16}(u-j)| \le (16!)^2$, Cauchy radius $r = \frac{1}{10}$,
+and $|J(w)| < 10^{11}$ on $|\operatorname{Im} w| \le \frac{1}{10}$ via
+$|\Gamma(a+iy)|\le\Gamma(a)$) certifies the moments
+$C_{\mathrm{Mel}} = \frac{2}{\pi}\int_0^{26}|J(\xi)|\,d\xi < 26.5698$ and
+$(S_1,S_2,S_3) < (106.19,\, 675.40,\, 5522.42)$. Adding the explicit tail
+reserve $10^{-4}$ ($\xi \ge 26$ tail $< 9\times 10^{-6}$, bridge/ray $< 10^{-80}$,
+$P_{\mathrm{leg}}, u_{\mathrm{tot}} < 10^{-90}$) certifies
+$C_{\mathrm{Mel}}(1+10^{-10}) + 10^{-4} < 27.1833 < R_0(e^{18})$, proving
+$\Delta(\tau) > 0$ for all $\tau \ge e^{18}$.
+
+\item \emph{Intermediate range $\tau \in [160, e^{18}]$.}
+Writing $g(L) := \frac{2}{\pi}\operatorname{Re}\int_0^{26} F_{\mathrm{mel}}(\xi)e^{-2i\xi L}\,d\xi$
+(evaluated at $h_\xi = \frac{1}{192}$, strip error $< 10^{-39}$), we have
+$|g''(L)| \le 4S_2$, so $g(L) \le \max(g(l),g(r)) + \frac12 S_2(r-l)^2$ on
+$[l,r]$. Combining this with the cubic Stirling--Binet phase bound
+$|W_\tau(\xi)e^{2i\xi\log\tau}-1| \le \frac{\xi^2}{\tau^2} + \frac{\xi^3}{3(\tau^2-26^2)}
++ \frac{2\xi}{(\tau-26)^2} + \frac{1}{3(\tau-26)}$ and adaptive bisection in
+$L \in [\log 160, 18]$ certifies $\Delta(e^L) > 0.00873 > 0$ across $426$
+intervals.
+
+\item \emph{Finite range $\tau \in (0, 160]$.}
+At $c = \frac14$ ($h_s = h_\xi = \frac{1}{80}$, $T_s = 17$, $\Xi_5 = 27$),
+the normalized gap $G(\tau) := \Delta(\tau)/(2\tau\tanh(\pi\tau))$ is even
+and holomorphic in $|\operatorname{Im}\tau| < \frac14$, with quadrature and
+truncation error $< 10^{-8}$ uniformly on $[0,160]$ (and Lebesgue constant
+$< 5$ on the central subinterval $[-1,1]$ of $33$ equidistant nodes). Adaptive
+bisection of the degree-$32$ central Lagrange interpolants with Cauchy remainder
+$((16!)^2/(Br)^{33})M + 10^{-7}$ certifies $G(\tau) > 2.041\times 10^{-8} > 0$
+on $[0,16]$ ($B=160, r=0.20, M=10^{12}$) and $G(\tau) > 8.801\times 10^{-4} > 0$
+on $[16,160]$ ($B=80, r=0.22, M=10^8$).
+\end{enumerate}
+Hence $\Delta(\tau) > 0$ for all $\tau > 0$, completing the proof.
+\end{proof}
 
 %======================================================================
 \section*{AI Declaration}
