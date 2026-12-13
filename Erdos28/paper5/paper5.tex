@@ -1469,6 +1469,253 @@ $\operatorname{ord}_{\mathrm{odd}}(\lambda^{1-2^n}\theta_*^{-1}) = \operatorname
 holds for every $n \ge 1$, so Theorem~\ref{thm:m14_scalar} applies.
 \end{proof}
 
+\subsection{Cofinite separation and infinite transcendence degree in arbitrary dimension (Theorem~M15)}
+\label{subsec:m15_cofinite}
+
+\begin{theorem}[Cofinite separation of dilates, Theorem~M15]
+\label{thm:m15_cofinite}
+Let $k = \overline{\mathbb{F}}_p$, $p \ge 3$, and let $M = 2m$ with $p \nmid M$.
+Suppose that $f \in k[[x]]$ is transcendental over $K = k(x)$ and
+satisfies~\eqref{eq:main} with $R$ as in~\eqref{eq:R}. Assume that the Fourier
+coefficients in~\eqref{eq:m9_twists} satisfy
+\begin{equation}\label{eq:m15_odd}
+  c_{2j+1} \ne 0 \qquad (0 \le j < m).
+\end{equation}
+For every finite set $V$ of positive integers, put
+\[
+  L_V := K\bigl(f(\xi^s x^v) : v \in V,\ s \in \mathbb{Z}/M\mathbb{Z}\bigr).
+\]
+Then for all sufficiently large positive integers $u$ satisfying $\gcd(u, 2p) = 1$,
+\[
+  f(\xi^s x^u) \notin \overline{L_V}
+  \qquad (\forall\, s \in \mathbb{Z}/M\mathbb{Z}).
+\]
+\end{theorem}
+
+\begin{proof}
+If $V = \emptyset$, then $L_V = K$ and the claim holds for every $u \ge 1$
+since $f$ is transcendental over $K$. Assume $V \ne \emptyset$. Write
+$A = (c_{j - 2s})_{s,j \bmod M}$ and introduce the column vectors
+\[
+  \mathbf{w}_v(z) := \bigl(f(\xi^s z^v)\bigr)_{s \bmod M},
+  \qquad
+  \mathbf{R}_v(z) := \bigl(R(\xi^s z^v)\bigr)_{s \bmod M}.
+\]
+By~\eqref{eq:m9_twists},
+\begin{equation}\label{eq:m15_system}
+  \mathbf{w}_v(z)^{\circ 2}
+  = \mathbf{R}_v(z) - A\mathbf{w}_v(z^2),
+\end{equation}
+where the square is taken coordinatewise.
+
+\emph{Step~1 (a uniform specialization locus).}
+Concatenate the vectors $\mathbf{w}_v(z)$ for $v \in V$ into $\mathbf{W}(z)$,
+and let $\mathbf{Z}(z)$ be the concatenation of $A\mathbf{w}_v(z)$ for
+$v \in V$. Put $e := \operatorname{tr.deg}_{k(z)} k(z, \mathbf{W}(z))$.
+Equation~\eqref{eq:m15_system} makes $\mathbf{W}(z)$ algebraic over
+$k(z, \mathbf{Z}(z^2))$. Since substitution $z \mapsto z^2$ preserves
+transcendence degree and $\mathbf{Z}$ is a linear image of $\mathbf{W}$, we
+obtain $\operatorname{tr.deg}_{k(z)} k(z, \mathbf{Z}(z)) = e$. Choose an
+$e$-tuple $\mathbf{T}(z)$ of coordinates of $\mathbf{Z}(z)$ forming a
+transcendence basis of $k(z, \mathbf{Z}(z))$ over $k(z)$.
+
+We claim that there exists a finite set $D \subset k^\times$ with the following
+property: at any valuation centered at $z = \beta \notin D$ for which
+$\mathbf{W}(z)$ is integral and $\operatorname{tr.deg}_k k(\overline{\mathbf{W}(z)}) \ge e$,
+the residues of $\mathbf{T}(z)$ are algebraically independent over $k$.
+Indeed, let $X$ be the affine locus of $(z, \mathbf{W}(z))$ over $k$, an
+irreducible variety of dimension $e + 1$. Since $k(z, \mathbf{W})$ is finite
+over $k(z, \mathbf{T})$, there exists a nonzero polynomial $H(z, \mathbf{T})$
+such that the projection $X \to \mathbb{A}^{e+1}$,
+$(z, \mathbf{W}) \mapsto (z, \mathbf{T})$, is finite over the principal open
+set $H \ne 0$. The closed subset $X \cap \{H = 0\}$ has dimension at most $e$;
+only finitely many of its irreducible components of dimension $e$ can lie in
+fibers of the $z$-projection, and outside their images every fiber has
+dimension at most $e - 1$. Thus any specialization at $\beta \notin D$ with
+residue transcendence degree at least $e$ satisfies $H(\beta, \overline{\mathbf{T}}) \ne 0$,
+so $\overline{\mathbf{W}}$ is algebraic over $k(\overline{\mathbf{T}})$ and
+the claim follows.
+
+Enlarging $D$ if necessary, we may also assume that at every Gauss valuation on
+$k(z, \mathbf{T})$ centered outside $D$, all coordinates of $\mathbf{W}$ are
+integral in every extension (obtained by clearing denominators in monic
+algebraic relations for the coordinates of $\mathbf{W}$ over $k(z, \mathbf{T})$
+and excluding the zeros of the $z$-contents of their leading coefficients).
+
+\emph{Step~2 (choice of centers).}
+Since $k = \overline{\mathbb{F}}_p$, every $\beta \in D \subset k^\times$ has
+finite multiplicative order. Let $h$ be the odd part of $M$, and choose any
+positive integer $u$ with $\gcd(u, 2p) = 1$ such that
+\[
+  u > \max\bigl(\{1\} \cup V \cup \{\operatorname{ord}(\beta) : \beta \in D\}\bigr).
+\]
+Suppose for contradiction that $Y := f(\xi^{s_0} x^u)$ is algebraic over $L_V$
+for some $s_0 \in \mathbb{Z}/M\mathbb{Z}$.
+
+For each $n \ge 1$, choose $\alpha_n \in k^\times$ of exact order $M u 2^n$,
+and set $\beta_t := \alpha_n^{2^t}$. The order of $\beta_t$ is divisible by
+$h u$ for every $t \ge 0$, so $\beta_t \notin D$ and $\beta_t^{Mv} \ne 1$ for
+every $v \in V$. All forcing terms belonging to $V$ are therefore regular at
+every layer $t \ge 0$.
+
+At the target exponent $u$, all forcing terms $\mathbf{R}_u(\beta_t)$ are
+regular for $t < n$. At $t = n$, $\beta_n^u$ is a primitive $M$-th root of
+unity, so there is a unique index $j_* \in \mathbb{Z}/M\mathbb{Z}$ with
+$\xi^{j_*} \beta_n^u = 1$, and $j_*$ is odd. The corresponding forcing term
+$R(\xi^{j_*} x^{u 2^n})$ has a simple pole at $x = \alpha_n$, since
+$p \nmid u 2^n$.
+
+\emph{Step~3 (construction of the valuation).}
+In the field $k(z, \mathbf{W}(z), \mathbf{w}_u(z))$, extend $\mathbf{T}(z)$ to
+a transcendence basis $(\mathbf{T}(z), \mathbf{U}(z))$ over $k(z)$. For an
+integer $N \ge n + 3$ to be chosen below, take the Gauss valuation on
+$k(z, \mathbf{T}, \mathbf{U})$ centered at $z = \beta_N$, normalized by
+$v(z - \beta_N) = 1$, and extend it to $k(z, \mathbf{W}(z), \mathbf{w}_u(z))$.
+
+There is a constant $C_u \ge 1$, independent of $n$ and $N$, such that every
+coordinate of $\mathbf{w}_u(z)$ has pole order at most $C_u$ at this layer:
+for $N \ge n$, the centers $\beta_N$ lie in the fixed finite set $\mu_{Mu}$,
+and a fixed algebraic relation for each coordinate over
+$k(z, \mathbf{T}, \mathbf{U})$ uniformly bounds the pole orders across these
+finitely many Gauss valuations.
+
+Transport this valuation through $z = x^{2^N}$ and extend it to an algebraic
+closure of $k((x))$, choosing the center $x = \alpha_n$. This is possible
+because the substituted field lies in $k((x^{2^N}))$, which is fixed by the
+rotations $x \mapsto \eta x$ ($\eta^{2^N} = 1$) acting transitively on the
+simple roots of $x^{2^N} - \beta_N$. Since $p \ne 2$, the normalization yields
+$v(x - \alpha_n) = 1$.
+
+Write $\mathbf{W}_t := \mathbf{W}(x^{2^t})$ and analogously for the other
+vectors. At layer $N$, the restriction of $v$ to $k(x^{2^N}, \mathbf{T}_N)$ is
+the Gauss valuation centered at $\beta_N \notin D$, so by Step~1,
+$\mathbf{W}_N$ is integral and the residues of $\mathbf{T}_N$ are algebraically
+independent over $k$. If this holds at layer $t + 1$, then~\eqref{eq:m15_system}
+and regularity of the forcing terms for $V$ imply that $\mathbf{W}_t$ is
+integral and that $\overline{\mathbf{Z}}_{t+1}$ is a polynomial expression in
+$\overline{\mathbf{W}}_t$ over $k$, whence
+$\operatorname{tr.deg}_k k(\overline{\mathbf{W}}_t) \ge e$. Step~1 (at
+$\beta_t \notin D$) yields algebraic independence of the residues of
+$\mathbf{T}_t$. Descending inductively to $t = 0$, the restriction of $v$ to
+$k(x, \mathbf{T}_0)$ is the Gauss valuation centered at $x = \alpha_n$.
+
+\emph{Step~4 (local approximation).}
+Put $w_{s,t} := f(\xi^s x^{u 2^t})$ and $B_t := \max_s \{0, -v(w_{s,t})\}$.
+Since every forcing term in~\eqref{eq:m15_system} has pole order at most $1$ at
+$x = \alpha_n$, we have $B_t \le \frac12 \max\{1, B_{t+1}\}$ for all $t \ge 0$.
+Choose $N := n + 3 + \lceil \log_2 C_u \rceil$; starting from $B_N \le C_u$,
+iterating $\lceil \log_2 C_u \rceil$ steps yields $B_{n+3} \le 1$, and one
+further step yields $B_{n+2} \le 1/2$, whence also $B_{n+1} \le 1/2$ and
+\begin{equation}\label{eq:m15_isolation}
+  v(w_{j_*, n}) = -\frac12,
+  \qquad
+  v(w_{s, n}) \ge -\frac14 \quad (s \ne j_*).
+\end{equation}
+
+Let $\mathcal{B} := \overline{k(x)}$ inside the ambient algebraically closed
+field. For $\delta \in \mathbb{Q}$, write $a \sim_\delta \mathcal{B}$ if there
+exists $b \in \mathcal{B}$ with $v(a - b) \ge \delta$. Two elementary rules
+govern square roots:
+\begin{enumerate}
+\item[\rm(a)] If $a^2 \sim_\delta \mathcal{B}$, then $a \sim_{\delta/2} \mathcal{B}$:
+  writing $a^2 - b^2 = (a - b)(a + b)$ with $b \in \mathcal{B}$, at least one
+  factor has valuation $\ge \delta/2$.
+\item[\rm(b)] If $a^2 \sim_\delta \mathcal{B}$, $v(a) = -q$, and $\delta > -2q$,
+  then $a \sim_{\delta + q} \mathcal{B}$: here $v(b) = -q$ and $p \ne 2$ forces
+  $\min(v(a-b), v(a+b)) = -q$, so the other factor has valuation $\ge \delta + q$.
+\end{enumerate}
+
+At layer $n + 1$, $B_{n+2} \le 1/2$ and~\eqref{eq:m15_system} give
+$w_{s, n+1}^2 \sim_{-1/2} \mathcal{B}$, hence $w_{s, n+1} \sim_{-1/4} \mathcal{B}$
+by~(a). At layer $n$, every $w_{s, n}^2$ therefore satisfies
+$w_{s, n}^2 \sim_{-1/4} \mathcal{B}$; applying~(b) to $s = j_*$ (with $q = 1/2$)
+and~(a) to $s \ne j_*$ via~\eqref{eq:m15_isolation} yields
+\[
+  w_{j_*, n} \sim_{1/4} \mathcal{B},
+  \qquad
+  w_{s, n} \sim_{-1/8} \mathcal{B} \quad (s \ne j_*).
+\]
+Now $j_* - 2s$ is odd for every $s \in \mathbb{Z}/M\mathbb{Z}$. By~\eqref{eq:m15_odd},
+the unique pole $w_{j_*, n}$ of order $1/2$ appears with nonzero coefficient
+$c_{j_* - 2s}$ in every equation at layer $n - 1$, while all forcing terms at
+layer $n - 1$ are regular. Hence for every $s \in \mathbb{Z}/M\mathbb{Z}$,
+\[
+  v(w_{s, n-1}) = -\frac14,
+  \qquad
+  w_{s, n-1}^2 \sim_{-1/8} \mathcal{B},
+\]
+and applying~(b) (with $q = 1/4$) gives $w_{s, n-1} \sim_{1/8} \mathcal{B}$
+for every $s$. At each subsequent descending step $t = n-2, \dots, 0$, rule~(a)
+halves the positive error valuation regardless of cancellations, yielding
+\[
+  Y = w_{s_0, 0} \sim_{2^{-n-2}} \mathcal{B}.
+\]
+Because the residue field of $\mathcal{B}$ at $v$ is algebraic over $k$ and
+hence equals $k$, it follows that $Y$ either has $v(Y) < 0$ or is integral with
+residue $\overline{Y} \in k$.
+
+\emph{Step~5 (contradiction by specialization).}
+Since $L_V = k(x, \mathbf{W}_0)$ is finite over $k(x, \mathbf{T}_0)$ by Step~1,
+$Y$ is algebraic over $k(x, \mathbf{T}_0)$ and transcendental over $k(x)$.
+Choose a primitive irreducible relation
+$Q(x, \mathbf{T}_0, Y) = 0$ with $Q(x, \mathbf{T}, Y) \in k[x, \mathbf{T}, Y]$,
+and write $Q(x, \mathbf{T}, Y) = \sum_{\mathbf{a}} B_{\mathbf{a}}(x, Y)\mathbf{T}^{\mathbf{a}}$.
+Outside finitely many centers $\alpha \in k^\times$, the leading $Y$-coefficient
+of $Q$ is a unit at the Gauss valuation on $k(x, \mathbf{T}_0)$, forcing
+$v(Y) \ge 0$. Moreover, $\gcd_{\mathbf{a}}(B_{\mathbf{a}}) = 1$ in $k(x)[Y]$
+(else irreducibility would make $Y$ algebraic over $k(x)$), yielding a cleared
+B\'ezout identity
+$\sum_{\mathbf{a}} U_{\mathbf{a}}(x, Y) B_{\mathbf{a}}(x, Y) = D_0(x) \in k[x] \setminus \{0\}$.
+Outside the zeros of $D_0$, algebraic independence of $\overline{\mathbf{T}}_0$
+over $k$ rules out $\overline{Y} \in k$ (otherwise every
+$B_{\mathbf{a}}(\alpha_n, \overline{Y})$ would vanish). Since the centers
+$\alpha_n$ have strictly increasing orders $M u 2^n$, they avoid all
+exceptional centers for $n$ large, contradicting Step~4.
+\end{proof}
+
+\begin{corollary}[Infinite transcendence degree on every infinite set of admissible dilates]
+\label{cor:m15_infinite}
+Under the hypotheses of Theorem~\ref{thm:m15_cofinite}, for every infinite set
+$\mathcal{U} \subseteq \{u \ge 1 : \gcd(u, 2p) = 1\}$, one has
+\[
+  \operatorname{tr.deg}_{k(x)} k(x)\bigl(f(x^u) : u \in \mathcal{U}\bigr) = \infty.
+\]
+In particular, every such $\mathcal{U}$ contains an infinite subset indexing an
+algebraically independent family over $k(x)$.
+\end{corollary}
+
+\begin{proof}
+Pick $u_1 \in \mathcal{U}$. Given $u_1, \dots, u_r \in \mathcal{U}$, apply
+Theorem~\ref{thm:m15_cofinite} with $V = \{u_1, \dots, u_r\}$ and choose a
+sufficiently large $u_{r+1} \in \mathcal{U}$; then
+$f(x^{u_{r+1}}) \notin \overline{k(x)(f(x^{u_1}), \dots, f(x^{u_r}))}$.
+Induction completes the proof.
+\end{proof}
+
+\begin{remark}[Coverage of Case~II masks]\label{rem:m15_case_two}
+Condition~\eqref{eq:m15_odd} holds broadly in Case~II without any
+$\sigma$-generation assumption. For example:
+\begin{enumerate}
+\item[\rm(i)] For any even period $M = 2m$ ($p \nmid M$), every binary mask
+  $\varepsilon \in \{0,1\}^M$ whose odd folding $u_r := \varepsilon_r - \varepsilon_{r+m}$
+  ($0 \le r < m$) has weight $1$ satisfies $2m c_{2j+1} = \pm \xi^{-(2j+1)r_0} \ne 0$
+  for all $0 \le j < m$.
+\item[\rm(ii)] For any odd prime $m$ such that $p$ is a primitive root modulo
+  $m$ ($\operatorname{ord}_m(p) = m - 1$), every non-$2$-periodic binary mask
+  $\varepsilon \in \{0,1\}^{2m}$ with
+  $\sum_{r=0}^{2m-1} (-1)^r \varepsilon_r \not\equiv 0 \pmod p$ satisfies~\eqref{eq:m15_odd}.
+  Indeed, $c_m \ne 0$, and Frobenius ($c_{pi} = c_i^p$) acts transitively on
+  the $m - 1$ remaining odd indices; if all of them vanished, odd Fourier
+  inversion would force $u_r = (-1)^r (2c_m)$ for all $0 \le r < m$, which
+  together with $u_r \in \{-1, 0, 1\}$ and $c_m \ne 0$ forces $2c_m \in \{-1, 1\}$
+  and $\varepsilon_n = (1 + (-1)^n \cdot 2c_m)/2$, contradicting
+  non-$2$-periodicity.
+\end{enumerate}
+The finite-layer inequalities and binary-mask examples behind
+Theorem~\ref{thm:m15_cofinite} are audited without floating-point arithmetic in
+\texttt{Erdos28/certificates/verify\_paper5\_m15.py}.
+\end{remark}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
