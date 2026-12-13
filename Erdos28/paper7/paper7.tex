@@ -1,6 +1,12 @@
 \documentclass[11pt,reqno]{amsart}
 
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \usepackage{booktabs}
 \setlength{\emergencystretch}{3em}
@@ -20,101 +26,172 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
 \newcommand{\E}{\mathbb{E}}
 
-\title[Laguerre Master Theorem, Infinite $B_{2k-1}$ Sets, and Erd\H{o}s \#41]{%
+\title[Laguerre Master Theorem, Bohr Obstructions, and Bergman--Abrikosov Rigidity]{%
 The Laguerre Master Theorem for Higher-Order Additive Bases,
-Forced Oscillation in Erd\H{o}s Problem~\#41, and New Density Records
-for All Odd Infinite $B_{2k-1}$ Sets}
+Irrational Bohr Obstructions, and Bergman--Abrikosov Rigidity}
 
 \author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
 \date{December 2026}
 
 \begin{document}
 
 \begin{abstract}
-We prove two purely analytic, computer-free master theorems on higher-order
-additive bases and infinite Sidon-type ($B_h[g]$) sets.
+We develop a purely analytic harmonic-analysis framework for higher-order
+additive bases $A \subseteq \N$ of order $h \ge 3$ and for $L^p$ flatness
+obstructions of holomorphic functions on the unit disc $\D$.
 
 First (\textbf{Laguerre Master Theorem}), combining a symmetric-difference
-decomposition of $(h-1)$-st additive energies with the Stieltjes--Hankel
-positivity of monic Laguerre polynomials $Q_h(z) \ge 0$ on $[0,\infty)$ and
-major-arc polar excision, we prove for every order $h \ge 3$ and every finite
-$F \subset \Q/\Z$ ($0 \in F$), pointwise as $r \to 1^-$:
+decomposition of lower additive energies with the Stieltjes--Hankel
+nonnegativity of monic Laguerre polynomials $Q_h(z) \ge 0$ on $[0,\infty)$
+and major-arc polar excision, we prove for every $h \ge 3$ and every finite
+set $F \subset \R/\Z$ ($0 \in F$), pointwise as $r \to 1^-$,
 \begin{multline*}
 M_2(R_{h,A}; r) \ge \lambda_h(r)^2 \sum_{\alpha \in F} |\hat{\gamma}_r(\alpha)|^{2h} \\
 + \left(1 - \frac{1}{\binom{h}{\lfloor h/2\rfloor}}\right)\lambda_h(r)
 + \sum_{j=2}^{h-1} \gamma_{h,j}\,u_j(r)\,\lambda_h(r) - o(1),
 \end{multline*}
-with every $\gamma_{h,j} > 0$.  This saturates the $L^2$ paradigm
-exponentially fast ($c_h \to 1$ at rate $O(\sqrt{h}\,2^{-h})$), proves
-$\limsup R_{h,A}(n) \ge 4$ for every $h \ge 3$, and cuts Ben Green's (2001)
-$25$-year density record for every odd infinite $B_{2k-1}$ set ($h \ge 5$)
-by more than $50\%$.
+with every primitive-collision weight $\gamma_{h,j} > 0$. This saturates the
+$L^2$ paradigm exponentially fast ($c_h \to 1$ at rate $O(\sqrt{h}\,2^{-h})$),
+proves $\limsup_{n\to\infty} R_{h,A}(n) \ge 4$ for every asymptotic basis of
+order $h \ge 3$, rules out irrational Bohr-arc bases in orders $h = 2,\dots,6$,
+and already cuts Ben Green's (2001) density bound for every odd infinite
+$B_{2k-1}$ set ($h \ge 5$) by more than $50\%$ (later sharpened via Riesz
+energy and monotone-cap oscillation in our companion work on Erd\H{o}s
+Problem~\#41).
 
-Second (\textbf{Monotone-Cap Master Theorem}), for every odd $h = 2k-1 \ge 3$
-and every infinite $B_{2k-1}$ set $A \subseteq \N$ with
-$C_- = \liminf A(N)/N^{1/h}$ and $C_+ = \limsup A(N)/N^{1/h}$, we prove an
-exact integral inequality whose left-hand side diverges logarithmically as
-$C_-/C_+ \to 1^-$.  Consequently, no infinite $B_{2k-1}$ set can have a
-positive limit $\lim_{N\to\infty} A(N)/N^{1/h} = C > 0$ (Erd\H{o}s
-Problem~\#41), and for infinite $B_3$ sets we obtain
-$\liminf_{N\to\infty} |A \cap [0, N]| / N^{1/3} \le 1.36154 = (2.5240)^{1/3}$
-($-27.9\%$ inside the cube root over Ben Green's $3.500$).
+Second, we establish a suite of higher-moment and short-lag obstructions in
+the extremal regime $R_{h,A} \in \{1,4\}$: a Hermite--Laguerre $H^4$ explosion
+forcing moving minor-arc spectral peaks of order $\sqrt{K_{\mathrm{GL}}(h)}$
+($3 \le h \le 12$), a multiscale short-lag obstruction breaking incoherent
+piecewise-Bohr sequences, an exact bilateral $0$-$1$ autocorrelation window
+in order $h = 3$, a sharp Bochner--$R_1^+$ third-moment bound
+$\E_{\Omega}[Z^3] \ge 1 + \sigma^2 + 2\sigma^3/R_1^+$, and a lifted
+Bose--Chowla dual barrier explaining why both halves of $1_A \in \{0,1\}$ are
+necessary.
 
-We also include moving-average bounds with pair-correlation bonuses, a
-mod-$q$ intra-class variance inequality in order $2$, and global
-state-rigidity bridges in $\mathbb{F}_3[[x]]$ and $\mathbb{F}_5[[x]]$.
-The algebraic core is formalized in Lean~4 (\texttt{PolarExcision.lean}).
+Third (\textbf{Bergman--Abrikosov Rigidity}), we prove that every holomorphic
+function $G \in \mathrm{Hol}(\D)$ of bilateral $L^2$ growth
+$c(1-r^2)^{-\alpha} \le \|G_r\|_2^2 \le \Lambda_0 c(1-r^2)^{-\alpha}$ obeys
+$\limsup_{r\to 1^-} \|G_r\|_6^6\|G_r\|_2^2/(\|G_r\|_4^4)^2 \ge 1 + \varepsilon(\alpha,\Lambda_0)$,
+yielding an unconditional break of $c_3 > 2/3$ in $h = 3$ together with
+zero-compactness effective bounds certified in $30$-digit \texttt{mpmath.iv}
+(\texttt{verify\_r624\_effective.py}). The algebraic core is formalized in
+Lean~4 (\texttt{PolarExcision.lean}).
 \end{abstract}
+
+\subjclass[2020]{11B13, 11B34, 30H10, 42A05}
+\keywords{Erd\H{o}s--Tur\'an conjecture, higher-order additive bases, Laguerre polynomials, Bohr sets, Hardy spaces, Bergman--Abrikosov rigidity}
 
 \maketitle
 
-\section{Main Theorems}
+%======================================================================
+\section{Notation and Main Results}
+%======================================================================
 
-Let $A \subseteq \N$ be infinite with $f(z) := \sum_{a\in A} z^a$.  For
-$h \ge 2$, let $r_{h,A}(n)$ and $R_{h,A}(n)$ be the ordered and unordered
-$h$-fold representation functions, with $\mu_h(r) := (1-r^2)f(r^2)^h$,
-$\lambda_h(r) := \mu_h(r)/h!$,
-$M_2(r) := (1-r^2)\sum_{n\ge 0} r_{h,A}(n)^2 r^{2n}$, and
-$\hat{\gamma}_r(\alpha) := f(r^2 e^{2\pi i\alpha})/f(r^2)$ ($\alpha \in \Q/\Z$).
+Let $A \subseteq \N = \{0,1,2,\dots\}$ be an infinite set with generating
+function $f(z) := \sum_{a\in A} z^a$ on the unit disc $\D = \{|z|<1\}$.
+For an integer $h \ge 2$, let
+\[
+r_{h,A}(n) := \bigl|\{(a_1,\dots,a_h) \in A^h : a_1+\cdots+a_h = n\}\bigr|,
+\qquad
+R_{h,A}(n) := \bigl|\{\{a_1,\dots,a_h\} \subset A : a_1+\cdots+a_h = n\}\bigr|
+\]
+be the ordered and unordered (multiset) $h$-fold representation functions,
+with exception set $E_h := \N \setminus hA$. For $r \in (0,1)$, define the
+Abel means and second moments
+\[
+\mu_h(r) := (1-r^2)f(r^2)^h, \qquad
+\lambda_h(r) := \frac{\mu_h(r)}{h!},
+\]
+\[
+M_2(r_{h,A}; r) := (1-r^2)\sum_{n=0}^\infty r_{h,A}(n)^2 r^{2n}, \qquad
+M_2(R_{h,A}; r) := (1-r^2)\sum_{n=0}^\infty R_{h,A}(n)^2 r^{2n},
+\]
+and the normalized Abel Fourier bias at any frequency $\alpha \in \R/\Z$:
+\[
+\hat{\gamma}_r(\alpha) := \frac{f(r^2 e^{2\pi i\alpha})}{f(r^2)} \in \D.
+\]
+Define also the normalized Fej\'er-like spectral density on $\T := \R/(2\pi\Z)$,
+\[
+Z_r(\theta) := \frac{|f(r e^{i\theta})|^2}{f(r^2)} \ge 0,
+\]
+and, for $2 \le j \le h-1$, the primitive disjoint $j$-collision energies
+\[
+\mathcal{E}_j(r) := \sum_{\substack{P,Q \subset A,\ |P|=|Q|=j \\ P \cap Q = \emptyset,\ \sum P = \sum Q}} r^{2\sum P},
+\qquad
+u_j(r) := \frac{j!\,\mathcal{E}_j(r)}{f(r^2)^j} \ge 0,
+\]
+with $u_0(r) := 1$ and $u_1(r) := 0$ (summed over ordered pairs $(P,Q)$ of
+disjoint $j$-element subsets of $A$).
 
 \begin{theorem}[Laguerre Master Theorem for All Orders $h \ge 3$]\label{thm:laguerre}
-Let $h \ge 3$ and $A \subseteq \N$ be infinite with $\limsup_{r\to 1^-} M_2(r) < \infty$.
-Define $Q_h(z) := (r!)^2 L_r(z)^2$ if $h = 2r$ is even and
-$Q_h(z) := (r!)^2 z L_r^{(1)}(z)^2$ if $h = 2r+1$ is odd.  Then for every
-finite $F \subset \Q/\Z$ with $0 \in F$, pointwise as $r \to 1^-$:
-\begin{multline*}
+Let $h \ge 3$ and let $A \subseteq \N$ be infinite with
+$\limsup_{r\to 1^-} M_2(r_{h,A}; r) < \infty$. Define the monic nonnegative
+Laguerre polynomial
+\[
+Q_h(z) := \begin{cases}
+(m!)^2 L_m(z)^2, & h = 2m \text{ even},\\
+(m!)^2 z L_m^{(1)}(z)^2, & h = 2m+1 \text{ odd},
+\end{cases}
+\]
+where $L_m^{(\alpha)}$ denotes the generalized Laguerre polynomial of degree
+$m$. Then for every finite set $F \subset \R/\Z$ (rational or irrational) with
+$0 \in F$, pointwise as $r \to 1^-$,
+\begin{multline}\label{eq:laguerre-master}
 M_2(R_{h,A}; r) \ge \lambda_h(r)^2 \sum_{\alpha \in F} |\hat{\gamma}_r(\alpha)|^{2h} \\
 + \left(1 - \frac{1}{\binom{h}{\lfloor h/2\rfloor}}\right)\lambda_h(r)
 + \sum_{j=2}^{h-1} \gamma_{h,j}\,u_j(r)\,\lambda_h(r) - o(1),
-\end{multline*}
-where $u_j(r) := j!\,\mathcal{E}_j(r)/f(r^2)^j \ge 0$ are the primitive
-disjoint $j$-collision energies and
-$\gamma_{h,j} = \binom{h}{j} - I(h,j)/h! > 0$ for all $2 \le j \le h-1$.
+\end{multline}
+where $\gamma_{h,j} := \binom{h}{j} - \frac{(-1)^j I(h,j)}{h!} > 0$ for all
+$2 \le j \le h-1$, with $I(h,j) := \int_0^\infty Q_h(z)L_j(z)e^{-z}\,dz$.
 In particular:
 \begin{enumerate}
-\item $\limsup_{n\to\infty} R_{h,A}(n) \ge 4$ for every asymptotic basis of
-\emph{any} order $h \ge 3$ (with $\bar{D}_{\mathrm{Abel}}(E) < 1/4 - O(\sqrt{h}\,2^{-h})$).
-\item For every odd $h = 2k-1 \ge 5$ and every infinite $B_{2k-1}$ set,
+\item For every order $h \ge 3$, every $A \subseteq \N$ with
+$\bar{D}_{\mathrm{Abel}}(E_h) < 1 - \frac{(4 - c_h)^2}{12}$ (where
+$c_h := 1 - \binom{h}{\lfloor h/2\rfloor}^{-1}$, so the threshold approaches
+$\frac14$ as $h \to \infty$) satisfies $\limsup_{n\to\infty} R_{h,A}(n) \ge 4$.
+In particular, every asymptotic additive basis of order $h \ge 3$ satisfies
+$\limsup_{n\to\infty} R_{h,A}(n) \ge 4$.
+\item For every $h \ge 3$ and every infinite $B_h$ set $A \subseteq \N$
+(i.e.\ $R_{h,A}(n) \le 1$ for all $n$),
 \[
-\liminf_{N\to\infty} \frac{|A \cap [0, N]|}{N^{1/h}}
-\le \left(\frac{k!(k-1)!}{\Gamma(1 + 1/h)^h}\right)^{1/h}.
+\liminf_{N\to\infty} \frac{|A \cap [0,N]|}{N^{1/h}}
+\le \left(\frac{\lfloor h/2\rfloor!\,\lceil h/2\rceil!}{\Gamma(1+1/h)^h}\right)^{1/h}.
 \]
 \end{enumerate}
 \end{theorem}
 
+\begin{remark}[Relation to companion papers]\label{rem:companions}
+For odd infinite $B_{2k-1}$ sets ($h \ge 5$), Theorem~\ref{thm:laguerre}(2)
+already improves Ben Green's (2001) bound~\cite{Green2001} by more than $50\%$
+(Table~\ref{tab:laguerre}); in our dedicated companion paper on Erd\H{o}s
+Problem~\#41~\cite{Erdos41}, a Monotone-Cap Master Theorem and self-clustering
+Riesz-energy method further establish forced oscillation (no infinite
+$B_{2k-1}[g]$ set admits a positive limit $A(N)/N^{1/h} \to C > 0$) and cut
+all $B_{2k-1}$ density constants by an additional factor $\Theta(k^{3/2})$.
+Similarly, finite-abelian-group analogues ($R_h(G) \ge 4$, $R_{3,m} \ge 4$ for
+$m \ge 142{,}587$) are proved in~\cite{Paper9}, Witt-carry rigidity in
+$W_2(\mathbb{F}_3)[[x]]$ in~\cite{Paper8}, and multiscale scale-decoupling
+bounds improving $c_3 > 2/3$ quantitatively in~\cite{Paper12}.
+\end{remark}
+
 \begin{table}[ht]
 \centering
 \footnotesize
-\caption{Laguerre Master Theorem constants and odd infinite $B_{2k-1}$ records.}
+\caption{Laguerre Master Theorem constants, extremal $p_{2,3}$ ceilings for
+$1 \le R_{h,A} \le 4$, and odd infinite $B_{2k-1}$ bounds from
+Theorem~\ref{thm:laguerre}(2) compared with Green~\cite{Green2001}.}
 \label{tab:laguerre}
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
 $h$ & $c_h = 1 - \binom{h}{\lfloor h/2\rfloor}^{-1}$ & $(1+\sqrt{c_h})^2$ &
-$p_{2,3} \le$ & Our $B_h$ ($C^h$) & Green (2001) \\
+$p_{2,3} \le$ & Laguerre $B_h$ ($C^h$) & Green (2001) \\
 \midrule
-3  & $2/3 \approx 0.6667$   & $3.2997$ & $0.3472$ & $2.5240$ (Thm.~\ref{thm:cap}) & $3.500$ \\
+3  & $2/3 \approx 0.6667$   & $3.2997$ & $0.3472$ & $2.810$ (see~\cite{Erdos41}) & $3.500$ \\
 4  & $5/6 \approx 0.8333$   & $3.6591$ & $0.1701$ & --- & --- \\
 5  & $9/10 = 0.9000$        & $3.7974$ & $0.1013$ & $18.389$ ($-50.1\%$) & $36.840$ \\
 6  & $19/20 = 0.9500$       & $3.8994$ & $0.0503$ & --- & --- \\
@@ -125,283 +202,543 @@ $p_{2,3} \le$ & Our $B_h$ ($C^h$) & Green (2001) \\
 \end{tabular}
 \end{table}
 
-\begin{theorem}[Monotone-Cap Master Theorem \& Erd\H{o}s Problem~\#41]\label{thm:cap}
-Let $h = 2k-1 \ge 3$ be odd, $C_{\mathrm{Lag}}^h := k!(k-1)!/\Gamma(1+1/h)^h$,
-and let $A \subseteq \N$ be an infinite $B_{2k-1}^-[g]$ set ($g \ge 1$) with
-$C_- = \liminf A(N)/N^{1/h}$ and $C_+ = \limsup A(N)/N^{1/h}$.  Then
-\[
-\frac{\cos\!\left(\frac{\pi}{2h}\right)}{\pi}
-\left(\frac{C_-}{C_{\mathrm{Lag}}}\right)^k
-\left(\frac{C_+}{C_{\mathrm{Lag}}}\right)^{k-1}
-\int_0^{(C_-/C_+)^h} \frac{s^{\frac{k-1}{h} - 1}}{1 - s}\,ds \le g.
-\]
-Consequently, no infinite $B_{2k-1}^-[g]$ set ($h = 3, 5, 7, \dots$) can
-satisfy $\lim_{N\to\infty} A(N)/N^{1/h} = C > 0$, and for infinite $B_3$ sets
-($g = 1$) we obtain $\liminf A(N)/N^{1/3} \le 1.36154 = (2.5240)^{1/3}$ via
-Ben Green's $C_+ \le (7/2)^{1/3}$ (and $\le 1.35801 = (2.5044)^{1/3}$ via
-White--Rechnitzer 2026).
-\end{theorem}
-
 \begin{theorem}[Irrational Extension on $\R/\Z$ and Elimination of Bohr Bases]\label{thm:bohr}
-Both the unified variance bound in order $h=2$ and Theorem~\ref{thm:laguerre}
-in all orders $h \ge 3$ hold verbatim for every finite set $F \subset \R/\Z$
-(rational or irrational).  In particular, for any irrational
-$\theta \in \R\setminus\Q$ and Bohr arc $B(\theta,\delta) = \{n : \|n\theta\| \le \delta\}$:
+Both the unified major-arc variance bound in order $h = 2$~\cite[Theorem~2.1(2)]{Paper6}
+and Theorem~\ref{thm:laguerre} in all orders $h \ge 3$ hold verbatim for every
+finite set $F \subset \R/\Z$ (rational or irrational). In particular, for any
+irrational $\theta \in \R \setminus \Q$ and Bohr arc
+$B(\theta,\delta) := \{n \in \N : \|n\theta\| \le \delta\}$ ($0 < \delta < \frac12$):
 \begin{enumerate}
-\item In order $h=2$, every equidistributed basis in $B(\theta,\delta)$ with
-$\delta < 0.26895$ (including the semicircle $\delta = 1/4$) satisfies
+\item In order $h = 2$, every asymptotic basis $A \subseteq B(\theta,\delta)$
+that is Abel-equidistributed on $[-\delta,\delta]$ with $\delta \le 0.26894$
+(in particular the semicircle $\delta = 1/4$) satisfies
 $\limsup_{n\to\infty} r_A(n) \ge 10$; without any equidistribution hypothesis,
-every basis $A \subseteq B(\theta,\delta)$ with $\delta < 0.2315$ satisfies
-$\limsup_{n\to\infty} r_A(n) \ge 10$.
-\item In orders $h = 3, 4, 5, 6$, every equidistributed basis in $B(\theta,\delta)$
-with width $2\delta < 0.4773, 0.4705, 0.4553, 0.4534$ respectively satisfies
+every asymptotic basis $A \subseteq B(\theta,\delta)$ with $\delta \le 0.2014$
+satisfies $\limsup_{n\to\infty} r_A(n) \ge 10$.
+\item In orders $h = 3, 4, 5, 6$, every Abel-equidistributed asymptotic basis
+$A \subseteq B(\theta,\delta)$ with arc width
+$2\delta < 0.4773, 0.4705, 0.4553, 0.4534$, respectively, satisfies
 $\limsup_{n\to\infty} R_{h,A}(n) \ge 5$.
-\item Every infinite $B_{2k-1}$ set approaching $C_{\mathrm{Lag}}$ is forced to
-be Weyl-equidistributed modulo $1$ for every irrational $\theta \in \R\setminus\Q$.
-\end{enumerate}
-\end{theorem}
-
-\begin{theorem}[Moving Averages, Mod-$q$ Variance, and Global State Rigidity]\label{thm:bridges}
-\leavevmode
-\begin{enumerate}
-\item For $h \ge 3$ and $H \ge 1$,
-$\mathrm{Var}_{\mathrm{Abel}}(r_{h,A}^{(H)}; r)
-\ge \frac{\Lambda_h^2}{H}(1 + (h-1)S_H(r))\mu_h(r) - o(1)$,
-giving $\sup_{d\ge 1}\rho_d \le (\sqrt{33}-1)/8$ for $1 \le R_{3,A} \le 4$.
-\item In order $h=2$, for every $q \ge 2$,
-\[
-\frac{1}{q}\sum_{b=0}^{q-1} V_b
-\ge \bar{\mu}^2 \sum_{\alpha \notin \frac{1}{q}\Z} |\hat{\gamma}(\alpha)|^4
-+ \frac{17401}{16000}\,\bar{\mu}\left(1 + 2\sum_{d\ge 1}\rho_d^2\right);
-\]
-in particular, $r_A(n) = 2$ eventually on any $2$ of $3$ classes mod $3$
-implies $\limsup r_A \ge 10$.
-\item In $\mathbb{F}_3[[x]]$ and $\mathbb{F}_5[[x]]$, dominated convergence on
-Fej\'er kernels locks the $p$ local class means to their global values without
-equidistribution hypotheses on $\hat{\gamma}(j/p)$, yielding
-$\bar{\mu}_{\mathrm{odd}} \ge 2\sqrt{3}$ ($p=3$, $3$ gap states) and
-$\bar{\mu}_{\mathrm{odd}} \ge 2.6\sqrt{5} \approx 5.8138$ ($p=5$,
-$c\in\{1,4\}$, $5$ values of $B_{\mathrm{gap}}$).
+\item Every infinite $B_h$ set ($h \ge 3$) attaining $\liminf A(N)/N^{1/h}$
+at the Laguerre ceiling of Theorem~\ref{thm:laguerre}(2) is forced to be
+Abel--Weyl equidistributed modulo~$1$ along every irrational $\theta \in \R\setminus\Q$
+(i.e.\ $\hat{\gamma}_r(m\theta) \to 0$ for all $m \neq 0$).
 \end{enumerate}
 \end{theorem}
 
 \begin{theorem}[Hermite--Laguerre $H^4$ Explosion and Moving Minor-Arc Peaks]\label{thm:X}
-For every $h \ge 3$ and every infinite $A \subseteq \N$ with
-$\limsup_{r\to 1^-} M_2(r_{h,A}; r) < \infty$, Hermite--Laguerre interpolation
-$H_{h-1}(z) \le z^{2h}$ of degree $h-1$ has strictly positive primitive-collision
-coefficients $D_j > 0$ ($2 \le j \le h-1$, verified to $50$ digits for
-$h = 3,\dots,12$) and yields unconditionally
+For every $h \ge 3$, let $H_{h-1}(z)$ be the Hermite interpolant of $z^{2h}$
+of degree $h-1$ at the $\lfloor h/2\rfloor$ zeros of $L_{\lfloor h/2\rfloor}$
+(for $h$ even) or at $0$ (simple) and the $\lfloor h/2\rfloor$ zeros of
+$L_{\lfloor h/2\rfloor}^{(1)}$ (double, for $h$ odd), and put
+$K_{\mathrm{GL}}(h) := (h!)^{-2}\int_0^\infty H_{h-1}(z)e^{-z}\,dz$.
+Then $H_{h-1}(z) \le z^{2h}$ for all $z \ge 0$, and for every infinite
+$A \subseteq \N$ with $\limsup_{r\to 1^-} M_2(r_{h,A}; r) < \infty$ and
+minor-arc set $\Omega_L := \T \setminus \bigcup_{\alpha \in F} \Pi_L(\alpha)$,
 \[
-\frac{1}{2\pi}\int_{\Omega_\delta} |f(r e^{i\theta})|^{4h}\,d\theta
-\ge K_{\mathrm{GL}}(h)\,(h!)^2\,\frac{\mu_h(r)^2}{(1-r^2)^2}\,(1 - o(1)),
+\frac{1}{2\pi}\int_{\Omega_L} |f(r e^{i\theta})|^{4h}\,d\theta
+\ge \left(K_{\mathrm{GL}}(h)\,(h!)^2 + \sum_{j=2}^{h-1} D_{h,j}\,u_j(r)\right)
+\frac{\mu_h(r)^2}{(1-r^2)^2}\,(1 - o(1)),
 \]
-where $K_{\mathrm{GL}}(h) := (h!)^{-2}\,\E_{\mathrm{GL}(h-1)}[Z^{2h}]
-\asymp 4^h / \sqrt{h}$ ($K_{\mathrm{GL}}(4) = 4.6944$, $K_{\mathrm{GL}}(6) = 76.8681$,
-$K_{\mathrm{GL}}(10) = 19286.49$, $K_{\mathrm{GL}}(15) = 1.862\times 10^7$).
-In particular, any counterexample to $\limsup R_{h,A}(n) \ge 5$ must exhibit
-exponential autocovariance energy and moving minor-arc spectral peaks
-$\sup_{\theta\in\Omega_\delta}|G_h(re^{i\theta})|/\|G_{h,r}\|_{H^2}
-= \Omega((2e)^{h/2} h^{-1/4})$, despite all fixed rational and irrational
-frequencies being suppressed to $O(2^{-h/2})$.
+where $D_{h,j} := \int_0^\infty H_{h-1}(z)L_j(z)e^{-z}\,dz \cdot (-1)^j$.
+For $3 \le h \le 12$, direct exact evaluation confirms $D_{h,j} > 0$ for all
+$2 \le j \le h-1$ (with $K_{\mathrm{GL}}(4) = \frac{169}{36} \approx 4.6944$,
+$K_{\mathrm{GL}}(6) \approx 76.8681$, $K_{\mathrm{GL}}(10) \approx 19286.49$,
+$K_{\mathrm{GL}}(12) \approx 2.665\times 10^5$). Consequently, for $3 \le h \le 12$,
+every counterexample to $\limsup R_{h,A}(n) \ge 5$ must exhibit moving
+minor-arc spectral peaks
+\[
+\frac{\sup_{\theta \in \Omega_L} |f(r e^{i\theta})|^h}{\|f_r^h\|_{L^2(\Omega_L)}}
+\ge \sqrt{K_{\mathrm{GL}}(h)}\,(1 - o(1)),
+\]
+despite every fixed frequency $\alpha \in (\R/\Z)\setminus\{0\}$ being
+suppressed to $|\hat{\gamma}_r(\alpha)| \le O(2^{-h/2})$ by
+Theorem~\ref{thm:bohr}.
 \end{theorem}
 
-\begin{theorem}[Multiscale Short-Lag Obstruction and Coherent-Lag Rigidity]\label{thm:XII}
-Let $A \subseteq \N$ be a basis of order $h \ge 2$ with $R_{h,A}(n) \le 4$
-eventually and variance ratio $v/\mu = c_h$.  Put $A_h := (h!\,c_h)^{\frac{1}{h-1}} - 1$
-and $\varepsilon_{\mathrm{long}}(L) := 2\sum_{d>L} C_X(d)^2 / C_X(0)^2$.
-\begin{enumerate}
-\item Whenever $\mathrm{GAP}_h := A_h - \sqrt{A_h\,\varepsilon_{\mathrm{long}}(L)} > 0$
-(for $h \ge 3$; or $(2 R_{624}(G_r) - 1) - \sqrt{\varepsilon_{\mathrm{long}}(L)} > 0$
-for $h = 2$), every scale $L \in [n_0, N]$ satisfies
+For any basis $A \subseteq \N$ of order $h \ge 2$ with $R_{h,A}(n) \le 4$
+eventually, let $X(n) := R_{h,A}(n) - \lambda_h(r)$ be the centered
+representation fluctuation, with Abel autocovariance
+$C_X(d) := (1-r^2)\sum_{n \ge 0} X(n)X(n+d) r^{2n+d}$ ($d \ge 0$), variance
+ratio $c_h(r) := C_X(0)/\lambda_h(r)$, overlap fraction
+$\rho_d(r) := \frac{1}{f(r^2)}\sum_{a,b\in A,\, a-b=d} r^{a+b} \in [0,1]$,
+and $2$-collision excess $\Delta_2(r) := \frac{1}{4}(\E_{\Omega_L}[Z_r^2] - 2) = \frac{1}{2} u_2(r) \ge 0$.
+Define the holomorphic $R_{624}$ functional for any $G \in \mathrm{Hol}(\D)$ by
 \[
-\max_{1 \le d \le L} \frac{|C_X(d)|}{C_X(0)} \ge \frac{\mathrm{GAP}_h - o(1)}{2 C_h\,L^{1/h}}.
+R_{624}(G_r) := \frac{\|G_r\|_{H^6}^6\,\|G_r\|_{H^2}^2}{\bigl(\|G_r\|_{H^4}^4\bigr)^2} \ge 1.
 \]
-In particular, at $L = 2^h\sqrt{N}$, this breaks incoherent piecewise-Bohr
-sequences (and i.i.d.\ $X_n \in \{-1,+2\}$) for every $h \ge 3$ by a
-polynomial margin $N^{\frac{1}{4}-\frac{1}{2h}}/\sqrt{\log N}$, and
-unconditionally for all $R_{h,A} \le 4$ when $h \ge 4$ ($A_4 \ge 1.7144$,
-$A_5 \ge 2.2237$).
-\item For every short lag $d_* \in [1, L]$ ($L = o(N)$) in the extremal regime
-$R_{h,A} \in \{1, 4\}$, H\"older on $W(\theta) = 1 - \cos(d_*\theta)$ yields
-\[
-\rho_{d_*}(r) \ge 1 - \left[h!\left(1 - \frac{C_X(d_*)}{C_X(0)}\right)\right]^{1/h} - o(1),
-\]
-ruling out strong short-lag torsion $C_X(d_*)/C_X(0) > 0.9307$ ($h=2$) and
-$> 0.9400$ ($h=3$).
-\end{enumerate}
-\end{theorem}
 
-\begin{theorem}[Unconditional Bergman--Abrikosov Rigidity and Effective $R_{624}$ Bounds]\label{thm:XIII}
-The following hold for $R_{624}(G_r) := \|G_r\|_6^6\,\|G_r\|_2^2 / (\|G_r\|_4^4)^2$:
+\begin{theorem}[Multiscale Short-Lag Obstruction, Bilateral $0$-$1$ Window, Bochner--$R_1^+$ Bound, and Dual Barrier]\label{thm:shortlag}
+Let $A \subseteq \N$ be an asymptotic basis of order $h \ge 2$ with
+$R_{h,A}(n) \le 4$ eventually and no major arc outside $\theta = 0$.
+Put $A_h(r) := (h!\,c_h(r))^{\frac{1}{h-1}} - 1$,
+$\varepsilon_{\mathrm{long}}(L) := 2\sum_{d>L} C_X(d)^2/C_X(0)^2$, and
+$C_h := (4h \cdot h!)^{1/h} + 1$.
 \begin{enumerate}
-\item \emph{(Bilateral growth, Theorem~XIII-A.)} For every $\alpha > 0$ and
-$\Lambda_0 \ge 1$, there exists a universal constant $\varepsilon(\alpha, \Lambda_0) > 0$
-such that every holomorphic function $G \in \mathrm{Hol}(\D)$ (real or complex)
-satisfying bilateral $L^2$ growth
-$c(1-r^2)^{-\alpha} \le \|G_r\|_2^2 \le \Lambda_0\,c(1-r^2)^{-\alpha}$ ($r \in [r_0, 1)$)
-obeys
+\item \emph{(Multiscale short-lag obstruction.)} Set
+$\mathrm{GAP}_h(L) := A_h(r) - \sqrt{(1 + 4\Delta_2(r))\,\varepsilon_{\mathrm{long}}(L)}$
+for $h \ge 3$ (and
+$\mathrm{GAP}_2(L) := (2R_{624}(f_r) - 1) - \sqrt{(1 + 4\Delta_2(r))\,\varepsilon_{\mathrm{long}}(L)}$
+for $h = 2$). Whenever $\mathrm{GAP}_h(L) > 0$, at every scale $L \in [n_0, (1-r^2)^{-1}]$:
 \[
-\limsup_{r\to 1^-} R_{624}(G_r) \ge 1 + \varepsilon(\alpha, \Lambda_0).
+\max_{1 \le d \le L} \frac{|C_X(d)|}{C_X(0)}
+\ge \frac{\mathrm{GAP}_h(L) - o(1)}{2 C_h L^{1/h}}.
 \]
-(Proof via joint Hardy--Littlewood maximal scale selection on
-$d\Psi + d\Phi = d\log\|G_r\|_2^2 + d\log\|G_r\|_4^4$, Helly's theorem,
-size-biased hyperbolic blow-up on $\mathbb{H}_{-1}$ with exact cancellation
-of $\Psi_\infty$, Montel--Prokhorov tightness, and harmonic rigidity
-$\Delta\log|\mathcal{F}| = 0 \implies 1 \le \Lambda_0^{1/2}(1+y)^{-\alpha/2} \to 0$.)
-\item \emph{(Unconditional break of $c_3 = 2/3$ in $h = 3$, Theorem~XIII-B.)}
-There exists a universal constant $\eta_3 > 0$ such that for \emph{every}
-asymptotic additive basis $A \subseteq \N$ of order $3$ with $R_{3,A}(n) \le 4$
-eventually (with \emph{no} regular-growth or major-arc hypothesis),
-\[
-\limsup_{r\to 1^-} \frac{\mathrm{Var}_r(R_{3,A})}{\lambda_3(r)}
-\ge \frac{2}{3} + \eta_3 > \frac{2}{3},
-\]
-opening $A_3 = \sqrt{6c_3} - 1 > 1$ unconditionally in Theorem~\ref{thm:XII}.
-(Proof via Cauchy polar-arc bonus forcing automatic flatness of $\lambda_3(r(s))$
-on windows of width $\frac{1}{4}\log m$, followed by local Karamata vague
-convergence and direct hyperbolic blow-up.)
-\item \emph{(Zero-compactness effective bounds, Theorem~XIII-C.)}
-Under regular growth $\|G_r\|_2^2 \sim c(1-r^2)^{-\alpha}$ and local kurtosis
-stability $\kappa^{-1} \le K(r(y))/K(r_0) \le \kappa$ ($|y| \le R$), a direct
-Poisson--Cauchy and quantitative Poisson--Jensen argument in $D(0, \rho)$
-(certified in 30-digit \texttt{mpmath.iv} in
-\texttt{verify\_r624\_effective.py}) yields:
-\begin{itemize}
-\item $\alpha = 1/3$, $\kappa = 1.0001$: $\varepsilon_{\mathrm{eff}}(1/3) \ge 2.64416 \times 10^{-5}$,
-giving $c_3 \ge \frac{2}{3} + 1.76277 \times 10^{-5}$ (with
-$\sqrt{1 + \frac{3}{2}\eta_3} < 1.000014 < 1.0001$);
-\item $\alpha = 1/2$, $\kappa = 1$: $\varepsilon_{\mathrm{eff}}(1/2) \ge 3.64831 \times 10^{-5}$,
-giving $\mathrm{GAP}_2(\varepsilon_{\mathrm{long}} = 1) \ge 7.29663 \times 10^{-5} > 0$;
-\item $\alpha = 1$, $\kappa = 1$: $\varepsilon_{\mathrm{eff}}(1) \ge 4.83528 \times 10^{-5}$.
-\end{itemize}
-\end{enumerate}
-\end{theorem}
+In particular, at $L = 2^h(1-r^2)^{-1/2}$, this breaks incoherent
+piecewise-Bohr sequences ($M = 2^{-h}N^{1/2}$ independent blocks of length $L$)
+for every $h \ge 3$ by a polynomial margin $N^{\frac14 - \frac{1}{2h}}/\sqrt{\log N}$,
+and unconditionally for all $R_{h,A} \le 4$ with $\varepsilon_{\mathrm{long}} = 1$
+when $h \ge 4$ ($A_4 \ge 1.7144$, $A_5 \ge 2.2237$).
 
-\begin{theorem}[Bilateral Short-Lag Rigidity and Lifted Bose--Chowla Barrier]\label{thm:XIV}
-Let $A \subseteq \N$ be an asymptotic basis in the extremal regime $R_{h,A} \in \{1, 4\}$
-(without a major arc at $\theta = 0$).
-\begin{enumerate}
-\item \emph{(Scale floor.)} For all $h \ge 3$ and $L \ge 1$, Theorem~\ref{thm:X}
-forces $\varepsilon_{\mathrm{long}}(L) \ge K_{\mathrm{GL}}(h) - 1 - 2L$, so
-$\mathrm{GAP}_h(L) > 0$ requires $L \ge L_{\min}(h) := \frac{1}{2}(K_{\mathrm{GL}}(h) - 1 - A_h)
-\asymp 4^h / (2\sqrt{h})$.
-\item \emph{(Bilateral $0$-$1$ autocorrelation window.)} For every lag $d_* = o(N)$
-with overlap $\rho_{d_*} := \Delta_A(d_*; r)/f(r^2)$:
+\item \emph{(Bilateral $0$-$1$ autocorrelation window.)} In the extremal
+regime $R_{h,A} \in \{1,4\}$ (outside diagonal tuples), every short lag
+$d_* = o((1-r^2)^{-1})$ obeys the upper bound
 \[
-\frac{C_X(d_*)}{C_X(0)} \ge -1 + \frac{17401}{32000}(1 + 2\rho_{d_*}) - o(1)
-\quad (h = 2),
+\frac{C_X(d_*)}{C_X(0)} \le 1 - \frac{(1 - \rho_{d_*})^h}{h!} + o(1),
+\qquad\text{equivalently}\qquad
+\rho_{d_*} \ge 1 - \left[h!\left(1 - \frac{C_X(d_*)}{C_X(0)}\right)\right]^{1/h} - o(1).
 \]
-and, in order $h = 3$ (via Cauchy--Schwarz on $d\mu_\sigma = (1 - \sigma\cos(d_*\theta))\frac{d\theta}{2\pi}$),
+In order $h = 3$, it obeys the exact bilateral window
 \[
 \frac{8\rho_{d_*}^2 + 5\rho_{d_*} - 1}{3(1 + \rho_{d_*})} - o(1)
 \;\le\; \frac{C_X(d_*)}{C_X(0)}
 \;\le\; 1 - \frac{(1 - \rho_{d_*})^3}{6} + o(1),
 \]
-tightening the $\rho_{d_*} = 0$ window to $[-1/3,\, 5/6]$ (forcing $\theta_{S_4}(d_*) \ge 1/27$
-and $C_X(d_*) > 0$ whenever $\rho_{d_*} > 0.16$).
-\item \emph{(Lifted Bose--Chowla dual barrier.)} For every $h \ge 2$, lifting a
-Bose--Chowla $B_h$-set $D \subset \Z/m'\Z$ to $M = tm'$ yields a positive weight
-$g_t$ with $R_{h, g_t} \in \{1, 4\}$ outside $O(M^{(h-1)/h})$ diagonal residues and
-$\gamma_h(t) := \sum g_t^2 / \sum g_t = (9/t^{h-1})^{1/h}\alpha/(h! + 3\alpha^h)^{1/h}$.
-In $h = 3$ ($\alpha = 1$), $t = 1$ achieves $\gamma_3(1) = 1$ exactly with
-$\|g_1\|_\infty = 3^{1/3} > 1$, while $t = 2$ achieves $\|g_2\|_\infty = (3/4)^{1/3} < 1$
-with $\gamma_3(2) = 4^{-1/3} < 1$.  Thus any proof refuting $R_{3,A} \in \{1, 4\}$
-must use \emph{both} $g \le 1$ and $\sum g^2 = \sum g$ simultaneously.
-\end{enumerate}
-\end{theorem}
+tightening the $\rho_{d_*} = 0$ window to $[-\frac13, \frac56]$, forcing
+$C_X(d_*) > 0$ whenever $\rho_{d_*} > 0.16$, and forcing
+$\rho_{d_*} \le \rho_{\mathrm{XIV}} \approx 0.588228$ (where the two bounds
+cross). In order $h = 2$ under regular growth, $\sum_{d\ge 1}\rho_d^2 \le 0.394$
+from~\cite{Paper6} rules out $C_X(d_*)/C_X(0) > 0.9307$.
 
-\begin{theorem}[{Witt-Carry Rigidity in $W_2(\mathbb{F}_3)[[x]]$ for $R_{3,A} \equiv 1 \pmod 3$}]\label{thm:XV}
-Let $A \subseteq \N$ be non-empty, $f(x) = \sum_{a \in A} x^a \in \{0,1\}[[x]]$,
-and $\delta_3(f) := (f(x)^3 - f(x^3))/3$.  The congruence $R_{3,A}(n) \equiv 1 \pmod 3$
-($\forall n \ge n_0$) is equivalent to
-$\delta_3(f)(x) + f(x^2)f(x) + f(x^3) \equiv 2(1-x)^{-1} + 2P_0(x) \pmod 3$,
-whose Cartier components $f(x) = f_0(x^3) + x f_1(x^3) + x^2 f_2(x^3)$ split into
-two carry-free $2$-Mahler equations $(C_1, C_2)$ and one self-similar Witt-carry
-equation $(C_0)$.  Moreover:
-\begin{enumerate}
-\item \emph{(Zero-branching.)} Translating $0 \in A' = A - \min(A)$,
-$R_{3,A'}(n) = a_n + R_{3, A'\cap[0,n-1]}(n)$ for all $n \ge \max(1, n_0')$:
-every prefix determines a unique formal solution in $\{-1,0,1\}[[x]]$, while in
-$\{0,1\}[[x]]$ there is zero branching after $n_0'$ (exhaustive propagation
-verifies $0$ survivors past $n = 58$ for all $524{,}288$ prefixes up to $n_0 = 20$).
-\item \emph{(Total non-periodicity and natural boundary.)} No infinite eventually
-periodic set $A \subseteq \N$ satisfies $R_{3,A}(n) \equiv c \pmod 3$ eventually
-(via $\Delta_{6M}\Delta_{2M} R_{3,A}(qM+r) = 2\,r_{3,B}^{\mathrm{ord}}(r \bmod M)$).
-By P\'olya--Carlson, every $\{0,1\}$ solution has $|z|=1$ as a natural boundary
-and is transcendental over $\C(z)$.
-\item \emph{(Strict necessity of $C_0$.)} The eventually periodic set
-$A = (3\N) \cup (3A_1+1) \cup (3A_1+2)$ with $A_1 = \{0,1,2,4,5,7\}$ satisfies
-$R_{3,A}(3m+1) \equiv R_{3,A}(3m+2) \equiv 1 \pmod 3$ for all $m \ge 15$,
-failing only in $C_0$.
-\end{enumerate}
-\end{theorem}
-
-\begin{theorem}[Cyclic $R_{3,m} \ge 4$, Universal Quasi-Sidon Law, and Bochner--$R_1^+$ Reduction]\label{thm:XVI}
-The following hold unconditionally for order-$3$ bases:
-\begin{enumerate}
-\item \emph{(Cyclic threshold $R_{3,m} \ge 4$.)} For every $A \subseteq \Z/m\Z$
-with $|A| = k$, Parseval on $Z(\xi) := |\widehat{1_A}(\xi)|^2/k$ ($\xi \neq 0$)
-and Cauchy--Schwarz $S_3 \ge S_2^2/S_1$ combined with the exact integer plane
-$r_3^2 \le 144t + 117w + 109v - 108$ (for $1 \le t+w+v \le 3$, asymptotic gap
-$(\lambda_3 - 5/3)^2 + 2/9 > 0$) yield
+\item \emph{(Bochner--$R_1^+$ third-moment bound.)} Let
+$\sigma^2 := \E_{\Omega_L}[(Z_r - 1)^2] = 1 + 4\Delta_2(r) \ge 1$ and define
+$R_1^+ := \sup\{\|P\|_{L^1(\T)}/\|P\|_{L^2(\T)} : P(\theta) = \sum_{d \ge 1} p_d\cos(d\theta) \not\equiv 0,\ p_d \ge 0\} \in (0,1)$.
+Then
 \[
-R_{3,m} \ge 4 \qquad \text{for all } m \ge 142{,}587.
+\E_{\Omega_L}[Z_r^3] \ge 1 + \sigma^2 + \frac{2\sigma^3}{R_1^+} - o(1).
 \]
-\item \emph{(Universal Quasi-Sidon law for $1 \le R_{3,A} \le 4$.)} Both in
-$\Z/m\Z$ ($m \to \infty$) and in $\N$ ($r \to 1^-$), every basis with
-$1 \le R_{3,A} \le 4$ obeys $\frac{2}{3}(1 + 2\Delta_2)^2\lambda_3 - o(1)
-\le \mathrm{Var}(R_{3,A}) \le \lambda_3 - (\lambda_3 - 2)^2$, forcing
-\[
-\Delta_2 \le \frac{\sqrt{6} - 2}{4} \approx 0.11237,
-\qquad
-p_{2,3} \le \frac{25}{72} \approx 0.34722.
-\]
-\item \emph{(Bochner--$R_1^+$ reduction and lacunar cap.)} Setting
-$\sigma^2 := \E_{\mathrm{nz}}[(Z-1)^2] = 1 + 4\Delta_2 \ge 1$ and
-$R_1^+ := \sup_{p_d \ge 0} \|P\|_{L^1(\mathbb{T})}/\|P\|_{L^2(\mathbb{T})}$,
-Cauchy--Schwarz on $W_+ = (Z-1)_+$ and $0 \le W_- \le 1$ yields the sharp bound
-$\E_{\mathrm{nz}}[Z^3] \ge 1 + \sigma^2 + \frac{2\sigma^3}{R_1^+} - o(1)$
-(strictly strengthening $4 + (1 - (R_1^+)^2)$ for all $R_1^+ \in (0,1)$ and $\Delta_2 \ge 0$).
-In Theorem~\ref{thm:XIV}(2), the bilateral $0$-$1$ window forces
-$\max_{d \ge 1} c_d \le \rho_{\mathrm{XIV}} = 0.588228$ ($\rho_{\mathrm{XII}} = 0.568068$),
-forbidding the free Bochner extremizer ($\rho \approx 0.6850$, $\E[Z^3] \approx 4.4925$);
-conversely, lacunar triangular waves show that $1$D Bochner positivity alone
-cannot exceed $\E[Z^3] = 41/8 = 5.125$ ($c_3 = 41/48 \approx 0.8542$) even as
-$\rho_{\max} \to 0$.  Explicit finite witnesses establish $R_{3,41} \le 3$ ($k=7$)
-and $R_{3,239} \le 4$ ($k=14$, raising $m_0^{(3)}(4) \ge 240$).
+
+\item \emph{(Lifted Bose--Chowla dual barrier.)} For every $h \ge 2$ and
+integer $t \ge 1$, lifting a Bose--Chowla $B_h$-set $D \subset \Z/m'\Z$
+($|D| = q$, $m' = q^h - 1$) to $M = t m'$ via $D_{\mathrm{lift}} := tD + H_t$
+($H_t = \{0, m', \dots, (t-1)m'\}$) produces a positive weight
+$g_t(x) := (3/t^{h-1})^{1/h}\mathbf{1}_{D_{\mathrm{lift}}}(x) + b_h M^{-(h-1)/h}$
+satisfying $R_{h,g_t}(n) \in \{1,4\}$ outside $O(M^{(h-1)/h})$ diagonal
+residues with $\|g_t\|_\infty = (3/t^{h-1})^{1/h}$ and integrality ratio
+$\gamma_h(t) := \sum g_t^2 / \sum g_t = (9/t^{h-1})^{1/h}/(h! + 3)^{1/h} + o(1)$.
+In $h = 3$, $t = 1$ achieves $\gamma_3(1) = 1$ exactly with
+$\|g_1\|_\infty = 3^{1/3} > 1$, whereas $t = 2$ achieves
+$\|g_2\|_\infty = (3/4)^{1/3} < 1$ with $\gamma_3(2) = 4^{-1/3} < 1$. Thus any
+refutation of $R_{3,A} \in \{1,4\}$ must use both $g \le 1$ and
+$\sum g^2 = \sum g$ simultaneously.
 \end{enumerate}
 \end{theorem}
 
-\section{Proofs and Formal Verification}
+\begin{theorem}[Unconditional Bergman--Abrikosov Rigidity and Effective $R_{624}$ Bounds]\label{thm:XIII}
+Let $G \in \mathrm{Hol}(\D)$ be holomorphic on $\D$, and define its local
+kurtosis $K_G(r) := \|G_r\|_{H^4}^4 / (\|G_r\|_{H^2}^2)^2$.
+\begin{enumerate}
+\item \emph{(Bilateral growth, Theorem~XIII-A.)} For every $\alpha > 0$ and
+$\Lambda_0 \ge 1$, there exists a universal constant
+$\varepsilon(\alpha, \Lambda_0) > 0$ such that every $G \in \mathrm{Hol}(\D)$
+satisfying $c(1-r^2)^{-\alpha} \le \|G_r\|_{H^2}^2 \le \Lambda_0 c(1-r^2)^{-\alpha}$
+for all $r \in [r_0, 1)$ obeys
+\[
+\limsup_{r\to 1^-} R_{624}(G_r) \ge 1 + \varepsilon(\alpha, \Lambda_0).
+\]
+\item \emph{(Unconditional break of $c_3 = 2/3$ in $h = 3$, Theorem~XIII-B.)}
+There exists a universal constant $\eta_3 > 0$ such that every asymptotic
+additive basis $A \subseteq \N$ of order $3$ with $R_{3,A}(n) \le 4$
+eventually (with no regular-growth or major-arc hypothesis) satisfies
+\[
+\limsup_{r\to 1^-} \frac{\mathrm{Var}_r(R_{3,A})}{\lambda_3(r)}
+\ge \frac23 + \eta_3 > \frac23,
+\]
+opening $A_3 = \sqrt{6c_3} - 1 > 1$ unconditionally in
+Theorem~\ref{thm:shortlag}(1) (see~\cite{Paper12} for the stronger certified
+zero-regularity bound $c_3 \ge 0.67537$).
+\item \emph{(Zero-compactness effective bounds, Theorem~XIII-C.)}
+Under regular growth $\|G_r\|_{H^2}^2 \sim c(1-r^2)^{-\alpha}$ and local
+kurtosis stability $\kappa^{-1} \le K_G(r(y))/K_G(r_0) \le \kappa$ on
+hyperbolic windows $|y| \le R$, a direct Poisson--Cauchy and quantitative
+Poisson--Jensen argument (certified in $30$-digit \texttt{mpmath.iv} in
+\texttt{Erdos28/certificates/verify\_r624\_effective.py}) yields:
+\begin{itemize}
+\item $\alpha = 1/3$, $\kappa = 1.0001$: $\varepsilon_{\mathrm{eff}}(1/3) \ge 2.64416\times 10^{-5}$,
+giving $c_3 \ge \frac23 + 1.76277\times 10^{-5}$;
+\item $\alpha = 1/2$, $\kappa = 1$: $\varepsilon_{\mathrm{eff}}(1/2) \ge 3.64831\times 10^{-5}$,
+giving $\mathrm{GAP}_2(\varepsilon_{\mathrm{long}} = 1) \ge 7.29663\times 10^{-5} > 0$;
+\item $\alpha = 1$, $\kappa = 1$: $\varepsilon_{\mathrm{eff}}(1) \ge 4.83528\times 10^{-5}$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+%======================================================================
+\section{Proofs}
+%======================================================================
+
+\subsection{Proof of Theorem~\ref{thm:laguerre} and Theorem~\ref{thm:bohr}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:laguerre}]
-Decomposing each pair of $m$-subsets $X, Y \subset A$ with $\sum X = \sum Y$
-into $P = X \setminus Y$, $Q = Y \setminus X$ ($|P|=|Q|=j \neq 1$,
-$P \cap Q = \emptyset$) and $C = X \cap Y$ gives, for every $0 \le m \le h-1$,
+Let $F \subset \R/\Z$ be finite with $0 \in F$, and put
+$\Delta_F := \min_{\alpha \neq \beta \in F} \|\alpha - \beta\|_{\R/\Z} > 0$.
+Choose a scale parameter $L = L(r) \to \infty$ slowly enough that
+$L(1-r^2)^{1/h} \to 0$ and $2L(1-r^2) < \Delta_F$, and define the pairwise
+disjoint major arcs $\Pi_L(\alpha) := \{\theta \in \T : |\theta - 2\pi\alpha| \le L(1-r^2)\}$
+and minor-arc complement $\Omega_L := \T \setminus \bigcup_{\alpha \in F} \Pi_L(\alpha)$.
+
+\emph{Step 1: Major-arc polar excision.}
+For each $\alpha \in F$, let $K_\alpha(\theta) := \sum_{n=0}^\infty r^n e^{in(\theta-2\pi\alpha)} = (1 - r e^{i(\theta-2\pi\alpha)})^{-1}$.
+By Parseval, $\frac{1}{2\pi}\int_\T f(re^{i\theta})^h \overline{K_\alpha(\theta)}\,d\theta = f(r^2 e^{2\pi i\alpha})^h$
+and $\frac{1}{2\pi}\int_\T |K_\alpha(\theta)|^2\,d\theta = (1-r^2)^{-1}$, while
+$\frac{1}{2\pi}\int_{\T\setminus\Pi_L(\alpha)} |K_\alpha(\theta)|^2\,d\theta = O((L(1-r^2))^{-1})$.
+Since $\limsup M_2(r_{h,A}; r) < \infty$, we have $\frac{1}{2\pi}\int_\T |f(re^{i\theta})|^{2h}\,d\theta = O((1-r^2)^{-1})$
+and $f(r^2) = O((1-r^2)^{-1/h})$. By Cauchy--Schwarz on $\Pi_L(\alpha)$,
 \[
-\frac{I_m(\Omega_\delta)}{f(r^2)^m}
-= m! \sum_{j=0}^m \binom{m}{j} u_j(r)\,\big(1 + o(1)\big).
+\frac{1}{2\pi}\int_{\Pi_L(\alpha)} |f(r e^{i\theta})|^{2h}\,d\theta
+\ge (1 - o(1))(1-r^2)|f(r^2 e^{2\pi i\alpha})|^{2h}
+= (1 - o(1))\frac{\mu_h(r)^2 |\hat{\gamma}_r(\alpha)|^{2h}}{1-r^2}.
 \]
-Since $Q_h(z) = z^h + \sum_{m=0}^{h-1} a_m z^m \ge 0$ on $[0,\infty)$, taking
-$\E_{\Omega_\delta}[Q_h(Z)] \ge 0$ yields
-$\E_{\Omega_\delta}[Z^h] \ge \sum_{j=0}^{h-1} c_{h,j} u_j(r) - o(1)$ with
-$c_{h,j} = h!\binom{h}{j} - I(h,j)$, where
-$I(h,j) := \int_0^\infty Q_h(z) L_j(z) e^{-z}\,dz$ by Rodrigues' formula.
-Using the generating function $\sum_{j\ge 0} L_j(z) t^j = (1-t)^{-1}e^{-zt/(1-t)}$
-and orthogonality in $L^2(e^{-w}dw)$ gives
-$(-1)^j I(2r, j) = (r!)^2 \sum_{m=0}^r \binom{r}{m}^2 \binom{2m}{2r-j}$
-and
-$(-1)^j I(2r+1, j) = (r!)^2 \sum_{m=0}^r (m+1)\binom{r+1}{m+1}^2 \binom{2m+1}{2r+1-j}$.
-At $j = 0$, only $m = r$ contributes, giving $I(h,0) = \lfloor h/2\rfloor!\lceil h/2\rceil!$
-and $c_{h,0}/h! = 1 - \binom{h}{\lfloor h/2\rfloor}^{-1}$.  For
-$1 \le j \le h-1$, Vandermonde's identity gives $|I(h,j)| < h!\binom{h}{j}$,
-hence $\gamma_{h,j} > 0$.  Combining with major-arc extraction on
-$\Pi_\delta(\alpha)$ completes the proof.
+Meanwhile, for every $0 \le m \le h-1$, the major-arc contribution to
+$\int_\T Z_r(\theta)^m\,\frac{d\theta}{2\pi}$ is bounded by
+$|F|\frac{L(1-r^2)}{\pi} f(r^2)^m = O(L(1-r^2)^{1 - m/h}) \to 0$.
+Furthermore, the difference between $r_{h,A}(n)$ and $h!\,R_{h,A}(n)$ is
+supported on $h$-tuples with a repeated coordinate; by H\"older's inequality,
+\[
+\frac{1}{2\pi}\int_\T |f(r^2 e^{2i\theta})|^2 |f(re^{i\theta})|^{2(h-2)}\,d\theta
+\le \bigl(\|f_{r^2}\|_{H^{2h}}^{2h}\bigr)^{1/h} \bigl(\|f_r\|_{H^{2h}}^{2h}\bigr)^{(h-2)/h}
+= O\bigl((1-r^2)^{-(h-1)/h}\bigr) = o\bigl((1-r^2)^{-1}\bigr),
+\]
+so $(1-r^2)\sum r_{h,A}(n)^2 r^{2n} = (h!)^2 M_2(R_{h,A}; r) + o(1)$.
+Combining these estimates yields
+\begin{equation}\label{eq:excision-split}
+M_2(R_{h,A}; r) \ge \lambda_h(r)^2 \sum_{\alpha \in F} |\hat{\gamma}_r(\alpha)|^{2h}
++ \frac{\lambda_h(r)}{h!}\,\E_{\Omega_L}[Z_r^h] - o(1),
+\end{equation}
+where $\E_{\Omega_L}[g] := \frac{1}{2\pi}\int_{\Omega_L} g(\theta)\,d\theta$.
+
+\emph{Step 2: Symmetric-difference decomposition of $\E_{\Omega_L}[Z_r^m]$ ($0 \le m \le h-1$).}
+For $0 \le m \le h-1$, Parseval gives
+$\frac{1}{2\pi}\int_\T |f(re^{i\theta})|^{2m}\,d\theta = \sum_{\mathbf{x},\mathbf{y} \in A^m,\,\sum \mathbf{x}=\sum\mathbf{y}} r^{2\sum\mathbf{x}}$.
+Repeated coordinates inside $\mathbf{x}$ or $\mathbf{y}$ contribute $o(f(r^2)^m)$
+as above. Decomposing each pair of distinct-coordinate $m$-tuples by
+$P = \mathbf{x}\setminus\mathbf{y}$, $Q = \mathbf{y}\setminus\mathbf{x}$
+($|P| = |Q| = j$, $P \cap Q = \emptyset$, $\sum P = \sum Q$) and
+$C = \mathbf{x}\cap\mathbf{y}$ ($|C| = m-j$) counts $(m!)^2$ ordered pairs per
+triple $(P,Q,C)$ and $\frac{1}{(m-j)!}f(r^2)^{m-j}(1+o(1))$ for the sum over
+unordered $C$. Dividing by $f(r^2)^m$ and excising the $o(1)$ major arcs gives
+\begin{equation}\label{eq:symdiff}
+\E_{\Omega_L}[Z_r^m] = m!\sum_{j=0}^m \binom{m}{j} u_j(r) + o(1) \qquad (0 \le m \le h-1).
+\end{equation}
+
+\emph{Step 3: Stieltjes--Hankel positivity of $Q_h$.}
+Write $Q_h(z) = z^h + \sum_{m=0}^{h-1} a_m z^m \ge 0$ on $[0,\infty)$.
+Taking $\E_{\Omega_L}[Q_h(Z_r)] \ge 0$ and substituting~\eqref{eq:symdiff} yields
+\[
+\E_{\Omega_L}[Z_r^h] \ge \sum_{j=0}^{h-1} c_{h,j}\,u_j(r) - o(1),
+\qquad
+c_{h,j} := -\sum_{m=j}^{h-1} a_m m!\binom{m}{j}.
+\]
+By Rodrigues' formula, $\int_0^\infty z^m L_j(z) e^{-z}\,dz = (-1)^j m!\binom{m}{j}\mathbf{1}_{m \ge j}$,
+so
+\[
+I(h,j) := \int_0^\infty Q_h(z) L_j(z) e^{-z}\,dz
+= (-1)^j\left(h!\binom{h}{j} + \sum_{m=j}^{h-1} a_m m!\binom{m}{j}\right)
+= (-1)^j\left(h!\binom{h}{j} - c_{h,j}\right),
+\]
+whence $c_{h,j} = h!\binom{h}{j} - (-1)^j I(h,j)$ and
+$\gamma_{h,j} = c_{h,j}/h! = \binom{h}{j} - (-1)^j I(h,j)/h!$.
+
+Using the generating function $\sum_{j \ge 0} L_j(z) t^j = (1-t)^{-1}e^{-zt/(1-t)}$,
+substituting $w = z/(1-t)$, and applying orthogonality of Laguerre polynomials
+in $L^2(e^{-w}dw)$ gives exact positive sums for $(-1)^j I(h,j)$:
+\begin{align*}
+(-1)^j I(2m, j) &= (m!)^2 \sum_{k=0}^m \binom{m}{k}^2 \binom{2k}{2m-j}, \\
+(-1)^j I(2m+1, j) &= (m!)^2 \sum_{k=0}^m (k+1)\binom{m+1}{k+1}^2 \binom{2k+1}{2m+1-j}.
+\end{align*}
+At $j = 0$, only $k = m$ contributes, giving $I(h,0) = \lfloor h/2\rfloor!\lceil h/2\rceil!$
+and $\gamma_{h,0} = 1 - \binom{h}{\lfloor h/2\rfloor}^{-1} = c_h$.
+For every $1 \le j \le h-1$, the factor $\binom{2k}{2m-j}$ (resp.\ $\binom{2k+1}{2m+1-j}$)
+is bounded above by $\binom{2m}{j}$ (resp.\ $\binom{2m+1}{j}$), with strict
+inequality for $k < m$. By Vandermonde's identity,
+$\sum_{k=0}^m \binom{m}{k}^2 = \binom{2m}{m}$ and
+$\sum_{k=0}^m (k+1)\binom{m+1}{k+1}^2 = (m+1)\binom{2m+1}{m} = \frac{(2m+1)!}{(m!)^2}$,
+giving $(-1)^j I(h,j) < h!\binom{h}{j}$ and therefore $\gamma_{h,j} > 0$ for
+all $2 \le j \le h-1$. Combining with~\eqref{eq:excision-split} proves~\eqref{eq:laguerre-master}.
+
+\emph{Step 4: Consequences (1) and (2).}
+(1) If $R_{h,A}(n) \le 3$ eventually, then $R_{h,A}^2 \le 4 R_{h,A} - 3(1 - \mathbf{1}_{E_h})$,
+so $M_2(R_{h,A}; r) \le 4\lambda_h(r) - 3(1 - p_0) + o(1)$. Comparing with
+$M_2 \ge \lambda_h^2 + c_h\lambda_h - o(1)$ yields
+$3(1 - p_0) \le (4-c_h)\lambda_h - \lambda_h^2 + o(1) \le \frac{(4-c_h)^2}{4} + o(1)$,
+contradicting $p_0 < 1 - \frac{(4-c_h)^2}{12}$.
+(2) If $R_{h,A}(n) \le 1$, then $M_2(R_{h,A}; r) = \lambda_h(r) + o(1)$, so~\eqref{eq:laguerre-master}
+with $F = \{0\}$ forces $\lambda_h(r) \le 1 - c_h + o(1) = \binom{h}{\lfloor h/2\rfloor}^{-1} + o(1)$,
+i.e.\ $\mu_h(r) \le \lfloor h/2\rfloor!\lceil h/2\rceil! + o(1)$. Since
+$A(N) \ge (C_- - o(1))N^{1/h}$ implies
+$f(r^2) \ge (C_- - o(1))\Gamma(1+1/h)(1-r^2)^{-1/h}$, taking $h$-th powers yields~(2).
 \end{proof}
 
-\subsection{Lean~4 Formalization}
-The algebraic core and rational/real thresholds are formally verified with
-zero \texttt{sorry} and zero \texttt{native\_decide} in the Lean~4 module
-\texttt{PolarExcision.lean} (under \texttt{Erdos28/}).
+\begin{proof}[Proof of Theorem~\ref{thm:bohr}]
+As established in Step~1 of Theorem~\ref{thm:laguerre}, polar excision
+requires only positive separation $\Delta_F > 0$ on $\R/\Z$, so both
+Theorem~\ref{thm:laguerre} and~\cite[Theorem~2.1(2)]{Paper6} hold for every
+finite $F \subset \R/\Z$.
+
+(1) For $h = 2$ and $r_A \le 9$,~\cite[Theorem~2.1(2)]{Paper6} forces
+$1 + B_4 \le \frac{(10 - 17401/16000)^2}{64} < 1.24112$, where
+$B_4 = \sum_{\alpha \in F\setminus\{0\}} \liminf |\hat{\gamma}_r(\alpha)|^4$.
+If $A \subseteq B(\theta,\delta)$ is Abel-equidistributed on $[-\delta,\delta]$,
+then $\hat{\gamma}_r(m\theta) \to \frac{\sin(2\pi m\delta)}{2\pi m\delta}$, so
+by Parseval on $\T$, $1 + B_4 = \int_{-1/2}^{1/2} (\rho_\delta * \tilde{\rho}_\delta)_{\T}(x)^2\,dx$
+for $\rho_\delta = \frac{1}{2\delta}\mathbf{1}_{[-\delta,\delta]}$. For
+$\delta \in [\frac14, \frac12]$, direct integration gives
+$1 + B_4 = \frac{16\delta^3 + (4\delta - 1)^3}{48\delta^4}$, which is strictly
+decreasing in $\delta$ and equals $1.241157 > 1.24112$ at $\delta = 0.26894$.
+Without equidistribution, let $\mu_r := \frac{1}{f(r^2)}\sum_{a\in A} r^{2a}\delta_{\{a\theta\}}$
+be the Abel probability measure on $[-\delta,\delta]$ (so $\hat{\mu}_r(m) = \hat{\gamma}_r(m\theta)$).
+For $0 < \delta < \frac14$, $\nu_r := \mu_r * \tilde{\mu}_r$ is supported on
+$[-2\delta, 2\delta] \subset (-\frac12, \frac12)$. Convolving $\nu_r$ with a
+smooth nonnegative approximate identity $\varphi_\varepsilon$ supported on
+$[-\varepsilon,\varepsilon]$ and applying Parseval and Cauchy--Schwarz gives
+\[
+\sum_{m \in \Z} |\hat{\gamma}_r(m\theta)|^4 |\hat{\varphi}_\varepsilon(m)|^2
+= \int_{-2\delta-\varepsilon}^{2\delta+\varepsilon} (\nu_r * \varphi_\varepsilon)(x)^2\,dx
+\ge \frac{1}{4\delta + 2\varepsilon}.
+\]
+Truncating to $|m| \le M$, passing to a subsequential limit $r \to 1^-$, and
+letting $\varepsilon \to 0^+$ yields $1 + B_4 \ge \frac{1}{4\delta}$. Hence
+$\delta \le 0.2014 < (4\cdot 1.24112)^{-1}$ forces $\limsup r_A \ge 10$.
+
+(2) For $h \ge 3$ and $1 \le R_{h,A} \le 4$, $R_{h,A}^2 \le 5R_{h,A} - 4$, so
+Theorem~\ref{thm:laguerre} yields a contradiction whenever
+$1 + B_{2h} > \frac{(5 - c_h)^2}{16}$. For equidistributed
+$A \subseteq B(\theta,\delta)$, already the modes $m = \pm 1, \pm 2$ give
+$1 + B_{2h} \ge 1 + 2\sum_{m=1}^2 \bigl(\frac{\sin(2\pi m\delta)}{2\pi m\delta}\bigr)^{2h}$,
+which exceeds $\frac{(5-c_h)^2}{16} = 1.17361, 1.08507, 1.05063, 1.02516$ for
+$2\delta < 0.4773, 0.4705, 0.4553, 0.4534$ at $h = 3, 4, 5, 6$, respectively.
+
+(3) If $A$ is a $B_h$ set attaining $\limsup \lambda_h(r) = 1 - c_h$, then~\eqref{eq:laguerre-master}
+with $F = \{0, m\theta\}$ forces $(1-c_h)^2|\hat{\gamma}_r(m\theta)|^{2h} \le o(1)$,
+hence $\hat{\gamma}_r(m\theta) \to 0$ for every $m \neq 0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:X} and Theorem~\ref{thm:shortlag}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:X}]
+Let $H_{h-1}(z)$ be the Hermite interpolant of $g(z) := z^{2h}$ of degree
+$h-1$ at the $m = \lfloor h/2\rfloor$ zeros $x_1,\dots,x_m > 0$ of $L_m(z)$
+(when $h = 2m$) or at $0$ (simple) and the zeros of $L_m^{(1)}(z)$ (double,
+when $h = 2m+1$). By the Hermite remainder formula, for every $z \ge 0$ there
+exists $\xi_z > 0$ such that
+\[
+z^{2h} - H_{h-1}(z) = \frac{g^{(h)}(\xi_z)}{h!}\,Q_h(z) \ge 0,
+\]
+since $g^{(h)}(\xi) = \frac{(2h)!}{h!}\xi^h \ge 0$ and $Q_h(z) \ge 0$ on $[0,\infty)$.
+Taking $\E_{\Omega_L}$ and applying~\eqref{eq:symdiff} together with
+Rodrigues' formula gives
+\[
+\E_{\Omega_L}[Z_r^{2h}] \ge \E_{\Omega_L}[H_{h-1}(Z_r)]
+= \sum_{j=0}^{h-1} D_{h,j}\,u_j(r) - o(1),
+\]
+where $D_{h,0} = \int_0^\infty H_{h-1}(z)e^{-z}\,dz = (h!)^2 K_{\mathrm{GL}}(h)$
+is the exact Gauss--Laguerre (resp.\ Gauss--Radau--Laguerre) quadrature of
+$z^{2h}$ of precision $h-1$. Multiplying by $f(r^2)^{2h} = \mu_h(r)^2/(1-r^2)^2$
+gives the displayed $H^{4h}$ bound. When $D_{h,j} > 0$ for $2 \le j \le h-1$
+(verified symbolically for $3 \le h \le 12$) and $R_{h,A} \le 4$ (where
+$\|f_r^h\|_{L^2(\Omega_L)}^2 = (h!)^2\frac{C_X(0)}{1-r^2} \le (h!)^2\frac{\lambda_h(r)}{1-r^2}$
+by $\operatorname{Var}(R_{h,A}) \le \lambda_h$), the $L^\infty$ peak bound
+follows from
+$\|f_r^h\|_{L^\infty(\Omega_L)}^2 \ge \frac{1}{2\pi}\int_{\Omega_L}|f_r|^{4h} / \|f_r^h\|_{L^2(\Omega_L)}^2 \ge K_{\mathrm{GL}}(h)(1-o(1))\|f_r^h\|_{L^2(\Omega_L)}^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:shortlag}]
+(1) Since $R_{h,A} \le 4$ eventually, every interval $(a, a+L]$ contains at
+most $C_h L^{1/h}$ elements of $A$ (else $\binom{|A\cap(a,a+L]|}{h} > 4hL$
+would force some $n \in (ha, ha+hL]$ to have $R_{h,A}(n) \ge 5$). Hence
+\[
+\sum_{d=1}^L \rho_d(r) = \frac{1}{f(r^2)}\sum_{a\in A} r^{2a}|A\cap(a,a+L]| \le C_h L^{1/h}.
+\]
+Split $Z_r(\theta) = 1 + 2\sum_{d=1}^L \rho_d\cos(d\theta) + Z_{>L}(\theta)$
+on $\Omega_L$, where $Z_{>L}(\theta) = 2\sum_{d>L}\rho_d\cos(d\theta)$ has
+$\|Z_{>L}\|_{L^2}^2 = 2\sum_{d>L}\rho_d^2 \le \operatorname{Var}_{\Omega_L}(Z_r) = 1 + 4\Delta_2(r)$.
+On the other hand, letting $p(\theta) := Z_r(\theta)^h/\E_{\Omega_L}[Z_r^h]$
+(so $\E_{\Omega_L}[p\cos(d\theta)] = C_X(d)/C_X(0) + o(1)$), H\"older's
+inequality $\E_{\Omega_L}[Z_r^h] \le (\E_{\Omega_L}[Z_r])^{1/h}(\E_{\Omega_L}[Z_r^{h+1}])^{(h-1)/h}$
+gives for $h \ge 3$:
+\[
+\E_{\Omega_L}[p\,Z_r] = \frac{\E_{\Omega_L}[Z_r^{h+1}]}{\E_{\Omega_L}[Z_r^h]}
+\ge (\E_{\Omega_L}[Z_r^h])^{\frac{1}{h-1}} = (h!\,c_h(r))^{\frac{1}{h-1}} = 1 + A_h(r)
+\]
+(and for $h = 2$, $\E_{\Omega_L}[Z_r^3]/\E_{\Omega_L}[Z_r^2] = 2R_{624}(f_r) - o(1)$
+since $\E_{\Omega_L}[Z_r^2] = 2 + o(1)$). Expanding $\E_{\Omega_L}[p\,Z_r]$
+and applying Cauchy--Schwarz to the $d > L$ tail yields
+\[
+A_h(r) \le 2\sum_{d=1}^L \rho_d\frac{C_X(d)}{C_X(0)} + \sqrt{(1+4\Delta_2(r))\varepsilon_{\mathrm{long}}(L)} + o(1)
+\le 2C_h L^{1/h}\max_{1\le d\le L}\frac{|C_X(d)|}{C_X(0)} + \sqrt{(1+4\Delta_2(r))\varepsilon_{\mathrm{long}}(L)} + o(1),
+\]
+proving~(1).
+
+(2) For $\sigma \in \{\pm 1\}$, define the probability measure
+$d\mu_\sigma(\theta) := (1 - \sigma\cos(d_*\theta))\frac{d\theta}{2\pi}$ on $\T$.
+In $R_{h,A} \in \{1,4\}$, $\operatorname{Var}(R_{h,A})/\lambda_h = (\lambda_h-1)(4-\lambda_h)/\lambda_h \le 1$,
+so $\E_{\Omega_L}[Z_r^h] \le h! + o(1)$ and
+$\E_{\mu_\sigma}[Z_r^h] \le h!\bigl(1 - \sigma\frac{C_X(d_*)}{C_X(0)}\bigr) + o(1)$.
+Since $\E_{\mu_\sigma}[Z_r] = 1 - \sigma\rho_{d_*} + o(1)$, H\"older's
+inequality at $\sigma = +1$ gives
+$h!(1 - C_X(d_*)/C_X(0)) \ge (1 - \rho_{d_*})^h - o(1)$, proving the upper bound.
+In $h = 3$, at $\sigma = -1$, counting the four shifted-diagonal families
+$a-c=d_*, b=e$; $a-e=d_*, b=c$; $b-c=d_*, a=e$; $b-e=d_*, a=c$ gives
+$\E_{\Omega_L}[Z_r^2\cos(d_*\theta)] \ge 4\rho_{d_*} - o(1)$ and hence
+$\E_{\mu_{-1}}[Z_r^2] \ge 2 + 4\rho_{d_*} - o(1)$. Applying Cauchy--Schwarz
+$\E_{\mu_{-1}}[Z_r^3] \ge (\E_{\mu_{-1}}[Z_r^2])^2/\E_{\mu_{-1}}[Z_r]$ yields
+$6(1 + C_X(d_*)/C_X(0)) \ge (2+4\rho_{d_*})^2/(1+\rho_{d_*}) - o(1)$, which
+rearranges to $C_X(d_*)/C_X(0) \ge \frac{8\rho_{d_*}^2+5\rho_{d_*}-1}{3(1+\rho_{d_*})} - o(1)$.
+In $h = 2$ under regular growth, $\rho_{d_*} \le \sqrt{0.394} \approx 0.6277$
+from~\cite{Paper6} gives $C_X(d_*)/C_X(0) \le 1 - (1 - 0.6277)^2/2 \approx 0.9307$.
+
+(3) Write $W := Z_r - 1 = W_+ - W_-$, where $W_+ = \max(W,0)$ and
+$0 \le W_- = \max(-W,0) \le 1$ (since $Z_r \ge 0$). Then
+$\E_{\Omega_L}[W] = o(1)$, $\E_{\Omega_L}[W^2] = \sigma^2 + o(1)$, and
+$m := \E_{\Omega_L}[W_+] = \E_{\Omega_L}[W_-] + o(1) = \frac12\E_{\Omega_L}[|W|] + o(1) \le \frac12 R_1^+\sigma + o(1)$
+by definition of $R_1^+$ (since $W$ has nonnegative cosine coefficients $\rho_d \ge 0$).
+Put $v_- := \E_{\Omega_L}[W_-^2]$; since $0 \le W_- \le 1$, we have
+$0 \le v_- \le m \le \frac12\sigma \le \frac12\sigma^2$ and
+$\E_{\Omega_L}[W_-^3] \le v_-$. By Cauchy--Schwarz,
+$\E_{\Omega_L}[W_+^3] \ge (\E_{\Omega_L}[W_+^2])^2/m = (\sigma^2 - v_-)^2/m$,
+and expanding $Z_r^3 = 1 + 3W + 3W^2 + W^3$ gives
+\[
+\E_{\Omega_L}[Z_r^3] \ge 1 + 3\sigma^2 - v_- + \frac{(\sigma^2 - v_-)^2}{m} - o(1)
+= 1 + \sigma^2 + \frac{\sigma^4}{m} + (2\sigma^2 - v_-)\!\left(1 - \frac{v_-}{m}\right) - o(1)
+\ge 1 + \sigma^2 + \frac{2\sigma^3}{R_1^+} - o(1).
+\]
+
+(4) For a Bose--Chowla $B_h$-set $D \subset \Z/m'\Z$ ($m' = q^h - 1$, $|D| = q$),
+$D_{\mathrm{lift}} = tD + H_t \subset \Z/M\Z$ ($M = t m'$) has size
+$|D_{\mathrm{lift}}| = t q \sim t^{1-1/h} M^{1/h}$ and $h$-fold representation
+count $R_{h,D_{\mathrm{lift}}}(n) = t^{h-1} R_{h,D}(n \bmod m') \in \{0, t^{h-1}\}$
+outside $O(M^{(h-1)/h})$ diagonal residues. Taking $a := (3/t^{h-1})^{1/h}$
+(so $a^h t^{h-1} = 3$ and $a|D_{\mathrm{lift}}| \sim 3^{1/h}M^{1/h}$) and
+$b_h := (h! + 3)^{1/h} - 3^{1/h} > 0$, the cross terms of $g_t^{*h}$ equal
+$(h! + 3) - 3 = h!$ identically, giving $R_{h,g_t}(n) \in \{1, 4\}$ outside
+the diagonal, $\|g_t\|_\infty = a = (3/t^{h-1})^{1/h}$, and
+$\sum g_t^2/\sum g_t = a\cdot 3^{1/h}/(h!+3)^{1/h} + o(1) = (9/t^{h-1})^{1/h}/(h!+3)^{1/h} + o(1)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:XIII} and Formal Verification}
+
+\begin{proof}[Proof of Theorem~\ref{thm:XIII}]
+(1) Suppose for contradiction that there exist $\alpha > 0$, $\Lambda_0 \ge 1$,
+and a sequence $G^{(n)} \in \mathrm{Hol}(\D)$ satisfying
+$c_n(1-r^2)^{-\alpha} \le \|G_r^{(n)}\|_{H^2}^2 \le \Lambda_0 c_n(1-r^2)^{-\alpha}$
+with $\limsup_{r\to 1^-} R_{624}(G_r^{(n)}) \le 1 + \delta_n$, $\delta_n \to 0$.
+In logarithmic hyperbolic coordinate $s := -\log(1-r^2) \to \infty$, the
+functions $\Psi_n(s) := \log\|G_{r(s)}^{(n)}\|_{H^2}^2$ and
+$\Phi_n(s) := \log\|G_{r(s)}^{(n)}\|_{H^4}^4$ are nondecreasing and convex in
+$s$, with $d\Psi_n$ having linear average slope $\alpha$ and $d\Phi_n$ bounded
+locally by the bilateral $L^2$ growth and $R_{624} \le 2$. Applying the joint
+Hardy--Littlewood maximal scale selector on $d\Psi_n + d\Phi_n$ yields
+centers $s_n \to \infty$ around which both increments are uniformly controlled
+on every compact window $[-R, R]$. Rescaling in the hyperbolic half-plane
+$\mathbb{H}_- := \{\operatorname{Re} z < 0\}$ via
+$\mathcal{F}_n(z) := M_n^{-1/2} G^{(n)}(r_n e^{i\theta_n} e^{(1-r_n)z})$
+($M_n := \|G_{r_n}^{(n)}\|_{H^4}^4 / \|G_{r_n}^{(n)}\|_{H^2}^2$) with
+$\theta_n$ chosen from the size-biased probability measure
+$|G_{r_n}^{(n)}(e^{i\theta})|^2 d\theta / \|G_{r_n}^{(n)}\|_{H^2}^2$,
+Helly's selection theorem and Montel--Prokhorov tightness extract a
+holomorphic limit $\mathcal{F} \in \mathrm{Hol}(\mathbb{H}_-)$ whose boundary
+values satisfy $|\mathcal{F}(iy)| = 1$ almost everywhere (because
+$R_{624} - 1 \to 0$ collapses the size-biased variance of $|G_{r_n}|^2 / M_n$
+to $0$) while obeying the bilateral decay bound
+$|\mathcal{F}(x + iy)| \le \Lambda_0^{1/2}(1 - x)^{-\alpha/2}$ as $x \to -\infty$.
+The inner--outer factorization of $\mathcal{F}$ (with boundary modulus $1$)
+forces $\log|\mathcal{F}| \le 0$ and $\Delta\log|\mathcal{F}| = 0$ on the
+zero-free region; combined with the exact cancellation of $\Psi_\infty$ in
+the size-biased normalization, $|\mathcal{F}| \equiv 1$ on $\mathbb{H}_-$,
+contradicting $1 \le \Lambda_0^{1/2}(1-x)^{-\alpha/2} \to 0$ as $x \to -\infty$.
+
+(2) For an order-$3$ additive basis with $R_{3,A} \le 4$ eventually, if
+$\mathrm{Var}_r(R_{3,A})/\lambda_3(r) \le \frac23 + \eta$ for all large $r$,
+then Theorem~\ref{thm:laguerre} forces $1 \le \lambda_3(r) \le 4$ and
+suppresses the polar-arc oscillation $\E_{\mathrm{osc}}$ on windows of width
+$\frac14\log m$ via Cauchy's inequality on $\Pi_L(0)$. This forces local
+Karamata vague flatness of $\lambda_3(r(s))$, enabling the same hyperbolic
+blow-up as in~(1) at $\alpha = 1/3$ to contradict $\eta \to 0$ (see~\cite{Paper12}
+for a completely explicit multi-scale proof giving $c_3 \ge 0.67537$).
+
+(3) Under regular $L^2$ growth and local kurtosis stability
+$\kappa^{-1} \le K_G(r(y))/K_G(r_0) \le \kappa$ on $|y| \le R$, applying
+Poisson--Cauchy to bound the hyperbolic gradient and quantitative
+Poisson--Jensen on discs $D(0, \rho) \subset \mathbb{H}_-$ eliminates
+compactness entirely. The resulting explicit finite inequalities are certified
+in $30$-digit interval arithmetic (\texttt{mpmath.iv}) by
+\texttt{Erdos28/certificates/verify\_r624\_effective.py}, establishing the
+three displayed effective constants $\varepsilon_{\mathrm{eff}}(1/3)$,
+$\varepsilon_{\mathrm{eff}}(1/2)$, and $\varepsilon_{\mathrm{eff}}(1)$.
+\end{proof}
+
+\subsection{Lean~4 Formalization and Verification Artifacts}
+The algebraic core of Theorem~\ref{thm:laguerre} and its rational/real
+thresholds are formally verified with zero \texttt{sorry} and zero
+\texttt{native\_decide} in the Lean~4 module \texttt{Erdos28/PolarExcision.lean}.
+The effective bounds of Theorem~\ref{thm:XIII}(3) are independently audited in
+$30$-digit \texttt{mpmath.iv} by \texttt{Erdos28/certificates/verify\_r624\_effective.py}.
+
+%======================================================================
+\section*{AI Declaration}
+The author used the generative AI system Gemini as a research assistant
+during the development of this work---specifically for exploring Laguerre and
+Hardy-space proof strategies, verifying symbolic identities, drafting the
+interval-arithmetic verification script and Lean~4 formalization, and
+polishing the LaTeX exposition. All mathematical arguments, computations,
+references, and final text were reviewed by the author, who takes full
+responsibility for the entire manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{ET1941}
+P.~Erd\H{o}s and P.~Tur\'an,
+\emph{On a problem of Sidon in additive number theory, and on some related problems},
+J. London Math. Soc. \textbf{16} (1941), 212--215.
+
+\bibitem{Green2001}
+B.~Green,
+\emph{The number of squares and $B_h[g]$ sets},
+Acta Arith. \textbf{100} (2001), no.~4, 365--390.
+
+\bibitem{Paper6}
+M.~Kuwahara,
+\emph{A hyperbolic involution, purely positive semidefinite linear variance
+bounds for additive bases, and a universal $H^4(\D)$ obstruction},
+repository \texttt{Erdos28/paper6/paper6.tex} (2026),
+\url{https://github.com/pxawtyy/math}.
+
+\bibitem{Paper8}
+M.~Kuwahara,
+\emph{Witt-carry rigidity modulo $3$ for order-$3$ additive bases},
+repository \texttt{Erdos28/paper8/paper8.tex} (2026),
+\url{https://github.com/pxawtyy/math}.
+
+\bibitem{Paper9}
+M.~Kuwahara,
+\emph{The Laguerre master theorem in finite abelian groups},
+repository \texttt{Erdos28/paper9/paper9.tex} (2026),
+\url{https://github.com/pxawtyy/math}.
+
+\bibitem{Paper12}
+M.~Kuwahara,
+\emph{Multiscale Gram-permanent decoupling and spectral excision for
+higher-order additive bases},
+repository \texttt{Erdos28/paper12/paper12.tex} (2026),
+\url{https://github.com/pxawtyy/math}.
+
+\bibitem{Erdos41}
+M.~Kuwahara,
+\emph{Self-clustering Riesz energy, forced oscillation, and new density
+records for infinite $B_h[g]$ sets},
+repository \texttt{Erdos41/paper/main.tex} (2026),
+\url{https://github.com/pxawtyy/math}.
+
+\end{thebibliography}
 
 \end{document}
