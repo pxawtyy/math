@@ -4318,42 +4318,60 @@ $\sum_{z^m=-1,\,z\ne-1}(2-z^2-z^{-2})\frac{R(z)-R(-z)}{1+z^{-2}+z^{-4}}\ne0$
 (evaluating to $\pm 2m$ for $R=1/(1-x)$).
 \end{corollary}
 
-\begin{theorem}[Generic transcendence with populated antipodal pairs]
-\label{thm:generic_populated_pairs}
-Let $m\ge3$ be an odd prime, let $M=2m$, and let
-$k=\overline{\mathbb F}_p$ with $p>M^{m-1}$.
-Suppose that $\varepsilon\in\{0,1\}^M$ satisfies
-\[
-  \varepsilon_j+\varepsilon_{j+m}\ge1 \qquad(0\le j<m).
-\]
-Then there is a nonempty Zariski-open set in the space of
-polynomials $P\in k[x]$ of degree at most $M-2$ such that
-every solution of~\eqref{eq:main} with $R(x)=1/(1-x)+P(x)$
-is transcendental over $k(x)$.
+\begin{theorem}[Generic transcendence for every binary mask at twice a prime]
+\label{thm:generic_binary_prime_half}
+Let $m$ be an odd prime, let $M=2m$, let
+$k=\overline{\mathbb F}_p$, and suppose
+$p>M^{m-1}$. For every nonzero binary mask of period
+$M$, there is a nonempty Zariski-open set of
+polynomials $P$ of degree at most $M-1$ such that
+every solution of~\eqref{eq:main} with
+$R(x)=1/(1-x)+P(x)$ is transcendental over $k(x)$.
+The open set is effectively describable in the
+independent evaluation coordinates $(P(\xi^j))_{j\bmod M}$.
 \end{theorem}
 
 \begin{proof}
-The all-one and $2$-periodic masks are covered by
-Theorems~\ref{thm:G} and~\ref{thm:B}. Otherwise, irreducibility
-of $\Phi_m$ and the norm bound $p>M^{m-1}$ give either
-(i) all $c_{2j}\ne0$ and some odd $c_j\ne0$, or (ii) $c_0\ne0$,
-all other $c_{2j}=0$, and all odd $c_j\ne0$; in both cases
-the even-column $m\times m$ submatrix of $A$ is invertible.
+Constant and $2$-periodic masks are covered by
+Theorems~\ref{thm:G} and~\ref{thm:B}; if the mask is
+$m$-periodic, work with its odd period $M_0 = m$
+(otherwise $M_0 = 2m$). By irreducibility of $\Phi_m$
+and the norm bound $p>M^{m-1}$, every column of the
+twisted Fourier matrix $A$ is nonzero, and above
+$x=\xi^{-1}$ every twist has a positive integer pole
+order $b_s \le 4$ in $q$ ($q^4=x-\xi^{-1}$ when all
+even coefficients are nonzero or $M_0=m$;
+$q^8=x-\xi^{-1}$ when all pair sums equal $1$).
+
 If $f$ is algebraic, quadratic disjointness and
-Lemma~\ref{lem:nonram} yield $[E:K(A\mathbf w)]>1$, giving
-a nontrivial $K(A\mathbf w)$-embedding $\mathbf w\mapsto\mathbf w'$
-with $A\mathbf w'=A\mathbf w$. Above $x=\xi^{-1}$, comparing
-coefficients of $A(\mathbf w'-\mathbf w)$ at order $q$ (and
-$q^2$ via $P(-1)$ in case~(ii)) separates all leading signs
-outside a finite union of proper affine hyperplanes in the
-evaluations $(P(\xi^j))_{1\le j<M}$. Finally, the local
-difference determinant $\mathcal D(\mathcal R_0,\dots,\mathcal R_{m-1})$
-has nonzero constant term (the even-column determinant) and
-expands in $q$ with $\operatorname{ord}_q(\mathcal R_{k_*})=\nu\in\{1,2\}$
-at the special pair and $\mathcal R_k=\eta_k+\gamma_k q^2+O(q^3)$
-elsewhere (with independent affine coordinates $\gamma_k$),
-hence is nonzero on a nonempty Zariski-open set of $P$, forcing
-$\mathbf w'=\mathbf w$, a contradiction.
+Lemma~\ref{lem:nonram} yield $[E:K(A\mathbf w)]>1$,
+giving a nontrivial $K(A\mathbf w)$-embedding
+$\mathbf w\mapsto\mathbf w'$ with $A\mathbf w'=A\mathbf w$.
+Varying each evaluation $Z_j=P(\xi^j)$ independently
+alters only the coordinate of phase $\xi^j$ at order
+$q^{b_j}$ (by $Z_j q^{b_j}/(2L_s)$), so excluding
+finitely many proper affine hyperplanes forces all
+leading terms of $\mathbf w'$ and $\mathbf w$ to agree.
+
+Retain the first $d=m$ rows of $A$ (with duplication
+map $J\colon k^d\to k^{2m}$ for $M_0=2m$, or $J=I$
+for $M_0=m$), put $U=\operatorname{im}A\subseteq k^d$
+($r=\dim U$), and $L_t=A(\mathbf w'_t-\mathbf w_t)$.
+Factoring square differences at layer zero gives
+$L_0 = -A\operatorname{diag}(X_s)J L_1 = 0$ with
+$X_s=(w'_s+w_s)^{-1}$. By Vandermonde and
+Cauchy--Binet on the $r$ Fourier characters spanning
+$U$, the reduced determinant
+$\mathcal D(\mathbf X)=\det(A\operatorname{diag}(X_s)J|_U)$
+has a nonzero coefficient at $\prod_{j=0}^{r-1}X_{2j}$.
+Since $X_s(\mathbf Z)=X_s(\mathbf 0)+q^{3b_s}Y_s(\mathbf Z)$
+with $Y_s(\mathbf Z)\bmod q = -Z_{j(s)}/(4L_s^3)$ at
+distinct phases $j(s)$, the first nonzero $q$-coefficient
+of $\mathcal D(\mathbf X(\mathbf Z))$ (occurring at
+order at most $12r$) is a nonzero polynomial in
+$\mathbf Z$. Outside its zero set, the reduced matrix
+is invertible, forcing $L_1=0$ and $\mathbf w'=\mathbf w$,
+a contradiction.
 \end{proof}
 
 %======================================================================
@@ -4401,7 +4419,7 @@ All accompanying verification scripts reside in \texttt{Erdos28/certificates/} a
 \item \texttt{verify\_m18\_contact.py}: Theorem~\ref{thm:m18_contact} and Corollary~\ref{cor:m18_contact_interpolation} (arbitrary-order contact, $h\ge0$).
 \item \texttt{verify\_paper5\_dyadic\_mahler.py}: Theorem~\ref{thm:nonmahler_dyadic_frobenius} ($7{,}020$ period-and-base combinations, pure integer arithmetic).
 \item \texttt{verify\_paper5\_scale\_reset.py}, \texttt{verify\_paper5\_cyclotomic\_reset.py}, \texttt{verify\_paper5\_two\_holes\_degree.py}: Theorems~\ref{thm:m15_common_scale}, \ref{thm:m15_cyclotomic_two_reset}, and~\ref{thm:two_holes_degree} (two-step reset masks, $149$ cyclotomic sign-pattern tables, $100$ dyadic bandwidth bounds, pure integer arithmetic).
-\item \texttt{verify\_paper5\_two\_holes\_transcendence.py}, \texttt{verify\_paper5\_even\_holes.py}, \texttt{verify\_paper5\_odd\_holes.py}, \texttt{verify\_paper5\_populated\_pairs.py}: Theorems~\ref{thm:two_holes_transcendence}, \ref{thm:even_block_holes}, \ref{thm:odd_block_holes}, and~\ref{thm:generic_populated_pairs} ($6$ small two-hole pairs, $400$ carry tables, $1{,}462$ odd-block moment identities, and all $3^m$ populated-pair masks for $m=3,5,7$, pure integer arithmetic).
+\item \texttt{verify\_paper5\_two\_holes\_transcendence.py}, \texttt{verify\_paper5\_even\_holes.py}, \texttt{verify\_paper5\_odd\_holes.py}, \texttt{verify\_paper5\_populated\_pairs.py}, \texttt{verify\_paper5\_reduced\_observation.py}: Theorems~\ref{thm:two_holes_transcendence}, \ref{thm:even_block_holes}, \ref{thm:odd_block_holes}, and~\ref{thm:generic_binary_prime_half} ($6$ small two-hole pairs, $400$ carry tables, $1{,}462$ odd-block moment identities, and $17{,}398$ reduced-image masks for $M=6,10,14$, pure integer arithmetic).
 \end{itemize}
 
 \begin{thebibliography}{9}
