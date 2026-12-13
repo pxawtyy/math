@@ -35,8 +35,23 @@ proofs, and it does not prove the lemmas/theorems/corollaries.
      nulls exactly at even s); and xi^(2s(r+m)) = xi^(2sr) holds
      as exponents modulo M for every s.
 
+[S4] Center/pole checks (ported from the canonical script): for even
+     m = 2..64 and lam = j/m with odd part of the denominator equal to
+     h = odd part of m, choices = (0,), (1/2,), (0, 1/2) as exponents
+     of {1}, {-1}, {+-1}, u in {1, 3, 5, 9, 15} and
+     n = 1+ord2(h), 1+2*ord2(h), the center alpha in Q/Z (via Fraction)
+     has odd part of denominator h*u, the pole is hit iff t == n, and
+     there is no pole for odd v < u; plus lam = 0, n = 3 cases with
+     Theta the odd/even exponents modulo m (3 cases per (m, u)).
+[S4b] Two-term cancellation identities for primes
+     p in {3,5,7,11,13,17,19,23,29,31}, a, b in [1,p) and
+     (u,v) in {(1,2),(2,1),(1,1)}: if a^2 != b^2 (mod p) then
+     a+-b != 0 (mod p); else, with s = au+bv != 0 (mod p),
+     s + a^2(u^2-v^2)/s - 2au == 0 (mod p).
+
 Python standard library only; integer arithmetic only (no floats).
 """
+from fractions import Fraction
 from math import gcd
 
 
@@ -86,6 +101,55 @@ def order_of_exponent(e, n):
 def lcm(a, b):
     require(a > 0 and b > 0, (a, b))
     return a // gcd(a, b) * b
+
+
+def s4_odd(n):
+    """Odd part of n>0 via the lowbit, as in the canonical script."""
+    require(n > 0, n)
+    return n // (n & -n)
+
+
+def s4_order2(h):
+    """Order of 2 modulo h by the canonical pow loop (h=1 gives 1)."""
+    require(h >= 1, h)
+    r = 1
+    while (pow(2, r, h) - 1) % h:
+        r += 1
+    return r
+
+
+def s4_center(lam, theta, h, u, n):
+    # Find alpha via alpha^(2^n u) = theta^-1 lam^(1-2^n), in Q/Z.
+    b = ((1 - (1 << n)) * lam - theta) % 1
+    require(s4_odd(b.denominator) == h, (lam, theta, h, n))
+    for j in range(2 * u):
+        c = Fraction(b.numerator + j * b.denominator, b.denominator)
+        a = c / (u << n)
+        if s4_odd(a.denominator) == h * u and (
+            ((1 << n) * (a * u + lam)).denominator * (1 << n)
+            == (a * u + lam).denominator
+        ):
+            # The odd denominator of lam+u*a need not be h.
+            return a
+    raise ArithmeticError((lam, theta, u, n))
+
+
+def s4_check(lam, choices, h, u, n):
+    theta = max(
+        choices,
+        key=lambda t_exp: (lam - t_exp).denominator
+        & -(lam - t_exp).denominator,
+    )
+    alpha = s4_center(lam, theta, h, u, n)
+    for t in range(n + 1):
+        y = (1 << t) * (lam + u * alpha) - lam
+        hit = (-y) % 1 in choices
+        require(hit == (t == n), (lam, theta, u, n, t))
+    for v in range(1, u, 2):
+        for t in range(n + 3):
+            y = (1 << t) * (lam + v * alpha) - lam
+            require(h % s4_odd(y.denominator) != 0, (lam, theta, u, n, v, t))
+    return alpha.denominator
 
 
 def main():
@@ -182,6 +246,76 @@ def main():
                         (m, r, s),
                     )
     print("[S3] PASS", "m = 1..60, signatures (2,3)/(2,2)/(2,-2), cases:", s3_cases)
+
+    # [S4] Center/pole checks, ported from the canonical script.
+    s4_cases = 0
+    for m_s4 in range(2, 65, 2):
+        h_s4 = s4_odd(m_s4)
+        for j_s4 in range(m_s4):
+            lam_s4 = Fraction(j_s4, m_s4)
+            if s4_odd(lam_s4.denominator) != h_s4:
+                continue
+            for choices_s4 in (
+                (Fraction(0),),
+                (Fraction(1, 2),),
+                (Fraction(0), Fraction(1, 2)),
+            ):
+                for u_s4 in (1, 3, 5, 9, 15):
+                    for n_s4 in (1 + s4_order2(h_s4), 1 + 2 * s4_order2(h_s4)):
+                        s4_check(lam_s4, choices_s4, h_s4, u_s4, n_s4)
+                        s4_cases += 1
+        for u_s4 in (1, 3, 5, 9, 15):
+            s4_check(
+                Fraction(0),
+                [Fraction(j_s4, m_s4) for j_s4 in range(1, m_s4, 2)],
+                h_s4,
+                u_s4,
+                3,
+            )
+            s4_check(
+                Fraction(0),
+                [Fraction(j_s4, m_s4) % 1 for j_s4 in range(2, m_s4 + 1, 2)],
+                h_s4,
+                u_s4,
+                3,
+            )
+            # At odd indices of theta the two-part is maximal.
+            theta_s4 = Fraction(1, m_s4)
+            alpha_s4 = s4_center(Fraction(0), theta_s4, h_s4, u_s4, 3)
+            for t_s4 in range(4):
+                require(
+                    ((1 << t_s4) * u_s4 * alpha_s4 * m_s4).denominator == 1
+                    if t_s4 == 3
+                    else ((1 << t_s4) * u_s4 * alpha_s4 * m_s4).denominator != 1,
+                    m_s4,
+                )
+            s4_cases += 3
+    print("[S4] PASS center/pole checks:", s4_cases)
+
+    # [S4b] Two-term cancellation identities.
+    for p_s4 in (3, 5, 7, 11, 13, 17, 19, 23, 29, 31):
+        for a_s4 in range(1, p_s4):
+            for b_s4 in range(1, p_s4):
+                for u_s4, v_s4 in ((1, 2), (2, 1), (1, 1)):
+                    s_s4 = (a_s4 * u_s4 + b_s4 * v_s4) % p_s4
+                    if (a_s4 * a_s4 - b_s4 * b_s4) % p_s4:
+                        require(
+                            (a_s4 + b_s4) % p_s4 and (a_s4 - b_s4) % p_s4,
+                            (p_s4, a_s4, b_s4),
+                        )
+                    elif s_s4:
+                        require(
+                            (
+                                s_s4
+                                + a_s4 * a_s4 * (u_s4 * u_s4 - v_s4 * v_s4)
+                                * pow(s_s4, -1, p_s4)
+                                - 2 * a_s4 * u_s4
+                            )
+                            % p_s4
+                            == 0,
+                            (p_s4, a_s4, b_s4),
+                        )
+    print("[S4b] PASS two-term cancellation identities")
 
     print("ALL M14 ARITHMETIC CHECKS PASSED!")
 
