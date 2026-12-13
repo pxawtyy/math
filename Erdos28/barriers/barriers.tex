@@ -44,7 +44,7 @@
 
 \begin{document}
 \begin{abstract}
-We give a unified treatment of the barriers to proving $R_m\ge 8$ for the Ruzsa number of $\Z/m\Z$. The exact $K=7$ moment identity reduces a putative basis with $1\le r_A\le 7$ to a pure-phase functional $\mathcal{J}_{\mathrm{PD}}$ on the unit torus. Theorem~PD1 gives the universal ceiling $C_{\mathrm{PD}}\approx 0.135136$; Theorem~PD2 proves in closed form that every pure-phase barrier family \#1--\#13 violates it strictly; Theorem~PD3 records the difference-set rigidity behind the surviving configurations; and Theorem~PD4 proves that the concave extension of $\mathcal{J}_{\mathrm{PD}}$ over the Carath\'eodory--Toeplitz spectrahedron attains its minimum on the phase torus and gives quantitative reverse stability, ruling out a zero-loss pure-phase Barrier~\#15. Table~\ref{tab:barriers} collects every barrier, the hypothesis it satisfies, and the reason it fails. On the constructive side, exploiting invariance under multiplicative subgroups $H\le(\Z/m\Z)^\times$ with $-1\notin H$ together with vectorized local search, we establish explicit bases with $1\le r_A\le 7$ up to $m=185$ ($R_{185}\le 7$, $H=\langle 14\rangle$ of order~$12$), up to prime $m=151$ via the closed formula $A_{151}=\{0\}\cup(\F_{151}^\times)^6$, and exact $R_m=6$ witnesses at $m=103$, $m=127$ (prime), and $m=133$. Consequently, any theorem of the form ``$R_m\ge 8$ for all $m\ge m_0$'' requires $m_0\ge 186$ (and $m_0^{\mathrm{prime}}\ge 152$ for primes).
+We give a unified treatment of the barriers to proving $R_m\ge 8$ for the Ruzsa number of $\Z/m\Z$. The exact $K=7$ moment identity reduces a putative basis with $1\le r_A\le 7$ to a pure-phase functional $\mathcal{J}_{\mathrm{PD}}$ on the unit torus. Theorem~PD1 gives the universal ceiling $C_{\mathrm{PD}}\approx 0.135136$; Theorem~PD2 proves in closed form that every pure-phase barrier family \#1--\#13 violates it strictly; Theorem~PD3 records the difference-set rigidity behind the surviving configurations; and Theorem~PD4 proves that the concave extension of $\mathcal{J}_{\mathrm{PD}}$ over the Carath\'eodory--Toeplitz spectrahedron attains its minimum on the phase torus and gives quantitative reverse stability, ruling out a zero-loss pure-phase Barrier~\#15. Theorem~PD5 recasts the PD4 alignment as a Hankel involution and proves exact zero-error impossibility for every Paley target $QR_m$ ($m$ an odd prime). Theorem~PD6 gives closed-form non-asymptotic Haar-subspace and random-Hankel concentration bounds contrasting the two targets. Table~\ref{tab:barriers} collects every barrier, the hypothesis it satisfies, and the reason it fails. On the constructive side, exploiting invariance under multiplicative subgroups $H\le(\Z/m\Z)^\times$ with $-1\notin H$ together with vectorized local search, we establish explicit bases with $1\le r_A\le 7$ up to $m=185$ ($R_{185}\le 7$, $H=\langle 14\rangle$ of order~$12$), up to prime $m=151$ via the closed formula $A_{151}=\{0\}\cup(\F_{151}^\times)^6$, and exact $R_m=6$ witnesses at $m=103$, $m=127$ (prime), and $m=133$. Consequently, any theorem of the form ``$R_m\ge 8$ for all $m\ge m_0$'' requires $m_0\ge 186$ (and $m_0^{\mathrm{prime}}\ge 152$ for primes).
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 43A25, 90C22}
@@ -87,7 +87,7 @@ the Ky Fan top-$k$ defect $\mathcal D_k(\omega)$, the exact $2$-means binary def
   \mathcal J_{\mathrm{PD}}(\omega;k):=\mathcal D_k(\omega)+\mathcal D_{\mathrm{bin}}(\omega^2).
 \]
 
-The main theoretical results are four theorems, proved in Sections~\ref{sec:phase_doubling_pd}--\ref{sec:pd4}:
+The main theoretical results are six theorems, proved in Sections~\ref{sec:phase_doubling_pd}--\ref{sec:pd4} and~\ref{sec:pd5_pd6}:
 \begin{itemize}
 \item[\textbf{PD1}] \emph{(Pure-phase doubling ceiling.)} For every admissible $A$ with $1\le r_A\le 7$ (which automatically forces $\mu=k^2/m\in[3,4]+O(m^{-1/2})$),
 \[
@@ -97,6 +97,8 @@ The main theoretical results are four theorems, proved in Sections~\ref{sec:phas
 \item[\textbf{PD2}] \emph{(Simultaneous collapse of the pure-phase Barriers \#1--\#13.)} Every pure-phase barrier family in Table~\ref{tab:barriers}---lifted Singer, signed Paley, Singer and Bose--Chowla projections, Singer phase doubling, Bush--Hadamard, Double Singer, and random subsets---violates~\eqref{eq:pd1_asymp} strictly.
 \item[\textbf{PD3}] \emph{(Difference-set rigidity.)} If $\delta_A(h)\in\{3,4\}$ for all $h\ne0$, then $S_4=\emptyset$ is impossible; in fact $|S_4|\ge k-3$. Exact cyclic difference sets with binary sumset $\{c_1,c_2\}$ force $p(1-p)=\lambda/\Delta^2$ and $\Delta\ge 2\sqrt\lambda$.
 \item[\textbf{PD4}] \emph{(Circulant duality and reverse stability.)} The convex hull of the phase torus is the $3\times3$ Hermitian Toeplitz spectrahedron $\mathcal K_{\mathrm{PD}}$; the natural concave extension $\widetilde{\mathcal{J}}_{\mathrm{PD}}$ attains its minimum on the phase torus, so no first-order convex dual over $\mathcal K_{\mathrm{PD}}$ separates it. Quantitatively, every $\omega$ satisfies a nuclear reverse-stability inequality, and no sequence can drive $\mathcal J_{\mathrm{PD}}$ to $0$ without producing asymptotically flat almost-difference pairs $(S_m,T_m)$ with phase-doubling alignment $\beta_\xi\approx2\alpha_\xi$. In particular there is no zero-loss pure-phase Barrier~\#15.
+\item[\textbf{PD5}] \emph{(Hankel involution and exact Paley impossibility.)} The PD4 alignment $\beta_\xi\approx2\alpha_\xi$ is recast as an exact Hankel eigenspace problem: $H_{\omega^2}^2=I_m-\frac1mJ_m$ with $H_{\omega^2}\hat u(\omega)=+\hat u(\omega)$ identically, and for every odd prime $m$ no proper nonempty $A\subset\F_m$ can satisfy $e_A\in V_+(QR_m)$ exactly.
+\item[\textbf{PD6}] \emph{(Non-asymptotic Haar and random-Hankel concentration.)} Closed-form random-target bounds contrast uniform Haar subspaces with random Hankel involutions, with explicit finite-$m$ thresholds at which even union bounds over all $k$-subsets (and, for Haar, over $2^m$ subspaces) fall below $1$.
 \end{itemize}
 
 Table~\ref{tab:barriers} is the single inventory of the barriers. For each entry it records the configuration, the hypothesis it satisfies, and the reason it cannot give a $K=7$ basis.
@@ -130,7 +132,7 @@ Table~\ref{tab:barriers} is the single inventory of the barriers. For each entry
 \caption{The barriers to $R_m\ge8$ and their status. Barrier \#14 is not an obstruction: the coupled $(S,T)$ almost-difference alignment isolated by PD4 is the surviving route. Barrier \#15 is the hypothetical zero-loss pure-phase obstruction ruled out by PD4.}\label{tab:barriers}
 \end{table}
 
-The explicit witnesses of Section~\ref{sec:witnesses} show that $K=7$ bases persist through $m=185$ (and prime $m=151$), with exact $R_m=6$ witnesses up to $m=133$ (and prime $m=127$), so any assertion $R_m\ge8$ for all $m\ge m_0$ requires $m_0\ge186$ (and $m_0^{\mathrm{prime}}\ge152$ for primes). The paper is organised as follows. Section~\ref{sec:identity} proves the exact identity and its consequences. Sections~\ref{sec:phase_doubling_pd}--\ref{sec:pd4} prove PD1--PD4. Section~\ref{sec:witnesses} records all explicit witnesses and the subgroup-invariance boundary scan, Section~\ref{sec:repro} summarizes reproducibility, and Appendix~\ref{app:singer} constructs the Singer difference set at $q=11$.
+The explicit witnesses of Section~\ref{sec:witnesses} show that $K=7$ bases persist through $m=185$ (and prime $m=151$), with exact $R_m=6$ witnesses up to $m=133$ (and prime $m=127$), so any assertion $R_m\ge8$ for all $m\ge m_0$ requires $m_0\ge186$ (and $m_0^{\mathrm{prime}}\ge152$ for primes). The paper is organised as follows. Section~\ref{sec:identity} proves the exact identity and its consequences. Sections~\ref{sec:phase_doubling_pd}--\ref{sec:pd4} prove PD1--PD4, and Section~\ref{sec:pd5_pd6} proves PD5--PD6. Section~\ref{sec:witnesses} records all explicit witnesses and the subgroup-invariance boundary scan, Section~\ref{sec:repro} summarizes reproducibility, and Appendix~\ref{app:singer} constructs the Singer difference set at $q=11$.
 
 \section{The exact \texorpdfstring{$K=7$}{K=7} identity}\label{sec:identity}
 
@@ -369,6 +371,184 @@ termwise for each $\xi=1,\dots,m-1$ establishes~\eqref{eq:pd4_reverse}.
 \begin{remark}[No Barrier \#15 under Singer sign-modulations, product phases, or torus MM]
 \label{rem:no_b15}
 Testing for a pure-phase Barrier \#15 breaking $C_{\mathrm{PD}}\approx 0.135136$ on $(S^1)^{(m-1)/2}$ confirms Theorem~\ref{thm:pd4}\textup{(b)}: \textup{(i)}~every shift-filter sign modulation $\omega_\xi=s(2\pi\xi/m)\omega_{D,\xi}$ ($s\in\{-1,+1\}$ even, forcing $\mathcal{D}_{\mathrm{bin}}(\omega^2)\to0$) satisfies $\mathcal{D}_k(\omega)\ge 2-\frac{2}{3\sqrt3}-\frac{4}{\pi}\approx 0.34186$ at $\mu=3$ and $\ge 0.34601$ at $\mu=4$ (and $\ge 2-\sqrt2\approx 0.58579$ for odd $s_\xi=\pm i$); \textup{(ii)}~product phases on odd composites $M=tm'$ ($t\in\{3,\dots,15\}$ and exact difference sets $(11,6,3),(15,7,3),(19,9,4)$) all satisfy $\mathcal{J}_{\mathrm{PD}}\ge 0.416$; and \textup{(iii)}~decoupled exact Majorization--Minimization on $(S^1)^{(m-1)/2}$ ($m=31,\dots,307$, $\mu\in[3.2,4.0]$) yields $\min\mathcal{J}_{\mathrm{PD}}$ rising monotonically from $0.303$ ($m=31$) to $0.447$ ($m=307$). Proving $R_m\ge8$ for large odd $m$ is thus cleanly equivalent to ruling out coupled $(S,T)$ almost-difference pairs with $|S|=\lfloor\sqrt{\mu m}\rfloor$ ($\mu\in[3,4]$) and phase-doubling alignment $\beta_\xi\approx2\alpha_\xi$ in~\eqref{eq:pd4_reverse}.
+\end{remark}
+
+\section{Hankel Involution, Paley Obstruction, and Closed-Form Random-Target Collapse (Theorems PD5--PD6)}\label{sec:pd5_pd6}
+
+The reverse stability bound~\eqref{eq:pd4_reverse} isolates the coupled pair
+$(S,T)$ with $\beta_\xi \approx 2\alpha_\xi$. We now recast this alignment as
+an exact Hankel eigenspace problem, prove zero-error impossibility for every
+Paley target $QR_m$, and give six-line computer-free non-asymptotic bounds
+contrasting Haar subspaces with random Hankel involutions.
+
+For odd $m \ge 5$ ($N := (m-1)/2$), set
+$\hat u(\omega) := h_1/\sqrt{m-1}$, $\hat g(\omega^2) := h_2/\sqrt{m-1}$
+(unit vectors in $\1^\perp$), $e_T := \tilde{\1}_T/\sqrt m$, and define the
+real symmetric Hankel matrices
+\[
+  (H_{\omega^2})_{x,y} := \frac{1}{m}\sum_{\xi=1}^{m-1}\omega_\xi^2\,e\!\left(\frac{\xi(x+y)}{m}\right)
+  = \frac{1}{\sqrt m}\,h_2(x+y),
+  \qquad
+  (\widetilde H_T)_{x,y} := \sqrt{\frac{m-1}{m}}\,e_T(x+y).
+\]
+
+\begin{theorem}[Hankel Involution and Exact Paley Impossibility (Theorem PD5)]\label{thm:pd5}
+Let $m \ge 5$ be odd and $N := (m-1)/2$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Hankel phase-doubling involution.)} For every
+$\omega \in (S^1)^{(m-1)/2}$ and every nonempty proper subset $T \subset \Z/m\Z$:
+\begin{enumerate}
+\item[\textup{(i)}] $H_{\omega^2}^2 = I_m - \frac{1}{m}J_m$ and
+$\operatorname{tr}(H_{\omega^2}) = 0$, so $\1^\perp = V_+(\omega^2) \oplus V_-(\omega^2)$
+orthogonally with $\dim V_\pm(\omega^2) = N$, where $V_+(\omega^2)$ has
+orthonormal basis $\psi_\xi(x) = \sqrt{\frac{2}{m}}\cos\!\bigl(\frac{2\pi\xi x}{m} + \frac{\beta_\xi}{2}\bigr)$
+($\omega_\xi^2 = e^{i\beta_\xi}$, $1 \le \xi \le N$);
+\item[\textup{(ii)}] $H_{\omega^2}\hat u(\omega) = +\hat u(\omega)$ identically;
+\item[\textup{(iii)}] $\frac{1}{m-1}\|H_{\omega^2} - \widetilde H_T\|_F^2 = 2\bigl(1 - \langle\hat g(\omega^2), e_T\rangle\bigr)$.
+\end{enumerate}
+\item[\textup{(b)}] \emph{(Multiplicative anticommutation and exact Paley impossibility.)}
+Let $m$ be an odd prime, let $(H_{QR_m})_{x,y} := \frac{1}{\sqrt m}\bigl(\frac{x+y}{m}\bigr)$,
+and let $(U_c f)(x) := f(cx)$ for $c \in \F_m^\times$. Then $H_{QR_m}^2 = I_m - \frac1m J_m$,
+$U_c H_{QR_m} U_c^{-1} = \bigl(\frac{c}{m}\bigr)H_{QR_m}$, and for every subset
+$A \subset \F_m$ ($|A| = k$, $f := \1_A - \frac km\1 = f_+ + f_-$ with
+$f_\pm \in V_\pm(QR_m)$) and every quadratic non-residue $c \in NQR_m$,
+\[
+  |A \cap (c\cdot A)| - \frac{k^2}{m} = \langle f_+, U_c f_-\rangle + \langle f_-, U_c f_+\rangle.
+\]
+In particular, no proper nonempty subset $A \subset \F_m$ ($0 < k < m$) can
+satisfy $e_A \in V_+(QR_m)$ exactly (since $f_- = 0$ would force
+$k^2/m = |A \cap (c\cdot A)| \in \Z$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~\textup{(a)}, summing $\sum_{y=0}^{m-1} e((\xi+\eta)y/m) = m\delta_{\eta,-\xi}$
+gives $(H_{\omega^2}^2)_{x,z} = \frac1m\sum_{\xi\ne 0} e(\xi(x-z)/m) = \delta_{x,z} - \frac1m$
+(since $\omega_{-\xi}^2 = \overline{\omega_\xi^2}$), while
+$\operatorname{tr}(H_{\omega^2}) = \frac1m\sum_{\xi\ne 0}\omega_\xi^2\sum_x e(2\xi x/m) = 0$
+(as $m$ is odd). Direct multiplication verifies $H_{\omega^2}\psi_\xi = +\psi_\xi$
+and $H_{\omega^2}\hat u(\omega) = \hat u(\omega)$ (via $\omega_\xi^2\overline{\omega_\xi} = \omega_\xi$).
+Since $\|H_{\omega^2}\|_F^2 = \|\widetilde H_T\|_F^2 = m-1$ and
+$\langle H_{\omega^2}, \widetilde H_T\rangle_F = (m-1)\langle\hat g(\omega^2), e_T\rangle$,
+\textup{(iii)} follows.
+
+For~\textup{(b)}, Jacobsthal's identity
+$\sum_{y\in\F_m}\bigl(\frac{x+y}{m}\bigr)\bigl(\frac{y+z}{m}\bigr) = m\delta_{x,z} - 1$
+gives $H_{QR_m}^2 = I_m - \frac1m J_m$, and
+$(U_c H_{QR_m} U_c^{-1})_{x,y} = \frac{1}{\sqrt m}\bigl(\frac{cx+cy}{m}\bigr) = \bigl(\frac cm\bigr)(H_{QR_m})_{x,y}$.
+For $c \in NQR_m$, $U_c$ exchanges $V_+$ and $V_-$, so $\langle f_\pm, U_c f_\pm\rangle = 0$
+and $|A\cap(c\cdot A)| - k^2/m = \langle f, U_c f\rangle = \langle f_+, U_c f_-\rangle + \langle f_-, U_c f_+\rangle$.
+If $f_- = 0$, then $k^2/m \in \Z$, impossible for prime $m$ and $0 < k < m$.
+\end{proof}
+
+By Theorem~\ref{thm:pd5}\textup{(a)}, fixing any $N$-dimensional subspace
+$V_+ \subset \1^\perp$ with orthonormal basis $\{\psi_\xi\}_{\xi=1}^N$
+eliminates the sign choices $s \in \{-1,+1\}^N$ of $\hat u_s = N^{-1/2}\sum_{\xi=1}^N s_\xi\psi_\xi$
+in closed form:
+\[
+  X_S(V_+) := \max_{s\in\{-1,+1\}^N} \langle\hat u_s, e_S\rangle
+  = \frac{1}{\sqrt N}\sum_{\xi=1}^N |\langle e_S, \psi_\xi\rangle|,
+\]
+and the finite-$m$ bound $\mathcal{D}_k(\omega) \le 2 - \frac1m - 2t$ of
+Theorem~\ref{thm:pd1} implies $X_S(V_+) \ge t/\sqrt{1-1/m} > t$.
+
+\begin{theorem}[Non-Asymptotic Haar and Random-Hankel Concentration (Theorem PD6)]\label{thm:pd6}
+Let $m \ge 5$ be odd, $N = (m-1)/2$, $S \subset \Z/m\Z$ any fixed $k$-subset
+($1 \le k < m$), and $t \in (0,1)$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Haar subspace in $\operatorname{Gr}(N, m-1)$.)}
+If $V_+$ is uniform Haar-distributed in $\operatorname{Gr}(N, m-1)$ with an
+independent uniform orthonormal basis $\{\psi_\xi\}_{\xi=1}^N$, then
+\begin{equation}\label{eq:pd6_haar}
+  \Pr\bigl(X_S(V_+) \ge t\bigr)
+  \;\le\; \exp\!\left(\frac{t^2}{1 - t^2}\right)\,\bigl(2(1 - t^2)\bigr)^N.
+\end{equation}
+At the individual PD1 ceiling $t_1 = \rho_{\min} = \cos(\pi/12)$,
+$2(1-t_1^2) = \bigl(\frac{\sqrt3 - 1}{2}\bigr)^2$, so even a union bound over
+$2^m$ independent Haar subspaces and all $\binom{m}{k}$ subsets satisfies
+\[
+  2^m\binom{m}{k}\Pr\bigl(X_S(V_+) \ge t_1\bigr)
+  \;\le\; 2 e^{7+4\sqrt3}\binom{m}{k}(\sqrt3 - 1)^{m-1} \;\longrightarrow\; 0
+\]
+(explicitly $< 1$ for $k = \lfloor 2\sqrt m\rfloor$ and all $m \ge 557$; for a
+single Haar subspace, $\binom{m}{k}\Pr(X_S \ge t_1) < 1$ for all $m \ge 35$).
+\item[\textup{(b)}] \emph{(Random Hankel involution $H_\beta$.)}
+If $\beta_1,\dots,\beta_N \stackrel{\mathrm{i.i.d.}}{\sim}\operatorname{Unif}[0,2\pi)$
+and $V_+(\beta) = \operatorname{span}\{\psi_\xi\}_{\xi=1}^N$ is the $+1$
+eigenspace of $H_\beta$, then with no spectral-flatness hypothesis on $S$,
+\begin{equation}\label{eq:pd6_hankel}
+  \Pr_\beta\bigl(X_S(V_+(\beta)) \ge t\bigr)
+  \;\le\; \left(\frac{\pi e(1 - t)}{2}\right)^{N/2}.
+\end{equation}
+At $t_1 = \cos(\pi/12)$, $\bigl(\frac{\pi e(1-t_1)}{2}\bigr)^{1/4} \approx 0.6176$,
+so for a fixed random Hankel target $\binom{m}{k}\Pr_\beta(X_S \ge t_1) < 1$
+for $k = \lfloor 2\sqrt m\rfloor$ and all $m \ge 95$ (whereas
+$2\cdot 0.6176 > 1$, showing that in the true block-diagonal Hankel geometry
+$\mathcal{D}_k$ alone cannot beat $2^m$ without coupling to $\mathcal{D}_{\mathrm{bin}}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textup{(a)} For fixed $S$, $(\langle e_S, \psi_\xi\rangle)_{\xi=1}^N$ has the
+law of $(g_1,\dots,g_N)/R$ where $g_1,\dots,g_{2N} \stackrel{\mathrm{i.i.d.}}{\sim}\mathcal{N}(0,1)$
+and $R := \bigl(\sum_{i=1}^{2N} g_i^2\bigr)^{1/2}$ is independent of $X_S = \frac{1}{\sqrt N R}\sum_{i=1}^N |g_i|$.
+For $a > 0$ and $c > -\frac12$, put $\gamma := 1 + 2c > 0$. Independence of $R$
+and $X_S$ gives
+\[
+  \Pr(X_S \ge t)\,\mathbb{E}\!\bigl[e^{at\sqrt N R - cR^2}\bigr]
+  \;\le\; \mathbb{E}\!\bigl[e^{a\sqrt N R X_S - cR^2}\bigr]
+  = \bigl(M_1(a,c)M_2(c)\bigr)^N,
+\]
+where $M_2(c) = \gamma^{-1/2}$ and
+$M_1(a,c) = \gamma^{-1/2}e^{a^2/(2\gamma)}\bigl(1 + \operatorname{erf}\frac{a}{\sqrt{2\gamma}}\bigr) < 2\gamma^{-1/2}e^{a^2/(2\gamma)}$.
+Choosing $\gamma = (1 - t^2)^{-1}$ and $a = \sqrt2\,t/(1 - t^2)$ gives
+$2c = \frac{t^2}{1-t^2}$, $\frac{a^2}{2\gamma} = \frac{t^2}{1-t^2}$, and
+$at\sqrt N R - cR^2 = \frac{Nt^2}{1-t^2} - \frac{t^2}{2(1-t^2)}(R - \sqrt{2N})^2$.
+The factors $e^{Nt^2/(1-t^2)}$ cancel identically, and since
+$\mathbb{E}[(R-\sqrt{2N})^2] \le \operatorname{Var}(R^2)/(2N) = 2$, Jensen's
+inequality yields $\mathbb{E}[e^{-\frac{t^2}{2(1-t^2)}(R-\sqrt{2N})^2}] \ge e^{-t^2/(1-t^2)}$,
+proving~\eqref{eq:pd6_haar}.
+
+\textup{(b)} Writing $\widehat{e_S}(\xi) = \sqrt{\frac m2}\,r_\xi e^{i\theta_\xi}$
+($r_\xi \ge 0$), Parseval gives $\sum_{\xi=1}^N r_\xi^2 = 1$ and
+$X_S(V_+(\beta)) = \frac{1}{\sqrt N}\sum_{\xi=1}^N r_\xi |\cos\phi_\xi|$ with
+$\phi_\xi := \frac{\beta_\xi}{2} - \theta_\xi$ i.i.d.\ uniform mod~$\pi$.
+Put $L(u) := \log\mathbb{E}[e^{u|\cos\phi|}]$ ($u \ge 0$) and let $C_u \in [0,1]$
+have density proportional to $e^{u\cos x}$ on $[0,\pi/2]$ (with normalizer
+$I_0(u) = \int_0^{\pi/2} e^{u\cos x}\,dx$), so $L'(u) = \mathbb{E}[C_u]$ and
+$L''(u) = \operatorname{Var}(C_u)$. Integrating
+$\frac{d}{dx}(\sin x\,e^{u\cos x}) = (\cos x - u + u\cos^2 x)e^{u\cos x}$ on
+$[0,\pi/2]$ gives $u(1 - \mathbb{E}[C_u^2]) = \mathbb{E}[C_u] - I_0(u)^{-1} < \mathbb{E}[C_u]$.
+Since $C_u \in [0,1]$ implies $\mathbb{E}[C_u^2] \le \mathbb{E}[C_u]$, we have
+$(1 - \mathbb{E}[C_u^2]) - \operatorname{Var}(C_u) = 1 - 2\mathbb{E}[C_u^2] + \mathbb{E}[C_u]^2 \ge (1 - \mathbb{E}[C_u])^2 > 0$,
+hence $uL''(u) < L'(u)$ and $\frac{d^2}{dy^2}L(\sqrt y) = \frac{uL''(u)-L'(u)}{4u^3} < 0$
+for all $y = u^2 > 0$. For any $\mu > 0$, Chernoff and Jensen on
+$\frac1N\sum_{\xi=1}^N(\mu\sqrt N r_\xi)^2 = \mu^2$ yield
+$\Pr_\beta(X_S \ge t) \le \exp(-N(\mu t - L(\mu)))$. Finally,
+$g(x) := \cos x - (1 - \frac{4}{\pi^2}x^2)$ satisfies $g(0) = g(\pi/2) = 0$,
+$g'(0) = 0$, $g'(\pi/2) > 0$, $g''(0) < 0$, and $g'''(x) = \sin x > 0$ on
+$(0,\pi/2)$, so $\cos x \le 1 - \frac{4}{\pi^2}x^2$ on $[0,\pi/2]$. Thus
+$\mathbb{E}[e^{\mu|\cos\phi|}] \le \frac2\pi e^\mu\int_0^\infty e^{-\frac{4\mu}{\pi^2}x^2}\,dx = e^\mu\sqrt{\frac{\pi}{4\mu}}$,
+and setting $\mu = \frac{1}{2(1-t)}$ gives~\eqref{eq:pd6_hankel}.
+\end{proof}
+
+\begin{remark}[Four-wave kurtosis inversion and the $L^2 \not\Rightarrow L^4$ boundary]
+\label{rem:4w_inversion}
+For an admissible basis $A$ with $1 \le r_A \le 7$ and $\mu \in [3,4]$, H\"older's
+inequality on $A$ forces the first-harmonic pure-phase excess kurtosis to
+diverge constructively:
+$\kappa_4(h_1(\omega)) := \mathbb{E}_x[h_1^4] - 3\bigl(\mathbb{E}_x[h_1^2]\bigr)^2 \ge \frac{\rho_{\min}^4}{\sqrt\mu}\sqrt m - O(1) \to +\infty$.
+In sharp contrast, the centered normalized representation function
+$\tilde r_A := (r_A - \mu)/\sigma(r_A) = \mathcal{F}^{-1}(Z\omega^2)$
+converges in $L^\infty$ to the binary indicator of $S_6^*$ of density
+$p = (\mu - 2)/4 \in [\frac14, \frac12]$, forcing strictly negative fourth
+cumulant $\kappa_4(\tilde r_A) = \frac{1}{p(1-p)} - 6 + o(1) \in [-2, -\frac23] + o(1)$
+(the $\Z/m\Z$ counterpart of the destructive four-wave transition in higher
+orders). Transferring this negative sign directly to the pure-phase signal
+$h_2(\omega^2)$ requires $L^4$ (not merely $L^2$) control of the amplitude
+fluctuations $Z_\xi - 1$: indeed $A_{133}$ already exhibits
+$(\kappa_4(h_1), \kappa_4(h_2)) = (+1.053, -1.194)$, whereas $A_{185}$ has
+$(+1.977, +0.273)$.
 \end{remark}
 
 \section{Explicit witnesses and the thresholds \texorpdfstring{$m_0\ge186$}{m0>=186} and \texorpdfstring{$m_0^{\mathrm{prime}}\ge152$}{m0prime>=152}}
