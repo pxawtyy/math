@@ -4374,6 +4374,112 @@ is invertible, forcing $L_1=0$ and $\mathbf w'=\mathbf w$,
 a contradiction.
 \end{proof}
 
+\begin{theorem}[Separation from recurrent poles]
+\label{thm:m15_recurrent_poles}
+Let $M_0$ be the period in use, with $p\nmid M_0$, and
+let $f$ be a transcendental solution of~\eqref{eq:main}.
+Write $c_j$ for the Fourier coefficients of the mask
+and $A_{sj}=c_{j-2s}$. Assume one of the following:
+\begin{enumerate}
+\item[\rm(i)] $M_0$ is odd and all $c_j$ are nonzero;
+\item[\rm(ii)] $M_0=2m$ and all even Fourier coefficients are nonzero;
+\item[\rm(iii)] $M_0=2m$ with $m$ odd, $c_0\ne0$, all other even
+      Fourier coefficients vanish, and all odd Fourier
+      coefficients are nonzero.
+\end{enumerate}
+For every finite nonempty set $V$ of positive integers,
+there is a constant $C(V)$ such that whenever $p\nmid a$,
+$\gcd(b,2p)=1$, and $b/\gcd(a,b)>C(V)$, any element $Y$
+integral over $\mathcal A_b=k(x)[f(\xi^j x^b):j\bmod M_0]$
+and algebraic over $L_{aV}=k(x)(f(\xi^j x^{av}):v\in V,\ j\bmod M_0)$
+is algebraic over $k(x)$.
+\end{theorem}
+
+\begin{proof}
+Use the lower-field Gauss specialization of
+Theorem~\ref{thm:m15_common_scale} at centers $\alpha_n$ of
+order $M_0 b 2^n$. At every layer $t\ge n$,
+$\alpha_n^{b2^t}\in\mu_{M_0}$ yields a single forcing pole;
+by contraction, for large top layer $N$, there is an arbitrarily
+long interval above layer $n$ on which every target coordinate
+$w_{s,t}=f(\xi^s x^{b2^t})$ has pole order at least $\eta=1/8$
+in all three cases. Each descending step within this interval
+improves the $\mathcal B=\overline{k(x)}$-approximation exponent
+by at least $\eta$, so by taking $N$ large enough for fixed $n$,
+$\mathbf w_0$ is approximated by $\mathbf z\in\mathcal B^{M_0}$
+to arbitrary precision. Plugging $\mathbf z$ into a monic
+equation for $Y$ over $\mathcal A_b$ produces a root
+$z\in\mathcal B$ with $v(Y-z)>0$, forcing $\overline Y\in k$
+and contradicting Gauss specialization.
+\end{proof}
+
+\begin{corollary}[All bases and geometric progressions at twice a prime]
+\label{cor:binary_prime_half_dilates}
+Let $m$ be an odd prime, $M=2m$, and $p>M^{m-1}$.
+Let $f$ be a transcendental solution of~\eqref{eq:main}
+for any nonzero binary mask of period $M$. Then $f$ is not
+$\ell$-Mahler for any integer $\ell\ge2$, and every
+transcendental observable $H\in k(x)[f(\xi^j x):j\bmod M_0]$
+(including $f$ itself) satisfies all pairwise and rational
+geometric-progression independence conclusions of
+Corollary~\ref{cor:m15_rational_progressions}. For generic
+polynomial forcing, these conclusions are unconditional by
+Theorem~\ref{thm:generic_binary_prime_half}.
+\end{corollary}
+
+\begin{lemma}[Three moments for a prime-power half-period]
+\label{lem:prime_power_half_moments}
+Let $m=\ell^e$ with $\ell$ an odd prime, set $M=2m$, and
+let $\xi$ be a primitive $M$th root of unity in characteristic
+zero. Then the moment vectors
+$\bigl(\sum_{j\in I}(1-\xi^j)^{-s}\bigr)_{s=1}^3$
+($I\subseteq\{1,\ldots,M-1\}$) are pairwise distinct.
+\end{lemma}
+
+\begin{proof}
+Writing $\zeta=-\xi$, equality of the first moments forces
+equality at $v_0=1/2$ by $2$-adic integrality. For
+$\Psi_2(z)=z/(1-z)^2$ and $\Psi_3(z)=z(1+z)/(1-z)^3$, the
+distribution relation $\sum_{\eta^q=1}\Psi_s(\eta z)=q^s\Psi_s(z^q)$
+and nonvanishing of $L(s,\chi)$ ($s=2,3$) yield
+$\sum_{j=1}^e \ell^{3(j-1)}(\gamma^{(3)}_{\ell^{e-j}b}-\gamma^{(3)}_{-\ell^{e-j}b})=0$
+with digits bounded by $20<\ell^3$, forcing the indicator
+differences $\alpha,\beta$ to be even; the $s=2$ lifting
+(digits bounded by $6<\ell^2$) then forces $\alpha=\beta=0$.
+\end{proof}
+
+\begin{theorem}[Pure pole forcing at twice an odd prime power]
+\label{thm:prime_power_weight_one_pure_pole}
+Let $m=\ell^e$ be an odd prime power, $M=2m$, and let the mask
+have a single nonzero entry $a$ at index $0$ or $m$. Assume
+$p\nmid M$, $p\equiv5\pmod8$, $d=\operatorname{ord}_m(p)$ odd,
+$p>\max\{M,(M-3)^2\}$, and $p^d>(\ell^3 M^4)^{\varphi(m)}$.
+Let $F/\mathbb F_p$ be a finite extension of odd degree
+containing $\mu_M$ and $a,c\in F^\times$. Then every solution
+for $R(x)=c/(1-x)+C+(x^M-1)^2 H(x)$ ($C\in F$, $H\in F[x]$)
+is transcendental and $\{f(x^u):u\ge1,\ \gcd(u,2p)=1\}$ is
+algebraically independent over $\overline F(x)$.
+\end{theorem}
+
+\begin{theorem}[Weight one in odd period]
+\label{thm:odd_weight_one_full}
+Let $M$ be odd, let $p>M$ with $p\ge3$, and let the mask have
+one nonzero entry $a$ at any index $r$. For every $R$ as
+in~\eqref{eq:R}, every solution is transcendental and
+$\{f(x^u):\gcd(u,2p)=1\}$ is algebraically independent over $k(x)$.
+\end{theorem}
+
+\begin{proof}
+Set $W(z)=\frac{a}{M}\sum_{s\bmod M}\xi^{-rs}f(\xi^s z)$.
+Above a primitive $2^n$-th root, $W(x^{2^n})$ has pole order
+$1/2$; since $M$ is odd, at each descending step the leading
+coefficients contribute a nonzero odd integer $\sum_s\delta_s$
+of absolute value at most $M<p$, so $W(x)$ has poles above
+every primitive $2^n$-th root, contradicting algebraicity.
+Theorem~\ref{thm:m14_scalar} with $\lambda=1$ then yields
+full algebraic independence.
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
@@ -4419,7 +4525,7 @@ All accompanying verification scripts reside in \texttt{Erdos28/certificates/} a
 \item \texttt{verify\_m18\_contact.py}: Theorem~\ref{thm:m18_contact} and Corollary~\ref{cor:m18_contact_interpolation} (arbitrary-order contact, $h\ge0$).
 \item \texttt{verify\_paper5\_dyadic\_mahler.py}: Theorem~\ref{thm:nonmahler_dyadic_frobenius} ($7{,}020$ period-and-base combinations, pure integer arithmetic).
 \item \texttt{verify\_paper5\_scale\_reset.py}, \texttt{verify\_paper5\_cyclotomic\_reset.py}, \texttt{verify\_paper5\_two\_holes\_degree.py}: Theorems~\ref{thm:m15_common_scale}, \ref{thm:m15_cyclotomic_two_reset}, and~\ref{thm:two_holes_degree} (two-step reset masks, $149$ cyclotomic sign-pattern tables, $100$ dyadic bandwidth bounds, pure integer arithmetic).
-\item \texttt{verify\_paper5\_two\_holes\_transcendence.py}, \texttt{verify\_paper5\_even\_holes.py}, \texttt{verify\_paper5\_odd\_holes.py}, \texttt{verify\_paper5\_populated\_pairs.py}, \texttt{verify\_paper5\_reduced\_observation.py}: Theorems~\ref{thm:two_holes_transcendence}, \ref{thm:even_block_holes}, \ref{thm:odd_block_holes}, and~\ref{thm:generic_binary_prime_half} ($6$ small two-hole pairs, $400$ carry tables, $1{,}462$ odd-block moment identities, and $17{,}398$ reduced-image masks for $M=6,10,14$, pure integer arithmetic).
+\item \texttt{verify\_paper5\_two\_holes\_transcendence.py}, \texttt{verify\_paper5\_even\_holes.py}, \texttt{verify\_paper5\_odd\_holes.py}, \texttt{verify\_paper5\_populated\_pairs.py}, \texttt{verify\_paper5\_reduced\_observation.py}, \texttt{verify\_paper5\_recurrent\_poles.py}, \texttt{verify\_paper5\_prime\_power\_moments.py}: Theorems~\ref{thm:two_holes_transcendence}, \ref{thm:even_block_holes}, \ref{thm:odd_block_holes}, \ref{thm:generic_binary_prime_half}, \ref{thm:m15_recurrent_poles}, and~\ref{thm:prime_power_weight_one_pure_pole} (pure integer arithmetic).
 \end{itemize}
 
 \begin{thebibliography}{9}
