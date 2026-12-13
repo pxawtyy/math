@@ -1262,9 +1262,142 @@ Evaluating $\mathcal{J}_{\mathrm{PD}}(\omega;k)$ on the ten witnesses with $m\in
 For unordered representations the Poisson mean is $\lambda=\mu/2$ with $\mu=k^2/m$, and $\Pr(\mathrm{Pois}(\lambda)\in\{1,2,3\})=e^{-\lambda}(\lambda+\lambda^2/2+\lambda^3/6)$ attains its maximum $p_{\max}\approx0.72603$ at $\lambda=6^{1/3}\approx1.81712$ (certified in \texttt{mpmath.iv} at $40$~dps by \texttt{[entropic]} in \texttt{verify\_barriers.py}). With $\mu=2\cdot6^{1/3}$ and $k=\lfloor\sqrt{\mu m}\rfloor$ ($k=35$ for $340\le m\le350$), $\log\binom{m}{k}+m\log p_{\max}$ is positive at $m=345$ and negative at $m=346$ and $350$, so first-moment counting does not exclude $\{1,\dots,7\}$-bases below $m=345$ (in particular, all witnesses up to $m=185$ lie well inside the entropically feasible region).
 \end{remark}
 
+\section{Variance--Parity Law, Spherical Transfer, and Additive-Energy Breaking of the Paley Barrier}
+\label{sec:parity_paley}
+
+We conclude our theoretical analysis by establishing two elementary, exact
+finite-$m$ inequalities that break the $O(p^{-1/2})$ ceiling of
+Theorem~\ref{thm:pd5_quant_swamp} without requiring $\mathcal{D}_{\mathrm{bin}}(\omega^2)=0$
+or multiplicative hypotheses, and isolate the exact two surviving density points
+in $(\mu, p_T)$. All numerical bounds in this section are certified at $55$~dps
+without \texttt{float64} arithmetic in
+\texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py}.
+
+\begin{lemma}[Non-square prime order and $k$-free stability]
+\label{lem:prime_nonsquare_kfree}
+Let $p$ be an odd prime and $1 < t < p - 1$ be such that
+$n_T := \frac{t(p-t)}{p-1} \in \Z$. Then $n_T$ is never a perfect square, and
+for every $A \subset \F_p$ with $1 \le |A| < p$,
+\[
+  \|P_-(T) e_A\|_2^2
+  \;\ge\; \frac{\|\sqrt{n_T}\|_{\R/\Z}^2}{4 n_T}
+  \;\ge\; \frac{1}{n_T(4\sqrt{n_T}+1)^2} \;>\; 0,
+\]
+independently of $k = |A|$. Nevertheless, for Paley primes $p = 4s^2 + 3$
+($t = (p-1)/2$, $k = 4s$, $\mu \to 4$), the pointwise integrality floor
+$\Psi_p(k, t)$ collapses as $\Theta(p^{-3/2})$ (e.g.\ at $p = 1447$,
+$n_T = 362$, $\Psi_p(76, 723)\,p^{3/2} \approx 0.02355$).
+\end{lemma}
+
+\begin{proof}
+If $n_T = s^2$, then $p(t - s^2) = (t-s)(t+s)$ with $1 \le s < t < p$, so
+$p \nmid (t-s)$ forces $p \mid (t+s)$, hence $t + s = p$; substituting into
+$t(p-t) = s^2(p-1)$ yields $p(s-1)=0$, contradicting $t < p-1$. Applying
+Cauchy--Schwarz to $(p-k)u^2 + k v^2$ subject to $u + v \ge \|\sqrt{n_T}\|_{\R/\Z}$
+cancels $\frac{k(p-k)}{p}$ identically, giving the $k$-free lower bound.
+\end{proof}
+
+\begin{theorem}[Universal Variance--Parity Law and Spherical Phase-Doubling Transfer]
+\label{thm:variance_parity_spherical}
+Let $m \ge 5$ be odd, $\omega \in \mathbb{T}^N_{\mathrm{sym}}$, and let
+$S, T \subset \Z/m\Z$ ($|S| = k$, $\mu = k^2/m$, $|T| = t = pm \in (0, m)$)
+realize $\mathcal{D}_k(\omega)$ and $\mathcal{D}_{\mathrm{bin}}(\omega^2)$.
+Put $Z_{S,\xi}^{\mathrm{std}} := \frac{m}{k(m-k)}|\widehat{\1_S}(\xi)|^2$,
+$\rho_S^* := \bigl((1 - 1/m)(1 + V_S^{\mathrm{std}})\bigr)^{-1/2}$,
+$R_{S,T} := \operatorname{Corr}(r_S, \1_T)$, $c_2 := \mathbb{E}[r_S \mid T]$,
+$c_1 := \mathbb{E}[r_S \mid T^c]$, and
+$\varphi_{2\Z}(c) := (c - 2\lfloor c/2\rfloor)(2\lfloor c/2\rfloor + 2 - c) \in [0, 1]$.
+Then, with no assumption on $\max r_S$ or $\max_\xi Z_{S,\xi}$:
+\begin{enumerate}
+\item[\textup{(i)}] \emph{(Exact variance--parity law):}
+\[
+  \bigl(1 - R_{S,T}^2\bigr)\operatorname{Var}(r_S)
+  \;\ge\; p\,\varphi_{2\Z}(c_2) + (1 - p)\,\varphi_{2\Z}(c_1) - \frac{k}{m}.
+\]
+\item[\textup{(ii)}] \emph{(Spherical phase-doubling transfer):}
+\[
+  \arccos\bigl(|R_{S,T}|\bigr)
+  \;\le\; \arccos(\rho_S^*)
+  + 2\arcsin\!\left(\min\!\left(1, \sqrt{\frac{m}{m-1}\mathcal{D}_k(\omega)}\right)\right)
+  + \arcsin\!\left(\sqrt{\frac{m}{m-1}\mathcal{D}_{\mathrm{bin}}(\omega^2)}\right).
+\]
+\end{enumerate}
+In particular, when $V_S \to 0$:
+\begin{itemize}
+\item At $\mu = 3$, $p = 1/2$ yields $\liminf \mathcal{J}_{\mathrm{PD}} \ge 0.0541491943 > 1/20$,
+and $p \to 0$ yields $\liminf \mathcal{J}_{\mathrm{PD}} \ge 0.0744606465 > 1/15$
+($7.18\times$ stronger than Theorem~\ref{thm:pd5_quant_swamp}{\rm(i)}, without requiring $\mathcal{D}_{\mathrm{bin}} = 0$).
+\item At the exact Barrier~\#15-$\varepsilon$ point ($m = 24571$, $k = 272$, $\mu \approx 3.011029$, $p = 1/2$, $V_S = v(\mu)$),
+$\mathcal{J}_{\mathrm{PD}} \ge 0.04253635 > 5.889\,C_{\mathrm{PD}}(\mu)$.
+\item At $\mu = 4$, for $p \to 0$ one has $1 - R_{S,T}^2 \ge \sqrt{p} - O(p) - O(m^{-1/2})$;
+for Singer sets ($p \sim m^{-1/2}$), this forces $\mathcal{J}_{\mathrm{PD}} \ge \frac{1}{5}m^{-1/4} - O(m^{-1/2}) \gg O(m^{-1/2})$,
+closing the $\mu = 4$ blind spot of Theorem~\ref{thm:pd5_quant_swamp}{\rm(i)}.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+For~(i), every integer $r$ and every $j \in \Z$ satisfy
+$(r - 2j)(r - 2j - 2) \ge -\1_{r\text{ odd}}$. Applying this with
+$j_2 = \lfloor c_2/2\rfloor$ on $T$ and $j_1 = \lfloor c_1/2\rfloor$ on $T^c$
+and averaging over $\Z/m\Z$, the $k$ odd values of $r_S$ (supported on $2S$)
+contribute at most $-k/m$ in total. For~(ii), on the unit sphere of
+$\1^\perp \subset L^2(\Z/m\Z)$, consider
+$u_1 = (r_S - \mu)/\sqrt{\operatorname{Var}(r_S)}$,
+$u_2 = h_2(\alpha_S^2)/\sqrt{1 - 1/m}$,
+$u_3 = h_2(\omega^2)/\sqrt{1 - 1/m}$, and $u_4 = \pm\tilde{\1}_T$
+($\langle u_3, u_4\rangle \ge 0$). Then $\angle(u_1, u_2) = \arccos(\rho_S^*)$,
+$\angle(u_3, u_4) = \arcsin\sqrt{\frac{m}{m-1}\mathcal{D}_{\mathrm{bin}}(\omega^2)}$,
+and $|r e^{i\phi} - 1|^2 = (r - \cos\phi)^2 + \sin^2\phi \ge \sin^2\phi$ yields
+$\sin^2\frac{\angle(u_2, u_3)}{2} \le \frac{m}{m-1}\mathcal{D}_k(\omega)$.
+The spherical triangle inequality concludes.
+\end{proof}
+
+\begin{theorem}[Additive-Energy Breaking of the Paley Square-Root Barrier]
+\label{thm:paley_additive_energy}
+Let $p$ be an odd prime, $S \subset \F_p$ with $|S| = k$, $\mu = k^2/p$, and
+$E_2(S) = \sum_{n \in \F_p} r_S(n)^2 = p(\mu^2 + \mu(1 + V_S))$. Then for all
+integers $j_+ > j_- \ge 0$,
+\[
+  2(j_+ - j_-)\sum_{a,b \in S}\chi(a + b)
+  \;\le\; E_2(S) - 2(j_+ + j_- + 1)k^2
+  + 2\bigl(j_+(j_+ + 1) + j_-(j_- + 1)\bigr)(p - 1)
+  + (j_+ + j_- + 1)^2 + k - \1_{0 \in S}.
+\]
+In particular, taking $(j_+, j_-) = (2, 0)$, whenever $V_S \le v(\mu) = (\mu - 3)(4 - \mu)/\mu$
+(including every basis $1 \le r_A \le 7$ and every almost-difference set),
+\[
+  \langle H_{QR_p} e_S, e_S \rangle \;\le\; \frac{\sqrt{\mu}}{2} + O(p^{-1/2}),
+  \qquad
+  \|P_-(QR_p) e_S\|_2^2 \;\ge\; \frac{2 - \sqrt{\mu}}{4} - O(p^{-1/2}) \;>\; 0
+  \quad (\forall\,\mu \in [3, 4)),
+\]
+giving $\|P_-(QR_p) e_S\|_2^2 \ge \frac{2 - \sqrt{3}}{4} - O(p^{-1/2}) \approx 0.066987$
+at $\mu = 3$ and unconditionally breaking the $O(p^{-1/2})$ ceiling of
+Theorem~\ref{thm:pd5_quant_swamp}{\rm(ii)} without multiplicative hypotheses.
+\end{theorem}
+
+\begin{proof}
+Sum $(r_S(n) - 2j_+)(r_S(n) - 2j_+ - 2) \ge -\1_{r_S(n)\text{ odd}}$ over
+$n \in QR_p$ and $(r_S(n) - 2j_-)(r_S(n) - 2j_- - 2) \ge -\1_{r_S(n)\text{ odd}}$
+over $n \in NQR_p$, together with $(r_S(0) - j_+ - j_- - 1)^2 \ge 0$ at $n = 0$.
+At $(j_+, j_-) = (2, 0)$, the upper bound on $\langle H_{QR_p} e_S, e_S\rangle$
+is $\frac{\mu^2 - 5\mu + 12 + \mu V_S}{4\sqrt{\mu}} + O(p^{-1/2})$; substituting
+$V_S \le (\mu-3)(4-\mu)/\mu$ simplifies the numerator identically to $2\mu$.
+\end{proof}
+
+\begin{remark}[Two surviving density points]
+\label{rem:two_surviving_points}
+Theorems~\ref{thm:variance_parity_spherical} and~\ref{thm:paley_additive_energy}
+eliminate the entire density spectrum $p_T \in [0, 1]$ at $\mu \in \{3, 4\}$
+(with $V_S \to 0$) except for exactly two surviving points:
+$(\mu = 3,\; p_T \in \{1/4, 3/4\})$ (biquadratic $Q_4$ model) and
+$(\mu = 4,\; p_T = 1/2)$ (Paley $QR_p$ model), together with the narrow
+interior ridge $p^*(\mu) = (\mu - 2)/4$ for $\mu \in (3, 4)$.
+\end{remark}
+
 \section{Reproducibility}\label{sec:repro}
 
-The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, audits every witness in Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, and $R_{127}=R_{133}=6$), checks the finite configurations behind Table~\ref{tab:barriers}, and verifies the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale} and the $40$-digit \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4.
+The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, audits every witness in Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, and $R_{127}=R_{133}=6$), checks the finite configurations behind Table~\ref{tab:barriers}, and verifies the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale} and the $40$-digit \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4, and \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py} audits Theorems~\ref{thm:variance_parity_spherical} and~\ref{thm:paley_additive_energy} and Lemma~\ref{lem:prime_nonsquare_kfree} at $55$~dps without \texttt{float64}.
 
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
