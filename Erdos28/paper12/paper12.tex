@@ -990,6 +990,179 @@ gives \eqref{eq:block_loc}, which exceeds the certified major-arc ceiling $0.969
 for all $h \ge 10$. All numerical bounds in (i)--(iii) are independently certified in 30-digit interval
 arithmetic in \texttt{verify\_q3\_perm\_mh\_b21.py} \texttt{[V6]}.
 \end{proof}
+
+\subsection{Regime~II Peak Explosion, Hankel Leakage, Convolution--Autocorrelation Duality, and Weighted Hankel Collapse}
+\label{subsec:regime2_r2}
+
+We conclude by recording four structural obstructions governing the quadratic
+factorization $B * B = K_0(2 + X)$ in Regime~II ($h = 2m$,
+$K_0 := \binom{2m}{m} = \varepsilon_h^{-1}$, $B = R_{m,A} \ge 0$, and
+$X \in \{-1, +2\}$ with $\E[X] = 0$, $\E[X^2] = 2$, $\E[X^4] = 6$).
+
+\begin{theorem}[Peak Concentration and $L^4$ Explosion in Regime~II (R2-1)]
+\label{thm:r2_1}
+Let $X : \Z/N\Z \to \{-1, +2\}$ satisfy $\E[X] = 0$, $\E[X^2] = 2$, and
+$\E[X^4] = 6$. For any spectral set $\mathcal{P} \subset (\Z/N\Z)\setminus\{0\}$
+of density $\alpha := |\mathcal{P}|/N$, write the orthogonal Fourier splitting
+$X = X_{\mathcal{P}} + X_{\mathcal{P}^c}$ with
+$\E[X_{\mathcal{P}^c}^2] = 2\eta$ ($\eta \in (0,1)$) and
+$\E[X_{\mathcal{P}}^4] = 12(1-\eta)^2 + \kappa_4(X_{\mathcal{P}})$ (where
+$\kappa_4(X_{\mathcal{P}}) = -D(X_{\mathcal{P}}) + J_{\mathrm{4W}}(\mathcal{P})$).
+Then for every threshold $M > 2$ and peak set $E_M := \{n : |X_{\mathcal{P}}(n)| \ge M\}$,
+\begin{equation}\label{eq:r2_1_peak}
+  \E\!\left[X_{\mathcal{P}^c}^4\,\mathbf{1}_{E_M}\right]
+  \;\ge\; \left(1 - \frac{2}{M}\right)^4
+  \left[12(1-\eta)^2 + \kappa_4(X_{\mathcal{P}})
+    - \Bigl(6^{1/4} + \bigl(2\eta(M+2)^2\bigr)^{1/4}\Bigr)^4\right]_+.
+\end{equation}
+In particular, whenever $\kappa_4(X_{\mathcal{P}}) \ge -\delta$ ($\delta < 6$),
+choosing $M = \eta^{-1/6}$ yields as $\eta \to 0^+$,
+\[
+  \E\!\left[X_{\mathcal{P}^c}^4\,\mathbf{1}_{E_M}\right] \ge (6 - \delta) - O(\eta^{1/6}),
+  \qquad
+  \Pr(E_M) \le \frac{2\eta}{(M-2)^2} = O(\eta^{4/3}),
+\]
+\[
+  \|X_{\mathcal{P}^c}\|_{L^\infty(E_M)} \ge \sqrt{\frac{3 - \delta/2 - O(\eta^{1/6})}{\eta}},
+  \qquad
+  N \ge \frac{3 - \delta/2 - o(1)}{2\alpha\eta}.
+\]
+\end{theorem}
+
+\begin{proof}
+On $E_M^c$, $|X_{\mathcal{P}^c}| \le |X| + |X_{\mathcal{P}}| \le M + 2$, so
+$\E[X_{\mathcal{P}^c}^4 \mathbf{1}_{E_M^c}] \le (M+2)^2 \E[X_{\mathcal{P}^c}^2] = 2\eta(M+2)^2$.
+By Minkowski's inequality in $L^4(E_M^c)$,
+$\E[X_{\mathcal{P}}^4 \mathbf{1}_{E_M^c}] \le (6^{1/4} + (2\eta(M+2)^2)^{1/4})^4$.
+Subtracting from $\E[X_{\mathcal{P}}^4] = 12(1-\eta)^2 + \kappa_4(X_{\mathcal{P}})$
+and using $|X_{\mathcal{P}^c}| \ge |X_{\mathcal{P}}| - 2 \ge (1 - 2/M)|X_{\mathcal{P}}|$
+on $E_M$ yields~\eqref{eq:r2_1_peak}. Setting $M = \eta^{-1/6}$ gives the
+asymptotic $L^4$, tail-measure, and $L^\infty(E_M)$ bounds; since
+$\|X_{\mathcal{P}}\|_\infty \le \sqrt{2(1-\eta)\alpha N}$ by Cauchy--Schwarz
+on $\mathcal{P}$ and $|X_{\mathcal{P}}| \ge |X_{\mathcal{P}^c}| - 2$ on $E_M$,
+the finite-window floor $N \ge \frac{3 - \delta/2 - o(1)}{2\alpha\eta}$ follows.
+\end{proof}
+
+\begin{proposition}[Unconditional Exponential Hankel Leakage (R2-2)]
+\label{prop:r2_2}
+Let $A \subseteq \N$ be an asymptotic basis of even order $h = 2m \ge 10$ with
+$1 \le R_{h,A}(n) \le 4$ eventually, and let $H_{E_h}$ denote the Fourier-pure
+Hankel operator acting on $E_r(z) := f(z)^r/r!$ on $\Omega_s$ via
+$\widehat{H_{E_h} E_r}(\theta) := \widehat{E_h}(\theta)\overline{\widehat{E_r}(\theta)}$.
+Then, with no higher-moment hypothesis beyond $1 \le R_{h,A} \le 4$:
+\begin{enumerate}
+\item[\textup{(i)}] At $r = 1$, $\limsup_{s\to 0^+} \cos^2_{\Omega_s}(H_{E_h} E_1, E_{h-1}) \le \frac{h}{h+1}\bigl(1 + O(h\varepsilon_h)\bigr)$.
+\item[\textup{(ii)}] In the balanced factorization $r = m = h/2$, putting
+$\delta_{h-1} := \frac{2h(h-2)}{h^2-1}\varepsilon_h$,
+\[
+  \limsup_{s\to 0^+} \cos^2_{\Omega_s}\bigl(H_{E_{2m}} E_m,\; E_m\bigr)
+  \;\le\; \frac{(2m)!}{m!\,(2m)^m}\cdot\frac{(1+1/m)^m}{\frac{1}{m+1} - \varepsilon_{2m} - \delta_{2m-1}}
+  \;=\; O\!\left(m\left(\frac{2}{e}\right)^m\right) \;\longrightarrow\; 0.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Parseval on $\Omega_s$, $\cos^2_{\Omega_s}(H_{E_h} E_r, E_{h-r}) = \frac{\E_{\Omega_s}[Z^h]^2}{\E_{\Omega_s}[Z^{h-r}]\E_{\Omega_s}[Z^{h+r}]}$.
+For~(i), expanding $D_{h+1}(Z) = Z^{h+1} - S_{h+1}Z^h + \sum_{j=0}^{h-1}c_j Z^j \ge 0$
+with $\E_{\Omega_s}[Z^h] \ge (1-\varepsilon_h)h! - o(1)$ and Theorem~\ref{thm:s2_exp1}(2)
+gives $\E_{\Omega_s}[Z^{h+1}] \ge (h+1)!(1 - O(h\varepsilon_h)) - o(1)$, yielding~(i).
+For~(ii), let $T := \theta\cdot 2m$ with $\theta := \frac{m}{m+1}$. Since
+$Z^{2m}\mathbf{1}_{Z < T} \le T Z^{2m-1}$, Lemma~\ref{lem:disjoint_core} and
+Theorem~\ref{thm:s2_exp1}(2) yield
+\[
+  \E_{\Omega_s}[Z^{2m}\mathbf{1}_{Z \ge T}]
+  \ge \E_{\Omega_s}[Z^{2m}] - T\E_{\Omega_s}[Z^{2m-1}]
+  \ge (2m)!\left(\frac{1}{m+1} - \varepsilon_{2m} - \delta_{2m-1}\right) - o(1),
+\]
+whence $\E_{\Omega_s}[Z^{3m}] \ge T^m \E_{\Omega_s}[Z^{2m}\mathbf{1}_{Z \ge T}]$.
+Combining this with $\E_{\Omega_s}[Z^{2m}] \le (2m)! + o(1)$ and
+$\E_{\Omega_s}[Z^m] \ge m! - o(1)$ proves~(ii).
+\end{proof}
+
+\begin{proposition}[Convolution--Autocorrelation Duality and Off-Peak Floor (R2-3)]
+\label{prop:r2_3}
+Let $B : \Z/N\Z \to \R$ satisfy $\sum_{n=0}^{N-1} B(n) = \sqrt{\lambda_h K_0 N}$,
+and put $X := \frac{B*B}{K_0} - \lambda_h$ and $D := \frac{B \star B}{K_0} - \lambda_h$
+(so $\E[X] = \E[D] = 0$). Then:
+\begin{enumerate}
+\item[\textup{(i)}] The autocovariance $C_X(d) := \E_n[X(n)X(n+d)]$ satisfies
+$C_X(d) \equiv \frac{1}{N}(D * D)(d)$ for all $d \in \Z/N\Z$.
+\item[\textup{(ii)}] If $B \ge 0$, then $D(t) \ge -\lambda_h$ for all $t$ and
+$(|\widehat{B}(\xi - \eta)|^2)_{\xi,\eta} \succeq 0$.
+\item[\textup{(iii)}] If $B \in \Z_{\ge 0}^N$ and $\mathcal{P} \subset (\Z/N\Z)\setminus\{0\}$
+has density $\alpha = |\mathcal{P}|/N$ and energy fraction
+$\delta_w := \sum_{\xi\in\mathcal{P}}|\widehat{B}(\xi)|^2 / \sum_{\xi\neq 0}|\widehat{B}(\xi)|^2$,
+then $\eta := \frac{1}{2}\|X_{\mathcal{P}^c}\|_{L^2}^2$ satisfies
+\[
+  \eta \;\ge\; \frac{\lambda_h}{2}\,\frac{(1 - \delta_w)^2}{1 - \alpha}\,\varepsilon_h
+  \Bigl(1 - O\bigl(\sqrt{K_0/N}\bigr)\Bigr),
+  \qquad
+  \delta_w \;\le\; \sqrt{\frac{2(1-\eta)}{\lambda_h}\,\frac{\alpha}{\varepsilon_h}}\,(1 + o(1)).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), $\widehat{D}(\xi) = K_0^{-1}|\widehat{B}(\xi)|^2 = |\widehat{X}(\xi)|$
+for $\xi \neq 0$ and $\widehat{D}(0) = \widehat{X}(0) = 0$, so
+$\widehat{C_X}(\xi) = N^{-1}|\widehat{X}(\xi)|^2 = N^{-1}\widehat{D}(\xi)^2$.
+Part~(ii) follows from $B \star B \ge 0$ and Bochner's theorem. For~(iii),
+$B(n)^2 \ge B(n)$ gives
+$\sum_{\xi\neq 0}|\widehat{B}(\xi)|^2 = N\sum_n B(n)^2 - (\sum_n B(n))^2
+\ge N\sqrt{\lambda_h K_0 N}(1 - \sqrt{\lambda_h K_0/N})$; applying
+Cauchy--Schwarz on $\mathcal{P}^c\setminus\{0\}$ and on $\mathcal{P}$ yields
+both inequalities.
+\end{proof}
+
+\begin{theorem}[Weighted Hankel Collapse on Narrow Slices $\mathcal{W}_\delta$ (R2-4)]
+\label{thm:r2_4}
+Let $N \ge 5$ be odd ($M := (N-1)/2$), let $w = (w_\xi)_{\xi=1}^M \in \R_{\ge 0}^M$
+be any fixed amplitude profile with $\sum_{\xi=1}^M w_\xi^2 = 1$, and let
+$\beta_1, \dots, \beta_M \stackrel{\mathrm{i.i.d.}}{\sim} \operatorname{Unif}[0,2\pi)$
+define the weighted Hankel $+1$-eigenspace vectors
+$\hat u_{s,w}(\beta) := \sum_{\xi=1}^M s_\xi w_\xi \psi_\xi(\beta_\xi)$
+($s \in \{-1,+1\}^M$, $\psi_\xi(x) = \sqrt{\frac{2}{N}}\cos(\frac{2\pi\xi x}{N} + \frac{\beta_\xi}{2})$).
+Suppose $w$ admits a slice $\mathcal{W}_\delta \subseteq \{1,\dots,M\}$ of
+cardinality $W := |\mathcal{W}_\delta|$, mass $\rho_w := \sum_{\xi\in\mathcal{W}_\delta} w_\xi^2$,
+and flatness ratio $F := W\max_{\xi\in\mathcal{W}_\delta} w_\xi^2 / \rho_w < \pi^2/4$.
+Then for every subset $S \subset \Z/N\Z$ (with no flatness assumption on $S$)
+and every $\varepsilon \in (0, \frac{1}{2}\rho_w^2)$, setting
+$a := \rho_w - \sqrt{2\varepsilon\rho_w}$ and $\tau := (1 - \varepsilon/a)/\sqrt{F} > 2/\pi$,
+\begin{equation}\label{eq:r2_4_hankel}
+  \Pr_\beta\!\left(\max_{s \in \{-1,+1\}^M} \langle\hat u_{s,w}(\beta), e_S\rangle \ge 1 - \varepsilon\right)
+  \;\le\; \left(\frac{\pi e(1 - \tau)}{2}\right)^{W/2}.
+\end{equation}
+In the $\mathrm{Exp}(1)$ benchmark profile $w_\xi^2 \propto Z_\xi^m$ ($h = 2m$)
+with slice $\mathcal{W}_\delta = \{Z_\xi \in [m, m+\delta]\}$ at $\delta = 0.15$
+($F \le e^{0.15}$, $W \approx \frac{1-e^{-0.15}}{2}e^{-h/2}N$, $\tau \to e^{-0.075}$),
+a union bound over all $\binom{N}{k_B}$ subsets of size $k_B = \lfloor\sqrt{2K_0 N}\rfloor$
+decays as $\exp(O_h(\sqrt{N}\log N) - 0.04095\,e^{-h/2} N) \to 0$ for every fixed
+even $h \ge 4$.
+\end{theorem}
+
+\begin{proof}
+Writing $\widehat{e_S}(\xi) = \sqrt{\frac{N}{2}}\,r_\xi e^{i\theta_\xi}$
+($\sum_{\xi=1}^M r_\xi^2 = 1$), eliminating $s \in \{-1,+1\}^M$ gives
+$\max_s \langle\hat u_{s,w}(\beta), e_S\rangle = \sum_{\xi=1}^M w_\xi r_\xi |\cos\phi_\xi|$
+with $\phi_\xi := \frac{\beta_\xi}{2} - \theta_\xi$ i.i.d.\ uniform mod~$\pi$.
+Let $\rho_r := \sum_{\xi\in\mathcal{W}_\delta} r_\xi^2$,
+$a_0 := \sqrt{\rho_w\rho_r}$, and $b_0 := \sqrt{(1-\rho_w)(1-\rho_r)}$.
+On the event $\{\sum w_\xi r_\xi |\cos\phi_\xi| \ge 1 - \varepsilon\}$,
+Cauchy--Schwarz on $\mathcal{W}_\delta^c$ gives $a_0 + b_0 \ge 1 - \varepsilon$,
+so $\frac{1}{2}(\sqrt{\rho_w} - \sqrt{\rho_r})^2 \le 1 - a_0 - b_0 \le \varepsilon$,
+forcing $a_0 \ge \rho_w - \sqrt{2\varepsilon\rho_w} = a$ and
+$T_{\mathcal{W}} := \sum_{\xi\in\mathcal{W}_\delta} w_\xi r_\xi |\cos\phi_\xi| \ge a_0 - \varepsilon \ge a_0(1 - \varepsilon/a)$.
+By definition of $F$,
+$\sum_{\xi\in\mathcal{W}_\delta} (w_\xi r_\xi)^2 \le \frac{F\rho_w}{W}\rho_r = \frac{F a_0^2}{W}$.
+Applying Chernoff's bound at $\lambda = \frac{\mu\sqrt{W}}{a_0\sqrt{F}}$, the
+strict concavity of $y \mapsto L(\sqrt y) := \log\E[e^{\sqrt y|\cos\phi|}]$
+together with $\cos x \le 1 - \frac{4}{\pi^2}x^2$ on $[0,\pi/2]$
+(cf.~\cite[Theorem~7.2(b)]{Barriers}) gives
+$\Pr_\beta(T_{\mathcal{W}} \ge \tau a_0\sqrt F) \le \bigl(e^{\mu(1-\tau)}\sqrt{\frac{\pi}{4\mu}}\bigr)^W$,
+and optimizing at $\mu = \frac{1}{2(1-\tau)}$ yields~\eqref{eq:r2_4_hankel}.
+\end{proof}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
@@ -1018,6 +1191,11 @@ repository \texttt{Erdos28/paper9/paper9.tex} (2026).
 P.~Erd\H{o}s and P.~Tur\'an,
 \emph{On a problem of Sidon in additive number theory, and on some related problems},
 J. London Math. Soc. \textbf{16} (1941), 212--215.
+
+\bibitem{Barriers}
+M.~Kuwahara,
+\emph{Barriers to the Ruzsa Number Bound $R_m\ge 8$ in $\Z/m\Z$: A Unified Pure-Phase Collapse},
+repository \texttt{Erdos28/barriers/barriers.tex} (2026).
 
 \end{thebibliography}
 
