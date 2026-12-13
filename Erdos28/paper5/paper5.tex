@@ -168,7 +168,7 @@ $M=2$, mixed zeros & Thm~\ref{thm:B} & Thm~\ref{thm:B} & all $k\ge2$ & Thm~\ref{
 $M=2$, $\eps_0\eps_1\ne0$ & Thm~\ref{thm:G} & Thm~\ref{thm:B} & all $k\ge2$ & Thm~\ref{thm:m2_nonzero_inductive}\\
 $M=3$, all $7$ patterns ($p\ge5$) & Thm~\ref{thm:C} & Thm~\ref{thm:C} & $\gcd(k,3)=1$ & open\\
 $M=4$, all $15$ binary masks ($p\ge5$, $R=\frac{1}{1-x}$; $11/15$ for all $p\ge3$, all $R$) & Thms~\ref{thm:m18_four}, \ref{thm:m19_four_binary} & weight $1,2_{\text{ant}},4$ full; others $\infty$ tr.deg. & all $k\ne2^ap^b$ ($a\ge1$) & open\\
-$M=2m\ge4$, $p\nmid M$ (general) & Thm~\ref{thm:G}; \S\ref{sec:even_closure} & Case~I (Cor~\ref{cor:m14_case_one}); Case~II (Thms~\ref{thm:m15_cofinite}, \ref{thm:m16_full}, \ref{thm:m17_rank}) & $k\ne2^ap^b$ ($a\ge1$) under~\eqref{eq:m15_odd} & open\\
+$M=2m\ge4$, $p\nmid M$ (general) & Thm~\ref{thm:G}; \S\ref{sec:even_closure} & Case~I (Cor~\ref{cor:m14_case_one}); Case~II (Thms~\ref{thm:m15_cofinite}, \ref{thm:m16_full}, \ref{thm:m17_rank}); weight-one $M=6$ ($p\equiv13\pmod{24}$), arbitrary-order contact ($h\ge0$) (Thms~\ref{thm:m18_six},~\ref{thm:m18_contact}) & $k\ne2^ap^b$ ($a\ge1$) under~\eqref{eq:m15_odd} & open\\
 $p\mid M$, mixed zeros & Thm~\ref{thm:D} & --- & --- & ---\\
 \hline
 \end{tabular}
@@ -2905,6 +2905,208 @@ Corollary~\ref{cor:m14_antipodal} gives algebraic
 independence.
 \end{proof}
 
+\begin{theorem}[Arbitrary-order contact for weight-one masks]
+\label{thm:m18_contact}
+Let $M \ge 4$ be an even integer with $8 \nmid M$, and let $p \equiv 5 \pmod 8$
+be a prime with $p > (M - 1)^2$ such that $\operatorname{ord}_{M_{\mathrm{odd}}}(p)$
+is odd. Let $F/\mathbb{F}_p$ be a finite extension of odd degree containing a
+primitive $M$-th root of unity $\xi$ (which exists precisely under these
+conditions, since $p \equiv 5 \pmod 8$ implies $\mu_4 \subset \mathbb{F}_p$
+and $\mu_8 \not\subset F$), and put $k := \overline{F}$.
+
+Suppose that the periodic mask $\varepsilon \in F^M$ has a single nonzero
+entry, of value $a \in F^\times$ at index $r \in \mathbb{Z}/M\mathbb{Z}$. Write
+\[
+  R(x) = \frac{c}{1 - x} + P(x),
+  \qquad c \in F^\times,\quad P \in F[x],
+  \qquad U_j(z) := \xi^{-2rj} R(\xi^j z).
+\]
+Assume that for some integer $h \ge 0$, some polynomial $Q(T) \in F[T]$ of
+degree less than $h$ ($Q \equiv 0$ when $h = 0$), and some
+$\lambda_1, \dots, \lambda_{M-1} \in F$,
+\begin{equation}\label{eq:m18_contact}
+  U_j(1 + T) \equiv Q(T) + \lambda_j T^h \pmod{T^{h+1}}
+  \qquad (1 \le j < M),
+\end{equation}
+and that distinct subsets of $\{1, \dots, M - 1\}$ of the same size
+$s \in \{1, \dots, (M - 2)/2\}$ have distinct sums of the $\lambda_j$ in $F$.
+Then every solution $f \in k[[x]]$ of~\eqref{eq:main} is transcendental over
+$k(x)$, and the full family
+\[
+  \bigl\{f(x^u) : u \ge 1,\ \gcd(u, 2p) = 1\bigr\}
+\]
+is algebraically independent over $k(x)$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $f$ is algebraic over $K := k(x)$. Put
+$y_j(x) := \xi^{-rj} f(\xi^j x)$, $W(x) := \frac{a}{M}\sum_{j=0}^{M-1} y_j(x)$,
+$E := K(y_0, \dots, y_{M-1})$, and $H := K(W)$. The rank-one Fourier equations
+read $y_j(x)^2 = U_j(x) - W(x^2)$. As in Theorem~\ref{thm:m18_rigidity},
+$E/K$ and $H/K$ are finite separable extensions.
+
+Fix a valuation $v$ over $x = 1$ with parameter $q$ ($q^4 = 1 - x$, $v(q) = 1$)
+and write $W_t := W(x^{2^t})$, $y_{j,t} := y_j(x^{2^t})$. Repeating
+Lemma~\ref{lem:m18_expansion} with the scaling factor $a/M$ yields, at every
+layer $t \ge 0$,
+\[
+  W_t = A_t q^{-2} + B_t q^{-1} + C_t + O(q),
+  \qquad
+  A_t^2 = \frac{a^2 c\,2^{-t}}{M^2},
+  \qquad
+  D_t^2 = -A_{t+1},
+  \qquad
+  B_t = \frac{a S_t D_t}{M},
+\]
+where $S_t = \sum_{j=1}^{M-1} \delta_{j,t}$ is an odd integer with
+$|S_t| \le M - 1 < p$ (so $B_t \ne 0$), and
+\[
+  C_t = -\frac{a^2 A_{t+1}}{2 M^2 A_t} + \frac{B_t B_{t+1}}{2 A_{t+1}}.
+\]
+If $E = H$, then $W_1 = U_0(x) - y_0^2 \in H$, so $\sigma(H) \subseteq H$,
+contradicting Lemma~\ref{lem:nonram} at $x = 1$ because $v_{x-1}(W_0) = -1/2$.
+Hence $[E : H] > 1$.
+
+\emph{Coefficient spaces.}
+Choose $g \in k^\times$ with $g^4 = 1/2$ and set $F_j := g^j F$ (subscripts
+modulo $4$). Since $p \equiv 5 \pmod 8$ and $d := [F : \mathbb{F}_p]$ is odd,
+we have $(1/2)^{(p-1)/4} \in \mathbb{F}_p^\times$ of exact order $4$ and
+$1 + p + \dots + p^{d-1} \equiv d \pmod 4$ is odd, so $g^{p^d - 1}$ still has
+order $4$. Thus $[F(g) : F] = 4$ and $F_0, F_1, F_2, F_3$ form a direct sum.
+Moreover, $1/2 = g^4$ is a nonsquare in $F$ while $-1 \in (F^\times)^2$, so
+the two square roots of any element of $F^\times$ lie together in $F_0$ or
+together in $F_2$. Picking $b \bmod 4$ from a square root $D_0$ of $-A_1$,
+the ratio $A_{t+1}/(g^{2t} A_1) = \pm 1 \in (F^\times)^2$ across all branches
+and layers yields
+\[
+  A_t \in F_{2t + 2b - 2}^\times,
+  \qquad
+  D_t, B_t \in F_{t+b}^\times
+\]
+uniformly at every branch and layer. In particular, the two summands of $C_t$
+belong respectively to $F_2$ and $F_1$.
+
+Observe that if two branches have $B_t = B'_t$, then $A_{t+1} = A'_{t+1}$:
+otherwise $S_t^2 + (S'_t)^2 \equiv 0 \pmod p$, contradicting
+$1 \le \frac12(S_t^2 + (S'_t)^2) \le (M - 1)^2 < p$. With a common choice
+$D_t = D'_t$, this gives $S_t \equiv S'_t \pmod p$; since $S_t - S'_t$ is
+even and $|S_t - S'_t| \le 2(M - 1) < 2p$, we get $S_t = S'_t$ in $\mathbb{Z}$.
+
+\emph{Auxiliary-radical transfer.}
+Fix a nontrivial $H$-embedding of $E$, extend it to an automorphism of
+$\overline{K}$, and denote images by primes. Put $\Delta_t := W_t - W'_t$.
+Whenever $A_t = A'_t$ and $B_t = B'_t$ (hence $A_{t+1} = A'_{t+1}$ and
+$S_t = S'_t$), choose auxiliary radicals $z_{j,t}$ with
+$z_{j,t}^2 = U_j(x^{2^t}) - W'_{t+1}$ and leading terms matching $y_{j,t}$.
+Factoring differences of squares yields
+\begin{equation}\label{eq:m18_contact_transfer}
+  \Delta_t = L_t^* \Delta_{t+1} + J_t^*,
+  \qquad
+  v(L_t^*) = 1,
+  \qquad
+  \operatorname{lc}(L_t^*) = \frac{B_t}{2 A_{t+1}} \in F_{-b-t}^\times,
+\end{equation}
+where $J_t^* := \frac{a}{M}\sum_{j=1}^{M-1}(\delta_{j,t} - \delta'_{j,t}) z_{j,t}^+$
+and $z_{j,t}^+$ denotes the square root of $U_j(x^{2^t}) - W'_{t+1}$ with
+leading term $D_t q^{-1}$.
+
+Set $T_t := x^{2^t} - 1 = -2^t q^4 + O(q^8)$ and pick $Z_t$ with
+$Z_t^2 = Q(T_t) - W'_{t+1}$ and $Z_t = D_t q^{-1} + O(1)$.
+By~\eqref{eq:m18_contact},
+$(z_{j,t}^+)^2 - Z_t^2 = \lambda_j T_t^h + O(T_t^{h+1}) = \lambda_j(-2^t)^h q^{4h} + O(q^{4h+4})$,
+so dividing by $z_{j,t}^+ + Z_t = 2 D_t q^{-1} + O(1)$ gives
+\[
+  z_{j,t}^+ - Z_t = \frac{\lambda_j(-2^t)^h}{2 D_t}\,q^{4h+1} + O(q^{4h+2}).
+\]
+Since $S_t = S'_t$, the $Z_t$-terms cancel in $J_t^*$. Choosing the sign of
+$D_t$ so that $S_t = S'_t > 0$, the negative-sign subsets
+$I_t, I'_t \subseteq \{1, \dots, M - 1\}$ have equal size
+$(M - 1 - S_t)/2 \in \{0, \dots, (M - 2)/2\}$. If $I_t = I'_t$, then
+$J_t^* = 0$; otherwise, the subset-sum hypothesis gives $v(J_t^*) = 4h + 1$
+with
+\[
+  \operatorname{lc}(J_t^*)
+  = \frac{a(-2^t)^h}{M D_t}\left(\sum_{j \in I'_t} \lambda_j - \sum_{j \in I_t} \lambda_j\right)
+  \in D_t^{-1} F^\times = F_{-b-t}^\times.
+\]
+
+\emph{Coset contradiction.}
+At $t = 0$, $\Delta_0 = 0$. If $I_0 = I'_0$, then $J_0^* = 0$
+and~\eqref{eq:m18_contact_transfer} forces $\Delta_1 = 0$, hence
+$y_{j,0} = y'_{j,0}$ for all $j$, contradicting nontriviality of the
+embedding. Thus $I_0 \ne I'_0$ and $L_0^* \Delta_1 = -J_0^*$ with
+$v(J_0^*) = 4h + 1$ and $\operatorname{lc}(J_0^*) \in F_{-b}^\times$.
+
+If $h = 0$, this yields $v(\Delta_1) = 0$, whence $(A_1, B_1) = (A'_1, B'_1)$
+and $A_2 = A'_2$; consequently $\operatorname{lc}(\Delta_1) = C_1 - C'_1 \in F_1$
+and $\operatorname{lc}(-J_0^*) = \operatorname{lc}(L_0^* \Delta_1) \in F_{1-b}$,
+contradicting $\operatorname{lc}(J_0^*) \in F_{-b}^\times$.
+
+If $h \ge 1$, then $v(\Delta_1) = 4h$ and $\operatorname{lc}(\Delta_1) \in F_0^\times$.
+Inductively for $t = 1, \dots, 4h - 1$, we have $2 \le v(\Delta_t) \le 4h < 4h + 1 \le v(J_t^*)$
+with matching $A_t, B_t, A_{t+1}$, so~\eqref{eq:m18_contact_transfer} gives
+$v(\Delta_{t+1}) = v(\Delta_t) - 1$ and
+$\operatorname{lc}(\Delta_{t+1}) = \operatorname{lc}(\Delta_t)/\operatorname{lc}(L_t^*)$.
+At $t = 4h$, this yields $v(\Delta_{4h}) = 1$ and
+\[
+  \operatorname{lc}(\Delta_{4h})
+  \in F_{(4h - 1)b + 2h(4h - 1)}^\times
+  = F_{2h - b}^\times.
+\]
+On the other hand, at $t = 4h$ we still have $(A_{4h}, B_{4h}) = (A'_{4h}, B'_{4h})$
+and $v(J_{4h}^*) \ge 4h + 1 \ge 5 > 1$, so~\eqref{eq:m18_contact_transfer}
+forces $v(\Delta_{4h+1}) = 0$. Hence $(A_{4h+1}, B_{4h+1}) = (A'_{4h+1}, B'_{4h+1})$
+and $A_{4h+2} = A'_{4h+2}$, so
+$\operatorname{lc}(\Delta_{4h+1}) = C_{4h+1} - C'_{4h+1} \in F_1$ and
+\[
+  \operatorname{lc}(\Delta_{4h})
+  = \operatorname{lc}(L_{4h}^*)\operatorname{lc}(\Delta_{4h+1})
+  \in F_{1 - b}.
+\]
+Because $2h - b \not\equiv 1 - b \pmod 4$ for every integer $h$, we have
+$F_{2h - b}^\times \cap F_{1 - b} = \emptyset$, a contradiction. Thus $f$ is
+transcendental over $K$, and Corollary~\ref{cor:m14_antipodal} yields full
+algebraic independence.
+\end{proof}
+
+\begin{corollary}[Explicit forcing polynomials by CRT interpolation]
+\label{cor:m18_contact_interpolation}
+Under the parameter hypotheses of Theorem~\ref{thm:m18_contact} ($8 \nmid M$,
+$p \equiv 5 \pmod 8$, $p > (M - 1)^2$, $\operatorname{ord}_{M_{\mathrm{odd}}}(p)$ odd),
+any choice of $Q$ and $\lambda_1, \dots, \lambda_{M-1} \in F$ satisfying the
+subset-sum hypothesis is realized by a polynomial $P \in F[x]$ of degree less
+than $(h + 1)(M - 1)$, and the conclusion of Theorem~\ref{thm:m18_contact}
+persists upon adding to $P$ any multiple of
+$\prod_{j=1}^{M-1}(x - \xi^j)^{h+1}$.
+
+In particular:
+\begin{enumerate}
+\item[\rm(i)] If $p \ge 2^{M-1}$, one may take $F = \mathbb{F}_p(\xi)$,
+  $Q = 0$, and $\lambda_j = 2^{j-1}$ ($1 \le j < M$).
+\item[\rm(ii)] For any smaller prime $p > (M - 1)^2$, passing to the
+  odd-degree extension $F'/F$ of degree $M - 1$ allows choosing
+  $\lambda_1, \dots, \lambda_{M-1} \in F'$ linearly independent over
+  $\mathbb{F}_p$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For each $1 \le j < M$, $c/(1 - x)$ is regular at $x = \xi^j$, and setting
+$x = \xi^j(1 + T)$ maps $T$ to $\xi^{-j} x - 1$. By the Chinese remainder
+theorem over $F[x]$, there is a unique polynomial $P \in F[x]$ of degree less
+than $(h + 1)(M - 1)$ satisfying
+\[
+  P(x) \equiv \xi^{2rj}\bigl(Q(\xi^{-j} x - 1) + \lambda_j(\xi^{-j} x - 1)^h\bigr)
+              - \frac{c}{1 - x} \pmod{(x - \xi^j)^{h+1}}
+  \qquad (1 \le j < M).
+\]
+Binary weights $2^{j-1}$ have pairwise distinct subset sums in
+$\{0, \dots, 2^{M-1} - 1\}$ (hence distinct modulo $p \ge 2^{M-1}$), and
+$\mathbb{F}_p$-linearly independent weights have pairwise distinct subset
+sums automatically (audited without floating-point arithmetic in
+\texttt{Erdos28/certificates/verify\_m18\_contact.py}).
+\end{proof}
+
 \subsection{Complete closure of period-four binary masks and non-$k$-Mahlerianity (Theorem~M19)}
 \label{subsec:m19}
 
@@ -3060,7 +3262,8 @@ $x = 1$, contradicting $v_{x-1}(U_{+,0}) = -4/8 = -1/2 \notin \mathbb{Z}$.
 Under the hypotheses of Theorem~\ref{thm:m15_cofinite} (in particular, for all
 families of Proposition~\ref{prop:m16_explicit}, Remark~\ref{rem:m15_case_two},
 Corollary~\ref{cor:m17_sparse}, Corollary~\ref{cor:m14_antipodal} with
-$\varepsilon_r \ne \varepsilon_{r+m}$, Theorem~\ref{thm:m18_four}, and
+$\varepsilon_r \ne \varepsilon_{r+m}$, Theorem~\ref{thm:m18_four},
+Theorem~\ref{thm:m18_six}, Theorem~\ref{thm:m18_contact}, and
 Theorem~\ref{thm:m19_four_binary}), $f$ is not $k$-Mahler over $K = k(x)$
 (hence $(a_n)$ is neither $k$-automatic nor $k$-regular modulo $p$) for any
 integer $k \ge 2$ not of the form $2^a p^b$ ($a \ge 1$, $b \ge 0$), with no
@@ -3136,6 +3339,8 @@ All accompanying verification scripts reside in \texttt{Erdos28/certificates/} a
 \item \texttt{verify\_paper5\_m16.py}, \texttt{verify\_m16\_forward.py}: Theorem~M16 (full algebraic independence via finite Fourier projections, Theorem~\ref{thm:m16_full}).
 \item \texttt{verify\_m17\_rank.py}: Theorem~M17 (residual dimension and singular Fourier projections, Theorem~\ref{thm:m17_rank}).
 \item \texttt{verify\_m18\_audit.py}, \texttt{verify\_m18\_five.py}: Theorem~M18 (binary weight-one masks of period four, Theorem~\ref{thm:m18_four}).
+\item \texttt{verify\_m18\_six\_complete.py} (M18-seis): Theorem~\ref{thm:m18_six} (binary weight-one masks of period six).
+\item \texttt{verify\_m18\_contact.py} (contato arbitrário): Theorem~\ref{thm:m18_contact} and Corollary~\ref{cor:m18_contact_interpolation} (arbitrary-order contact, $h\ge0$).
 \end{itemize}
 
 \begin{thebibliography}{9}
