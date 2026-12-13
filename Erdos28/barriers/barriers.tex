@@ -713,12 +713,124 @@ $(+1.977, +0.273)$.
   $|\tilde r_A| \le \sqrt{3} < 2$ outside $2A$). By convex duality over the
   full $(\mu, V)$ region $\mu \in [3, 4]$, $0 \le V \le 7 - \mu - 12/\mu$
   (certified in $40$-digit \texttt{mpmath.iv} in
-  \texttt{verify\_clipped\_kurtosis\_iv.py}), both the uncentered and centered
+  \texttt{verify\_clipped\_kurtosis\_2d\_iv.py}), both the uncentered and centered
   fourth cumulants of $\mathrm{clip}_2(h_2(\omega^2))$ remain strictly
-  negative as $m \to \infty$, restoring uniform negativity on all witnesses
+  negative as $m \to \infty$, with certified suprema
+  $\le -0.21016 < -\frac{21}{100}$ (uncentered) and
+  $\le -0.34003 < -\frac{17}{50}$ (centered), restoring uniform negativity on all witnesses
   (in particular $A_{185}$: $+0.2732 \mapsto -0.8651$ uncentered, $-0.8502$ centered, with $\kappa_4=\mu_4-3\mu_2^2$ in both cases).
 \end{enumerate}
 \end{proposition}
+
+\begin{theorem}[Pure-phase $L^4$ dichotomy and $\Omega(\sqrt{m})$ explosion in $V_+(\omega^2)$]
+\label{thm:l4_phase_dichotomy}
+Let $m \ge 3$ be odd, $A \subset \mathbb{Z}/m\mathbb{Z}$ ($|A| = k$,
+$\mu = k^2/m$) satisfy $1 \le r_A(n) \le 7$ for all $n$, and define
+$\omega_\xi := \widehat{\mathbf{1}_A}(\xi)/|\widehat{\mathbf{1}_A}(\xi)|$
+(fixing any $\omega_\xi \in \mathbb{T}$ with $\omega_{-\xi} = \overline{\omega_\xi}$
+whenever $\widehat{\mathbf{1}_A}(\xi) = 0$),
+$h_1(\omega)(x) := \frac{1}{\sqrt{m}}\sum_{\xi\ne 0}\omega_\xi e^{2\pi i x\xi/m}$,
+$g_1 := h_1(\omega)^2 - \mathbb{E}[h_1(\omega)^2]$, and
+$e_A := (\mathbf{1}_A - k/m)/\sqrt{\frac{k}{m}(1 - k/m)} \in V_+(\omega^2)$.
+Put $\varepsilon_A := \|h_1(\omega) - e_A\|_{L^2}^2$. Then for every finite $m$:
+\begin{enumerate}
+\item[\rm(i)] \emph{($L^4$ and $V_+(\omega^2)$ explosion in $\omega$.)}
+  \[
+    \mathbb{E}\bigl[h_1(\omega)^4\bigr]
+    \ge \frac{m}{k}\!\left(\sqrt{1 - \frac{k}{m}} - \sqrt{\varepsilon_A}\right)_+^4,
+    \qquad
+    \bigl\|P_+(\omega^2) g_1\bigr\|_{L^2}
+    \ge \frac{m}{\sqrt{k(m-k)}}\!\left(\sqrt{1 - \frac{k}{m}} - \sqrt{\varepsilon_A}\right)_+^2
+        - \frac{m-1}{m}\sqrt{\frac{k}{m-k}}.
+  \]
+  Optimizing jointly over $\mu \in [3, 4]$ with
+  $\varepsilon_A \le 2 - 2/\sqrt{1 + V_{\max}(\mu)} + o(1)$ (certified in
+  $40$-digit \texttt{mpmath.iv} in \texttt{verify\_clipped\_kurtosis\_2d\_iv.py}),
+  \[
+    \mathbb{E}\bigl[h_1(\omega)^4\bigr] \ge \bigl(0.15977 - o(1)\bigr)\sqrt{m},
+    \qquad
+    \bigl\|P_+(\omega^2) g_1\bigr\|_{L^2}^2 \ge \bigl(0.15977 - o(1)\bigr)\sqrt{m},
+  \]
+  and equivalently in Fourier space (setting $\omega_0 := 0$),
+  $\frac{1}{m^2}\sum_{\xi\ne 0}\bigl|(\omega * \omega)(\xi) + \omega_\xi^2 \overline{(\omega * \omega)(\xi)}\bigr|^2
+  \ge (0.63910 - o(1))\sqrt{m}$.
+\item[\rm(ii)] \emph{(Simultaneous platykurtic compression in $\omega^2$.)}
+  Concurrently, over the full $2\mathrm{D}$ domain
+  $\mu \in [3, 4]$, $0 \le V \le 7 - \mu - 12/\mu$,
+  \[
+    \limsup_{m\to\infty} \kappa_4^{\mathrm{ctr}}\bigl(\mathrm{clip}_2(h_2(\omega^2))\bigr)
+    \le -0.34003 < -\frac{17}{50},
+    \qquad
+    \limsup_{m\to\infty} \widetilde{\kappa}_4\bigl(\mathrm{clip}_2(h_2(\omega^2))\bigr)
+    \le -0.21016 < -\frac{21}{100}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $S_A := \frac{1}{m}\sum_{x \in A} h_1(\omega)(x)^2$. Since
+$\frac{1}{m}\sum_{x \in A} e_A(x)^2 = 1 - k/m$, the triangle inequality on
+$L^2(A)$ yields $\sqrt{S_A} \ge (\sqrt{1 - k/m} - \sqrt{\varepsilon_A})_+$,
+and Cauchy--Schwarz on $A$ gives
+$\mathbb{E}[h_1(\omega)^4] \ge \frac{1}{m}\sum_{x\in A} h_1^4 \ge \frac{m}{k} S_A^2$.
+Since $e_A \in V_+(\omega^2)$ is a zero-mean unit vector and
+$\frac{1}{m}\sum_{x\notin A} h_1^2 = \frac{m-1}{m} - S_A$,
+\[
+  \bigl\|P_+(\omega^2) g_1\bigr\|_{L^2}
+  \ge \langle g_1, e_A\rangle_{L^2}
+  = S_A\sqrt{\frac{m-k}{k}} - \left(\frac{m-1}{m} - S_A\right)\sqrt{\frac{k}{m-k}}
+  = \frac{m}{\sqrt{k(m-k)}} S_A - \frac{m-1}{m}\sqrt{\frac{k}{m-k}},
+\]
+proving~(i). Part~(ii) is Proposition~\ref{prop:hankel_duality_clip}{\rm(ii)}
+via \texttt{verify\_clipped\_kurtosis\_2d\_iv.py}.
+\end{proof}
+
+\begin{proposition}[Right-half-plane Paley root barrier against pure-phase $L^4$ closure]
+\label{prop:paley_root_barrier}
+Let $m \equiv 3 \pmod 4$ be an odd prime, $\chi(x) := (\frac{x}{m})$ the
+Legendre symbol, and define $\omega \in \mathbb{T}^N_{\mathrm{sym}}$ by
+$\omega_\xi := \frac{1 - i\chi(\xi)}{\sqrt{2}} = e^{-i\chi(\xi)\pi/4}$
+($\xi \ne 0$). Then:
+\begin{enumerate}
+\item[\rm(i)] $h_2(\omega^2)(x) = \chi(x)$ for all $x \in \mathbb{Z}/m\mathbb{Z}$,
+  whence $\mathcal{D}_{\mathrm{bin}}(\omega^2) = \frac{1}{m+1} \to 0$ and
+  $\kappa_4(h_2(\omega^2)) = -2 + \frac{5}{m} - \frac{3}{m^2}$;
+\item[\rm(ii)] $h_1(\omega)(0) = \frac{m-1}{\sqrt{2m}}$ and
+  $h_1(\omega)(x) = \frac{\chi(x) - m^{-1/2}}{\sqrt{2}}$ ($x \ne 0$), whence
+  \[
+    \mathbb{E}\bigl[h_1(\omega)^4\bigr] = \frac{m}{4} - \frac{3}{4} + O(m^{-1}),
+    \qquad
+    \bigl\|P_+(\omega^2) g_1\bigr\|_{L^2}^2 = \frac{(m-5)^2(m-1)}{8m^2} = \frac{m}{8} - \frac{11}{8} + O(m^{-1}),
+  \]
+  exceeding the $\Omega(\sqrt{m})$ floor of Theorem~\ref{thm:l4_phase_dichotomy}{\rm(i)}
+  by a factor $\Theta(\sqrt{m})$, while
+  $\cos(H_{\omega^2} g_1, g_1) = -\frac{4(m-3)}{m^2 - 6m + 13} \to 0$ and
+  $\mathcal{D}_k(\omega) = 2 - O(m^{-1/4})$.
+\end{enumerate}
+Consequently, no pure-phase contradiction can follow solely from
+Theorem~\ref{thm:l4_phase_dichotomy}{\rm(i)}--{\rm(ii)} (and numerical L-BFGS
+optimization on $\mathbb{T}^N$ for $m \in \{101, 251, 503, 1009\}$ further
+achieves $\|P_+ g_1\|_2^2 \approx 0.26\sqrt{m}$, $\cos(H g_1, g_1) \approx +0.82$,
+and $\kappa_4^{\mathrm{ctr}}(\mathrm{clip}_2(h_2)) \approx -1.36$, hitting its
+numerical wall instead at $\mathcal{D}_k \gtrsim 2 - \sqrt{\pi} \approx 0.2275$,
+$\mathcal{J}_{\mathrm{PD}} \approx 0.40 \gg C_{\mathrm{PD}} = 0.1351$).
+\end{proposition}
+
+\begin{proof}
+Since $m \equiv 3 \pmod 4$, $\chi(-\xi) = -\chi(\xi)$ gives
+$\omega_{-\xi} = \overline{\omega_\xi}$ and $\omega_\xi^2 = -i\chi(\xi)$. By
+the quadratic Gauss sum $\sum_{\xi\ne 0}\chi(\xi)e^{2\pi i x\xi/m} = i\chi(x)\sqrt{m}$,
+we obtain $h_2(\omega^2)(x) = \chi(x)$ and
+$h_1(\omega)(x) = \frac{1}{\sqrt{2}}\bigl(\frac{m\delta_{x,0}-1}{\sqrt{m}} + \chi(x)\bigr)$,
+yielding~(i) and the formula for $\mathbb{E}[h_1(\omega)^4]$. Putting
+$e_0 := \delta_0 - \frac{1}{m}$ and $e_\chi := \frac{1}{\sqrt{m}}\chi$
+(orthogonal vectors of squared $L^2$-norm $\frac{m-1}{m^2}$ swapped by the
+Hankel involution $(H_{\omega^2}v)(x) = \frac{1}{\sqrt{m}}\sum_y \chi(x+y)v(y)$),
+direct expansion gives $g_1 = \frac{m-3}{2} e_0 - e_\chi$ and
+$H_{\omega^2} g_1 = -e_0 + \frac{m-3}{2} e_\chi$, whence
+$P_+(\omega^2) g_1 = \frac{m-5}{4}(e_0 + e_\chi)$ and all identities in~(ii)
+follow immediately.
+\end{proof}
 
 \section{Explicit witnesses and the thresholds \texorpdfstring{$m_0\ge186$}{m0>=186} and \texorpdfstring{$m_0^{\mathrm{prime}}\ge152$}{m0prime>=152}}
 \label{sec:witnesses}
