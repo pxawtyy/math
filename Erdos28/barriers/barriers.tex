@@ -1,5 +1,10 @@
 \documentclass[11pt,reqno]{amsart}
 
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array}
 \usepackage[margin=1.1in]{geometry}
@@ -7,7 +12,7 @@
 \hypersetup{
   pdftitle={Barriers to the Ruzsa Number Bound Rm >= 8 in Z/mZ: A Unified Pure-Phase Collapse},
   pdfauthor={Michael Kuwahara},
-  pdfsubject={Ruzsa number, additive bases, Erdős--Turán conjecture, barriers},
+  pdfsubject={Ruzsa number, additive bases, Erdos--Turan conjecture, barriers},
   pdfkeywords={Ruzsa number, additive basis, representation function, Lasserre hierarchy, Singer difference set}
 }
 \raggedbottom
@@ -20,6 +25,7 @@
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{computation}[theorem]{Computation}
+\theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\N}{\mathbb{N}}
@@ -38,8 +44,11 @@
 
 \begin{document}
 \begin{abstract}
-We give a unified treatment of the barriers to proving $R_m\ge 8$ for the Ruzsa number of $\Z/m\Z$. The exact $K=7$ moment identity reduces a putative basis with $1\le r_A\le 7$ to a pure-phase functional $\mathcal{J}_{\mathrm{PD}}$ on the unit torus. Theorem~PD1 gives the universal ceiling $C_{\mathrm{PD}}\approx 0.135136$; Theorem~PD2 shows that every pure-phase barrier family \#1--\#13 violates it strictly; Theorem~PD3 records the difference-set rigidity behind the surviving configurations; and Theorem~PD4 proves that the Carath\'eodory--Toeplitz hull is exhausted by the phase torus and gives quantitative reverse stability, ruling out a zero-loss pure-phase Barrier~\#15. Table~1 collects every barrier, the hypothesis it satisfies, and the reason it fails. We also record explicit bases with $1\le r_A\le 7$ at $m=13,19,23,65,\dots,131$; in particular $R_{129}\le 7$ and $R_{131}\le 7$, so any theorem of the form ``$R_m\ge 8$ for all $m\ge m_0$'' requires $m_0\ge 132$.
+We give a unified treatment of the barriers to proving $R_m\ge 8$ for the Ruzsa number of $\Z/m\Z$. The exact $K=7$ moment identity reduces a putative basis with $1\le r_A\le 7$ to a pure-phase functional $\mathcal{J}_{\mathrm{PD}}$ on the unit torus. Theorem~PD1 gives the universal ceiling $C_{\mathrm{PD}}\approx 0.135136$; Theorem~PD2 proves in closed form that every pure-phase barrier family \#1--\#13 violates it strictly; Theorem~PD3 records the difference-set rigidity behind the surviving configurations; and Theorem~PD4 proves that the concave extension of $\mathcal{J}_{\mathrm{PD}}$ over the Carath\'eodory--Toeplitz spectrahedron attains its minimum on the phase torus and gives quantitative reverse stability, ruling out a zero-loss pure-phase Barrier~\#15. Table~\ref{tab:barriers} collects every barrier, the hypothesis it satisfies, and the reason it fails. On the constructive side, exploiting invariance under multiplicative subgroups $H\le(\Z/m\Z)^\times$ with $-1\notin H$ together with vectorized local search, we establish explicit bases with $1\le r_A\le 7$ up to $m=185$ ($R_{185}\le 7$, $H=\langle 14\rangle$ of order~$12$), up to prime $m=151$ via the closed formula $A_{151}=\{0\}\cup(\F_{151}^\times)^6$, and exact $R_m=6$ witnesses at $m=103$, $m=127$ (prime), and $m=133$. Consequently, any theorem of the form ``$R_m\ge 8$ for all $m\ge m_0$'' requires $m_0\ge 186$ (and $m_0^{\mathrm{prime}}\ge 152$ for primes).
 \end{abstract}
+
+\subjclass[2020]{11B13, 11B34, 43A25, 90C22}
+\keywords{Ruzsa number, additive basis, representation function, Lasserre hierarchy, Singer difference set, Carath\'eodory--Toeplitz spectrahedron}
 
 \maketitle
 
@@ -54,7 +63,7 @@ The set $A$ is a \emph{basis} of $\Z/m\Z$ if $r_A(n)\ge 1$ for every $n$. The \e
 \[
   R_m:=\min_{A\ \mathrm{basis}}\ \max_{n\in\Z/m\Z} r_A(n).
 \]
-S\'andor and Yang \cite{SandorYang2017} proved $R_m\ge 6$ for $m\ge 36$, while Ding, Sun, and Zhao \cite{DSZ2026} constructed bases with $r_A(n)\le 128$ uniformly in $m$. The intermediate bound $R_m\ge 8$ is open. Since $r_A$ is integer valued,
+S\'andor and Yang~\cite{SandorYang2017} proved $R_m\ge 6$ for $m\ge 36$, while Ding, Sun, and Zhao~\cite{DSZ2026} constructed bases with $r_A(n)\le 128$ uniformly in $m$. The intermediate bound $R_m\ge 8$ is open. Since $r_A$ is integer valued,
 \[
   R_m\ge 8
   \quad\Longleftrightarrow\quad
@@ -78,17 +87,16 @@ the Ky Fan top-$k$ defect $\mathcal D_k(\omega)$, the exact $2$-means binary def
   \mathcal J_{\mathrm{PD}}(\omega;k):=\mathcal D_k(\omega)+\mathcal D_{\mathrm{bin}}(\omega^2).
 \]
 
-The main results are the following four theorems, proved in Sections~\ref{sec:phase_doubling_pd}--\ref{sec:pd4}.
-
+The main theoretical results are four theorems, proved in Sections~\ref{sec:phase_doubling_pd}--\ref{sec:pd4}:
 \begin{itemize}
-\item[\textbf{PD1}] \emph{(Pure-phase doubling ceiling.)} For every admissible $A$ with $1\le r_A\le 7$ and $\mu=k^2/m\in[3,4]$,
+\item[\textbf{PD1}] \emph{(Pure-phase doubling ceiling.)} For every admissible $A$ with $1\le r_A\le 7$ (which automatically forces $\mu=k^2/m\in[3,4]+O(m^{-1/2})$),
 \[
   \limsup_{m\to\infty}\mathcal J_{\mathrm{PD}}(\omega;k)
   \le C_{\mathrm{PD}}:=\frac{10-2\sqrt6-2\sqrt2-\sqrt3}{4}<0.135136.
 \]
-\item[\textbf{PD2}] \emph{(Simultaneous collapse of the pure-phase Barriers \#1--\#13.)} Every pure-phase barrier family in Table~\ref{tab:barriers}---lifted Singer, signed Paley, Singer and Bose--Chowla projections, Singer phase doubling, Bush--Hadamard, Double Singer, and random subsets---satisfies $\mathcal J_{\mathrm{PD}}\ge C_{\mathrm{PD}}+o(1)$.
+\item[\textbf{PD2}] \emph{(Simultaneous collapse of the pure-phase Barriers \#1--\#13.)} Every pure-phase barrier family in Table~\ref{tab:barriers}---lifted Singer, signed Paley, Singer and Bose--Chowla projections, Singer phase doubling, Bush--Hadamard, Double Singer, and random subsets---violates~\eqref{eq:pd1_asymp} strictly.
 \item[\textbf{PD3}] \emph{(Difference-set rigidity.)} If $\delta_A(h)\in\{3,4\}$ for all $h\ne0$, then $S_4=\emptyset$ is impossible; in fact $|S_4|\ge k-3$. Exact cyclic difference sets with binary sumset $\{c_1,c_2\}$ force $p(1-p)=\lambda/\Delta^2$ and $\Delta\ge 2\sqrt\lambda$.
-\item[\textbf{PD4}] \emph{(Circulant duality and reverse stability.)} The convex hull of the phase torus is the $3\times3$ Hermitian Toeplitz spectrahedron $\mathcal K_{\mathrm{PD}}$; no first-order convex dual over $\mathcal K_{\mathrm{PD}}$ separates it. Quantitatively, every $\omega$ satisfies a nuclear reverse-stability inequality, and no sequence can drive $\mathcal J_{\mathrm{PD}}$ to $0$ without producing asymptotically flat almost-difference pairs with phase-doubling alignment $\beta_\xi\approx2\alpha_\xi$. In particular there is no zero-loss pure-phase Barrier~\#15.
+\item[\textbf{PD4}] \emph{(Circulant duality and reverse stability.)} The convex hull of the phase torus is the $3\times3$ Hermitian Toeplitz spectrahedron $\mathcal K_{\mathrm{PD}}$; the natural concave extension $\widetilde{\mathcal{J}}_{\mathrm{PD}}$ attains its minimum on the phase torus, so no first-order convex dual over $\mathcal K_{\mathrm{PD}}$ separates it. Quantitatively, every $\omega$ satisfies a nuclear reverse-stability inequality, and no sequence can drive $\mathcal J_{\mathrm{PD}}$ to $0$ without producing asymptotically flat almost-difference pairs $(S_m,T_m)$ with phase-doubling alignment $\beta_\xi\approx2\alpha_\xi$. In particular there is no zero-loss pure-phase Barrier~\#15.
 \end{itemize}
 
 Table~\ref{tab:barriers} is the single inventory of the barriers. For each entry it records the configuration, the hypothesis it satisfies, and the reason it cannot give a $K=7$ basis.
@@ -103,18 +111,18 @@ Table~\ref{tab:barriers} is the single inventory of the barriers. For each entry
 \# & Barrier & What it satisfies & Why it fails \\
 \midrule
 1A & Lifted Singer $g_1$ ($m=133$) & $g_1>0$, $(g_1*g_1)(n)\in\{2.067,4.067,6.067\}$, constant $\delta_{g_1}$ & not Boolean ($\max g_1>1$); PD2 defect $\mathcal D_k\ge0.4803$ \\
-1B & Lifted Singer $g_2$ ($M=266$) & $0\le g_2\le1$, $1.926\le(g_2*g_2)(n)\le5.654$ & not Boolean; PD2 defect $\ge0.1928$ \\
-2 & Signed Paley $g$ & $g*g=2+4\cdot\1_Q$, flat spectrum, constant $\delta_g$ & $\min g<0$; PD2 $\mathcal D_{\mathrm{bin}}\to1-2/\pi=0.3634$ \\
-3 & Level-2 Lasserre & feasible at $m=53,101,151$ & no degree-$4$ SOS certificate; level-$3$ localizing gives a dual obstruction \\
-4 & mod $2$ / mod $4$ & witnesses at $m=13,19$ with $1\le r_A\le7$ & uses only residues; the exact pointwise identity is needed \\
+1B & Lifted Singer $g_2$ ($M=266$) & $0\le g_2\le1$, $1.926\le(g_2*g_2)(n)\le5.654$ & not Boolean; PD2 defect $\mathcal D_k\to0.7221$ ($\ge0.1928$ renormalized) \\
+2 & Signed Paley $g$ & $g*g=2+4\cdot\1_Q$, flat spectrum, constant $\delta_g$ & $\min g<0$; PD2 defect $\mathcal D_k\to2$ \\
+3 & Level-2 Lasserre (deg~$4$) & feasible at $m=53,101,151$ (and $m\to\infty$ analytically) & no degree-$4$ SOS certificate \\
+4 & mod $2$ / mod $4$ ($\mathrm{GR}(4,d)$) & solutions to $R_A\equiv1\pmod2$ off $2A$ at $m=13,\dots,23$ & uses only residues; ignores $r_A\le7$ \\
 5 & Singer/Bose--Chowla projections & $\delta_A\in\{3,4\}$ on most residues; $\operatorname{Var}Z\approx0.051,0.084$ & PD2: $\mathrm{Bin}(3,\tfrac12)$ $2$-means defect $1/4$ \\
 6 & Rademacher signed energy & floor $4m-O(\sqrt m)$ & generic minimum $2\mu m-O(m^{3/4})\gg4m$ \\
 7 & Shannon entropy & $D_{\mathrm{KL}}(X+Y\|U)\in[0.131,0.149]$, $D_{\mathrm{KL}}(X-Y\|U)=o(1)$ & standard inequalities have slack $\tfrac12\log m$ \\
-8 & Degree-$8$ pair--pair & feasible at $m=23$, $k=10,11$ & moments alone give no contradiction \\
-9 & Level-$3$ localizing & numerical dual obstruction $F^*\approx3.8\times10^{-3}$ & not a barrier: a positive certificate route \\
-10 & Cyclotomic/GR & coprime ideals, superexponential norms & no obstruction; non-local phase locking remains \\
-11 & Singer phase doubling ($\mu=1$) & $F_{\mathrm{PD}}\to0$, $\|U_Sv-v\|/\|v\|\to0$ & clique $\|W_D\|_F\to0$; PD2 defect $\ge0.4803$ \\
-12 & Bush--Hadamard & $\|\widetilde H_{A,A}\|_F^2=4$, $\|W_A\|_F^2=3$ exactly & fails Hankel translation; $J_{\mathrm{PD}}$ acts on Fourier \\
+8 & Level-3 Lasserre (deg~$6$) & feasible in $\mathrm{Aff}(\F_m)$ at $(17,8),(19,8),(23,9)$ & fixed degree~$6$ dies at $k=2t+2$ ($t=3$) \\
+9 & Degree-$8$ multi-sum SOS & certifies $(17,8),(19,8)$ with $F_8\equiv0$ & collapses at $(19,9)$ ($F^*\le1.13\times10^{-9}$) \\
+10 & Cyclotomic / $\mathrm{GR}(2^r,f)$ & coprime ideals, superexponential norms on prime witnesses & no local obstruction; non-local phase locking remains \\
+11 & Singer phase doubling ($\mu=1$) & $F_{\mathrm{PD}}\to0$, $\|U_Sv-v\|/\|v\|\to0$ & clique $\|W_D\|_F\to0$; PD2 defect $\mathcal D_k\ge0.4803$ \\
+12 & Bush--Hadamard & $\|\widetilde H_{A,A}\|_F^2=4$, $\|W_A\|_F^2=3$ exactly & fails Hankel translation; $\mathcal J_{\mathrm{PD}}$ acts on $\widehat{\Z/m\Z}$ \\
 13 & Double Singer & $F_{\mathrm{PD}}\to0$; both Frobenius and Hankel laws & $\operatorname{Var}Z=1/2$; PD2 $\mathcal D_k\to2-4\sqrt2/\pi=0.1994$ \\
 15 & Hypothetical pure phase & would break $C_{\mathrm{PD}}$ on $(S^1)^{(m-1)/2}$ & does not exist (PD4); tested sign modulations, product phases, and MM \\
 \bottomrule
@@ -122,12 +130,11 @@ Table~\ref{tab:barriers} is the single inventory of the barriers. For each entry
 \caption{The barriers to $R_m\ge8$ and their status. Barrier \#14 is not an obstruction: the coupled $(S,T)$ almost-difference alignment isolated by PD4 is the surviving route. Barrier \#15 is the hypothetical zero-loss pure-phase obstruction ruled out by PD4.}\label{tab:barriers}
 \end{table}
 
-The explicit witnesses of Section~\ref{sec:witnesses} show that $K=7$ bases persist through $m=131$, so any assertion $R_m\ge8$ for all $m\ge m_0$ must have $m_0\ge132$. The paper is organised as follows. Section~\ref{sec:identity} proves the exact identity and its consequences. Section~\ref{sec:phase_doubling_pd} proves PD1, Section~\ref{sec:pd2} PD2, Section~\ref{sec:pd3} PD3, and Section~\ref{sec:pd4} PD4. Section~\ref{sec:witnesses} records the witnesses, Section~\ref{sec:repro} the reproducibility data, and the appendix constructs the Singer difference set at $q=11$.
+The explicit witnesses of Section~\ref{sec:witnesses} show that $K=7$ bases persist through $m=185$ (and prime $m=151$), with exact $R_m=6$ witnesses up to $m=133$ (and prime $m=127$), so any assertion $R_m\ge8$ for all $m\ge m_0$ requires $m_0\ge186$ (and $m_0^{\mathrm{prime}}\ge152$ for primes). The paper is organised as follows. Section~\ref{sec:identity} proves the exact identity and its consequences. Sections~\ref{sec:phase_doubling_pd}--\ref{sec:pd4} prove PD1--PD4. Section~\ref{sec:witnesses} records all explicit witnesses and the subgroup-invariance boundary scan, Section~\ref{sec:repro} summarizes reproducibility, and Appendix~\ref{app:singer} constructs the Singer difference set at $q=11$.
 
 \section{The exact \texorpdfstring{$K=7$}{K=7} identity}\label{sec:identity}
 
-Throughout this section $m$ is odd. Then $n\mapsto 2n$ is a bijection of $\Z/m\Z$, and
-$|2A|=|A|$ for every $A$.
+Throughout this section $m$ is odd. Then $n\mapsto 2n$ is a bijection of $\Z/m\Z$, and $|2A|=|A|$ for every $A$.
 
 \begin{theorem}[Exact $K=7$ moment identity]\label{thm:identity}
 Let $m$ be odd and let $A\subseteq\Z/m\Z$ satisfy $1\le r_A(n)\le 7$ for every $n$. Put
@@ -148,62 +155,33 @@ We first record the general identity
   =\sum_{n\in\Z/m\Z}(r_A(n)-p)(r_A(n)-q)
   \qquad(p,q\in\Z).
 \end{equation}
-Both sides equal $\sum_h\delta_A(h)^2-(p+q)k^2+pqm$: indeed
-$\sum_h\delta_A(h)=\sum_n r_A(n)=k^2$, and $\sum_h\delta_A(h)^2=\sum_n r_A(n)^2$ because
-both sums count the additive quadruples $(x,y,z,w)\in A^4$ with $x+w=z+y$.
+Both sides equal $\sum_h\delta_A(h)^2-(p+q)k^2+pqm$: indeed $\sum_h\delta_A(h)=\sum_n r_A(n)=k^2$, and $\sum_h\delta_A(h)^2=\sum_n r_A(n)^2$ because both sums count additive quadruples $(x,y,z,w)\in A^4$ with $x+w=z+y$.
 
-Next we recall the parity relation. In $\F_2[x]/(x^m-1)$ the Frobenius endomorphism
-gives
-\[
-  \Bigl(\sum_{a\in A}x^a\Bigr)^2=\sum_{a\in A}x^{2a}
-  =\sum_{n\in\Z/m\Z}\1_A(n/2)\,x^n ,
-\]
-while the left-hand side is $\sum_n r_A(n)x^n$. Hence
+In $\F_2[x]/(x^m-1)$, Frobenius gives $(\sum_{a\in A}x^a)^2=\sum_{a\in A}x^{2a}=\sum_n\1_A(n/2)x^n$, so
 \begin{equation}\label{eq:parity}
   r_A(n)\equiv \1_A(n/2)\pmod 2 .
 \end{equation}
-In particular $r_A(n)$ is odd exactly when $n\in 2A$.
-
-Assume now $1\le r_A\le 7$. On $2A$ we have $r_A(n)\in\{1,3,5,7\}$ and a direct
-calculation gives
+Thus $r_A(n)$ is odd iff $n\in 2A$. Assume $1\le r_A\le 7$. On $2A$, $r_A(n)\in\{1,3,5,7\}$ satisfies
 \begin{equation}\label{eq:on2A}
-  (r-3)(r-4)+(7-r)(r-1)=r+5 .
+  (r-3)(r-4)+(7-r)(r-1)=r+5,
 \end{equation}
-Off $2A$ we have $r_A(n)\in\{2,4,6\}$ and
+while off $2A$, $r_A(n)\in\{2,4,6\}$ satisfies
 \begin{equation}\label{eq:off2A}
-  (r-3)(r-4)+4\cdot\1_{r=4}=r .
+  (r-3)(r-4)+4\cdot\1_{r=4}=r.
 \end{equation}
-Write $\delta_A(0)=k$. Using \eqref{eq:general} with $(p,q)=(3,4)$ and splitting the
-$n$-sum according to whether $n\in 2A$, we obtain
+Using $\delta_A(0)=k$, \eqref{eq:general} with $(p,q)=(3,4)$, and $S_4\cap 2A=\emptyset$, we obtain
 \begin{align*}
   &4|S_4|+\sum_{h\ne0}(\delta_A(h)-3)(\delta_A(h)-4)
    +\sum_{a\in A}(7-r_A(2a))(r_A(2a)-1)\\
-  &=4|S_4|+\sum_n (r_A(n)-3)(r_A(n)-4)-(k-3)(k-4)
-   +\sum_{n\in 2A}(7-r_A(n))(r_A(n)-1)\\
   &=4|S_4|+\sum_{n\in 2A}(r_A(n)+5)
-   +\sum_{n\notin 2A}\bigl(r_A(n)-4\cdot\1_{r_A(n)=4}\bigr)-(k-3)(k-4).
+   +\sum_{n\notin 2A}\bigl(r_A(n)-4\cdot\1_{r_A(n)=4}\bigr)-(k-3)(k-4)\\
+  &=k^2+5k-(k^2-7k+12)=12k-12.
 \end{align*}
-Since $r_A(n)$ is odd on $2A$, the set $S_4$ is contained in the complement of $2A$.
-Therefore the two occurrences of $4|S_4|$ cancel in the last line, and
-\[
-  4|S_4|+\sum_{n\notin 2A}\bigl(r_A(n)-4\cdot\1_{r_A(n)=4}\bigr)
-  =\sum_{n\notin 2A}r_A(n).
-\]
-Consequently the whole expression equals
-\[
-  \sum_{n\in 2A}(r_A(n)+5)+\sum_{n\notin 2A}r_A(n)-(k-3)(k-4)
-  =k^2+5k-(k^2-7k+12)=12k-12,
-\]
-as claimed. The nonnegativity is clear from \eqref{eq:on2A}--\eqref{eq:off2A} and from
-$1\le r_A(2a)\le 7$.
+Nonnegativity of every summand is immediate from $\delta_A(h)\in\Z$ and $1\le r_A(2a)\le 7$.
 \end{proof}
 
 \begin{corollary}[Error-norm identity]\label{cor:norm}
-Under the hypotheses of Theorem~\ref{thm:identity}, define
-\[
-  E(n):=r_A(n)-2-4\cdot\1_{r_A(n)\in\{5,6,7\}} .
-\]
-Then $E(2a)\in\{-1,1\}$ for every $a\in A$, $E(n)\in\{0,2\}$ for $n\notin2A$, and
+Under the hypotheses of Theorem~\ref{thm:identity}, define $E(n):=r_A(n)-2-4\cdot\1_{r_A(n)\in\{5,6,7\}}$. Then $E(2a)\in\{-1,1\}$ for $a\in A$, $E(n)\in\{0,2\}$ for $n\notin2A$, and
 \begin{equation}\label{eq:norm}
   \|E\|_2^2:=\sum_{n\in\Z/m\Z}E(n)^2=4|S_4|+k\le 13k-12 .
 \end{equation}
@@ -211,239 +189,228 @@ In particular $|S_4|\le 3k-3$.
 \end{corollary}
 
 \begin{proof}
-On $2A$ the value $r_A(n)$ is odd and lies in $\{1,3,5,7\}$; substituting gives
-$E(n)=-1,1,-1,1$, respectively. Off $2A$ the value lies in $\{2,4,6\}$ and gives
-$E(n)=0,2,0$. Hence
-\[
-  \|E\|_2^2=|2A|+4|S_4|=k+4|S_4| .
-\]
-Theorem~\ref{thm:identity} gives $4|S_4|\le12k-12$, which yields \eqref{eq:norm}.
+Substituting $r_A\in\{1,3,5,7\}$ on $2A$ gives $E(n)\in\{-1,1\}$, and $r_A\in\{2,4,6\}$ off $2A$ gives $E(n)=2\cdot\1_{S_4}(n)$, so $\|E\|_2^2=k+4|S_4|\le 13k-12$ by Theorem~\ref{thm:identity}.
 \end{proof}
 
 \begin{corollary}[Size constraints]\label{cor:size}
-Let $m$ be odd and let $A\subseteq\Z/m\Z$ be a basis with $r_A\le 7$. Then
-\[
-  \sqrt m\le k\le\sqrt{7m}.
-\]
+Let $m$ be odd and let $A\subseteq\Z/m\Z$ be a basis with $r_A\le 7$. Then $\sqrt m\le k\le\sqrt{7m}$.
 \end{corollary}
 
 \begin{proof}
-Since $r_A(n)\ge1$ for all $n$, $k^2=\sum_n r_A(n)\ge m$. Since $r_A(n)\le7$ for all
-$n$, $k^2=\sum_n r_A(n)\le7m$.
+Summing $1\le r_A(n)\le 7$ over $n\in\Z/m\Z$ gives $m\le k^2\le 7m$.
 \end{proof}
+
 \begin{corollary}[Additive energy and spectral second moment]\label{cor:E2}
-Under the hypotheses of Theorem~\ref{thm:identity}, let
-$E_2(A):=\sum_{n\in\Z/m\Z}r_A(n)^2$ and
-$U:=\sum_{a\in A}(7-r_A(2a))(r_A(2a)-1)\ge0$. Then
-\[
-  E_2(A)=8k^2+5k-12m-4|S_4|-U.
-\]
-Consequently $E_2(A)\le8k^2+5k-12m$, and with
-$Z_\xi:=|\widehat{\1_A}(\xi)|^2/k$,
+Under the hypotheses of Theorem~\ref{thm:identity}, let $E_2(A):=\sum_{n\in\Z/m\Z}r_A(n)^2$ and $U:=\sum_{a\in A}(7-r_A(2a))(r_A(2a)-1)\ge0$. Then $E_2(A)=8k^2+5k-12m-4|S_4|-U\le 8k^2+5k-12m$, and with $Z_\xi:=|\widehat{\1_A}(\xi)|^2/k$ and $\mu:=k^2/m$,
 \[
   \sum_{\xi\ne0}Z_\xi^2
   =\frac{mE_2(A)-k^4}{k^2}
-  \le m\left(8-\mu-\frac{12}{\mu}+\frac5k\right),
-  \qquad \mu:=\frac{k^2}{m}.
+  \le m\left(8-\mu-\frac{12}{\mu}+\frac5k\right).
 \]
+In particular, since $\sum_{\xi\ne0}Z_\xi^2\ge\frac{(m-k)^2}{m-1}$, one automatically has $\mu\in[3,4]+O(m^{-1/2})$ as $m\to\infty$.
 \end{corollary}
 
 \begin{proof}
-Since $\delta_A(0)=k$ and $\sum_{h\ne0}\delta_A(h)=k^2-k$, expanding the left-hand side of
-Theorem~\ref{thm:identity} gives
-\[
-  \sum_{h\ne0}(\delta_A(h)-3)(\delta_A(h)-4)
-  =E_2(A)-8k^2+7k+12m-12.
-\]
-Substituting this into the identity yields the formula for $E_2(A)$. The spectral identity follows from Parseval,
-$\sum_{\xi\ne0}|\widehat{\1_A}(\xi)|^4=mE_2(A)-k^4$, and $Z_\xi=|\widehat{\1_A}(\xi)|^2/k$.
+Expanding $\sum_{h\ne0}(\delta_A(h)-3)(\delta_A(h)-4)=E_2(A)-8k^2+7k+12m-12$ and substituting into Theorem~\ref{thm:identity} yields $E_2(A)$; Parseval gives $\sum_{\xi\ne0}Z_\xi^2=(mE_2(A)-k^4)/k^2$. Comparing the upper bound with Cauchy--Schwarz $\sum_{\xi\ne0}Z_\xi^2\ge(m-k)^2/(m-1)=m(1-O(m^{-1/2}))$ yields $\frac{(\mu-3)(4-\mu)}{\mu}+O(m^{-1/2})\ge0$, forcing $\mu\in[3,4]+O(m^{-1/2})$.
 \end{proof}
 
 \begin{remark}[The pointwise bound cannot be relaxed at a single residue]
 \label{rem:singer}
-Let $m'=133$ and let
-\[
-  D=\{1,11,16,40,41,43,52,60,74,78,121,128\}\subset\Z/133\Z,
-\]
-a Singer difference set with $|D|=12$ and $\delta_D(h)=1$ for every $h\ne0$. Put $A:=D\cup(-D)$. Then $|A|=24$ and one computes
-\[
-  r_A(0)=24,\qquad 2\le r_A(n)\le6\quad(n\ne0).
-\]
-Thus $A$ satisfies the upper bound $r_A\le7$ at every nonzero residue, is a basis, and fails only at $n=0$. Any proof of $R_m\ge8$ must therefore use the bound at \emph{every} residue, including $0$.
+Let $m'=133$ and let $D=\{1,11,16,40,41,43,52,60,74,78,121,128\}\subset\Z/133\Z$, a Singer difference set with $|D|=12$ and $\delta_D(h)=1$ for every $h\ne0$. Put $A:=D\cup(-D)$. Then $|A|=24$ and $r_A(0)=24$, while $2\le r_A(n)\le6$ for all $n\ne0$. Any proof of $R_m\ge8$ must therefore use the bound at \emph{every} residue, including~$0$.
 \end{remark}
 
 \section{Pure-Phase Doubling Ceiling (Theorem PD1)}
 \label{sec:phase_doubling_pd}
 
-The exact identity of Theorem~\ref{thm:identity} reduces the problem to the $0$-$1$ rounding of the phase-doubling vector. In this section we eliminate $D_4$, all Fourier amplitudes $|\widehat{\mathbf{1}_A}(\xi)|$, and the matrices $T_A, W_A$, reducing the obstruction for $R_m \ge 8$ to a single non-polynomial functional living exclusively on the unit phase torus $\omega \in (S^1)^{(m-1)/2}$. All exact rational identities and $30$-digit interval enclosures are independently audited (zero \texttt{float64}) by \texttt{verify\_phase\_doubling\_pd.py}.
+The exact identity of Theorem~\ref{thm:identity} reduces the problem to the $0$-$1$ rounding of the phase-doubling vector. All exact rational identities and $30$-digit interval enclosures in Sections~\ref{sec:phase_doubling_pd}--\ref{sec:pd4} are independently audited (zero \texttt{float64}) by \texttt{verify\_phase\_doubling\_pd.py}.
 
-Let $m \ge 5$ be odd. For any conjugate-symmetric phase vector $\omega = (\omega_\xi)_{\xi=1}^{m-1} \in (S^1)^{m-1}$ ($\omega_{-\xi} = \overline{\omega_\xi}$), define the real zero-mean signals
+Let $m\ge5$ be odd. For any conjugate-symmetric phase vector $\omega=(\omega_\xi)_{\xi=1}^{m-1}\in(S^1)^{m-1}$ ($\omega_{-\xi}=\overline{\omega_\xi}$), define the real zero-mean signals
 \[
-h_1(x) := \frac{1}{\sqrt{m}}\sum_{\xi=1}^{m-1} \omega_\xi e\!\left(\frac{\xi x}{m}\right),
+h_1(x):=\frac{1}{\sqrt{m}}\sum_{\xi=1}^{m-1}\omega_\xi e\!\left(\frac{\xi x}{m}\right),
 \qquad
-h_2(x) := \frac{1}{\sqrt{m}}\sum_{\xi=1}^{m-1} \omega_\xi^2 e\!\left(\frac{\xi x}{m}\right),
+h_2(x):=\frac{1}{\sqrt{m}}\sum_{\xi=1}^{m-1}\omega_\xi^2 e\!\left(\frac{\xi x}{m}\right),
 \]
-satisfying $\mathbb{E}_x[h_1^2] = \mathbb{E}_x[h_2^2] = 1 - 1/m$ and $(h_1 * h_1)(x) = \sqrt{m}\,h_2(x)$. Equivalently, the $m \times m$ real orthogonal circulant matrix $U_{x,y} := \frac{1}{m} + \frac{1}{\sqrt{m}}h_1(x-y)$ satisfies $U^T U = I_m$, $U\mathbf{1}_m = \mathbf{1}_m$, and $(U^2)_{x,y} = \frac{1}{m} + \frac{1}{\sqrt{m}}h_2(x-y)$.
+satisfying $\mathbb{E}_x[h_1^2]=\mathbb{E}_x[h_2^2]=1-1/m$ and $(h_1*h_1)(x)=\sqrt{m}\,h_2(x)$. Equivalently, the $m\times m$ real orthogonal circulant matrix $U_{x,y}:=\frac{1}{m}+\frac{1}{\sqrt{m}}h_1(x-y)$ satisfies $U^TU=I_m$, $U\1_m=\1_m$, and $(U^2)_{x,y}=\frac{1}{m}+\frac{1}{\sqrt{m}}h_2(x-y)$.
 
-For an integer $1 \le k < m$, let $\tilde{\mathbf{1}}_S(x) := \frac{m}{\sqrt{k(m-k)}}(\mathbf{1}_S(x) - k/m)$ denote the standardized indicator of a $k$-subset $S \subset \mathbb{Z}/m\mathbb{Z}$, and let $h_1^{(1)} \ge \dots \ge h_1^{(m)}$ be the descending order statistics of $h_1$. Define the \emph{Ky Fan top-$k$ defect} of $h_1$, the \emph{exact $2$-means binary defect} of $h_2$, and their sum:
+For an integer $1\le k<m$, let $\tilde{\1}_S(x):=\frac{m}{\sqrt{k(m-k)}}(\1_S(x)-k/m)$ denote the standardized indicator of a $k$-subset $S\subset\Z/m\Z$, let $C_S$ denote the real circulant matrix with $(C_S)_{x,y}:=\frac{1}{m}+\frac{1}{\sqrt{m}}\tilde{\1}_S(x-y)$, and let $h_1^{(1)}\ge\dots\ge h_1^{(m)}$ be the descending order statistics of $h_1$. Define the \emph{Ky Fan top-$k$ defect} of $h_1$, the \emph{exact $2$-means binary defect} of $h_2$, and their sum:
 \begin{align*}
-\mathcal{D}_k(\omega) &:= \min_{|S|=k} \mathbb{E}_x\!\Bigl[\bigl(h_1(x) - \tilde{\mathbf{1}}_S(x)\bigr)^2\Bigr]
-= 2 - \frac{1}{m} - \frac{2}{\sqrt{k(m-k)}}\sum_{j=1}^k h_1^{(j)},\\
-\mathcal{D}_{\mathrm{bin}}(\omega^2) &:= \min_{a,b \in \mathbb{R}} \frac{1}{m}\sum_{x=0}^{m-1}\min\!\Bigl((h_2(x)-a)^2,\; (h_2(x)-b)^2\Bigr),\\
-\mathcal{J}_{\mathrm{PD}}(\omega; k) &:= \mathcal{D}_k(\omega) + \mathcal{D}_{\mathrm{bin}}(\omega^2).
+\mathcal{D}_k(\omega)&:=\min_{|S|=k}\mathbb{E}_x\!\Bigl[\bigl(h_1(x)-\tilde{\1}_S(x)\bigr)^2\Bigr]
+=2-\frac{1}{m}-\frac{2}{\sqrt{k(m-k)}}\sum_{j=1}^k h_1^{(j)},\\
+\mathcal{D}_{\mathrm{bin}}(\omega^2)&:=\min_{a,b\in\R}\frac{1}{m}\sum_{x=0}^{m-1}\min\!\Bigl((h_2(x)-a)^2,\;(h_2(x)-b)^2\Bigr),\\
+\mathcal{J}_{\mathrm{PD}}(\omega;k)&:=\mathcal{D}_k(\omega)+\mathcal{D}_{\mathrm{bin}}(\omega^2).
 \end{align*}
-Because $\omega_\xi = \widehat{\mathbf{1}_A}(\xi)/|\widehat{\mathbf{1}_A}(\xi)|$, the Ky Fan sum, and the $2$-means projection are non-polynomial in $\mathbf{1}_A$, $\mathcal{J}_{\mathrm{PD}}$ lies structurally outside the degree-$\le 8$ Lasserre/SOS barriers (\#3, \#6, \#7).
+Because $\omega_\xi=\widehat{\1_A}(\xi)/|\widehat{\1_A}(\xi)|$, the Ky Fan sum, and the $2$-means projection are non-polynomial in $\1_A$, $\mathcal{J}_{\mathrm{PD}}$ lies structurally outside the degree-$\le 8$ Lasserre/SOS barriers (\#3, \#8, \#9).
 
 \begin{theorem}[Pure-Phase Doubling Ceiling (Theorem PD1)]
 \label{thm:pd1}
-Let $m \ge 5$ be odd and let $A \subset \mathbb{Z}/m\mathbb{Z}$ ($|A| = k$, $\mu = k^2/m$) satisfy $1 \le r_A(n) \le 7$ for all $n \in \mathbb{Z}/m\mathbb{Z}$. Set $Z_\xi := |\widehat{\mathbf{1}_A}(\xi)|^2/k$, $\omega_\xi := \widehat{\mathbf{1}_A}(\xi)/|\widehat{\mathbf{1}_A}(\xi)|$ ($\xi \ne 0$, setting $\omega_\xi = 1$ if $\widehat{\mathbf{1}_A}(\xi) = 0$), and
+Let $m\ge5$ be odd and let $A\subset\Z/m\Z$ ($|A|=k$, $\mu=k^2/m$) satisfy $1\le r_A(n)\le7$ for all $n\in\Z/m\Z$. Set $Z_\xi:=|\widehat{\1_A}(\xi)|^2/k$, $\omega_\xi:=\widehat{\1_A}(\xi)/|\widehat{\1_A}(\xi)|$ ($\xi\ne0$, setting $\omega_\xi=1$ if $\widehat{\1_A}(\xi)=0$), and
 \[
-\rho(A) := \frac{m - k}{\sqrt{m\sum_{\xi=1}^{m-1} Z_\xi^2}} \in (0, 1].
+\rho(A):=\frac{m-k}{\sqrt{m\sum_{\xi=1}^{m-1}Z_\xi^2}}\in(0,1].
 \]
 Then for every finite odd $m$,
 \begin{equation}\label{eq:pd1_finite}
-\mathcal{D}_k(\omega) \le 2 - \frac{1}{m} - 2\rho(A),
+\mathcal{D}_k(\omega)\le 2-\frac{1}{m}-2\rho(A),
 \qquad
-\sqrt{\mathcal{D}_{\mathrm{bin}}(\omega^2)} \le \sqrt{1 - \frac{1}{m} - \rho(A)^2} + \frac{m\,\rho(A)^2}{m - k}\,\frac{\sqrt{13k - 12}}{k}.
+\sqrt{\mathcal{D}_{\mathrm{bin}}(\omega^2)}\le\sqrt{1-\frac{1}{m}-\rho(A)^2}+\frac{m\,\rho(A)^2}{m-k}\,\frac{\sqrt{13k-12}}{k}.
 \end{equation}
-As $m \to \infty$ with $\mu \in [3, 4]$, one has $\rho(A) \ge (1 + v(\mu))^{-1/2} - O(m^{-1/2}) \ge \rho_{\min} := \frac{\sqrt{6}+\sqrt{2}}{4} = \cos(\pi/12)$ where $v(\mu) = (\mu-3)(4-\mu)/\mu \le 7 - 4\sqrt{3}$, yielding the sharp uniform ceiling (vanishing at $\mu \in \{3, 4\}$)
+As $m\to\infty$, one has $\mu\in[3,4]+O(m^{-1/2})$ and $\rho(A)\ge(1+v(\mu))^{-1/2}-O(m^{-1/2})\ge\rho_{\min}:=\frac{\sqrt6+\sqrt2}{4}=\cos(\pi/12)$ where $v(\mu)=(\mu-3)(4-\mu)/\mu\le 7-4\sqrt3$, yielding the sharp uniform ceiling (vanishing at $\mu\in\{3,4\}$)
 \begin{equation}\label{eq:pd1_asymp}
-\limsup_{m \to \infty} \mathcal{J}_{\mathrm{PD}}(\omega; k)
-\le (1 - \rho_{\min})(3 + \rho_{\min})
-= \frac{10 - 2\sqrt{6} - 2\sqrt{2} - \sqrt{3}}{4}
-< 0.135136.
+\limsup_{m\to\infty}\mathcal{J}_{\mathrm{PD}}(\omega;k)
+\le(1-\rho_{\min})(3+\rho_{\min})
+=\frac{10-2\sqrt6-2\sqrt2-\sqrt3}{4}
+<0.135136.
 \end{equation}
 \end{theorem}
 
 \begin{proof}
-By Parseval, $\mathcal{D}_k(\omega) \le \mathbb{E}_x[(h_1 - \tilde{\mathbf{1}}_A)^2] = 2 - \frac{1}{m} - \frac{2}{\sqrt{m(m-k)}}\sum_{\xi=1}^{m-1}\sqrt{Z_\xi}$. Applying the pointwise tangent-parabola inequality
-\[
-u - \Bigl(\frac{3}{2u_0}u^2 - \frac{1}{2u_0^3}u^4\Bigr) = \frac{u}{2u_0^3}(u - u_0)^2(u + 2u_0) \ge 0 \qquad (u = \sqrt{Z_\xi} \ge 0)
-\]
-at $u_0 = (\sum Z_\xi^2 / \sum Z_\xi)^{1/2}$ (equivalently H\"older's inequality $\sum Z_\xi \le (\sum \sqrt{Z_\xi})^{2/3}(\sum Z_\xi^2)^{1/3}$) yields $\sum_{\xi=1}^{m-1}\sqrt{Z_\xi} \ge (m-k)^{3/2}/(\sum_{\xi=1}^{m-1} Z_\xi^2)^{1/2}$ and thus the first bound in~\eqref{eq:pd1_finite}.
+By Parseval, $\mathcal{D}_k(\omega)\le\mathbb{E}_x[(h_1-\tilde{\1}_A)^2]=2-\frac{1}{m}-\frac{2}{\sqrt{m(m-k)}}\sum_{\xi=1}^{m-1}\sqrt{Z_\xi}$. Applying H\"older's inequality $\sum Z_\xi\le(\sum\sqrt{Z_\xi})^{2/3}(\sum Z_\xi^2)^{1/3}$ with $\sum_{\xi=1}^{m-1}Z_\xi=m-k$ yields $\sum_{\xi=1}^{m-1}\sqrt{Z_\xi}\ge(m-k)^{3/2}/(\sum_{\xi=1}^{m-1}Z_\xi^2)^{1/2}$ and thus the first bound in~\eqref{eq:pd1_finite}.
 
-For the second bound, write $r_A = 2 + 4\mathbf{1}_{S_6^*} + E$, where $\|E\|_2^2 = 4|S_4| + k \le 13k - 12$. Setting $u_\xi := \omega_\xi^2/\sqrt{m}$, $w_\xi := Z_\xi\omega_\xi^2/\sqrt{m}$, $v_{S,\xi} := \frac{4}{k\sqrt{m}}\widehat{\mathbf{1}_{S_6^*}}(\xi) = w_\xi - e_\xi$ ($\|e\|_2 \le \sqrt{13k-12}/k$), and $c_* := \langle u, w\rangle/\|w\|_2^2 = \frac{m}{m-k}\rho(A)^2$, the triangle inequality gives
+For the second bound, write $r_A=2+4\1_{S_6^*}+E$, where $\|E\|_2^2=4|S_4|+k\le 13k-12$ by Corollary~\ref{cor:norm}. Setting $u_\xi:=\omega_\xi^2/\sqrt m$, $w_\xi:=Z_\xi\omega_\xi^2/\sqrt m$, $v_{S,\xi}:=\frac{4}{k\sqrt m}\widehat{\1_{S_6^*}}(\xi)=w_\xi-e_\xi$ ($\|e\|_2\le\sqrt{13k-12}/k$), and $c_*:=\langle u,w\rangle/\|w\|_2^2=\frac{m}{m-k}\rho(A)^2$, the triangle inequality gives
 \[
-\sqrt{\mathcal{D}_{\mathrm{bin}}(\omega^2)} \le \|u - c_* v_S\|_2 \le \|u - c_* w\|_2 + c_*\|e\|_2
-= \sqrt{1 - \frac{1}{m} - \rho(A)^2} + \frac{m\,\rho(A)^2}{m-k}\frac{\sqrt{13k-12}}{k}.
+\sqrt{\mathcal{D}_{\mathrm{bin}}(\omega^2)}\le\|u-c_*v_S\|_2\le\|u-c_*w\|_2+c_*\|e\|_2
+=\sqrt{1-\frac{1}{m}-\rho(A)^2}+\frac{m\,\rho(A)^2}{m-k}\frac{\sqrt{13k-12}}{k}.
 \]
-Finally, Corollary~\ref{cor:E2} gives $\sum_{\xi=1}^{m-1} Z_\xi^2 \le m(8 - \mu - 12/\mu + 5/k)$, whose maximum on $\mu \in [3, 4]$ occurs at $\mu = 2\sqrt{3}$ with $8 - 4\sqrt{3} = (\sqrt{6}-\sqrt{2})^2$, giving $\rho_{\min} = (\sqrt{6}+\sqrt{2})/4$, $2 - 2\rho_{\min} = 2 - \frac{\sqrt{6}+\sqrt{2}}{2} \approx 0.068148$, $1 - \rho_{\min}^2 = \frac{2-\sqrt{3}}{4} \approx 0.066987$, and~\eqref{eq:pd1_asymp}.
+Finally, Corollary~\ref{cor:E2} gives $\sum_{\xi=1}^{m-1}Z_\xi^2\le m(8-\mu-12/\mu+5/k)$, whose maximum on $\mu\in[3,4]$ occurs at $\mu=2\sqrt3$ with $8-4\sqrt3=(\sqrt6-\sqrt2)^2$, giving $\rho_{\min}=(\sqrt6+\sqrt2)/4$ and~\eqref{eq:pd1_asymp}.
 \end{proof}
 
 \section{Simultaneous Closed-Form Collapse of the Pure-Phase Barriers (Theorem PD2)}\label{sec:pd2}
 
 \begin{theorem}[Simultaneous Closed-Form Collapse of Barriers \#1--\#13 (Theorem PD2)]
 \label{thm:pd2}
-Let $k = \lfloor \sqrt{\mu m} \rfloor$ with $\mu \in [3, 4]$ and let $C_{\mathrm{PD}} := \frac{10 - 2\sqrt{6} - 2\sqrt{2} - \sqrt{3}}{4} \approx 0.135136$. As $m \to \infty$, every barrier family violates~\eqref{eq:pd1_asymp} strictly:
+Let $k=\lfloor\sqrt{\mu m}\rfloor$ with $\mu\in[3,4]$ and let $C_{\mathrm{PD}}:=\frac{10-2\sqrt6-2\sqrt2-\sqrt3}{4}\approx 0.135136$. As $m\to\infty$, every pure-phase barrier family violates~\eqref{eq:pd1_asymp} strictly:
 \begin{enumerate}
-\item[\textup{(a)}] \emph{Barriers \#1A (Lifted Singer $g_1$) and \#11 (Singer $D$, $\mu_D = 1$):} $\mathcal{D}_k(\omega_D) \to 2 - 2\mu^{-1/4} \ge 2 - 2\cdot 3^{-1/4} \approx 0.480329 > C_{\mathrm{PD}}$ ($2 - \sqrt{2} \approx 0.585786$ at $\mu = 4$).
-\item[\textup{(b)}] \emph{Barrier \#1B (Lifted Singer $g_2$ on $2D + H_2$, even $M = 2m'$):} $\mathcal{D}_k(\omega_{g_2}) \to 2 - 2(2/\mu)^{1/4} \ge 2 - 2(2/3)^{1/4} \approx 0.192796 > C_{\mathrm{PD}}$ ($2 - 2^{3/4} \approx 0.318207$ at $\mu = 4$).
-\item[\textup{(c)}] \emph{Barrier \#2 (Signed Paley $g$):} $\mathcal{D}_{\mathrm{bin}}(\omega) \to 1 - 2/\pi \approx 0.363380 > C_{\mathrm{PD}}$ and $\mathcal{D}_k(\omega) \to 2$.
-\item[\textup{(d)}] \emph{Barrier \#5 (Singer projection mod $(q^2+q+1)/3$, $\mu = 3$):} $h_2$ converges in law to standardized $\mathrm{Bin}(3, \tfrac{1}{2})$, whose exact $2$-means error is $\mathcal{D}_{\mathrm{bin}}(\omega^2) \to \frac{1}{4} = 0.250000 > C_{\mathrm{PD}}$ (vs.\ $0$ at $\mu = 3$).
-\item[\textup{(e)}] \emph{Barrier \#13 (Double-Singer $D \cup (D+t)$, $\mu = 4$):} even for the unperturbed multiset $\mathbf{1}_D + \mathbf{1}_{D+t}$ (for which $\omega_{\mathrm{DS}}^2 = e(-2\pi t\xi/m)\omega_D^2$ gives $\mathcal{D}_{\mathrm{bin}}(\omega^2) \to 0$), the modulation $\operatorname{sgn}(\cos(\pi t\xi/m))e(-\pi t\xi/m)$ yields the odd-harmonic Fourier series $\frac{2}{\pi}\frac{(-1)^r}{r+1/2}$, forcing $\mathcal{D}_k(\omega_{\mathrm{DS}}) \to 2 - \frac{4\sqrt{2}}{\pi} \approx 0.199367 > C_{\mathrm{PD}}$ (vs.\ $0$ at $\mu = 4$; deduplicated $0$-$1$ Double-Singer gives $\mathcal{J}_{\mathrm{PD}} \approx 0.4454$).
-\item[\textup{(f)}] \emph{Barrier \#12 (Non-Hankel Bush--Hadamard):} excluded structurally because $\mathcal{J}_{\mathrm{PD}}$ acts on $\widehat{\mathbb{Z}/m\mathbb{Z}}$.
-\item[\textup{(g)}] \emph{Random subsets $A \subset \mathbb{Z}/m\mathbb{Z}$ ($\mu \in [3, 4]$):} $\mathcal{J}_{\mathrm{PD}}(\omega; k) \to 3 - \sqrt{\pi} - \frac{2}{\pi} \approx 0.590926 > C_{\mathrm{PD}}$.
+\item[\textup{(a)}] \emph{Barriers \#1A (Lifted Singer $g_1$) and \#11 (Singer $D$, $\mu_D=1$):} $\mathcal{D}_k(\omega_D)\to 2-2\mu^{-1/4}\ge 2-2\cdot 3^{-1/4}\approx 0.480329>C_{\mathrm{PD}}$ ($2-\sqrt2\approx 0.585786$ at $\mu=4$).
+\item[\textup{(b)}] \emph{Barrier \#1B (Lifted Singer $g_2$ on $2D+H_2$, even $M=2m'$):} under the unit-torus convention $\omega_\xi=1$ whenever $\widehat{g_2}(\xi)=0$, $\mathcal{D}_k(\omega_{g_2})\to 2-2(2\mu)^{-1/4}\ge 2-2\cdot 6^{-1/4}\approx 0.722106>C_{\mathrm{PD}}$ (and even the $L^2$-renormalized indicator $\tilde{\1}_{2D+H_2}$ off the torus gives $2-2(2/\mu)^{1/4}\ge 0.192796>C_{\mathrm{PD}}$).
+\item[\textup{(c)}] \emph{Barrier \#2 (Signed Paley $g$):} for both the principal square-root branch and random square-root signs, $\mathcal{D}_k(\omega)\to 2>C_{\mathrm{PD}}$ (and $\mathcal{D}_{\mathrm{bin}}(\omega)\to 1-2/\pi\approx 0.363380$ for random signs).
+\item[\textup{(d)}] \emph{Barrier \#5 (Singer projection mod $(q^2+q+1)/3$, $\mu=3$):} $h_2$ converges in law to standardized $\mathrm{Bin}(3,\tfrac12)$, whose exact $2$-means error is $\mathcal{D}_{\mathrm{bin}}(\omega^2)\to\frac14=0.250000>C_{\mathrm{PD}}$ (vs.\ $0$ at $\mu=3$).
+\item[\textup{(e)}] \emph{Barrier \#13 (Double-Singer $D\cup(D+t)$, $\mu=4$):} for the multiset $\1_D+\1_{D+t}$ (where $\mathcal{D}_{\mathrm{bin}}(\omega^2)\to 0$), the sign modulation $\operatorname{sgn}(\cos(\pi t\xi/m))e(-\pi t\xi/m)$ forces $\mathcal{D}_k(\omega_{\mathrm{DS}})\to 2-\frac{4\sqrt2}{\pi}\approx 0.199367>C_{\mathrm{PD}}$ (deduplicated $0$-$1$ Double-Singer gives $\mathcal{J}_{\mathrm{PD}}\approx 0.4454$).
+\item[\textup{(f)}] \emph{Barrier \#12 (Non-Hankel Bush--Hadamard):} excluded structurally because $\mathcal{J}_{\mathrm{PD}}$ acts on $\widehat{\Z/m\Z}$.
+\item[\textup{(g)}] \emph{Random subsets $A\subset\Z/m\Z$ ($\mu\in[3,4]$):} $\mathcal{J}_{\mathrm{PD}}(\omega;k)\to 3-\sqrt\pi-\frac2\pi\approx 0.590926>C_{\mathrm{PD}}$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-The values in \textup{(a)}--\textup{(g)} are the asymptotic defects of the configurations listed in Table~\ref{tab:barriers}; each is obtained by the explicit Fourier computation recorded in the full version, preserved in the git history prior to commit $5850f91$. Every displayed lower bound is strictly larger than $C_{\mathrm{PD}}$, so each family violates \eqref{eq:pd1_asymp}. Barriers \#3, \#4, and \#6--\#10 do not reduce to a phase vector; Table~\ref{tab:barriers} records how they are bypassed.
-\end{proof}
+\textup{(a)} For a Singer difference set $D\subset\Z/m\Z$ ($|D|=q+1\sim\sqrt m$, $|\widehat{\1_D}(\xi)|=\sqrt q$ for $\xi\ne0$), $h_1(x)=\tilde{\1}_D(x)+O(m^{-1/2})$ takes value $m^{1/4}(1+o(1))$ on $D$ and $-m^{-1/4}(1+o(1))$ off $D$. For $k=\lfloor\sqrt{\mu m}\rfloor>|D|$, $\sum_{j=1}^k h_1^{(j)}=(1+o(1))|D|m^{1/4}=(1+o(1))m^{3/4}$, so $\frac{2}{\sqrt{k(m-k)}}\sum_{j=1}^k h_1^{(j)}\to 2\mu^{-1/4}$, giving $\mathcal{D}_k(\omega_D)\to 2-2\mu^{-1/4}$.
 
+\textup{(b)} On $M=2m'$, $S=2D+H_2$ has $|S|=2(q+1)\sim\sqrt{2M}$, $\widehat{\1_S}(2r)=2\widehat{\1_D}(r)$ on even frequencies, and $\widehat{\1_S}(2r+1)=0$ on odd frequencies. Under $\omega_\xi=1$ on odd $\xi$, the odd sum contributes $\frac{\sqrt M}{2}(\1_{x=0}-\1_{x=m'})$ (adding $O(M^{-1/4})$ to the top-$k$ average), while the even sum equals $\frac{m'}{\sqrt{2qm'}}=2^{-3/4}M^{1/4}+O(M^{-1/4})$ on $S$. Summing over the $|S|\sim\sqrt{2M}$ elements of $S$ gives $2^{-1/4}M^{3/4}$ and $\mathcal{D}_k(\omega_{g_2})\to 2-2(2\mu)^{-1/4}$ (scaling the even sum by $\sqrt2$ to $\tilde{\1}_S$ gives $2-2(2/\mu)^{1/4}$).
+
+\textup{(c)} For the Paley set $Q\subset\F_m$ ($m\equiv3\pmod4$), $\omega_\xi^2=\chi(\xi)i+O(m^{-1/2})$ where $\chi$ is the Legendre symbol. For the principal branch $\omega_\xi=\frac{1}{\sqrt2}(1+i\chi(\xi))+O(m^{-1/2})$, the Gauss sum gives $h_1(x)=\frac{1}{\sqrt2}(\sqrt m\1_{x=0}+\tilde{\1}_Q(x))+O(m^{-1/2})$, whose top-$k$ sum is $O(\sqrt m)=o(m^{3/4})$, forcing $\mathcal{D}_k(\omega)\to2$. For random square-root signs, $h_1\xrightarrow{d}\mathcal{N}(0,1)$, whose top-$k$ sum is $O(k\sqrt{\log m})=o(m^{3/4})$ (so $\mathcal{D}_k(\omega)\to2$) and whose $2$-means MSE is $1-(\mathbb{E}|\mathcal{N}(0,1)|)^2=1-2/\pi$.
+
+\textup{(d)} For the projection of $D\subset\Z/(3m)\Z$ to $\Z/m\Z$, $r_A(n)=\sum_{j=0}^2 r_D(n+jm)$ has standardized law converging to $\mathrm{Bin}(3,\tfrac12)$ (values $\{-3,-1,1,3\}/\sqrt3$ with weights $\frac18,\frac38,\frac38,\frac18$). Splitting at $0$ gives cluster means $\pm\frac{3}{2\sqrt3}$, hence optimal $2$-means MSE $1-(\frac{3}{2\sqrt3})^2=\frac14$.
+
+\textup{(e)} For $\1_D+\1_{D+t}$, $\omega_{\mathrm{DS}}(\xi)=\operatorname{sgn}(\cos(\pi t\xi/m))e(-\pi t\xi/m)\omega_D(\xi)$. Expanding the $1$-periodic function $\operatorname{sgn}(\cos(\pi u))e^{-i\pi u}=\sum_{r\in\Z}\frac{(-1)^{r-1}}{\pi(r-1/2)}e^{-2\pi i r u}$ yields $h_1(x)=\sum_{r\in\Z}\frac{(-1)^{r-1}}{\pi(r-1/2)}\tilde{\1}_{D+rt}(x)+O(m^{-1/2})$. For generic $t$, the $2\sqrt m$ points of $D\cup(D+t)$ achieve the two leading coefficients $|c_0|=|c_1|=\frac{2}{\pi}$, giving top-$k$ sum $(1+o(1))\frac{4}{\pi}m^{3/4}$ and $\mathcal{D}_k(\omega_{\mathrm{DS}})\to 2-\frac{2}{\sqrt2}\frac{4}{\pi}=2-\frac{4\sqrt2}{\pi}$.
+
+\textup{(f)} Structural: $\mathcal{J}_{\mathrm{PD}}$ is defined on circulant Fourier characters of $\Z/m\Z$.
+
+\textup{(g)} For a random $k$-subset, $Z_\xi\xrightarrow{d}\mathrm{Exp}(1)$ gives $\mathbb{E}[\sqrt{Z_\xi}]\to\frac{\sqrt\pi}{2}$ and $\mathcal{D}_k(\omega)\to 2-\sqrt\pi$ (since the $O(1)$ noise off $A$ cannot overtake the $m^{1/4}$ signal on $A$), while random doubled phases give $h_2\xrightarrow{d}\mathcal{N}(0,1)$ with $\mathcal{D}_{\mathrm{bin}}(\omega^2)\to 1-2/\pi$, totalling $3-\sqrt\pi-2/\pi$.
+\end{proof}
 
 \section{Difference-Set Rigidity (Theorem PD3)}\label{sec:pd3}
 
 \begin{theorem}[Difference-Set Rigidity (Theorem PD3)]
 \label{thm:pd3}
-Let $m \ge 5$ be odd.
+Let $m\ge5$ be odd.
 \begin{enumerate}
-\item[\textup{(a)}] If $A \subset \mathbb{Z}/m\mathbb{Z}$ ($|A| = k \ge 4$) satisfies $1 \le r_A(n) \le 7$ and $\delta_A(h) \in \{3, 4\}$ for all $h \ne 0$ (in particular, any exact $(m, k, 3)$ or $(m, k, 4)$ cyclic difference set), then $S_4 = \emptyset$ is impossible; specifically, $|S_4| \ge k - 3$.
-\item[\textup{(b)}] If an exact $(m, k, \lambda)$ cyclic difference set has binary sumset $r_A(n) \in \{c_1, c_2\}$ ($c_2 - c_1 = \Delta \in 2\mathbb{Z}_{>0}$) outside $2A$, then $S = \{n : r_A(n) = c_2\}$ is asymptotically a cyclic difference set of density $p$ satisfying $p(1-p) = \lambda/\Delta^2$, forcing $\Delta \ge 2\sqrt{\lambda}$.
+\item[\textup{(a)}] If $A\subset\Z/m\Z$ ($|A|=k\ge4$) satisfies $1\le r_A(n)\le7$ and $\delta_A(h)\in\{3,4\}$ for all $h\ne0$ (in particular, any exact $(m,k,3)$ or $(m,k,4)$ cyclic difference set), then $S_4=\emptyset$ is impossible; specifically, $|S_4|\ge k-3$.
+\item[\textup{(b)}] If an exact $(m,k,\lambda)$ cyclic difference set has binary sumset $r_A(n)\in\{c_1,c_2\}$ ($c_2-c_1=\Delta\in2\Z_{>0}$) outside $2A$, then $S=\{n:r_A(n)=c_2\}$ is asymptotically a cyclic difference set of density $p$ satisfying $p(1-p)=\lambda/\Delta^2$, forcing $\Delta\ge2\sqrt\lambda$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-For~\textup{(a)}, when $\delta_A(h) \in \{3, 4\}$ ($\forall h \ne 0$), Theorem~\ref{thm:identity} reduces to $4|S_4| + 8|S_3 \cup S_5| = 12k - 12$. Since $S_3 \cup S_5 \subseteq 2A$ has size at most $k$, we obtain $4|S_4| \ge 4k - 12$. Part~\textup{(b)} follows from $\Delta^2|\widehat{\mathbf{1}_S}(\xi)|^2 = |\widehat{\mathbf{1}_A}(\xi)|^4 = (k - \lambda)^2 \sim \lambda m$ and Parseval $\frac{1}{m}\sum_{\xi\ne 0}|\widehat{\mathbf{1}_S}(\xi)|^2 = p(1-p)m$.
+For~\textup{(a)}, when $\delta_A(h)\in\{3,4\}$ ($\forall h\ne0$), Theorem~\ref{thm:identity} reduces to $4|S_4|+8|S_3\cup S_5|=12k-12$. Since $S_3\cup S_5\subseteq 2A$ has size at most $k$, we obtain $4|S_4|\ge 4k-12$. Part~\textup{(b)} follows from $\Delta^2|\widehat{\1_S}(\xi)|^2=|\widehat{\1_A}(\xi)|^4=(k-\lambda)^2\sim\lambda m$ and Parseval $\frac1m\sum_{\xi\ne0}|\widehat{\1_S}(\xi)|^2=p(1-p)m$.
 \end{proof}
 
 \section{Carath\'eodory--Toeplitz Duality and Reverse Stability (Theorem PD4)}\label{sec:pd4}
 
 \begin{theorem}[Circulant Operator Duality, Carath\'eodory--Toeplitz Concavity, and Quantitative Reverse Stability (Theorem PD4)]
 \label{thm:pd4}
-Let $m \ge 5$ be odd and $1 \le k < m$.
+Let $m\ge5$ be odd and $1\le k<m$.
 \begin{enumerate}
-\item[\textup{(a)}] \emph{Carath\'eodory--Toeplitz hull and concavity.} The exact convex hull of $\{(e^{i\theta}, e^{2i\theta}) : \theta \in \mathbb{T}\}$ is the $3 \times 3$ Hermitian Toeplitz spectrahedron
+\item[\textup{(a)}] \emph{Carath\'eodory--Toeplitz hull and concavity.} The exact convex hull of $\{(e^{i\theta},e^{2i\theta}):\theta\in\R/2\pi\Z\}$ is the $3\times3$ Hermitian Toeplitz spectrahedron
 \[
-\mathcal{K}_{\mathrm{PD}} = \bigl\{(z_1, z_2) \in \mathbb{C}^2 : |z_1| \le 1,\; |z_2 - z_1^2| \le 1 - |z_1|^2\bigr\},
+\mathcal{K}_{\mathrm{PD}}=\bigl\{(z_1,z_2)\in\C^2:|z_1|\le1,\;|z_2-z_1^2|\le1-|z_1|^2\bigr\},
 \]
-whose determinant factors as $\det M(z_1, z_2) = (1 - |z_1|^2)^2 - |z_2 - z_1^2|^2$. Because $\mathcal{D}_k(h_1)$ and $\mathcal{D}_{\mathrm{bin}}(h_2)$ are both concave in $(z_1, z_2)$, Bauer's Maximum Principle implies
+whose determinant factors as $\det M(z_1,z_2)=(1-|z_1|^2)^2-|z_2-z_1^2|^2$. On $\mathcal{K}_{\mathrm{PD}}^{(m-1)/2}$, define the concave extension of $\mathcal{J}_{\mathrm{PD}}$ by
 \[
-\min_{(z_1, z_2) \in \mathcal{K}_{\mathrm{PD}}^{(m-1)/2}} \mathcal{J}_{\mathrm{PD}}(z_1, z_2; k)
-= \min_{\omega \in (S^1)^{(m-1)/2}} \mathcal{J}_{\mathrm{PD}}(\omega; k),
+\widetilde{\mathcal{J}}_{\mathrm{PD}}(z_1,z_2;k)
+:=\left(2-\frac{1}{m}-\frac{2}{\sqrt{k(m-k)}}\sum_{j=1}^k h_1^{(j)}\right)
++\left(1-\frac{1}{m}-\max_{\emptyset\ne T\subsetneq\Z/m\Z}\bigl(\mathbb{E}_x[h_2\tilde{\1}_T]\bigr)^2\right),
 \]
-so no first-order convex Lagrangian dual over $\mathcal{K}_{\mathrm{PD}}$ can separate the phase torus from its convex hull. Individually, von Neumann's trace inequality gives $\min_\omega \mathcal{D}_k(\omega) = 2 - \frac{2}{m}\max_{|S|=k}\|C_S\|_{S_1} \to 0$ (achieved by Singer projection at $\mu = 3$), while $\min_\omega \mathcal{D}_{\mathrm{bin}}(\omega^2) = 0$ (achieved by Paley).
-\item[\textup{(b)}] \emph{Quantitative reverse stability (no zero-loss pure-phase Barrier \#15).} For \emph{every} $\omega \in (S^1)^{(m-1)/2}$, let $S \subset \mathbb{Z}/m\mathbb{Z}$ ($|S| = k$) and $T \subset \mathbb{Z}/m\mathbb{Z}$ be the optimal top-$k$ and $2$-means subsets achieving $\mathcal{D}_k(\omega)$ and $\mathcal{D}_{\mathrm{bin}}(\omega^2)$, with standardized Fourier coefficients $\widehat{\tilde{\mathbf{1}}_S}(\xi)/\sqrt{m} = \sqrt{Z_{S,\xi}}e^{i\alpha_\xi}$ and $\widehat{\tilde{\mathbf{1}}_T}(\xi)/\sqrt{m} = \sqrt{W_{T,\xi}}e^{i\beta_\xi}$ (oriented so $\mathbb{E}[h_2\tilde{\mathbf{1}}_T] \ge 0$). Then:
+where $h_1,h_2$ are the inverse DFTs of $z_1,z_2$ (with $z_{j,-\xi}=\overline{z_{j,\xi}}$). Then $\widetilde{\mathcal{J}}_{\mathrm{PD}}$ coincides identically with $\mathcal{J}_{\mathrm{PD}}$ on the phase torus $(S^1)^{(m-1)/2}$, is concave in $(z_1,z_2)$, and by Bauer's Maximum Principle satisfies
+\[
+\min_{(z_1,z_2)\in\mathcal{K}_{\mathrm{PD}}^{(m-1)/2}}\widetilde{\mathcal{J}}_{\mathrm{PD}}(z_1,z_2;k)
+=\min_{\omega\in(S^1)^{(m-1)/2}}\mathcal{J}_{\mathrm{PD}}(\omega;k),
+\]
+so no first-order convex Lagrangian dual over $\mathcal{K}_{\mathrm{PD}}$ can separate the phase torus from its convex hull. Individually, von Neumann's trace inequality gives $\min_\omega\mathcal{D}_k(\omega)=2-\frac{1}{m}-\frac{2}{m}\max_{|S|=k}(\|C_S\|_{S_1}-1)\to0$ (achieved by Singer projection at $\mu=3$), while $\min_\omega\mathcal{D}_{\mathrm{bin}}(\omega^2)=0$ (achieved by Paley).
+\item[\textup{(b)}] \emph{Quantitative reverse stability (no zero-loss pure-phase Barrier \#15).} For \emph{every} $\omega\in(S^1)^{(m-1)/2}$, let $S\subset\Z/m\Z$ ($|S|=k$) and $T\subset\Z/m\Z$ be the optimal top-$k$ and $2$-means subsets achieving $\mathcal{D}_k(\omega)$ and $\mathcal{D}_{\mathrm{bin}}(\omega^2)$, with standardized Fourier coefficients $\widehat{\tilde{\1}_S}(\xi)/\sqrt m=\sqrt{Z_{S,\xi}}e^{i\alpha_\xi}$ and $\widehat{\tilde{\1}_T}(\xi)/\sqrt m=\sqrt{W_{T,\xi}}e^{i\beta_\xi}$ (oriented so $\mathbb{E}[h_2\tilde{\1}_T]\ge0$). Then:
 \begin{equation}\label{eq:pd4_nuclear}
-\frac{1}{m}\|U^2 - C_S^2\|_{S_1} \le \sqrt{\mathcal{D}_k(\omega)\bigl(4 - \mathcal{D}_k(\omega)\bigr)},
+\frac{1}{m}\|U^2-C_S^2\|_{S_1}\le\sqrt{\mathcal{D}_k(\omega)\bigl(4-\mathcal{D}_k(\omega)\bigr)},
 \end{equation}
 and moreover
 \begin{equation}\label{eq:pd4_reverse}
-\mathcal{J}_{\mathrm{PD}}(\omega; k)
-\ge \mathcal{A}(S) + \frac{1}{2}\mathcal{A}(T)
-+ \frac{1}{m}\sum_{\xi=1}^{m-1}\frac{2\sqrt{Z_{S,\xi} W_{T,\xi}}}{\sqrt{Z_{S,\xi}} + 2\sqrt{W_{T,\xi}}}\sin^2\!\left(\frac{\beta_\xi - 2\alpha_\xi}{2}\right) - \frac{1}{2m},
+\mathcal{J}_{\mathrm{PD}}(\omega;k)
+\ge\mathcal{A}(S)+\frac{1}{2}\mathcal{A}(T)
++\frac{1}{m}\sum_{\xi=1}^{m-1}\frac{2\sqrt{Z_{S,\xi}W_{T,\xi}}}{\sqrt{Z_{S,\xi}}+2\sqrt{W_{T,\xi}}}\sin^2\!\left(\frac{\beta_\xi-2\alpha_\xi}{2}\right)-\frac{1}{2m},
 \end{equation}
-where $\mathcal{A}(S) := \frac{1}{m}\sum_{\xi=1}^{m-1}(\sqrt{Z_{S,\xi}} - 1)^2$ and $\mathcal{A}(T) := \frac{1}{m}\sum_{\xi=1}^{m-1}(\sqrt{W_{T,\xi}} - 1)^2$. In particular, no sequence $\omega^{(m)} \in (S^1)^{(m-1)/2}$ can satisfy $\mathcal{J}_{\mathrm{PD}}(\omega^{(m)}; \lfloor\sqrt{\mu m}\rfloor) \to 0$ unless its rounded $0$-$1$ projections $(S_m, T_m)$ form an asymptotically flat pair of almost-difference sets ($\mathcal{A}(S_m), \mathcal{A}(T_m) \to 0$) with non-local phase-doubling alignment $\beta_\xi \approx 2\alpha_\xi$.
+where $\mathcal{A}(S):=\frac{1}{m}\sum_{\xi=1}^{m-1}(\sqrt{Z_{S,\xi}}-1)^2$ and $\mathcal{A}(T):=\frac{1}{m}\sum_{\xi=1}^{m-1}(\sqrt{W_{T,\xi}}-1)^2$. In particular, no sequence $\omega^{(m)}\in(S^1)^{(m-1)/2}$ can satisfy $\mathcal{J}_{\mathrm{PD}}(\omega^{(m)};\lfloor\sqrt{\mu m}\rfloor)\to0$ unless its rounded $0$-$1$ projections $(S_m,T_m)$ form an asymptotically flat pair of almost-difference sets ($\mathcal{A}(S_m),\mathcal{A}(T_m)\to0$) with non-local phase-doubling alignment $\beta_\xi\approx2\alpha_\xi$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Part~\textup{(a)} follows from the Carath\'eodory--Toeplitz theorem and the fact that both $\mathcal{D}_k$ and $\mathcal{D}_{\mathrm{bin}}$ are constants minus suprema of affine/convex functionals. For~\eqref{eq:pd4_nuclear}, $U^2 - C_S^2 = U(U - C_S) + (U - C_S)C_S$ and Schatten--H\"older give $\frac{1}{m}\|U^2 - C_S^2\|_{S_1} = \frac{1}{m}\sum_{\xi=1}^{m-1}|\omega_\xi^2 - Z_{S,\xi}e^{2i\alpha_\xi}| \le (\frac{1}{m}\sum|\omega_\xi - \sqrt{Z_{S,\xi}}e^{i\alpha_\xi}|^2)^{1/2}(\frac{1}{m}\sum|\omega_\xi + \sqrt{Z_{S,\xi}}e^{i\alpha_\xi}|^2)^{1/2} = \sqrt{\mathcal{D}_k(\omega)(4 - \mathcal{D}_k(\omega))}$.
+Part~\textup{(a)} follows from the Carath\'eodory--Toeplitz theorem and the fact that $\widetilde{\mathcal{J}}_{\mathrm{PD}}$ is a constant minus a sum of two convex functions (the Ky Fan top-$k$ sum is a maximum of linear functionals in $z_1$, and $\max_T(\mathbb{E}[h_2\tilde{\1}_T])^2$ is a maximum of convex quadratics in $z_2$). On the phase torus, $\mathbb{E}[h_1^2]=\mathbb{E}[h_2^2]=1-1/m$, so $\widetilde{\mathcal{J}}_{\mathrm{PD}}(\omega,\omega^2;k)=\mathcal{J}_{\mathrm{PD}}(\omega;k)$. For~\eqref{eq:pd4_nuclear}, $U^2-C_S^2=U(U-C_S)+(U-C_S)C_S$ and Schatten--H\"older give $\frac{1}{m}\|U^2-C_S^2\|_{S_1}=\frac{1}{m}\sum_{\xi=1}^{m-1}|\omega_\xi^2-Z_{S,\xi}e^{2i\alpha_\xi}|\le(\frac{1}{m}\sum|\omega_\xi-\sqrt{Z_{S,\xi}}e^{i\alpha_\xi}|^2)^{1/2}(\frac{1}{m}\sum|\omega_\xi+\sqrt{Z_{S,\xi}}e^{i\alpha_\xi}|^2)^{1/2}=\sqrt{\mathcal{D}_k(\omega)(4-\mathcal{D}_k(\omega))}$.
 
-For~\eqref{eq:pd4_reverse}, write $r_{1,\xi} := \sqrt{Z_{S,\xi}}$, $r_{2,\xi} := \sqrt{W_{T,\xi}}$, $c_1 := \frac{1}{m}\sum_{\xi=1}^{m-1} r_{1,\xi}\cos(\theta_\xi - \alpha_\xi)$, and $c_2 := \frac{1}{m}\sum_{\xi=1}^{m-1} r_{2,\xi}\cos(2\theta_\xi - \beta_\xi) \in [0, 1)$. Then $\mathcal{D}_k(\omega) = \mathcal{A}(S) + \frac{4}{m}\sum_{\xi=1}^{m-1} r_{1,\xi}\sin^2\frac{\theta_\xi - \alpha_\xi}{2}$, while $1 - c_2^2 \ge 1 - c_2$ yields $\mathcal{D}_{\mathrm{bin}}(\omega^2) \ge \frac{1}{2}\mathcal{A}(T) - \frac{1}{2m} + \frac{2}{m}\sum_{\xi=1}^{m-1} r_{2,\xi}\sin^2(\theta_\xi - \frac{\beta_\xi}{2})$. Setting $\phi := \theta_\xi - \alpha_\xi$, $\Delta := \beta_\xi - 2\alpha_\xi$, $u := |\sin(\phi/2)|$, and $v := |\sin(\phi - \Delta/2)|$, we have $|\sin(\Delta/2)| = |\sin(\phi - (\phi - \Delta/2))| \le |\sin\phi| + v \le 2u + v$. Applying the exact algebraic identity
+For~\eqref{eq:pd4_reverse}, write $r_{1,\xi}:=\sqrt{Z_{S,\xi}}$, $r_{2,\xi}:=\sqrt{W_{T,\xi}}$, $c_1:=\frac{1}{m}\sum_{\xi=1}^{m-1}r_{1,\xi}\cos(\theta_\xi-\alpha_\xi)$, and $c_2:=\frac{1}{m}\sum_{\xi=1}^{m-1}r_{2,\xi}\cos(2\theta_\xi-\beta_\xi)\in[0,1)$. Then $\mathcal{D}_k(\omega)=\mathcal{A}(S)+\frac{4}{m}\sum_{\xi=1}^{m-1}r_{1,\xi}\sin^2\frac{\theta_\xi-\alpha_\xi}{2}$, while $1-c_2^2\ge1-c_2$ yields $\mathcal{D}_{\mathrm{bin}}(\omega^2)\ge\frac{1}{2}\mathcal{A}(T)-\frac{1}{2m}+\frac{2}{m}\sum_{\xi=1}^{m-1}r_{2,\xi}\sin^2(\theta_\xi-\frac{\beta_\xi}{2})$. Setting $\phi:=\theta_\xi-\alpha_\xi$, $\Delta:=\beta_\xi-2\alpha_\xi$, $u:=|\sin(\phi/2)|$, and $v:=|\sin(\phi-\Delta/2)|$, we have $|\sin(\Delta/2)|=|\sin(\phi-(\phi-\Delta/2))|\le|\sin\phi|+v\le 2u+v$. Applying the exact algebraic identity
 \[
-4 r_1 u^2 + 2 r_2 v^2 - \frac{2 r_1 r_2}{r_1 + 2 r_2}(2u + v)^2 = \frac{4(r_1 u - r_2 v)^2}{r_1 + 2 r_2} \ge 0
+4r_1u^2+2r_2v^2-\frac{2r_1r_2}{r_1+2r_2}(2u+v)^2=\frac{4(r_1u-r_2v)^2}{r_1+2r_2}\ge0
 \]
-termwise for each $\xi = 1, \dots, m - 1$ establishes~\eqref{eq:pd4_reverse}.
+termwise for each $\xi=1,\dots,m-1$ establishes~\eqref{eq:pd4_reverse}.
 \end{proof}
 
 \begin{remark}[No Barrier \#15 under Singer sign-modulations, product phases, or torus MM]
 \label{rem:no_b15}
-Testing for a pure-phase Barrier \#15 breaking $C_{\mathrm{PD}} \approx 0.135136$ on $(S^1)^{(m-1)/2}$ confirms Theorem~\ref{thm:pd4}\textup{(b)}: \textup{(i)} every shift-filter sign modulation $\omega_\xi = s(2\pi\xi/m)\omega_{D,\xi}$ ($s \in \{-1,+1\}$ even, forcing $\mathcal{D}_{\mathrm{bin}}(\omega^2) \to 0$) satisfies $\mathcal{D}_k(\omega) \ge 2 - \frac{2}{3\sqrt{3}} - \frac{4}{\pi} \approx 0.34186$ at $\mu = 3$ and $\ge 0.34601$ at $\mu = 4$ (and $\ge 2 - \sqrt{2} \approx 0.58579$ for odd $s_\xi = \pm i$); \textup{(ii)} product phases on odd composites $M = t m'$ ($t \in \{3,\dots,15\}$ and exact difference sets $(11,6,3), (15,7,3), (19,9,4)$) all satisfy $\mathcal{J}_{\mathrm{PD}} \ge 0.416$; and \textup{(iii)} decoupled exact Majorization--Minimization on $(S^1)^{(m-1)/2}$ ($m = 31,\dots,307$, $\mu \in [3.2, 4.0]$) yields $\min \mathcal{J}_{\mathrm{PD}}$ rising monotonically from $0.303$ ($m = 31$) to $0.447$ ($m = 307$). Consequently, proving $R_{2,m} \ge 8$ for large odd $m$ is now cleanly equivalent to ruling out coupled $(S, T)$ almost-difference pairs with $|S| = \lfloor\sqrt{\mu m}\rfloor$ ($\mu \in [3, 4]$) and phase-doubling alignment $\beta_\xi \approx 2\alpha_\xi$ in~\eqref{eq:pd4_reverse}.
+Testing for a pure-phase Barrier \#15 breaking $C_{\mathrm{PD}}\approx 0.135136$ on $(S^1)^{(m-1)/2}$ confirms Theorem~\ref{thm:pd4}\textup{(b)}: \textup{(i)}~every shift-filter sign modulation $\omega_\xi=s(2\pi\xi/m)\omega_{D,\xi}$ ($s\in\{-1,+1\}$ even, forcing $\mathcal{D}_{\mathrm{bin}}(\omega^2)\to0$) satisfies $\mathcal{D}_k(\omega)\ge 2-\frac{2}{3\sqrt3}-\frac{4}{\pi}\approx 0.34186$ at $\mu=3$ and $\ge 0.34601$ at $\mu=4$ (and $\ge 2-\sqrt2\approx 0.58579$ for odd $s_\xi=\pm i$); \textup{(ii)}~product phases on odd composites $M=tm'$ ($t\in\{3,\dots,15\}$ and exact difference sets $(11,6,3),(15,7,3),(19,9,4)$) all satisfy $\mathcal{J}_{\mathrm{PD}}\ge 0.416$; and \textup{(iii)}~decoupled exact Majorization--Minimization on $(S^1)^{(m-1)/2}$ ($m=31,\dots,307$, $\mu\in[3.2,4.0]$) yields $\min\mathcal{J}_{\mathrm{PD}}$ rising monotonically from $0.303$ ($m=31$) to $0.447$ ($m=307$). Proving $R_m\ge8$ for large odd $m$ is thus cleanly equivalent to ruling out coupled $(S,T)$ almost-difference pairs with $|S|=\lfloor\sqrt{\mu m}\rfloor$ ($\mu\in[3,4]$) and phase-doubling alignment $\beta_\xi\approx2\alpha_\xi$ in~\eqref{eq:pd4_reverse}.
 \end{remark}
 
-\section{Explicit witnesses and the threshold \texorpdfstring{$m_0\ge132$}{m0>=132}}
+\section{Explicit witnesses and the thresholds \texorpdfstring{$m_0\ge186$}{m0>=186} and \texorpdfstring{$m_0^{\mathrm{prime}}\ge152$}{m0prime>=152}}
 \label{sec:witnesses}
+
+Combining multiplicative subgroup invariance under subgroups $H\le(\Z/m\Z)^\times$ with $-1\notin H$ (both odd-order subgroups in primes and even-order subgroups avoiding $-1$ in composites) with vectorized AVX2 local search and $2$-swap polishing yields explicit $1\le r_A\le7$ bases far past the previous $m=131$ barrier, as well as exact $R_m=6$ bases up to $m=133$ (composite) and $m=127$ (prime).
 
 \begin{table}[tbp]
 \centering
 \small
-\begin{tabular}{rcccc}
+\begin{tabular}{rlccccr}
 \toprule
-$m$ & $k$ & $\mu=k^2/m$ & range of $r_A$ & $\|E\|_2^2=4|S_4|+k$ \\
+$m$ & type / stabilizer & $k$ & $\mu=k^2/m$ & range of $r_A$ & $\|E\|_2^2=4|S_4|+k$ & $\operatorname{Var}(Z)$ \\
 \midrule
-$13$  & $5$  & $1.9231$ & $[1,5]$ & $5$ \\
-$19$  & $6$  & $1.8947$ & $[1,6]$ & $6$ \\
-$23$  & $8$  & $2.7826$ & $[1,7]$ & $20$ \\
-$65$  & $14$ & $3.0154$ & $[1,6]$ & $62$ \\
-$81$  & $17$ & $3.5679$ & $[1,7]$ & $101$ \\
-$89$  & $18$ & $3.6404$ & $[1,7]$ & $98$ \\
-$91$  & $18$ & $3.5604$ & $[1,7]$ & $106$ \\
-$101$ & $19$ & $3.5743$ & $[1,7]$ & $111$ \\
-$113$ & $20$ & $3.5398$ & $[1,7]$ & $92$ \\
-$115$ & $21$ & $3.8348$ & $[1,7]$ & $105$ \\
-$119$ & $21$ & $3.7059$ & $[1,7]$ & $141$ \\
-$123$ & $21$ & $3.5854$ & $[1,7]$ & $153$ \\
-$127$ & $21$ & $3.4724$ & $[1,7]$ & $129$ \\
-$129$ & $22$ & $3.7519$ & $[1,7]$ & $138$ \\
-$131$ & $22$ & $3.6947$ & $[1,7]$ & $150$ \\
+$13$  & prime & $5$  & $1.9231$ & $[1,5]$ & $5$ & --- \\
+$19$  & prime & $6$  & $1.8947$ & $[1,6]$ & $6$ & --- \\
+$23$  & prime & $8$  & $2.7826$ & $[1,7]$ & $20$ & --- \\
+$65$  & $5\cdot 13$ & $14$ & $3.0154$ & $[1,6]$ & $62$ & --- \\
+$81$  & $3^4$ & $17$ & $3.5679$ & $[1,7]$ & $101$ & --- \\
+$89$  & prime & $18$ & $3.6404$ & $[1,7]$ & $98$ & --- \\
+$91$  & $7\cdot 13$ & $18$ & $3.5604$ & $[1,7]$ & $106$ & --- \\
+$101$ & prime & $19$ & $3.5743$ & $[1,7]$ & $111$ & $0.2136$ \\
+$103$ & prime, $(\F_{103}^\times)^6$ ($|H|=17$) & $18$ & $3.1456$ & $[1,6]$ & $154$ & $0.2119$ \\
+$113$ & prime & $20$ & $3.5398$ & $[1,7]$ & $92$ & --- \\
+$115$ & $5\cdot 23$ & $21$ & $3.8348$ & $[1,7]$ & $105$ & --- \\
+$119$ & $7\cdot 17$ & $21$ & $3.7059$ & $[1,7]$ & $141$ & --- \\
+$123$ & $3\cdot 41$ & $21$ & $3.5854$ & $[1,7]$ & $153$ & --- \\
+$127$ & prime, $\langle 19\rangle$ ($|H|=3$) & $22$ & $3.8110$ & $[1,6]$ & $118$ & $0.1833$ \\
+$129$ & $3\cdot 43$ & $22$ & $3.7519$ & $[1,7]$ & $138$ & --- \\
+$131$ & prime & $22$ & $3.6947$ & $[1,7]$ & $150$ & $0.1751$ \\
+$133$ & $7\cdot 19$, $\langle 4\rangle$ ($|H|=9$) & $22$ & $3.6391$ & $[1,6]$ & $58$ & $0.1686$ \\
+$139$ & prime, $\langle 42\rangle$ ($|H|=3$) & $22$ & $3.4820$ & $[1,7]$ & $142$ & $0.1900$ \\
+$151$ & prime, $(\F_{151}^\times)^6$ ($|H|=25$) & $26$ & $4.4768$ & $[1,7]$ & $126$ & $0.1986$ \\
+$171$ & $9\cdot 19$, $\langle 26\rangle$ ($|H|=6$) & $25$ & $3.6550$ & $[1,7]$ & $137$ & $0.2355$ \\
+$185$ & $5\cdot 37$, $\langle 14\rangle$ ($|H|=12$) & $26$ & $3.6541$ & $[1,7]$ & $170$ & $0.1574$ \\
 \bottomrule
 \end{tabular}
-\caption{Explicit bases with $1\le r_A\le7$. The last column is the exact error norm of
-Corollary~\ref{cor:norm}.}
+\caption{Explicit bases with $1\le r_A\le7$ (including exact $R_m=6$ witnesses at $m=65,103,127,133$). The error norm $\|E\|_2^2=4|S_4|+k$ is verified against Corollary~\ref{cor:norm}.}
 \label{tab:witnesses}
 \end{table}
 
-The witness sets are:
+The witness sets through $m=131$ (with $m=127$ upgraded to the $R_{127}=6$ witness, and the new witnesses at $m=103,133,139,151,171,185$) are:
 \begin{align*}
 m=13:\quad &\{0,1,5,8,12\},\\
 m=19:\quad &\{0,6,8,14,15,18\},\\
@@ -452,115 +419,69 @@ m=65:\quad &\{3,4,12,24,29,31,39,42,43,45,48,52,61,63\},\\
 m=81:\quad &\{0,1,2,4,6,12,23,24,29,32,39,44,48,61,68,69,79\},\\
 m=89:\quad &\{5,9,12,13,17,25,27,38,44,45,48,53,54,55,57,68,79,82\},\\
 m=91:\quad &\{3,4,7,10,12,13,16,22,24,30,40,43,47,54,65,66,70,81\},\\
-m=101:\quad &\{1,12,13,15,17,23,28,30,31,51,54,58,\\
-&\qquad 63,70,71,80,89,95,96\},\\
-m=113:\quad &\{0,1,4,9,15,16,20,21,38,41,43,60,\\
-&\qquad 70,73,81,89,91,98,100,104\},\\
-m=115:\quad &\{10,11,17,22,28,32,50,58,67,69,72,\\
-&\qquad 74,75,78,81,82,98,99,101,110,111\},\\
-m=119:\quad &\{4,11,16,23,30,33,35,36,38,42,51,\\
-&\qquad 52,68,76,79,81,88,92,96,102,112\},\\
-m=123:\quad &\{5,7,8,10,17,18,25,31,36,40,42,\\
-&\qquad 56,59,61,63,71,83,89,99,103,104\},\\
-m=127:\quad &\{1,20,28,29,35,39,53,56,57,61,62,\\
-&\qquad 73,75,76,78,86,93,105,117,121,126\},\\
-m=129:\quad &\{0,3,6,13,18,28,30,31,36,42,44,\\
-&\qquad 61,63,65,72,74,79,106,120,121,125,126\},\\
-m=131:\quad &\{2,3,6,7,9,16,33,54,56,59,60,\\
-&\qquad 67,76,90,92,98,100,105,110,119,122,129\}.
+m=101:\quad &\{1,12,13,15,17,23,28,30,31,51,54,58,63,70,71,80,89,95,96\},\\
+m=103:\quad &\{0\}\cup(\F_{103}^\times)^6=\{0,1,8,9,13,14,23,30,34,61,64,66,72,76,79,81,93,100\},\\
+m=113:\quad &\{0,1,4,9,15,16,20,21,38,41,43,60,70,73,81,89,91,98,100,104\},\\
+m=115:\quad &\{10,11,17,22,28,32,50,58,67,69,72,74,75,78,81,82,98,99,101,110,111\},\\
+m=119:\quad &\{4,11,16,23,30,33,35,36,38,42,51,52,68,76,79,81,88,92,96,102,112\},\\
+m=123:\quad &\{5,7,8,10,17,18,25,31,36,40,42,56,59,61,63,71,83,89,99,103,104\},\\
+m=127:\quad &\{0,2,8,13,25,29,38,39,43,45,46,55,87,93,94,96,106,109,112,116,120,121\},\\
+m=129:\quad &\{0,3,6,13,18,28,30,31,36,42,44,61,63,65,72,74,79,106,120,121,125,126\},\\
+m=131:\quad &\{2,3,6,7,9,16,33,54,56,59,60,67,76,90,92,98,100,105,110,119,122,129\},\\
+m=133:\quad &\{0,1,4,5,16,19,20,25,38,54,64,66,76,80,83,93,100,101,106,123,125,131\},\\
+m=139:\quad &\{0,2,12,18,21,40,48,49,53,55,56,60,61,70,84,86,87,94,112,117,128,137\},\\
+m=151:\quad &\{0\}\cup(\F_{151}^\times)^6=\{0,1,8,9,19,20,29,44,50,59,64,68,72,78,81,84,86,\\
+&\qquad\qquad\qquad\qquad\quad 91,94,98,110,123,124,125,127,148\},\\
+m=171:\quad &\{1,3,9,19,21,26,29,33,34,38,60,63,64,70,78,99,110,124,125,133,134,146,147,152,163\},\\
+m=185:\quad &H\cup 2H\cup\{74,111\}=\{1,2,11,14,17,22,26,28,29,36,52,53,57,58,72,\\
+&\qquad\qquad\qquad\qquad\quad 74,83,101,111,119,121,123,134,154,173,179\}\quad(H=\langle 14\rangle).
 \end{align*}
 
 \begin{proposition}\label{prop:witnesses}
-For every pair $(m,A)$ in Table~\ref{tab:witnesses}, the set $A$ is a basis of
-$\Z/m\Z$ with $1\le r_A\le7$. Consequently
-\begin{align*}
-  R_{13}\le5,\quad R_{19}\le6,\quad R_{23}\le7,\quad R_{81}\le7,\quad R_{89}\le7,\quad R_{91}\le7,\quad R_{101}\le7,\\
-  R_{113}\le7,\quad R_{115}\le7,\quad R_{119}\le7,\quad R_{123}\le7,\quad R_{127}\le7,\quad R_{129}\le7,\quad R_{131}\le7 .
-\end{align*}
-Since $R_m\ge6$ for $m\ge36$ by \cite{SandorYang2017}, the $m=65$ witness gives
-$R_{65}=6$.
+For every pair $(m,A)$ in Table~\ref{tab:witnesses}, $A$ is a basis of $\Z/m\Z$ with $1\le r_A\le7$. In particular:
+\begin{enumerate}
+\item[\textup{(a)}] $R_{185}\le7$, $R_{171}\le7$, and for primes $R_{151}\le7$, $R_{139}\le7$;
+\item[\textup{(b)}] combined with $R_m\ge6$ for $m\ge36$~\cite{SandorYang2017}, we have exact values $R_{65}=R_{103}=R_{127}=R_{133}=6$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Direct computation: in each case $A+A=\Z/m\Z$ and the listed range of $r_A$ is attained.
-The identity of Theorem~\ref{thm:identity} and the norm formula \eqref{eq:norm} were also
-verified on each witness; see \texttt{verify\_barriers.py}.
+Direct exact convolution confirms $A+A=\Z/m\Z$, the listed ranges of $r_A$, Theorem~\ref{thm:identity}, and Corollary~\ref{cor:norm} on every witness; see \texttt{verify\_barriers.py}. For $m=185=5\cdot 37$, $14$ has order $2\pmod 5$ ($14\equiv-1$) and order $12\pmod{37}$ ($v_2(2)=1\ne v_2(12)=2$), so $-1\notin H=\langle 14\rangle$ despite $|H|=12$ being even; the zero-divisor orbit $\{74,111\}=37\cdot\{\pm2\}$ covers $n=0$ with $r_A(0)=2$ without $0\in A$. For $m=151$, $A_{151}=\{0\}\cup(\F_{151}^\times)^6$ has representation counts $\{1:1,\,2:50,\,4:25,\,6:50,\,7:25\}$ ($|S_3\cup S_5|=0$, $d_{\mathrm{pen}}=200$), illustrating the $O(m^{-1/2})$ excess above $\mu=4$ in Corollary~\ref{cor:E2}.
 \end{proof}
 
 \begin{corollary}\label{cor:m0}
-$R_{129}\le7$ and $R_{131}\le7$. Hence any assertion of the form
-\[
-  R_m\ge8\quad\text{for all }m\ge m_0
-\]
-requires $m_0\ge132$.
+Any assertion ``$R_m\ge8$ for all $m\ge m_0$'' requires $m_0\ge186$; restricted to prime moduli $p\ge m_0^{\mathrm{prime}}$, it requires $m_0^{\mathrm{prime}}\ge152$. Moreover, $R_m\ge7$ cannot hold uniformly below $m=134$ (or prime $p=128$).
 \end{corollary}
 
-\begin{proof}
-The witnesses at $m=129$ and $m=131$ have $r_A\le7$, so $R_{129}\le7$ and $R_{131}\le7$.
-If $m_0\le131$, the assertion would include $m=129$ or $m=131$, contradicting one of
-these bounds.
-\end{proof}
-
-We emphasise that Corollary~\ref{cor:m0} is a statement about the form of the theorem,
-not about its truth: it only says that no proof can claim the bound from a threshold at
-most $131$.
-
-\begin{remark}[Pre-asymptotic scale of the $m\le131$ witnesses]
+\begin{remark}[Pre-asymptotic scale and exhaustive subgroup boundary]
 \label{rem:scale}
-The witnesses in Table~\ref{tab:witnesses} are finite, pre-asymptotic examples, and
-the searches that produced the largest ones (at $m=127$ and $m=131$) should not be
-read as tests of the asymptotic regime. Indeed, Corollary~\ref{cor:norm} gives
-$4|S_4|\le12k-12$, i.e.\ $|S_4|\le3k-3$. For the largest witness, $m=131$, $k=22$,
-this bound is $|S_4|\le(12\cdot22-12)/4=63$, so the exceptional set $S_4$ is allowed
-by the identity to occupy up to $63/131\approx48\%$ of the whole group (the actual
-witness has $|S_4|=32$, since $\|E\|_2^2=150=4|S_4|+22$); at $m=127$, $k=21$, the
-bound is likewise $60/127\approx47\%$ (actual $|S_4|=27$). Thus $O(\sqrt m)$-scale
-exceptional sets are not negligible at these moduli. Correspondingly, a relative
-fluctuation scale of order $3\sqrt{\mu/m}$, with $\mu=k^2/m$, falls below $5\%$ only
-when $3\sqrt{\mu/m}\le1/20$, i.e.\ when $m\ge3600\mu$: at $\mu=7/2$ this threshold is
-$m\ge12600$, at the $m=131$ witness value $\mu=484/131$ it is
-$m\ge1742400/131>13300$, and uniformly for $\mu\le4$ it is clean and safe to take
-$m\ge14400$. Tabu/simulated-annealing searches at $m\le131$ therefore establish only
-the empirical lower bound $m_0\ge132$ of Corollary~\ref{cor:m0}; they do not test
-whether $K=7$ bases persist into, or disappear before, the asymptotic regime
-$m\gtrsim1.26\times10^4$.
+Even at $m=185$, $k=26$, Corollary~\ref{cor:norm} permits $|S_4|\le 3k-3=75$ ($40.5\%$ of $\Z/185\Z$; actual $|S_4|=36$), and at $m=151$, $k=26$, $|S_4|\le75$ ($49.7\%$, with $\mu=4.4768>4$). The relative fluctuation scale $3\sqrt{\mu/m}$ falls below $5\%$ only for $m\ge3600\mu$ (i.e.\ $m\ge12600$ at $\mu=7/2$, $m>13150$ at the $m=185$ density $\mu=676/185$, and safely $m\ge14400$ for $\mu\le4$). Thus all witnesses up to $m=185$ remain pre-asymptotic and establish only empirical lower bounds on $m_0$.
+
+Exhaustive pruned DFS over multiplicative subgroups shows that $m=185$ is sharp within low-orbit symmetry: among all $A=\{0\}\cup H$ in primes $p\le5000$, only $p\in\{7,11,19,37,53,61,103,151\}$ satisfy $1\le r_A\le7$; and across all $3963$ cyclic subgroups with $\le46$ orbits in $m\in[186,700]$, all $2690$ two-generator non-cyclic subgroups with $\le46$ orbits in $m\in[186,650]$, and all $986$ cyclic subgroups with $\le24$ orbits in $m\in[701,1600]$, no further $1\le r_A\le7$ basis exists.
 \end{remark}
 
 \begin{remark}[Entropic first-moment threshold]
 \label{rem:entropic}
-For unordered representations the Poisson mean is $\lambda=\mu/2$ with
-$\mu=k^2/m$, and $\Pr(\mathrm{Pois}(\lambda)\in\{1,2,3\})
-=e^{-\lambda}(\lambda+\lambda^2/2+\lambda^3/6)$ attains its maximum
-$p_{\max}\approx0.72603$ at $\lambda^3=6$, i.e.\ $\lambda=6^{1/3}\approx1.81712$
-(log-derivative $-1+(1+\lambda+\lambda^2/2)/(\lambda+\lambda^2/2+\lambda^3/6)$,
-equivalently $f'(\lambda)=e^{-\lambda}(1-\lambda^3/6)$; certified in
-\texttt{mpmath.iv} at $40$~dps by \texttt{[entropic]} in
-\texttt{verify\_barriers.py}). With $\mu=2\cdot6^{1/3}$ and
-$k=\lfloor\sqrt{\mu m}\rfloor$ ($k=35$ for $340\le m\le350$),
-$\log\binom{m}{k}+m\log p_{\max}$ is positive at $m=345$ and negative at
-$m=346$ and $350$, so first-moment counting does not exclude
-$\{1,\dots,7\}$-representations below this bracket (witness searches at
-$m\sim131$ do not test the regime) and the heuristic closes above it;
-this is not a proof of $R_{2,m}\ge8$.
+For unordered representations the Poisson mean is $\lambda=\mu/2$ with $\mu=k^2/m$, and $\Pr(\mathrm{Pois}(\lambda)\in\{1,2,3\})=e^{-\lambda}(\lambda+\lambda^2/2+\lambda^3/6)$ attains its maximum $p_{\max}\approx0.72603$ at $\lambda=6^{1/3}\approx1.81712$ (certified in \texttt{mpmath.iv} at $40$~dps by \texttt{[entropic]} in \texttt{verify\_barriers.py}). With $\mu=2\cdot6^{1/3}$ and $k=\lfloor\sqrt{\mu m}\rfloor$ ($k=35$ for $340\le m\le350$), $\log\binom{m}{k}+m\log p_{\max}$ is positive at $m=345$ and negative at $m=346$ and $350$, so first-moment counting does not exclude $\{1,\dots,7\}$-bases below $m=345$ (in particular, all witnesses up to $m=185$ lie well inside the entropically feasible region).
 \end{remark}
 
 \section{Reproducibility}\label{sec:repro}
 
-The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces the exact identity of Theorem~\ref{thm:identity} and the norm formula \eqref{eq:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, and on each witness of Table~\ref{tab:witnesses}. It also checks the basis property and the range of $r_A$ for the witnesses, together with the finite configurations underlying Table~\ref{tab:barriers} (Paley, lifted Singer, mod-$4$, Rademacher, and entropy) and the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale}, together with the \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4. Detailed derivations of the barrier configurations are recorded in the full version, preserved in the git history prior to commit $5850f91$.
+The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, audits every witness in Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, and $R_{127}=R_{133}=6$), checks the finite configurations behind Table~\ref{tab:barriers}, and verifies the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale} and the $40$-digit \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4.
+
+\section*{AI Declaration}
+The author used the generative AI system Gemini as a research assistant
+during the development of this work---specifically for exploring phase-doubling
+and Toeplitz duality arguments, drafting the verification scripts and C
+witness-search routines, and polishing the LaTeX exposition. All mathematical
+arguments, witnesses, computations, references, and final text were reviewed by
+the author, who takes full responsibility for the entire manuscript.
 
 \appendix
 
 \section{The Singer difference set at \texorpdfstring{$q=11$}{q=11}}\label{app:singer}
 
-For completeness we record how the Singer difference set $D$ of Remark~\ref{rem:singer} is obtained.
-Let $\F_{11^3}=\F_{11}[x]/(x^3+2x+2)$ and let $\alpha=x^{10}$, an element of order
-$133$. The trace $\operatorname{Tr}(z)=z+z^{11}+z^{121}$ maps $\F_{11^3}$ onto
-$\F_{11}$, and
-\[
-  D=\{i\in\{0,\dots,132\}:\operatorname{Tr}(\alpha^i)=0\}.
-\]
-This gives the twelve residues displayed in Remark~\ref{rem:singer}, and the
-difference property $\delta_D(h)=1$ for all $h\ne0$ is checked directly.
+For completeness we record how the Singer difference set $D$ of Remark~\ref{rem:singer} is obtained. Let $\F_{11^3}=\F_{11}[x]/(x^3+2x+2)$ and let $\alpha=x^{10}$, an element of order $133$. The trace $\operatorname{Tr}(z)=z+z^{11}+z^{121}$ maps $\F_{11^3}$ onto $\F_{11}$, and $D=\{i\in\{0,\dots,132\}:\operatorname{Tr}(\alpha^i)=0\}$ gives the twelve residues displayed in Remark~\ref{rem:singer}, with $\delta_D(h)=1$ for all $h\ne0$.
 
 \begin{thebibliography}{9}
 
@@ -569,15 +490,10 @@ Y.~Ding, Y.-C.~Sun, and L.~Zhao,
 \emph{An improved upper bound on the Ruzsa number},
 arXiv:2607.06167 (2026).
 
-\bibitem{Ruzsa1990}
-I.~Z.~Ruzsa,
-\emph{A just basis},
-Monatsh. Math. \textbf{109} (1990), no.~2, 145--151.
-
 \bibitem{SandorYang2017}
 C.~S\'andor and Q.-H.~Yang,
 \emph{A lower bound of Ruzsa's number related to the Erd\H{o}s--Tur\'an conjecture},
-Acta Arith. \textbf{180} (2017), no.~2, 161--169.
+Acta Arith.\ \textbf{180} (2017), no.~2, 161--169.
 
 \end{thebibliography}
 
