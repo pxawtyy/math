@@ -2215,6 +2215,470 @@ without floating-point arithmetic in
 \texttt{Erdos28/certificates/verify\_m17\_rank.py}).
 \end{remark}
 
+\subsection{Local moment rigidity and binary weight-one masks of period four (Theorem~M18)}
+\label{subsec:m18}
+
+Let $M = 2m \ge 4$, let $p > M$ be prime, $k = \overline{\mathbb{F}}_p$, and
+suppose that $\varepsilon \in \{0,1\}^M$ is a binary mask of weight one
+supported at a single index $r \in \mathbb{Z}/M\mathbb{Z}$ ($\varepsilon_r = 1$,
+$\varepsilon_j = 0$ for $j \ne r$). Put
+\[
+  W(x) := \frac{1}{M}\sum_{j=0}^{M-1} \xi^{-rj} f(\xi^j x),
+  \qquad
+  y_j(x) := \xi^{-rj} f(\xi^j x),
+  \qquad
+  U_j(x) := \xi^{-2rj} R(\xi^j x),
+\]
+where $R(x) = \frac{c}{1-x} + P(x)$ ($c \in k^\times$, $P \in k[x]$) as
+in~\eqref{eq:R}. Then
+\begin{equation}\label{eq:m18_system}
+  y_j(x)^2 = U_j(x) - W(x^2) \quad (0 \le j < M),
+  \qquad
+  M W(x) = \sum_{j=0}^{M-1} y_j(x).
+\end{equation}
+For $1 \le j < M$, set $u_j := U_j(1) \in k$.
+
+\begin{lemma}[Local expansion at the forcing pole]
+\label{lem:m18_expansion}
+Suppose that $f \in k[[x]]$ is algebraic over $K = k(x)$. Fix an extension $v$
+of the valuation at $x = 1$ to an algebraic closure $\overline{K}$, choose $q$
+with $q^4 = 1 - x$, and normalize by $v(q) = 1$. Write
+$W_t := W(x^{2^t})$ and $y_{j,t} := y_j(x^{2^t})$. Then for every $t \ge 0$,
+there exist constants $L_t, A_t, B_t, C_t, D_t \in k$ with
+$L_t A_t B_t D_t \ne 0$ and signs $\delta_{j,t} \in \{\pm 1\}$ ($1 \le j < M$)
+such that
+\[
+  W_t = A_t q^{-2} + B_t q^{-1} + C_t + O(q),
+\]
+where
+\begin{align}
+  L_t^2 &= c\,2^{-t},
+  & A_t &= \frac{L_t}{M},
+  \label{eq:m18_A}\\
+  D_t^2 &= -A_{t+1},
+  & B_t &= \frac{S_t D_t}{M},
+  \label{eq:m18_B}\\
+  C_t &= -\frac{A_{t+1}}{2ML_t} + \frac{B_t B_{t+1}}{2A_{t+1}},
+  & S_t &= \sum_{j=1}^{M-1} \delta_{j,t}.
+  \label{eq:m18_C}
+\end{align}
+Here $O(q^a)$ denotes an element of valuation at least $a$.
+\end{lemma}
+
+\begin{proof}
+Since $f$ is algebraic over $K$, the twists $y_{j,t}$ satisfy fixed algebraic
+equations over $k(x^{2^t})$ evaluated at the same center $x^{2^t} = 1$, and
+$x \mapsto x^{2^t}$ is unramified there ($p \ne 2$). Hence the pole orders of
+all $y_{j,t}$ are uniformly bounded over $t \ge 0$. Because
+$U_0(x^{2^t}) = c\,2^{-t} q^{-4} + O(1)$ and $U_j(x^{2^t}) = u_j + O(q^4)$ for
+$j \ne 0$, the contraction inequality $P_t \le \frac12\max\{4, P_{t+1}\}$ on
+$P_t := \max_j \{0, -v(y_{j,t})\}$ yields $P_t \le 2$ for every $t \ge 0$, and
+hence $v(y_{0,t}) = -2$ and $v(y_{j,t}) \ge -1$ for $j \ne 0$. Thus
+$y_{0,t} = L_t q^{-2} + O(1)$ ($L_t^2 = c\,2^{-t}$) and
+$W_t = A_t q^{-2} + O(q^{-1})$ with $A_t = L_t / M$.
+
+Substituting $W_{t+1} = A_{t+1} q^{-2} + O(q^{-1})$ into~\eqref{eq:m18_system}
+gives $y_{j,t} = \delta_{j,t} D_t q^{-1} + O(1)$ ($j \ne 0$) with
+$D_t^2 = -A_{t+1}$. Summing yields~\eqref{eq:m18_B}; since $M - 1$ is odd,
+$S_t$ is an odd integer with $|S_t| \le M - 1 < p$, so $B_t \ne 0$.
+
+Using $W_{t+1} = A_{t+1} q^{-2} + B_{t+1} q^{-1} + O(1)$ in~\eqref{eq:m18_system},
+squaring and factoring the difference of squares yields (without any Puiseux
+assumption)
+\[
+  y_{0,t} = L_t q^{-2} - \frac{A_{t+1}}{2L_t} + O(q),
+  \qquad
+  y_{j,t} = \delta_{j,t} D_t q^{-1} + \frac{\delta_{j,t} D_t B_{t+1}}{2A_{t+1}} + O(q)
+  \quad (j \ne 0).
+\]
+Summing over $0 \le j < M$ gives~\eqref{eq:m18_C}.
+\end{proof}
+
+\begin{theorem}[Local moment rigidity, Theorem~M18]
+\label{thm:m18_rigidity}
+Retain the preceding notation with $M = 2m \ge 4$ and $p > M$. For every
+choice of the finite sign and square-root data
+in~\eqref{eq:m18_A}--\eqref{eq:m18_C}, define the normalized moment
+\[
+  \mathcal{M}(\delta_0) := \frac{1}{S_0}\sum_{j=1}^{M-1} \delta_{j,0} u_j.
+\]
+Assume that:
+\begin{enumerate}
+\item[\rm(i)] Equality of $(A_0, B_0, C_0)$ forces equality of $(A_1, B_1)$.
+\item[\rm(ii)] For every two choices of data (unprimed and primed) satisfying
+  $(A_0, B_0, C_0) = (A'_0, B'_0, C'_0)$, $(A_1, B_1) = (A'_1, B'_1)$, and
+  $(\delta_{j,0}/S_0)_{j=1}^{M-1} \ne (\delta'_{j,0}/S'_0)_{j=1}^{M-1}$, one has
+  \begin{equation}\label{eq:m18_exclusion}
+    \mathcal{M}(\delta_0) - \mathcal{M}(\delta'_0) \ne C_1 - C'_1.
+  \end{equation}
+\end{enumerate}
+Then $f$ is transcendental over $K$, and consequently the full family
+$\{f(x^u) : u \ge 1,\ \gcd(u, 2p) = 1\}$ is algebraically independent over $K$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $f$ is algebraic over $K$, and set
+$E := K(y_0, \dots, y_{M-1})$ and $H := K(W)$. Since $1, x, \dots, x^{p-1}$
+are linearly independent over $k((x^p))$, the fields $k((x))$ and $K^{1/p}$
+are linearly disjoint over $K$, so every finite subextension of $k((x))/K$
+(in particular $E/K$ and $H/K$) is separable.
+
+Let $\iota : E \hookrightarrow \overline{K}$ be any $H$-embedding, extend it
+to an automorphism of $\overline{K}$ over $H$, and denote images under $\iota$
+by primes. Because $\iota$ fixes $K$, the transformed functions
+$(W'_t, y'_{j,t})$ satisfy the same system~\eqref{eq:m18_system} and the same
+algebraic relations over $K$ at every layer $t \ge 0$. Fix a valuation $v$
+over $x = 1$ with parameter $q$ ($q^4 = 1 - x$) and apply
+Lemma~\ref{lem:m18_expansion} to both systems. Since $W_0 = W'_0$, we have
+$(A_0, B_0, C_0) = (A'_0, B'_0, C'_0)$, hence $(A_1, B_1) = (A'_1, B'_1)$
+by~(i). Choosing the same square root $D_0 = D'_0$ of $-A_1$, equality
+$B_0 = B'_0$ forces $S_0 = S'_0$.
+
+Expanding one order further via~\eqref{eq:m18_system} gives
+\[
+  y_{0,0} = L_0 q^{-2} - \frac{A_1}{2L_0} - \frac{B_1}{2L_0} q + O(q^2),
+\]
+and for $1 \le j < M$,
+\begin{equation}\label{eq:m18_yj_order1}
+  y_{j,0}
+  = \delta_{j,0} D_0 q^{-1}
+    + \frac{\delta_{j,0} D_0 B_1}{2A_1}
+    + \delta_{j,0} D_0\left(\frac{C_1 - u_j}{2A_1} - \frac{B_1^2}{8A_1^2}\right) q
+    + O(q^2).
+\end{equation}
+The central terms agree through order $q$. Comparing coefficients of $q$ in
+$M W_0 = M W'_0$ (and dividing by $D_0 S_0 / (2A_1) \ne 0$) yields
+$\mathcal{M}(\delta_0) - \mathcal{M}(\delta'_0) = C_1 - C'_1$.
+Condition~\eqref{eq:m18_exclusion} therefore forces $\delta_{j,0} = \delta'_{j,0}$
+for all $1 \le j < M$.
+
+We next show $W_1 = W'_1$. Otherwise, subtracting~\eqref{eq:m18_system} gives
+$y_{j,0} - y'_{j,0} = -(W_1 - W'_1)/(y_{j,0} + y'_{j,0})$ (denominators are
+nonzero as all leading terms match). Summing and using $W_0 = W'_0$ yields
+\[
+  0 = \sum_{j=0}^{M-1} \frac{1}{y_{j,0} + y'_{j,0}}
+    = \frac{S_0}{2D_0} q + O(q^2)
+\]
+(the central summand has valuation $2$), contradicting $S_0 \ne 0$. Hence
+$W_1 = W'_1$, and matching leading signs give $y_{j,0} = y'_{j,0}$ for all $j$.
+Thus every $H$-embedding of $E$ is the identity; by separability, $E = H$.
+Then $\sigma(W) = R(x) - f(x)^2 \in E = H$, so $\sigma(H) \subseteq H$.
+Lemma~\ref{lem:nonram} implies that $H/K$ is unramified over $x = 1$,
+contradicting $v_{x-1}(W) = -1/2$. Transcendence follows, and
+Corollary~\ref{cor:m14_antipodal} yields full algebraic independence.
+\end{proof}
+
+\begin{corollary}[Generic polynomial forcing for binary weight-one masks]
+\label{cor:m18_generic}
+Let $M = 2m \ge 4$, let $p > M$ be a prime satisfying either
+$p \equiv 3 \pmod 4$ or $p > (M - 1)^2$, and fix $c \in k^\times$. For every
+binary mask of weight one, there exists a nonempty Zariski-open subset
+$\mathcal{U} \subseteq \mathbb{A}_k^{M-1}$ such that whenever
+$(P(\xi), P(\xi^2), \dots, P(\xi^{M-1})) \in \mathcal{U}$, every solution of
+\eqref{eq:main} with $R(x) = c/(1-x) + P(x)$ has algebraically independent
+admissible dilates $\{f(x^u) : \gcd(u, 2p) = 1\}$ over $k(x)$.
+\end{corollary}
+
+\begin{proof}
+The expansion data in Lemma~\ref{lem:m18_expansion} through $C_1$ lie in
+finite sets depending only on $c, M, p$ and the sign choices, independently
+of $P$. If $B_0 = B'_0$ and $A'_1 = -A_1$, then $S_0^2 + (S'_0)^2 = 0$ in
+$\mathbb{F}_p$. This is impossible if $p \equiv 3 \pmod 4$ (as $-1$ is a
+non-square), and also impossible if $p > (M - 1)^2$ because
+$\frac12(S_0^2 + (S'_0)^2)$ is a positive integer at most $(M - 1)^2$. Hence
+$A_1 = A'_1$, and then $C_0 = C'_0$ forces $B_1 = B'_1$, verifying
+Theorem~\ref{thm:m18_rigidity}{\rm(i)}.
+
+For each of the finitely many pairs of data with distinct normalized sign
+vectors $(\delta_{j,0}/S_0) \ne (\delta'_{j,0}/S'_0)$, failure
+of~\eqref{eq:m18_exclusion} cuts out a proper affine hyperplane in
+$(u_1, \dots, u_{M-1}) \in \mathbb{A}_k^{M-1}$. The complement of their union
+is a nonempty Zariski-open set, and the map
+$(P(\xi^j))_{j=1}^{M-1} \mapsto (u_j)_{j=1}^{M-1}$ is an invertible affine
+transformation. Theorem~\ref{thm:m18_rigidity} therefore applies.
+\end{proof}
+
+We now specialize to $M = 4$ and $R(x) = 1/(1 - x)$ ($c = 1, P = 0$) and close
+all weight-one binary masks unconditionally for every prime $p \ge 5$.
+
+\begin{lemma}[Initial data separation in characteristic five]
+\label{lem:m18_five_initial}
+Let $p = 5$, $M = 4$, $c = 1$, and choose $g \in \overline{\mathbb{F}}_5$ with
+$g^4 = 3$ ($= 1/2$ in $\mathbb{F}_5$). Then in Lemma~\ref{lem:m18_expansion},
+equality of $(A_0, B_0, C_0)$ implies equality of $(A_1, B_1, S_0)$.
+\end{lemma}
+
+\begin{proof}
+The polynomial $X^4 - 3$ is irreducible over $\mathbb{F}_5$, so
+$1, g, g^2, g^3$ form an $\mathbb{F}_5$-basis of $\mathbb{F}_{5^4}$.
+From~\eqref{eq:m18_A}--\eqref{eq:m18_B} with $c = 1$, we have
+$A_0 \in \mathbb{F}_5^\times$, $A_1 \in g^2 \mathbb{F}_5^\times$,
+$A_2 \in \mathbb{F}_5^\times$, $B_0 \in g \mathbb{F}_5^\times$, and
+$B_1 \in g^2 \mathbb{F}_5^\times$. Hence
+\[
+  C_0 = -\frac{A_1}{32 A_0} + \frac{B_0 B_1}{2 A_1}
+  \in g^2 \mathbb{F}_5 \oplus g \mathbb{F}_5.
+\]
+Equality of $C_0$ forces equality of its $g^2$- and $g$-components separately,
+determining $A_1$ and then $B_1$; fixing $D_0 = D'_0$ then determines $S_0$
+from $B_0 = S_0 D_0 / 4$ (also verified exhaustively over all $64$ initial
+fibers in \texttt{verify\_m18\_five.py}).
+\end{proof}
+
+\begin{lemma}[Global sign restriction in period four]
+\label{lem:m18_global_signs}
+Let $M = 4$, $p \ge 5$, and $R(x) = 1/(1 - x)$. Suppose that the binary mask
+has weight one and that $f$ is algebraic over $K$. Put
+$E := K(y_0, y_1, y_2, y_3)$, $H := K(W_0)$, and $H_1 := K(W_1)$. Then
+$[E : H] = [E : H_1] > 1$, the Galois group $\operatorname{Gal}(E / H_1)$
+contains simultaneous negation of $(y_0, y_1, y_2, y_3)$, and at every branch
+over $x = 1$ one has $|S_t| = 1$ for all $t \ge 0$.
+\end{lemma}
+
+\begin{proof}
+Since $H = K(W_0) \subseteq k((x))$, $x$ is not a square in $H$ by the
+$x$-adic valuation; transporting by $x \mapsto x^2$ shows that $k(x^2, W_1)$
+and $k(x)$ are linearly disjoint over $k(x^2)$, whence $[H : K] = [H_1 : K]$
+and $[E : H] = [E : H_1]$. The extension $E/H_1$ is multiquadratic. If
+$E = H_1$, then $E = H$ and $\sigma(H) \subseteq H$; since $H/K$ is separable
+(as in Theorem~\ref{thm:m18_rigidity}), Lemma~\ref{lem:nonram} would force
+$H/K$ to be unramified over $x = 1$, contradicting $v_{x-1}(W_0) = -1/2$.
+Hence $[E : H] = [E : H_1] > 1$.
+
+The rotation $x \mapsto ix$ ($i := \xi$) preserves $E$ and maps $W_1$ to
+$(-1)^r W_1$ (as $W$ is supported on $r \bmod 4$). Thus it preserves $H_1$ and
+acts by cyclic permutation on the nonzero sign group
+$\operatorname{Gal}(E/H_1) \le \mathbb{F}_2^4$. Identifying it with a nonzero
+ideal of $\mathbb{F}_2[T]/(T^4 - 1) = \mathbb{F}_2[T]/((T - 1)^4)$, every
+nonzero ideal contains $(T - 1)^3 = 1 + T + T^2 + T^3$, which is simultaneous
+negation of the four coordinates.
+
+Fix any valuation $v$ over $x = 1$, let $\iota$ be any $H$-embedding of $E$
+(extended to $\overline{K}$, images denoted by primes), and apply
+Lemma~\ref{lem:m18_expansion}. From $W_0 = W'_0$, we have
+$(A_0, B_0, C_0) = (A'_0, B'_0, C'_0)$. For $p \ge 7$, $B_0 = B'_0$ forces
+$A_1 = A'_1$ (as $S_0^2 + (S'_0)^2 \in \{2, 10, 18\}$ is prime to $p$) and
+$C_0 = C'_0$ forces $B_1 = B'_1$; for $p = 5$, this holds by
+Lemma~\ref{lem:m18_five_initial}. Choosing $D_0 = D'_0$ gives $S_0 = S'_0$.
+If $|S_0| = 3$, all three signs $\delta_{j,0}$ are forced equal to
+$\delta'_{j,0}$, and the reciprocal-sum argument of
+Theorem~\ref{thm:m18_rigidity} yields $W_1 = W'_1$ and $y_{j,0} = y'_{j,0}$
+for every $H$-embedding, contradicting $[E : H] > 1$. Thus $|S_0| = 1$.
+
+For any $t \ge 0$, pulling back $v$ via $\sigma_t(x) := x^{2^t}$ gives a
+valuation $v_t(a) := v(\sigma_t(a))$ centered at $x = 1$ with the same
+normalization ($v(x^{2^t} - 1) = v(x - 1)$ since $p \ne 2$). A parameter
+$q_t$ with $q_t^4 = 1 - x^{2^t}$ differs from $q$ by a $v$-unit, which
+rescales all noncentral leading coefficients by the same scalar and alters
+the signs at most by a common negation. Hence $|S_t| = |S_0^{(v_t)}| = 1$ for
+every $t \ge 0$.
+\end{proof}
+
+\begin{lemma}[Second-order expansion and opposite-ratio obstruction]
+\label{lem:m18_opposite_ratio}
+Assume the hypotheses of Lemma~\ref{lem:m18_global_signs} with $p \ge 7$.
+Writing $W_t = A_t q^{-2} + B_t q^{-1} + C_t + E_t q + O(q^2)$ at a branch
+over $x = 1$, for every nontrivial $H$-embedding (denoted by primes) one has
+\begin{equation}\label{eq:m18_order2}
+  E_t = -\frac{B_{t+1}}{32 A_t}
+        + B_t\left(\frac{C_{t+1} - \mathcal{M}_t}{2 A_{t+1}} - \frac{B_{t+1}^2}{8 A_{t+1}^2}\right),
+  \qquad
+  E_1 - E'_1 = \frac{A_1(C_1 - C'_1)}{4 L_0 B_0}.
+\end{equation}
+For each fixed parity of $r$, let $\mathcal{R}_p \subset k^\times$ denote the
+set of ratios $A_3 / A_2$ compatible with~\eqref{eq:m18_A}--\eqref{eq:m18_C},
+$|S_t| = 1$, $\mathcal{M}_0 - \mathcal{M}'_0 = C_1 - C'_1 \ne 0$,
+and~\eqref{eq:m18_order2}. Then
+\[
+  \mathcal{R}_p \cap (-\mathcal{R}_p) \ne \emptyset.
+\]
+\end{lemma}
+
+\begin{proof}
+Summing~\eqref{eq:m18_yj_order1} at layer $t$ (using $L_t = 4 A_t$ and
+$D_t S_t = 4 B_t$) gives the formula for $E_t$. Expanding $y_{0,0}$ and
+$y_{j,0}$ ($1 \le j \le 3$) to order $q^2$ using
+$U_0(x) = q^{-4}$ and $U_j(x) = u_j + O(q^4)$ yields
+\[
+  y_{0,0} = L_0 q^{-2} - \frac{A_1}{2L_0} - \frac{B_1}{2L_0} q
+            + \left(-\frac{C_1}{2L_0} - \frac{A_1^2}{8 L_0^3}\right) q^2 + O(q^3),
+\]
+and for $1 \le j \le 3$, writing
+$y_{j,0} = \delta_{j,0} D_0(q^{-1} + \beta_0 + \beta_{1,j} q + \beta_{2,j} q^2 + O(q^3))$
+with $\beta_0 = B_1/(2A_1)$, one gets
+$\beta_{2,j} = \frac{E_1}{2A_1} - \beta_0 \beta_{1,j}$. Since
+$D_0 \sum_{j=1}^3 \delta_{j,0} \beta_{1,j} = 4 E_0 + \frac{B_1}{2L_0}$ agrees
+for unprimed and primed expansions, subtracting $4 W_0 = 4 W'_0$ at order
+$q^2$ gives
+\[
+  0 = -\frac{C_1 - C'_1}{2L_0} + \frac{D_0 S_0}{2A_1}(E_1 - E'_1)
+    = -\frac{C_1 - C'_1}{2L_0} + \frac{2 B_0}{A_1}(E_1 - E'_1),
+\]
+proving~\eqref{eq:m18_order2}. Moreover, for $p \ge 7$ the three moments
+$\mathcal{M}(\delta_0)$ with $|S_0| = 1$ are
+$\frac12 + i, \frac12, \frac12 - i$ ($r$ even) and
+$\frac12 + i, -\frac32, \frac12 - i$ ($r$ odd), which are pairwise distinct
+(as $2i \ne 0$ and $2 \pm i \ne 0$ since $5 \nmid p$); hence any nontrivial
+$H$-embedding has $\mathcal{M}_0 \ne \mathcal{M}'_0$ (otherwise $\delta_0 = \delta'_0$,
+contradicting the reciprocal-sum argument). Thus $\rho := A_3 / A_2 \in \mathcal{R}_p$.
+
+To realize $-\rho \in \mathcal{R}_p$, put $E^{(2)} := \sigma^2(E)$ and
+$H_1^{(2)} := \sigma^2(H_1)$. Transporting the simultaneous negation of
+Lemma~\ref{lem:m18_global_signs} through $\sigma^2$ gives
+$\tau \in \operatorname{Gal}(E^{(2)} / H_1^{(2)})$ with $\tau(W_2) = -W_2$
+and $\tau(W_3) = W_3$. Because $E^{(2)} \subseteq k((x^4))$, the polynomial
+$T^4 - x^4$ is Eisenstein for the $x^4$-adic valuation on $E^{(2)}$, so
+$[E^{(2)}(x) : E^{(2)}] = 4 = [k(x) : k(x^4)]$. Hence $E^{(2)}$ and $K$ are
+linearly disjoint over $k(x^4)$, and $\tau$ extends to an automorphism
+$\widetilde{\tau}$ of $\overline{K}$ fixing $K$. Then
+$\widetilde{\tau}(q) = \omega q$ for some $\omega \in \mu_4$, and at the
+valuation $\widetilde{v} := v \circ \widetilde{\tau}$ (centered at $x = 1$)
+we obtain
+\[
+  \widetilde{A}_2 = -\omega^2 A_2,
+  \qquad
+  \widetilde{A}_3 = +\omega^2 A_3.
+\]
+The factor $\omega^2 \in \{\pm 1\}$ cancels in the ratio, giving
+$\widetilde{A}_3 / \widetilde{A}_2 = -\rho$. Applying a nontrivial
+$H$-embedding at $\widetilde{v}$ yields $-\rho \in \mathcal{R}_p$.
+\end{proof}
+
+\begin{lemma}[The repeated moment in characteristic five]
+\label{lem:m18_five_odd}
+Let $p = 5$, $M = 4$, $r \in \{1, 3\}$ be odd, and $R(x) = 1/(1 - x)$. Then
+every solution $f \in k[[x]]$ for the weight-one binary mask supported at $r$
+is transcendental over $K$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $f$ is algebraic over $K$, and fix $g^4 = 3$.
+Here $i \in \{2, 3\} \subset \mathbb{F}_5$, so all $u_j$ and $U_j'(1)$ lie in
+$\mathbb{F}_5$. By Lemma~\ref{lem:m18_global_signs}, $|S_t| = 1$ at every
+branch and layer. The normalized sign vectors with $S_0 = 1$ have one negative
+entry, and their moments $\frac12 + i, -\frac32, \frac12 - i \in \mathbb{F}_5$
+have exactly one repeated pair; letting $j, k \in \{1, 2, 3\}$ be the indices
+of their negative entries, direct evaluation in $\mathbb{F}_5$ gives
+$U_j(1) = U_k(1)$ and $U_j'(1) \ne U_k'(1)$.
+
+For any $H$-embedding (denoted by primes), Lemma~\ref{lem:m18_five_initial}
+gives $A_1 = A'_1$ and $B_1 = B'_1$, and $|S_1| = 1$ then forces $A_2 = A'_2$.
+Comparing order-$q$ terms gives
+$\mathcal{M}_0 - \mathcal{M}'_0 = C_1 - C'_1 = \frac{B_1(B_2 - B'_2)}{2A_2}$.
+The left-hand side lies in $\mathbb{F}_5$ while the right-hand side lies in
+$g^2 \cdot g^3 \mathbb{F}_5 = g \mathbb{F}_5$, so both vanish. If a branch
+realized the distinct moment, every $H$-embedding would preserve all signs at
+layer zero, contradicting $[E : H] > 1$ via the reciprocal-sum argument. Thus
+every branch—and by pullback every layer—realizes one of the repeated pair of
+sign vectors.
+
+Fix a nontrivial $H$-embedding and set $\Delta_t := W_t - W'_t$. At any layer
+$t$ with $A_t = A'_t$, $B_t = B'_t$, and $A_{t+1} = A'_{t+1}$, choose
+auxiliary radicals $z_{m,t}$ satisfying $z_{m,t}^2 = U_m(x^{2^t}) - W'_{t+1}$
+whose leading coefficients match those of $y_{m,t}$, and split
+\[
+  \Delta_t = D_t^* + J_t,
+  \qquad
+  D_t^* := \frac{1}{4}\sum_{m=0}^3 (y_{m,t} - z_{m,t}),
+  \qquad
+  J_t := \frac{1}{4}\sum_{m=0}^3 (z_{m,t} - y'_{m,t}).
+\]
+Since the leading terms of $y_{m,t}$ and $z_{m,t}$ match,
+\[
+  D_t^* = -\frac{\Delta_{t+1}}{4}\sum_{m=0}^3 \frac{1}{y_{m,t} + z_{m,t}},
+\]
+whose multiplier on $\Delta_{t+1}$ has valuation $1$ and leading coefficient
+$-\frac{S_t}{8 D_t} = \frac{B_t}{2 A_{t+1}} \in g^{-(t+1)} \mathbb{F}_5^\times$.
+For $J_t$, if the signs at layer $t$ agree then $J_t = 0$; otherwise they swap
+the negative entry between $j$ and $k$. Denoting by $z^+_{j,t}, z^+_{k,t}$ the
+radicals with common leading term $D_t q^{-1}$, we obtain
+\[
+  J_t = \pm\frac{1}{2}(z^+_{j,t} - z^+_{k,t})
+      = \pm\frac{1}{2}\frac{U_j(x^{2^t}) - U_k(x^{2^t})}{z^+_{j,t} + z^+_{k,t}}.
+\]
+Because $U_j(1) = U_k(1)$ and $U_j'(1) \ne U_k'(1)$ in $\mathbb{F}_5$, the
+numerator has valuation $4$ with leading coefficient in $\mathbb{F}_5^\times$,
+while the denominator has valuation $-1$ with leading coefficient $2 D_t$.
+Thus $v(J_t) = 5$ and $\operatorname{lc}(J_t) \in D_t^{-1}\mathbb{F}_5^\times$.
+
+At $t = 0$, matching signs would make the embedding trivial, so $v(J_0) = 5$.
+Since $\Delta_0 = 0$, $D_0^* = -J_0$ yields $v(\Delta_1) = 4$ and
+$\operatorname{lc}(\Delta_1) \in \mathbb{F}_5^\times$ (the factor $D_0^{-1}$
+cancels). Whenever $t \ge 1$ and $-1 < v(\Delta_t) \le 4$, we have
+$A_t = A'_t$, $B_t = B'_t$, and hence $A_{t+1} = -16 B_t^2 = A'_{t+1}$;
+because $v(J_t) \ge 5 > v(\Delta_t)$, the splitting $\Delta_t = D_t^* + J_t$
+forces $v(\Delta_{t+1}) = v(\Delta_t) - 1$ and
+$\operatorname{lc}(\Delta_t) = \frac{B_t}{2A_{t+1}}\operatorname{lc}(\Delta_{t+1})$.
+Applying this for $t = 1, \dots, 5$ gives $v(\Delta_6) = -1$, whence
+$\operatorname{lc}(\Delta_6) = B_6 - B'_6 \in g^7 \mathbb{F}_5^\times$.
+Multiplying back yields
+\[
+  \operatorname{lc}(\Delta_1)
+  \in g^{7 - (2 + 3 + 4 + 5 + 6)} \mathbb{F}_5^\times
+  = g^3 \mathbb{F}_5^\times,
+\]
+contradicting $\operatorname{lc}(\Delta_1) \in \mathbb{F}_5^\times$ (also
+checked in \texttt{verify\_m18\_five.py}).
+\end{proof}
+
+\begin{theorem}[Unconditional period-four binary weight-one theorem]
+\label{thm:m18_four}
+Let $M = 4$, let $p \ge 5$ be any prime, let $R(x) = 1/(1 - x)$, and let
+$\varepsilon \in \{0, 1\}^4$ be any binary mask of weight one. Then every
+solution $f \in k[[x]]$ of~\eqref{eq:main} is transcendental over $K = k(x)$,
+and the full family $\{f(x^u) : u \ge 1,\ \gcd(u, 2p) = 1\}$ is algebraically
+independent over $K$.
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:m14_antipodal}, it suffices to prove that $f$ is
+transcendental over $K$. Suppose for contradiction that $f$ is algebraic.
+
+\emph{Case~1: $p = 5$.}
+If $r$ is odd, this contradicts Lemma~\ref{lem:m18_five_odd}. If $r$ is even,
+Lemma~\ref{lem:m18_five_initial} and Lemma~\ref{lem:m18_global_signs} give
+$\mathcal{M}_0 - \mathcal{M}'_0 = C_1 - C'_1 \in g \mathbb{F}_5 \cap \mathbb{F}_5 = \{0\}$
+for every $H$-embedding. However, for $r$ even the three moments with
+$|S_0| = 1$ in $\mathbb{F}_5$ are $\{0, 1, 3\}$, which are pairwise distinct;
+hence $\delta_{j,0} = \delta'_{j,0}$ for all $j$, and the reciprocal-sum
+argument forces $E = H$, contradicting Lemma~\ref{lem:m18_global_signs}.
+
+\emph{Case~2: $p \ge 7$.}
+By Lemma~\ref{lem:m18_global_signs} and Lemma~\ref{lem:m18_opposite_ratio},
+there exists a nontrivial $H$-embedding with $|S_t| = 1$ at all layers and
+$\Delta := \mathcal{M}_0 - \mathcal{M}'_0 = C_1 - C'_1 = \frac{B_1(B_2 - B'_2)}{2A_2} \ne 0$,
+where $\Delta \in \{\pm i, \pm 2i\}$ ($r$ even) or
+$\Delta \in \{\pm 2i, \pm(2 \pm i)\}$ ($r$ odd). Since
+$B_1^2 = -A_2 / 16$, $B_2^2 = -A_3 / 16$, $A_3^2 / A_2^2 = 1/2$, and
+$A'_3 = \pm A_3$, raising $\Delta$ to the fourth power gives
+\[
+  2^{21} \Delta^4 = 16 \quad (A'_3 = A_3,\ B'_2 = -B_2)
+  \qquad\text{or}\qquad
+  2^{21} \Delta^4 = -4 \quad (A'_3 = -A_3,\ B'_2 = \pm i B_2)
+\]
+in $\mathbb{F}_p[i]$. Taking the norm from $\mathbb{Z}[i]$ to $\mathbb{Z}$
+forces $p$ to divide one of the six nonzero integers
+$N_{\mathbb{Z}[i]/\mathbb{Z}}(2^{21}(a + bi)^4 - t)$ for
+$(a, b) \in \{(0, 1), (0, 2), (2, 1)\}$ and $t \in \{16, -4\}$. Every prime
+$p \ge 7$ dividing one of these norms is included in the $48$-prime exact
+audit \texttt{Erdos28/certificates/verify\_m18\_audit.py} (zero floating-point
+arithmetic), which enumerates all tuples satisfying the first- and
+second-order identities~\eqref{eq:m18_order2} under $|S_t| = 1$ and certifies
+that the only nonempty survivor sets $\mathcal{R}_p$ are:
+\[
+\begin{array}{c|c|r|c}
+p & r \bmod 2 & \text{surviving tuples} & \mathcal{R}_p \\
+\hline
+7   & 0 & 32 & \{5\} \\
+7   & 1 & 64 & \{5\} \\
+73  & 1 & 32 & \{57\} \\
+113 & 1 & 32 & \{82\}
+\end{array}
+\]
+In every case $\mathcal{R}_p \cap (-\mathcal{R}_p) = \emptyset$,
+contradicting Lemma~\ref{lem:m18_opposite_ratio}.
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
