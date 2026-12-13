@@ -287,6 +287,182 @@ $U_{h-1} \approx (h-1)A$ comes from the same set $A$
 ($\widehat{1_{U_{h-1}}}(\theta) \approx \frac{1}{(h-1)!}\widehat{1_A}(\theta)^{h-1}$).
 \end{remark}
 
+\subsection{Unconditional same-set amplitude profile lock and Barrier~XVII refutation}
+\label{subsec:mk_profile_lock}
+
+In Remark~3.4 (Barrier~XVII), an uncoupled convolution
+$\mathbf{1}_S * \mathbf{1}_U$ achieves $1 \le \mathbf{1}_S * \mathbf{1}_U \le 4$
+by hiding $1 - O(1/K) \to 100\%$ of the $L^2$ energy of $U$ inside the zeros
+of $\widehat{\mathbf{1}_S}$, so that $\||E_X| - |E_U|\|_{L^2}^2 \to 2$. We
+prove unconditionally---with no regularity assumption and no $(h+1)$-st moment
+input---that the same-set factorization $R_{h,A} = \frac{1}{h}\mathbf{1}_A * R_{h-1,A}$
+forces $|E_h|$ and $|E_{h-1}|$ to lock with $O(1/h)$ error and zero
+disjoint-core cumulant error.
+
+\begin{theorem}[Unconditional same-set amplitude profile and support lock]
+\label{thm:mk_profile_lock}
+Let $A \subseteq \mathbb{N}$ be an asymptotic basis of order $h \ge 3$
+satisfying $\operatorname{Var}_r(R_{h,A}) \le \lambda_h(r) + o(1)$ (in
+particular, any basis with $1 \le R_{h,A}(n) \le 4$ eventually). Put
+$E_k(\theta) := W(\theta)^k / \sqrt{k!}$,
+$d\mu_k(\theta) := |E_k(\theta)|^2 \frac{d\theta}{2\pi}$ on $\Omega_r$, and
+$\omega(\theta) := f(r e^{i\theta}) / |f(r e^{i\theta})|$.
+\begin{enumerate}
+\item[\rm(i)] \emph{(Elementary $3$-line lock, all $h \ge 3$, zero $D_k$ error.)}
+  \[
+    \limsup_{r \to 1^-} \big\|\,|E_h| - |E_{h-1}|\,\big\|_{L^2(\Omega_r)}^2
+    \le \frac{1}{h - 1},
+  \]
+  and hence $E_h(\theta) = \omega(\theta) E_{h-1}(\theta) + \delta_h(\theta)$
+  with $\limsup_{r\to 1^-} \|\delta_h\|_{L^2(\Omega_r)} \le (h - 1)^{-1/2}$.
+\item[\rm(ii)] \emph{(Markov--Krein / Hermite--Laguerre sharpening, $4\times$ tighter.)}
+  Let $P_{h-1}(x) = \sum_{j=0}^{h-1} a_j x^j$ be the Hermite interpolant of
+  $x^{h - 1/2}$ at the Gauss--Laguerre nodes ($L_m(x) = 0$ double for $h = 2m$)
+  or Radau--Laguerre nodes ($x = 0$ simple and $L_m^{(1)}(x) = 0$ double for
+  $h = 2m + 1$). Then $P_{h-1}(x) \le x^{h-1/2}$ for all $x \ge 0$, and for
+  every $3 \le h \le 20$ all disjoint-core cumulant coefficients
+  $\binom{h-1}{k} - \frac{2}{\sqrt{h!(h-1)!}}\sum_{j=k}^{h-1} a_j j!\binom{j}{k}$
+  ($2 \le k \le h - 1$) are strictly negative (certified in $60$-digit
+  \texttt{mpmath.iv} with Krawczyk linear verification in
+  \texttt{Erdos28/certificates/verify\_mk\_profile\_lock\_iv.py}), yielding
+  \[
+    \limsup_{r \to 1^-} \big\|\,|E_h| - |E_{h-1}|\,\big\|_{L^2(\Omega_r)}^2
+    \le C_{\mathrm{MK}}(h)
+    := 2 - \frac{2}{\sqrt{h!(h-1)!}}\sum_i w_i x_i^{h-1/2}
+    = \frac{1}{4h} + O(h^{-2}),
+  \]
+  with $C_{\mathrm{MK}}(4) \le 0.183193$, $C_{\mathrm{MK}}(6) \le 0.072014$,
+  $C_{\mathrm{MK}}(10) \le 0.026776$, $C_{\mathrm{MK}}(15) \le 0.016658$,
+  and $C_{\mathrm{MK}}(20) \le 0.012462$.
+\item[\rm(iii)] \emph{(Quantitative support lock refuting Barrier~XVII.)}
+  For every measurable $\mathcal{F} \subseteq \Omega_r$ and every
+  $1 \le k \le h - 1$,
+  \[
+    \mu_k(\mathcal{F}^c)
+    \le \frac{(h!)^{k/h}}{k!}\,\mu_h(\mathcal{F}^c)^{k/h}
+        \left(\frac{|\mathcal{F}^c|}{2\pi}\right)^{1 - k/h}.
+  \]
+  In particular, at $k = h - 1$,
+  $\mu_{h-1}(\mathcal{F}^c) \le e\,\mu_h(\mathcal{F}^c)^{1 - 1/h}$, preventing
+  $R_{h-1,A}$ from hiding any positive fraction of its $L^2$ energy outside
+  the essential spectral support $\mathcal{F}$ of $\widehat{X}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), every $u \ge 0$ satisfies $u(\sqrt{u} - 1)^2 \le (\sqrt{u} - 1)^2(\sqrt{u} + 1)^2 = (u - 1)^2$.
+Setting $u = Z/h$ and multiplying by $h Z^{h-2} / (h - 1)!$ yields
+\[
+  (|E_h| - |E_{h-1}|)^2
+  = \frac{Z^{h-1}}{(h-1)!}\left(\sqrt{\frac{Z}{h}} - 1\right)^2
+  \le \frac{Z^h}{h!} - 2\frac{Z^{h-1}}{(h-1)!} + \frac{h}{h-1}\frac{Z^{h-2}}{(h-2)!}.
+\]
+Integrating over $\Omega_r$ with $M_h \le 1 + o(1)$ and
+$M_j = 1 + \sum_{k=2}^j \binom{j}{k} D_k + o(1)$ ($j \le h - 1$, $D_k \ge 0$
+by Lemma~\ref{lem:disjoint_core}) gives constant term
+$1 - 2 + \frac{h}{h-1} = \frac{1}{h-1}$, while for every $2 \le k \le h - 1$
+the coefficient of $D_k$ is at most
+$\binom{h-1}{k}\bigl(\frac{h(h-1-k)}{(h-1)^2} - 2\bigr) < -\binom{h-1}{k} < 0$.
+
+For~(ii), since $\frac{d^h}{dx^h}(x^{h-1/2}) = \frac{(2h-1)!!}{2^h} x^{-1/2} > 0$
+on $(0, \infty)$, the Hermite remainder formula gives
+$x^{h-1/2} - P_{h-1}(x) = \frac{g^{(h)}(\xi)}{h!} x^\alpha \prod_{i=1}^m (x - x_i)^2 \ge 0$
+for all $x \ge 0$ ($\alpha = h \bmod 2$). Integrating
+$(|E_h| - |E_{h-1}|)^2 \le \frac{Z^h}{h!} + \frac{Z^{h-1}}{(h-1)!} - \frac{2}{\sqrt{h!(h-1)!}} P_{h-1}(Z)$
+over $\Omega_r$ and using exactness of Gauss/Radau--Laguerre quadrature up to
+degree $h - 1$ gives constant term $C_{\mathrm{MK}}(h)$ and nonpositive $D_k$
+terms for $3 \le h \le 20$ by \texttt{verify\_mk\_profile\_lock\_iv.py}.
+Part~(iii) is H\"older's inequality with conjugate exponents $(h/k, h/(h-k))$
+together with $h / (h!)^{1/h} \le e$.
+\end{proof}
+
+\subsection{Multiscale separation, centered $S^1$ phase rotation, and explicit UFD rate}
+\label{subsec:multiscale_s1_ufd}
+
+\begin{proposition}[Multiscale separation, centered $S^1$ $L^4$ floor, and UFD rate]
+\label{prop:multiscale_s1_ufd}
+Let $A \subseteq \mathbb{N}$ satisfy $1 \le R_{h,A}(n) \le 4$ eventually
+($h \ge 3$), and put $r = e^{-1/(2N)} \to 1^-$.
+\begin{enumerate}
+\item[\rm(i)] \emph{(Exponential scale separation without regularity.)}
+  For $p \in (0, 1)$, let $L_p(r)$ be the mass cut defined by
+  $\sum_{a \le L_p(r)} r^{2a} = p F_r$. Setting
+  $\Phi_h(X) := \int_0^{X^{1/h}} e^{-u^h}\,du$, one has
+  \[
+    \frac{1}{4h}\,p^h N\,(1 - o(1)) \le L_p(r),
+    \qquad
+    \Phi_h\!\left(\frac{L_p(r)}{N}\right) \le p\,\lambda_+(c_h)^{1/h} + o(1),
+  \]
+  giving $L_p(r) \le \lambda_+(c_h)\,p^h N\,(1 + O(p^h))$ whenever
+  $p < \Gamma(1 + 1/h)/\lambda_+(c_h)^{1/h}$ (which includes $p = 1/2$ for
+  every $h \ge 3$).
+\item[\rm(ii)] \emph{(Deterministic $S^1$ phase-rotation $L^4$ floor.)}
+  For any deterministic $2$-partition $A = A_1 \sqcup A_2$ of fixed Abel mass
+  fraction $p \in (0, 1)$, set
+  $f_\alpha(z) := f_{A_2}(z) + e^{i\alpha} f_{A_1}(z)$,
+  $R_\alpha(n) := \frac{1}{h!}[z^n] f_\alpha(z)^h$,
+  $\mu_\alpha := \lambda_h(r)(1 - p + p e^{i\alpha})^h$, and
+  $\tilde R_\alpha := R_\alpha - \mu_\alpha$. Then
+  $\mathbb{E}_\alpha[|\mu_\alpha|] \le \lambda_h\sqrt{\frac{\pi}{8p(1-p)h}}$,
+  and uniformly over all such deterministic $2$-partitions,
+  \[
+    \mathbb{E}_\alpha\mathbb{E}_r\bigl[|\tilde R_\alpha|^4\bigr]
+    - 2\bigl(\mathbb{E}_\alpha\mathbb{E}_r\bigl[|\tilde R_\alpha|^2\bigr]\bigr)^2
+    \ge +2 - O\!\left((p(1-p)h)^{-1/2}\right) - O(\sqrt{\varepsilon_h}).
+  \]
+\item[\rm(iii)] \emph{(Explicit $O_{h,A}(N^{-1/h})$ rate in UFD.)}
+  For every integer $1 \le m \le \lfloor(h+2)/8\rfloor$, there exists
+  $C_{m,A} > 0$ (depending on $m$ and the finite exceptional set $F$ of
+  Theorem~\ref{thm:s1_sunflower}) such that
+  \[
+    \sup_{d \ne 0} \left|\int_{\mathbb{T}} Z_r(\theta)^m e^{-id\theta}\,\frac{d\theta}{2\pi}\right|
+    \le \frac{C_{m,A}}{F_r} = O_{h,A}\!\bigl(N^{-1/h}\bigr).
+  \]
+  Consequently, for any scale cut $L = o(N^{1/k})$ ($k \ge 1$, e.g.\
+  $L = o(N^{2/h})$ at $k = h/2$) and $1 \le m \le \lfloor(h+2)/8\rfloor$,
+  $\int_{\mathbb{T}} Z_S^k Z_L^m = (\int_{\mathbb{T}} Z_S^k)(\int_{\mathbb{T}} Z_L^m) + O_{h,A}(L^{k/h} N^{-1/h})$
+  (with $\int_{\mathbb{T}} Z_S^k = k!(1+o(1))$ unconditionally for
+  $k \le \lfloor(h+2)/4\rfloor$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), $1 \le R_{h,A}(n) \le 4$ eventually gives
+$(h! x)^{1/h} - O(1) \le A(x) \le (4h\cdot h! x)^{1/h} + O(1)$. The upper
+bound on $A(L_p)$ with $F_r \ge (h! N)^{1/h}(1 - o(1))$ yields
+$L_p \ge \frac{1}{4h} p^h N(1 - o(1))$, while Stieltjes integration by parts on
+$p F_r = \int_{0^-}^{L_p} e^{-x/N}\,dA(x)$ with the lower bound on $A(x)$ and
+$x = N u^h$ yields
+$(h! N)^{1/h}\Phi_h(L_p/N) \le p F_r + O(1) \le p(\lambda_+(c_h) h! N)^{1/h}(1 + o(1))$.
+
+For~(ii), at each $n \in S_4$, writing $R_\alpha(n) = \sum_{k=0}^h e^{ik\alpha} R_k(n)$
+with $\sum_k R_k(n) = 4$, exhaustive evaluation over the five integer
+partitions of $4$ yields
+$(I_2(n), I_4(n)) \in \{(4,28), (6,54), (8,96), (10,118), (16,256)\}$
+(where $I_q(n) := \mathbb{E}_\alpha[|R_\alpha(n)|^q]$), whose exact lower
+convex hull is
+$I_4(n) \ge \max(13 I_2(n) - 24,\, 16 I_2(n) - 42,\, 23 I_2(n) - 112)$.
+Concavity of $x \mapsto \frac{2+\mathrm{hull}(x)}{3} - 2(\frac{2+x}{3})^2$ on
+$[4,6], [6,10], [10,16]$ (vertex values $+2, \frac{40}{9}, +8, +14$) gives
+$\mathbb{E}_\alpha\mathbb{E}_r[|R_\alpha|^4] - 2(\mathbb{E}_\alpha\mathbb{E}_r[|R_\alpha|^2])^2 \ge 2 - O(\sqrt{\varepsilon_h})$.
+Meanwhile,
+$|1 - p + p e^{i\alpha}|^2 = 1 - 4p(1-p)\sin^2(\alpha/2) \le \exp(-\frac{4p(1-p)}{\pi^2}\alpha^2)$
+on $[-\pi, \pi]$ integrates to
+$\mathbb{E}_\alpha[|\mu_\alpha|] \le \lambda_h\sqrt{\frac{\pi}{8p(1-p)h}}$,
+and $|R_\alpha| \le 4$ transfers the floor to $\tilde R_\alpha$.
+
+For~(iii), by Theorem~\ref{thm:s1_sunflower}, $A' := A \setminus F$ is
+eventually $B_r[1]$ with $r = \lfloor(h+2)/4\rfloor \ge 2m$. Hence for every
+$d \ne 0$, any two disjoint $m$-multiset pairs $(U_1, V_1), (U_2, V_2)$ in
+$A'$ with $\sum U_i - \sum V_i = d$ satisfy
+$\sum U_1 + \sum V_2 = \sum U_2 + \sum V_1$ (a $2m$-sum in $A'$), forcing
+$(U_1, V_1) = (U_2, V_2)$. Summing over shared cores of size $j \le m - 1$ and
+tuples intersecting the finite set $F$ drops at least one factor of $F_r$,
+yielding the $O_{h,A}(F_r^{-1})$ Fourier decay; the factorization of
+$\int Z_S^k Z_L^m$ then follows by Parseval and
+$\sum_{d\ne 0}|\widehat{Z_S^k}(d)| \le Z_S(0)^k = O_h(L^{k/h})$.
+\end{proof}
+
 \section{Four-Wave-Free Spectral Wall and Barrier~XVIII}
 
 \begin{theorem}[{Four-Wave-Free Spectral Wall}]\label{thm:four_wave_wall}
