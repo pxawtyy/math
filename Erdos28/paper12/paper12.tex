@@ -1,12 +1,15 @@
 \documentclass[11pt,reqno]{amsart}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage[margin=1in]{geometry}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \setlength{\emergencystretch}{2em}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -28,13 +31,14 @@
 \title[Gram-Permanent Persistence, Laguerre Excision, and Four-Wave Rigidity]{Multiscale Gram-Permanent Persistence, Laguerre Spectral Excision, and Four-Wave Rigidity for Additive Bases of Order $h$}
 
 \author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
 
 \date{December 2026}
 
 \begin{document}
 
 \begin{abstract}
-We develop a multiscale Gram-permanent framework for additive bases
+Following the Sidon problem of Erd\H{o}s--Tur\'an \cite{ET1941}, we develop a multiscale Gram-permanent framework for additive bases
 $A\subseteq\N$ of order $h\ge3$, proving a persistence inequality for scale
 Gram matrices that breaks the piecewise-Bohr barrier, together with an exact
 two-radius positive semidefinite kernel for $h=2$.  A disjoint-core Laguerre
@@ -56,30 +60,36 @@ and density bounds are verified in exact rational or high-precision interval
 arithmetic.
 \end{abstract}
 
+\subjclass[2020]{11B13, 11B34, 42A05, 43A25}
+\keywords{additive bases, Gram matrices, permanents, Laguerre polynomials, spectral excision, four-wave resonances, Sidon sets}
+
 \maketitle
 
 \section{Multiscale Gram-Permanent Persistence and Two-Radius PSD Kernel}
 
 \begin{theorem}[{Multiscale Gram-Permanent Persistence, $h \ge 3$}]
 \label{thm:gram_permanent}
-Let $h \ge 3$, $A \subseteq \N$ be any infinite set, and $2 \le k \le h-1$.
+Let $h \ge 3$, let $A \subseteq \N$ be an asymptotic basis of order $h$ with
+$R_{h,A}$ bounded, satisfying $f(r^2) = \Theta\big((1-r^2)^{-1/h}\big)$ and
+$M_2(r_{h,A}) = O(1)$ as $r \to 1^-$, where $f(z) := \sum_{a \in A} z^a$.
 For any $k$ radii $0 < r_1 \le r_2 \le \dots \le r_k < 1$ with $s_i := -\log r_i$
-in fixed ratios $\Lambda_{ij} = s_i/s_j$ as $s_k \to 0^+$, define the scale
-Gram correlation matrix
+in fixed ratios $\Lambda_{ij} = s_i/s_j$ as $s_k \to 0^+$, define
+$E_h(z) := f(z)^h/h!$, $\lambda_h(r) := (1-r^2)f(r^2)^h/h!$, and
+$\Omega_{s_k} := \{\theta \in \mathbb{T} : |\theta| > s_k^{1-1/(2h)}\}$, and define
+the scale Gram correlation matrix
 \[
   \rho_A(r_i, r_j) := \frac{f(r_i r_j)}{\sqrt{f(r_i^2) f(r_j^2)}}.
 \]
-Then, without any regularity assumption on $A$ and without polar excision
-(since the polar contribution $N^{2k/h - 1}$ is $o(N^{k/h})$ precisely for
-$k < h$), we have
+Then (with $\E_\Omega$ denoting expectation over $\Omega_{s_k}$) we have
 \[
   \frac{\E_\Omega\!\left[\prod_{i=1}^k |E_h(r_i e^{i\theta})|^{2/h}\right]}
        {\prod_{i=1}^k \E_\Omega\!\left[|E_h(r_i e^{i\theta})|^{2/h}\right]}
   \;\ge\; \operatorname{perm}\!\big(\rho_A(r_i, r_j)\big)_{1 \le i,j \le k} - o(1).
 \]
 In particular, for $k = 2$, the normalized cross-scale correlation is bounded
-below by $1 + \rho_A(r_1, r_2)^2 - o(1)$, which decays as $\Lambda^{-1/h}$ in
-the regular regime, whereas any piecewise-Bohr sequence with
+below by $1 + \rho_A(r_1, r_2)^2 - o(1)$; it is the excess
+$\rho_A(r_1, r_2)^2$ (not $1+\rho_A(r_1,r_2)^2$) that decays as
+$\Lambda^{-1/h}$ in the regular regime, whereas any piecewise-Bohr sequence with
 independent frequencies across scales $[0, N_1]$ and $[N_1, \Lambda N_1]$
 exhibits $O(\Lambda^{-1})$ decay, violating the lower bound for all $h \ge 3$.
 \end{theorem}
@@ -93,12 +103,19 @@ with distinct $a_1, \dots, a_k \in A$ yields
   \sum_{\pi \in S_k} \prod_{i=1}^k f(r_i r_{\pi(i)})(1 - o(1))
   = \operatorname{perm}(\rho_A) \prod_{i=1}^k f(r_i^2)(1 - o(1)).
 \]
-Since $k < h \iff 2k/h - 1 < k/h$, the polar arc $\theta = 0$ contributes
-$o(N^{k/h})$, transferring the bound directly to $\Omega$ via
+It remains to discard the polar arc. Put $\delta := s_k^{1-1/(2h)}$, so
+$\Omega_{s_k}$ removes $|\theta| \le \delta$, and write $f_{r_i} := f(r_i e^{i\theta})$.
+By H\"older's inequality with exponent $h/k > 1$,
 \[
-  |f(r_i e^{i\theta})|^2
-  = (h!)^{2/h} |E_h(r_i e^{i\theta})|^{2/h} + \text{diag}.
+  \int_{|\theta| \le \delta} \prod_{i=1}^k |f_{r_i}|^2\,d\theta
+  \;\le\; (2\delta)^{1-k/h} \prod_{i=1}^k \|f_{r_i}\|_{2h}^2
+  \;=\; O\big(\delta^{1-k/h} s_k^{-k/h}\big)
+  \;=\; o\Big(\prod_{i=1}^k f(r_i^2)\Big),
 \]
+since $(1-\frac{1}{2h})(1-\frac{k}{h}) > 0$ for $k \le h-1$, whence
+$\delta^{1-k/h} s_k^{-k/h} = s_k^{(1-1/(2h))(1-k/h)-k/h} = o(s_k^{-k/h})$ and
+$\prod_i f(r_i^2) \asymp s_k^{-k/h}$ in fixed ratios. This transfers the bound
+to $\Omega_{s_k}$ via $|E_h(r_i e^{i\theta})|^{2/h} = (h!)^{-2/h}|f(r_i e^{i\theta})|^2$.
 \end{proof}
 
 \begin{proposition}[{Two-Radius PSD Kernel Identity, $h = 2$}]
@@ -117,6 +134,10 @@ measure, the off-diagonal sum has the exact positive semidefinite kernel
 \]
 a sum of two completely monotone Laplace kernels.
 \end{proposition}
+
+\begin{proof}
+Parseval for $F(\theta)=f(r_1e^{i\theta})\overline{f(r_2e^{i\theta})}=\sum_d c_d(r_1,r_2)e^{id\theta}$ gives $\frac1{2\pi}\int_0^{2\pi}|F|^2\,d\theta=\sum_d c_d^2$, with $c_0(r_1,r_2)=\sum_a(r_1r_2)^a=f(r_1r_2)$. For $d\ne0$ put $u=(a+b)/d$ (symmetrically for $d<0$); then $r_1^ar_2^b=\exp\{-s|d|[(\Lambda+1)u\pm(\Lambda-1)]/2\}$. Log-uniform summation over $d$ and symmetrisation $d\leftrightarrow-d$ give the two displayed denominators, each a completely monotone Laplace kernel $\int_0^\infty e^{-tu}e^{-tv}\,d\mu_\pm(t)$; hence $K_\Lambda\succeq0$ is PSD.
+\end{proof}
 
 \section{Disjoint-Core Laguerre Cumulant Lemma and Universal Scale-Decoupling}
 
@@ -141,12 +162,16 @@ $\E_{\Omega_s}[Z^r] = \sum_{j=0}^r \binom{r}{j}^2 (r-j)!\, v_j + o(1)$
 \]
 where $\gamma_{h,j} > 0$ for all $h \ge 3$ and $2 \le j \le h-1$
 (specifically $\gamma_{2p,j} \ge \frac{1}{2}\binom{2p}{j}^2 (2p-j)!$ and
-$\gamma_{2p+1,j} \ge (\frac{1}{2}-\frac{1}{h})\binom{h}{j}^2(h-j)!$). In
+$\gamma_{2p+1,j} \ge \frac{h^2-1}{2h^2}\binom{h}{j}^2(h-j)!)$. In
 particular, $\gamma_{3,2} = 4$, $\gamma_{4,2} = 52$, $\gamma_{5,2} = 504$, and
 \[
   \E_{\Omega_s}[D_h(Z_t)] \le \big(\E_{\Omega_s}[Z_t^h] - L_h\big) - \gamma_{h,2}\, u_2(t) + o(1).
 \]
 \end{lemma}
+
+\begin{proof}
+Decomposing $2r$-tuples by symmetric difference (Theorem~1.1 of \cite{Paper7}) gives $\E_{\Omega_s}[Z^r]=\sum_{j=0}^r\binom{r}{j}^2(r-j)!\,v_j+o(1)$ ($v_0=1$, $v_1=0$, $v_j\ge0$), repeated tuples contributing $o(1)$. Rodrigues' formula for $D_h$ gives $\gamma_{h,j}=W_{h,j}/j!$; Lemma~3.1 of \cite{Paper9} (Legendre--Jacobi estimates) gives $\gamma_{2p,j}\ge\frac12\binom{2p}{j}^2(2p-j)!$ and $\gamma_{2p+1,j}\ge\frac{h^2-1}{2h^2}\binom{h}{j}^2(h-j)!$, whence $\gamma_{3,2}=4$, $\gamma_{4,2}=52$, $\gamma_{5,2}=504$. Substituting and dropping $j\ge3$ terms gives the claim.
+\end{proof}
 
 \begin{theorem}[{Universal Scale-Decoupling Beyond Laguerre, $\forall h \ge 3$}]
 \label{thm:universal_scale_decoupling}
@@ -174,7 +199,7 @@ $4$ & $5/6 = 0.833333$ & $0.83494629$ & $0.83378280$ & $\le 0.169671$ \\
 $5$ & $9/10 = 0.900000$ & $0.90024684$ & $0.90006848$ & $\le 0.101180$ \\
 \bottomrule
 \end{tabular}
-\caption{Certified Scale-Decoupling bounds beating the Laguerre Master Theorem floor $c_h = 1 - \binom{h}{\lfloor h/2\rfloor}^{-1}$.}
+\caption{Certified Scale-Decoupling bounds beating the Laguerre Master Theorem floor $c_h = 1 - \binom{h}{\lfloor h/2\rfloor}^{-1}$. The multipliers $301.9\times$ (regular, $h=3$) and $73.5\times$ (zero-regularity, $h=3$) are relative to the Bergman--Abrikosov gain $1.76277\times10^{-5}$ of \cite{Paper7} over the Laguerre floor.}
 \label{tab:scale_decoupling}
 \end{table}
 
@@ -200,8 +225,7 @@ Let $A \subseteq \N$ satisfy $R_{h,A}(n) \le 4$ for all $n \ge n_0$. Then:
 \begin{enumerate}
 \item \emph{(Finite difference multiplicities, $h \ge 4$):} For every $h \ge 4$
   and every $\Delta \ge 1$, $\delta_A(\Delta) := |A \cap (A - \Delta)| < \infty$
-  (and in any finite abelian group $G$ with $3 \nmid |G|$ and global
-  $R_{4,A} \le 4$, $\delta_A(d) \le 6$ for all $d \neq 0$).
+
 \item \emph{(Sharpened eventual $B_r[1]$ reduction, $h \ge 6$):} For every
   $r \le r^*(h) := \lfloor (h + 2)/4 \rfloor$, $A$ is an eventual $B_r[1]$ set.
   In particular, for $h = 6, 7$, $A$ is an eventual Sidon ($B_2[1]$) set,
@@ -228,10 +252,13 @@ $X(\theta) := |f(re^{i\theta})|^2 / f(r^2)$ on $\Omega$:
 \item $\E_\Omega[X^m] = m! + o(1)$ for all $0 \le m \le \lfloor (h+2)/4 \rfloor$,
   so the marginal law of $X(\theta)$ converges in distribution to $\mathrm{Exp}(1)$
   as $h \to \infty$ (by Carleman's condition).
-\item Combining Theorem~\ref{thm:s1_sunflower}, the Quasi-$B_{h-1}$ bound, and
-  H\"older's inequality between $h - d$ ($d = \lceil 4\log h\rceil$) and $h$ yields
+\item Define $\Delta_{h-1}(A) := \E_\Omega[X^{h-1}]/(h-1)! - 1$. Lemma~\ref{lem:disjoint_core} applied termwise to $r=h-1$ gives
   \[
-    \Delta_{h-1}(A) \;\le\; \frac{2\log h + O(1)}{h} \;\longrightarrow\; 0 \qquad (h \to \infty).
+    \Delta_{h-1}(A) = \sum_{j=2}^{h-1} \frac{\binom{h-1}{j}}{j!}\,v_j + o(1),
+  \]
+  with $\gamma_{h,j}/h! \ge \frac{h^2-1}{2h^2}\cdot\frac{\binom{h}{j}}{j!}$. Since $\E_\Omega[D_h(X)] \ge 0$ gives $\sum_{j\ge2}\gamma_{h,j}v_j \le h!\binom{h}{\lfloor h/2\rfloor}^{-1} + o(1)$, and $\binom{h-1}{j}/\binom{h}{j} = (h-j)/h \le (h-2)/h$ termwise, we obtain
+  \[
+    \Delta_{h-1}(A) \;\le\; \frac{2h(h-2)}{h^2-1}\binom{h}{\lfloor h/2\rfloor}^{-1} + o(1) \;=\; O\big(\sqrt{h}\,2^{-h}\big) \;\longrightarrow\; 0 \qquad (h \to \infty).
   \]
 \end{enumerate}
 \end{theorem}
@@ -392,451 +419,12 @@ Conversely, Cauchy--Schwarz on $\mathcal{F}$ gives
 and substituting $\frac{1}{M}\sum_{\xi\in\mathcal{F}} Z(\xi)^h \ge (1-\eta)h!$ proves the final bound.
 \end{proof}
 
-\begin{theorem}[{Coarse-Graining Rigidity and Macroscopic Clustering}]\label{thm:coarse_graining}
-Fix $h \ge 2$ and let $A \subseteq \Z/M\Z$ have $|A| = K$ and
-$R_{h,A}(n) \le 4$ for all $n \in \Z/M\Z$. Set $\lambda_h := K^h/(h! M)$,
-$g_0 := (M/K) 1_A$, and $W := \lambda_h(g_0^{\circledast h} - 1)$ (where $\circledast$
-denotes normalized convolution on $\Z/M\Z$). For any smoothing scale
-$1 \le b \le M/h$, define $P_b := (M/b)1_{[0,b)}$, $g_b := P_b \circledast g_0$,
-$W_b := P_b^{\circledast h} \circledast W$, and
-$\delta_b := \max_{\xi \neq 0} |\widehat{W_b}(\xi)|^2 \le \max_{\xi \neq 0}|\widehat{W}(\xi)|^2 =: \delta$.
-Then:
-\begin{enumerate}
-\item[(a)] \emph{(Exact two-sided rigidity):}
-\[
-1 + \frac{\operatorname{Var}(W_b)}{\lambda_h^2}
-\left(\frac{\lambda_h^2}{\delta_b}\right)^{\!1-\frac{1}{h}}
-\;\le\; \E[g_b^2]
-\;\le\; \|g_b\|_\infty
-\;\le\; \left(\frac{4h}{\lambda_h}\right)^{\!1/h}\!\left(\frac{M}{b}\right)^{\!1-\frac{1}{h}}
-+ \frac{(h-1)M}{Kb}.
-\]
-\item[(b)] \emph{(Forced macroscopic clustering):} Let $S := \{x \in \Z/M\Z :
-g_b(x) \ge \tfrac{1}{2}\E[g_b^2]\}$. Then
-\[
-\E[g_b \, 1_S] \;\ge\; \frac{\E[g_b^2]}{2\|g_b\|_\infty},
-\qquad
-\frac{|S|}{M} \;\le\; \frac{2}{\E[g_b^2]}.
-\]
-In particular, if $\operatorname{Var}(W_b) = \Omega(1)$ and $\delta = O(1/R)$ at scale
-$b = c M/R$ ($R \ll M/e^h$), then $\delta \ge \delta_b = \Omega_h(b/M)$ and a positive
-constant fraction $\Omega_h(1)$ of $A$ concentrates on a set $S$ of measure
-$O_h(R^{-(1-1/h)})$ (i.e., $O_h(R^{1/h})$ saturated clusters of width $b$).
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Since $\widehat{W_b}(\xi) = \lambda_h \widehat{g_b}(\xi)^h$ holds identically for all
-$\xi \neq 0$ and $g_b \ge 0$ with $\E[g_b] = 1$, applying the proof of
-Proposition~\ref{prop:barrier_xviii}(a) to $(g_b, W_b)$ yields the first two inequalities
-of~(a). For the upper bound on $\|g_b\|_\infty$, fix $x \in \Z/M\Z$ and set
-$m := |A \cap (x - [0,b))|$. Every unordered $h$-subset of $A \cap (x - [0,b))$ sums into
-$hx - [0, h(b-1)]$, which has at most $hb \le M$ residues; since $R_{h,A} \le 4$,
-\[
-\frac{(m - h + 1)_+^h}{h!} \;\le\; \binom{m}{h} \;\le\; 4hb
-\;\implies\;
-m \;\le\; (4h!\,hb)^{1/h} + h - 1.
-\]
-Dividing by $Kb/M$ and substituting $K^h = \lambda_h h! M$ gives the final inequality of~(a).
-
-For~(b), set $t := \tfrac{1}{2}\E[g_b^2]$. Splitting into $S = \{g_b \ge t\}$ and
-$S^c = \{g_b < t\}$ gives
-\[
-\E[g_b^2]
-\;\le\; \|g_b\|_\infty\,\E[g_b\, 1_S] + t\,\E[g_b]
-\;=\; \|g_b\|_\infty\,\E[g_b\, 1_S] + \tfrac{1}{2}\E[g_b^2],
-\]
-whence $\E[g_b\,1_S] \ge \E[g_b^2]/(2\|g_b\|_\infty)$. The measure bound
-$|S|/M \le 2/\E[g_b^2]$ follows immediately from Markov's inequality on
-$\E[g_b] = 1$.
-\end{proof}
-
-\begin{theorem}[{Sidon Microscopic Variance Floor}]\label{thm:sidon_micro_var}
-Fix integers $h \ge 2$, $b \ge 1$, and set $L := hb$. Let $C_1, \dots, C_m \subseteq \{0, 1, \dots, b-1\}$
-be nonempty Sidon ($B_2[1]$) sets with cardinalities $k_j := |C_j| \ge 1$ and
-$k_{\max} := \max_{1 \le j \le m} k_j < L$, and put $\alpha := (L - k_{\max})/(L - 1) \in (0, 1]$.
-For each $h$-subset $I = \{j_1, \dots, j_h\} \in \binom{[m]}{h}$, let
-$F_I := 1_{C_{j_1}} * \dots * 1_{C_{j_h}}$ be the $h$-fold convolution on $\Z/L\Z$
-(which coincides with the $\Z$-convolution since $\operatorname{supp}(F_I) \subseteq [0, h(b-1)]$),
-with mean $\mu_I := \frac{1}{L}\prod_{j \in I} k_j$. Define the convex extension
-\[
-\Phi_h(x) \;:=\;
-\begin{cases}
-0, & 0 \le x \le h - 1,\\
-\binom{x}{h} = \frac{1}{h!}\prod_{r=0}^{h-1}(x - r), & x > h - 1.
-\end{cases}
-\]
-Then for every threshold $t \in (0, \alpha)$,
-\begin{equation}\label{eq:sidon_fano_general}
-\frac{1}{\binom{m}{h}}\sum_{|I|=h} \frac{\operatorname{Var}(F_I)}{\mu_I}
-\;\ge\; \frac{L - 1}{L}\,\frac{t^h}{\binom{m}{h}}\,\Phi_h\!\left(\frac{m(\alpha - t)^2}{2}\right).
-\end{equation}
-In particular:
-\begin{enumerate}
-\item[(a)] \emph{(Exact positivity threshold):} Whenever $m > 2(h-1)/\alpha^2$, the average
-microscopic Fano ratio is strictly positive (no $m$ Sidon clusters can achieve pairwise
-disjoint or mutually annihilating Fourier profiles).
-\item[(b)] \emph{(Uniform lower bound):} Taking $t = \alpha/3$ yields, for all $m \ge 9(h-1)/(2\alpha^2)$,
-\[
-\frac{1}{\binom{m}{h}}\sum_{|I|=h} \frac{\operatorname{Var}(F_I)}{\mu_I}
-\;\ge\; \frac{L - 1}{L}\left(\frac{2\alpha^3}{27}\right)^{\!h}
-\left(1 - \frac{9(h - 1)}{2\alpha^2 m}\right)^{\!h}.
-\]
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-For each $j \in \{1, \dots, m\}$ and $\xi \in \Omega := (\Z/L\Z)\setminus\{0\}$,
-set $u_j(\xi) := |\widehat{1_{C_j}}(\xi)|^2 / k_j \ge 0$, and let $\E_\xi$ denote the
-uniform expectation over $\Omega$ ($|\Omega| = L - 1$). By Parseval's identity on $\Z/L\Z$,
-for every $I \in \binom{[m]}{h}$,
-\[
-\frac{\operatorname{Var}(F_I)}{\mu_I}
-\;=\; \frac{1}{\mu_I L^2}\sum_{\xi \in \Omega} \prod_{j \in I} |\widehat{1_{C_j}}(\xi)|^2
-\;=\; \frac{1}{L}\sum_{\xi \in \Omega} \prod_{j \in I} u_j(\xi),
-\]
-so summing over $|I| = h$ gives the exact identity
-\begin{equation}\label{eq:fano_eh}
-\frac{1}{\binom{m}{h}}\sum_{|I|=h} \frac{\operatorname{Var}(F_I)}{\mu_I}
-\;=\; \frac{L - 1}{L}\,\frac{1}{\binom{m}{h}}\,\E_\xi\big[e_h(u_1(\xi), \dots, u_m(\xi))\big].
-\end{equation}
-For each $j$, Parseval gives $\E_\xi[u_j] = (L - k_j)/(L - 1) \ge \alpha$. Moreover,
-since $C_j \subseteq [0, b-1]$ and $2(b - 1) < hb = L$, modular sums $a + a' \pmod L$ with
-$a, a' \in C_j$ suffer no wrap-around, so $C_j$ remains $B_2[1]$ in $\Z/L\Z$
-and its additive energy is $E_2(C_j) = 2k_j^2 - k_j$. Separating $\xi = 0$ yields
-\[
-\E_\xi[u_j^2]
-\;=\; \frac{L E_2(C_j) - k_j^4}{(L - 1)k_j^2}
-\;=\; 2 - \frac{L/k_j + k_j^2 - 2}{L - 1}
-\;<\; 2
-\qquad (\text{as } L \ge 2,\; k_j \ge 1).
-\]
-Fix $t \in (0, \alpha)$ and let $I_j(\xi) := \mathbf{1}_{\{u_j(\xi) \ge t\}}$ and
-$N_t(\xi) := \sum_{j=1}^m I_j(\xi) \in \{0, 1, \dots, m\}$. By Cauchy--Schwarz,
-\[
-\alpha - t \;\le\; \E_\xi[u_j] - t \;\le\; \E_\xi[u_j I_j]
-\;\le\; \sqrt{\E_\xi[I_j]\,\E_\xi[u_j^2]} \;<\; \sqrt{2\,\E_\xi[I_j]},
-\]
-whence $\E_\xi[N_t] = \sum_{j=1}^m \E_\xi[I_j] > m(\alpha - t)^2 / 2$.
-Since $u_j(\xi) \ge t I_j(\xi)$ pointwise and $e_h$ is coordinatewise non-decreasing on
-$\mathbb{R}_{\ge 0}^m$, we obtain
-\[
-e_h(u_1(\xi), \dots, u_m(\xi)) \;\ge\; t^h\, e_h(I_1(\xi), \dots, I_m(\xi))
-\;=\; t^h \binom{N_t(\xi)}{h} \;=\; t^h\, \Phi_h(N_t(\xi)).
-\]
-Now $\Phi_h$ is non-decreasing and convex on $[0, \infty)$: it vanishes on $[0, h-1]$ with
-right derivative $\Phi_h'((h-1)^+) = 1/h > 0$, and on $(h-1, \infty)$ we have
-$\Phi_h''(x) = \frac{1}{h!}\sum_{a \neq b}\prod_{r \neq a, b}(x - r) > 0$. Applying Jensen's
-inequality to $\Phi_h(N_t(\xi))$ and monotonicity of $\Phi_h$ gives
-\[
-\E_\xi\big[e_h(u_1, \dots, u_m)\big]
-\;\ge\; t^h\, \Phi_h(\E_\xi[N_t])
-\;\ge\; t^h\, \Phi_h\!\left(\frac{m(\alpha - t)^2}{2}\right),
-\]
-which combined with~\eqref{eq:fano_eh} proves~\eqref{eq:sidon_fano_general}.
-
-Part~(a) follows immediately by choosing any $t \in (0, \alpha - \sqrt{2(h-1)/m})$. For~(b),
-set $t = \alpha/3$ and $x := 2\alpha^2 m / 9 \ge h - 1$; since $(x - r)/(m - r) \ge (x - h + 1)/m$
-for every $0 \le r \le h - 1$, we have
-\[
-\frac{t^h\,\Phi_h(x)}{\binom{m}{h}}
-\;\ge\; \left(\frac{\alpha}{3}\right)^{\!h}\!\left(\frac{x - (h-1)}{m}\right)^{\!h}
-\;=\; \left(\frac{2\alpha^3}{27}\right)^{\!h}
-\left(1 - \frac{9(h-1)}{2\alpha^2 m}\right)^{\!h}. \qedhere
-\]
-\end{proof}
-
-\begin{proposition}[{Cross-Cluster Refinement and Global $B_2[1]$ Difference Lock}]\label{prop:cross_sidon_lock}
-Fix integers $h \ge 2$, $1 \le b \le M/h$, and let $A \subseteq \Z/M\Z$
-have $|A| = K$ and $R_{h,A}(n) \le 4$ for all $n \in \Z/M\Z$.
-Set $\lambda_h := K^h/(h!M)$ and $g_b := P_b \circledast ((M/K)1_A)$ as in
-Theorem~\ref{thm:coarse_graining}.
-\begin{enumerate}
-\item[(a)] \emph{(Cross-cluster cap, refined coarse-graining, and bounded multiplicity):}
-For any $h$ pairwise disjoint intervals $I_1, \dots, I_h \subseteq \Z/M\Z$
-of length $b$,
-\[
-\prod_{r=1}^h |A \cap I_r| \;\le\; 4hb.
-\]
-In particular, if $C_1, \dots, C_m$ are clusters in pairwise disjoint intervals of length $b$
-with cardinalities $k_1 \ge \dots \ge k_m$, then $k_{(h)} := k_h \le (4hb)^{1/h}$, and
-for any hot block $H \subseteq \Z/M\Z$ with $|H| \le \kappa hb$
-($\kappa hb \le M$), the collection $\mathcal{I}(H) \subseteq \binom{[m]}{h}$ of $h$-tuples
-of clusters with $|C_j| \ge c(hb)^{1/h}$ whose $h$-fold sumsets land in $H$ satisfies
-$|\mathcal{I}(H)| \le 4\kappa / c^h = O_h(1)$ (and $|\mathcal{I}(H)| \le 4/c^h$ for $|H| = hb$).
-Moreover, outside an exceptional set $E \subseteq \Z/M\Z$ of size
-$|E| \le (h-1)(2b-1)$,
-\[
-g_b(x) \;\le\; \left(\frac{4}{\lambda_h (h-1)!}\right)^{\!1/h}
-\!\left(\frac{M}{b}\right)^{\!1-\frac{1}{h}},
-\]
-improving the upper bound of Theorem~\ref{thm:coarse_graining}(a) by the factor $(h!)^{1/h}$
-via
-\[
-\E[g_b^2]
-\;\le\; \left(\frac{4}{\lambda_h (h-1)!}\right)^{\!1/h}\!\left(\frac{M}{b}\right)^{\!1-\frac{1}{h}}
-+ \frac{2(h-1)b}{M}\|g_b\|_\infty^2.
-\]
-\item[(b)] \emph{(Global $B_2[1]$ lock):}
-Suppose in addition that $A$ is Sidon ($B_2[1]$) in $\Z/M\Z$, and let
-$C_j := (A \cap (x_j + [0,b))) - x_j \subseteq \{0, \dots, b-1\}$ ($1 \le j \le m$) for
-pairwise disjoint intervals $x_j + [0,b)$ in $\Z/M\Z$, with $k_j := |C_j|$.
-Then $\sum_{j=1}^m \delta_{C_j}(d) \le 1$ for every $d \in \{1, \dots, b-1\}$, where
-$\delta_{C_j}(d) := |C_j \cap (C_j + d)|$, and consequently:
-\begin{enumerate}
-\item[(i)] \emph{(Scale cutoff):} If $\sum_{j=1}^m k_j = \theta K$ with average cluster
-size $\theta K/m \ge 2$, then $m(b-1) \ge (\theta K)^2 / 4$. In the $R$-block clustering
-regime $b = cM/R$ and $m \le C_1 R^{1/h}$ of Theorem~\ref{thm:coarse_graining}(b),
-\[
-R \;\le\; \left(\frac{4 c C_1}{\theta^2 (\lambda_h h!)^{2/h}}\right)^{\!\frac{h}{h-1}}
-M^{\frac{h-2}{h-1}} \;=\; O_h\!\left(M^{\frac{h-2}{h-1}}\right).
-\]
-\item[(ii)] \emph{(Exact pairwise spectral orthogonality):} Setting $L := hb$ and
-$u_j(\xi) := |\widehat{1_{C_j}}(\xi)|^2 / k_j$ on $\Z/L\Z$ (for $k_j \ge 1$),
-\[
-\langle u_i - 1,\; u_j - 1 \rangle_{L^2(\Z/L\Z)}
-\;:=\; \frac{1}{L}\sum_{\xi \in \Z/L\Z} (u_i(\xi) - 1)(u_j(\xi) - 1)
-\;=\; 0 \qquad (\forall\, i \neq j).
-\]
-\item[(iii)] \emph{(No shared-$(h-1)$ bundle cancellation):} Let
-$\psi_1, \dots, \psi_{M_b}$ be nonnegative functions supported on $[0, L_0 - 1]$
-($L_0 \ge b$), where each $\psi_r = \sum_{s=1}^{q_r} 1_{y_{r,s} + C_{r,s}}$ is a sum of
-$q_r \le q$ translates of nonempty Sidon sets $C_{r,s} \subseteq [0, b-1]$ with total mass
-$K_r := \|\psi_r\|_1$. Set $L' := hL_0 \ge 2b$, $K_{\max} := \max_r K_r < L'$,
-$\alpha_{\mathrm{tot}} := (L' - K_{\max})/(L' - 1)$, and
-$\mu_I := \frac{1}{L'}\prod_{r \in I} K_r$. Then for every $t \in (0, \alpha_{\mathrm{tot}})$,
-\[
-\frac{1}{\binom{M_b}{h}}\sum_{|I|=h}
-\frac{\operatorname{Var}(\psi_{j_1} * \dots * \psi_{j_h})}{\mu_I}
-\;\ge\; \frac{L' - 1}{L'}\,\frac{t^h}{\binom{M_b}{h}}\,
-\Phi_h\!\left(\frac{M_b(\alpha_{\mathrm{tot}} - t)^2}{2q^2}\cdot\frac{L' - 1}{L'}\right),
-\]
-which is strictly positive whenever $M_b > \frac{2q^2(h-1)}{\alpha_{\mathrm{tot}}^2}\frac{L'}{L'-1}$.
-In particular, grouping $q = O(1)$ tuples sharing $h-1$ clusters cannot cancel the
-microscopic variance of Theorem~\ref{thm:sidon_micro_var} once $m \gg_h q^3$.
-\end{enumerate}
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-\emph{Part~(a).} Because $I_1, \dots, I_h$ are pairwise disjoint, every tuple
-$(a_1, \dots, a_h) \in \prod_{r=1}^h (A \cap I_r)$ defines a distinct unordered $h$-subset
-of $A$ whose sum lies in $I_1 + \dots + I_h$, an interval of length at most
-$h(b-1) + 1 \le hb \le M$. Since $R_{h,A} \le 4$, we get $\prod_{r=1}^h |A \cap I_r| \le 4hb$.
-Thus $k_h^h \le \prod_{r=1}^h k_r \le 4hb$, giving $k_{(h)} \le (4hb)^{1/h}$. Likewise,
-distinct $I \in \mathcal{I}(H)$ generate disjoint families of unordered $h$-subsets of $A$
-summing into $H$, so $|\mathcal{I}(H)| c^h hb \le \sum_{I \in \mathcal{I}(H)} \prod_{j\in I}|C_j|
-\le \sum_{n \in H} R_{h,A}(n) \le 4|H| \le 4\kappa hb$, whence $|\mathcal{I}(H)| \le 4\kappa/c^h$.
-
-For the refined coarse-graining bound, let $E := \{x \in \Z/M\Z :
-|A \cap (x - [0,b))| > (4hb)^{1/h}\}$ and pick a maximal collection of pairwise disjoint
-windows $x_1 - [0,b), \dots, x_s - [0,b)$ with $x_r \in E$. The cross-cluster bound forces
-$s \le h - 1$. By maximality, every $x \in E$ has $(x - [0,b)) \cap (x_r - [0,b)) \neq \emptyset$
-for some $r$, so $x \in \bigcup_{r=1}^s (x_r + \{-(b-1), \dots, b-1\})$, yielding
-$|E| \le (h-1)(2b-1)$. For $x \notin E$, dividing $|A \cap (x - [0,b))| \le (4hb)^{1/h}$
-by $Kb/M$ with $K^h = \lambda_h h! M$ gives
-$g_b(x) \le \bigl(4/(\lambda_h (h-1)!)\bigr)^{1/h}(M/b)^{1-1/h}$, and splitting
-$\E[g_b^2]$ over $E^c$ and $E$ using $\E[g_b] = 1$ proves~(a).
-
-\emph{Part~(b).} For any $d \in \{1, \dots, b-1\}$ ($d \not\equiv 0 \pmod M$), each pair
-$(c, c') \in C_j^2$ with $c - c' = d$ lifts to $(x_j + c, x_j + c') \in A^2$ with difference
-$d \pmod M$. Disjointness of the intervals $x_j + [0,b)$ makes these pairs distinct across
-$j$, so the $B_2[1]$ property of $A$ gives $\sum_{j=1}^m \delta_{C_j}(d) \le 1$.
-
-For~(i), summing over $d = 1, \dots, b-1$ yields $\sum_{j=1}^m \binom{k_j}{2} \le b - 1$.
-By convexity of $t \mapsto t(t-1)/2$ and $k_{\mathrm{avg}} := \theta K/m \ge 2$,
-\[
-b - 1 \;\ge\; m\,\frac{k_{\mathrm{avg}}(k_{\mathrm{avg}} - 1)}{2}
-\;\ge\; \frac{(\theta K)^2}{4m}.
-\]
-Substituting $K = (\lambda_h h! M)^{1/h}$, $b = cM/R$, and $m \le C_1 R^{1/h}$ gives
-$R^{1-1/h} \le \frac{4cC_1}{\theta^2(\lambda_h h!)^{2/h}} M^{1-2/h}$, proving~(i).
-
-For~(ii), for every $\xi \in \Z/L\Z$ we have
-$u_j(\xi) - 1 = \frac{2}{k_j}\sum_{d=1}^{b-1}\delta_{C_j}(d)\cos(2\pi\xi d/L)$.
-Since $L = hb \ge 2b > 2(b-1)$, we have $0 < d + d' < L$ and $|d - d'| < L$ for all
-$1 \le d, d' \le b - 1$, so $\frac{1}{L}\sum_{\xi \in \Z/L\Z}
-\cos(2\pi\xi d/L)\cos(2\pi\xi d'/L) = \frac{1}{2}\mathbf{1}_{d=d'}$. Therefore,
-for all $i \neq j$,
-\[
-\langle u_i - 1,\; u_j - 1 \rangle_{L^2(\Z/L\Z)}
-\;=\; \frac{2}{k_i k_j}\sum_{d=1}^{b-1}\delta_{C_i}(d)\delta_{C_j}(d) \;=\; 0.
-\]
-
-For~(iii), set $\Omega' := (\Z/L'\Z)\setminus\{0\}$ and
-$u_r(\xi) := |\widehat{\psi_r}(\xi)|^2 / K_r$. Because $\psi_r(n) \in \Z_{\ge 0}$,
-we have $\sum_n \psi_r(n)^2 \ge \sum_n \psi_r(n) = K_r$, so Parseval gives
-$\E_{\xi \in \Omega'}[u_r] \ge (L' - K_r)/(L' - 1) \ge \alpha_{\mathrm{tot}}$.
-Moreover, since $L' \ge 2b > 2(b-1)$, each $C_{r,s}$ suffers no wrap-around in
-$\Z/L'\Z$ and has $E_2(C_{r,s}) < 2|C_{r,s}|^2$. By Minkowski's inequality
-in $L^4(\Z/L'\Z)$ and Cauchy--Schwarz,
-\[
-\left(\frac{1}{L'}\sum_{\xi \in \Z/L'\Z} |\widehat{\psi_r}(\xi)|^4\right)^{\!1/4}
-\;\le\; \sum_{s=1}^{q_r} E_2(C_{r,s})^{1/4}
-\;<\; 2^{1/4}\sum_{s=1}^{q_r} |C_{r,s}|^{1/2}
-\;\le\; 2^{1/4}\sqrt{q K_r}.
-\]
-Raising to the fourth power and dividing by $K_r^2$ yields
-$\frac{1}{L'}\sum_{\xi \in \Z/L'\Z} u_r(\xi)^2 < 2q^2$, hence
-$\E_{\xi \in \Omega'}[u_r^2] < 2q^2 L'/(L' - 1)$. Repeating the Paley--Zygmund
-and Jensen argument of Theorem~\ref{thm:sidon_micro_var} verbatim with this second-moment
-bound completes the proof.
-\end{proof}
-
-\begin{remark}[{Exact Remaining Frontier for $R$-Block Profiles in $h \ge 6$}]\label{rem:disjoint_tuples_frontier}
-Combining Theorem~\ref{thm:coarse_graining}, Theorem~\ref{thm:sidon_micro_var}, and
-Proposition~\ref{prop:cross_sidon_lock} eliminates every $R$-block mechanism for
-$1 \le R_{h,A} \le 4$ ($h \ge 6$) except one sharply localized configuration:
-$q \in [2, O_h(1)]$ \emph{pairwise disjoint} $h$-tuples
-$I_1, \dots, I_q \in \binom{[m]}{h}$ ($I_s \cap I_{s'} = \emptyset$) landing in the same
-hot block $H$ at intermediate scale $1 \ll R \lesssim_h M^{\frac{h-2}{h-1}}$.
-Indeed, while Theorem~\ref{thm:sidon_micro_var} forces positive microscopic variance on
-each individual $F_{I_s}$ and Proposition~\ref{prop:cross_sidon_lock}(b)(ii)--(iii) rules
-out both shift-cancellation and shared-$(h-1)$ bundling, non-negativity alone only yields
-$\operatorname{Cov}(F_{I_s}, F_{I_{s'}}) \ge -\mu_{I_s}\mu_{I_{s'}}$, whose total negative
-budget $-\mu_H^2(1 - 1/q)$ can absorb $\sum_{s=1}^q \operatorname{Var}(F_{I_s})$ once
-$\mu_H \approx 3$ and $q \ge 2$. Ruling out destructive phase interference among
-$q = O_h(1)$ pairwise disjoint Sidon $h$-tuples is therefore the exact remaining
-microscopic obstruction in this regime.
-\end{remark}
-
-\subsection{The $B_{2s}[1]$ Upgrade for $R$-Blocks: Scale Cutoff, Order-$s$ Spectral Orthogonality, and Death of Cancellation}
-\label{subsec:B2s-Rblocks}
-
-Throughout this subsection, let $h \ge 6$ be an integer and let $A \subset \N$ be an asymptotic additive basis of order $h$ satisfying $1 \le R_{h,A}(n) \le 4$ for all $n \ge n_0$. Let $s \ge 1$ be any integer satisfying
-\begin{equation}\label{eq:s-range}
-2s \;\le\; \left\lfloor \frac{h + 2}{4} \right\rfloor
-\qquad (\text{so } h \ge 8s - 2;\; \text{in particular } s = 1 \text{ for all } h \ge 6).
-\end{equation}
-By the Sunflower Reduction (Theorem~\ref{thm:s1_sunflower}), there exists a threshold $N_0 = N_0(A, h) \ge n_0$ such that the tail $A' := A \cap [N_0, \infty)$ is a $B_{2s}[1]$ set: every integer $n$ has at most one representation as an unordered sum of $2s$ elements of $A'$. Note that $B_{2s}[1]$ immediately implies $B_r[1]$ for every $1 \le r \le 2s$ (by adding $2s - r$ copies of a fixed element $a_0 \in A'$ to both sides of any $r$-sum collision).
-
-Let $[N, N + M)$ ($N \ge N_0$) be a macroscopic window partitioned into $R$ consecutive blocks
-\[
-I_j := [N + j b,\; N + (j + 1)b), \qquad b := \frac{M}{R} \in \N, \qquad j \in \{0, 1, \dots, R - 1\},
-\]
-and set $A_j := A \cap I_j$, $k_j := |A_j|$, $N_A := |A \cap [N, N + M)| = \sum_{j=0}^{R-1} k_j$, $\bar{k} := N_A / R$, and $g_b(j) := k_j / \bar{k}$. For each block we write $F_j(\theta) := \sum_{a \in A_j} e(a\theta)$ ($\theta \in \mathbb{T} := \mathbb{R}/\Z$, $e(t) := e^{2\pi i t}$). Recall from the Coarse-Graining Rigidity Theorem (Theorem~\ref{thm:coarse_graining}) that on any window with $N_A \in [c_h M^{1/h}, C_h M^{1/h}]$ where the coarse-grained fluctuation variance forces macroscopic clustering at scale $b$, there exists a constant $\gamma_h > 0$ (depending only on $h$ and the spectral variance parameter) such that
-\begin{equation}\label{eq:cg-clustering}
-\E[g_b^2] \;=\; \frac{1}{R}\sum_{j=0}^{R-1} g_b(j)^2 \;\ge\; \gamma_h\, R^{1 - 1/h},
-\qquad\text{and}\qquad
-k_j \;\le\; \big(4 h \cdot h!\, b\big)^{1/h} \quad (0 \le j \le R - 1),
-\end{equation}
-where the pointwise upper bound follows immediately from $\binom{k_j + h - 1}{h} \le \sum_{n \in h A_j} R_{h,A}(n) \le 4 h b$ since $h A_j$ lies in an interval of length at most $h b$.
-
-\subsubsection{Macroscopic scale cutoff via $B_{2s}[1]$ difference packing}
-
-\begin{theorem}[{$B_{2s}[1]$ Macroscopic Scale Cutoff}]\label{thm:B2s-scale-cutoff}
-Let $h \ge 6$ and let $s \ge 1$ satisfy \eqref{eq:s-range}. Assume that $A \cap [N, N + M)$ ($N \ge N_0$) satisfies $N_A \ge c_h M^{1/h}$ and the macroscopic clustering lower bound $\E[g_b^2] \ge \gamma_h R^{1 - 1/h}$ of \eqref{eq:cg-clustering} at block width $b = M/R$. Then there exist explicit constants $b_0 = b_0(h, s, \gamma_h, c_h) > 0$ and $K = K(h, s, \gamma_h, c_h) > 0$ such that whenever $b \ge b_0$,
-\begin{equation}\label{eq:R-cutoff}
-R \;\le\; K\, M^{\frac{h - 2s}{h + 1 - 2s}}.
-\end{equation}
-\end{theorem}
-
-\begin{proof}
-For each block $j \in \{0, \dots, R - 1\}$, let
-\[
-\mathcal{P}_s(A_j) := \big\{(X, Y) : X, Y \subset A_j,\; |X| = |Y| = s,\; X \cap Y = \emptyset\big\},
-\]
-so that $|\mathcal{P}_s(A_j)| = \binom{k_j}{s}\binom{k_j - s}{s}$ (understood as $0$ if $k_j < 2s$). Define the intra-block $s$-difference map
-\[
-\Phi : \bigsqcup_{j=0}^{R-1} \mathcal{P}_s(A_j) \longrightarrow \Z,
-\qquad
-\Phi(X, Y) := \sum_{x \in X} x - \sum_{y \in Y} y.
-\]
-Since $X, Y \subset I_j = [N + j b, N + (j + 1)b)$ are disjoint $s$-element sets of integers, the block offset $j b$ cancels and $|\Phi(X, Y)| \le s(b - 1) \le s b$. Moreover, $\Phi(X, Y) \ne 0$: otherwise $\sum_{x \in X} x = \sum_{y \in Y} y$, which by the $B_s[1]$ property of $A'$ forces $X = Y$, contradicting $X \cap Y = \emptyset$ and $s \ge 1$. Hence $\Phi$ maps into $([-sb, sb] \cap \Z) \setminus \{0\}$, a set of cardinality $2 s b$.
-
-We claim that $\Phi$ is injective. Suppose $\Phi(X, Y) = \Phi(X', Y')$ with $(X, Y) \in \mathcal{P}_s(A_j)$ and $(X', Y') \in \mathcal{P}_s(A_{j'})$. Rearranging gives an equality of two $2s$-fold sums in $A'$:
-\[
-\sum_{x \in X} x + \sum_{y' \in Y'} y' \;=\; \sum_{x' \in X'} x' + \sum_{y \in Y} y.
-\]
-Since $A'$ is $B_{2s}[1]$, this forces equality of $2s$-multisets: $X \uplus Y' = X' \uplus Y$. If $j \ne j'$, then $A_j \cap A_{j'} = \emptyset$, so intersecting with $A_j$ yields $X = Y$, impossible since $X \cap Y = \emptyset$. Thus $j = j'$. Because $X \cap Y = \emptyset$, every $x \in X$ has multiplicity $\ge 1$ in $X' \uplus Y$ and $0$ in $Y$, hence $X \subseteq X'$; since $|X| = |X'| = s$, we get $X = X'$ and $Y = Y'$. Injectivity of $\Phi$ yields
-\begin{equation}\label{eq:packing-B2s}
-\sum_{j=0}^{R-1} \binom{k_j}{s}\binom{k_j - s}{s} \;\le\; 2 s b.
-\end{equation}
-
-For every integer $k \ge 2s$ and $0 \le r \le 2s - 1$, $k - r \ge \frac{2s - r}{2s}\,k$, whence
-\[
-\binom{k}{s}\binom{k - s}{s}
-\;=\; \frac{1}{(s!)^2}\prod_{r=0}^{2s-1}(k - r)
-\;\ge\; c_s\, k^{2s},
-\qquad c_s := \frac{\binom{2s}{s}}{(2s)^{2s}}.
-\]
-On the other hand, \eqref{eq:cg-clustering} gives $\sum_{j=0}^{R-1} k_j^2 = (N_A^2 / R)\,\E[g_b^2] \ge \gamma_h N_A^2 R^{-1/h}$. By H\"older's inequality (trivial for $s = 1$; with conjugate exponents $\frac{2s-1}{2s-2}$ and $2s - 1$ for $s \ge 2$),
-\begin{equation}\label{eq:holder-2s}
-\sum_{j=0}^{R-1} k_j^{2s}
-\;\ge\; \frac{\left(\sum_{j=0}^{R-1} k_j^2\right)^{2s - 1}}{N_A^{2s - 2}}
-\;\ge\; \gamma_h^{2s - 1} N_A^{2s} R^{-\frac{2s - 1}{h}}.
-\end{equation}
-Light blocks with $k_j < 2s$ satisfy $\sum_{k_j < 2s} k_j^{2s} \le (2s - 1)^{2s - 1} N_A$, so for $b \ge b_0 := \big(2(2s - 1)^{2s - 1} \gamma_h^{-(2s-1)} c_h^{-(2s-1)}\big)^{\frac{h}{2s - 1}}$ we have $\sum_{k_j \ge 2s} k_j^{2s} \ge \frac{1}{2}\sum_{j=0}^{R-1} k_j^{2s}$. Combining \eqref{eq:packing-B2s} and \eqref{eq:holder-2s} with $N_A \ge c_h R^{1/h} b^{1/h}$ gives
-\[
-2 s b \;\ge\; \frac{c_s}{2}\,\gamma_h^{2s - 1} c_h^{2s}\, R^{1/h} b^{2s / h}
-\;\Longleftrightarrow\;
-R \;\le\; K\, M^{\frac{h - 2s}{h + 1 - 2s}},
-\qquad
-K := \left(\frac{4 s}{c_s \gamma_h^{2s - 1} c_h^{2s}}\right)^{\frac{h}{h + 1 - 2s}}. \qedhere
-\]
-\end{proof}
-
-\subsubsection{Order-$s$ spectral orthogonality and exact $L^4$ energy}
-
-For any $s$-tuple $\mathbf{a} = (a_1, \dots, a_s)$ of pairwise distinct block indices in $\{0, \dots, R - 1\}$ with $k_{a_u} \ge 1$ ($1 \le u \le s$), define $S_{\mathbf{a}} := A_{a_1} + \dots + A_{a_s}$ and $U_{\mathbf{a}} := \{a_1, \dots, a_s\}$.
-
-\begin{proposition}[{Order-$s$ Spectral Orthogonality and Exact $B_{2s}[1]$ Energy}]\label{prop:order-s-orthog}
-Let $A' = A \cap [N_0, \infty)$ be $B_{2s}[1]$, and let $\mathbf{a}_1, \dots, \mathbf{a}_q$ be pairwise distinct $s$-element sets of nonempty block indices in $\{0, \dots, R - 1\}$, writing $\mathbf{a}_r = (a_{r,1}, \dots, a_{r,s})$ and $S_r := S_{\mathbf{a}_r}$. Then:
-\begin{enumerate}
-\item[\textup{(i)}] \emph{(Multiplicity-freeness):} Every $y \in S_r$ has a unique representation $y = x_1 + \dots + x_s$ with $x_u \in A_{a_{r,u}}$, so $|S_r| = \prod_{u=1}^s k_{a_{r,u}}$ and $\widehat{\mathbf{1}_{S_r}}(\theta) = \prod_{u=1}^s F_{a_{r,u}}(\theta)$.
-\item[\textup{(ii)}] \emph{(Order-$s$ spectral orthogonality):} For $r \ne r'$, $S_r \cap S_{r'} = \emptyset$, hence $\langle \widehat{\mathbf{1}_{S_r}}, \widehat{\mathbf{1}_{S_{r'}}} \rangle_{L^2(\mathbb{T})} = 0$.
-\item[\textup{(iii)}] \emph{(Exact $L^4$ additive energy):} For every $1 \le r \le q$,
-\begin{equation}\label{eq:E2-exact}
-\big\|\widehat{\mathbf{1}_{S_r}}\big\|_{L^4(\mathbb{T})}^4
-\;=\; E_2(S_r)
-\;=\; \prod_{u=1}^s \left(2 k_{a_{r,u}}^2 - k_{a_{r,u}}\right)
-\;<\; 2^s |S_r|^2.
-\end{equation}
-\item[\textup{(iv)}] \emph{(Order-$2s$ four-tuple orthogonality and cross-energy):} For any $r_1, r_2, r_3, r_4 \in \{1, \dots, q\}$,
-$\int_{\mathbb{T}} \widehat{\mathbf{1}_{S_{r_1}}}\widehat{\mathbf{1}_{S_{r_2}}}\overline{\widehat{\mathbf{1}_{S_{r_3}}}\widehat{\mathbf{1}_{S_{r_4}}}}\,d\theta = 0$
-whenever $U_{\mathbf{a}_{r_1}} \uplus U_{\mathbf{a}_{r_2}} \ne U_{\mathbf{a}_{r_3}} \uplus U_{\mathbf{a}_{r_4}}$.
-In particular, for every $r \ne r'$,
-\[
-E_2(S_r, S_{r'})
-\;=\; |S_r|\,|S_{r'}| \prod_{v \in U_{\mathbf{a}_r} \cap U_{\mathbf{a}_{r'}}} \left(2 - \frac{1}{k_v}\right)
-\;\le\; 2^{|U_{\mathbf{a}_r} \cap U_{\mathbf{a}_{r'}}|} |S_r|\,|S_{r'}|.
-\]
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-\emph{(i)--(ii).} If $x_1 + \dots + x_s = x'_1 + \dots + x'_s$ with $x_u \in A_{a_{r,u}}$ and $x'_u \in A_{a_{r',u}}$, $B_s[1]$ forces equality of $s$-multisets, and disjointness of the blocks $A_j$ forces $U_{\mathbf{a}_r} = U_{\mathbf{a}_{r'}}$, hence $r = r'$ and $x_u = x'_u$.
-\emph{(iii)--(iv).} By Parseval, the $L^4$ integral counts solutions to $y_1 + y_2 = y_3 + y_4$, which by $B_{2s}[1]$ forces equality of the $2s$-multisets of elements of $A'$. Projecting onto the pairwise disjoint blocks decouples the identity coordinatewise, giving $2k_v^2 - k_v$ choices on each shared block $v$ and $k_u$ diagonal choices on each unshared block $u$.
-\end{proof}
-
-\subsubsection{Death of cancellation for $q = O(1)$ tuples sharing $h - s$ clusters}
-
-For any family of $q$ distinct cluster $h$-tuples sharing $h - s$ common clusters $\mathbf{c} = (c_1, \dots, c_{h-s})$ and differing in pairwise distinct $s$-element subsets $\mathbf{a}_r$ ($1 \le r \le q$), any weighted superposition factorizes as $T(\theta) = G(\theta) H(\theta)$ with $G(\theta) := \prod_{i=1}^{h-s} F_{c_i}(\theta)$ and $H(\theta) := \sum_{r=1}^q \omega_r \widehat{\mathbf{1}_{S_r}}(\theta)$ ($\omega_r \in \mathbb{C}^\times$).
-
-\begin{theorem}[{Death of Cancellation for $q = O(1)$ Tuples Sharing $h - s$ Clusters}]\label{thm:death-cancellation}
-Under the hypotheses of Proposition~\ref{prop:order-s-orthog}, let $H(\theta) = \sum_{r=1}^q \omega_r \widehat{\mathbf{1}_{S_r}}(\theta)$ with $\omega_1, \dots, \omega_q \in \mathbb{C}^\times$. Then:
-\begin{enumerate}
-\item[\textup{(a)}] \emph{(Exact $L^2$-isometry):} $\|H\|_{L^2(\mathbb{T})}^2 = \sum_{r=1}^q |\omega_r|^2 |S_r|$.
-\item[\textup{(b)}] \emph{(Strict $L^4/L^2$ hypercontractivity):} $\|H\|_{L^4(\mathbb{T})}^4 < 2^s q^2\, \|H\|_{L^2(\mathbb{T})}^4$, sharpening independently of $q$ to $\|H\|_{L^4(\mathbb{T})}^4 < 2^s\, \|H\|_{L^2(\mathbb{T})}^4$ when $U_{\mathbf{a}_1}, \dots, U_{\mathbf{a}_q}$ are pairwise disjoint.
-\item[\textup{(c)}] \emph{(Anti-cancellation, spectral non-localization, and high-frequency survival):}
-  $\|H\|_{L^1(\mathbb{T})} > 2^{-s/2} q^{-1} \|H\|_{L^2(\mathbb{T})}$;
-  for every $\varepsilon \in (0,1)$, $\operatorname{meas}\{\theta : |H(\theta)|^2 \ge \varepsilon \|H\|_2^2\} > (1-\varepsilon)^2/(2^s q^2)$;
-  for every $\mathcal{E} \subset \mathbb{T}$, $\int_{\mathcal{E}} |H|^2\,d\theta < 2^{s/2} q\,\operatorname{meas}(\mathcal{E})^{1/2}\|H\|_2^2$;
-  and for every $0 < \eta < b/2$,
-  \[
-    \int_{|\theta| > \eta/b} |H(\theta)|^2\, d\theta \;\ge\; \left(1 - 2\eta q\,(4 h \cdot h!)^{s/h}\, b^{-(1 - s/h)}\right) \|H\|_{L^2(\mathbb{T})}^2.
-  \]
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Part~(a) follows from Proposition~\ref{prop:order-s-orthog}(ii). Part~(b) follows from Minkowski's inequality in $L^4(\mathbb{T})$, Proposition~\ref{prop:order-s-orthog}(iii), and Cauchy--Schwarz (and for pairwise disjoint $U_{\mathbf{a}_r}$, Proposition~\ref{prop:order-s-orthog}(iv) leaves only diagonal and paired terms, giving $2^s \|H\|_2^4$). Part~(c) follows immediately from~(b) via H\"older, Paley--Zygmund, Cauchy--Schwarz, and $|H(\theta)|^2 \le \|H\|_2^2 \sum_{r=1}^q |S_r| \le q(4h\cdot h!)^{s/h} b^{s/h} \|H\|_2^2$ on $|\theta| \le \eta/b$.
-\end{proof}
+The Laguerre excision below supersedes earlier intermediate $R$-block bounds (coarse-graining, $B_{2s}[1]$ cluster packing), preserved in git history.
 
 \subsection{Laguerre Spectral Excision: Unconditional Elimination of All $R$-Block Profiles and Zero-Density Spectral Supports for Every $h \ge 3$}
 \label{subsec:laguerre-excision}
 
-We now close the entire $R$-block and coherent-block frontier of Remark~\ref{rem:disjoint_tuples_frontier}---including arbitrary numbers $q$ of pairwise disjoint cluster $h$-tuples, arbitrary periodic modulations, and arbitrary zero-density spectral supports---for \emph{every} order $h \ge 3$, via a four-line spectral excision argument using only the pointwise non-negativity of the Laguerre polynomial $D_h(z)$.
+We now close the entire $R$-block and coherent-block frontier---including arbitrary numbers $q$ of pairwise disjoint cluster $h$-tuples, arbitrary periodic modulations, and arbitrary zero-density spectral supports---for \emph{every} order $h \ge 3$, via a four-line spectral excision argument using only the pointwise non-negativity of the Laguerre polynomial $D_h(z)$.
 
 \begin{theorem}[{Laguerre Spectral Excision and Macroscopic Equidistribution, $\forall h \ge 3$}]\label{thm:laguerre_excision}
 Fix any integer $h \ge 3$, set $p := \lfloor h/2 \rfloor$, $S_h := \lfloor h^2/2 \rfloor$, and let $r_p(h) < S_h/2$ denote the largest root of $D_h(z)$ (i.e.\ the largest root of $L_p(z)$ for $h = 2p$ or $L_p^{(1)}(z)$ for $h = 2p+1$). Let $A \subseteq \Z/M\Z$ (resp.\ $A \subseteq \N$ on $\Omega_s$) be an order-$h$ basis with $1 \le R_{h,A}(n) \le 4$ for all $n$ (resp.\ $n \ge n_0$), with $|A| = K$ and $\lambda_h := K^h/(h! M)$ (so $\operatorname{Var}(R_{h,A})/\lambda_h \le 1 - (\lambda_h - 2)^2/\lambda_h \le 1$). Then:
@@ -854,7 +442,7 @@ For $T \ge 2 S_h$, Bernoulli's inequality yields $T^h / D_h(T) \le (1 - S_h/T)^{
 \[
 \alpha \;\ge\; \sup_{T > r_p(h)} \frac{h!}{T^h}\left(\theta - \frac{T^h}{D_h(T)}\binom{h}{\lfloor h/2 \rfloor}^{-1}\right)_{\!+} - o(1) \;>\; 0.
 \]
-\item[\textup{(c)}] \emph{(Unconditional death of all $R$-block profiles and macroscopic equidistribution):} For every smoothing scale $1 \le b \le M/h$, the box-averaged count $R_b := P_b \circledast R_{h,A}$ and the $h$-fold coarse-grained profile $W_b := P_b^{\circledast h} \circledast W$ of Theorem~\ref{thm:coarse_graining} satisfy
+\item[\textup{(c)}] \emph{(Unconditional death of all $R$-block profiles and macroscopic equidistribution):} For every smoothing scale $1 \le b \le M/h$, the box-averaged count $R_b := P_b \circledast R_{h,A}$ and the $h$-fold coarse-grained profile $W_b := P_b^{\circledast h} \circledast W$ where $W := \lambda_h(g_0^{\circledast h}-1)$ with $g_0 := (M/K)1_A$, satisfy
 \begin{align*}
 \frac{\operatorname{Var}(R_b)}{\lambda_h} &\;\le\; \binom{h}{\lfloor h/2 \rfloor}^{-1} + O_h\!\left(b^{-\frac{2}{2h+3}}\right) + o_{M\to\infty}(1), \\
 \frac{\operatorname{Var}(W_b)}{\lambda_h} &\;\le\; \binom{h}{\lfloor h/2 \rfloor}^{-1} + O_h\!\left(b^{-\frac{2h}{2h^2+2h+1}}\right) + o_{M\to\infty}(1).
@@ -882,7 +470,7 @@ For~(c), let $m \in \{1, h\}$, pick $K_0 \in [1, b/2]$, and set $\mathcal{F} := 
 \end{proof}
 
 \begin{remark}[{Strategic Implication for $h \ge 6$}]
-Theorem~\ref{thm:laguerre_excision} unconditionally eliminates the entire coherent-block / $R$-block / periodic-modulation regime ($\alpha \to 0$) for all $h \ge 3$, closing the $q$ disjoint-tuple frontier of Remark~\ref{rem:disjoint_tuples_frontier} without any dependence on $q$ or clustering assumptions. Combined with Theorem~\ref{thm:four_wave_wall}, any surviving bimodal counterexample $1 \le R_{h,A} \le 4$ ($h \ge 6$) must be macroscopically equidistributed at every scale $b \to \infty$, carry at least $1 - \binom{h}{\lfloor h/2 \rfloor}^{-1}$ of its variance at microscopic frequencies $|\xi| = \Theta(M)$ on a positively dense support $\mathcal{F}$ ($\alpha = \Omega_h(1)$), and exhibit $O(1)$ negative non-paired four-wave energy on $\mathcal{F}$ while remaining spectrally invisible to every sub-$h$ moment $Z^r$ ($1 \le r < h$).
+Theorem~\ref{thm:laguerre_excision} unconditionally eliminates the entire coherent-block / $R$-block / periodic-modulation regime ($\alpha \to 0$) for all $h \ge 3$, closing the $q$ disjoint-tuple frontier without any dependence on $q$ or clustering assumptions. Combined with Theorem~\ref{thm:four_wave_wall}, any surviving bimodal counterexample $1 \le R_{h,A} \le 4$ ($h \ge 6$) must be macroscopically equidistributed at every scale $b \to \infty$, carry at least $1 - \binom{h}{\lfloor h/2 \rfloor}^{-1}$ of its variance at microscopic frequencies $|\xi| = \Theta(M)$ on a positively dense support $\mathcal{F}$ ($\alpha = \Omega_h(1)$), and exhibit $O(1)$ negative non-paired four-wave energy on $\mathcal{F}$ while remaining spectrally invisible to every sub-$h$ moment $Z^r$ ($1 \le r < h$).
 \end{remark}
 
 \subsection{Unconditional $4$-Wave Resonance Phase Transition at $h \ge 7$ and Macro--Micro Variance Law}
@@ -1032,7 +620,7 @@ $c_{\mathrm{norm}}(h) := h!/(k_0!)^2$, and $S_{\max} := \operatorname{Var}(R_{h,
 \label{thm:lshift}
 Let $h \ge 2$.
 \begin{enumerate}
-\item[\textup{(a)}] \emph{(Closed-form Rodrigues--Laguerre positivity.)} Expanding $P_h(X)e^{id\theta}$ ($d \ne 0$) into disjoint cores $D_r(d)$ yields coefficients $c_{h,r} := \operatorname{coeff}_{D_r}(P_h)$ ($1 \le r \le h - 1$) satisfying
+\item[\textup{(a)}] \emph{(Closed-form Rodrigues--Laguerre positivity.)} For a fixed shift $d \ne 0$, let $D_r(d)$ denote the normalized energy of the shifted disjoint $r$-core, defined by $\E_\Omega[X^m e^{id\theta}] = \sum_r \binom{m}{r} m!\, D_r(d) + o(1)$ for every $m$. Expanding $P_h(X)e^{id\theta}$ into these disjoint cores yields coefficients $c_{h,r} := \operatorname{coeff}_{D_r}(P_h)$ ($1 \le r \le h - 1$) satisfying
 \[
 c_{2k_0, r} \ge \frac{1}{2}\,\frac{\binom{2k_0}{k_0}\binom{2k_0}{r}}{r!} > 0,
 \qquad
@@ -1057,11 +645,11 @@ Integration by parts $r$ times with Rodrigues' formula gives
   \operatorname{coeff}_{D_r}(P)
   = \frac{(-1)^r}{r!}\int_0^\infty P(x) L_r(x)e^{-x}\,dx.
 \]
-The triple Laguerre generating functions
+The triple Laguerre generating functions (\cite{Paper9})
 \[
-  (1 - tu - tv - uv - 2tuv)^{-1}\quad\text{(even)},
+  (1 - tu + v(t+u-2tu))^{-1}\quad\text{(even)},
   \qquad
-  (1+v)(1 - tu - tv - uv - 2tuv)^{-2}\quad\text{(odd)}
+  (1+v)(1 - tu + v(t+u-2tu))^{-2}\quad\text{(odd)}
 \]
 yield~(a) directly (\texttt{[V1]}).  Parts~(b) and~(c) follow from
 $Q_h(X) \ge 0$ by pairing $X^h/(k_0!)^2 = Q_h(X) + P_h(X)$ against
@@ -1078,7 +666,7 @@ Let $h \ge 3$ and suppose $1 \le R_{h,A}(n) \le 4$ eventually (zero regularity).
 -J_{\mathrm{4W}}(X) = \E[\tilde{X}^4] - \E[\mathring{X}^4] \ge \Phi_h^+ := 3 s_h (2 s_h - 3) > 0,
 \qquad s_h := c_h \lambda_-(c_h),
 \]
-lowering Theorem~\ref{thm:Q2-4wave} to the exact cumulant threshold $h \ge 6$.
+where $\lambda_-(c_h) := \frac{5-c_h-\sqrt{(5-c_h)^2-16}}{2}$, lowering Theorem~\ref{thm:Q2-4wave} to the exact cumulant threshold $h \ge 6$.
 The constants are
 \[
   \Phi_6^+ \approx 1.19145,\quad
@@ -1092,7 +680,7 @@ audited in \texttt{[V3]} and \texttt{Erdos28/QuarticPhase.lean}.
 \end{theorem}
 
 \begin{proof}
-Part~(a) integrates $X^h/(k_0!)^2 = Q_h(X) + P_h(X)$ over $\mathcal{F}$ via $Q_h \ge 0$ and H\"older's inequality on $\deg P_h = h - 1$. Part~(b) minimizes $F(p) = -\kappa_4(p) - 2(\sigma^2 - c_h\lambda)^2$ on $\Delta_3$: the face $p_1 = 0$ is infeasible (discriminant $\le -2599/400 < 0$), reducing to $p_3 = 0$; on $p_3 = 0$, $F$ is strictly increasing in $s \ge c_h\lambda$ so $2(s - c_h\lambda)^2 = 0$ at the minimum; and Sturm certification over $\mathbb{Q}$ shows $\partial_\lambda G(\lambda, c_h) > 12 > 0$, giving the unique minimum $3 s_h (2 s_h - 3)$ at $\lambda = \lambda_-(c_h)$.
+Part~(a) integrates $X^h/(k_0!)^2 = Q_h(X) + P_h(X)$ over $\mathcal{F}$ via $Q_h \ge 0$ and H\"older's inequality on $\deg P_h = h - 1$. For the exact bound put $F_\varepsilon := \{\xi \ne 0 : |\hat{X}_M(\xi)|^2 > \varepsilon\}$; then $|F_\varepsilon|/M \le V/(M\varepsilon) \to 0$, so with $x_0 := |\hat{X}_M(M/2)|^2$, $y_j := |\hat{X}_M(\xi_j)|^2$, the bound just proved on $F_\varepsilon$ gives $x_0 + 2\sum_j y_j \le S_{\max} + o(1)$, hence $2x_0^2 + 6\sum_j y_j^2 \le 2S_{\max}^2$. Part~(b) minimizes $F(p) = -\kappa_4(p) - 2(\sigma^2 - c_h\lambda)^2$ on $\Delta_3$: the face $p_1 = 0$ is infeasible (discriminant $\le -2599/400 < 0$), reducing to $p_3 = 0$; on $p_3 = 0$, $F$ is strictly increasing in $s \ge c_h\lambda$ so $2(s - c_h\lambda)^2 = 0$ at the minimum; and Sturm certification over $\mathbb{Q}$ shows $\partial_\lambda G(\lambda, c_h) > 12 > 0$, giving the unique minimum $3 s_h (2 s_h - 3)$ at $\lambda = \lambda_-(c_h)$.
 \end{proof}
 \section{Permanent--Shift Master Inequality, Multi-Harmonic Excision, and Elimination of Barrier~XXI}
 \label{sec:perm_shift_mh}
@@ -1202,8 +790,7 @@ Suppose $1 \le R_{h,A}(n) \le 4$ for all $n \ge n_0$. Then:
 \frac{4\,\varepsilon_h\,\Lambda_h\!\big(|\gamma_r(\alpha)|^2\big)}{1 - \varepsilon_h} + o_r(1).
 \end{equation}
 \item[(ii)] On every minor arc ($\gamma_r(\alpha) = o_r(1)$), the ratio \eqref{eq:ps2_conv} is at most
-$4 / \big(\binom{h}{\lfloor h/2 \rfloor} - 1\big) < 1$ for all $h \ge 4$ (and
-$(|v_r|*|v_r|)(\alpha) \le 8\varepsilon_h + o_r(1)$, at most $4\times$ its global mean $2\varepsilon_h$).
+$4 / \big(\binom{h}{\lfloor h/2 \rfloor} - 1\big) < 1$ for all $h \ge 4$.
 \item[(iii)] Unconditionally over \emph{all} $\alpha \in \mathbb{T}$ with $|\alpha| \gg 1-r$
 (including every rational or irrational major arc), the Master Laguerre bound gives
 $|\gamma_r(\alpha)|^2 \le \rho_{\max}(h) + o_r(1)$ with
@@ -1293,8 +880,7 @@ $E_\ell(t,\delta;\beta) = (\ell-1)\beta\log t + (\ell-1)\beta + (1-\ell\beta)\lo
 whose unique stationary point $\beta_* / (1-\ell\beta_*)^\ell = \delta / t^{\ell-1}$ yields \eqref{eq:mh1_exp};
 since $\log(1 - \ell\beta_*) < -\ell\beta_*$, we have $E_\ell^*(t,\delta) < -\beta_* < 0$ unconditionally.
 
-For (iii), choosing $\delta = 1/4$ (so $(Z_N(\ell\xi)/Z_N(\xi))^{h/2} \le 2^{-h}$) across $O(h)$ shells
-in $[0.5 h, 6 h]$ (the complement carrying $O(0.83^h)$ mass by Laguerre--Gershgorin) yields
+For (iii), choosing $\delta = 1/4$ (so $(Z_N(\ell\xi)/Z_N(\xi))^{h/2} \le 2^{-h}$) across $O(h)$ shells in $[0.3 h, 7 h]$ yields the claim: the complement of $[0.3h,7h]$ carries $O(0.83^h)$ mass, since the lower tail $(Z^h/h!)\mathbf{1}_{Z\le0.3h} \le ((0.3h)^{h-1}/h!)Z$ has integral at most $(0.3e)^h < 0.82^h$ via Markov's inequality as $\E[Z]=1$, and for the upper tail $Z\ge7h$ ($h\ge6$) the roots $r_i$ of $D_h$ satisfy $r_i < 2h+2 \le 7h/3$, so by concavity of $\log(1-u)$ on $[0,1/3]$ (the Szeg\H{o} form used above), $-\log(D_h(z)/z^h) = -2\sum_i\log(1-r_i/z) \le 3\log(3/2)\cdot S_h/(7h) < 0.087h$ for $z\ge7h$, whence the upper-tail mass is at most $e^{0.087h}\varepsilon_h = O(\sqrt{h}\,0.55^h)$. Thus
 $|v(\ell\xi)| \le 2^{-h}|v(\xi)|$ on $1 - O_L(e^{-c_L h})$ of $\|v\|_{L^2}^2$.
 Finally, $27\Lambda_3(S_4) - 1 = \sum_{\xi \ne 0} v(\xi)^2 \overline{v(2\xi)} + O(\sqrt{\varepsilon_h})$,
 and the triangle inequality together with $\ell = 2$ excision bounds $|\sum_{\xi \ne 0} v(\xi)^2 \overline{v(2\xi)}| \le O(e^{-ch})$.
@@ -1341,8 +927,8 @@ Let $X \in \{-1, +2\}$ ($\mathbb{E}[X] = 0$, $\|X\|_{L^2}^2 = 2$) with Fourier t
 \begin{enumerate}
 \item[(i)] \emph{(Death~1: Physical positivity for all $q$-fold convolution roots).}
 Suppose $f \ge 0$ satisfies $f^{*q} = 2 + X$ ($q \ge 2$, normalized so $\mathbb{E}[f] = 2^{1/q}$)
-and $\widehat{X}(\xi) = 0$ whenever $3 \mid k_3$ ($k_3 \ne 0$, as in Barrier~XXI with $\phi_3(x_3) = \lfloor 3 x_3 \rfloor$).
-Then $\widehat{f}(\xi) = 0$ whenever $3 \mid k_3$ ($k_3 \ne 0$), whence
+and $\widehat{X}(\xi) = 0$ whenever $3 \mid k_3$ ($\xi \ne 0$, as in Barrier~XXI with $\phi_3(x_3) = \lfloor 3 x_3 \rfloor$; this includes $k_3=0$, $k_2\ne0$, where the balanced $\phi_3$ vanishes).
+Then $\widehat{f}(\xi) = 0$ whenever $3 \mid k_3$ ($\xi \ne 0$), whence
 $f(n) + f(n + N/3) + f(n + 2N/3) = 3 \cdot 2^{1/q}$, forcing $0 \le f(n) \le 3 \cdot 2^{1/q}$ and
 \begin{equation}\label{eq:pos_wiener}
 \sum_{\xi \ne 0} |v(\xi)|^{2/q}
@@ -1361,10 +947,10 @@ $v_p(k_p) \equiv 0 \pmod K$), shifting a single coordinate by $\alpha = a_1 \alp
 leaves all remaining $d-1$ Parseval factors $\sum_{k_j} |\widehat{g_j}(k_j)|^2 = 1$ intact, yielding
 \begin{equation}\label{eq:tensor_shift}
 \frac{(|v| * |v|)(a_1 \alpha_1)}{\|v\|_{L^2}^2}
-\;\ge\; \frac{1}{2}\,(|\widehat{g_1}| * |\widehat{g_1}|)(a_1)
-\;\ge\; \frac{1}{2} \max_{k_1 \ne 0} |\widehat{g_1}(k_1)|^2 \;>\; 0
+\;\ge\; (|\widehat{g_1}| * |\widehat{g_1}|)(a_1)
+\;\ge\; |\widehat{g_1}(k_1)|\,|\widehat{g_1}(k_1')| \;>\; 0,
 \end{equation}
-\emph{uniformly in $d$ and $h$}. For Barrier~XXI ($\phi_3$), this lower bound is
+valid under $\operatorname{supp}(\widehat{g_1}) \cap (-\operatorname{supp}(\widehat{g_1})) = \emptyset$ (e.g.\ $\widehat{g_1} = \widehat{\omega^{\phi_3}}$, with modes $\equiv 1 \pmod 3$ versus $\equiv 2 \pmod 3$), \emph{uniformly in $d$ and $h$}. For Barrier~XXI ($\phi_3$), at $k_1=1$, $k_1'=-2$, $a_1=3$, this lower bound is
 $\ge \frac{27}{8\pi^2} \approx 0.34196$ (and $\ge 0.30427$ even for the non-separable even-$v_3$
 factor on $\mathbb{Z}/81\mathbb{Z}$), contradicting Theorem~\ref{thm:ps2} for all $h \ge 18$
 (and all $h \ge 6$ on minor arcs).
@@ -1387,15 +973,15 @@ contradicting Theorem~\ref{thm:ps2}(iii) ($\le 0.96915$) for \emph{every} $h \ge
 \end{theorem}
 
 \begin{proof}
-For (i), $\widehat{f}(\xi)^q = \widehat{X}(\xi) = 0$ on $3 \mid k_3$ ($k_3 \ne 0$) forces
+For (i), $\widehat{f}(\xi)^q = \widehat{X}(\xi) = 0$ on $3 \mid k_3$ ($\xi \ne 0$; including $k_3=0$, $k_2\ne0$, since balanced $\phi_3$ gives $\widehat{\omega^{\phi_3}}=0$ there) forces
 $\widehat{f}(\xi) = 0$ on the same subgroup, hence the coset sum $f(n) + f(n+N/3) + f(n+2N/3)$
 is constant and equal to $3\mathbb{E}[f] = 3 \cdot 2^{1/q}$. Since $f \ge 0$, each summand is
 $\le 3 \cdot 2^{1/q}$, so $\mathbb{E}[f^2] \le \|f\|_\infty \mathbb{E}[f] \le 3 \cdot 2^{2/q}$;
 Parseval gives $\mathbb{E}[f^2] = 2^{2/q} + \sum_{\xi \ne 0} |v(\xi)|^{2/q}$, yielding \eqref{eq:pos_wiener}.
 For (ii), writing $v(\vec{k}) = \widehat{g}(\vec{k}) + \overline{\widehat{g}(-\vec{k})}$ with
 $\widehat{g}(\vec{k}) = \prod_{j=1}^d \widehat{g_j}(k_j)$ and evaluating $(|\widehat{g}| * |\widehat{g}|)$
-at $\vec{\alpha} = (a_1, 0, \dots, 0)$ factors out $\prod_{j=2}^d \sum_{k_j} |\widehat{g_j}(k_j)|^2 = 1$,
-giving \eqref{eq:tensor_shift}.
+at $\vec{\alpha} = (a_1, 0, \dots, 0)$ factors out $\prod_{j=2}^d \sum_{k_j} |\widehat{g_j}(k_j)|^2 = 1$.
+Under $\operatorname{supp}(\widehat{g_1}) \cap (-\operatorname{supp}(\widehat{g_1})) = \emptyset$ the conjugate term $\overline{\widehat{g}(-\vec{k})}$ does not meet the $\widehat{g_1}$-modes in the $a_1$-convolution, so there is no cross-cancellation and no factor $1/2$ loss: normalising by $\|v\|_{L^2}^2$ recovers the factor $2$, and restricting the convolution sum to the single pair $(k_1,k_1')$ gives $|\widehat{g_1}(k_1)|\,|\widehat{g_1}(k_1')| > 0$, i.e.\ \eqref{eq:tensor_shift}. For $\phi_3$ this is $27/(8\pi^2) \approx 0.34196$ at $k_1=1$, $k_1'=-2$, $a_1=3$.
 For (iii), disjointness of $\mathrm{supp}(v_j)$ implies $|v| = \sum_{j=1}^M |\widehat{Y_j}|$ and
 $\int_{\mathbb{T}} |\widehat{Y_j}(\xi)|\,|\widehat{Y_j}(\xi - \alpha)|\,d\xi \ge
 \operatorname{Re}\big(\frac{1}{N} \sum_{|m| \le L_j/2} Y_j(m)^2 e^{-2\pi i \alpha m}\big) \ge
@@ -1404,4 +990,35 @@ gives \eqref{eq:block_loc}, which exceeds the certified major-arc ceiling $0.969
 for all $h \ge 10$. All numerical bounds in (i)--(iii) are independently certified in 30-digit interval
 arithmetic in \texttt{verify\_q3\_perm\_mh\_b21.py} \texttt{[V6]}.
 \end{proof}
+\section*{AI Declaration}
+The author used the generative AI system Gemini as a research assistant
+during the development of this work---specifically for exploring Laguerre,
+four-wave, and permanent--shift proof strategies, verifying symbolic
+identities, drafting the interval-arithmetic verification scripts and
+Lean~4 formalization (\texttt{QuarticPhase.lean}), and polishing the
+LaTeX exposition. All
+mathematical arguments, computations, references, and final text were
+reviewed by the author, who takes full responsibility for the entire manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{Paper7}
+M.~Kuwahara,
+\emph{The Laguerre Master Theorem for Higher-Order Additive Bases,
+Irrational Bohr Obstructions, and Bergman--Abrikosov Rigidity},
+repository \texttt{Erdos28/paper7/paper7.tex} (2026).
+
+\bibitem{Paper9}
+M.~Kuwahara,
+\emph{The Master Laguerre Theorem and Ordered Representation Bounds in
+Finite Abelian Groups},
+repository \texttt{Erdos28/paper9/paper9.tex} (2026).
+
+\bibitem{ET1941}
+P.~Erd\H{o}s and P.~Tur\'an,
+\emph{On a problem of Sidon in additive number theory, and on some related problems},
+J. London Math. Soc. \textbf{16} (1941), 212--215.
+
+\end{thebibliography}
+
 \end{document}
