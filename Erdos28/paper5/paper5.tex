@@ -830,6 +830,127 @@ Part~(i): $\sigma(F)=F$ and $\tau(F)=F$ follow as in Step~1 of Theorem~\ref{thm:
 Take $p=29$, $m=7$, $\zeta=16\in\F_{29}$ of order~$7$, $\eps_n=(-\zeta)^n$ (minimal period $14$), and $R(x)=2/(1-x)$. The unique solution of $f(x)^2+f(-\zeta x^2)=R(x)$ with $f(0)=1$ satisfies $H_F=\{0,1,3\}$, $H_{\mathrm{rot}}=\{0\}$, and $\operatorname{tr.deg}_F(F\cdot E(x))=4$: the map $b(j)=2j+1\bmod7$ has $b^3=\mathrm{id}$, the seven $v_j$ are algebraically independent over $K$ (by a Gauss-valuation pole cascade at $\gamma^{2^N}=-\zeta^{-b^N(i)}$), and $F=\overline{K(v_0,v_1,v_3)}$ (checked in \texttt{verify\_paper5\_rotation.py}).
 \end{example}
 
+\begin{theorem}[Exact transcendence degrees for character masks $\eps_n = \eta^n$, all odd $m \ge 3$]\label{thm:a3_composite}
+Let $p \ge 3$ be prime, $k = \mathbb{F}_p$, $m \ge 3$ be \emph{any} odd integer (prime
+or composite) with $p \nmid 2m$, $\xi \in k^\times$ a primitive $2m$-th root of
+unity, $\omega := \xi^2$, and $\eta \in \{\omega, -\omega\}$. Let $f \in k[[x]]$
+solve $f(x)^2 + f(\eta x^2) = R(x)$ with $R$ as in~\eqref{eq:R}. Setting
+$h(y) := f(\eta^{-1} y)$ (solving $h(y)^2 + h(y^2) = \widetilde{R}(y) := R(\eta^{-1} y)$),
+$h_u(x) := h(\omega^u x)$ ($u \in \Z/m\Z$), $E_0 := k(x)(h_u(x) : u \in \Z/m\Z) \subseteq E(x)$,
+and $K_1 := k(x)\cdot\sigma(E_0)$, one has:
+\begin{enumerate}
+\item[\rm(i)] $\operatorname{tr.deg}_{k(x)}(E_0) = \operatorname{tr.deg}_{k(x)}(E(x)) = m$;
+\item[\rm(ii)] $[E_0 : K_1] = 2^m$ (equivalently, $\prod_{u\in I} h_u(x) \notin K_1$ for every nonempty $I \subseteq \Z/m\Z$);
+\item[\rm(iii)] $F = \overline{k(x)(h_u(x) : u \in \langle 2\rangle \le (\Z/m\Z)^\times)}$, hence
+\[
+  \operatorname{tr.deg}_{k(x)}(F) = \operatorname{ord}_m(2) \le \varphi(m) < m = \operatorname{tr.deg}_{k(x)}(E(x)),
+\]
+so $\overline{G(x)} \subsetneq \overline{E(x)}$ unconditionally for every odd $m \ge 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $[E_0 : K_1] = 2^r$, where $r := \operatorname{tr.deg}_{k(x)}(E_0)$.}
+Let $A_N$ and $B_N$ be the $k(x)$-spans of monomials of degree $\le N$ in
+$\{h_u\}$ and $\{\sigma(h_u)\}$, respectively. Since $\sigma(E_0) \subseteq k((x^2))$
+has only even powers of $x$, splitting into even and odd powers shows
+$\dim_{k(x)} B_N = \dim_{k(x)} A_N$. From $\sigma(h_{2u}) = \widetilde{R}(\omega^u x) - h_u^2 \in A_2$,
+we have $B_N \subseteq A_{2N}$; multiplying by a $K_1$-basis of $E_0$ in $A_C$
+gives $[E_0 : K_1]\dim_{k(x)} A_N \le \dim_{k(x)} A_{2N+C}$, so Hilbert
+polynomials of degree $r$ yield $[E_0 : K_1] \le 2^r$. Conversely, pick a
+transcendence basis $t_1,\dots,t_r \in \{h_u\}$ of $E_0/k(x)$, set
+$L := k(x,t_1,\dots,t_r)$ ($D := [E_0:L] < \infty$), and $d := \operatorname{ord}_m(2)$.
+Iterating $h_u^2 + \sigma(h_{2u}) = \widetilde{R}(\omega^u x)$ $nd$ times gives
+polynomials $P_{i,nd}(x,Y) \in k(x)[Y]$ of degree $2^{nd}$ with leading
+coefficient $-1$ satisfying $P_{i,nd}(x,t_i) = \sigma^{nd}(t_i) =: Z_i$.
+Setting $M_n^* := k(x)(Z_1,\dots,Z_r)$ and $K_{nd} := k(x)\cdot\sigma^{nd}(E_0)$,
+Gauss's lemma in each coordinate gives $[L : M_n^*] = 2^{rnd}$, while
+$[K_{nd} : M_n^*] \le [\sigma^{nd}(E_0) : \sigma^{nd}(L)] = D$ and
+$[K_j : K_{j+1}] \le [\sigma^j(E_0) : \sigma^j(K_1)] = [E_0 : K_1]$ (since
+$\sigma^j(K_1) \subseteq K_{j+1}$). Thus $2^{rnd} \le [E_0 : K_{nd}] \le [E_0 : K_1]^{nd}$,
+giving $[E_0 : K_1] = 2^r$.
+
+\emph{Step 2: Minimal dependent cycle.}
+Suppose for contradiction $r < m$, and let $I_0 \subseteq \Z/m\Z$ be minimal
+nonempty with $\{h_u : u \in I_0\}$ algebraically dependent over $k(x)$. By
+Theorem~\ref{thm:G} (at $M=1$), $|I_0| =: \ell \ge 2$. Since $m$ is odd,
+$I_n := 2^{-n} I_0$ ($n \in \Z/s\Z$, $s \mid d$) is periodic; substituting
+$\sigma(h_{2v}) = \widetilde{R}(\omega^v x) - h_v^2$ into any nontrivial
+relation on $I_n$ produces a nontrivial relation on $I_{n+1}$, so every $I_n$
+is minimally dependent of size $\ell$. Fix $u_0 \in I_0$, put
+$u_n := 2^{-n} u_0$ and $I_n' := I_n \setminus \{u_n\}$ ($|I_n'| = \ell - 1$).
+Then $M_n := k(x)(h_u : u \in I_n')$ is purely transcendental over $k(x)$,
+$L_n := M_n(h_{u_n})$ has finite degree $[L_n : M_n] \le D_0 < \infty$, and
+$\sigma(M_n) \subseteq M_{n+1}$, $\sigma(L_n) \subseteq L_{n+1}$.
+
+\emph{Step 3: Unilateral Gauss lifting lemma.}
+For $\gamma \in k^\times$, let $v_\gamma^{\mathrm{Gauss}}$ be the discrete
+Gauss valuation on $M_n$ ($v_\gamma^{\mathrm{Gauss}}(x-\gamma) = 1$,
+$v_\gamma^{\mathrm{Gauss}}(h_u) = 0$). Claim: if $\delta^2 = \gamma$, $w_n$
+extends $v_\gamma^{\mathrm{Gauss}}$ to $L_n$, and $\delta$ is not a pole of
+$\widetilde{R}(\omega^v x)$ for any $v \in I_{n+1}'$, then there exists a
+valuation $w_{n+1}$ of $L_{n+1}$ with $w_{n+1}|_{M_{n+1}} = v_\delta^{\mathrm{Gauss}}$
+and $w_{n+1}(\sigma(z)) = w_n(z)$ for all $z \in L_n$.
+Indeed, $x \notin \sigma(L_n) \subseteq k((x^2))$, so $\sigma(L_n)(x)/\sigma(L_n)$
+is quadratic Galois with $\iota(x) = -x$. Extending $\sigma_*(w_n)$ to $w$ on
+$\sigma(L_n)(x)$, we have $w(x^2) = w_n(x) = 0 \implies w(x) = 0 \implies w(x\pm\delta) \ge 0$
+and $w(x-\delta) + w(x+\delta) = w(x^2-\gamma) = 1$ with $w(2\delta) = 0$ ($p \ne 2$);
+applying $\iota$ if needed gives $\widetilde{w}|_{\sigma(L_n)} = \sigma_*(w_n)$
+and $\widetilde{w}(x-\delta) = 1$. Since $T^2 - \gamma \equiv (T-\delta)(T+\delta)$
+has two simple roots in the residue field, $\widetilde{v}_\delta := \widetilde{w}|_{\sigma(M_n)(x)}$
+is the unique extension of $\sigma_*(v_\gamma^{\mathrm{Gauss}})$ to
+$\sigma(M_n)(x)$ with value $1$ at $x-\delta$ (with $e=f=1$). Extending
+$\widetilde{w}$ to $w_{n+1}$ on $L_{n+1}$, we have $[M_{n+1} : \sigma(M_n)(x)] \le 2^{\ell-1}$
+(adjoining $h_v = \sqrt{\widetilde{R}(\omega^v x) - \sigma(h_{2v})}$). Because
+$c_v := \widetilde{R}(\omega^v \delta) \in k$ is finite for all $v \in I_{n+1}'$,
+the residues $\{c_v - \overline{h}_v^2\}_{v \in I_{n+1}'}$ are algebraically
+independent over $k$, so $v_\delta^{\mathrm{Gauss}}$ restricts to
+$\widetilde{v}_\delta$ with $e = 1$ and residue degree $f = 2^{\ell-1}$. By the
+fundamental inequality $\sum e_i f_i \le [M_{n+1} : \sigma(M_n)(x)] \le 2^{\ell-1}$,
+$v_\delta^{\mathrm{Gauss}}$ is the unique extension of $\widetilde{v}_\delta$
+to $M_{n+1}$, forcing $w_{n+1}|_{M_{n+1}} = v_\delta^{\mathrm{Gauss}}$ and
+proving the claim (and symmetrically, if $\alpha \in k^\times$ is not a pole
+of $\widetilde{R}(\omega^v x)$ for $v \in I_n'$ and $w$ extends
+$v_\alpha^{\mathrm{Gauss}}$ to $L_n$, then $\sigma^*(w)|_{M_{n-1}} = v_{\alpha^2}^{\mathrm{Gauss}}$).
+
+\emph{Step 4: Denominator contradiction.}
+The unique finite nonzero pole of $\widetilde{R}(y) = R(\eta^{-1} y)$ is the
+simple pole $\beta_* = \eta$, so $\alpha_0 := \omega^{-u_0}\beta_*$ is a simple
+pole of $\widetilde{R}(\omega^{u_0} x)$ and not a pole of $\widetilde{R}(\omega^v x)$
+for $v \ne u_0$, while $-\alpha_0$ is not a pole of $\widetilde{R}(\omega^v x)$
+for any $v \in \Z/m\Z$ ($m$ odd). Extend $v_{\alpha_0}^{\mathrm{Gauss}}$ to
+$w_0$ on $L_0$ and evaluate $h_{u_0}^2 + \sigma(h_{u_{-1}}) = \widetilde{R}(\omega^{u_0} x)$:
+\begin{itemize}
+\item If $w_0(h_{u_0}) < 0$, set $\gamma_0 := \alpha_0$, $w^{(0)} := w_0$.
+  For $\eta = \omega$ (poles in $\mu_m$), choose $\gamma_1 \in \mu_{2m}\setminus\mu_m$
+  with $\gamma_1^2 = \gamma_0$ and any $\gamma_{k+1}^2 = \gamma_k$ ($k \ge 1$);
+  for $\eta = -\omega$ (poles in $\mu_{2m}\setminus\mu_m$), choose any
+  $\gamma_{k+1}^2 = \gamma_k$ ($k \ge 0$). Then $v_2(\operatorname{ord}(\gamma_k)) \ge 1$
+  (resp.\ $\ge 2$) for $k \ge 1$, avoiding all poles.
+\item If $w_0(h_{u_0}) \ge 0$, then $w_0(\sigma(h_{u_{-1}})) = -1$, so
+  $w_{-1} := \sigma^*(w_0)$ extends $v_{\alpha_0^2}^{\mathrm{Gauss}}$ on
+  $M_{-1}$ with $w_{-1}(h_{u_{-1}}) = -1$. Lifting to $\delta = -\alpha_0$
+  gives $w_0'$ on $L_0$ extending $v_{-\alpha_0}^{\mathrm{Gauss}}$ with
+  $w_0'(h_{u_0}) = -\frac12 < 0$. Set $\gamma_0 := -\alpha_0$, $w^{(0)} := w_0'$.
+  For $\eta = \omega$, any $\gamma_{k+1}^2 = \gamma_k$ has $v_2(\operatorname{ord}(\gamma_k)) \ge 2$
+  and avoids $\mu_m$; for $\eta = -\omega$, $\gamma_0 \in \mu_m$ has odd order,
+  so choosing the unique square roots $\gamma_{k+1} \in \mu_m$ avoids $\mu_{2m}\setminus\mu_m$.
+\end{itemize}
+Inductively applying Step~3 along $(\gamma_k)_{k \ge 1}$ gives valuations
+$w^{(k)}$ of $L_{k \bmod s}$ extending $v_{\gamma_k}^{\mathrm{Gauss}}$ with
+$w^{(k)}(h_{u_k}) = 2^{-k} w^{(0)}(h_{u_0}) < 0$. Yet $e(w^{(k)} / v_{\gamma_k}^{\mathrm{Gauss}}) \le D_0$
+implies $w^{(k)}(L_{k \bmod s}^\times) \cap (-1/D_0, 0) = \emptyset$, a
+contradiction for $2^k > D_0 |w^{(0)}(h_{u_0})|$. Hence $r = m$, proving~(i)
+(since $f(-\eta^{-1}\omega^u x)$ is quadratic over $E_0$) and~(ii).
+
+For~(iii), for every $n \ge 0$, $f(x^{2^n}) = h(\eta x^{2^n})$ is equal to
+(if $\eta = \omega$) or quadratic over (if $\eta = -\omega$, via
+$h(z)^2 - h(-z)^2 \in k(z)$) $h(\omega x^{2^n}) = P_n(x, h_{2^{-n}}(x))$,
+which is mutually algebraic with $h_{2^{-n}}(x)$ over $k(x)$. Hence
+$F = \overline{G(x)} = \overline{k(x)(h_u(x) : u \in \langle 2\rangle)}$, so
+$\operatorname{tr.deg}_{k(x)}(F) = |\langle 2\rangle| = \operatorname{ord}_m(2) \le \varphi(m) < m$.
+\end{proof}
+
 \begin{theorem}[Universal $\sigma$-orbit full rank (Theorems~M7--M8)]\label{thm:m7m8}
 Let $m\ge5$ be odd, $p\ge3$ with $p\nmid m$, $\omega\in k^\times$ a primitive $m$-th root of unity, and $L:=\operatorname{ord}_m(2)$. The $L\times|J|$ matrix $M_\sigma(J):=(\omega^{2^ij})_{0\le i<L,\,j\in J}$ has full rank $|J|$ over $k$ (with zero exceptional primes) whenever:
 \begin{enumerate}
@@ -958,9 +1079,77 @@ Assume $R$ is as in~\eqref{eq:R} and $p\nmid 2m$. Then $\overline{G(x)}=\overlin
 Applying Theorem~\ref{thm:m13} completes all cases.
 \end{proof}
 
+\begin{theorem}[Jacobi-sum orbit criterion and $1$-coset binary obstruction (Theorem~M11-Jacobi)]
+\label{thm:m11_jacobi}
+Let $m, p$ be distinct odd primes, $R$ as in~\eqref{eq:R}, $H := \langle p\rangle \le \F_m^\times$,
+$d := |H| = \operatorname{ord}_m(p)$, and $e := (m-1)/d$.
+\begin{enumerate}
+\item[\rm(i)] \emph{(General $\F_p$-masks, arbitrary index $e < m^{1/4} + \frac32$.)}
+If
+\begin{equation}\label{eq:jacobi_r1}
+  m + 1 - e\bigl(\mathbf{1}_{2\notin H} + \mathbf{1}_{-2\in H}\bigr) \;>\; (e-1)(e-2)\sqrt m,
+\end{equation}
+then $\{0\} \cup H \cup (2H + H) = \Z/m\Z$, and hence $\overline{G(x)} = \overline{E(x)}$
+for \emph{every} non-$2$-periodic mask $\eps \in \F_p^{2m}$ (in particular for
+all $e \le 3$ with $m \ge 13$, $e = 4$ with $m \ge 47$, $e = 5$ with $m \ge 163$,
+and $e = 6$ with $m \ge 421$).
+\item[\rm(ii)] \emph{($r$-coset Jacobi bound and $1$-coset binary obstruction.)}
+If $S \subset \F_m^\times$ is a union of $r$ distinct $H$-cosets ($1 \le r < e$)
+satisfying
+\begin{equation}\label{eq:jacobi_r}
+  r(m + 1) - 2e \;>\; (e - r)(e - 2)\sqrt m,
+\end{equation}
+then $\{0\} \cup S \cup (2S + S) = \Z/m\Z$. Moreover, for a non-$2$-periodic
+\emph{binary} mask $\eps \in \{0,1\}^{2m}$, $S_{\mathrm{pair}} \setminus \{0\}$
+cannot be a single $H$-coset ($r = 1$) whenever either: \textup{(a)} some
+$t \in (H+H)\setminus(\{0\}\cup H)$ has a unique unordered representation in
+$H + H$; or \textup{(b)} $d$ is odd and $1 \notin H + H$. Whenever either
+\textup{(a)} or \textup{(b)} holds together with~\eqref{eq:jacobi_r} at $r = 2$,
+one has $\overline{G(x)} = \overline{E(x)}$ for every non-$2$-periodic binary
+mask of period $2m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i) and the first assertion of~(ii), let $S = \bigcup_{i=1}^r a_i H \subset \F_m^\times$
+($1 \le r < e$) and expand $\mathbf{1}_S(x) = \sum_{\chi \in H^\perp} c_\chi \chi(x)$
+on $\F_m^\times$, where $c_{\chi_0} = r/e$, $c_{\overline\chi} = \overline{c_\chi}$,
+and $\sum_{\chi \ne \chi_0} |c_\chi|^2 = r(e-r)/e^2$. For $c \in \F_m^\times \setminus S$,
+expanding $N_S(c) := |\{(x,y) \in S^2 : 2x + y = c\}|$ over $(\chi_1,\chi_2) \in (H^\perp)^2$
+gives four boundary terms totalling
+$\frac{r^2}{e^2}(m+1) - \frac{r}{e}\mathbf{1}_{c\in 2S} - \frac{1}{e}|(S/H)\cap(-2S/H)|$
+(which equals $\frac{1}{e^2}(m + 1 - e(\mathbf{1}_{c\in 2H} + \mathbf{1}_{-2\in H}))$
+when $r=1$ and $S=H$, and is always $\ge \frac{r^2}{e^2}(m+1) - \frac{2r}{e}$),
+plus the double sum $\sum_{\chi_1,\chi_2\ne\chi_0,\,\chi_1\chi_2\ne\chi_0} c_{\chi_1} c_{\chi_2}\chi_1(2^{-1}c)\chi_2(c) J(\chi_1,\chi_2)$
+of Jacobi sums with $|J(\chi_1,\chi_2)| = \sqrt m$. When $r=1$, $|c_\chi| = 1/e$
+bounds the double sum by $(e-1)(e-2)\sqrt m / e^2$, giving~\eqref{eq:jacobi_r1}.
+For general $r$, Cauchy--Schwarz over the $e-1$ nontrivial characters gives
+$\sum_{\chi_1\chi_2\ne\chi_0}|c_{\chi_1}||c_{\chi_2}| = (\sum_{\chi\ne\chi_0}|c_\chi|)^2 - \sum_{\chi\ne\chi_0}|c_\chi|^2 \le (e-2)\frac{r(e-r)}{e^2}$,
+giving~\eqref{eq:jacobi_r}. For any non-$2$-periodic $\eps \in \F_p^{2m}$,
+Frobenius ($c_{pi} = c_i^p$) makes $S_{\mathrm{pair}}\setminus\{0\}$ a nonempty
+union of $H$-cosets, so Theorem~\ref{thm:m13} yields $\overline{G(x)} = \overline{E(x)}$.
+
+For the $1$-coset obstruction in~(ii), write $b^{(0)}_j := \eps_{2j}$ and
+$b^{(1)}_j := \eps_{2j+1} \in \{0,1\}^m$. Then
+$2mc_i = \widehat{b^{(0)}}(i) + \xi^{-i}\widehat{b^{(1)}}(i)$ and
+$2mc_{i+m} = \widehat{b^{(0)}}(i) - \xi^{-i}\widehat{b^{(1)}}(i)$, so
+$S_{\mathrm{pair}} = \operatorname{supp}(\widehat{b^{(0)}}) \cup \operatorname{supp}(\widehat{b^{(1)}})$.
+If $S_{\mathrm{pair}}\setminus\{0\} = aH$, some nonconstant $b \in \{b^{(0)},b^{(1)}\}$
+has $\operatorname{supp}(\widehat b)\setminus\{0\} = aH$; dilating to $a = 1$
+and putting $g := 2b - 1 \in \{-1,+1\}^m$ gives $g^2 \equiv 1$,
+$\operatorname{supp}(\widehat g)\setminus\{0\} = H$, and
+$(\widehat g * \widehat g)(t) = m^2\delta_{t,0}$ in $\mathbb{F}_p(\omega)$. For
+$t \in (H+H)\setminus(\{0\}\cup H)$, a unique unordered representation
+$\{s_1,s_2\}$ forces $\widehat g(s_1)^2 = 0$ or $2\widehat g(s_1)\widehat g(s_2) = 0$,
+impossible ($p \ne 2$). If $d$ is odd, then $H \cap (-H) = \emptyset$, so
+$t = 0$ forces $\widehat g(0)^2 = m^2 \ne 0$, and then $t = 1 \in H$ gives
+$0 = 2\widehat g(0)\widehat g(1) + \sum_{s_1,s_2\in H,\,s_1+s_2=1}\widehat g(s_1)\widehat g(s_2)$,
+forcing $1 \in H + H$.
+\end{proof}
+
 \begin{remark}[The $\operatorname{ord}_m(p)=3$ Singer--Graham--MacWilliams obstruction and sieve sharpness]
 \label{rem:singer_obstruction}
-When $4p\le m+1$ and $\operatorname{ord}_m(p)$ is small, the first prime pair escaping Theorem~\ref{thm:m11_vosper} is the Singer pair $(m,p)=(307,17)$ ($17^2+17+1=307$, $\operatorname{ord}_{307}(17)=3$). A census (\texttt{verify\_paper5\_singer\_obstruction.py} \texttt{[S2]}) finds $54$ prime pairs with $293<m<2000$, $4p\le m+1$, and $\operatorname{ord}_m(p)\le6$ ($14$ with $\operatorname{ord}_m(p)=3$). For a Singer difference set $D$, the ambient cyclic code over $\F_p$ has dimension $(m+1)/2$ ($154$ at $m=307$), though $\widehat{\one_D}$ itself satisfies~\eqref{eq:m13_cover} (\texttt{[V5]}). Moreover, at $(m,p)=(1093,3)$ ($\operatorname{ord}_{1093}(3)=7$), $v(j)=\one_{\operatorname{Tr}(\zeta^j)\ne0}$ has $|\operatorname{supp}\widehat v|=28$ with $|(T+T)\setminus T|=161$ cancelling completely modulo~$3$ (\texttt{[S4]}), showing that a characteristic-$p$ support sieve cannot assume uniqueness of representations in $T+T$.
+When $4p\le m+1$ and $\operatorname{ord}_m(p)$ is small, the first prime pair escaping Theorem~\ref{thm:m11_vosper} is the Singer pair $(m,p)=(307,17)$ ($17^2+17+1=307$, $\operatorname{ord}_{307}(17)=3$). A census (\texttt{verify\_paper5\_singer\_obstruction.py} \texttt{[S2]}) finds $54$ prime pairs with $293<m<2000$, $4p\le m+1$, and $\operatorname{ord}_m(p)\le6$ ($14$ with $\operatorname{ord}_m(p)=3$). For a Singer difference set $D$, the ambient cyclic code over $\F_p$ has dimension $(m+1)/2$ ($154$ at $m=307$), though $\widehat{\one_D}$ itself satisfies~\eqref{eq:m13_cover} (\texttt{[V5]}). Moreover, at $(m,p)=(1093,3)$ ($\operatorname{ord}_{1093}(3)=7$), $v(j)=\one_{\operatorname{Tr}(\zeta^j)\ne0}$ has $|\operatorname{supp}\widehat v|=28$ with $|(T+T)\setminus T|=161$ cancelling completely modulo~$3$ (\texttt{[S4]}), showing that a characteristic-$p$ support sieve cannot assume uniqueness of representations in $T+T$. In the census $5\le m\le500$ ($4p\le m+1$, $1415$ pairs), Theorem~\ref{thm:m11_jacobi}(i) alone closes $1216/1415=85.9\%$ (for every mask in $\F_p^{2m}$) and Theorem~\ref{thm:m11_jacobi}(i)--(ii) closes $1235/1415=87.3\%$ for binary masks (for $m\le2000$: $12532/14234=88.0\%$ and $12555/14234=88.2\%$, audited in \texttt{verify\_paper5\_jacobi.py} \texttt{[J1]--[J2]}); and for $m=p^2+p+1$ with the quadratic-trace mask $\eps_j=\one\{(\operatorname{Tr}_{\F_{p^3}/\F_p}(\alpha^j))^{(p-1)/2}=+1\}$ ($\alpha$ primitive in $\F_{p^3}$, $j\in\Z/2m\Z$), the half-fold $v_j:=\eps_j+\eps_{j+m}=\one_{\operatorname{Tr}(\alpha^j)\ne0}=1-\one_D(j)$ ($D$ as above) has $|\operatorname{supp}\widehat v\setminus\{0\}|=(m-1)/2$ with $2\operatorname{supp}\widehat v\subseteq S$ ($S$ the paired support in~\eqref{eq:m13_cover}), and $\{0\}\cup S\cup(2S+S)=\Z/m\Z$ ($m/m$) at $(p,m)=(3,13)$ and $(5,31)$ (\texttt{[J3]}). For composites $m=p_1p_2$, $2H+H$ misses every nonzero multiple of $p_i$ whenever $-2\notin\langle p\rangle\pmod{p_i}$.
 \end{remark}
 
 %======================================================================
@@ -970,7 +1159,7 @@ When $4p\le m+1$ and $\operatorname{ord}_m(p)$ is small, the first prime pair es
 Two questions from Table~\ref{tab:status} remain open:
 
 \begin{enumerate}
-\item \emph{Even periods $M=2m\ge14$ in Case~II.} While Theorem~\ref{thm:universal_sigma_closure} establishes universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$, Theorem~\ref{thm:r1} proves $\Sigma_{\mathrm{bad}}=\emptyset$ for all even $M$, Theorem~\ref{thm:P1-2primary} closes all $M=2^a$, Theorem~\ref{thm:m6_case2} closes $M=6$, and Theorems~\ref{thm:m9_filtered}, \ref{thm:m13}, \ref{thm:m11_vosper}, and Corollary~\ref{cor:m11_m13_all} close all binary masks for $4p>m+1$, safe primes, primes $m\le29$, and $m\in\{9,15,21,25,35,49\}$, proving $\sigma$-generation for general binary masks in the small-order regime $4p\le m+1$, $\operatorname{ord}_m(p)\le6$ (Remark~\ref{rem:singer_obstruction})---and upgrading $\sigma$-generation to full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ for even $M\ge4$---remains open. Notice that for arbitrary non-binary $\eps\in k^M$, $\sigma$-generation can genuinely fail: for $M=2m$ ($m$ odd prime, $p\nmid2m$) and $\eps_n=\xi^n$, one has $w_s^2=R(\xi^sx)-\sigma(w_{2s+1})$, so the pair orbit $\psi(i)=2i+1$ misses $m-1\in\Z/m\Z$ and forces $\operatorname{tr.deg}_K F\le m-1<m=\operatorname{tr.deg}_K E(x)$.
+\item \emph{Even periods $M=2m\ge14$ in Case~II.} While Theorem~\ref{thm:universal_sigma_closure} establishes universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$, Theorem~\ref{thm:r1} proves $\Sigma_{\mathrm{bad}}=\emptyset$ for all even $M$, Theorem~\ref{thm:P1-2primary} closes all $M=2^a$, Theorem~\ref{thm:m6_case2} closes $M=6$, and Theorems~\ref{thm:m9_filtered}, \ref{thm:m13}, \ref{thm:m11_vosper}, and Corollary~\ref{cor:m11_m13_all} close all binary masks for $4p>m+1$, safe primes, primes $m\le29$, and $m\in\{9,15,21,25,35,49\}$, proving $\sigma$-generation for general binary masks in the small-order regime $4p\le m+1$, $\operatorname{ord}_m(p)\le6$ (Remark~\ref{rem:singer_obstruction})---and upgrading $\sigma$-generation to full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ for even $M\ge4$---remains open. Notice that for arbitrary non-binary $\eps\in k^M$, $\sigma$-generation can genuinely fail: for $M=2m$ with $m$ odd and $\eps_n=\eta^n$ ($\eta\in\{\omega,-\omega\}$ as in Theorem~\ref{thm:a3_composite}), one has $\operatorname{tr.deg}_{k(x)}(F)=\operatorname{ord}_m(2)<m=\operatorname{tr.deg}_{k(x)}(E(x))$ for every odd $m\ge3$ (prime or composite), by Theorem~\ref{thm:a3_composite}(iii).
 \item \emph{Hasse--Schmidt hypertranscendence for $M\ge3$.} Theorem~\ref{thm:Bhs} (and Theorem~\ref{thm:m2_nonzero_inductive}) settles hypertranscendence completely for all nonzero patterns at $M=2$; extending this to $M\ge3$ remains open.
 \end{enumerate}
 
@@ -995,6 +1184,7 @@ All accompanying verification scripts reside in \texttt{Erdos28/certificates/} a
 \item \texttt{verify\_paper5\_m2a.py} (\texttt{[P1]--[P5]}): Proposition~\ref{prop:m2a_block_factor} and the $M=8$ closed-form identity.
 \item \texttt{verify\_paper5\_rotation.py}, \texttt{verify\_paper5\_m14\_descent.py}: Example~\ref{ex:rotation_counter} and the $m=7$ norm table in Theorem~\ref{thm:m9_filtered}.
 \item \texttt{verify\_paper5\_m11\_vosper.py} (\texttt{[V1]--[V5]}), \texttt{verify\_paper5\_m12.py}, \texttt{verify\_paper5\_composite.py}, \texttt{verify\_paper5\_singer\_obstruction.py} (\texttt{[S1]--[S4]}): Corollary~\ref{cor:m11_m13_all} and Remark~\ref{rem:singer_obstruction}.
+\item \texttt{verify\_paper5\_jacobi.py} (\texttt{[J1]--[J3]}): Theorem~\ref{thm:m11_jacobi} and Remark~\ref{rem:singer_obstruction}.
 \end{itemize}
 
 \begin{thebibliography}{9}
