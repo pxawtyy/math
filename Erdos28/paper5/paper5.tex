@@ -3511,6 +3511,560 @@ Bases $\ell$ outside $\{2^a p^b\}$ are excluded by Corollary~\ref{cor:m15_mahler
 $\ell = 2^a p^b > 1$ are excluded by Theorem~\ref{thm:nonmahler_dyadic_frobenius}.
 \end{proof}
 
+\begin{theorem}[Uniform separation under common scaling]
+\label{thm:m15_common_scale}
+Let $k=\overline{\mathbb F}_p$, let $M$ be even with
+$p\nmid M$, and let $f$ be a transcendental solution
+of~\eqref{eq:main} with $R$ as in~\eqref{eq:R}.
+Write $A_{sj}=c_{j-2s}$ as in~\eqref{eq:m15_system}.
+
+Suppose that there exist $j_*\in(\mathbb Z/M\mathbb Z)^\times$
+and an integer $L\ge1$ with the following property.
+Starting from $\mathbf v^{(0)}=\mathbf e_{j_*}$, every
+chain of coordinatewise square roots
+\begin{equation}\label{eq:m15_reset_chain}
+  (\mathbf v^{(i)})^{\circ2}=-A\mathbf v^{(i-1)}
+  \qquad(1\le i\le L)
+\end{equation}
+has all coordinates of $\mathbf v^{(L)}$ nonzero.
+In particular, condition~\eqref{eq:m15_odd} implies
+this property with $L=1$.
+
+For every nonempty finite set $V$ of positive integers,
+there is a constant $C(V)$ such that for positive
+integers $a,b$ with $p\nmid a$ and $\gcd(b,2p)=1$,
+\[
+ \frac{b}{\gcd(a,b)}>C(V)
+ \quad\Longrightarrow\quad
+ f(\xi^s x^b)\notin
+ \overline{k(x)\bigl(f(\xi^j x^{av}):v\in V,\ j\bmod M\bigr)}
+ \qquad(s\bmod M).
+\]
+In particular, $C(V)$ is independent of the common
+scaling factor $a$.
+\end{theorem}
+
+\begin{proof}
+Use $\mathbf W(z),\mathbf Z(z),\mathbf T(z)$ and the
+finite exceptional set $D\subset k^\times$ from Step~1
+of Theorem~\ref{thm:m15_cofinite} for the fixed set $V$.
+In particular, $\mathbf T$ is a transcendence basis
+consisting of coordinates of $\mathbf Z$. Outside
+$D$, the Gauss valuation in $\mathbf T$ makes
+$\mathbf W$ integral, and an integral specialization
+of $\mathbf W$ of full residual transcendence degree
+makes the residues of $\mathbf T$ algebraically
+independent. Set
+\[
+ C(V)=\max\bigl(\{1\}\cup V
+              \cup\{\operatorname{ord}(\gamma):\gamma\in D\}\bigr).
+\]
+
+Fix $a,b$ satisfying the asserted inequality, and
+suppose that $Y=f(\xi^s x^b)$ is algebraic over the
+indicated lower field. For each $n\ge L$, choose
+$\alpha_n$ of exact order $Mb2^n$ with
+$\alpha_n^{b2^n}=\xi^{-j_*}$. Such a choice is possible
+because units modulo $M$ lift to units modulo $Mb2^n$.
+Put $\beta_t=\alpha_n^{2^t}$, and write $h$ for the
+odd part of $M$.
+
+The order of $\beta_t^a$ is divisible by
+$b/\gcd(a,b)$, since $\operatorname{ord}(\beta_t)$
+is divisible by $hb$. Consequently $\beta_t^a\notin D$.
+Also $\beta_t^{aMv}\ne1$ for $v\in V$, since the
+opposite would give $hb\mid aMv$, hence
+$b/\gcd(a,b)\mid v$. Thus every lower forcing term
+is regular throughout the tower.
+
+At an upper layer $N\ge n+2$, extend
+$\mathbf T(z^a)$ to a transcendence basis of the joint
+lower and target field over $k(z)$ and take the
+Gauss valuation centered at $z=\beta_N$.
+The restriction to $k(z^a,\mathbf T(z^a))$ is Gauss
+at $\beta_N^a$, since $p\nmid a$. It follows that
+$\mathbf W(z^a)$ is integral there. As in Step~3
+of Theorem~\ref{thm:m15_cofinite}, the target pole
+orders are bounded by a constant depending on
+$a,b,V$ but independent of $n,N$. Indeed
+$\beta_N\in\mu_{Mb}$, and fixed algebraic relations
+bound the root valuations at these finitely many
+Gauss centers.
+
+Transport the valuation through $z=x^{2^N}$,
+choosing the center $x=\alpha_n$ and normalization
+$v(x-\alpha_n)=1$. Descend the lower system as in
+that same step, now applying the specialization
+statement at $\beta_t^a$ at layer $t$. Specifically,
+integrality of $\mathbf W(x^{a2^{t+1}})$ makes
+$\mathbf W(x^{a2^t})$ integral. The residual field
+at layer $t$ contains the residues of the projected
+coordinates at layer $t+1$ by~\eqref{eq:m15_system}.
+Hence it has full residual transcendence degree,
+and the specialization statement gives algebraically
+independent residues of $\mathbf T(x^{a2^t})$.
+At layer zero the valuation is therefore Gauss
+on $k(x,\mathbf T(x^a))$.
+
+It remains to check the target approximation under
+\eqref{eq:m15_reset_chain}. Take $N-n$ sufficiently
+large that the target pole orders at layers $n+1$
+and $n+2$ are at most $1/2$, by the contraction
+estimate in Step~4 of Theorem~\ref{thm:m15_cofinite}.
+At layer $n$ the unique pole of order $1/2$ is at
+$j_*$, and the others have pole orders at most $1/4$.
+All target forcing terms are regular at layers
+$t<n$.
+
+Take successive square roots of a uniformizer
+starting with $(x-\alpha_n)^{1/2}$. For
+$0\le i\le L$ the coefficient vector at the possible
+pole order $2^{-i-1}$ in layer $n-i$ is well defined
+by scaling and taking residues. These vectors satisfy
+the recursion~\eqref{eq:m15_reset_chain}, up to a
+common nonzero factor at each layer. The initial
+vector is a nonzero multiple of $\mathbf e_{j_*}$,
+and the common factors can be removed by taking
+successive square roots of that scalar. Thus all
+target coordinates at layer $n-L$ have pole order
+$2^{-L-1}$.
+
+Write $\mathcal B=\overline{k(x)}$, and use the
+notation $y\sim_\delta\mathcal B$ of Step~4 of
+Theorem~\ref{thm:m15_cofinite}. At layer $n$ all
+target coordinates satisfy $\sim_{-1/8}\mathcal B$:
+this follows by approximating the square roots from
+layer $n+1$, with the isolated coordinate satisfying
+the stronger bound $\sim_{1/4}\mathcal B$.
+After $L-1$ further descending steps, the bound is
+$\sim_{-2^{-(L+2)}}\mathcal B$ at layer $n-L+1$.
+At the next step, each coordinate has a pole of
+order $2^{-L-1}$, so the stronger square-root
+approximation rule gives
+$\sim_{2^{-(L+2)}}\mathcal B$ for every coordinate.
+Descending to layer zero preserves strict
+positivity of the approximation exponent.
+
+Thus $Y$ either has a pole or has residue in $k$.
+But $Y$ is transcendental over $k(x)$ and algebraic
+over $k(x,\mathbf T(x^a))$. For all sufficiently
+large $n$, the Gauss specialization argument in
+Step~5 of Theorem~\ref{thm:m15_cofinite} makes $Y$
+integral with residue outside $k$, since the
+$\alpha_n$ are distinct. This is a contradiction.
+\end{proof}
+
+\begin{corollary}[Rational geometric progressions of dilates]
+\label{cor:m15_rational_progressions}
+Assume the hypotheses of Theorem~\ref{thm:m15_common_scale}.
+Let $u>v\ge1$ be coprime integers with $\gcd(uv,2p)=1$.
+For every $N\ge1$, the family
+\[
+   \bigl(f(x^{v^{N-j}u^j})\bigr)_{j=0}^{N}
+\]
+is algebraically independent over $k(x)$.
+
+Consequently, for every pair of distinct positive
+integers $s,t$ with $\gcd(st,2p)=1$, the two series
+$f(x^s)$ and $f(x^t)$ are algebraically independent
+over $k(x)$.
+\end{corollary}
+
+\begin{proof}
+Work in the union of the Puiseux fields
+$k((x^{1/q}))$ for $q$ prime to $p$. Put
+$K_0=\bigcup_{p\nmid q} k(x^{1/q})$ and
+$g_j=f(x^{(u/v)^j})$ for $j\ge0$.
+Substitution $x\mapsto x^{u/v}$ is an automorphism of
+this union preserving $K_0$.
+
+Suppose the $g_j$ are algebraically dependent and let
+$D$ be the least index such that $g_0,\ldots,g_D$ are
+dependent over $K_0$. Since $K_0/k(x)$ is algebraic
+and $f$ is transcendental, $D\ge1$ and $g_D$ is
+algebraic over $K_0(g_0,\ldots,g_{D-1})$. Iterating
+the substitution shows that every later $g_N$ is
+algebraic over this same field.
+
+Apply $x\mapsto x^{v^N}$ to the relation for $g_N$.
+Since $K_0/k(x)$ is algebraic, this makes
+$f(x^{u^N})$ algebraic over the field generated over
+$k(x)$ by the dilates with exponents
+\[
+  v^{N-j}u^j
+  =v^{N-D+1}\bigl(v^{D-1-j}u^j\bigr),
+  \qquad 0\le j<D.
+\]
+The list in parentheses is fixed. The common scaling
+factor $v^{N-D+1}$ is coprime to $u^N$, so the
+separation theorem gives a contradiction for large
+$N$. Hence the $g_j$ are algebraically independent.
+Substitution by $x^{v^N}$ proves the displayed claim.
+
+For the last assertion, divide both exponents by
+their gcd and apply the claim with $N=1$. Restoring
+the common factor by substitution preserves algebraic
+independence, since the corresponding base-field
+extension is algebraic.
+\end{proof}
+
+\begin{theorem}[Two exceptional entries in a constant mask]
+\label{thm:m15_cyclotomic_two_reset}
+Let $M=2m$ with $m\ge3$ odd. Let $r_0,r_1$ be two
+distinct indices modulo $M$, and suppose that
+$\Delta=r_1-r_0$ is odd and $\Delta\not\equiv m\pmod M$.
+Put
+\[
+ d=\gcd(\Delta,m),\qquad m'=m/d,\qquad
+ \varepsilon_j=B+\mathbf 1_{j=r_0}+\mathbf 1_{j=r_1},
+ \quad B\in\mathbb Z.
+\]
+If
+\[
+ p>\bigl(2M(M|B|+2)\bigr)^{\varphi(m)2^{m'-1}},
+\]
+then the matrix in Theorem~\ref{thm:m15_common_scale}
+satisfies~\eqref{eq:m15_reset_chain} with $j_*=1$ and $L=2$.
+
+Consequently, if $f$ is transcendental, the conclusions
+of Theorem~\ref{thm:m15_common_scale} and
+Corollary~\ref{cor:m15_rational_progressions} hold,
+and $f$ is not $\ell$-Mahler for any integer $\ell\ge2$.
+For $B\notin\{0,-1\}$, transcendence follows from
+Theorem~\ref{thm:G}.
+\end{theorem}
+
+\begin{proof}
+First work over characteristic zero. Choose a primitive
+$M$th root $\xi$ and put $\zeta=-\xi$, a primitive
+$m$th root. Write $K_0=\mathbb Q(\zeta)=\mathbb Q(\xi)$
+and use the unnormalized Fourier coefficients
+\[
+ \kappa_j=M c_j
+ = MB\,\mathbf 1_{j=0}
+      +\xi^{-r_0j}(1+\xi^{-\Delta j}).
+\]
+
+We first show that the $m-1$ elements $1-\zeta^k$,
+$1\le k<m$, have pairwise distinct square classes in
+$K_0^\times$. For $k\ne0\bmod m$, put
+\[
+ \nu_k=\zeta^{-k/2}(1-\zeta^k)
+       =\zeta^{-k/2}-\zeta^{k/2},
+\]
+where division by two is taken modulo $m$. Since
+$\zeta$ has odd order, $\nu_k$ has the same square
+class as $1-\zeta^k$.
+
+The ratio $\nu_k/\nu_l$ is real. If it is a square
+in $K_0$, a square root is either real or purely
+imaginary, since complex conjugation sends it to
+itself or its negative. All embeddings commute
+with complex conjugation. Thus the ratio has the
+same sign at every embedding. Under the embedding
+$\zeta\mapsto\zeta^{2^t}$, the sign of the imaginary
+part of $\nu_k$ is the opposite of the sign of
+$\sin(2\pi\,2^t\bar k/m)$, where
+$\bar k=k/2\bmod m$ is represented in $\{1,\ldots,m-1\}$.
+These signs determine the binary digits of $\bar k/m$:
+the comparison of $\{2^t\bar k/m\}$ with $1/2$ gives
+its $(t+1)$st digit. None of these fractions is
+dyadic. Therefore equality of all signs gives $k=l$,
+and reversal of all signs gives $k=-l$. In the latter
+case $\nu_k/\nu_l=-1$, which is not a square in
+$K_0$ because $[\mathbb Q(\zeta,i):K_0]=2$ for odd $m$.
+This proves the assertion on square classes.
+
+Now consider the two steps starting at $\mathbf e_1$.
+Using $\kappa_j$ rather than $c_j$ only changes the
+vectors by common nonzero scalar factors. Group the
+first-step coordinates in antipodal pairs, with the
+even representative $j=2k$, where $k\bmod m$.
+Their squared value is $-\kappa_{1-4k}$. For the
+even representative, a square root can be written
+as
+\[
+ D\,\xi^{2r_0k} z_k,\qquad
+ D^2=-\xi^{-r_0},\qquad
+ z_k^2=1-\zeta^{-\Delta(1-4k)}.
+\]
+Both members of the pair have independent sign
+choices for this root. Fix one root $z_k$ for each
+class of $k\bmod m'$. Exactly one class has $z_k=0$.
+The other $m'-1$ radicands are distinct elements of
+the form $1-\zeta^q$, and their square roots are
+linearly independent over $K_0$. This follows by
+projecting to their distinct characters in the
+multiquadratic extension they generate.
+
+Fix a row $s$ of the second step. In the pair indexed
+by $k$, put $i=2k-2s$. For $i\ne0\bmod M$, after
+removing the common factor $D\,\xi^{2r_0s}$, the
+pair contributes one of
+\[
+  \pm 2 z_k,\qquad
+  \pm 2 \xi^{-\Delta i} z_k.
+\]
+Indeed, the two possibilities up to sign come from
+$\kappa_i+\kappa_{i+m}$ and
+$\kappa_i-\kappa_{i+m}$, in either order according
+to the parity of $r_0$. When $i=0$, the corresponding
+contribution is $\pm(MB+2)z_k$, since $\kappa_m=0$.
+
+For each active class of $k\bmod m'$, the scalar
+$\theta=\xi^{-\Delta i}$ is constant and has odd order.
+If $\theta\ne1$, the coefficient of $z_k$ in this
+class is $2(c_1+c_2\theta)$, where $c_1,c_2$ are
+signed sums of a total of $d$ terms. Since $d$ is odd,
+$c_1,c_2$ are not both zero, and $1,\theta$ are
+linearly independent over $\mathbb Q$.
+If $\theta=1$, the class contains the exceptional
+pair $i=0$. For $B=0$ its coefficient is twice a
+signed sum of $d$ terms, which is nonzero.
+For $B\ne0$, we have
+\[
+  |MB+2|\ge M-2>2(d-1),
+\]
+since $m'\ge3$, so the exceptional contribution
+cannot be cancelled by the other pairs.
+Thus every active class has a nonzero coefficient.
+Independence of the $z_k$ proves that the row sum
+is nonzero for every choice of signs.
+
+After the common factor is removed, each row sum
+is an algebraic integer in a field of degree at most
+$\varphi(m)2^{m'-1}$. At every complex embedding its
+absolute value is at most $2M(M|B|+2)$, by bounding
+each Fourier coefficient by $M|B|+2$ and each
+$z_k$ by $\sqrt2$. The norm of the nonzero row sum
+is therefore a nonzero integer of absolute value
+at most the stated bound. No such row sum can
+vanish after reduction modulo a prime above $p$.
+The nonzero radicands also remain nonzero, since
+$p\nmid M$. As $p$ is odd, all square-root choices
+in characteristic $p$ are reductions of the
+choices already considered. This proves the
+two-step condition.
+
+The algebraic-independence assertions now follow
+from the common-scale theorem and its corollary.
+For a base outside the dyadic--Frobenius bases, the
+non-Mahler argument following
+Theorem~\ref{thm:m15_cofinite} uses only separation
+for a fixed lower list and a sufficiently large
+target exponent. The common-scale theorem supplies
+that separation with scaling factor one.
+The dyadic--Frobenius bases are covered by
+Theorem~\ref{thm:nonmahler_dyadic_frobenius}.
+\end{proof}
+
+\begin{theorem}[Degree and ramification obstruction for two adjacent holes]
+\label{thm:two_holes_degree}
+Let $M=2m$ with $m\ge3$ odd, let $k=\overline{\mathbb F}_p$,
+and take the binary mask
+\[
+  \varepsilon_j=1-\mathbf 1_{j=0}-\mathbf 1_{j=1}.
+\]
+Put
+\[
+  L=2+\lceil\log_2(m-1)\rceil.
+\]
+Assume $p\nmid 2m$ and that the following two finite
+conditions hold for a primitive $M$th root $\xi$,
+with $\omega=\xi^2$.
+\begin{enumerate}
+\item[\rm(i)] Every vector of coordinatewise square roots of
+  $(1+\xi^{4k-1})_{k\bmod m}$ has full Fourier support
+  on $\mathbb Z/m\mathbb Z$.
+\item[\rm(ii)] For every nonempty proper subset
+  $P\subset\mathbb Z/m\mathbb Z$, writing $h=|P|$,
+  one has
+  \[
+    h(m-h)+
+    \left(\sum_{j\in P}\omega^j\right)
+    \left(\sum_{j\in P}\omega^{-j}\right)\ne0.
+  \]
+\end{enumerate}
+Both conditions hold if
+\[
+   p>\bigl(2M(M+2)\bigr)^{\varphi(m)2^{m-1}}.
+\]
+
+Suppose that $f$ is an algebraic solution of~\eqref{eq:main}
+with $R$ as in~\eqref{eq:R}. Set
+\[
+ K=k(x),\qquad E=E(x),\qquad N=K\sigma(E).
+\]
+Then
+\[
+ [K(f):K]\ge 2^{L+1},
+ \qquad
+ 2^{L+1}\mid[E:K].
+\]
+Moreover, $EN/N$ is quadratic and its nontrivial
+automorphism negates all twists simultaneously.
+Every ramification index of $E/K$ above $k^\times$
+is a power of two.
+\end{theorem}
+
+\begin{proof}
+\emph{The kernel on antipodal sign spaces.}
+For the given mask,
+\[
+  c_j=\mathbf 1_{j=0}-\frac{1+\xi^{-j}}{M}.
+\]
+Suppose a vector $\mathbf q$ satisfies
+$q_{j+m}^2=q_j^2$. Write $U(k)=q_{2k}$ and choose
+signs $\delta_k$ with $q_{2k+m}=\delta_k q_{2k}$.
+Let $P=\{k:\delta_k=1\}$ and let $Q$ be its complement.
+Then
+\[
+ (A\mathbf q)_s
+ = U(s)-\frac1m\sum_{j\in P}U(j)
+       -\frac{\omega^s}{m}\sum_{j\in Q}\omega^{-j}U(j).
+\]
+By the rank-two determinant formula, the determinant
+of this map on $U$ is
+\[
+ \frac1{m^2}\left(
+ h(m-h)+
+ \left(\sum_{j\in P}\omega^j\right)
+ \left(\sum_{j\in P}\omega^{-j}\right)
+ \right).
+\]
+Here we used $\sum_{j\in Q}\omega^{-j}
+=-\sum_{j\in P}\omega^{-j}$.
+By condition~(ii), a nonzero kernel vector must have
+uniform signs. If $P$ is full the kernel is the
+constant vector, and if $P$ is empty the kernel
+is the vector $(\xi^j)_{j\bmod M}$. In particular,
+the even-index profile of a nonzero cancellation
+vector has Fourier support $\{0\}$ or $\{1\}$.
+
+\emph{Persistence of the pole.}
+Choose $n\ge L$ and a center $\alpha$ of exact order
+$M2^n$ with $\alpha^{2^n}=\xi^{-1}$. Fix any extension
+of the valuation at $\alpha$, normalized by
+$v(x-\alpha)=1$. Algebraicity gives a uniform upper
+bound on the pole orders of the twists at layers
+$t\ge n$, since the centers $\alpha^{2^t}$ lie in a
+fixed finite set. The contraction estimate of
+Theorem~\ref{thm:m15_cofinite} therefore gives at
+layer $n$ a unique pole of order $1/2$ at index $1$.
+All earlier forcing terms are regular.
+
+For $i\ge1$, let $\mathbf q_i$ be the leading profile
+at the possible pole order $2^{-(i+1)}$ in layer
+$n-i$, using compatible square roots of a uniformizer.
+As long as the profiles remain nonzero, they satisfy
+\[
+  \mathbf q_{i+1}^{\circ2}=-A\mathbf q_i,
+  \qquad q_{i,j+m}^2=q_{i,j}^2.
+\]
+The even-index profile $U_1(k)=q_{1,2k}$ is a
+nonzero common scalar times a vector of square
+roots of $1+\xi^{4k-1}$. Thus $U_1$ has full
+Fourier support by condition~(i).
+
+Suppose that the first cancellation occurs at
+$\mathbf q_r$, meaning $\mathbf q_r\ne0$ and
+$A\mathbf q_r=0$. Write $T_i$ for the Fourier
+support of $U_i(k)=q_{i,2k}$. Applying the displayed
+formula for $A\mathbf q_i$ at $s=2k$ gives
+\[
+ U_{i+1}(k)^2=-U_i(2k)+a_i+b_i\omega^{2k},
+ \qquad
+ T_i\subseteq 2^{-1}(T_{i+1}+T_{i+1})\cup\{0,1\}.
+\]
+The kernel computation gives $T_r=\{0\}$ or $\{1\}$.
+Hence, for $1\le j\le r-1$,
+\[
+ T_{r-j}\subseteq
+ \left\{\frac{a}{2^{j-1}}:0\le a\le 2^{j-1}\right\}
+ \quad\text{in }\mathbb Z/m\mathbb Z.
+\]
+Cancellation at $r=1$ would contradict full support
+directly. For $r\ge2$, full support at layer $1$
+implies $m\le 2^{r-2}+1$, so $r\ge L$.
+Therefore $\mathbf q_L$ is nonzero.
+
+Taking $n=L$ shows that at every place of $E$ above
+the chosen center, some twist has valuation
+$-2^{-(L+1)}$. Thus every ramification index above
+that center is divisible by $2^{L+1}$. Summing the
+indices gives the asserted divisibility of $[E:K]$.
+At least one twist has degree at least $2^{L+1}$
+over $K$. Since the twists are conjugate by rotations
+of $K$, they have the same degree as $f$.
+
+\emph{The absolute sign extension.}
+Let $\gamma$ be a nonzero finite pole center of the
+twists for which the $2$-part of $\operatorname{ord}(\gamma)$
+is maximal. The previous paragraph shows that this
+$2$-part exceeds the $2$-part of $M$.
+At every place over $\gamma$, the vector $A\mathbf w$
+must be integral. Otherwise, pulling back that
+place by squaring gives a place at a square root
+of $\gamma$ where $A\sigma(\mathbf w)$ has a pole.
+All forcing terms are regular at that root, so
+some twist has a pole there, contradicting maximality.
+
+At a pole above $\gamma$, the leading vector
+therefore belongs to one of the two kernel lines
+computed above. An automorphism in
+$\operatorname{Gal}(EN/N)$ acts by coordinatewise
+signs, since all the squares of the twists lie in
+$N$. The transformed place is again above $\gamma$,
+so the changed leading vector also belongs to one
+of the two lines. The ratio of their generators is
+$(\xi^j)_j$, which is not a sign vector. Thus the
+automorphism must use the same sign at every
+coordinate.
+
+This gives $[EN:N]\le2$. Also $[N:K]=[E:K]$:
+the quadratic base change from $k(x^2)$ to $k(x)$
+is linearly disjoint from $\sigma(E)$, since
+$\sigma(E)\subseteq k((x^2))$. If $EN=N$, equality
+of degrees gives $E=N$, and then $\sigma(E)\subseteq E$.
+Lemma~\ref{lem:nonram} would contradict the
+ramification proved above. Hence $[EN:N]=[EN:E]=2$.
+
+Finally, in the two towers through $E$ and $N$,
+the relative ramification indices in $EN$ divide
+two. The indices of the restricted places in $E/K$
+and $N/K$ therefore have the same odd part.
+Over any nonzero center $\beta$, squaring is
+unramified, so the indices in $N/K$ over $\beta$
+are obtained from those in $E/K$ over $\beta^2$.
+If an index of $E/K$ over a nonzero center had
+nontrivial odd part, this odd part would occur at
+a place over each iterated square-root center.
+That is incompatible with the finiteness of the
+ramification locus.
+
+\emph{The characteristic bound.}
+Over $\mathbb Q(\xi)$, the nonzero radicands
+$1+\xi^{4k-1}$ are precisely the $m-1$ elements
+$1-\zeta^j$, for $\zeta=-\xi$ and $1\le j<m$.
+They have distinct square classes by the
+cyclotomic sign argument of
+Theorem~\ref{thm:m15_cyclotomic_two_reset}.
+Their square roots are thus linearly independent
+over $\mathbb Q(\xi)$, so each Fourier coefficient
+in condition~(i) is nonzero for every choice of signs.
+It is an algebraic integer whose conjugates have
+absolute value at most $2m$, in a field of degree
+at most $\varphi(m)2^{m-1}$.
+
+The expression in condition~(ii) is a positive
+algebraic integer in characteristic zero: its
+second summand is the absolute square of a sum
+of roots of unity and $h(m-h)>0$.
+Its conjugates have absolute value at most $2m^2$.
+Taking norms in both cases gives the stated
+sufficient prime bound.
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
@@ -3555,6 +4109,7 @@ All accompanying verification scripts reside in \texttt{Erdos28/certificates/} a
 \item \texttt{verify\_m18\_six\_complete.py} (M18-seis): Theorem~\ref{thm:m18_six} (binary weight-one masks of period six).
 \item \texttt{verify\_m18\_contact.py}: Theorem~\ref{thm:m18_contact} and Corollary~\ref{cor:m18_contact_interpolation} (arbitrary-order contact, $h\ge0$).
 \item \texttt{verify\_paper5\_dyadic\_mahler.py}: Theorem~\ref{thm:nonmahler_dyadic_frobenius} ($7{,}020$ period-and-base combinations, pure integer arithmetic).
+\item \texttt{verify\_paper5\_scale\_reset.py}, \texttt{verify\_paper5\_cyclotomic\_reset.py}, \texttt{verify\_paper5\_two\_holes\_degree.py}: Theorems~\ref{thm:m15_common_scale}, \ref{thm:m15_cyclotomic_two_reset}, and~\ref{thm:two_holes_degree} (two-step reset masks, $149$ cyclotomic sign-pattern tables, $100$ dyadic bandwidth bounds, pure integer arithmetic).
 \end{itemize}
 
 \begin{thebibliography}{9}
