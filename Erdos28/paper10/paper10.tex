@@ -1,7 +1,11 @@
 \documentclass[11pt,reqno]{amsart}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
 \usepackage{enumitem}
 \usepackage{booktabs}
 \usepackage{hyperref}
@@ -23,6 +27,7 @@
 
 \title[Free-$2A$ Congruences, de Bruijn Obstructions, and Sparse $2$-Automata]{Sparse Free-$2A$ Congruences, de Bruijn Tiling Obstructions, Finite-Perturbation Stability, and Sparse $2$-Automata}
 \author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
 \date{December 2026}
 
 \begin{document}
@@ -31,8 +36,12 @@ In connection with the Erd\H{o}s--Tur\'an conjecture for order-$2$ additive base
 \[
   r_A(n)\equiv 2\pmod 3 \qquad (\forall\, n\notin 2A,\ n\ge n_0).
 \]
-In \cite{KuwaharaPaper5}, we showed that this system admits dense eventually periodic $\{0,1\}$ solutions of minimal period $M_{\min}=16$ (density $10/16=0.625$, exact phase transition at $n_0=22$), while no sparse $3$-DFAO of spectral radius $\sqrt{3}$ with $s\le 3$ states satisfies it. Here we investigate the \emph{sparse} regime $|A\cap[0,N]|=\Theta(\sqrt{N})$ through exact tilings and $2$-automata. First, for every exact tiling $S\oplus T=\N$ (classified by de Bruijn via mixed radices $g_0,g_1,\dots\ge 2$), the sparse set $A=(2S)\cup(2T+1)$ solves the odd half of the free-$2A$ congruence identically ($r_A(2m+1)=2$ for all $m\ge 0$), yet we prove a \emph{de Bruijn Obstruction Theorem} stable under \emph{arbitrary finite perturbations}: for any finite sets $F_1,F_2\subset\N$, the perturbed set $A'=(A\setminus F_1)\cup F_2$ has $r_{A'}(2m_k)=0$ (hence $2m_k\notin 2A'$, violating the free-$2A$ congruence) along an explicit infinite family $m_k$. Second, we establish a \emph{hole-density dichotomy}: for bounded $(g_i)$ the hole set $E_A=\N\setminus(A+A)$ has density $1/2$, whereas for the exotic sequence $g_{2j}=4^{j+1}$, $g_{2j+1}=2$ we have $D(S+S)=\prod_{j=0}^\infty(1-\frac{1}{2\cdot 4^{j+1}})=0.838845\ldots>5/6$ ($D(E_A)<0.0806$), yet the infinite family of even holes $r_{A'}(2m_k)=0$ persists. Third, we classify and exhaustively scan all sparse $2$-DFAOs of spectral radius $\sqrt{2}$ with $s\le 4$ active states ($102{,}630$ automata across $2+69+153$ matrix classes), finding $0$ solutions to the full free-$2A$ congruence and showing that the unique odd-part survivors are the binary de Bruijn set, its $S\leftrightarrow T$ swap, and finite shifts.
+In \cite{KuwaharaPaper5}, we showed that this system admits dense eventually periodic $\{0,1\}$ solutions of minimal period $M_{\min}=16$ (density $10/16=0.625$, exact phase transition at $n_0=22$), while no sparse $3$-DFAO of spectral radius $\sqrt{3}$ with $s\le 3$ states satisfies it. Here we investigate the \emph{sparse} regime $|A\cap[0,N]|=\Theta(\sqrt{N})$ through exact tilings and $2$-automata. First, for every exact tiling $S\oplus T=\N$ with both $S$ and $T$ infinite (classified by de Bruijn via mixed radices $g_0,g_1,\dots\ge 2$), the sparse set $A=(2S)\cup(2T+1)$ solves the odd half of the free-$2A$ congruence identically ($r_A(2m+1)=2$ for all $m\ge 0$), yet we prove a \emph{de Bruijn Obstruction Theorem} stable under \emph{arbitrary finite perturbations}: for any finite sets $F_1,F_2\subset\N$, the perturbed set $A'=(A\setminus F_1)\cup F_2$ has $r_{A'}(2m_k)=0$ (hence $2m_k\notin 2A'$, violating the free-$2A$ congruence) along an explicit infinite family $m_k$. Second, we establish a \emph{hole-density dichotomy}: for bounded $(g_i)$ the hole set $E_A=\N\setminus(A+A)$ has density $1/2$, whereas for the exotic sequence $g_{2j}=4^{j+1}$, $g_{2j+1}=2$ we have $D(S+S)=\prod_{j=0}^\infty(1-\frac{1}{2\cdot 4^{j+1}})=0.838845\ldots>5/6$ ($D(E_A)<0.0806$), yet the infinite family of even holes $r_{A'}(2m_k)=0$ persists. Third, we classify and exhaustively scan all sparse $2$-DFAOs of spectral radius $\sqrt{2}$ with $s\le 4$ active states ($102{,}630$ automata across $2+69$ labelled matrices for $s\le 3$ and $153$ $S_4$ classes for $s=4$), finding $0$ solutions to the full free-$2A$ congruence within the tested transient bounds ($n_0\le 60$ for $s\le 3$, $n_0\le 40$ for $s=4$) and showing that the unique odd-part survivors are the binary de Bruijn set, its $S\leftrightarrow T$ swap, and finite shifts.
 \end{abstract}
+
+\subjclass[2020]{11B13, 11B34, 11B85}
+\keywords{Erd\H{o}s--Tur\'an conjecture, de Bruijn tilings, mixed-radix, 2-automatic sequences}
+
 \maketitle
 
 \section{Introduction and Main Results}
@@ -49,7 +58,7 @@ A natural question is whether \eqref{eq:H1} admits any \emph{sparse} solution wi
 \]
 (which is never in $2A$) and an \emph{even part} $r_A(2m)=r_S(m)+r_T(m-1)\equiv 2\pmod 3$ for $m\notin S$. The canonical sparse solutions of the odd part are the \emph{exact tilings} $S\oplus T=\N$ (meaning every $m\in\N$ has a unique representation $m=s+t$ with $s\in S$, $t\in T$), which give $r_A(2m+1)=2$ for \emph{every} $m\ge 0$.
 
-By de Bruijn's classical classification \cite{deBruijn1956}, every exact tiling $S\oplus T=\N$ arises from an infinite sequence of radices $g=(g_0,g_1,g_2,\dots)$ with $g_i\ge 2$: setting $G_0:=1$ and $G_{i+1}:=g_i G_i$, every $n\in\N$ has a unique mixed-radix expansion $n=\sum_{i\ge 0} d_i G_i$ ($0\le d_i<g_i$), and (up to exchanging $S$ and $T$)
+By de Bruijn's classical classification \cite{deBruijn1956}, every exact tiling $S\oplus T=\N$ with both $S$ and $T$ infinite arises from an infinite sequence of radices $g=(g_0,g_1,g_2,\dots)$ with $g_i\ge 2$: setting $G_0:=1$ and $G_{i+1}:=g_i G_i$, every $n\in\N$ has a unique mixed-radix expansion $n=\sum_{i\ge 0} d_i G_i$ ($0\le d_i<g_i$), and (up to exchanging $S$ and $T$)
 \begin{equation}\label{eq:debruijn}
   S := \{n\in\N : d_{2j+1}(n)=0\ \forall\,j\ge 0\}, \qquad
   T := \{n\in\N : d_{2j}(n)=0\ \forall\,j\ge 0\}.
@@ -92,11 +101,11 @@ Third, we complement the sparse $3$-DFAO scan of \cite{KuwaharaPaper5} ($0/185{,
 \begin{theorem}[Exhaustive Sparse $2$-DFAO Scan for $s\le 4$]\label{thm:2dfao}
 Let $A\subseteq\N$ be $2$-automatic with transition matrix $M$ of size $s\le 4$ and $|A\cap[0,N]|=\Theta(\sqrt{N})$. Then $\rho(M)=\sqrt{2}$ with a simple peripheral eigenvalue, and the nonnegative integer matrices with row sums at most $2$ and $\rho(M)=\sqrt{2}$ classify into:
 \begin{itemize}
-  \item $s=2$: $2$ matrices ($48$ automata); $0$ odd-part survivors, $0$ full \eqref{eq:H1} survivors;
-  \item $s=3$: $69$ matrices ($45$ with $\operatorname{tr}=0$ and $24$ with $\operatorname{tr}=1$, $\det=-2$; $10{,}080$ automata); $2$ distinct odd-part supports (binary de Bruijn type), $0$ full \eqref{eq:H1} survivors ($n_0\le 60$);
+  \item $s=2$: $2$ labelled matrices ($48$ automata); $0$ odd-part survivors, $0$ full \eqref{eq:H1} survivors ($n_0\le 60$);
+  \item $s=3$: $69$ labelled matrices ($45$ with $\operatorname{tr}=0$ and $24$ with $\operatorname{tr}=1$, $\det=-2$; $10{,}080$ automata); $2$ distinct odd-part supports (binary de Bruijn type), $0$ full \eqref{eq:H1} survivors ($n_0\le 60$);
   \item $s=4$: $153$ permutation classes under $S_4$ ($5$ irreducible, $148$ reducible), yielding $92{,}502$ automata ($6{,}793$ distinct sequences); $4$ odd-part survivors (the binary de Bruijn set, its $S\leftrightarrow T$ swap, and finite shifts), $0$ full \eqref{eq:H1} survivors ($n_0\le 40$).
 \end{itemize}
-In total, across all $102{,}630$ sparse $2$-DFAOs with $s\le 4$, none satisfies \eqref{eq:H1}.
+In total, across all $102{,}630$ sparse $2$-DFAOs with $s\le 4$, none satisfies \eqref{eq:H1} within the tested transient bounds ($n_0\le 60$ for $s\le 3$, $n_0\le 40$ for $s=4$).
 \end{theorem}
 
 \section{Proof of Theorem~\ref{thm:debruijn}}
@@ -147,13 +156,21 @@ Therefore $r_{A'}(2m_k)=0$. In particular $m_k\notin A'$ (otherwise $r_{A'}(2m_k
 \begin{proof}[Proof of Theorem~\ref{thm:dichotomy}]
 By Lemma~\ref{lem:carry}'s carry analysis, in $S+S$ the carry into every even position $2j$ is $0$, while position $2j$ receives two arbitrary digits $a_{2j},b_{2j}\in\{0,\dots,g_{2j}-1\}$ whose sum $a_{2j}+b_{2j}$ ranges independently over $\{0,1,\dots,2g_{2j}-2\}$. Since $2g_{2j}-2 < 2g_{2j}\le g_{2j}g_{2j+1}$, the pair of digits $(d_{2j},d_{2j+1})$ of $a+b\in S+S$ ranges independently over exactly $2g_{2j}-1$ out of the $g_{2j}g_{2j+1}$ pairs in $\{0,\dots,g_{2j}-1\}\times\{0,\dots,g_{2j+1}-1\}$. Multiplying over $j=0,\dots,K-1$ gives \eqref{eq:exact-dens}.
 
+Put $P_K:=\prod_{j=0}^{K-1}\frac{2g_{2j}-1}{g_{2j}g_{2j+1}}$ ($P_0:=1$, $G_0=1$), so \eqref{eq:exact-dens} says $|(S+S)\cap[0,G_{2K})|=P_KG_{2K}$, and $P_K\downarrow P_\infty:=\prod_{j=0}^{\infty}\frac{2g_{2j}-1}{g_{2j}g_{2j+1}}$. We upgrade this to the natural density $D(S+S)=P_\infty$, i.e.\ the limit as $N\to\infty$ through all $N\ge1$, not only $N=G_{2K}$.
+Indeed, $[0,G_{2K+2})$ decomposes into $g_{2K}g_{2K+1}$ blocks $[bG_{2K},(b+1)G_{2K})$: the first $2g_{2K}-1$ are exact translates of $(S+S)\cap[0,G_{2K})$, and the remaining blocks are empty for $S+S$ (the allowed digit pairs $(d_{2K},d_{2K+1})$ are $(d,0)$ with $0\le d<g_{2K}$ and $(d,1)$ with $0\le d\le g_{2K}-2$, in block order).
+We prove by induction on $K\ge0$ that $|(S+S)\cap[0,N)|\ge P_KN$ for every $1\le N\le G_{2K}$: the case $K=0$ is $1\ge1$; given $N=qG_{2K}+r$ with $0\le r<G_{2K}$ and $N\le G_{2K+2}$, if $q\le 2g_{2K}-2$ then the count is $qP_KG_{2K}+|(S+S)\cap[0,r)|\ge P_KN\ge P_{K+1}N$ by the induction hypothesis, whereas if $q\ge2g_{2K}-1$ then the count is $(2g_{2K}-1)P_KG_{2K}=P_{K+1}G_{2K+2}\ge P_{K+1}N$.
+Hence, choosing $K$ with $N\le G_{2K}$, $|(S+S)\cap[0,N)|/N\ge P_K\ge P_\infty$ for all $N\ge1$, so $\liminf_{N\to\infty}|(S+S)\cap[0,N)|/N\ge P_\infty$.
+Conversely, fix $K_0$ and write $N=qG_{2K_0}+r$ with $N\ge G_{2K_0}$; each aligned block $[bG_{2K_0},(b+1)G_{2K_0})$ contains at most $P_{K_0}G_{2K_0}$ elements of $S+S$ (it is either an exact translate of $(S+S)\cap[0,G_{2K_0})$ or empty), and the final partial block contributes at most $G_{2K_0}$, so $|(S+S)\cap[0,N)|\le P_{K_0}N+G_{2K_0}$ and $\limsup_{N\to\infty}|(S+S)\cap[0,N)|/N\le P_{K_0}$.
+Letting $K_0\to\infty$ gives $\limsup\le P_\infty$, hence the limit exists and $D(S+S)=P_\infty$.
+The same argument in $[0,G_{2K+1})$, with even and odd positions interchanged, gives $D(T+T)=\frac{1}{g_0}\prod_{j=0}^{\infty}\frac{2g_{2j+1}-1}{g_{2j+1}g_{2j+2}}$.
+
 If $g_i\le B$ for all $i$, then each factor satisfies
 \[
   \frac{2g_{2j}-1}{g_{2j}g_{2j+1}} \le \frac{2g_{2j}-1}{2g_{2j}} = 1 - \frac{1}{2g_{2j}} \le 1 - \frac{1}{2B} < 1,
 \]
-so the product in \eqref{eq:exact-dens} tends to $0$ as $K\to\infty$; hence $D(S+S)=0$, and symmetrically $D(T+T)=0$. Since every even integer in $A+A$ lies in $2(S+S)\cup(2(T+T)+2)$, $D((A+A)\cap 2\N)=0$, while $r_A(2m+1)=2\ge 1$ covers all odd integers; thus $D(E_A)=1/2$.
+so the product in \eqref{eq:exact-dens} tends to $0$ as $K\to\infty$; hence $P_\infty=0$ and $D(S+S)=P_\infty=0$, and symmetrically $D(T+T)=0$ from its product formula above. Since every even integer in $A+A$ lies in $2(S+S)\cup(2(T+T)+2)$, $D((A+A)\cap 2\N)=0$, while $r_A(2m+1)=2\ge 1$ covers all odd integers; thus $D(E_A)=1/2$.
 
-For $g_{2j}=4^{j+1}$ and $g_{2j+1}=2$, \eqref{eq:exact-dens} becomes $\prod_{j=0}^{K-1}(1-\frac{1}{2\cdot 4^{j+1}})$, whose infinite product converges to $0.838845\ldots > 5/6$ (certified rigorously in \texttt{verify\_paper10.py} via exact rational arithmetic on the first $4$ factors plus the geometric tail bound). Since $2(S+S)\subseteq A+A$, at most $\frac{1}{2}(1-D(S+S))<0.0806$ of all integers can be missing from $A+A$.
+For $g_{2j}=4^{j+1}$ and $g_{2j+1}=2$, \eqref{eq:exact-dens} becomes $\prod_{j=0}^{K-1}(1-\frac{1}{2\cdot 4^{j+1}})$, whose infinite product is $P_\infty=D(S+S)$ and converges to $0.838845\ldots > 5/6$ (certified rigorously in \texttt{verify\_paper10.py} via exact rational arithmetic on the first $4$ factors plus the geometric tail bound). Since $2(S+S)\subseteq A+A$, at most $\frac{1}{2}(1-D(S+S))<0.0806$ of all integers can be missing from $A+A$.
 \end{proof}
 
 \begin{proof}[Proof and Computation for Theorem~\ref{thm:2dfao}]
@@ -164,37 +181,47 @@ For each automaton (in both LSB and MSB digit orders and over all nonempty outpu
 
 \begin{table}[h]
 \centering
-\caption{Exhaustive sparse $2$-DFAO scan ($\rho(M)=\sqrt{2}$, $s\le 4$).}\label{tab:scan}
+\caption{Exhaustive sparse $2$-DFAO scan ($\rho(M)=\sqrt{2}$, $s\le 4$; full \eqref{eq:H1} tested within the transient bounds $n_0\le 60$ for $s\le 3$ and $n_0\le 40$ for $s=4$). Matrix counts are labelled for $s\le 3$ and $S_4$ classes for $s=4$.}\label{tab:scan}
 {\footnotesize\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}rrrrr@{}}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-States $s$ & Matrix classes & Automata tested & Odd-part supports & Full \eqref{eq:H1} \\
+States $s$ & Matrices / $S_4$ classes & Automata tested & Odd-part supports & Full \eqref{eq:H1} \\
 \midrule
-$2$ & $2$ & $48$ & $0$ & $0$ \\
-$3$ & $69$ & $10{,}080$ & $2$ (de Bruijn) & $0$ \\
-$4$ (irred.) & $5$ & $4{,}309$ & $0$ & $0$ \\
-$4$ (red.) & $148$ & $88{,}193$ & $4$ (de Bruijn) & $0$ \\
+$2$ & $2$ labelled & $48$ & $0$ & $0$ \\
+$3$ & $69$ labelled & $10{,}080$ & $2$ (de Bruijn) & $0$ \\
+$4$ (irred.) & $5$ $S_4$ classes & $4{,}309$ & $0$ & $0$ \\
+$4$ (red.) & $148$ $S_4$ classes & $88{,}193$ & $4$ (de Bruijn) & $0$ \\
 \midrule
-Total & $224$ & $102{,}630$ & --- & $0$ \\
+Total & --- & $102{,}630$ & --- & $0$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \begin{remark}[Reproducibility]
-The accompanying script \texttt{verify\_paper10.py} reproduces in exact integer and rational arithmetic: \textup{[S1]} $25/25$ base de Bruijn cases across $5$ mixed-radix sequences up to $2\times 10^6$; \textup{[S2]} $73/73$ finite-perturbation stability cases with worst-case $F_2=[0,M_0]$; \textup{[S3]} exact finite-window densities \eqref{eq:exact-dens} and the rational lower bound $D(S+S)>5/6$; and \textup{[S4]} the complete exhaustive $2$-DFAO scan for $s=2$ ($48$ automata) and $s=3$ ($69$ matrices, $10{,}080$ automata). The full $s=4$ scan ($92{,}502$ automata, $36.97$\,s) is archived in the local script \texttt{scan\_2dfao\_s4.py}.
+The accompanying script \texttt{verify\_paper10.py} reproduces in exact integer and rational arithmetic: \textup{[S1]} $25/25$ base de Bruijn cases across $5$ mixed-radix sequences up to $2\times 10^6$; \textup{[S2]} $73/73$ finite-perturbation stability cases with worst-case $F_2=[0,M_0]$; \textup{[S3]} exact finite-window densities \eqref{eq:exact-dens} and the rational lower bound $D(S+S)>5/6$; and \textup{[S4]} the complete exhaustive $2$-DFAO scan for $s=2$ ($48$ automata) and $s=3$ ($69$ matrices, $10{,}080$ automata). The full $s=4$ scan ($92{,}502$ automata, $36.97$\,s) is archived in the separate local script \texttt{scan\_2dfao\_s4.py}, distinct from \texttt{verify\_paper10.py} ([S4] covers only $s=2,3$).
 \end{remark}
+
+\section*{AI Declaration}
+The author used the generative AI system Gemini as a research assistant
+during the development of this work---specifically for exploring mixed-radix
+and de Bruijn tiling proof strategies, checking the finite-perturbation
+arguments, drafting the accompanying verification script
+\texttt{verify\_paper10.py} and the sparse $2$-DFAO scan exposition, and
+polishing the LaTeX exposition. All mathematical arguments, computations,
+references, and final text were reviewed by the author, who takes full
+responsibility for the entire manuscript.
 
 \begin{thebibliography}{9}
 \bibitem{deBruijn1956}
 N.~G.~de~Bruijn, \emph{On number systems}, Nieuw Arch.\ Wisk.\ (3) \textbf{4} (1956), 15--17.
 
 \bibitem{KuwaharaPaper3}
-M.~Kuwahara, \emph{Modular Mahler theory for additive bases modulo odd primes}, Erdos28/paper3/paper3.tex (2026).
+M.~Kuwahara, \emph{Full Algebraic Independence and Mahler Transcendence for Additive Bases over $\F_p$}, Erdos28/paper3/paper3.tex (2026).
 
 \bibitem{KuwaharaPaper4}
-M.~Kuwahara, \emph{Differential hypertranscendence of additive bases modulo odd primes}, Erdos28/paper4/paper4.tex (2026).
+M.~Kuwahara, \emph{Hasse--Schmidt Hypertranscendence of Mahler Functions in Positive Characteristic}, Erdos28/paper4/paper4.tex (2026).
 
 \bibitem{KuwaharaPaper5}
-M.~Kuwahara, \emph{Periodic Mahler coefficients, transcendence, and the free-$2A$ system}, Erdos28/paper5/paper5.tex (2026).
+M.~Kuwahara, \emph{Periodic Mahler Coefficients, Mixed Zeros, and Algebraic Independence in Characteristic $p$}, Erdos28/paper5/paper5.tex (2026).
 \end{thebibliography}
 \end{document}
