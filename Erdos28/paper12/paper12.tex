@@ -1514,6 +1514,199 @@ $\Pr_\beta(T_{\mathcal{W}} \ge \tau a_0\sqrt F) \le \bigl(e^{\mu(1-\tau)}\sqrt{\
 and optimizing at $\mu = \frac{1}{2(1-\tau)}$ yields~\eqref{eq:r2_4_hankel}.
 \end{proof}
 
+\section{Cross-Scale Cumulant Rigidity, Pairwise Disjointness, and Convolution Fixed-Point Obstructions}
+\label{sec:cross_scale_a3}
+
+We conclude by recording four unconditional, regularity-free structural results
+for Regime~II ($1 \le R_{h,A}(n) \le 4$ eventually, $h \ge 6$), together with
+two sharp obstructions that delimit the remaining gap between $\{1,4\}$ and
+Barrier~XVI ($\mathrm{Poisson}(2)$). All numerical bounds and algebraic
+identities in this section are audited without \texttt{float64} arithmetic in
+\texttt{Erdos28/certificates/verify\_paper12\_cross\_scale\_a3.py}
+(\texttt{SymPy QQ} $+$ \texttt{mpmath.iv} at $35$~dps).
+
+\begin{proposition}[Per-Channel Laguerre Floor and Sub-$h$ Mixed Rigidity (A1)]
+\label{prop:a1_channel_laguerre}
+Let $A \subseteq \N$ satisfy $1 \le R_{h,A}(n) \le 4$ for all $n \ge n_0$ ($h \ge 6$).
+Split $A = A_1 \sqcup A_2$ at the mass cutoff $L_p(r)$ so that
+$f_{A_1}(r^2) = p\,f_A(r^2)$, $f_{A_2}(r^2) = (1-p)\,f_A(r^2)$ ($p \in (0,1)$),
+and decompose $R_{h,A} = \sum_{k=0}^h R_k$ where $R_k := R_{k,A_1} * R_{h-k,A_2}$
+has Abel mean $\mu_k := \E_r[R_k] = \binom{h}{k} p^k (1-p)^{h-k} \lambda_h + o(1)$.
+Set $q := (1-p)^h$ and $R_{\ge 1} := \sum_{k=1}^h R_k$. Then:
+\begin{enumerate}
+\item[\rm(i)] For every $0 \le k \le h$,
+\[
+  \operatorname{Var}_r(R_k) \;\ge\; \max(c_k, c_{h-k})\,\mu_k - o(1),
+\]
+where $c_m := 1 - \binom{m}{\lfloor m/2\rfloor}^{-1}$.
+\item[\rm(ii)] For every $a, b \ge 0$ with $a + b = m \le h - 1$ and
+$Z_j(\theta) := |f_{A_j}(r e^{i\theta})|^2 / f_{A_j}(r^2)$,
+\[
+  0 \;\le\; \binom{m}{a} p^a (1-p)^b
+  \left(\frac{\E_{\Omega_r}[Z_1^a Z_2^b]}{a!\,b!} - 1\right)
+  \;\le\; \Delta_m(A) \;\le\; \Delta_{h-1}(A) \;=\; O\!\bigl(\sqrt{h}\,2^{-h}\bigr).
+\]
+\item[\rm(iii)] Consequently,
+$\operatorname{Var}_r(R_{\ge 1}) \ge \mu_{\ge 1} - \mu_{\ge 1}^2 + \sum_{k=1}^h \mu_k^2 - O(\varepsilon_h)$.
+At the balanced split $q = 1/2$ ($\mu_0 = \mu_{\ge 1} = 1 + O(\sqrt{\varepsilon_h})$),
+one obtains the uniform positive variance floor
+\[
+  \operatorname{Var}_r(R_{\ge 1}) \;\ge\; v_0 - O(\varepsilon_h),
+  \qquad v_0 := I_0(2\ln 2) - 1 \;\approx\; 0.5413368,
+\]
+with $\sum_{k=1}^h \mu_k^2 \ge 0.55583 > v_0$ for every finite $6 \le h \le 20$,
+unconditionally ruling out any deterministic channel $R_{\ge 1} \equiv 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(i) follows by applying the bivariate Rodrigues--Laguerre positivity
+($\gamma_{m, j_2} > 0$, including $j_2 = 1$) to the mixed product
+$|f_{A_1}|^{2k} |f_{A_2}|^{2(h-k)}$ together with H\"older's inequality and the
+permanent--shift bound (PS-1). For~(ii), expanding
+$(p Z_1 + (1-p) Z_2)^m / m!$ on $\Omega_r$ expresses $\Delta_m(A)$ as a
+non-negative sum of the mixed excesses $\binom{m}{a}p^a(1-p)^b(\E_{\Omega_r}[Z_1^a Z_2^b]/(a!b!)-1)$,
+each bounded by $\Delta_m(A) \le \Delta_{h-1}(A) = O(\sqrt{h}\,2^{-h})$.
+For~(iii), summing~(i) over $k \ge 1$ and bounding off-diagonal channel
+covariances via~(ii) yields
+$\operatorname{Var}_r(R_{\ge 1}) \ge \mu_{\ge 1} - \mu_{\ge 1}^2 + \sum_{k=1}^h \mu_k^2 - O(\varepsilon_h)$;
+at $q = (1-p)^h = 1/2$, $\mu_{\ge 1} = 1 + O(\sqrt{\varepsilon_h})$ and
+$\mu_k \to (\ln 2)^k / k!$, giving $\sum_{k\ge 1}\mu_k^2 \to I_0(2\ln 2) - 1 = v_0$.
+\end{proof}
+
+\begin{theorem}[Exact Cross-Scale Cumulant Polytope Bound at $q = 1/2$ (1B)]
+\label{thm:1b_cross_cumulant}
+Let $(X, Y) := (R_0, R_{\ge 1})$ at the balanced split $q = 1/2$ in
+Proposition~\ref{prop:a1_channel_laguerre}, so that $X + Y \in \{1, 4\}$
+outside a set of Abel density $O(\varepsilon_h)$, $\E_r[X] = \E_r[Y] = 1 + O(\sqrt{\varepsilon_h})$,
+$\operatorname{Var}_r(X) \ge 1 - o(1)$, and $\operatorname{Var}_r(Y) \ge v_0 - O(\varepsilon_h)$.
+Define the cross-scale fourth cumulant
+\[
+  \mathcal{K}_{\mathrm{cross}}(X, Y)
+  \;:=\; \kappa_4(X + Y) - \kappa_4(X) - \kappa_4(Y)
+  \;=\; 4\kappa_{3,1} + 6\kappa_{2,2} + 4\kappa_{1,3}.
+\]
+Then, without any upper bound on $\operatorname{Var}_r(X)$,
+\begin{equation}\label{eq:1b_bound}
+  \mathcal{K}_{\mathrm{cross}}(X, Y)
+  \;\le\; -2 v_0 (5 - 3 v_0) + O(\sqrt{\varepsilon_h})
+  \;\approx\; -3.65509 + O(\sqrt{\varepsilon_h}),
+\end{equation}
+with unique asymptotic equality at $(\operatorname{Var}_r(X), \operatorname{Var}_r(Y)) = (2 + v_0, v_0)$
+and joint law supported on $\{(0,1), (0,4), (3,1), (4,0)\}$ with weights
+$(\frac{2}{3}, \frac{v_0}{12}, \frac{1-v_0}{3}, \frac{v_0}{4})$.
+Moreover, if $\operatorname{Cov}_r(R_0, R_{\ge 1}) \ge 0$ (Case~A), then
+$\operatorname{Var}_r(X) \le 2 - v_0 + O(\sqrt{\varepsilon_h})$ and
+$\mathcal{K}_{\mathrm{cross}}(X, Y) \le -6 v_0(2 - v_0) + O(\sqrt{\varepsilon_h}) \approx -4.73777 + O(\sqrt{\varepsilon_h})$.
+\end{theorem}
+
+\begin{proof}
+On the support $\{X + Y \in \{1, 4\}\}$ with $X, Y \in \Z_{\ge 0}$, the joint
+distribution is parametrized by $(x_0, x_1)$ on $X + Y = 1$ ($x_0 + x_1 = 2/3$)
+and $(y_0, y_1, y_2, y_3, y_4)$ on $X + Y = 4$ ($\sum_{j=0}^4 y_j = 1/3$), subject
+to $\E[Y] = 1$ and $\operatorname{Var}(Y) \ge v_0$. Since $\kappa_4(X + Y) = -6$,
+maximizing $\mathcal{K}_{\mathrm{cross}} = -6 - \kappa_4(X) - \kappa_4(Y)$ is a
+4-dimensional polytope optimization whose unique maximizer on
+$\operatorname{Var}(Y) \ge v_0$ lies at $x_0 = 2/3$, $x_1 = 0$, $y_1 = y_2 = 0$,
+$y_0 = v_0/12$, $y_3 = (1 - v_0)/3$, $y_4 = v_0/4$ (swapped $X \leftrightarrow Y$
+gives $\operatorname{Var}(X) = 2 + v_0$, $\operatorname{Var}(Y) = v_0$), where
+direct evaluation over $\Q(v_0)$ yields $\mathcal{K}_{\mathrm{cross}} = -2v_0(5 - 3v_0)$.
+Under $\operatorname{Cov}(X, Y) \ge 0$, $\operatorname{Var}(X) + \operatorname{Var}(Y) \le 2$
+restricts $\operatorname{Var}(X) \le 2 - v_0$, tightening the maximum to $-6v_0(2 - v_0)$.
+\end{proof}
+
+\begin{remark}[Fej\'er $2\varepsilon$-Tie Obstruction (Bifurcation~1A)]
+\label{rem:fejer_tie}
+For any bounded $A_2$-detector $H(n) = \psi(R_0(n)) - \E_r[\psi(R_0)]$ with
+$Q(\theta) := \tilde H(\theta)\overline{E_{h-1,A_2}(\theta)}$, applying the
+Fej\'er kernel $F_{M L_p}$ on the bandwidth $[0, L_p]$ of $A_1$ gives the
+unconditional inequality
+\[
+  \left(1 - \frac{1}{M}\right)\frac{\operatorname{Cov}_r(\psi(R_0), R_1)^2}{\mu_1}
+  \;\le\; \int_{\Omega_r} |\tilde H(\theta)|^2\,
+  \bigl(|E_{h-1,A_2}|^2 * F_{M L_p}\bigr)(\theta)\,\frac{d\theta}{2\pi}.
+\]
+In the small-perturbation regime $1 - q = \varepsilon \ll 1$, optimizing
+$\psi(R_0) = \mathbf{1}_{\{R_0 \notin \{1,4\}\}}$ yields $2\varepsilon + O(\varepsilon^2)$
+on \emph{both} sides: any black-box $L^2/L^\infty$ bound on $H(R_0)$ ties
+exactly with $\mathrm{Poisson}(2)$ because $\{R_1 = 1\} \approx 1_{A_1} * R_{h-1,A_2}$
+holds in both models.
+\end{remark}
+
+\begin{proposition}[Almost-Sure Pairwise Disjointness in $R_{h,A}^{\underline{k}}$, $k \le 4$ (A3-1)]
+\label{prop:a3_1_disjoint}
+Let $A \subseteq \N$ satisfy $1 \le R_{h,A}(n) \le 4$ for all $n \ge n_0$ ($h \ge 6$),
+and set $r_0 := \lfloor (h+2)/4 \rfloor$. Then the Abel expectation of all
+non-disjoint pairs $(M_1, M_2)$ of distinct $h$-subsets of $A$ with
+$\Sigma(M_1) = \Sigma(M_2) = n$ satisfies
+\[
+  \E_r\Bigl[\#\bigl\{(M_1, M_2)\text{ distinct} : M_1 \cap M_2 \neq \emptyset,\;
+  \Sigma(M_1) = \Sigma(M_2) = n\bigr\}\Bigr]
+  \;\le\; \frac{2h^2}{h^2 - 1}\,\lambda_h\bigl(2^{h - r_0 - 1} - 1\bigr)\varepsilon_h + o(1)
+  \;=\; O\!\bigl(\sqrt{h}\,2^{-h/4}\bigr).
+\]
+In particular, since $R_{h,A} \le 4$ bounds by $12$ the number of ordered
+quadruples containing any fixed pair, at least $8 - O(\sqrt{h}\,2^{-h/4})$ of
+$\E_r[R_{h,A}^{\underline{4}}]$ comes strictly from pairwise disjoint quadruples
+of $h$-subsets of $A$.
+\end{proposition}
+
+\begin{proof}
+Fix the shared core $C = M_1 \cap M_2$ of size $j \in \{1, \dots, h-2\}$, so
+$U = M_1 \setminus C$ and $V = M_2 \setminus C$ are distinct $(h-j)$-subsets
+with $\Sigma(U) = \Sigma(V)$ and $r^{2\Sigma(M_1)} = r^{2\Sigma(C)} r^{2\Sigma(U)}$.
+Summing over $C \in \binom{A}{j}$ contributes at most $F_r^j / j!$, while the
+off-diagonal part of $\int_{\Omega_r} |f_r|^{2(h-j)}/(h-j)!^2$ equals
+$\frac{F_r^{h-j}}{(h-j)!}\Delta_{h-j} + o(F_r^{h-j})$ (the polar arc $\Omega_r^c$
+is $o(F_r^{h-j})$ by H\"older with exponent $h/(h-j) > 1$). Multiplying by
+$(1 - r^2)$ and summing over $j = 1, \dots, h - 2$, using $v_r = 0$ for
+$2 \le r \le r_0$ (Theorem~\ref{thm:s1_sunflower}) and
+$\sum_{r=2}^{h-1} \frac{\binom{h}{r}}{r!} v_r \le \frac{2h^2}{h^2-1}\varepsilon_h + o(1)$,
+gives
+\[
+  \lambda_h \sum_{j=1}^{h-2} \binom{h}{j}\Delta_{h-j}
+  \;=\; \lambda_h \sum_{r=r_0+1}^{h-1}\bigl(2^{h-r} - 1\bigr)\frac{\binom{h}{r}}{r!} v_r
+  \;\le\; \frac{2h^2}{h^2 - 1}\,\lambda_h\bigl(2^{h - r_0 - 1} - 1\bigr)\varepsilon_h + o(1).
+\]
+\end{proof}
+
+\begin{proposition}[Convolution Fixed-Point Equivalence and $L^4$ Permanent--Shift Collapse (A3-2 / PS-L4)]
+\label{prop:a3_2_psl4}
+Let $Y := R_{h,A} - \lambda_h$ and $v(\eta) := N^{-1}\widehat{Y}(\eta)$ for
+$\eta \neq 0$ ($\|v\|_{\ell^2}^2 = 2 + O(\varepsilon_h)$).
+\begin{enumerate}
+\item[\rm(i)] \emph{(Exact falling-factorial separation and convolution fixed point):}
+\[
+  (R - 1)^2(R - 4)^2 \;=\; R^{\underline{4}} - 4 R^{\underline{3}} + 10 R^{\underline{2}} - 16 R^{\underline{1}} + 16,
+\]
+and Regime~II ($1 \le R_{h,A} \le 4$) is equivalent to the spectral convolution
+fixed-point equation
+\[
+  (v * v)(\eta) \;=\; v(\eta) + \delta(\eta),
+  \qquad \|\delta\|_{\ell^2(\widehat{G}\setminus\{0\})}^2 \;=\; O(\varepsilon_h)
+\]
+(compared to $\|\delta\|_{\ell^2}^2 = 8$ in Barrier~XVI, $\mathrm{Poisson}(2)$).
+\item[\rm(ii)] \emph{($L^4$ permanent--shift bound and $(9/4)^m$ diagonal collapse):}
+For any shift vector $\vec{\alpha} = (\alpha_1, \dots, \alpha_h) \in \widehat{G}^h$,
+$F_{\vec{\alpha}}(\xi) := \prod_{j=1}^h f_A(\xi + \alpha_j)$ satisfies the exact
+non-asymptotic $L^4$ inequality
+\[
+  \frac{1}{N^3}\sum_{\xi_1+\xi_2=\xi_3+\xi_4}
+  F_{\vec{\alpha}}(\xi_1) F_{\vec{\alpha}}(\xi_2)
+  \overline{F_{\vec{\alpha}}(\xi_3)}\,\overline{F_{\vec{\alpha}}(\xi_4)}
+  \;\le\; K_{\max}^3\,\frac{K^h}{h!}
+  \sum_{\pi_1,\pi_2,\sigma_1,\sigma_2 \in S_h}
+  \prod_{j=1}^h \gamma_A\bigl(\alpha_{\pi_1(j)}+\alpha_{\pi_2(j)}-\alpha_{\sigma_1(j)}-\alpha_{\sigma_2(j)}\bigr).
+\]
+However, for $h = 2m$ and the balanced two-block minor-arc shift
+$\vec{\alpha} = (0^m, \alpha^m)$, the single-multiset diagonal
+$\E[|z_M|^4] = \binom{2m}{m}^{-3}\sum_{t=0}^m \binom{m}{t}^2\binom{2(m-t)}{m-t} = \Theta(\sqrt{m}\,(9/64)^m)$
+dominates the distinct-multiset off-diagonal $2\E[|z_M|^2]^2 = 2\binom{2m}{m}^{-2} = \Theta(m\,(4/64)^m)$
+by an exponential factor $(9/4)^m$, preventing a direct $L^4$ permanent--shift
+isolation of $R_{h,A}^{\underline{4}}$.
+\end{enumerate}
+\end{proposition}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
