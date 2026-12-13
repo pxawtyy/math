@@ -1,7 +1,10 @@
 \documentclass[11pt,reqno]{amsart}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
 \usepackage{enumitem}
@@ -30,6 +33,7 @@
 \title[Cross-Difference Uniqueness and $K=9$ Closure]{Cross-Difference Uniqueness and Unconditional Closure of $K=9$ for Asymptotic $1$-Tilings}
 
 \author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
 
 \date{December 2026}
 
@@ -41,10 +45,14 @@ We prove two unconditional results for asymptotic \(1\)-tilings
 \(r_{A_0,A_1}(m)=1\) eventually, then every nonzero difference \(a-b\) with
 \(a\in A_0\), \(b\in A_1\) and \(a+b\ge m_0\) has at most one representation.
 Consequently the hyperbolic moment identities
-\(\int d\rho_{01}/(2\cosh(\Delta/2))=1\) and
-\(\int d\rho_{01}/(2\sinh(|\Delta|/2))\le2\) hold, the log-scale densities of
-\(A_0\) and \(A_1\) are disjoint, and no regular asymptotic \(1\)-tiling
-exists.  Second, we establish the exact \(K_A\) spectral Gram form and use it
+\(|A_0\cap A_1|<\infty\), and unconditionally
+\(\int d\rho_{01}/(2\cosh(\Delta/2))\le1\) and
+\(\int d\rho_{01}/(2\sinh(|\Delta|/2))\le2\) hold (equality in the
+\(\cosh\)-moment requires sparsity: under
+\(|A_j\cap[0,x]|=O(\sqrt{x})\), in particular when \(r_A(2m)\) is bounded,
+tightness gives \(\int d\rho_{01}/(2\cosh(\Delta/2))=1\)); the log-scale
+densities of \(A_0\) and \(A_1\) are disjoint, and no regular asymptotic
+\(1\)-tiling exists.  Second, we establish the exact \(K_A\) spectral Gram form and use it
 to prove that if \(r_A(2m)\le9\) eventually, then the upper Abel density of
 the even-hole set is at least \(C_{\mathrm{gap}}/16>0.013031>1/77\), where
 \(C_{\mathrm{gap}}\in[0.208498939,\,0.208498940]\).  Hence every asymptotic
@@ -53,6 +61,9 @@ the even-hole set is at least \(C_{\mathrm{gap}}/16>0.013031>1/77\), where
 certificate pillars are verified in exact rational and \(40\)-digit interval
 arithmetic.
 \end{abstract}
+
+\subjclass[2020]{11B13, 11B34, 42A38}
+\keywords{asymptotic \(1\)-tilings, cross-difference uniqueness, hyperbolic moment identities, spectral Gram form, additive bases, interval arithmetic}
 
 \maketitle
 
@@ -67,8 +78,8 @@ be its ordered representation function.  For \(A_0,A_1\subseteq\N\), write
   r_{A_0,A_1}(m):=\#\{(a,b)\in A_0\times A_1:a+b=m\}.
 \]
 An \emph{asymptotic \(1\)-tiling} is a set
-\(A=2A_0\cup(2A_1+1)\subseteq\N\), with \(A_0,A_1\) disjoint in the evident
-sense, such that
+\(A=2A_0\cup(2A_1+1)\subseteq\N\), where \(2A_0\) and \(2A_1+1\) are its
+even and odd parts, such that
 \[
   r_{A_0,A_1}(m)=1 \qquad\text{for all } m\ge m_0.
 \]
@@ -84,7 +95,9 @@ Define the log-scale counting measures
 their local averages
 \(G_j^{(h)}(x):=\frac1h\int_x^{x+h}d\alpha_j\) at log-scale \(h>0\), and let
 \(\rho_{01}\) denote any weak-\(*\) limit of the log-windowed
-cross-correlation along windows \([X_1,X_2]\) with \(X_2-X_1\to\infty\).
+cross-correlation along log-scale windows \([X_1,X_2]\) with
+\(X_1\to\infty\) and \(X_1=o(X_2)\) (hence \(X_2-X_1\to\infty\) and
+\(X_2/(X_2-X_1)\to1\)).
 Let
 \[
   S(\omega)=\begin{pmatrix}S_0(\omega)&S_{01}(\omega)\\
@@ -97,18 +110,26 @@ denote the corresponding limiting spectral density matrix.
 Let \(A_0,A_1\subseteq\N\) satisfy \(r_{A_0,A_1}(m)=1\) for all \(m\ge m_0\),
 with no upper bound on \(r_A(2m)\) and no regularity assumption.  Then:
 \begin{enumerate}
-  \item \emph{(Cross-hyperbolic law.)} Every \(d'\in\Z\setminus\{0\}\) has at
+  \item \emph{(Cross-hyperbolic law.)} Unconditionally (with no regularity
+  assumption), \(|A_0\cap A_1|<\infty\), every \(d'\in\Z\setminus\{0\}\) has at
   most one representation \(d'=a-b\) with \(a\in A_0\), \(b\in A_1\) and
-  \(a+b\ge m_0\).  Consequently,
+  \(a+b\ge m_0\), and consequently
   \begin{equation}\label{eq:cross-hyp}
-    \int_{-\infty}^{\infty}\frac{d\rho_{01}(\Delta)}{2\cosh(\Delta/2)}=1,
+    \int_{-\infty}^{\infty}\frac{d\rho_{01}(\Delta)}{2\cosh(\Delta/2)}\le1,
     \qquad
     \int_{-\infty}^{\infty}\frac{d\rho_{01}(\Delta)}{2\sinh(|\Delta|/2)}\le2.
   \end{equation}
-  Equivalently, for the probability measure
-  \(dP(\Delta):=\frac{d\rho_{01}(\Delta)}{2\cosh(\Delta/2)}\), one has
-  \(\E_P[\coth(|\Delta|/2)]\le2\).  Equality holds in the binary de Bruijn
-  tiling \(A_0=\{\sum\epsilon_j4^j\}\), \(A_1=2A_0\), where
+  Under the sparsity hypothesis \(|A_j\cap[0,x]|=O(\sqrt{x})\)
+  (\(j=0,1\); in particular when \(r_A(2m)\) is bounded, as in
+  Theorem~\ref{thm:T9}), tightness upgrades the first bound to equality:
+  \begin{equation}\label{eq:cross-hyp-eq}
+    \int_{-\infty}^{\infty}\frac{d\rho_{01}(\Delta)}{2\cosh(\Delta/2)}=1,
+  \end{equation}
+  so \(dP(\Delta):=\frac{d\rho_{01}(\Delta)}{2\cosh(\Delta/2)}\) is a
+  probability measure and \(\E_P[\coth(|\Delta|/2)]\le2\).  In particular
+  there is no regular asymptotic \(1\)-tiling with
+  \(|A_j\cap[0,x]|\sim c_j\sqrt{x}\) (\(c_j>0\)).  Equality holds in the binary
+  de Bruijn tiling \(A_0=\{\sum\epsilon_j4^j\}\), \(A_1=2A_0\), where
   \(\max\coth(|\Delta|/2)=5\).
 
   \item \emph{(Multiscale log-disjointness.)} Along every limiting
@@ -118,7 +139,7 @@ with no upper bound on \(r_A(2m)\) and no regularity assumption.  Then:
     \le3\sinh\!\left(\tfrac12\right),
     \qquad
     \int_0^1\E_x\!\left[G_0^{(h)}(x)\,G_1^{(h)}(x)\right]\frac{dh}{h}
-    \le4\sinh\!\left(\tfrac12\right).
+    \le2\sinh\!\left(\tfrac12\right).
   \end{equation}
   In particular,
   \(\lim_{h\to0^+}\E_x[G_0^{(h)}G_1^{(h)}]=0\).  Every weak-\(*\) limiting
@@ -204,14 +225,38 @@ to commit $5850f91$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:T6}]
 (1) If \(a-b=c-e=d'\) with \(a,c\in A_0\), \(b,e\in A_1\), and
-\(a+e\ge m_0\), then \(a+e=c+b\), so uniqueness of \(r_{A_0,A_1}\) forces
-\(a=c\) and \(b=e\).  Writing \(\Delta=\log(a/b)\), we have
-\((a+b)^{-1}=(ab)^{-1/2}(2\cosh(\Delta/2))^{-1}\) and
+\(a+b,c+e\ge m_0\), then
+\(a+e=c+b=\tfrac12\bigl((a+b)+(c+e)\bigr)\ge m_0\), so uniqueness of
+\(r_{A_0,A_1}\) at the sum \(a+e=c+b\) forces \(a=c\) and \(b=e\); this gives
+uniqueness of every nonzero cross-difference.  Also
+\(|A_0\cap A_1|<\infty\) already holds in Theorem~\ref{thm:T6}: two distinct
+elements \(a<b\) of \(A_0\cap A_1\) with \(a+b\ge m_0\) would give the two
+representations \((a,b),(b,a)\) of \(a+b\) in \(A_0\times A_1\); hence
+\(\rho_{01}\) has no atom at \(\Delta=0\).  Writing \(\Delta=\log(a/b)\), we
+have \((a+b)^{-1}=(ab)^{-1/2}(2\cosh(\Delta/2))^{-1}\) and
 \(|a-b|^{-1}=(ab)^{-1/2}(2\sinh(|\Delta|/2))^{-1}\).  Summing \((a+b)^{-1}\)
-over \(a+b\in[N_1,N_2]\) gives \(1+o(1)\) since \(r_{A_0,A_1}(m)=1\)
-(\(m\ge m_0\)), while summing \(|a-b|^{-1}\) over
-\(|a-b|\in[D_1,D_2]\) gives at most \(2+o(1)\), yielding
-\eqref{eq:cross-hyp}.
+over the log-window (normalized by \(X_2-X_1\), with \(X_1=o(X_2)\)) gives
+\(\limsup\le1\) since \(r_{A_0,A_1}(m)=1\) (\(m\ge m_0\)).  For the
+\(\sinh\)-moment the sum must range over \emph{all} differences
+\(1\le D\le e^{X_2}\) (pairs with \(a,b\in[e^{X_1},e^{X_2}]\) can have
+\(|a-b|<e^{X_1}\), and \(D\) occurs at most twice, as \(\pm D\)): its
+normalized bound is
+\(\frac{2}{X_2-X_1}\sum_{1\le D\le e^{X_2}}D^{-1}
+=\frac{2X_2}{X_2-X_1}+O\!\left(\frac1{X_2-X_1}\right)\to2\),
+using \(X_2/(X_2-X_1)\to1\).  This yields the unconditional bounds
+\eqref{eq:cross-hyp} (equality in \(\cosh\) can fail without regularity,
+e.g.\ \(A_1=\{0,1\}\), \(A_0=2\N\) gives \(\rho_{01}\equiv0\)).
+
+Under \(|A_j\cap[0,x]|\le C\sqrt{x}\) we get tightness, hence equality in
+\eqref{eq:cross-hyp-eq}: pairs with \(|\log(a/b)|>R\) contribute
+\(O(C^2e^{-R/2})\) (dyadic shells \(a\in[N,2N]\) contribute, after summation
+over the \(O(X_2-X_1)\) shells and normalization by \(X_2-X_1\),
+\((1/N)(C\sqrt{2N})(C\sqrt{2Ne^{-R}})\) each, and symmetrically for
+\(b\gg a\)), while pairs meeting the two log-border strips of width \(R\)
+at \(X_1,X_2\) contribute \(O(R/(X_2-X_1))\); letting first
+\(X_2-X_1\to\infty\) and then \(R\to\infty\) closes the mass at \(1\), so
+\(dP\) is a probability measure and \(\E_P[\coth(|\Delta|/2)]\le2\) (the
+ratio of the \(\sinh\)- and \(\cosh\)-integrals) follows.
 
 (2) For any \(h>0\),
 \[
@@ -223,15 +268,37 @@ For \(\Delta\in[2^{-(m+1)},2^{-m}]\) (\(m\ge0\)),
   \Delta\sum_{k=0}^{\infty}2^k(1-2^k\Delta)_+
   \le\frac34\,\frac{2^{m+1}-1}{2^{m+1}+1}<\frac34,
 \]
-and \(2\sinh(\Delta/2)/\Delta\le2\sinh(1/2)\) on \((0,1]\) yields the dyadic
-bound; similarly
+and \(2\sinh(\Delta/2)/\Delta\le2\sinh(1/2)\) on \((0,1]\), together with
+the \(\sinh\)-bound \(\le2\) in \eqref{eq:cross-hyp}, yields the dyadic
+bound \(3\sinh(\tfrac12)\).  For the continuous bound,
 \(\int_0^1h^{-2}(1-|\Delta|/h)_+\,dh\le\frac1{2|\Delta|}\ind_{|\Delta|\le1}\)
-yields the continuous bound.
+and \(\frac1{2|\Delta|}=\frac{\sinh(|\Delta|/2)}{|\Delta|}\cdot
+\frac1{2\sinh(|\Delta|/2)}\) with
+\(\sinh(|\Delta|/2)/|\Delta|\le\sinh(\tfrac12)\) on \((0,1]\) give
+\(\int_0^1\E_x[G_0^{(h)}G_1^{(h)}]\,dh/h
+\le\sinh(\tfrac12)\int\frac{d\rho_{01}}{2\sinh(|\Delta|/2)}
+\le2\sinh(\tfrac12)\), the stronger continuous bound in
+\eqref{eq:log-disjoint}.
 
-(3) Decomposing \(\R\) into translates of \([0,L)\) gives
-\(I_{\sinh}/I_{\cosh}\ge R(L)\), attained at \(u=L/2\); interval
-certification (\texttt{verify\_tiling\_cross\_uniq.py} \texttt{[V2]}) gives
-\(R(1.228229175)>2>R(1.228229177)\).
+(3) Let \(I_{\sinh}(u):=\sum_{n\in\Z}\operatorname{csch}(|u-nL|/2)\) and
+\(I_{\cosh}(u):=\sum_{n\in\Z}\operatorname{sech}((u-nL)/2)\) be the
+periodized kernels, \(g(u):=I_{\sinh}(u)-2I_{\cosh}(u)\).  For \(L\le2\),
+pairing \(n=0,-1\) in \(I_{\sinh}''(u)\) (each term
+\(\tfrac14\operatorname{csch}(y)(1+2\operatorname{csch}^2y)
+>\tfrac12\operatorname{csch}^3y\), and \(\operatorname{csch}^3\) convex)
+gives \(I_{\sinh}''(u)\ge\operatorname{csch}^3(L/4)>54/L^3\), since
+\(x\operatorname{csch}x\ge\tfrac12\operatorname{csch}(\tfrac12)>0.95\) on
+\((0,\tfrac12]\).  Poisson summation in \(I_{\cosh}\) (using
+\(\operatorname{sech}(2\pi^2m/L)\le2e^{-2\pi^2m/L}\); the \(\pm m\) pair is
+already counted in the coefficient) gives
+\(2|I_{\cosh}''(u)|\le\frac{64\pi^3}{L^3}\sum_{m\ge1}m^2e^{-2\pi^2m/L}
+<0.11/L^3\) for \(L\in(0,2]\) (increasing in \(L\), value
+\(0.102660\ldots/L^3\) at \(L=2\)).  Hence \(g\) is strictly convex on
+\((0,L)\); by symmetry \(g(L-u)=g(u)\) its minimum is at \(u=L/2\), so
+\(g(u)\ge g(L/2)=I_{\cosh}(L/2)(R(L)-2)\), while (1) gives \(g(u)\le0\);
+therefore \(R(L)\le2\).  (For \(L>2\) already \(R(L)<2\) termwise.)
+Interval certification (\texttt{verify\_tiling\_cross\_uniq.py}
+\texttt{[V2]}) gives \(R(1.228229175)>2>R(1.228229177)\).
 \end{proof}
 
 \section{Proof of Lemma~\ref{lem:KA}}
@@ -265,6 +332,10 @@ log-window averages
 \]
 with \(\bar\mu_{\mathrm{even}}\) denoting the average of
 \(\mu_{\mathrm{even}}\) over the log-window \([T_1,T_2]\), \(T_2/T_1=B\).
+We take the explicit choice \(T_2=e^{-\sqrt{X}}\), \(T_1=e^{-X}\) as
+\(X\to\infty\) (log-scale window \([\sqrt{X},X]\) in \(u\) with \(t=e^{-u}\);
+\(T_2\to0^+\), \(B=T_2/T_1=e^{X-\sqrt{X}}\to\infty\), and
+\(X_1=\sqrt{X}=o(X)=o(X_2)\)).
 
 \begin{proof}[Proof of Theorem~\ref{thm:T9}]
 Suppose \(r_A(2m)\le9\) for all \(m\ge m_0\), and set
@@ -294,13 +365,17 @@ Thus
 
 \emph{Step 2 (Shift invariance and upper bound).}
 Since \(f_0(z)f_1(z)=(1-z)^{-1}+P(z)\) with \(P\in\Z[z]\), on the circle
-\(z=e^{-t+i\theta}\) we have
+\(z=e^{-t+i\theta}\) compare \(|f_0(z)^2+f_1(z)^2|^2\) with
+\(|f_0(z)^2+zf_1(z)^2|^2\) (the \(\theta\)-integral of the latter is
+\((2t)\sum_m r_A(2m)^2e^{-2mt}\), since
+\(r_A(2m)=r_{A_0}(m)+r_{A_1}(m-1)\)): writing \(A=f_0(z)^2\), \(B=f_1(z)^2\),
 \[
-  \bigl||f_0^2+f_1^2|^2-|f_0^2+e^{i\theta}f_1^2|^2\bigr|
-  \le2|1-e^{-i\theta}|\,|f_0(z)f_1(z)|^2
-  =O\!\left(\frac{|\theta|}{t^2+\theta^2}\right),
+  \bigl||f_0^2+f_1^2|^2-|f_0^2+zf_1^2|^2\bigr|
+  \le(1-|z|^2)|f_1|^4+2|1-z|\,|f_0f_1|^2,
 \]
-so integrating against \(\frac{2t}{2\pi}\,d\theta\) yields
+with \(|1-z|=|1-e^{-t-i\theta}|\le t+|\theta|\) explicitly, whence
+\(|f_0f_1|^2=O(1/(t^2+\theta^2))\) and the difference integrated against
+\(\frac{2t}{2\pi}\,d\theta\) is \(O(t\log(1/t))\); thus integrating yields
 \[
   (2t)\sum_m(r_{A_0}(m)+r_{A_1}(m))^2e^{-2mt}
   =(2t)\sum_mr_A(2m)^2e^{-2mt}+O(t\log(1/t)).
@@ -326,8 +401,9 @@ For any real sequence \((\tilde a_n)_{n\ge0}\), the quadruple identity
 Since \(|\tilde a_n|\le\ind_U(n)\), where \(U:=A_0\cup A_1\) satisfies
 \(r_U(m)\le20\) for \(m\ge m_0\), we have
 \(|\tilde c_d(e^{-t})|\le c_{d,U}(e^{-t})\) pointwise, so tail truncation on
-\([T_1,T_2]\) (\(T_2=BT_1\to0^+\), \(B\to\infty\)) is
-\(O((\log B)^{-1/2})\) uniformly.  Because
+\([T_1,T_2]\) (\(T_2=e^{-\sqrt{X}}\), \(T_1=e^{-X}\), \(T_2=BT_1\to0^+\),
+\(B=e^{X-\sqrt{X}}\to\infty\); log-window \([X_1,X_2]=[\sqrt{X},X]\), so
+\(X_1=o(X_2)\)) is \(O((\log B)^{-1/2})\) uniformly.  Because
 \(K_A(u,v)=4\int_0^\infty e^{-s(u+v)}\,ds\) is PSD on all signed real
 measures, Jensen's inequality and Lemma~\ref{lem:KA} applied to
 \[
@@ -335,7 +411,20 @@ measures, Jensen's inequality and Lemma~\ref{lem:KA} applied to
   \bigl|\widehat{\alpha_0}^{[X_1,X_2]}(\omega)
   -\widehat{\alpha_1}^{[X_1,X_2]}(\omega)\bigr|^2\ge0,
 \]
-combined with \eqref{eq:T9-diag}, \eqref{eq:T9-lhs}, and
+where \(\bar\nu_B\) is the normalized signed windowed measure with spectral
+density \(S_{\tilde h}^{(B)}\), give the bridge
+\(\langle\bar\nu_B,K_A\bar\nu_B\rangle
+=2\sum_{k\ge0}\bigl(\tfrac12L_k(S_{\tilde h}^{(B)})\bigr)^2
+=\langle S_{\tilde h}^{(B)},GS_{\tilde h}^{(B)}\rangle\): indeed, for
+\(\Delta_1,\Delta_2>0\),
+\(\frac{K_A(\coth(\Delta_1/2),\coth(\Delta_2/2))}
+{4\sinh(\Delta_1/2)\sinh(\Delta_2/2)}
+=\frac1{\sinh((\Delta_1+\Delta_2)/2)}
+=2\sum_{k\ge0}e^{-(k+\frac12)(\Delta_1+\Delta_2)}\),
+the cosine transform of \(2e^{-(k+\frac12)|\Delta|}\) is
+\((2k+1)/((k+\tfrac12)^2+\omega^2)\), and Parseval with
+Lemma~\ref{lem:KA} identifies the two sides.  Combined with
+\eqref{eq:T9-diag}, \eqref{eq:T9-lhs}, and
 \[
   \bar\mu_{\mathrm{even}}
   =2+\frac1{2\pi}\int_{\R}k_c(\omega)S_{\tilde h}^{(B)}(\omega)\,d\omega+o(1),
@@ -374,7 +463,9 @@ Using
 \(\langle S_{\tilde h}^{(B)},GS_{\tilde h}^{(B)}\rangle
 \ge2\langle v,GS_{\tilde h}^{(B)}\rangle-\langle v,Gv\rangle\)
 together with \(\frac1{2\pi}\int k_cr=1+o(1)\) and
-\(\frac1{2\pi}\int K_{12}r\le2+o(1)\) (Theorem~\ref{thm:T6}(1)) yields
+\(\frac1{2\pi}\int K_{12}r\le2+o(1)\) (the equality case of
+Theorem~\ref{thm:T6}(1), applicable since \(r_A(2m)\le9\) gives
+\(|A_j\cap[0,x]|=O(\sqrt{x})\)) yields
 \begin{equation}\label{eq:T9-dual}
   16\bar p_0\ge C_{\mathrm{gap}}+\frac1{2\pi}\int_{\R}
   \bigl[F_s(\omega)s_{\mathrm{ex}}(\omega)
@@ -401,9 +492,9 @@ All four pillars (\(C_{\mathrm{gap}}>0.2084\), \(F_p\ge0\),
 \section{Certification}
 
 The two numerical inputs are certified without IEEE-754 arithmetic.  The
-period floor \(L_{\min}\), the positivity of \(\widehat W_4\), and the exact
+period floor \(L_{\min}\) and the exact
 kernel identity of Lemma~\ref{lem:KA} are checked in
-\texttt{verify\_tiling\_cross\_uniq.py} (\texttt{[V2]}--\texttt{[V4]},
+\texttt{verify\_tiling\_cross\_uniq.py} (\texttt{[V2]}, \texttt{[V4]},
 \texttt{Fraction}/\texttt{SymPy} \texttt{QQ} with \texttt{mpmath.iv} at
 \(40\) dps).  The four pillars of Theorem~\ref{thm:T9} are checked in
 \texttt{verify\_tiling\_k9\_uncond.py} (\texttt{[T9-1]}--\texttt{[T9-4]},
@@ -411,6 +502,16 @@ kernel identity of Lemma~\ref{lem:KA} are checked in
 successfully and print explicit rational or interval witnesses for every
 constant appearing in \eqref{eq:T9-holes} and in the proof of
 Theorem~\ref{thm:T9}.
+
+\section*{AI Declaration}
+The author used the generative AI system Gemini as a research assistant
+during the development of this work---specifically for exploring
+cross-difference uniqueness and the exact \(K_A\) spectral Gram arguments,
+drafting the interval-arithmetic verification scripts
+(\texttt{verify\_tiling\_*.py}), and polishing the LaTeX exposition. All
+mathematical arguments, computations, references, and final text were
+reviewed by the author, who takes full responsibility for the entire
+manuscript.
 
 \begin{thebibliography}{9}
 \bibitem{paper1}
