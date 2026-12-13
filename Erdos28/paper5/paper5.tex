@@ -4560,6 +4560,156 @@ $S_3/S_1$ are regular (and $S_1 \ne 0$) above $\tilde W = -11$ while $w$ has a
 pole, a contradiction.
 \end{proof}
 
+\begin{lemma}[$n$-dimensional Lucas reduction in characteristic $p$]
+\label{lem:vector_lucas}
+Let $K$ be a field of characteristic $p \ge 3$, $\sigma \colon K \to K$ an
+injective endomorphism, $A \in \mathrm{GL}_n(K)$, $\vec{\beta} \in K^n$, and
+$\vec{Y} \in \overline{K}^n$ algebraic over $K$ satisfying
+$\sigma(\vec{Y}) = A\vec{Y} + \vec{\beta}$. Let $q = p^e \ge 1$ be minimal
+such that $\vec{Y}^q$ is separable over $K$. Then at least one of the following
+holds:
+\begin{enumerate}
+\item[\rm(1)] $\vec{u} := \vec{Y}^q \in K^n$ satisfies
+  $\sigma(\vec{u}) = A^{(q)}\vec{u} + \vec{\beta}^q$;
+\item[\rm(2)] there exist $c \in K^\times$ and $N \ge 1$ with
+  $\sigma(c) = (\det A)^N c$;
+\item[\rm(3)] there exists a proper nonzero subspace $V \subsetneq K^n$ with
+  $A^{(q)}(V) = \operatorname{span}_K(\sigma(V))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $E_s := K(\vec{Y}^q)$ and
+$S := \{\tau(\vec{Y}^q) : \tau \in \operatorname{Emb}_K(E_s, \overline{K})\}$.
+Then $\Delta(S) := \{\vec{z}_1 - \vec{z}_2 : \vec{z}_1 \neq \vec{z}_2 \in S\}$
+satisfies $A^{(q)}\Delta(S) = \sigma(\Delta(S))$, so by Galois descent
+$V := \operatorname{span}_{\overline{K}}(\Delta(S)) \cap K^n$ has dimension
+$r \in \{0, \dots, n\}$: $r = 0$ gives~(1), $1 \le r \le n-1$ gives~(3), and
+$r = n$ gives~(2) via $c := \prod_{\mathcal{B}} \det(\vec{w}_1,\dots,\vec{w}_n)$
+over all linearly independent $n$-tuples in $\Delta(S)^n$.
+\end{proof}
+
+\begin{theorem}[Hasse--Schmidt hypertranscendence for $M = 3$, weight two]
+\label{thm:m3_weight2_hypertrans}
+Let $p \ge 5$ be prime, $M = 3$, $\varepsilon = (\varepsilon_0, \varepsilon_1, 0)$
+(or any cyclic rotation) with $\varepsilon_0 \varepsilon_1 \neq 0$, and
+$R(x) = \frac{c}{1-x} + P(x)$ as in~\eqref{eq:R}. Set $y = x^3$. Then
+$\{D^{[m]} f_0(y), D^{[m]} f_1(y) : m \ge 0\}$ are algebraically independent
+over $k(y)$, and every lift $F_A(z) \in \mathbb{Z}[[z]]$ of $f$ is
+differentially hypertranscendental over $\mathbb{C}(z)$.
+\end{theorem}
+
+\begin{proof}
+Here $f_2 = (R_2 - f_1^2)/(2 f_0)$ is rational in $(u, v) := (f_0, f_1)$, so
+$F_0 := k(y, u, v)$ is already $\sigma$-stable.
+
+\emph{Step 1: $\operatorname{tr.deg}_{k(y)} F_0 = 2$.}
+If $\operatorname{tr.deg}_{k(y)} F_0 = 1$, let $C_y$ be the smooth projective
+curve of $L(u, v)$ ($L = \overline{k(y)}$) with finite morphism
+$\phi \colon C_y \to C_{y^2}$ of degree $d \in \{2, 4, 8\}$ and genus
+$g \in \{0, 1\}$. Any branch with $\theta = w_P(v)/w_P(u) \in (1, \infty]$
+maps to $\theta' = (4\theta - 2)/(3\theta - 1) \in (1, \theta)$, forcing
+$\Theta_{>1} = \emptyset$, no finite poles of $f_2$, and $d = 2$. Since the
+three lines $\Lambda_r^+$ are non-concurrent, $\phi$ is unramified at all
+finite points, ruling out $g = 1$ by Riemann--Hurwitz; for $g = 0$, $u, v, f_2$
+are odd binomials in $s$, forcing $v_1(1 - y t_A^3) + v_1(1 - y t_B^3) = 2 > 0$
+at $y = 1$, which contradicts $v_1(\tau_y(t_A)) = 0$.
+
+\emph{Step 2: Base cases of Lemma~\ref{lem:vector_lucas} and full $m = 1$ independence.}
+With $\det(A_1) = z_0 z_1 z_2 / (\varepsilon_0 \varepsilon_1 y^2 u)$ and the
+pullback degree bound $\deg(\Psi^*(C)|_{\mathbb{A}^2 \setminus U_0}) \ge 2 d_C$:
+Case~(2) ($\sigma(c) = (2y)^{-E}(\det A_1)^N c$) forces $c \in k(y)[u, v]$
+divisible by all $6$ conjugate lines $\Lambda_r^\pm$ to order
+$m \ge \lceil N/2\rceil$, giving $18m \le 6N$, contradiction.
+In Case~(3) (Riccati--Mahler $g^\sigma = [A_1^{(q)}](g)$), the radial branch
+$g_0 = t^q$ produces infinitely many poles $v_0(t) = -2^k/3 \to -\infty$, while
+for $g_0 \neq t^q$ the shift $H = (g_0 - t^q)^{-1}$ linearizes to
+$H(y^2, \tau_y(t)) = A(y,t)^q H(y,t) + B(y,t)^q$, which is eliminated via
+$t = y^{-1/3} w$ (strictly increasing valuation cascade $s_{n+1} = 1/6 + s_n/2$
+in $(0, 1/3)$ and $d_1(y^2) = -y^{-q/3} \notin k(y^2)$).
+Case~(1) reduces via Hasse--Schmidt derivatives $D_u^{[r]}, D_v^{[r]}$ ($r < q$)
+and Cases~(2)--(3) to affine-linear $\tilde u_i \in k(y)[u^q, v^q]$, yielding
+a contradiction on the $6$ lines $\Lambda_r^\pm$ at $z = 1$. Eliminating
+$1$-dimensional $T_1$-invariant curves via their directions at infinity
+$S_\infty \subset \mathbb{P}^1$ gives $\operatorname{tr.deg}_{F_0} F_1 = 2$.
+
+\emph{Step 3: Inductive step ($m \ge 2$).}
+By descent and Hasse--Schmidt reduction, $(U_m)$ reduces to a symmetric
+bilinear map $B \in \mathrm{Hom}(\mathrm{Sym}^2(F_0^2), F_0^2)$ satisfying
+$\sigma(B)(A_1^{(q)}\vec{v}, A_1^{(q)}\vec{w}) - (2y)^{-q} A_1^{(q)} B(\vec{v}, \vec{w}) = Q_2^{\mathrm{sym}}(\vec{v}, \vec{w})^{(q)}$.
+The $6$ conjugate lines $\Lambda_r^\pm$ force $P_{\mathrm{aff}} = 0$, so $B$
+and $\sigma(B)$ are regular at the generic point of $Z_0 = \{z_0 = 0\}$.
+Evaluating at $\vec{v} = \vec{w} = (1, x^{-1})^T$ (where $A_1 \vec{v}_0 = \vec{0}$)
+and left-multiplying by $(\varepsilon_0, x\varepsilon_1)^{(q)}$ yields
+$0 - 0 = (-9/(4y^2))^q \neq 0$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Hasse--Schmidt hypertranscendence for $M = 3$, weight three]
+\label{thm:m3_weight3_hypertrans}
+Let $p \ge 5$ be prime, $M = 3$, $\varepsilon = (\varepsilon_0, \varepsilon_1, \varepsilon_2)$
+with $\varepsilon_0 \varepsilon_1 \varepsilon_2 \neq 0$, and
+$R(x) = \frac{c}{1-x} + P(x)$ as in~\eqref{eq:R}. Then $f(x)$ is
+Hasse--Schmidt hypertranscendental over $k(x)$, and every lift
+$F_A(z) \in \mathbb{Z}[[z]]$ is differentially hypertranscendental over
+$\mathbb{C}(z)$.
+\end{theorem}
+
+\begin{proof}
+If the circulant matrix $T$ is monomial ($\varepsilon_j = a\omega^{kj}$), then
+$g(x) = f(\omega^{-k}x)$ satisfies a period-$1$ equation, which is
+hypertranscendental by~\cite{Kuwahara2026c}. Assume $T$ is non-monomial; then
+$\Psi \colon \mathbb{P}^3_L \to \mathbb{P}^3_L$ is a finite base-point-free
+endomorphism of degree $8$, so $\deg(\Psi^*(H)) = 2\deg H$ for every
+hypersurface $H \subset \mathbb{A}^3_L$.
+
+\emph{Step 1: $\operatorname{tr.deg}_{k(x)} F_0 = 3$ and base obstructions.}
+Writing $z_r = f(\omega^r x)$, $r = \operatorname{tr.deg}_{k(x)} k(x)(z_0,z_1,z_2) = 1$
+is ruled out by the valuation isometry at $y = 1$, and $r = 2$ by sign-orbit
+invariance of the square-free part of the top homogeneous term of $F(y, z) = 0$.
+In $F_0 = k(x, z_0, z_1, z_2)$, Case~(2) of Lemma~\ref{lem:vector_lucas} fails
+because $\Psi^*(\Lambda_r^-) = z_r^2 + R(-\omega^r x) - R(\omega^r x)$ are
+irreducible quadrics; Case~(3) ($\dim V \in \{1, 2\}$) fails for $q = 1$ by
+degree counting and for $q = p^e > 1$ by induction on $e$ via $D_{z_j}^{[r]}$;
+Case~(1) reduces to $b(x) = \kappa x^{-q}$ and $R'(x)/R(x) = 2\kappa^{1/q}/x$,
+impossible at $x = 1$. The unified base equation ($m \ge 2$) fails by
+evaluating at $\vec{v} = \vec{w} = e_0$ on $Z_0 = \{z_0 = 0\}$:
+$0 - 0 = (-1/(4y^2))^q \neq 0$.
+
+\emph{Step 2: Pl\"ucker descent $(P_k)$ for all $k \ge 0$.}
+We prove by induction on $k \ge 0$ that no nonzero homogeneous polynomial
+$P \in F_k[X_0, X_1, X_2]$ of degree $D \ge 1$ satisfies
+$P^\sigma(A_1 X) = \mu P(X)$ ($\mu \in F_k^\times$). For $k = 0$, the $6$
+conjugate planes $\Lambda_r^\pm$ force $e_r - j_r = 2m_r \ge 0$ and
+$a_j(x^2, z') = \gamma_j(x^2)\prod (\Lambda_r^+\Lambda_r^-)^{m_r}$, which is
+impossible for $d = 0$ (as $T$ is non-monomial) and for $d > 0$ (by parity in
+$z'_s$). For $k \ge 1$, taking leading parts in $\vec{Y}_k, \dots, \vec{Y}_j$
+yields an $\mathrm{SL}_3(k)$-invariant $\Phi \in k[\vec{Y}_j, \dots, X]$ of
+degree $3N$ ($N \ge 1$) with $\nabla_{\vec{Y}_j}^{[q]}\Phi \neq \vec{0}$.
+For $j \ge 2$, comparing $z$-degrees in the degree-$(d_j - q)$ equation gives
+$2d_S + 3N + q > d_S + 3N > 3N - q$, contradiction. For $j = 1$, parity of $q$
+and the $6$ planes $\Lambda_r^\pm$ force
+$S(x, z; \vec{Y}_1, \dots, X) = \sum_{r=0}^2 z_r^q F_r$, and $\mathrm{SL}_3$-covariance
+with $T$ non-monomial yields $R'(x^2)/R(x^2) = \alpha x^M R'(x)/R(x)$, forcing
+every primitive $2^n$-th root of unity into the finite divisor of $R$, a
+contradiction. Combining $(P_k)$ with $(H_k)$, $(V_k)$, and $(U_{k+1})$ closes
+the induction $\operatorname{tr.deg}_{F_k} F_{k+1} = 3$ for all $k \ge 0$.
+\end{proof}
+
+\begin{corollary}[Complete Hasse--Schmidt hypertranscendence for period $M = 3$]
+\label{cor:m3_all_hypertrans}
+For every prime $p \ge 5$, every nonzero pattern $\varepsilon \in k^3 \setminus \{(0,0,0)\}$,
+and every $R(x) = \frac{c}{1-x} + P(x)$ as in~\eqref{eq:R}, the solution $f(x)$
+of~\eqref{eq:main} is Hasse--Schmidt hypertranscendental over $k(x)$, and every
+lift $F_A(z) \in \mathbb{Z}[[z]]$ is differentially hypertranscendental over
+$\mathbb{C}(z)$.
+\end{corollary}
+
+\begin{proof}
+Combine Theorems~\ref{thm:m3_weight1_hypertrans},
+\ref{thm:m3_weight2_hypertrans}, and~\ref{thm:m3_weight3_hypertrans} across
+all $7$ nonzero support patterns of period $M = 3$.
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
@@ -4568,7 +4718,7 @@ Two questions from Table~\ref{tab:status} remain open:
 
 \begin{enumerate}
 \item \emph{Even periods $M=2m\ge14$ in Case~II.} While Theorem~\ref{thm:universal_sigma_closure} establishes universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$, Theorem~\ref{thm:r1} proves $\Sigma_{\mathrm{bad}}=\emptyset$ for all even $M$, Theorem~\ref{thm:P1-2primary} closes all $M=2^a$, Theorem~\ref{thm:m6_case2} closes $M=6$, and Theorems~\ref{thm:m9_filtered}, \ref{thm:m13}, \ref{thm:m11_vosper}, and Corollary~\ref{cor:m11_m13_all} close all binary masks for $4p>m+1$, safe primes, primes $m\le29$, and $m\in\{9,15,21,25,35,49\}$, proving $\sigma$-generation for general binary masks in the small-order regime $4p\le m+1$, $\operatorname{ord}_m(p)\le6$ (Remark~\ref{rem:singer_obstruction})---and upgrading $\sigma$-generation to full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ for even $M\ge4$---remains open. Notice that for arbitrary non-binary $\eps\in k^M$, $\sigma$-generation can genuinely fail: for $M=2m$ with $m$ odd and $\eps_n=\eta^n$ ($\eta\in\{\omega,-\omega\}$ as in Theorem~\ref{thm:a3_composite}), one has $\operatorname{tr.deg}_{k(x)}(F)=\operatorname{ord}_m(2)<m=\operatorname{tr.deg}_{k(x)}(E(x))$ for every odd $m\ge3$ (prime or composite), by Theorem~\ref{thm:a3_composite}(iii). What remains open for $M=2m\ge4$ is: (a) binary $\sigma$-generation in the small-order regime $4p\le m+1$, $\operatorname{ord}_m(p)\le6$; and (b) full algebraic independence for binary Case-II masks of rank $r\ge2$ without~\eqref{eq:m17_maxrank}. (Excluding dyadic--Frobenius Mahler bases $\ell=2^a p^b>1$ for all $M$ with $p\nmid M$ is now settled unconditionally by Theorem~\ref{thm:nonmahler_dyadic_frobenius} and Corollary~\ref{cor:nonmahler_all_bases}.) Theorem~\ref{thm:binary_orbit_graph} and Corollary~\ref{cor:binary_orbit_graph_28} close $28$ further pairs in the regime $4p\le m+1$, $\operatorname{ord}_m(p)\le6$; the remaining pairs are those with $\alpha(\Gamma_{m,p})\ge k$, starting at $(307,17)$.
-\item \emph{Hasse--Schmidt hypertranscendence for $M\ge3$.} Theorem~\ref{thm:Bhs} (and Theorem~\ref{thm:m2_nonzero_inductive}) settles hypertranscendence completely for all nonzero patterns at $M=2$, and Theorem~\ref{thm:m3_weight1_hypertrans} establishes full hypertranscendence for $M=3$, weight one ($\varepsilon=(\varepsilon_0,0,0)$, all $p\ge5$); extending this to general patterns in $M\ge3$ remains open.
+\item \emph{Hasse--Schmidt hypertranscendence for $M\ge4$.} Theorems~\ref{thm:Bhs}, \ref{thm:m2_nonzero_inductive}, and Corollary~\ref{cor:m3_all_hypertrans} settle Hasse--Schmidt hypertranscendence completely for all nonzero patterns at $M=2$ and $M=3$ ($p\ge5$); extending this to $M\ge4$ remains open.
 \end{enumerate}
 
 %======================================================================
