@@ -1716,6 +1716,245 @@ Theorem~\ref{thm:m15_cofinite} are audited without floating-point arithmetic in
 \texttt{Erdos28/certificates/verify\_paper5\_m15.py}.
 \end{remark}
 
+\subsection{Full algebraic independence via finite Fourier projections (Theorem~M16)}
+\label{subsec:m16}
+
+\begin{lemma}[Finite projection on antipodal quadrics]
+\label{lem:m16_finite}
+Let $k$ be an algebraically closed field of characteristic different from $2$,
+let $M = 2m$, and let $A = (c_{j-2s})_{s,j \bmod M}$ with $c_t \in k$. For
+$\delta \in \{\pm 1\}^m$, define
+\[
+  D_\delta := \det\bigl(c_{j-2s} + \delta_j c_{j+m-2s}\bigr)_{0 \le s,j < m}.
+\]
+Assume that
+\begin{equation}\label{eq:m16_det}
+  D_\delta \ne 0 \qquad \text{for every } \delta \in \{\pm 1\}^m.
+\end{equation}
+Then, for every $k$-algebra $B_0$ and every $m$-tuple
+$\mathbf{d} = (d_0,\dots,d_{m-1}) \in B_0^m$, the $B_0$-scheme morphism
+\[
+  X_{\mathbf{d}} \longrightarrow \mathbb{A}^m_{B_0},
+  \qquad
+  \mathbf{y} \longmapsto \bigl((A\mathbf{y})_s\bigr)_{0 \le s < m},
+\]
+where
+$X_{\mathbf{d}} := \operatorname{Spec} B_0[y_0,\dots,y_{2m-1}]/(y_{j+m}^2 - y_j^2 - d_j : 0 \le j < m)$,
+is finite.
+\end{lemma}
+
+\begin{proof}
+Put $\ell_s(\mathbf{y}) := \sum_{j=0}^{2m-1} c_{j-2s} y_j$ ($0 \le s < m$).
+Over any field extension $F/k$, the homogeneous system
+$y_{j+m}^2 - y_j^2 = 0$, $\ell_s(\mathbf{y}) = 0$ ($0 \le j,s < m$) has only
+the zero solution: indeed, $y_{j+m}^2 = y_j^2$ gives $y_{j+m} = \delta_j y_j$
+for some $\delta \in \{\pm 1\}^m$, reducing $\ell_s(\mathbf{y}) = 0$ to a
+homogeneous linear system with determinant $D_\delta \in k^\times \subseteq F^\times$.
+
+Put $B := B_0[t_0,\dots,t_{m-1}]$ and consider the closed subscheme
+$\overline{\Gamma} \subset \mathbb{P}^{2m}_B$ defined by
+\[
+  y_{j+m}^2 - y_j^2 = d_j h^2,
+  \qquad
+  \ell_s(\mathbf{y}) = t_s h
+  \qquad (0 \le j,s < m),
+\]
+where $h$ is the homogenizing coordinate. For every prime ideal of $B$ with
+residue field $F \supseteq k$, the fiber of $\overline{\Gamma} \cap \{h = 0\}$
+is empty by the preceding observation. Hence $\overline{\Gamma}$ lies entirely
+inside the affine open chart $D_+(h) \subset \mathbb{P}^{2m}_B$, where it
+coincides with the graph of the projection $X_{\mathbf{d}} \to \mathbb{A}^m_{B_0}$.
+The morphism is therefore both proper and affine, hence finite.
+\end{proof}
+
+\begin{theorem}[Full algebraic independence, Theorem~M16]
+\label{thm:m16_full}
+Let $k = \overline{\mathbb{F}}_p$, $p \ge 3$, and let $M = 2m$ with $p \nmid M$.
+Suppose that $f \in k[[x]]$ is transcendental over $K = k(x)$ and
+satisfies~\eqref{eq:main} with $R$ as in~\eqref{eq:R}. Assume the odd Fourier
+support condition~\eqref{eq:m15_odd} and the determinant
+condition~\eqref{eq:m16_det}.
+
+Then, for every nonempty finite set $V$ of positive integers and every positive
+integer $u$ satisfying
+\[
+  \gcd(u, 2p) = 1, \qquad u > \max V,
+\]
+one has
+\[
+  f(\xi^s x^u) \notin \overline{L_V}
+  \qquad (\forall\, s \in \mathbb{Z}/M\mathbb{Z}),
+\]
+where $L_V := K\bigl(f(\xi^j x^v) : v \in V,\ j \bmod M\bigr)$. In particular,
+the full family $\{f(x^u) : u \ge 1,\ \gcd(u, 2p) = 1\}$ is algebraically
+independent over $K$.
+\end{theorem}
+
+\begin{proof}
+Retain the notation of Theorem~\ref{thm:m15_cofinite}, except that we now take
+$\mathbf{Z}(z)$ to be the concatenation of the first $m$ coordinates
+$\bigl((A\mathbf{w}_v(z))_s\bigr)_{0 \le s < m}$ for $v \in V$ (which carry
+the full information of $A\mathbf{w}_v$ since $c_{j - 2(s+m)} = c_{j - 2s}$).
+Put $e := \operatorname{tr.deg}_K L_V$, fix $u > \max V$ with $\gcd(u, 2p) = 1$,
+and suppose for contradiction that $Y := f(\xi^{s_0} x^u)$ is algebraic over
+$L_V$ for some $s_0 \in \mathbb{Z}/M\mathbb{Z}$.
+
+\emph{Step~1 (nonemptiness of all fibers over $U$).}
+Set $U := \{\beta \in k^\times : \beta^{Mv} \ne 1\ \forall v \in V\}$ and
+$U_2 := \{\beta \in U : \beta^2 \in U\}$, with coordinate rings
+$\mathcal{O}(U) := k\bigl[z, z^{-1}, \prod_{v\in V}(z^{Mv}-1)^{-1}\bigr]$ and
+$\mathcal{O}(U_2) := k\bigl[z, z^{-1}, \prod_{v\in V}(z^{2Mv}-1)^{-1}\bigr]$.
+Inside $k((z))$, define the finitely generated $k$-algebra domains
+\[
+  A_0 := \mathcal{O}(U)[\mathbf{W}(z)],
+  \qquad
+  B_0 := \mathcal{O}(U)[\mathbf{Z}(z)] \subseteq A_0,
+  \qquad
+  A_2 := \mathcal{O}(U_2)[\mathbf{W}(z)].
+\]
+For every $v \in V$ and $0 \le j < m$, the antipodal difference
+$d_{j,v}(z) := w_{j+m,v}(z)^2 - w_{j,v}(z)^2 = R(-\xi^j z^v) - R(\xi^j z^v)$
+lies in $\mathcal{O}(U)$. Applying Lemma~\ref{lem:m16_finite} over $B_0$ to
+each block $v \in V$ shows that $A_0$ is a finite (hence integral)
+$B_0$-algebra.
+
+We claim that $B_{\mathrm{empty}} := \{\beta \in U : (z - \beta)A_0 = A_0\}$
+is empty. First, $B_{\mathrm{empty}}$ is finite: pick a transcendence basis
+$\mathbf{T}$ of $\operatorname{Frac}(A_0) = k(z, \mathbf{W}(z))$ over $k(z)$
+from the coordinates of $\mathbf{W}(z)$, let $g(z, \mathbf{T}) \in k[z, \mathbf{T}] \setminus \{0\}$
+be the product of the leading coefficients of algebraic relations for all
+coordinates of $\mathbf{W}(z)$ over $k(z, \mathbf{T})$, and let
+$g_0(z) \in k[z] \setminus \{0\}$ be a nonzero $\mathbf{T}$-coefficient of $g$.
+For any $\beta \in U$ with $g_0(\beta) \ne 0$, pick $\mathbf{t}_0 \in k^e$
+with $g(\beta, \mathbf{t}_0) \ne 0$; since $A_0[g^{-1}]$ is integral over
+$\mathcal{O}(U)[\mathbf{T}][g^{-1}]$, Lying-Over produces a prime ideal of
+$A_0$ containing $z - \beta$, so $B_{\mathrm{empty}} \subseteq \{g_0 = 0\}$ is
+finite.
+
+Second, let $\sigma : k((z)) \hookrightarrow k((z))$ be the substitution
+$z \mapsto z^2$. By~\eqref{eq:m15_system}, for every $v \in V$ and
+$0 \le s < m$ we have
+$\sigma(Z_{s,v}(z)) = R(\xi^s z^v) - w_{s,v}(z)^2 \in A_2$, while
+$\sigma(\mathcal{O}(U)) \subseteq \mathcal{O}(U_2)$, whence
+$\sigma(B_0) \subseteq A_2$. Now suppose $\beta \in B_{\mathrm{empty}}$. Since
+$A_0$ is integral over $B_0$, Lying-Over forces $(z - \beta)B_0 = B_0$, and
+applying $\sigma$ yields $(z^2 - \beta)A_2 = A_2$. Let $z_0 \in k^\times$ be
+either square root of $\beta$ ($z_0^2 = \beta$). Since $\beta \in U$, we have
+$z_0^{2Mv} = \beta^{Mv} \ne 1$, so $z_0 \in U_2$. Because $z - z_0$ divides
+$z^2 - \beta$, we get $(z - z_0)A_2 = A_2$; since $z_0^{2Mv} - 1 \in k^\times$,
+no maximal ideal of $A_0$ containing $z - z_0$ can contain
+$\prod_{v\in V}(z^{2Mv} - 1)$, forcing $(z - z_0)A_0 = A_0$, i.e.\
+$z_0 \in B_{\mathrm{empty}}$. Thus $B_{\mathrm{empty}} \subset k^\times$ is
+closed under taking both square roots. Since $p \ne 2$, any $\beta \in k^\times$
+has a square root $\gamma_1$ with $v_2(\operatorname{ord}(\gamma_1)) \ge 1$,
+and iterating square roots yields infinitely many elements of
+$B_{\mathrm{empty}}$, contradicting its finiteness. Therefore
+$B_{\mathrm{empty}} = \emptyset$.
+
+\emph{Step~2 (uniform DVRs over $\mu_{Mu} \cap U$ and transport).}
+For each $\beta \in \mu_{Mu} \cap U$, Step~1 gives $(z - \beta)A_0 \ne A_0$.
+Choose a minimal prime ideal $\mathfrak{p}_\beta \subset A_0$ over
+$(z - \beta)A_0$. Since $A_0$ is a finitely generated $k$-algebra domain of
+Krull dimension $e + 1$, Krull's Principal Ideal Theorem gives
+$\operatorname{ht}(\mathfrak{p}_\beta) = 1$ and
+$\dim(A_0 / \mathfrak{p}_\beta) = e$. Let $\widetilde{A}_0$ be the integral
+closure of $A_0$ in $k(z, \mathbf{W}(z))$ (a finite $A_0$-module, hence
+Noetherian and normal), and by Lying-Over choose a prime
+$\tilde{\mathfrak{p}}_\beta \subset \widetilde{A}_0$ lying over
+$\mathfrak{p}_\beta$. By incomparability,
+$\operatorname{ht}(\tilde{\mathfrak{p}}_\beta) = 1$, so the localization
+$(\widetilde{A}_0)_{\tilde{\mathfrak{p}}_\beta}$ is a discrete valuation ring
+with valuation $v_\beta$ (normalized by $v_\beta(z - \beta) = 1$) such that
+$\mathbf{W}(z)$ is $v_\beta$-integral and
+$\operatorname{tr.deg}_k k(\overline{\mathbf{W}(z)}) = \dim(A_0/\mathfrak{p}_\beta) = e$.
+
+Pick a transcendence basis $\mathbf{U}(z)$ of
+$k(z, \mathbf{W}(z), \mathbf{w}_u(z))$ over $k(z, \mathbf{W}(z))$. For each
+$\beta \in \mu_{Mu} \cap U$, extend $v_\beta$ by the Gauss valuation in
+$\mathbf{U}(z)$ to $k(z, \mathbf{W}(z))(\mathbf{U}(z))$, and fix algebraic
+relations for the coordinates of $\mathbf{w}_u(z)$ over this field. Because
+$\mu_{Mu} \cap U$ is finite, there exists a constant $C_u \ge 1$ such that,
+for every $\beta \in \mu_{Mu} \cap U$ and every extension of $v_\beta$ to
+$\overline{k(z, \mathbf{W}(z), \mathbf{w}_u(z))}$, every coordinate of
+$\mathbf{w}_u(z)$ has pole order at most $C_u$.
+
+Now let $n \ge 1$ be arbitrarily large, choose $\alpha_n \in k^\times$ of exact
+order $M u 2^n$, set $\beta_t := \alpha_n^{2^t}$, and put
+$N := n + 3 + \lceil \log_2 C_u \rceil$. Since $u > \max V$ is odd and
+$M_{\mathrm{odd}} u \mid \operatorname{ord}(\beta_t)$ for all $t \ge 0$, we
+have $\beta_t \in U$ for every $t \ge 0$ and $\beta_N \in \mu_{Mu} \cap U$.
+Transporting an extension of $v_{\beta_N}$ through $z = x^{2^N}$ and rotating
+$x \mapsto \eta x$ ($\eta^{2^N} = 1$) as in Step~3 of
+Theorem~\ref{thm:m15_cofinite} yields a valuation $v$ on an algebraic closure
+of $k((x))$ with $v(x - \alpha_n) = 1$, $\mathbf{W}_N$ integral,
+$\operatorname{tr.deg}_k k(\overline{\mathbf{W}}_N) = e$, and
+$B_N := \max_s \{0, -v(w_{s,N})\} \le C_u$.
+
+\emph{Step~3 (exceptional-free descent to layer $0$ and contradiction).}
+Suppose inductively that $\mathbf{W}_{t+1}$ is $v$-integral and
+$\operatorname{tr.deg}_k k(\overline{\mathbf{W}}_{t+1}) \ge e$. Because
+$\beta_{t+1} \in U$, Lemma~\ref{lem:m16_finite} applied over $k$ to the
+specialized antipodal differences $d_{j,v}(\beta_{t+1}) \in k$ implies that
+$\overline{\mathbf{W}}_{t+1}$ is algebraic over $k(\overline{\mathbf{Z}}_{t+1})$,
+whence $\operatorname{tr.deg}_k k(\overline{\mathbf{Z}}_{t+1}) \ge e$. Since
+$\beta_t \in U$,~\eqref{eq:m15_system} implies that $\mathbf{W}_t$ is
+$v$-integral and $\overline{\mathbf{Z}}_{t+1} \in k[\overline{\mathbf{W}}_t]$,
+so $\operatorname{tr.deg}_k k(\overline{\mathbf{W}}_t) \ge e$. Descending to
+$t = 0$, $\mathbf{W}_0$ is $v$-integral and
+$\operatorname{tr.deg}_k k(\overline{\mathbf{W}}_0) \ge e$.
+
+By Step~4 of Theorem~\ref{thm:m15_cofinite} (which depends only on
+$v(x - \alpha_n) = 1$, $B_N \le C_u$, and~\eqref{eq:m15_odd}), we have
+$Y \sim_{2^{-n-2}} \overline{k(x)}$, so either $v(Y) < 0$ or $\overline{Y} \in k$.
+On the other hand, let $\mathbf{T}_0$ be the fixed transcendence basis of
+$L_V / K$ chosen in Step~1. By Step~1 and Step~5 of
+Theorem~\ref{thm:m15_cofinite}, there exists a fixed finite set
+$D_{\mathrm{fin}} \subset k^\times$ (depending only on $V$, $\mathbf{T}_0$,
+$u$, and $s_0$, independent of $n$) such that whenever $\alpha_n \notin D_{\mathrm{fin}}$,
+integrality of $\mathbf{W}_0$ and $\operatorname{tr.deg}_k k(\overline{\mathbf{W}}_0) \ge e$
+force $\overline{\mathbf{T}}_0$ to be algebraically independent over $k$, which
+in turn forces $v(Y) \ge 0$ and $\overline{Y} \notin k$. Choosing $n$ large
+enough that $\alpha_n \notin D_{\mathrm{fin}}$ gives a contradiction.
+\end{proof}
+
+\begin{proposition}[An explicit Case~II family with full algebraic independence]
+\label{prop:m16_explicit}
+Let $M = 2m$ with $m \ge 3$ odd and $p \nmid 2m$, and consider the periodic
+mask $\varepsilon_r = 1 + b\,\mathbf{1}_{r=0}$ ($b \in k^\times$). Then:
+\begin{enumerate}
+\item[\rm(i)] Condition~\eqref{eq:m15_odd} holds, and~\eqref{eq:m16_det} is
+  equivalent to $m + bh \ne 0$ in $k$ for every $1 \le h \le m$.
+\item[\rm(ii)] Whenever $m + bh \ne 0$ for all $1 \le h \le m$ (in particular
+  for $b = 1$, i.e.\ $\varepsilon = (2, 1, \dots, 1)$, whenever $p > 2m$), the
+  solution $f \in k[[x]]$ of~\eqref{eq:main} is transcendental over $k(x)$ and
+  the entire family $\{f(x^u) : u \ge 1,\ \gcd(u, 2p) = 1\}$ is algebraically
+  independent over $k(x)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Fourier inversion gives $c_t = \mathbf{1}_{t \equiv 0 \pmod M} + \frac{b}{2m}$,
+so every odd Fourier coefficient is nonzero. Since $m$ is odd,
+$j \mapsto 2j \bmod m$ permutes $\mathbb{Z}/m\mathbb{Z}$, so the antipodal
+pairs $\{j, j+m\} \bmod M$ are reindexed as $\{2j, 2j+m\} \bmod M$
+($0 \le j < m$). Since $2j - 2s \equiv 0 \pmod{2m} \iff j = s$ while
+$2j + m - 2s$ is always odd, on the sign subspace $y_{2j+m} = \delta_j y_{2j}$
+the matrix $(c_{2j-2s} + \delta_j c_{2j+m-2s})_{0 \le s,j < m}$ equals
+\[
+  I_m + \frac{b}{2m}\,\mathbf{1}\,(1 + \delta_0, \dots, 1 + \delta_{m-1}).
+\]
+By the matrix determinant lemma, its determinant is
+$1 + \frac{b}{2m}\sum_{j=0}^{m-1}(1 + \delta_j) = 1 + \frac{bh}{m}$, where
+$h := \#\{j : \delta_j = +1\} \in \{0, \dots, m\}$. Every $h \in \{0,\dots,m\}$
+occurs, proving~(i). In~(ii), the condition at $h = m$ gives
+$m(1 + b) \ne 0 \implies 1 + b \ne 0$, so $\varepsilon_r \in \{1, 1+b\} \subset k^\times$
+is nowhere zero; transcendence of $f$ therefore follows from
+Theorem~\ref{thm:G}, and Theorem~\ref{thm:m16_full} yields full algebraic
+independence. (The determinant identity is independently verified without
+floating-point arithmetic across $58{,}224$ matrices in
+\texttt{Erdos28/certificates/verify\_paper5\_m16.py}.)
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
