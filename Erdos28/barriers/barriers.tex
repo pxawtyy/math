@@ -1449,12 +1449,19 @@ Since $D_4 = -D_4$,
 \]
 and the spectral variances obey the trade-off
 $(1+v)^2 V_{S_6^*} \ge 4v - 4v^{3/2}\sqrt{1 + V_{D_4}} + v^2 V_{D_4} - o(1)$.
-\item[\textup{(iii)}] \emph{(Cayley PDS impossibility of the extremal):}
+\item[\textup{(iii)}] \emph{(Cayley PDS impossibility and Schur--Hadamard $m^{1/3}$ floor):}
 Saturating $Z_{A,\xi} \in \{0, 1+v\}$ forces $G_3 := \mathrm{Cay}(\Z/m\Z, D_3)$
 to be a non-trivial strongly regular Cayley graph (partial difference set) with
 $q_B = v/(1+v) \le (7-4\sqrt{3})/(8-4\sqrt{3}) \approx 0.06699$, which is
 impossible in every cyclic group $\Z/m\Z$ by the Bridges--Mena--Ma theorem
 (whose only non-trivial cyclic solution is the Paley graph $P(p)$ with $q_B = 1/2$).
+Moreover, for every $\mu \in (3, 3.5)$ ($p_3 = 4 - \mu > 1/2$), the Schur--Hadamard
+square $P \circ P \succeq 0$ of $P := A_{G_3} + M I_m - \frac{d+M}{m}J_m \succeq 0$
+yields unconditionally
+$-\lambda_{\min}(G_3) \ge \bigl((2p_3 - 1)p_3(1-p_3)\bigr)^{1/3} m^{1/3} - O(1)$;
+upgrading this floor to $c\sqrt{m}$ (required to beat the $0.1336\sqrt{m}$
+extremal at $\mu = 3.5$) is equivalent to the dense cyclic version of
+Chowla's Cosine Problem.
 \end{enumerate}
 \end{theorem}
 
