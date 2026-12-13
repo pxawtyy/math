@@ -463,6 +463,181 @@ $\int Z_S^k Z_L^m$ then follows by Parseval and
 $\sum_{d\ne 0}|\widehat{Z_S^k}(d)| \le Z_S(0)^k = O_h(L^{k/h})$.
 \end{proof}
 
+\subsection{Complex Wick--permanent Gaussianity and phase equidistribution on the peak shell}
+\label{subsec:wick_phase_equidist}
+
+\begin{theorem}[Complex Wick--permanent and multi-harmonic decoupling up to $r_0 = \lfloor(h+2)/4\rfloor$]
+\label{thm:wick_complex}
+Let $A \subseteq \mathbb{N}$ be an asymptotic basis of order $h \ge 6$ with
+$1 \le R_{h,A}(n) \le 4$ for all $n \ge n_0$, put $r_0 := \lfloor(h+2)/4\rfloor$,
+$r := e^{-1/(2N)} \to 1^-$, $W_A(\theta) := f(r e^{i\theta}) / \sqrt{F_r}$,
+and $\gamma_r(\delta) := f(r^2 e^{i\delta}) / F_r$. Then, without any
+regularity hypothesis:
+\begin{enumerate}
+\item[\rm(i)] \emph{(Complex Wick--permanent with arbitrary shifts.)}
+  For every $1 \le P \le r_0$, uniformly over all
+  $(\alpha_1,\dots,\alpha_P), (\beta_1,\dots,\beta_P) \in \mathbb{T}^P$,
+  \[
+    \int_{\mathbb{T}} \prod_{u=1}^P W_A(\theta + \alpha_u)
+                      \prod_{v=1}^P \overline{W_A(\theta + \beta_v)}\,\frac{d\theta}{2\pi}
+    = \operatorname{perm}\!\bigl(\gamma_r(\alpha_u - \beta_v)\bigr)_{u,v=1}^P
+      + O_{h,A}\!\bigl(N^{-\frac{1}{2h}}\bigr)
+  \]
+  (with error $O_h(N^{-1/h})$ for $W_{A'}$ directly). For all $P \ne Q$ with
+  $P + Q \le r_0$, uniformly over all $(\boldsymbol{\alpha}, \boldsymbol{\beta}) \in \mathbb{T}^{P+Q}$,
+  \[
+    \left|\int_{\mathbb{T}} \prod_{u=1}^P W_A(\theta + \alpha_u)
+                            \prod_{v=1}^Q \overline{W_A(\theta + \beta_v)}\,\frac{d\theta}{2\pi}\right|
+    \le C_{h,A}\,N^{-\frac{|P - Q|}{2h}}.
+  \]
+\item[\rm(ii)] \emph{(Complex multi-harmonic Wick decoupling.)}
+  For any $(p_1,\dots,p_L), (q_1,\dots,q_L) \in \mathbb{Z}_{\ge 0}^L$ whose
+  weighted degrees $P_{\mathrm{wt}} := \sum_\ell \ell p_\ell$ and
+  $Q_{\mathrm{wt}} := \sum_\ell \ell q_\ell$ satisfy either
+  $P_{\mathrm{wt}} = Q_{\mathrm{wt}} \le r_0$ or
+  $P_{\mathrm{wt}} \ne Q_{\mathrm{wt}}$ with
+  $P_{\mathrm{wt}} + Q_{\mathrm{wt}} \le r_0$,
+  \[
+    \int_{\mathbb{T}} \prod_{\ell=1}^L W_A(\ell\theta)^{p_\ell}
+                      \overline{W_A(\ell\theta)}^{q_\ell}\,\frac{d\theta}{2\pi}
+    = \left(\prod_{\ell=1}^L \delta_{p_\ell, q_\ell}\,p_\ell!\right)
+      + O_{h,A}\!\bigl(N^{-\frac{1}{2h}}\bigr).
+  \]
+\end{enumerate}
+The same asymptotics hold on $\Omega_r = \{|\theta| > L(r)(1-r)\}$ up to the
+polar excision error $O_h\bigl(L(r) N^{-(1 - (P+Q)/(2h))}\bigr)$ (vanishing
+for $L(r) = N^{1/(2h)}$ since $(P+Q)/(2h) \le (h+2)/(4h) \le 1/3$ for $h \ge 6$).
+\end{theorem}
+
+\begin{proof}
+Let $A' = A \setminus F$ ($F$ finite) be the $B_{r_0}[1]$ subset (in the
+multiset sense) of Theorem~\ref{thm:s1_sunflower}. From $1 \le R_{h,A}(n) \le 4$
+eventually, we have
+$(1-r^2)^{-1/h}(1-o(1)) \le F_r \le f(r) \le (4h!)^{1/h}(1-r)^{-1/h}(1+o(1))$,
+so $f(r)/F_r = O_h(1)$ and
+$\|W_A - W_{A'}\|_{L^\infty(\mathbb{T})} \le |F| F_A^{-1/2} + |F| F_{A'}^{-3/2} f_{A'}(r) = O_{h,A}(N^{-1/(2h)})$.
+Because $A'$ is $B_{r_0}[1]$, $\int_{\mathbb{T}} |W_{A'}|^{2r_0} \le r_0!$,
+so $\|W_A\|_{L^{2r_0}(\mathbb{T})} = O_h(1)$ by Minkowski; telescoping with
+H\"older transfers both the $P = Q$ case of~(i) and all of~(ii) from $W_{A'}$
+to $W_A$ with error $O_{h,A}(N^{-1/(2h)})$.
+
+For~(i) with $P = Q \le r_0$ on $W_{A'}$, $B_P[1]$ forces
+$\{a_1,\dots,a_P\} = \{b_1,\dots,b_P\}$ as multisets; distinct $P$-tuples
+contribute $\operatorname{perm}(\gamma_{A'}(\alpha_u - \beta_v))$ while
+coincidences ($\le P - 1$ distinct elements) contribute
+$O_P(F_{A'}^{P-1}/F_{A'}^P) = O_P(N^{-1/h})$. For $Q < P$ with
+$P + Q \le r_0$, expand $f_A = f_F + f_{A'}$ across all $P + Q$ factors:
+each term fixes $P - P'$ elements of $F$ on the left and $Q - Q'$ on the
+right (fixing an integer shift $d$), leaving an integral of $P' \le P$
+factors of $f_{A'}$ and $Q' \le Q$ factors of $\overline{f_{A'}}$ against
+$e^{id\theta}$. If $P' = Q'$ and $d = 0$, the diagonal sum is
+$O_h(F_{A'}^{P'}) \le O_h(F_A^Q)$; otherwise, cross-summing any two solutions
+in $B_{r_0}[1]$ ($P' + Q' \le r_0$) shows that after removing common elements
+($\le \min(P', Q')$ free variables), the disjoint core is unique, again
+bounding the numerator by $O_{h,A}(F_A^Q)$. Dividing by $F_A^{(P+Q)/2}$ gives
+$O_{h,A}(N^{-(P-Q)/(2h)})$ uniformly in $(\boldsymbol{\alpha}, \boldsymbol{\beta})$.
+
+For~(ii) on $W_{A'}$, put $P := \sum p_\ell$, $Q := \sum q_\ell$. If
+$P_{\mathrm{wt}} = Q_{\mathrm{wt}} \le r_0$, $B_{P_{\mathrm{wt}}}[1]$ forces
+equality of the weighted multisets $\{a_{\ell,i}^{(\ell)}\} = \{b_{\ell,j}^{(\ell)}\}$.
+Every distinct element $c_s$ ($1 \le s \le M$) appears $u_s \ge 1$ times on
+the left and $v_s \ge 1$ times on the right (radial weight
+$r^{(u_s+v_s)c_s} \le r^{2c_s}$), so $2M \le P + Q$. Equality
+$M = (P+Q)/2$ holds iff $u_s = v_s = 1$ and the weights $\ell_s = \ell'_s$
+match for every $s$, forcing $(p_\ell) = (q_\ell)$ and yielding
+$\prod_\ell p_\ell!$; all remaining patterns have $M \le (P+Q-1)/2$ and
+contribute $O_h(N^{-1/(2h)})$. If $P_{\mathrm{wt}} \ne Q_{\mathrm{wt}}$ with
+$P_{\mathrm{wt}} + Q_{\mathrm{wt}} \le r_0$ and a reference solution
+$(a', b')$ of finite support $S_0$ exists, cross-summing any solution $(a, b)$
+with $(b', a')$ in $B_{r_0}[1]$ gives
+$\sum_\ell \ell u_\ell(c) = \sum_\ell \ell v_\ell(c)$ for every $c \notin S_0$.
+Thus $u(c), v(c) \ge 1$ for every active $c \notin S_0$, while
+$\sum_{c \in S_0} \sum_\ell \ell(u_\ell(c) - v_\ell(c)) = P_{\mathrm{wt}} - Q_{\mathrm{wt}} \ne 0$
+forces $t_0 := \sum_{c \in S_0}(u(c) + v(c)) \ge 1$. Hence
+$2M \le P + Q - t_0 \le P + Q - 1$, giving $O_{h,A}(N^{-1/(2h)})$. Finally,
+on $\Omega_r^c$ of measure $O(L(r)/N)$, the crude bound
+$|W_A| \le O_h(N^{1/(2h)})$ yields the stated polar excision error.
+\end{proof}
+
+\begin{theorem}[Even-step profile lock, linear anti-coherence, and $O(h^{-1/4})$ phase equidistribution]
+\label{thm:phase_equidistribution}
+Let $A \subseteq \mathbb{N}$ satisfy $1 \le R_{h,A}(n) \le 4$ for all
+$n \ge n_0$ ($h \ge 3$), let $\Omega_r := \{|\theta| > L(r)(1-r)\}$ with
+$L(r) := N^{1/(2h)}$, $d\mu_h(\theta) := |E_h(\theta)|^2 \frac{d\theta}{2\pi}$,
+$\tilde\mu_h := \mu_h / \mu_h(\Omega_r)$, and $\phi(\theta) := \arg f(r e^{i\theta})$.
+\begin{enumerate}
+\item[\rm(i)] \emph{(Even-step profile lock, zero $D_k$ error.)}
+  For every integer $s \ge 1$ with
+  $\rho_{h,s} := \frac{(h-s)!}{\sqrt{h!(h-2s)!}} > \frac12$,
+  \[
+    \limsup_{r\to 1^-} \big\|\,|E_h| - |E_{h-2s}|\,\big\|_{L^2(\Omega_r)}^2
+    \le 2 - 2\rho_{h,s}
+    \le \frac{4s^2}{3(h - s + 1)}.
+  \]
+\item[\rm(ii)] \emph{(Uniform phase orthogonality across all $d \in \mathbb{Z}$.)}
+  For every $1 \le m \le h$,
+  \[
+    \sup_{d \in \mathbb{Z}}
+    \left|\int_{\Omega_r} E_h(\theta)\overline{E_{h-m}(\theta)}\,e^{id\theta}\,\frac{d\theta}{2\pi}\right|
+    = O_h\!\bigl(N^{-\frac{1}{4h}}\bigr)
+  \]
+  (and $O_h(N^{-m/(4h)})$ if $L(r)$ is chosen as $N^{m/(2h)}$).
+\item[\rm(iii)] \emph{(Anti-coherence and $O(h^{-1/4})$ equidistribution on the peak shell.)}
+  Writing $b_h(m) := \limsup_{r\to 1^-} \||E_h| - |E_{h-m}|\|_{L^2(\Omega_r)}$,
+  one has uniformly over all $d \in \mathbb{Z}$ (including arbitrary $d(r) \to \infty$),
+  \[
+    \limsup_{r\to 1^-} \sup_{d \in \mathbb{Z}}
+    \left|\int_{\Omega_r} e^{i(m\phi(\theta) + d\theta)}\,d\mu_h(\theta)\right|
+    \le b_h(m),
+  \]
+  and for the normalized probability measure $\tilde\mu_h$ on $\Omega_r$,
+  \[
+    \limsup_{r\to 1^-} \sup_{d \in \mathbb{Z}}
+    \operatorname{Disc}_{\tilde\mu_h}\!\left(\frac{\phi(\theta) + d\theta}{2\pi}\right)
+    \le 2\sqrt{3}\,h^{-1/4} + O(h^{-1/2})
+  \]
+  (strictly nontrivial $< 1$ from $h = 10$ onward via $C_{\mathrm{MK}}(h)$:
+  $\le 0.9919$ at $h = 10$ and $\le 0.83491$ at $h = 20$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), $\||E_h| - |E_{h-2s}|\|_{L^2(\Omega_r)}^2 = M_h + M_{h-2s} - 2\rho_{h,s} M_{h-s}$.
+With $M_h \le 1 + o(1)$ and $M_j = 1 + \sum_{k=2}^j \binom{j}{k} D_k + o(1)$
+($D_k \ge 0$), every $D_k$-coefficient is
+$\binom{h-2s}{k} - 2\rho_{h,s}\binom{h-s}{k} \le \binom{h-s}{k}(1 - 2\rho_{h,s}) < 0$;
+Weierstrass's inequality $\rho_{h,s}^2 = \prod_{j=0}^{s-1}(1 - \frac{s}{h-j}) \ge 1 - \frac{s^2}{h-s+1}$
+gives $2 - 2\rho_{h,s} = \frac{2(1-\rho_{h,s}^2)}{1+\rho_{h,s}} \le \frac{4s^2}{3(h-s+1)}$.
+
+For~(ii), put $q := h - m \le h - 1$. By Parseval on $\mathbb{T}$,
+\[
+  \left|\int_{\mathbb{T}} g_X(r e^{i\theta})\overline{g_q(r e^{i\theta})}e^{id\theta}\,\frac{d\theta}{2\pi}\right|
+  = \left|\sum_{n \ge \max(0,-d)} X(n) R_{q,A}(n+d)\,r^{2n+d}\right|
+  \le 2\sum_{u \ge 0} R_{q,A}(u)\,r^u \le 2\,\frac{f(r)^q}{q!}
+\]
+(using $r^{2n+d} = r^n r^{n+d} \le r^{n+d}$ for every $d \in \mathbb{Z}$).
+Dividing by $F_r^{(h+q)/2}/\sqrt{h!q!}$ with $f(r)/F_r = O_h(1)$ gives
+$O_h(N^{-m/(2h)})$. Passing from $\mathbb{T}$ to $\Omega_r$ incurs three
+errors: subtracting $\lambda_h/(1 - r e^{i\theta})$ on $\Omega_r$ costs
+$O_h(L(r)^{-1/2}) = O_h(N^{-1/(4h)})$; excising $\Omega_r^c$ costs
+$O_h(\sqrt{L(r) N^{-m/h}}) = O_h(N^{-(2m-1)/(4h)})$; and the coincidence
+defects $E_{\mathrm{coin}}^{(h)}, E_{\mathrm{coin}}^{(q)}$ have normalized
+$L^2$-norms $O_h(N^{-1/(2h)})$ (by $0 \le R_{h,A} - \frac{1}{h!} r_{h,A} \le 4\mathbf{1}_{\mathrm{rep}}$
+at $h$, and H\"older on cycle-index products $\prod_{j=1}^t f(z^{\ell_j})$
+with $t \le q - 1$ at $q$).
+
+For~(iii), Cauchy--Schwarz gives
+$\bigl|\int_{\Omega_r} (|E_h|^2 - |E_h||E_{h-m}|)e^{i(m\phi+d\theta)}\bigr|
+\le \|E_h\|_{L^2(\Omega_r)} \||E_h| - |E_{h-m}|\|_{L^2(\Omega_r)}$,
+while $\int_{\Omega_r} |E_h||E_{h-m}| e^{i(m\phi+d\theta)} = \int_{\Omega_r} E_h \overline{E_{h-m}} e^{id\theta} \to 0$
+by~(ii). Dividing by $\mu_h(\Omega_r) \ge 1 - \varepsilon_h - o(1)$ and
+applying the Erd\H{o}s--Tur\'an inequality
+$\operatorname{Disc} \le \frac{1}{M+1} + 3\sum_{m=1}^M \frac{b_h(m)}{m\sqrt{1-\varepsilon_h}}$
+with $b_h(m)/m \le (h - m)^{-1/2}$ at $M = \lfloor h^{1/4}/\sqrt{3}\rfloor$
+yields $2\sqrt{3}\,h^{-1/4} + O(h^{-1/2})$ (and the explicit $h = 10, 20$
+bounds using Theorem~\ref{thm:mk_profile_lock}{\rm(ii)} and~(i)).
+\end{proof}
+
 \section{Four-Wave-Free Spectral Wall and Barrier~XVIII}
 
 \begin{theorem}[{Four-Wave-Free Spectral Wall}]\label{thm:four_wave_wall}
