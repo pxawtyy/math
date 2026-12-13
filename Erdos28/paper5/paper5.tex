@@ -1152,6 +1152,323 @@ forcing $1 \in H + H$.
 When $4p\le m+1$ and $\operatorname{ord}_m(p)$ is small, the first prime pair escaping Theorem~\ref{thm:m11_vosper} is the Singer pair $(m,p)=(307,17)$ ($17^2+17+1=307$, $\operatorname{ord}_{307}(17)=3$). A census (\texttt{verify\_paper5\_singer\_obstruction.py} \texttt{[S2]}) finds $54$ prime pairs with $293<m<2000$, $4p\le m+1$, and $\operatorname{ord}_m(p)\le6$ ($14$ with $\operatorname{ord}_m(p)=3$). For a Singer difference set $D$, the ambient cyclic code over $\F_p$ has dimension $(m+1)/2$ ($154$ at $m=307$), though $\widehat{\one_D}$ itself satisfies~\eqref{eq:m13_cover} (\texttt{[V5]}). Moreover, at $(m,p)=(1093,3)$ ($\operatorname{ord}_{1093}(3)=7$), $v(j)=\one_{\operatorname{Tr}(\zeta^j)\ne0}$ has $|\operatorname{supp}\widehat v|=28$ with $|(T+T)\setminus T|=161$ cancelling completely modulo~$3$ (\texttt{[S4]}), showing that a characteristic-$p$ support sieve cannot assume uniqueness of representations in $T+T$. In the census $5\le m\le500$ ($4p\le m+1$, $1415$ pairs), Theorem~\ref{thm:m11_jacobi}(i) alone closes $1216/1415=85.9\%$ (for every mask in $\F_p^{2m}$) and Theorem~\ref{thm:m11_jacobi}(i)--(ii) closes $1235/1415=87.3\%$ for binary masks (for $m\le2000$: $12532/14234=88.0\%$ and $12555/14234=88.2\%$, audited in \texttt{verify\_paper5\_jacobi.py} \texttt{[J1]--[J2]}); and for $m=p^2+p+1$ with the quadratic-trace mask $\eps_j=\one\{(\operatorname{Tr}_{\F_{p^3}/\F_p}(\alpha^j))^{(p-1)/2}=+1\}$ ($\alpha$ primitive in $\F_{p^3}$, $j\in\Z/2m\Z$), the half-fold $v_j:=\eps_j+\eps_{j+m}=\one_{\operatorname{Tr}(\alpha^j)\ne0}=1-\one_D(j)$ ($D$ as above) has $|\operatorname{supp}\widehat v\setminus\{0\}|=(m-1)/2$ with $2\operatorname{supp}\widehat v\subseteq S$ ($S$ the paired support in~\eqref{eq:m13_cover}), and $\{0\}\cup S\cup(2S+S)=\Z/m\Z$ ($m/m$) at $(p,m)=(3,13)$ and $(5,31)$ (\texttt{[J3]}). For composites $m=p_1p_2$, $2H+H$ misses every nonzero multiple of $p_i$ whenever $-2\notin\langle p\rangle\pmod{p_i}$.
 \end{remark}
 
+\subsection{Residual dimension descent and algebraic independence (Theorem~M14)}
+\label{subsec:m14_residual_descent}
+
+\begin{lemma}[Scalar residual descent]
+\label{lem:scalar_residual_descent}
+Let $k=\overline{\mathbb{F}}_p$, $p\ne 2$, and let $v$ be a valuation on a
+field containing $k$ that is trivial on $k$. Suppose
+\[
+  Y_j^2 = A_j - b_j Z \quad (1 \le j \le s),
+  \qquad
+  W = \sum_{j=1}^s c_j Y_j,
+\]
+where $b_j, c_j \in k^\times$ and each $A_j$ is $v$-integral with residue
+$\overline{A_j} \in k$.
+If $W$ is $v$-integral with residue $\overline{W}$ transcendental over $k$,
+then $Z$ is $v$-integral with residue $\overline{Z}$ transcendental over $k$.
+More precisely, whenever $Z$ is $v$-integral, $\overline{W}$ is algebraic over
+$k(\overline{Z})$.
+
+Consequently, for any finite collection of such systems $(W_i, Z_i)_{i=1}^r$,
+if $\overline{W}_1, \dots, \overline{W}_r$ are algebraically independent over
+$k$, then every $Z_i$ is $v$-integral and $\overline{Z}_1, \dots, \overline{Z}_r$
+are algebraically independent over $k$.
+\end{lemma}
+
+\begin{proof}
+If $v(Z) \ge 0$, then every $Y_j$ is $v$-integral and satisfies
+$\overline{Y_j}^{\,2} = \overline{A_j} - b_j \overline{Z}$ in the residue
+field $\kappa(v)$, so $\overline{W} = \sum_{j=1}^s c_j \overline{Y_j}$ is
+algebraic over $k(\overline{Z})$; in particular, if $\overline{W}$ is
+transcendental over $k$, then so is $\overline{Z}$.
+
+Suppose for contradiction that $v(Z) < 0$. Extend $v$ to a field containing
+$T$ with $T^2 = Z$. Since $(Y_j/T)^2 = -b_j + A_j/Z$ and $v(A_j/Z) > 0$,
+there exists $\delta_j \in k^\times$ with $\delta_j^2 = -b_j$ such that
+$v(Y_j/T - \delta_j) > 0$. Because $p \ne 2$, we have
+$v(Y_j/T + \delta_j) = v(2\delta_j) = 0$, whence $v(Y_j + \delta_j T) = v(T) < 0$.
+From $(Y_j - \delta_j T)(Y_j + \delta_j T) = A_j$ we deduce
+\[
+  v(Y_j - \delta_j T) = v(A_j) - v(T) \ge -v(T) > 0.
+\]
+Summing gives $W = T \sum_{j=1}^s c_j \delta_j + E$ with $v(E) > 0$. If
+$\sum_{j=1}^s c_j \delta_j \ne 0$, then $v(W) = v(T) < 0$; otherwise
+$v(W) = v(E) > 0$ and $\overline{W} = 0$. Neither case is compatible with $W$
+being $v$-integral with $\overline{W}$ transcendental over $k$.
+
+For a collection of $r$ systems, the first conclusion makes every $Z_i$
+$v$-integral and every $\overline{W}_i$ algebraic over $k(\overline{Z}_i)$
+inside $\kappa(v)$. Hence $k(\overline{W}_1,\dots,\overline{W}_r)$ is
+algebraic over $k(\overline{Z}_1,\dots,\overline{Z}_r)$, and comparing
+transcendence degrees over $k$ yields algebraic independence of
+$\overline{Z}_1,\dots,\overline{Z}_r$.
+\end{proof}
+
+\begin{theorem}[Scalar pole separation, Theorem~M14]
+\label{thm:m14_scalar}
+Let $k = \overline{\mathbb{F}}_p$, $p \ge 3$, and let
+\[
+  R(x) = \frac{c}{1-x} + P(x), \qquad c \in k^\times,\quad P \in k[x].
+\]
+Suppose that $f \in k[[x]]$ is transcendental over $k(x)$ and satisfies
+\[
+  f(x)^2 + W(\lambda x^2) = R(x),
+  \qquad
+  W(x) = \sum_{\theta \in \Theta} a_\theta f(\theta x),
+\]
+where $\lambda$ and all elements of the nonempty finite set $\Theta$ are
+roots of unity and $a_\theta \in k^\times$. Assume that, for every
+$\theta \in \Theta$,
+\begin{equation}\label{eq:m14_scalar_system}
+  f(\theta x)^2 = R(\theta x) - b_\theta W(\lambda x^2),
+  \qquad b_\theta \in k^\times.
+\end{equation}
+Let $h$ be the odd part of the order of the finite group
+$G_0 := \langle \lambda, \Theta \rangle \subset k^\times$. Assume that there
+exists $\theta_* \in \Theta$ such that
+\[
+  v_2\bigl(\operatorname{ord}(\lambda \theta_*^{-1})\bigr)
+  = \max_{\theta \in \Theta} v_2\bigl(\operatorname{ord}(\lambda \theta^{-1})\bigr)
+\]
+and, for arbitrarily large integers $n$,
+\[
+  \operatorname{ord}_{\mathrm{odd}}\bigl(\lambda^{1-2^n}\theta_*^{-1}\bigr) = h.
+\]
+Then the family $\{f(x^u) : u \ge 1,\ \gcd(u, 2p) = 1\}$ is algebraically
+independent over $k(x)$.
+\end{theorem}
+
+\begin{proof}
+Put $K := k(x)$ and $Z := W(\lambda x^2) = R(x) - f(x)^2$, which is
+transcendental over $K$ (hence over $\overline{K}$). We first verify that
+\[
+  \overline{K(W(x))} = \overline{K(W(\lambda x^2))} = \overline{K(f(x))}.
+\]
+The second equality is immediate from $f(x)^2 + Z = R(x)$. Over $\overline{K}(Z)$,
+the polynomials $R(\theta x) - b_\theta Z \in \overline{K}[Z]$ ($\theta \in \Theta$)
+are linear in $Z$ with pairwise distinct roots $R(\theta x)/b_\theta \in K$
+(as $R(\theta x)$ has unique simple pole $\theta^{-1}$). Hence their square
+classes in $\overline{K}(Z)^\times / (\overline{K}(Z)^\times)^2$ are
+$\mathbb{F}_2$-linearly independent, so the Kummer extension
+$\overline{K}(Z)(\{f(\theta x)\}_{\theta\in\Theta}) / \overline{K}(Z)$ has
+Galois group $(\mathbb{Z}/2\mathbb{Z})^{|\Theta|}$ acting by independent sign
+changes on $\{f(\theta x)\}$. If $W(x) = \sum_{\theta\in\Theta} a_\theta f(\theta x)$
+were algebraic over $K$, it would lie in $\overline{K} \subset \overline{K}(Z)$
+and thus be fixed by the automorphism flipping only $f(\theta_0 x)$, giving
+$2a_{\theta_0} f(\theta_0 x) = 0$, impossible ($p \ne 2$, $a_{\theta_0} \ne 0$,
+$f \ne 0$). Thus $W(x)$ is transcendental over $K$ and algebraic over $K(Z)$,
+yielding the equalities of algebraic closures.
+
+Suppose for contradiction that there exists a minimal algebraically dependent
+family $1 \le u_1 < \dots < u_r$ with $\gcd(u_i, 2p) = 1$. Since $f$ is
+transcendental over $K$, each $f(x^{u_i})$ is transcendental over $K$, so
+$r \ge 2$. For $t \ge 0$ put
+\[
+  y_{i,t} := \lambda^{2^t - 1} x^{2^t u_i},
+  \qquad
+  W_{i,t} := W(y_{i,t}),
+\]
+so that $y_{i,t+1} = \lambda y_{i,t}^2$. The field equalities above give
+$\overline{K(W_{i,t})} = \overline{K(f(x^{u_i}))}$; in particular, for every
+$t \ge 0$, $W_{1,t}, \dots, W_{r-1,t}$ are algebraically independent over $K$,
+while $W_{r,t}$ is algebraic over $K(W_{1,t}, \dots, W_{r-1,t})$.
+
+Fix an arbitrarily large integer $n$ satisfying
+$\operatorname{ord}_{\mathrm{odd}}(\lambda^{1-2^n}\theta_*^{-1}) = h$.
+We choose $\alpha_n \in k^\times$ separately in the odd-order and $2$-primary
+groups of roots of unity so that
+\[
+  \alpha_n^{2^n u_r} = \lambda^{1-2^n}\theta_*^{-1},
+  \qquad
+  \operatorname{ord}_{\mathrm{odd}}(\alpha_n) = h u_r,
+  \qquad
+  \operatorname{ord}_2(\lambda \alpha_n^{u_r}) = 2^n \operatorname{ord}_2(\lambda \theta_*^{-1}),
+\]
+where $\operatorname{ord}_2$ denotes the $2$-part of a multiplicative order.
+(For the odd part, pick a $(2^n u_r)$-th root of
+$\lambda_{\mathrm{odd}}^{1-2^n}\theta_{*,\mathrm{odd}}^{-1}$ whose $\ell$-part
+for every prime $\ell \mid u_r$ with $\ell \nmid h$ has exact order
+$\ell^{v_\ell(u_r)}$; for the $2$-part, pick a $2^n$-th root $\zeta_n$ of
+$\lambda_2 \theta_{*,2}^{-1}$ of exact order $2^n \operatorname{ord}_2(\lambda\theta_*^{-1})$
+and set $\alpha_{n,2} := (\zeta_n \lambda_2^{-1})^{u_r^{-1}}$.) Note that for
+all sufficiently large $n$, $\operatorname{ord}_2(\alpha_n) = 2^n \operatorname{ord}_2(\lambda\theta_*^{-1}) \to \infty$,
+so the centers $\alpha_n$ are pairwise distinct for infinitely many $n$.
+
+Extend the Gauss valuation at $x = \alpha_n$ of $K(W_{1,0}, \dots, W_{r-1,0})$
+to a valuation $v_n$ on an ambient algebraic closure, normalized by
+$v_n(x - \alpha_n) = 1$. By construction, $\overline{W}_{1,0}, \dots, \overline{W}_{r-1,0}$
+are algebraically independent over $k$.
+
+For $i < r$ and $t \ge 0$, no forcing term $R(\theta y_{i,t})$ has a pole at
+$x = \alpha_n$: such a pole would give
+$\alpha_n^{2^t u_i} = \theta^{-1}\lambda^{1-2^t} \in G_0$, forcing
+$\operatorname{ord}_{\mathrm{odd}}(\alpha_n) = h u_r \mid h u_i$, i.e.\
+$u_r \mid u_i$, contradicting $1 \le u_i < u_r$. Applying
+Lemma~\ref{lem:scalar_residual_descent} inductively to~\eqref{eq:m14_scalar_system}
+shows that $W_{1,t}, \dots, W_{r-1,t}$ are $v_n$-integral with algebraically
+independent residues over $k$ for every $t \ge 0$.
+
+For the target index $r$ and $0 \le t \le n$, a pole $\theta y_{r,t}(\alpha_n) = 1$
+is equivalent to $(\lambda \alpha_n^{u_r})^{2^t} = \lambda \theta^{-1}$.
+Since the left-hand side has $2$-part of order
+$2^{n-t}\operatorname{ord}_2(\lambda\theta_*^{-1})$, maximality of
+$v_2(\operatorname{ord}(\lambda\theta_*^{-1}))$ rules out any pole for $t < n$,
+while at $t = n$ the unique pole occurs at $\theta = \theta_*$ (simple since
+$p \nmid 2^n u_r$).
+
+We next establish a uniform upper bound on $B_t := \max(0, -v_n(W_{r,t}))$ for
+all $t \ge n$. Put $z := x^{2^t}$. Since $(\alpha_n^{2^n})^{u_r} \in G_0$,
+for every $t \ge n$ the center $\beta := \alpha_n^{2^t}$ lies in the fixed
+finite group $\mu_{u_r |G_0|}$ and the phase $\gamma := \lambda^{2^t - 1}$
+lies in the fixed finite group $G_0$, independently of $n$ and $t$. For each
+$\gamma \in G_0$, the algebraic dependence above yields a fixed nonzero
+polynomial
+\[
+  Q_\gamma(z, \mathbf{W}, Y)
+  = \sum_{j=0}^{d_\gamma} c_{\gamma,j}(z, \mathbf{W})\,Y^j
+  \in k[z, W_1, \dots, W_{r-1}, Y],
+  \qquad c_{\gamma, d_\gamma} \not\equiv 0,
+\]
+annihilating $Y = W_{r,t} = W(\gamma z^{u_r})$ at
+$\mathbf{W} = (W_{1,t}, \dots, W_{r-1,t})$. Since $p \ne 2$,
+$v_n(z - \beta) = v_n(x^{2^t} - \alpha_n^{2^t}) = 1$; because
+$\overline{W}_{1,t}, \dots, \overline{W}_{r-1,t}$ are algebraically
+independent over $k$, $v_n$ restricts on $k(z, \mathbf{W}_t)$ to the Gauss
+valuation at $z = \beta$, giving
+$v_n(c_{\gamma, d_\gamma}(z, \mathbf{W}_t)) = \operatorname{ord}_{z=\beta}(c_{\gamma, d_\gamma})$
+and $v_n(c_{\gamma, j}(z, \mathbf{W}_t)) \ge 0$ for all $j < d_\gamma$.
+If $B_t > 0$, then the ultrametric inequality on
+$c_{\gamma, d_\gamma} W_{r,t}^{d_\gamma} = -\sum_{j < d_\gamma} c_{\gamma, j} W_{r,t}^j$
+gives $\operatorname{ord}_{z=\beta}(c_{\gamma, d_\gamma}) - d_\gamma B_t \ge -(d_\gamma - 1) B_t$,
+whence
+\[
+  B_t \le \max_{\gamma \in G_0,\ \beta \in \mu_{u_r |G_0|}} \operatorname{ord}_{z=\beta}(c_{\gamma, d_\gamma}) =: C
+  \qquad (\forall\, t \ge n).
+\]
+
+From~\eqref{eq:m14_scalar_system}, since every forcing term $R(\theta y_{r,t})$
+has pole order at most $1$ at $x = \alpha_n$ ($v_n(x^{2^t u_r} - \alpha_n^{2^t u_r}) = 1$),
+we have $v_n(f(\theta y_{r,t})) \ge -\frac12 \max(1, B_{t+1})$, hence
+$B_t \le \frac12 \max(1, B_{t+1})$ for all $t \ge n$. Iterating backwards
+from $t = n + 1 + \lceil \log_2(2C) \rceil$ gives $B_{n+1} \le 1/2$.
+At layer $t = n$, only $\theta = \theta_*$ has a simple pole in~\eqref{eq:m14_scalar_system},
+so $v_n(f(\theta_* y_{r,n})) = -1/2$ whereas $v_n(f(\theta y_{r,n})) \ge -1/4$
+for all $\theta \ne \theta_*$. Since $a_{\theta_*} \ne 0$, it follows that
+$v_n(W_{r,n}) = -1/2 < 0$.
+
+For every $0 \le t < n$, all target forcing terms $R(\theta y_{r,t})$ are
+regular at $x = \alpha_n$. Reading Lemma~\ref{lem:scalar_residual_descent}
+contrapositively from $t = n-1$ down to $t = 0$ shows that $W_{r,0}$ either
+has $v_n(W_{r,0}) < 0$ or has residue $\overline{W}_{r,0} \in k$.
+
+This contradicts generic specialization. Indeed, let
+$Q(x, \mathbf{T}, Y) \in k[x, T_1, \dots, T_{r-1}, Y]$ be an irreducible
+polynomial annihilating $Y = W_{r,0}$ at $\mathbf{T} = (W_{1,0}, \dots, W_{r-1,0})$,
+with leading $Y$-coefficient $A_d(x, \mathbf{T}) \not\equiv 0$, and write
+$Q(x, \mathbf{T}, Y) = \sum_{\mathbf{m}} B_{\mathbf{m}}(x, Y)\,\mathbf{T}^{\mathbf{m}}$.
+Any common factor of $\{B_{\mathbf{m}}\}$ in $k(x)[Y]$ of positive $Y$-degree
+would divide $Q$ and force $Y$ to be algebraic over $k(x)$, contradiction.
+Hence $\gcd_{\mathbf{m}}(B_{\mathbf{m}}) = 1$ in $k(x)[Y]$, giving a cleared
+B\'ezout identity $\sum_{\mathbf{m}} U_{\mathbf{m}}(x, Y) B_{\mathbf{m}}(x, Y) = D(x) \in k[x] \setminus \{0\}$.
+For every Gauss center $\alpha_n$ avoiding the finitely many zeros of $D(x)$
+and of the $x$-content of $A_d(x, \mathbf{T})$, $v_n(A_d(\alpha_n, \mathbf{T})) = 0$
+forces $v_n(W_{r,0}) \ge 0$, while $D(\alpha_n) \ne 0$ implies that the
+specialized polynomial $Q(\alpha_n, \overline{\mathbf{T}}, \overline{W}_{r,0}) = 0$
+cannot vanish identically in $\overline{\mathbf{T}}$ for any $\overline{W}_{r,0} \in k$,
+forcing $\overline{W}_{r,0} \notin k$. Since the centers $\alpha_n$ are
+infinitely many, we obtain a contradiction.
+\end{proof}
+
+\begin{corollary}[Full algebraic independence in Case~I]
+\label{cor:m14_case_one}
+Under~\eqref{eq:R}, let $p \ge 3$ and suppose $f \in k[[x]]$ ($k = \overline{\mathbb{F}}_p$)
+satisfies
+\[
+  f(x)^2 + a f(\lambda x^2) + b f(-\lambda x^2) = R(x),
+  \qquad (a, b) \ne (0, 0),
+\]
+where $\lambda \in k^\times$ is a root of unity. Then
+$\{f(x^u) : u \ge 1,\ \gcd(u, 2p) = 1\}$ is algebraically independent over $k(x)$.
+\end{corollary}
+
+\begin{proof}
+Set $W(x) := a f(x) + b f(-x)$, omitting any zero coefficient, so that
+$\Theta \subseteq \{1, -1\}$ is nonempty and~\eqref{eq:m14_scalar_system}
+holds with $b_\theta = 1$.
+
+We first verify that $f$ is transcendental over $K := k(x)$. If $a^2 \ne b^2$,
+the periodic mask $\varepsilon_j = \lambda^j(a + (-1)^j b)$ is nowhere zero,
+so transcendence follows from Theorem~\ref{thm:G}. Suppose instead that
+$a^2 = b^2 \ne 0$. Then
+\[
+  \bigl(a f(x) + b f(-x)\bigr)\bigl(a f(x) - b f(-x)\bigr)
+  = a^2\bigl(R(x) - R(-x)\bigr).
+\]
+Since $R(x) - R(-x) \ne 0$ (having a simple pole at $x = 1$ as $p \ne 2$),
+we have $W(x) \ne 0$ and therefore $W(y_t) \ne 0$ for every
+$y_t := \lambda^{2^t - 1} x^{2^t}$ ($t \ge 0$). Solving linearly gives
+\[
+  f(y_t) = \frac{1}{2a}\left(W(y_t) + \frac{a^2\bigl(R(y_t) - R(-y_t)\bigr)}{W(y_t)}\right) \in K(W(y_t)),
+\]
+and hence $W(y_{t+1}) = R(y_t) - f(y_t)^2 \in K(W(y_t)) \subseteq K(W(x))$
+for every $t \ge 0$. Assume for contradiction that $W$ is algebraic over $K$.
+Over all nonzero centers, the pole orders of $W$ across all places of the
+fixed finite extension $K(W)/K$ are uniformly bounded by some constant $C$,
+and the same holds for $W(y_t)$ since $x \mapsto y_t$ is unramified at nonzero
+centers ($p \ne 2$). Taking the infinitely many centers $\alpha_n$ of
+Theorem~\ref{thm:m14_scalar} with $u_r = 1$, the contraction argument gives
+$v_n(W(y_n)) = -1/2$ for every extension of $v_{\alpha_n}$ to $K(W)$.
+However, $W(y_n) \in K(W)$ for all $n$, while the separable part of $K(W)/K$
+is unramified outside finitely many centers and its purely inseparable part
+has $p$-power degree ($p$ odd), making valuation $-1/2$ impossible at
+infinitely many centers. Thus $W$ (and hence $f$) is transcendental over $K$.
+
+Finally, let $h := \operatorname{ord}_{\mathrm{odd}}(\lambda)$ and choose
+$\theta_* \in \Theta \subseteq \{1, -1\}$ maximizing
+$v_2(\operatorname{ord}(\lambda\theta^{-1}))$. For all arbitrarily large
+$n \equiv 1 \pmod{\operatorname{ord}_h(2)}$ (with no restriction when $h = 1$),
+we have $2^n - 1 \equiv 1 \pmod h$, so $\gcd(h, 2^n - 1) = 1$; since
+$\theta_{*,\mathrm{odd}} = 1$, it follows that
+$\operatorname{ord}_{\mathrm{odd}}(\lambda^{1-2^n}\theta_*^{-1}) = h$.
+Theorem~\ref{thm:m14_scalar} therefore applies.
+\end{proof}
+
+\begin{corollary}[Antipodal coefficient support]
+\label{cor:m14_antipodal}
+Let $M = 2m$ with $p \nmid M$ ($p \ge 3$), $\xi \in k^\times$ a primitive
+$M$-th root of unity, and let $f \in k[[x]]$ be a transcendental solution
+of~\eqref{eq:R} with periodic mask $\varepsilon \in k^M$ satisfying
+$\emptyset \ne \operatorname{supp}(\varepsilon) \subseteq \{r, r+m\}$ for some
+$r \in \mathbb{Z}/M\mathbb{Z}$. Then $\{f(x^u) : u \ge 1,\ \gcd(u, 2p) = 1\}$
+is algebraically independent over $k(x)$.
+\end{corollary}
+
+\begin{proof}
+Write $W(x) := \sum_{j=0}^{M-1} \varepsilon_j f_j(x) = \sum_{s=0}^{M-1} c_s f(\xi^s x)$,
+where $f_j(x) := \sum_{n \equiv j \pmod M} a_n x^n$ and
+$c_s = M^{-1}\xi^{-rs}(\varepsilon_r + (-1)^s \varepsilon_{r+m})$.
+Because $r \equiv r + m \pmod m$, we have $\xi^{2s(r+m)} = \xi^{2sr}$ and
+hence $W(\xi^{2s} x^2) = \xi^{2sr} W(x^2)$ for every $s \in \mathbb{Z}/M\mathbb{Z}$,
+giving
+\[
+  f(\xi^s x)^2 = R(\xi^s x) - \xi^{2sr} W(x^2).
+\]
+Thus~\eqref{eq:m14_scalar_system} holds with $\lambda = 1$ and
+$b_{\xi^s} = \xi^{2sr} \in k^\times$. Let $\Theta := \{\xi^s : c_s \ne 0\}$.
+Depending on whether $\varepsilon_r \pm \varepsilon_{r+m}$ vanishes, $\Theta$
+consists of all $\mu_M$ (when $\varepsilon_r^2 \ne \varepsilon_{r+m}^2$),
+all even-indexed powers $\mu_m$ (when $\varepsilon_r = \varepsilon_{r+m} \ne 0$),
+or all odd-indexed powers $\mu_M \setminus \mu_m$ (when
+$\varepsilon_r = -\varepsilon_{r+m} \ne 0$). In every case, $h = M_{\mathrm{odd}}$
+and $\Theta$ contains an element $\theta_*$ whose order has maximal $2$-part
+among $\Theta$ and odd part $h$ (namely $\xi$ in the first and third cases,
+and $\xi^2$ in the second). Since $\lambda = 1$,
+$\operatorname{ord}_{\mathrm{odd}}(\lambda^{1-2^n}\theta_*^{-1}) = \operatorname{ord}_{\mathrm{odd}}(\theta_*) = h$
+holds for every $n \ge 1$, so Theorem~\ref{thm:m14_scalar} applies.
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
