@@ -1389,8 +1389,13 @@ $V_S \le (\mu-3)(4-\mu)/\mu$ simplifies the numerator identically to $2\mu$.
 \label{rem:two_surviving_points}
 Theorems~\ref{thm:variance_parity_spherical} and~\ref{thm:paley_additive_energy}
 eliminate the entire density spectrum $p_T \in [0, 1]$ at $\mu \in \{3, 4\}$
-(with $V_S \to 0$) except for exactly two surviving points:
-$(\mu = 3,\; p_T \in \{1/4, 3/4\})$ (biquadratic $Q_4$ model) and
+(with $V_S \to 0$) except for $p_T \in \{1/4, 3/4\}$ at $\mu = 3$ and
+$p_T = 1/2$ at $\mu = 4$. Moreover, $p_T = 3/4$ at $\mu = 3$ is immediately
+ruled out by $r_S \ge 1$: outside $2S$ (density $k/m = O(m^{-1/2})$), parity
+forces $r_S \ge 2$, so $c_1 \ge 2 - O(m^{-1/2})$ and
+$c_2 \le \frac{10}{3} + O(m^{-1/2})$, giving $\varphi_{2\Z}(c_2) \ge 8/9$ in
+Theorem~\ref{thm:variance_parity_spherical}{\rm(i)}. Thus exactly two
+corner points survive: $(\mu = 3,\; p_T = 1/4)$ (biquadratic $Q_4$ model) and
 $(\mu = 4,\; p_T = 1/2)$ (Paley $QR_p$ model), together with the narrow
 interior ridge $p^*(\mu) = (\mu - 2)/4$ for $\mu \in (3, 4)$.
 \end{remark}
@@ -1447,8 +1452,15 @@ Since $D_4 = -D_4$,
       + \sqrt{1 - \rho(\mu)^2}\,H_{\omega_A^2}\bigl(\tilde{\1}_{D_4}\bigr)
       + O_{L^2}(m^{-1/4}),
 \]
-and the spectral variances obey the trade-off
-$(1+v)^2 V_{S_6^*} \ge 4v - 4v^{3/2}\sqrt{1 + V_{D_4}} + v^2 V_{D_4} - o(1)$.
+and the spectral variances obey the exact cubic triangle identity
+$(1+v)^2 V_{S_6^*} = 4v + 4v^{3/2} T_3(D_4) + v^2 V_{D_4} + O(m^{-1/4}\sqrt{1+V_{S_6^*}})$,
+where $T_3(D_4)$ is the centered triangle count of $\mathrm{Cay}(\Z/m\Z, D_4)$
+(implying $V_{S_6^*} \ge 4v/(1+v)^2 - o(1)$ whenever $T_3(D_4) \ge -o(1)$,
+and yielding the trade-off
+$(1+v)^2 V_{S_6^*} \ge 4v - 4v^{3/2}\sqrt{1 + V_{D_4}} + v^2 V_{D_4} - o(1)$).
+Note that on the interior ridge at $\mu = 3.5$, the smooth Paley spectrum
+$D_4 = QR_p$ ($y_\xi = \chi(\xi) \in \{\pm 1\}$, $T_3 = V_{D_4} = 0$) gives
+$\mathcal{A}(A) \approx 0.01827$ and $\mathcal{J}_{\mathrm{PD}} \approx 0.08494 \ll C_{\mathrm{PD}}(3.5) \approx 0.1345$.
 \item[\textup{(iii)}] \emph{(Cayley PDS impossibility and Schur--Hadamard $m^{1/3}$ floor):}
 Saturating $Z_{A,\xi} \in \{0, 1+v\}$ forces $G_3 := \mathrm{Cay}(\Z/m\Z, D_3)$
 to be a non-trivial strongly regular Cayley graph (partial difference set) with
@@ -1478,8 +1490,11 @@ $\zeta = \tau(\alpha) \neq 1$, the parity-exception set $U = S_4 \sqcup S_1 \sqc
 satisfies $x_1(\alpha)^2 = \overline{U}(\alpha)$ in $\F_{2^d}$.
 However, the Rohrbach basis $A = [0, B-1] \cup B[1, B-1]$ ($B \approx \sqrt{m}$)
 achieves $\eta_{\bmod 4}(A) = O(m^{-1/2})$ and $|U| \le 4\sqrt{m}$ with
-$V_A = \Theta(\sqrt{m})$, showing that any $\F_2$/$\mathrm{GR}(4, d)$ obstruction
-must couple explicitly to $V_A \to 0$.
+$V_A = \Theta(\sqrt{m})$, while dually $A = QR_p$ for primes $p \equiv 11 \pmod{16}$
+achieves $V_A = 0$, $|U| = 1$, and $\eta_{\bmod 4}(QR_p) = 1/p \to 0$ with
+$k = (p-1)/2$. Hence any $\F_2$/$\mathrm{GR}(4, d)$ obstruction must couple
+all three conditions ($V_A \to 0$, $\eta_{\bmod 4} \to 0$, and sparsity
+$k \asymp \sqrt{m}$) simultaneously.
 \end{enumerate}
 \end{proposition}
 
