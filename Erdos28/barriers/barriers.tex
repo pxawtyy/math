@@ -1395,6 +1395,87 @@ $(\mu = 4,\; p_T = 1/2)$ (Paley $QR_p$ model), together with the narrow
 interior ridge $p^*(\mu) = (\mu - 2)/4$ for $\mu \in (3, 4)$.
 \end{remark}
 
+\begin{proposition}[$m^{1/4}$-clipped $L^4$ refinement and Barrier~\#16: Singer Scaling]
+\label{prop:barrier16_singer_scaling}
+Let $\mathrm{clip}_{m^{1/4}}(t) := \max(-m^{1/4}, \min(m^{1/4}, t))$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Elimination of the Paley root barrier):}
+For every basis $A \subset \Z/m\Z$ with $1 \le r_A \le 7$ ($\mu \in [3, 4]$),
+since $\|e_A\|_\infty = \sqrt{(m-k)/k} < m^{1/4}$, $\mathrm{clip}_{m^{1/4}}$ fixes
+$e_A$ identically, yielding
+$\mathbb{E}[|h_1(\omega_A)|] \le \sqrt{2 - 2\rho_{\min}} + O(m^{-1/4}) \approx 0.26105$
+(and $O(m^{-1/4})$ at $\mu \in \{3, 4\}$) together with
+$\mathbb{E}[\mathrm{clip}_{m^{1/4}}(h_1(\omega_A))^4] \ge (0.15977 - o(1))\sqrt{m}$.
+By contrast, the Paley root $\omega_\xi = e^{-i\chi(\xi)\pi/4}$ of
+Proposition~\ref{prop:paley_root_barrier} satisfies
+$\mathbb{E}[\mathrm{clip}_{p^{1/4}}(h_1)^4] \le 5/4 = O(1)$ and
+$\mathbb{E}[|h_1|] \to 1/\sqrt{2}$.
+\item[\textup{(b)}] \emph{(Barrier~\#16: Singer scaling obstruction):}
+For any Singer difference set $D \subset \Z/(q^2+q+1)\Z$ ($|D| = q+1 = \sqrt{m}+O(1)$,
+$\mu = 1$), its pure phase $\omega_D \in \mathbb{T}^N_{\mathrm{sym}}$ satisfies
+simultaneously $\mathcal{D}_{|D|}(\omega_D) = O(m^{-1/2})$,
+$\mathcal{D}_{\mathrm{bin}}(\omega_D^2) = O(m^{-1/2})$ (with $T = (D+D)\setminus 2D$
+of density $p_T = 1/2$), $\kappa_4(h_2(\omega_D^2)) \to -2$,
+$\mathbb{E}[|h_1(\omega_D)|] = 2m^{-1/4} + O(m^{-3/4}) \to 0$,
+$\mathbb{E}[\mathrm{clip}_{m^{1/4}}(h_1(\omega_D))^4] = (1 - o(1))\sqrt{m}$,
+and $\|P_+(\omega_D^2) g_1\|_2^2 = (1 - o(1))\sqrt{m}$.
+Hence no qualitative $(h_1, h_2)$ phase dichotomy at scale $m^{1/4}$ can
+separate $\mu \in \{3, 4\}$ from $\mu = 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Spectral variance transfer to $S_6^*$, $(S_6^*, D_4)$ Hankel duality, and Cayley PDS obstruction]
+\label{thm:s6_d4_duality}
+Let $A \subset \Z/m\Z$ satisfy $1 \le r_A \le 7$ with $\mu = k^2/m \in (3, 4)$,
+$v = v(\mu) = (\mu-3)(4-\mu)/\mu$, $\rho = \rho(\mu) = (1+v)^{-1/2}$,
+$S_6^* := \{n : r_A(n) \in \{5,6,7\}\}$,
+$D_4 := \{h \neq 0 : \delta_A(h) \ge 4\}$, and
+$D_3 := (\Z/m\Z \setminus \{0\}) \setminus D_4$. Then:
+\begin{enumerate}
+\item[\textup{(i)}] \emph{(Exact spectral transfer and non-ADS rigidity):}
+$\frac{1}{m}\sum_{\xi=1}^{m-1}\bigl|\sqrt{W_{S_6^*,\xi}} - Z_{A,\xi}/\sqrt{1+v}\bigr|^2 = O(m^{-1/2})$,
+so $\mathcal{A}(S_6^*) = 2(1-\rho(\mu)) + O(m^{-1/4})$ and
+$\mathbb{E}[(h_2(\omega_A^2) - \rho(\mu)\tilde{\1}_{S_6^*})^2] = 1 - \rho(\mu)^2 + O(m^{-1/4})$
+(proving asymptotic exactness of the $1-\rho(\mu)^2$ term in Theorem~\ref{thm:pd1}).
+By H\"older's inequality, $\operatorname{Var}(W_{S_6^*}) \ge v(\mu) - O(m^{-1/4}) > 0$;
+thus neither $A$ nor $S_6^*$ can be an almost-difference set for any $\mu \in (3, 4)$.
+\item[\textup{(ii)}] \emph{(Orthogonal Hankel decomposition and uncertainty principle):}
+Since $D_4 = -D_4$,
+\[
+  \tilde{\1}_{S_6^*}
+  \;=\; \rho(\mu)\,h_2(\omega_A^2)
+      + \sqrt{1 - \rho(\mu)^2}\,H_{\omega_A^2}\bigl(\tilde{\1}_{D_4}\bigr)
+      + O_{L^2}(m^{-1/4}),
+\]
+and the spectral variances obey the trade-off
+$(1+v)^2 V_{S_6^*} \ge 4v - 4v^{3/2}\sqrt{1 + V_{D_4}} + v^2 V_{D_4} - o(1)$.
+\item[\textup{(iii)}] \emph{(Cayley PDS impossibility of the extremal):}
+Saturating $Z_{A,\xi} \in \{0, 1+v\}$ forces $G_3 := \mathrm{Cay}(\Z/m\Z, D_3)$
+to be a non-trivial strongly regular Cayley graph (partial difference set) with
+$q_B = v/(1+v) \le (7-4\sqrt{3})/(8-4\sqrt{3}) \approx 0.06699$, which is
+impossible in every cyclic group $\Z/m\Z$ by the Bridges--Mena--Ma theorem
+(whose only non-trivial cyclic solution is the Paley graph $P(p)$ with $q_B = 1/2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[$(V_A, \eta_{\bmod 4})$ phase diagram and Witt--Frobenius identity]
+\label{prop:phase_diagram_mod4}
+For $A \subset \Z/m\Z$ ($m$ odd, $|A| = k = \lfloor\sqrt{\mu m}\rfloor$), define
+$\eta_{\bmod 4}(A) := \frac{1}{m}\#\{n : r_A(n) \equiv 0 \pmod 4\}$.
+\begin{enumerate}
+\item[\textup{(a)}] For $\mu \in \{3, 4\}$, if $V_A \to 0$ and $\eta_{\bmod 4}(A) \to 0$,
+then $r_A(n) \in \{2, 6\}$ for $m - o(m)$ residues.
+\item[\textup{(b)}] In $W_2(\F_{2^d}) = \mathrm{GR}(4, d)$, writing
+$P_A(\zeta) = \tau(x_0) + 2\tau(x_1)$ at any Teichm\"uller $m$-th root
+$\zeta = \tau(\alpha) \neq 1$, the parity-exception set $U = S_4 \sqcup S_1 \sqcup S_5$
+satisfies $x_1(\alpha)^2 = \overline{U}(\alpha)$ in $\F_{2^d}$.
+However, the Rohrbach basis $A = [0, B-1] \cup B[1, B-1]$ ($B \approx \sqrt{m}$)
+achieves $\eta_{\bmod 4}(A) = O(m^{-1/2})$ and $|U| \le 4\sqrt{m}$ with
+$V_A = \Theta(\sqrt{m})$, showing that any $\F_2$/$\mathrm{GR}(4, d)$ obstruction
+must couple explicitly to $V_A \to 0$.
+\end{enumerate}
+\end{proposition}
+
 \section{Reproducibility}\label{sec:repro}
 
 The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, audits every witness in Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, and $R_{127}=R_{133}=6$), checks the finite configurations behind Table~\ref{tab:barriers}, and verifies the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale} and the $40$-digit \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4, and \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py} audits Theorems~\ref{thm:variance_parity_spherical} and~\ref{thm:paley_additive_energy} and Lemma~\ref{lem:prime_nonsquare_kfree} at $55$~dps without \texttt{float64}.
