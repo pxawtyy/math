@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{enumitem}
 \usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
 \usepackage{hyperref}
 \setlength{\emergencystretch}{3em}
 
@@ -26,12 +27,17 @@
 \title[Master Laguerre and Ordered Bounds in Finite Abelian Groups]{The Master Laguerre Theorem and Ordered Representation Bounds in Finite Abelian Groups}
 
 \author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
 \date{December 2026}
 
 \begin{document}
 \begin{abstract}
 Let $G$ be a finite abelian group of order $m=|G|$ and let $h\ge 3$. For $A\subseteq G$ of size $k=|A|$, denote by $R_{h,A}(n)$ the number of unordered $h$-tuples (multisets) from $A$ summing to $n\in G$, with mean $\lambda_h=\binom{k+h-1}{h}/m$ and second moment $M_2(R_{h,A})=\frac{1}{m}\sum_{n\in G}R_{h,A}(n)^2$. By decomposing the $2j$-fold additive energies into disjoint multiset remainders and applying the nonnegative Laguerre polynomials $P_{2s}^{\mathrm{Lag}}(z)=(s!L_s(z))^2$ and $P_{2s+1}^{\mathrm{Lag}}(z)=z(s!L_s^{(1)}(z))^2$ to the normalized Fourier energies $Z_\xi=|\widehat{\mathbf{1}_A}(\xi)|^2/k$ ($\xi\neq 0$), we prove a completely elementary, computer-free \emph{Master Laguerre Inequality} in every finite abelian group, with the sharp constant $c_h=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$. Consequently $R_h(G)\ge 4$ for every $h\ge 3$ and every $|G|\ge m_0(h)$, with explicit certified thresholds, and every order-$h$ basis with $1\le R_{h,A}\le 4$ obeys an exponential quasi-$B_{h-1}$ law. We also prove a universal sumset reduction valid in any additive commutative monoid, $R_{r,A}(u)\le1+\lfloor(K-1)/\lfloor h/r\rfloor\rfloor$ whenever $R_{h,A}\le K$, and an ordered lower bound $r_{h,G}\ge4\cdot h!$ for all $h\ge3$ and all sufficiently large $|G|$, with exceptional-set thresholds obtained from diagonal excision, ordered padding, and exact two-term dual certificates. For $h=3$ the threshold is sharpened to $142{,}587$ by a computer-free SOS argument, together with the universal quasi-Sidon law $\Delta_2\le(\sqrt6-2)/4$ and $p_{2,3}\le25/72$. All rational identities and Sturm certificates are verified in exact rational or high-precision interval arithmetic.
 \end{abstract}
+
+\subjclass[2020]{11B13, 11B34, 43A25}
+\keywords{additive bases, Ruzsa number, Laguerre polynomials, finite abelian groups, ordered representations, quasi-Sidon sets}
+
 \maketitle
 
 \section{Introduction and Main Results}
@@ -47,7 +53,7 @@ where $R_{h,A}(n):=|\{\{a_1,\dots,a_h\}\subseteq A : a_1+\dots+a_h=n\}|$ counts 
 \[
   r_{h,G} := \min_{\substack{A\subseteq G\\ hA=G}} \max_{n\in G} r_{h,A}(n).
 \]
-For $h=2$ in cyclic groups $\Z/m\Z$, S\'andor--Yang \cite{SandorYang2017} proved $r_A\ge 6$ for $m\ge 36$, while Ding--Sun--Zhao \cite{DingSunZhao2026} established the uniform upper bound $r_A\le 128$ (and witnesses with $r_A\le 7$ are known up to $m=113$ \cite{KuwaharaBarriers}). For $h=3$, the order-$3$ Witt--Carry analysis of \cite{KuwaharaPaper8} motivates the sharp threshold proved in Theorem~\ref{thm:sharp3} below.
+For $h=2$ in cyclic groups $\Z/m\Z$, S\'andor--Yang \cite{SandorYang2017} proved $r_A\ge 6$ for $m\ge 36$, while Ding--Sun--Zhao \cite{DingSunZhao2026} established the uniform upper bound $r_A\le 128$ (and witnesses with $r_A\le 7$ are known up to $m=131$ \cite{KuwaharaBarriers}). For $h=3$, the order-$3$ Witt--Carry analysis of \cite{KuwaharaPaper8} motivates the sharp threshold proved in Theorem~\ref{thm:sharp3} below.
 
 In the integer setting $A\subseteq\N$, the Master Laguerre Theorem of \cite{KuwaharaPaper7} achieves the sharp $L^2$-variance constant $c_h:=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$ by exploiting the half-line boundary at $0$ via Laplace--Laguerre orthogonality on $[0,\infty)$. A finite abelian group $G$ has no boundary, so that mechanism does not apply directly. The purpose of this paper is to show that the \emph{exact same} optimal constant holds in \emph{every} finite abelian group $G$ and for \emph{every} order $h\ge 3$, by a purely algebraic--combinatorial duality between the $2j$-fold additive energies
 \[
@@ -89,7 +95,7 @@ Let $h\ge 3$ and $|G|=m\to\infty$.
 \begin{enumerate}[label=\textup{(\roman*)}]
   \item If $A\subseteq G$ satisfies $1\le R_{h,A}(n)\le 4$ for all $n\in G$, then the fraction $p_{2,3}:=|\{n\in G: R_{h,A}(n)\in\{2,3\}\}|/m$ and the disjoint remainder energies $d_r(A)$ ($2\le r\le h-1$) satisfy
   \[
-    p_{2,3} \;\le\; \frac{(5-c_h)^2-16}{8} + o_h(1) \;=\; \frac{1}{2\binom{h}{\lfloor h/2\rfloor}} + \frac{1}{8\binom{h}{\lfloor h/2\rfloor}^2} + o_h(1),
+    p_{2,3} \;\le\; \frac{(5-c_h)^2-16}{8} + o_h(1) \;=\; \frac{1}{\binom{h}{\lfloor h/2\rfloor}} + \frac{1}{8\binom{h}{\lfloor h/2\rfloor}^2} + o_h(1),
   \]
   and $\sum_{r=2}^{h-1} \frac{W_{h,r}}{2\cdot h!\,r!}\,d_r(A) \le \binom{h}{\lfloor h/2\rfloor}^{-1} + o_h(1)$. Thus $A$ is exponentially close to a $B_{h-1}$ set and $R_{h,A}$ is exponentially bimodal in $\{1,4\}$.
   \item If $A\subseteq G$ is a $B_h[g]$ set (i.e.\ $R_{h,A}(n)\le g$ for all $n\in G$), then $\lambda_h\le g - c_h + o_h(1)$. For $g=1$ ($B_h$ sets in $G$), this recovers the classical Jia / Bose--Chowla bound $|A|\le \bigl(\lfloor h/2\rfloor!\lceil h/2\rceil!\,m\bigr)^{1/h}(1+o_h(1))$.
@@ -125,7 +131,7 @@ R_{r,A}(u) \le 1 + \left\lfloor \frac{K - 1}{\lfloor h / r \rfloor} \right\rfloo
 In particular, if $h \ge K r$, then $R_{r,A}(u) \le 1$ for all $u \in M$, i.e., $A$ is an exact $B_r[1]$ set.
 \end{theorem}
 
-The Lean~4 mechanization of Theorem~\ref{thm:reduction} is complete with zero \texttt{sorry} in \texttt{SumsetReduction.lean}. Coupling the reduction with exact dual certificates yields the ordered analogue of Corollary~\ref{cor:Rh4}; the constants $\kappa_h$ below are certified lower bounds for the normalized $h$-th Fourier energy and are weaker than the Laguerre constants $c_h$ of Theorem~\ref{thm:master}.
+The Lean~4 mechanization of Theorem~\ref{thm:reduction} is complete with zero \texttt{sorry} in \texttt{SumsetReduction.lean} \cite{sumset_lean}. Coupling the reduction with exact dual certificates yields the ordered analogue of Corollary~\ref{cor:Rh4}; the constants $\kappa_h$ below are certified lower bounds for the normalized $h$-th Fourier energy and are weaker than the Laguerre constants $c_h$ of Theorem~\ref{thm:master}.
 
 \begin{theorem}[Ordered Lower Bound $r_{h,G} \ge 4\cdot h!$]\label{thm:ordered_rh}
 For every integer $h \ge 3$, there exists $m_0(h) \ge 1$ such that every finite abelian group $G$ of order $m = |G| \ge m_0(h)$ satisfies
@@ -145,10 +151,10 @@ and:
 \end{theorem}
 
 \begin{remark}
-For $h=3$, the effective form of the ordered argument certifies the explicit threshold $m_0'(3)=142{,}587$: every finite abelian group $G$ with $|G|\ge142{,}587$ satisfies $r_{3,G}\ge24$. This is the ordered counterpart of Theorem~\ref{thm:sharp3}\textup{(D1)}.
+For $h=3$, the effective form of the ordered argument certifies the explicit threshold $m_0'(3)=142{,}587$: every finite abelian group $G$ with $|G|\ge142{,}587$ satisfies $r_{3,G}\ge24$ (certified by \texttt{verify\_m0\_ord3.py} in \texttt{Erdos28/paper11/}). This is the ordered counterpart of Theorem~\ref{thm:sharp3}\textup{(D1)}. Combining Lemma~\ref{lem:diag_excision} with Theorem~\ref{thm:master} raises the asymptotic ordered exception tolerance from $p_{0,\mathrm{ord}}^*(h)$ to $p_0^*(h)$.
 \end{remark}
 
-For $A\subseteq\Z/m\Z$ with $|A|=k$, put
+For $A\subseteq G$, where $G$ is a finite abelian group of order $m=|G|$ and $|A|=k$, put
 \[
   \Delta_2(A) := \frac{\sum_{n} r_{2,A}(n)^2-(2k^2-k)}{4k^2}\ge 0,
 \]
@@ -158,7 +164,7 @@ For $A\subseteq\Z/m\Z$ with $|A|=k$, put
 where $r_{2,A}(n):=\#\{(a,b)\in A^2:a+b=n\}$.
 
 \begin{theorem}[Sharp Order-3 Threshold and Quasi-Sidon Law]\label{thm:sharp3}
-\textup{(D1)} For every integer $m\ge 142{,}587$, $R_3(\Z/m\Z)\ge 4$.
+\textup{(D1)} For every finite abelian group $G$ of order $m=|G|\ge 142{,}587$, $R_3(G)\ge 4$.
 
 \textup{(D2)} Any family of order-$3$ bases $A_m\subseteq\Z/m\Z$ ($m\to\infty$, or $A\subseteq\N$ in Abel density) with $1\le R_{3,A}\le 4$ eventually satisfies
 \[
@@ -167,10 +173,6 @@ where $r_{2,A}(n):=\#\{(a,b)\in A^2:a+b=n\}$.
   \limsup p_{2,3}(A_m) \le \frac{25}{72} \approx 0.34722.
 \]
 \end{theorem}
-
-\begin{remark}
-For $p_{2,3}$, the quasi-$B_{h-1}$ law of Corollary~\ref{cor:quasiBh} gives the stronger bound $p_{2,3}\le 13/72+o(1)$ at $h=3$. The constant $25/72$ in Theorem~\ref{thm:sharp3} is retained because it is obtained from the same order-$3$ SOS computation as the $\Delta_2$ bound.
-\end{remark}
 
 The paper is organised as follows. Section~\ref{sec:decomp} proves the exact multiset decomposition of the additive energies. Section~\ref{sec:laguerre} establishes the closed-form Legendre--Jacobi positivity of the Laguerre weights, and Section~\ref{sec:master_proof} proves Theorem~\ref{thm:master} and Corollaries~\ref{cor:Rh4}--\ref{cor:quasiBh}. Section~\ref{sec:reduction} proves the universal sumset reduction, Section~\ref{sec:excision} the ordered bound, and Section~\ref{sec:order3} the sharp order-$3$ theorem. Section~\ref{sec:m4} records the Poisson-saturation barrier.
 
@@ -312,7 +314,7 @@ Because $\rho(k)$, every $W_{h,r}(k)$, and $c_{\mathrm{eff}}(k)$ are strictly in
   \le -\lambda_h^2 + (5-c_h)\lambda_h - 4 + o_h(1)\\
   \le \frac{(5-c_h)^2-16}{4} + o_h(1),
 \end{multline*}
-and completing the square around $\lambda_h=2$ gives $\lambda_h=2+O(h^{1/4}2^{-h/2})$. For \textup{(ii)}, $R_{h,A}\le g$ implies $M_2(R_{h,A})\le g\lambda_h$, so \eqref{eq:master} yields $\lambda_h^2 + c_h\lambda_h \le g\lambda_h + o_h(1)$, i.e.\ $\lambda_h\le g-c_h+o_h(1)$.
+and, moreover, with $\varepsilon_h:=1-c_h$, $-\lambda_h^2+(5-c_h)\lambda_h-4=-\lambda_h^2+(4+\varepsilon_h)\lambda_h-4=-(\lambda_h-2)^2+\varepsilon_h\lambda_h\le\varepsilon_h\lambda_h+o_h(1)$; dividing by $\lambda_h\ge1$ and dropping $2p_{2,3}\ge0$ gives $\sum_{r=2}^{h-1}\frac{W_{h,r}}{2\cdot h!\,r!}\,d_r(A)\le\varepsilon_h+o_h(1)=\binom{h}{\lfloor h/2\rfloor}^{-1}+o_h(1)$. For \textup{(ii)}, $R_{h,A}\le g$ implies $M_2(R_{h,A})\le g\lambda_h$, so \eqref{eq:master} yields $\lambda_h^2 + c_h\lambda_h \le g\lambda_h + o_h(1)$, i.e.\ $\lambda_h\le g-c_h+o_h(1)$.
 \end{proof}
 \section{Universal Sumset Reduction}\label{sec:reduction}
 
@@ -346,7 +348,7 @@ r_{h,A}(n) \le 4\cdot h! - 1 \quad \forall n \in G,
 \qquad
 r_{h,A}(n) \ge 1 \quad \forall n \in G \setminus E,
 \end{equation}
-where $|E| = p_0 m$. Summing over $n \in G$ gives $(1 - p_0) m \le k^h \le (4\cdot h! - 1) m$, so $k = \Theta_h(m^{1/h})$ whenever $p_0 \le 1/2$.
+where $|E| = p_0 m$. We may assume $p_0 \le 1/2$: otherwise $p_0 > 1/2 > p_{0,\mathrm{ord}}^*(h)$ for the certified $\kappa_h$ used in Theorem~\ref{thm:ordered_rh} (which satisfy $\kappa_h < 4-\sqrt{6}$), so the asserted lower bound on $p_0$ is trivial. Summing over $n \in G$ gives $(1 - p_0) m \le k^h \le (4\cdot h! - 1) m$, so $k = \Theta_h(m^{1/h})$ whenever $p_0 \le 1/2$.
 
 \begin{lemma}[Diagonal Excision $\Delta_h$]\label{lem:diag_excision}
 Under \eqref{eq:hyp_ord}, $R_{h,A}^{\dist}(n) \in \{0,1,2,3\}$ for all $n \in G$, $\frac{1}{m}\sum_{n\in G} \Delta_h(n) = O_h(m^{-1/h})$, $\frac{1}{m}\sum_{n\in G} \Delta_h(n)^2 = O_h(m^{-1/h})$, and with $\lambda_R := \E_n[R_{h,A}^{\dist}(n)] = \frac{k^h}{h!\,m} - O_h(m^{-1/h})$,
@@ -372,8 +374,8 @@ Assume \eqref{eq:hyp_ord} with $k \ge 4\cdot j \cdot j! + h$. Then:
 \end{lemma}
 
 \begin{proof}
-(i) Four distinct $j$-sets summing to $u$ can be padded by a disjoint $(h-j)$-set $Y \subseteq A$ to give $r_{h,A} \ge 4\cdot h!$, a contradiction; similarly, padding distinct $j$-multisets by $Y$ gives $M \cdot (h!/j!) \le 4\cdot h! - 1$.
-(ii) If two disjoint $t$-collisions $(X_1, Y_1)$ and $(X_2, Y_2)$ existed, padding by a disjoint $(h - 2t)$-set $Z \subseteq A$ would produce four distinct $h$-sets $S_{a,b}$ with equal sum, giving $r_{h,A} \ge 4\cdot h!$. Removing a single collision $F = X_1 \cup Y_1$ ($|F| \le 2t$) eliminates all $t$-collisions.
+(i) The required pad exists because each of the at most $4\cdot j!$ $j$-multisets in question has support of size at most $j$, so their union has at most $4j\cdot j!$ elements and $k\ge 4j\cdot j!+h$ leaves at least $h\ge h-j$ elements of $A$ outside it from which to choose a disjoint $(h-j)$-set $Y$. Four distinct $j$-sets summing to $u$ can then be padded by such a disjoint $Y$ to give $r_{h,A} \ge 4\cdot h!$, a contradiction; similarly, padding distinct $j$-multisets by $Y$ gives $M \cdot (h!/j!) \le 4\cdot h! - 1$.
+(ii) If two disjoint $t$-collisions $(X_1, Y_1)$ and $(X_2, Y_2)$ existed, padding by a disjoint $(h - 2t)$-set $Z \subseteq A$ would produce four distinct $h$-sets $S_{a,b}$ with equal sum, giving $r_{h,A} \ge 4\cdot h!$. Removing a single collision $F = X_1 \cup Y_1$ ($|F| \le 2t$) eliminates all $t$-collisions. For the energy bound, (i) with $j=t$ gives $r_{t,A}(u)=O_t(1)$ and $r_{t,A'}(u)=t!R_{t,A'}^{\dist}(u)+\Delta_{t,A'}(u)=O_t(1)$ for all $u$ (as $A'\subseteq A$, $\Delta_{t,A'}(u)\le\Delta_t(u)=O_t(1)$, and $\sum_u\Delta_{t,A'}(u)=O_t(k^{t-1})$, since only the at most $\binom{t}{2}k^{t-1}$ tuples with a repeated coordinate contribute). Hence $E_t(A')=\sum_u r_{t,A'}(u)^2\le\sum_u r_{t,A'}(u)(t!+\Delta_{t,A'}(u))\le t!k^t+O_t(k^{t-1})$, while pairs of $t$-tuples meeting $F$ number $O_t(|F|k^{t-1})=O_t(k^{t-1})$ and contribute $O_t(k^{t-1})$ since $r_{t,A}(u)=O_t(1)$; thus $E_t(A)/k^t\le t!+O_t(1/k)$.
 \end{proof}
 
 \begin{lemma}[Two-Term Algebraic Dual Certificate]\label{lem:two_term}
@@ -415,12 +417,12 @@ yielding $p_{0,\mathrm{ord}}^*(h) > 0.10$ and $r_{h,G} \ge 4\cdot h!$ for all $h
 \section{The Order-3 Threshold $142{,}587$ and the Quasi-Sidon Law}\label{sec:order3}
 
 \begin{proof}[Proof of Theorem~\ref{thm:sharp3}]
-\textbf{(D1)} Write $r_3:=r_{3,A}$ and $r_2:=r_{2,A}$, and split $R_{3,A}=u_3+u_{2,1}+u_{1,1,1}$ into distinct triples, pairs $2a+b$ with $a\ne b$, and $3A$. Assume $A\subseteq\Z/m\Z$ ($|A|=k\ge 1$) has $1\le R_{3,A}(n)\le 3$ for all $n$ (so $1\le k<m$). From $R_{3,A}=u_3+u_{2,1}+u_{1,1,1}$ and $r_3=6u_3+3u_{2,1}+u_{1,1,1}$,
+\textbf{(D1)} Write $r_3:=r_{3,A}$ and $r_2:=r_{2,A}$, and split $R_{3,A}=u_3+u_{2,1}+u_{1,1,1}$ into distinct triples, pairs $2a+b$ with $a\ne b$, and $3A$. Let $G$ be any finite abelian group of order $m=|G|$ and assume $A\subseteq G$ ($|A|=k\ge 1$) has $1\le R_{3,A}(n)\le 3$ for all $n\in G$ (so $1\le k<m$). From $R_{3,A}=u_3+u_{2,1}+u_{1,1,1}$ and $r_3=6u_3+3u_{2,1}+u_{1,1,1}$,
 \begin{multline*}
   36R_{3,A}(n)^2-r_3(n)^2=(3u_{2,1}+5u_{1,1,1})(12u_3+9u_{2,1}+7u_{1,1,1}) \\
   \ge 27u_{2,1}(n)+35u_{1,1,1}(n),
 \end{multline*}
-and summing gives $36\sum R_{3,A}^2\ge\sum r_3^2+27k^2+8k$. Setting $Z_\xi:=|\sum_{a\in A}e^{-2\pi i\xi a/m}|^2$, Parseval yields $S_2:=\sum_{\xi\neq 0}Z_\xi=k(m-k)$, $S_4:=\sum_{\xi\neq 0}Z_\xi^2=m\sum r_2^2-k^4\ge m(2k^2-k)-k^4$, and $m\sum r_3^2=k^6+\sum_{\xi\neq 0}Z_\xi^3\ge k^6+S_4^2/S_2$ (Cauchy--Schwarz). Meanwhile $\sum R_{3,A}^2\le 4\sum R_{3,A}-3m=\frac{2}{3}k(k+1)(k+2)-3m$. Clearing $36m^2k(m-k)$ gives $kmQ(m,k)\le 0$, where $Q(m,k):=108m^2-k(20k^2+49k+147)m+k^2(k^4-4k^3+26k^2+45k+40)$. Yet for all integers $m\ge 142{,}587$ and $k\ge 1$:
+and summing gives $36\sum R_{3,A}^2\ge\sum r_3^2+27k^2+8k$. Setting $Z_\chi:=|\sum_{a\in A}\chi(a)|^2$ ($\chi\in\widehat{G}$), Parseval in $\widehat{G}$ yields $S_2:=\sum_{\chi\neq 1}Z_\chi=k(m-k)$ and $S_4:=\sum_{\chi\neq 1}Z_\chi^2=m\sum r_2^2-k^4\ge m(2k^2-k)-k^4$. Before squaring this lower bound, note that it is positive: $\binom{k+2}{3}\le3m$ (from $R_{3,A}\le3$) gives $k^3<k(k+1)(k+2)\le18m$, whence $k^2<2m-k$ (for $k\le9$ this is immediate from $m\ge142{,}587$; for $k\ge10$, $k^2\ge9(k+1)$ and $2m>k^3/9\ge k(k+1)$), and then $m(2k-1)>(k^2+k)(2k-1)/2\ge k^3$, i.e.\ $m(2k^2-k)-k^4=k[m(2k-1)-k^3]>0$, so $S_4\ge m(2k^2-k)-k^4>0$ and squaring is legitimate. Hence $m\sum r_3^2=k^6+\sum_{\chi\neq 1}Z_\chi^3\ge k^6+S_4^2/S_2$ (Cauchy--Schwarz). Meanwhile $\sum R_{3,A}^2\le 4\sum R_{3,A}-3m=\frac{2}{3}k(k+1)(k+2)-3m$. Clearing $36m^2k(m-k)$ gives $kmQ(m,k)\le 0$, where $Q(m,k):=108m^2-k(20k^2+49k+147)m+k^2(k^4-4k^3+26k^2+45k+40)$. Yet for all integers $m\ge 142{,}587$ and $k\ge 1$:
 if $k=115+u\ge 115$, $432Q=(216m-k(20k^2+49k+147))^2+k^2(32u^4+11032u^3+1269791u^2+49034364u+27434556)>0$;
 if $k=114-v\le 114$ and $m=142{,}587+w$, $Q=v^2(v^2-340v+38543)^2+v^2(1313040+61961k)+494782593v+472374+w(108w+30798792-k(20k^2+49k+147))>0$ (since $k(20k^2+49k+147)\le 30{,}284{,}442<30{,}798{,}792$), a contradiction.
 
@@ -437,18 +439,27 @@ and $-(\lambda-2)^2+(1-\frac{2}{3}(1+2\Delta_2)^2)\lambda-2p_{2,3}+o(1)\ge 0\imp
 For a random subset $A\subseteq G$ of size $k\sim(h!\lambda_h m)^{1/h}$, $R_{h,A}(n)$ is asymptotically $\mathrm{Poisson}(\lambda_h)$, which has variance $\lambda_h$ (i.e.\ $c=1$). Thus Theorem~\ref{thm:master} saturates the $L^2$ barrier exponentially fast ($1-c_h=\binom{h}{\lfloor h/2\rfloor}^{-1}\sim\sqrt{\pi h/2}\,2^{-h}$). Pushing past $R_h(G)\ge 4$ to $R_h(G)\ge 5$ hits exact tangency with $\mathrm{Poisson}(2)$ at $\lambda_h=2$, where the bimodal $\{1,4\}$ distribution ($p_1=2/3,p_4=1/3$) matches $\mathrm{Poisson}(2)$ in its first three moments $(M_1,M_2,M_3)=(2,6,22)$, separating only at $M_4$ ($86$ vs.\ $94$).
 \end{remark}
 
+\section*{AI Declaration}
+The author used the generative AI system Gemini as a research assistant
+during the development of this work---specifically for exploring Laguerre and
+finite-abelian Fourier proof strategies, verifying symbolic identities, drafting the
+interval-arithmetic verification script and Lean~4 formalization, and
+polishing the LaTeX exposition. All mathematical arguments, computations,
+references, and final text were reviewed by the author, who takes full
+responsibility for the entire manuscript.
+
 \begin{thebibliography}{9}
 \bibitem{DingSunZhao2026}
-Y.~Ding, Y.-C.~Sun, and L.~Zhao, \emph{Representation functions of additive bases in $\Z/m\Z$}, arXiv:2607.06167 (2026).
+Y.~Ding, Y.-C.~Sun, and L.~Zhao, \emph{An improved upper bound on the Ruzsa number}, arXiv:2607.06167 (2026).
 
 \bibitem{KuwaharaBarriers}
 M.~Kuwahara, \emph{Barriers to the Ruzsa number bound $R_m\ge 8$ in $\Z/m\Z$}, Erdos28/barriers/barriers.tex (2026).
 
 \bibitem{KuwaharaPaper7}
-M.~Kuwahara, \emph{Polar excision, the Master Laguerre Theorem, and higher-order additive bases}, Erdos28/paper7/paper7.tex (2026).
+M.~Kuwahara, \emph{The Laguerre Master Theorem for Higher-Order Additive Bases, Irrational Bohr Obstructions, and Bergman--Abrikosov Rigidity}, Erdos28/paper7/paper7.tex (2026).
 
 \bibitem{KuwaharaPaper8}
-M.~Kuwahara, \emph{Witt-Carry rigidity in $W_2(\mathbb{F}_3)[[x]]$ and non-$3$-automaticity of order-$3$ additive bases}, Erdos28/paper8/paper8.tex (2026).
+M.~Kuwahara, \emph{Witt-Carry Rigidity in $W_2(\mathbb{F}_3)[[x]]$ and Non-$3$-Automaticity of Order-$3$ Additive Bases}, Erdos28/paper8/paper8.tex (2026).
 
 \bibitem{SandorYang2017}
 C.~S\'andor and Q.-H.~Yang, \emph{A lower bound of Ruzsa's number related to the Erd\H{o}s--Tur\'an conjecture}, Acta Arith.\ \textbf{180} (2017), 161--169.
