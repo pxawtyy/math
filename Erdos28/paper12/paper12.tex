@@ -1707,6 +1707,89 @@ isolation of $R_{h,A}^{\underline{4}}$.
 \end{enumerate}
 \end{proposition}
 
+\begin{proposition}[Unitary Rigidity, Bernoulli Percolation $\mathcal{K}_{\mathrm{cross}} = -7$, and Extended Complex Wick]
+\label{prop:unitary_percolation_wick}
+Let $A \subseteq \N$ satisfy $1 \le R_{h,A}(n) \le 4$ for all $n \ge n_0$ ($h \ge 6$).
+\begin{enumerate}
+\item[\rm(i)] \emph{(Unitary modulation rigidity):}
+For every map $\epsilon \colon A \to S^1$, setting
+$f_\epsilon(z) := \sum_{a \in A} \epsilon(a) z^a$ and
+$R_\epsilon(n) := [z^n] f_\epsilon(z)^h / h!$, we have $|v_j(\epsilon)| \le v_j(1)$,
+whence $D_h(Z_\epsilon) \ge 0$ yields unconditionally
+$\E_r[|R_\epsilon(n) - \mu_\epsilon|^2] \ge 2 - 4\varepsilon_h - o(1)$.
+In particular, for every balanced partition $A = A_1 \sqcup A_2$ ($p = 1/2$),
+$\operatorname{Cov}_r(R_{\mathrm{even}}, R_{\mathrm{odd}}) \le \varepsilon_h$
+and $\operatorname{Var}_r(R_{\mathrm{even}}) + \operatorname{Var}_r(R_{\mathrm{odd}}) \ge 2 - 2\varepsilon_h$.
+\item[\rm(ii)] \emph{(Bernoulli percolation and exact $\mathcal{K}_{\mathrm{cross}} = -7$):}
+Let $B \subseteq A$ retain each $a \in A$ independently with probability
+$p = q^{1/h}$ ($q \in (0, 1)$). By Proposition~\ref{prop:a3_1_disjoint},
+outside a set of Abel density $O(\sqrt{h}\,2^{-h/4})$, the events
+$\{M_i \subseteq B\}$ ($1 \le i \le 4$) are independent, so
+$R_{h,B}(n) \mid R_{h,A}(n) \sim \mathrm{Bin}(R_{h,A}(n), q)$. Consequently,
+$\E_B[\kappa_4(R_{h,B})] = 2q - 8q^4 + O(\sqrt{h}\,2^{-h/4})$, and at $q = 1/2$,
+\[
+  \E_B\bigl[\mathcal{K}_{\mathrm{cross}}(R_{h,B},\, R_{\ge 1})\bigr]
+  \;=\; -7 + O\bigl(\sqrt{h}\,2^{-h/4}\bigr),
+\]
+sharpening Theorem~\ref{thm:1b_cross_cumulant} without a $4$D polytope optimization.
+\item[\rm(iii)] \emph{(Extended complex Wick--permanent up to $P \le h - 1$):}
+By the triangle inequality on off-diagonal terms and
+$\Delta_P(A) \le \Delta_{h-1}(A) = O(\sqrt{h}\,2^{-h})$, for every
+$1 \le P \le h - 1$ and uniformly over $(\vec{\alpha}, \vec{\beta}) \in \mathbb{T}^{2P}$,
+\[
+  \int_{\Omega_r} \prod_{u=1}^P W_A(\theta + \alpha_u)
+  \prod_{v=1}^P \overline{W_A(\theta + \beta_v)}\,\frac{d\theta}{2\pi}
+  \;=\; \operatorname{perm}\!\bigl(\gamma_r(\alpha_u - \beta_v)\bigr)_{u,v=1}^P
+  + O\!\bigl(P!\,\sqrt{h}\,2^{-h}\bigr),
+\]
+extending Theorem~\ref{thm:complex_wick} beyond $r_0 = \lfloor(h+2)/4\rfloor$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Peak-Shell `PS-2` Decay, Barrier~XXII, and Universal Jensen Limit]
+\label{prop:barrier22_jensen}
+Set $v := \widehat{3\mathbf{1}_{S_4} - 1}$ ($\|v\|_2^2 = 2$),
+$\Phi(S_4) := \max_{\eta \neq 0} \frac{(|v|*|v|)(\eta)}{2}$, and define the
+spectral entropy deficiency
+$D_{\mathrm{spec}}(Y) := \log_2 N - H(|v|^2/2) = D_{\mathrm{KL}}(|v|^2/2 \,\|\, \mathrm{Unif}(\widehat{G}))$.
+\begin{enumerate}
+\item[\rm(i)] \emph{(Peak-shell additive energy and Toeplitz trace):}
+On the bilateral peak shell $\mathcal{S} := \{\xi \neq 0 : |Z(\xi) - h| \le C\sqrt{h}\}$,
+Theorem~\ref{thm:ps2} yields
+$\max_{\eta \neq 0} (\mathbf{1}_{\mathcal{S}} * \mathbf{1}_{\mathcal{S}})(\eta)/|\mathcal{S}| \le \rho_h := C_1\sqrt{h}\,e^{2C\sqrt{h}}(0.8536)^h \to 0$
+and $\frac{1}{|\mathcal{S}|}\operatorname{Tr}((P_{\mathcal{S}} T_v P_{\mathcal{S}})^2) \le 2\rho_h \to 0$.
+\item[\rm(ii)] \emph{(Barrier~XXII and Universal Jensen Limit):}
+For any centered $Y$ with $\|v\|_2^2 = 2$, Jensen's inequality gives the sharp
+(for non-Boolean $Y$) lower bound
+\[
+  D_{\mathrm{spec}}(Y) \;\ge\; \log_2\!\left(\frac{1}{\Phi(Y)}\right) - o(1).
+\]
+Boolean functions such as $\mathrm{Maj}_d(1/3)$ ($\Phi = \Theta(\log d / \sqrt{d}) \to 0$)
+and $\mathrm{Tribes}_{w,s}$ ($\Phi \asymp 2^{-w} \to 0$) refute a pure density-free
+floor $\Phi(S) \ge c_0 > 0$ (Barrier~XXII), but violate Laguerre spectral
+excision (Theorem~\ref{thm:laguerre_excision}) doubly exponentially. Any
+super-logarithmic Boolean improvement $D_{\mathrm{spec}}(S) \gg \log_2(1/\Phi(S))$
+for $S \subseteq \Z/N\Z$ of density $1/3$ would close Regime~II unconditionally.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Sealed Degree-$4$ Obstructions: Binomial $\{1,4\}$, Distinct-Shift `PS-L4`, and Charlier $C_2$]
+\label{rem:sealed_deg4_obstructions}
+Three structural obstructions delimit the remaining Regime~II gap:
+(1) the \emph{Binomial $\{1,4\}$ model} ($R_0 \mid R \sim \mathrm{Bin}(R, q)$)
+automatically satisfies $\operatorname{Cov}(\psi(R_0), R_1)^2 / \mu_1 \le \operatorname{Var}(\psi(R_0))$,
+explaining the Fej\'er $2\varepsilon$-tie of Remark~\ref{rem:fejer_tie};
+(2) replacing the two-block shift in Proposition~\ref{prop:a3_2_psl4}{\rm(ii)}
+by $h$ distinct shifts $\vec{\alpha} \in \mathbb{T}^h$ lowers the diagonal ratio
+from $(9/4)^m$ to linear $\frac{1}{2}[x^h]\frac{e^{-x}}{(1-x)^2} \sim \frac{h+1}{2e}$,
+but averaging over $\vec{\alpha}$ annihilates disjoint quadruples $R^{\underline{4}}$;
+(3) in $\mathrm{Poisson}(2)$, $Y^2 - Y - 2 = C_2(R)$ (the second Charlier
+polynomial) satisfies $\operatorname{Cov}_n(C_2(R(n)), Y(n+d)) \equiv 0$, so
+$\langle v*v - v, m(\eta)v(\eta)\rangle = 0$ for every multiplier $m(\eta)$,
+and phase-charge conservation $(+h, +h)$ blocks any $L^2$ quartic Laguerre
+projection in $\mathbb{T}^3$ using only degrees $< h$.
+\end{remark}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
