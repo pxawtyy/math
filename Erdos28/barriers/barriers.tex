@@ -127,6 +127,7 @@ Table~\ref{tab:barriers} is the single inventory of the barriers. For each entry
 12 & Bush--Hadamard & $\|\widetilde H_{A,A}\|_F^2=4$, $\|W_A\|_F^2=3$ exactly & fails Hankel translation; $\mathcal J_{\mathrm{PD}}$ acts on $\widehat{\Z/m\Z}$ \\
 13 & Double Singer & $F_{\mathrm{PD}}\to0$; both Frobenius and Hankel laws & $\operatorname{Var}Z=1/2$; PD2 $\mathcal D_k\to2-4\sqrt2/\pi=0.1994$ \\
 15 & Hypothetical pure phase & would break $C_{\mathrm{PD}}$ on $(S^1)^{(m-1)/2}$ & does not exist (PD4); tested sign modulations, product phases, and MM \\
+15$\varepsilon$ & Singer$/3$ perturbed ($\mu\approx3.01$) & $\mathcal{J}_{\mathrm{PD}}\le0.1342582<C_{\mathrm{PD}}$ at $m=24{,}571$, $k=272$ (Bluestein-certified) & respects $C_{\mathrm{PD}}(\mu)\approx0.00722$; no $\mu$-independent bound \\
 \bottomrule
 \end{tabular}
 \caption{The barriers to $R_m\ge8$ and their status. Barrier \#14 is not an obstruction: the coupled $(S,T)$ almost-difference alignment isolated by PD4 is the surviving route. Barrier \#15 is the hypothetical zero-loss pure-phase obstruction ruled out by PD4.}\label{tab:barriers}
@@ -507,6 +508,177 @@ $|T| = s$, and substituting into $|T|(m - |T|) = s^2(m - 1)$ gives
 $s(m - s) = s^2(m - 1) \implies s = 1 = |T|$, contradiction.
 \end{proof}
 
+\begin{theorem}[Quantitative pointwise integrality and $S_4$-swamping dichotomy]
+\label{thm:pd5_quant_swamp}
+Suppose $\mathcal{D}_{\mathrm{bin}}(\omega^2) = 0$ is realized by a nontrivial
+cyclic $(m, t, \lambda_T)$-difference set $T \subset \mathbb{Z}/m\mathbb{Z}$
+of order $n_T = \frac{t(m-t)}{m-1}$ (replacing $T$ by $T^c$ if needed to
+absorb the sign). For any $A \subset \mathbb{Z}/m\mathbb{Z}$ ($|A| = k$,
+$e_A = (\mathbf{1}_A - k/m)/\sqrt{\frac{k}{m}(1-k/m)}$), set
+$\alpha := \frac{k(t - \sqrt{n_T})}{m}$. Then
+\begin{equation}\label{eq:pd5_quant_bound}
+  \bigl\|P_-(\omega^2) e_A\bigr\|_2^2
+  \;\ge\; \frac{(m - k)\|\alpha\|_{\mathbb{R}/\mathbb{Z}}^2
+               + k\|\alpha + \sqrt{n_T}\|_{\mathbb{R}/\mathbb{Z}}^2}
+               {4 n_T \frac{k(m - k)}{m}}.
+\end{equation}
+In particular:
+\begin{enumerate}
+\item[\rm(i)] \emph{(Sparse / Singer regime: $\Omega(1)$ floor.)}
+  If $T$ is a Singer difference set ($m = q^2 + q + 1$, $t = q + 1$, $n_T = q$)
+  and $k = \lfloor\sqrt{\mu m}\rfloor$ ($\mu \in [3, 4]$), then for both signs
+  ($+T$ and $T^c$) we have $\|\alpha_\pm\|_{\mathbb{R}/\mathbb{Z}} \to \|\sqrt{\mu}\|_{\mathbb{R}/\mathbb{Z}}$,
+  yielding
+  \[
+    \liminf_{q\to\infty} \mathcal{D}_k(\omega)
+    \;\ge\; \liminf_{q\to\infty} \bigl\|P_-(\omega^2) e_A\bigr\|_2^2
+    \;\ge\; \frac{\|\sqrt{\mu}\|_{\mathbb{R}/\mathbb{Z}}^2}{4\sqrt{\mu}}
+    \qquad \left(\ge \frac{(2 - \sqrt{3})^2}{4\sqrt{3}} \approx 0.010363 \text{ at } \mu = 3\right).
+  \]
+\item[\rm(ii)] \emph{(Dense regime: $O(m^{-1/2})$ ceiling and $S_4$-swamping.)}
+  Whenever $|T|/m \to p \in (0, 1)$, $n_T \sim p(1 - p)m$ forces the
+  right-hand side of~\eqref{eq:pd5_quant_bound} to be $O(m^{-1/2})$.
+  Moreover, for every base $A$ with $1 \le r_A \le 7$ and $T = S_6^*$
+  ($r_A = 2 + 4\mathbf{1}_T + E$), the exact convolution identity
+  \[
+    |(A + x) \cap T| - \frac{k|T|}{m}
+    \;=\; \frac{k}{4}\left(\mathbf{1}_A(x) - \frac{k}{m}\right)
+          + \frac{k}{4}\mathcal{F}^{-1}\!\bigl((Z_\xi - 1)\widehat{\mathbf{1}_A}\bigr)(x)
+          - \frac{1}{4}\bigl((E - \bar E) * \mathbf{1}_{-A}\bigr)(x)
+  \]
+  shows that even if $A$ were an exact cyclic $(m, k, \lambda)$-difference set
+  ($Z_\xi \equiv 1 - k/m$), the condition $\mu \in [3, 4] + O(m^{-1/2})$
+  forces $\lambda \in \{3, 4\}$ (making $\sum_{h\ne 0}(\delta_A(h)-3)(\delta_A(h)-4) = 0$),
+  hence $|S_4| \ge k - 3$ and $\|E\|_2^2 = 4|S_4| + k \ge 5k - 12$; by
+  Parseval, the $S_4$-error term alone has mean square per coordinate
+  \[
+    \frac{1}{m}\sum_{x \in \mathbb{Z}/m\mathbb{Z}}
+    \left(\frac{1}{4}\bigl((E - \bar E) * \mathbf{1}_{-A}\bigr)(x)\right)^2
+    \;=\; \frac{k - \lambda}{16m}\left(\|E\|_2^2 - \frac{(\sum E)^2}{m}\right)
+    \;\ge\; \frac{5\mu}{16} - O(m^{-1/2})
+    \;\ge\; \frac{15}{16} - o(1) \;>\; \frac14,
+  \]
+  swamping the maximal pointwise rounding floor $1/4$ in $\mathbb{Z}$
+  (audited in \texttt{verify\_barriers\_pd\_extra.py}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Putting $f_A := \mathbf{1}_A - k/m = f_+ + f_-$ ($f_\pm \in V_\pm(\omega^2)$)
+and $I_x := |(A + x) \cap T| \in \mathbb{Z}$, the incidence equation of
+Theorem~\ref{thm:pd5_universal} without assuming $f_- = 0$ reads
+$-2\sqrt{n_T} f_-(x) = \sqrt{n_T}(H_{\omega^2} f_A - f_A)(x) = I_x - (\alpha + \sqrt{n_T}\mathbf{1}_A(x))$.
+Squaring, summing over $x \in \mathbb{Z}/m\mathbb{Z}$, using
+$(I_x - y)^2 \ge \|y\|_{\mathbb{R}/\mathbb{Z}}^2$, and dividing by
+$4 n_T \|f_A\|_2^2 = 4 n_T \frac{k(m-k)}{m}$ gives~\eqref{eq:pd5_quant_bound}.
+For~(i), $\alpha_+ = k(q + 1 - \sqrt{q})/m \to \sqrt{\mu}$ and
+$\alpha_- = k(q^2 - \sqrt{q})/m = k - \sqrt{\mu} + O(q^{-1/2})$, while
+$\mathcal{D}_k(\omega) \ge \|P_-(\omega^2) e_A\|_2^2$ since
+$h_1(\omega) \in V_+(\omega^2)$. For~(ii), the exact identity follows by
+convolving $4\mathbf{1}_T = r_A - 2 - E$ with $\mathbf{1}_{-A}$ and
+subtracting the mean; Parseval with $|\widehat{\mathbf{1}_A}(\xi)|^2 = k - \lambda$
+($\xi \ne 0$) and $\sum E = O(\sqrt{m})$ yields the lower bound $5\mu/16 - O(m^{-1/2})$.
+\end{proof}
+
+\begin{theorem}[Exact Mellin--Jacobi diagonalization of $H_{QR_p}$ and breaking $O(p^{-1/2})$]
+\label{thm:paley_mellin_jacobi}
+Let $p$ be an odd prime, $\chi(x) := (\frac{x}{p})$ the Legendre symbol, and
+$(H_{QR_p} f)(x) := \frac{1}{\sqrt{p}}\sum_{y\in\mathbb{F}_p}\chi(x+y)f(y)$.
+For any $A \subset \mathbb{F}_p$ ($0 < |A| = k < p$), set
+$f := \mathbf{1}_A - k/p = f_+ + f_-$ ($f_\pm \in V_\pm(QR_p)$),
+$k_\pm := |A \cap \{x \ne 0 : \chi(x) = \pm 1\}|$, $I(c) := |A \cap (c \cdot A)|$,
+and $F_\pm(\psi) := \sum_{x \in \mathbb{F}_p^\times} f_\pm(x)\overline{\psi(x)}$
+($\psi \in \widehat{\mathbb{F}_p^\times}$). Then:
+\begin{enumerate}
+\item[\rm(i)] \emph{(Jacobi-sum diagonalization.)}
+  For every multiplicative character $\psi \notin \{1, \chi\}$,
+  \[
+    \widetilde{(H_{QR_p} f)}(\psi)
+    = \frac{\tilde J(\chi, \overline{\psi})}{\sqrt{p}}\,\tilde f(\chi\psi),
+    \qquad
+    \tilde J(\chi, \overline{\psi})
+    := \sum_{t\in\mathbb{F}_p^\times} \chi(1 + t)\overline{\psi(t)}
+     = \psi(-1) J(\chi, \overline{\psi}),
+  \]
+  with $|\tilde J(\chi, \overline{\psi})| = \sqrt{p}$ and
+  $\tilde J(\chi, \overline{\psi})\tilde J(\chi, \chi\overline{\psi}) = +p$,
+  giving the parallelogram law
+  $|F_+(\psi)|^2 + |F_-(\psi)|^2 = \frac12\bigl(|F(\psi)|^2 + |F(\chi\psi)|^2\bigr)$.
+\item[\rm(ii)] \emph{(Exact NQR mean and variance identities, including $0 \in A$.)}
+  Putting $\bar I_{\mathrm{NQR}} := \frac{2}{p-1}\sum_{c \in NQR_p} I(c)$,
+  \[
+    \bar I_{\mathrm{NQR}} = \mathbf{1}_{0\in A} + \frac{4 k_+ k_-}{p - 1},
+    \qquad
+    \bar I_{\mathrm{NQR}} - \frac{k^2}{p} = \frac{4p}{p - 1} f_+(0) f_-(0),
+  \]
+  \[
+    \sum_{c \in NQR_p} \bigl(I(c) - \bar I_{\mathrm{NQR}}\bigr)^2
+    \;=\; \frac{4}{p - 1}\sum_{\psi \notin \{1, \chi\}}
+          \bigl(\operatorname{Re}(F_+(\psi)\overline{F_-(\psi)})\bigr)^2.
+  \]
+\item[\rm(iii)] \emph{(Two-term quantitative bound breaking $O(p^{-1/2})$.)}
+  Setting $M_\times(A) := \max_{\psi \notin \{1, \chi\}} \bigl|\sum_{a \in A\setminus\{0\}} \psi(a)\bigr|^2$,
+  \[
+    \bigl\|P_-(QR_p) e_A\bigr\|_2^2
+    \;\ge\; \frac{p - 1}{2p k(1 - k/p)(1 + k/\sqrt{p})^2}
+            \left(\bar I_{\mathrm{NQR}} - \frac{k^2}{p}\right)^2
+          + \frac{\sum_{c \in NQR_p} \bigl(I(c) - \bar I_{\mathrm{NQR}}\bigr)^2}
+                 {4 k(1 - k/p)\,M_\times(A)}.
+  \]
+  In particular, whenever $A$ is multiplicatively pseudorandom
+  ($M_\times(A) = O(k)$) and $\operatorname{Var}_{c \in NQR_p}(I(c)) = \Omega(1)$,
+  the second term gives $\|P_-(QR_p) e_A\|_2^2 = \Omega(1)$, breaking the
+  $O(p^{-1/2})$ pointwise integrality ceiling (audited at $65$ dps in
+  \texttt{verify\_barriers\_pd\_extra.py}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), expanding $\sum_{x \ne 0}(H_{QR_p} f)(x)\overline{\psi(x)}$ drops
+$y = 0$ (as $\psi \ne \chi$) and substitutes $x = yt$ for $y \ne 0$, giving
+$\frac{\tilde J(\chi, \overline{\psi})}{\sqrt{p}}\tilde f(\chi\psi)$.
+Setting $u = -t$ gives $\tilde J(\chi, \overline{\psi}) = \psi(-1)J(\chi, \overline{\psi})$
+of modulus $\sqrt{p}$, and $H_{QR_p}^2 = I$ on $\mathbf{1}^\perp$ forces
+$\tilde J(\chi, \overline{\psi})\tilde J(\chi, \chi\overline{\psi}) = +p$;
+the parallelogram law follows from
+$F_\pm(\psi) = \frac12\bigl(F(\psi) \pm \frac{\tilde J}{\sqrt{p}}F(\chi\psi)\bigr)$.
+
+For~(ii), every dilation $U_c$ ($c \in NQR_p$) anticommutes with $H_{QR_p}$,
+so $\langle f_+, U_c f_+\rangle = \langle f_-, U_c f_-\rangle = 0$ and
+$I(c) - \frac{k^2}{p} = \langle f, U_c f\rangle = 2 f_+(0) f_-(0) + 2\sum_{x\ne 0} f_+(x) f_-(cx)$.
+Since $I(c) = I(c^{-1})$, averaging $c$ and $c^{-1}$ in multiplicative
+Parseval gives
+\[
+  I(c) - \frac{k^2}{p}
+  = 2 f_+(0) f_-(0)
+    + \frac{2}{p-1}\sum_{\psi \in \widehat{\mathbb{F}_p^\times}}
+      \operatorname{Re}\bigl(F_+(\psi)\overline{F_-(\psi)}\bigr)\psi(c).
+\]
+Using $F_\pm(1) = -f_\pm(0)$ and
+$F_\pm(\chi) = \sqrt{p}(H_{QR_p} f_\pm)(0) = \pm\sqrt{p} f_\pm(0)$, the
+$\psi \in \{1, \chi\}$ terms together with $2 f_+(0) f_-(0)$ sum to
+$\frac{4p}{p-1} f_+(0) f_-(0)$ for $c \in NQR_p$. Averaging over $c \in NQR_p$
+kills all $\psi \notin \{1, \chi\}$, proving the mean identity. Moreover, for
+$\psi \notin \{1, \chi\}$, (i) implies
+$F_+(\chi\psi)\overline{F_-(\chi\psi)} = -F_+(\psi)\overline{F_-(\psi)}$,
+so the remaining Fourier sum vanishes identically on $QR_p$ and Parseval over
+$\mathbb{F}_p^\times$ yields the variance identity.
+
+For~(iii), multiplicative Parseval gives the exact orthogonal decomposition
+\[
+  \|f_-\|_2^2
+  = f_-(0)^2 + \frac{1}{p-1}\bigl(|F_-(1)|^2 + |F_-(\chi)|^2\bigr)
+    + \frac{1}{p-1}\sum_{\psi \notin \{1, \chi\}} |F_-(\psi)|^2
+  = \frac{2p}{p-1} f_-(0)^2 + \frac{1}{p-1}\sum_{\psi \notin \{1, \chi\}} |F_-(\psi)|^2.
+\]
+From $|f_+(0)| = \frac12|f(0) + (H_{QR_p} f)(0)| \le \frac12(1 + k/\sqrt{p})$,
+the first term of $\|f_-\|_2^2$ is bounded below by
+$\frac{p-1}{2p(1+k/\sqrt{p})^2}(\bar I_{\mathrm{NQR}} - k^2/p)^2$. For the
+second term, $(\operatorname{Re}(F_+(\psi)\overline{F_-(\psi)}))^2 \le |F_+(\psi)|^2 |F_-(\psi)|^2$
+and~(i) gives $|F_+(\psi)|^2 \le \frac12(|F(\psi)|^2 + |F(\chi\psi)|^2) \le M_\times(A)$.
+Dividing by $\|f\|_2^2 = k(1 - k/p)$ proves~(iii).
+\end{proof}
+
 By Theorem~\ref{thm:pd5}\textup{(a)}, fixing any $N$-dimensional subspace
 $V_+ \subset \1^\perp$ with orthonormal basis $\{\psi_\xi\}_{\xi=1}^N$
 eliminates the sign choices $s \in \{-1,+1\}^N$ of $\hat u_s = N^{-1/2}\sum_{\xi=1}^N s_\xi\psi_\xi$
@@ -832,6 +1004,165 @@ $P_+(\omega^2) g_1 = \frac{m-5}{4}(e_0 + e_\chi)$ and all identities in~(ii)
 follow immediately.
 \end{proof}
 
+\begin{proposition}[Sharp floor for affine Singer sign modulations in $\mathbb{T}^d$]
+\label{prop:singer_affine_mod}
+Let $D \subset \mathbb{Z}/m\mathbb{Z}$ ($m = q^2 + q + 1$) be a Singer
+difference set, $\mu \in [3, 4]$, and $k = \lfloor \sqrt{\mu m}\rfloor$.
+Let $t_1, \dots, t_d \in \mathbb{Z}/m\mathbb{Z}$ be shifts such that the
+points $\{(\xi t_1/m, \dots, \xi t_d/m)\}_{\xi \ne 0}$ equidistribute in
+$\mathbb{T}^d$ as $q \to \infty$ (with no short linear relations among the
+$t_j$), and let $s : \mathbb{R}^d \to \{-1, +1\}$ be a Riemann-integrable
+even function satisfying $s(u + e_j) = (-1)^{a_j} s(u)$ for a parity vector
+$a \in \mathbb{Z}^d$. Define the modulated pure phase
+\[
+  \omega_\xi
+  := s\!\left(\frac{\xi t_1}{m}, \dots, \frac{\xi t_d}{m}\right)
+     e\!\left(-\frac{\xi (a \cdot t)}{2m}\right) \omega_{D,\xi}
+  \qquad (\xi \ne 0).
+\]
+Then $\mathcal{D}_{\mathrm{bin}}(\omega^2) = O(m^{-1/2}) \to 0$ and
+\[
+  \liminf_{q \to \infty} \mathcal{D}_k(\omega)
+  \;\ge\; 2 - \frac{4\mu^{1/4}}{\pi}
+  \;\ge\; 2 - \frac{4\sqrt{2}}{\pi} \approx 0.199367
+  \;<\; 2 - \sqrt{\pi} \approx 0.227546,
+\]
+with equality achieved at $\mu = 4$ by the half-integer symmetric pair
+(Double-Singer).
+\end{proposition}
+
+\begin{proof}
+Because $s^2 \equiv 1$, we have
+$\omega_\xi^2 = e(-\xi(a\cdot t)/m)\omega_{D,\xi}^2$, so $h_2(\omega^2)$ is
+a translate of $h_2(\omega_D^2)$ and
+$\mathcal{D}_{\mathrm{bin}}(\omega^2) = O(m^{-1/2})$. By equidistribution and
+Riemann integrability, $h_1(\omega) = \sum_{r \in \mathbb{Z}^d} c_r \tilde{\mathbf{1}}_{D + r\cdot t} + o(1)$
+with $c_r = \int_{[0,1]^d} s(u)\cos(\pi(2r - a)\cdot u)\,du$. Since
+$|D| \sim \sqrt{m}$ and $\sqrt{\mu} \in [\sqrt{3}, 2]$, taking the top $k$
+entries collects one full translate ($r_1$) plus a fraction
+$w := \sqrt{\mu} - 1 \in [\sqrt{3} - 1, 1]$ of a second translate
+($r_2 \ne r_1$), giving
+\[
+  c_{r_1} + w c_{r_2}
+  \;\le\; I(v_1, v_2)
+  := \int_{[0,1]^d} \bigl|\cos(\pi v_1 \cdot u) + w \cos(\pi v_2 \cdot u)\bigr|\,du,
+  \qquad v_j := 2 r_j - a \in \mathbb{Z}^d,\quad v_1 \ne v_2.
+\]
+We exhaust the four cases:
+\begin{enumerate}
+\item[\rm(1)] $v_1 = -v_2 \ne 0$ (requiring some $a_j$ odd):
+  $I(v_1, -v_1) = (1 + w)\frac{2}{\pi} = \frac{2\sqrt{\mu}}{\pi}$, yielding
+  $\mathcal{D}_k \ge 2 - \frac{2}{\mu^{1/4}}\frac{2\sqrt{\mu}}{\pi} = 2 - \frac{4\mu^{1/4}}{\pi}$.
+\item[\rm(2)] $v_1 = 0, v_2 \ne 0$: since $w \le 1$,
+  $1 + w\cos(\pi v_2 \cdot u) \ge 0$, so
+  $I(0, v_2) = 1 < \frac{2\sqrt{3}}{\pi} \approx 1.10266$.
+\item[\rm(3)] $v_2 = 0, v_1 \ne 0$: the function
+  $g(w) := I(v_1, 0) - \frac{2(1+w)}{\pi} = \frac{2}{\pi}\sqrt{1 - w^2} + w\bigl(1 - \frac{2}{\pi}\arccos w\bigr) - \frac{2(1+w)}{\pi}$
+  is strictly convex on $[0, 1]$ ($g''(w) = \frac{2}{\pi\sqrt{1-w^2}} > 0$)
+  with $g(0) = 0$ and $g(1) = 1 - \frac{4}{\pi} < 0$, so $g(w) < 0$ on $(0, 1]$.
+\item[\rm(4)] $v_1 \ne \pm v_2$ and $v_1, v_2 \ne 0$: since
+  $v_1 \equiv v_2 \equiv a \pmod 2$, every coordinate of $v_1 \pm v_2$ is
+  even and not all vanish, so $\cos(\pi v_1 \cdot u)$ and
+  $\cos(\pi v_2 \cdot u)$ are orthogonal on $[0, 1]^d$ for every $d \ge 1$.
+  Cauchy--Schwarz yields
+  $I(v_1, v_2) \le \sqrt{\frac{1+w^2}{2}} < \frac{2(1+w)}{\pi}$ on
+  $w \in [\sqrt{3} - 1, 1]$ (because the convex quadratic
+  $(\pi^2 - 8)(1 + w^2) - 16 w$ is strictly negative at both endpoints,
+  certified in \texttt{verify\_barriers\_pd\_extra.py}). \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}[Barrier~\#15-$\varepsilon$: certified breaking of the uniform threshold $C_{\mathrm{PD}}$]
+\label{prop:barrier15_eps}
+Let $D \subset \mathbb{Z}/(3m)\mathbb{Z}$ ($m = (q^2 + q + 1)/3$,
+$q \equiv 1 \pmod 3$ prime) be a Singer difference set, $S = D \bmod m$, and
+let $\alpha_\xi = \arg \widehat{\mathbf{1}_S}(\xi)$ be its flat phase
+spectrum, so $X := h_2(e^{2i\alpha}) \xrightarrow{d} \mathrm{Bin}(3, \tfrac12)$
+standardized.
+\begin{enumerate}
+\item[\rm(i)] \emph{(Exact one-step linear gain vs.\ quadratic cost.)}
+  Writing the exact orthogonal decomposition
+  $\operatorname{sgn}(X) = \frac{\sqrt{3}}{2} X + \frac{1}{2} Y$
+  ($Y \in \{-1, +1\}$, $\mathbb{E}[XY] = 0$) and
+  $Z_\xi := m^{-1/2}\widehat{Y}(\xi) e^{-2i\alpha_\xi}$, the first-order
+  perturbation $\theta_\xi(\varepsilon) := \alpha_\xi + \varepsilon \operatorname{Im} Z_\xi$
+  satisfies
+  \[
+    \mathcal{D}_k(\theta(\varepsilon)) \le \frac12\varepsilon^2 + o(1),
+    \qquad
+    \mathcal{D}_{\mathrm{bin}}(\theta(\varepsilon)^2)
+    \le \frac14 - \frac{\sqrt{3}}{2}\varepsilon + O(\varepsilon^2).
+  \]
+\item[\rm(ii)] \emph{(Zero-float64 certified breaking of $C_{\mathrm{PD}}$ inside $\mu \in (3, 4)$.)}
+  There exist explicit dyadic phase vectors $\theta_\xi \in 2^{-16}\mathbb{Z}$
+  and subsets $S, T \subset \mathbb{Z}/m\mathbb{Z}$ certified without
+  floating-point arithmetic via $140$-bit integer-ball Bluestein FFT in
+  $65$-digit \texttt{mpmath.iv}
+  (\texttt{Erdos28/certificates/verify\_barriers\_pd\_extra.py}) satisfying
+  $\mathcal{J}_{\mathrm{PD}}(\omega; k) < C_{\mathrm{PD}} \approx 0.1351356455$:
+  \begin{itemize}
+  \item $q = 19$, $m = 127$, $k = 19$ ($\mu = 2.8425$):
+    $\mathcal{D}_k \le 0.0685894$, $\mathcal{D}_{\mathrm{bin}} \le 0.0651824$,
+    $\mathcal{J}_{\mathrm{PD}} \le 0.1337718 < C_{\mathrm{PD}}$ (margin $\ge 1.36 \times 10^{-3}$,
+    cross-checked by direct $O(m^2)$ \texttt{mpmath.iv});
+  \item $q = 31$, $m = 331$, $k = 31$ ($\mu = 2.9033$):
+    $\mathcal{D}_k \le 0.0561658$, $\mathcal{D}_{\mathrm{bin}} \le 0.0681860$,
+    $\mathcal{J}_{\mathrm{PD}} \le 0.1243518 < C_{\mathrm{PD}}$ (margin $\ge 1.07 \times 10^{-2}$,
+    cross-checked by direct $O(m^2)$ \texttt{mpmath.iv});
+  \item $q = 271$, $m = 24{,}571$, $k = 272$ ($\mu = 3.011029 \in (3, 4)$ strictly):
+    $\mathcal{D}_k \le 0.0557912$, $\mathcal{D}_{\mathrm{bin}} \le 0.0784670$,
+    $\mathcal{J}_{\mathrm{PD}} \le 0.1342582 < C_{\mathrm{PD}}$
+    (margin $\ge 8.77 \times 10^{-4}$, interval width $\approx 2.5 \times 10^{-33}$).
+  \end{itemize}
+\end{enumerate}
+In particular, the numerical wall $\mathcal{D}_k \gtrsim 2 - \sqrt{\pi} \approx 0.2275$,
+$\mathcal{J}_{\mathrm{PD}} \approx 0.40$ noted in
+Proposition~\ref{prop:paley_root_barrier} was an artifact of initializing in
+the random-set basin $\mathcal{A}(S_{\mathrm{rand}}) = 2 - \sqrt{\pi}$, and
+no $\mu$-independent lower bound $\mathcal{J}_{\mathrm{PD}}(\omega; k) > C_{\mathrm{PD}}$
+can hold on $\mathbb{T}^N_{\mathrm{sym}}$.
+\end{proposition}
+
+\begin{proposition}[Bilateral integrality pinch on $\operatorname{Var}(Z_S)$]
+\label{prop:bilateral_pinch}
+For every odd $m \ge 5$ and every subset $S \subset \mathbb{Z}/m\mathbb{Z}$
+of size $k$ with $\mu := k^2/m$ (with no hypothesis on $r_S$), integrality
+$\delta_S(h) \in \mathbb{Z}$ implies
+\[
+  \frac{1}{m}\sum_{\xi=1}^{m-1} Z_{S,\xi}^2
+  \;=\; 1 + v(\mu) - \frac{7}{k} + \frac{12}{k^2}
+        + \frac{1}{k^2}\sum_{h=1}^{m-1} (\delta_S(h) - 3)(\delta_S(h) - 4)
+  \;\ge\; 1 + v(\mu) - \frac{7}{k} + \frac{12}{k^2},
+\]
+where $v(\mu) := \frac{(\mu - 3)(4 - \mu)}{\mu}$ (verified in exact
+$\mathbb{Q}$-arithmetic in \texttt{verify\_barriers\_pd\_extra.py}). Combined
+with the upper bound of Corollary~\ref{cor:E2}, every base with
+$1 \le r_A \le 7$ has spectral variance pinched from both sides:
+$\operatorname{Var}(Z_A) = v(\mu) + O(m^{-1/2})$.
+\end{proposition}
+
+\begin{remark}[Shift to the $\mu$-dependent separation problem]
+\label{rem:mu_dependent_pd}
+Proposition~\ref{prop:bilateral_pinch} explains why Barrier~\#15-$\varepsilon$
+breaks the uniform ceiling $C_{\mathrm{PD}} = C_{\mathrm{PD}}(2\sqrt{3})$ near
+$\mu = 3$ (where $v(3) = 0$ permits flat spectra) while failing to break the
+$\mu$-dependent curve $C_{\mathrm{PD}}(\mu) = (1 - \rho(\mu))(3 + \rho(\mu))$
+(at $\mu = 3.0110$, $C_{\mathrm{PD}}(\mu) \approx 0.00722 \ll 0.1344$).
+Consequently, closing $R_{2,m} \ge 8$ via $\mathcal{J}_{\mathrm{PD}}$ requires
+establishing the $\mu$-dependent separation
+\[
+  \liminf_{m \to \infty} \min_{\omega \in \mathbb{T}^N_{\mathrm{sym}}}
+  \mathcal{J}_{\mathrm{PD}}\bigl(\omega; \lfloor\sqrt{\mu m}\rfloor\bigr)
+  \;>\; C_{\mathrm{PD}}(\mu)
+  \qquad (\forall\, \mu \in [3, 4]),
+\]
+where at $\mu = 2\sqrt{3}$ every $0$-$1$ subset pays
+$\operatorname{Var}(Z_S) \ge 7 - 4\sqrt{3}$, while at $\mu = 3$
+Theorem~\ref{thm:pd4}{\rm(b)} and Theorem~\ref{thm:pd5_universal} rule out
+exact zeros at finite prime $m$ but do not yet rule out
+$\liminf_{m\to\infty} \min_\omega \mathcal{J}_{\mathrm{PD}}(\omega; \lfloor\sqrt{3m}\rfloor) = 0$.
+\end{remark}
+
 \section{Explicit witnesses and the thresholds \texorpdfstring{$m_0\ge186$}{m0>=186} and \texorpdfstring{$m_0^{\mathrm{prime}}\ge152$}{m0prime>=152}}
 \label{sec:witnesses}
 
@@ -918,7 +1249,7 @@ Any assertion ``$R_m\ge8$ for all $m\ge m_0$'' requires $m_0\ge186$; restricted 
 \label{rem:scale}
 Even at $m=185$, $k=26$, Corollary~\ref{cor:norm} permits $|S_4|\le 3k-3=75$ ($40.5\%$ of $\Z/185\Z$; actual $|S_4|=36$), and at $m=151$, $k=26$, $|S_4|\le75$ ($49.7\%$, with $\mu=4.4768>4$). The relative fluctuation scale $3\sqrt{\mu/m}$ falls below $5\%$ only for $m\ge3600\mu$ (i.e.\ $m\ge12600$ at $\mu=7/2$, $m>13150$ at the $m=185$ density $\mu=676/185$, and safely $m\ge14400$ for $\mu\le4$). Thus all witnesses up to $m=185$ remain pre-asymptotic and establish only empirical lower bounds on $m_0$.
 
-Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le5000$, only $p\in\{7,11,19,37,53,61,103,151\}$ satisfy $1\le r_A\le7$; for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,345]$, $1479/1497$ cyclic subgroups with $|H|\ge4$ and $\le64$ orbits are proved UNSAT exhaustively (the remaining $18$ hitting the $20\times10^6$--$60\times10^6$ node limit with at least $4$ bad orbits); and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT.
+Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le5000$, only $p\in\{7,11,19,37,53,61,103,151\}$ satisfy $1\le r_A\le7$; for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,345]$, $1479/1497$ cyclic subgroups with $|H|\ge4$ and $\le64$ orbits are proved UNSAT exhaustively (the remaining $18$ hitting the $20\times10^6$--$60\times10^6$ node limit with at least $4$ bad orbits); and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT. Exact CP-SAT exclusion (\texttt{verify\_barriers\_pd\_extra.py} \texttt{--cpsat}) covers $123/123$ multiplicative subgroups in even moduli $m\in[186,300]$ ($-1\notin H$, $7\le|H|\le30$, $L\le26$, $0$ timeouts), the smaller subgroups ($4\le|H|\le8$) in $m\in\{186,189,190,192,195,196,198,200,201,203,205,209\}$, and $3/3$ lifts $2m'$ of the exact $R_{m'}=6$ witnesses ($103\to206$, $127\to254$, $133\to266$).
 \end{remark}
 
 \begin{remark}[Finite-size $\mathcal{J}_{\mathrm{PD}}$ diagnostics on the witnesses]
