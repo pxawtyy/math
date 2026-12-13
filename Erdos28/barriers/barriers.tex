@@ -441,6 +441,72 @@ and $|A\cap(c\cdot A)| - k^2/m = \langle f, U_c f\rangle = \langle f_+, U_c f_-\
 If $f_- = 0$, then $k^2/m \in \Z$, impossible for prime $m$ and $0 < k < m$.
 \end{proof}
 
+\begin{theorem}[Universal prime impossibility and composite tightness for $D_{\mathrm{bin}}(\omega^2)=0$]
+\label{thm:pd5_universal}
+Let $m \ge 3$ be odd, $N = (m-1)/2$, $\omega \in \mathbb{T}^N_{\mathrm{sym}}$, and
+$h_2(\omega^2)(x) := \frac{1}{\sqrt{m}}\sum_{\xi\ne 0}\omega_\xi^2 e^{2\pi i x\xi/m}$.
+Suppose $D_{\mathrm{bin}}(\omega^2) = 0$ is realized by a nontrivial subset
+$T \subset \mathbb{Z}/m\mathbb{Z}$ ($1 < |T| < m - 1$) and that there exists a
+nonempty proper subset $A \subset \mathbb{Z}/m\mathbb{Z}$ ($1 \le |A| = k \le m - 1$)
+with $\mathbf{1}_A - \frac{k}{m} \in V_+(\omega^2) \cup V_-(\omega^2)$
+(with no flatness assumption on $A$ and no restriction $1 \le r_A \le 7$).
+\begin{enumerate}
+\item[\rm(i)] \emph{(Square-order and divisibility criterion.)}
+  $T$ is necessarily a cyclic $(m, |T|, \lambda_T)$-difference set of order
+  $n_T := |T| - \lambda_T = \frac{|T|(m - |T|)}{m - 1}$. Replacing $T$ by $T^c$
+  if necessary to absorb signs, the eigenvalue equation
+  $H_{\omega^2}(\mathbf{1}_A - k/m) = \mathbf{1}_A - k/m$ is equivalent
+  pointwise to
+  \begin{equation}\label{eq:pd5_incidence}
+    |(A + x) \cap T|
+    = \frac{k(|T| - \sqrt{n_T})}{m} + \sqrt{n_T}\,\mathbf{1}_A(x)
+    \qquad (\forall\, x \in \mathbb{Z}/m\mathbb{Z}).
+  \end{equation}
+  In particular, $n_T = s^2$ is a perfect square ($s \in \mathbb{Z}_{\ge 2}$)
+  and $m \mid k(|T| - s)$ (or $m \mid k(|T| + s)$ for the opposite sign).
+\item[\rm(ii)] \emph{(Universal prime impossibility.)}
+  If $m$ is an odd prime, no nontrivial pair $(A, T)$ satisfies
+  $D_{\mathrm{bin}}(\omega^2) = 0$ with
+  $\mathbf{1}_A - k/m \in V_+(\omega^2) \cup V_-(\omega^2)$.
+\item[\rm(iii)] \emph{(Sharpness at composite moduli.)}
+  Primality is strictly necessary, even for Paley-type parameters
+  $|T| = (m \pm 1)/2$:
+  \begin{itemize}
+  \item \emph{Baer subplane family ($m = s^4 + s^2 + 1 = (s^2-s+1)(s^2+s+1)$, $s$ a prime power):}
+    the Singer difference set $T$ of $\mathrm{PG}(2, s^2)$ ($|T| = s^2 + 1$,
+    $n_T = s^2$) satisfies~\eqref{eq:pd5_incidence} for the unique cyclic Baer
+    coset $A = c + (s^2 - s + 1)\mathbb{Z}/m\mathbb{Z}$ with
+    $2c \equiv c_0 \pmod{s^2 - s + 1}$ (where $c_0 + (s^2 - s + 1)\mathbb{Z}/m\mathbb{Z}$
+    is the unique coset meeting $T$ in $s + 1$ points), as well as
+    non-subgroup solutions with everywhere nonvanishing DFT (e.g.\ at $m = 21$,
+    $T = \{0,1,4,14,16\}$, $A = \{0,1,2,7,14,15,20\}$).
+  \item \emph{Twin-prime family ($m = p(p+2)$, $p$ and $p+2$ odd primes):}
+    the Stanton--Sprott difference set $T_{\mathrm{SS}}$ has square order
+    $n_T = \bigl(\frac{p+1}{2}\bigr)^2$, admitting exact eigenspace solutions
+    via $p\mathbb{Z}/m\mathbb{Z}$ and $(p+2)\mathbb{Z}/m\mathbb{Z}$, as well as
+    nonvanishing-DFT solutions (e.g.\ at $m = 15$,
+    $T' = -T_{\mathrm{SS}} = \{0,5,7,10,11,13,14\}$, $A = \{0,1,2,3,6\}$
+    giving $|(A+x)\cap T'| = 3 - 2\mathbf{1}_A(x)$).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$D_{\mathrm{bin}}(\omega^2) = 0$ holds if and only if
+$h_2(\omega^2) = \pm (\mathbf{1}_T - |T|/m)/\sqrt{n_T/m}$. Since
+$|\widehat{h_2}(\xi)| = \sqrt{m}$ is constant for $\xi \ne 0$,
+$|\widehat{\mathbf{1}_T}(\xi)| = \sqrt{n_T}$ is constant, so $T$ is a cyclic
+difference set. Substituting
+$(H_{\omega^2}(\mathbf{1}_A - k/m))(x) = \pm n_T^{-1/2}(|(A+x)\cap T| - k|T|/m)$
+(absorbing the sign by replacing $T$ with $T^c$ if needed) yields~\eqref{eq:pd5_incidence}.
+Since the left-hand side is integer-valued and $\mathbf{1}_A$ takes both $0$
+and $1$, we obtain $\sqrt{n_T} = s \in \mathbb{Z}_{\ge 1}$ and
+$m \mid k(|T| - s)$. If $m$ is an odd prime and $1 \le k \le m - 1$, then
+$m \mid (|T| - s)$; because $1 < |T| < m - 1$ and $1 \le s < m$, this forces
+$|T| = s$, and substituting into $|T|(m - |T|) = s^2(m - 1)$ gives
+$s(m - s) = s^2(m - 1) \implies s = 1 = |T|$, contradiction.
+\end{proof}
+
 By Theorem~\ref{thm:pd5}\textup{(a)}, fixing any $N$-dimensional subspace
 $V_+ \subset \1^\perp$ with orthonormal basis $\{\psi_\xi\}_{\xi=1}^N$
 eliminates the sign choices $s \in \{-1,+1\}^N$ of $\hat u_s = N^{-1/2}\sum_{\xi=1}^N s_\xi\psi_\xi$
@@ -532,6 +598,77 @@ $\mathbb{E}[e^{\mu|\cos\phi|}] \le \frac2\pi e^\mu\int_0^\infty e^{-\frac{4\mu}{
 and setting $\mu = \frac{1}{2(1-t)}$ gives~\eqref{eq:pd6_hankel}.
 \end{proof}
 
+\begin{lemma}[Third-order concavity of $\log I_0$ and sharp quadratic majorant]
+\label{lem:bessel_log_d3}
+Let $L(x) := \log I_0(x)$ on $(0, \infty)$. Then $L'''(x) < 0$ for every
+$x > 0$. Consequently:
+\begin{enumerate}
+\item[\rm(i)] $y \mapsto L(\sqrt{y})$ is strictly concave on $(0, \infty)$;
+\item[\rm(ii)] for every $c > 0$ and $R > 0$, the quadratic
+  $Q_{c,R}(z) := b z + a z^2$ determined by $Q_{c,R}(0) = 0$,
+  $Q_{c,R}(R) = L(cR)$, and $Q'_{c,R}(R) = c L'(cR)$ satisfies
+  $a = (cR L'(cR) - L(cR))/R^2 > 0$ and $L(cz) \le Q_{c,R}(z)$ for all
+  $z \ge 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $r(x) := L'(x) = I_1(x)/I_0(x) > 0$, which solves the Riccati equation
+$r' = 1 - r/x - r^2$. As $x \to 0^+$, $r''(x) = -\frac{3}{8}x + O(x^3) < 0$.
+If $x_0 > 0$ were the smallest zero of $r''$, then $r'''(x_0) \ge 0$ and
+$r''(x_0) = r/x_0^2 - r'/x_0 - 2rr' = 0$ gives
+$r'(x_0) = r / (x_0(1 + 2x_0 r))$. Differentiating $r''$ at $x_0$ yields
+\[
+  r'''(x_0) = \frac{2r'}{x_0^2} - \frac{2r}{x_0^3} - 2(r')^2
+  = -\frac{2r^2(3 + 4x_0 r)}{x_0^2(1 + 2x_0 r)^2} < 0,
+\]
+contradiction. Hence $L'''(x) = r''(x) < 0$ on $(0, \infty)$. For~(i),
+$\frac{d}{dx}[x L''(x) - L'(x)] = x L'''(x) < 0$ with limit $0$ as
+$x \to 0^+$, so $\frac{d^2}{dy^2} L(\sqrt{y}) = \frac{x L''(x) - L'(x)}{4x^3} < 0$.
+For~(ii), $g(z) := L(cz) - Q_{c,R}(z)$ satisfies $g(0) = g(R) = g'(R) = 0$ and
+$g''' < 0$, so by Rolle's theorem $g''$ changes sign once (from $+$ to $-$) on
+$(0, R)$, forcing $g \le 0$ on $[0, \infty)$.
+\end{proof}
+
+\begin{proposition}[Complementary Bessel--Riccati concentration for $D_{\mathrm{bin}}$ and $H_{\beta(S_6^*)}$]
+\label{prop:pd6_sharp}
+Let $t_{\mathrm{crit}} := \frac{\sqrt{6}+\sqrt{2}}{4} \approx 0.965926$ and
+$V_{\max} := 7 - 4\sqrt{3} \approx 0.071797$.
+\begin{enumerate}
+\item[\rm(i)] \emph{(Random torus bound for $D_{\mathrm{bin}}(\omega^2)$.)}
+  For every fixed unit vector $u_T \in \mathbb{R}^m$ with $\sum_x u_T(x) = 0$,
+  \[
+    \Pr_{\omega \in \mathbb{T}^N}\!\bigl(\langle u_T, h_2(\omega^2)\rangle \ge t_{\mathrm{crit}}\bigr)
+    \le \Bigl(\inf_{c > 0} e^{-c t_{\mathrm{crit}}} I_0(c)\Bigr)^N
+    \le (0.173214815)^N = (0.416190839)^{m-1},
+  \]
+  certified in $40$-digit \texttt{mpmath.iv} in
+  \texttt{verify\_clipped\_kurtosis\_iv.py}, beating the union bound over all
+  $2^m$ subsets $T$ for every odd $m \ge 5$ (complementing
+  Theorem~\ref{thm:pd6}{\rm(b)}, where the absolute value $|\cos\phi_\xi|$
+  keeps the exact Cram\'er--Bessel base at $0.588583 > 1/2$).
+\item[\rm(ii)] \emph{(Random Hankel involution with bounded spectral variance and superexponential $H_{\beta(S_6^*)}$ alignment.)}
+  For any zero-mean unit vector $v \in \mathbb{R}^m$ whose normalized spectrum
+  $z_\xi := N|\hat v(\xi)|^2$ satisfies $\frac{1}{N}\sum_{\xi=1}^N z_\xi^2 \le 1 + V$,
+  Lemma~\ref{lem:bessel_log_d3}{\rm(ii)} (at $R = 1 + V$) gives
+  \[
+    \Pr_{\beta \in \mathbb{T}^N}\!\bigl(\langle H_\beta v, v\rangle \ge t\bigr)
+    \le \exp\!\left(N\inf_{c > 0}\left[\frac{\log I_0(c(1 + V))}{1 + V} - ct\right]\right).
+  \]
+  Moreover, for every $A \subset \mathbb{Z}/m\mathbb{Z}$ ($|A| = k$) with
+  $1 \le r_A \le 7$ and $T = S_6^*$, the pointwise bound
+  $|a e^{i\theta} - b|^2 \ge \frac12 b^2(1 - \cos\theta)$ yields
+  \[
+    1 - \frac{\langle H_{\beta(S_6^*)} v_A, v_A\rangle}{\|v_A\|^2}
+    \le \frac{2\sqrt{13}}{\sqrt{k}}\,\frac{m}{m - k} = O(m^{-1/4}),
+  \]
+  so for $V \le V_{\max}$ the random-Hankel alignment probability decays
+  superexponentially as
+  $\exp\bigl(-\frac{1}{16(1 + V_{\max})} m\log m + O(m)\bigr)
+  = \exp\bigl(-\frac{2+\sqrt{3}}{64} m\log m + O(m)\bigr) \ll 2^{-m}\binom{m}{k}^{-1}$.
+\end{enumerate}
+\end{proposition}
+
 \begin{remark}[Four-wave kurtosis inversion and the $L^2 \not\Rightarrow L^4$ boundary]
 \label{rem:4w_inversion}
 For an admissible basis $A$ with $1 \le r_A \le 7$ and $\mu \in [3,4]$, H\"older's
@@ -550,6 +687,38 @@ fluctuations $Z_\xi - 1$: indeed $A_{133}$ already exhibits
 $(\kappa_4(h_1), \kappa_4(h_2)) = (+1.053, -1.194)$, whereas $A_{185}$ has
 $(+1.977, +0.273)$.
 \end{remark}
+
+\begin{proposition}[Exact Hankel sum--difference duality and $L^2$-transferred clipped kurtosis]
+\label{prop:hankel_duality_clip}
+\begin{enumerate}
+\item[\rm(i)] For every $A \subset \mathbb{Z}/m\mathbb{Z}$ ($|A| = k$) with
+  $k\sqrt{m}$-normalized sum and difference fluctuations
+  $\tilde r_A^{\,\mathrm{raw}} := (r_A - k^2/m)/(k\sqrt{m})$ and
+  $\tilde \delta_A^{\,\mathrm{raw}} := (\delta_A - k^2/m)/(k\sqrt{m})$,
+  the Hankel involution $H_{\omega^2}$ ($\omega_\xi = \widehat{\mathbf{1}_A}(\xi)/|\widehat{\mathbf{1}_A}(\xi)|$)
+  satisfies
+  \[
+    H_{\omega^2}(\mathbf{1}_A - k/m) = \mathbf{1}_A - k/m,
+    \qquad
+    H_{\omega^2}(\tilde r_A^{\,\mathrm{raw}}) = \tilde \delta_A^{\,\mathrm{raw}},
+    \qquad
+    H_{\omega^2}(\tilde \delta_A^{\,\mathrm{raw}}) = \tilde r_A^{\,\mathrm{raw}},
+  \]
+  and analogously on $\mathbb{Z}/N\mathbb{Z}$ for $B * B = K_0(\lambda + X)$
+  and $B \star B = K_0(\lambda + D)$ under $H_{\omega_B^2}$.
+\item[\rm(ii)] For $M = 2$, the $1$-Lipschitz clipping map
+  $\mathrm{clip}_2(x) := \max(-2, \min(2, x))$ satisfies
+  $\|\mathrm{clip}_2(h_2(\omega^2)) - \tilde r_A\|_2 \le \|h_2(\omega^2) - \tilde r_A\|_2 + O(m^{-1/2})$
+  for every $A \subset \mathbb{Z}/m\mathbb{Z}$ with $1 \le r_A \le 7$ (since
+  $|\tilde r_A| \le \sqrt{3} < 2$ outside $2A$). By convex duality over the
+  full $(\mu, V)$ region $\mu \in [3, 4]$, $0 \le V \le 7 - \mu - 12/\mu$
+  (certified in $40$-digit \texttt{mpmath.iv} in
+  \texttt{verify\_clipped\_kurtosis\_iv.py}), both the uncentered and centered
+  fourth cumulants of $\mathrm{clip}_2(h_2(\omega^2))$ remain strictly
+  negative as $m \to \infty$, restoring uniform negativity on all witnesses
+  (in particular $A_{185}$: $+0.2732 \mapsto -0.8651$ uncentered, $-0.8502$ centered, with $\kappa_4=\mu_4-3\mu_2^2$ in both cases).
+\end{enumerate}
+\end{proposition}
 
 \section{Explicit witnesses and the thresholds \texorpdfstring{$m_0\ge186$}{m0>=186} and \texorpdfstring{$m_0^{\mathrm{prime}}\ge152$}{m0prime>=152}}
 \label{sec:witnesses}
