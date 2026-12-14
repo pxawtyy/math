@@ -1249,7 +1249,7 @@ Any assertion ``$R_m\ge8$ for all $m\ge m_0$'' requires $m_0\ge186$; restricted 
 \label{rem:scale}
 Even at $m=185$, $k=26$, Corollary~\ref{cor:norm} permits $|S_4|\le 3k-3=75$ ($40.5\%$ of $\Z/185\Z$; actual $|S_4|=36$), and at $m=151$, $k=26$, $|S_4|\le75$ ($49.7\%$, with $\mu=4.4768>4$). The relative fluctuation scale $3\sqrt{\mu/m}$ falls below $5\%$ only for $m\ge3600\mu$ (i.e.\ $m\ge12600$ at $\mu=7/2$, $m>13150$ at the $m=185$ density $\mu=676/185$, and safely $m\ge14400$ for $\mu\le4$). Thus all witnesses up to $m=185$ remain pre-asymptotic and establish only empirical lower bounds on $m_0$.
 
-Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le5000$, only $p\in\{7,11,19,37,53,61,103,151\}$ satisfy $1\le r_A\le7$; for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,345]$, $1479/1497$ cyclic subgroups with $|H|\ge4$ and $\le64$ orbits are proved UNSAT exhaustively (the remaining $18$ hitting the $20\times10^6$--$60\times10^6$ node limit with at least $4$ bad orbits); and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT. Exact CP-SAT exclusion (\texttt{verify\_barriers\_pd\_extra.py} \texttt{--cpsat}) covers $123/123$ multiplicative subgroups in even moduli $m\in[186,300]$ ($-1\notin H$, $7\le|H|\le30$, $L\le26$, $0$ timeouts), the smaller subgroups ($4\le|H|\le8$) in $m\in\{186,189,190,192,195,196,198,200,201,203,205,209\}$, and $3/3$ lifts $2m'$ of the exact $R_{m'}=6$ witnesses ($103\to206$, $127\to254$, $133\to266$).
+Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le500{,}000$ ($8{,}326$ subgroups), only $p\in\{7,11,19,23,37,53,61,103,151\}$ satisfy $1\le r_A\le7$ (with $d\le6$ closed analytically via the $r$-coset Diophantine equation, $r=2$ cosets scanned to $p\le50{,}000$, and $r=3$ cosets to $p\le3{,}000$, all solutions having $p\le71$); for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,345]$, $1479/1497$ cyclic subgroups with $|H|\ge4$ and $\le64$ orbits are proved UNSAT exhaustively (the remaining $18$ hitting the $20\times10^6$--$60\times10^6$ node limit with at least $4$ bad orbits); and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT. Exact CP-SAT exclusion (\texttt{verify\_barriers\_pd\_extra.py} \texttt{--cpsat}) covers $123/123$ multiplicative subgroups in even moduli $m\in[186,300]$ ($-1\notin H$, $7\le|H|\le30$, $L\le26$, $0$ timeouts), the smaller subgroups ($4\le|H|\le8$) in $m\in\{186,189,190,192,195,196,198,200,201,203,205,209\}$, and $3/3$ lifts $2m'$ of the exact $R_{m'}=6$ witnesses ($103\to206$, $127\to254$, $133\to266$).
 \end{remark}
 
 \begin{remark}[Finite-size $\mathcal{J}_{\mathrm{PD}}$ diagnostics on the witnesses]
@@ -1867,6 +1867,70 @@ $(K_4' f)(u) := \sqrt{2/p}\sum_v (\1_{C_1}-\1_{C_3})(u+v)f(v)$. Then:
   for all $c \in C_2$, while $\|H_{C_0} + H_{C_j}\|_{\mathrm{op}} = 2\sqrt{2/3} - O(p^{-1/2})$
   for $j \in \{1, 3\}$ forces $|\rho_c(A)| \le \sqrt{2/3} + O(\|P_-(Q_4)e_A\|)$
   for all $c \in C_1 \cup C_3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Hyperbolic Uncertainty, Universal $(1/4, 1/2)$ Confinement, and Leptokurtic $L^4$ Explosion of $H_{\omega_A^2}(\tilde{\1}_{D_4})$]
+\label{thm:hyperbolic_hankel_l4}
+Let $A \subset \Z/m\Z$ ($m$ odd) be a basis with $1 \le r_A \le 7$ and
+$\mu = |A|^2/m \in (3, 4)$, $v := (\mu-3)(4-\mu)/\mu$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Hyperbolic uncertainty and $3.15\times$ tighter $V_{S_6^*}$ floor):}
+  Eliminating $T_3(D_4)$ between Lemma~\ref{lem:quartic_sqrt} and
+  Theorem~\ref{thm:s6_d4_duality}{\rm(ii)} yields
+  \[
+    (1 + v)^2 V_{S_6^*} \;\ge\; v^2 V_{D_4} + \frac{2v^2}{\mathcal{A}(A)} - 4v - O(m^{-1/2}),
+  \]
+  strictly dominating Theorem~\ref{thm:quartic_pd1_uncertainty} (by
+  $2(4\mathcal{A}-v)^2/\mathcal{A} \ge 0$), raising the $V_{D_4}=0$ floor to
+  $V_{S_6^*} \ge 0.222011$ and forcing $V_{S_6^*} > v_{\max}$ for all
+  $V_{D_4} > 42.365$ ($3.15\times$ sharper than $133.263$).
+\item[\textup{(b)}] \emph{(Two-step Hankel transfer and universal $(1/4, 1/2)$ confinement for arbitrary $T$):}
+  Using $\langle u_1, u_3\rangle = \rho_S^*\langle H_{\omega^2}e_S, e_S\rangle$,
+  Theorem~\ref{thm:variance_parity_spherical}{\rm(ii)} tightens to a $2$-step
+  spherical inequality ($+26.4\%$ to $+241.2\%$ gain on lower bounds). For any
+  basis $1 \le r_A \le 7$, $H_{\omega_A^2} e_A = +e_A$ forces
+  $|\operatorname{Corr}(\1_{S_6^*}, \1_T)| \ge \frac{1-v(\mu)}{1+v(\mu)} - O(m^{-1/4}) \ge \frac{\sqrt{3}}{2} - O(m^{-1/4})$
+  for \emph{every} $2$-means optimizer $T$ (with no $\|H_T\|_{\mathrm{op}}=1$
+  or $V_{D_4}$ assumption), strictly confining $p_T \in [p_{\mathrm{lo}}(\mu), p_{\mathrm{hi}}(\mu)] \subset (1/4, 1/2)$
+  throughout $(3, 4)$ and bounding $|T \triangle S_6^*|/m \le 0.06894$.
+\item[\textup{(c)}] \emph{(Leptokurtic $L^4$ explosion of $H_{\omega_A^2}(\tilde{\1}_{D_4})$):}
+  Whenever $\mathcal{D}_{\mathrm{bin}}(\omega_A^2) = 0$ ($h_2 = \tilde{\1}_T$),
+  \[
+    \bigl\|H_T(\tilde{\1}_{D_4})\bigr\|_{L^4}^4
+    \;\ge\; \frac{3\mu^4 - 30\mu^3 + 127\mu^2 - 256\mu + 208}{(\mu-3)(4-\mu)(\mu-2)^2} - O(m^{-1/4})
+    \;\ge\; \frac{107}{4} + \frac{103\sqrt{3}}{6} \;\approx\; 56.483539
+  \]
+  (with $\sim \frac{16}{(\mu-3)(4-\mu)}$ at both corners, remaining
+  $\Omega(\frac{(1-2\sqrt{\eta})^4}{(\mu-3)(4-\mu)})$ for every
+  $\mathcal{D}_{\mathrm{bin}} = \eta(1-\rho^2)$ with $\eta < 1/4$), in sharp
+  contrast to $\mathbb{E}_\beta[\|H_\beta(\tilde{\1}_{D_4})\|_4^4] = 3 - \frac{3(1+V_{D_4})}{2N} < 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete Classification of Prime Cyclic Difference Sets in {$[1/4, 1/2]$}, Barrier~\#18, and $h=2$ Rademacher Identity]
+\label{thm:prime_diff_classification_b18}
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(SIC-POVM $4\times 4$ blocks for $Q_4$ and $Q_4\cup\{0\}$):}
+  In Mellin space $\widehat{\F_p^\times}$, both $H_{Q_4}$ ($p = 4x^2+1$) and
+  $H_{Q_4\cup\{0\}}$ ($p = 4x^2+9$) decompose into $4\times 4$ SIC-POVM blocks,
+  yielding the bilateral coset multiplicative-energy floor
+  $\|P_-(Q_4)e_A\|_2^2 \ge \frac{(|(E_1+E_2+E_3) - \frac{1}{3}E_0| - p^{-1/2}E_0)_+^2}{324 M_\times(A) E_0(A) k(1-k/p)}$.
+\item[\textup{(b)}] \emph{(Computer-free Gauss-cubic rigidity for Hall's sextic set $T_{\mathrm{Hall}}$):}
+  For $p = 4x^2 + 27$ ($p_T = 1/2$), Gauss's cubic gives exact cubics
+  $P_1, P_2 \in \Z[p,t]$ with perfect-square discriminants, proving via exact
+  Sturm chains over $\mathbb{Q}[x]$ ($\forall x \ge 1$) that
+  $\|P_-(T_{\mathrm{Hall}})e_A\|_2^2 \ge \frac{1}{4}(|\rho_c(A)| - \frac{1}{\sqrt{2}})_+^2 - O(p^{-1/2})$
+  on $2/3$ of $\F_p^\times$.
+\item[\textup{(c)}] \emph{(Barrier~\#18: Bourgain--Paley equivalence at scale $\sqrt{p}$ and $h=2$ Rademacher identity):}
+  For $QR_p$ ($p \equiv 1\pmod 4$), separating $I_\pm(c) = |A\cap cA| \pm |A\cap(-cA)|$
+  splits Theorem~\ref{thm:paley_mellin_jacobi}{\rm(iii)} into independent
+  even/odd floors, whereas proving $\|P_-(QR_p)e_A\|_2^2 \ge c > 0$ at
+  $|A| \sim 2\sqrt{p}$ without $1 \le r_A \le 7$ is equivalent to the open
+  Bourgain--Paley clique/subgroup problem at scale $\sqrt{p}$ (Barrier~\#18).
+  Finally, under random signs $\varepsilon \in \{\pm 1\}^A$, every basis
+  $1 \le r_A \le 7$ obeys $\kappa_4(r_{A,\varepsilon}) = 12\operatorname{Var}(r_A) - 16\mu \le -\frac{32}{3} < 0$
+  (vs.\ $+8\mu > 0$ for random sets).
 \end{enumerate}
 \end{theorem}
 
