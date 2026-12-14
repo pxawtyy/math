@@ -1646,6 +1646,44 @@ feasibility boundary and the empirical scaling of Barrier~\#6.
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Baer Subplane $\mu \to 4^+$ Exactness, Exclusion for $1 \le r_A \le 7$, and PD6 Bessel--Riccati Phase Transition]
+\label{thm:pd6_phase_transition}
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Baer subplane exactness in $\mu \to 4^+$ and unconditional exclusion for $1 \le r_A \le 7$):}
+In Theorem~\ref{thm:pd5_universal}{\rm(iii)}, for $m = s^4 + s^2 + 1 = (s^2-s+1)(s^2+s+1)$
+($s$ a prime power) and $H_+ := (s^2 - s + 1)\Z/m\Z$ ($|H_+| = s^2 + s + 1$),
+let $c_0 + H_+$ be the unique coset meeting $T_{\mathrm{Baer}}$ in $s + 1$ points.
+For any $c_1$ with $2c_1 \not\equiv c_0 \pmod{s^2 - s + 1}$, the $2$-coset union
+$A := (c_1 + H_+) \sqcup (c_0 - c_1 + H_+)$ has $|A| = 2(s^2 + s + 1)$
+($\mu = 4 + \frac{8}{s} + O(s^{-2}) \to 4^+$) and satisfies
+$H_{T_{\mathrm{Baer}}} e_A \equiv +e_A$ identically, completing the composite
+sharpness picture in $\mu \to 4$ alongside Stanton--Sprott and $\F_{r^2}$.
+Conversely, since $p_T = m^{-1/2} + O(m^{-1}) \to 0$, Theorem~\ref{thm:pt_density_ceiling}{\rm(b)}
+unconditionally excludes every basis $1 \le r_A \le 7$ against $T_{\mathrm{Baer}}$
+with $\|P_-(T_{\mathrm{Baer}}) e_A\|_2^2 \ge \frac{1}{2} - O(m^{-1/4})$.
+\item[\textup{(b)}] \emph{(Exact Bessel--Riccati phase-transition curve $t_*(V)$ and breaking of the $2^m$ barrier under $V_{D_4} = 0$):}
+In the random Hankel geometry $H_\beta$ of Theorem~\ref{thm:pd6}{\rm(b)} and
+Proposition~\ref{prop:pd6_sharp}, the coupling
+$\langle H_\beta e_S, e_S\rangle \ge 2 X_S(V_+(\beta))^2 - 1$ gives a
+Bessel--Riccati per-bit base of $0.594755041$ ($V = 0$) and $0.615821164$
+($V = V_{\max} = 7 - 4\sqrt{3}$) at $X_S = \cos(\pi/12)$, consolidating
+Theorem~\ref{thm:pd6}{\rm(b)} under the classical PD1 ceiling. The exact
+phase-transition threshold $t_*(V) = I_1(x_*)/I_0(x_*)$ where the per-bit base
+crosses $\frac{1}{2}$ (defeating the $2^m\binom{m}{k}$ union bound using
+$\mathcal{D}_k$ \emph{alone}, without $\mathcal{D}_{\mathrm{bin}}$) is given by
+\[
+  x_*\,\frac{I_1(x_*)}{I_0(x_*)} - \ln I_0(x_*) \;=\; (1 + V)\ln 4,
+\]
+yielding $t_*(0) = 0.930383608362$ ($\mathcal{D}_k^*(0) = 0.035116488$) and
+$t_*(V_{\max}) = 0.942560465057$ ($\mathcal{D}_k^*(V_{\max}) = 0.028928989$).
+Combined with Theorem~\ref{thm:quartic_pd1_uncertainty}
+($\mathcal{D}_k(\omega_A) \le 0.027568 < 0.028929$ whenever $V_{D_4} = 0$, and
+$\le 0.021171$ for Paley $D_4 = QR_p$), this breaks the $2^m$ barrier of
+Theorem~\ref{thm:pd6}{\rm(b)} using $\mathcal{D}_k$ alone throughout the regime
+$V_{D_4} = 0$ (and up to $V_{D_4} \le 0.40$).
+\end{enumerate}
+\end{theorem}
+
 \section{Reproducibility}\label{sec:repro}
 
 The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, audits every witness in Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, and $R_{127}=R_{133}=6$), checks the finite configurations behind Table~\ref{tab:barriers}, and verifies the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale} and the $40$-digit \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4, and \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py} audits Theorems~\ref{thm:variance_parity_spherical} and~\ref{thm:paley_additive_energy} and Lemma~\ref{lem:prime_nonsquare_kfree} at $55$~dps without \texttt{float64}.
