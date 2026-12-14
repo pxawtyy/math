@@ -887,7 +887,7 @@ on $[16,160]$ ($B=80, r=0.22, M=10^8$).
 Hence $\Delta(\tau) > 0$ for all $\tau > 0$, completing the proof.
 \end{proof}
 
-\begin{theorem}[Universal Non-Spherical PSD Ceiling $f_K(0) \le 2 - \frac{1}{2\pi} < 2$]
+\begin{theorem}[Universal Non-Spherical PSD Ceiling $f_K(0) \le 2 - \frac{3}{2\pi} < 1.52254 < 2$]
 \label{thm:nonspherical_psd_ceiling}
 Let $K \colon [1, \infty)^2 \to \R$ be any continuous symmetric positive
 semidefinite kernel (spherical or non-spherical, polynomial or non-polynomial)
@@ -897,17 +897,17 @@ where $d\sigma_0(u) := \frac{du}{\pi\sqrt{u^2 - 1}}$.
 \item[\rm(i)] \emph{(General dual principle):}
   For every measurable symmetric $\J$-invariant kernel $W \colon [1, \infty)^2 \to \R$
   ($W(U, V) = W(u, v)$ for $u \neq v \ge 1$) whose integral operator $T_W$ on
-  $L^2([1, \infty), d\sigma_0)$ satisfies $T_W \preceq I$,
+  $L^2([1, \infty), d\sigma_0)$ satisfies $T_W \preceq I$ (with $T_{|W|}$ bounded),
   \[
     f_K(0) \;=\; 2 - \operatorname{Tr}(T_K)
     \;\le\; 2 - \iint_{[1,\infty)^2} W(u, v) K_0(u, v)\,d\sigma_0(u)\,d\sigma_0(v).
   \]
 \item[\rm(ii)] \emph{(Explicit universal ceiling):}
-  Taking $W := \frac{\pi}{2} W_0$ with $W_0(u, v) := \frac{2|u-v|}{(u+v)^2}$
+  Taking $W := \frac{3\pi}{2} W_0$ with $W_0(u, v) := \frac{2|u-v|}{(u+v)^2}$
   yields $T_W \preceq I$ and $\iint W_0 K_0\,d\sigma_0\,d\sigma_0 = \frac{1}{\pi^2}$,
   whence
   \[
-    f_K(0) \;\le\; 2 - \frac{1}{2\pi} \;<\; 1.84085 \;<\; 2.
+    f_K(0) \;\le\; 2 - \frac{3}{2\pi} \;<\; 1.52254 \;<\; 2.
   \]
   In particular, no purely PSD kernel $K \succeq 0$ with $K + \J K = 2 K_0$ can
   reach the $c_* > 2$ threshold required for $\limsup r_A(n) \ge 10$ via linear
@@ -924,9 +924,11 @@ $\iint W\,(\J K)\,d\sigma_0\,d\sigma_0 = \operatorname{Tr}(T_W T_K)$.
 Summing $K + \J K = 2K_0$ gives $\operatorname{Tr}(T_W T_K) = \iint W K_0\,d\sigma_0\,d\sigma_0$,
 and $T_K \succeq 0$, $I - T_W \succeq 0$ yield $\operatorname{Tr}(T_K) \ge \operatorname{Tr}(T_W T_K)$,
 proving~(i). For~(ii), in $u = \cosh\alpha, v = \cosh\beta$ ($d\sigma_0 = d\alpha/\pi$),
-Schur's test with constant $1$ gives
-$\int_1^\infty W_0(u,v)\,d\sigma_0(v) \le \frac{2\alpha}{\pi\sinh\alpha} \le \frac{2}{\pi}$,
-so $T_W = \frac{\pi}{2}T_{W_0} \preceq I$, while changing variables to
+$W_0$ factors as $W_0(\cosh\alpha, \cosh\beta) = g(\frac{\alpha+\beta}{2})g(\frac{|\alpha-\beta|}{2})$
+with $g(x) := \frac{\sinh x}{\cosh^2 x}$ and $\int_0^\infty g(x)^2\,dx = \frac{1}{3}$.
+Setting $A := \int_0^{\alpha/2} g(x)^2\,dx \in [0, 1/3]$, Cauchy--Schwarz gives
+$\int_1^\infty W_0(u,v)\,d\sigma_0(v) \le \frac{2}{\pi}\sqrt{\frac{1}{9} - A^2} \le \frac{2}{3\pi}$,
+so $T_W = \frac{3\pi}{2}T_{W_0} \preceq I$ by Schur's test, while changing variables to
 $x = (\alpha+\beta)/2$, $y = (\alpha-\beta)/2$ evaluates
 $\iint W_0 K_0\,d\sigma_0\,d\sigma_0 = \frac{4}{\pi^2}(\int_0^\infty \frac{\sinh x}{\cosh^3 x}\,dx)^2 = \frac{1}{\pi^2}$.
 \end{proof}
@@ -950,11 +952,13 @@ $\iint W_0 K_0\,d\sigma_0\,d\sigma_0 = \frac{4}{\pi^2}(\int_0^\infty \frac{\sinh
     + \frac{m_{\mathrm{ns}}}{\binom{2k}{k}}\,\bar{\lambda}_{2k} - o(1)
     \;>\; \bar{\lambda}_{2k}^2 + \frac{33}{100\binom{2k}{k}}\,\bar{\lambda}_{2k} - o(1).
   \]
-\item[\rm(iii)] \emph{(Spherical rigidity):}
-  Evaluating the dual measure $\delta_0 + \nu$ ($\nu \ge 0$) of
-  Theorem~\ref{thm:spherical_inf} at $f \equiv 1$ shows that no spherical PSD
-  kernel $K \neq K_0$ with $K + \J K = 2 K_0$ can satisfy $f_K(\tau) \ge 1$
-  for all $\tau \ge 0$.
+\item[\rm(iii)] \emph{(Elementary spherical rigidity, without Arb or $K \succeq 0$):}
+  Since $\phi(\tau) := \int_1^\infty P_{-1/2+i\tau}(u)\,d\sigma_0(u) = \frac{\cosh(\pi\tau)}{4\pi^3}|\Gamma(\frac{1}{4}+i\frac{\tau}{2})|^4 > 0$
+  for all $\tau \in \R$, the identity
+  $0 = \langle \sigma_0, (K - K_0)\sigma_0\rangle = \int_0^\infty (f_K(\tau) - 1)\frac{4\pi\tau\tanh(\pi\tau)}{\cosh(\pi\tau)}\phi(\tau)^2\,d\tau$
+  implies that no spherical kernel $K \neq K_0$ with $K + \J K = 2 K_0$
+  (even without assuming $K \succeq 0$) can satisfy $f_K(\tau) \ge 1$ or
+  $f_K(\tau) \le 1$ for all $\tau \ge 0$.
 \end{enumerate}
 \end{proposition}
 
