@@ -1583,18 +1583,28 @@ doubles the leading flatness term $\frac{1}{2}\mathcal{A}(T) \mapsto \mathcal{A}
 \end{enumerate}
 \end{proposition}
 
-\begin{lemma}[Quartic Square-Root Inequality]
+\begin{lemma}[Quartic Square-Root Sandwich and Cauchy--Schwarz Floor]
 \label{lem:quartic_sqrt}
-For every $x \ge 0$,
+For every $x = 1 + y \ge 0$ (setting $t := \sqrt{x} \ge 0$), the exact algebraic
+identities
 \[
-  \sqrt{x} \;\le\; \frac{1 + x}{2} - \frac{(x - 1)^2}{8(1 + x)} \;\le\; \frac{1 + x}{2} - \frac{(x - 1)^2}{16}
-  \quad (x \in [0, 1]),
+  (1 - t)^2 - \frac{y^2}{4} + \frac{y^3}{8}
+  \;=\; \frac{(t - 1)^4(t^2 + 4t + 5)}{8} \;\ge\; 0,
+  \qquad
+  \frac{y^2}{4} - \frac{y^3}{8} + \frac{5}{8}y^4 - (1 - t)^2
+  \;=\; \frac{t(t - 1)^4(5t^3 + 20t^2 + 29t + 16)}{8} \;\ge\; 0
 \]
-and globally for every $x \ge 0$, the exact rational identity
-$(1 - \sqrt{x})^2 = 1 + x - 2\sqrt{x} \ge \frac{(x - 1)^2}{4(1 + x)}$
-coupled with Cauchy--Schwarz yields the quartic variance lower bound
-$\mathbb{E}[(1 - \sqrt{Z})^2] \ge \frac{1}{8}\operatorname{Var}(Z)$ whenever
-$Z \ge 0$, $\mathbb{E}[Z] = 1$, and $\operatorname{Var}(Z) \le 1$.
+hold identically on $[0, \infty)$. Moreover, from
+$(1 - \sqrt{x})^2 = \frac{(x-1)^2}{(1+\sqrt{x})^2} \ge \frac{(x-1)^2}{2(1+x)}$
+($\forall\,x \ge 0$), Cauchy--Schwarz yields for every random variable $Z \ge 0$
+with $\mathbb{E}[Z] = 1$:
+\[
+  \mathbb{E}\bigl[(1 - \sqrt{Z})^2\bigr]
+  \;\ge\; \frac{\operatorname{Var}(Z)^2}{2\bigl(2\operatorname{Var}(Z) + \mathbb{E}[(Z-1)^3]\bigr)},
+  \qquad
+  \mathbb{E}\bigl[(1 - \sqrt{Z})^2\bigr]
+  \;\ge\; \frac{\bigl(\mathbb{E}[|Z - 1|]\bigr)^2}{4}.
+\]
 \end{lemma}
 
 \begin{theorem}[Quartic Uncertainty Principle $(\mathcal{A}(A), V_{S_6^*}, V_{D_4})$ and Refined PD1 Ceiling]
@@ -1819,6 +1829,44 @@ $(K_4' f)(u) := \sqrt{2/p}\sum_v (\1_{C_1}-\1_{C_3})(u+v)f(v)$. Then:
   a factor $1/(4-\mu)$. Free-$p_T$ optimization across $A_{133}, A_{151}, A_{185}$
   and greedy low-energy sets ($m \le 503$) stays strictly above $C_{\mathrm{PD}}(\mu)$
   throughout $\mu \in (3, 4)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Krein--Markov $4$th-Order Upgrade, Unconditional Joint Torus Concentration ($m \ge 23$), and Biquadratic $4 \times 4$ Mellin--Jacobi Blocks]
+\label{thm:km_br4_and_joint_torus}
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Krein--Markov quartic majorant and $8\times$ Bessel--Riccati jump):}
+  Since $f(y) = (1 - \sqrt{1+y})^2$ satisfies $f^{(4)}(y) = \frac{15}{8(1+y)^{7/2}} > 0$
+  on $(-1, \infty)$, the tangent Krein--Markov polynomial
+  $P(y) = c_0 + c_1 y + c_2 y^2 + c_4 y^4 \ge f(y)$ tightens
+  Theorem~\ref{thm:quartic_pd1_uncertainty} at $v_{\max} = 7 - 4\sqrt{3}$ to
+  $\mathcal{A}(A) \le 0.018424$ ($V_{D_4}=0$), $0.023102$ ($V_{D_4}=1$), and
+  $0.027374$ ($V_{D_4}=2$, Gaussian $D_4 = -D_4$). Coupled with the $4$th-order
+  Bessel--Riccati majorant in $\log I_0(cz)$, $\mathcal{D}_k$ alone defeats the
+  $2^m$ barrier of Theorem~\ref{thm:pd6}{\rm(b)} up to $V_{D_4} \le 3.184$
+  ($8\times$ over $0.40$), and unconditionally for all $V_{D_4} \in [0, \infty]$
+  on the corner bands $\mu \in [3, 3.116071) \cup (3.851003, 4]$ ($26.51\%$ of $[3, 4]$).
+\item[\textup{(b)}] \emph{(Unconditional joint torus concentration for all odd $m \ge 23$ and $100\%$ breaking of $2^m\binom{m}{k}$):}
+  Since $\omega \mapsto \omega^2$ preserves Haar measure on $\mathbb{T}^N_{\mathrm{sym}}$,
+  splitting $\{\mathcal{J}_{\mathrm{PD}} \le C_{\mathrm{PD}}\} \subseteq \{\mathcal{D}_k \le d_1\} \cup \{\mathcal{D}_{\mathrm{bin}} \le d_2\}$
+  with $(d_1^*, d_2^*) = (0.103669, 0.031467)$ gives
+  $b_1(d_1^*) = 2 b_2(d_2^*) = 0.685896 < 1$, whence
+  $\Pr_{\omega \in \mathbb{T}^N_{\mathrm{sym}}}(\mathcal{J}_{\mathrm{PD}}(\omega; k) \le C_{\mathrm{PD}}) = O((0.685896)^m) < 1$
+  for every odd $m \ge 23$ ($24\times$ sharper than $m \ge 557$ in
+  Theorem~\ref{thm:pd6}{\rm(a)}, with zero flatness or $V_{D_4}$ hypotheses).
+  Moreover, at $(d_1^{\mathrm{joint}}, d_2^{\mathrm{joint}}) = (0.023910, 0.111226)$,
+  $\max(b_1, b_2) = 0.475325 < 1/2$, defeating the $2^m\binom{m}{k}$ union bound
+  across $100\%$ of $[3, 4]$ unconditionally.
+\item[\textup{(c)}] \emph{(Biquadratic $4 \times 4$ Mellin--Jacobi blocks and multi-coset Bloch rigidity):}
+  In Theorem~\ref{thm:q4_clifford_bloch}, $H_{Q_4}$ is exactly block-diagonal
+  in $4 \times 4$ blocks on each $\widehat{\F_p^\times}$-orbit
+  $\{\psi, \psi_4\psi, \chi\psi, \overline{\psi_4}\psi\}$ (eigenvalues
+  $\{-1,-1,+1,+1\}$). For every $c \in C_2 = QR_p \setminus Q_4$,
+  $U_c H_{QR_p} U_c^{-1} = +H_{QR_p}$ and $U_c K_4 U_c^{-1} = -K_4$, extending
+  Bloch-sphere rigidity to $\|P_-(Q_4) e_A\|_2^2 \ge \frac{1}{3} - \frac{1}{\sqrt{6}}\sqrt{1 - \rho_c(A)^2} - O(p^{-1/4})$
+  for all $c \in C_2$, while $\|H_{C_0} + H_{C_j}\|_{\mathrm{op}} = 2\sqrt{2/3} - O(p^{-1/2})$
+  for $j \in \{1, 3\}$ forces $|\rho_c(A)| \le \sqrt{2/3} + O(\|P_-(Q_4)e_A\|)$
+  for all $c \in C_1 \cup C_3$.
 \end{enumerate}
 \end{theorem}
 
