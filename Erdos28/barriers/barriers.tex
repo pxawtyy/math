@@ -1498,6 +1498,60 @@ $k \asymp \sqrt{m}$) simultaneously.
 \end{enumerate}
 \end{proposition}
 
+\begin{theorem}[Universal $p_T$-Density Ceiling, $3.15\times$ Paley Sharpening, and Razor-Thin Band]
+\label{thm:pt_density_ceiling}
+Let $m \ge 5$ be odd and let $T \subset \Z/m\Z$ satisfy $\|H_T\|_{\mathrm{op}} = 1$
+with density $p_T = |T|/m \in (0, 1)$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Biquadratic $Q_4$ mirror under $V_S \le v(\mu)$):}
+Summing $(r_S - 2j_+)(r_S - 2j_+ - 2) \ge -\1_{2S}$ on $T$ and
+$(r_S - 2j_-)(r_S - 2j_- - 2) \ge -\1_{2S}$ on $T^c$ with
+$(j_+, j_-) \in \{(2, 0), (3, 1)\}$ yields, for $T = Q_4$ ($p_T = 1/4$) and
+$(j_+, j_-) = (3, 1)$,
+\[
+  \langle H_{Q_4} e_S, e_S \rangle \;\le\; \sqrt{\frac{3}{\mu}} + O(p^{-1/2}),
+  \qquad
+  \|P_-(Q_4) e_S\|_2^2 \;\ge\; \frac{1 - \sqrt{3/\mu}}{2} - O(p^{-1/2}) \;>\; 0
+  \quad (\forall\,\mu \in (3, 4]),
+\]
+giving $\|P_-(Q_4) e_S\|_2^2 \ge \frac{2-\sqrt{3}}{4} \approx 0.066987$ at $\mu = 4$.
+\item[\textup{(b)}] \emph{($>3.15\times$ sharpening for bases $1 \le r_A \le 7$ and razor-thin band):}
+For any basis $A$ with $1 \le r_A \le 7$ ($|S_6^*|/m = p^* + O(m^{-1/2})$,
+$p^* = (\mu-2)/4$),
+\[
+  \langle H_T e_A, e_A \rangle
+  \;\le\; \min\!\left(\frac{\mu-2}{\sqrt{\mu}}\sqrt{\frac{1-p_T}{p_T}},\;\;
+  \frac{6-\mu}{\sqrt{\mu}}\sqrt{\frac{p_T}{1-p_T}}\right) + O(m^{-1/4}).
+\]
+In particular, $\|P_-(QR_p) e_A\|_2^2 \ge 0.211325$ at $\mu = 3$ ($3.1547\times$
+over Theorem~\ref{thm:paley_additive_energy}) and $\ge 0.099108$ at $\mu = 3.5$
+(exceeding $2 - 2\rho(3.5) = 0.067818$), while $\|P_-(Q_4) e_A\|_2^2 \ge 0.211325$
+at $\mu = 4$. Moreover, any difference set $T$ realizing $\mathcal{D}_{\mathrm{bin}}(\omega_A^2) = 0$
+is confined to the razor-thin band
+$p_T \in \bigl[\frac{\mu}{(6-\mu)^2+\mu},\, \frac{(\mu-2)^2}{(\mu-2)^2+\mu}\bigr]$
+(maximum width $0.032330$ at $\mu = 3.5$, collapsing to $\{1/4\}$ at $\mu=3$
+and $\{1/2\}$ at $\mu=4$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Composite Sharpness in $\mu \to 4^-$ and Even/Odd Paley Decomposition]
+\label{prop:composite_mu4_evenodd}
+\begin{enumerate}
+\item[\textup{(a)}] For twin primes $m = p(p+2)$ ($p \ge 7$) with the
+Stanton--Sprott difference set $T_{\mathrm{SS}}$ ($|T_{\mathrm{SS}}| = (m-1)/2$),
+$A := \F_p \times \{-1, +1\} \subset \F_p \times \F_{p+2} \cong \Z/m\Z$ has
+$|A| = 2p$, $\mu = 4p/(p+2) \in (3, 4) \to 4^-$, and satisfies
+$H_{T_{\mathrm{SS}}}(e_A) = +e_A$ identically, showing that primality in
+Theorem~\ref{thm:pd5_universal} is strictly necessary inside $\mu \in (3, 4) \to 4^-$.
+\item[\textup{(b)}] For every prime $p \equiv 1 \pmod 4$,
+$V_+(QR_p) = \operatorname{span}\{\cos(2\pi\xi x/p) : \xi \in QR_p\} \oplus \operatorname{span}\{\sin(2\pi\xi x/p) : \xi \in NQR_p\}$.
+Hence any candidate $A$ at the Paley corner $(\mu = 4, \|P_-(QR_p)e_A\|_2^2 \le \varepsilon)$
+has symmetrization $B := A \cup (-A)$ ($|B| \approx 4\sqrt{p}$) annihilating
+$\widehat{\1_B}$ on $NQR_p$ ($\sum_{\xi\in NQR_p}|\widehat{\1_B}(\xi)|^2 \le 4\varepsilon k p$)
+and saturating the Expander Mixing Lemma of $P(p)$.
+\end{enumerate}
+\end{proposition}
+
 \section{Reproducibility}\label{sec:repro}
 
 The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, audits every witness in Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, and $R_{127}=R_{133}=6$), checks the finite configurations behind Table~\ref{tab:barriers}, and verifies the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale} and the $40$-digit \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4, and \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py} audits Theorems~\ref{thm:variance_parity_spherical} and~\ref{thm:paley_additive_energy} and Lemma~\ref{lem:prime_nonsquare_kfree} at $55$~dps without \texttt{float64}.
