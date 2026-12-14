@@ -2351,6 +2351,57 @@ $\alpha = u / \sqrt{h/4}$ ($\rho := \cos(\alpha/2)^h = e^{-u^2/2} + O(h^{-1}) \i
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[H\"older--R\'enyi Entropy within $0.721$ Bits of $\mathrm{Exp}(1)$, Tomographic Hierarchy $W^{(j)}$, and Linear-in-$N$ Charlier Channel]
+\label{thm:holder_renyi_tomography}
+Let $A \subset \Z/N\Z$ satisfy $1 \le R_{h,A} \le 4$ ($h \ge 4$), $Z := |f_A|^2/|A|$,
+$m_k := \E[Z^k]$, and $\nu(\theta) := Z(\theta)^h/(N m_h)$.
+\begin{enumerate}
+\item[\rm(i)] \emph{(Two-line H\"older--R\'enyi bound and autocorrelation explosion):}
+  For every $q \ge 1$ and $1 \le k < h$, H\"older's inequality yields
+  $D_q(\nu \,\|\, \mathrm{Unif}) \ge \frac{k\ln m_h - h\ln m_k}{h - k}$.
+  At $k = h - 1$, this sharpens Theorem~\ref{thm:bilateral_shell_entropy}{\rm(ii)}
+  to $D_{\mathrm{spec}} \ge \frac{h}{\ln 2} - \frac{1}{2}\log_2(2\pi h) - O(1/h)$
+  (within $0.7213$ bits of $\mathrm{Exp}(1)$) and at $q = 2$ proves
+  $\sum_d C_Y(d)^2 / C_Y(0)^2 \ge (1 - O(h^{3/2}2^{-h}))\frac{h^h}{h!} \sim \frac{e^h}{\sqrt{2\pi h}}$
+  (and unconditionally at $k = r_0 = \lfloor(h+2)/4\rfloor$: $\asymp 4^{h/3}$).
+\item[\rm(ii)] \emph{(Overlap identity, $e^{-j^2/h}$ tomographic hierarchy, and $\Theta(N)$ Charlier channel):}
+  For $\Delta_{\mathrm{ov}}(n) := \sum_{a\in A} R_{h-1,A}(n-a)(R_{h-1,A}(n-a)-1)$,
+  $N^{-1}\sum_n \Delta_{\mathrm{ov}}(n) = h\lambda_h(\E[Z^{h-1}]/(h-1)! - 1) + O_h(N^{-1/h})$.
+  The tomographic detectors $W^{(j)} := Y * R_{j,-A}^{\mathrm{ord}}$ ($1 \le j \le h-1$)
+  capture fraction $\rho_j^2(h) = \binom{2h}{h}/\binom{2h}{h-j} \sim e^{-j^2/h}$
+  of $L^2$ energy (coherence length $j_* = \sqrt{h}$). In the full channel $j = h$,
+  $\mathcal{E}_{C_2}^{(h)} := N^{-2}\sum_{\theta\neq 0}|\widehat{C_2}(\theta)|^2|\widehat{Y}(\theta)|^2$
+  vanishes on $R_{h,A} \in \{1, 4\}$ (and is $O(\sqrt{h}\,2^{-h}N)$ under $1 \le R_{h,A} \le 4$)
+  versus $(16 + c_h)N$ on random sets, upgrading Proposition~\ref{prop:charlier_bilinear_break}
+  from $O_h(1)$ to linear $\Theta(N)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Decoherent $h \ge 4$ Breaking (Rademacher \& $S^1$) and Universal $h \ge 3$ $4$-Partition Suppression]
+\label{thm:rademacher_4part_h34}
+\begin{enumerate}
+\item[\rm(i)] \emph{(Decoherent $8$th-cumulant breaking for all $h \ge 4$):}
+  While $\mathrm{Pois}(\lambda)$ satisfies $\kappa_{2k} \equiv +\lambda$
+  ($\forall k \ge 1$) under both real Rademacher signs $\varepsilon_a \in \{\pm 1\}$
+  and continuous $S^1$ rotation, every basis $1 \le R_{h,A} \le 4$ with $h \ge 4$
+  (using only $c_4 = 5/6$) satisfies
+  $\kappa_8(R_\varepsilon) \le -118.67$ ($h = 4$) $\to -838$ ($h \to \infty$)
+  and $\kappa_8(\tilde{R}_{\rho=0}) \le -82.00$ ($h = 4$) $\to -190$ ($h \to \infty$),
+  lowering the destructive threshold from $h \ge 6$ to $h \ge 4$.
+\item[\rm(ii)] \emph{(Universal $4$-partition suppression for all $h \ge 3$, without $c_h$):}
+  Under a uniform random $4$-partition $A = B_1 \sqcup B_2 \sqcup B_3 \sqcup B_4$,
+  the quadruple-product expectation $\mathcal{Q}_4(A)$ satisfies in one line
+  for every $h \ge 3$:
+  \[
+    \frac{\mathcal{Q}_4(A)}{\mathcal{Q}_4(\mathrm{Pois}(\lambda))}
+    \;=\; \frac{24 p_4}{\lambda^4}
+    \;\le\; \frac{8(\lambda - 1)}{\lambda^4}
+    \;\le\; \frac{27}{32} \;=\; 0.84375 \quad (h \ge 3)
+  \]
+  (tightening to $\le 64/81$ at $h = 4$ and $\to 1/2$ as $h \to \infty$).
+\end{enumerate}
+\end{theorem}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
