@@ -1552,6 +1552,37 @@ and saturating the Expander Mixing Lemma of $P(p)$.
 \end{enumerate}
 \end{proposition}
 
+\begin{proposition}[Barrier~\#17 (Paley Subfield in $\F_{r^2}$ at $\mu = 4$), Quartic Reflection Rigidity, and Physical Cubic Duality]
+\label{prop:barrier17_q4_rigidity}
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Barrier~\#17: Exact $\mu = 4$ Paley solution in $\F_{r^2}$):}
+For any odd prime power $r$, let $m = r^2$, $\F_{r^2} = \F_r[\sqrt{d}]$
+($d \in \F_r^\times$ non-square), and $A := (\alpha + \F_r) \sqcup (-\alpha + \F_r)$
+($\alpha \in \F_{r^2}\setminus\F_r$). Then $|A| = 2r$, $\mu = |A|^2/m = 4$
+identically, and $\sum_{w \in A}\chi_{r^2}(z+w) = r\1_A(z) - 2$ for all
+$z \in \F_{r^2}$, whence $H_{QR_{r^2}} e_A \equiv +e_A$ and
+$\|P_-(QR_{r^2}) e_A\|_2^2 \equiv 0$. Since $H_{QR_{r^2}}$ satisfies all
+spectral, Weil, and Mellin--Jacobi axioms of $H_{QR_p}$, eliminating the
+Paley corner $(\mu = 4, T = QR_p)$ requires both primality of $p$ and minimal
+additive energy $E_+(A) \approx 20p$.
+\item[\textup{(b)}] \emph{(Quartic reflection rigidity at Corner~A, $Q_4$):}
+For any biquadratic prime $p = 4x^2 + 1 \equiv 5 \pmod 8$, $-1 \in QR_p \setminus Q_4$
+implies $H_{Q_4} + R H_{Q_4} R = \frac{2}{\sqrt{3}} H_{QR_p} + O_{\mathrm{op}}(p^{-1/2})$
+on $\1^\perp$. Combining with Theorem~\ref{thm:pt_density_ceiling}{\rm(b)},
+every symmetric basis $A = -A$ with $1 \le r_A \le 7$ and $\mu = 3 + O(p^{-1/2})$
+satisfies $\langle H_{Q_4} e_A, e_A\rangle \le \frac{1}{3} + O(p^{-1/4})$ and
+$\|P_-(Q_4) e_A\|_2^2 \ge \frac{1}{3} - O(p^{-1/4})$ (and $\ge 1/4$ under
+$V_A \le v(\mu)$ alone).
+\item[\textup{(c)}] \emph{(Physical cubic duality and $2\times$ reverse stability):}
+In Theorem~\ref{thm:s6_d4_duality}{\rm(ii)}, Parseval yields the physical
+autocovariance identity
+$\frac{1}{\mu k}\sum_{u \in D_4} C_Y(u) = 2v + v^{3/2} T_3(D_4) + O(m^{-1/2})$.
+Moreover, replacing $1 - c_2^2 \ge 1 - c_2$ by the exact identity
+$1 - c_2^2 = 2(1 - c_2) - (1 - c_2)^2$ in Theorem~\ref{thm:pd4}{\rm(b)}
+doubles the leading flatness term $\frac{1}{2}\mathcal{A}(T) \mapsto \mathcal{A}(T) - \frac{1}{4}\mathcal{A}(T)^2$.
+\end{enumerate}
+\end{proposition}
+
 \section{Reproducibility}\label{sec:repro}
 
 The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, audits every witness in Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, and $R_{127}=R_{133}=6$), checks the finite configurations behind Table~\ref{tab:barriers}, and verifies the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale} and the $40$-digit \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4, and \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py} audits Theorems~\ref{thm:variance_parity_spherical} and~\ref{thm:paley_additive_energy} and Lemma~\ref{lem:prime_nonsquare_kfree} at $55$~dps without \texttt{float64}.
