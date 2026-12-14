@@ -1790,6 +1790,42 @@ and phase-charge conservation $(+h, +h)$ blocks any $L^2$ quartic Laguerre
 projection in $\mathbb{T}^3$ using only degrees $< h$.
 \end{remark}
 
+\begin{proposition}[Quadratic Overdetermination ($L^4$-$\rho$) and Level-$2$ Lasserre Collapse]
+\label{prop:l4_rho_and_lasserre2}
+Let $\mathcal{S} \subseteq (\Z/N\Z)\setminus\{0\}$ be symmetric ($-\mathcal{S} = \mathcal{S}$)
+with $\rho(\mathcal{S}) := \max_{\eta \neq 0} (\mathbf{1}_{\mathcal{S}} * \mathbf{1}_{\mathcal{S}})(\eta)/|\mathcal{S}|$,
+and for phases $z \in \mathbb{T}^{\mathcal{S}}$ ($z_{-\xi} = \overline{z_\xi}$)
+set $X(n) := \sqrt{2/|\mathcal{S}|}\sum_{\xi \in \mathcal{S}} z_\xi e^{2\pi i \xi n/N}$,
+so that $\E[X^4] = 4 + \frac{4}{|\mathcal{S}|^2}\sum_{\eta \neq 0}|(z*z)(\eta)|^2$.
+\begin{enumerate}
+\item[\rm(i)] \emph{(Proved deterministic and random $L^4$-$\rho$ lower bounds):}
+Writing $M_4^*(\mathcal{S}) := \min_{z \in \mathbb{T}^{\mathcal{S}}} \E[X^4]$,
+one has: (a) on the Hamming sphere $|T|=2$ in $\mathbb{F}_2^d$ ($\rho = 4/d$),
+$M_4^*(\mathcal{S}) \ge 12 - 12\rho + O(\rho^2)$ via $\operatorname{Tr}(S^4) \ge d(d-1)^2$;
+(b) on a union of $m$ arithmetic progressions with distinct steps ($\rho = 1/m$),
+$M_4^*(\mathcal{S}) \ge 12 - 8\rho$; and (c) for random $\mathcal{S}$ of density
+$\alpha$, $M_4^*(\mathcal{S}) \ge 12 - C\sqrt{\alpha\log(1/\alpha)}$ by an
+$\varepsilon$-net and Cram\'er's theorem. Any general deterministic bound
+$M_4^*(\mathcal{S}) \ge 12 - f(\rho)$ with $f(\rho) \to 0$ as $\rho \to 0$
+(in its weighted form for $w(\xi) \propto Z_A(\xi)^{h/2}$ under `PS-2`)
+would close Regime~II without using Boolean integrality $Y \in \{-1, +2\}$.
+\item[\rm(ii)] \emph{(Level-$2$ Lasserre / degree-$4$ SOS collapse barrier):}
+For any symmetric $\mathcal{S}$ with average $4$-wave multiplicity
+$r_{\mathrm{avg}} := |\mathcal{S}|^2/N \to \infty$ (even at fixed $\rho(\mathcal{S}) \ll 1$),
+the degree-$4$ SOS / Level-$2$ Lasserre relaxation over $\mathbb{T}^{\mathcal{S}}$
+collapses to
+\[
+  \lambda_{\mathrm{Lass2}}(\mathcal{S}) \;=\; 4 + O\!\left(\frac{1}{r_{\mathrm{avg}}}\right) \;\longrightarrow\; 4,
+\]
+witnessed explicitly by the block-diagonal pseudodistribution
+$y(z_a z_b \overline{z_c z_d}) = -1/(d_\eta - 1)$ on unpaired $4$-waves
+$\xi_a + \xi_b = \xi_c + \xi_d = \eta$ ($d_\eta \approx r_{\mathcal{S}}(\eta)/2$),
+for which every moment block $B_\eta = \frac{d_\eta}{d_\eta-1}(I - \frac{1}{d_\eta}\mathbf{1}\mathbf{1}^T) \succeq 0$
+annihilates $\mathbf{1}^T B_\eta \mathbf{1} = 0$. Thus any deterministic proof
+of $L^4$-$\rho$ must go strictly beyond degree-$4$ SOS.
+\end{enumerate}
+\end{proposition}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
