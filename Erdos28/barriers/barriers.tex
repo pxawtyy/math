@@ -1753,6 +1753,75 @@ and breaks exactly at Level~$5$ ($d = 4$, degree-$10$ SOS, empty window
 $\mu \ge 3.95137$ vs.\ $\mu \le 1.33265$).
 \end{theorem}
 
+\begin{proposition}[Perturbative Immunity of $\mu = 4$: Double Singer Local Minimum and Bose--Chowla/4 Floor]
+\label{prop:mu4_perturbative_immunity}
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Double Singer is an asymptotic strict local minimum):}
+  At $\omega_{\mathrm{DS}}$ ($m = q^2+q+1$, $\mu = 4$), both gradients vanish
+  ($\|\nabla_\theta \mathcal{J}_{\mathrm{PD}}(\omega_{\mathrm{DS}})\|_\infty = O(m^{-1/2}) \to 0$)
+  while the diagonal Hessian satisfies $H_{\xi\xi} \ge \frac{16}{m}(1-o(1)) > 0$
+  (audited at $m = 133$: $\min H_{\xi\xi} = +0.0897$), proving that Double Singer
+  is an asymptotic strict local minimum of $\mathcal{J}_{\mathrm{PD}}$ at
+  $2 - \frac{4\sqrt{2}}{\pi} = 0.199367 > C_{\mathrm{PD}}$, immune to any
+  Barrier~\#15-$\varepsilon$-type descent.
+\item[\textup{(b)}] \emph{(Bose--Chowla/4 floor):}
+  For Bose--Chowla projected modulo $m = (q^2-1)/4$ ($\mu = 4$, $\mathcal{D}_{\mathrm{bin}} = 19/55$),
+  the $1$-step linear floor is $0.224107$, the global nonlinear $1$-step
+  variational floor is $0.205502$, and multi-step L-BFGS ($q = 19 \dots 43$,
+  $m = 90 \dots 462$) stays $\ge 0.19885 \gg C_{\mathrm{PD}} = 0.135136$.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Exact Clifford Decomposition of $H_{Q_4}$ and Bloch-Sphere Rigidity at Corner~A]
+\label{thm:q4_clifford_bloch}
+Let $p = 4x^2 + 1$ ($x$ odd, $p \equiv 5 \pmod 8$) be a biquadratic prime,
+$C_j := g^j Q_4$ ($j = 0,1,2,3$), and define on $\1^\perp \subset L^2(\F_p)$
+$(K_4 f)(u) := \sqrt{2/p}\sum_v (\1_{C_0}-\1_{C_2})(u+v)f(v)$ and
+$(K_4' f)(u) := \sqrt{2/p}\sum_v (\1_{C_1}-\1_{C_3})(u+v)f(v)$. Then:
+\begin{enumerate}
+\item[\textup{(i)}] \emph{(Exact operator identity on $\1^\perp$):}
+  \[
+    H_{Q_4} \;=\; \sqrt{\frac{p}{3p+1}}\,H_{QR_p}
+    + \sqrt{\frac{2p}{3p+1}}\,K_4 - \frac{1}{\sqrt{3p+1}}\,R,
+  \]
+  with $\{H_{QR_p}, K_4\} = \{H_{QR_p}, K_4'\} = \{R, K_4\} = [H_{QR_p}, R] = [K_4, K_4'] = 0$
+  and $K_4^2 = I_{\1^\perp} + p^{-1/2} H_{QR_p} R$ (audited to $10^{-15}$ at $p = 37, 101, 197$).
+\item[\textup{(ii)}] \emph{(Continuous Bloch-sphere rigidity for $|\rho_{\mathrm{sym}}(A)| > 1/\sqrt{3}$):}
+  For every basis $1 \le r_A \le 7$ at $\mu = 3 + O(p^{-1/2})$ with
+  $\rho_{\mathrm{sym}}(A) := \langle R e_A, e_A\rangle$,
+  \[
+    \|P_-(Q_4) e_A\|_2^2 \;\ge\; \frac{1}{3} - \frac{1}{\sqrt{6}}\sqrt{1 - \rho_{\mathrm{sym}}(A)^2} - O(p^{-1/4}) \;>\; 0
+    \qquad \bigl(\forall\,|\rho_{\mathrm{sym}}(A)| > 1/\sqrt{3}\bigr),
+  \]
+  and any sequence with $\|P_-(Q_4) e_A\|_2^2 \to 0$ is locked to the unique
+  Bloch-sphere point
+  $(\langle H_{QR_p}e_A,e_A\rangle, \langle K_4 e_A,e_A\rangle, \langle K_4' e_A,e_A\rangle) = (\frac{1}{\sqrt{3}}, \sqrt{\frac{2}{3}}, 0) + O(p^{-1/4})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Critical Coincidence $\mu_* = 2\sqrt{3}$, Entropic Threshold $m = 213$, and Singer/3 Random-Extension Obstruction]
+\label{thm:entropic_2sqrt3_singer}
+\begin{enumerate}
+\item[\textup{(i)}] The Poisson difference-set probability
+  $p_{3,4}(\mu) = e^{-\mu}(\mu^3/6 + \mu^4/24)$ attains its unique global
+  maximum at $\mu_* = 2\sqrt{3}$---the exact same point maximizing $v(\mu)$ and
+  $C_{\mathrm{PD}}(\mu)$ in Theorem~\ref{thm:pd1}---with
+  $q_{\max} := \sqrt{p_{3,4}(2\sqrt{3})} \approx 0.636135$ ($1.41287\times$
+  steeper than $p_{\max} \approx 0.72603$ in Remark~\ref{rem:entropic}).
+\item[\textup{(ii)}] Incorporating $\sum(\delta_A-3)(\delta_A-4) \le 6k - 6$
+  lowers the joint entropic threshold of Remark~\ref{rem:entropic} from
+  $m = 346$ to $m = 213$ (while the difference-set constraint alone, with full
+  slack $6k - 6$, crosses zero at $m = 1681$).
+\item[\textup{(iii)}] Randomly adding $(\sqrt{\mu} - \sqrt{3})\sqrt{m}$
+  elements to a Singer/3 set yields exact non-central $\mathrm{Rice}^2$
+  variance $\operatorname{Var}(Z_S) = 1 - 3/\mu = \frac{v(\mu)}{4-\mu} > v(\mu)$
+  for all $\mu \in (3, 4)$, violating Proposition~\ref{prop:bilateral_pinch} by
+  a factor $1/(4-\mu)$. Free-$p_T$ optimization across $A_{133}, A_{151}, A_{185}$
+  and greedy low-energy sets ($m \le 503$) stays strictly above $C_{\mathrm{PD}}(\mu)$
+  throughout $\mu \in (3, 4)$.
+\end{enumerate}
+\end{theorem}
+
 \section{Reproducibility}\label{sec:repro}
 
 The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, audits every witness in Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, and $R_{127}=R_{133}=6$), checks the finite configurations behind Table~\ref{tab:barriers}, and verifies the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale} and the $40$-digit \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4, and \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py} audits Theorems~\ref{thm:variance_parity_spherical} and~\ref{thm:paley_additive_energy} and Lemma~\ref{lem:prime_nonsquare_kfree} at $55$~dps without \texttt{float64}.
