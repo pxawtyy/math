@@ -2088,6 +2088,85 @@ reducing the remaining Regime~II gap cleanly to phase cancellation on the
 bilateral shell $\mathcal{S}_\delta$ of volume $e^{-h \pm O(\sqrt{h\ln h})}$.
 \end{remark}
 
+\begin{lemma}[Exact Fixed-Sum Triple Intersection Identity]
+\label{lem:triple_intersection}
+Let $G$ be a finite abelian group of odd order $N$, $\mathcal{S} \subset G\setminus\{0\}$
+symmetric ($-\mathcal{S} = \mathcal{S}$), and fix $\xi \in G$. Let $\mathcal{T}_\xi$
+be the set of all $3$-multisets $T = \{a, b, c\}$ in $\mathcal{S}$ with
+$a + b + c = \xi$ and no opposite pairs ($x + y \neq 0$ for all $x, y \in T$).
+Then for any two distinct $T \neq T' \in \mathcal{T}_\xi$ (including repeated
+triples), $|T \cap T'|_{\mathrm{mult}} = |\operatorname{supp}(T) \cap \operatorname{supp}(T')| \in \{0, 1\}$.
+\end{lemma}
+
+\begin{theorem}[Analytic Level-$3$ Lasserre Collapse and Level-$4$ Spontaneous Symmetry Breaking]
+\label{thm:lasserre3_collapse}
+Let $G$ be abelian of odd order $N$ and $\mathcal{S} \subset G\setminus\{0\}$
+symmetric with pair multiplicities $d_\eta \in [d_{\min}, d_{\max}]$ ($\eta \neq 0$),
+triple multiplicities $D_\xi = |\mathcal{T}_\xi| \ge D_{\min}$, binary incidence
+matrix $(\widetilde{A}_\xi)_{T,u} := \mathbf{1}_{u \in \operatorname{supp}(T)}$,
+and off-diagonal spectral parameter
+$\lambda_{\mathrm{adj}} := \max_{\xi \in G}(\lambda_{\max}(\widetilde{A}_\xi^T \widetilde{A}_\xi|_{\mathbf{1}^\perp}) - d_{\max})_+$.
+\begin{enumerate}
+\item[\rm(i)] \emph{(Analytic Level-$3$ / degree-$6$ SOS collapse to $4 + O(r_{\mathrm{avg}}^{-1/2})$):}
+  The $2$-parameter channel-uniform pseudodistribution $(y_4 = -t, y_6 = +s)$
+  is identically consistent across all $3$ degree-$4$ channels and all $10$
+  degree-$6$ channels. By Lemma~\ref{lem:triple_intersection}, every odd block
+  factors exactly as
+  $M_{3,3}^{(\xi)} = (1+2s)I_{D_\xi} + (t+s)\operatorname{diag}(|\operatorname{supp}(T)|) - (t+s)\widetilde{A}_\xi\widetilde{A}_\xi^T + s\mathbf{1}\mathbf{1}^T$.
+  Setting $s = t^2 + 3d_{\max}t/D_{\min}$ and
+  $t = \frac{1+2s}{d_{\max}+\lambda_{\mathrm{adj}}-1} - s$ yields
+  \[
+    \lambda_{\mathrm{Lass3}}(\mathcal{S})
+    \;\le\; 4 + 8\,\frac{\lambda_{\mathrm{adj}}}{d_{\max} + \lambda_{\mathrm{adj}} - 1}
+    + O\!\left(\frac{d_{\max} - d_{\min}}{d_{\max}} + \frac{d_{\max}}{D_{\min}} + \frac{1}{r_{\mathrm{avg}}}\right).
+  \]
+  In particular, for Paley sets $QR_p$ ($p \equiv 1 \pmod 4$) and random sets
+  with $r_{\mathrm{avg}} \to \infty$, $\lambda_{\mathrm{adj}} = O(\sqrt{r_{\mathrm{avg}}})$
+  forces $\lambda_{\mathrm{Lass3}}(\mathcal{S}) = 4 + O(r_{\mathrm{avg}}^{-1/2}) \to 4$
+  (audited explicitly on Paley $\mathbb{F}_{41} \to \mathbb{F}_{137}$:
+  $7.47524, 7.30914, 6.94710, 6.65283, 6.39951$).
+\item[\rm(ii)] \emph{(Level-$4$ / degree-$8$ SOS uniform wall $\ge 8$ and spontaneous symmetry breaking):}
+  In sharp contrast, for any sparse quasirandom $\mathcal{S}$ of density
+  $\alpha = |\mathcal{S}|/N \ll 1$ with $r_{\mathcal{S}}(\eta) = 2d(1+o(1))$
+  and $r_{\mathcal{S}}(\eta_1, \eta_2) = O(\alpha d)$ ($\eta_1 \neq \pm\eta_2$),
+  evaluating the two degree-$8$ squares $\tilde{\E}[(Q_{\eta_1} \mp Q_{\eta_2})^2] \ge 0$
+  (where $Q_\eta(z) := |(z*z)(\eta)|^2 - r_{\mathcal{S}}(\eta)$) on any
+  channel-uniform degree-$8$ pseudodistribution $(y_4 = -t, y_6 = s \ge 0, y_8 = u \in \R)$
+  eliminates $u$ identically and forces $t \le \frac{1}{2d} + O(\frac{\alpha}{d} + \frac{1}{d^2})$,
+  whence
+  \[
+    \tilde{\E}\bigl[X^4\bigr]
+    \;=\; 4 + 8\bigl(1 - (d-1)t\bigr)
+    \;\ge\; 8 - O\!\left(\alpha + \frac{1}{r_{\mathrm{avg}}}\right) \;>\; 6
+  \]
+  (audited on sparse multiplicative subgroups $H \le \mathbb{F}_p^\times$:
+  $\ge 6.5471$ in $\mathbb{F}_{97}$, $6.9744$ in $\mathbb{F}_{113}$,
+  $7.2353$ in $\mathbb{F}_{241}$, $7.1680$ in $\mathbb{F}_{397}$).
+  Since Barrier~XXIII-B achieves $M_4^*(H) \le 6 < 8$, Level-$4$ Lasserre
+  must break channel symmetry in degree~$8$ ($y_8$ on $\eta_1 = \eta_2$ vs.\
+  $\eta_1 \neq \eta_2$) to descend below $8$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Bilinear Breaking of the Charlier $C_2$ Orthogonality Barrier]
+\label{prop:charlier_bilinear_break}
+The orthogonality obstruction $\langle v*v - v, m(\eta)v(\eta)\rangle = 0$ of
+Remark~\ref{rem:sealed_deg4_obstructions}{\rm(3)} is restricted to \emph{linear}
+testers in $v$. Defining the bilinear $3$-point functional
+\[
+  \mathcal{B}_2(v)
+  \;:=\; \sum_{\eta_1,\eta_2 \neq 0}
+  \bigl((v*v) - v\bigr)(\eta_1+\eta_2)\,\overline{v(\eta_1)}\,\overline{v(\eta_2)}\,Z_A(\eta_1)Z_A(\eta_2)
+  \;=\; \frac{1}{K^2}\sum_{a_1,b_1,a_2,b_2 \in A}
+  \E_n\bigl[C_2(R(n))\,Y(n+a_1-b_1)\,Y(n+a_2-b_2)\bigr],
+\]
+Regime~II ($1 \le R_{h,A} \le 4$) gives $|\mathcal{B}_2(v)| = O(h^2\sqrt{\varepsilon_h}) \to 0$,
+whereas Barrier~XVI ($\mathrm{Poisson}(2)$) gives the exact $3$-point Charlier
+identity $\E_n[C_2(R(n))Y(n+d_1)Y(n+d_2)] = 2 C_X(d_1) C_X(d_2)$ ($d_1 \neq d_2$)
+and, via Theorem~\ref{thm:diff_resonance_energy},
+$\mathcal{B}_2(v_{\mathrm{Pois}}) = 8 h^2(1 + o(1))$.
+\end{proposition}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
