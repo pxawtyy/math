@@ -1921,6 +1921,99 @@ Let $A \subseteq \N$ (or $\Z/N\Z$) satisfy $1 \le R_{h,A} \le 4$ eventually
 \end{enumerate}
 \end{theorem}
 
+\subsection{Christoffel--Darboux Laguerre Excision, Difference-Set Resonance, and Arbitrary-Pattern Equidistribution}
+\label{subsec:cd_ule_resonance}
+
+We conclude Section~\ref{sec:cross_scale_a3} with four unconditional,
+regularity-free theorems that annihilate Barriers~XXIII-A and~XXIII-B
+directly via Fourier uniformity and difference-set resonance (certified at
+$50$~dps without \texttt{float64} in
+\texttt{Erdos28/certificates/verify\_paper12\_cd\_ule\_resonance.py}).
+
+\begin{theorem}[Christoffel--Darboux Laguerre Excision for Uniform Sets (`C-ULE`)]
+\label{thm:cd_ule}
+Let $A \subset \Z/p\Z$ be an order-$h$ basis ($h \ge 4$) with
+$1 \le R_{h,A} \le 4$ (or $A \subseteq \N$ with Abel weights on $\Omega_r$),
+and let $\mathcal{F} \subset (\Z/p\Z)\setminus\{0\}$ have density
+$\alpha := |\mathcal{F}|/p$ and Fourier bias
+$B(\mathcal{F}) := \max_{n \neq 0}|\sum_{\xi\in\mathcal{F}} e(\xi n/p)| \le C p^\gamma$
+($\gamma \in (0, 1)$). Using the degree-$r$ Laguerre Christoffel--Darboux SOS
+kernel $K_r(z)$ ($r = \lfloor (1-\gamma)h - \delta'\rfloor$) and threshold
+$T = (2 + \delta)h$, one obtains
+\[
+  \frac{\operatorname{Var}_{\mathcal{F}}(R_{h,A})}{\lambda_h}
+  \;\le\; \alpha \cdot C_{\mathrm{ULE}}(\gamma)^{h + o(h)} + O\bigl((2/e)^h\bigr) + o_p(1),
+\]
+where
+\[
+  C_{\mathrm{ULE}}(\gamma)
+  \;:=\; \max\!\left(1,\;\; 2 e^{2\sqrt{\gamma}-1}
+  \left(\frac{1-\sqrt{\gamma}}{1+\sqrt{\gamma}}\right)^{1-\gamma}\right).
+\]
+In particular:
+\begin{itemize}
+\item For $\gamma \le \gamma_1 \approx 0.35571324$, $C_{\mathrm{ULE}}(\gamma) = 1$
+  (zero exponential loss), eliminating all paraboloids of Barrier~XXIII-A
+  ($\gamma = 1/3$) without invoking `PS-$k$`.
+\item At $\gamma = 1/2$ (multiplicative subgroups $H \le \mathbb{F}_p^\times$,
+  cyclic difference sets, random sets),
+  $C_{\mathrm{ULE}}(1/2) = 2(\sqrt{2}-1)e^{\sqrt{2}-1} \approx 1.253559564 < 2 < e$
+  ($4.33690^h\times$ sharper than Theorem~\ref{thm:laguerre_excision}),
+  unconditionally destroying Barrier~XXIII-B from $h = 8$ onward.
+\item $C_{\mathrm{ULE}}(\gamma) < 2$ for $\gamma < \gamma_2 \approx 0.72137040$
+  and $C_{\mathrm{ULE}}(\gamma) < e$ for $\gamma < \gamma_3 \approx 0.83201691$.
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}[Difference-Set Autocovariance Resonance and Super-Random Peak-Shell Energy]
+\label{thm:diff_resonance_energy}
+Under $1 \le R_{h,A} \le 4$ ($h \ge 3$), set $Y := R_{h,A} - \lambda_h$ and
+$C_X(d) := \E_n[Y(n)Y(n+d)]$. Then:
+\begin{enumerate}
+\item[\rm(i)] \emph{(Difference-set resonance):}
+\[
+  \sum_{a \neq b \in A} C_X(a - b)
+  \;=\; K\frac{\lambda_h}{h!}\E[Z_A^{h+1}] - K C_X(0) + o(K)
+  \;\ge\; 2h K\bigl(1 - O(h\varepsilon_h)\bigr),
+\]
+forcing $\max_{d \neq 0} C_X(d) \ge \frac{2h}{K-1}(1 - O(h\varepsilon_h)) = \Omega_h(N^{-1/h})$.
+This immediately destroys Barrier~XXIII-B ($O(N^{-1/2})$) for all $h \ge 3$
+and Barrier~XXIII-A ($O(N^{-1/3})$) for all $h \ge 4$.
+\item[\rm(ii)] \emph{(Anti-$U^2$-pseudorandomness of the peak shell):}
+Any peak shell $\mathcal{S}$ carrying fraction $\theta > \varepsilon_h$ of
+$\|v\|_2^2$ with bounded flatness satisfies
+$\Lambda(\mathcal{S}) := \max_{d\neq 0}|\widehat{\mathbf{1}_{\mathcal{S}}}(d)| \ge \Omega_h(N^{1-1/h}) \gg \sqrt{N}$
+and $E_r(\mathcal{S}) - |\mathcal{S}|^{2r}/N \ge \Omega_h(N^{2r - 1 - (2r-2)/h})$
+for every $r \ge 2$.
+\item[\rm(iii)] \emph{(Exact $7/3$ cubic separation vs.\ $\mathrm{Poisson}(2)$):}
+For $\mathcal{R}_3(A) := \sum_{a \neq b \in A} \operatorname{Cov}(Y(n)^3, Y(n+a-b))$,
+Regime~II gives $\mathcal{R}_3(A) = 6hK(1 + O(\sqrt{\varepsilon_h}))$ (via
+$Y^3 = 3Y + 2$), whereas $\mathrm{Poisson}(2)$ gives
+$\mathcal{R}_3(A_{\mathrm{rand}}) = 14hK(1 + o(1))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Narrow Spectral Window {$[(1-\delta)h, (2+\delta)h]$}, Gershgorin Bound, and Arbitrary-Pattern Equidistribution]
+\label{prop:narrow_pattern_cule}
+Under $1 \le R_{h,A} \le 4$:
+\begin{enumerate}
+\item[\rm(i)] \emph{(Gershgorin--Laguerre and narrow confinement):}
+Gershgorin's disk theorem on the symmetric Jacobi matrix of $L_p^{(\alpha)}$
+gives $r_{\max}(D_h) \le 2h - 3$ for all $h \ge 2$, tightening the spectral
+confinement window of Theorem~\ref{thm:mh1}{\rm(iii)} from $[0.3h, 7h]$ to
+$[(1-\delta)h, (2+\delta)h]$ with elementary exponential tails.
+\item[\rm(ii)] \emph{(Arbitrary-pattern equidistribution, $L^1$ mixing on APs, and finite cliques, $h \ge 4$):}
+For every nonempty finite pattern $B \subset \Z$ ($\mu_B := |B|^{-1}\sum_{b\in B}\delta_b$,
+$R_B := \mu_B * R_{h,A}$),
+$\operatorname{Var}(R_B)/\lambda_h \le \varepsilon_h + O_h(|B|^{-1/h}) + o(1)$.
+Combined with Theorem~\ref{thm:lshift}{\rm(b)}, this yields exponential $L^1$
+mixing along every arithmetic progression $d\Z$,
+$\limsup_{L\to\infty}\frac{1}{L}\sum_{t=1}^L |C_X(td)| \le 3\varepsilon_h\lambda_h$,
+and finite clique number $\omega(E_\delta) < \infty$ for the correlation graph
+$E_\delta = \{(u,v) : C_X(u-v) \ge \delta\lambda_h\}$ ($\forall\,\delta > \varepsilon_h$).
+\end{enumerate}
+\end{proposition}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
