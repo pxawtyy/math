@@ -471,9 +471,9 @@ Whenever $A \subseteq G$ ($|G| = m$, $|A| = k \ge k_{\mathrm{pos}}(h)$) satisfie
 $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In particular:
 \begin{enumerate}
 \item[\rm(i)] For $h = 4$ ($B_4(k) = 76k^4 + 412k^3 + 842k^2 + 399k$,
-  $k_{\mathrm{pos}}(4) = 6$), the discriminant of $Q_4(m, k)$ is positive for
-  all $k \ge 106$ and the largest root for $6 \le k \le 105$ occurs at $k = 105$
-  with $m_+(105) = 2{,}866{,}672.21\dots$, yielding
+  $k_{\mathrm{pos}}(4) = 6$), the discriminant of $Q_4(m, k)$ is strictly
+  negative for all $k \ge 106$ and the largest root for $6 \le k \le 105$
+  occurs at $k = 105$ with $m_+(105) = 2{,}866{,}672.21\dots$, yielding
   \[
     m_0(4) \;\le\; 2{,}866{,}673
   \]
@@ -484,15 +484,21 @@ $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In partic
   $k_1(5) = 140$, $m_0(5) \approx 2.41 \times 10^8$ ($53\times$ cut);
   $k_1(6) \approx 186$, $m_0(6) \approx 2.82 \times 10^{10}$ ($\sim 310\times$ cut);
   $k_1(7) \approx 242$, $m_0(7) \approx 4.7 \times 10^{12}$ ($\sim 2{,}700\times$ cut).
-  Asymptotically, $k_1(h) = (5 + o(1)) h^2$ as $h \to \infty$.
-\item[\rm(iii)] \emph{(Effective ordered thresholds for $h \ge 4$):}
+  Asymptotically, $k_1(h) = \bigl(\frac{5+3\sqrt{3}}{2} + o(1)\bigr) h^2 \approx 5.09808\,h^2$
+  as $h \to \infty$.
+\item[\rm(iii)] \emph{(Effective ordered thresholds for $h \ge 4$, $14\times$ sharpened):}
   Under $1 \le r_{h,A}(n) \le 4\cdot h! - 1$, bounding
-  $r_h^2 - 4h! r_h + 3(h!)^2$ by $3(h!)^2$ on $u = 0$ and $(3h!-1)\Delta_h$ on
-  $u \in \{1, 2, 3\}$ yields the explicit ordered quadratic
+  $r_h^2 - 4h! r_h + 3(h!)^2$ by $(3h!-1)\Delta_h$ whenever $u \in \{1,2,3\}$
+  or ($u = 0$ and $\Delta_h \ge h!/2$), and by $(3(h!)^2 - 7h! + 2)$ on the at
+  most $N_{\le h-2}(k) := \binom{k+h-1}{h} - \binom{k}{h} - k\binom{k-1}{h-2}$
+  residues with $u = 0$ and $1 \le \Delta_h < h!/2$, yields the tightened
+  ordered quadratic
   $Q_h^{\mathrm{ord}}(m, k) := 3(h!)^2 m^2 - B_h^{\mathrm{ord}}(k)m + k^h P_h^{\mathrm{Lag}}(k) \le 0$
-  with $k_1^{\mathrm{ord}}(h) = O(h^2)$ (for $h = 4$:
-  $B_4^{\mathrm{ord}}(k) = 76k^4 + 1342k^3 - 813k^2 + 1290k$,
-  $k_1^{\mathrm{ord}}(4) \approx 228$, $m_0'(4) \approx 5.84 \times 10^7$).
+  with $k_1^{\mathrm{ord}}(h) = \bigl(\frac{11}{4} + \frac{5\sqrt{3}}{3} + o(1)\bigr)h^2 \approx 5.63675\,h^2$
+  (for $h = 4$: $B_4^{\mathrm{ord}}(k) = 76k^4 + 478k^3 + 1530k^2 - 355k$,
+  $\Delta_4^{\mathrm{ord}}(k) < 0$ for all $k \ge 116$, and
+  $m_0'(4) \le 4{,}153{,}803$, attained at $k = 114$---a $14\times$ reduction
+  from $5.84 \times 10^7$).
 \item[\rm(iv)] \emph{($2\times$ sharpening of the asymptotic quasi-$B_{h-1}$ law):}
   Passing directly to the limit $W_{h,r}(k) \to W_{h,r}$ as $k \to \infty$
   removes the factor $2$ in the denominator of Corollary~1.3{\rm(i)}, giving
