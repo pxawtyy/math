@@ -1834,6 +1834,93 @@ or global entropy mechanism rather than fixed-degree SOS.
 \end{enumerate}
 \end{proposition}
 
+\subsection{Barriers~XXIII-A and~XXIII-B (Refutation of $L^4$-$\rho$ and Super-Logarithmic Jensen) and Higher-Order `PS-$k$`}
+\label{subsec:barrier23_psk}
+
+We now show that both the pure $L^4$-$\rho$ conjecture and any super-logarithmic
+Boolean improvement over the Universal Jensen Limit are \emph{false}, even in
+prime cyclic groups $\Z/p\Z$ with arbitrary Gowers $U^s$ uniformity and exact
+`MH-1`, and we introduce the higher-order permanent--shift hierarchy `PS-$k$`
+($2 \le k \le h$) that destroys all algebraic hypersurface barriers.
+
+\begin{theorem}[Barrier~XXIII-A: Vectorial Bent Paraboloids and Non-Singular Pencils]
+\label{thm:barrier23a}
+\begin{enumerate}
+\item[\rm(a)] \emph{(Collapse to $M_4^* \to 4$ in $\mathbb{F}_2^{3k-1}$):}
+For every $k \ge 2$, writing $w \in \mathbb{F}_{2^k}$ as
+$(\pi(w), \ell(w)) \in \mathbb{F}_2^{k-1} \times \mathbb{F}_2$, the symmetric
+paraboloid $\mathcal{S}_k := \{(u, v, \pi(uv)) : (u,v) \neq (0,0)\} \subset \mathbb{F}_2^{3k-1}$
+with phases $z_{(u,v,\pi(uv))} = (-1)^{\ell(uv)}$ satisfies
+$\rho(\mathcal{S}_k) = 2^{k+1}/(2^{2k}-1) \sim 2^{-(k-1)} \to 0$,
+$r_{\mathrm{avg}}(\mathcal{S}_k) \sim 2^{k+1} \to \infty$, and
+$M_4^*(\mathcal{S}_k) \le \E[X^4] = 4 + \frac{16}{2^{2k}-1} \to 4$,
+refuting the $L^4$-$\rho$ conjecture.
+\item[\rm(b)] \emph{(Exact Boolean refutation of super-logarithmic Jensen in $\mathbb{F}_3^{3k-1}$):}
+For every $k \ge 2$, with $\omega = e^{2\pi i/3}$ and
+$\alpha(y) = (y, 1) \in \mathbb{F}_{3^k}\setminus\{0\}$, the Boolean function
+$Y(x_1, x_2, y) := 2\operatorname{Re}(\omega^{\operatorname{Tr}(x_1 x_2 / \alpha(y))}) = 3\mathbf{1}_{S_k} - 1 \in \{-1, +2\}$
+has density $\frac{1}{3} + O(3^{-k})$, moments $(\E[Y], \E[Y^2], \E[Y^3], \E[Y^4]) \to (0, 2, 2, 6)$,
+$\Phi(S_k) = (2 + O(3^{-k})) 3^{-(k-1)} \to 0$, and
+$D_{\mathrm{spec}}(S_k) - \log_2(1/\Phi(S_k)) \to 0\text{ bits}$,
+passing Laguerre excision, `PS-2`, and `L-Shift` simultaneously.
+\item[\rm(c)] \emph{(Non-singular pencil in $\mathbb{F}_q^3$ with exact `MH-1` and lift to $\Z/p\Z$):}
+For every prime $q \equiv 3 \pmod 4$, choosing $Q_1(t) = t_1^2 + t_2^2$ and
+$Q_2(t) = a_0(t_1^2 - t_2^2) + 2b_0 t_1 t_2$ with $a_0^2 + b_0^2 \in NQR_q$,
+$\mathcal{S}_q := \{(t, \pm Q_1(t)) : t \neq 0\}$ with phases $e(\pm Q_2(t)/q)$
+satisfies $\rho(\mathcal{S}_q) \sim 2/q \to 0$,
+$\E[X^4] = 6 + 6/(q^2-1) \to 6$, and exact `MH-1`:
+$(\ell\cdot\mathcal{S}_q) \cap \mathcal{S}_q = \emptyset$ for all $2 \le \ell \le q - 2$.
+Its collision-free lift into $\Z$ and $\Z/p\Z$ ($p > 8q^3$) gives
+$\rho \le 1/q \to 0$ and $\E[X^4] \approx 10.0 < 12$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Barrier~XXIII-B: Collapse of Gowers $U^s$ Quasirandomness in $\Z/p\Z$]
+\label{thm:barrier23b}
+For every $s \ge 2$, $L \ge 2$, $\alpha_0 > 0$, and $\varepsilon > 0$, there
+exists a prime $p$ and a symmetric multiplicative subgroup
+$\mathcal{S} = H \sqcup (-H) \subset (\Z/p\Z)\setminus\{0\}$ of density
+$\alpha = |\mathcal{S}|/p < \alpha_0$ ($r_{\mathrm{avg}} \to \infty$) satisfying:
+\begin{enumerate}
+\item[\rm(i)] $\|\mathbf{1}_{\mathcal{S}} - \alpha\|_{U^s(\Z/p\Z)} < \varepsilon$
+  and $\max_{\alpha_1,\dots,\alpha_k\text{ distinct}} |p^{-1}|\bigcap_{j=1}^k(\mathcal{S}-\alpha_j)| - \alpha^k| < \varepsilon$
+  for all $1 \le k \le 2^s$ (by Weil bounds);
+\item[\rm(ii)] exact `MH-1`: $(\ell\cdot\mathcal{S}) \cap \mathcal{S} = \emptyset$
+  for all $2 \le \ell \le L$ (by Chebotarev density);
+\item[\rm(iii)] $D_{\mathrm{spec}}(X) = \log_2(1/\Phi(X)) + O(\varepsilon)$
+  and $M_4^*(\mathcal{S}) \le 6 + \varepsilon$ (by Katz's Kloosterman rigidity
+  and Tannakian equidistribution of normalized Gauss-sum tuples in $(S^1)^{2d}$
+  approximating a Zadoff--Chu chirp).
+\end{enumerate}
+Explicitly, with a real quadratic character on $H = (\mathbb{F}_p^\times)^d$,
+direct DFT in $\Z/12277\Z$ ($d = 11$, $|H| = 1116$, $r_{\mathrm{avg}} = 101.4$,
+$\rho = 0.102151$) achieves exact `MH-1` on $2 \le \ell \le 19$ and
+$\E[X^4] = 5.150538 < 6$.
+\end{theorem}
+
+\begin{theorem}[Higher-Order Permanent--Shift Hierarchy (`PS-$k$`, $2 \le k \le h$)]
+\label{thm:psk_hierarchy}
+Let $A \subseteq \N$ (or $\Z/N\Z$) satisfy $1 \le R_{h,A} \le 4$ eventually
+($h \ge 6$), and let $\mathcal{S} := \{\xi \in \Omega_r : Z_r(\xi) \ge (1-\delta)h\}$.
+\begin{enumerate}
+\item[\rm(i)] For every $2 \le k \le h$ (with $s = h/k$) and any $k$ shifts
+  $\alpha_1, \dots, \alpha_k$ whose pairwise differences lie in minor arcs,
+  Theorem~\ref{thm:ps1} yields
+  \[
+    \frac{|\bigcap_{j=1}^k(\mathcal{S}-\alpha_j)|}{N}
+    \;\le\; \frac{4(s!)^k + o(1)}{((1-\delta)h)^h}
+    \;\sim\; C_k\,h^{(k-1)/2}\bigl((1-\delta)ke\bigr)^{-h},
+  \]
+  and at $k = h$,
+  $N^{-1}|\bigcap_{j=1}^h(\mathcal{S}-\alpha_j)| \le (4 + o(1))/((1-\delta)h)^h = O(h^{-h})$
+  (superexponential decay).
+\item[\rm(ii)] Consequently, `PS-$k$` unconditionally destroys all of
+  Barrier~XXIII-A already at $k = 3$ ($(3e)^{-h} \ll e^{-2h}$) and eliminates
+  every polynomial hypersurface $\{(t, P(t))\}$ of degree $d = o(\log h)$ at
+  $k = h$ ($e^{-(d+1)h} \gg h^{-h}$).
+\end{enumerate}
+\end{theorem}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
