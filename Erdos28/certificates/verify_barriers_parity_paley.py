@@ -136,12 +136,44 @@ def audit_v3():
           f"[{mp.nstr(mp.mpf(scaled.a), 6)}, {mp.nstr(mp.mpf(scaled.b), 6)}].")
 
 
+def audit_v4():
+    """[V4] Global refutation of Barrier #16 on [3, 4] via E_{11/15}(omega_A) < 16/225 (55 dps iv)."""
+    c = iv.mpf(11) / iv.mpf(15)
+    singer_val = (iv.mpf(1) - c) ** 2  # 16 / 225
+    n_bins = 500
+    max_upper = iv.mpf(0)
+    for i in range(n_bins):
+        lo = iv.mpf(3) + iv.mpf(i) / iv.mpf(n_bins)
+        hi = iv.mpf(3) + iv.mpf(i + 1) / iv.mpf(n_bins)
+        mu = iv.mpf([lo.a, hi.b])
+        # A(A) <= 2 - 2*rho(mu), where rho(mu) = sqrt(mu / ((mu-3)*(4-mu) + mu))
+        v_mu = (mu - iv.mpf(3)) * (iv.mpf(4) - mu) / mu
+        # Clamp v_mu lower endpoint at 0 for interval safety at endpoints
+        v_lo = max(iv.mpf(0).a, v_mu.a)
+        v_iv = iv.mpf([v_lo, v_mu.b])
+        rho = iv.mpf(1) / iv.sqrt(iv.mpf(1) + v_iv)
+        a_bound = iv.mpf(2) * (iv.mpf(1) - rho)
+        a_lo = max(iv.mpf(0).a, a_bound.a)
+        a_iv = iv.mpf([a_lo, a_bound.b])
+        # (1 - c * mu^(1/4))_+
+        t_val = iv.mpf(1) - c * iv.sqrt(iv.sqrt(mu))
+        t_pos = iv.mpf([max(iv.mpf(0).a, t_val.a), max(iv.mpf(0).a, t_val.b)])
+        e_bound = (t_pos + iv.sqrt(a_iv)) ** 2
+        if e_bound.b > max_upper.b:
+            max_upper = e_bound
+    assert max_upper.b < singer_val.a, f"Barrier 16 refutation failed: {max_upper.b} vs {singer_val.a}"
+    assert max_upper.b < iv.mpf("0.0696"), f"Unexpected max_upper: {max_upper.b}"
+    print(f"[V4 PASS] Barrier #16 globally refuted on [3, 4] (500 iv bins, 55 dps): "
+          f"sup E_{{11/15}}(omega_A) <= {mp.nstr(mp.mpf(max_upper.b), 10)} < 16/225 = {mp.nstr(mp.mpf(singer_val.a), 10)}.")
+
+
 def main():
     t0 = time.time()
     audit_v1()
     audit_v2()
     audit_v3()
-    print(f"ALL 3 AUDITS [V1]-[V3] PASSED (zero float64, 55 dps iv) in {time.time() - t0:.2f}s.")
+    audit_v4()
+    print(f"ALL 4 AUDITS [V1]-[V4] PASSED (zero float64, 55 dps iv) in {time.time() - t0:.2f}s.")
 
 
 if __name__ == "__main__":

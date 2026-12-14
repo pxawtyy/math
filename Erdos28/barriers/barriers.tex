@@ -1684,6 +1684,75 @@ $V_{D_4} = 0$ (and up to $V_{D_4} \le 0.40$).
 \end{enumerate}
 \end{theorem}
 
+\begin{proposition}[Infinite Composite Family $\mathrm{PG}(2r+1, 4)$ at Corner~A ($\mu \to 3^-$, $p_T \to 1/4$)]
+\label{prop:pg_corner_a}
+For every integer $r \ge 1$, let $m := (4^{2r+2} - 1)/3 = m_1 m_2$ with
+$m_1 := (4^{r+1}-1)/3$, $m_2 := 4^{r+1}+1$ ($\gcd(m_1, m_2) = 1$), let
+$T \subset \Z/m\Z$ be the cyclic Singer hyperplane difference set of
+$\mathrm{PG}(2r+1, 4)$ ($|T| = (4^{2r+1}-1)/3$, $n_T = (4^r)^2$, $p_T \to 1/4$),
+and let $H_+ := m_2\Z/m\Z$. If $c_0 + H_+$ is the unique coset contained in $T$,
+$2c_* \equiv c_0 \pmod{m_2}$, and $c_1 \not\equiv c_* \pmod{m_2}$, then the
+$3$-coset union
+\[
+  A_+ \;:=\; (c_* + H_+) \sqcup (c_1 + H_+) \sqcup (c_0 - c_1 + H_+)
+\]
+has $|A_+| = 4^{r+1} - 1$, $\mu = 3\frac{4^{r+1}-1}{4^{r+1}+1} \to 3^-$, and
+satisfies $H_T e_{A_+} \equiv +e_{A_+}$ identically (audited to $10^{-16}$ at
+$m = 85$ and $m = 1365$), completing the composite-sharpness tripod of
+Theorem~\ref{thm:pd5_universal}{\rm(iii)} across all three regimes ($p_T \to 0$,
+Corner~A, and Corner~B).
+\end{proposition}
+
+\begin{theorem}[Global Refutation of Barrier~\#16 on All of {$[3, 4]$} and of the Paley Root]
+\label{thm:refute_barrier16_global}
+For $c \in (0, 1)$, define the pure-phase ($\mu$-free, $k$-free) $L^2$ excess
+functional $\mathcal{E}_c(\omega) := \mathbb{E}_x[(h_1(\omega)(x) - c\,m^{1/4})_+^2]$.
+At $c = \frac{11}{15}$:
+\begin{enumerate}
+\item[\textup{(i)}] On the Paley root (Proposition~\ref{prop:paley_root_barrier}),
+  $\mathcal{E}_{11/15}(\omega_{\mathrm{Paley}}) = \frac{1}{2} - O(m^{-1/4})$.
+\item[\textup{(ii)}] On Barrier~\#16 (Singer $\mu = 1$, Proposition~\ref{prop:barrier16_singer_scaling}{\rm(b)}),
+  $\mathcal{E}_{11/15}(\omega_D) = (1 - \frac{11}{15})^2 + O(m^{-1/2}) = \frac{16}{225} + O(m^{-1/2}) \approx 0.07111111$.
+\item[\textup{(iii)}] For every basis $A \subset \Z/m\Z$ with $1 \le r_A \le 7$
+  ($\mu \in [3, 4] + O(m^{-1/2})$), $1$-Lipschitzness of $t \mapsto (t - c m^{1/4})_+$
+  gives $\sqrt{\mathcal{E}_c(\omega_A)} \le (1 - c\mu^{1/4})_+ + \sqrt{\mathcal{A}(A)} + o(1)$,
+  and maximizing over $\mu \in [3, 4]$ via Theorem~\ref{thm:pd1} (certified at
+  $50$~dps in \texttt{mpmath.iv}) yields
+  \[
+    \limsup_{m \to \infty} \mathcal{E}_{11/15}(\omega_A)
+    \;\le\; 0.06959286 \;<\; \frac{16}{225} \;=\; 0.07111111
+  \]
+  (with $\le 0.00122$ at Corner~A, $\mu = 3$, and $0$ at Corner~B, $\mu = 4$),
+  globally refuting Barrier~\#16 across all of $[3, 4]$ and eliminating the
+  Paley root simultaneously.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Poisson--Charlier Localizer Spectrum: Analytic Unification of Barriers~\#3, \#8, and \#9]
+\label{thm:lasserre_charlier_collapse}
+Let $m$ be odd, $k = \lfloor \sqrt{\mu m}\rfloor$, and let $y$ be the true
+moment vector of the uniform distribution $A \sim \mathrm{Unif}\binom{\Z/m\Z}{k}$
+on the full Lasserre relaxation of $\{x_i^2 = x_i,\; \sum x_i = k,\; 1 \le r_x(n) \le 7\;\forall n\}$.
+For any fixed level $t = d + 1 \ge 2$, the generalized Rayleigh-quotient
+spectrum $[\Lambda_d^-(m, \mu), \Lambda_d^+(m, \mu)]$ of $r_A(n)$ over
+$\deg p \le d$ converges as $m \to \infty$ to
+\[
+  \bigcup_{\varepsilon_0 + 2a + 2b \le d}
+  \Bigl(\varepsilon_0 + 2a + 2\cdot\bigl[\rho_{\min}(C_{b+1}^{(\mu/2)}),\;
+  \rho_{\max}(C_{b+1}^{(\mu/2)})\bigr]\Bigr),
+\]
+where $\rho_{\min}, \rho_{\max}$ are the extreme roots of the Charlier
+polynomial $C_{b+1}^{(\mu/2)}$. Consequently, the uniform distribution is
+asymptotically feasible for $1 \le r_A(n) \le 7$ at:
+\begin{itemize}
+\item Level~$2$ ($d = 1$, degree-$4$ SOS, Barrier~\#3) for $\mu \in (1, 6)$;
+\item Level~$3$ ($d = 2$, degree-$6$ SOS, Barrier~\#8) for $\mu \in (1+\sqrt{2}, 7-\sqrt{14}) \approx (2.41421, 3.25834)$;
+\item Level~$4$ ($d = 3$, full degree-$8$ SOS, Barrier~\#9) for $\mu \in (1+\sqrt{2}, 6-2\sqrt{3}) \approx (2.41421, 2.53590)$ (audited at $m = 10001, k = 157$: $[1.01566, 6.71749] \subset [1, 7]$);
+\end{itemize}
+and breaks exactly at Level~$5$ ($d = 4$, degree-$10$ SOS, empty window
+$\mu \ge 3.95137$ vs.\ $\mu \le 1.33265$).
+\end{theorem}
+
 \section{Reproducibility}\label{sec:repro}
 
 The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, audits every witness in Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, and $R_{127}=R_{133}=6$), checks the finite configurations behind Table~\ref{tab:barriers}, and verifies the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale} and the $40$-digit \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4, and \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py} audits Theorems~\ref{thm:variance_parity_spherical} and~\ref{thm:paley_additive_energy} and Lemma~\ref{lem:prime_nonsquare_kfree} at $55$~dps without \texttt{float64}.
