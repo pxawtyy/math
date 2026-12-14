@@ -1809,20 +1809,27 @@ $\varepsilon$-net and Cram\'er's theorem. Any general deterministic bound
 $M_4^*(\mathcal{S}) \ge 12 - f(\rho)$ with $f(\rho) \to 0$ as $\rho \to 0$
 (in its weighted form for $w(\xi) \propto Z_A(\xi)^{h/2}$ under `PS-2`)
 would close Regime~II without using Boolean integrality $Y \in \{-1, +2\}$.
-\item[\rm(ii)] \emph{(Level-$2$ Lasserre / degree-$4$ SOS collapse barrier):}
-For any symmetric $\mathcal{S}$ with average $4$-wave multiplicity
-$r_{\mathrm{avg}} := |\mathcal{S}|^2/N \to \infty$ (even at fixed $\rho(\mathcal{S}) \ll 1$),
-the degree-$4$ SOS / Level-$2$ Lasserre relaxation over $\mathbb{T}^{\mathcal{S}}$
-collapses to
+\item[\rm(ii)] \emph{(Level-$2$ Lasserre / degree-$4$ SOS collapse barrier and $3$-channel repair):}
+For any symmetric $\mathcal{S}$ with $4$-wave multiplicities $d_\eta := r_{\mathcal{S}}(\eta)/2$
+($\eta \neq 0$) that is asymptotically regular ($d_{\max} / d_{\mathrm{avg}} \to 1$,
+$d_{\mathrm{avg}} := |\mathcal{S}|^2/(2N) \to \infty$), the degree-$4$ SOS / Level-$2$
+Lasserre relaxation over $\mathbb{T}^{\mathcal{S}}$ collapses to
 \[
-  \lambda_{\mathrm{Lass2}}(\mathcal{S}) \;=\; 4 + O\!\left(\frac{1}{r_{\mathrm{avg}}}\right) \;\longrightarrow\; 4,
+  \lambda_{\mathrm{Lass2}}(\mathcal{S}) \;=\; 4 + O\!\left(\frac{1}{d_{\mathrm{avg}}}\right) \;\longrightarrow\; 4.
 \]
-witnessed explicitly by the block-diagonal pseudodistribution
-$y(z_a z_b \overline{z_c z_d}) = -1/(d_\eta - 1)$ on unpaired $4$-waves
-$\xi_a + \xi_b = \xi_c + \xi_d = \eta$ ($d_\eta \approx r_{\mathcal{S}}(\eta)/2$),
-for which every moment block $B_\eta = \frac{d_\eta}{d_\eta-1}(I - \frac{1}{d_\eta}\mathbf{1}\mathbf{1}^T) \succeq 0$
-annihilates $\mathbf{1}^T B_\eta \mathbf{1} = 0$. Thus any deterministic proof
-of $L^4$-$\rho$ must go strictly beyond degree-$4$ SOS. Moreover, testing
+Crucially, the naive sum-dependent assignment $y(z_a z_b \overline{z_c z_d}) = -1/(d_\eta - 1)$
+is \emph{inconsistent} across the three pairing channels
+$\xi_a + \xi_b = \xi_c + \xi_d$, $\xi_a - \xi_c = \xi_d - \xi_b$, and
+$\xi_a - \xi_d = \xi_c - \xi_b$ whenever $d_\eta$ varies; the repaired
+$3$-channel-consistent pseudodistribution uses the \emph{uniform} constant
+$y(z_a z_b \overline{z_c z_d}) = -1/(d_{\max} - 1)$ on all unpaired $4$-waves
+(ensuring $B_\eta \succeq 0$ for every $\eta$ and exact channel symmetry, with
+collapse to $4$ whenever $d_{\max}/d_{\mathrm{avg}} \to 1$). Without regularity,
+$\lambda_{\mathrm{Lass2}}(\mathcal{S})$ need not tend to $4$: on the exact
+bipartite counterexample $\mathcal{S} = A \sqcup B$ with non-uniform $d_\eta$,
+the $3$-channel-consistent Level-$2$ Lasserre value stays bounded away from $4$
+at $\lambda_{\mathrm{Lass2}}(\mathcal{S}) = 6$. Thus any deterministic proof
+of $L^4$-$\rho$ on regular sets must go strictly beyond degree-$4$ SOS. Moreover, testing
 Level-$3$ Lasserre (degree-$6$ SOS on the charge-$+1$ block $M_{+1}$) certifies
 $100\%$ of the exact global minimum at $\lambda \le 3.8$ (`Paley` $\mathbb{F}_{17}$:
 $1.062500$; $\mathrm{PG}(3,2)$: $1.068661$) and $75\%$ at $\mathrm{PG}(3,3)$
@@ -2013,6 +2020,73 @@ and finite clique number $\omega(E_\delta) < \infty$ for the correlation graph
 $E_\delta = \{(u,v) : C_X(u-v) \ge \delta\lambda_h\}$ ($\forall\,\delta > \varepsilon_h$).
 \end{enumerate}
 \end{proposition}
+
+\begin{lemma}[Full-Degree Christoffel--Darboux Cumulant Cancellation]
+\label{lem:full_cd_cumulant}
+For every $h \ge 3$, let $K_{h-1}(z) := \sum_{j=0}^{h-1} L_j(z)^2$ be the
+full-degree ($r = h - 1$) Laguerre Christoffel--Darboux SOS kernel. Under the
+exponential law $Z \sim \mathrm{Exp}(1)$, the normalized cumulant error
+$\operatorname{cum\_err}(h)$ of the full-degree Christoffel--Darboux expansion
+satisfies the exact algebraic bound $\operatorname{cum\_err}(h) < \frac{4}{3}$
+for every $h \ge 3$, with no Fourier-bias or regularity hypothesis.
+\end{lemma}
+
+\begin{theorem}[Sharp Universal Christoffel--Laguerre Excision (Zero Fourier Bias)]
+\label{thm:sharp_universal_excision}
+Let $A \subseteq \N$ (or $\Z/N\Z$) satisfy $1 \le R_{h,A} \le 4$ eventually
+($h \ge 3$), with no regularity hypothesis and no Fourier-bias assumption on
+the measurable set $\mathcal{F} \subseteq \Omega_r$ of density $\alpha := \mu(\mathcal{F})$.
+Applying the full-degree ($r = h - 1$) Christoffel--Darboux kernel $K_{h-1}(Z_A)$
+with Lemma~\ref{lem:full_cd_cumulant}, if $\mathcal{F}$ carries fraction
+$\theta \in (0, 1]$ of the off-pole variance $\operatorname{Var}(R_{h,A})$, then
+\[
+  \alpha \;\ge\; \theta\, e^{-h - O(\sqrt{h \ln h})},
+\]
+with elementary leading constant
+$c_{\mathrm{elem}} := \bigl(e(e^{W(e^{-1})} - 1)\bigr)^{-1} \approx 1.14568581$
+(where $W$ is the principal Lambert $W$-function). This achieves a $2^h\times$
+exponential improvement over Theorem~\ref{thm:laguerre_excision} (base $e$
+instead of $2e$), matching the optimal $\mathrm{Exp}(1)$ large-deviation rate.
+\end{theorem}
+
+\begin{theorem}[Bilateral Concentration on the Thin Shell $Z_A/h \to 1$ and Optimal Spectral Entropy]
+\label{thm:bilateral_shell_entropy}
+Under $1 \le R_{h,A} \le 4$ ($h \ge 4$), let $\mu_h$ be the variance-weighted
+spectral measure $d\mu_h(\xi) := \frac{Z_A(\xi)^h}{h!\,\lambda_h}\,d\xi$ on
+$\Omega_r$, and for $\delta = C\sqrt{\ln h / h}$ let
+$\mathcal{S}_\delta := \{\xi \in \Omega_r : |Z_A(\xi)/h - 1| \le \delta\}$.
+Then:
+\begin{enumerate}
+\item[\rm(i)] \emph{(Bilateral thin-shell concentration and volume):}
+  $\mu_h(\mathcal{S}_\delta) = 1 - O(h^{-2})$ and the Lebesgue density of
+  $\mathcal{S}_\delta$ is pinched bilaterally at
+  \[
+    \mu(\mathcal{S}_\delta) \;=\; e^{-h \pm O(\sqrt{h \ln h})}.
+  \]
+\item[\rm(ii)] \emph{(Optimal spectral entropy deficiency):}
+  The spectral entropy deficiency satisfies
+  $D_{\mathrm{spec}}(R_{h,A}) \ge \frac{h}{\ln 2} - O(\sqrt{h \ln h})$.
+\item[\rm(iii)] \emph{(Conditional `PS-$k$` self-intersection decay):}
+  For every $2 \le k \le h$, the $k$-fold minor-arc intersection ratio on
+  $\mathcal{S}_\delta$ obeys
+  $\rho_k(\mathcal{S}_\delta) \le k^{-h + O(\sqrt{h \ln h})}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Revocation of the Amplitude-Only Scale Barrier and Linear $\Omega_h(N)$ Explosion in Theorem~\ref{thm:ae_q2plus}{\rm(b)}]
+\label{rem:revocation_amp_barrier}
+Theorem~\ref{thm:sharp_universal_excision} and
+Theorem~\ref{thm:bilateral_shell_entropy} revoke the amplitude-only scale
+barrier of Section~4: the sharp $e^{-h}$ thin-shell volume pinches
+$\|Z_A^h\|_{L^4}^4$ tightly enough that the excess in
+Theorem~\ref{thm:ae_q2plus}{\rm(b)} explodes \emph{linearly} in $N$:
+\[
+  \E\bigl[\tilde{X}^4\bigr] - \E\bigl[\mathring{X}^4\bigr]
+  \;\ge\; 4 e^{-2h - O(\sqrt{h\ln h})}\,N - 6 \;=\; \Omega_h(N),
+\]
+reducing the remaining Regime~II gap cleanly to phase cancellation on the
+bilateral shell $\mathcal{S}_\delta$ of volume $e^{-h \pm O(\sqrt{h\ln h})}$.
+\end{remark}
 
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant

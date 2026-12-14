@@ -80,12 +80,28 @@ def audit_v3():
     print("[V3 PASS] Gershgorin bound r_max(D_h) <= 2h - 3 certified for all h = 2..30.")
 
 
+def audit_v4():
+    """Certify c_elem = 1 / (e * (exp(W(e^{-1})) - 1)) in [1.14568581, 1.14568582] at 50 dps."""
+    e_iv = iv.exp(iv.mpf(1))
+    inv_e = iv.exp(iv.mpf(-1))
+    # Bracket w = W(e^{-1}) via monotonicity of w * exp(w) on [0, 1]
+    w_lo = iv.mpf("0.278464542761073795109")
+    w_hi = iv.mpf("0.278464542761073795110")
+    assert (w_lo * iv.exp(w_lo)).b < inv_e.a
+    assert (w_hi * iv.exp(w_hi)).a > inv_e.b
+    w_iv = iv.mpf([w_lo.a, w_hi.b])
+    c_elem = iv.mpf(1) / (e_iv * (iv.exp(w_iv) - iv.mpf(1)))
+    assert c_elem.a > iv.mpf("1.14568581") and c_elem.b < iv.mpf("1.14568582")
+    print(f"[V4 PASS] c_elem = {mp.nstr(mp.mpf(c_elem.a), 14)} in [1.14568581, 1.14568582].")
+
+
 def main():
     t0 = time.time()
     audit_v1()
     audit_v2()
     audit_v3()
-    print(f"ALL 3 AUDITS [V1]-[V3] PASSED (zero float64, 50 dps iv) in {time.time() - t0:.2f}s.")
+    audit_v4()
+    print(f"ALL 4 AUDITS [V1]-[V4] PASSED (zero float64, 50 dps iv) in {time.time() - t0:.2f}s.")
 
 
 if __name__ == "__main__":
