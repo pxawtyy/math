@@ -887,6 +887,77 @@ on $[16,160]$ ($B=80, r=0.22, M=10^8$).
 Hence $\Delta(\tau) > 0$ for all $\tau > 0$, completing the proof.
 \end{proof}
 
+\begin{theorem}[Universal Non-Spherical PSD Ceiling $f_K(0) \le 2 - \frac{1}{2\pi} < 2$]
+\label{thm:nonspherical_psd_ceiling}
+Let $K \colon [1, \infty)^2 \to \R$ be any continuous symmetric positive
+semidefinite kernel (spherical or non-spherical, polynomial or non-polynomial)
+satisfying $K + \J K = 2 K_0$ and $\int_1^\infty K(u, u)\,d\sigma_0(u) < \infty$,
+where $d\sigma_0(u) := \frac{du}{\pi\sqrt{u^2 - 1}}$.
+\begin{enumerate}
+\item[\rm(i)] \emph{(General dual principle):}
+  For every measurable symmetric $\J$-invariant kernel $W \colon [1, \infty)^2 \to \R$
+  ($W(U, V) = W(u, v)$ for $u \neq v \ge 1$) whose integral operator $T_W$ on
+  $L^2([1, \infty), d\sigma_0)$ satisfies $T_W \preceq I$,
+  \[
+    f_K(0) \;=\; 2 - \operatorname{Tr}(T_K)
+    \;\le\; 2 - \iint_{[1,\infty)^2} W(u, v) K_0(u, v)\,d\sigma_0(u)\,d\sigma_0(v).
+  \]
+\item[\rm(ii)] \emph{(Explicit universal ceiling):}
+  Taking $W := \frac{\pi}{2} W_0$ with $W_0(u, v) := \frac{2|u-v|}{(u+v)^2}$
+  yields $T_W \preceq I$ and $\iint W_0 K_0\,d\sigma_0\,d\sigma_0 = \frac{1}{\pi^2}$,
+  whence
+  \[
+    f_K(0) \;\le\; 2 - \frac{1}{2\pi} \;<\; 1.84085 \;<\; 2.
+  \]
+  In particular, no purely PSD kernel $K \succeq 0$ with $K + \J K = 2 K_0$ can
+  reach the $c_* > 2$ threshold required for $\limsup r_A(n) \ge 10$ via linear
+  variance alone.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $f_K(0) = 2 - \operatorname{Tr}(T_K)$ with $T_K \succeq 0$ and the
+involution $(U, V) = (\frac{s+1}{r}, \frac{s-1}{r})$ transforms the measure as
+$d\sigma_0(U)\,d\sigma_0(V) = \frac{2}{|u-v|}d\sigma_0(u)\,d\sigma_0(v)$, any
+$\J$-invariant $W$ satisfies
+$\iint W\,(\J K)\,d\sigma_0\,d\sigma_0 = \operatorname{Tr}(T_W T_K)$.
+Summing $K + \J K = 2K_0$ gives $\operatorname{Tr}(T_W T_K) = \iint W K_0\,d\sigma_0\,d\sigma_0$,
+and $T_K \succeq 0$, $I - T_W \succeq 0$ yield $\operatorname{Tr}(T_K) \ge \operatorname{Tr}(T_W T_K)$,
+proving~(i). For~(ii), in $u = \cosh\alpha, v = \cosh\beta$ ($d\sigma_0 = d\alpha/\pi$),
+Schur's test with constant $1$ gives
+$\int_1^\infty W_0(u,v)\,d\sigma_0(v) \le \frac{2\alpha}{\pi\sinh\alpha} \le \frac{2}{\pi}$,
+so $T_W = \frac{\pi}{2}T_{W_0} \preceq I$, while changing variables to
+$x = (\alpha+\beta)/2$, $y = (\alpha-\beta)/2$ evaluates
+$\iint W_0 K_0\,d\sigma_0\,d\sigma_0 = \frac{4}{\pi^2}(\int_0^\infty \frac{\sinh x}{\cosh^3 x}\,dx)^2 = \frac{1}{\pi^2}$.
+\end{proof}
+
+\begin{proposition}[Unconditional {$B_k[1]$} Reduction, Threshold-Free Linear Variance, and Spherical Rigidity]
+\label{prop:even_unconditional_bk1}
+\begin{enumerate}
+\item[\rm(i)] \emph{(Universal multiset sumset law for all $k \ge 2$):}
+  In the torsion-free abelian group $\Z^A$, the $k$-multiset fibers $\mathcal{M}_k(m)$
+  satisfy $R_{2k,A}(m_1+m_2) \ge |\mathcal{M}_k(m_1) + \mathcal{M}_k(m_2)| \ge R_{k,A}(m_1) + R_{k,A}(m_2) - 1$,
+  whence $\limsup R_{k,A} \le \lfloor(\limsup R_{2k,A} + 1)/2\rfloor$. In
+  particular, $\limsup R_{2k,A} \le 2$ implies $A$ is eventually $B_k[1]$
+  unconditionally for every $k \ge 2$, removing both regularity and $B_k[1]$
+  from Theorem~\ref{thm:even} in that regime.
+\item[\rm(ii)] \emph{(Threshold-free, regularity-free linear variance for all $h = 2k \ge 2$):}
+  Since $R_{K_{\mathrm{ns}}}(\omega) \ge 1$ and $m_{\mathrm{ns}} := \min_{\R} f_{\mathrm{ns}} \approx 0.330784 > \frac{33}{100}$,
+  using $b_n^2 \ge b_n$ for $b_n := R_{k,A}(n) \in \Z_{\ge 0}$ yields unconditionally
+  (with no $B_k[1]$, no regularity, and no lower threshold on $\bar{\lambda}_{2k}$)
+  \[
+    \bar{M}_2(R_{2k,A}) \;\ge\; \bar{\lambda}_{2k}^2
+    + \frac{m_{\mathrm{ns}}}{\binom{2k}{k}}\,\bar{\lambda}_{2k} - o(1)
+    \;>\; \bar{\lambda}_{2k}^2 + \frac{33}{100\binom{2k}{k}}\,\bar{\lambda}_{2k} - o(1).
+  \]
+\item[\rm(iii)] \emph{(Spherical rigidity):}
+  Evaluating the dual measure $\delta_0 + \nu$ ($\nu \ge 0$) of
+  Theorem~\ref{thm:spherical_inf} at $f \equiv 1$ shows that no spherical PSD
+  kernel $K \neq K_0$ with $K + \J K = 2 K_0$ can satisfy $f_K(\tau) \ge 1$
+  for all $\tau \ge 0$.
+\end{enumerate}
+\end{proposition}
+
 %======================================================================
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
