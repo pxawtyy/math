@@ -2312,6 +2312,45 @@ eventually ($h \ge 6$, zero regularity).
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Exact $S^1$-Rotation Cumulant Inversion Law and Order-$4$ Flat-Minimum Identity]
+\label{thm:s1_cumulant_inversion}
+Let $A \subseteq \N$ (or $\Z/N\Z$) satisfy $1 \le R_{h,A} \le 4$ eventually
+($h \ge 6$), and consider the continuous $S^1$ phase rotation
+$f_\alpha(\theta) := f_{A\setminus B}(\theta) + e^{i\alpha} f_B(\theta)$ under
+a random Bernoulli($1/2$) subset $B \subseteq A$ at scale
+$\alpha = u / \sqrt{h/4}$ ($\rho := \cos(\alpha/2)^h = e^{-u^2/2} + O(h^{-1}) \in [0, 1]$).
+\begin{enumerate}
+\item[\rm(i)] \emph{(Exact cumulant inversion law):}
+  Whenever $R_{h,A}$ matches $\mathrm{Pois}(\lambda)$ through $L^3$, all
+  $\rho^2, \rho^6, \rho^8$ terms cancel identically in the complex fourth
+  cumulant $\kappa_4(\tilde{R}_\alpha)$, yielding
+  \[
+    \kappa_4(\tilde{R}_\alpha)
+    \;=\; \lambda + \bigl(\kappa_4(R_{h,A}) - \lambda\bigr)\rho^4 + O(h^{-1/2}).
+  \]
+  In $\mathrm{Pois}(2)$, $\kappa_4(\tilde{R}_\alpha) \equiv +2$ and
+  $\E[|\tilde{R}_\alpha|^4] = 10 + 4\rho^8$ (strict global maximum at $u = 0$).
+  In Regime~II ($R_{h,A} \in \{1, 4\}$),
+  \[
+    \kappa_4(\tilde{R}_\alpha) \;=\; 2 - 8\rho^4 \;=\; 2 - 8e^{-2u^2},
+    \qquad
+    \E\bigl[|\tilde{R}_\alpha|^4\bigr] \;=\; 10 - 8\rho^4 + 4\rho^8
+    \;=\; 6 + 4(1 - \rho^4)^2 \;=\; 6 + 16 u^4 + O(u^6),
+  \]
+  displaying an exact sign inversion at $\rho_* = 1/\sqrt{2}$
+  ($u_* = \sqrt{\ln 2} \approx 0.832555$) and an order-$4$ flat global minimum
+  at $\alpha = 0$ (zero second derivative, with any representation overlap
+  forcing strictly positive curvature).
+\item[\rm(ii)] \emph{(Finite-$h$ universality for all $h \ge 6$):}
+  Without assuming $R_{h,A} \in \{1, 4\}$, linear programming over all laws on
+  $\{1, 2, 3, 4\}$ obeying $\operatorname{Var}(R) \ge c_h \lambda$ proves
+  universal sign inversion from $\max\kappa_4(\rho=1) < 0$ to
+  $\min\kappa_4(\rho=0) > 0$ for every $h \ge 6$ (e.g.\ at $h = 6$:
+  $-1.19145 \to +1.53701$; at $h = 10$: $-4.63309 \to +1.89769$; at $h = 20$:
+  $-5.95059 \to +1.99669$).
+\end{enumerate}
+\end{theorem}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
