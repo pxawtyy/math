@@ -2167,6 +2167,85 @@ and, via Theorem~\ref{thm:diff_resonance_energy},
 $\mathcal{B}_2(v_{\mathrm{Pois}}) = 8 h^2(1 + o(1))$.
 \end{proposition}
 
+\begin{theorem}[Universal Analytic $\frac{1}{4h}$ Profile Lock for All $h \ge 4$]
+\label{thm:mk_profile_lock_univ}
+For every integer $h \ge 4$ and every asymptotic additive basis $A \subseteq \N$
+of order $h$ satisfying $\operatorname{Var}_r(R_{h,A}) \le \lambda_h(r) + o(1)$
+(in particular $1 \le R_{h,A} \le 4$ eventually, with no regularity hypothesis
+and no computational Krawczyk restriction $h \le 20$),
+\[
+  \limsup_{r \to 1^-} \bigl\|\,|E_h| - |E_{h-1}|\,\bigr\|_{L^2(\Omega_r)}^2
+  \;\le\; \frac{2 h^2 + h + 114}{8(h - 3)(h - 2)(h - 1)}
+  \;=\; \frac{1}{4 h} + \frac{13}{8 h^2} + \frac{85}{4 h^3} + O(h^{-4}).
+\]
+\end{theorem}
+
+\begin{proof}
+Setting $u := Z/h \ge 0$ and $t := \sqrt{u} \ge 0$, the degree-$3$ Taylor
+polynomial $T_3(u) := \frac{35}{16}u^3 - \frac{35}{16}u^2 + \frac{21}{16}u - \frac{5}{16}$
+satisfies the exact algebraic identity
+$u^{7/2} - T_3(u) = \frac{1}{16}(t - 1)^4(16t^3 + 29t^2 + 20t + 5) \ge 0$ for all
+$u \ge 0$. Multiplying by $\frac{2h^3 Z^{h-4}}{(h-1)!}$, subtracting from
+$\frac{Z^h}{h!} + \frac{Z^{h-1}}{(h-1)!}$, and integrating over $\Omega_r$ with
+$M_h \le 1 + o(1)$ and $M_j = 1 + \sum_{k=2}^j \binom{j}{k} D_k + o(1)$
+($D_k \ge 0$ by Lemma~\ref{lem:disjoint_core}) yields the constant term
+$\frac{2h^2 + h + 114}{8(h-3)(h-2)(h-1)}$ while every normalized cumulant
+coefficient $C_{h,k} := \operatorname{coeff}_{D_k}/\binom{h-1}{k}$ ($2 \le k \le h-1$)
+satisfies $-(C_{h,k} + 1) = \frac{P(t, m)}{8(t+m)^2(t+m+1)^2(t+m+2)^2} > 0$
+(with $k = t+2$, $m = h-1-k$, all monomial coefficients of $P$ strictly positive,
+$\ge +8$), so $C_{h,k} < -1 < 0$ for all $h \ge 4$ and all $2 \le k \le h-1$.
+\end{proof}
+
+\begin{theorem}[Exponential Spectral Disjointness of $R_{h/2,A}$ vs.\ $R_{h,A}$ and Lower-Tail Floor]
+\label{thm:half_full_spectral_disjointness}
+Let $A \subset \Z/N\Z$ (or $A \subseteq \N$ on $\Omega_r$) satisfy $1 \le R_{h,A} \le 4$
+eventually for even $h = 2m \ge 4$, and set $B := R_{m,A}$ ($K_0 = \binom{2m}{m} = \varepsilon_h^{-1}$).
+For every $c \in (\ln 2, 1)$ and $\mathcal{P}_c := \{\xi \neq 0 : Z_A(\xi) \ge c h\}$:
+\begin{enumerate}
+\item[\rm(i)] \emph{(Markov density ratio):}
+  Setting $k := \lfloor ch\rfloor \le h - 1$, Markov's inequality on $Z_A^k$
+  yields $\alpha(\mathcal{P}_c) \le \frac{k!(1+2\varepsilon_h)}{(ch)^k} \sim \sqrt{2\pi ch}\,e^{-ch}$
+  and $\alpha(\mathcal{P}_c)/\varepsilon_h = O((2e^{-c})^h) \to 0$.
+\item[\rm(ii)] \emph{(Spectral disjointness across $[\ln 2\cdot h, h]$):}
+  By Proposition~\ref{prop:r2_3}{\rm(iii)}, the $L^2$ energy fraction of
+  $R_{h/2,A}$ above $ch$ satisfies
+  $\delta_w(c) \le \sqrt{\alpha(\mathcal{P}_c)/\varepsilon_h}(1+o(1)) = O((2e^{-c})^{h/2}) \to 0$,
+  separating the spectra of $R_{h/2,A}$ and $R_{h,A}$ across the empty band
+  $[\ln 2 \cdot h, h]$ of width $0.30685\,h$.
+\item[\rm(iii)] \emph{(Unconditional exponential lower-tail floor):}
+  \[
+    \bigl(1 - O((2e^{-c})^{h/2})\bigr)\binom{h}{h/2}^{-1}
+    \;\le\; \frac{1}{h!}\E_{\Omega_r}\bigl[Z_A^h\,\mathbf{1}_{Z_A < ch}\bigr]
+    \;\le\; O(\sqrt{h})\bigl(c e^{1-c}\bigr)^h.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Linear-Degree $3h + 2$ Lasserre Barrier for $1 \le R_{h,A} \le 4$ and Exact Break at $3h + 4$]
+\label{thm:order_h_lasserre_3h2}
+Let $h \ge 4$ and consider the uniform distribution $A \sim \mathrm{Unif}\binom{\Z/N\Z}{K}$
+with $K = (2 h! N)^{1/h}(1 + o(1))$ ($\lambda = 2$) on the Boolean Lasserre
+relaxation of $\{x_i^2 = x_i,\; \sum x_i = K,\; 1 \le R_{h,x}(n) \le 4\;\forall n\}$.
+\begin{enumerate}
+\item[\rm(i)] \emph{(Exact Charlier--Krawtchouk coincidence and survival to degree $3h + 2$):}
+  At $\lambda = 2$, $C_2^{(2)}(R) = R^2 - 5R + 4 = (R-1)(R-4)$, and for
+  $\mathrm{Bin}(M, 2/M)$ ($\varepsilon = 1/M$) the $2 \times 2$ localizer
+  characteristic polynomial factors as
+  $\det(M_r - x M_0) = -2(2\varepsilon - 1)(x - 1)(x - (4 - 4\varepsilon))$,
+  with roots $\{1, 4 - 4/M\} \subset [1, 4]$. Since no subset $S$ of size
+  $\le h + 1$ can contain two distinct $h$-subsets of equal sum, the uniform
+  distribution satisfies the full Lasserre relaxation up to $\deg p = h + 1$
+  (SOS degree $3h + 2$ in $x$) for all large $N$.
+\item[\rm(ii)] \emph{(Exact break at degree $3h + 4$):}
+  Taking any $C \subset (\Z/N\Z)\setminus\{0,1,2,3,4,5\}$ of size $h - 4$ and
+  $S := \{0,1,2,3,4,5\} \cup C$ ($|S| = h + 2$), the three $h$-subsets
+  $S\setminus\{0,5\}, S\setminus\{1,4\}, S\setminus\{2,3\}$ share sum
+  $n = \Sigma(S) - 5$, so $p(x) = x_S$ (SOS degree $3h + 4$) gives
+  $\E[R_{h,A}(n) \mid S \subseteq A] = 5 - o(1) > 4$, refuting the uniform
+  distribution at degree $3h + 4$.
+\end{enumerate}
+\end{theorem}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
