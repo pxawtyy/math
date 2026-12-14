@@ -4863,6 +4863,99 @@ inhomogeneous, and base-step obstructions ($m \ge 1$) uniformly for every odd
 $M \ge 3$.
 \end{proof}
 
+\begin{proposition}[Infinite family with $E = H$ and $\sigma(H) \subseteq H$ for all $M = 4k$]
+\label{prop:m4k_infinite_EH}
+Let $M = 2m$ with $m \ge 2$ even, let $p \ge 3$ be prime with $p \nmid M$, let
+$R(x) = \frac{c}{1-x} + P(x)$ as in~\eqref{eq:R}, and let $\varepsilon \in k^M$
+satisfy one of the following four conditions:
+\begin{enumerate}
+\item[\rm(i)] $\varepsilon_{2\ell} = \varepsilon_{2\ell+m} \neq 0$ and
+  $\varepsilon_{2\ell+1} \neq \varepsilon_{2\ell+1+m}$ for all $0 \le \ell < m/2$;
+\item[\rm(ii)] $\varepsilon_{2\ell} = -\varepsilon_{2\ell+m} \neq 0$ and
+  $\varepsilon_{2\ell+1} \neq -\varepsilon_{2\ell+1+m}$ for all $0 \le \ell < m/2$;
+\item[\rm(iii)--(iv)] the two analogous conditions swapping even and odd indices.
+\end{enumerate}
+Then $E = H := K(h_0, \dots, h_{m-1})$, $\sigma(H) \subseteq H$, and every
+solution $f \in k[[x]]$ of~\eqref{eq:main} is transcendental over $k(x)$.
+In particular, at $M = 8$, the $8$ binary masks of weight $6$ in this family
+satisfy $c_{2j+1} \neq 0$ for all $j$ (as $1 \pm i \neq 0$ for every $p \ge 3$),
+yielding full non-$\ell$-Mahler transcendence ($\forall\,\ell \ge 2$) for every
+$p \ge 3$ and every $R$.
+\end{proposition}
+
+\begin{proof}
+In case~(i), since $m$ is even we have $\omega^{m/2} = -1$ ($\omega = \xi^2$), so
+for $0 \le \ell < m/2$,
+$f_{2\ell} + f_{2\ell+m} = \frac{1}{m}\sum_{k=0}^{m/2-1}(\omega^2)^{-\ell k}(y_{2k} + y_{2k+m}) \in H$.
+Inverting the $(m/2)\times(m/2)$ Vandermonde matrix ($p \nmid m/2$) gives
+$y_{2k} + y_{2k+m} \in H$, and $y_{2k}^2 - y_{2k+m}^2 = \Delta_{2k} \in K^\times$
+forces $y_{2k}, y_{2k+m} \in H$ for all even indices. At odd indices
+$j = 2\ell + 1$, $f_j + f_{j+m}$ depends only on the even $y_{2k} \in H$, so
+$\varepsilon_j \neq \varepsilon_{j+m}$ gives
+$\xi^{2\ell+1}(f_{2\ell+1} - f_{2\ell+1+m}) = \frac{1}{m}\sum_{k=0}^{m/2-1}(\omega^2)^{-\ell k}[\omega^{-k}(y_{2k+1} - y_{2k+1+m})] \in H$;
+inverting again gives $y_{2k+1}, y_{2k+1+m} \in H$, hence $E = H$ and
+$\sigma(H) \subseteq H$. Cases~(ii)--(iv) are identical, and transcendence follows.
+\end{proof}
+
+\begin{proposition}[Period-$6$ weight-one independence for all $p \bmod 8$ at $r \in \{1, 4\}$]
+\label{prop:m6_r14_all_p}
+Let $M = 6$, $R(x) = 1/(1 - x)$, and let $\varepsilon$ be the binary weight-$1$
+mask at index $r \in \{1, 4\}$. Outside an effectively computable finite set of
+primes $p < (32\cdot 36^8)^4$ (with no congruence restriction on $p \bmod 8$),
+every solution $f \in k[[x]]$ of~\eqref{eq:main} is transcendental over $k(x)$
+and $\{f(x^u) : u \ge 1,\ \gcd(u, 2p) = 1\}$ is algebraically independent over $k(x)$.
+\end{proposition}
+
+\begin{proof}
+With $\alpha := \omega - \omega^2$ ($\alpha^2 = -3$), the five values $u_j$ and
+all ten pairwise sums are pairwise distinct in $\mathbb{Q}(\alpha)$ (and mod $p$
+for all $p \ge 7$). Any violation of the scalar-descent criterion produces
+$\Delta \in \mathbb{Q}(\alpha)^\times$ satisfying $32\cdot 36^4 \Delta^4 = t$
+with $t \in \{S_1^4(S_2 \pm S_2')^4, S_1^4(S_2 \pm i S_2')^4\}$
+($S_1, S_2, S_2' \in \{\pm 1, \pm 3\}$). Taking the $2$-adic valuation $v_2$ in
+$\mathbb{Q}(\alpha, i)$ (where $2$ is inert in $\mathbb{Q}(\alpha)$, so
+$v_2(\Delta) \in \mathbb{Z}$) gives $v_2(32\cdot 36^4 \Delta^4) = 13 + 4v_2(\Delta) \equiv 1 \pmod 4$,
+whereas $v_2(t) \equiv 0$ or $2 \pmod 4$, contradiction. Taking norms over
+$\mathbb{Q}$ ($9\Delta \in \mathbb{Z}[\alpha]$, $|\sigma(9\Delta)| \le 36$)
+yields the finite prime bound.
+\end{proof}
+
+\begin{theorem}[Cyclotomic unit rigidity and $H$-invariance at the $Q = 1$ threshold]
+\label{thm:unit_rigidity_Q1}
+Let $m \ge 107$ and $p$ be distinct odd primes, $d := \operatorname{ord}_m(p)$,
+$n := (m-1)/2$, $e := (m-1)/d$, and $H := \langle p \rangle \le \mathbb{F}_m^\times$.
+Let $a \in \{0, 1\}^m$ be a nonconstant binary word of weight $w$ whose Fourier
+support $T = \{i \in \mathbb{F}_m^\times : P(\omega^i) \neq 0\}$ has size
+$|T| = dr$. If $((m+1)/4)^n < (m+1)\,p^{m-1-dr}$, then:
+\begin{enumerate}
+\item[\rm(i)] $Q := N_{\mathbb{Q}(\zeta_m)/\mathbb{Q}}(P(\zeta_m)) / p^{m-1-dr} = 1$;
+\item[\rm(ii)] there is a unique cyclic shift $k \in \mathbb{Z}/m\mathbb{Z}$ such
+  that $\tilde{a}_j := a_{j-k}$ is $H$-invariant ($\tilde{a}_{pj} = \tilde{a}_j$
+  for all $j$), with $\tilde{P}(\zeta_m) \in \mathcal{O}_{K_0}$ ($K_0 = \mathbb{Q}(\zeta_m)^H$);
+\item[\rm(iii)] when $d$ is odd, $w^e \equiv p^{e-r} \pmod m$ and $w \equiv \tilde{a}_0 \pmod d$.
+\end{enumerate}
+In particular, at $(m, p) = (307, 17)$ and $r = 24$, every surviving binary word
+is $H$-invariant ($103$ bits, cyclic code of dimension $25$ over $\mathbb{F}_{17}$)
+with $w \in [138, 169]$ a cubic residue modulo $307$ and $w \equiv 0, 1 \pmod 3$.
+\end{theorem}
+
+\begin{proof}
+Since $Q \equiv 1 \pmod m$ and $Q < m + 1$, we have $Q = 1$, forcing the exact
+ideal factorization $(P(\zeta_m)) = \prod_{j \notin T} \mathfrak{P}_j$ in
+$\mathbb{Z}[\zeta_m]$. Since $\sigma_p(\mathfrak{P}_j) = \mathfrak{P}_j$,
+$u := P(\zeta_m^p)/P(\zeta_m) \in \mathbb{Z}[\zeta_m]^\times$ is a unit and
+$\eta := u\bar{u}$ is totally positive. Setting $\mu := \frac{mw-w^2}{m-1} \le \frac{m+1}{4}$,
+$x_i := \ln(|P(\zeta_m^i)|^2/\mu)$, and $f(x) := e^x - 1 - x \ge 0$, we have
+$\Delta := \sum_{i=1}^n f(x_i) < \ln(m+1)$ and $|x| \le 3f(x) + 0.19$, whence
+$\sum_{i=1}^n |\ln\sigma_i(\eta)| \le 6\Delta + 0.38n < 2n\ln\frac{1+\sqrt{5}}{2}$
+for all $m \ge 107$ ($n \ge 53$), forcing $\eta = 1$ by Schinzel's theorem
+(and directly by AM--GM on $\eta + \eta^{-1} - 2$ at $(307, 17)$, $r = 24$,
+where $\sum (\eta_i + \eta_i^{-1} - 2) \le 38.34 < 153$). By Kronecker's theorem
+$u = \pm \zeta_m^c$; shifting $a$ by $k \equiv -c/(p-1) \pmod m$ rules out the
+minus sign (which would force $\tilde{a}$ constant) and gives
+$\tilde{P}(\zeta_m^p) = \tilde{P}(\zeta_m)$, proving~(ii) and~(iii).
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
