@@ -2246,6 +2246,72 @@ relaxation of $\{x_i^2 = x_i,\; \sum x_i = K,\; 1 \le R_{h,x}(n) \le 4\;\forall 
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Exponential $U^2$ Decay and Uniform $O(\varepsilon_h)$ Rigidity for All $3$-Point Linear Patterns]
+\label{thm:u2_3ap_uniform}
+Let $A \subset \Z/N\Z$ be an order-$h$ basis ($h \ge 3$) with $1 \le R_{h,A} \le 4$
+(zero regularity), $Y := R_{h,A} - \lambda_h$, and $v(\xi) := N^{-1}\widehat{Y}(\xi)$
+($\xi \neq 0$).
+\begin{enumerate}
+\item[\rm(i)] \emph{(Gowers $U^2$ norm bound):}
+  By Theorem~\ref{thm:ae_q2plus}{\rm(a)},
+  $\limsup_{N\to\infty}\|Y\|_{U^2}^4 = \limsup_{N\to\infty}\sum_{\xi\neq 0}|v(\xi)|^4 \le \frac{8}{3}\varepsilon_h^2$,
+  whence $\|Y\|_{U^2} \le (8/3)^{1/4}\sqrt{\varepsilon_h} + o_N(1)$.
+\item[\rm(ii)] \emph{(Uniform $3$-point pattern rigidity):}
+  For all nonzero integers $a \neq b$ with $\gcd(a, N) = \gcd(b, N) = \gcd(b-a, N) = 1$,
+  writing $\Lambda_{a,b}(S_4) := \E_{x,d}[\mathbf{1}_{S_4}(x)\mathbf{1}_{S_4}(x+ad)\mathbf{1}_{S_4}(x+bd)]$,
+  \[
+    \limsup_{N\to\infty}\left|\Lambda_{a,b}(S_4) - \frac{1}{27}\right|
+    \;\le\; \frac{4}{27\sqrt{3}}\,\varepsilon_h + O(p_{2,3}) \;=\; O\!\bigl(\sqrt{h}\,2^{-h}\bigr)
+  \]
+  uniformly in $(a, b)$, strictly improving Theorem~\ref{thm:mh1}{\rm(iii)} from
+  $O_k(e^{-c_k h}) + O(\sqrt{\varepsilon_h})$ to uniform $O(\varepsilon_h)$ in
+  three lines via Fourier Cauchy--Schwarz on $\mathbf{1}_{S_4} = \frac{1+Y}{3} + \eta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Tomographic Spectral Stratification of $R_{j,A}$ and Unconditional R2-4 Collapse]
+\label{thm:tomographic_stratification}
+Let $A \subset \Z/N\Z$ (or $A \subseteq \N$ on $\Omega_r$) satisfy $1 \le R_{h,A} \le 4$
+eventually ($h \ge 6$, zero regularity).
+\begin{enumerate}
+\item[\rm(i)] \emph{(Tomographic shells and optimal $[\frac{1}{2}h, h]$ empty band):}
+  For every $1 \le j \le h - 1$ and $\delta \in (0, \min(1, \frac{h-1}{j}-1))$,
+  Markov's inequality on $Z_A^{\lfloor(1\pm\delta)j\rfloor}$ confines
+  $100\% - O(\sqrt{j}\,e^{-c\delta^2 j})$ of the $L^2$ energy of $R_{j,A}$ to
+  $\mathcal{S}_{j,\delta} := \{Z_A \in [(1-\delta)j, (1+\delta)j]\}$ of bilateral
+  volume $e^{-j \pm O(\sqrt{j\ln j})}N$. For $h = 2m$, this widens the empty
+  spectral band between $R_{h/2,A}$ and $R_{h,A}$ from $[\ln 2\cdot h, h]$ to
+  the optimal $[\frac{1}{2}h + O(\sqrt{h\ln h}),\; h - O(\sqrt{h\ln h})]$ ($+63\%$ width).
+\item[\rm(ii)] \emph{(Unconditional R2-4 collapse without benchmark $\mathrm{Exp}(1)$ hypothesis):}
+  Partitioning $\mathcal{S}_{m,\delta}$ into $L = O(\sqrt{h\ln h})$ sub-slices
+  of width $\eta = 0.15$ yields by pigeonhole a slice $\mathcal{W}_{\mathrm{best}}$
+  with flatness $F(\mathcal{W}_{\mathrm{best}}) \le e^{0.15/(1-\delta)} < \pi^2/4$
+  and size $|\mathcal{W}_{\mathrm{best}}| \ge e^{-h/2 - O(\sqrt{h\ln h})} N$,
+  rendering the weighted Hankel collapse of Theorem~\ref{thm:r2_4} completely
+  unconditional: $\exp(O_h(\sqrt{N}\log N) - e^{-h/2 - O(\sqrt{h\ln h})} N) \to 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Physical Detector $W = Y * \mathbf{1}_{-A}$, Exact $K = 4$ Sharpness, and General-$K$ Sunflower]
+\label{thm:detector_k4_sunflower}
+\begin{enumerate}
+\item[\rm(i)] \emph{(Physical detector of $U = (h-1)A$):}
+  Under $1 \le R_{h,A} \le 4$ ($h \ge 4$), $W(u) := (Y * \mathbf{1}_{-A})(u)$
+  satisfies $\frac{1}{2KN}\sum_u (W(u) - K\mathbf{1}_U(u))^2 = \frac{1}{h!}\E[Z_A^{h+1}] - h + O(\sqrt{\varepsilon_h})$,
+  reconstructing $U = (h-1)A$ (density $2h/K \to 0$) with SNR $\sqrt{K/2} \to \infty$.
+\item[\rm(ii)] \emph{(Exact $K = 4$ sharpness for $\kappa_4 < 0$):}
+  At $K = 5$, the binary law on $\{1, 5\}$ with $\mathbb{P}(R=5) = \frac{3-\sqrt{5}}{8}$
+  satisfies $\operatorname{Var}(R) = \E[R] = \frac{5-\sqrt{5}}{2}$ (saturating
+  Laguerre $c_h \to 1$) with strictly positive fourth cumulant
+  $\kappa_4(R) = -5 + 7\sqrt{5} \approx +10.6525 > 0$.
+\item[\rm(iii)] \emph{(General-$K$ sunflower reduction):}
+  For any fixed $K \ge 4$, every basis $1 \le R_{h,A} \le K$ is eventually
+  $B_{r_K(h)}[1]$ with $r_K(h) = \Omega(h/\log_2 K) \to \infty$, extending
+  $Z_A \xrightarrow{d} \mathrm{Exp}(1)$, `PS-2`, and `MH-1` to all fixed $K$ as
+  $h \to \infty$.
+\end{enumerate}
+\end{theorem}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
