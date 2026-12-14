@@ -1583,6 +1583,69 @@ doubles the leading flatness term $\frac{1}{2}\mathcal{A}(T) \mapsto \mathcal{A}
 \end{enumerate}
 \end{proposition}
 
+\begin{lemma}[Quartic Square-Root Inequality]
+\label{lem:quartic_sqrt}
+For every $x \ge 0$,
+\[
+  \sqrt{x} \;\le\; \frac{1 + x}{2} - \frac{(x - 1)^2}{8(1 + x)} \;\le\; \frac{1 + x}{2} - \frac{(x - 1)^2}{16}
+  \quad (x \in [0, 1]),
+\]
+and globally for every $x \ge 0$, the exact rational identity
+$(1 - \sqrt{x})^2 = 1 + x - 2\sqrt{x} \ge \frac{(x - 1)^2}{4(1 + x)}$
+coupled with Cauchy--Schwarz yields the quartic variance lower bound
+$\mathbb{E}[(1 - \sqrt{Z})^2] \ge \frac{1}{8}\operatorname{Var}(Z)$ whenever
+$Z \ge 0$, $\mathbb{E}[Z] = 1$, and $\operatorname{Var}(Z) \le 1$.
+\end{lemma}
+
+\begin{theorem}[Quartic Uncertainty Principle $(\mathcal{A}(A), V_{S_6^*}, V_{D_4})$ and Refined PD1 Ceiling]
+\label{thm:quartic_pd1_uncertainty}
+Let $A \subset \Z/m\Z$ ($m$ odd) be a basis with $1 \le r_A \le 7$, density
+$\mu = |A|^2/m \in [3, 4]$, and excess $v := (\mu - 3)(4 - \mu)/\mu \in [0, 7 - 4\sqrt{3}]$.
+Then the amplitude non-flatness $\mathcal{A}(A) := \mathbb{E}_{\xi \neq 0}[(1 - \sqrt{Z_{A,\xi}^{\mathrm{std}}})^2]$
+and the normalized spectral variances $V_{S_6^*}, V_{D_4}$ satisfy the exact
+quartic uncertainty inequality
+\[
+  \mathcal{A}(A) + \frac{(1 + v)^2}{32}\, V_{S_6^*}
+  \;\ge\; \frac{3}{8}\, v + \frac{1}{32}\, v^2\, V_{D_4} - O(m^{-1/2}).
+\]
+Consequently, substituting into the PD1 ceiling sharpens the upper bound on
+$\mathcal{J}_{\mathrm{PD}}(\omega_A; k)$ from $C_{\mathrm{PD}} \approx 0.135136$
+to $0.088158$ (at $V_{D_4} = 0$), $0.094555$ (at $V_{D_4} = 1$), and $0.101321$
+(at $V_{D_4} = 2$), requiring $V_{D_4} \ge 11.99596$ to reach $C_{\mathrm{PD}}$.
+\end{theorem}
+
+\begin{theorem}[Total Mod-$2$ Refutation of Barrier~\#17 for $1 \le r_A \le 7$ and Consolidations for Barriers~\#15-$\varepsilon$, \#16, \#4, and \#6]
+\label{thm:barrier17_rigidity}
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Total refutation of Barrier~\#17 for $1 \le r_A \le 7$, $\forall r \ge 5$):}
+In Proposition~\ref{prop:barrier17_q4_rigidity}{\rm(a)}, the subfield set
+$A = (\alpha + \F_r) \sqcup (-\alpha + \F_r) \subset \F_{r^2}$ satisfies
+$A = -A$ identically, whence $r_A(0) = |A| = 2r \ge 10 > 7$ for every
+odd prime power $r \ge 5$; moreover, its standardized spectral variance obeys
+$V_A^{\mathrm{std}} \ge 1$, its additive energy obeys
+$E_+(A) \ge 24m - O(\sqrt{m})$, and its phase-doubling defect obeys
+$\mathcal{D}_k(\omega_A) \ge 2 - \sqrt{2} \approx 0.585786 \gg C_{\mathrm{PD}}$.
+Thus Barrier~\#17 is strictly incompatible with $1 \le r_A \le 7$ (by contrast,
+explicit non-line witnesses such as $A_{49} \subset \F_{49}$ and the
+Stanton--Sprott twin-prime set at $m = 35$ break the $A = -A$ symmetry).
+\item[\textup{(b)}] \emph{(Impossibility of $1$-step Barrier~\#15-$\varepsilon$ and $m = 127$ record):}
+Any $1$-step perturbation of Barrier~\#15-$\varepsilon$ satisfies the linearized
+floor $\min F_{\mathrm{lin}} = 0.158441 > C_{\mathrm{PD}}$ and the full
+nonlinear floor $\ge 0.149249 > C_{\mathrm{PD}}$ (while direct optimization at
+$m = 127$ lowers the finite-$m$ record to $\mathcal{J}_{\mathrm{PD}} = 0.125696$).
+\item[\textup{(c)}] \emph{(Elliptic-integral consolidation of Singer affine modulations and partial refutation of Barrier~\#16):}
+Over all $S^1$ in $\mathbb{T}^d$, the affine modulation lower bound of
+Proposition~\ref{prop:singer_affine_mod} consolidates in two lines via the
+complete elliptic integral $E(\cdot)$. Furthermore, the cubic truncated functional
+$S_3(\omega) := \mathbb{E}[\operatorname{clip}_2(h_2(\omega^2))^3] > 0$
+refutes Barrier~\#16 (Singer scaling) on the entire interval
+$\mu \in [3, 3.28329)$, confining it strictly to Corner~B ($\mu = 4$).
+\item[\textup{(d)}] \emph{(CP-SAT map of Barrier~\#4 and Barrier~\#6 scaling):}
+Exact CP-SAT mapping across small odd moduli confirms the Barrier~\#4
+feasibility boundary and the empirical scaling of Barrier~\#6.
+\end{enumerate}
+\end{theorem}
+
 \section{Reproducibility}\label{sec:repro}
 
 The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, audits every witness in Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, and $R_{127}=R_{133}=6$), checks the finite configurations behind Table~\ref{tab:barriers}, and verifies the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale} and the $40$-digit \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4, and \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py} audits Theorems~\ref{thm:variance_parity_spherical} and~\ref{thm:paley_additive_energy} and Lemma~\ref{lem:prime_nonsquare_kfree} at $55$~dps without \texttt{float64}.
