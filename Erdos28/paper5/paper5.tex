@@ -4817,23 +4817,13 @@ $(U_0)$, and $m \ge 2$ close at $v \mid (x-1)$ via the branch point $P_A$
 ($\tilde W = 9/8$) and its $3$ unramified siblings ($\tilde W' = 81/32 \not\equiv 0 \pmod p$
 for $p \ge 5$).
 
-For~(iii), $K_n = K_{n-1}(\sqrt{\mathcal{D}_n})$ has $[K_n:K_{n-1}] = 2$ by
-choosing $\zeta$ of order $2^{n+2}$ ($\zeta^{2^n} \in \{\pm i\}$) and descending
-along the large roots $S_{\pm, j} \sim 2\sqrt{-u_{j+1}}, 2\sqrt{-v_{j+1}}$.
-Separating in $K_0 \cap \sigma(K_0) = H_1 = L(u, v)$, Case~(2) and the unified
-base equation ($m \ge 2$) fail by the $16$ irreducible hyperbolas $H_s(u, v)$;
-Case~(1) fails at $z = 1$ ($R'(z)/R(z) = \kappa^{1/q}/z$); and Case~(3) over
-$K_\infty$ fails via the Cayley transform $(F-1)/(F+1)$ and composition of the
-involutions $\tau_0, \tau_1$ ($\psi(x, \mu d) = \mu^q \psi(x, d)$ with
-$\mu = -\Delta_1(x^2)/\Delta_0(x^2)$ nonconstant). To close the remaining
-reduction~$(R_0)$ (ruling out any algebraic relation of arbitrary degree $D \ge 2$
-between $D^{[1]}f$ and higher iterates over $K_\infty$), note that the minimal
-polynomial $h(Y) \in K_\infty[Y]$ has discriminant $\Delta_h \in L^\times$
-(forced by $\sigma$-invariance of the branching locus and the absence of finite
-$\sigma$-invariant curves in $\mathbb{G}_m^2$), while the $\mathrm{spr}_\pm$
-valuation spreads saturate at $v \mid (x-1)$, forcing $D = 1$ (and for $p = 3$,
-the linear/Hasse--Schmidt reduction closes directly via the $3$-adic Lucas
-obstruction on $H_1$).
+For~(iii), set $S_+ := y_0 + y_2$, $S_- := y_1 + y_3$, $H_0 := L(U_+, U_-)$, and $K_0 := L(S_+, S_-)$ ($L := \overline{k(x)}$), with $\operatorname{tr.deg}_L K_0 = 2$ by Theorem~\ref{thm:m4_15_full_indep}. The iterate tower $K_n = K_{n-1}(\sqrt{\mathcal{D}_n})$ satisfies $[K_n : K_{n-1}] = 2$ and $\sigma(K_n) \cap K_n = \sigma(K_{n-1})$ for all $n \ge 1$: picking $\zeta \in k^\times$ of exact order $2^{n+2}$ ($\zeta^{2^n} \in \{\pm i\}$) and descending along the large roots $S_{\pm,j} \sim 2\sqrt{-u_{j+1}}, 2\sqrt{-v_{j+1}}$ yields an \'etale branch over the ramification curve $4(u_n^2 - v_n^2) = W_+(x^{2^n})$ at which $\mathcal{D}_n$ has valuation $1$. Thus all base obstructions descend to $K_0$ and separate in $H_1 := K_0 \cap \sigma(K_0) = L(u,v)$.
+
+Via the $16$ irreducible hyperbolas $H_s(u,v)$ pulled back from the opposite critical lines $-\{u = R(\pm x^2)\}$ and $-\{v = R(\pm i x^2)\}$, partial-degree ($\Sigma = \operatorname{spr}_+ + \operatorname{spr}_-$) counting eliminates Case~(2) of Lemma~\ref{lem:vector_lucas} and the unified $m \ge 2$ base equation; Case~(1) reduces to $g_1 = a(x) u^q$, $g_2 = a(x) v^q$ with $R'(z)/R(z) = \kappa^{1/q}/z$, impossible at $z=1$; and Case~(3) (rational $D=1$) fails via the Cayley transform $(F-1)/(F+1)$ and the involutions $\tau_0, \tau_1$, yielding $\psi(x, \mu d) = \mu^q \psi(x,d)$ with $\mu = -\Delta_1(x^2)/\Delta_0(x^2)$ nonconstant.
+
+To rule out arbitrary-degree algebraic invariant directions $(R_0)$, i.e.\ nonzero homogeneous $P \in K_\infty[X_1, X_2]$ of degree $D \ge 2$ satisfying $P^\sigma(A_1^{(q)} X) = \mu P(X)$, pass to the primitive separable form $\widetilde{Q}_h \in L[u,v][X,Y]$ over $H_1$ satisfying $\widetilde{Q}_h(x, U_+, U_-; M\vec{v}) = \Lambda \widetilde{Q}_h(x^2, \Phi_0, \Phi_1; \vec{v})$ with $\det M = -2 \Phi_0'^q \Phi_1'^q(\eta_+^q + \eta_-^q)$. Its discriminant $\Delta_h \in L[u,v] \setminus \{0\}$ is even in $(u,v)$, and the $16$-hyperbola $\Sigma$-count on $\Delta_h(x,U_+,U_-)(\det M)^{D(D-1)} = \Lambda^{2(D-1)}\Delta_h(x^2,\Phi_0,\Phi_1)$ forces $\Delta_h \in L^\times$ and $2\operatorname{ord}_C(\Lambda) = qD$ on every component $C \subset Z_0 \cup Z_1 \cup Z_J$, so $D = 2m$ is even. Comparing $\operatorname{spr}_\pm$ saturates all partial degrees ($\alpha + \beta = d_{\mathrm{tot}}$, $4\beta = 2 d_{\mathrm{tot}} + q(D - 2k_0)$), while matching the leading $S_+$-coefficient yields $\beta \le q(D-2k_0)/4$, forcing $d_{\mathrm{tot}} = 0$ and constant roots $h_j \in L$, contradicting the $S_+$-dependence of the Cayley limit as $S_- \to \infty$.
+
+Finally, in the coupled induction $(T_m), (H_m), (R_m), (U_m)$ for $m \ge 2$ (including $p=3$), any linear piece $\sigma(M) = (2x)^{-q} A_1^{(q)} M (A_1^{(q)})^{-1}$ satisfies $\sigma(\operatorname{Tr} M) = (2x)^{-q}\operatorname{Tr} M$, forcing $\operatorname{Tr} M = 0$ (since $2^q \equiv 2 \not\equiv 1 \pmod 3$) and an invariant quadratic form $X^T J M X$, contradicting $(R_{m-1})$; and at $p=3$, the Hasse--Schmidt reduction at $r = q/3$ descends to $G \in M_2(H_1)$ which is polynomial with $\det G \in L^\times$ by the $16$-hyperbola bound, contradicting the vanishing of a row along $Z_0 = \{\Phi_0' = 0\}$. Hence $\{D^{[m]} S_+, D^{[m]} S_- : m \ge 0\}$ are algebraically independent over $K$.
 \end{proof}
 
 \begin{theorem}[Hasse--Schmidt hypertranscendence for weight-one masks in all odd periods $M \ge 3$]
@@ -4848,19 +4838,13 @@ $\mathbb{C}(z)$.
 \end{theorem}
 
 \begin{proof}
-By Theorem~\ref{thm:odd_weight_one_transcendence}, $f(x)$ is transcendental over
-$k(x)$ for every odd $M \ge 3$ and $p > M$. Writing $y := x^M$ and
-$W_n := f_r(x^{2^n})$ (the unique active multisection component), the Mahler
-equation reduces to a scalar algebraic correspondence between $W_n$ and
-$W_{n+1}$ over $L := k(x)$ whose degree over $L(W_{n+1})$ is $2^{M-1}$ while
-its degree in the backward direction is coprime to $2$ (odd), yielding a pure
-separable tower $[L_{n+1} : L_n]$ with $\sigma(L_n) \cap L_n = \sigma(L_{n-1})$.
-Applying the multidimensional Lucas lemma (Lemma~\ref{lem:vector_lucas}) to the
-scalar derivative tower $D^{[m]} W_0$, the valuation spread at $v \mid (x - 1)$
-(using $p > M$ so that the $M$-th roots of unity remain distinct and the
-pole-order residues do not vanish modulo $p$) rules out all homogeneous,
-inhomogeneous, and base-step obstructions ($m \ge 1$) uniformly for every odd
-$M \ge 3$.
+Normalizing $f \mapsto a^{-1}f$ and $R \mapsto a^{-2}R$, assume $a = 1$ at index $r$. Put $L := \overline{k(x)}$, $y_j(x) := \xi^{-rj}f(\xi^j x)$, $U_j(x) := \xi^{-2rj}R(\xi^j x)$, $W_0 := \frac{1}{M}\sum_{j=0}^{M-1} y_j$, and $W_n := \sigma^n(W_0)$, so that $y_j^2 = U_j(x) - W_1$ and $M W_0 = \sum_{j=0}^{M-1} y_j$. By Theorem~\ref{thm:odd_weight_one_full}, $W_0$ is transcendental over $k(x)$.
+
+\emph{Step 1: Exact tower $[K_{n+1} : K_n] = 2^{M-1}$ and descent.}
+Since the $U_j(x)$ have simple poles at the $M$ distinct points $\xi^{-j}$, the Kummer extension $E_x := L(W_1)(y_0,\dots,y_{M-1}) = L(W_0,W_1)$ has $[E_x : L(W_1)] = 2^M$. Above $W_1 = \infty$ ($W_1 = -z^{-2}$), there are $2^{M-1}$ places $P_\delta$ ($\delta \in \{\pm 1\}^M/\{\pm 1\}$) with $W_0 = \frac{1}{M}(\sum \delta_j)z^{-1} + O(z)$. Because $M$ is odd and $p > M$, $1 \le |\sum \delta_j| \le M < p$, so $[E_x : L(W_0)] = 2^{M-1}$ and $W_0 = \infty$ is unramified. Fixing $n \ge 1$ and $\zeta$ of exact order $2^n$ ($v_\zeta(x-\zeta) = 1$), disjointness of branch loci over $\mathbb{P}^1_{W_n}$ and Riemann--Hurwitz give $[K_{n+1} : K_n] = 2^{M-1}$ and $\sigma(K_n) \cap K_n = \sigma(K_{n-1})$ for all $n \ge 1$, descending the minimal polynomial of $Y_1 := D^{[1]}W_0$, $(H_0)$, and the unified $m \ge 2$ equation to $L_0 = L(W_0)$.
+
+\emph{Step 2: Homogeneous $(H_0)$, unified base ($m \ge 2$), and inhomogeneous $(U_0)$ obstructions.}
+Differentiating $y_j^2 = U_j - W_1$ yields $\sigma(Y_1) = \alpha_1 Y_1 + \beta_1$ with $\alpha_1 = -\frac{M}{x S_1}$, $\beta_1/\alpha_1 = -\Phi := -\frac{1}{2M}\sum_{j=0}^{M-1} U_j'/y_j$, and $c_2 = -\frac{S_3}{4S_1}\alpha_1^2$. At $v \mid (x-1)$ ($t := 1 - x$, $W_1 = c t^{-1}\widetilde{W}$), taking $\delta_0 = 1$, $\delta_1 = \dots = \delta_{M-1} = -1$ gives a simple zero $P_A$ of $S_1$ ($\widetilde{W}_A = \frac{(M-1)^2}{M(M-2)} \not\equiv 0,1 \pmod p$, $e(W_0, P_A) = 2$) with an unramified sibling $P' \in W_0^{-1}(\beta_A)$ ($s' = 0$, $\widetilde{W}' = (M-1)^2 \not\equiv 0, 1 \pmod p$), ruling out $(H_0)$ and the unified $m \ge 2$ equation. For $(U_0)$, $\mu \le 1/2$ and Kummer independence rule out $v(\gamma) > -1/2$, while at $v(\gamma) = -1/2$ taking $s' = 0, 2$ yields $\widetilde{W} = -16/9 \not\equiv 0, 1 \pmod p$ for $M \ge 5$ (and $M = 3$ is Theorem~\ref{thm:m3_weight1_hypertrans}). Thus $u \in L[W_0]$ of degree $q$, forcing $u = \kappa x^{-q} W_0^q$ and contradicting $v(\kappa x^{-q}\beta_A^q) = -q/2 \neq -3q/2 = v(\Phi(P_A)^q)$ at $P_A$.
 \end{proof}
 
 \begin{proposition}[Infinite family with $E = H$ and $\sigma(H) \subseteq H$ for all $M = 4k$]
