@@ -2434,6 +2434,42 @@ $M_j := \E_{\theta\neq 0}[X^j]/j!$.
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Deterministic Dirichlet Cutoff, Dead-Bulk Collapse, Cayley--Detector Lock, and Disjoint $2$-Partition Anti-Correlation]
+\label{thm:dirichlet_deadbulk_cayley_2part}
+Under Regime~II ($Y = R_{h,A} - 2 = 3\mathbf{1}_E - 1$, $X(\theta) = |f(\theta)|^2/|A|$
+for $\theta \neq 0$, $\mathcal{L}_A g = |A|^{-1}(\delta_A * g)$; all identities
+and $60$-dps enclosures certified without \texttt{float64} in
+\texttt{Erdos28/certificates/verify\_paper12\_r1\_r10.py}):
+\begin{enumerate}
+\item[\rm(i)] \emph{(Deterministic Dirichlet scale-cutoff realization):}
+  On $\N$ with $A(x) \sim c_h x^{1/h}$, $f_\pi^{(L)}(z) = \sum_{a>L} z^a - \sum_{a\le L} z^a$
+  ($L = \theta N$) realizes $\rho = \rho_{\mathrm{Dir}}^{(h)}(\theta)$ with
+  $\lim_{h\to\infty}\rho_{\mathrm{Dir}}^{(h)}((\frac{\lambda}{2h})^h) = e^{-\lambda}$,
+  crossing $\rho = 0$ at $\theta_* = \frac{2-\sqrt{2}}{4}$ ($h = 2$) and
+  $\theta_* = 0.0304495806$ ($h = 3$, with $\rho = 1/\sqrt{2}$ at $\theta = 0.0002573449$).
+\item[\rm(ii)] \emph{(Unconditional exponential dead-bulk collapse):}
+  On $\mathcal{B}_\alpha := \{\theta \neq 0 : X(\theta) \le \alpha h\}$,
+  $Y^k = a_k Y + b_k$ ($a_k = (2^k - (-1)^k)/3$) yields
+  $\|P_{\mathcal{B}_\alpha}(Y^k)\|_2^2 \le a_k^2\frac{2j!}{h!}(\alpha h)^{h-j} \to 0$
+  exponentially for all $\alpha < 1/e$ (Parseval alone, $j = 1$) and all
+  $\alpha < 4^{1/3}/e \approx 0.583972$ ($B_{r_0}[1]$, $j = r_0$), versus
+  $\|P_{\mathcal{B}_{1/2}}(Y^2)\|_2^2 \to 8$ and $\|P_{\mathcal{B}_{1/2}}(Y^3)\|_2^2 \to 184$
+  in $\mathrm{Pois}(2)$.
+\item[\rm(iii)] \emph{(Cayley eigenvalue lock, $h$-independent detector $D_1$, and degree-$3$ skewness flip):}
+  $\|(\mathcal{L}_A - (h+1)I)\tilde{\mathbf{1}}_E\|_2^2 = h + 1$,
+  $D_1(n) = |(n+A)\cap E| - |A|/3$ satisfies
+  $\|D_1 - \frac{|A|}{3}(R_{h-1,A} - \frac{2h}{|A|})\|_2^2 = \frac{2}{9}|A|$
+  (independent of $h$), and conditioning $R^{\mathrm{ext}}(n+a) = R_{h,A}(n+a) - 1$
+  on $n \in (h-1)A$ flips $\kappa_3$ from $+2$ ($\mathrm{Pois}(2)$) to $-2$.
+\item[\rm(iv)] \emph{(Disjoint $2$-partition anti-correlation):}
+  For any disjoint split $A = A_1 \sqcup A_2$ ($\rho_1 = p^h, \rho_2 = (1-p)^h$,
+  $Y_i = R_{h,A_i} - 2\rho_i$), $\operatorname{Cov}(Y_1^2, Y_2^2) = \langle F_1*F_1, F_2*F_2\rangle_{\xi\neq 0} = -8\rho_1^2\rho_2^2 < 0$,
+  $\operatorname{Cov}(Y_1^3, Y_2) = -8\rho_1^3\rho_2 < 0$, and the factorial
+  ratio $\E[R_1(R_1-1)R_2(R_2-1)]/(\E[R_1(R_1-1)]\E[R_2(R_2-1)]) = \frac{1}{2}$
+  holds identically for all $(p, h)$ (vs.\ $1$ in $\mathrm{Pois}(2)$).
+\end{enumerate}
+\end{theorem}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
