@@ -1249,7 +1249,7 @@ Any assertion ``$R_m\ge8$ for all $m\ge m_0$'' requires $m_0\ge186$; restricted 
 \label{rem:scale}
 Even at $m=185$, $k=26$, Corollary~\ref{cor:norm} permits $|S_4|\le 3k-3=75$ ($40.5\%$ of $\Z/185\Z$; actual $|S_4|=36$), and at $m=151$, $k=26$, $|S_4|\le75$ ($49.7\%$, with $\mu=4.4768>4$). The relative fluctuation scale $3\sqrt{\mu/m}$ falls below $5\%$ only for $m\ge3600\mu$ (i.e.\ $m\ge12600$ at $\mu=7/2$, $m>13150$ at the $m=185$ density $\mu=676/185$, and safely $m\ge14400$ for $\mu\le4$). Thus all witnesses up to $m=185$ remain pre-asymptotic and establish only empirical lower bounds on $m_0$.
 
-Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le500{,}000$ ($8{,}326$ subgroups), only $p\in\{7,11,19,23,37,53,61,103,151\}$ satisfy $1\le r_A\le7$ (with $d\le6$ closed analytically via the $r$-coset Diophantine equation, $r=2$ cosets scanned to $p\le50{,}000$, and $r=3$ cosets to $p\le3{,}000$, all solutions having $p\le71$); for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,1000]$, all $7{,}315/7{,}315$ cyclic subgroups ($4{,}975$ in $[186,700]$ up to $L\le64$ plus $2{,}340$ in $[701,1000]$ up to $L\le48$, $-1\notin H$, $|H|\ge4$, both unit and unit-free) and $162/162$ prime subgroups ($64$ in $[346,500]$ with $|H|\ge7$ plus $98$ in $[701,1000]$ with $L\le48$)---$7{,}477$ cyclic subgroups in total---are proved UNSAT exhaustively with $0$ timeouts; and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT. Exact CP-SAT exclusion (\texttt{verify\_barriers\_pd\_extra.py} \texttt{--cpsat}) covers $123/123$ multiplicative subgroups in even moduli $m\in[186,300]$ ($-1\notin H$, $7\le|H|\le30$, $L\le26$, $0$ timeouts), the smaller subgroups ($4\le|H|\le8$) in $m\in\{186,189,190,192,195,196,198,200,201,203,205,209\}$, and $3/3$ lifts $2m'$ of the exact $R_{m'}=6$ witnesses ($103\to206$, $127\to254$, $133\to266$). Additionally, canonical cyclic-gap DFS closes $9/9$ primes $p \equiv 1 \pmod 3$ in $[152, 270]$ under $|H|=3$ ($157, 163, 181, 193, 199, 211, 223, 229, 241$), proving no prime $p \in [152, 270]$ admits a $1 \le r_A \le 7$ basis with any nontrivial stabilizer $|H| \ge 3$, $-1 \notin H$; CRT-$C_Q$ / $C_4 \times C_Q$ canonical DFS plus universal unit-free impossibility further proves UNSAT for $4/4$ composites $m = 3p_2$ in $[180, 290]$ ($183, 201, 219, 237$, up to $733.8\times 10^6$ nodes) and $100\%$ of the $m = 5p_2$ family in $[186, 304]$ ($m = 215 = 5\cdot 43$, $126.2\times 10^6$ nodes, positively audited on $m = 185 = 5\cdot 37$), both $L=69$ subgroups of $m = 189 = 27\cdot 7$ ($g \in \{37, 100\}$, $178.1\times 10^6$ nodes plus unit-free UNSAT), and $3/4$ order-$3$ subgroups of $m = 217 = 7\cdot 31$ ($g \in \{25, 67, 36\}$, $362.4\times 10^6$ nodes, with universal semiprime unit-free impossibility $\lfloor\sqrt{7p_1}\rfloor\lfloor\sqrt{7p_2}\rfloor < (p_1-1)(p_2-1)$).
+Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le500{,}000$ ($8{,}326$ subgroups), only $p\in\{7,11,19,23,37,53,61,103,151\}$ satisfy $1\le r_A\le7$ (with $d\le6$ closed analytically via the $r$-coset Diophantine equation, $r=2$ cosets scanned to $p\le50{,}000$, and $r=3$ cosets to $p\le3{,}000$, all solutions having $p\le71$); for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,1000]$, all $7{,}315/7{,}315$ cyclic subgroups ($4{,}975$ in $[186,700]$ up to $L\le64$ plus $2{,}340$ in $[701,1000]$ up to $L\le48$, $-1\notin H$, $|H|\ge4$, both unit and unit-free) and $162/162$ prime subgroups ($64$ in $[346,500]$ with $|H|\ge7$ plus $98$ in $[701,1000]$ with $L\le48$)---$7{,}477$ cyclic subgroups in total---are proved UNSAT exhaustively with $0$ timeouts; and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT. Exact CP-SAT exclusion (\texttt{verify\_barriers\_pd\_extra.py} \texttt{--cpsat}) covers $123/123$ multiplicative subgroups in even moduli $m\in[186,300]$ ($-1\notin H$, $7\le|H|\le30$, $L\le26$, $0$ timeouts), the smaller subgroups ($4\le|H|\le8$) in $m\in\{186,189,190,192,195,196,198,200,201,203,205,209\}$, and $3/3$ lifts $2m'$ of the exact $R_{m'}=6$ witnesses ($103\to206$, $127\to254$, $133\to266$). Additionally, canonical cyclic-gap DFS closes $9/9$ primes $p \equiv 1 \pmod 3$ in $[152, 270]$ under $|H|=3$ ($157, 163, 181, 193, 199, 211, 223, 229, 241$), proving no prime $p \in [152, 270]$ admits a $1 \le r_A \le 7$ basis with any nontrivial stabilizer $|H| \ge 3$, $-1 \notin H$; CRT-$C_Q$ / $C_4 \times C_Q$ canonical DFS plus universal unit-free impossibility further proves UNSAT for $4/4$ composites $m = 3p_2$ in $[180, 290]$ ($183, 201, 219, 237$, up to $733.8\times 10^6$ nodes) and $100\%$ of the $m = 5p_2$ family in $[186, 304]$ ($m = 215 = 5\cdot 43$, $126.2\times 10^6$ nodes, positively audited on $m = 185 = 5\cdot 37$), both $L=69$ subgroups of $m = 189 = 27\cdot 7$ ($g \in \{37, 100\}$, $178.1\times 10^6$ nodes plus unit-free UNSAT), and $4/4$ ($100\%$) of the order-$3$ subgroups of $m = 217 = 7\cdot 31$ (closing $g = 32$ in $0.47\text{s}$ via $(QR_7,1)$ direct-sum bitmask DFS, alongside $g \in \{25, 67, 36\}$ in $362.4\times 10^6$ nodes, with universal semiprime unit-free impossibility $\lfloor\sqrt{7p_1}\rfloor\lfloor\sqrt{7p_2}\rfloor < (p_1-1)(p_2-1)$), as well as $100\%$ of the $(QR_7, 1)$ family $m = 7p_2 \le 287$ ($p_2 \in \{13, 17, 19, 23, 29, 31, 37, 41\}$, positively audited on $m = 77 = 7\cdot 11$), thereby closing $100\%$ of all cyclic subgroups $|H| \ge 3$, $-1 \notin H$ in the three composite moduli $m \in \{203, 217, 287\}$.
 \end{remark}
 
 \begin{remark}[Finite-size $\mathcal{J}_{\mathrm{PD}}$ diagnostics on the witnesses]
@@ -2127,6 +2127,131 @@ All numerical certificates below are audited at $60$~dps in \texttt{mpmath.iv} (
   union bound for $T = S_6^*$ strictly below $1$ for \emph{every} odd $m \ge 5$
   uniformly across $[3, 4]$ ($\le 0.767004$ at $m=5$, $\le 0.489010$ at $m=7$, $\le 0.316251$ at $m=9$).
 \end{enumerate}
+\end{corollary}
+
+\begin{theorem}[Universal $V_{D_4}$-Free Hankel $\mathcal{D}_k$-Only Concentration via $\psi''' < 0$]
+\label{thm:universal_vd4_free_hankel}
+Set $M(u) := I_0(u) + L_0(u) = \frac{2}{\pi}\int_0^{\pi/2} e^{u\cos x}\,dx$ and
+$\psi(y) := \log M(\sqrt{y}) - \sqrt{y}$ for $y > 0$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Global third-order concavity):}
+  $\psi'''(y) < 0$ for every $y \in (0, \infty)$ (proved analytically on
+  $u = \sqrt{y} \in (0, 1.37]$ via $r = M'/M < 3/4$, on $[8, \infty)$ via the
+  Riccati comparison barrier $r(u) < 1 - \frac{1}{2u} - \frac{1}{8u^2}$, and
+  certified on $[1.37, 8]$ across $150$ boxes at $60$~dps in \texttt{mpmath.iv}).
+  Consequently, for every probability measure $\nu$ on $[0, \infty)$ with
+  $\mathbb{E}[z] = 1$ and $\operatorname{Var}(z) \le v$ (with no bound on
+  $V_{D_4}$, $T_3$, or $\max Z_{S,\xi}$),
+  $\mathbb{E}_\nu[\psi(c^2 z)] \le \psi(c^2(1+v))/(1+v)$ for all $c > 0$.
+\item[\textup{(b)}] \emph{(Complete elimination of the $V_{D_4} \le 45.62$ wall):}
+  Writing $\mathcal{D}_k(\omega) = \mathcal{A}(S) + \Delta_{\mathrm{phase}}(\omega, S)$,
+  in the random Hankel involution model $H_\beta$ of Theorem~\ref{thm:pd6}{\rm(b)}
+  (maximizing adversarially over all $2^N$ signs $s \in \{\pm 1\}^N$), the
+  event $\min_{\omega^2 = e^{i\beta}} \Delta_{\mathrm{phase}}(\omega, S) \le 2\delta$
+  defeats the fixed-density union bound $2\binom{m}{\lfloor p^*(\mu)m\rfloor}\binom{m}{k}$
+  across $100\%$ of $\mu \in [3, 4]$ and $100\%$ of $V_{D_4} \in [0, \infty]$
+  whenever $2\delta \le 0.03107$ (certified at $60$~dps in $100$ boxes at $c = 30.48$),
+  and defeats the classical $2^m\binom{m}{k}$ union bound across $100\%$ of
+  $\mu \in [3, 4]$ and $V_{D_4} \in [0, \infty]$ whenever $2\delta \le 0.028377$
+  (certified at $\mu = 2\sqrt{3}, c = 33.1258$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Phase-Free Integer Operator $M_{S_6^*, D_4}$ and Universal $L^p$ Spectral-Energy Floor]
+\label{thm:phase_free_operator_lp_floor}
+Let $A \subset \Z/m\Z$ ($m$ odd, $|A| = k$, $\mu = k^2/m \in (3, 4)$) satisfy
+$1 \le r_A \le 7$, and set $\Delta_\xi := Z_{A,\xi} - 1$ ($\xi \ne 0$) and
+$g(h) := \frac{1}{\sqrt{m}}\sum_{\xi\ne 0}\Delta_\xi e(\xi h/m)$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Phase-free integer operator and unconditional $O(m^{-1/4})$ eigen-error):}
+  On $\1^\perp$, $C_{\delta_A}^{\mathrm{raw}} - H_{r_A}^{\mathrm{raw}} \succeq 0$
+  identically with kernel containing $e_A$, and the integer operator
+  $M_{S_6^*, D_4} := \frac{1}{k}(4 H_{S_6^*}^{\mathrm{raw}} - C_{D_4}^{\mathrm{raw}})$
+  satisfies unconditionally (with no dependence on $\max Z_{A,\xi}$ or $V_{D_4}$,
+  via the exact identity $\|(E * \1_A)^{\mathrm{ctr}}\|_2^2 = (k-3)\|E\|_2^2 + (3-\mu)(\sum E)^2 + \sum_{h\ne 0}(\1_{D_4}+E_\delta)(E\star E)(h)$
+  and $4|S_4| + \|D_2\|_1 \le 12k-12$)
+  \[
+    \bigl\|(M_{S_6^*, D_4} - I) e_A\bigr\|_2
+    \;\le\; \frac{14}{\sqrt{k(1 - k/m)}} + \frac{3}{k} \;=\; O(m^{-1/4}),
+  \]
+  together with the exact physical identities
+  $4|(A+x)\cap S_6^*| - |(x-A)\cap D_4| - (k-3)\1_A(x) - k = (E_\delta*\1_A)(x) - (E_r*\1_{-A})(x)$
+  and $16\,\delta_{S_6^*}(u) - \delta_{D_4}(u) = C_0 + 2(k-3)\1_{D_4}(u) + \mathrm{Err}_1(u)$ ($u \ne 0$).
+\item[\textup{(b)}] \emph{(Spike-free identity and universal $L^p$ spectral-energy floor for all $p > 2$):}
+  One has $\delta_A(h) - \mu = \sqrt{\mu}\,g(h) - k/m$ for all $h \ne 0$ and
+  $g(0) = (1-k)/\sqrt{m} = O(1)$ (zero spike at $h = 0$). By convexity of
+  $t \mapsto t^{p/2}$ across the two closest integer squares $(\mu-3)^2$ and
+  $(4-\mu)^2$, every real exponent $p > 2$ obeys ($p_4 := \mu - 3$)
+  \[
+    \frac{\|g\|_{L^p}^p}{\|g\|_{L^2}^p}
+    \;\ge\; \frac{p_4^{p-1} + (1 - p_4)^{p-1}}{\bigl(p_4(1 - p_4)\bigr)^{p/2 - 1}}
+            - O(m^{-1/2}).
+  \]
+  At $p = 4$, the normalized fourth-order additive energy of $\Delta_\xi$ obeys
+  $\mathbb{E}[g^4]/(\mathbb{E}[g^2])^2 \ge \frac{1}{(\mu-3)(4-\mu)} - 3 - O(m^{-1/2})$,
+  forcing strictly super-Gaussian spectral energy ($> 3$) throughout
+  $(3, \frac{7 - 1/\sqrt{3}}{2}) \cup (\frac{7 + 1/\sqrt{3}}{2}, 4)$ ($42.265\%$ of $[3, 4]$).
+  Additionally, $P_4(\delta) = D_2^2 - 2D_2 \ge 0$ yields $\|D_2\|_2^2 \ge 2\|D_2\|_1$,
+  and $Q_3 := (r_A-2)(r_A-4)(r_A-6)$ annihilates $S_4$ identically (supported strictly on $2A$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Dual Spectral Equation for $D_2^{\mathrm{ext}}$ and Algebraic Elimination of Exact Paley $D_4 = QR_p$]
+\label{thm:d2_dual_and_qr_ads}
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact Bochner-PSD quadratic equation for $\Delta_\xi := Z_{A,\xi} - 1$):}
+  For every odd $m$ and every basis $A \subset \Z/m\Z$ ($|A| = k$, $\mu = k^2/m$)
+  with $1 \le r_A \le 7$, define $D_2^{\mathrm{ext}}(h) := (\delta_A(h)-3)(\delta_A(h)-4)$
+  for $h \ne 0$ and $D_2^{\mathrm{ext}}(0) := 12$ (so $D_2^{\mathrm{ext}} \ge 0$
+  everywhere on $\Z/m\Z$ and $\|D_2^{\mathrm{ext}}\|_1 \le 12k$). Then
+  \[
+    \frac{1}{\sqrt{m}}\sum_{\eta \ne 0, \xi} \Delta_\eta \Delta_{\xi - \eta}
+    \;=\; \frac{7 - 2\mu + 2k/m}{\sqrt{\mu}}\,\Delta_\xi
+          + \frac{\widehat{D_2^{\mathrm{ext}}}(\xi)}{\mu\sqrt{m}}
+    \qquad (\forall\,\xi \ne 0)
+  \]
+  holds identically, giving the exact $\ell^\infty$ bound $\le 12/\sqrt{\mu}$ on
+  the residual, exact Bochner positive semidefiniteness of the residual circulant,
+  and exact $L^2$-residual norm squared $\|(D_2^{\mathrm{ext}})^{\mathrm{ctr}}\|_2^2/(\mu^2 m)$.
+\item[\textup{(b)}] \emph{(Cyclotomic self-conjugacy and refined Kronecker multiplier for exact $D_4 = QR_p$):}
+  If a subset $A \subset \F_p$ ($p \equiv 1 \pmod 4$ prime, $|A| = k$) realizes
+  $\delta_A(h) = 3 + \1_{QR_p}(h)$ for all $h \ne 0$, then
+  $p = \frac{2k(k-1)}{7} + 1$, $N := \frac{(2k-7)^2 - p}{4}$ admits no prime
+  divisor $q$ with $v_q(N)$ odd and $\operatorname{ord}_p(q)$ even, and setting
+  $d_{\mathrm{true}} := \gcd\bigl(\{\frac{p-1}{2}\} \cup \{\operatorname{ord}_p(q) : q \mid N,\; \operatorname{ord}_p(q)\text{ odd}\}\bigr)$,
+  a translate of $A$ is invariant under the unique subgroup $H_{\mathrm{mul}} \le QR_p$
+  of order $d_{\mathrm{true}}$, forcing $k \equiv 0 \text{ or } 1 \pmod{d_{\mathrm{true}}}$.
+  Across all $384$ prime candidates with $p \le 10{,}280{,}000$ ($7 \le k < 6{,}000$),
+  this eliminates $376/384$ ($97.92\%$) algebraically ($288$ by self-conjugacy,
+  $88$ by Kronecker); direct verification of the remaining cases leaves
+  $p \in \{13, 53\}$ as the only exact $D_4 = QR_p$ bases with $1 \le r_A \le 7$
+  in $(0, 85{,}332)$ and rules out $380/381$ ($99.74\%$) of all candidates in
+  $(53, 10{,}280{,}000]$ (leaving only $p = 85{,}333$ open).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Exact Bilateral Cubic Spectral Pinch and Sharp $p = 3 \to 4$ Transition]
+\label{cor:bilateral_cubic_pinch}
+Under the hypotheses of Theorem~\ref{thm:d2_dual_and_qr_ads}{\rm(a)}, with
+$\mu = k^2/m \in [3, 4]$ and $v(\mu) = (\mu-3)(4-\mu)/\mu$, the non-negativity
+$D_2(h) = (\delta_A(h) - \frac{7}{2})^2 - \frac{1}{4} \ge 0$ and
+$\|D_2\|_1 \le 12k - 12$ force $|\delta_A(h) - \frac{7}{2}| < \sqrt{12k}$ for
+all $h \ne 0$, yielding unconditionally (with no hypothesis on $V_{D_4}$ or
+$\max Z_{A,\xi}$) the bilateral cubic spectral pinch
+\[
+  \left|\frac{1}{m^{3/2}}
+  \sum_{\substack{\xi_1+\xi_2+\xi_3=0 \\ \xi_i \ne 0}}
+  \Delta_{\xi_1}\Delta_{\xi_2}\Delta_{\xi_3}
+  \;-\; \frac{(7 - 2\mu)\,v(\mu)}{\sqrt{\mu}}\right|
+  \;\le\; \frac{24\sqrt{3}}{\mu^{3/4}}\,m^{-1/4} + O(m^{-1/2})
+  \;\longrightarrow\; 0.
+\]
+In particular, the cubic spectral triple sum is asymptotically positive on
+$(3, 3.5)$, $O(m^{-1/4})$ at $\mu = 3.5$, and strictly negative on $(3.5, 4)$
+(sharpening Theorem~\ref{thm:q2_bochner_conservation}{\rm(b)} from a one-sided
+floor on $(3, 3.5)$ to an exact bilateral law across all of $[3, 4]$, while
+$p = 4$ admits only the unilateral floor of
+Theorem~\ref{thm:phase_free_operator_lp_floor}{\rm(b)}).
 \end{corollary}
 
 \section{Reproducibility}\label{sec:repro}
