@@ -217,7 +217,7 @@ every asymptotic basis $A \subseteq B(\theta,\delta)$ with $\delta \le 0.2014$
 satisfies $\limsup_{n\to\infty} r_A(n) \ge 10$.
 \item In orders $h = 3, 4, 5, 6$, every Abel-equidistributed asymptotic basis
 $A \subseteq B(\theta,\delta)$ with arc width
-$2\delta < 0.4773, 0.4705, 0.4553, 0.4534$, respectively, satisfies
+$2\delta < 0.4771, 0.4704, 0.4552, 0.4533$, respectively, satisfies
 $\limsup_{n\to\infty} R_{h,A}(n) \ge 5$.
 \item Every infinite $B_h$ set ($h \ge 3$) attaining $\liminf A(N)/N^{1/h}$
 at the Laguerre ceiling of Theorem~\ref{thm:laguerre}(2) is forced to be
@@ -229,7 +229,7 @@ Abel--Weyl equidistributed modulo~$1$ along every irrational $\theta \in \R\setm
 \begin{theorem}[Hermite--Laguerre $H^4$ Explosion and Moving Minor-Arc Peaks]\label{thm:X}
 For every $h \ge 3$, let $H_{h-1}(z)$ be the Hermite interpolant of $z^{2h}$
 of degree $h-1$ at the $\lfloor h/2\rfloor$ zeros of $L_{\lfloor h/2\rfloor}$
-(for $h$ even) or at $0$ (simple) and the $\lfloor h/2\rfloor$ zeros of
+(double, for $h$ even) or at $0$ (simple) and the $\lfloor h/2\rfloor$ zeros of
 $L_{\lfloor h/2\rfloor}^{(1)}$ (double, for $h$ odd), and put
 $K_{\mathrm{GL}}(h) := (h!)^{-2}\int_0^\infty H_{h-1}(z)e^{-z}\,dz$.
 Then $H_{h-1}(z) \le z^{2h}$ for all $z \ge 0$, and for every infinite
@@ -273,7 +273,7 @@ Let $A \subseteq \N$ be an asymptotic basis of order $h \ge 2$ with
 $R_{h,A}(n) \le 4$ eventually and no major arc outside $\theta = 0$.
 Put $A_h(r) := (h!\,c_h(r))^{\frac{1}{h-1}} - 1$,
 $\varepsilon_{\mathrm{long}}(L) := 2\sum_{d>L} C_X(d)^2/C_X(0)^2$, and
-$C_h := (4h \cdot h!)^{1/h} + 1$.
+$C_h := (4h \cdot h!)^{1/h} + h - 1$.
 \begin{enumerate}
 \item \emph{(Multiscale short-lag obstruction.)} Set
 $\mathrm{GAP}_h(L) := A_h(r) - \sqrt{(1 + 4\Delta_2(r))\,\varepsilon_{\mathrm{long}}(L)}$
@@ -399,9 +399,8 @@ and $f(r^2) = O((1-r^2)^{-1/h})$. By Cauchy--Schwarz on $\Pi_L(\alpha)$,
 \ge (1 - o(1))(1-r^2)|f(r^2 e^{2\pi i\alpha})|^{2h}
 = (1 - o(1))\frac{\mu_h(r)^2 |\hat{\gamma}_r(\alpha)|^{2h}}{1-r^2}.
 \]
-Meanwhile, for every $0 \le m \le h-1$, the major-arc contribution to
-$\int_\T Z_r(\theta)^m\,\frac{d\theta}{2\pi}$ is bounded by
-$|F|\frac{L(1-r^2)}{\pi} f(r^2)^m = O(L(1-r^2)^{1 - m/h}) \to 0$.
+Meanwhile, for every $0 \le m \le h-1$, multiplying by $\lambda_h(r) = \frac{(1-r^2)f(r^2)^h}{h!}$ and applying H\"older's inequality with exponents $(h/m, h/(h-m))$ directly on $\Pi_L(\alpha)$ bounds the major-arc contribution to $\lambda_h(r)\int_\T Z_r(\theta)^m\,\frac{d\theta}{2\pi}$ by
+$\frac{(1-r^2)f(r^2)^{h-m}}{h!}\bigl(\frac{L(1-r^2)}{\pi}\bigr)^{1-m/h}\bigl(\frac{1}{2\pi}\int_\T |f(re^{i\theta})|^{2h}\,d\theta\bigr)^{m/h} = O\bigl((L(1-r^2))^{1 - m/h}\bigr) \to 0$.
 Furthermore, the difference between $r_{h,A}(n)$ and $h!\,R_{h,A}(n)$ is
 supported on $h$-tuples with a repeated coordinate; by H\"older's inequality,
 \[
@@ -506,8 +505,7 @@ $[-\varepsilon,\varepsilon]$ and applying Parseval and Cauchy--Schwarz gives
 = \int_{-2\delta-\varepsilon}^{2\delta+\varepsilon} (\nu_r * \varphi_\varepsilon)(x)^2\,dx
 \ge \frac{1}{4\delta + 2\varepsilon}.
 \]
-Truncating to $|m| \le M$, passing to a subsequential limit $r \to 1^-$, and
-letting $\varepsilon \to 0^+$ yields $1 + B_4 \ge \frac{1}{4\delta}$. Hence
+Fixing $\varepsilon > 0$ first, choosing $M$ so that $\sum_{|m|>M}|\hat{\varphi}_\varepsilon(m)|^2 < \eta$ uniformly in $r$ (using $|\hat{\gamma}_r|\le 1$), taking $\liminf_{r\to 1^-}$ outside the finite sum $|m| \le M$, and then letting $\eta, \varepsilon \to 0^+$ yields $1 + B_4 \ge \frac{1}{4\delta}$. Hence
 $\delta \le 0.2014 < (4\cdot 1.24112)^{-1}$ forces $\limsup r_A \ge 10$.
 
 (2) For $h \ge 3$ and $1 \le R_{h,A} \le 4$, $R_{h,A}^2 \le 5R_{h,A} - 4$, so
@@ -516,11 +514,11 @@ $1 + B_{2h} > \frac{(5 - c_h)^2}{16}$. For equidistributed
 $A \subseteq B(\theta,\delta)$, already the modes $m = \pm 1, \pm 2$ give
 $1 + B_{2h} \ge 1 + 2\sum_{m=1}^2 \bigl(\frac{\sin(2\pi m\delta)}{2\pi m\delta}\bigr)^{2h}$,
 which exceeds $\frac{(5-c_h)^2}{16} = 1.17361, 1.08507, 1.05063, 1.02516$ for
-$2\delta < 0.4773, 0.4705, 0.4553, 0.4534$ at $h = 3, 4, 5, 6$, respectively.
+$2\delta < 0.4771, 0.4704, 0.4552, 0.4533$ at $h = 3, 4, 5, 6$, respectively.
 
-(3) If $A$ is a $B_h$ set attaining $\limsup \lambda_h(r) = 1 - c_h$, then~\eqref{eq:laguerre-master}
+(3) If $A$ is a $B_h$ set attaining $\liminf_{N\to\infty} A(N)/N^{1/h} = C_{\mathrm{Lag}}$, then integration by parts forces $\liminf_{r\to 1^-}\lambda_h(r) \ge 1 - c_h$, and combined with $\limsup_{r\to 1^-}\lambda_h(r) \le 1 - c_h$ we have $\lim_{r\to 1^-}\lambda_h(r) = 1 - c_h$. Then~\eqref{eq:laguerre-master}
 with $F = \{0, m\theta\}$ forces $(1-c_h)^2|\hat{\gamma}_r(m\theta)|^{2h} \le o(1)$,
-hence $\hat{\gamma}_r(m\theta) \to 0$ for every $m \neq 0$.
+hence $\hat{\gamma}_r(m\theta) \to 0$ as $r \to 1^-$ for every $m \neq 0$.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:X} and Theorem~\ref{thm:shortlag}}
@@ -559,11 +557,11 @@ would force some $n \in (ha, ha+hL]$ to have $R_{h,A}(n) \ge 5$). Hence
 \[
 \sum_{d=1}^L \rho_d(r) = \frac{1}{f(r^2)}\sum_{a\in A} r^{2a}|A\cap(a,a+L]| \le C_h L^{1/h}.
 \]
-Split $Z_r(\theta) = 1 + 2\sum_{d=1}^L \rho_d\cos(d\theta) + Z_{>L}(\theta)$
-on $\Omega_L$, where $Z_{>L}(\theta) = 2\sum_{d>L}\rho_d\cos(d\theta)$ has
-$\|Z_{>L}\|_{L^2}^2 = 2\sum_{d>L}\rho_d^2 \le \operatorname{Var}_{\Omega_L}(Z_r) = 1 + 4\Delta_2(r)$.
-On the other hand, letting $p(\theta) := Z_r(\theta)^h/\E_{\Omega_L}[Z_r^h]$
-(so $\E_{\Omega_L}[p\cos(d\theta)] = C_X(d)/C_X(0) + o(1)$), H\"older's
+Choose a major-arc width $L_{\mathrm{arc}} \to \infty$ satisfying $L\cdot L_{\mathrm{arc}}(1-r^2) \to 0$ (e.g.\ $L_{\mathrm{arc}} = (1-r^2)^{-1/4}$ for $L = 2^h(1-r^2)^{-1/2}$, valid for any $L = o((1-r^2)^{-1})$), and let $\Omega := \Omega_{L_{\mathrm{arc}}}$. Split $Z_r(\theta) = 1 + 2\sum_{d=1}^L \rho_d\cos(d\theta) + Z_{>L}(\theta)$
+on $\Omega$, where $Z_{>L}(\theta) = 2\sum_{d>L}\rho_d\cos(d\theta)$ has
+$\|Z_{>L}\|_{L^2}^2 = 2\sum_{d>L}\rho_d^2 \le \operatorname{Var}_{\Omega}(Z_r) = 1 + 4\Delta_2(r)$.
+On the other hand, letting $p(\theta) := Z_r(\theta)^h/\E_{\Omega}[Z_r^h]$
+(so $\E_{\Omega}[p\cos(d\theta)] = C_X(d)/C_X(0) + o(1)$ uniformly for $1 \le d \le L$ since $d\cdot L_{\mathrm{arc}}(1-r^2) \to 0$), H\"older's
 inequality $\E_{\Omega_L}[Z_r^h] \le (\E_{\Omega_L}[Z_r])^{1/h}(\E_{\Omega_L}[Z_r^{h+1}])^{(h-1)/h}$
 gives for $h \ge 3$:
 \[
@@ -634,7 +632,7 @@ $c_n(1-r^2)^{-\alpha} \le \|G_r^{(n)}\|_{H^2}^2 \le \Lambda_0 c_n(1-r^2)^{-\alph
 with $\limsup_{r\to 1^-} R_{624}(G_r^{(n)}) \le 1 + \delta_n$, $\delta_n \to 0$.
 In logarithmic hyperbolic coordinate $s := -\log(1-r^2) \to \infty$, the
 functions $\Psi_n(s) := \log\|G_{r(s)}^{(n)}\|_{H^2}^2$ and
-$\Phi_n(s) := \log\|G_{r(s)}^{(n)}\|_{H^4}^4$ are nondecreasing and convex in
+$\Phi_n(s) := \log\|G_{r(s)}^{(n)}\|_{H^4}^4$ are nondecreasing in
 $s$, with $d\Psi_n$ having linear average slope $\alpha$ and $d\Phi_n$ bounded
 locally by the bilateral $L^2$ growth and $R_{624} \le 2$. Applying the joint
 Hardy--Littlewood maximal scale selector on $d\Psi_n + d\Phi_n$ yields
@@ -654,7 +652,7 @@ $|\mathcal{F}(x + iy)| \le \Lambda_0^{1/2}(1 - x)^{-\alpha/2}$ as $x \to -\infty
 The inner--outer factorization of $\mathcal{F}$ (with boundary modulus $1$)
 forces $\log|\mathcal{F}| \le 0$ and $\Delta\log|\mathcal{F}| = 0$ on the
 zero-free region; combined with the exact cancellation of $\Psi_\infty$ in
-the size-biased normalization, $|\mathcal{F}| \equiv 1$ on $\mathbb{H}_-$,
+the size-biased normalization and the bilateral $L^2$ growth bound (which rules out any singular inner factor $e^{cz}$, $c > 0$), $\mathcal{F}$ is outer with $|\mathcal{F}| \equiv 1$ on $\mathbb{H}_-$,
 contradicting $1 \le \Lambda_0^{1/2}(1-x)^{-\alpha/2} \to 0$ as $x \to -\infty$.
 
 (2) For an order-$3$ additive basis with $R_{3,A} \le 4$ eventually, if
