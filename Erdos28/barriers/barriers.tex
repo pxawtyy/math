@@ -1249,7 +1249,7 @@ Any assertion ``$R_m\ge8$ for all $m\ge m_0$'' requires $m_0\ge186$; restricted 
 \label{rem:scale}
 Even at $m=185$, $k=26$, Corollary~\ref{cor:norm} permits $|S_4|\le 3k-3=75$ ($40.5\%$ of $\Z/185\Z$; actual $|S_4|=36$), and at $m=151$, $k=26$, $|S_4|\le75$ ($49.7\%$, with $\mu=4.4768>4$). The relative fluctuation scale $3\sqrt{\mu/m}$ falls below $5\%$ only for $m\ge3600\mu$ (i.e.\ $m\ge12600$ at $\mu=7/2$, $m>13150$ at the $m=185$ density $\mu=676/185$, and safely $m\ge14400$ for $\mu\le4$). Thus all witnesses up to $m=185$ remain pre-asymptotic and establish only empirical lower bounds on $m_0$.
 
-Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le500{,}000$ ($8{,}326$ subgroups), only $p\in\{7,11,19,23,37,53,61,103,151\}$ satisfy $1\le r_A\le7$ (with $d\le6$ closed analytically via the $r$-coset Diophantine equation, $r=2$ cosets scanned to $p\le50{,}000$, and $r=3$ cosets to $p\le3{,}000$, all solutions having $p\le71$); for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,1000]$, all $7{,}315/7{,}315$ cyclic subgroups ($4{,}975$ in $[186,700]$ up to $L\le64$ plus $2{,}340$ in $[701,1000]$ up to $L\le48$, $-1\notin H$, $|H|\ge4$, both unit and unit-free) and $162/162$ prime subgroups ($64$ in $[346,500]$ with $|H|\ge7$ plus $98$ in $[701,1000]$ with $L\le48$)---$7{,}477$ cyclic subgroups in total---are proved UNSAT exhaustively with $0$ timeouts; and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT. Exact CP-SAT exclusion (\texttt{verify\_barriers\_pd\_extra.py} \texttt{--cpsat}) covers $123/123$ multiplicative subgroups in even moduli $m\in[186,300]$ ($-1\notin H$, $7\le|H|\le30$, $L\le26$, $0$ timeouts), the smaller subgroups ($4\le|H|\le8$) in $m\in\{186,189,190,192,195,196,198,200,201,203,205,209\}$, and $3/3$ lifts $2m'$ of the exact $R_{m'}=6$ witnesses ($103\to206$, $127\to254$, $133\to266$).
+Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le500{,}000$ ($8{,}326$ subgroups), only $p\in\{7,11,19,23,37,53,61,103,151\}$ satisfy $1\le r_A\le7$ (with $d\le6$ closed analytically via the $r$-coset Diophantine equation, $r=2$ cosets scanned to $p\le50{,}000$, and $r=3$ cosets to $p\le3{,}000$, all solutions having $p\le71$); for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,1000]$, all $7{,}315/7{,}315$ cyclic subgroups ($4{,}975$ in $[186,700]$ up to $L\le64$ plus $2{,}340$ in $[701,1000]$ up to $L\le48$, $-1\notin H$, $|H|\ge4$, both unit and unit-free) and $162/162$ prime subgroups ($64$ in $[346,500]$ with $|H|\ge7$ plus $98$ in $[701,1000]$ with $L\le48$)---$7{,}477$ cyclic subgroups in total---are proved UNSAT exhaustively with $0$ timeouts; and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT. Exact CP-SAT exclusion (\texttt{verify\_barriers\_pd\_extra.py} \texttt{--cpsat}) covers $123/123$ multiplicative subgroups in even moduli $m\in[186,300]$ ($-1\notin H$, $7\le|H|\le30$, $L\le26$, $0$ timeouts), the smaller subgroups ($4\le|H|\le8$) in $m\in\{186,189,190,192,195,196,198,200,201,203,205,209\}$, and $3/3$ lifts $2m'$ of the exact $R_{m'}=6$ witnesses ($103\to206$, $127\to254$, $133\to266$). Additionally, canonical cyclic-gap DFS closes $9/9$ primes $p \equiv 1 \pmod 3$ in $[152, 270]$ under $|H|=3$ ($157, 163, 181, 193, 199, 211, 223, 229, 241$), proving no prime $p \in [152, 270]$ admits a $1 \le r_A \le 7$ basis with any nontrivial stabilizer $|H| \ge 3$, $-1 \notin H$; CRT-$C_Q$ / $C_4 \times C_Q$ canonical DFS plus universal unit-free impossibility further proves UNSAT for $4/4$ composites $m = 3p_2$ in $[180, 290]$ ($183, 201, 219, 237$, up to $733.8\times 10^6$ nodes) and $100\%$ of the $m = 5p_2$ family in $[186, 304]$ ($m = 215 = 5\cdot 43$, $126.2\times 10^6$ nodes, positively audited on $m = 185 = 5\cdot 37$).
 \end{remark}
 
 \begin{remark}[Finite-size $\mathcal{J}_{\mathrm{PD}}$ diagnostics on the witnesses]
@@ -1992,6 +1992,48 @@ all bounds certified at $60$~dps without \texttt{float64} in
   equal-base product to $2^{H_2(p^*)}\max(b_1, b_2) \le 0.907399$ and lowers
   the unconditional finite-$m$ torus concentration threshold at $C_{\mathrm{PD}}$
   from $m \ge 23$ to all odd $m \ge 7$ (and $m \ge 9$ uniformly over $[3, 4]$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Spectral Quadratic Equation $Q_2$, Bochner-$\ell^\infty$ Cubic Floor on $D_2$, Orthogonal $2\times 2$ Conservation Law, and Marginal Sharpness at $\eta \to 1^-$]
+\label{thm:q2_bochner_conservation}
+Let $A \subset \Z/m\Z$ ($m$ odd, $|A|=k$, $\mu=k^2/m \in (3, 4)$) satisfy $1 \le r_A \le 7$,
+and set $w_\xi := \widehat{r_A}(\xi)/k = Z_{A,\xi}\omega_{A,\xi}^2$ and $\Delta_\xi := Z_{A,\xi}-1$ ($\xi \ne 0$).
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Spectral quadratic eigenvalue equation for $Q_2 := (r_A-2)(r_A-6)$):}
+  $\|Q_2\|_2^2 = 16|S_4| - 16|S_3\cup S_5| + 25k \le 73k - 48$, yielding
+  \[
+    \frac{1}{\sqrt{m}}\sum_{\eta \ne 0,\xi} w_\eta w_{\xi-\eta}
+    \;=\; \frac{2(4-\mu)}{\sqrt{\mu}}\,w_\xi + \frac{\widehat{Q_2}(\xi)}{\mu\sqrt{m}}
+    \qquad (\forall\,\xi \ne 0),
+  \]
+  with $L^2(\widehat{\Z/m\Z})$-residual norm squared $\le 73\mu^{-3/2}m^{-1/2}$.
+\item[\textup{(b)}] \emph{(Bochner-$\ell^\infty$ bound and cubic spectral-triple floor for $D_2 := (\delta_A-3)(\delta_A-4)\1_{h\ne 0}$):}
+  Since $D_2 \ge 0$ and $\|D_2\|_1 \le 12k-12$, we have $|\widehat{D_2}(\xi)| \le 12k-12$
+  pointwise for all $\xi \ne 0$, the circulant $(\widehat{D_2}(\xi-\eta))$ is PSD, and
+  $\sum_{h\ne 0}\delta_A(h)D_2(h) \ge 0$ forces the sharp cubic triple floor
+  \[
+    \liminf_{m\to\infty}\frac{1}{m^{3/2}}
+    \sum_{\substack{\xi_1+\xi_2+\xi_3=0 \\ \xi_i\ne 0}} \Delta_{\xi_1}\Delta_{\xi_2}\Delta_{\xi_3}
+    \;\ge\; \frac{(7 - 2\mu)\,v(\mu)}{\sqrt{\mu}},
+  \]
+  strictly positive throughout $\mu \in (3, 3.5)$ and vanishing at $\mu = 3.5$.
+\item[\textup{(c)}] \emph{(Exact $2\times 2$ rotation, $T_3$-free conservation law, and marginal sharpness at $\eta \to 1^-$):}
+  Writing $\tilde{\1}_{S_6^*} = \rho h_2 + s W + O_{L^2}(m^{-1/4})$ and
+  $U := -s h_2 + \rho W$ ($s = \sqrt{1-\rho^2}$, $\mathbb{E}[U\mid S_6^*]=\mathbb{E}[U\mid (S_6^*)^c]=0$),
+  one has $\widehat{U}(\xi)/\sqrt{m} = \frac{y_\xi-\sqrt{v}}{\sqrt{1+v}}\omega_{A,\xi}^2$,
+  $H_{\omega_A^2}(U) = -s\sqrt{m}\,e_0 + \rho\tilde{\1}_{D_4} + O_{L^2}(m^{-1/4})$, and the exact
+  $T_3$-free conservation law
+  \[
+    V_{S_6^*} + v\,V_U \;=\; \frac{v(4 + V_{D_4})}{1 + v} + O(m^{-1/4}),
+    \qquad
+    \det\begin{pmatrix} V_{S_6^*} & \operatorname{Cov}(W_{S_6^*}, |u|^2) \\ \operatorname{Cov}(W_{S_6^*}, |u|^2) & V_U \end{pmatrix}
+    \;=\; \frac{4v(V_{D_4} - T_3^2)}{(1+v)^2} \;\ge\; 0.
+  \]
+  Taking $U \sim \mathcal{N}(0, 1)$ independent of $S_6^*$ at $\mu = 3.5$ gives
+  $\|W\|_4^4 = \frac{20198}{6750} \approx 2.992296 < 3$, $\kappa_4(h_2) \approx -1.509926 < 0$,
+  and $\eta \approx 0.9999$, proving that extending Theorem~\ref{thm:stieltjes_waterfill_d0}{\rm(b)}
+  across $\eta \in (0.9398, 1]$ requires the Hankel involution rather than marginal $(S_6^*, h_2, W)$ laws.
 \end{enumerate}
 \end{theorem}
 
