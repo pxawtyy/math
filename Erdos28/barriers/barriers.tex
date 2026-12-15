@@ -2063,6 +2063,72 @@ and the exact Cram\'er--Bessel MGF $M_{\mathrm{abs}}(c) := I_0(c) + L_0(c)$
 \end{enumerate}
 \end{corollary}
 
+\begin{theorem}[Joint $T_3$-Coupled Cram\'er--Bessel Concentration ($V_{D_4} \le 45.62$) and Complete Elimination of the $V_{S_6^*} < 1/4$ Dip at $\mu = 2\sqrt{3}$]
+\label{thm:t3_coupled_cramer_bessel}
+Stratifying subsets $S \subset \Z/m\Z$ ($|S|=k$, $\mu=k^2/m \in [3, 4]$, $v = v(\mu)$)
+by the normalized third spectral moment $T_3 := \mathbb{E}[y_\xi^3]$
+(a polynomial $O(m)$ grid having zero effect on the exponential base; all numerical
+certificates verified at $60$~dps in \texttt{mpmath.iv}, zero \texttt{float64}):
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact dual pair at fixed $(v, V_{D_4}, T_3)$):}
+  $\mathcal{A}(S) \le \mathcal{A}_{\max}(v, V_{D_4}, T_3)$ is attained by the unique
+  lower $3$-atom principal representation $\{-1/\sqrt{v}, r_1, r_2\}$ (certified by
+  the quartic dual $Q_A(y) = \sum_{j=0}^4 c_j y^j \ge (1-\sqrt{1+\sqrt{v}\,y})^2$,
+  $c_4 > 0$), while $\mathbb{E}[L_{\mathrm{abs}}(c\sqrt{1+\sqrt{v}\,y})]$ is bounded
+  above for all $V_{D_4} \ge T_3^2$ by the $2$-atom measure $\{u_1, u_2\}$
+  ($u_1 u_2 = -1, u_1+u_2 = T_3$, certified by the globally valid cubic dual
+  $P_L(y) = \sum_{j=0}^3 b_j y^j \ge L_{\mathrm{abs}}(c\sqrt{1+\sqrt{v}\,y})$,
+  $b_3 > 0$, $P_L(-1/\sqrt{v}) > 0$).
+\item[\textup{(b)}] \emph{($14.33\times$ jump in $V_{D_4}^{\max}$ and complete elimination of $V_{S_6^*} < 1/4$ at $\mu = 2\sqrt{3}$):}
+  Using $\mathcal{D}_k$ alone, $b_{\mathrm{joint}}(v, V_{D_4}) := \max_{T_3} b(v, V_{D_4}, T_3)$
+  defeats $2^m\binom{m}{k}$ across $100\%$ of $[3, 4]$ for all $V_{D_4} \le 19.46$
+  ($6.11\times$ over $3.183$), and defeats $2\binom{m}{\lfloor p^*(\mu)m\rfloor}\binom{m}{k}$
+  across $100\%$ of $[3, 4]$ for all $V_{D_4} \le 45.62$ ($14.33\times$ over $3.183$;
+  certified at worst point $\mu = 3.52, V_{D_4} = 45.5, c = 26$:
+  $2^{H_2(p^*)} b_{\mathrm{joint}} \le 0.999918 < 1$), rising to $V_{D_4} \le 51.79$
+  at $\mu = 2\sqrt{3}$ ($> 24 + 16\sqrt{3} \approx 51.7128$). Combined with
+  Theorem~\ref{thm:stieltjes_waterfill_d0}{\rm(a)}, every surviving base outside
+  $\mathcal{D}_k$-only at $\mu = 2\sqrt{3}$ must satisfy $V_{S_6^*} > 1/4$
+  ($> 3.48\,v_{\max}$), completely eliminating the Stieltjes--Pearson dip below $1/4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Exact $S_6^*$ Second-Channel Sharpening $b_2^{\mathrm{real}}(t_2)$]
+\label{rem:s6_second_channel_b2}
+For the actual target $T = S_6^*$ of any basis $1 \le r_A \le 7$, the spectral amplitude
+$x_\xi := \sqrt{W_{S_6^*,\xi}} = (1 + \sqrt{v}\,y_\xi)/\sqrt{1+v} \ge 0$ is linear in $y_\xi$
+with $\mathbb{E}[x] = \rho(\mu)$ and $\mathbb{E}[x^2] = 1$. Applying Lemma~\ref{lem:bessel_log_d3}{\rm(ii)}
+at $R = 1/\rho(\mu)$ gives unconditionally (for all $V_{D_4} \in [0, \infty]$ and $t_2 < \rho(\mu)$)
+\[
+  \Pr_{\omega \in \mathbb{T}^N}\!\bigl(\langle u_{S_6^*}, h_2(\omega^2)\rangle \ge t_2\bigr)
+  \;\le\; \Bigl(b_{I_0}\bigl(t_2 / \rho(\mu)\bigr)\Bigr)^{\rho(\mu)^2(m - 1)},
+\]
+cutting the per-bit random-torus base at $\mu = 2\sqrt{3}$ by $14.5\%$--$29.6\%$
+($0.435928 \mapsto 0.306740$ at $d_2 = 0.08$, $0.475325 \mapsto 0.406198$ at $d_2 = 0.111226$).
+\end{remark}
+
+\begin{corollary}[Forced Spectral-Peak Explosion ($\max Z_{A,\xi} > 5.23$) and All-Odd-$m \ge 5$ Torus Concentration for $S_6^*$]
+\label{cor:peak_explosion_m5_torus}
+All numerical certificates below are audited at $60$~dps in \texttt{mpmath.iv} (zero \texttt{float64}):
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Forced major-arc spectral peak outside $\mathcal{D}_k$-only):}
+  For any basis $1 \le r_A \le 7$ with $\max_{\xi\ne 0} Z_{A,\xi} \le M_Z$,
+  $(y+a)(y_{\max}-y)y^2 \ge 0$ forces $1 + V_{D_4} \le (y_{\max}-a)T_3 + a y_{\max}$.
+  Coupling with Theorem~\ref{thm:t3_coupled_cramer_bessel}, $\mathcal{D}_k$ alone
+  defeats $2\binom{m}{\lfloor p^*(\mu)m\rfloor}\binom{m}{k}$ across $100\%$ of $[3, 4]$
+  for every basis with $\max_{\xi\ne 0} Z_{A,\xi} \le 5.2396$ (certified at worst point
+  $\mu = 3.52, M_Z = 5.23, T_3 = -0.7, c = 26$: $2^{H_2(p^*)}b_{\mathrm{joint}} \le 0.999915 < 1$;
+  $5.703$ at $2\sqrt{3}$, $23.879$ at $3.30$; and $2.9453$ against classical $2^m\binom{m}{k}$),
+  forcing $-\lambda_{\min}(\mathrm{Cay}(\Z/m\Z, D_3)) > 7.954\sqrt{m}$ ($59.5\times$ Theorem~\ref{thm:s6_d4_duality}{\rm(iii)}).
+\item[\textup{(b)}] \emph{(Sharpened equal-base product $0.8110$ and all-odd-$m \ge 5$ concentration for $S_6^*$):}
+  Combining $b_1(d_1) = b_{\mathrm{abs}}(1-d_1/2)$ with $b_2^{\mathrm{real}}(d_2)$ of
+  Remark~\ref{rem:s6_second_channel_b2} cuts $2^{H_2(p^*(\mu))}\max(b_1, b_2^{\mathrm{real}})$
+  from $0.907399$ to $\le 0.811034$ (worst at $\mu = 3.50$) and drives the finite-$m$
+  union bound for $T = S_6^*$ strictly below $1$ for \emph{every} odd $m \ge 5$
+  uniformly across $[3, 4]$ ($\le 0.767004$ at $m=5$, $\le 0.489010$ at $m=7$, $\le 0.316251$ at $m=9$).
+\end{enumerate}
+\end{corollary}
+
 \section{Reproducibility}\label{sec:repro}
 
 The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, audits every witness in Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, and $R_{127}=R_{133}=6$), checks the finite configurations behind Table~\ref{tab:barriers}, and verifies the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale} and the $40$-digit \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4, and \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py} audits Theorems~\ref{thm:variance_parity_spherical} and~\ref{thm:paley_additive_energy} and Lemma~\ref{lem:prime_nonsquare_kfree} at $55$~dps without \texttt{float64}.
