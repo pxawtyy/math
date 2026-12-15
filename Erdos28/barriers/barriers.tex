@@ -1249,7 +1249,7 @@ Any assertion ``$R_m\ge8$ for all $m\ge m_0$'' requires $m_0\ge186$; restricted 
 \label{rem:scale}
 Even at $m=185$, $k=26$, Corollary~\ref{cor:norm} permits $|S_4|\le 3k-3=75$ ($40.5\%$ of $\Z/185\Z$; actual $|S_4|=36$), and at $m=151$, $k=26$, $|S_4|\le75$ ($49.7\%$, with $\mu=4.4768>4$). The relative fluctuation scale $3\sqrt{\mu/m}$ falls below $5\%$ only for $m\ge3600\mu$ (i.e.\ $m\ge12600$ at $\mu=7/2$, $m>13150$ at the $m=185$ density $\mu=676/185$, and safely $m\ge14400$ for $\mu\le4$). Thus all witnesses up to $m=185$ remain pre-asymptotic and establish only empirical lower bounds on $m_0$.
 
-Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le500{,}000$ ($8{,}326$ subgroups), only $p\in\{7,11,19,23,37,53,61,103,151\}$ satisfy $1\le r_A\le7$ (with $d\le6$ closed analytically via the $r$-coset Diophantine equation, $r=2$ cosets scanned to $p\le50{,}000$, and $r=3$ cosets to $p\le3{,}000$, all solutions having $p\le71$); for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,345]$, $1479/1497$ cyclic subgroups with $|H|\ge4$ and $\le64$ orbits are proved UNSAT exhaustively (the remaining $18$ hitting the $20\times10^6$--$60\times10^6$ node limit with at least $4$ bad orbits); and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT. Exact CP-SAT exclusion (\texttt{verify\_barriers\_pd\_extra.py} \texttt{--cpsat}) covers $123/123$ multiplicative subgroups in even moduli $m\in[186,300]$ ($-1\notin H$, $7\le|H|\le30$, $L\le26$, $0$ timeouts), the smaller subgroups ($4\le|H|\le8$) in $m\in\{186,189,190,192,195,196,198,200,201,203,205,209\}$, and $3/3$ lifts $2m'$ of the exact $R_{m'}=6$ witnesses ($103\to206$, $127\to254$, $133\to266$).
+Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le500{,}000$ ($8{,}326$ subgroups), only $p\in\{7,11,19,23,37,53,61,103,151\}$ satisfy $1\le r_A\le7$ (with $d\le6$ closed analytically via the $r$-coset Diophantine equation, $r=2$ cosets scanned to $p\le50{,}000$, and $r=3$ cosets to $p\le3{,}000$, all solutions having $p\le71$); for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,700]$, all $4{,}975/4{,}975$ cyclic subgroups ($2{,}738$ odd and $2{,}237$ even, $-1\notin H$, $|H|\ge4$, $\le64$ orbits, both unit and unit-free) are proved UNSAT exhaustively with $0$ timeouts (closing all $18$ previous timeouts in $[186,345]$ and bridging continuously to $[701,1600]$), while for primes $p\in[346,500]$, all $64/64$ subgroups with $|H|\ge7$ ($L\le72$) are UNSAT; and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT. Exact CP-SAT exclusion (\texttt{verify\_barriers\_pd\_extra.py} \texttt{--cpsat}) covers $123/123$ multiplicative subgroups in even moduli $m\in[186,300]$ ($-1\notin H$, $7\le|H|\le30$, $L\le26$, $0$ timeouts), the smaller subgroups ($4\le|H|\le8$) in $m\in\{186,189,190,192,195,196,198,200,201,203,205,209\}$, and $3/3$ lifts $2m'$ of the exact $R_{m'}=6$ witnesses ($103\to206$, $127\to254$, $133\to266$).
 \end{remark}
 
 \begin{remark}[Finite-size $\mathcal{J}_{\mathrm{PD}}$ diagnostics on the witnesses]
@@ -1840,11 +1840,11 @@ $(K_4' f)(u) := \sqrt{2/p}\sum_v (\1_{C_1}-\1_{C_3})(u+v)f(v)$. Then:
   on $(-1, \infty)$, the tangent Krein--Markov polynomial
   $P(y) = c_0 + c_1 y + c_2 y^2 + c_4 y^4 \ge f(y)$ tightens
   Theorem~\ref{thm:quartic_pd1_uncertainty} at $v_{\max} = 7 - 4\sqrt{3}$ to
-  $\mathcal{A}(A) \le 0.018424$ ($V_{D_4}=0$), $0.023102$ ($V_{D_4}=1$), and
-  $0.027374$ ($V_{D_4}=2$, Gaussian $D_4 = -D_4$). Coupled with the $4$th-order
-  Bessel--Riccati majorant in $\log I_0(cz)$, $\mathcal{D}_k$ alone defeats the
-  $2^m$ barrier of Theorem~\ref{thm:pd6}{\rm(b)} up to $V_{D_4} \le 3.184$
-  ($8\times$ over $0.40$), and unconditionally for all $V_{D_4} \in [0, \infty]$
+  $\mathcal{A}(A) \le 0.018368$ ($V_{D_4}=0$, exact $2-\sqrt{1-\sqrt{v_{\max}}}-\sqrt{1+\sqrt{v_{\max}}}$),
+  $0.023105$ ($V_{D_4}=1$), and $0.027376$ ($V_{D_4}=2$, Gaussian $D_4 = -D_4$).
+  Coupled with the $4$th-order Bessel--Riccati majorant in $\log I_0(cz)$,
+  $\mathcal{D}_k$ alone defeats the $2^m$ barrier of Theorem~\ref{thm:pd6}{\rm(b)}
+  up to $V_{D_4} \le 3.183$ ($7.95\times$ over $0.40$), and unconditionally for all $V_{D_4} \in [0, \infty]$
   on the corner bands $\mu \in [3, 3.116071) \cup (3.851003, 4]$ ($26.51\%$ of $[3, 4]$).
 \item[\textup{(b)}] \emph{(Unconditional joint torus concentration for all odd $m \ge 23$ and $100\%$ breaking of $2^m\binom{m}{k}$):}
   Since $\omega \mapsto \omega^2$ preserves Haar measure on $\mathbb{T}^N_{\mathrm{sym}}$,
@@ -1899,11 +1899,9 @@ $\mu = |A|^2/m \in (3, 4)$, $v := (\mu-3)(4-\mu)/\mu$.
   \[
     \bigl\|H_T(\tilde{\1}_{D_4})\bigr\|_{L^4}^4
     \;\ge\; \frac{3\mu^4 - 30\mu^3 + 127\mu^2 - 256\mu + 208}{(\mu-3)(4-\mu)(\mu-2)^2} - O(m^{-1/4})
-    \;\ge\; \frac{107}{4} + \frac{103\sqrt{3}}{6} \;\approx\; 56.483539
+    \;\ge\; 56.30958555
   \]
-  (with $\sim \frac{16}{(\mu-3)(4-\mu)}$ at both corners, remaining
-  $\Omega(\frac{(1-2\sqrt{\eta})^4}{(\mu-3)(4-\mu)})$ for every
-  $\mathcal{D}_{\mathrm{bin}} = \eta(1-\rho^2)$ with $\eta < 1/4$), in sharp
+  (attained at $\mu_{\mathrm{opt}} = 3.49028801\dots$, with $\sim \frac{16}{(\mu-3)(4-\mu)}$ at both corners), in sharp
   contrast to $\mathbb{E}_\beta[\|H_\beta(\tilde{\1}_{D_4})\|_4^4] = 3 - \frac{3(1+V_{D_4})}{2N} < 3$.
 \end{enumerate}
 \end{theorem}
@@ -1931,6 +1929,40 @@ $\mu = |A|^2/m \in (3, 4)$, $v := (\mu-3)(4-\mu)/\mu$.
   Finally, under random signs $\varepsilon \in \{\pm 1\}^A$, every basis
   $1 \le r_A \le 7$ obeys $\kappa_4(r_{A,\varepsilon}) = 12\operatorname{Var}(r_A) - 16\mu \le -\frac{32}{3} < 0$
   (vs.\ $+8\mu > 0$ for random sets).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Stieltjes--Pearson Floor, Full-Range Water-Filling $\eta \in [0, 1)$, and Universal Impossibility of $\mathcal{D}_{\mathrm{bin}}(\omega_A^2) = 0$ in $\F_p$]
+\label{thm:stieltjes_waterfill_d0}
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Stieltjes--Pearson floor, $3.53\times$ sharper than Theorem~\ref{thm:hyperbolic_hankel_l4}{\rm(a)}):}
+  For every basis $1 \le r_A \le 7$ in $\mu \in (3, 4)$,
+  \[
+    (1 + v)^2 V_{S_6^*} \;\ge\; \max\!\Bigl(v\bigl(2 - \sqrt{v V_{D_4}}\bigr)^2,\;\; v^2(4 + V_{D_4})\Bigr) - O(m^{-1/2}),
+  \]
+  giving $V_{S_6^*} \ge \frac{1}{4}$ at $V_{D_4} = 0$ and forcing $V_{S_6^*} > v_{\max}$
+  for all $V_{D_4} > \frac{(1-v_{\max})^2}{v_{\max}} = 12$ (leaving $V_{D_4} = 12$,
+  already ruled out by Bridges--Mena--Ma, as the unique contact point).
+\item[\textup{(b)}] \emph{(Full-range $L^4$ water-filling for all $\eta \in [0, 1)$):}
+  Writing $\mathcal{D}_{\mathrm{bin}}(\omega_A^2) = \eta(1 - \rho^2)$ with
+  $\eta \in [0, 1)$, $4$-cell Jensen and water-filling yield
+  \[
+    \bigl\|H_{\omega_A^2}(\tilde{\1}_{D_4})\bigr\|_{L^4}^4
+    \;\ge\; \frac{16\,\Psi_*(\eta)}{(\mu-3)(4-\mu)}(1 - o(1)) + \left(\frac{(4\eta - 1)_+}{3}\right)^2,
+    \qquad
+    \Psi_*(\eta) := \begin{cases}(1+\sqrt{\eta})^{-2}, & 0 \le \eta \le \frac{1}{4},\\ \frac{16}{27}(1-\eta), & \frac{1}{4} \le \eta < 1,\end{cases}
+  \]
+  keeping $\|H_{\omega_A^2}(\tilde{\1}_{D_4})\|_4^4 > 3$ across $100\%$ of
+  $(3, 4)$ up to $\eta \le 0.9398$ ($13.8\times$ gain over $\eta \approx 0.068$).
+\item[\textup{(c)}] \emph{(Universal impossibility of $\mathcal{D}_{\mathrm{bin}}(\omega_A^2) = 0$ in $\F_p$ and Parity--Hankel exclusion):}
+  For every odd prime $p$ and every $A \subset \F_p$ ($0 < |A| < p$), no
+  nontrivial difference set $T \subset \F_p$ achieves $\mathcal{D}_{\mathrm{bin}}(\omega_A^2) = 0$
+  (with quantitative floor $\|\Delta_T\|_2^2 \ge \frac{p^*(1-p^*)}{p_T(1-p_T)}\|4\sqrt{n_T}\|_{\R/\Z}^2 - O(p^{-1/2}) > 0$
+  for every genuine cyclic difference set). Moreover, in every odd modulus $m$
+  (prime or composite), every basis $1 \le r_A \le 7$ excludes
+  $H_{\omega_A^2} = \pm H_T$ for every symmetric $T$ ($m \ge 27$) and every
+  skew-Hadamard $T$ ($m \ge 63$), with $\mathcal{D}_{\mathrm{bin}}(\omega_A^2; T_{\mathrm{skew}}) > C_{\mathrm{PD}}(\mu)$
+  on $[3, 3.148986)$ (certified at $60$~dps).
 \end{enumerate}
 \end{theorem}
 
