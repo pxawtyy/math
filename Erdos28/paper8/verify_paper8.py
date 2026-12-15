@@ -197,20 +197,21 @@ for mask in range(64):
     tau = [[(mask >> 0) & 1, (mask >> 1) & 1, (mask >> 2) & 1],
            [(mask >> 3) & 1, (mask >> 4) & 1, (mask >> 5) & 1]]
     for st in [0, 1]:
-        A_m = []
-        for n in range(L_2):
-            cur, tmp, digs = st, n, []
-            while tmp > 0:
-                digs.append(tmp % 3)
-                tmp //= 3
-            for d in reversed(digs):
-                cur = tau[cur][d]
-            if cur == 0:
-                A_m.append(n)
-        if np.all(compute_R3(A_m, L_2)[40:] % 3 == 1):
-            msb_surv += 1
+        for zero_reads_digit in (False, True):
+            A_m = []
+            for n in range(L_2):
+                cur, tmp, digs = st, n, ([0] if (n == 0 and zero_reads_digit) else [])
+                while tmp > 0:
+                    digs.append(tmp % 3)
+                    tmp //= 3
+                for d in reversed(digs):
+                    cur = tau[cur][d]
+                if cur == 0:
+                    A_m.append(n)
+            if np.all(compute_R3(A_m, L_2)[40:] % 3 == 1):
+                msb_surv += 1
 assert lsb_surv == 0 and msb_surv == 0
-print("[V3] PASS: Theorem B Artin-Schreier system + exhaustive s<=2 (0/32 LSB, 0/128 MSB)")
+print("[V3] PASS: Theorem B Artin-Schreier system + exhaustive s<=2 (0/32 LSB, 0/256 MSB [both n=0 convs], n0<=40)")
 
 # [V4] Theorem C: Teichmuller Hadamard Shift Counterexample g_Teich
 for a in [0, 1]:
@@ -228,7 +229,7 @@ assert np.array_equal(delta3_mod3(g_teich), rhs_g)
 assert np.any(dil3(had, 0, L_as) % 3 != 0)
 print("[V4] PASS: Theorem C g_Teich = (v0+w0) - 3(v0 o w0) Witt-Carry Hadamard shift")
 
-# [V5] Theorem D: Exact SOS Proof of R_{3,m} >= 4 (m >= 142,587) & Quasi-Sidon Law
+# [V5] Companion Paper 9 cross-check: Exact SOS Proof of R_{3,m} >= 4 (m >= 142,587) & Quasi-Sidon Law
 u3, u21, u111, k, m, u, v, w = sp.symbols('u3 u21 u111 k m u v w')
 rem_sq = sp.expand(36 * (u3 + u21 + u111)**2 - (6 * u3 + 3 * u21 + u111)**2
                    - (27 * u21**2 + 35 * u111**2))
