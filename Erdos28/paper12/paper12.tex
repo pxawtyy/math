@@ -2470,6 +2470,66 @@ and $60$-dps enclosures certified without \texttt{float64} in
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Bernoulli--Laguerre Shell Concentration, Radau--Laguerre Unconditional Floor, Holographic Recovery of $A_2$, and Triple-Intersection Rigidity]
+\label{thm:bernoulli_holographic_radau}
+Let $A \subset \N$ be an asymptotic $h$-basis ($h \ge 4$) with $1 \le R_{h,A}(n) \le 4$,
+mean $2$, and Laguerre defect $w_2 + w_3 \le d_h := \binom{h}{\lfloor h/2\rfloor}^{-1}$.
+For any Bernoulli subsampling $A = A_1 \sqcup A_2$ of rate $\delta = \varepsilon/h$,
+write $R_{h,A} = Y_1 + Y_2 + Z_{\ge 2}$ with $Y_1 := R_{h,A_1}$,
+$Y_2 := \mathbf{1}_{A_2} * R_{h-1,A_1}$, $B_1(A_1) := \{n : Y_1(n) \in \{0, 3\}\}$,
+$Z_3(A_1) := \{n : Y_1(n) = 3\}$, $B_2(A_1) := \{n : Y_1(n) = 2\}$,
+and $G_1 := \|R_{h-1,A_1}\|_2^2$. Then (all bounds certified at $60$~dps in
+\texttt{mpmath.iv}, zero \texttt{float64}):
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Model-free pointwise inequalities and Charlier vanishing):}
+  For every integer $n$ with $1 \le R_{h,A}(n) \le 4$,
+  \[
+    (Y_2 - \mathbf{1}_{B_1})^2 \;\le\; \mathbf{1}_{R_{h,A}\in\{2,3\}} + 2Y_2(Y_2-1) + Z_{\ge 2},
+    \qquad
+    \Bigl(\binom{Y_2}{2} - \mathbf{1}_{B_2}\Bigr)^2 \;\le\; \mathbf{1}_{R_{h,A}\in\{2,3\}} + 9\binom{Y_2}{3} + Z_{\ge 2},
+  \]
+  with exact degree-$4$ indicator $\mathbf{1}_{B_1} = -\frac{1}{8}(Y_1+1)(Y_1-1)(Y_1-2)(Y_1-4)$
+  whose Charlier projections vanish to cubic/quadratic order:
+  $\E[\mathbf{1}_{B_1} C_1(Y_1)] = -4\varepsilon^3 + O(\varepsilon^4)$,
+  $\E[\mathbf{1}_{B_1} C_2(Y_1)] = 8\varepsilon^2 + O(\varepsilon^3)$,
+  $\E[\mathbf{1}_{B_1} C_3(Y_1)] = -8\varepsilon + O(\varepsilon^2)$.
+  On the upper dyadic shell $I_\varepsilon = ((1-\varepsilon)N, N]$ ($0 < \varepsilon \le 1/2$),
+  $Z_{\ge 2} \equiv 0$ identically, yielding $\operatorname{Cov}((Y_1)_3, Y_2) < 0$ for all $h \ge 4$
+  and $2$nd-rung determinism $R_2^2 \ge 0.4275$ ($h=12$) up to $0.99904$ ($h=40$).
+\item[\textup{(b)}] \emph{(Unconditional Radau--Laguerre shell concentration without $\mathrm{Exp}(1)$):}
+  Under $B_{r_0}[1]$ ($r_0 = \lfloor(h+2)/4\rfloor$) alone, the Radau--Laguerre majorant
+  $P_{\mathrm{RL}}(x) = (x/x_c)^{r_0\bmod 2}\prod_{i=1}^{\lfloor r_0/2\rfloor}\bigl(\frac{x-t_i}{x_c-t_i}\bigr)^2$
+  ($0 \le t_i < x_c$) forces the centered spectra of both $B_1(A_1)$ and the isolated
+  level set $Z_3(A_1)$ into the shell $\mathcal{S}_{h-1}(\tau) = \{\theta : |\widehat{R_{h-1,A_1}}(\theta)|^2 > \tau G_1\}$
+  of measure $O(\sqrt{h}\,2^{-h/2})$, yielding unconditional spectral kurtosis explosion
+  $K_{\mathrm{RL}}(\mathbf{1}_{B_1}) \ge 2.3025 > 2$ already at $h = 12$ ($E_{\mathcal{S}}^{\mathrm{ctr}} \ge 0.6371$,
+  rising to $K_{\mathrm{RL}} \ge 129.63$ at $h=20$ and $221{,}187.50$ at $h=40$) and
+  $K_{\mathrm{RL}}(\mathbf{1}_{Z_3}) \ge 2.8569 > 2$ at $h = 20$ ($E_{\mathcal{S}}^{\mathrm{ctr}} \ge 0.2427$,
+  rising to $12{,}017.50$ at $h=40$).
+\item[\textup{(c)}] \emph{(Holographic reconstruction and pointwise recovery of deleted $A_2$ from $A_1$ alone):}
+  With $d\nu_{A_1}(\theta) := |\widehat{R_{h-1,A_1}}(\theta)|^2 d\theta / G_1$ and
+  $\Psi_{A_1} := \widehat{\mathbf{1}_{B_1(A_1)}} / \widehat{R_{h-1,A_1}}$,
+  \[
+    \frac{\int_{\mathbb{T}}|\Psi_{A_1} - \widehat{\mathbf{1}_{A_2}}|^2\,d\nu_{A_1}}
+         {\int_{\mathbb{T}}|\widehat{\mathbf{1}_{A_2}}|^2\,d\nu_{A_1}}
+    \;\le\; \eta_{\mathrm{err}}^2 = O(h^{1/4}2^{-h/2}) \to 0
+  \]
+  (unconditional fidelity $\ge 0.9017$ at $h=12$, $\ge 0.9930$ at $h=20$, $\ge 0.999992$ at $h=40$;
+  and at the Stirling peak $\tau^* = (h-1)^{h-1}/(h-1)!$ under $\mathrm{Exp}(1)$, uniform-$d\theta$
+  shell fidelity $\ge 0.5357$ at $h=14$, $\ge 0.9236$ at $h=20$, $\ge 0.999995$ at $h=50$).
+  Moreover, the $A_1$-only physical correlator
+  $\widetilde{\Phi}_{A_1}(n) := G_1^{-1}(\mathbf{1}_{B_1(A_1)} \star R_{h-1,A_1})(n)$ recovers a fraction
+  $|A_2 \cap \{\widetilde{\Phi}_{A_1} \ge 1/2\}|/|A_2| \ge 1 - 2\eta_{\mathrm{err}}(1+2q_1)$
+  of all deleted elements ($\ge 0.3591$ at $h=12$, $\ge 0.8329$ at $h=20$, $\ge 0.9943$ at $h=40$).
+\item[\textup{(d)}] \emph{(Triple-intersection rigidity and two-deletion reciprocity):}
+  The conditional mean given $3$ distinct representations at $n$ obeys
+  $\E[R_{h,A} \mid 3\text{-inter}] \in [4 - \frac{3d_h}{4-5d_h}, 4]$
+  (vs.\ $5$ for $\mathrm{Pois}(2)$), and two independent deletions satisfy
+  $\operatorname{Cov}(\mathbf{1}_{B_1(A_1)}, \mathbf{1}_{B_1(A_1')}) = 2u^2(1-u)^2(1-3u+u^2)^2$
+  with overlap ratio $3/2 - 2u + O(u^3)$.
+\end{enumerate}
+\end{theorem}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
