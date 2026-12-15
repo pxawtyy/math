@@ -9,7 +9,8 @@ the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 | Project | Directory | Root module | Summary |
 |---------|-----------|-------------|---------|
 | Černý conjecture | `Cerny/` | `Cerny` (`Cerny/Cerny.lean`) | Structural, combinatorial, and spectral theory of the Černý conjecture: 34 modules with the main partial and structural bounds |
-| Erdős #28 (sparse halves) | `Erdos28/` | `Erdos28.All` (`Erdos28/All.lean`) | Algebraic core of Erdős Problem #28, with exact rational certificates and the accompanying manuscript |
+| Erdős #28 (Erdős–Turán conjecture) | `Erdos28/` | `Erdos28.All` (`Erdos28/All.lean`) | 13 manuscripts (205+ pp.), 11 Lean 4 modules (0 `sorry`), and zero-`float64` interval/symbolic certificates (`mpmath.iv` 30–60 dps + `SymPy QQ`) |
+| Erdős #41 (Riesz energy & $B_h[g]$ sets) | `Erdos41/` | — | Manuscript (`Erdos41/paper/main.tex`) and exact rational verifiers for Riesz energy and $B_{2k}[g]$ sets |
 
 ## Repository layout
 
@@ -18,14 +19,15 @@ the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 ├── Cerny/                  # Černý conjecture library
 │   ├── Cerny.lean          # root module importing the 34 modules
 │   └── Cerny/              # 34 modules
-├── Erdos28/                # Erdős #28 library
-│   ├── All.lean            # root module importing the four modules
-│   ├── QuadrupleIdentities.lean
-│   ├── ContinuousKernel.lean
-│   ├── WindowReduction.lean
-│   ├── SpectralContradiction.lean
-│   ├── certificates/       # exact rational certificates and verifier
-│   └── paper/              # manuscript: main.tex, main.pdf
+├── Erdos28/                # Erdős #28 library, 13 manuscripts & certificates
+│   ├── All.lean            # root module importing the 11 Lean 4 modules (0 sorry)
+│   ├── QuadrupleIdentities.lean, ContinuousKernel.lean, WindowReduction.lean, SpectralContradiction.lean
+│   ├── HyperbolicHierarchy.lean, PolarExcision.lean, OrderThreeCyclic.lean
+│   ├── CyclicLaguerre.lean, SumsetReduction.lean, ScaleDecoupling.lean, QuarticPhase.lean
+│   ├── certificates/       # zero-float64 verifiers (SymPy QQ + mpmath.iv 30-60 dps)
+│   ├── paper/ .. paper12/  # 12 research manuscripts (main.tex / paperN.tex & PDFs)
+│   └── barriers/           # Ruzsa number R_{2,m} >= 8 barriers manuscript & verifiers
+├── Erdos41/                # Erdős #41 Riesz energy manuscript & verifiers
 ├── lakefile.toml
 ├── lean-toolchain
 └── README.md
@@ -144,49 +146,60 @@ axiomatic dependencies of every main theorem. The CI workflow
 lake env lean Cerny/Cerny/AxiomCheck.lean
 ```
 
-## Erdős #28 (`Erdos28/`)
+## Erdős #28 (`Erdos28/`) & Erdős #41 (`Erdos41/`)
 
-A second, independent library formalizes the algebraic core of Erdős Problem #28
-(sparse halves). All modules build with Mathlib and contain no `sorry`.
+A second, independent research program attacking the **Erdős–Turán Conjecture**
+(Erdős Problem #28), its finite-group analogue (Ruzsa's number $R_{2,m} \ge 8$),
+Mahler/Hasse–Schmidt transcendence of additive-basis generating series in
+$\mathbb{F}_p[[x]]$, and Erdős Problem #41. All **11 Lean 4 modules** build
+with Mathlib (`lake build Erdos28`) with **zero `sorry`**, and every numerical
+bound across the **14 manuscripts** is audited without `float64` in
+`Erdos28/certificates/` (`SymPy QQ`, Sturm chains, exact integer arithmetic,
+and `mpmath.iv` at 30–60 dps).
+
+### Lean 4 modules (`Erdos28/All.lean`, 11 modules, 0 `sorry`)
 
 | Module | Main content |
 |--------|--------------|
-| `Erdos28/QuadrupleIdentities.lean` | Exact quadruple identities `(I₁)` and `(I₂)` over `Finset ℕ`, the growth bound `|F|² = ∑ r_F(n)`, and the pointwise polynomial identities for `K = 5, 7, 9` |
-| `Erdos28/ContinuousKernel.lean` | Kernels `K_A`, `K_B`, `M_λ`, `M̃_λ`; the two tail lemmas for every `λ ≥ 3`; the algebraic PSD Gram representation; the 2D-to-1D bilinear interpolation error reduction |
-| `Erdos28/WindowReduction.lean` | Single sign change of the window integrand, the exact antiderivative of `s² e^{-s}`, and the lower-tail exponential bound |
-| `Erdos28/SpectralContradiction.lean` | Master spectral contradiction lemma, its integrated form, and exact verification of the four rational gaps (Theorems A, B1, B2, C) |
+| `QuadrupleIdentities.lean` | Exact quadruple identities `(I₁)` and `(I₂)` over `Finset ℕ` and pointwise polynomial identities for `K = 5, 7, 9` |
+| `ContinuousKernel.lean` | Kernels `K_A`, `K_B`, `M_λ`, `M̃_λ`, PSD Gram representations, and 2D-to-1D interpolation reduction |
+| `WindowReduction.lean` | Window integrand sign change, antiderivative of `s² e^{-s}`, and lower-tail exponential bound |
+| `SpectralContradiction.lean` | Master spectral contradiction lemma and exact rational gaps (Theorems A, B1, B2, C) |
+| `HyperbolicHierarchy.lean` | Algebraic core of the hyperbolic involution $\mathcal{J}$ and odd spherical hierarchy (`paper6`) |
+| `PolarExcision.lean` | Polar-arc excision and Laguerre positivity core (`paper7`) |
+| `OrderThreeCyclic.lean`, `CyclicLaguerre.lean`, `SumsetReduction.lean` | Finite abelian Laguerre master theorem and universal sumset reduction (`paper9`) |
+| `ScaleDecoupling.lean`, `QuarticPhase.lean` | Multi-scale decoupling and quartic phase rigidity (`paper12`) |
 
-The root module `Erdos28/All.lean` imports the four modules above.
+### Manuscripts (14 active papers, author: Michael Kuwahara)
 
-### Rational certificates (`Erdos28/certificates/`)
+| # | Directory | Topic / Headline Results |
+|---|-----------|--------------------------|
+| 1 | `Erdos28/paper/` | Copositive $\limsup r_A \ge 8$ and $\ge 6$ up to exception density $1/4$ (partially superseded by #6) |
+| 2 | `Erdos28/paper2/` | Exponential decay of copositive deficit and $\pi/2$ optimality (partially superseded by #6) |
+| 3 | `Erdos28/paper3/` | Algebraic independence and non-$k$-Mahlerianity of additive-basis series over $\mathbb{F}_p[[x]]$ |
+| 4 | `Erdos28/paper4/` | Hasse–Schmidt hypertranscendence of Mahler functions in positive characteristic |
+| 5 | `Erdos28/paper5/` | Periodic coefficients, mixed zeros, and free $2A$: complete $M=2,3,4$ ($15/15$ in $M=4$) & odd weight-$1$ hypertranscendence, $M=4k$ families, and $Q=1$ cyclotomic unit rigidity |
+| 6 | `Erdos28/paper6/` | Hyperbolic involution $\mathcal{J}$, purely PSD linear variance ($c_* = \frac{17401}{16000}$, Sándor constant $2.08572\sqrt{u}$), universal non-spherical PSD ceiling $2 - \frac{3}{2\pi} < 1.52254$, and $H^4(\mathbb{D})$ flatness |
+| 7 | `Erdos28/paper7/` | Master Laguerre Theorem for higher-order bases ($c_h = 1 - \binom{h}{\lfloor h/2\rfloor}^{-1}$), irrational Bohr obstructions, and $R_{624}$ rigidity |
+| 8 | `Erdos28/paper8/` | Witt-carry rigidity in $W_2(\mathbb{F}_3)[[x]]$ and non-$3$-automaticity of order-$3$ bases |
+| 9 | `Erdos28/paper9/` | Finite abelian Laguerre Master Theorem: $m_0(3) = 142{,}587$, $m_0(4) \le 2{,}866{,}673$, ordered $m_0'(4) \le 4{,}153{,}803$ |
+| 10 | `Erdos28/paper10/` | Sparse free $2A$, de Bruijn sequences, and $2$-DFAOs |
+| 11 | `Erdos28/paper11/` | Unconditional zero-regularity proof of $\limsup r_A(n) \ge 10$ for all asymptotic $1$-tilings in $\mathbb{N}$ |
+| 12 | `Erdos28/paper12/` | Regime II ($1 \le R_{h,A} \le 4$): sharp Christoffel–Laguerre excision ($e^{-h}$), $0.721$-bit Hölder–Rényi entropy, Lasserre-2/3/4 classification, Bernstein–Laguerre duality, Radau–Laguerre holographic recovery, and mod-$3$ phase locking ($h \ge 4$) |
+| B | `Erdos28/barriers/` | Barriers to $R_{2,m} \ge 8$ in $\mathbb{Z}/m\mathbb{Z}$: witnesses to $m = 185$ (prime $m = 151$, $R_{127}=R_{133}=6$), fixed-density $\mathcal{J}_{\mathrm{PD}}^*$ refuting Barrier #15-$\varepsilon$, global refutation of Barriers #16/#17, $m \ge 7$ torus concentration, $7{,}477+$ cyclic subgroups UNSAT ($m \le 1000$) + $|H|=3$ closures |
+| 41 | `Erdos41/paper/` | Riesz energy and $B_{2k}[g]$ sets (Erdős Problem #41) |
 
-The numerical content behind the four theorem closures is exported as exact
-rational certificates for `λ = 6` and `λ = 8`.  They are checked by an
-independent verifier in rigorous interval arithmetic (`mpmath.iv`, 20 digits)
-without `numpy` or `scipy`: exact PSD Gram factorisation, a rigorous
-second-derivative bound on a `73 × 73` grid, the exponential minorant on
-`(0, ∞)`, and the spectral inequality for Theorems A, B1, B2 and C.  See
-`Erdos28/certificates/README.md` for the six pillar checks and SHA-256 hashes.
-
-### Paper (`Erdos28/paper/`)
-
-The manuscript is in `Erdos28/paper/main.tex`, with the compiled
-`Erdos28/paper/main.pdf`.  It includes the six-pillar certificate table and the
-SHA-256 hashes matching `Erdos28/certificates/README.md`.  Rebuild it with
-Tectonic:
+Rebuild any manuscript with Tectonic, e.g.:
 
 ```powershell
-tectonic -X compile Erdos28/paper/main.tex
+tectonic -X compile Erdos28/paper12/paper12.tex
 ```
-
-or with a TeX Live installation via `pdflatex main.tex` (twice) inside
-`Erdos28/paper/`.
 
 ## AI Disclosure
 
-This repository and the accompanying manuscript were developed with the assistance
-of **Gemini 4 Neon** (for mathematical exploration, Python/Lean 4 code drafting,
-and manuscript editing). All mathematical proofs, code, and references were
-reviewed by the author, and every numerical inequality in the proofs is
-independently certified in 20-digit interval arithmetic via
-`Erdos28/certificates/verify_certificates_iv.py`.
+This repository and its accompanying manuscripts were developed with the
+assistance of generative AI systems (Gemini) for mathematical exploration,
+Python/C/Lean 4 code drafting, and LaTeX editing. All mathematical proofs,
+code, and references were reviewed by the author, and every numerical
+inequality is independently certified without `float64` via the verification
+scripts in `Erdos28/certificates/`.
