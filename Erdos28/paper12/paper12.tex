@@ -2402,6 +2402,38 @@ $m_k := \E[Z^k]$, and $\nu(\theta) := Z(\theta)^h/(N m_h)$.
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Bernstein--Laguerre Duality, Exact Pointwise Rademacher Independence, and Complete Antipodal Cumulant Coverage]
+\label{thm:bernstein_laguerre_rademacher}
+Let $A \subset \Z/N\Z$ satisfy $1 \le R_{h,A} \le 4$ ($h \ge 3$), and for biased
+Rademacher signs $\varepsilon_a \in \{\pm 1\}$ with $\E[\varepsilon_a] = \beta$
+set $u := \beta^2 \in [0, 1]$, $X(\theta) := |f(\theta)|^2/|A|$, and
+$M_j := \E_{\theta\neq 0}[X^j]/j!$.
+\begin{enumerate}
+\item[\rm(i)] \emph{(Complete negative-cumulant coverage of $[0, 1]$ in the antipodal channel $f_\pi = f_{\mathrm{high}} - f_{\mathrm{low}}$):}
+  At $\rho = (1 - 2p)^h \in [0, 1]$, $\Delta M_n := M_n(R_\pi) - M_n(\mathrm{Pois}(2))$
+  obeys $\Delta M_n = \Delta f_4 \binom{n}{8-n}(2n-9)!!\,\rho^{8-n} + O(\rho^{10-n})$
+  ($4 \le n \le 8$), giving uniform separation $\Delta M_8 \le -840$ on $[0, 1]$
+  and complete coverage
+  $\{\kappa_8 < 0\} \cup \{\kappa_6 < 0\} \cup \{\kappa_4 < 0\} = [0, 0.296260) \cup (0.074862, 0.916733) \cup (0.707107, 1] = [0, 1]$.
+\item[\rm(ii)] \emph{(Exact zero-error pointwise Rademacher independence):}
+  For $h = 2, 3$ unconditionally, and for $h \ge 4$ under $B_{\lfloor h/2\rfloor}[1]$,
+  $\E_\varepsilon[e^{it R_\varepsilon(n)}] = (\cos t)^{R_{h,A}(n)}$ holds
+  pointwise with zero error at every order whenever $R_{h,A}(n) \le 4$.
+\item[\rm(iii)] \emph{(Exact Bernstein--Laguerre duality and $3$-line shell localization at $c = 1$):}
+  Inverting the exact finite-$h$ polynomial identity
+  $\sum_{j=0}^h \binom{h}{j}(1-u)^{h-j}u^j M_j = 1 + \frac{\operatorname{Var}(R)-2}{2}u^h + \frac{1}{2}\sum_{s=1}^{h-1} C_s(u^{h-s} - u^h)$
+  in the Bernstein basis yields
+  \[
+    \frac{\E_{\theta\neq 0}[X^j]}{j!} - 1
+    \;=\; \frac{1}{2}\sum_{s=h-j}^{h-1} C_s\,\frac{\binom{j}{h-s}}{\binom{h}{h-s}} \;\ge\; 0
+    \qquad (\forall\, 1 \le j \le h - 1),
+  \]
+  recovering complex Gaussianity up to $r_0$ in two lines and, in the saddle
+  limit $u = 1 - a/h$ ($\int_0^\infty e^{a(1/c-1)}\nu_h(dc) \equiv 2$), forcing
+  $\nu_h \to 2\delta_{c=1}$ ($|f(\theta)|^2 = (1+o(1))h|A|$) in three lines.
+\end{enumerate}
+\end{theorem}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
