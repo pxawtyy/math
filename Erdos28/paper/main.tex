@@ -669,13 +669,13 @@ It audits all six of the following pillars:
         points of the homogeneous part and Bernstein polynomials $p_4^{(\lambda)}, p_2$, checking
         $\widetilde{M}_\lambda(z_i,z_j) - \delta_{ij} - \widetilde{P}_{ij} > 0$ at all $(N+1)\times(N+1)$ nodes.
   \item Interval trapezoidal integration ($m=400$ subintervals per cell) with the rigorous analytic error bound
-        $|(\phi_k(z)/(\pi\sqrt{\cosh z}))''| \le \frac{6.5}{\pi}$ and closed-form tail $[12,\infty)$ to enclose $w_{\mathrm{hat}}$,
+        $|(\phi_k(z)/(\pi\sqrt{\cosh z}))''| \le \frac{1}{\pi}(\frac{1}{h} + \frac{1}{2})$ and closed-form tail $[12,\infty)$ to enclose $w_{\mathrm{hat}}$,
         $B_{\mathrm{rig}}$, and $\widetilde{\psi}_i$.
   \item Analytic verification of $H_*'(\Delta) < 0$ on all $N$ intervals $[z_k, z_{k+1}]$.
   \item Adaptive rational bisection on $[0, 30]$ checking $H_*(\Delta_b) > L(\Delta_a)$ (valid by monotonicity) plus
-        tail verification $\widetilde{\psi}_0 > c_1 + \sum_{j\ge 2} c_j e^{-30(\beta_j - 1/2)}$ for $\Delta \ge 30$.
+        tail verification $\min(\widetilde{\psi}_0, \widetilde{\psi}(z(30))) > c_1 + \sum_{j\ge 2} c_j e^{-30(\beta_j - 1/2)}$ for $\Delta \ge 30$.
   \item Adaptive rational bisection on $[0, 6]$ checking $2\alpha \widehat{L}(\omega_b) > \frac{(\mathsf{A}+4\omega_a^2)\pi}{\cosh(\pi\omega_a)}$
-        (both sides strictly decreasing on $[0,\infty)$) plus the analytic tail bound at $\omega \ge 6$ and exact
+        (both sides strictly decreasing on $[0,\infty)$ for $\mathsf{A} \ge 1$) plus the analytic tail bound at $\omega \ge 6$ and exact
         rational verification $\alpha^2 < \mathsf{C}$.
 \end{enumerate}
 
