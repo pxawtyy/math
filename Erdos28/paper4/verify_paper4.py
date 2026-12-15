@@ -102,10 +102,11 @@ def rank_mod(A, p):
 
 
 # ---------------------------------------------------------------- series
-R = [2 % P] * N
-f = build(EPS, R, N, P)
 MAXM = 8
-Y = [Dm(f, m, N, P) for m in range(MAXM)]
+N_EXT = N + MAXM
+R_ext = [2 % P] * N_EXT
+f_ext = build(EPS, R_ext, N_EXT, P)
+Y = [Dm(f_ext, m, N_EXT, P)[:N] for m in range(MAXM)]
 
 # (1) recurrence
 print("[1] Hasse-Schmidt recurrence")
@@ -116,7 +117,7 @@ for m in range(1, MAXM):
     term = shift(sigma(Y[m]), m, N, P)
     term = [(EPS * pow(2, m, P) * v) % P for v in term]
     lhs = [(two[n] + term[n]) % P for n in range(N)]
-    rhs = Dm(R, m, N, P)[:]
+    rhs = Dm(R_ext, m, N_EXT, P)[:N]
     for j in range(1, m):
         prod = mul(Y[j], Y[m - j], N, P)
         rhs = [(rhs[n] - prod[n]) % P for n in range(N)]
