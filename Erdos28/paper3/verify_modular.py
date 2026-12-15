@@ -23,7 +23,7 @@ print("AUDIT SCRIPT FOR PAPER #3 (MODULAR MAHLER THEORY)")
 print("=" * 78)
 
 # ----------------------------------------------------------------------
-# 1. CRT ISOLATION LEMMA  (Lemma 3.3)
+# 1. CRT ISOLATION LEMMA  (Lemma 3.1)
 # ----------------------------------------------------------------------
 def order_solution(n, A, u):
     """Solve u x = A/n in Q/Z; return the order of the solution of maximal
@@ -129,12 +129,25 @@ def rank_mod(A, p):
             break
     return r
 
+def pow_ser(a, e, N, p):
+    res = [0] * N
+    res[0] = 1
+    base = [x % p for x in a[:N]]
+    while e > 0:
+        if e & 1:
+            res = mul(res, base, N, p)
+        e >>= 1
+        if e:
+            base = mul(base, base, N, p)
+    return res
+
 def mahler_rank(f, k, N, p, B=12):
-    """Columns: x^d * f(x^{k^j}) for all j with k^j < N and 0<=d<=B."""
+    """Columns: x^d * 1 and x^d * f(x^{k^j}) for all j with k^j < N and 0<=d<=B."""
     J = 0
     while k ** (J + 1) < N:
         J += 1
-    shifts = [comp(f, k ** j, N, p) for j in range(J + 1)]
+    one = [1] + [0] * (N - 1)
+    shifts = [one] + [comp(f, k ** j, N, p) for j in range(J + 1)]
     cols = []
     for g in shifts:
         for d in range(B + 1):
@@ -166,7 +179,7 @@ for a in range(1, 5):
 assert all(comp(f, 2 ** a, N, p) == g[a] for a in range(1, 5))
 for a in range(0, 4):
     for b in range(0, 3):
-        assert comp(g[a], p ** b, N, p) == comp(f, (2 ** a) * (p ** b), N, p)
+        assert pow_ser(g[a], p ** b, N, p) == comp(f, (2 ** a) * (p ** b), N, p)
 print("[PASS] 3. f(x^{2^a})=G_a(x,f) and f(x^{2^a p^b})=G_a(x,f)^{p^b}")
 
 # ----------------------------------------------------------------------
