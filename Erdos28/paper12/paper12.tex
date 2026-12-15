@@ -2626,6 +2626,64 @@ yields $E_{\mathcal{S}}^{\mathrm{ctr}}(B_w) \ge 0.530075$, $\mu(\mathcal{S}_7) \
 and $K_{\mathrm{Exp}}(B_w) \ge 2.066860 > 2$ already at $h = 8$ ($\varepsilon = 0.03, w = 0.72, \tau = 0.025$).
 \end{remark}
 
+\begin{remark}[Macroscopic Shell Concentration of $W_\perp(Y_1)$ at Fixed $q_0 = 4/5$]
+\label{rem:wperp_macro_shell}
+At the fixed macroscopic split $q_0 = 4/5$ ($\beta = 7/4$, without taking $\varepsilon \to 0$),
+exact Laguerre-defect accounting over $w_2 + w_3 \le d_h$ yields
+$\operatorname{Cov}(W_\perp, Y_2) = \frac{128}{375} - \frac{64w_2+32w_3}{75}$ and
+$\operatorname{Corr}(W_\perp(Y_1), Y_2) \ge 0.5162$ ($h=6$), $0.5883$ ($h=8$),
+$0.6169$ ($h=12$), $0.6193$ ($h=20$) (vs.\ $0$ identically in $\mathrm{Pois}(2)$).
+By the spherical-geometry bound of Remark~\ref{rem:spherical_bayes_h8}, $W_\perp(Y_1)$
+concentrates inside $\mathcal{S}_{h-1}$ already at $h=6$ ($E_{\mathcal{S}} \ge 0.2324$)
+and breaks random spectral kurtosis under $\mathrm{Exp}(1)$ from $h \ge 12$
+($K_{\mathrm{Exp}}(W_\perp) \ge 2.075$ at $h=12$, $9.407$ at $h=16$, $42.123$ at $h=20$).
+\end{remark}
+
+\begin{corollary}[Exact Multinomial Shell Concentration of the Defect Set $B_{\mathrm{all}}(A_1)$ ($h \ge 10$ Unconditionally!) and Unimodular Phase Character $\omega_3^{R_{h,A_1}}$]
+\label{cor:ball_unimodular_h10}
+Under Bernoulli($\varepsilon/h$) subsampling $A = A_1 \sqcup A_2$ of an asymptotic $h$-basis
+$1 \le R_{h,A} \le 4$ ($w_2 + w_3 \le d_h := \binom{h}{\lfloor h/2\rfloor}^{-1}$; all bounds
+certified over the entire simplex $w_2 + w_3 \le d_h$ at $60$~dps in \texttt{mpmath.iv}):
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Defect-set indicator $B_{\mathrm{all}}(A_1) := \{n : R_{h,A_1}(n) \notin \{1, 4\}\}$):}
+  Its Charlier projections vanish to fourth order in degree~$1$
+  ($\E[\mathbf{1}_{B_{\mathrm{all}}} C_1(Y_1)] = -2\varepsilon^4(1-\varepsilon)$,
+  $\E[\mathbf{1}_{B_{\mathrm{all}}} C_2(Y_1)] = 4\varepsilon^2(1-\varepsilon)^2(1+\varepsilon^2)$,
+  $\E[\mathbf{1}_{B_{\mathrm{all}}} C_3(Y_1)] = -8\varepsilon(1-\varepsilon)^3(1+\varepsilon+\varepsilon^3)$).
+  Exact multinomial correlation with $Y_2 = \mathbf{1}_{A_2}*R_{h-1,A_1}$ (vs.\ $0$ in $\mathrm{Pois}(2)$)
+  coupled with the tangent-sphere bound yields \emph{unconditional} Radau--Laguerre spectral
+  kurtosis explosion (zero $\mathrm{Exp}(1)$, $B_{r_0}[1]$ only) starting already at
+  $h = 10$ ($r_0 = 3$, matching the Regime~I closure threshold):
+  $K_{\mathrm{RL}}(\mathbf{1}_{B_{\mathrm{all}}}) \ge 2.220832 > 2$ at $h = 10$
+  ($\operatorname{Corr} \ge 0.942480$, $E_{\mathcal{S}}^{\mathrm{ctr}} \ge 0.712106$,
+  with pure monomial $(x/x_c)^3$), $6.081837$ at $h=12$, and $147.128690$ at $h=20$;
+  under $\mathrm{Exp}(1)$, $K_{\mathrm{Exp}}(\mathbf{1}_{B_{\mathrm{all}}}) \ge 3.044806$ already
+  at $h = 8$, $9.913791$ at $h = 10$, $27.388269$ at $h = 12$, and $839.620274$ at $h = 20$.
+\item[\textup{(b)}] \emph{(Unimodular character $Z_1(n) := \omega_3^{R_{h,A_1}(n)}$):}
+  Since $\frac{\omega_3 - \omega_3^{Y_1}}{\omega_3 - 1} = \mathbf{1}_{B_1} - \omega_3\mathbf{1}_{B_2}$,
+  the exact unimodular signal $|Z_1| \equiv 1$ obeys
+  $|\operatorname{Corr}_{\mathbb{C}}(Z_1, Y_2)| \ge 0.846446$ ($h=8$), $0.917977$ ($h=10$),
+  $0.956941$ ($h=12$), and $0.996933$ ($h=20$), forcing
+  $K_{\mathrm{Exp}}(Z_1) \ge 2.347078$ ($h=8$), $8.252216$ ($h=10$), $24.171850$ ($h=12$),
+  $817.381449$ ($h=20$), and unconditional $K_{\mathrm{RL}}(Z_1) \ge 5.375471$ ($h=12$)
+  and $143.231727$ ($h=20$).
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Unconditional Spectral Entropy Deficit $D_{\mathrm{spec}}(\mathbf{1}_{B_{\mathrm{all}}})$]
+\label{rem:ball_entropy_deficit}
+By Shannon grouping on $\mathcal{S}_{h-1}(\tau) \sqcup \mathcal{S}_{h-1}(\tau)^c$,
+$D_{\mathrm{spec}}(\mathbf{1}_{B_{\mathrm{all}}(A_1)}) \ge D_{\mathrm{KL}}(\mathrm{Bern}(E_{\mathcal{S}}^{\mathrm{ctr}}) \| \mathrm{Bern}(\mu(\mathcal{S}_{h-1})))$.
+Certified at $60$~dps in \texttt{mpmath.iv} over the entire simplex $w_2+w_3 \le d_h$,
+this exceeds the white-noise $\mathrm{Exp}(1)$ benchmark $(1-\gamma)/\ln 2 \approx 0.609949$ bits
+already at $h = 8$ under $\mathrm{Exp}(1)$ ($\ge 0.960595$ bits) and \emph{unconditionally}
+under $B_{r_0}[1]$ alone (Radau--Laguerre, zero $\mathrm{Exp}(1)$) from $h = 10$ onward:
+$D_{\mathrm{spec}}^{\mathrm{RL}}(\mathbf{1}_{B_{\mathrm{all}}}) \ge 0.759010$ bits ($h=10$),
+$1.823986$ ($h=12$), $3.916475$ ($h=16$), $5.886324$ ($h=20$), $10.426360$ ($h=30$),
+and $14.863046$ bits ($h=40$), scaling asymptotically as $\ge \frac{h}{2} - O(\log h)$ bits
+(and $\ge \frac{h-1}{e\ln 2} - O(1)$ bits under $\mathrm{Exp}(1)$).
+\end{remark}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
