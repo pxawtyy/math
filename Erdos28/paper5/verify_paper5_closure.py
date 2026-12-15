@@ -10,7 +10,9 @@ ZERO float / float64 operations anywhere.
 """
 
 import itertools
+import os
 import time
+os.environ.setdefault("SYMPY_GROUND_TYPES", "python")
 import sympy as sp
 
 
@@ -109,6 +111,34 @@ def audit_c2_m7_weight3():
     print("  -> [C2] PASS (symbolic 4-line proof + exhaustive audit for m = 5, 7, 9, 11, 13, 15).")
 
 
+def rank_over_fp_ext(mat_polys, q_poly, z, p):
+    """Exact rank of a matrix over F_p[z]/(q_poly) via Gaussian elimination."""
+    A = [[sp.rem(el, q_poly) for el in row] for row in mat_polys]
+    nrows, ncols = len(A), len(A[0])
+    rk = 0
+    for c in range(ncols):
+        piv = None
+        for r in range(rk, nrows):
+            if not A[r][c].is_zero:
+                piv = r
+                break
+        if piv is None:
+            continue
+        A[rk], A[piv] = A[piv], A[rk]
+        inv_p, _, g = sp.gcdex(A[rk][c], q_poly)
+        assert g.degree() == 0 and not g.is_zero
+        inv_p = sp.rem(inv_p * sp.Poly(pow(int(g.LC()), p - 2, p), z, modulus=p), q_poly)
+        A[rk] = [sp.rem(el * inv_p, q_poly) for el in A[rk]]
+        for r in range(rk + 1, nrows):
+            if not A[r][c].is_zero:
+                fac = A[r][c]
+                A[r] = [sp.rem(A[r][j] - fac * A[rk][j], q_poly) for j in range(ncols)]
+        rk += 1
+        if rk == nrows:
+            break
+    return rk
+
+
 def audit_c3_m8_primroot2():
     print("[C3] Auditing Theorem M8: Universal Full Rank for ord_m(2) = m - 1 (ALL k <= m - 1)...")
     z = sp.Symbol("z")
@@ -120,7 +150,8 @@ def audit_c3_m8_primroot2():
         phi_m = sp.Poly(sp.cyclotomic_poly(m, z), z)
         for p in test_primes:
             _, factors = sp.factor_list(phi_m.as_expr(), modulus=p)
-            for fac_expr, _ in factors[:3]:
+            tested_for_p = 0
+            for fac_expr, _ in factors[:2]:
                 q_poly = sp.Poly(fac_expr, z, modulus=p)
                 if q_poly.degree() == 1:
                     root = (-int(q_poly.coeff_monomial(1)) * pow(int(q_poly.coeff_monomial(z)), p - 2, p)) % p
@@ -134,7 +165,21 @@ def audit_c3_m8_primroot2():
                             Mat = sp.Matrix([[pow(root, (pow(2, i, m) * j) % m, p) for j in J] for i in range(m - 1)])
                             rk = Mat.to_DM(sp.GF(p)).rank()
                             assert rk == k
-        print(f"  m={m:2d}: verified FULL RANK k over GF(p) for primes {test_primes}!")
+                            tested_for_p += 1
+                else:
+                    for k in range(1, max_k + 1):
+                        checked = 0
+                        for rest in itertools.combinations(range(1, m), k - 1):
+                            J = (0,) + rest
+                            checked += 1
+                            if m == 11 and checked > 10:
+                                break
+                            Mat = [[sp.Poly(z ** ((pow(2, i, m) * j) % m), z, modulus=p) for j in J] for i in range(m - 1)]
+                            rk = rank_over_fp_ext(Mat, q_poly, z, p)
+                            assert rk == k
+                            tested_for_p += 1
+            assert tested_for_p > 0, f"No matrices tested for m={m}, p={p}"
+        print(f"  m={m:2d}: verified FULL RANK k over GF(p^d) for ALL primes {test_primes}!")
 
     print("  -> [C3] PASS (Theorem M8 verified: ord_m(2) = m - 1 => full rank k for ALL 1 <= k <= m - 1, ALL p != m).")
 

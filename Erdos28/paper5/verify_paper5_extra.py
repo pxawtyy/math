@@ -120,14 +120,14 @@ def mul_trunc(a, b, N, p):
 
 
 def hs_independence(p, u, D, B, N):
-    """rank of { y^b prod_i (D^{[i]}u)^{e_i} : sum e_i <= D, b <= B } mod y^N."""
-    H = [hasse(u, m, p) for m in range(D + 1)]
-    H = [s + [0] * (N - len(s)) for s in H]
+    """rank of { y^b prod_{i=0}^D (D^{[i]}u)^{e_i} : sum e_i <= D, b <= B } mod y^N."""
+    assert N <= len(u) - D, f"N={N} exceeds valid derivative length {len(u) - D}"
+    H = [hasse(u, m, p)[:N] for m in range(D + 1)]
     # monomials
     series = []
 
     def rec(i, remaining, cur):
-        if i == D:
+        if i == D + 1:
             for b in range(B + 1):
                 s = [0] * N
                 for n in range(N - b):
@@ -153,7 +153,7 @@ def hs_independence(p, u, D, B, N):
 def run_hs():
     p = 3
     M = 2
-    N = 400
+    N = 1200
     f = solve_f(p, M, [1, 0], 2, N)
     Mh = N // 2
     u = [f[2 * i] if 2 * i <= N else 0 for i in range(Mh + 1)]
@@ -162,9 +162,10 @@ def run_hs():
     print("\n[B] M = 2, eps = (1,0), p = 3: Hasse-Schmidt independence")
     print("    u =", u[:16])
     for (D, B) in [(1, 8), (2, 6), (2, 10), (3, 4), (3, 6), (4, 3)]:
-        r, ncol = hs_independence(p, u, D, B, N - 40)
-        print("    deg <= %d, deg_y <= %-2d : rank %d/%d %s"
-              % (D, B, r, ncol, "FULL -> independent" if r == ncol else "RELATION"))
+        N_valid = len(u) - D
+        r, ncol = hs_independence(p, u, D, B, N_valid)
+        print("    deg <= %d, deg_y <= %-2d (N=%d) : rank %d/%d %s"
+              % (D, B, N_valid, r, ncol, "FULL -> independent" if r == ncol else "RELATION"))
 
 
 # ---------------------------------------------------------------------------

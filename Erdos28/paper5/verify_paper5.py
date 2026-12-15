@@ -303,11 +303,12 @@ def check_M2(p, M, eps, c, N=80):
     # dual equation in u1:  R1^2/(4u1^2) + y u1^2 + e0 R1(y^2)/(2u1(y^2)) + e1 y u1(y^2) = R0
     dual_ok = None
     if u1sq[0]:
-        t = mul(R1sq, inv_series(u1sq, Mh, p), Mh, p)
+        i2 = pow(2, p - 2, p)
+        t = sc(i4, mul(R1sq, inv_series(u1sq, Mh, p), Mh, p), p, Mh)
         du = add(t, ysh(u1sq, Mh), p, Mh)
         u1sh = sh(u1, Mh)
         if u1sh[0]:
-            du = add(du, sc(e0, ysh(mul(sh(R1, Mh), inv_series(u1sh, Mh, p), Mh, p), Mh),
+            du = add(du, sc(e0 * i2 % p, mul(sh(R1, Mh), inv_series(u1sh, Mh, p), Mh, p),
                             p, Mh), p, Mh)
             du = add(du, sc(e1, ysh(u1sh, Mh), p, Mh), p, Mh)
             dual_ok = zero(sub(du, R0, p, Mh))
@@ -427,18 +428,31 @@ def charpoly(A):
 
 
 def radius_exactly_sqrt3(A):
+    """Exact check (zero float64) that charpoly(A) is divisible by t^2 - 3 and
+    all remaining roots satisfy |r| <= sqrt(3)."""
     import sympy as sp
     t = sp.symbols("t")
     cp = charpoly(A)
     q, r = sp.div(cp, t ** 2 - 3, t)
     if sp.expand(r) != 0:
         return False
-    if sp.degree(q, t) <= 0:
+    deg = sp.degree(q, t)
+    if deg <= 0:
         return True
-    for rr in sp.Poly(q, t).all_roots():
-        if abs(complex(rr)) > 3 ** 0.5 + 1e-9:
-            return False
-    return True
+    poly_q = sp.Poly(q, t, domain=sp.QQ)
+    coeffs = [sp.Rational(c) for c in poly_q.all_coeffs()]
+    if deg == 1:
+        a, b = coeffs
+        return b ** 2 <= 3 * a ** 2
+    if deg == 2:
+        a, b, c = coeffs
+        if a < 0:
+            a, b, c = -a, -b, -c
+        disc = b ** 2 - 4 * a * c
+        if disc < 0:
+            return c <= 3 * a
+        return (b ** 2 <= 12 * a ** 2) and (3 * a + c >= 0) and ((3 * a + c) ** 2 >= 3 * b ** 2)
+    raise NotImplementedError("Exact radius_exactly_sqrt3 supports deg(q) <= 2 (matrix size <= 4)")
 
 
 def strongly_connected(A):
@@ -902,6 +916,8 @@ if __name__ == "__main__":
     for p in (3, 5, 7, 11, 13):
         for eps in ([1, 0], [0, 1], [1, 2], [2, 1], [1, 1]):
             c = (1 + eps[0]) % p
+            if c == 0:
+                c = (4 + 2 * eps[0]) % p  # u0(0) = 2 is a root, c != 0
             out = check_M2(p, 2, eps, c, N=81)
             flag = "ok" if ("system=True closed(C)=True" in out) else "CHECK"
             if flag != "ok":
@@ -909,10 +925,11 @@ if __name__ == "__main__":
             print("   p=%-2d eps=%-7s c=%-2d : %-70s %s" % (p, eps, c, out, flag))
     print("   -> rows not matching 'system=True closed(C)=True':", bad)
 
-    print("\n[V2] inverted formula")
+    print("\n[V2] inverted formula (minimal period M)")
     for (p, M) in [(7, 3), (17, 4), (11, 5), (13, 6), (5, 3), (3, 4)]:
-        ok, msg = check_inverted(p, M, [1] * M)
-        print("   p=%-2d M=%d : %-5s %s" % (p, M, "PASS" if ok else "FAIL", msg))
+        mask = [1, 2] + [1] * (M - 2)
+        ok, msg = check_inverted(p, M, mask)
+        print("   p=%-2d M=%d mask=%s : %-5s %s" % (p, M, mask, "PASS" if ok else "FAIL", msg))
 
     print("\n[V3] p | M counterexample")
     ok_sq, ok_supp, pref = check_p_divides_M()

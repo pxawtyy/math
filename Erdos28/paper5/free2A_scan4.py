@@ -69,7 +69,7 @@ def main(N=243, N0=60):
         if any(not t for t in tabs):
             continue
         for T0, T1, T2, T3 in itertools.product(*tabs):
-            tab = [list(T0), list(T1), list(T2), list(T3), [4, 4, 4, 4]]
+            tab = [list(T0), list(T1), list(T2), list(T3), [4, 4, 4]]
             for mask in range(1, 16):
                 out = [1 if (mask >> s) & 1 else 0 for s in range(4)] + [0]
                 for s0 in range(4):

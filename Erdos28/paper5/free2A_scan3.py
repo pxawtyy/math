@@ -33,14 +33,14 @@ N0 = 60          # allowed transient
 
 
 def multinomial_tables(row):
-    """all assignments of digits 0,1,2 to destinations 0,1,2 such that
-    #(digit with dest j) = row[j] for j<3."""
-    counts = list(row[:3])
+    """all assignments of digits 0,1,2 to destinations 0..s-1 such that
+    #(digit with dest j) = row[j] for j<s."""
+    counts = list(row)
     rest = 3 - sum(counts)
     if rest < 0:
         return []
     dests = []
-    for j in range(3):
+    for j in range(len(counts)):
         dests += [j] * counts[j]
     dests += [-1] * rest           # -1 = dead state
     return list(set(itertools.permutations(dests)))
@@ -59,7 +59,7 @@ def matrices_with_rho_sqrt3():
 def gen_lsb(tab, out, s0, N, ndead):
     """a_n, digits LSB -> MSB, no leading zeros (empty word for n = 0)."""
     T = [0] * (N + 1)
-    S = 3 + ndead
+    S = len(tab)
     T[0] = sum(s * S ** s for s in range(S))
     for m in range(N + 1):
         if 3 * m > N:
