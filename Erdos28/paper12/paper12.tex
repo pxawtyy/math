@@ -2530,6 +2530,102 @@ and $G_1 := \|R_{h-1,A_1}\|_2^2$. Then (all bounds certified at $60$~dps in
 \end{enumerate}
 \end{theorem}
 
+\begin{proposition}[Charlier-$3$ Anticollinearity, Jacobsthal Collapse, and Macroscopic Mod-$3$ Phase Locking ($h \ge 4$)]
+\label{prop:mod3_macroscopic_jacobsthal}
+Under the hypotheses of Theorem~\ref{thm:bernoulli_holographic_radau} ($h \ge 4$,
+$Y := R_{h,A} - 2$, $w_2 + w_3 \le d_h := \binom{h}{\lfloor h/2\rfloor}^{-1}$,
+$\omega_3 := e^{2\pi i/3}$; all numerical bounds certified at $60$~dps in \texttt{mpmath.iv}):
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Charlier-$3$ anticollinearity and Jacobsthal collapse):}
+  $C_3^{(2)}(R_{h,A}) + 4Y = (R_{h,A}-1)(R_{h,A}-4)^2$ obeys
+  $\|C_3^{(2)}(R_{h,A}) + 4Y\|_2^2 = 16w_2 + 4w_3 \le 16 d_h$ (vs.\ $80$ in $\mathrm{Pois}(2)$).
+  More generally, with $a_m := \frac{2^m-(-1)^m}{3}$ and $b_m := \frac{2^m+2(-1)^m}{3}$,
+  $\E[(Y^m - a_m Y - b_m)^2] \le C_m d_h$ ($C_2=4, C_3=16, C_4=100, C_5=400, C_6=1764$).
+\item[\textup{(b)}] \emph{(Universal mod-$2$ and mod-$3$ rigidity):}
+  $\Pr(R_{h,A} \equiv 1 \pmod 3) \ge 1 - d_h$ (vs.\ $0.364370$ in $\mathrm{Pois}(2)$),
+  $|\E[\omega_3^{R_{h,A}}]| \ge 1 - \frac{3}{2}d_h$ (vs.\ $e^{-3} \approx 0.049787$),
+  and $\E[(-1)^{R_{h,A}}] \le -\frac{1}{3} + \frac{4}{3}d_h$ (strictly negative already at
+  $h = 4$: $\le -1/9$, vs.\ $+e^{-4} \approx +0.018316$ in $\mathrm{Pois}(2)$), locking
+  $(-1)^{R_{h,A}} = \frac{2}{3}Y - \frac{1}{3} + O_{L^2}(\sqrt{d_h})$ into the bilateral shell $\mathcal{S}_h$.
+\item[\textup{(c)}] \emph{(Macroscopic mod-$3$ phase locking without $\varepsilon \to 0$):}
+  For \emph{every} decomposition $R_{h,A} = Y_1 + Y_{\mathrm{rem}}$ (in particular on the entire
+  upper dyadic half $(N/2, N]$ where $Y_1 = R_{h,A_1}$ and $Y_{\mathrm{rem}} = \mathbf{1}_{A_2} * R_{h-1,A_1}$
+  is linear in $\mathbf{1}_{A_2}$, and under any symmetric $q_0 = 1/2$ subsampling), $Z_1 := \omega_3^{Y_1}$
+  and $Z_2 := \omega_3^{-Y_{\mathrm{rem}}}$ obey
+  \[
+    \E\bigl[|Z_1 - \omega_3 Z_2|^2\bigr] \;=\; 3(w_2 + w_3) \;\le\; 3 d_h
+    \qquad (\text{vs.\ } \approx 2 \text{ in } \mathrm{Pois}(2)).
+  \]
+  At $q_0 = 1/2$, $|\E[Z_1]| \le \frac{5}{16} + \frac{3\sqrt{3}}{16} d_h$ forces
+  $|\operatorname{Corr}_{\mathbb{C}}(\omega_3^{Y_1}, \omega_3^{-Y_{\mathrm{rem}}})|
+  \ge 1 - \frac{3d_h/2}{1 - (5/16 + 3\sqrt{3}\,d_h/16)^2}$
+  ($\ge 0.711178$ already at $h = 4$, $\ge 0.915913$ at $h = 6$, $\ge 0.998200$ at $h = 12$,
+  $\ge 0.999991$ at $h = 20$, vs.\ $0$ identically in $\mathrm{Pois}(2)$).
+\end{enumerate}
+\end{proposition}
+
+\begin{corollary}[Dyadic $\mathbb{F}_3$-Hamming Compression, Exact-$\Z$ Continuation Rigidity on $Q_{\ge 2}(A_1)$, and Zero-Exception Exclusion on $Z_4(A_1)$]
+\label{cor:dyadic_f3_q2_rigidity}
+On the full upper dyadic half $I_{1/2} := (N/2, N]$ ($M := N/2$), set
+$A_1 := A \cap [0, N/2]$, $A_2 := A \cap (N/2, N]$, $Y_1 := R_{h,A_1}$,
+$Y_2 := \mathbf{1}_{A_2} * R_{h-1,A_1}$, $Q_{\ge 2}(A_1) := \{n \in I_{1/2} : Y_1(n) \ge 2\}$,
+and $Z_4(A_1) := \{n \in I_{1/2} : Y_1(n) = 4\}$. Under $1 \le R_{h,A} \le 4$ with
+mean $2$ and Laguerre defect $w_2 + w_3 \le d_h := \binom{h}{\lfloor h/2\rfloor}^{-1}$:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{($\mathbb{F}_3$ triangular Toeplitz system and Hamming compression):}
+  In $\mathbb{F}_3^M$, the shifted lower-triangular Toeplitz matrix
+  $(T_{A_1})_{n,a} := R_{h-1,A_1}(n-a) \bmod 3$ is invertible ($\det = \pm 1$) and
+  $T_{A_1}\mathbf{1}_{A_2} = b + e$ with $b(n) := (1 - Y_1(n)) \bmod 3$ and
+  $\mathrm{wt}_H(e) \le d_h M$. Hence $b$ is compressed into a fraction
+  $3^{-M(1 - H_3(d_h)) + O_h(N^{1/h}\log N)}$ of $\mathbb{F}_3^M$
+  ($1 - H_3(d_h) \ge 0.484727$ at $h=4$, $\ge 0.922832$ at $h=8$, $\ge 0.991606$ at $h=12$,
+  $\ge 0.999932$ at $h=20$), while $B(z)/F_{h-1,A_1}(z) \bmod 3$
+  recovers $A_2$ with zero error on every $(S_2 \sqcup S_3)$-free run (average length $\ge 1/d_h$).
+\item[\textup{(b)}] \emph{(Exact-$\Z$ continuation rigidity on $Q_{\ge 2}(A_1)$ and zero-exception exclusion on $Z_4(A_1)$):}
+  Pointwise on $I_{1/2}$, $\mathbf{1}_{Y_1 \ge 2}(Y_2 - (4 - Y_1))^2 \le 4\mathbf{1}_{R_{h,A}\in\{2,3\}}$,
+  forcing $\|Y_2 - (4 - Y_1)\|_{L^2(Q_{\ge 2})}^2 \le 4 d_h M$ on $Q_{\ge 2}(A_1)$
+  (asymptotic density $0.120136$ at $L = N/2$, $11/48$ at $q_0 = 1/2$).
+  Any two continuations $A_2, A_2'$ of the same past $A_1$ satisfy
+  $\|(\mathbf{1}_{A_2} - \mathbf{1}_{A_2'}) * R_{h-1,A_1}\|_{L^2(Q_{\ge 2})}^2 \le 8 d_h M$, and
+  $(a + (h-1)A_1) \cap Z_4(A_1) = \emptyset$ holds with zero exceptions for every $a \in A_2$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proposition}[Quadratic $O(2^{-h})$ Fidelity on $Q_{\ge 2}(A_1)$ and Zero-Background Holographic Detector $W_\perp$]
+\label{prop:zero_bg_detector_wperp}
+Under the hypotheses of Corollary~\ref{cor:dyadic_f3_q2_rigidity} on $I_{1/2} = (N/2, N]$
+(with survival probability $q_0 \in (0, 1)$ and $Z_{\ge 2} \equiv 0$; $60$-dps \texttt{mpmath.iv}),
+set $W_Q(Y_1) := \mathbf{1}_{Y_1 \ge 2}(4 - Y_1)$, $\beta(q_0) := \frac{4(1-q_0)(3-2q_0)}{q_0^2}$,
+and $W_\perp(Y_1) := W_Q(Y_1) - \beta(q_0)\mathbf{1}_{Y_1 = 4}$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Quadratic $2^{-h}$ relative fidelity on $Q_{\ge 2}$):}
+  $\|\mathbf{1}_{Q_{\ge 2}} Y_2 - W_Q\|_{L^2}^2 / \|W_Q\|_{L^2}^2 \le \frac{3d_h}{q_0^2(1-q_0)(6-5q_0)} + O(d_h^2) = O(\sqrt{h}\,2^{-h})$
+  ($\le \frac{48}{7}d_h$ at $q_0 = 1/2$, $\le 10.293\,d_h$ at $L = N/2$, improving $B_1$ by $12.5\times$ at $h=12$ and $153{,}144\times$ at $h=40$).
+\item[\textup{(b)}] \emph{(Zero-background detector $W_\perp$ with diverging SNR):}
+  $\E[W_\perp(Y_1)] = O(d_h)$, while for every $a \in A_2$,
+  $\E[(W_\perp \star R_{h-1,A_1})(a)]/G_1 = \frac{2}{3}q_0^2(6 - 5q_0) + O(d_h)$
+  ($\max \frac{64}{75}$ at $q_0 = \frac{4}{5}$) and
+  $\mathrm{sig}(A_2)/\operatorname{std}(W_\perp) \sim (3(1-q_0))^{-1/2} \to +\infty$ as $q_0 \to 1^-$
+  ($\ge 0.2398$ at $q_0=1/2$, $0.9792$ at $4/5$, $4.0342$ at $0.98$).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Exact Spherical-Geometry Sharpening and Bayes-Weighted Break at $h = 8$]
+\label{rem:spherical_bayes_h8}
+Replacing the flat triangle inequality in Theorem~\ref{thm:bernoulli_holographic_radau}{\rm(b)}
+by the exact tangent-sphere bound
+$\sqrt{E_{\mathcal{S}}^{\mathrm{ctr}}(F)} \ge (\sqrt{1-\eta_{\mathrm{ctr}}^2}\sqrt{1-\tilde\tau} - \eta_{\mathrm{ctr}}\sqrt{\tilde\tau})_+$
+($60$-dps \texttt{mpmath.iv}) strengthens the unconditional Radau--Laguerre
+kurtosis floor (zero $\mathrm{Exp}(1)$) to $K_{\mathrm{RL}}(\mathbf{1}_{B_1}) \ge 5.041$ at $h=12$
+($+119\%$, with $E_{\mathcal{S}}^{\mathrm{ctr}} \ge 0.4994$ already at $h=8$),
+$K_{\mathrm{RL}}(\mathbf{1}_{B_1}) \ge 141.630$ and $K_{\mathrm{RL}}(\mathbf{1}_{Z_3}) \ge 3.438$
+at $h=20$, and raises the $\mathrm{Exp}(1)$ floor to $K_{\mathrm{Exp}}(\mathbf{1}_{B_1}) \ge 7.297$
+at $h=10$. Moreover, for the Bayes-weighted predictor
+$B_w := \mathbf{1}_{Y_1=0} + w\mathbf{1}_{Y_1=3}$ ($w \in (0, 1]$), the exact $34$-triple inequality
+yields $E_{\mathcal{S}}^{\mathrm{ctr}}(B_w) \ge 0.530075$, $\mu(\mathcal{S}_7) \le 0.135945$,
+and $K_{\mathrm{Exp}}(B_w) \ge 2.066860 > 2$ already at $h = 8$ ($\varepsilon = 0.03, w = 0.72, \tau = 0.025$).
+\end{remark}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
