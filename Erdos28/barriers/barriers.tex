@@ -1249,7 +1249,7 @@ Any assertion ``$R_m\ge8$ for all $m\ge m_0$'' requires $m_0\ge186$; restricted 
 \label{rem:scale}
 Even at $m=185$, $k=26$, Corollary~\ref{cor:norm} permits $|S_4|\le 3k-3=75$ ($40.5\%$ of $\Z/185\Z$; actual $|S_4|=36$), and at $m=151$, $k=26$, $|S_4|\le75$ ($49.7\%$, with $\mu=4.4768>4$). The relative fluctuation scale $3\sqrt{\mu/m}$ falls below $5\%$ only for $m\ge3600\mu$ (i.e.\ $m\ge12600$ at $\mu=7/2$, $m>13150$ at the $m=185$ density $\mu=676/185$, and safely $m\ge14400$ for $\mu\le4$). Thus all witnesses up to $m=185$ remain pre-asymptotic and establish only empirical lower bounds on $m_0$.
 
-Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le500{,}000$ ($8{,}326$ subgroups), only $p\in\{7,11,19,23,37,53,61,103,151\}$ satisfy $1\le r_A\le7$ (with $d\le6$ closed analytically via the $r$-coset Diophantine equation, $r=2$ cosets scanned to $p\le50{,}000$, and $r=3$ cosets to $p\le3{,}000$, all solutions having $p\le71$); for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,700]$, all $4{,}975/4{,}975$ cyclic subgroups ($2{,}738$ odd and $2{,}237$ even, $-1\notin H$, $|H|\ge4$, $\le64$ orbits, both unit and unit-free) are proved UNSAT exhaustively with $0$ timeouts (closing all $18$ previous timeouts in $[186,345]$ and bridging continuously to $[701,1600]$), while for primes $p\in[346,500]$, all $64/64$ subgroups with $|H|\ge7$ ($L\le72$) are UNSAT; and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT. Exact CP-SAT exclusion (\texttt{verify\_barriers\_pd\_extra.py} \texttt{--cpsat}) covers $123/123$ multiplicative subgroups in even moduli $m\in[186,300]$ ($-1\notin H$, $7\le|H|\le30$, $L\le26$, $0$ timeouts), the smaller subgroups ($4\le|H|\le8$) in $m\in\{186,189,190,192,195,196,198,200,201,203,205,209\}$, and $3/3$ lifts $2m'$ of the exact $R_{m'}=6$ witnesses ($103\to206$, $127\to254$, $133\to266$).
+Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le500{,}000$ ($8{,}326$ subgroups), only $p\in\{7,11,19,23,37,53,61,103,151\}$ satisfy $1\le r_A\le7$ (with $d\le6$ closed analytically via the $r$-coset Diophantine equation, $r=2$ cosets scanned to $p\le50{,}000$, and $r=3$ cosets to $p\le3{,}000$, all solutions having $p\le71$); for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,1000]$, all $7{,}315/7{,}315$ cyclic subgroups ($4{,}975$ in $[186,700]$ up to $L\le64$ plus $2{,}340$ in $[701,1000]$ up to $L\le48$, $-1\notin H$, $|H|\ge4$, both unit and unit-free) and $162/162$ prime subgroups ($64$ in $[346,500]$ with $|H|\ge7$ plus $98$ in $[701,1000]$ with $L\le48$)---$7{,}477$ cyclic subgroups in total---are proved UNSAT exhaustively with $0$ timeouts; and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT. Exact CP-SAT exclusion (\texttt{verify\_barriers\_pd\_extra.py} \texttt{--cpsat}) covers $123/123$ multiplicative subgroups in even moduli $m\in[186,300]$ ($-1\notin H$, $7\le|H|\le30$, $L\le26$, $0$ timeouts), the smaller subgroups ($4\le|H|\le8$) in $m\in\{186,189,190,192,195,196,198,200,201,203,205,209\}$, and $3/3$ lifts $2m'$ of the exact $R_{m'}=6$ witnesses ($103\to206$, $127\to254$, $133\to266$).
 \end{remark}
 
 \begin{remark}[Finite-size $\mathcal{J}_{\mathrm{PD}}$ diagnostics on the witnesses]
@@ -1963,6 +1963,35 @@ $\mu = |A|^2/m \in (3, 4)$, $v := (\mu-3)(4-\mu)/\mu$.
   $H_{\omega_A^2} = \pm H_T$ for every symmetric $T$ ($m \ge 27$) and every
   skew-Hadamard $T$ ($m \ge 63$), with $\mathcal{D}_{\mathrm{bin}}(\omega_A^2; T_{\mathrm{skew}}) > C_{\mathrm{PD}}(\mu)$
   on $[3, 3.148986)$ (certified at $60$~dps).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Fixed-Density $\mathcal{J}_{\mathrm{PD}}^*$: All-Steps Refutation of Barrier~\#15-$\varepsilon$, Generalized PD2(c), and $m \ge 7$ Torus Concentration]
+\label{thm:jpd_star_allsteps}
+Set $p^*(\mu) := (\mu - 2)/4 \in [\frac{1}{4}, \frac{1}{2}]$ and
+$\mathcal{J}_{\mathrm{PD}}^*(\omega; k) := \mathcal{D}_k(\omega) + \mathcal{D}_{\mathrm{bin}}^{(p^*(\mu))}(\omega^2)$
+(restricting the $2$-means optimizer to $|T| = \lfloor p^*(\mu) m\rfloor$;
+all bounds certified at $60$~dps without \texttt{float64} in
+\texttt{Erdos28/certificates/verify\_barriers\_r1\_r10.py}).
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(All-steps analytic refutation of Barrier~\#15-$\varepsilon$):}
+  For any $S \subset \Z/m\Z$ with $V_S \to 0$ and
+  $\max_{|T|=\lfloor p^* m\rfloor}|\operatorname{Corr}(\tilde r_S, \1_T)| \le c_{\max}$,
+  every $\omega \in \mathbb{T}^N_{\mathrm{sym}}$ obeys
+  $\liminf_{m\to\infty}(\mathcal{D}_k(\omega; S) + \mathcal{D}_{\mathrm{bin}}^{(p^*)}(\omega^2)) \ge 5\sin^2(\frac{1}{5}\arccos c_{\max})$.
+  At Singer$/3$ ($\mu = 3$, $c_{\max} = 2/3$), this gives
+  $0.14014990 > C_{\mathrm{PD}} = 0.13513565$ (beating $C_{\mathrm{PD}}$ on
+  $[3, 3.093716)$ and $C_{\mathrm{PD}}(\mu)$ on $[3, 3.304124)$), refuting
+  Barrier~\#15-$\varepsilon$ across all multi-step perturbations; at
+  Bose--Chowla$/4$ ($c_{\max} = 6/\sqrt{55}$) it yields $0.07853243 \gg 0$.
+\item[\textup{(b)}] \emph{(Generalized PD2(c) and $m \ge 7$ torus concentration):}
+  Every coset-constant phase square root of $T \in \{QR_p, Q_4, Q_4\cup\{0\}, T_{\mathrm{Hall}}\}$
+  satisfies $\mathcal{D}_k(\omega) = 2 - O(p^{-1/4}) \to 2$. Replacing $2^m$ by
+  $2\binom{m}{\lfloor p^* m\rfloor}$ and $b_{1,\mathrm{PD6}}$ by the exact
+  Cram\'er--Bessel MGF $M_{\mathrm{abs}}(c) = I_0(c) + L_0(c)$ sharpens the
+  equal-base product to $2^{H_2(p^*)}\max(b_1, b_2) \le 0.907399$ and lowers
+  the unconditional finite-$m$ torus concentration threshold at $C_{\mathrm{PD}}$
+  from $m \ge 23$ to all odd $m \ge 7$ (and $m \ge 9$ uniformly over $[3, 4]$).
 \end{enumerate}
 \end{theorem}
 
