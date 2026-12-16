@@ -2483,6 +2483,228 @@ $p^* := (\mu-2)/4$ and $B(\mu) := \min(\frac{\sin(\pi(\mu-3))}{\pi}, \frac{1}{4}
 \end{enumerate}
 \end{theorem}
 
+\section{Structural Obstruction Closure: Hankel Dilution, Swamping Conservation, Physical-Space \texorpdfstring{$G_{S_6}$}{G\_S6}, and the Four-Corner Map}
+\label{sec:structural_obstruction_closure}
+
+We conclude by formalizing the sharp analytic and combinatorial boundaries
+delimiting the remaining gap to a deterministic proof of $R_{2,m} \ge 8$ for
+large odd $m$. Throughout, we maintain the strict distinction between the
+amplitude non-flatness $\mathcal{A}(A) := \frac{1}{m}\sum_{\xi \neq 0}(\sqrt{Z_\xi}-1)^2$
+and the Ky~Fan phase-alignment defect $\mathcal{D}_k(\omega_A) \le \mathcal{A}(A)$
+(with equality when $A$ is the top-$k$ optimizer). All symbolic identities,
+exact integer computations, and $55$-dps interval certifications in this
+section are independently verified without \texttt{float64} arithmetic in
+\texttt{Erdos28/certificates/verify\_barriers\_closure.py} (\texttt{[B1]}--\texttt{[B4]}).
+
+\begin{theorem}[Constructive Refutation of Dirac-Spike $L^4$ Explosion in $H_{\omega^2}(U)$ as $\eta \to 1^-$]
+\label{thm:hankel_dirac_refutation}
+Let $m$ be odd, $\mu \in (3, 4)$, $v(\mu) := \frac{(\mu-3)(4-\mu)}{\mu}$,
+$\rho^2 := \frac{\mu}{(\mu-2)(6-\mu)} = \frac{1}{1+v(\mu)}$, and
+$s^2 := 1 - \rho^2$. In the $2 \times 2$ Hankel conservation system
+$h_2 = \rho\,\tilde{\1}_{S_6^*} - s\,U$,
+$W := H_{\omega_A^2}(\tilde{\1}_{D_4}) = s\,\tilde{\1}_{S_6^*} + \rho\,U$,
+and $H_{\omega_A^2}(U) = -s\,\tilde e_0 + \rho\,\tilde{\1}_{D_4} + O_{L^2}(m^{-1/4})$
+of Theorem~\ref{thm:q2_bochner_conservation}{\rm(c)}:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact marginal Gaussian formula.)}
+  Under the independent marginal model $U \sim \mathcal{N}(0, 1) \perp \tilde{\1}_{S_6^*}$,
+  \[
+    \mathbb{E}\bigl[W^4\bigr] - 3
+    \;=\; -\frac{2(\mu-4)^2(\mu-3)^2\bigl(3\mu^2 - 24\mu + 44\bigr)}{(\mu-6)^3(\mu-2)^3}
+    \;<\; 0
+    \qquad \forall\,\mu \in (3, 4)
+  \]
+  (Sturm certification: $3\mu^2 - 24\mu + 44$ has $0$ roots in $[3, 4]$ and
+  takes values $-1$ at $3$ and $-4$ at $4$).
+\item[\textup{(b)}] \emph{(Explicit deterministic Hankel counterexamples in $\mathbb{F}_{401}$, including $\rho^2 \in (0.9398, 1)$.)}
+  For $p = 401 \equiv 1 \pmod 4$, let $\chi$ be the Legendre symbol, set
+  $\omega_\xi^2 := \chi(\xi)$ so that $h_2 = \mathcal{F}^{-1}(\omega^2) = \chi$
+  and $(H_{\omega^2})_{x,y} = \frac{1}{\sqrt{p}}\chi(x+y)$ is an exact unitary
+  Hankel involution, and define $W := H_{\omega^2}(\tilde{\1}_{D_4})$,
+  $U := H_{\omega^2}(-s\,\tilde e_0 + \rho\,\tilde{\1}_{D_4}) = -s\chi + \rho W$,
+  and $Z_\xi := 1 + \sqrt{v(\mu)}\,\widehat{\tilde{\1}_{D_4}}(\xi)/\sqrt{p}$.
+  Both deterministic symmetric sets $D_4 \subset \mathbb{F}_{401}^\times$ below
+  satisfy simultaneously the exact Dirac-spike involution
+  $H_{\omega^2}(U) = -s\,\tilde e_0 + \rho\,\tilde{\1}_{D_4}$ and
+  strict spectral positivity $Z_\xi > 0$ ($\forall\,\xi \neq 0$), yet achieve
+  $\mathbb{E}[W^4] < 3$ (computed in exact integers via $H_\chi$):
+  \begin{itemize}
+    \item \emph{Interior:} $D_4 := \{x \in \mathbb{F}_{401}^\times : \chi(x-1)\chi(x+1) = 1\}$
+      ($|D_4| = 198$, $\mu = \frac{699}{200} = 3.495$, $\rho^2 = \frac{46600}{49933} \approx 0.93325$):
+      \[
+        \mathbb{E}[W^4] = \frac{60{,}824{,}081}{29{,}917{,}734} \approx 2.033044 < 3,
+        \quad \mathbb{E}[U^4] \approx 2.43475,
+        \quad \min_{\xi \neq 0} Z_\xi \approx 0.42352 > 0.
+      \]
+    \item \emph{Corner ($\eta = \rho^2 > 0.9398$):}
+      $D_4 := \mathbb{F}_{401}^\times \setminus \{\pm t^5 \bmod 401 : 1 \le t \le 10\}$
+      ($|D_4| = 380$, $\mu = \frac{79}{20} = 3.95$, $\rho^2 = \frac{1580}{1599} \approx 0.98812 \in (0.9398, 1)$):
+      \[
+        \mathbb{E}[W^4] = \frac{4{,}407{,}391}{1{,}768{,}900} \approx 2.491600 < 3,
+        \quad \mathbb{E}[U^4] \approx 2.76672,
+        \quad \min_{\xi \neq 0} Z_\xi \approx 0.75676 > 0.
+      \]
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) is an exact rational identity over $\mathbb{Q}(\mu)$ verified in \texttt{[B1]}.
+For~(b), since $p \equiv 1 \pmod 4$, the quadratic Gauss sum evaluates to
+$g(\chi) = +\sqrt{p}$, so $H_{\omega^2}$ acts on $\1^\perp$ by
+$(H_{\omega^2} f)(x) = p^{-1/2}\sum_y \chi(x+y)f(y)$, mapping $\tilde e_0$ to
+$\chi$ with $\|\chi\|_\infty = 1$. Thus the Dirac spike $-s\sqrt{p}\,e_0$ in
+$H_{\omega^2}(U)$ is completely diluted by $H_{\omega^2}$ into $-s\chi$ of
+bounded $L^\infty$-norm, while exact integer evaluation of
+$h_c(x) := \sum_{y \in D_4}\chi(x+y)$ gives
+$\mathbb{E}[W^4] = p\sum_x h_c(x)^4 / (|D_4|(p - |D_4|))^2 < 3$; positivity
+$\min_{\xi \neq 0} Z_\xi > 0$ is certified over a $55$-dps \texttt{mpmath.iv}
+cosine table in \texttt{[B2]}.
+\end{proof}
+
+\begin{theorem}[Exact $K = 7$ Isolation and Law of Integrality-Swamping Conservation]
+\label{thm:swamping_conservation_k7}
+Let $m$ be odd and $A \subseteq \Z/m\Z$ have $|A| = k$, $\mu = k^2/m$,
+$r_A = \1_A * \1_A$, and $d_A = \1_A \star \1_A$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact algebraic isolation of $K = 7$.)}
+  For $1 \le r_A \le K$ with maximal even value $M_{\mathrm{even}} := 2\lfloor K/2\rfloor$
+  and $a := M_{\mathrm{even}}/2$, eliminating $\mathbb{E}[r_A^2] = \mathbb{E}[(d_A^{\mathrm{off}})^2] + \mu$
+  between $(r_A - 2)(r_A - M_{\mathrm{even}})$ and $(d_A^{\mathrm{off}} - a)(d_A^{\mathrm{off}} - a - 1)$
+  leaves a constant excess $\frac{M_{\mathrm{even}}(M_{\mathrm{even}} - 6)}{4}\,m$,
+  which vanishes \emph{only} at $K = 7$ ($M_{\mathrm{even}} = 6$) and jumps to
+  $+4m$ for $K \in \{8, 9\}$ ($M_{\mathrm{even}} = 8$). At $K = 7$,
+  \begin{equation}\label{eq:exact_s4_edelta_budget}
+    4|S_4| + e_\delta \;=\; 4k - 12 + 8(|S_1| + |S_7|) \;\ge\; 4k - 12,
+    \qquad e_\delta := \sum_{n \neq 0}(d_A(n)-3)(d_A(n)-4).
+  \end{equation}
+\item[\textup{(b)}] \emph{(Law of Integrality-Swamping Conservation.)}
+  From the exact physical identity $r_A * \1_{-A} \equiv d_A * \1_A$
+  (Theorem~\ref{thm:phase_free_operator_lp_floor}{\rm(a)}), pointwise
+  integrality rounding fails irreversibly above the $1/2$ threshold across all
+  three error-allocation channels (at $Z_\xi = 1 + o(1)$, $\mu \in [3, 4]$):
+  \begin{itemize}
+    \item \emph{Mod-$4$ channel with $S_4$ ($E_\delta = 0$):}
+      $r_A = 2 + 4\1_{S_6^*} + E_r$ has $\|E_r\|_2^2 = 4|S_4| + k \ge 5k - 12$
+      by~\eqref{eq:exact_s4_edelta_budget}, yielding
+      $\mathrm{RMS}\bigl((E_r * \1_{-A})/4\bigr) \ge \frac{\sqrt{5\mu}}{4} \ge \frac{\sqrt{15}}{4} \approx 0.96825 > \frac{1}{2}$
+      (recovering Theorem~\ref{thm:pd5_quant_swamp}{\rm(ii)}).
+    \item \emph{$S_4 \leftrightarrow E_\delta$ trade-off (arbitrary $|S_4| \ge 0$):}
+      Since $E_\delta^{\mathrm{lin}} := d_A^{\mathrm{off}} - 3 - \1_{D_4}$
+      obeys $\|E_\delta^{\mathrm{lin}}\|_2^2 \ge \frac{1}{2}e_\delta$,
+      \eqref{eq:exact_s4_edelta_budget} enforces the unconditional budget
+      $\|E_r\|_2^2 + \|E_\delta^{\mathrm{lin}}\|_2^2 \ge k + 4|S_4| + 2(k - 3 - |S_4|)_+ \ge 3k - 6$,
+      preserving total $\mathrm{RMS} \ge \frac{\sqrt{3\mu}}{4} \ge \frac{3}{4} > \frac{1}{2}$.
+    \item \emph{$S_4$-free mod-$2$ channel (via $Q_3 = (r_A-2)(r_A-4)(r_A-6)$):}
+      Writing $r_A - 4 = 2(\1_{S_6} - \1_{S_2}) + E_{2A}$
+      eliminates $S_4$ identically, but lowers the left-hand modulus from $4$
+      to $2$, where the odd diagonal $2A$ alone satisfies $\|E_{2A}\|_2^2 \ge k$
+      and forces $\mathrm{RMS}\bigl((E_{2A} * \1_{-A})/2\bigr) \ge \frac{\sqrt{\mu}}{2} \ge \frac{\sqrt{3}}{2} \approx 0.86603 > \frac{1}{2}$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Translation Charge, Physical-Space $G_{S_6}$ Diagnostics, Ruzsa Entropy, and Exact Prime Witness $A_{103}$]
+\label{prop:physical_space_gs6_ruzsa}
+Let $A \subseteq \Z/m\Z$ satisfy $1 \le r_A \le 7$ ($m$ odd, $\mu \in [3, 4]$),
+and define the simple graph $G_{S_6}$ on vertex set $A$ with adjacency matrix
+$M_{a,b} := \1_{a \neq b,\, a+b \in S_6}$ (asymptotic edge density
+$p_G = \frac{3(\mu-2)}{2\mu} \in [\frac{1}{2}, \frac{3}{4}]$).
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Translation-charge collapse of mixed $(w, \Delta)$ couplings.)}
+  Under $A \mapsto A + t$, $\Delta_\xi$ has charge $0$ whereas $w_\xi \mapsto e(-2t\xi/m)w_\xi$
+  has charge $2$. Hence any translation-invariant cubic coupling must be
+  charge-$0$ in $w$ (such as $\sum_{\xi_1-\xi_2=\eta} w_{\xi_1}\overline{w_{\xi_2}}\Delta_\eta$),
+  which by the exact Parseval identity $r_A \star r_A \equiv d_A * d_A$
+  collapses to the phase-free sum $\frac{k^3}{m}\sum_{\xi\neq 0}(1+\Delta_\xi)^2\Delta_\xi$.
+\item[\textup{(b)}] \emph{(Physical-space obstructions on $G_{S_6}$ and Ruzsa entropy.)}
+  Writing $M_0 := P_A(H_{S_6^*} - p_T J)P_A$, the Schatten-$4$ pinching ceiling
+  $\operatorname{Tr}(M_0^4) \le \operatorname{Tr}(P_A \tilde H_{S_6^*}^4 P_A) \approx \frac{k^5}{256}\mathbb{E}[Z_\xi^4]$
+  exceeds the Rayleigh floor $\lambda_1(M_0)^4 \ge (\frac{(\mu-2)(6-\mu)}{4\mu}k)^4 \asymp k^4$
+  by a full factor of $k$ (and holds analogously for Singer sets at $\mu = 1$).
+  Every difference $h \neq 0$ with $d_A(h) = d \in \{3, 4\}$ forces a bipartite
+  $K_{d,d} \setminus dK_2$ inside $G_{S_6} \cup G_{S_4}$, but yields only
+  $O(m)$ copies versus $\Theta(k^{2d}) = \Theta(m^d)$ in $G(k, p_G)$. The
+  partial sumset $|A \stackrel{G_{S_6}}{+} A| = |S_6| \asymp k^2$ sits in the
+  anti-BSG regime, and for $X_1, X_2 \stackrel{\mathrm{iid}}{\sim} \mathrm{Unif}(A)$
+  the exact Shannon entropy gap $H(X_1 - X_2) - H(X_1 + X_2) = H(X_1 \mid X_1+X_2) - H(X_1 \mid X_1-X_2)$
+  is strictly decreasing on $[3, 4]$ (since $3^{15} < 2^{24}$), lying in
+  $[0.18872187,\, 0.20751875]$ bits (vs.\ $+1$ bit for Singer $\mu = 1$),
+  leaving $\Theta(\log k)$ bits of slack in all Pl\"unnecke--Ruzsa / entropic
+  submodularity inequalities.
+\item[\textup{(c)}] \emph{(Audited prime $E_\delta \equiv 0$ witness $A_{103}$ and Ramanujan quasirandomness of $G_{S_6}$.)}
+  In $\Z/103\Z$ (contrasting with the exact $R_{103} = 6$ witness at $k = 18$),
+  the explicit $19$-element coset union ($g = 46$, $|H| = 3$)
+  \begin{align*}
+    A_{103} &= \{0, 1, 2, 9, 12, 22, 23, 28, 31, 37, 46, 52, 54, 56, 85, 87, 88, 92, 99\} \subset \Z/103\Z, \\
+    A_{133} &= \{0, 1, 2, 19, 22, 30, 38, 39, 53, 60, 62, 71, 73, 76, 86, 102, 106, 116, 121, 127, 128, 131\} \subset \Z/133\Z
+  \end{align*}
+  satisfy $1 \le r_A \le 7$, with $A_{103}$ ($\mu = \frac{361}{103} \approx 3.50485$,
+  $|S_4| = 36$, $|S_6| = 15$) having \emph{zero} difference-defect
+  ($d_{A_{103}}(n) \in \{3, 4\}$ for every $n \neq 0$, $E_\delta \equiv 0$) and
+  $A_{133}$ ($k = 22$, $\mu = \frac{484}{133} \approx 3.63910$, $|S_4| = 36$,
+  $|S_6| = 24$) having $E_\delta = 12$. Both exhibit Ramanujan-quasirandom
+  $G_{S_6}$ graphs:
+  $C_4^{\mathrm{unlab}}/G(k, p_G) = 0.86074$ ($A_{103}$) and $0.85459$ ($A_{133}$),
+  $3K_2$-overlap averages $13/7 \approx 1.8571$ vs.\ $36/19 \approx 1.8947$ ($A_{103}$)
+  and $147/92 \approx 1.5978$ vs.\ $18/11 \approx 1.6364$ ($A_{133}$),
+  $|\lambda_{\min}(M)| = 3.86155$ vs.\ $2\sqrt{p_G(1-p_G)k} \approx 3.83886$ ($A_{103}$)
+  and $3.55321 < 4.34504$ ($A_{133}$), and strictly positive definite physical
+  difference matrices $D_A = (d_A(a-b))_{a,b\in A}$ with $\lambda_{\min}(D_A) = 11.6598$
+  and $14.3285$ (certified at $55$~dps in \texttt{[B3]}).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Synthesis: The Four-Corner Obstruction Map and the Coupled Littlewood--Turyn Frontier]
+\label{rem:four_corner_map}
+Theorems~\ref{thm:hankel_dirac_refutation}--\ref{thm:swamping_conservation_k7}
+and Proposition~\ref{prop:physical_space_gs6_ruzsa} consolidate the remaining
+deterministic barriers to $R_{2,m} \ge 8$ into four surviving corner models
+(Table~\ref{tab:four_corners}). Consequently, proving $R_{2,m} \ge 8$ for all
+large odd $m$ reduces to a single genuinely new open problem in discrete
+harmonic analysis: an effective \emph{coupled Littlewood--Turyn/Barker
+anti-flatness bound} proving that for $\mu = k^2/m \in [3, 4]$ (in sharp
+contrast to Singer difference sets at $\mu = 1$, where both $\mathcal{A}(D) \to 0$
+and $\mathcal{D}_{\mathrm{bin}}(\omega_D^2) \to 0$ simultaneously), no
+$\{0, 1\}$-indicator $A \subset \Z/m\Z$ of size $k$ can make the Ky~Fan defect
+$\mathcal{D}_k(\omega_A)$ (or the amplitude non-flatness $\mathcal{A}(A) \ge \mathcal{D}_k(\omega_A)$)
+and the squared-phase binary defect $\mathcal{D}_{\mathrm{bin}}(\omega_A^2)$
+simultaneously smaller than $C_{\mathrm{PD}}(\mu) = 3 - 2\rho(\mu) - \rho(\mu)^2$
+(in particular, $C_{\mathrm{PD}}(\mu) = 2v(\mu) + O(v^2) \to 0$ at the corners
+$\mu \to 3^+, 4^-$, and $\max C_{\mathrm{PD}} = C_{\mathrm{PD}}(2\sqrt{3}) \approx 0.135136$).
+\end{remark}
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{p{3.6cm}p{5.6cm}p{5.0cm}}
+\toprule
+Surviving Corner Model & Properties Satisfied & Property Violated \\
+\midrule
+\textbf{Corner~A:} Paley root $+$ uncorrelated $D_4$ (Theorem~\ref{thm:hankel_dirac_refutation}) &
+  Exact Hankel involution $H_{\omega^2}(U) = -s\tilde e_0 + \rho\tilde{\1}_{D_4}$,
+  $Z_\xi > 0$ everywhere, exact binary $h_2 = \chi$, $\mathbb{E}[W^4] < 3$ into $\rho^2 \in (0.9398, 1)$ &
+  $\tilde{\1}_{S_6^*}$ has $O(s)$ fuzz; $\omega_\xi$ is not from a sparse $\{0,1\}$-set $A$ ($\mathcal{D}_k \gg 0.068$) \\
+\addlinespace
+\textbf{Corner~B:} Smooth Paley spectrum $D_4 = QR_p$ at $\mu = 3.5$ &
+  Dual equation $\Delta*\Delta = c_\Delta\Delta + O(p^{-1/2})$ with $c_\Delta = T_3 = V_{D_4} = 0$,
+  $v(3.5) = 1/14$, compatible $\tilde d_{S_6^*}$ via $E_r$ &
+  No $\{0,1\}$-set $A$ known with $Z_\xi = 1 + \frac{1}{\sqrt{14}}\chi(\xi)$ and $r_A \in \{2,6\}$ ($E_\delta\equiv 0$ killed only to $p \le 10.28\text{M}$) \\
+\addlinespace
+\textbf{Corner~C:} Fourier-uniform corners ($\mu \to 3^+, 4^-$) $+$ $S_4 \cup 2A$ swamping &
+  $v(\mu) \to 0$, $C_{\mathrm{PD}}(\mu) \to 0$, Fourier-uniform $A, S_6^*$,
+  irreducible $\mathrm{RMS} \ge \frac{\sqrt{3}}{2} > \frac{1}{2}$ across all rounding channels &
+  Requires coupled almost-difference-sets $A$ ($\lambda \in \{3,4\}$) and $S_6^*$ ($p_T \in \{\frac{1}{4}, \frac{1}{2}\}$) with $\widehat{\1_{S_6^*}} \approx \frac{1}{4}\widehat{\1_A}^2$ \\
+\addlinespace
+\textbf{Corner~D:} Barrier~\#15-$\varepsilon$ / Singer perturbations &
+  Real $\{0,1\}$-set $A$ with flat $Z_\xi \approx 1$ ($\mathcal{A}(A), \mathcal{D}_k$ small) &
+  Violates multi-step $\mathcal{J}_{\mathrm{PD}}^*$ and $1 \le r_A \le 7$ globally (forces joint $\mathcal{D}_k + \mathcal{D}_{\mathrm{bin}}$ coupling) \\
+\bottomrule
+\end{tabular}
+\caption{The Four-Corner Obstruction Map for $R_{2,m} \ge 8$ in $\Z/m\Z$.}
+\label{tab:four_corners}
+\end{table}
+
 \section{Reproducibility}\label{sec:repro}
 
 The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, audits every witness in Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, and $R_{127}=R_{133}=6$), checks the finite configurations behind Table~\ref{tab:barriers}, and verifies the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale} and the $40$-digit \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4, \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py} audits Theorems~\ref{thm:variance_parity_spherical} and~\ref{thm:paley_additive_energy} and Lemma~\ref{lem:prime_nonsquare_kfree} at $55$~dps without \texttt{float64}, and \texttt{Erdos28/certificates/verify\_barriers\_r11\_r18.py} independently certifies Theorems~\ref{thm:universal_vd4_free_hankel}--\ref{thm:nonlinear_reverse_stability} and the $6/6$ CRT C-solver positive audits (\texttt{[V1]}--\texttt{[V10]}) at $60$~dps in \texttt{mpmath.iv}, exact SymPy, and exact integer arithmetic (zero \texttt{float64}).

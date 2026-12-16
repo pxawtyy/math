@@ -1742,7 +1742,7 @@ $1 \le P \le h - 1$ and uniformly over $(\vec{\alpha}, \vec{\beta}) \in \mathbb{
   \;=\; \operatorname{perm}\!\bigl(\gamma_r(\alpha_u - \beta_v)\bigr)_{u,v=1}^P
   + O\!\bigl(P!\,\sqrt{h}\,2^{-h}\bigr),
 \]
-extending Theorem~\ref{thm:complex_wick} beyond $r_0 = \lfloor(h+2)/4\rfloor$.
+extending Theorem~\ref{thm:wick_complex} beyond $r_0 = \lfloor(h+2)/4\rfloor$.
 \end{enumerate}
 \end{proposition}
 
@@ -2683,6 +2683,218 @@ $1.823986$ ($h=12$), $3.916475$ ($h=16$), $5.886324$ ($h=20$), $10.426360$ ($h=3
 and $14.863046$ bits ($h=40$), scaling asymptotically as $\ge \frac{h}{2} - O(\log h)$ bits
 (and $\ge \frac{h-1}{e\ln 2} - O(1)$ bits under $\mathrm{Exp}(1)$).
 \end{remark}
+
+\subsection{Structural Closure of Regime~II: Tomographic Ceiling--Floor Obstructions, Macroscopic Disjoint Channels, and the Three-Corner Triangle}
+\label{subsec:regime2_structural_closure}
+
+We conclude by formalizing the sharp structural boundaries separating the
+theorems of Sections~\ref{sec:perm_shift_mh}--\ref{sec:cross_scale_a3} from a
+complete deterministic closure of Regime~II ($1 \le R_{h,A} \le 4$). All
+symbolic identities, exact rational constants, and $60$-dps interval enclosures
+in this subsection are independently certified without \texttt{float64}
+arithmetic in \texttt{Erdos28/certificates/verify\_paper12\_closure.py}
+(\texttt{[V1]}--\texttt{[V3]}).
+
+\begin{proposition}[Tomographic Ceiling--Floor Obstructions]
+\label{prop:tomographic_ceiling_floor_obstructions}
+Let $A \subset \Z/N\Z$ satisfy $1 \le R_{h,A} \le 4$ ($h \ge 6$), and normalize
+$v(\xi) := N^{-1}\widehat{Y}(\xi)$ ($\xi \neq 0$, $\|v\|_{\ell^2}^2 = 2$) as in
+Proposition~\ref{prop:a3_2_psl4}.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Obstruction~A: linear $\Omega_h(N)$ blowup of phase-free ceilings.)}
+  On any tomographic shell $\mathcal{S}_j$ of positive density
+  $\mu(\mathcal{S}_j) = e^{-j \pm O(\sqrt{j\ln j})}$ ($1 \le j \le h$,
+  Theorem~\ref{thm:tomographic_stratification}), while `PS-2'
+  (Theorem~\ref{thm:ps2}) bounds $\max_{\eta \neq 0}(|v|*|v|)(\eta) \le 8\varepsilon_h = O_h(1)$
+  on minor arcs (vs.\ typical target amplitude $|v(\eta)| \asymp \sqrt{e^h/N}$),
+  the average of $|v|*|v|$ over $\widehat{G}$ is $\sim e^{-h}$, and on any
+  positive-density shell $\mathcal{S}_j$ the phase-free $L^2$-convolution
+  energy diverges linearly in $N$:
+  \[
+    \sum_{\eta \in \mathcal{S}_j} \bigl((|v|*|v|)(\eta)\bigr)^2
+    \;\gtrsim\; e^{-(2h+j) - O(\sqrt{h\ln h})}\,N \;\longrightarrow\; +\infty
+    \qquad (N \to \infty).
+  \]
+  Consequently, no amplitude-only or `PS-$k$' support ceiling (ignoring phases)
+  can collide with an $O_h(1)$ spectral concentration floor on $\mathcal{S}_{h-1}$
+  or any shell $\mathcal{S}_j$.
+\item[\textup{(b)}] \emph{(Obstruction~B: abstract perturbation $U = R - V$.)}
+  Let $R \colon \Z/N\Z \to \{1, 4\}$ be \emph{any} function with spectrum on
+  $\mathcal{S}_h$ (for example, Barriers~XXIII-A/B), and let
+  $V \colon \Z/N\Z \to \{0, 1\}$ be \emph{any} sparse indicator satisfying
+  $V \le R$ and $\E[V] = \mu_V \ll 1$ supported on an arbitrary target shell
+  $\mathcal{S}'$ (including shells exponentially disjoint from $\mathcal{S}_h$
+  or contained in the dead bulk $\mathcal{B}_\alpha$). Setting $U := R - V$,
+  the linear spectrum $\widehat{U} = \widehat{R} - \widehat{V}$ already carries
+  energy $\mu_V$ inside $\mathcal{S}'$, and pointwise $U \in \{0, 1, 3, 4\}$
+  satisfies $\mathbf{1}_{B_{\mathrm{all}}(U)} = \mathbf{1}_{\{U \in \{0,3\}\}} \equiv V$
+  identically, concentrating $100\%$ of its energy inside $\mathcal{S}'$.
+  The identical mechanism holds at $K = 5$ for $R \in \{1, 5\}$ via
+  $\omega_4^{U} = \omega_4 \omega_4^{-V}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Macroscopic Disjoint-Channel Coupling and Exact $K=4$ vs.\ $K=5$ Separation]
+\label{prop:macroscopic_disjoint_channels}
+Let $A = A_1 \sqcup A_2$ be a Bernoulli split of an order-$h$ basis with
+$1 \le R_{h,A} \le 4$ ($h \ge 6$) and Laguerre defect $d_h = \binom{h}{\lfloor h/2\rfloor}^{-1}$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Dead-bulk channel, $\gamma \in (\frac{1}{2}, 4^{1/3}/e)$.)}
+  For $|A_2| = \gamma |A|$ with $\gamma \in (\frac{1}{2},\, 4^{1/3}/e)$
+  ($4^{1/3}/e \in [0.5839722119,\, 0.5839722120]$), $V := R_{h,A_2}$ has mean
+  $\mu_V = 2\gamma^h \gg d_h$ (exponential signal-to-defect ratio $(2\gamma)^h \to \infty$)
+  and concentrates on $\mathcal{S}_h(A_2)$, where Proposition~\ref{prop:a1_channel_laguerre}{\rm(ii)}
+  gives $Z_A = \gamma Z_{A_2} + O(\sqrt{h}) \approx \gamma h$ strictly inside
+  the dead bulk $\mathcal{B}_{\alpha}(A)$ of Theorem~\ref{thm:dirichlet_deadbulk_cayley_2part}{\rm(ii)}.
+  Setting $U := R_{h,A} - V$ yields $\mathbf{1}_{B_{\mathrm{all}}(U)} = V + O_{L^2}(\mu_V + \sqrt{d_h})$,
+  which however remains absorbed by Obstruction~B of Proposition~\ref{prop:tomographic_ceiling_floor_obstructions}{\rm(b)}.
+\item[\textup{(b)}] \emph{(Separated disjoint channels without containment.)}
+  At the balanced split $p = 1/2$, put $R_k := R_{k,A_1} * R_{h-k,A_2}$ and
+  define, for $\alpha \in (\alpha_*, 1/2)$ where $\alpha_* \in [0.21450174485,\, 0.21450174486]$
+  is the unique root of $H_2(\alpha_*) = 3/4$ in $(0, 1/2)$,
+  \[
+    U \;:=\; \sum_{k \le \alpha h} R_k,
+    \qquad
+    V \;:=\; \sum_{k \ge (1-\alpha)h} R_k.
+  \]
+  Then $U$ and $V$ have linear spectra confined to exponentially disjoint
+  regions of $(Z_1, Z_2)$ separated by an empty band of width $(1 - 2\alpha)h$,
+  with $\max Z_A / h \le \frac{1}{2}(\sqrt{\alpha}+\sqrt{1-\alpha})^2 < 1$
+  ($\le 0.933013$ at $\alpha = 0.25$, $\le 0.976970$ at $\alpha = 0.35$), while
+  $q_1^2 q_2^2 \asymp h^{-2} 2^{-4(1-H_2(\alpha))h} \gg d_h$ with certified
+  exponential margin $1 - 4(1 - H_2(\alpha)) > 0$ ($+0.245112\,h$ at
+  $\alpha = 0.25$, $+0.525164\,h$ at $\alpha = 0.30$, $+0.736272\,h$ at
+  $\alpha = 0.35$).
+\item[\textup{(c)}] \emph{(Exact sign separation $K = 4$ vs.\ $K = 5$, and Multinomial $\{1,4\}$ absorption.)}
+  In the Regime~II law $\{1, 4\}$ (up to $O(d_h)$),
+  \[
+    \operatorname{Cov}(U,V) = \operatorname{Cov}(U^2,V) = 0,
+    \qquad
+    \operatorname{Cov}(U^2,V^2) = -8 q_1^2 q_2^2 < 0,
+    \qquad
+    \operatorname{Cov}(U^3,V) = -8 q_1^3 q_2 < 0,
+  \]
+  with optimal nonlinear explained variance $R^2(\E[V \mid U], V) = \frac{19}{85}$
+  at $q_1 = q_2 = \frac{1}{2}$. By contrast, at the $K = 5$ binary saturation
+  point $\{1, 5\}$ of Theorem~\ref{thm:detector_k4_sunflower}{\rm(ii)}
+  ($p_5 = \frac{3-\sqrt{5}}{8}$, $\lambda_5 = \frac{5-\sqrt{5}}{2}$), all
+  three higher covariances are \emph{strictly positive} on $(0, 1)^2$:
+  \[
+    \operatorname{Cov}(U^2,V) = \frac{5(\sqrt{5}-1)}{2} q_1^2 q_2 > 0,
+    \qquad
+    \operatorname{Cov}(U^3,V) > 0,
+    \qquad
+    \operatorname{Cov}(U^2,V^2) > 0
+  \]
+  (at $q_1 = q_2 = \frac{1}{2}$: $\frac{5(\sqrt{5}-1)}{16} \approx 0.38627$,
+  $\frac{15(2\sqrt{5}-3)}{16} \approx 1.38013$,
+  $\frac{65\sqrt{5}-105}{32} \approx 1.26076$, and
+  $R^2 = \frac{262985+44332\sqrt{5}}{606661} \approx 0.59690$). Nevertheless,
+  every identity in~\textup{(c)} is satisfied identically by the Multinomial
+  $\{1, 4\}$ model, and in Fourier space $\operatorname{Cov}(U^2, V^2) = \langle\widehat{U}*\widehat{U},\, \widehat{V}*\widehat{V}\rangle_{\xi\neq 0}$
+  reduces to the same degree-$4h$ cross-shell four-wave locking barrier.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Stein--Cayley Nullspace Collapse, Exact $S^1$ Variance Law, and Lasserre/$D(t)$ Refinements]
+\label{prop:stein_cayley_s1_lasserre}
+Under the hypotheses of Theorems~\ref{thm:s1_cumulant_inversion},
+\ref{thm:rademacher_4part_h34}, and~\ref{thm:dirichlet_deadbulk_cayley_2part}:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Stein--Cayley nullspace collapse and parity specificity.)}
+  For any Rademacher modulation $R_\varepsilon$ with i.i.d.\ representation
+  signs (exact under Theorem~\ref{thm:bernstein_laguerre_rademacher}{\rm(ii)}),
+  write the size-biased odd and even Cayley projections
+  $m_{\mathrm{odd}}(F) := \frac{1}{2}\E_{\mathrm{sb}}[F(1+R^{\mathrm{ext}}, 1+S^{\mathrm{ext}}) - F(1+R^{\mathrm{ext}}, -1+S^{\mathrm{ext}})]$
+  and $m_{\mathrm{even}}(F) := \frac{1}{2}\E_{\mathrm{sb}}[F(1+R^{\mathrm{ext}}, 1+S^{\mathrm{ext}}) + F(1+R^{\mathrm{ext}}, -1+S^{\mathrm{ext}})] - \E[F]$.
+  By symmetry of the $R$ summands, every function $F(R, R_\varepsilon)$ obeys
+  the exact identities $\E[R_\varepsilon F] = \lambda m_{\mathrm{odd}}(F)$ and
+  $\operatorname{Cov}(R, F) = \lambda m_{\mathrm{even}}(F)$; hence every
+  $F_\perp \perp \operatorname{span}\{R, R_\varepsilon\}$ satisfies
+  $m_{\mathrm{odd}}(F_\perp) = m_{\mathrm{even}}(F_\perp) = 0$ identically.
+  Moreover, while the eighth Rademacher cumulant of Theorem~\ref{thm:rademacher_4part_h34}{\rm(i)}
+  is also strictly negative at $\{1, 5\}$
+  ($\kappa_8(R_\varepsilon) = 265 - 263\sqrt{5} \approx -323.0859 < 0$, vs.\ $-838$
+  in $\{1, 4\}$), both $\kappa_4(R) < 0$ and the exact parity lock
+  \[
+    (-1)^{R_\varepsilon} \;\equiv\; (-1)^{R_{h,A}}
+    \;=\; 1 - \frac{2}{45} R_\varepsilon^2(R_\varepsilon^2 - 4)(R_\varepsilon^2 - 16)
+    \;=\; \frac{2}{3} Y - \frac{1}{3} + O_{L^2}(\sqrt{d_h})
+  \]
+  strictly distinguish $K = 4$ from $K = 5$ (where $(-1)^R \equiv -1$).
+\item[\textup{(b)}] \emph{(Exact $S^1$ average variance identity.)}
+  For every partition $A = A_1 \sqcup A_2$ with channel weights $(p_k)$
+  ($\sum p_k = 1$) and any law with $\operatorname{Var}(R) = \E[R] = \lambda$,
+  $\E_\alpha[\operatorname{Var}_n(R_\alpha)] = (\lambda + \lambda^2\sum p_k^2) - \lambda^2\sum p_k^2 = \lambda$
+  identically. Combined with the pointwise lower bound
+  $\operatorname{Var}_n(R_\alpha) \ge 2 - 4\varepsilon_h - o(1)$ of
+  Proposition~\ref{prop:unitary_percolation_wick}{\rm(i)}, this forces
+  $\operatorname{Var}_\alpha(\E_r[|\tilde R_\alpha|^2]) = O(\varepsilon_h^2)$
+  unconditionally, closing the $S^1$-variance control question as a source of
+  contradiction.
+\item[\textup{(c)}] \emph{(Lasserre shift under Barrier~XVI and $D(t) \equiv \tilde X(t)$.)}
+  Conditioning the Boolean Lasserre relaxation of
+  Theorem~\ref{thm:order_h_lasserre_3h2} to $B_{\lfloor(h-1)/2\rfloor}[1]$ sets
+  (Barrier~XVI) annihilates the $2$-sum collision witness $S = \{0,\dots,5\}\cup C$
+  ($|S| = h+2$, SOS degree $3h+4$): forcing three equal $r$-sums in a set of
+  size $K \asymp N^{1/h}$ requires $K^{3r} \gtrsim N^2$, i.e.\ $r \ge \frac{2}{3}h$,
+  shifting the minimal localizer witness to $|S| = h + 2r \ge \frac{7}{3}h$
+  (SOS degree $\ge \frac{17}{3}h$). In Proposition~\ref{prop:r2_3}, the
+  autocorrelation variable $D(t) = (B\star B)(t)/K_0 - 2$ equals the dephased
+  profile $\tilde X(t) = \mathcal{F}^{-1}(|v|)(t)$ identically, upgrading the
+  amplitude explosion of Remark~\ref{rem:revocation_amp_barrier} from
+  $4e^{-2h}N$ to $D(0)^4/N = 4\varepsilon_h^2 N \sim 4\pi m\cdot 4^{-h}N$,
+  though this modulus-only bound is likewise shared by $\mathrm{Pois}(2)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Synthesis: The Three-Corner Triangle of Regime~II]
+\label{rem:three_corner_triangle}
+Propositions~\ref{prop:tomographic_ceiling_floor_obstructions}--\ref{prop:stein_cayley_s1_lasserre},
+together with the physical-space Cayley identity
+$\frac{1}{K}\sum_{a,b\in A} Y(n-b+a) = (h+1)Y(n) + \text{noise}$ (shared by
+$\mathrm{Pois}(2)$ and Binomial $\{1,4\}$) and the trivial existence of abstract
+$h$-uniform hypergraph partitions into $\frac{2}{3}N$ singletons and
+$\frac{1}{3}N$ disjoint quadruples, delimit the exact structural frontier of
+Regime~II by three surviving corner models (Table~\ref{tab:three_corners}).
+Closing Regime~II unconditionally therefore requires a genuinely phase-sensitive
+mechanism coupling the degree-$4h$ quadratic fixed-point equation
+\[
+  \sum_{\xi_1 + \xi_2 = \eta} f_A(\xi_1)^h f_A(\xi_2)^h
+  \;=\; N h!\, f_A(\eta)^h + \delta(\eta)
+  \qquad \bigl(\eta \neq 0,\;\; \|\delta\|_{\ell^2}^2 = O(\varepsilon_h N^2 (h!)^2)\bigr)
+\]
+directly to the sparse $\{0, 1\}$-positivity of $f_A(\theta) = \sum_{a \in A} e(a\theta)$
+($|A| = (2h!N)^{1/h}$), without relaxing either to moduli $|f_A|$ (linear $N$-blowup),
+to fixed-degree SOS (degree $\ge \frac{17}{3}h$), or to marginal thinning laws.
+\end{remark}
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{p{3.6cm}p{5.6cm}p{5.0cm}}
+\toprule
+Surviving Corner Model & Properties Satisfied & Property Violated \\
+\midrule
+\textbf{Corner~1:} Binomial / Multinomial $\{1, 4\}$ &
+  $R \in \{1,4\}$, $\kappa_4 = -6$, $S^1$-inversion, $\kappa_8(R_\varepsilon) = -838$,
+  $\operatorname{Cov}(U^2,V^2) = -8q_1^2q_2^2$, mod-$3$/parity locks, Stein--Cayley &
+  Not realized by a sparse set $A \subset \Z/N\Z$ (no $f_A^h/h!$) \\
+\addlinespace
+\textbf{Corner~2:} Barrier~XVI (random $B_{\lfloor(h-1)/2\rfloor}[1]$, $\mathrm{Pois}(2)$) &
+  Sparse $\{0,1\}$-set $A$, $f_A^h/h!$, $\mathrm{Exp}(1)$, tomographic shells $\mathcal{S}_j$ ($e^{-j}$),
+  $[\frac{1}{2}h, h]$ band, `PS-$k$', `MH-1', `C-ULE', $A-A$ resonance, Wick, $D(t)=\tilde X(t)$ &
+  Fails $v*v = v$ ($\kappa_4 = +2 \neq -6$) \\
+\addlinespace
+\textbf{Corner~3:} Barriers~XXIII-A/B $+$ $U = R - V$ &
+  Boolean $Y \in \{-1,+2\}$, $v*v = v$ ($\kappa_4 = -6$), thin shell ($e^{-h}$),
+  `PS-2', `MH-1', $100\%$ concentration of $\mathbf{1}_{B_{\mathrm{all}}(U)}$ in any target shell $\mathcal{S}'$ &
+  Not realized by $f_A^h/h!$ (violates `C-ULE', `PS-3', $A-A$ resonance) \\
+\bottomrule
+\end{tabular}
+\caption{The Three-Corner Triangle of Regime~II: every purely marginal/partition, purely modulus/tomographic, or phase-free ceiling argument is survived by at least one corner.}
+\label{tab:three_corners}
+\end{table}
 
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
