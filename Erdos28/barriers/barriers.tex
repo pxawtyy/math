@@ -1249,7 +1249,7 @@ Any assertion ``$R_m\ge8$ for all $m\ge m_0$'' requires $m_0\ge186$; restricted 
 \label{rem:scale}
 Even at $m=185$, $k=26$, Corollary~\ref{cor:norm} permits $|S_4|\le 3k-3=75$ ($40.5\%$ of $\Z/185\Z$; actual $|S_4|=36$), and at $m=151$, $k=26$, $|S_4|\le75$ ($49.7\%$, with $\mu=4.4768>4$). The relative fluctuation scale $3\sqrt{\mu/m}$ falls below $5\%$ only for $m\ge3600\mu$ (i.e.\ $m\ge12600$ at $\mu=7/2$, $m>13150$ at the $m=185$ density $\mu=676/185$, and safely $m\ge14400$ for $\mu\le4$). Thus all witnesses up to $m=185$ remain pre-asymptotic and establish only empirical lower bounds on $m_0$.
 
-Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le500{,}000$ ($8{,}326$ subgroups), only $p\in\{7,11,19,23,37,53,61,103,151\}$ satisfy $1\le r_A\le7$ (with $d\le6$ closed analytically via the $r$-coset Diophantine equation, $r=2$ cosets scanned to $p\le50{,}000$, and $r=3$ cosets to $p\le3{,}000$, all solutions having $p\le71$); for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,1000]$, all $7{,}315/7{,}315$ cyclic subgroups ($4{,}975$ in $[186,700]$ up to $L\le64$ plus $2{,}340$ in $[701,1000]$ up to $L\le48$, $-1\notin H$, $|H|\ge4$, both unit and unit-free) and $162/162$ prime subgroups ($64$ in $[346,500]$ with $|H|\ge7$ plus $98$ in $[701,1000]$ with $L\le48$)---$7{,}477$ cyclic subgroups in total---are proved UNSAT exhaustively with $0$ timeouts; and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT. Exact CP-SAT exclusion (\texttt{verify\_barriers\_pd\_extra.py} \texttt{--cpsat}) covers $123/123$ multiplicative subgroups in even moduli $m\in[186,300]$ ($-1\notin H$, $7\le|H|\le30$, $L\le26$, $0$ timeouts), the smaller subgroups ($4\le|H|\le8$) in $m\in\{186,189,190,192,195,196,198,200,201,203,205,209\}$, and $3/3$ lifts $2m'$ of the exact $R_{m'}=6$ witnesses ($103\to206$, $127\to254$, $133\to266$). Additionally, canonical cyclic-gap DFS closes $9/9$ primes $p \equiv 1 \pmod 3$ in $[152, 270]$ under $|H|=3$ ($157, 163, 181, 193, 199, 211, 223, 229, 241$), proving no prime $p \in [152, 270]$ admits a $1 \le r_A \le 7$ basis with any nontrivial stabilizer $|H| \ge 3$, $-1 \notin H$; CRT-$C_Q$ / $C_4 \times C_Q$ canonical DFS plus universal unit-free impossibility further proves UNSAT for $4/4$ composites $m = 3p_2$ in $[180, 290]$ ($183, 201, 219, 237$, up to $733.8\times 10^6$ nodes) and $100\%$ of the $m = 5p_2$ family in $[186, 304]$ ($m = 215 = 5\cdot 43$, $126.2\times 10^6$ nodes, positively audited on $m = 185 = 5\cdot 37$), both $L=69$ subgroups of $m = 189 = 27\cdot 7$ ($g \in \{37, 100\}$, $178.1\times 10^6$ nodes plus unit-free UNSAT), and $4/4$ ($100\%$) of the order-$3$ subgroups of $m = 217 = 7\cdot 31$ (closing $g = 32$ in $0.47\text{s}$ via $(QR_7,1)$ direct-sum bitmask DFS, alongside $g \in \{25, 67, 36\}$ in $362.4\times 10^6$ nodes, with universal semiprime unit-free impossibility $\lfloor\sqrt{7p_1}\rfloor\lfloor\sqrt{7p_2}\rfloor < (p_1-1)(p_2-1)$), as well as $100\%$ of the $(QR_7, 1)$ family $m = 7p_2 \le 287$ ($p_2 \in \{13, 17, 19, 23, 29, 31, 37, 41\}$, positively audited on $m = 77 = 7\cdot 11$), thereby closing $100\%$ of all cyclic subgroups $|H| \ge 3$, $-1 \notin H$ in the three composite moduli $m \in \{203, 217, 287\}$.
+Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le500{,}000$ ($8{,}326$ subgroups), only $p\in\{7,11,19,23,37,53,61,103,151\}$ satisfy $1\le r_A\le7$ (with $d\le6$ closed analytically via the $r$-coset Diophantine equation, $r=2$ cosets scanned to $p\le50{,}000$, and $r=3$ cosets to $p\le3{,}000$, all solutions having $p\le71$); for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,1000]$, all $7{,}315/7{,}315$ cyclic subgroups ($4{,}975$ in $[186,700]$ up to $L\le64$ plus $2{,}340$ in $[701,1000]$ up to $L\le48$, $-1\notin H$, $|H|\ge4$, both unit and unit-free) and $162/162$ prime subgroups ($64$ in $[346,500]$ with $|H|\ge7$ plus $98$ in $[701,1000]$ with $L\le48$)---$7{,}477$ cyclic subgroups in total---are proved UNSAT exhaustively with $0$ timeouts; and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT. Exact CP-SAT exclusion (\texttt{verify\_barriers\_pd\_extra.py} \texttt{--cpsat}) covers $123/123$ multiplicative subgroups in even moduli $m\in[186,300]$ ($-1\notin H$, $7\le|H|\le30$, $L\le26$, $0$ timeouts), the smaller subgroups ($4\le|H|\le8$) in $m\in\{186,189,190,192,195,196,198,200,201,203,205,209\}$, and $3/3$ lifts $2m'$ of the exact $R_{m'}=6$ witnesses ($103\to206$, $127\to254$, $133\to266$). Additionally, canonical cyclic-gap DFS closes $9/9$ primes $p \equiv 1 \pmod 3$ in $[152, 270]$ under $|H|=3$ ($157, 163, 181, 193, 199, 211, 223, 229, 241$), proving no prime $p \in [152, 270]$ admits a $1 \le r_A \le 7$ basis with any nontrivial stabilizer $|H| \ge 3$, $-1 \notin H$; CRT-$C_Q$ / $C_4 \times C_Q$ canonical DFS plus universal unit-free impossibility further proves UNSAT for $4/4$ composites $m = 3p_2$ in $[180, 290]$ ($183, 201, 219, 237$, up to $733.8\times 10^6$ nodes) and $100\%$ of the $m = 5p_2$ family in $[186, 304]$ ($m = 215 = 5\cdot 43$, $126.2\times 10^6$ nodes, positively audited on $m = 185 = 5\cdot 37$), both $L=69$ subgroups of $m = 189 = 27\cdot 7$ ($g \in \{37, 100\}$, $178.1\times 10^6$ nodes plus unit-free UNSAT), and $4/4$ ($100\%$) of the order-$3$ subgroups of $m = 217 = 7\cdot 31$ (closing $g = 32$ in $0.47\text{s}$ via $(QR_7,1)$ direct-sum bitmask DFS, alongside $g \in \{25, 67, 36\}$ in $362.4\times 10^6$ nodes, with universal semiprime unit-free impossibility $\lfloor\sqrt{7p_1}\rfloor\lfloor\sqrt{7p_2}\rfloor < (p_1-1)(p_2-1)$), as well as $100\%$ of the $(QR_7, 1)$ family $m = 7p_2 \le 287$ ($p_2 \in \{13, 17, 19, 23, 29, 31, 37, 41\}$, positively audited on $m = 77 = 7\cdot 11$) and $100\%$ of the $m = 9q$ family under $H = \langle 1 + 3q\rangle$ for all odd $q \in [5, 43]$ ($m \in [45, 387]$), thereby closing $100\%$ of all cyclic subgroups $|H| \ge 3$, $-1 \notin H$ across the entire gapless range $[186, 244]$ ($29/29$ consecutive odd moduli, including $m \in \{189, 195, 203, 207, 209, 217, 221, 225, 231, 243\}$), plus $100\%$ of $m \in \{261, 287, 297, 369\}$ and $2/4$ order-$3$ subgroups of $m = 247 = 13\cdot 19$ ($g \in \{172, 144\}$).
 \end{remark}
 
 \begin{remark}[Finite-size $\mathcal{J}_{\mathrm{PD}}$ diagnostics on the witnesses]
@@ -2153,7 +2153,10 @@ $\psi(y) := \log M(\sqrt{y}) - \sqrt{y}$ for $y > 0$. Then:
   whenever $2\delta \le 0.03107$ (certified at $60$~dps in $100$ boxes at $c = 30.48$),
   and defeats the classical $2^m\binom{m}{k}$ union bound across $100\%$ of
   $\mu \in [3, 4]$ and $V_{D_4} \in [0, \infty]$ whenever $2\delta \le 0.028377$
-  (certified at $\mu = 2\sqrt{3}, c = 33.1258$).
+  (certified at $\mu = 2\sqrt{3}, c = 33.1258$; explicit finite union-bound thresholds
+  fall below $1$ at $m \ge 155$ vs.\ $p^*$ and $m \ge 181$ vs.\ $2^m$ for $2\delta = 0.005$,
+  and for $T = S_6^*$ with $\delta_m \le (26/k)^{1/4}$, adversarial-sign concentration
+  decays superexponentially as $\exp(-\frac{2+\sqrt{3}}{128} m\log m + O(m))$).
 \end{enumerate}
 \end{theorem}
 
@@ -2252,6 +2255,185 @@ $(3, 3.5)$, $O(m^{-1/4})$ at $\mu = 3.5$, and strictly negative on $(3.5, 4)$
 floor on $(3, 3.5)$ to an exact bilateral law across all of $[3, 4]$, while
 $p = 4$ admits only the unilateral floor of
 Theorem~\ref{thm:phase_free_operator_lp_floor}{\rm(b)}).
+\end{corollary}
+
+\begin{theorem}[Unified Classification of Exact $1$- and $2$-Spectrum Bases ($E_\delta \equiv 0$, $|\{Z_{A,\xi}\}| \le 2$) in $\F_p$ up to $p \le 10^8$]
+\label{thm:unified_12_spectrum_100M}
+Let $p$ be an odd prime and let $A \subset \F_p$ ($|A| = k$) satisfy
+$\delta_A(h) \in \{3, 4\}$ for all $h \ne 0$ ($E_\delta \equiv 0$) and
+$|\{Z_{A,\xi} : \xi \ne 0\}| \le 2$. By Bridges--Mena--Ma, $A$ is either
+\textup{(i)}~an exact cyclic $(p, k, \lambda)$-difference set with
+$\lambda \in \{3, 4\}$ ($p = \frac{k(k-1)}{\lambda} + 1$, $n = k - \lambda$), or
+\textup{(ii)}~an exact Paley almost-difference set $D_4 \in \{QR_p, NQR_p\}$
+with $p = \frac{2k(k-1)}{7} + 1 \equiv 1 \pmod 4$ and
+$N = \frac{(2k-7)^2 - p}{4}$.
+In both cases, factoring $\alpha := \sum_{a \in A}\zeta_p^a$ in $\Z[\zeta_p]$
+rules out any prime $q \mid n$ (resp.\ $q \mid N$) with odd valuation and even
+$\operatorname{ord}_p(q)$, forces a translate of $A$ to be invariant under the
+unique subgroup $H_{\mathrm{mul}} \le \F_p^\times$ (resp.\ $QR_p$) of order
+$d_{\mathrm{true}} := \gcd(\{\text{ambient order}\} \cup \{\operatorname{ord}_p(q) : \operatorname{ord}_p(q)\text{ odd}\})$
+(implying $k \equiv 0 \text{ or } 1 \pmod{d_{\mathrm{true}}}$,
+$\max_{h\ne 0}\delta_{H_{\mathrm{mul}}}(h) \le 4$, and $d_{\mathrm{true}}$ odd
+for $1 \le r_A \le 7$, $k \ge 8$), and forces the pointwise Gauss-sum congruence
+$a_q\1_A(x) - \sum_{a \in A}\chi(x-a) \equiv C \pmod{q^e}$ (resp.\ $\bmod 4^e$
+for $q = 2$) whenever a self-conjugate prime $q$ divides $N$ with valuation $2e$.
+
+Across all $3{,}299$ prime candidates with $p \le 10^8$:
+\begin{itemize}
+\item[\textup{(1)}] \emph{Corner~B ($\lambda = 4$, $810$ primes):}
+  $807/810$ are eliminated algebraically and $p \in \{2731, 8419\}$ are
+  eliminated exhaustively over all $3$-coset unions ($12{,}456$ pairs), proving
+  that $(19, 9, 4)$ is the \emph{unique} prime cyclic $(p, k, 4)$-difference set
+  for all $p \le 10^8$ ($809/809 = 100\%$ eliminated above $p = 19$).
+\item[\textup{(2)}] \emph{Corner~A ($\lambda = 3$, $1{,}454$ primes):}
+  $1{,}451/1{,}454$ are eliminated algebraically and $p = 1901$ is eliminated
+  exhaustively ($2{,}850$ pairs), proving that $(11, 6, 3)$ is the unique prime
+  $(p, k, 3)$-difference set in $(0, 1{,}840{,}050]$ and eliminating
+  $1{,}452/1{,}453$ ($99.931\%$) in $(11, 10^8]$ (leaving only $p = 1{,}840{,}051$).
+\item[\textup{(3)}] \emph{Interior $2$-spectrum ($D_4 = QR_p$, $1{,}035$ primes):}
+  $1{,}029/1{,}035$ are eliminated algebraically and $p = 61$ is eliminated
+  exhaustively ($3{,}876$ cases), leaving $p \in \{13, 53\}$ as the only exact
+  $2$-spectrum bases $1 \le r_A \le 7$ in $(0, 85{,}332]$ and eliminating
+  $1{,}029/1{,}031$ ($99.806\%$) in $(53, 10^8]$ (leaving only
+  $p \in \{85{,}333,\; 17{,}847{,}233\}$).
+\end{itemize}
+For composite odd moduli ($8 \le k \le 5{,}000$), combining
+Bruck--Ryser--Chowla, Mann's $\mathbb{Q}(\zeta_r)$ test, Hall's first
+multiplier theorem, and the local prime-power orbit bound
+$|M_A \bmod r^e| \le k$ eliminates $95.25\%$ of $\lambda = 3$ candidates
+($m \le 8.33 \times 10^6$) and $94.08\%$ of $\lambda = 4$ candidates
+($m \le 6.25 \times 10^6$).
+\end{theorem}
+
+\begin{theorem}[Universal Cyclotomic Obstruction for Exact $E_\delta \equiv 0$ Bases in Any Real Subfield $K \subset \mathbb{Q}(\zeta_p)^+$ and Cubic/Quintic Classification]
+\label{thm:real_subfield_cubic_3spec}
+Let $p$ be an odd prime, let $G_K \le \F_p^\times$ be a subgroup of index
+$e \mid \frac{p-1}{2}$ (so $-1 \in G_K$ and $K := \mathbb{Q}(\zeta_p)^{G_K} \subset \mathbb{Q}(\zeta_p)^+$),
+and let $A \subset \F_p$ ($|A| = k$) satisfy $\delta_A(h) = 3 + \1_{D_4}(h)$
+for all $h \ne 0$ with $D_4 = -D_4$ invariant under $G_K$. Put
+$\beta := \alpha\overline{\alpha} = k - 3 + \sum_{h\in D_4}\zeta_p^h \in \mathcal{O}_K$
+and $N_K := N_{K/\mathbb{Q}}(\beta) \in \Z_{>0}$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] For every prime $q \mid N_K$ ($q \ne p$) with
+  $\operatorname{ord}_p(q)$ even, $-1 \in \langle q \rangle \cap G_K$ forces
+  $v_Q(\beta)$ even for every prime $Q \mid q$ of $K$, hence
+  $v_q(N_K) = \sum_{Q \mid q} f(Q/q)\,v_Q(\beta)$ must be even.
+\item[\textup{(b)}] Otherwise, a translate of $A$ is invariant under the
+  unique subgroup $H_{\mathrm{mul}} \le G_K$ of order
+  $d_{\mathrm{true}} := \gcd(\{|G_K|\} \cup \{\operatorname{ord}_p(q) : q \mid N_K,\; q \ne p,\; \operatorname{ord}_p(q)\text{ odd}\})$,
+  forcing $k \equiv 0 \text{ or } 1 \pmod{d_{\mathrm{true}}}$,
+  $\max_{h\ne 0}\delta_{H_{\mathrm{mul}}}(h) \le 4$, and $d_{\mathrm{true}}$ odd
+  for $1 \le r_A \le 7$, $k \ge 8$.
+\item[\textup{(c)}] \emph{(Cubic $3$-spectrum and quintic $5$-spectrum classifications):}
+  For $D_4 = C_0^{(3)} = (\F_p^\times)^3$ ($\mu = 10/3$, $p \le 7.50\times 10^6$,
+  $211$ primes), $209/211$ are killed algebraically and $p = 127$ is eliminated
+  exhaustively, leaving zero bases in $(0, 194{,}166]$ and eliminating
+  $210/211$ ($99.53\%$). For $D_4 = \F_p^\times \setminus C_0^{(3)}$
+  ($\mu = 11/3$, $p \le 6.82\times 10^6$, $264$ primes), $258/264$ are killed
+  algebraically and $p \in \{31, 4027, 20551\}$ exhaustively, leaving $p = 37$
+  ($k = 12$, $r_A \in [2, 7]$) as the unique basis in $(0, 524{,}286]$ and
+  eliminating $261/263$ ($99.24\%$) above $p = 37$. At quintic degree $e = 5$
+  ($p \equiv 1 \pmod{10}$, $p \le 60{,}000$), $D_4 = C_0^{(5)}$ ($\mu = 3.2$)
+  is $8/8 = 100\%$ eliminated, and $D_4 = \F_p^\times \setminus C_0^{(5)}$
+  ($\mu = 3.8$) is $14/15$ ($93.33\%$) eliminated (zero bases in $(0, 4620]$,
+  leaving only $p = 4621$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Anti-Structure, Cyclic Run Fragmentation, and Bohr/Subgroup Delocalization]
+\label{thm:anti_structure_delocalization}
+Let $m \ge 5$ be odd and let $A \subset \Z/m\Z$ ($|A| = k$) satisfy
+$1 \le r_A(n) \le 7$ for all $n$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Absolute AP and small-doubling ceilings):}
+  Every proper arithmetic progression $P \subseteq A$ has length $L \le 7$.
+  Every subset $S \subseteq A$ satisfies $|S + S| \ge |S|^2/7$; consequently
+  $|S + S| \le K|S| \implies |S| \le 7K$, and by the Ruzsa triangle inequality
+  combined with Theorem~\ref{thm:identity},
+  $|S - S| \le K|S| \implies |S| \le \min(7K^2,\; 4K + 1 + (12Kk)^{1/3})$.
+\item[\textup{(b)}] \emph{(Global cyclic run fragmentation):}
+  For every dilation $d \in (\Z/m\Z)^\times$, the number $r_d(A)$ of maximal
+  cyclic intervals (runs) of $d\cdot A$ satisfies
+  $r_d(A) \ge k - \frac{7 + \sqrt{24k - 23}}{2} = (1 - o(1))k$.
+\item[\textup{(c)}] \emph{(Universal macroscopic delocalization):}
+  For every subset $B \subset \Z/m\Z$ with $D := |(B - B)\setminus\{0\}| \ge 1$,
+  \[
+    |A \cap B|\bigl(|A \cap B| - 1\bigr)
+    \;\le\; \frac{7}{2} D + \sqrt{\frac{1}{4} D^2 + 12(k - 1) D}
+    \;<\; 4 D + \sqrt{12(k - 1) D}.
+  \]
+  In particular, every coset $x + H$ of a proper additive subgroup
+  $H \le \Z/m\Z$ of index $d \ge 3$ obeys
+  $|A \cap (x + H)|/k \le \frac{2}{\sqrt{3d}} + O(m^{-1/4}) \le \frac{2}{3} + O(m^{-1/4})$
+  (beating the $\sqrt{6/d}/\sqrt{3}$ ceiling from $r_A \le 7$ alone), and no
+  Bohr set $B(\Gamma, \varepsilon)$ of dimension $d$ and size $o(2^{-d}m)$ can
+  capture a positive fraction of $A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Fej\'er--Dirac Fourier Ceiling ($5.31\times$ over Corollary~\ref{cor:E2}) and Forced Corner Fourier-Uniformity]
+\label{thm:fejer_dirac_fourier_ceiling}
+Let $m \ge 5$ be odd and let $A \subset \Z/m\Z$ ($|A| = k$, $\mu = k^2/m \in [3, 4]$)
+satisfy $1 \le r_A \le 7$, with $t_4 := |D_4|$ and
+$E_{\mathrm{err}} := (k - 3) + \|E_\delta\|_1 \le 7k - 9$. For every
+$\xi \in \{1, \dots, m-1\}$ of additive order $d := m/\gcd(\xi, m) \ge 3$ and
+every integer $1 \le R \le d - 1$, applying the discrete Dirac kernel on
+$\Z/d\Z$, the Fej\'er kernel $K_R(\phi)$, and the antisymmetric Fej\'er kernel
+$K_R(\phi) - K_R(\phi + \pi)$ to $\1_{D_4}$ together with
+$\widehat{\1_{D_4}}(r\xi) = |\widehat{\1_A}(r\xi)|^2 - (k-3) - \widehat{E_\delta}(r\xi) \ge -E_{\mathrm{err}}$
+yields the exact finite-$m$ bounds
+\begin{align*}
+  |\widehat{\1_A}(\xi)|^2 &\;\le\; \frac{1}{2}\bigl(m - d - t_4 + (d - 1)E_{\mathrm{err}}\bigr),\\
+  |\widehat{\1_A}(\xi)|^2 &\;\le\; \frac{R+1}{2R}\bigl(m - t_4 - (R + 1) + R\,E_{\mathrm{err}}\bigr),\\
+  |\widehat{\1_A}(\xi)|^2 &\;\le\; \frac{R+1}{4R}\!\left(m - (R + 1) + 4E_{\mathrm{err}}\sum_{\substack{1 \le r \le R \\ r\text{ odd}}}\!\left(1 - \frac{r}{R+1}\right)\right).
+\end{align*}
+Consequently:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(All nonzero frequencies in arbitrary odd $m$ and forced corner uniformity):}
+  Uniformly over all $\xi \in \{1, \dots, m - 1\}$,
+  $|\widehat{\1_A}(\xi)|^2/m \le \min(\mu - 3,\; \frac{4-\mu}{2}) + O(m^{-1/4}) \le \frac{1}{3} + O(m^{-1/4})$
+  (and $\le \frac{d}{4(d-1)} + O(d\,k/m)$ for every $d \ge 5$). In particular,
+  $\max_{\xi \ne 0}|\widehat{\1_A}(\xi)|/k \to 0$ automatically at both corners
+  $\mu \to 3^+$ and $\mu \to 4^-$.
+\item[\textup{(b)}] \emph{(High-order frequencies, including all $\xi \ne 0$ in primes and all units in composites):}
+  Whenever $d \gg m^{1/4}$, combining with the arc bound
+  $\widehat{\1_{D_4}}(\xi) \le \frac{\sin(\pi(t_4+1)/m)}{\sin(\pi/m)} - 1$ gives
+  \[
+    \frac{|\widehat{\1_A}(\xi)|^2}{m}
+    \;\le\; \min\!\left(\frac{\sin(\pi(\mu - 3))}{\pi},\;\; \frac{1}{4},\;\; \frac{4 - \mu}{2}\right) + O(m^{-1/4}),
+  \]
+  yielding (certified at $60$~dps at $\mu_1 := 3 + \frac{\arcsin(\pi/4)}{\pi} \approx 3.28754$)
+  $\max_{\gcd(\xi,m)=1} |\widehat{\1_A}(\xi)|/k \le \frac{1}{2\sqrt{\mu_1}} + o(1) < 0.275762$
+  ($-56.84\%$ over Corollary~\ref{cor:E2}) and
+  $\max_{\gcd(\xi,m)=1} Z_{A,\xi}/\sqrt{m} \le \frac{1}{4\sqrt{\mu_1}} + o(1) < 0.137881$
+  ($5.309\times$ sharper than $\sqrt{3}-1$ from Corollary~\ref{cor:E2}).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Forced Quasirandomness of $S_6^*$, $3$-AP Floor, Hoffman Bound on $\mathrm{Cay}(\Z/m\Z, D_4)$, and Sharpness of Fej\'er on {$[3.5, 4]$}]
+\label{cor:s6_quasirandom_hoffman}
+Under the hypotheses of Theorem~\ref{thm:fejer_dirac_fourier_ceiling}, set
+$p^* := (\mu-2)/4$ and $B(\mu) := \min(\frac{\sin(\pi(\mu-3))}{\pi}, \frac{1}{4}, \frac{4-\mu}{2})$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Forced $S_6^*$ Fourier quasirandomness and $3$-AP floor):}
+  For all $\xi$ of order $d \gg m^{1/4}$,
+  $|\widehat{\1_{S_6^*}}(\xi)|/m \le \frac{1}{4}B(\mu) + O(m^{-1/4}) \le \frac{1}{16} + O(m^{-1/4})$
+  (and $\le \min(\frac{\mu-3}{4}, \frac{4-\mu}{8}) + O(m^{-1/4}) \le \frac{1}{12} + O(m^{-1/4})$
+  for all $\xi \ne 0$), forcing uniform Chung--Graham--Wilson quasirandomness
+  $\max_{\xi \ne 0}|\widehat{\1_{S_6^*}}(\xi)| = o(m)$ at both corners
+  $\mu \to 3^+, 4^-$. For prime $p$, $S_6^*$ contains at least
+  $\bigl((p^*)^3 - \frac{p^*(1-p^*)}{4}B(\mu)\bigr)p^2 - O(p^{7/4}) \ge (0.0153886 - o(1))p^2$
+  three-term arithmetic progressions across all $\mu \in [3, 4]$ (certified at $60$~dps).
+\item[\textup{(b)}] \emph{(Hoffman independence bound on $\mathrm{Cay}(\Z/m\Z, D_4)$):}
+  Since $\lambda_{\min}(\mathrm{Cay}(\Z/m\Z, D_4)) \ge -E_{\mathrm{err}} \ge -(7k-9)$,
+  Hoffman's ratio bound gives unconditionally
+  $\alpha(\mathrm{Cay}(\Z/m\Z, D_4)) = \omega(\mathrm{Cay}(\Z/m\Z, D_3)) \le \frac{m E_{\mathrm{err}}}{|D_4| + E_{\mathrm{err}}} \le \frac{7\sqrt{\mu}}{\mu-3}\sqrt{m} + O(1)$
+  and chromatic number $\chi(\mathrm{Cay}(\Z/m\Z, D_4)) = \Omega(\sqrt{m})$.
+\item[\textup{(c)}] \emph{(Continuous sharpness on $[3.5, 4]$):}
+  The probability density $\nu_*(\theta) := 1 + \sqrt{\frac{2(4-\mu)}{\mu}}\cos\theta \ge 0$
+  on $\mathbb{T}$ satisfies $\mu(\nu_* \star \nu_*)(\phi) = \mu + (4-\mu)\cos\phi \in [3, 4]$
+  and attains $\mu|\hat\nu_*(1)|^2 = \frac{4-\mu}{2}$ identically on $[3.5, 4]$.
+\end{enumerate}
 \end{corollary}
 
 \section{Reproducibility}\label{sec:repro}
