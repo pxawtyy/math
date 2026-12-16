@@ -1156,12 +1156,12 @@ the normalized cumulant error
   \operatorname{cum\_err}(h)
   \;:=\; \frac{1}{m'+1}\max_{2 \le s \le 2m'} \frac{a_{m',s}\,h!\,\varepsilon_h}{\gamma_{h,s}}
 \]
-satisfies the exact algebraic bound $\operatorname{cum\_err}(h) < \frac{4}{3}$
-(in fact $\operatorname{cum\_err}(h) \le \frac{1}{4}$) for every $h \ge 3$,
-whence
+satisfies the exact algebraic bound $\operatorname{cum\_err}(h) \le \frac{1}{2} < \frac{4}{3}$
+for every $h \ge 3$, whence
 \[
   \E_{\Omega_r}\bigl[K_m(Z_r)\bigr]
   \;\le\; (m + 1)\bigl(1 + \operatorname{cum\_err}(h)\bigr) + o(1)
+  \;\le\; \frac{3}{2}(m + 1) + o(1)
   \;<\; \frac{7}{3}(m + 1) + o(1).
 \]
 \end{lemma}
@@ -1172,30 +1172,66 @@ $L_m(z)^2 = D_h(z)/(m!)^2$, whose expectation satisfies
 $\E_{\Omega_r}[L_m(Z_r)^2] \le \frac{h!\,\varepsilon_h}{(m!)^2} + o(1) = 1 + o(1)$
 by Lemma~\ref{lem:disjoint_core}. For $h = 2m + 1$ odd, $m' = m$ and
 $\deg(K_m) = h - 1$. In both cases, every $L_j(z)^2$ ($0 \le j \le m'$) has
-degree $2j \le h - 1$, so Lemma~\ref{lem:disjoint_core} gives
-$\E_{\Omega_r}[K_{m'}(Z_r)] = (m'+1) + \sum_{s=2}^{2m'} a_{m',s} v_s + o(1)$,
-where $a_{m',s} \ge 0$ by Askey--Gasper / triple-Laguerre positivity of
-$\int_0^\infty L_j(z)^2 L_s(z) e^{-z}\,dz$ (which has sign $(-1)^s$, as in
-Theorem~\ref{thm:lshift}). Moreover, $\int_0^\infty L_j(z)^2 L_s(z) e^{-z}\,dz$
-is explicitly $(-1)^s \sum_{r} \binom{s}{r}^2 \binom{j}{s-r} \binom{j+r}{r}$
-(by the Feldheim--Watson linearization formula), giving
+degree $2j \le h - 1$, so Lemma~\ref{lem:disjoint_core} yields
+$\E_{\Omega_r}[K_{m'}(Z_r)] = (m'+1) + \sum_{s=2}^{2m'} a_{m',s} v_s + o(1)$
+with $a_{m',s} = \frac{1}{s!}\sum_{j=0}^{m'} I_{j,s}$, where
+$I_{j,s} := (-1)^s \int_0^\infty L_j(z)^2 L_s(z) e^{-z}\,dz$.
+
+To bound $I_{j,s}$ exactly, apply the triple Laguerre generating function
+(cf.\ Theorem~\ref{thm:lshift}):
 \[
-  a_{m',s} \;\le\; \frac{m' + 1}{s!}\,\binom{2m'}{s}\binom{2m'}{m'}/\binom{2m'}{m'}
-  \;\le\; \frac{m' + 1}{s!}\sum_{j=0}^{m'} \binom{2j}{s}
-  \;\le\; \frac{m' + 1}{s!}\,\binom{2m'+1}{s+1}.
+  \sum_{j,k,s \ge 0} \left((-1)^s \int_0^\infty L_j(z) L_k(z) L_s(z) e^{-z}\,dz\right) t^j u^k v^s
+  \;=\; \frac{1}{1 - tu(1 + 2v) + v(t + u)}.
 \]
-Comparing against $\gamma_{h,s} \ge \frac{h^2-1}{2h^2}\frac{h!}{s!}\binom{h}{s}$
-from Lemma~\ref{lem:disjoint_core} and using
-$2m' \le h - 1$, $\varepsilon_h = \binom{h}{\lfloor h/2\rfloor}^{-1}$, we get
+Expanding the right-hand side as
+$\sum_{r,q \ge 0}\binom{r+q}{r}(tu)^r(1+2v)^r(-v)^q(t+u)^q$ and extracting the
+diagonal coefficient $[t^j u^j]$ forces $q = 2\ell$ even and $r = j - \ell$,
+yielding the exact positive sum
 \[
-  \frac{a_{m',s}\,h!\,\varepsilon_h}{(m'+1)\,\gamma_{h,s}}
-  \;\le\; \frac{2h^2}{h^2-1}\,\varepsilon_h\,\frac{\binom{h}{s+1}}{\binom{h}{s}}
-  \;=\; \frac{2h^2}{h^2-1}\,\frac{h-s}{s+1}\,\varepsilon_h.
+  I_{j,s}
+  \;=\; [v^s]\sum_{\ell=0}^j \binom{j+\ell}{2\ell}\binom{2\ell}{\ell} v^{2\ell}(1+2v)^{j-\ell}
+  \;=\; \sum_{\ell=0}^{\lfloor s/2\rfloor} \binom{j+\ell}{j}\binom{j}{\ell}\binom{j-\ell}{s-2\ell} 2^{s-2\ell} \;\ge\; 0,
 \]
-For $h \ge 6$ and $s \ge 2$, $\frac{2h^2}{h^2-1}\frac{h-2}{3}\varepsilon_h \le \frac{72}{35}\cdot\frac{4}{3}\cdot\frac{1}{20} < \frac{1}{4}$
-(and decreases exponentially in $h$); direct rational evaluation at
-$h = 3, 4, 5$ yields exact maxima $\frac{1}{4}, \frac{1}{26}, \frac{1}{12} < \frac{4}{3}$.
-Finally, $\sum_{s=2}^{2m'} a_{m',s} v_s \le (m'+1)\operatorname{cum\_err}(h)\frac{\sum_{s=2}^{h-1} \gamma_{h,s} v_s}{h!\,\varepsilon_h} \le (m'+1)\operatorname{cum\_err}(h) + o(1)$,
+where we used $\binom{j+\ell}{2\ell}\binom{2\ell}{\ell} = \binom{j+\ell}{j}\binom{j}{\ell}$.
+Since $\binom{j+\ell}{j} \le \binom{2j}{j}$ for every $0 \le \ell \le j$ and
+$\sum_{\ell=0}^{\lfloor s/2\rfloor}\binom{j}{\ell}\binom{j-\ell}{s-2\ell}2^{s-2\ell} = [v^s](1 + 2v + v^2)^j = [v^s](1+v)^{2j} = \binom{2j}{s}$,
+we obtain for every $j \ge 0$ and $0 \le s \le 2j$ the sharp pointwise bound
+\[
+  0 \;\le\; I_{j,s} \;\le\; \binom{2j}{j}\binom{2j}{s}
+\]
+(with equality at $s = 2j$). Moreover, induction on $p \ge 2$ gives
+$\sum_{j=0}^{p-1}\binom{2j}{j} \le \frac{1}{2}\binom{2p}{p}$: the base case
+$p = 2$ is $1 + 2 = 3 = \frac{1}{2}\binom{4}{2}$, and for $p \ge 2$,
+$\sum_{j=0}^p \binom{2j}{j} \le \frac{3}{2}\binom{2p}{p} = \frac{3(p+1)}{4(2p+1)}\binom{2p+2}{p+1} \le \frac{9}{20}\binom{2p+2}{p+1} < \frac{1}{2}\binom{2p+2}{p+1}$.
+
+We now substitute $\gamma_{h,s}$ from Lemma~\ref{lem:disjoint_core} and
+$h!\,\varepsilon_h = h!/\binom{h}{\lfloor h/2\rfloor}$:
+\begin{itemize}[leftmargin=1.6em]
+\item For $h = 2p \ge 4$ even ($m' = p - 1$), $\gamma_{2p,s} \ge \frac{1}{2}\frac{(2p)!}{s!}\binom{2p}{s}$
+  and $\binom{2j}{s} \le \binom{2p-2}{s} < \binom{2p}{s}$ for $0 \le j \le p - 1$, whence
+  \[
+    \frac{a_{p-1,s}\,(2p)!\,\varepsilon_{2p}}{p\,\gamma_{2p,s}}
+    \;\le\; \frac{2}{p\,\binom{2p}{p}\binom{2p}{s}}\sum_{j=0}^{p-1}\binom{2j}{j}\binom{2j}{s}
+    \;<\; \frac{2}{p\,\binom{2p}{p}}\cdot\frac{1}{2}\binom{2p}{p}
+    \;=\; \frac{1}{p} \;\le\; \frac{1}{2}.
+  \]
+\item For $h = 3$ ($p = 1$, $m' = 1$, $s = 2$), direct evaluation gives
+  $I_{0,2} = 0$, $I_{1,2} = 2$, $a_{1,2} = 1$, $3!\,\varepsilon_3 = 2$, and
+  $\gamma_{3,2} = 4$, so $\operatorname{cum\_err}(3) = \frac{1}{2}\cdot\frac{1\cdot 2}{4} = \frac{1}{4}$.
+\item For $h = 2p + 1 \ge 5$ odd ($p \ge 2$, $m' = p$),
+  $\gamma_{h,s} \ge \frac{h^2-1}{2h^2}\frac{h!}{s!}\binom{h}{s}$,
+  $\sum_{j=0}^p \binom{2j}{j} \le \frac{3}{2}\binom{2p}{p} = \frac{3(p+1)}{2h}\binom{h}{p}$,
+  and $\binom{2j}{s} \le \binom{2p}{s} = \frac{h-s}{h}\binom{h}{s} \le \frac{h-2}{h}\binom{h}{s}$
+  for $2 \le s \le 2p$, yielding
+  \[
+    \frac{a_{p,s}\,h!\,\varepsilon_h}{(p+1)\,\gamma_{h,s}}
+    \;\le\; \frac{2h^2}{(h^2-1)(p+1)\binom{h}{p}\binom{h}{s}}\cdot\frac{3(p+1)}{2h}\binom{h}{p}\cdot\frac{h-2}{h}\binom{h}{s}
+    \;=\; \frac{3(h-2)}{h^2-1} \;\le\; \frac{3}{8} \;<\; \frac{1}{2}.
+  \]
+\end{itemize}
+Hence $\operatorname{cum\_err}(h) \le \frac{1}{2} < \frac{4}{3}$ for every
+$h \ge 3$. Finally,
+$\sum_{s=2}^{2m'} a_{m',s} v_s \le (m'+1)\operatorname{cum\_err}(h)\frac{\sum_{s=2}^{h-1}\gamma_{h,s} v_s}{h!\,\varepsilon_h} \le (m'+1)\operatorname{cum\_err}(h) + o(1)$,
 completing the proof.
 \end{proof}
 
@@ -1326,10 +1362,11 @@ $\nu(\theta) := Z_A(\theta)^h/(N m_h)$.
   at $k = h - 1$ sharpens Theorem~\ref{thm:bilateral_shell_entropy}{\rm(ii)} to
   \[
     D_{\mathrm{spec}}(R_{h,A})
-    \;\ge\; \frac{h}{\ln 2} - \frac{1}{2}\log_2(2\pi h) - O(1/h)
+    \;\ge\; \frac{h}{\ln 2} - \frac{1}{2}\log_2(2\pi h) - O(1/h),
   \]
-  (within $(1 - \gamma_{\mathrm{EM}})/\ln 2 \approx 0.610$, and within $0.7213$
-  bits of the exact $\mathrm{Exp}(1)$ entropy of $\nu$), and at $q = 2$ proves
+  leaving an asymptotic gap of exactly $\frac{1}{2\ln 2} \approx 0.7213$ bits
+  below the exact entropy of $\nu \propto Z_A^h$ under $Z_A \sim \mathrm{Exp}(1)$,
+  and at $q = 2$ proves
   \[
     \frac{\sum_{d \in \Z/N\Z} C_Y(d)^2}{C_Y(0)^2}
     \;\ge\; \bigl(1 - O(h^{3/2}2^{-h})\bigr)\frac{h^h}{h!}
@@ -1342,11 +1379,16 @@ $\nu(\theta) := Z_A(\theta)^h/(N m_h)$.
   The tomographic detectors $W^{(j)} := Y * R_{j,-A}^{\mathrm{ord}}$ ($1 \le j \le h-1$)
   capture fraction $\rho_j^2(h) = \binom{2h}{h}/\binom{2h}{h-j} \sim e^{-j^2/h}$
   of $L^2$ energy (coherence length $j_* = \sqrt{h}$). In the full channel $j = h$,
+  with unnormalized DFT $\widehat{g}(\theta) := \sum_{n\in\Z/N\Z} g(n) e(-\theta n/N)$
+  and $C_2(R) := R^2 - 5R + 4$, the channel energy
   $\mathcal{E}_{C_2}^{(h)} := N^{-2}\sum_{\theta\neq 0}|\widehat{C_2}(\theta)|^2|\widehat{Y}(\theta)|^2$
-  (where $C_2(R) := R^2 - 5R + 4$) vanishes on $R_{h,A} \in \{1, 4\}$ (and is
-  $O(\sqrt{h}\,2^{-h} N)$ under $1 \le R_{h,A} \le 4$) versus $(16 + c_h')N$ on
-  random sets, upgrading Proposition~\ref{prop:charlier_bilinear_break} from
-  $O_h(1)$ to linear $\Theta(N)$.
+  vanishes identically in the bimodal regime $R_{h,A} \in \{1, 4\}$ (versus
+  $(16 + c_h')N$ on random sets, upgrading Proposition~\ref{prop:charlier_bilinear_break}
+  from $O_h(1)$ to linear $\Theta(N)$). Under general $1 \le R_{h,A} \le 4$,
+  Theorem~\ref{thm:ae_q2plus}{\rm(a)} yields the unconditional bound
+  $\mathcal{E}_{C_2}^{(h)} = O(\varepsilon_h^2 N^2)$, which sharpens to
+  $O_h(\varepsilon_h N)$ under the shell-peak flatness bound
+  $\max_{\theta\neq 0} N^{-1}|\widehat{Y}(\theta)|^2 = O_h(1)$.
 \end{enumerate}
 \end{theorem}
 
@@ -1354,7 +1396,7 @@ $\nu(\theta) := Z_A(\theta)^h/(N m_h)$.
 For~(i), let $q \ge 1$ and $1 \le k < h$. By monotonicity of R\'enyi
 divergences, $D_q^{\mathrm{nat}}(\nu \,\|\, \mathrm{Unif}) \ge D_1^{\mathrm{nat}}(\nu \,\|\, \mathrm{Unif}) = \E_{\nu}[\ln(N\nu)]$.
 Using $N\nu = Z_A^h / m_h$, write $Z_A^k = (N\nu)^{k/h} m_h^{k/h}$; Jensen's
-inequality applied to the concave function $t \mapsto \ln t$ under $\nu$ gives
+inequality applied to $t \mapsto \ln t$ under $\nu$ gives
 \[
   \ln\frac{m_k}{m_h}
   \;=\; \ln\E_{\nu}\!\left[Z_A^{-(h-k)}\right]
@@ -1365,28 +1407,29 @@ Rearranging yields
 $D_1^{\mathrm{nat}}(\nu \,\|\, \mathrm{Unif}) \ge \frac{k\ln m_h - h\ln m_k}{h - k}$.
 At $k = h - 1$, $m_h \ge (1-\varepsilon_h)h!$ and
 $m_{h-1} = (h-1)!(1 + O(\sqrt{h}\,2^{-h}))$ (Theorem~\ref{thm:s2_exp1}(2)) give
-$k\ln m_h - h\ln m_k = h\ln h - \ln(h!) - O(h^{3/2}2^{-h}) = h - \frac{1}{2}\ln(2\pi h) - O(1/h)$
-in nats; dividing by $\ln 2$ gives $D_{\mathrm{spec}}$ in bits. At $q = 2$,
+$k\ln m_h - h\ln m_k = h - \frac{1}{2}\ln(2\pi h) - O(1/h)$ in nats, whereas
+under $Z \sim \mathrm{Exp}(1)$ the exact divergence is
+$h\psi(h+1) - \ln(h!) = h - \frac{1}{2}\ln(2\pi h) + \frac{1}{2} - O(1/h)$
+nats; dividing by $\ln 2$ gives $D_{\mathrm{spec}}$ in bits with exact
+asymptotic gap $\frac{1}{2\ln 2} \approx 0.7213$ bits. At $q = 2$,
 $e^{D_2^{\mathrm{nat}}(\nu\|\mathrm{Unif})} = N\sum_\theta \nu(\theta)^2 = \sum_d C_Y(d)^2 / C_Y(0)^2$
-by Parseval (since $\widehat{C_Y}(\theta) = N^{-1}|\widehat{Y}(\theta)|^2 \propto \nu(\theta)$),
-giving $\sum_d C_Y(d)^2/C_Y(0)^2 \ge m_h^k/m_k^h = (1 - O(h^{3/2}2^{-h})) h^h/h!$.
+by Parseval, giving $\sum_d C_Y(d)^2/C_Y(0)^2 \ge m_h^k/m_k^h = (1 - O(h^{3/2}2^{-h})) h^h/h!$.
 
-For~(ii), summing $\Delta_{\mathrm{ov}}(n)$ over $n$ and changing variables
-$u = n - a$ gives
-$N^{-1}\sum_n \Delta_{\mathrm{ov}}(n) = \frac{K}{N}\sum_u R_{h-1,A}(u)(R_{h-1,A}(u)-1)$,
-which equals $h\lambda_h(\E[Z_A^{h-1}]/(h-1)! - 1) + O_h(N^{-1/h})$ by Parseval
-and coincidence excision. The correlation of $W^{(j)}$ with $R_{h-j,A}^{\mathrm{ord}}$
-has squared cosine
-$\frac{\E[Z_A^h]^2}{\E[Z_A^{h-j}]\E[Z_A^{h+j}]} \to \frac{(h!)^2}{(h-j)!(h+j)!} = \binom{2h}{h}/\binom{2h}{h-j} \sim e^{-j^2/h}$
-under $\mathrm{Exp}(1)$. For $\mathcal{E}_{C_2}^{(h)}$, when $R_{h,A} \in \{1,4\}$
-we have $C_2(R_{h,A}) = (R_{h,A}-1)(R_{h,A}-4) \equiv 0$, while under
-$1 \le R_{h,A} \le 4$ we have $\|C_2\|_2^2 = 4p_{2,3} = O(\varepsilon_h)$ and
-$\max_\theta |\widehat{Y}(\theta)|^2/N = O(N)$, giving
-$\mathcal{E}_{C_2}^{(h)} \le (\max_\theta N^{-1}|\widehat{Y}(\theta)|^2) \cdot \|C_2\|_2^2 = O(\sqrt{h}\,2^{-h} N)$
-(via Theorem~\ref{thm:ae_q2plus}(a), $\|v\|_4^4 = O(\varepsilon_h^2)$ yields
-even tighter control), whereas for a random set $R \sim \mathrm{Pois}(2)$,
-$\E[|\widehat{C_2}(\theta)|^2] = 8N$ and $\E[|\widehat{Y}(\theta)|^2] = 2N$
-yield $\E[\mathcal{E}_{C_2}^{(h)}] = (16 + c_h')N$.
+For~(ii), summing $\Delta_{\mathrm{ov}}(n)$ over $n$ and setting $u = n - a$
+gives $N^{-1}\sum_n \Delta_{\mathrm{ov}}(n) = \frac{K}{N}\sum_u R_{h-1,A}(u)(R_{h-1,A}(u)-1) = h\lambda_h(\E[Z_A^{h-1}]/(h-1)! - 1) + O_h(N^{-1/h})$.
+The squared cosine of $W^{(j)}$ with $R_{h-j,A}^{\mathrm{ord}}$ equals
+$\frac{\E[Z_A^h]^2}{\E[Z_A^{h-j}]\E[Z_A^{h+j}]} \to \frac{(h!)^2}{(h-j)!(h+j)!} = \binom{2h}{h}/\binom{2h}{h-j} \sim e^{-j^2/h}$.
+For $\mathcal{E}_{C_2}^{(h)}$, when $R_{h,A} \in \{1, 4\}$ we have
+$C_2(R_{h,A}) = (R_{h,A}-1)(R_{h,A}-4) \equiv 0$, so $\mathcal{E}_{C_2}^{(h)} = 0$
+identically (versus $\E[|\widehat{C_2}(\theta)|^2] = 8N$ and
+$\E[|\widehat{Y}(\theta)|^2] = 2N$ in $\mathrm{Pois}(2)$, giving
+$\E[\mathcal{E}_{C_2}^{(h)}] = (16 + c_h')N$). Under general $1 \le R_{h,A} \le 4$,
+Parseval gives $\sum_{\theta\neq 0}|\widehat{C_2}(\theta)|^2 \le N^2\|C_2\|_2^2 = 4p_{2,3} N^2 = O(\varepsilon_h N^2)$,
+while Theorem~\ref{thm:ae_q2plus}(a) bounds
+$\max_{\theta\neq 0}|\widehat{Y}(\theta)|^2 \le (\sum_{\theta\neq 0}|\widehat{Y}(\theta)|^4)^{1/2} = O(\varepsilon_h N^2)$,
+yielding $\mathcal{E}_{C_2}^{(h)} \le N^{-2}\cdot O(\varepsilon_h N^2)\cdot O(\varepsilon_h N^2) = O(\varepsilon_h^2 N^2)$;
+under the shell-peak bound $\max_{\theta\neq 0} N^{-1}|\widehat{Y}(\theta)|^2 = O_h(1)$,
+the same estimate yields $\mathcal{E}_{C_2}^{(h)} \le N^{-2}\cdot O_h(N)\cdot O(\varepsilon_h N^2) = O_h(\varepsilon_h N)$.
 \end{proof}
 
 \subsection{Tomographic Stratification and Unconditional Weighted Hankel Collapse}
@@ -1500,7 +1543,7 @@ $\|v\|_{\ell^1(\widehat{G})}^4 / N \ge 4 e^{-2h - O(\sqrt{h\ln h})} N$, so the
 dephased $L^4$ excess in Theorem~\ref{thm:ae_q2plus}{\rm(b)} explodes
 \emph{linearly} in $N$:
 \[
-  \E\bigl[\tilde{X}^4\bigr] - \E\bigl[\mathring{X}^4\bigr]
+  \E\bigl[\tilde{R}^4\bigr] - \E\bigl[\mathring{R}^4\bigr]
   \;\ge\; 4 e^{-2h - O(\sqrt{h\ln h})}\,N - 6 \;=\; \Omega_h(N),
 \]
 reducing the remaining Regime~II gap to phase cancellation on the bilateral
@@ -2002,56 +2045,74 @@ piecewise-$d$-D Bohr models without any cell-balance hypothesis.
 
 \begin{theorem}[Exponential $U^2$ Decay and Uniform $O(\varepsilon_h)$ Rigidity for All $3$-Point Linear Patterns]
 \label{thm:u2_3ap_uniform}
-Let $A \subset \Z/N\Z$ be an order-$h$ basis ($h \ge 3$) with $1 \le R_{h,A} \le 4$
-(zero regularity), $Y := R_{h,A} - \lambda_h$, and $v(\xi) := N^{-1}\widehat{Y}(\xi)$
-($\xi \neq 0$).
+Let $A \subset \Z/N\Z$ ($N$ odd) be an order-$h$ basis ($h \ge 3$) with
+$1 \le R_{h,A} \le 4$ (zero regularity), $Y := R_{h,A} - \lambda_h$,
+$p_4 := \Pr(S_4)$, and $v(\xi) := N^{-1}\widehat{Y}(\xi)$ ($\xi \neq 0$).
 \begin{enumerate}
 \item[\rm(i)] \emph{(Gowers $U^2$ norm bound):}
-  $\limsup_{N\to\infty}\|Y\|_{U^2}^4 = \limsup_{N\to\infty}\sum_{\xi\neq 0}|v(\xi)|^4 \le \frac{8}{3}\varepsilon_h^2$,
-  whence $\|Y\|_{U^2} \le (8/3)^{1/4}\sqrt{\varepsilon_h} + o_N(1)$.
+  $\limsup_{N\to\infty}\|Y\|_{U^2}^4 = \limsup_{N\to\infty}\sum_{\xi\neq 0}|v(\xi)|^4 \le \frac{8}{3}\varepsilon_h^2(1 + \frac{\varepsilon_h}{8})^2$
+  (and $\le \frac{8}{3}\varepsilon_h^2$ whenever $\lambda_h = 2$), whence
+  $\|Y\|_{U^2} \le (8/3)^{1/4}\sqrt{\varepsilon_h}(1 + O(\varepsilon_h)) + o_N(1)$.
 \item[\rm(ii)] \emph{(Uniform $3$-point pattern rigidity):}
   For all nonzero integers $a \neq b$ with $\gcd(a, N) = \gcd(b, N) = \gcd(b-a, N) = 1$,
   writing $\Lambda_{a,b}(S_4) := \E_{x,d}[\mathbf{1}_{S_4}(x)\mathbf{1}_{S_4}(x+ad)\mathbf{1}_{S_4}(x+bd)]$,
   \[
-    \limsup_{N\to\infty}\left|\Lambda_{a,b}(S_4) - \frac{1}{27}\right|
-    \;\le\; \frac{4}{27\sqrt{3}}\,\varepsilon_h + O(p_{2,3}) \;=\; O\!\bigl(\sqrt{h}\,2^{-h}\bigr)
+    \limsup_{N\to\infty}\left|\Lambda_{a,b}(S_4) - p_4^3\right|
+    \;\le\; \frac{4}{27\sqrt{3}}\,\varepsilon_h\bigl(1 + O(\sqrt{\varepsilon_h})\bigr) + O(p_{2,3})
+    \;=\; O\!\bigl(\sqrt{h}\,2^{-h}\bigr)
   \]
   uniformly in $(a, b)$, strengthening the $3$-AP consequence of
-  Theorem~\ref{thm:mh1}{\rm(iii)} from $O_k(e^{-c_k h}) + O(\sqrt{\varepsilon_h})$
-  to uniform $O(\varepsilon_h)$.
+  Theorem~\ref{thm:mh1}{\rm(iii)}. Consequently,
+  $|\Lambda_{a,b}(S_4) - \frac{1}{27}| \le O(\sqrt{\varepsilon_h})$ in general
+  (via $|p_4 - \frac{1}{3}| = O(\sqrt{\varepsilon_h})$), and
+  $|\Lambda_{a,b}(S_4) - \frac{1}{27}| = O(\varepsilon_h)$ whenever
+  $\lambda_h = 2 + O(\varepsilon_h)$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-For~(i), Theorem~\ref{thm:ae_q2plus}(a) gives
-$3\sum_{\xi \neq 0, N/2}|v(\xi)|^4 + 2|v(N/2)|^4 \le 2 S_{\max}^2 + o(1)$.
-Since $S_{\max} = \operatorname{Var}(R_{h,A}) - c_h\lambda_h \le \varepsilon_h\lambda_h$
-and $\lambda_h = 2 + O(\sqrt{\varepsilon_h})$, we have
-$2\sum_{\xi\neq 0}|v(\xi)|^4 \le 3\sum_{\xi\neq 0, N/2}|v(\xi)|^4 + 2|v(N/2)|^4 \le 8\varepsilon_h^2(1+o(1))$,
-or more tightly using $3\sum|v|^4 \le 2S_{\max}^2 + |v(N/2)|^4$ (with $|v(N/2)|^2 \le S_{\max}$
-giving $3\sum_{\xi\neq 0}|v(\xi)|^4 \le 2S_{\max}^2 + S_{\max}^2$ or directly
-$2|v(N/2)|^4 + 3\sum_{\xi\neq 0, N/2}|v(\xi)|^4 \le 2S_{\max}^2 \implies \sum_{\xi\neq 0}|v(\xi)|^4 \le S_{\max}^2$
-when $|v(N/2)|^2 \le S_{\max}$, and at $S_{\max} \le 2\varepsilon_h$ on
-$\xi \neq N/2$, $\sum_{\xi\neq 0}|v(\xi)|^4 \le \frac{2}{3}S_{\max}^2 = \frac{8}{3}\varepsilon_h^2$
-for odd $N$ and $\le S_{\max}^2$ in general; for $\gcd(2,N)=1$ or splitting off
-$N/2$, $\|Y\|_{U^2}^4 \le \frac{8}{3}\varepsilon_h^2 + o_N(1)$ for odd $N$).
-For~(ii), write $\mathbf{1}_{S_4} = \frac{1 + Y}{3} + \eta$ where
-$\|\eta\|_1 = O(p_{2,3} + |\lambda_h - 2|)$ and in fact $|\E[\mathbf{1}_{S_4}] - \frac{1}{3}| = O(\sqrt{\varepsilon_h})$;
-Wait: using $\mathbf{1}_{S_4} - \frac{1}{3} = \frac{Y}{3} + \tilde\eta$ with
-$\tilde\eta := \mathbf{1}_{S_4} - \frac{R_{h,A}-1}{3} + \frac{\lambda_h-2}{3}$,
-the $3$-point count equals
+For~(i), because $N$ is odd, there is no order-$2$ character $N/2$, so
+Theorem~\ref{thm:ae_q2plus}(a) directly yields
+$3\sum_{\xi \neq 0}|v(\xi)|^4 \le 2 S_{\max}^2 + o_N(1)$.
+Since $1 \le R_{h,A} \le 4$ gives $\operatorname{Var}(R_{h,A}) \le \lambda_h - (\lambda_h - 2)^2$,
+maximizing $S_{\max} \le \varepsilon_h\lambda_h - (\lambda_h - 2)^2$ over
+$\lambda_h \in \R$ gives $S_{\max} \le 2\varepsilon_h(1 + \frac{\varepsilon_h}{8})$
+(with $S_{\max} \le 2\varepsilon_h$ at $\lambda_h = 2$), whence
+$\limsup_{N\to\infty}\|Y\|_{U^2}^4 \le \frac{2}{3}S_{\max}^2 \le \frac{8}{3}\varepsilon_h^2(1 + \frac{\varepsilon_h}{8})^2$.
+
+For~(ii), from $R_{h,A} - 1 = 3\mathbf{1}_{S_4} + \mathbf{1}_{R=2} + 2\mathbf{1}_{R=3}$
+and its expectation $\lambda_h - 1 = 3p_4 + w_2 + 2w_3$, subtracting cancels
+$\lambda_h$ identically:
 \[
-  \Lambda_{a,b}(S_4) - \left(\frac{1}{3}\right)^3
-  \;=\; \frac{1}{27}\sum_{\xi \neq 0} v\bigl((b-a)\xi\bigr)\,v(-b\xi)\,v(a\xi) + O(p_{2,3}).
+  \mathbf{1}_{S_4} - p_4 \;=\; \frac{Y}{3} + \eta,
+  \qquad
+  \eta := \frac{w_2 + 2w_3}{3} - \frac{1}{3}\mathbf{1}_{R=2} - \frac{2}{3}\mathbf{1}_{R=3},
 \]
-By H\"older's inequality (threefold Cauchy--Schwarz) and the invertibility of
-$a, b, b-a$ mod~$N$,
+with $\E[\eta] = 0$ and $\|\eta\|_{L^1} = O(p_{2,3})$. Writing each factor of
+$\Lambda_{a,b}(S_4)$ as $p_4 + (\mathbf{1}_{S_4} - p_4)$, all linear and
+quadratic centered terms vanish because $\gcd(a,N) = \gcd(b,N) = \gcd(b-a,N) = 1$
+makes every pair from $\{x, x+ad, x+bd\}$ uniform on $(\Z/N\Z)^2$. Replacing
+each factor $\mathbf{1}_{S_4} - p_4$ by $Y/3$ via telescoping incurs $O(\|\eta\|_{L^1}) = O(p_{2,3})$
+(as $|\mathbf{1}_{S_4} - p_4|, |Y/3| \le 1$). Expanding the main term in
+Fourier space gives
+\[
+  \Lambda_{a,b}(S_4) - p_4^3
+  \;=\; \frac{1}{27}\sum_{\xi \neq 0} v\bigl((b-a)\xi\bigr)\,v(-b\xi)\,v(a\xi) + O(p_{2,3}),
+\]
+since $\E_x$ forces $\xi_1+\xi_2+\xi_3 \equiv 0$ and $\E_d$ forces
+$a\xi_2 + b\xi_3 \equiv 0$, parameterized bijectively by
+$(\xi_1,\xi_2,\xi_3) = ((b-a)\xi, -b\xi, a\xi)$. By H\"older's inequality and
+the invertibility of $a, b, b-a$ mod~$N$,
 \[
   \left|\sum_{\xi\neq 0} v((b-a)\xi)\,v(-b\xi)\,v(a\xi)\right|
   \;\le\; \left(\sum_{\xi\neq 0}|v(\xi)|^4\right)^{1/2} \left(\sum_{\xi\neq 0}|v(\xi)|^2\right)^{1/2}
-  \;\le\; \sqrt{\frac{8}{3}\varepsilon_h^2}\cdot\sqrt{2} \;=\; \frac{4}{\sqrt{3}}\,\varepsilon_h.
+  \;\le\; \frac{4}{\sqrt{3}}\,\varepsilon_h\bigl(1 + O(\sqrt{\varepsilon_h})\bigr),
 \]
-Dividing by $27$ proves~(ii).
+using~(i) and $\operatorname{Var}(R_{h,A}) = 2 + O(\sqrt{\varepsilon_h})$.
+Dividing by $27$ proves the bound on $|\Lambda_{a,b}(S_4) - p_4^3|$; the
+consequence for $|\Lambda_{a,b}(S_4) - \frac{1}{27}|$ follows directly from
+$p_4 = \frac{1}{3} + \frac{\lambda_h - 2}{3} + O(p_{2,3})$ and
+$|\lambda_h - 2| = O(\sqrt{\varepsilon_h})$.
 \end{proof}
 
 \begin{theorem}[Difference-Set Autocovariance Resonance and Super-Random Peak-Shell Energy]
@@ -2487,15 +2548,27 @@ is balanced, so $(z*z)(\eta) = 0$ identically whenever $\Delta z \neq \pi(\Delta
 and $(z*z)(\eta) = \pm 2$ on the $2^{2k}-1$ fibers with $\Delta z = \pi(\Delta u\Delta v)$.
 Hence $\E[X_z^4] = 4 + \frac{4}{(2^{2k}-1)^2}\cdot 4(2^{2k}-1) = 4 + \frac{16}{2^{2k}-1}$.
 
-For~(b), for each fixed $y \in \mathbb{F}_3^{k-1}$, $(x_1, x_2) \mapsto \operatorname{Tr}(x_1 x_2 / \alpha(y))$
-is a non-degenerate quadratic form on $\mathbb{F}_{3^k}^2$, so the Fourier
-transform of $g(x_1, x_2, y) := \omega^{\operatorname{Tr}(x_1 x_2 / \alpha(y))}$
-in $(x_1, x_2)$ is supported on the paraboloid
-$\{(\xi_1, \xi_2) : \xi_1\xi_2 \dots\}$ of exact amplitude $3^{-k}$, and
-Fourier transforming in $y$ restricts the spectrum to $2\cdot 3^{2k}(1+O(3^{-k}))$
-modes of uniform amplitude $\Theta(3^{-k})$, yielding
-$D_{\mathrm{spec}}(S_k) = (k-1)\log_2 3 + O(1) = \log_2(1/\Phi(S_k)) + o(1)$
-while $Y \in \{-1, +2\}$ has density $\frac{1}{3} + O(3^{-k})$.
+For~(b), let $g(x_1, x_2, y) := \omega^{\operatorname{Tr}(x_1 x_2 / \alpha(y))}$
+on $\mathbb{F}_{3^k} \times \mathbb{F}_{3^k} \times \mathbb{F}_3^{k-1} \cong \mathbb{F}_3^{3k-1}$,
+and identify $\mathbb{F}_{3^k} \cong \mathbb{F}_3^{k-1} \times \mathbb{F}_3$
+in the dual basis so that $\operatorname{Tr}(\alpha(y) w) = \langle \pi(w), y\rangle + \ell(w)$
+for $\alpha(y) = (y, 1)$ ($\pi(w) \in \mathbb{F}_3^{k-1}$, $\ell(w) \in \mathbb{F}_3$).
+For any frequency $(\xi_1, \xi_2, \eta) \in \mathbb{F}_{3^k}^2 \times \mathbb{F}_3^{k-1}$,
+summing first over $x_1 \in \mathbb{F}_{3^k}$ forces $x_2 = \alpha(y)\xi_1$
+(with factor $3^k$), leaving
+\[
+  \widehat{g}(\xi_1, \xi_2, \eta)
+  \;=\; 3^{-(2k-1)} \sum_{y \in \mathbb{F}_3^{k-1}} \omega^{-\langle \eta, y\rangle - \operatorname{Tr}(\alpha(y)\xi_1\xi_2)}
+  \;=\; 3^{-k}\,\omega^{-\ell(\xi_1\xi_2)}\,\mathbf{1}_{\{\eta = -\pi(\xi_1\xi_2)\}}.
+\]
+Since $Y = g + \overline{g}$, we have $\widehat{Y}(\xi_1,\xi_2,\eta) = \widehat{g}(\xi_1,\xi_2,\eta) + \overline{\widehat{g}(-\xi_1,-\xi_2,-\eta)}$,
+whose two terms are supported on the symmetric paraboloid
+$\{(\xi_1,\xi_2,\pm\pi(\xi_1\xi_2))\}$ and disjoint whenever $\pi(\xi_1\xi_2) \neq 0$
+(all but a $3^{-(k-1)}$ fraction of pairs). Hence $\widehat{Y}$ has
+$2\cdot 3^{2k}(1 + O(3^{-k}))$ modes of uniform amplitude $3^{-k}$, giving
+$\E[Y] = 2\widehat{g}(0,0,0) = 2\cdot 3^{-k}$ (density $\frac{1}{3} + O(3^{-k})$),
+$\Phi(S_k) = (2 + O(3^{-k}))3^{-(k-1)}$, and
+$D_{\mathrm{spec}}(S_k) = (k-1)\log_2 3 - 1 + O(3^{-k}) = \log_2(1/\Phi(S_k)) + O(3^{-k})$.
 
 For~(c), because $Q_1(t) = t_1^2 + t_2^2$ is anisotropic over $\mathbb{F}_q$
 ($q \equiv 3 \pmod 4$), $Q_1(t) \neq 0$ for all $t \neq 0$. For any
@@ -3334,11 +3407,22 @@ $3h = 2|M_1 \cup M_2 \cup M_3|$ and partitioning into the three pairwise
 intersections $P_{12}, P_{13}, P_{23}$ gives $P_{12}+P_{13} = P_{12}+P_{23} = P_{13}+P_{23} = h$,
 forcing equal sums $\Sigma(P_{12}) = \Sigma(P_{13}) = \Sigma(P_{23})$ of size
 $h/2$ (impossible for $h$ odd, and forbidden by $B_{h/2}[1]$ for even $h \ge 4$;
-for $h = 2$, $|P_{ij}| = 1$ gives identical elements, impossible). For $|I| = 4$,
-if $M_1 \oplus M_2 \oplus M_3 \oplus M_4 = \emptyset$, pairing elements
-produces two disjoint subsets of size $\le \lfloor h/2\rfloor$ with equal sum
-(forbidden by $B_{\lfloor h/2\rfloor}[1]$ for $h \ge 4$, and directly impossible
-for $h = 2, 3$ by case inspection). Hence $\eta_{M_1},\dots,\eta_{M_r}$ are
+for $h = 2$, $|P_{ij}| = 1$ gives identical elements, impossible). For $|I| = 4$, suppose $M_1 \oplus M_2 \oplus M_3 \oplus M_4 = \emptyset$.
+Removing the common core $C := \bigcap_{i=1}^4 M_i$ leaves four distinct sets
+$M_i' := M_i \setminus C$ of size $h' := h - |C|$ and equal sum in which every
+element lies in an even number of sets and not in all four, hence in exactly
+two of them, partitioning $\bigcup_{i=1}^4 M_i'$ into six pairwise disjoint
+intersections $P_{ij} := M_i' \cap M_j'$ ($1 \le i < j \le 4$). Adding the
+cardinality and sum identities for $M_1', M_2'$ and subtracting those for
+$M_3', M_4'$ (and symmetrically for the other pairings) forces
+$|P_{12}| = |P_{34}|$, $|P_{13}| = |P_{24}|$, $|P_{14}| = |P_{23}|$ with equal
+sums $\Sigma(P_{12}) = \Sigma(P_{34})$, $\Sigma(P_{13}) = \Sigma(P_{24})$,
+$\Sigma(P_{14}) = \Sigma(P_{23})$. Since $M_1',\dots,M_4'$ are distinct, at
+least two of these three complementary pairs are non-empty, so the smallest
+non-empty pair has common size $s \le \lfloor h'/2\rfloor \le \lfloor h/2\rfloor$;
+as disjoint singletons cannot have equal sum, $s \in [2, \lfloor h/2\rfloor]$,
+which is vacuous for $h = 2, 3$ and contradicts $B_{\lfloor h/2\rfloor}[1]$ for
+$h \ge 4$. Hence $\eta_{M_1},\dots,\eta_{M_r}$ are
 exactly i.i.d.\ Rademacher, yielding $\E_\varepsilon[e^{it R_\varepsilon(n)}] = (\cos t)^{R_{h,A}(n)}$.
 
 For~(iii), averaging $|f_\varepsilon(\theta)|^2/|A| = (1 - \beta^2) + \beta^2 Z_A(\theta) + \text{zero-mean}$
@@ -3570,12 +3654,15 @@ $\omega_3 := e^{2\pi i/3}$):
 \end{proposition}
 
 \begin{proof}
-For~(a), recall $C_3^{(2)}(R) = R^{\underline{3}} - 6R^{\underline{2}} + 12R - 8 = R^3 - 9R^2 + 26R - 24$,
-so $C_3^{(2)}(R) + 4(R-2) = R^3 - 9R^2 + 30R - 32 = (R-1)(R-4)^2$? Wait:
-expanding $(R-1)(R-4)^2 = R^3 - 9R^2 + 24R - 16$, which equals
-$R^{\underline{3}} - 6R^{\underline{2}} + 12R - 8 + 4(R-2)$? Check:
-$R^{\underline{3}} - 6R^{\underline{2}} + 12R - 8 = (R^3 - 3R^2 + 2R) - 6(R^2 - R) + 12R - 8 = R^3 - 9R^2 + 20R - 8$,
-and adding $4(R-2) = 4R - 8$ gives $R^3 - 9R^2 + 24R - 16 = (R-1)(R-4)^2$ identically!
+For~(a), expanding the third Charlier polynomial
+$C_3^{(2)}(R) = R^{\underline{3}} - 6R^{\underline{2}} + 12R - 8 = R^3 - 9R^2 + 20R - 8$
+yields directly
+\[
+  C_3^{(2)}(R) + 4(R - 2)
+  \;=\; (R^3 - 9R^2 + 20R - 8) + (4R - 8)
+  \;=\; R^3 - 9R^2 + 24R - 16
+  \;=\; (R - 1)(R - 4)^2.
+\]
 Evaluating at $R \in \{1, 2, 3, 4\}$ gives $(0, 4, 2, 0)$, so the squared $L^2$
 norm is $16w_2 + 4w_3 \le 16d_h$ (vs.\ $\E[C_3^2] + 16\E[Y^2] = 48 + 32 = 80$
 in $\mathrm{Pois}(2)$). For general $m \ge 2$, $Y^m - a_m Y - b_m$ vanishes at
@@ -3583,10 +3670,10 @@ $Y \in \{-1, +2\}$, so its squared expectation is at most
 $\max(|0 - b_m|^2, |1 - a_m - b_m|^2)(w_2 + w_3) = C_m(w_2+w_3) \le C_m d_h$.
 
 For~(b), $\{R_{h,A} \equiv 1 \pmod 3\} = \{1, 4\}$, giving probability
-$1 - (w_2 + w_3) \ge 1 - d_h$. Since $|\omega_3^k - \omega_3| = \sqrt{3}$ for
-$k \in \{2, 3\}$, $|\E[\omega_3^R] - \omega_3| \le \frac{3}{2}d_h$? More
-precisely, $\operatorname{Re}(\omega_3^{-1}\E[\omega_3^R]) = w_1 + w_4 - \frac{1}{2}(w_2 + w_3) = 1 - \frac{3}{2}(w_2 + w_3) \ge 1 - \frac{3}{2}d_h$.
-For parity, $(-1)^R = \frac{2}{3}Y - \frac{1}{3} + \frac{4}{3}(\mathbf{1}_{R=2} - \mathbf{1}_{R=3})$,
+$1 - (w_2 + w_3) \ge 1 - d_h$. Moreover,
+$\operatorname{Re}(\omega_3^{-1}\E[\omega_3^R]) = w_1 + w_4 - \frac{1}{2}(w_2 + w_3) = 1 - \frac{3}{2}(w_2 + w_3) \ge 1 - \frac{3}{2}d_h$,
+whence $|\E[\omega_3^R]| \ge 1 - \frac{3}{2}d_h$. For parity,
+$(-1)^R = \frac{2}{3}Y - \frac{1}{3} + \frac{4}{3}(\mathbf{1}_{R=2} - \mathbf{1}_{R=3})$,
 so $\E[(-1)^R] = -\frac{1}{3} + \frac{4}{3}(w_2 - w_3) \le -\frac{1}{3} + \frac{4}{3}d_h$
 and $\|(-1)^R - (\frac{2}{3}Y - \frac{1}{3})\|_2^2 = \frac{16}{9}(w_2+w_3) \le \frac{16}{9}d_h$.
 
@@ -3773,13 +3860,12 @@ Proposition~\ref{prop:a3_2_psl4}.
 For~(a), by Theorem~\ref{thm:bilateral_shell_entropy}(i), the thin shell
 $\mathcal{S}_\delta$ has $|\mathcal{S}_\delta| = e^{-h \pm O(\sqrt{h\ln h})} N$
 and carries mass $1 - O(h^{-2})$ of $\|v\|_2^2 = 2$, so
-$\sum_\xi |v(\xi)| \ge \Omega(e^{-h/2 - O(\sqrt{h\ln h})}\sqrt{N})$.
-Wait: since $(|v|*|v|)(\eta)$ sums over $\eta \in \widehat{G}$ to
-$(\sum_\xi |v(\xi)|)^2 \ge e^{-h - O(\sqrt{h\ln h})} N$, the average value of
-$|v|*|v|$ over $\widehat{G}$ is $\ge e^{-h - O(\sqrt{h\ln h})}$. On any
-shell $\mathcal{S}_j$ of size $|\mathcal{S}_j| = e^{-j \pm O(\sqrt{j\ln j})} N$,
-applying Cauchy--Schwarz to $\sum_{\eta \in \mathcal{S}_j}(|v|*|v|)(\eta)$
-(with the typical minor-arc flat mass $\sum_{\eta\in\mathcal{S}_j}(|v|*|v|)(\eta) \asymp |\mathcal{S}_j| e^{-h}$)
+$\sum_\xi |v(\xi)| \ge \Omega(e^{-h/2 - O(\sqrt{h\ln h})}\sqrt{N})$. Since
+$\sum_{\eta \in \widehat{G}} (|v|*|v|)(\eta) = (\sum_\xi |v(\xi)|)^2 \ge e^{-h - O(\sqrt{h\ln h})} N$,
+the average value of $|v|*|v|$ over $\widehat{G}$ is at least
+$e^{-h - O(\sqrt{h\ln h})}$. On any shell $\mathcal{S}_j$ of size
+$|\mathcal{S}_j| = e^{-j \pm O(\sqrt{j\ln j})} N$, applying Cauchy--Schwarz to
+$\sum_{\eta \in \mathcal{S}_j}(|v|*|v|)(\eta) \asymp |\mathcal{S}_j| e^{-h}$
 yields
 $\sum_{\eta \in \mathcal{S}_j} ((|v|*|v|)(\eta))^2 \ge |\mathcal{S}_j|^{-1}(\sum_{\eta\in\mathcal{S}_j}(|v|*|v|)(\eta))^2 \gtrsim e^{-(2h+j) - O(\sqrt{h\ln h})} N \to +\infty$
 (and even at $\eta = 0$ alone, $((|v|*|v|)(0))^2 = 4$, while off-zero modes
@@ -4060,8 +4146,9 @@ Surviving Corner Model & Properties Satisfied & Property Violated \\
 
 For completeness and label compatibility with earlier drafts and verification
 scripts, we record here the intermediate results superseded in the main text
-by Theorems~\ref{thm:tomographic_stratification}, \ref{prop:unitary_percolation_wick},
-and Corollary~\ref{cor:ball_unimodular_h10}.
+by Theorem~\ref{thm:tomographic_stratification},
+Proposition~\ref{prop:unitary_percolation_wick}, and
+Corollary~\ref{cor:ball_unimodular_h10}.
 
 \begin{theorem}[Exponential Spectral Disjointness of $R_{h/2,A}$ vs.\ $R_{h,A}$ across {$[\ln 2\cdot h, h]$}]
 \label{thm:half_full_spectral_disjointness}
