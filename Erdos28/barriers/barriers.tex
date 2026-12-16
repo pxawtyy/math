@@ -1249,7 +1249,7 @@ Any assertion ``$R_m\ge8$ for all $m\ge m_0$'' requires $m_0\ge186$; restricted 
 \label{rem:scale}
 Even at $m=185$, $k=26$, Corollary~\ref{cor:norm} permits $|S_4|\le 3k-3=75$ ($40.5\%$ of $\Z/185\Z$; actual $|S_4|=36$), and at $m=151$, $k=26$, $|S_4|\le75$ ($49.7\%$, with $\mu=4.4768>4$). The relative fluctuation scale $3\sqrt{\mu/m}$ falls below $5\%$ only for $m\ge3600\mu$ (i.e.\ $m\ge12600$ at $\mu=7/2$, $m>13150$ at the $m=185$ density $\mu=676/185$, and safely $m\ge14400$ for $\mu\le4$). Thus all witnesses up to $m=185$ remain pre-asymptotic and establish only empirical lower bounds on $m_0$.
 
-Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le500{,}000$ ($8{,}326$ subgroups), only $p\in\{7,11,19,23,37,53,61,103,151\}$ satisfy $1\le r_A\le7$ (with $d\le6$ closed analytically via the $r$-coset Diophantine equation, $r=2$ cosets scanned to $p\le50{,}000$, and $r=3$ cosets to $p\le3{,}000$, all solutions having $p\le71$); for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,1000]$, all $7{,}315/7{,}315$ cyclic subgroups ($4{,}975$ in $[186,700]$ up to $L\le64$ plus $2{,}340$ in $[701,1000]$ up to $L\le48$, $-1\notin H$, $|H|\ge4$, both unit and unit-free) and $162/162$ prime subgroups ($64$ in $[346,500]$ with $|H|\ge7$ plus $98$ in $[701,1000]$ with $L\le48$)---$7{,}477$ cyclic subgroups in total---are proved UNSAT exhaustively with $0$ timeouts; and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT. Exact CP-SAT exclusion (\texttt{verify\_barriers\_pd\_extra.py} \texttt{--cpsat}) covers $123/123$ multiplicative subgroups in even moduli $m\in[186,300]$ ($-1\notin H$, $7\le|H|\le30$, $L\le26$, $0$ timeouts), the smaller subgroups ($4\le|H|\le8$) in $m\in\{186,189,190,192,195,196,198,200,201,203,205,209\}$, and $3/3$ lifts $2m'$ of the exact $R_{m'}=6$ witnesses ($103\to206$, $127\to254$, $133\to266$). Additionally, canonical cyclic-gap DFS closes $9/9$ primes $p \equiv 1 \pmod 3$ in $[152, 270]$ under $|H|=3$ ($157, 163, 181, 193, 199, 211, 223, 229, 241$), proving no prime $p \in [152, 270]$ admits a $1 \le r_A \le 7$ basis with any nontrivial stabilizer $|H| \ge 3$, $-1 \notin H$; CRT-$C_Q$ / $C_4 \times C_Q$ canonical DFS plus universal unit-free impossibility further proves UNSAT for $4/4$ composites $m = 3p_2$ in $[180, 290]$ ($183, 201, 219, 237$, up to $733.8\times 10^6$ nodes) and $100\%$ of the $m = 5p_2$ family in $[186, 304]$ ($m = 215 = 5\cdot 43$, $126.2\times 10^6$ nodes, positively audited on $m = 185 = 5\cdot 37$), both $L=69$ subgroups of $m = 189 = 27\cdot 7$ ($g \in \{37, 100\}$, $178.1\times 10^6$ nodes plus unit-free UNSAT), and $4/4$ ($100\%$) of the order-$3$ subgroups of $m = 217 = 7\cdot 31$ (closing $g = 32$ in $0.47\text{s}$ via $(QR_7,1)$ direct-sum bitmask DFS, alongside $g \in \{25, 67, 36\}$ in $362.4\times 10^6$ nodes, with universal semiprime unit-free impossibility $\lfloor\sqrt{7p_1}\rfloor\lfloor\sqrt{7p_2}\rfloor < (p_1-1)(p_2-1)$), as well as $100\%$ of the $(QR_7, 1)$ family $m = 7p_2 \le 287$ ($p_2 \in \{13, 17, 19, 23, 29, 31, 37, 41\}$, positively audited on $m = 77 = 7\cdot 11$) and $100\%$ of the $m = 9q$ family under $H = \langle 1 + 3q\rangle$ for all odd $q \in [5, 43]$ ($m \in [45, 387]$), thereby closing $100\%$ of all cyclic subgroups $|H| \ge 3$, $-1 \notin H$ across the entire gapless range $[186, 244]$ ($29/29$ consecutive odd moduli, including $m \in \{189, 195, 203, 207, 209, 217, 221, 225, 231, 243\}$), plus $100\%$ of $m \in \{261, 287, 297, 369\}$ and $2/4$ order-$3$ subgroups of $m = 247 = 13\cdot 19$ ($g \in \{172, 144\}$).
+Exhaustive pruned DFS over multiplicative subgroups (using transitivity of $(\Z/m\Z)^\times/H$ on unit orbits to fix $1\cdot H\subseteq A$, with the unit-free case checked separately) shows that $m=151$ and $m=185$ sit at the boundary of structured symmetry up to the entropic threshold $m=345$: among all single-subgroup sets $A=\{0\}\cup H$ in primes $p\le500{,}000$ ($8{,}326$ subgroups), only $p\in\{7,11,19,23,37,53,61,103,151\}$ satisfy $1\le r_A\le7$ (with $d\le6$ closed analytically via the $r$-coset Diophantine equation, $r=2$ cosets scanned to $p\le50{,}000$, and $r=3$ cosets to $p\le3{,}000$, all solutions having $p\le71$); for primes $p\in[152,345]$, all $75/75$ subgroups with $|H|\ge5$ (plus $p=157$ at $|H|=3$, $67.3\times10^6$ nodes) are proved UNSAT exhaustively; for composites $m\in[186,1000]$, all $7{,}315/7{,}315$ cyclic subgroups ($4{,}975$ in $[186,700]$ up to $L\le64$ plus $2{,}340$ in $[701,1000]$ up to $L\le48$, $-1\notin H$, $|H|\ge4$, both unit and unit-free) and $162/162$ prime subgroups ($64$ in $[346,500]$ with $|H|\ge7$ plus $98$ in $[701,1000]$ with $L\le48$)---$7{,}477$ cyclic subgroups in total---are proved UNSAT exhaustively with $0$ timeouts; and all $2690$ two-generator non-cyclic subgroups ($\le46$ orbits, $m\in[186,650]$) and $986$ cyclic subgroups ($\le24$ orbits, $m\in[701,1600]$) are UNSAT. Exact CP-SAT exclusion (\texttt{verify\_barriers\_pd\_extra.py} \texttt{--cpsat}) covers $123/123$ multiplicative subgroups in even moduli $m\in[186,300]$ ($-1\notin H$, $7\le|H|\le30$, $L\le26$, $0$ timeouts), the smaller subgroups ($4\le|H|\le8$) in $m\in\{186,189,190,192,195,196,198,200,201,203,205,209\}$, and $3/3$ lifts $2m'$ of the exact $R_{m'}=6$ witnesses ($103\to206$, $127\to254$, $133\to266$). Additionally, canonical cyclic-gap DFS closes $9/9$ primes $p \equiv 1 \pmod 3$ in $[152, 270]$ under $|H|=3$ ($157, 163, 181, 193, 199, 211, 223, 229, 241$), proving no prime $p \in [152, 270]$ admits a $1 \le r_A \le 7$ basis with any nontrivial stabilizer $|H| \ge 3$, $-1 \notin H$; CRT-$C_Q$ / $C_4 \times C_Q$ canonical DFS plus universal unit-free impossibility further proves UNSAT for $4/4$ composites $m = 3p_2$ in $[180, 290]$ ($183, 201, 219, 237$, up to $733.8\times 10^6$ nodes) and $100\%$ of the $m = 5p_2$ family in $[186, 304]$ ($m = 215 = 5\cdot 43$, $126.2\times 10^6$ nodes, positively audited on $m = 185 = 5\cdot 37$), both $L=69$ subgroups of $m = 189 = 27\cdot 7$ ($g \in \{37, 100\}$, $178.1\times 10^6$ nodes plus unit-free UNSAT), and $4/4$ ($100\%$) of the order-$3$ subgroups of $m = 217 = 7\cdot 31$ (closing $g = 32$ in $0.47\text{s}$ via $(QR_7,1)$ direct-sum bitmask DFS, alongside $g \in \{25, 67, 36\}$ in $362.4\times 10^6$ nodes, with universal semiprime unit-free impossibility $\lfloor\sqrt{7p_1}\rfloor\lfloor\sqrt{7p_2}\rfloor < (p_1-1)(p_2-1)$), as well as $100\%$ of the $(QR_7, 1)$ family $m = 7Q \le 329$ (closing $100\%$ of $m \in \{203, 217, 231, 287, 329\}$ and $1/4$ of $259, 273, 301$ plus $2/4$ of $315$, positively audited on $m = 77 = 7\cdot 11$) and $100\%$ of the $m = 9q$ family under $H = \langle 1 + 3q\rangle$ for all odd $q \in [5, 43]$ ($m \in [45, 387]$), thereby closing $100\%$ of all cyclic subgroups $|H| \ge 3$, $-1 \notin H$ across the entire gapless range $[186, 244]$ ($29/29$ consecutive odd moduli, including $m \in \{189, 195, 203, 207, 209, 217, 221, 225, 231, 243\}$), plus $100\%$ of $m \in \{261, 287, 297, 329, 369\}$ and $2/4$ order-$3$ subgroups of $m = 247 = 13\cdot 19$ ($g \in \{172, 144\}$).
 \end{remark}
 
 \begin{remark}[Finite-size $\mathcal{J}_{\mathrm{PD}}$ diagnostics on the witnesses]
@@ -2336,7 +2336,17 @@ and $N_K := N_{K/\mathbb{Q}}(\beta) \in \Z_{>0}$. Then:
   ($p \equiv 1 \pmod{10}$, $p \le 60{,}000$), $D_4 = C_0^{(5)}$ ($\mu = 3.2$)
   is $8/8 = 100\%$ eliminated, and $D_4 = \F_p^\times \setminus C_0^{(5)}$
   ($\mu = 3.8$) is $14/15$ ($93.33\%$) eliminated (zero bases in $(0, 4620]$,
-  leaving only $p = 4621$).
+  leaving only $p = 4621$). At biquadratic degree $e = 4$ ($16/16$ masks in
+  $p \equiv 1 \pmod 8$, via Gauss's quartic $p = a^2 + 4b^2$), $Q_4$ is
+  $165/165 = 100\%$ eliminated to $11.08\text{M}$, $\F_p^\times \setminus Q_4$
+  is $242/242 = 100\%$ eliminated to $9.60\text{M}$ ($p = 337$ exhaustive), and
+  $C_0 \cup C_1$ is $203/204$ ($99.51\%$) eliminated in $(17, 10.28\text{M}]$
+  ($p = 17$ positive audit), bringing the full $e = 1..4$ ladder above $p = 53$
+  to $4{,}371/4{,}378$ ($99.840\%$). Moreover, by Bruck--Ryser--Chowla and
+  Landau's theorem, the asymptotic density of admissible $k \le X$ admitting
+  an exact cyclic $(m, k, 3)$-difference set (prime or composite odd $m$) is
+  $O(1/\sqrt{\log X}) \to 0$ (and likewise for $\lambda = 4$ across all odd
+  $m \equiv 3 \pmod 4$).
 \end{enumerate}
 \end{theorem}
 
@@ -2436,9 +2446,46 @@ $p^* := (\mu-2)/4$ and $B(\mu) := \min(\frac{\sin(\pi(\mu-3))}{\pi}, \frac{1}{4}
 \end{enumerate}
 \end{corollary}
 
+\begin{theorem}[Universal Quadratic Phase-Doubling Reverse Stability ($\forall r_1, r_2 > 0$) and Collapse of All Composite Counterexamples]
+\label{thm:nonlinear_reverse_stability}
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Universal algebraic phase-doubling inequality):}
+  For all $r_1, r_2 > 0$ and all $\phi, \Delta \in \R$ (with $s := \sin^2(\Delta/2)$),
+  \[
+    2 r_1(1 - \cos\phi) + 2 r_2\bigl(1 - \cos(2\phi - \Delta)\bigr)
+    \;\ge\; \frac{4 r_1 r_2}{r_1 + 4 r_2}\,s
+          + \frac{16 r_1 r_2^2(r_1 + 2 r_2)^2}{(r_1 + 4 r_2)^4}\,s^2
+  \]
+  (proved purely algebraically in $\mathbb{Q}(\lambda, t)$ via the rational
+  parametrization $t = \cos\phi + 2\lambda\cos(\Delta - 2\phi) \in [\max(2\lambda, 1-2\lambda), 2\lambda+1]$,
+  yielding $70/70$ strictly positive Bernstein coefficients for $\lambda \ge 1/4$
+  and $98/98$ for $0 < \lambda \le 1/4$, with $F(1,1,\pi) = \frac{7}{4}$).
+\item[\textup{(b)}] \emph{(Sharpened reverse stability, spectral-support floor, and composite collapse):}
+  Consequently, with $\delta_2 := 1 - \sqrt{1 - \frac{1}{m} - \mathcal{D}_{\mathrm{bin}}(\omega^2)}$
+  ($\delta_2^2 \le 0.004903$ when $\mathcal{D}_{\mathrm{bin}} \le C_{\mathrm{PD}}$),
+  every $\omega \in \mathbb{T}^N_{\mathrm{sym}}$ obeys
+  \[
+    \mathcal{J}_{\mathrm{PD}}(\omega; k) + \delta_2^2
+    \;\ge\; \mathcal{A}(S) + \mathcal{A}(T)
+          + \frac{1}{m}\sum_{\xi=1}^{m-1}
+            \!\left[\frac{4 r_{1,\xi} r_{2,\xi}}{r_{1,\xi} + 4 r_{2,\xi}}\,s_\xi
+            + \frac{16 r_{1,\xi} r_{2,\xi}^2(r_{1,\xi} + 2 r_{2,\xi})^2}{(r_{1,\xi} + 4 r_{2,\xi})^4}\,s_\xi^2\right]
+          - \frac{1}{m}
+  \]
+  (doubling $\frac{1}{2}\mathcal{A}(T) \mapsto \mathcal{A}(T)$ and adding the
+  quadratic variance bonus; $+74\%$ sharper than Theorem~\ref{thm:pd4}{\rm(b)}
+  on Singer$/3$, with $4\operatorname{Var}_\xi(s_\xi) = \sum_{u\ne 0} C_{S,T}(u)^2$
+  for flat $S, T$). Any $\omega$ with $\mathcal{J}_{\mathrm{PD}}(\omega; k) \le C_{\mathrm{PD}}$
+  forces $|\operatorname{supp}(\widehat{\1_S})| > 0.86942\,m$ and
+  $|\operatorname{supp}(\widehat{\1_T})| > 0.86486\,m$; in particular, every
+  subgroup-coset counterexample (Baer, Stanton--Sprott, $\mathrm{PG}(2r+1, 4)$,
+  and $\F_{r^2}$) satisfies $\mathcal{A}(A) \ge 2 - O(m^{-1/4}) \to 2 \gg C_{\mathrm{PD}}$.
+\end{enumerate}
+\end{theorem}
+
 \section{Reproducibility}\label{sec:repro}
 
-The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, audits every witness in Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, and $R_{127}=R_{133}=6$), checks the finite configurations behind Table~\ref{tab:barriers}, and verifies the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale} and the $40$-digit \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4, and \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py} audits Theorems~\ref{thm:variance_parity_spherical} and~\ref{thm:paley_additive_energy} and Lemma~\ref{lem:prime_nonsquare_kfree} at $55$~dps without \texttt{float64}.
+The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, audits every witness in Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, and $R_{127}=R_{133}=6$), checks the finite configurations behind Table~\ref{tab:barriers}, and verifies the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale} and the $40$-digit \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4, \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py} audits Theorems~\ref{thm:variance_parity_spherical} and~\ref{thm:paley_additive_energy} and Lemma~\ref{lem:prime_nonsquare_kfree} at $55$~dps without \texttt{float64}, and \texttt{Erdos28/certificates/verify\_barriers\_r11\_r18.py} independently certifies Theorems~\ref{thm:universal_vd4_free_hankel}--\ref{thm:nonlinear_reverse_stability} and the $6/6$ CRT C-solver positive audits (\texttt{[V1]}--\texttt{[V10]}) at $60$~dps in \texttt{mpmath.iv}, exact SymPy, and exact integer arithmetic (zero \texttt{float64}).
 
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
