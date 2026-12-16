@@ -53,7 +53,7 @@ where $R_{h,A}(n):=|\{\{a_1,\dots,a_h\}\subseteq A : a_1+\dots+a_h=n\}|$ counts 
 \[
   r_{h,G} := \min_{\substack{A\subseteq G\\ hA=G}} \max_{n\in G} r_{h,A}(n).
 \]
-For $h=2$ in cyclic groups $\Z/m\Z$, S\'andor--Yang \cite{SandorYang2017} proved $r_A\ge 6$ for $m\ge 36$, while Ding--Sun--Zhao \cite{DingSunZhao2026} established the uniform upper bound $r_A\le 128$ (and witnesses with $r_A\le 7$ are known up to $m=131$ \cite{KuwaharaBarriers}). For $h=3$, the order-$3$ Witt--Carry analysis of \cite{KuwaharaPaper8} motivates the sharp threshold proved in Theorem~\ref{thm:sharp3} below.
+For $h=2$ in cyclic groups $\Z/m\Z$, S\'andor--Yang \cite{SandorYang2017} proved $r_A\ge 6$ for $m\ge 36$, while Ding--Sun--Zhao \cite{DingSunZhao2026} established the uniform upper bound $r_A\le 128$ (and witnesses with $r_A\le 7$ are known up to $m=185$ composite and $p=151$ prime \cite{KuwaharaBarriers}). For $h=3$, the order-$3$ Witt--Carry analysis of \cite{KuwaharaPaper8} motivates the sharp threshold proved in Theorem~\ref{thm:sharp3} below.
 
 In the integer setting $A\subseteq\N$, the Master Laguerre Theorem of \cite{KuwaharaPaper7} achieves the sharp $L^2$-variance constant $c_h:=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$ by exploiting the half-line boundary at $0$ via Laplace--Laguerre orthogonality on $[0,\infty)$. A finite abelian group $G$ has no boundary, so that mechanism does not apply directly. The purpose of this paper is to show that the \emph{exact same} optimal constant holds in \emph{every} finite abelian group $G$ and for \emph{every} order $h\ge 3$, by a purely algebraic--combinatorial duality between the $2j$-fold additive energies
 \[
@@ -145,8 +145,8 @@ p_{0,\mathrm{ord}}^*(h) := 1 - \frac{(4-\kappa_h)^2}{12},
 and:
 \begin{enumerate}[label=(\alph*)]
     \item For $h = 3,4,5,6$, without any Sidon excision, $\kappa_3 = 2/3$, $\kappa_4 = \sqrt{6}/4$, $\kappa_5 = 24^{4/3}/120$, $\kappa_6 = 120^{5/4}/720$, and $p_{0,\mathrm{ord}}^*(h) > 0$.
-    \item For $h = 7,8,9,10$, disjoint-pair Sidon excision ($|F| \le 4$) yields $p_{0,\mathrm{ord}}^*(7) \ge 0.07469$, $p_{0,\mathrm{ord}}^*(8) \ge 0.05780$, $p_{0,\mathrm{ord}}^*(9) \ge 0.04435$, $p_{0,\mathrm{ord}}^*(10) \ge 0.03333$. Without Sidon excision at $h=7$, assuming $R_{7,A} \le 4$ and applying Theorem~\ref{thm:reduction} ($g_3 = 2$) still gives $\kappa_7 \approx 0.55952 > 4 - 2\sqrt{3}$ and $p_{0,\mathrm{ord}}^*(7) \ge 0.0135918 > 0$.
-    \item For all $h \ge 11$, ordered padding and disjoint-tuple excision ($t = \lfloor h/2 \rfloor$, and $t = 6$ for $h \ge 19$) yield $\kappa_h \ge \frac{2}{e}(1 - \frac{1}{h})^2(1 - \frac{1}{2h^3}) > 0.715 > 4 - 2\sqrt{3}$, hence $p_{0,\mathrm{ord}}^*(h) > 0.10$.
+    \item For $h = 7,8,9,10$, disjoint-pair Sidon excision ($|F| \le 4$) yields $p_{0,\mathrm{ord}}^*(7) \ge 0.07469$, $p_{0,\mathrm{ord}}^*(8) \ge 0.05780$, $p_{0,\mathrm{ord}}^*(9) \ge 0.04435$, $p_{0,\mathrm{ord}}^*(10) \ge 0.03333$. Without Sidon excision at $h=7$, assuming $R_{7,A} \le 4$ and applying Theorem~\ref{thm:reduction} (where $g_j := \max_u R_{j,A}^{\dist}(u)$ satisfies $g_3 = 2$) still gives $\kappa_7 \approx 0.55952 > 4 - 2\sqrt{3}$ and $p_{0,\mathrm{ord}}^*(7) \ge 0.0135918 > 0$.
+    \item For all $h \ge 11$, ordered padding and disjoint-tuple excision ($t = \lfloor h/2 \rfloor$) yield $\kappa_h \ge 0.71568 > 4 - 2\sqrt{3}$ (certified for $11 \le h \le 100$, and proved analytically via $\kappa_h \ge \frac{2}{e}(1 - \frac{1}{h})^2(1 - \frac{1}{2h^3}) > 0.72126$ for all $h \ge 101$), hence $p_{0,\mathrm{ord}}^*(h) > 0.10$.
 \end{enumerate}
 \end{theorem}
 
@@ -166,7 +166,7 @@ where $r_{2,A}(n):=\#\{(a,b)\in A^2:a+b=n\}$.
 \begin{theorem}[Sharp Order-3 Threshold and Quasi-Sidon Law]\label{thm:sharp3}
 \textup{(D1)} For every finite abelian group $G$ of order $m=|G|\ge 142{,}587$, $R_3(G)\ge 4$.
 
-\textup{(D2)} Any family of order-$3$ bases $A_m\subseteq\Z/m\Z$ ($m\to\infty$, or $A\subseteq\N$ in Abel density) with $1\le R_{3,A}\le 4$ eventually satisfies
+\textup{(D2)} Any family of order-$3$ bases $A_m\subseteq G_m$ in finite abelian groups of order $m\to\infty$ (or $A\subseteq\N$ in Abel density) with $1\le R_{3,A}\le 4$ eventually satisfies
 \[
   \limsup \Delta_2(A_m) \le \frac{\sqrt{6}-2}{4} \approx 0.11237,
   \qquad
@@ -179,7 +179,7 @@ The paper is organised as follows. Section~\ref{sec:decomp} proves the exact mul
 \section{Exact Multiset Decomposition of $E_j(A)$}\label{sec:decomp}
 
 \begin{lemma}[Uniform Two-Sided Energy Decomposition]\label{lem:decomp}
-Let $G$ be any abelian group, $A\subseteq G$ a finite subset of size $k=|A|$, and $j\ge 1$. Then
+Let $G$ be any abelian group, $A\subseteq G$ a finite subset of size $k=|A|$, and $j\ge 1$ with $k \ge 2j - 2$. Then
 \begin{multline}\label{eq:decomp}
   j!\sum_{r=0}^{j}\binom{j}{r}\frac{(k-2r)^{\underline{j-r}}}{k^{j-r}}\,\frac{d_r(A)}{r!}
   \;\le\; \frac{E_j(A)}{k^j}\\
@@ -248,7 +248,7 @@ Now set $a:=t^2$ and $b:=(1+t)^2$, so $a+b=1+2t+2t^2$, $b-a=1+2t$, and $D(u)=(1-
   \frac{1}{2\pi i}\oint_{|z|=1}\frac{dz}{z\bigl(1-(a+b)u-auz-buz^{-1}\bigr)} &= \frac{1}{\sqrt{D(u)}},\\
   \frac{1}{2\pi i}\oint_{|z|=1}\frac{(1+z^{-1})\,dz}{z\bigl(1-(a+b)u-auz-buz^{-1}\bigr)^2} &= \frac{1-(b-a)u}{D(u)^{3/2}}.
 \end{align*}
-On the other hand, writing $a+b+az+bz^{-1}=(az+b)(1+z^{-1})$ and expanding in powers of $u$, the coefficient of $u^s$ in the first integral is $[z^0](az+b)^s(1+z^{-1})^s=\sum_{j=0}^{s}\binom{s}{j}^2 a^j b^{s-j}$, and in the second is $(s+1)[z^0](az+b)^s(1+z^{-1})^{s+1}=(s+1)\sum_{j=0}^{s}\binom{s}{j}\binom{s+1}{j}a^j b^{s-j}$. Substituting $a=t^2$, $b=(1+t)^2$ and extracting $[t^r]$ proves \eqref{eq:Isr} and \eqref{eq:Jsr}.
+On the other hand, writing $a+b+az+bz^{-1}=(az+b)(1+z^{-1})$ and expanding in powers of $u$, the coefficient of $u^s$ in the first integral is $[z^0](az+b)^s(1+z^{-1})^s=\sum_{j=0}^{s}\binom{s}{j}^2 a^j b^{s-j}$, and in the second is $(s+1)[z^0](az+b)^s(1+z^{-1})^{s+1}=(s+1)\sum_{j=0}^{s}\binom{s}{j}\binom{s+1}{j}a^j b^{s-j}$. Substituting $a=t^2$, $b=(1+t)^2$, multiplying the second integral by $(1+t)$ (which lifts $(1+t)^{2s-2j}$ to $(1+t)^{2s+1-2j}$), and extracting $[t^r]$ proves \eqref{eq:Isr} and \eqref{eq:Jsr}.
 
 Finally, for $h=2s$ and $0\le r\le 2s-1$, every $j\ge 0$ satisfies
 \[
@@ -258,9 +258,9 @@ Summing against $\binom{s}{j}^2$ and using the symmetry $j\leftrightarrow s-j$ y
 \[
   \frac{I_{s,r}}{\binom{2s}{r}} \le \sum_{j=0}^{s}\binom{s}{j}^2\left(1-\frac{j}{s}\right) = \frac{1}{2}\sum_{j=0}^{s}\binom{s}{j}^2 = \frac{1}{2}\binom{2s}{s},
 \]
-so $(s!)^2I_{s,r}\le \frac{1}{2}(2s)!\binom{2s}{r}$ and $W_{2s,r}\ge \frac{1}{2}(2s)!\binom{2s}{r}$. Similarly, for $h=2s+1$ and $0\le r\le 2s$, $\binom{2s+1-2j}{r-2j}/\binom{2s+1}{r}\le 1-\frac{2j}{2s+1}$. Since $\sum_{j=0}^{s}\binom{s}{j}\binom{s+1}{j}=\binom{2s+1}{s}$ and $\sum_{j=0}^{s}j\binom{s}{j}\binom{s+1}{j}=s\binom{2s}{s-1}=\frac{s^2}{2s+1}\binom{2s+1}{s}$, we obtain
+so $(s!)^2I_{s,r}\le \frac{1}{2}(2s)!\binom{2s}{r}$ and $W_{2s,r}\ge \frac{1}{2}(2s)!\binom{2s}{r}$. Similarly, for $h=2s+1$ and $0\le r\le 2s$, $\binom{2s+1-2j}{r-2j}/\binom{2s+1}{r}\le 1-\frac{2j}{2s+1}$. Since $\sum_{j=0}^{s}\binom{s}{j}\binom{s+1}{j}=\binom{2s+1}{s}$ and $\sum_{j=0}^{s}j\binom{s}{j}\binom{s+1}{j}=s\binom{2s}{s}=\frac{s(s+1)}{2s+1}\binom{2s+1}{s}$, we obtain
 \[
-  \frac{J_{s,r}}{\binom{2s+1}{r}} \le (s+1)\left(1-\frac{2s^2}{(2s+1)^2}\right)\binom{2s+1}{s} = (s+1)\frac{h^2+1}{2h^2}\binom{2s+1}{s},
+  \frac{J_{s,r}}{\binom{2s+1}{r}} \le (s+1)\left(1-\frac{2s(s+1)}{(2s+1)^2}\right)\binom{2s+1}{s} = (s+1)\frac{h^2+1}{2h^2}\binom{2s+1}{s},
 \]
 whence $(s!)^2J_{s,r}\le \frac{h^2+1}{2h^2}\,h!\binom{h}{r}$ and $W_{h,r}\ge \frac{h^2-1}{2h^2}\,h!\binom{h}{r}$. At $r=0$, $I_{s,0}=1$ and $J_{s,0}=s+1$, giving $W_{h,0}/h!=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$.
 \end{proof}
@@ -282,7 +282,7 @@ where $E_0(A):=1$ and $c_0=P_h^{\mathrm{Lag}}(0)\ge 0$. Substituting the lower b
   W_{h,r}(k) := \sum_{\substack{r\le j\le h-1 \\ -c_j>0}} (-c_j)\,j!\binom{j}{r}\frac{(k-2r)^{\underline{j-r}}}{k^{j-r}}\\
   + \sum_{\substack{r\le j\le h-1 \\ -c_j<0}} (-c_j)\,j!\binom{j}{r}\frac{(k+j-r-1)^{\underline{j-r}}}{k^{j-r}}.
 \end{multline}
-For every $0\le r\le h-1$, $W_{h,r}(k)$ is strictly increasing in $k$ for $k\ge 2h$ and converges to $W_{h,r}$ as $k\to\infty$, with $|W_{h,r}(k)-W_{h,r}|\le C_1(h)/k$. By Lemma~\ref{lem:weights}, $W_{h,r}>0$ for all $0\le r\le h-1$; hence there exists $k_0(h)$ such that $W_{h,r}(k)\ge \frac{1}{2}W_{h,r}>0$ for all $k\ge k_0(h)$ and $2\le r\le h-1$.
+For every $0\le r\le h-1$, $W_{h,r}(k)$ is nondecreasing in $k$ for $k\ge 2h$ (strictly increasing for $r\le h-2$ and constant for $r=h-1$) and converges to $W_{h,r}$ as $k\to\infty$, with $|W_{h,r}(k)-W_{h,r}|\le C_1(h)/k$. By Lemma~\ref{lem:weights}, $W_{h,r}>0$ for all $0\le r\le h-1$; hence there exists $k_0(h)$ such that $\rho(k)W_{h,r}(k)\ge \frac{1}{2}W_{h,r}>0$ (where $\rho(k):=k^h/(k+h-1)^{\underline{h}}$) for all $k\ge k_0(h)$ and $2\le r\le h-1$.
 
 Now let $r_{h,A}(n):=(\mathbf{1}_A^{*h})(n)$ be the ordered representation count, with mean $\lambda_{\mathrm{ord}}:=k^h/(h!\,m)$. Every unordered $h$-tuple has at most $h!$ orderings, so $r_{h,A}(n)\le h!\,R_{h,A}(n)$ pointwise, and therefore
 \[
@@ -366,10 +366,10 @@ Since $r_{h,A}(n) \ge h!\, R_{h,A}^{\dist}(n)$, we have $R_{h,A}^{\dist}(n) \le 
 \end{proof}
 
 \begin{lemma}[Ordered Padding and Disjoint-Tuple Excision]\label{lem:ordered_padding}
-Assume \eqref{eq:hyp_ord} with $k \ge 4\cdot j \cdot j! + h$. Then:
+Assume \eqref{eq:hyp_ord} with $k \ge 4(h-1)(h-1)! + h$. Then:
 \begin{enumerate}[label=(\roman*)]
     \item For every $1 \le j \le h - 1$ and $u \in G$, $R_{j,A}^{\dist}(u) \le 3$ and $\Delta_j(u) \le 4\cdot (j!)^2 = O_j(1)$.
-    \item For every $1 \le t \le \lfloor h/2 \rfloor$, there exists $F \subseteq A$ with $|F| \le 2t$ such that $A' := A \setminus F$ satisfies $R_{t, A'}^{\dist}(u) \le 1$ for all $u \in G$.
+    \item For every $1 \le t \le \lfloor h/2 \rfloor$, there exists $F \subseteq A$ with $|F| \le 2t$ such that $A' := A \setminus F$ satisfies $R_{t, A'}^{\dist}(u) \le 1$ for all $u \in G$, and consequently $E_t(A)/k^t \le t! + O_t(1/k)$.
 \end{enumerate}
 \end{lemma}
 
@@ -387,7 +387,7 @@ since $Z^h - P(Z) = Z^t (Z - z_*)^2 \sum_{j=0}^{m_t - 2} \frac{m_t - 1 - j}{m_t 
 \begin{equation}\label{eq:two_term_opt}
 \kappa_h^{\mathrm{opt}}(t) = \frac{1}{h!}\left(\frac{((h-1)!)^{m_t}}{t!}\right)^{\frac{1}{m_t - 1}}
 \end{equation}
-at $z_{\mathrm{opt}} = ((h-1)!/t!)^{1/(m_t - 1)}$, and $z_* = (1 - \eta)z_{\mathrm{opt}}$ loses at most a factor $1 - \frac{m_t}{2}\eta^2$.
+at $z_{\mathrm{opt}} = ((h-1)!/t!)^{1/(m_t - 1)}$, and $z_* = (1 - \eta)z_{\mathrm{opt}}$ ($\eta \in [0, 1]$) loses at most a factor $1 - \frac{m_t}{2}\eta^2$.
 \end{lemma}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ordered_rh}]
@@ -458,10 +458,14 @@ $E_4^{\mathrm{diag}} = 24k^4 - 72k^3 + 82k^2 - 33k$,
 $E_5^{\mathrm{diag}} = 120k^5 - 600k^4 + 1250k^3 - 1225k^2 + 456k$).
 \end{lemma}
 
+\begin{proof}
+Since $0 \le \mu(\lambda) \le h!$ for every partition $\lambda \vdash h$ and $u_\lambda(n) \in \Z_{\ge 0}$, expanding $(h! R_{h,A}(n))^2 - r_{h,A}(n)^2$ drops all nonnegative off-diagonal cross terms $u_\lambda(n)u_{\lambda'}(n)$ ($\lambda \ne \lambda'$) and uses $u_\lambda(n)^2 \ge u_\lambda(n)$ on the diagonal to give $\sum_n \bigl((h!)^2 R_{h,A}(n)^2 - r_{h,A}(n)^2\bigr) \ge \sum_{\lambda \vdash h} ((h!)^2 - \mu(\lambda)^2)\sum_n u_\lambda(n) = (h!)^2 \binom{k+h-1}{h} - E_h^{\mathrm{diag}}(k)$.
+\end{proof}
+
 \begin{theorem}[Exact quadratic thresholds $Q_h(m, k) \le 0$ for all $h \ge 4$]
 \label{thm:exact_qh_thresholds}
 For every $h \ge 4$, let $P_h^{\mathrm{Lag}}(z) = z^h + \sum_{j=0}^{h-1} c_j z^j$
-be the monic Laguerre polynomial and set
+be the monic Laguerre polynomial, let $k_{\mathrm{pos}}(h)$ be the least integer $k$ such that $W_{h,r}(k) \ge 0$ for all $2 \le r \le h-1$, and set
 \[
   B_h(k) := 3(h!)^2\binom{k+h-1}{h} + \sum_{j=0}^h c_j k^{h-j} E_j^{\mathrm{diag}}(k),
   \qquad
@@ -471,7 +475,7 @@ Whenever $A \subseteq G$ ($|G| = m$, $|A| = k \ge k_{\mathrm{pos}}(h)$) satisfie
 $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In particular:
 \begin{enumerate}
 \item[\rm(i)] For $h = 4$ ($B_4(k) = 76k^4 + 412k^3 + 842k^2 + 399k$,
-  $k_{\mathrm{pos}}(4) = 6$), the discriminant of $Q_4(m, k)$ is strictly
+  $k_{\mathrm{pos}}(4) = 6$, while $1 \le k \le 5$ is excluded trivially since $\binom{8}{4} = 70$ and $5^4 = 625$), the discriminant of $Q_4(m, k)$ is strictly
   negative for all $k \ge 106$ and the largest root for $6 \le k \le 105$
   occurs at $k = 105$ with $m_+(105) = 2{,}866{,}672.21\dots$, yielding
   \[
@@ -484,7 +488,7 @@ $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In partic
   $k_1(5) = 140$, $m_0(5) \approx 2.41 \times 10^8$ ($53\times$ cut);
   $k_1(6) \approx 186$, $m_0(6) \approx 2.82 \times 10^{10}$ ($\sim 310\times$ cut);
   $k_1(7) \approx 242$, $m_0(7) \approx 4.7 \times 10^{12}$ ($\sim 2{,}700\times$ cut).
-  Asymptotically, $k_1(h) = \bigl(\frac{5+3\sqrt{3}}{2} + o(1)\bigr) h^2 \approx 5.09808\,h^2$
+  Asymptotically, $k_1(h) = \bigl(\frac{3}{2\ln(4/3)} + o(1)\bigr) h^2 \approx 5.21408\,h^2$
   as $h \to \infty$.
 \item[\rm(iii)] \emph{(Effective ordered thresholds for $h \ge 4$, $14\times$ sharpened):}
   Under $1 \le r_{h,A}(n) \le 4\cdot h! - 1$, bounding
@@ -494,11 +498,12 @@ $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In partic
   residues with $u = 0$ and $1 \le \Delta_h < h!/2$, yields the tightened
   ordered quadratic
   $Q_h^{\mathrm{ord}}(m, k) := 3(h!)^2 m^2 - B_h^{\mathrm{ord}}(k)m + k^h P_h^{\mathrm{Lag}}(k) \le 0$
-  with $k_1^{\mathrm{ord}}(h) = \bigl(\frac{11}{4} + \frac{5\sqrt{3}}{3} + o(1)\bigr)h^2 \approx 5.63675\,h^2$
-  (for $h = 4$: $B_4^{\mathrm{ord}}(k) = 76k^4 + 478k^3 + 1530k^2 - 355k$,
+  with discriminant $\Delta_h^{\mathrm{ord}}(k) := B_h^{\mathrm{ord}}(k)^2 - 12(h!)^2 k^h P_h^{\mathrm{Lag}}(k)$ and
+  $k_1^{\mathrm{ord}}(h) = (c_{\mathrm{ord}} + o(1))h^2 \approx 5.98176\,h^2$ (where $c_{\mathrm{ord}} = \frac{1}{2x_*}$ and $x_* \approx 0.083588$ is the unique positive root of $7 + 3e^x - (6+6x)e^{-x} - (1+2\sqrt{3})e^{-x/2} = 0$).
+  For $h = 4$: $B_4^{\mathrm{ord}}(k) = 76k^4 + 478k^3 + 1530k^2 - 355k$,
   $\Delta_4^{\mathrm{ord}}(k) < 0$ for all $k \ge 116$, and
-  $m_0'(4) \le 4{,}153{,}803$, attained at $k = 114$---a $14\times$ reduction
-  from $5.84 \times 10^7$).
+  $m_0'(4) \le 4{,}134{,}760$, attained at $k = 115$---a $14\times$ reduction
+  from $5.84 \times 10^7$.
 \item[\rm(iv)] \emph{($2\times$ sharpening of the asymptotic quasi-$B_{h-1}$ law):}
   Passing directly to the limit $W_{h,r}(k) \to W_{h,r}$ as $k \to \infty$
   removes the factor $2$ in the denominator of Corollary~1.3{\rm(i)}, giving
@@ -506,6 +511,10 @@ $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In partic
   for every $h \ge 3$.
 \end{enumerate}
 \end{theorem}
+
+\begin{proof}
+Combining $1 \le R_{h,A} \le 3 \implies \sum_n R_{h,A}(n)^2 \le 4\binom{k+h-1}{h} - 3m$ with Lemma~\ref{lem:univ_diag_gain} and $\sum_{\xi\ne 0} P_h^{\mathrm{Lag}}(Z_\xi) \ge 0$ (dropping the nonnegative off-diagonal terms for $k \ge k_{\mathrm{pos}}(h)$) yields $Q_h(m,k) \le 0$ directly. For~(i)--(ii), setting $k = c h^2$ gives $\binom{k+h-1}{h}/(k^h/h!) \to e^{1/(2c)}$, $P_h^{\mathrm{Lag}}(k)/k^h \to e^{-1/(2c)}$, and $E_h^{\mathrm{diag}}(k)/(h!\,k^h) \to e^{-1/(4c)}$, so $B_h(k)^2 < 12(h!)^2 k^h P_h^{\mathrm{Lag}}(k)$ reduces asymptotically to $9e^{1/c} < 12e^{-1/(2c)}$, i.e.\ $c > \frac{3}{2\ln(4/3)} \approx 5.21408$. For~(iii), summing the stated pointwise upper bound on $r_h^2 - 4h! r_h + 3(h!)^2$ over $G$ gives $Q_h^{\mathrm{ord}}(m,k) \le 0$; with $x := \frac{1}{2c}$, $B_h^{\mathrm{ord}}(ch^2)/(h!\,k^h) \to 7 + 3e^x - (6+6x)e^{-x} - e^{-x/2}$, whose equality with $2\sqrt{3}e^{-x/2}$ determines $x_* \approx 0.083588$ and $c_{\mathrm{ord}} = \frac{1}{2x_*} \approx 5.98176$, while direct evaluation at $h=4$ gives $\max_{6\le k\le 115} m_+^{\mathrm{ord}}(k) = m_+^{\mathrm{ord}}(115) < 4{,}134{,}760$. Item~(iv) follows immediately from $\rho(k) W_{h,r}(k) \to W_{h,r}$ as $k \to \infty$ in the proof of Corollary~\ref{cor:quasiBh}.
+\end{proof}
 
 \section{Poisson Saturation and the $M_4$ Barrier}\label{sec:m4}
 
