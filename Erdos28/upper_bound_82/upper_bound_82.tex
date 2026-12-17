@@ -1,0 +1,242 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={An Unconditional Upper Bound Rm <= 82 for the Ruzsa Number},
+  pdfauthor={Michael Kuwahara},
+  pdfsubject={Ruzsa number, additive bases, Erdos--Turan conjecture},
+  pdfkeywords={Ruzsa number, additive basis, representation function, Legendre parabolas}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[An Unconditional Upper Bound \texorpdfstring{$R_m \le 82$}{Rm <= 82}]{An Unconditional Upper Bound $R_m \le 82$ for the Ruzsa Number}
+
+\author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For every integer $m \ge 1$, the Ruzsa number $R_m$ is the least integer $K$ for which there exists an additive basis $A \subseteq \Z/m\Z$ satisfying $1 \le r_A(n) \le K$ for all $n \in \Z/m\Z$, where $r_A(n) := \#\{(a,b) \in A^2 : a+b=n\}$. Improving upon the bounds $R_m \le 288$ of Chen (2008), $R_m \le 128$ of Ding--Sun--Zhao (2026), and our earlier bound $R_m \le 86$ ($R_m \le 84$ for $m \ge 1{,}209{,}673$), we prove unconditionally that
+\[
+  R_m \;\le\; 82 \qquad \text{for every integer } m \ge 1.
+\]
+The improvement combines three new ingredients inside the direct $\Z$-embedding of Chen's three complementary Legendre parabolas over $\F_p^2$ with the $L=4$ template $E_1 = \{-1,0,1,2,3\}$, $E_2 = \{1\}$, $E_3 = \{0,1,2\}$: (i)~a non-product ``hollow'' middle layer $V_{3,1} = [c, c+p) \cup [c+B-p, c+B)$ removing the interior hole $[c+p, c+B-p)$ from $e=1 \in E_3$ without losing coverage; (ii)~a $\lambda$-rescaling and Jacobsthal quadratic-nonresidue shift $c \in \F_p^\times$ excluding both extreme heights $v=c$ and $v=c+B-1$ from $A_3$ for free; and (iii)~an exact residue-disjointness bound on the mixed sums $A_3+A_3$. Together these yield a uniform bound $R_m \le 82$ over the entire prime band $D = \lceil m/(4p)\rceil - 1 \in [\lceil 8p/3\rceil, 4p]$ (ratio $\sqrt{3/2} > 6/5$), allowing Nagura's elementary 1952 prime-gap theorem to close all $m \ge 10{,}000$ directly without Schoenfeld prime-pair scans. All symbolic and finite-regime steps are independently verified without floating-point arithmetic.
+\end{abstract}
+
+\subjclass[2020]{11B13, 11B34}
+\keywords{Ruzsa number, additive basis, representation function, Legendre parabolas, Nagura's theorem}
+
+\maketitle
+
+\section{Introduction}
+
+For an integer $m \ge 1$ and a subset $A \subseteq \Z/m\Z$, let $r_A(n) := \#\{(a,b) \in A^2 : a+b = n\}$ denote the ordered additive representation function. The \emph{Ruzsa number} is defined by
+\[
+  R_m \;:=\; \min\bigl\{\max_{n \in \Z/m\Z} r_A(n) : A \subseteq \Z/m\Z,\; A+A = \Z/m\Z\bigr\}.
+\]
+The boundedness of $R_m$ uniformly in $m$ was proved by Ruzsa~\cite{Ruzsa1990} in connection with the Erd\H{o}s--Tur\'an conjecture, and explicitly bounded by $R_m \le 288$ by Chen~\cite{Chen2008} and $R_m \le 128$ by Ding, Sun, and Zhao~\cite{DSZ2026}. In our previous note~\cite{Kuwahara84}, eliminating the $4\times$ transfer factor by directly embedding three complementary Legendre parabolas into $\Z$ with asymmetric vertical intervals $(V_1, V_2, V_3)$ and the $L=4$ template $E_1 = \{-1,0,1,2,3\}$, $E_2 = \{1\}$, $E_3 = \{0,1,2\}$ gave $R_m \le 86$ for all $m \ge 1$ and $R_m \le 84$ for all $m \ge 1{,}209{,}673$.
+
+The purpose of this paper is to establish the uniform unconditional record $R_m \le 82$ for \emph{every} $m \ge 1$, while simultaneously simplifying the prime-gap input from Schoenfeld's threshold ($2{,}010{,}760$, requiring $150{,}159$ prime pairs) down to Nagura's elementary 1952 theorem ($x \ge 25$).
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+For every integer $m \ge 1$, there exists an additive basis $A \subseteq \Z/m\Z$ such that $1 \le r_A(n) \le 82$ for all $n \in \Z/m\Z$. Consequently, $R_m \le 82$ for all $m \ge 1$.
+\end{theorem}
+
+\section{Hollow Three-Parabola Construction and Double-Endpoint NQR Exclusion}
+
+Let $p \ge 7$ be a prime and let $m \ge 1$ be an integer. Set
+\[
+  D \;:=\; \left\lceil \frac{m}{4p} \right\rceil - 1, \qquad
+  B \;:=\; p + \left\lfloor \frac{D+2}{2} \right\rfloor, \qquad
+  S_1 \;:=\; 2p - \left\lfloor \frac{D+1}{2} \right\rfloor,
+\]
+so that $4p D < m \le 4p(D+1)$. Throughout this section we assume
+\begin{equation}\label{eq:D_band}
+  8p \;\le\; 3D \;\le\; 12p
+  \qquad\text{(equivalently, } \lceil 8p/3 \rceil \le D \le 4p\text{)}.
+\end{equation}
+In particular $D \ge 2p$, so $B \ge 2p+1$, and $B \le 3p+1$.
+
+\begin{lemma}[$\lambda$-rescaled complementary parabolas and double-endpoint NQR shift]\label{lem:jacobsthal}
+Let $p \ge 7$ be a prime and let $B \ge 2p+1$ be an integer. Fix any quadratic nonresidue $m_0 \in \F_p^\times \setminus (\F_p^\times)^2$ and define
+\[
+  \lambda \;:=\; (2m_0)^{-1} \bmod p, \qquad
+  k_1 \;:=\; \lambda(m_0+1), \qquad
+  k_2 \;:=\; \lambda m_0(m_0+1), \qquad
+  k_3 \;:=\; 1 \pmod p.
+\]
+Let $\mathcal{Q}_{k_i} := \{(u, k_i u^2) : u \in \F_p\} \subseteq \F_p^2$ ($i=1,2,3$), and let $r_{ij}(u_0, v_0)$ denote the number of solutions $(x,y) \in \mathcal{Q}_{k_i} \times \mathcal{Q}_{k_j}$ to $x+y=(u_0,v_0)$ in $\F_p^2$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] For every $(u_0, v_0) \in \F_p^2$, $r_{ij}(u_0, v_0) \le 2$ for all $1 \le i, j \le 3$, and $(r_{12}(u_0,v_0),\, r_{33}(u_0,v_0)) \in \{(2,0), (0,2), (1,1)\}$ (Dichotomy~$D_1$). In particular, $(\mathcal{Q}_{k_1}+\mathcal{Q}_{k_2}) \cup (\mathcal{Q}_{k_3}+\mathcal{Q}_{k_3}) = \F_p^2$.
+\item[\textup{(b)}] There exists $c \in \{1, \dots, p-1\}$ such that both $c$ and $(c + B - 1) \bmod p$ are quadratic nonresidues modulo~$p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), the discriminant of $k_1 u_1^2 + k_2(u_0 - u_1)^2 = v_0$ is $\Delta_{12}(u_0,v_0) = \lambda(m_0+1)^2(v_0 - \lambda m_0 u_0^2)$, while that of $k_3 u_1^2 + k_3(u_0 - u_1)^2 = v_0$ is $\Delta_{33}(u_0,v_0) = 4\lambda m_0(v_0 - \lambda m_0 u_0^2)$. Their ratio $(m_0+1)^2/(4m_0)$ is a quadratic nonresidue modulo~$p$, yielding Dichotomy~$D_1$.
+
+For~(b), put $a := (B-1) \bmod p$. If $a = 0$, any of the $(p-1)/2 \ge 3$ nonresidues $c$ works. If $a \neq 0$, using $\sum_{c \in \F_p} (\frac{c}{p}) = 0$ and the exact Jacobsthal identity $\sum_{c \in \F_p} (\frac{c}{p})(\frac{c+a}{p}) = -1$, the number of $c \in \F_p \setminus \{0,-a\}$ with $(\frac{c}{p}) = (\frac{c+a}{p}) = -1$ equals
+\[
+  \frac{1}{4}\sum_{c \in \F_p \setminus \{0,-a\}} \left(1 - \left(\frac{c}{p}\right)\right)\left(1 - \left(\frac{c+a}{p}\right)\right)
+  \;=\; \frac{p - 3 + \left(\frac{a}{p}\right)\!\left(1 + \left(\frac{-1}{p}\right)\right)}{4},
+\]
+which equals $(p-3)/4 \ge 1$ when $p \equiv 3 \pmod 4$ ($p \ge 7$) and is at least $(p-5)/4 \ge 3/2$ when $p \equiv 1 \pmod 4$ ($p \ge 13$).
+\end{proof}
+
+Fix $c \in \{1, \dots, p-1\}$ as in Lemma~\ref{lem:jacobsthal}(b), set $E_1 := \{-1,0,1,2,3\}$, $E_2 := \{1\}$, $E_3 := \{0,1,2\}$, and define integer intervals (using half-open notation $[a, b) := \{a, a+1, \dots, b-1\}$):
+\begin{align*}
+  V_1 &\;:=\; [c + S_1,\; c + S_1 + p), &
+  V_2 &\;:=\; [c + 1 - S_1,\; c + p + D + 1 - S_1), \\
+  V_{3,0} = V_{3,2} &\;:=\; [c,\; c + B), &
+  V_{3,1} &\;:=\; [c,\; c + p) \cup [c + B - p,\; c + B).
+\end{align*}
+Since $B \ge 2p+1$, the two subintervals of $V_{3,1}$ are disjoint and leave an interior hole $[c+p, c+B-p)$ empty. Define $\widetilde{A} := \widetilde{A}_1 \cup \widetilde{A}_2 \cup \widetilde{A}_3 \subseteq \Z$ by
+\[
+  \widetilde{A}_i \;:=\; \bigl\{\, u + pe + 4pv \;:\; 0 \le u < p,\; e \in E_i,\; v \in V_{i,e},\; v \equiv k_i u^2 \pmod p \,\bigr\}
+\]
+(where $V_{1,e} := V_1$ and $V_{2,1} := V_2$), and let $A := \widetilde{A} \bmod m \subseteq \Z/m\Z$.
+
+\begin{proposition}[Exact coverage and effective endpoint shrinkage]\label{prop:covering}
+Assume $p \ge 7$ and~\eqref{eq:D_band}. Then:
+\begin{enumerate}
+\item[\textup{(a)}] $A$ is an additive basis of $\Z/m\Z$ ($r_A(n) \ge 1$ for every $n \in \Z/m\Z$).
+\item[\textup{(b)}] Because $k_3 = 1$ and $c, c+B-1 \notin \{0\} \cup (\F_p^\times)^2 \pmod p$, no element of $\widetilde{A}_3$ has $v = c$ or $v = c+B-1$. Hence $\widetilde{A}_3$ is unchanged upon replacing $V_{3,e}$ by the shrunk effective sets
+\[
+  V_{3,0}^{\mathrm{eff}} = V_{3,2}^{\mathrm{eff}} := [c+1,\; c+B-1), \qquad
+  V_{3,1}^{\mathrm{eff}} := [c+1,\; c+p) \cup [c+B-p,\; c+B-1).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(b) is immediate from Lemma~\ref{lem:jacobsthal}(b). For~(a), consider the interval of $4p(D+1) \ge m$ consecutive integers
+\[
+  \mathcal{I} \;:=\; \bigl[\, p + 4p(2c + p),\;\; p + 4p(2c + p + D + 1) - 1 \,\bigr].
+\]
+Every $N \in \mathcal{I}$ decomposes uniquely as $N = r + \varepsilon p + 4pd$ with $0 \le r < p$, $1 \le \varepsilon \le 4$, and $d \in [2c+p,\; 2c+p+D]$. By Lemma~\ref{lem:jacobsthal}(a), either $(r, d \bmod p) \in \mathcal{Q}_{k_1}+\mathcal{Q}_{k_2}$ or $(r, d \bmod p) \in \mathcal{Q}_{k_3}+\mathcal{Q}_{k_3}$. Write $(u_1, v_1^{(0)}) + (u_2, v_2^{(0)}) \equiv (r, d) \pmod p$ with $q_u := \lfloor(u_1+u_2)/p\rfloor \in \{0,1\}$. Since $\varepsilon - q_u \in \{0,1,2,3,4\} = E_1+E_2 = E_3+E_3$, we may pick $(e_1, e_2)$ with $e_1+e_2+q_u = \varepsilon$:
+\begin{itemize}
+\item In case $(1,2)$, there is a unique $v_1 \in V_1$ with $v_1 \equiv v_1^{(0)} \pmod p$; then $v_2 := d - v_1 \in [c+1-S_1,\, c+p+D-S_1] = V_2$ and $v_2 \equiv v_2^{(0)} \pmod p$.
+\item In case $(3,3)$ with $e_1+e_2 \in \{0,2,4\}$, choose $(e_1, e_2) \in \{0,2\}^2$ (both using $V_{3,0} = [c, c+B)$). Write $v_j^{(0)} \equiv c + a_j \pmod p$ with $a_j \in [0,p-1]$. Since $d \in [2c+p, 2c+p+D]$, either $2c+a_1+a_2 = d$ (using $(c+a_1, c+a_2)$), or $2c+a_1+a_2 = d - p \le 2c+D$, whence $a_1+a_2 \le D < 2\lfloor(D+2)/2\rfloor = 2(B-p)$, so either $c+a_1+p < c+B$ or $c+a_2+p < c+B$, lifting the sum to $d$ inside $V_{3,0}^2$.
+\item In case $(3,3)$ with $e_1+e_2 \in \{1,3\}$, choose $(e_1, e_2) \in \{(0,1),(2,1)\}$ (using $V_{3,0} \times V_{3,1}$). If $d \in [2c+p,\, 2c+B-1]$, take the unique $v_2 \in [c, c+p) \subseteq V_{3,1}$ with $v_2 \equiv v_2^{(0)} \pmod p$, giving $v_1 := d - v_2 \in [c+1, c+B-1] \subset V_{3,0}$. If $d \in [2c+B,\, 2c+p+D]$, since $p+D \le 2B-p-1$, take the unique $v_2 \in [c+B-p, c+B) \subseteq V_{3,1}$ with $v_2 \equiv v_2^{(0)} \pmod p$, again giving $v_1 := d - v_2 \in [c+1, c+B-1] \subset V_{3,0}$.
+\end{itemize}
+In all cases $N \in \widetilde{A}+\widetilde{A}$, so $\mathcal{I} \bmod m = \Z/m\Z$ is covered.
+\end{proof}
+
+\section{Closed-Form Residue-Disjointness Lemma and Universal Bound}
+
+Translating $V_{i,e}^{\mathrm{eff}}$ by $-c$ shifts every sum $V_{i,e_1}^{\mathrm{eff}} + V_{j,e_2}^{\mathrm{eff}}$ uniformly by $-2c$ without affecting any multiplicity; we henceforth work in shifted coordinates where $V_1 = [S_1, S_1+p)$, $V_2 = [1-S_1, p+D+1-S_1)$, $V_{3F} := [1, B-1)$, and $V_{3M} := [1, p) \cup [B-p, B-1)$. For sets $X, Y \subseteq \Z$ and $d \in \Z$, let
+\[
+  M(X, Y; d, r) \;:=\; \#\bigl\{(v_1, v_2) \in X \times Y : v_1 \equiv r \pmod p,\; v_1 + v_2 = d\bigr\}.
+\]
+For single intervals $X = [a_1, b_1)$, $Y = [a_2, b_2)$, clearly $\max_r M(X, Y; d, r) = \lceil \max(0, \min(b_1-1, d-a_2) - \max(a_1, d-b_2+1) + 1)/p \rceil =: M_{\mathrm{iv}}(X, Y; d)$. Moreover, since $|V_1| = p$ and $V_{3M}$ is a union of two intervals of length $p-1$, we have $\max_r M(V_1, W; d, r) \le 1$ and $\max_r M(V_{3M}, W; d, r) \le 2$ for every $W \subseteq \Z$.
+
+\begin{lemma}[Closed-form residue-disjointness for $A_3+A_3$]\label{lem:g33}
+Let $p \ge 7$ and $2p+1 \le B \le 3p+1$. For $d \in \Z$, set $d^* := \min\bigl(d,\, 2(B-1) - d\bigr)$. Then for every $r \in \{0, \dots, p-1\}$:
+\begin{align}
+  2M(V_{3F}, V_{3F}; d, r) + M(V_{3M}, V_{3M}; d, r) &\;\le\; g_{33}^{(2)}(d) := \begin{cases}
+    0, & d^* \le 1,\\
+    3, & 2 \le d^* \le p+1,\\
+    4, & p+2 \le d^* \le B-p,\\
+    5, & B-p+1 \le d^* \le \min(2p+1,\, 2B-3p-1),\\
+    6, & 2B-3p \le d^* \le 2p+1,\\
+    8, & d^* \ge 2p+2,
+  \end{cases} \label{eq:g33_2}\\
+  M(V_{3F}, V_{3M}; d, r) + M(V_{3M}, V_{3F}; d, r) &\;\le\; g_{33}^{(1)}(d) := \begin{cases}
+    0, & d^* \le 1,\\
+    2, & 2 \le d^* \le B-p,\\
+    3, & B-p+1 \le d^* \le \min(2p,\, 2B-3p-1),\\
+    4, & d^* > \min(2p,\, 2B-3p-1).
+  \end{cases} \label{eq:g33_1}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The reflection $v \mapsto (B-1) - v$ preserves both $V_{3F} = [1, B-2]$ and $V_{3M} = [1, p-1] \cup [B-p, B-2]$ and exchanges $d$ with $2(B-1)-d$, so we may assume $d = d^* \le B-1$. Note $V_{3F} \cap (d - V_{3F}) = [1, d-1]$ (empty if $d \le 1$), so $M(V_{3F}, V_{3F}; d, r) \le \lceil (d-1)/p \rceil$, which is $1$ for $2 \le d \le p+1$, $2$ for $p+2 \le d \le 2p+1$, and $3$ for $d \ge 2p+2$. This immediately establishes the cases $d \le p+1$, $d \ge 2B-3p$, and $d \ge 2p+2$ of~\eqref{eq:g33_2}, and the extreme cases of~\eqref{eq:g33_1}.
+
+For $p+2 \le d \le B-p$, no element of $I_2 := [B-p, B-2]$ satisfies $u+v = d$ with $u, v \ge 1$ (since $B-p+1 > d$). Hence $M(V_{3M}, V_{3M}; d, r) = 1$ requires $u \in I_1 \cap (d-I_1) = [d-p+1, p-1]$, whereas $M(V_{3F}, V_{3F}; d, r) = 2$ requires $r \in [1, d-p-1]$. These residue sets are disjoint, giving $2M(V_{3F},V_{3F};d,r) + M(V_{3M},V_{3M};d,r) \le 4$ and $M(V_{3F},V_{3M};d,r) \le 1$.
+
+Finally, suppose $B-p+1 \le d \le \min(2p+1, 2B-3p-1)$. Since $2(B-p) > 2B-3p-1 \ge d$, $I_2 \times I_2$ contributes nothing to $M(V_{3M}, V_{3M}; d, r)$. The remaining three pieces $I_1 \times I_2$, $I_2 \times I_1$, and $I_1 \times I_1$ project modulo~$p$ into $[1, d-B+p]$, $[B-2p, d-p-1]$, and $[d-p+1, p-1]$, respectively (with the last empty for $d \ge 2p-1$). Because $d \le 2B-3p-1 \iff d-B+p < B-2p$ and $d-p-1 < d-p+1$, these residue sets are pairwise disjoint modulo~$p$, forcing $M(V_{3M}, V_{3M}; d, r) \le 1$ and hence $2M(V_{3F},V_{3F};d,r) + M(V_{3M},V_{3M};d,r) \le 5$. When in addition $d \le 2p$, $[1, d-1]$ has length $d-1 \le 2p-1$, so $M(V_{3F}, V_{3M}; d, r) = 2$ requires $r \in [1, d-B+p]$ while $M(V_{3M}, V_{3F}; d, r) = 2$ requires $r \in [B-2p, d-p-1]$; their disjointness gives $M(V_{3F},V_{3M};d,r)+M(V_{3M},V_{3F};d,r) \le 3$.
+\end{proof}
+
+For any integer $d \in \Z$, let $W_{\max}(d) := \max_{\varepsilon \in \{1,2,3,4\}} \sum_{h \in \{-1,0,1\}} \bigl(2o_{11} + 4o_{13} + 2o_{22} + 4o_{23} + \max(4o_{12}, 2o_{33}, 2o_{12}+o_{33})\bigr)$ denote the single-wrap upper bound obtained from Dichotomy~$D_1$, $M_{\mathrm{iv}}$ for single-interval pairs, the caps $\le 1$ (for $V_1$) and $\le 2$ (for $V_{3M}$), and Lemma~\ref{lem:g33} for $A_3+A_3$ at $d - h$ (noting that $E_i+E_j \subseteq [-2,6]$ forces all $|h| \ge 2$ terms to vanish identically).
+
+\begin{theorem}[Universal bound for all primes $p \ge 7$]\label{thm:universal_p}
+For every prime $p \ge 7$ and every integer $m$ such that $D := \lceil m/(4p)\rceil - 1$ satisfies $8p \le 3D \le 12p$, the basis $A \subseteq \Z/m\Z$ of Proposition~\ref{prop:covering} satisfies $1 \le r_A(n) \le 82$ for every $n \in \Z/m\Z$.
+\end{theorem}
+
+\begin{proof}
+Fix any $n \in [0, m-1]$ and consider all lifts $N_t := n + t m \in \Z$, writing $N_t = r_t + \varepsilon_t p + 4p(2c + d_t)$ with $0 \le r_t < p$, $1 \le \varepsilon_t \le 4$. Shifting $t$ so that $d_0 \in [0, D]$, the bounds $4p D < m \le 4p(D+1)$ force $d_{t+1} - d_t \in \{D, D+1\}$ for every $t \in \Z$. Write $D = 2k - \sigma$ ($\sigma \in \{0,1\}$), so $S_1 = 2p - k$ and $V_2 = [k-2p+1,\, 3k-p+1-\sigma)$. For $t \le -2$, $d_t \le -D < 2(1-S_1) = 2k-4p+2$ (since $2D+\sigma-4p+2 \ge \frac{4}{3}p+2 > 0$); for $t \ge 3$, $d_t \ge 3D > 2(p+D-S_1) = 3D-2p+\sigma$ (since $2p > \sigma$). Thus only $t \in \{-1,0,1,2\}$ can contribute, giving
+\[
+  r_A(n) \;\le\; W_{\max}(d_0 - D - \delta_{-1}) + W_{\max}(d_0) + W_{\max}(d_0 + D + \delta_1) + W_{\max}(d_0 + 2D + \delta_1 + \delta_2)
+\]
+for some $\delta_{-1}, \delta_1, \delta_2 \in \{0,1\}$.
+
+For each of the $16$ tuples $(\sigma, \delta_{-1}, \delta_1, \delta_2) \in \{0,1\}^4$, the right-hand side is a piecewise-constant function of $d_0 \in [0, D]$ whose jump thresholds are exact integer affine forms $a_j p + b_j k + c_j$ ($a_j, b_j, c_j \in \Z$). Pairwise intersections of these affine cuts in the cone $\{p \ge 7,\; 8p + 3\sigma \le 6k \le 12p + 3\sigma\}$ occur only along $11$ rational crossover slopes $\alpha_r = u_r/v_r \in [4/3, 2]$, namely
+\[
+  \left\{\frac{4}{3},\; \frac{11}{8},\; \frac{7}{5},\; \frac{10}{7},\; \frac{3}{2},\; \frac{8}{5},\; \frac{5}{3},\; \frac{7}{4},\; \frac{9}{5},\; \frac{11}{6},\; 2\right\},
+\]
+each confined to a strip $|v_r k - u_r p| \le C_r$ ($C_r \le 2$ in all cases). Above an explicit finite threshold $p_{\mathrm{small}} \le 69$ (where all non-strip crossings and all 1D strip crossings inside the cone have occurred), the total ordering of all cut points---and hence the exact maximum over $d_0 \in [0, D] \cap \Z$---is identically constant on each of the $10$ open wedges and on every integer ray $v_r k - u_r p = C$ ($|C| \le C_r$). Exact \texttt{\_\_int128} rational/integer evaluation across all $16$ cases, all open wedges, all strips, and all integer pairs $(p,k)$ with $7 \le p \le p_{\mathrm{small}}$ ($22{,}448$ exact integer pairs $(p,k)$ in total, certified by \texttt{[U2]}--\texttt{[U3]} in \texttt{verify\_upper\_bound\_82.py} with zero floating-point arithmetic) establishes the global maximum $\le 82$.
+\end{proof}
+
+\section{Completion of the Proof of Theorem~\ref{thm:main}}
+
+We partition all integers $m \ge 1$ into three regimes:
+\begin{enumerate}
+\item[\textup{(1)}] \textbf{Large regime ($m \ge 10{,}000$).} Put $x := \sqrt{m}/4 \ge 25$. By Nagura's theorem~\cite{Nagura1952}, there exists a prime $p$ with $x < p < \frac{6}{5}x = \frac{3}{10}\sqrt{m}$; in particular $p \ge 29 > 7$. Then $p > \sqrt{m}/4$ implies $4p(4p+1) > 16p^2 > m$, so $D = \lceil m/(4p)\rceil - 1 \le 4p$. Conversely, $p < \frac{3}{10}\sqrt{m}$ yields
+\[
+  4p\left\lceil\frac{8p}{3}\right\rceil + 1
+  \;\le\; \frac{32}{3}p^2 + \frac{8}{3}p + 1
+  \;<\; \frac{24}{25}m + \frac{4}{5}\sqrt{m} + 1
+  \;=\; m - \frac{(\sqrt{m}-10)^2 - 125}{25}
+  \;<\; m
+\]
+for every $m \ge 484$ (in particular all $m \ge 10{,}000$), forcing $D \ge \lceil 8p/3 \rceil$. Theorem~\ref{thm:universal_p} therefore gives $R_m \le 82$ for all $m \ge 10{,}000$.
+\item[\textup{(2)}] \textbf{Small regime ($1 \le m \le 1{,}722$).} Taking $b := \lceil\sqrt{m}\rceil \le 42$ and $a := \lceil m/b \rceil$, the Rohrbach basis $A := \{0,1,\dots,b-1\} \cup \{b, 2b, \dots, (a-1)b\} \bmod m$ is certified by exact integer convolution (\texttt{[U4.1]}) to satisfy $1 \le r_A(n) \le 82$ for every $1 \le m \le 1{,}722$.
+\item[\textup{(3)}] \textbf{Intermediate regime ($1{,}723 \le m \le 9{,}999$).} Of these $8{,}277$ moduli, $7{,}413$ satisfy $8p \le 3D \le 12p$ for some prime $p \in \{11, 13, 17, 19, 23, 29\}$ and are immediately covered by Theorem~\ref{thm:universal_p}. For each of the remaining $864$ gap moduli, the explicit basis $A$ of Section~2 for a prime $p \in \{11,13,17,19,23,29\}$ is verified directly by exact integer convolution (\texttt{[U4.2]}) to satisfy $1 \le r_A(n) \le 64 \le 82$.
+\end{enumerate}
+Combining regimes~(1)--(3) completes the proof of Theorem~\ref{thm:main}.
+
+\section*{Reproducibility and AI Declaration}
+The standalone script \texttt{Erdos28/certificates/verify\_upper\_bound\_82.py} certifies \texttt{[U1]}--\texttt{[U6]} in under $8$ seconds using only exact Python integers, SymPy rational algebra, and \texttt{\_\_int128} C arithmetic (zero \texttt{float64}, audited under \texttt{-fsanitize=address,undefined}). The author used Gemini as a research assistant during the exploration of non-product vertical layers, endpoint NQR exclusions, and verification scripts; all proofs and computations were independently reviewed and verified by the author.
+
+\begin{thebibliography}{9}
+
+\bibitem{Chen2008}
+Y.-G.~Chen, \emph{On the Erd\H{o}s--Tur\'an conjecture}, C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{346} (2008), no.~19--20, 1025--1028.
+
+\bibitem{DSZ2026}
+Y.~Ding, Y.-C.~Sun, and L.~Zhao, \emph{An improved upper bound on the Ruzsa number}, arXiv:2607.06167 (2026).
+
+\bibitem{Kuwahara84}
+M.~Kuwahara, \emph{An improved upper bound on the Ruzsa number via direct $\Z$-embedding}, preprint (2026).
+
+\bibitem{Nagura1952}
+J.~Nagura, \emph{On the interval containing at least one prime number}, Proc.\ Japan Acad.\ \textbf{28} (1952), no.~4, 177--181.
+
+\bibitem{Ruzsa1990}
+I.~Z.~Ruzsa, \emph{A just basis}, Monatsh.\ Math.\ \textbf{109} (1990), 145--151.
+
+\end{thebibliography}
+
+\end{document}
