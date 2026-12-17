@@ -1,0 +1,396 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={An Improved Uniform Upper Bound on the Ruzsa Number: Rm <= 86},
+  pdfauthor={Michael Kuwahara},
+  pdfsubject={Ruzsa number, additive bases, Erdos--Turan conjecture},
+  pdfkeywords={Ruzsa number, additive basis, representation function, finite fields, parabolas}
+}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+
+\title[Improved Uniform Upper Bound on the Ruzsa Number]{An Improved Uniform Upper Bound on the Ruzsa Number: $R_m \le 86$ and $\limsup_{m\to\infty} R_m \le 84$}
+
+\author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
+\date{December 2026}
+
+\begin{document}
+\begin{abstract}
+For an integer $m \ge 1$ and $A \subseteq \Z/m\Z$, let
+$r_A(n) := \#\{(a,b) \in A^2 : a + b \equiv n \pmod m\}$ denote the ordered
+representation function, and let $R_m := \min_{A} \max_{n \in \Z/m\Z} r_A(n)$
+be the Ruzsa number over all additive bases $A \subseteq \Z/m\Z$ ($r_A(n) \ge 1$
+for all $n$). Improving the sequence of uniform upper bounds $R_m \le 288$
+(Chen, 2008), $R_m \le 192$ (Ding and Zhao, 2024), and $R_m \le 128$
+(Ding, Sun, and Zhao, 2026), we prove unconditionally that
+\[
+  R_m \;\le\; 86 \quad (\forall\, m \ge 1)
+  \qquad\text{and}\qquad
+  R_m \;\le\; 84 \quad (\forall\, m \ge 1{,}209{,}673),
+\]
+so that $\limsup_{m\to\infty} R_m \le 84$. The improvement eliminates the
+black-box $4\times$ transfer factor $R_{m_2} \le 4 R_{m_1}$ used in all previous
+arguments by embedding three Legendre-complementary parabolas of $\F_p^2$
+directly into $\Z$ with asymmetric $v$-coordinate intervals
+$(|V_1| = p,\; |V_2| \approx (\gamma+1)p,\; |V_3| \approx (1+\gamma/2)p)$
+coupled to the minimal $L = 4$ digit template
+$E_1 = \{-1,0,1,2,3\}$, $E_2 = \{1\}$, $E_3 = \{0,1,2\}$. All algebraic
+identities, rational box covers, prime-square overlaps up to Schoenfeld's
+threshold $2{,}010{,}760$, and finite-modulus checks are certified without
+floating-point arithmetic in \texttt{verify\_upper\_bound\_84.py}.
+\end{abstract}
+
+\subjclass[2020]{11B13, 11B34, 11T06}
+\keywords{Ruzsa number, additive basis, representation function, Erd\H{o}s--Tur\'an conjecture}
+
+\maketitle
+
+\section{Introduction}
+
+Let $m \ge 1$ be an integer. For $A \subseteq \Z/m\Z$, the ordered
+representation function is
+\[
+  r_A(n) := \#\bigl\{(a,b) \in A^2 : a + b \equiv n \pmod m\bigr\},
+\]
+and $A$ is an \emph{additive basis} of $\Z/m\Z$ if $r_A(n) \ge 1$ for every
+$n \in \Z/m\Z$. The \emph{Ruzsa number} of $\Z/m\Z$ is defined by
+\[
+  R_m := \min_{\substack{A \subseteq \Z/m\Z \\ A+A = \Z/m\Z}}\; \max_{n \in \Z/m\Z} r_A(n).
+\]
+In contrast to the Erd\H{o}s--Tur\'an conjecture in $\N$ (which predicts that
+the representation function of any asymptotic basis of $\N$ is unbounded),
+Ruzsa~\cite{Ruzsa1990} proved that $R_m$ is uniformly bounded in $m$.
+Explicit uniform upper bounds were subsequently established by
+Chen~\cite{Chen2008} ($R_m \le 288$), Ding and Zhao~\cite{DingZhao2024}
+($R_m \le 192$), and Ding, Sun, and Zhao~\cite{DSZ2026} ($R_m \le 128$).
+On the lower-bound side, S\'andor and Yang~\cite{SandorYang2017} proved
+$R_m \ge 6$ for $m \ge 36$.
+
+Every prior upper bound proceeded in two stages: first constructing a parabola
+basis in $\Z/(L p^2)\Z$ (achieving $R_{2p^2} \le 48$ in~\cite{Chen2008,DingZhao2024}
+and $R_{8p^2} \le 32$ in~\cite{DSZ2026}), and then lifting to an arbitrary
+modulus $m \in [\frac{3}{2} L p^2, 2 L p^2)$ via a black-box doubling lemma
+$R_{m_2} \le 4 R_{m_1}$ (paying a multiplicative tax of $4\times$).
+
+The purpose of this paper is to eliminate the $4\times$ transfer loss by
+embedding the three Legendre-complementary parabolas of $\F_p^2$ directly into
+$\Z$ with \emph{asymmetric} lift intervals $V_1, V_2, V_3$ paired with an
+asymmetric digit template $(E_1, E_2, E_3)$ having $|E_2| = 1$.
+
+\begin{theorem}\label{thm:main_86}
+For every positive integer $m \ge 1$, $R_m \le 86$.
+\end{theorem}
+
+\begin{theorem}\label{thm:main_84}
+For every integer $m \ge 1{,}209{,}673$, $R_m \le 84$. In particular,
+$\limsup_{m\to\infty} R_m \le 84$.
+\end{theorem}
+
+\section{Parabola Dichotomy and Direct-to-$m$ Asymmetric Embedding}
+
+We recall the three-parabola dichotomy in $\F_p^2$ from
+Chen~\cite{Chen2008} and Ding--Sun--Zhao~\cite[Lemmas~3.1--3.2]{DSZ2026}.
+
+\begin{lemma}[Three-parabola dichotomy]\label{lem:parabolas}
+Let $p \ge 7$ be a prime. There exists a quadratic non-residue
+$\nu \in \F_p^\times$ such that $\nu + 1$, $3\nu + 1$, and $\nu + 3$ are all
+nonzero modulo $p$. Set $k_1 := \nu + 1$, $k_2 := \nu(\nu+1)$, and
+$k_3 := 2\nu$ in $\F_p^\times$, and define the three parabolas
+$Q_{k_i} := \{(u, k_i u^2) : u \in \F_p\} \subset \F_p^2$ ($i \in \{1,2,3\}$).
+For $(c, d) \in \F_p^2$, let
+$r_{ij}(c, d) := \#\{((u_1,v_1),(u_2,v_2)) \in Q_{k_i} \times Q_{k_j} : (u_1+u_2, v_1+v_2) = (c, d)\}$.
+Then:
+\begin{enumerate}
+\item[\textup{(i)}] $r_{ij}(c, d) \le 2$ for all $1 \le i, j \le 3$ and all
+$(c, d) \in \F_p^2$;
+\item[\textup{(ii)}] putting $\delta := d - \nu c^2 \in \F_p$, we have
+$(r_{12}, r_{21}, r_{33}) = (2, 2, 0)$ if $(\frac{\delta}{p}) = +1$,
+$(0, 0, 2)$ if $(\frac{\delta}{p}) = -1$, and $(1, 1, 1)$ if $\delta = 0$.
+\end{enumerate}
+\end{lemma}
+
+We now construct our direct-to-$m$ basis. Fix $L := 4$ and the digit sets
+\[
+  E_1 := \{-1, 0, 1, 2, 3\}, \qquad E_2 := \{1\}, \qquad E_3 := \{0, 1, 2\}.
+\]
+Notice that $E_1 + E_2 = E_3 + E_3 = \{0, 1, 2, 3, 4\}$. For $1 \le i \le j \le 3$
+and $s \in \Z$, let $\rho_{ij}(s) := \#\{(e_1, e_2) \in E_i \times E_j : e_1 + e_2 = s\}$.
+For $\varepsilon \in \{1, 2, 3, 4\}$ and $h \in \Z$, put
+$\omega_{ij}(\varepsilon, h) := \max_{q \in \{0, 1\}} \rho_{ij}(\varepsilon + 4h - q)$.
+Direct enumeration confirms that $\omega_{ij}(\varepsilon, h) = 0$ for all
+$|h| \ge 2$, and the complete nonzero table of
+$\omega(\varepsilon, h) = (\omega_{11}, \omega_{12}, \omega_{13}, \omega_{22}, \omega_{23}, \omega_{33})$
+is recorded in Table~\ref{tab:omega}.
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{cccc}
+\toprule
+$\varepsilon$ & $h = -1$ & $h = 0$ & $h = +1$ \\
+\midrule
+$1$ & $(0,0,0,0,0,0)$ & $(4,1,3,0,1,2)$ & $(3,1,2,0,0,1)$ \\
+$2$ & $(1,0,0,0,0,0)$ & $(5,1,3,1,1,3)$ & $(2,0,1,0,0,0)$ \\
+$3$ & $(2,0,1,0,0,0)$ & $(5,1,3,1,1,3)$ & $(1,0,0,0,0,0)$ \\
+$4$ & $(3,1,2,0,0,1)$ & $(4,1,3,0,1,2)$ & $(0,0,0,0,0,0)$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact values of $\omega(\varepsilon, h) = (\omega_{11}, \omega_{12}, \omega_{13}, \omega_{22}, \omega_{23}, \omega_{33})$ for $L=4$, $E_1=\{-1,0,1,2,3\}$, $E_2=\{1\}$, $E_3=\{0,1,2\}$. Note that $\omega_{ij}(\varepsilon, h) = 0$ identically for $|h| \ge 2$, and $\omega_{22}$ is supported strictly at $h = 0$.}\label{tab:omega}
+\end{table}
+
+Given an integer $m \ge 1$, a prime $p \ge 7$, and a rational shift parameter
+$a_1 \in \mathbb{Q}$, set
+\[
+  Q := \left\lfloor \frac{m - 1}{4p} \right\rfloor, \qquad
+  a_1^{\mathrm{int}} := \lfloor a_1 p \rfloor, \qquad
+  r := \frac{p - 1}{2}, \qquad
+  b_3 := \left\lfloor \frac{Q + p}{2} \right\rfloor,
+\]
+and define the three integer intervals
+\[
+  V_1 := \bigl[a_1^{\mathrm{int}},\; a_1^{\mathrm{int}} + p - 1\bigr], \qquad
+  V_2 := \bigl[-(p - 1) - a_1^{\mathrm{int}},\; Q - a_1^{\mathrm{int}}\bigr], \qquad
+  V_3 := \bigl[-r,\; b_3\bigr].
+\]
+Finally, define $A = A(m, p, a_1) \subseteq \Z/m\Z$ as the reduction modulo $m$ of
+\[
+  \widetilde{A} := \bigcup_{i=1}^3 \widetilde{A}_i \subset \Z,
+  \qquad
+  \widetilde{A}_i := \bigl\{u + p e + 4 p v : 0 \le u \le p-1,\; e \in E_i,\; v \in V_i,\; v \equiv k_i u^2 \pmod p\bigr\}.
+\]
+
+\begin{lemma}[Exact coverage in $\Z$ and lift multiplicity]\label{lem:cov_mult}
+For every integer $m \ge 1$, every prime $p \ge 7$, and every $a_1 \in \mathbb{Q}$:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact coverage):}
+  $\widetilde{A} + \widetilde{A} \supseteq \{p, p + 1, \dots, p + m - 1\}$ in $\Z$.
+  Hence $A(m, p, a_1)$ is an additive basis of $\Z/m\Z$ ($r_A(n) \ge 1$ for all $n$).
+\item[\textup{(b)}] \emph{(Lift multiplicity):}
+  For $1 \le i \le j \le 3$ and $d \in \Z$, let
+  $N_I(V_i, V_j; d) := \max\bigl(0,\; \min(b_i, d - a_j) - \max(a_i, d - b_j) + 1\bigr)$
+  be the cardinality of $V_i \cap (d - V_j)$, and put
+  $w_{ij}(d) := \lceil N_I(V_i, V_j; d) / p \rceil$.
+  Then for any fixed residue pair $(v_1^0, v_2^0) \in (\Z/p\Z)^2$, the number of
+  pairs $(v_1, v_2) \in V_i \times V_j$ with $v_1 \equiv v_1^0$,
+  $v_2 \equiv v_2^0 \pmod p$ and $v_1 + v_2 = d$ is at most $w_{ij}(d)$.
+  In particular, $w_{1j}(d) \le 1$ identically for all $j \in \{1,2,3\}$ and $d \in \Z$.
+\item[\textup{(c)}] \emph{(Pointwise upper bound):}
+  For every integer $N = c + \varepsilon p + 4 p d$ ($0 \le c < p$,
+  $1 \le \varepsilon \le 4$, $d \in \Z$), the number of ordered pairs
+  $(x, y) \in \widetilde{A}^2$ with $x + y = N$ is at most $Y(d, \varepsilon)$, where
+  \begin{align*}
+    Y(d, \varepsilon) := \sum_{h \in \{-1,0,1\}} \Bigl(&
+      2 w_{11}(d-h)\omega_{11}(\varepsilon,h)
+      + 4 w_{13}(d-h)\omega_{13}(\varepsilon,h)
+      + 2 w_{22}(d-h)\omega_{22}(\varepsilon,h)\\
+      &+ 4 w_{23}(d-h)\omega_{23}(\varepsilon,h)
+      + \max\bigl\{4 w_{12}(d-h)\omega_{12}(\varepsilon,h),\;
+                    2 w_{33}(d-h)\omega_{33}(\varepsilon,h),\\
+      &\qquad\qquad\qquad\qquad\qquad\quad
+                    2 w_{12}(d-h)\omega_{12}(\varepsilon,h)
+                    + w_{33}(d-h)\omega_{33}(\varepsilon,h)\bigr\}
+    \Bigr).
+  \end{align*}
+  Consequently, for every $n \in \{p, \dots, p + m - 1\}$, writing
+  $n + k m = c_k + \varepsilon_k p + 4 p d_k$ ($k \in \Z$), we have
+  $r_A(n) \le \sum_{k \in \Z} Y(d_k, \varepsilon_k)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~\textup{(a)}, write any $n \in \{p, \dots, p + m - 1\}$ uniquely as
+$n = c + \varepsilon p + 4 p d$ with $0 \le c \le p - 1$, $1 \le \varepsilon \le 4$,
+and $0 \le d \le \lfloor (m-1)/(4p)\rfloor = Q$.
+For any $d \in [0, Q]$,
+\[
+  V_1 \cap (d - V_2)
+  = \bigl[\max(a_1^{\mathrm{int}}, d - Q + a_1^{\mathrm{int}}),\;
+          \min(a_1^{\mathrm{int}} + p - 1, d + p - 1 + a_1^{\mathrm{int}})\bigr]
+  = V_1
+\]
+has cardinality $p$, and
+$V_3 \cap (d - V_3) = [\max(-r, d - b_3),\; \min(b_3, d + r)]$ has cardinality
+$\min(b_3 + r + 1,\; d + 2r + 1,\; 2b_3 - d + 1) \ge p$ (using $2r + 1 = p$ and
+$2b_3 \ge Q + p - 1$). Thus both intersections contain a complete residue
+system modulo $p$. By Lemma~\ref{lem:parabolas}, depending on whether
+$d - \nu c^2$ is a square/zero or a non-square modulo $p$, there exist
+$(u_1, v_1^0) \in Q_{k_1}, (u_2, v_2^0) \in Q_{k_2}$ (or both in $Q_{k_3}$)
+with $u_1 + u_2 = c + p q$ ($q \in \{0, 1\}$) and $v_1^0 + v_2^0 \equiv d \pmod p$.
+Choosing $v_1 \in V_i \cap (d - V_j)$ with $v_1 \equiv v_1^0 \pmod p$ yields
+$v_2 := d - v_1 \in V_j$ with $v_2 \equiv v_2^0 \pmod p$. Finally, since
+$E_1 + E_2 = E_3 + E_3 = \{0, 1, 2, 3, 4\}$ contains $\varepsilon - q$, we
+pick $(e_1, e_2) \in E_i \times E_j$ with $e_1 + e_2 = \varepsilon - q$, giving
+$(u_1 + p e_1 + 4 p v_1) + (u_2 + p e_2 + 4 p v_2) = n$ in $\Z$.
+
+For~\textup{(b)}, fixing $(v_1^0, v_2^0)$ forces $v_1 \in V_i \cap (d - V_j)$
+with $v_1 \equiv v_1^0 \pmod p$, and any interval of $N_I$ consecutive integers
+contains at most $\lceil N_I / p \rceil$ elements in a given residue class
+mod $p$. Since $|V_1| = p$, $N_I(V_1, V_j; d) \le p$ always, so $w_{1j}(d) \le 1$.
+
+For~\textup{(c)}, any pair $(x, y) \in \widetilde{A}_i \times \widetilde{A}_j$
+with $x + y = N = c + \varepsilon p + 4 p d$ satisfies $u_1 + u_2 = c + p q$
+($q \in \{0, 1\}$), $e_1 + e_2 + q = \varepsilon + 4 h$ for a unique $h \in \Z$,
+and $v_1 + v_2 = d - h$ in $\Z$ (in particular $k_i u_1^2 + k_j u_2^2 \equiv d - h \pmod p$).
+Applying Lemma~\ref{lem:parabolas} to each $(i, j)$ and $h \in \{-1, 0, 1\}$
+(combining $(1,2)$, $(2,1)$, and $(3,3)$ via the Legendre dichotomy at
+$\delta = d - h - \nu c^2$, and noting that deduplication modulo $m$ can only
+reduce $r_A(n)$) yields $Y(d, \varepsilon)$ and $r_A(n) \le \sum_{k \in \Z} Y(d_k, \varepsilon_k)$.
+\end{proof}
+
+\begin{lemma}[Exact cross-$k$ coupling dichotomies]\label{lem:dichotomies}
+For every $m \ge 1$, every prime $p \ge 7$, every $a_1 \in \mathbb{Q}$, and
+every $n \in \{p, \dots, p + m - 1\}$ (with $n + k m = c_k + \varepsilon_k p + 4 p d_k$,
+$d_0 = d \in [0, Q]$, $d_{-1} \le d - Q$, and $d_{+1} \ge d + Q$):
+\begin{enumerate}
+\item[\textup{(D1)}] $N_I(V_2, V_2; d_{-1}) + N_I(V_2, V_2; d_{+1}) \le 2p$,
+  so $w_{22}(d_{-1}) + w_{22}(d_{+1}) \le 3$ (and $\omega_{22}$ occurs solely at $h = 0$);
+\item[\textup{(D2+)}] $N_I(V_3, V_3; d) + N_I(V_3, V_3; d_{+1}) \le 2p + 1$,
+  so either $d \le p$ (forcing $w_{33}(d - h) \le 2$ for $h \ge 0$) or
+  $d \ge p + 1$ (forcing $w_{33}(d_{+1} - h) = 0$ for $h \le 0$ and $\le 1$ for $h = 1$);
+\item[\textup{(D2$-$)}] $N_I(V_3, V_3; d) + N_I(V_3, V_3; d_{-1}) \le 2p + 1$,
+  so either $d \ge Q - p$ (forcing $w_{33}(d - h) \le 2$ for $h \le 0$) or
+  $d \le Q - p - 1$ (forcing $w_{33}(d_{-1} - h) = 0$ for $h \ge 0$ and $\le 1$ for $h = -1$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $m = 4 p Q + \mathrm{rem}$ with $1 \le \mathrm{rem} \le 4p$, we have
+$d_{+1} \ge d + Q$ and $d_{-1} \le d - Q$. Using $2r + 1 = p$ and
+$2 b_3 \le Q + p$, direct addition gives:
+\begin{align*}
+  N_I(V_2, V_2; d_{-1}) + N_I(V_2, V_2; d_{+1})
+  &\le \bigl((d - Q) + 2(p - 1 + a_1^{\mathrm{int}}) + 1\bigr)
+     + \bigl(2(Q - a_1^{\mathrm{int}}) - (d + Q) + 1\bigr) = 2p,\\
+  N_I(V_3, V_3; d) + N_I(V_3, V_3; d_{+1})
+  &\le (d + p) + \bigl((Q + p) - (d + Q) + 1\bigr) = 2p + 1,\\
+  N_I(V_3, V_3; d) + N_I(V_3, V_3; d_{-1})
+  &\le \bigl((Q + p) - d + 1\bigr) + \bigl((d - Q) + p\bigr) = 2p + 1.
+\end{align*}
+Each dichotomy follows immediately since $w_{ij}(x) \ge t \iff N_I(V_i, V_j; x) \ge (t - 1)p + 1$.
+\end{proof}
+
+\section{Proof of Theorems~\ref{thm:main_86} and~\ref{thm:main_84} and Certification}
+
+All computations below are independently verified without \texttt{float64}
+arithmetic by \texttt{Erdos28/certificates/verify\_upper\_bound\_84.py}
+(\texttt{[U1]}--\texttt{[U7]}, total runtime $5.46\text{s}$):
+
+\begin{proof}[Proof of Theorems~\ref{thm:main_86} and~\ref{thm:main_84}]
+We partition $m \in \N$ into three overlapping tiers.
+
+\smallskip\noindent\textbf{Tier 3 (Asymptotic regime $m \ge 11{,}321{,}000$, primes $p \ge 1009$).}
+For any $m \ge 11{,}321{,}000$ and prime $p \ge 1009$ with
+$\gamma := m / (4 p^2) \in [2.78,\; 2.96]$, set $a_1 := \frac{1}{4}$ and
+$u := (n - p)/m \in [0, 1)$. Because $h \in \{-1, 0, +1\}$, every finite-$p$
+discrepancy between $N_I(V_i, V_j; d_k - h)/p$ and the continuous limit
+$\min(b_i - a_i, b_j - a_j, (u+k)\gamma - a_i - a_j, b_i + b_j - (u+k)\gamma)$
+is bounded strictly by $5/p < \frac{1}{200}$. Subdividing
+$[2.78, 2.96] \times [0, 1]$ into exact integer-scaled rational boxes
+(\texttt{[U3]}: $16 \times 256$ boxes without dichotomies, $32 \times 512$ boxes
+with Lemma~\ref{lem:dichotomies}) certifies unconditionally that
+$r_A(n) \le 86$ (without dichotomies) and $r_A(n) \le 84$ (with
+Lemma~\ref{lem:dichotomies}) for every $m \in [2.78 \cdot 4 p^2,\; 2.96 \cdot 4 p^2]$
+and every prime $p \ge 1009$.
+
+To ensure that such a prime $p$ exists for every $m \ge 11{,}321{,}000$,
+\texttt{[U4]} verifies in exact integer arithmetic that
+$278\, p_{n+1}^2 \le 296\, p_n^2$ for all $150{,}159$ consecutive prime pairs
+in $[1009,\; 2{,}019{,}977]$ (maximum ratio $1.051900 < 296/278 = 1.064748$).
+For all $x \ge 2{,}010{,}760$, Schoenfeld~\cite[Corollary~1]{Schoenfeld1976}
+guarantees a prime in $(x,\; x(1 + 1/16597))$, whose square ratio is
+$< 1.00013 < 296/278$. Thus every $m \ge 11{,}321{,}000$ satisfies $R_m \le 84$.
+
+\smallskip\noindent\textbf{Tier 2 (Intermediate regime $1{,}682 \le m \le 11{,}502{,}600$, primes $11 \le p \le 1009$).}
+For each prime $p \in [11, 1009]$ and each integer $Q$ covering the span from
+the previous prime up to $\lfloor 2.76 \cdot 4 p_{\mathrm{next}}^2 \rfloor$,
+\texttt{[U6]} evaluates Lemma~\ref{lem:cov_mult}{\rm(c)} in exact integer
+arithmetic (taking the worst case over all remainders
+$\mathrm{rem} \in [1, 4p]$ and optimizing $a_1 \in \{0, \frac{1}{8}, \frac{1}{5}, \frac{1}{4}, \frac{3}{8}, \frac{1}{2}\}$).
+This certifies $R_m \le 84$ for every integer $m \in [1{,}209{,}673,\; 11{,}502{,}600]$
+with zero exceptions, proving Theorem~\ref{thm:main_84}. Across
+$[1{,}682,\; 1{,}209{,}672]$, the finite-$p$ bound gives $R_m \le 86$
+everywhere except on $916$ moduli (inside two small-prime gaps at $p = 13, 23$),
+for each of which \texttt{[U6]} verifies $1 \le r_A(n) \le 86$ directly by exact
+integer convolution.
+
+\smallskip\noindent\textbf{Tier 1 (Small regime $1 \le m \le 1{,}681$).}
+For $1 \le m \le 84$, $A = \Z/m\Z$ gives $r_A \equiv m \le 84$. For
+$85 \le m \le 1{,}681$, putting $B := \lceil \sqrt{m} \rceil \le 41$,
+\texttt{[U5]} verifies by exact integer convolution that the Rohrbach basis
+$A = \{0, \dots, B-1\} \cup \{B, 2B, \dots, (B-1)B\} \bmod m$ satisfies
+$1 \le r_A(n) \le 84$ for every $m \in [1, 1{,}681]$. Combining Tiers~1--3
+proves Theorem~\ref{thm:main_86}.
+\end{proof}
+
+\begin{remark}[Direct finite-modulus audit]
+As an independent positive check (\texttt{[U7]}), direct exact integer
+convolution of $A(m, p, \frac{1}{4})$ on six prime moduli
+$(p, m) \in \{(13, 1931), (17, 3299), (19, 4111), (23, 6029), (29, 9587), (31, 10949)\}$
+confirms $r_A(n) \in [2, 68]$ across all residues, well below the proven
+ceiling~$84$.
+\end{remark}
+
+\section*{AI Declaration}
+The author used the generative AI system Gemini as a research assistant
+during the development of this work---specifically for exploring asymmetric
+interval embeddings, drafting the exact integer verification suite, and
+polishing the LaTeX exposition. All mathematical arguments, computations,
+references, and final text were reviewed by the author, who takes full
+responsibility for the entire manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{Chen2008}
+Y.-G.~Chen,
+\emph{The analogue of Erd\H{o}s--Tur\'an conjecture in $\Z_m$},
+J.~Number Theory \textbf{128} (2008), no.~10, 2573--2581.
+
+\bibitem{DSZ2026}
+Y.~Ding, Y.-C.~Sun, and L.~Zhao,
+\emph{An improved upper bound on the Ruzsa number},
+arXiv:2607.06167 (2026).
+
+\bibitem{DingZhao2024}
+Y.~Ding and L.~Zhao,
+\emph{A new upper bound on Ruzsa's number on the Erd\H{o}s--Tur\'an conjecture},
+Int.\ J.\ Number Theory \textbf{20} (2024), no.~6, 1515--1523.
+
+\bibitem{Ruzsa1990}
+I.~Z.~Ruzsa,
+\emph{A just basis},
+Monatsh.\ Math.\ \textbf{109} (1990), 145--151.
+
+\bibitem{SandorYang2017}
+C.~S\'andor and Q.-H.~Yang,
+\emph{A lower bound of Ruzsa's number related to the Erd\H{o}s--Tur\'an conjecture},
+Acta Arith.\ \textbf{180} (2017), no.~2, 161--169.
+
+\bibitem{Schoenfeld1976}
+L.~Schoenfeld,
+\emph{Sharper bounds for the Chebyshev functions $\theta(x)$ and $\psi(x)$. II},
+Math.\ Comp.\ \textbf{30} (1976), no.~134, 337--360.
+
+\end{thebibliography}
+
+\end{document}
