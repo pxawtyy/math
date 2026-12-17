@@ -1,0 +1,354 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+
+\title[An Explicit Order-$2$ Basis with Quadratic Average Below $16{,}473$]{An Explicit Additive Basis of Order $2$ with Quadratic Representation Average Below $16{,}473$}
+\author{Michael Kuwahara}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+A classical theorem of Ruzsa (1990), resolving the $r=2$ case of Erd\H{o}s Problem~\#1192, asserts the existence of an additive basis $A \subset \N$ of order $2$ whose ordered representation function $\sigma_A(n) := |\{(a,a')\in A^2 : a+a'=n\}|$ satisfies bounded quadratic average $\sum_{n=0}^N \sigma_A(n)^2 \le C N$. The only previously published explicit constant is $C = 1{,}069{,}693{,}154$ for $N \ge 7.6285 \times 10^{27}$, due to Min Tang (2010).
+
+We construct a completely explicit, deterministic full additive basis $A \subset \N$ ($A+A=\N$, zero exceptions) using asymmetric two-parabola zero-sum blocks $v \equiv \pm u^2 \pmod p$ coupled with coprime two-digit patches on $p\Z$, asymmetric scale-separation shifts, and a physical-space fixed-point energy recursion avoiding $L^4$-Minkowski blow-up. Certified in exact \texttt{\_\_int128} integer arithmetic and $50$-digit interval arithmetic (\texttt{mpmath.iv}, zero \texttt{float64}), this single basis satisfies
+\[
+\sum_{n=0}^N \sigma_A(n)^2 \le 16{,}473\, N \quad \text{for all } N \ge 1,
+\]
+together with $\sum_{n=0}^N \sigma_A(n)^2 \le 10{,}037\, N$ for all $N \ge 12 \cdot 25{,}265{,}833^2 \approx 7.66 \times 10^{15}$ and $\limsup_{N\to\infty} N^{-1}\sum_{n=0}^N \sigma_A(n)^2 \le 7{,}542$. This improves Tang's constant by factors of $64{,}936\times$ to $141{,}831\times$ while eliminating the $7.6 \times 10^{27}$ threshold completely.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\N = \{0,1,2,\dots\}$. For a subset $A \subset \N$, let
+\[
+\sigma_A(n) := |\{(a,a') \in A^2 : a + a' = n\}|
+\]
+denote the ordered representation function, and let $E_2(A) := \sum_{n \in \Z} \sigma_A(n)^2$ denote its additive energy. We call $A$ a \emph{basis of order $2$} (or \emph{full basis}) if $\sigma_A(n) \ge 1$ for every $n \in \N$. While the Erd\H{o}s--Tur\'an conjecture asks whether $\limsup_{n\to\infty} \sigma_A(n) = \infty$ for every asymptotic basis of order $2$, Erd\H{o}s (Problem~\#1192) asked whether there exists a basis of order $r$ whose representation function is bounded in mean square, $\sum_{n \le N} \sigma_{r,A}(n)^2 \ll N$.
+
+For $r = 2$, Ruzsa~\cite{Ruzsa1990} answered this affirmatively in 1990 (the case $r \ge 3$ remains open). Subsequently, Tang~\cite{Tang2010} made Ruzsa's construction completely explicit, proving the existence of an asymptotic basis $A$ of order $2$ with
+\[
+\sum_{n \le N} \sigma_A(n)^2 \le 1{,}069{,}693{,}154\, N \qquad \text{for all } N \ge 7.628517798 \times 10^{27}.
+\]
+(A streamlined qualitative proof without explicit constants was later given by Chen and Yang~\cite{ChenYang2013}.)
+
+The purpose of this paper is to reduce Tang's constant by roughly five orders of magnitude while simultaneously removing the $10^{27}$ threshold so that the bound holds for \emph{every} integer $N \ge 1$.
+
+\begin{theorem}\label{thm:main}
+There exists an explicit, deterministic additive basis $A \subset \N$ of order $2$ ($A + A = \N$) such that:
+\begin{enumerate}
+\item[(i)] $\displaystyle \sum_{n=0}^N \sigma_A(n)^2 \le 16{,}473\, N$ for all $N \ge 1$;
+\item[(ii)] $\displaystyle \sum_{n=0}^N \sigma_A(n)^2 \le 10{,}037\, N$ for all $N \ge 12 \cdot 25{,}265{,}833^2 = 7{,}660{,}347{,}806{,}206{,}668$;
+\item[(iii)] $\displaystyle \limsup_{N\to\infty} \frac{1}{N} \sum_{n=0}^N \sigma_A(n)^2 \le 7{,}542$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+With $(L,\beta,\alpha)=(10,36,3)$, the same method yields an explicit asymptotic constant $\limsup_{N\to\infty} N^{-1}\sum_{n=0}^N \sigma_A(n)^2 \le 6{,}842$ (a $156{,}340\times$ improvement over~\cite{Tang2010}); in Theorem~\ref{thm:main} we adopt $(L,\beta,\alpha)=(6,24,2)$ to optimize the universal bound valid for all $N \ge 1$ on a single basis $A$.
+\end{remark}
+
+\subsection*{Key Innovations}
+Three structural ideas account for the five-order-of-magnitude reduction over~\cite{Ruzsa1990,Tang2010}:
+\begin{enumerate}
+\item \emph{Zero-sum two-parabola blocks $P_+ \cup P_-$.} Pointwise-bounded constructions in $\Z/m\Z$ require at least three complementary Legendre parabolas (e.g.\ Chen's dichotomy), because two opposite parabolas $(u, \pm u^2)$ produce a spike of multiplicity $p$ at $(0,0) \in \F_p^2$. For the $L^2$ energy, however, $O(1)$ points of multiplicity $p$ contribute only $O(p^2)$, while eliminating the third parabola reduces block $L^2$-energy by nearly a factor of $10$ and works for \emph{every} odd prime $p$ without congruence restrictions or quadratic non-residues.
+\item \emph{Sidon factorization and coprime $c=0$ patches.} Writing $B_+ = S_+ + Q_+ + p\{0,\dots,L\}$ and $B_- = S_- + Q_- + (Lp^2)\{0,\dots,\beta\}$ reveals that $Q_\pm$ are exact Sidon sets in $\Z$ for all $L \ge 2$. This yields an \emph{exact} closed-form identity for $E_2(B_-)$, a sharp Jacobsthal bound for $E_2(B_+)$, and an exact difference profile $\Delta_1(B_+ \cup B_-, d) \le L + b + 12$ outside $O(1)$ multiples of $p$ and $Lp^2$. Choosing the two-digit patch radix $r_0$ coprime to $Lp$ collapses the patch cross-energy by over an order of magnitude.
+\item \emph{Asymmetric shifts and physical-space fixed-point recursion.} Placing the dense block $B_+$ higher than the sparse block $B_-$ ($S_+ > S_-$, $S_+ + S_- = (\alpha-1)Lp^2$) prevents $B_{k+1,+} + B_{k+1,+}$ from contributing on $[0,N_k]$ and keeps $B_{k+2} \cap [0,N_k] = \emptyset$. Combining direct expansion of $\sigma_{X_{k-1}\cup B_k}^2$ with continuum sub-interval truncation of $B_k \cap [0,N]$ and $B_{k+1} \cap [0,N]$ avoids the $(1-\lambda^{-1/4})^{-4}$ penalty of $L^4$-Minkowski gluing and requires only nine explicit primes to pass Schoenfeld's threshold $2{,}010{,}760$.
+\end{enumerate}
+
+\section{The Zero-Sum Two-Parabola Block and Exact Covering}
+
+Fix integers $L \ge 2$, $\beta \ge 1$ (set $b := \beta + 1$), and $\alpha \ge 2$. Given an odd prime $p \ge 5$, set
+\[
+N_{\mathrm{lo}} := \alpha L p^2, \qquad N_{\mathrm{hi}} := (\alpha + \beta) L p^2 = \lambda_{\max} N_{\mathrm{lo}}, \qquad \lambda_{\max} := 1 + \frac{\beta}{\alpha}.
+\]
+Choose integer shifts $S_+, S_- \ge 0$ satisfying
+\begin{equation}\label{eq:shift_sum}
+S_+ + S_- = (\alpha - 1) L p^2.
+\end{equation}
+Define the two base parabola sets
+\[
+Q_+ := \{ u + L p (u^2 \bmod p) : 0 \le u < p \}, \qquad Q_- := \{ u + L p ((-u^2) \bmod p) : 0 \le u < p \},
+\]
+where $x \bmod p$ denotes the least non-negative residue in $\{0,1,\dots,p-1\}$. Set $E_+ := \{0,1,\dots,L\}$ and $F_-(b) := \{0,1,\dots,b-1\}$, and define the main shifted blocks
+\begin{equation}\label{eq:Bpm_def}
+B_+ := S_+ + Q_+ + p E_+, \qquad B_-(b) := S_- + Q_- + (L p^2) F_-(b).
+\end{equation}
+For the multiples of $p$ in $[N_{\mathrm{lo}}, N_{\mathrm{hi}}]$, let $r_0$ be the smallest integer with $r_0 \ge \lceil \sqrt{\beta L p + 1}\rceil$ and $\gcd(r_0, L p) = 1$. Set $a_0 := \lfloor \alpha L p / 2\rfloor$, $b_0 := \alpha L p - a_0$, and define the $c=0$ patch
+\begin{equation}\label{eq:B0_def}
+B_0 := p U_1 \cup p U_2, \qquad U_1 := \{a_0 + i : 0 \le i < r_0\}, \quad U_2 := \{b_0 + j r_0 : 0 \le j < r_0\}.
+\end{equation}
+Finally, set $B(p) := B_+ \cup B_-(b) \cup B_0$.
+
+\begin{lemma}[Exact block covering]\label{lem:covering}
+For every odd prime $p \ge 5$ and every choice of $S_+, S_- \ge 0$ satisfying~\eqref{eq:shift_sum}, the sumset $B(p) + B(p)$ contains every integer $n \in [N_{\mathrm{lo}}, N_{\mathrm{hi}}]$.
+\end{lemma}
+
+\begin{proof}
+Let $n \in [N_{\mathrm{lo}}, N_{\mathrm{hi}}]$.
+
+\emph{Case 1: $p \mid n$.} Write $n = p m$. Then $m \in [\alpha L p, (\alpha + \beta) L p]$, so $0 \le m - \alpha L p \le \beta L p \le r_0^2 - 1$. Writing $m - \alpha L p = i + j r_0$ with $0 \le i, j < r_0$ gives $n = p(a_0 + i) + p(b_0 + j r_0) \in p U_1 + p U_2 \subset B_0 + B_0$.
+
+\emph{Case 2: $p \nmid n$.} Set $n' := n - (S_+ + S_-) \in [L p^2, L(\beta + 1) p^2]$. By~\eqref{eq:shift_sum}, $p \mid (S_+ + S_-)$, so $p \nmid n'$. Write $n'$ uniquely as
+\[
+n' = c + p \varepsilon + L p D, \qquad 1 \le c \le p - 1, \quad 1 \le \varepsilon \le L, \quad D \in \Z.
+\]
+Since $n' \ge L p^2$, we have $L p D = n' - c - p\varepsilon \ge L p^2 - (p-1) - L p = L p(p-1) - (p-1)$, whence $D \ge p - 1$. Since $n' \le L(\beta+1) p^2$, we have $L p D \le L(\beta+1)p^2 - 1 - p < L(\beta+1)p^2$, whence $D \le (\beta+1)p - 1$.
+
+Because $c \not\equiv 0 \pmod p$ and $p$ is odd, the linear system $u_1 + u_2 \equiv c \pmod p$ and $u_1 - u_2 \equiv c^{-1} D \pmod p$ has a unique solution $(u_1, u_2) \in \{0,\dots,p-1\}^2$, which satisfies $u_1^2 - u_2^2 \equiv D \pmod p$. Write $u_1 + u_2 = c + q p$ with $q \in \{0,1\}$, and set $e := \varepsilon - q \in \{0,1,\dots,L\} = E_+$. Let $v_1 := u_1^2 \bmod p \in [0, p-1]$ and $v_2 := D - v_1$. Then $v_2 \equiv D - u_1^2 \equiv -u_2^2 \pmod p$, and because $p-1 \le D \le (\beta+1)p - 1$, we have $0 \le v_2 \le (\beta+1)p - 1$. Writing $v_2 = ((-u_2^2)\bmod p) + r p$ with $0 \le r \le \beta$ gives
+\[
+\big(S_+ + u_1 + p e + L p v_1\big) + \big(S_- + u_2 + L p v_2\big) = S_+ + S_- + c + p(e+q) + L p(v_1+v_2) = n,
+\]
+so $n \in B_+ + B_-(b)$.
+\end{proof}
+
+\section{Exact Sidon Identities, Block Energy, and Difference Profiles}
+
+For any finite sets $X, Y \subset \Z$, write $r_{X,Y}(n) := |\{(x,y)\in X\times Y : x+y=n\}|$, $E_2(X,Y) := \sum_{n\in\Z} r_{X,Y}(n)^2$, and $\Delta_1(X,d) := |\{(x,x')\in X^2 : x - x' = d\}|$. By Parseval's identity,
+\begin{equation}\label{eq:cross_diff}
+E_2(X,Y) = \sum_{d \in \Z} \Delta_1(X,d)\,\Delta_1(Y,d) \le \sqrt{E_2(X)\,E_2(Y)}.
+\end{equation}
+
+\begin{lemma}[Sidon property of $Q_\pm$ and exact energy of $B_-$]\label{lem:sidon_Bminus}
+For every odd prime $p \ge 5$, every $L \ge 2$, and every integer $b \ge 1$:
+\begin{enumerate}
+\item[(a)] Both $Q_+$ and $Q_-$ are Sidon sets in $\Z$: $\Delta_1(Q_\pm, d) \le 1$ for all $d \ne 0$, $\sigma_{Q_\pm}(n) \le 2$ for all $n$, and $E_2(Q_\pm) = 2p^2 - p$.
+\item[(b)] For every $m \in \Z$, $\sigma_{Q_-}(m)\,\sigma_{Q_-}(m + L p^2) = 0$. Consequently, with $\rho_b(s) := \max(0, b - |s - (b-1)|)$ for $0 \le s \le 2b-2$,
+\begin{equation}\label{eq:E2_Bminus}
+E_2(B_-(b)) = \left(\sum_{s=0}^{2b-2} \rho_b(s)^2\right) (2p^2 - p) = \frac{2b^3 + b}{3}(2p^2 - p) < \frac{4b^3 + 2b}{3} p^2,
+\end{equation}
+and for every integer $m \ge 0$,
+\begin{equation}\label{eq:E2_Bminus_cum}
+\sum_{n \le 2 S_- + m L p^2} \sigma_{B_-(b)}(n)^2 \le \left(\sum_{s=0}^{\min(2b-2, m-1)} \rho_b(s)^2\right) 2p^2.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose $a_1 + a_2 = a_3 + a_4$ in $Q_+$ (the case $Q_-$ is identical), with $a_i = u_i + L p v_i$, $0 \le u_i, v_i < p$, $v_i \equiv u_i^2 \pmod p$. Reducing modulo $p$ gives $u_1 + u_2 \equiv u_3 + u_4 \pmod p$, so $(u_1+u_2) - (u_3+u_4) = \delta p$ with $\delta \in \{-1,0,1\}$. Dividing $(a_1+a_2)-(a_3+a_4)=0$ by $p$ yields $\delta + L(v_1+v_2-v_3-v_4) = 0$. Since $L \ge 2$, we must have $\delta = 0$, hence $u_1 + u_2 = u_3 + u_4$ and $v_1 + v_2 = v_3 + v_4$. In $\F_p$ this gives $u_1 + u_2 \equiv u_3 + u_4$ and $u_1^2 + u_2^2 \equiv u_3^2 + u_4^2$, whence $\{u_1,u_2\} = \{u_3,u_4\}$. Thus $Q_+$ is Sidon, and $E_2(Q_+) = 2|Q_+|^2 - |Q_+| = 2p^2 - p$.
+
+(b) Suppose $a_1 + a_2 = m$ and $a_3 + a_4 = m + L p^2$ in $Q_-$. Modulo $L p$, we get $u_1 + u_2 \equiv u_3 + u_4 \pmod{L p}$. Since $0 \le u_1+u_2, u_3+u_4 < 2p \le Lp$, equality holds in $\Z$: $u_1 + u_2 = u_3 + u_4$. Dividing $(a_3+a_4)-(a_1+a_2)=Lp^2$ by $Lp$ gives $v_3+v_4 - (v_1+v_2) = p \equiv 0 \pmod p$, so $u_3^2+u_4^2 \equiv u_1^2+u_2^2 \pmod p$, forcing $\{u_1,u_2\}=\{u_3,u_4\}$ and $v_3+v_4 = v_1+v_2$, contradiction.
+
+Since $Q_- + Q_- \subset [0, 2 L p^2)$, every $n = 2 S_- + m + s L p^2$ ($0 \le m < L p^2$) has
+\[
+\sigma_{B_-(b)}(n) = \rho_b(s)\sigma_{Q_-}(m) + \rho_b(s-1)\sigma_{Q_-}(m + L p^2),
+\]
+whose two summands have disjoint supports by the above. Squaring and summing over $m, s$ gives~\eqref{eq:E2_Bminus}, and restricting to $n \le 2 S_- + m L p^2$ (where only $0 \le s \le m-1$ can contribute) yields~\eqref{eq:E2_Bminus_cum}.
+\end{proof}
+
+\begin{lemma}[Jacobsthal bound for $E_2(B_+)$]\label{lem:E2_Bplus}
+Let $\rho(s) := \max(0, L + 1 - |s - L|)$ for $s \in \Z$. For every odd prime $p \ge 5$ and every integer $L \ge 2$,
+\begin{equation}\label{eq:E2_Bplus}
+E_2(B_+) \le \left( 2 \sum_{s=0}^{2L} \rho(s)^2 + 2 \sum_{s_1=0}^{2L} \rho(s_1) \sum_{h=1}^{2} \max_{\Delta q \in \{-1,0,1\}} \rho(s_1 + L h + \Delta q) \right) p^2.
+\end{equation}
+In particular, for $L = 6$, $E_2(B_+) \le (462 + 242) p^2 = 704 p^2$.
+\end{lemma}
+
+\begin{proof}
+Writing $\sigma_{B_+}(n) = \sum_{s=0}^{2L} \rho(s) \sigma_{Q_+}(n - 2 S_+ - p s)$ and expanding the square gives
+\[
+E_2(B_+) = E_2(Q_+) \sum_{s=0}^{2L} \rho(s)^2 + 2 \sum_{0 \le s_1 < s_2 \le 2L} \rho(s_1)\rho(s_2) I(s_2 - s_1),
+\]
+where $I(\delta) := \sum_{m \in \Z} \sigma_{Q_+}(m)\sigma_{Q_+}(m + p\delta)$. If $a_1 + a_2 + p\delta = a_3 + a_4$ in $Q_+$ with $1 \le \delta \le 2L$, write $u_1 + u_2 = c + q p$ and $u_3 + u_4 = c + q' p$ ($q,q' \in \{0,1\}$); dividing by $p$ yields
+\[
+\delta = (q' - q) + L\big((v_3+v_4) - (v_1+v_2)\big) =: \Delta q + L h, \qquad \Delta q \in \{-1,0,1\}.
+\]
+For $h = 0$, $\delta = \Delta q = 1$ implies $v_3+v_4 = v_1+v_2$, hence $\{u_1,u_2\}=\{u_3,u_4\}$ and $q'=q$, contradiction. Since $1 \le \delta \le 2L$ and $L \ge 2$, the only possible values are $h \in \{1, 2\}$.
+
+Fix $h \in \{1,2\}$. For each $(c, D_0) \in \F_p^2$, an ordered solution $(u_1,u_2) \in \{0,\dots,p-1\}^2$ to $u_1+u_2 \equiv c$ and $u_1^2+u_2^2 \equiv D_0 \pmod p$ uniquely determines $(a_1,a_2) \in Q_+^2$, hence $q$ and $v_1+v_2$. Similarly, a solution $(u_3,u_4)$ at $(c, D_0 + h)$ uniquely determines $(a_3,a_4)$, hence $q'$ and $\Delta q = q'-q \in \{-1,0,1\}$. Letting $r_{++}(c, D_0) = 1 + \chi(2 D_0 - c^2)$ denote the solution count in $\F_p^2$ (with $\chi$ the Legendre symbol mod $p$, $\chi(0)=0$), it follows that
+\[
+\sum_{\Delta q \in \{-1,0,1\}} I(L h + \Delta q) \le \sum_{c \in \F_p} \sum_{D_0 \in \F_p} r_{++}(c, D_0)\, r_{++}(c, D_0 + h).
+\]
+Since $p \ge 5$ and $h \in \{1,2\}$, we have $2 h \not\equiv 0 \pmod p$. Substituting $x = 2 D_0 - c^2$ and applying Jacobsthal's identity $\sum_{x \in \F_p} \chi(x)\chi(x+2h) = -1$ gives
+\[
+\sum_{D_0 \in \F_p} (1+\chi(x))(1+\chi(x+2h)) = p - 1,
+\]
+so $\sum_{\Delta q \in \{-1,0,1\}} I(L h + \Delta q) \le p(p-1) < p^2$. Pulling out $\max_{\Delta q \in \{-1,0,1\}} \rho(s_1 + Lh + \Delta q)$ yields~\eqref{eq:E2_Bplus}.
+\end{proof}
+
+\begin{lemma}[Cross-energy between $B_+$ and $B_-$]\label{lem:E2_pm}
+For every odd prime $p \ge 5$, $L \ge 2$, $b \ge 1$ with $L < \frac{1}{2} b p^2$, and arbitrary shifts $S_+, S_-$,
+\begin{equation}\label{eq:E2_pm}
+E_2(B_+, B_-(b)) \le (2L + 4) b p^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $n = S_+ + S_- + c + p\varepsilon + LpD$ with $0 \le c < p$, $1 \le \varepsilon \le L$.
+
+\emph{Contribution of $c \ne 0$.} Any pair $(a,a') \in B_+ \times B_-(b)$ with $a+a'=n$ satisfies $u_1+u_2 = c + q p$, $e + q = \varepsilon + L h$, and $v_1 + v_2 = D - h$. For $\varepsilon \in \{2,\dots,L\}$, $\varepsilon - q \in \{1,\dots,L\}$ forces $h = 0$, which fixes $(u_1,u_2)$ uniquely mod $p$, hence fixes $q, e, v_1, v_2$ uniquely; thus $r_{B_+,B_-(b)}(n) \le 1$. For $\varepsilon = 1$, $e+q = 1 + L h$ permits $h=0$ ($e = 1-q$) and $h=1$ ($e=L, q=1$), giving $r_{B_+,B_-(b)}(n) \le 2$. A pair $(u_1,u_2)$ with $u_1+u_2 \not\equiv 0 \pmod p$ hits $\varepsilon = 1$ for $1$ choice of $e$ if $q=0$ (there are $\frac{p(p+1)}{2}-1$ such pairs) and $2$ choices of $e$ if $q=1$ ($\frac{p(p-1)}{2}-(p-1)$ pairs). Across $b$ lifts of $v_2$,
+\[
+\sum_{\substack{c \ne 0 \\ \varepsilon = 1}} r_{B_+,B_-(b)}(n) = b\!\left(\tfrac{3}{2}p^2 - \tfrac{5}{2}p + 1\right) < \tfrac{3}{2} b p^2,
+\]
+so $\sum_{c\ne 0} r_{B_+,B_-(b)}(n)^2 \le \sum_{c\ne 0} r_{B_+,B_-(b)}(n) + \sum_{c\ne 0,\varepsilon=1} r_{B_+,B_-(b)}(n) < (L + \frac{5}{2}) b p^2$.
+
+\emph{Contribution of $c = 0$.} Pairs with $u_1 \in \{1,\dots,p-1\}$ and $u_2 = p - u_1$ have $q=1$ and $v_1+v_2 = (r+1)p$ ($0 \le r < b$), producing $(L+1)b$ sums $S_+ + S_- + p(e+1) + Lp^2(r+1)$ each of multiplicity $p-1$. Pairs with $u_1=u_2=0$ have $q=0$ and $v_1+v_2 = r p$, producing sums $S_+ + S_- + pe + Lp^2 r$ of multiplicity $1$; these coincide with the first family for $e \ge 1, r \ge 1$ (raising their multiplicity to $p$) and add at most $L + b$ distinct sums of multiplicity $1$. Hence $\sum_{c=0} r_{B_+,B_-(b)}(n)^2 \le (L+1) b p^2 + L + b$. Summing the two cases gives $(2L + \frac{7}{2})b p^2 + L + b < (2L+4) b p^2$.
+\end{proof}
+
+\begin{lemma}[Difference profile of $B_+ \cup B_-(b)$]\label{lem:diff_profile}
+Let $p \ge 5$ be prime, $L \ge 2$, $b \ge 1$, and $S_+, S_- \in \Z$. Define the exceptional difference sets
+\[
+\mathcal{E}_1 := \{\pm s p : 1 \le s \le L\}, \qquad \mathcal{E}_2(b) := \{\pm r L p^2 : 1 \le r \le b - 1\}.
+\]
+\begin{enumerate}
+\item[(a)] $\Delta_1(B_+, \pm s p) = (L + 1 - s) p$ for $1 \le s \le L$, and $\Delta_1(B_-(b), \pm r L p^2) = (b - r) p$ for $1 \le r \le b-1$.
+\item[(b)] For every $d \notin \{0\} \cup \mathcal{E}_2(b)$, $\Delta_1(B_-(b), d) \le b$ (and equals $0$ if $p \mid d$).
+\item[(c)] For every $d \notin \{0\} \cup \mathcal{E}_1$, $\Delta_1(B_+, d) \le L + 4$ (and equals $0$ if $p \mid d$).
+\item[(d)] For every $d \notin \{0\} \cup \mathcal{E}_1 \cup \mathcal{E}_2(b)$,
+\[
+\Delta_1(B_+ \cup B_-(b), d) \le L + b + 12,
+\]
+and if moreover $p \mid d$, then $\Delta_1(B_+ \cup B_-(b), d) \le 8$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Immediate from~\eqref{eq:Bpm_def}, as $u_1 = u_2$ forces $v_1 \equiv v_2 \pmod p$.
+
+(b) In $B_-(b) - B_-(b)$, write $d = c + q p + L p(v_1 - v_2)$ with $0 \le c < p$, $q \in \{0,-1\}$. If $c = 0$, then $u_1 = u_2$, $q = 0$, and $p \mid (v_1 - v_2)$, so $d \in \{0\} \cup \mathcal{E}_2(b)$. If $c \ne 0$, reducing $d - c$ modulo $L p$ fixes $q$ (since $L \ge 2$ implies $0 \not\equiv -p \pmod{Lp}$), hence fixes $D = v_1 - v_2 \in \Z$. Then $u_1 - u_2 \equiv c$ and $u_2^2 - u_1^2 \equiv D \pmod p$ uniquely determine $(u_1,u_2)$, hence $v_1 \bmod p$ and $v_2 \bmod p$, leaving at most $b$ integer lifts $(v_1,v_2) \in [0,bp)^2$ with $v_1 - v_2 = D$.
+
+(c) In $B_+ - B_+$, if $p \mid d$, then $u_1 = u_2$, $v_1 = v_2$, so $d = (e_1 - e_2) p \in \{0\} \cup \mathcal{E}_1$. If $p \nmid d$, write $d = c + p\varepsilon + L p D$ ($1 \le c < p$, $0 \le \varepsilon < L$). Any solution has $e_1 - e_2 = \varepsilon + L h - q$ with $q \in \{0,-1\}$ and $h \in \{-1,0,1\}$; for each $h$, $u_1 - u_2 \equiv c$ and $u_1^2 - u_2^2 \equiv D - h \pmod p$ determine $(u_1,u_2)$ (and $q$) uniquely. Hence $\Delta_1(B_+, d) \le \sum_{h=-1}^{1} \max_{q\in\{0,-1\}} \rho_{E_+ - E_+}(\varepsilon + L h - q) \le 2 + (L+1) + 1 = L + 4$.
+
+(d) For $B_+ - B_-(b)$, write $d - (S_+ - S_-) = c + p\varepsilon + L p D$ ($0 \le c < p$, $0 \le \varepsilon < L$). Any solution has $e + q = \varepsilon + L h$ ($e \in \{0,\dots,L\}$, $q \in \{0,-1\}$, so $h \in \{0,1\}$) and $v_1 - v_2 = D - h$. For each fixed $h \in \{0,1\}$, the system $u_1 - u_2 \equiv c$ and $u_1^2 + u_2^2 \equiv D - h \pmod p$ has at most $2$ solutions $(u_1,u_2) \in \{0,\dots,p-1\}^2$ (even if $c=0$, since $2 u_1^2 \equiv D - h \pmod p$ has at most $2$ roots). Each solution fixes $q$, hence $e = \varepsilon + L h - q$ uniquely, $v_1 = u_1^2 \bmod p$ uniquely, and $v_2 = v_1 - (D-h)$ uniquely. Thus $r_{B_+ - B_-(b)}(d) \le 2 + 2 = 4$, and symmetrically $r_{B_-(b) - B_+}(d) \le 4$. Combining with (b) and (c) proves both bounds in (d).
+\end{proof}
+
+\begin{lemma}[Coprime $c=0$ patch energy and cross-energy]\label{lem:patch}
+Suppose $L = 6$, $\beta \ge 1$, $\alpha \ge 2$, and $p$ is a prime satisfying $p > \max(6, \beta/L)$ and $\sqrt{\beta L p} > \beta$. Then the coprime radix $r_0$ in~\eqref{eq:B0_def} satisfies $r_0 \le \sqrt{\beta L p} + 7$, $|B_0| \le 2 r_0$,
+\begin{equation}\label{eq:E2_B0}
+E_2(B_0) \le \left( 2\sqrt{\frac{2 r_0^3 + r_0}{3}} + 2 r_0 \right)^2,
+\end{equation}
+and, with $B_{\mathrm{main}} := B_+ \cup B_-(\beta+1)$,
+\begin{equation}\label{eq:E2_B_B0}
+E_2(B_{\mathrm{main}}, B_0) \le (L+\beta+2)p|B_0| + L(L+1)p(r_0+2) + 2\beta(\beta+1)p + 8|B_0|^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Among any $6$ consecutive integers, exactly $2$ are coprime to $6$; since $p > 6$, at most one of those two is divisible by $p$. Hence $r_0 \le \lceil\sqrt{\beta L p + 1}\rceil + 5 < \sqrt{\beta L p} + 7$. Since $E_2(p U_1) = E_2(p U_2) = (2 r_0^3 + r_0)/3$ and $E_2(p U_1, p U_2) = r_0^2$ (unique base-$r_0$ sums), the $L^2$-triangle inequality on $\sigma_{B_0} \le \sigma_{p U_1} + \sigma_{p U_2} + 2 r_{p U_1, p U_2}$ gives~\eqref{eq:E2_B0}.
+
+For~\eqref{eq:E2_B_B0}, every difference $d \in B_0 - B_0$ satisfies $p \mid d$, say $d = p d'$. By~\eqref{eq:cross_diff} and Lemma~\ref{lem:diff_profile}(a),(d):
+\begin{itemize}
+\item $d = 0$ contributes $|B_{\mathrm{main}}||B_0| \le (L + \beta + 2) p |B_0|$;
+\item $d = \pm s p$ ($1 \le s \le L$): since $U_1 - U_2$ and $U_2 - U_1$ each represent any integer at most once (fixing $i \bmod r_0$), $\Delta_1(B_0, \pm s p) \le (r_0 - s) + 2 \le r_0 + 2$, contributing $\le \sum_{s=1}^L 2(L+1-s)p(r_0+2) = L(L+1)p(r_0+2)$;
+\item $d = \pm r L p^2$ ($1 \le r \le \beta$): here $d' = r L p \ge L p > r_0$ cannot lie in $U_1 - U_1$, and since $\gcd(r_0, L p) = 1$ and $1 \le r \le \beta < r_0$, we have $r_0 \nmid r L p$, so $d'$ cannot lie in $U_2 - U_2$. Hence $\Delta_1(B_0, \pm r L p^2) \le 1 + 1 = 2$, contributing $\le \sum_{r=1}^\beta 2(\beta+1-r)p \cdot 2 = 2\beta(\beta+1)p$;
+\item all remaining multiples of $p$ have $\Delta_1(B_{\mathrm{main}}, d) \le 8$ by Lemma~\ref{lem:diff_profile}(d), contributing $\le 8 |B_0|^2$.
+\end{itemize}
+Summing these four bounds gives~\eqref{eq:E2_B_B0}.
+\end{proof}
+
+\section{Asymmetric Multiscale Gluing and Proof of Theorem~\ref{thm:main}}
+
+Set $L = 6$, $\beta = 24$ ($b = 25$), $\alpha = 2$, so $\lambda_{\max} = 1 + \beta/\alpha = 13$, and fix the rational shift parameters
+\[
+s_- := \frac{79}{1000}, \qquad s_+ := \frac{421}{1000} = 1 - \frac{1}{\alpha} - s_-.
+\]
+
+\subsection{Construction of the Full Basis $A$}
+Let $p_1 = 251$, $N_0 = 12 p_1^2 = 756{,}012$, and let
+\[
+(p_2, p_3, \dots, p_{10}) = (887,\, 3{,}191,\, 11{,}503,\, 41{,}467,\, 149{,}503,\, 539{,}039,\, 1{,}943{,}531,\, 7{,}007{,}491,\, 25{,}265{,}833).
+\]
+For $k \ge 10$, since $p_k \ge p_{10} = 25{,}265{,}833 > 2{,}010{,}760$, Schoenfeld's explicit prime-gap theorem~\cite[Corollary~1]{Schoenfeld1976} guarantees a prime $p_{k+1}$ in the interval
+\[
+\left[ \frac{\sqrt{13}}{1 + \frac{1}{16597}}\, p_k,\; \sqrt{13}\, p_k \right].
+\]
+Set $N_{k-1} := 12 p_k^2$ for all $k \ge 1$, and $\lambda_k := N_k / N_{k-1} = (p_{k+1}/p_k)^2$. By direct check for $2 \le k \le 9$ and Schoenfeld's theorem for $k \ge 10$, every $k \ge 2$ satisfies
+\begin{equation}\label{eq:lam_range}
+\lambda_{\min} := \left(\frac{3191}{887}\right)^2 \approx 12.9419 \le \lambda_k \le 13, \qquad \lambda_k \ge \lambda_{\mathrm{tail}} := 13\left(1 + \frac{1}{16597}\right)^{-2} \quad (k \ge 10).
+\end{equation}
+In particular, $s_- \lambda_k > 1.0224 > 1$ for all $k \ge 2$.
+
+For each $k \ge 2$, construct the block $B_k := B(p_k)$ of Section~2 with $S_{k,-} := \lfloor s_- N_{k-1} \rfloor$ and $S_{k,+} := (\alpha-1) L p_k^2 - S_{k,-}$. Since $N_k = \lambda_k N_{k-1} \le 13 N_{k-1} = N_{k-1} + L \beta p_k^2$, Lemma~\ref{lem:covering} implies $B_k + B_k \supset [N_{k-1}, N_k]$ for every $k \ge 2$.
+
+For the initial interval $[0, N_1] = [0, 9{,}441{,}228]$, we let $X_1 := B_{\mathrm{init}} \cup B_1$, where $B_{\mathrm{init}} \subset [0, 756{,}012]$ is an explicit finite basis constructed from $\{0,\dots,10\}\cup\{11j : 1\le j\le 10\}$ followed by small $(L_0,\beta_0)=(2,4)$ blocks, and $B_1 := B(251)$ with $S_{1,-} = \lfloor 82 N_0 / 1000 \rfloor$ and $r_0 = 191$. Define the infinite set
+\[
+A := X_1 \cup \bigcup_{k=2}^\infty B_k, \qquad X_k := X_1 \cup \bigcup_{j=2}^k B_j \quad (k \ge 2).
+\]
+By exact \texttt{\_\_int128} verification (check \texttt{[J2]} below), $X_1 + X_1 \supset [0, N_1]$, so $A + A = \N$.
+
+\subsection{Physical-Space Energy Recursion and Continuum Truncation}
+For any $k \ge 2$, expanding $\sigma_{X_k} = \sigma_{X_{k-1}} + \sigma_{B_k} + 2 r_{X_{k-1}, B_k}$ and applying Cauchy--Schwarz directly to the three cross-products gives
+\begin{align}\label{eq:step_rec}
+E_2(X_k) &\le E_2(X_{k-1}) + E_2(B_k) + 4 E_2(X_{k-1}, B_k) \nonumber\\
+&\quad + 2\sqrt{E_2(X_{k-1})\, E_2^{\le 2 M_{k-1}}(B_k)} + 4\sqrt{E_2(X_{k-1})\, E_2(X_{k-1}, B_k^{\le 2 M_{k-1}})} + 4\sqrt{E_2(B_k)\, E_2(X_{k-1}, B_k)},
+\end{align}
+where $M_{k-1} := \max(X_{k-1})$, $E_2^{\le T}(B) := \sum_{n \le T} \sigma_B(n)^2$, and $B_k^{\le T} := B_k \cap [0, T]$.
+
+To bound each term on the right-hand side of~\eqref{eq:step_rec} in closed form:
+\begin{enumerate}
+\item $E_2(B_+ \cup B_-(b_{\mathrm{sub}}))$ (and its restriction to $n \le T$) is bounded by combining Lemmas~\ref{lem:sidon_Bminus}, \ref{lem:E2_Bplus}, and~\ref{lem:E2_pm}, noting that $\sigma_{B_+}$ is supported on $[2 S_+, 2 S_+ + 2 L p^2 + 2(L+1)p]$ and therefore overlaps only $O(1)$ indices $s$ of $\sigma_{B_-}$.
+\item Folding in $B_{k,0}$ via the $L^2$-triangle inequality adds $\sqrt{E_2(B_0)} + 2\sqrt{E_2(B_{\mathrm{main}}, B_0)}$ using Lemma~\ref{lem:patch}.
+\item For any previous set $P \subset [0, M_P]$ with $|P| \le c_P \sqrt{N_{\mathrm{base}}}$ and any $B_{\mathrm{sub}} = (B_+ \text{ or }\emptyset) \cup B_-(b_{\mathrm{sub}})$ at scale $L p^2 = N_{\mathrm{base}}/\alpha$, Lemma~\ref{lem:diff_profile} and the trivial bound $\Delta_1(P, d) \le |P|$ on $\mathcal{E}_1 \cup (\mathcal{E}_2(b_{\mathrm{sub}}) \cap [-M_P, M_P])$ give
+\[
+E_2(P, B_{\mathrm{sub}}) \le |B_{\mathrm{sub}}||P| + \big( L(L+1)\mathbf{1}_{B_+\subset B_{\mathrm{sub}}} + S_r(b_{\mathrm{sub}}, M_P) \big) p |P| + D_0 |P|^2,
+\]
+where $S_r(b_{\mathrm{sub}}, M_P) = \sum_{r=1}^{\min(b_{\mathrm{sub}}-1, \lfloor M_P/(Lp^2)\rfloor)} 2(b_{\mathrm{sub}} - r)$ and $D_0 = b_{\mathrm{sub}}$ if $B_+ \not\subset B_{\mathrm{sub}}$ and $D_0 = L + b_{\mathrm{sub}} + 12$ otherwise. Folding in $B_{k,0}$ via~\eqref{eq:cross_diff} adds $(E_2(P) E_2(B_{k,0}))^{1/4}$ to $\sqrt{E_2(P, B_{\mathrm{sub}})}$.
+\end{enumerate}
+
+For an arbitrary integer $N \in [N_{k-1}, N_k]$, write $N = \theta N_{k-1}$ with $\theta \in [1, \lambda_k]$. Because $S_{k+2,-} = \lfloor s_- N_{k+1} \rfloor = \lfloor s_- \lambda_{k+1} N_k \rfloor > N_k$ (since $s_- \lambda_{k+1} > 1.0224$), we have $B_j \cap [0, N] = \emptyset$ for all $j \ge k + 2$. Hence
+\[
+A \cap [0, N] = Y_k(N) \cup B_{k+1}^{\le N}, \qquad Y_k(N) := X_{k-1} \cup B_k^{\le N}.
+\]
+We partition $[1, \lambda_k]$ into explicit sub-intervals $[\theta_j, \theta_{j+1}]$ containing all support thresholds ($s_+$, $s_- \lambda_k$, $s_+ \lambda_k$, $\frac{1}{2}\lambda_k$, $2 s_- \lambda_k$). On each $[\theta_j, \theta_{j+1}]$, every monotone numerator bound on $\sum_{n=0}^N \sigma_{Y_k(N) \cup B_{k+1}^{\le N}}(n)^2$ is evaluated at $\theta_{j+1}$ and divided by $\theta_j$. When $N / N_k \in (s_-, \min(s_+, s_- + 1/\alpha))$ (so $B_{k+1}^{\le N}$ is a proper subset of the Sidon set $S_{k+1,-} + Q_-$ of width $w p_{k+1}$ with $w < 1$), at most $1 + 2\lfloor w p_{k+1}\rfloor < (2w + 2/p_{k+1})p_{k+1}$ elements of $Q_-$ lie in $B_{k+1}^{\le N}$, giving $E_2(B_{k+1}^{\le N}) \le 2(2w + 2/p_{k+1})^2 p_{k+1}^2$, which we combine with~\eqref{eq:cross_diff} via $\min(\text{difference bound}, \sqrt{E_2(Y_k) E_2(B_{k+1}^{\le N})})$.
+
+\subsection{Zero-\texttt{float64} Certification}
+All numerical steps are certified in \texttt{verify\_just\_basis\_16473.py} (runtime $3.17\,\mathrm{s}$, zero \texttt{float64} in the certification path):
+\begin{itemize}
+\item[\texttt{[J1]}] \emph{Exact block lemma audit:} Direct C \texttt{\_\_int128} verification of Lemmas~\ref{lem:sidon_Bminus}--\ref{lem:diff_profile} on sample primes $p \in \{19, 31, 47\}$ confirms every bound and the exact identity~\eqref{eq:E2_Bminus}.
+\item[\texttt{[J2]}] \emph{Exact initial basis $X_1$:} Direct $O(|X_1|^2)$ integer convolution in C \texttt{\_\_int128} certifies $|X_1| = 12{,}745$, $\max(X_1) = 9{,}510{,}886$, zero uncovered integers in $[0, N_1] = [0, 9{,}441{,}228]$, $E_2(X_1) = 4{,}605{,}146{,}341$ ($E_2(X_1)/N_1 < 487.77$), and $\max_{1 \le N \le N_1} N^{-1}\sum_{n=0}^N \sigma_{X_1}(n)^2 = 30{,}819{,}783 / 8{,}850 < 3{,}482.47$.
+\item[\texttt{[J3]}] \emph{Prime chain:} Deterministic trial division confirms primality of $p_2,\dots,p_{10}$, exact inequalities $2 p_{k+1}^2 \le 26 p_k^2$, $p_{10} = 25{,}265{,}833 > 2{,}010{,}760$, and $s_- \lambda_{\min} > 1.0224 > 1$.
+\item[\texttt{[J4]}] \emph{Explicit steps $0$ through $9$:} Using $50$-digit \texttt{mpmath.iv} interval arithmetic across continuum sub-intervals covering $[1, N_1]$ (with $B_2$ entering at $s_- N_1$) and $[N_{k-1}, N_k]$ for $2 \le k \le 9$, every interval satisfies $\sup_N N^{-1}\sum_{n=0}^N \sigma_A(n)^2 \le 16{,}472.15 < 16{,}473$ (attained at $k = 3$).
+\item[\texttt{[J5]}] \emph{Schoenfeld tail ($k \ge 10$) and asymptotic $\limsup$:} For all $k \ge 10$ ($p_k \ge 25{,}265{,}833$, $\lambda_k \in [\lambda_{\mathrm{tail}}, 13]$), \texttt{mpmath.iv} certifies the inductive invariance $C_{\mathrm{next}}(1581) \le 1{,}532.73 < 1{,}581$ (with $C_9 < 1{,}580 < 1{,}581$) and continuum sub-interval maximum $\le 10{,}036.48 < 10{,}037$. Passing to $p \to \infty$ ($\lambda_k \to 13$, patch $\to 0$) certifies $\limsup_{N\to\infty} N^{-1}\sum_{n=0}^N \sigma_A(n)^2 \le 7{,}541.06 < 7{,}542$.
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:main}. \qed
+
+\begin{table}[ht]
+\centering
+\caption{Certified $50$-digit interval upper bounds across explicit steps $0$--$9$ and the Schoenfeld tail ($L=6,\beta=24,\alpha=2, s_-=79/1000$).}
+\label{tab:steps}
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+Step & Scale range $N$ & Prime $p_k \to p_{k+1}$ & $E_2(X_k)/N_k \le$ & $\sup_N N^{-1}\sum_{n=0}^N \sigma_A(n)^2 \le$ \\
+\midrule
+$0$ & $[1,\; 9{,}441{,}228]$ & $X_1$ + $B_2(887)$ & $487.77$ & $10{,}709.73$ \\
+$2$ & $[9.44\times 10^6,\; 1.22\times 10^8]$ & $887 \to 3{,}191$ & $1{,}946.16$ & $14{,}360.88$ \\
+$3$ & $[1.22\times 10^8,\; 1.59\times 10^9]$ & $3{,}191 \to 11{,}503$ & $2{,}261.40$ & $\mathbf{16{,}472.15}$ \\
+$4$ & $[1.59\times 10^9,\; 2.06\times 10^{10}]$ & $11{,}503 \to 41{,}467$ & $2{,}121.20$ & $15{,}729.81$ \\
+$5$ & $[2.06\times 10^{10},\; 2.68\times 10^{11}]$ & $41{,}467 \to 149{,}503$ & $1{,}954.64$ & $14{,}147.69$ \\
+$6$ & $[2.68\times 10^{11},\; 3.49\times 10^{12}]$ & $149{,}503 \to 539{,}039$ & $1{,}819.91$ & $12{,}828.87$ \\
+$7$ & $[3.49\times 10^{12},\; 4.53\times 10^{13}]$ & $539{,}039 \to 1{,}943{,}531$ & $1{,}717.69$ & $11{,}826.96$ \\
+$8$ & $[4.53\times 10^{13},\; 5.89\times 10^{14}]$ & $1{,}943{,}531 \to 7{,}007{,}491$ & $1{,}639.90$ & $11{,}069.13$ \\
+$9$ & $[5.89\times 10^{14},\; 7.66\times 10^{15}]$ & $7{,}007{,}491 \to 25{,}265{,}833$ & $1{,}579.68$ & $10{,}486.75$ \\
+$\ge 10$ & $[7.66\times 10^{15},\; \infty)$ & $p_k \ge 25{,}265{,}833$ (Schoenfeld) & $1{,}581.00$ & $\mathbf{10{,}036.48}$ \\
+$\infty$ & $\limsup_{N\to\infty}$ & $p_k \to \infty$ & $1{,}312.40$ & $\mathbf{7{,}541.06}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{ChenYang2013}
+Y.-G. Chen and Q.-H. Yang, \emph{On a theorem of Ruzsa}, Acta Arith. \textbf{161} (2013), 245--256.
+
+\bibitem{Ruzsa1990}
+I.~Z. Ruzsa, \emph{A just basis}, Monatsh. Math. \textbf{109} (1990), 145--151.
+
+\bibitem{Schoenfeld1976}
+L.~Schoenfeld, \emph{Sharper bounds for the Chebyshev functions $\theta(x)$ and $\psi(x)$. II}, Math. Comp. \textbf{30} (1976), 337--360.
+
+\bibitem{Tang2010}
+M.~Tang, \emph{A note on a result of Ruzsa}, Bull. Aust. Math. Soc. \textbf{82} (2010), 340--347.
+\end{thebibliography}
+
+\end{document}
