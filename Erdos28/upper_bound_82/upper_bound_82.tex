@@ -28,7 +28,7 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\R}{\mathbb{R}}
 
-\title[An Unconditional Upper Bound \texorpdfstring{$R_m \le 82$}{Rm <= 82}]{An Unconditional Upper Bound $R_m \le 82$ for the Ruzsa Number}
+\title[An Unconditional Upper Bound \texorpdfstring{$R_m \le 82$}{Rm <= 82} and \texorpdfstring{$R_m \le 80$}{Rm <= 80}]{An Unconditional Upper Bound $R_m \le 82$ and Explicit Asymptotic Bound $R_m \le 80$ for the Ruzsa Number}
 
 \author{Michael Kuwahara}
 \email{michaelkuwahara5@gmail.com}
@@ -39,7 +39,9 @@
 \begin{abstract}
 For every integer $m \ge 1$, the Ruzsa number $R_m$ is the least integer $K$ for which there exists an additive basis $A \subseteq \Z/m\Z$ satisfying $1 \le r_A(n) \le K$ for all $n \in \Z/m\Z$, where $r_A(n) := \#\{(a,b) \in A^2 : a+b=n\}$. Improving upon the bounds $R_m \le 288$ of Chen (2008), $R_m \le 128$ of Ding--Sun--Zhao (2026), and our earlier bound $R_m \le 86$ ($R_m \le 84$ for $m \ge 1{,}209{,}673$), we prove unconditionally that
 \[
-  R_m \;\le\; 82 \qquad \text{for every integer } m \ge 1.
+  R_m \;\le\; 82 \quad (\forall\, m \ge 1)
+  \qquad\text{and}\qquad
+  R_m \;\le\; 80 \quad (\forall\, m \ge 12 \times 10^{288}).
 \]
 The improvement combines three new ingredients inside the direct $\Z$-embedding of Chen's three complementary Legendre parabolas over $\F_p^2$ with the $L=4$ template $E_1 = \{-1,0,1,2,3\}$, $E_2 = \{1\}$, $E_3 = \{0,1,2\}$: (i)~a non-product ``hollow'' middle layer $V_{3,1} = [c, c+p) \cup [c+B-p, c+B)$ removing the interior hole $[c+p, c+B-p)$ from $e=1 \in E_3$ without losing coverage; (ii)~a $\lambda$-rescaling and Jacobsthal quadratic-nonresidue shift $c \in \F_p^\times$ excluding both extreme heights $v=c$ and $v=c+B-1$ from $A_3$ for free; and (iii)~an exact residue-disjointness bound on the mixed sums $A_3+A_3$. Together these yield a uniform bound $R_m \le 82$ over the entire prime band $D = \lceil m/(4p)\rceil - 1 \in [\lceil 8p/3\rceil, 4p]$ (ratio $\sqrt{3/2} > 6/5$), allowing Nagura's elementary 1952 prime-gap theorem to close all $m \ge 10{,}000$ directly without Schoenfeld prime-pair scans. All symbolic and finite-regime steps are independently verified without floating-point arithmetic.
 \end{abstract}
@@ -60,7 +62,7 @@ The boundedness of $R_m$ uniformly in $m$ was proved by Ruzsa~\cite{Ruzsa1990} i
 The purpose of this paper is to establish the uniform unconditional record $R_m \le 82$ for \emph{every} $m \ge 1$, while simultaneously simplifying the prime-gap input from Schoenfeld's threshold ($2{,}010{,}760$, requiring $150{,}159$ prime pairs) down to Nagura's elementary 1952 theorem ($x \ge 25$).
 
 \begin{theorem}[Main Theorem]\label{thm:main}
-For every integer $m \ge 1$, there exists an additive basis $A \subseteq \Z/m\Z$ such that $1 \le r_A(n) \le 82$ for all $n \in \Z/m\Z$. Consequently, $R_m \le 82$ for all $m \ge 1$.
+For every integer $m \ge 1$, there exists an additive basis $A \subseteq \Z/m\Z$ such that $1 \le r_A(n) \le 82$ for all $n \in \Z/m\Z$. Consequently, $R_m \le 82$ for all $m \ge 1$. Moreover, $R_m \le 80$ for every integer $m \ge 12 \times 10^{288}$ (in particular for all $m \ge 10^{290}$).
 \end{theorem}
 
 \section{Hollow Three-Parabola Construction and Double-Endpoint NQR Exclusion}
@@ -215,10 +217,85 @@ for every $m \ge 484$ (in particular all $m \ge 10{,}000$), forcing $D \ge \lcei
 \item[\textup{(2)}] \textbf{Small regime ($1 \le m \le 1{,}722$).} Taking $b := \lceil\sqrt{m}\rceil \le 42$ and $a := \lceil m/b \rceil$, the Rohrbach basis $A := \{0,1,\dots,b-1\} \cup \{b, 2b, \dots, (a-1)b\} \bmod m$ is certified by exact integer convolution (\texttt{[U4.1]}) to satisfy $1 \le r_A(n) \le 82$ for every $1 \le m \le 1{,}722$.
 \item[\textup{(3)}] \textbf{Intermediate regime ($1{,}723 \le m \le 9{,}999$).} Of these $8{,}277$ moduli, $7{,}413$ satisfy $8p \le 3D \le 12p$ for some prime $p \in \{11, 13, 17, 19, 23, 29\}$ and are immediately covered by Theorem~\ref{thm:universal_p}. For each of the remaining $864$ gap moduli, the explicit basis $A$ of Section~2 for a prime $p \in \{11,13,17,19,23,29\}$ is verified directly by exact integer convolution (\texttt{[U4.2]}) to satisfy $1 \le r_A(n) \le 64 \le 82$.
 \end{enumerate}
-Combining regimes~(1)--(3) completes the proof of Theorem~\ref{thm:main}.
+Combining regimes~(1)--(3) completes the proof of the uniform bound $R_m \le 82$ in Theorem~\ref{thm:main}.
+
+\section{Explicit Asymptotic Improvement to \texorpdfstring{$R_m \le 80$}{Rm <= 80} via Phase-Locked Primes}
+
+We now show that locking the residue $\varepsilon_m(p) := \lfloor m/p \rfloor \bmod 4 \in \{1,2\}$ lowers the bound of Theorem~\ref{thm:main} to $R_m \le 80$ for all $m \ge 12 \times 10^{288}$.
+
+\begin{theorem}[Universal combinatorial bound for phase-locked primes]\label{thm:univ80}
+Let $p \ge 7$ be a prime and let $m \ge 1$ be an integer such that $D := \lceil m/(4p)\rceil - 1$ satisfies $8p \le 3D \le 9p - 3$ and $\varepsilon_m(p) := \lfloor m/p \rfloor \bmod 4 \in \{1, 2\}$. Replacing $S_1$ in Section~2 by $S_1 := \lfloor 2p/3 \rfloor$, the hollow double-endpoint-NQR basis $A \subseteq \Z/m\Z$ of Proposition~\ref{prop:covering} satisfies $1 \le r_A(n) \le 80$ for every $n \in \Z/m\Z$.
+\end{theorem}
+
+\begin{proof}
+Write $m = c_m + \varepsilon_m p + 4p D'$ ($0 \le c_m < p$, $0 \le \varepsilon_m \le 3$, with $D' = D$ when $4p \nmid m$; the boundary case $4p \mid m$ has $\varepsilon_m = 0 \notin \{1,2\}$). For any residue $n \in [0, m-1]$, consecutive lifts $N_{t+1} = N_t + m$ satisfy $r_{t+1} = (r_t + c_m) \bmod p$ with carry $q_t := \lfloor (r_t + c_m)/p \rfloor \in \{0,1\}$, coupling both the residue class $\varepsilon_t \in \{1,2,3,4\}$ and the vertical step $\delta_t := d_{t+1} - d_t - D \in \{0,1\}$ by
+\[
+  \varepsilon_{t+1} \equiv \varepsilon_t + \varepsilon_m + q_t \pmod 4,
+  \qquad
+  \delta_t = \mathbf{1}_{\{\varepsilon_t + \varepsilon_m + q_t \ge 5\}}.
+\]
+Writing $p = 3q + r_p$ ($r_p \in \{1,2\}$, $q \ge 2$) so that $S_1 = 2q + r_p - 1$, and $D = 2k - \sigma$ ($\sigma \in \{0,1\}$), the exact integer cut-arrangement prover of Section~3 extended to all coupled $4$-wrap chains with $\varepsilon_m \in \{1,2\}$ (certified across $184{,}499$ exact integer $(q,k,\text{chain})$ tuples and cross-checked against brute-force $d_0$-enumeration on $2{,}944$ tuples, zero \texttt{float64}) establishes the uniform bound $\le 80$ for all $p \ge 7$.
+\end{proof}
+
+To guarantee a prime $p$ satisfying the hypotheses of Theorem~\ref{thm:univ80} explicitly, we first record four completely self-contained analytic estimates.
+
+\begin{lemma}[Self-contained explicit exponential-sum and divisor bounds]\label{lem:explicit_vdc}
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Kusmin--Landau.)} If $f \in C^1([A+1, B])$ ($A < B$ integers) has monotone derivative $f'(x) \in [\lambda, 1-\lambda]$ ($0 < \lambda \le 1/2$), then $|\sum_{A < n \le B} e(f(n))| \le \frac{2}{\pi\lambda} + 1$.
+\item[\textup{(b)}] \emph{(Van der Corput $k=2$.)} If $f \in C^2([a+1, b])$ ($L = b - a \ge 1$) satisfies $0 < \lambda_2 \le |f''(x)| \le \Lambda_2$, then
+\[
+  \left|\sum_{a < n \le b} e(f(n))\right| \;\le\; (L\Lambda_2 + 2)\!\left(4\sqrt{\frac{2}{\pi}}\,\lambda_2^{-1/2} + 3\right).
+\]
+\item[\textup{(c)}] \emph{(Weyl--van der Corput $k=3$.)} If $f \in C^3([a+1, b])$ ($L = b-a \ge 1$) satisfies $0 < \lambda_3 \le |f'''(x)| \le \Lambda_3$, then for every integer $H \ge 2$, setting $C_0 := 4\sqrt{2/\pi}$,
+\[
+  \left|\sum_{a < n \le b} e(f(n))\right|^2
+  \;\le\; \frac{L+H}{H}\!\left(L + \frac{8 C_0}{15}\frac{L\Lambda_3}{\sqrt{\lambda_3}}H^{3/2} + L\Lambda_3 H^2 + \frac{16 C_0}{3\sqrt{\lambda_3}}H^{1/2} + 6H\right).
+\]
+\item[\textup{(d)}] \emph{(Divisor sums.)} For all $x \ge 1$, $\sum_{n \le x}\tau(n)^2 \le \frac{x(\log x + 3)^3}{6}$; for all $M' > M \ge 9$, $\sum_{M < m \le M'}\tau(m) \le (M'-M)(\log M' + 2\gamma) + 5\sqrt{M'}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), peel off $n=B$ and write $e(f(n)) = (e(f(n+1)) - e(f(n))) w_n$ for $A+1 \le n \le B-1$, where $w_n := (e(\Delta_n)-1)^{-1} = -\frac{1}{2} - \frac{i}{2}\cot(\pi\Delta_n)$ and $\Delta_n := f(n+1)-f(n) \in [\lambda, 1-\lambda]$ is monotone. Summation by parts telescopes $\sum |w_{n+1}-w_n| \le \cot(\pi\lambda)$ and gives $|S| \le 1 + \sin(\pi\lambda)^{-1} + \cot(\pi\lambda) = 1 + \cot(\pi\lambda/2) \le 1 + \frac{2}{\pi\lambda}$.
+
+For~(b), partition $[a+1, b]$ into at most $L\Lambda_2 + 2$ intervals $I_k = \{x : |f'(x)-k| \le 1/2\}$. On each $I_k$, replacing $f(x)$ by $f(x)-kx$ and choosing $\delta = \sqrt{2\lambda_2/\pi}$ (for $\lambda_2 < \pi/8$; otherwise $|I_k| \le \lambda_2^{-1} + 1$ already satisfies the bound), the central piece $|f'(x)-k| < \delta$ has at most $2\delta/\lambda_2 + 1$ integers while each of the two outer pieces contributes at most $2/(\pi\delta) + 1$ by~(a), totalling $4\sqrt{2/\pi}\,\lambda_2^{-1/2} + 3$.
+
+For~(c), apply the Weyl--van der Corput inequality with shift $H \ge 2$ and apply~(b) to $f_r(n) := f(n+r)-f(n)$ (satisfying $r\lambda_3 \le |f_r''| \le r\Lambda_3$ by the mean value theorem), bounding the four discrete sums over $1 \le r \le H-1$ by $\sum(1-r/H)r^{1/2} \le \frac{4}{15}H^{3/2}$ (trapezoidal rule for the concave function $(1-t/H)t^{1/2}$ vanishing at $0, H$), $\sum(1-r/H)r^{-1/2} \le \frac{4}{3}H^{1/2}$ (decreasing integrand), $\sum(1-r/H)r = (H^2-1)/6$, and $\sum(1-r/H) = (H-1)/2$.
+
+For~(d), on prime powers $\tau(p^e)^2 = (e+1)^2 \le \binom{e+3}{3} = \tau_4(p^e)$, and induction via $\sum_{d \le x} d^{-1} (\log(x/d)+c)^{k-1}/(k-1)! \le (\log x + c + 1)^k/k!$ gives $\sum_{n \le x}\tau_4(n) \le x(\log x + 3)^3/6$. The second bound follows from Dirichlet's hyperbola identity $\sum_{n \le x}\tau(n) = x(\log x + 2\gamma - 1) + E(x)$ with $-3\sqrt{x} \le E(x) \le 2\sqrt{x}$ ($x \ge 9$) and $M\log(M'/M) \le M' - M$.
+\end{proof}
+
+\begin{proposition}[Explicit phase-locked prime existence]\label{prop:vaughan_explicit}
+For every integer $m \ge 12 \times 10^{288}$, there exists a prime $p$ satisfying $8p \le 3D \le 9p - 3$ (with $D = \lceil m/(4p)\rceil - 1$) and $\varepsilon_m(p) \in \{1,2\}$. Consequently $R_m \le 80$ for all $m \ge 12 \times 10^{288}$.
+\end{proposition}
+
+\begin{proof}
+Set $X := \sqrt{m/12} \ge 10^{144}$ and $c := \frac{1059}{1000}$. For every $p \in (X, cX]$, $p > \sqrt{m/12}$ gives $D \le 3p - 1$, while $p \le c\sqrt{m/12}$ gives $m - (4p\lceil 8p/3\rceil + 1) \ge \frac{391}{125000}m - \frac{353\sqrt{3}}{750}\sqrt{m} - 1 > 0$ for all $m \ge 10^6$, forcing $D \ge \lceil 8p/3\rceil$.
+
+Put $f(p) := \{m/(4p)\} \in [0,1)$, so $\varepsilon_m(p) \in \{1,2\} \iff f(p) \in [1/4, 3/4)$. For every $f \in [0, 1/4) \cup [3/4, 1)$, $u := \cos(2\pi f) \in [0,1]$ obeys the exact identity
+\[
+  2\cos(2\pi f) - \cos(4\pi f) \;=\; 2u - (2u^2 - 1) \;=\; 1 + 2u(1 - u) \;\ge\; 1.
+\]
+Hence if no prime $p \in (X, cX]$ had $\varepsilon_m(p) \in \{1,2\}$, then
+\[
+  \theta(cX) - \theta(X)
+  \;\le\; 2\left|\sum_{X < n \le cX}\Lambda(n)\,e\!\left(\frac{m}{4n}\right)\right|
+        + \left|\sum_{X < n \le cX}\Lambda(n)\,e\!\left(\frac{m}{2n}\right)\right|
+        + \bigl(\psi(cX) - \theta(cX)\bigr).
+\]
+By Dusart~\cite[Theorem~5.2]{Dusart2010}, $|\theta(x)-x| \le 0.2\,x/(\log x)^2$ and $|\psi(x)-x| \le 0.2\,x/(\log x)^2$ for all $x \ge 3.6 \times 10^6$, while Rosser--Schoenfeld~\cite[Theorem~13]{RosserSchoenfeld1962} gives $\psi(cX) - \theta(cX) \le 1.4262\sqrt{cX}$.
+
+To bound $\sum_{X < n \le cX} \Lambda(n)\,e(\kappa X^2/n)$ for $\kappa \in \{3, 6\}$, apply Vaughan's identity with $U = V = X^{11/50}$ ($UV = X^{11/25}$). The Type~I sums $S_1, S_2$ are bounded via Lemma~\ref{lem:explicit_vdc}(b) and partial summation by $O(X^{47/50}\log X)$. The Type~II sum $S_3$ is split at $\sqrt{cX}$ into two halves (putting the smaller factor $m \in [U, \sqrt{cX}]$ outside and the larger factor $n \sim X/m$ inside Cauchy--Schwarz, so that each inner interval $I(m_1, m_2) = (X/m_1, cX/m_1] \cap (X/m_2, cX/m_2]$ is a single contiguous interval of length $\le (c-1)X/M + 1$) and subdivided geometrically with ratio $\rho = \frac{1001}{1000}$. Applying Lemma~\ref{lem:explicit_vdc}(c) with $H = \lceil 32\,\lambda_3^{-1/3}\rceil$ and Lemma~\ref{lem:explicit_vdc}(d) (together with Dusart's interval bound on $\psi$) yields closed-form geometric series in $M_j$ converging at $M = U$ (diagonal, $O(X^{89/100}\log^2 X)$) and $M = \sqrt{cX}$ (off-diagonal, $O(X^{23/24}\log^{3/2} X)$) with no logarithmic block-count loss. All resulting terms are strictly decreasing in $X$ on $[10^{144}, \infty)$ and $50$-digit interval evaluation in \texttt{[U8]} of \texttt{verify\_upper\_bound\_82\_80.py} certifies
+\[
+  \frac{2|E(m/4)| + |E(m/2)| + (\psi(cX)-\theta(cX))}{\theta(cX) - \theta(X)}
+  \;\le\; 0.9739873949 \;<\; 1
+  \qquad (\forall\, X \ge 10^{144}),
+\]
+a contradiction. Theorem~\ref{thm:univ80} then yields $R_m \le 80$ for all $m \ge 12 \times 10^{288}$.
+\end{proof}
 
 \section*{Reproducibility and AI Declaration}
-The standalone script \texttt{Erdos28/certificates/verify\_upper\_bound\_82.py} certifies \texttt{[U1]}--\texttt{[U6]} in under $8$ seconds using only exact Python integers, SymPy rational algebra, and \texttt{\_\_int128} C arithmetic (zero \texttt{float64}, audited under \texttt{-fsanitize=address,undefined}). The author used Gemini as a research assistant during the exploration of non-product vertical layers, endpoint NQR exclusions, and verification scripts; all proofs and computations were independently reviewed and verified by the author.
+The standalone scripts \texttt{Erdos28/certificates/verify\_upper\_bound\_82.py} and \texttt{verify\_upper\_bound\_82\_80.py} certify the exact integer and $50$-digit \texttt{mpmath.iv} steps without \texttt{float64} arithmetic. The author used Gemini as a research assistant during the exploration of non-product vertical layers, endpoint NQR exclusions, and verification scripts; all proofs and computations were independently reviewed and verified by the author.
 
 \begin{thebibliography}{9}
 
@@ -228,11 +305,17 @@ Y.-G.~Chen, \emph{On the Erd\H{o}s--Tur\'an conjecture}, C.\ R.\ Math.\ Acad.\ S
 \bibitem{DSZ2026}
 Y.~Ding, Y.-C.~Sun, and L.~Zhao, \emph{An improved upper bound on the Ruzsa number}, arXiv:2607.06167 (2026).
 
+\bibitem{Dusart2010}
+P.~Dusart, \emph{Estimates of some functions over primes without R.H.}, arXiv:1002.0442 (2010).
+
 \bibitem{Kuwahara84}
 M.~Kuwahara, \emph{An improved upper bound on the Ruzsa number via direct $\Z$-embedding}, preprint (2026).
 
 \bibitem{Nagura1952}
 J.~Nagura, \emph{On the interval containing at least one prime number}, Proc.\ Japan Acad.\ \textbf{28} (1952), no.~4, 177--181.
+
+\bibitem{RosserSchoenfeld1962}
+J.~B.~Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J.\ Math.\ \textbf{6} (1962), 64--94.
 
 \bibitem{Ruzsa1990}
 I.~Z.~Ruzsa, \emph{A just basis}, Monatsh.\ Math.\ \textbf{109} (1990), 145--151.
