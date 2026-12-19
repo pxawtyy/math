@@ -105,7 +105,7 @@ $\sup_{n \ge 0} r_A(n) \ge 8$ via exhaustive tree search. For \emph{asymptotic} 
 best unconditional lower bound has stood at $\limsup_{n\to\infty} r_A(n) \ge 6$ since Grekos, Haddad,
 Helou, and Pihko \cite{GHHP2003} (see also \cite{BCC2006}). Very recently,
 Li and Zhang \cite{LiZhang2026} refined the Abel-mean $L^2$ method to prove that if the exceptional set
-$E := \N \setminus (A+A)$ satisfies $D(E) < \frac{7}{32}$, then $\limsup r_A(n) \ge 6$, and that
+$E := \N \setminus (A+A)$ has upper Abel density $D(E) < \frac{7}{32}$, then $\limsup r_A(n) \ge 6$, and that
 $\limsup r_A(n) \ge 8$ holds \emph{conditionally} provided the lower Abel density $\delta_4$ of
 $\{n : r_A(n)=4\}$ satisfies $\delta_4 > \frac{1}{16} + 3 D(E)$.
 
@@ -154,13 +154,9 @@ $\ldAbel(S_{4,6}) > 0.4835$ in Theorem~\ref{thm:C}; we certify the clean rationa
 $\frac{1}{400}$, $\frac{1}{4}$, and $\frac{1}{2}$ with generous safety margins.
 \end{remark}
 
-As a further application of the spectral criterion, we close the S\'andor critical windows
-for $t=2,\dots,6$. S\'andor \cite{Sandor2008} proved that if $\limsup_{n\to\infty} r_A(n) = K$ for some
-positive integer $K$, then $\liminf_{n\to\infty} r_A(n) \le K - 2\sqrt K + 1$. If $r_A$ is
-eventually confined to an interval $[d,K]$, this bound is inconclusive exactly when
-$d \le K - 2\sqrt K + 1$. In particular, it does not exclude the windows
-$[t(t+1)-1,(t+1)(t+2)+1]$. The case $t=1$ is the $p_0=0$ case of Theorem~\ref{thm:B};
-Corollary~\ref{cor:sandor} below eliminates $t=2,\dots,6$.
+As a further application of the same spectral criterion, Corollary~\ref{cor:sandor}
+eliminates S\'andor's critical windows $[t(t+1)-1,(t+1)(t+2)+1]$ for $t=2,\dots,6$
+(the case $t=1$ being the $p_0=0$ case of Theorem~\ref{thm:B}).
 
 \subsection*{Overview of the Proof}
 Why did the classical $L^2$ method stall at $\limsup r_A(n) \ge 6$?
@@ -178,8 +174,8 @@ so $V \le \frac{1}{4}$ represents a strongly sub-Poissonian, nearly flat Fourier
 Our key insight is to pair Parseval's identity with a \emph{second} exact combinatorial identity
 (Section~\ref{sec:quadruples}) governing the weighted second moment $\sum n^2 r_A(n)^2 e^{-2nt}$---which
 analytically corresponds to the Dirichlet energy of $|f(re^{i\theta})|^2$. Crucially, this identity holds
-\emph{identically} for every $t > 0$ with no polar cutoff $\Omega$, no boundary parameter $\delta$, and no
-polar error term $\mathcal{E}_{\mathrm{pole}}^{(D)}$. Averaging log-uniformly over $t \in [T_1, T_2]$
+\emph{identically} for every $t > 0$ with no polar cutoff or boundary error terms.
+Averaging log-uniformly over $t \in [T_1, T_2]$
 maps both identities into quadratic forms $\mathcal{A}, \mathcal{B}$ acting on the nonnegative discrete
 measures $\nu_d = \sum_{b \in A \cap (A-d)} \delta_{1 + 2b/d}$ on $[1,\infty)$.
 
@@ -208,7 +204,7 @@ For any subset $A \subseteq \N$ and any $d \in \Z$, let $B_d := \{b \in A : b + 
 For $t > 0$, define the Laplace transforms
 \[
   c_d(e^{-t}) := \sum_{\substack{a,b \in A \\ a - b = d}} e^{-t(a+b)}, \qquad
-  c_d'(e^{-t}) := -\frac{d}{dt} c_d(e^{-t}) = \sum_{\substack{a,b \in A \\ a - b = d}} (a + b) e^{-t(a+b)}.
+  c_d'(e^{-t}) := -\frac{d}{dt} c_d(e^{-t}) = \Bigl(r\frac{d}{dr}c_d(r)\Bigr)_{r=e^{-t}} = \sum_{\substack{a,b \in A \\ a - b = d}} (a + b) e^{-t(a+b)}.
 \]
 Note that $c_{-d}(e^{-t}) = c_d(e^{-t})$, $c_{-d}'(e^{-t}) = c_d'(e^{-t})$, and
 $c_0(e^{-t}) = \sum_{a \in A} e^{-2ta} = f(e^{-2t})$, where $f(z) = \sum_{a \in A} z^a$.
@@ -251,6 +247,8 @@ which gives \eqref{eq:I2} by the even symmetry $d \leftrightarrow -d$.
 
 \subsection{Uniform Growth and Representation-Value Inequalities}
 Suppose $A \subseteq \N$ satisfies $r_A(n) \le K$ for all $n \ge n_0$ (with $K \in \{5, 7, 9\}$).
+Throughout this section and Section~\ref{sec:spectral}, implicit constants in $O(\cdot)$ may depend on
+$A$, $K$, $n_0$, and $\lambda$.
 Then for all $x \ge 1$,
 \[
   |A \cap [0, x]|^2 = \sum_{a,b \in A \cap [0,x]} 1 \le \sum_{n \le 2x} r_A(n) \le 2 K x + O(1),
@@ -259,7 +257,7 @@ so $|A \cap [0,x]| \le \sqrt{2Kx} + O(1)$. Consequently, uniformly for $t \in (0
 \[
   c_0(e^{-t}) = O(t^{-1/2}), \qquad
   \sum_{a \in A,\, a \ge M} \frac{1}{a} = O(M^{-1/2}), \qquad
-  (2t) \sum_{n \in 2A} r_A(n)^2 e^{-2nt} = O(\sqrt{t}),
+  (2t) \sum_{n \in 2A} \bigl(1 + r_A(n)^2\bigr) e^{-2nt} = O(\sqrt{t}),
 \]
 since $r_A(n)$ is odd if and only if $n \in 2A$.
 
@@ -289,7 +287,7 @@ Define
 \begin{lemma}[Exact $\mathcal{L}_2 - 2\mathcal{L}_1$ Relation]\label{lem:L2-2L1}
 If $r_A(n) \le K$ for $n \ge n_0$, then
 \[
-  \bigl|\mathcal{L}_2 - 2\mathcal{L}_1\bigr| \;\le\; O_K\!\left(\frac{1}{\log B} + T_2\right).
+  \bigl|\mathcal{L}_2 - 2\mathcal{L}_1\bigr| \;=\; O\!\left(\frac{1}{\log B} + T_2\right).
 \]
 \end{lemma}
 
@@ -305,23 +303,23 @@ Using the exact antiderivative $\frac{d}{ds}\bigl(-(s^2+2s+2)e^{-s}\bigr) = s^2 
 \]
 Summing against $r_A(n)^2 / (n \log B)$ with $a = 2nT_1, b = 2nT_2$ and noting that
 $\sum_{n=1}^{\infty} \frac{1}{n}((2nT)^2 + 2(2nT))e^{-2nT} = \sum_{n=1}^{\infty} (4nT^2 + 4T)e^{-2nT} = O(1)$
-uniformly in $T > 0$, we conclude $|\mathcal{L}_2 - 2\mathcal{L}_1| = O_K((\log B)^{-1} + T_2)$.
+uniformly in $T > 0$ (with $n < n_0$ contributing $O((\log B)^{-1})$), we conclude $|\mathcal{L}_2 - 2\mathcal{L}_1| = O((\log B)^{-1} + T_2)$.
 \end{proof}
 
 Now fix a parameter $\lambda \ge 3$ and take the linear combination
 $(\lambda + 1) \cdot \text{Avg}[2t \cdot \eqref{eq:I1}] - \text{Avg}[(2t)^3 \cdot \eqref{eq:I2}]$.
 By Lemma~\ref{lem:L2-2L1}, the left-hand side equals $(\lambda - 1)\mathcal{L}_1 + O((\log B)^{-1} + T_2)$.
 Using $2t \sum_{n \ge 0} r_A(n) e^{-2nt} = 2t c_0(e^{-t})^2$ and $2t \sum_{n \ge 0} e^{-2nt} = \frac{2t}{1-e^{-2t}} = 1 + O(T_2)$,
-the pointwise bounds on $r_A(n)^2$ yield:
+the pointwise bounds on $r_A(n)^2$ yield (for $T_2$ sufficiently small):
 \begin{equation}\label{eq:master-lhs}
   (\lambda - 1)\mathcal{L}_1 - \lambda \bar{\mu} + E_{\mathrm{osc}}
   \;\le\; \mathsf{A} \, \bar{\mu} - \mathsf{C} + E_{\mathrm{osc}} + O\!\left(\sqrt{T_2} + \frac{1}{\log B}\right),
 \end{equation}
 where the constants $(\lambda, \mathsf{A}, \mathsf{C})$ for our three theorems are:
 \begin{itemize}
-  \item Theorem~\ref{thm:A} ($K=5$, $\lambda = 6$, $\dAbel(E) \le \frac{1}{4}$): $\mathsf{A} = 5\lambda - 6 = 24$, $\mathsf{C} = 8(\lambda-1)(1-\frac{1}{4}) = 30$.
-  \item Theorem~\ref{thm:B} ($K=7$, $\lambda = 8$, $\dAbel(E) \le \frac{1}{400}$): $\mathsf{A} = 7\lambda - 8 = 48$, $\mathsf{C} = 12(\lambda-1)(1-\frac{1}{400}) = \frac{8379}{100}$ (and $\mathsf{C} = 84$ when $p_0 = 0$).
-  \item Theorem~\ref{thm:C} ($K=9$, $\lambda = 8$, $\ldAbel(S_{4,6}) \ge \frac{1}{2}$): $\mathsf{A} = 9\lambda - 10 = 62$, $\mathsf{C} = (\lambda-1)(16 + 8 \cdot \frac{1}{2}) = 140$.
+  \item Theorem~\ref{thm:A} ($K=5$, $\lambda = 6$, $\dAbel(E) < \frac{1}{4}$): $\mathsf{A} = 5\lambda - 6 = 24$, $\mathsf{C} = 8(\lambda-1)(1-\frac{1}{4}) = 30$.
+  \item Theorem~\ref{thm:B} ($K=7$, $\lambda = 8$, $\dAbel(E) < \frac{1}{400}$): $\mathsf{A} = 7\lambda - 8 = 48$, $\mathsf{C} = 12(\lambda-1)(1-\frac{1}{400}) = \frac{8379}{100}$ (and $\mathsf{C} = 84$ when $p_0 = 0$).
+  \item Theorem~\ref{thm:C} ($K=9$, $\lambda = 8$, $\ldAbel(S_{4,6}) > \frac{1}{2}$): $\mathsf{A} = 9\lambda - 10 = 62$, $\mathsf{C} = (\lambda-1)(16 + 8 \cdot \frac{1}{2}) = 140$.
 \end{itemize}
 
 On the right-hand side, for each $d \ge 1$, define the nonnegative discrete measure on $[1, \infty)$:
@@ -349,7 +347,7 @@ The full integral $M_\lambda(u,v) := M_\lambda^{[0,\infty)}(u,v)$ evaluates in c
 where $K_A(u,v) = \frac{4}{u+v}$ and $K_B(u,v) = 4\frac{8 + 8uv - (u+v)^2}{(u+v)^3}$.
 
 \begin{lemma}[Window Tail Control]\label{lem:tails}
-Let $\lambda \ge 3$ and suppose $r_A(n) \le K$ for $n \ge n_0$.
+Let $\lambda \ge 3$, suppose $r_A(n) \le K$ for $n \ge n_0$, and let $B = T_2/T_1$ be sufficiently large.
 Put $C_\lambda := \lceil\sqrt{\lambda+1}\rceil$ ($\ge 2$), $R := \sqrt{\log B}$, and
 $W_{\mathrm{in}} := [\log(C_\lambda T_2^{-1}) + R,\, \log(T_1^{-1}) - R]$.
 For each $d \ge 1$, let $\nu_d^{\mathrm{in}}$ be the restriction of $\nu_d$ to the atoms
@@ -361,7 +359,7 @@ Then the right-hand side of \eqref{eq:rhs-window} is bounded below by
 \[
   \frac{1}{\log B} \sum_{C_\lambda T_2^{-1} \le d \le T_1^{-1}} \frac{1}{d}
     \langle \nu_d^{\mathrm{in}}, M_\lambda \nu_d^{\mathrm{in}} \rangle
-  \;-\; O_{K,\lambda}\!\left((\log B)^{-1}\right).
+  \;-\; O\!\left((\log B)^{-1}\right).
 \]
 \end{lemma}
 
@@ -404,17 +402,18 @@ $C = 2n/d$, and $n^{-1} < 2T_1$, we obtain
   \;\ge\; -e^{-2T_1 n}\bigl(16 n T_1^2 + 32 T_1\bigr).
 \end{align*}
 
-It remains to sum over all $d \ge 1$ and all pairs $(u,v)$. For each $n \ge 0$, there are at most
-$r_A(n)^2 \le K^2$ quadruples $(a_1, b_1, a_2, b_2)$ with $a_1 + b_2 = a_2 + b_1 = n$.
+It remains to sum over all $d \ge 1$ and all pairs $(u,v)$. For each $n \ge n_0$, there are at most
+$r_A(n)^2 \le K^2$ quadruples $(a_1, b_1, a_2, b_2)$ with $a_1 + b_2 = a_2 + b_1 = n$, while the
+finitely many terms $n < n_0$ contribute $O(T_1/\log B)$.
 In Case~1, the total error across all pairs with $2T_1 n \le 1$ is at most
 \[
   \frac{1}{\log B} \sum_{n \le (2T_1)^{-1}} r_A(n)^2 \cdot 4(\lambda+1) T_1
-  = O_{K,\lambda}\!\left((\log B)^{-1}\right).
+  = O\!\left((\log B)^{-1}\right).
 \]
 In Case~2, the total contribution of all pairs with $2T_1 n > 1$ is bounded below by
 \[
   -\frac{1}{\log B} \sum_{n > (2T_1)^{-1}} r_A(n)^2 e^{-2T_1 n}\bigl(16 n T_1^2 + 32 T_1\bigr)
-  = -O_K\!\left((\log B)^{-1}\right),
+  = -O\!\left((\log B)^{-1}\right),
 \]
 since $\sum_{n > N} e^{-2T_1 n} = O(T_1^{-1})$ and $\sum_{n > N} n e^{-2T_1 n} = O(T_1^{-2})$ for
 $N = (2T_1)^{-1}$. Retaining $M_\lambda(u,v)$ on the internal pairs yields the claim.
@@ -511,9 +510,10 @@ At the four corners the node condition gives $\widetilde{P} \le \widetilde{M}_\l
 with $\delta_{\mathrm{corner}} \ge E_{ab}$ (since $R_{ab}$ is an incident cell at each corner); taking the
 same convex combination yields
 $I_{\mathrm{bilin}}[\widetilde{P}] \le I_{\mathrm{bilin}}[\widetilde{M}_\lambda] - E_{ab} \le \widetilde{M}_\lambda$ on $R_{ab}$.
-On the cross-strip $z \in [z_a, z_{a+1}],\, w \ge z_N$, we have
+On the cross-strip $z \in [z_a, z_{a+1}],\, w \ge z_N$, the hats $\phi_0,\dots,\phi_{N-1}$ vanish at $w$, so
 $\bigl(\frac{z_{a+1}-z}{h}\widetilde{P}_{a,N} + \frac{z-z_a}{h}\widetilde{P}_{a+1,N}\bigr) e^{-(w-z_N)/2}
-\le \widetilde{M}_\lambda(z, z_N) e^{-(w-z_N)/2} \le \widetilde{M}_\lambda(z,w)$ by Lemma~\ref{lem:tail-mono}(a).
+\le \widetilde{M}_\lambda(z, z_N) e^{-(w-z_N)/2} \le \widetilde{M}_\lambda(z,w)$ by Lemma~\ref{lem:tail-mono}(a);
+the symmetric strip $z \ge z_N,\, w \in [z_b, z_{b+1}]$ follows by symmetry of $\widetilde{P} = Q Q^T$ and $\widetilde{M}_\lambda$.
 Finally, on $[z_N,\infty)^2$, $\widetilde{P}_{NN} e^{-(z+w-2z_N)/2} \le \widetilde{M}_\lambda(z_N,z_N) e^{-(z+w-2z_N)/2} \le \widetilde{M}_\lambda(z,w)$
 by Lemma~\ref{lem:tail-mono}(b).
 \end{proof}
@@ -525,13 +525,12 @@ $\partial_{zz} = u\partial_u + (u^2-1)\partial_{uu}$ ($u=\cosh z, v=\cosh w$) to
   = \left(\frac{\lambda+1}{2} r - (\lambda+10) r^3 + 12 r^5\right)
     + \frac{r}{2 u^2}\left(p_4^{(\lambda)}(t, 1-t) + \frac{p_2(t, 1-t)}{(u+v)^2}\right),
 \]
-where $t = \frac{u}{u+v} \in (0,1)$, $s = 1-t$, and the Bernstein polynomials are exact integer combinations:
+where $t = \frac{u}{u+v} \in (0,1)$, $s = 1-t$, and the homogeneous polynomials are
 \begin{align*}
   p_2(t,s) &= -8 s^2 - 112 ts + 280 t^2, \\
   p_4^{(\lambda)}(t,s) &= (\lambda+1)s^4 + (8\lambda+32)ts^3 + (10\lambda-238)t^2s^2 + 296t^3s - (3\lambda+203)t^4,
 \end{align*}
-i.e.\ $p_4^{(\lambda)} = p_4^{(6)} + (\lambda-6)(s^4+8ts^3+10t^2s^2-3t^4)$, with
-$p_4^{(6)} = 7s^4+80ts^3-178t^2s^2+296t^3s-221t^4$.
+in exact integer coefficients.
 
 % ==============================================================================
 \section{Unconditional Spectral Elimination of Oscillating \texorpdfstring{$\mu(r)$}{mu(r)}}\label{sec:spectral}
@@ -569,10 +568,11 @@ consider the finite positive measure
 \]
 For $t \in [e^{2R}T_1, e^{-2R}T_2]$, replacing $c_0(e^{-t})$ by the inner-window sum
 $c_0^{\mathrm{in}}(e^{-t}) := \sum_{\log a \in W_{\mathrm{in}}} e^{-2ta}$ incurs an error
-$O_K(e^{-R/2} t^{-1/2})$ from the lower tail $a < C_\lambda e^R T_2^{-1}$ and $O_K(e^{-e^R} t^{-1/2})$
+$O(e^{-R/2} t^{-1/2})$ from the lower tail $a < C_\lambda e^R T_2^{-1}$ and $O(e^{-e^R} t^{-1/2})$
 from the upper tail $a > e^{-R} T_1^{-1}$, while the two boundary strips of width $2R$ in $\log t$
-each contribute $O_K(R/\log B)$ (and similarly for $c_0'(e^{-t})$). After the log-uniform average,
-the total truncation error is $O_K(R/\log B + e^{-R/2}) = O_K((\log B)^{-1/2})$.
+each contribute $O(R/\log B)$ (and similarly for $c_0'(e^{-t})$). Extending the remaining integral of
+$c_0^{\mathrm{in}}$ from $[e^{2R}T_1, e^{-2R}T_2]$ to $(0,\infty)$ adds only $O(e^{-R} + e^{-e^R})$, so
+the total truncation error is $O(R/\log B + e^{-R/2}) = O((\log B)^{-1/2})$.
 
 By Mellin--Plancherel for $K_0(s) = e^{s/2}e^{-e^s}$ (whose Mellin transform is $\Gamma(\frac{1}{2}+i\omega)$ with
 $|\Gamma(\frac{1}{2}+i\omega)|^2 = \frac{\pi}{\cosh(\pi\omega)}$) and $K_1(s) = 2 e^{3s/2} e^{-e^s}$
@@ -595,7 +595,8 @@ the smooth closed form
 \[
   H_*(\Delta) = \frac{\widetilde{\psi}_N e^{z_N/2}}{2\sqrt{2}\, \cosh(\Delta/4)\sqrt{\cosh(\Delta/2)}},
 \]
-so $H_*(0^+) \in (0,\infty)$ is finite and strictly decreasing on $(0, \Delta_N]$. On each interval $[z_k, z_{k+1}]$,
+so (as $\widetilde{\psi}_N > 0$ in our certificates) $H_*(0^+) \in (0,\infty)$ is finite and strictly
+decreasing on $(0, \Delta_N]$. On each open interval $(z_k, z_{k+1})$,
 writing $b_k = (\widetilde{\psi}_{k+1} - \widetilde{\psi}_k)/h$, direct differentiation shows
 \[
   H_*'(\Delta) < 0 \iff \widetilde{\psi}(z) + 2 b_k \frac{\cosh z \sinh z}{\cosh^2 z + 1} > 0,
@@ -605,9 +606,19 @@ decreasing on $(0,\infty)$.
 
 Now let $L(\Delta) := \sum_{j=1}^{J} c_j e^{-\beta_j \Delta}$ ($c_j > 0$, $\beta_1 = \frac{1}{2} < \beta_2 < \dots < \beta_J$)
 be a rational exponential minorant satisfying $L(\Delta) < H_*(\Delta)$ for all $\Delta \in (0,\infty)$.
-Since every pair $(a,b)$ contributes nonnegatively, dropping pairs with $\Delta < e^{-R/2}$ (total weight
-$O(e^{-R/4})$ via dyadic block counting $|A \cap J_m| \le \sqrt{2K D}$) or $\Delta > R$ (weight $O(e^{-R/2})$),
-and restoring the diagonal $a=b$ (weight $\frac12 L(0) \frac{1}{\log B}\sum_{\substack{a\in A\\ \log a\in W_{\mathrm{in}}}} a^{-1} = O_\lambda(\sqrt{T_2})$, the factor $\frac12$ being that of the symmetric extension $L(|\Delta|)$ in \eqref{eq:X-lower}),
+Set $\eta := e^{-R/2}$. For any pair $a > b$ in $A$ with $\log a, \log b \in W_{\mathrm{in}}$ and
+$\Delta = \log(a/b) \ge \eta$, we have $d = a - b \ge b\Delta \ge C_\lambda T_2^{-1} e^{R/2} \ge C_\lambda T_2^{-1}$
+and $d < a \le e^{-R} T_1^{-1} \le T_1^{-1}$, so every such pair appears in $\bar{\nu}_{\mathrm{in}}$ and
+contributes at least $(ab)^{-1/2} L(\Delta) > 0$. To pass to the full double sum over $W_{\mathrm{in}}$,
+cover each dyadic block $[D, 2D]$ in $e^{W_{\mathrm{in}}}$ by overlapping subintervals $J_m$ of length
+$\le 4\eta D$ so that every pair with $0 < \Delta < \eta$ lies in some $J_m$. Since
+$J_m + J_m$ has length $\le 8\eta D$, we have $c_m := |A \cap J_m| = O(\sqrt{\eta D} + 1)$ and
+$\sum_m c_m = O(\sqrt{D})$, whence
+$D^{-1}\sum_m c_m^2 \le D^{-1}(\max_m c_m)\sum_m c_m = O(\sqrt{\eta} + D^{-1/2})$.
+Averaging over the $O(\log B)$ dyadic blocks gives total weight $O(e^{-R/4} + \sqrt{T_2})$ for the missing
+pairs $0 < \Delta < \eta$, while the diagonal $a = b$ contributes
+$\frac12 L(0)\frac{1}{\log B}\sum_{\log a \in W_{\mathrm{in}}} a^{-1} = O(\sqrt{T_2})$ (the factor
+$\frac12$ being that of the symmetric extension $L(|\Delta|)$ in \eqref{eq:X-lower}).
 we obtain by Parseval:
 \begin{equation}\label{eq:X-lower}
 \begin{aligned}
@@ -620,23 +631,28 @@ we obtain by Parseval:
 \end{equation}
 
 \begin{theorem}[Spectral Contradiction Criterion]\label{thm:criterion}
-Suppose $\lambda \ge 3$ and $(\lambda, \mathsf{A}, \mathsf{C})$ corresponds to Theorems~\ref{thm:B}, \ref{thm:A}, or \ref{thm:C},
-and suppose there exist a rational matrix $Q \in \Q^{(N+1)\times R}$, an exponential minorant $L(\Delta) < H_*(\Delta)$,
-and a rational constant $\alpha > 0$ such that:
+Suppose $A \subseteq \N$ satisfies $r_A(n) \le K$ for $n \ge n_0$ and, for some $\lambda \ge 3$ and constants
+$\mathsf{A}, \mathsf{C} \in \R$, the bound
+$(\lambda-1)\mathcal{L}_1 - \lambda\bar{\mu} + E_{\mathrm{osc}} \le \mathsf{A}\bar{\mu} - \mathsf{C} + E_{\mathrm{osc}} + o(1)$
+holds as $T_2 \to 0^+$ and $B \to \infty$. Suppose there exist a rational matrix $Q \in \Q^{(N+1)\times R}$
+such that $\widetilde{P} = Q Q^T$ satisfies \eqref{eq:node-cond} with $B_{\mathrm{rig}} > 0$, an exponential
+minorant $L(\Delta) < H_*(\Delta)$ on $(0,\infty)$, and a rational constant $\alpha > 0$ such that:
 \begin{enumerate}
   \item $\alpha^2 < \mathsf{C}$, and
   \item $2\alpha \widehat{L}(\omega) \ge \frac{(\mathsf{A} + 4\omega^2)\pi}{\cosh(\pi\omega)}$ for all $\omega \in [0,\infty)$.
 \end{enumerate}
-Then the corresponding assumption ($r_A \le 5, 7,$ or $9$) leads to a contradiction.
+Then no such set $A$ exists.
 \end{theorem}
 
 \begin{proof}
-Combining \eqref{eq:master-lhs}, Lemma~\ref{lem:tails}, \eqref{eq:CS-psi}, and \eqref{eq:X-lower},
-we have $\mathsf{A}\bar{\mu} + E_{\mathrm{osc}} - \mathsf{C} + o(1) \ge X^2$ as $T_2 \to 0^+, B \to \infty$.
-By $X^2 \ge 2\alpha X - \alpha^2$, condition~(2), $S(\omega) \ge 0$, and \eqref{eq:mu-spec}--\eqref{eq:osc-spec},
+By Proposition~\ref{prop:grid}, Lemma~\ref{lem:tails}, and \eqref{eq:CS-psi}, we have
+$\mathsf{A}\bar{\mu} + E_{\mathrm{osc}} - \mathsf{C} + o(1) \ge \langle \bar{\nu}_{\mathrm{in}}, \psi_* \rangle^2$
+as $T_2 \to 0^+,\, B \to \infty$. Applying $u^2 \ge 2\alpha u - \alpha^2$ to $u = \langle \bar{\nu}_{\mathrm{in}}, \psi_* \rangle$
+and then invoking \eqref{eq:X-lower}, condition~(2), $S(\omega) \ge 0$, and \eqref{eq:mu-spec}--\eqref{eq:osc-spec},
 \[
-  X^2 \;\ge\; 2\alpha X - \alpha^2
-  \;\ge\; \frac{1}{2\pi}\int_{-\infty}^{\infty} \frac{(\mathsf{A} + 4\omega^2)\pi}{\cosh(\pi\omega)} S(\omega)\,d\omega - \alpha^2
+  \langle \bar{\nu}_{\mathrm{in}}, \psi_* \rangle^2 \;\ge\; 2\alpha \langle \bar{\nu}_{\mathrm{in}}, \psi_* \rangle - \alpha^2
+  \;\ge\; 2\alpha X - \alpha^2 - o(1)
+  \;\ge\; \frac{1}{2\pi}\int_{-\infty}^{\infty} \frac{(\mathsf{A} + 4\omega^2)\pi}{\cosh(\pi\omega)} S(\omega)\,d\omega - \alpha^2 - o(1)
   \;=\; \mathsf{A}\bar{\mu} + E_{\mathrm{osc}} - \alpha^2 - o(1).
 \]
 Hence $\mathsf{C} \le \alpha^2 + o(1)$, contradicting condition~(1) for $B$ sufficiently large and $T_2$ sufficiently small.
@@ -673,10 +689,13 @@ It audits all six of the following pillars:
         $B_{\mathrm{rig}}$, and $\widetilde{\psi}_i$.
   \item Analytic verification of $H_*'(\Delta) < 0$ on all $N$ intervals $[z_k, z_{k+1}]$.
   \item Adaptive rational bisection on $[0, 30]$ checking $H_*(\Delta_b) > L(\Delta_a)$ (valid by monotonicity) plus
-        tail verification $\min(\widetilde{\psi}_0, \widetilde{\psi}(z(30))) > c_1 + \sum_{j\ge 2} c_j e^{-30(\beta_j - 1/2)}$ for $\Delta \ge 30$.
+        tail verification $\min(\widetilde{\psi}_0, \widetilde{\psi}(z(30))) > c_1 + \sum_{j\ge 2} c_j e^{-30(\beta_j - 1/2)}$ for $\Delta \ge 30$
+        (valid since $z(30) < 10^{-6} < h$ puts $z(\Delta)$ in the linear cell $[0, z_1]$ and $\sqrt{2\sinh\Delta} < e^{\Delta/2}$).
   \item Adaptive rational bisection on $[0, 6]$ checking $2\alpha \widehat{L}(\omega_b) > \frac{(\mathsf{A}+4\omega_a^2)\pi}{\cosh(\pi\omega_a)}$
         (both sides strictly decreasing on $[0,\infty)$ for $\mathsf{A} \ge 1$) plus the analytic tail bound at $\omega \ge 6$ and exact
-        rational verification $\alpha^2 < \mathsf{C}$.
+        rational verification $\alpha^2 < \mathsf{C}$: for $\omega \ge 6$, $\omega^2(\mathsf{A}+4\omega^2)\pi/\cosh(\pi\omega)$ is
+        strictly decreasing (its log-derivative is at most $\frac{2}{6}+\frac{48}{144}-\pi < 0$) whereas
+        $\omega^2 \frac{c_1\beta_1}{\beta_1^2+\omega^2}$ is increasing, so checking the $j=1$ term at $\omega = 6$ closes $[6,\infty)$.
 \end{enumerate}
 
 \begin{table}[ht]
@@ -756,34 +775,19 @@ Multiplying by $\lambda-1>0$ and subtracting $\lambda r$ yields
   \quad
   \mathsf C_t(\lambda):=(\lambda-1)u_tv_t.
 \]
-The derivation of \eqref{eq:master-lhs} uses a pointwise quadratic bound only for
-$n\notin2A$; here the plain bound above is applied directly, with no indicator term. The
-contribution of $n\in2A$ is already contained in the $O(\sqrt{T_2})$ error
-(see the bound $(2t)\sum_{n\in2A}r_A(n)^2e^{-2nt}=O(\sqrt t)$ in Section~\ref{sec:quadruples}).
-Substituting the displayed inequality there gives
+Substituting this bound into the derivation of \eqref{eq:master-lhs} (the sparse set $n\in 2A$
+being absorbed into $O(\sqrt{T_2})$) gives
 \[
   (\lambda-1)\mathcal L_1-\lambda\bar\mu+E_{\mathrm{osc}}
   \;\le\; \mathsf A_t(\lambda)\bar\mu-\mathsf C_t(\lambda)+E_{\mathrm{osc}}
-  +O_t\!\left(\sqrt{T_2}+\frac{1}{\log B}\right).
+  +O\!\left(\sqrt{T_2}+\frac{1}{\log B}\right).
 \]
-The argument in the proof of Theorem~\ref{thm:criterion} after \eqref{eq:master-lhs} uses only
-this inequality and the two displayed conditions on $\alpha$, $\mathsf A_t(\lambda)$, and
-$\mathsf C_t(\lambda)$. Hence, if there are a rational matrix $Q$, an exponential minorant
-$L<H_*$, and a rational $\alpha>0$ such that
-\[
-  \alpha^2<\mathsf C_t(\lambda),
-  \qquad
-  2\alpha\widehat L(\omega)\ge \frac{(\mathsf A_t(\lambda)+4\omega^2)\pi}{\cosh(\pi\omega)}
-  \quad(\omega\ge0),
-\]
-then the hypothesis leads to a contradiction as $T_2\to0^+$ and $B\to\infty$.
-
 For $t=2,3$ we take $\lambda=20$ and the certificate \texttt{cert\_lam20.json}; for
 $t=4,5,6$ we take $\lambda=44$ and \texttt{cert\_lam44.json}. Table~\ref{tab:sandor}
 lists the resulting triples $(\mathsf A_t,\mathsf C_t,\alpha)$. In every row
 $\alpha^2<\mathsf C_t$ holds exactly, and \texttt{verify\_certificates\_iv.py} verifies the
-spectral inequality on $[0,\infty)$ in 20-digit interval arithmetic. This proves the
-corollary.
+spectral inequality on $[0,\infty)$ in 20-digit interval arithmetic, yielding a contradiction by
+Theorem~\ref{thm:criterion}.
 \end{proof}
 
 We do not treat the windows $t\ge7$ here; they are not needed for the results of this paper.
@@ -827,9 +831,10 @@ exact kernels for every $m \ge 1$:
 \begin{aligned}
   K_{2m,c}(u,v) &:= \frac{2^{2m+2}(2m)!\bigl[1 - ((u-v)/2)^{2m}\bigr]}{(u+v)^{2m+1}}, \\
   \E_d\bigl[\langle \nu_d - \mu\sigma_0, K_{2m,c}(\nu_d - \mu\sigma_0)\rangle\bigr]
-  &= \bigl((2m-1)!!\bigr)^2 \mu.
+  &= \bigl((2m-1)!!\bigr)^2 \mu
 \end{aligned}
 \]
+in the stationary regime ($E_{\mathrm{osc}} = 0$, i.e.\ constant $\mu(r)\equiv\mu$; for $m=1$, $K_{2,c}=K_B-K_A$ and the right-hand side acquires $-E_{\mathrm{osc}}$).
 Even incorporating the unit-mass integrality $\nu_d(\{u\}) \in \{0,1\}$ (which cancels the diagonal
 contribution $\bigl((2m-1)!!\bigr)^2\mu$ and leads to a point-process bootstrap
 $X = \mu^{-1}\delta_{\sigma_0} + h_2 \succeq 0$,
@@ -858,6 +863,20 @@ since the invariant subspace $\{(\alpha_i) : \sum \alpha_i = 0,\, \alpha_{\pi(i)
 at most $\lfloor p/2 \rfloor < p - 1$.
 \end{proposition}
 
+\begin{proof}
+For fixed $n$ and $a_i + b_i = n$ ($1 \le i \le p$), the map $(a_1,\dots,a_p; b_1,\dots,b_p) \mapsto \mathbf{d}$
+identifies $(b_1-b_2,\dots,b_{p-1}-b_p) = -\mathbf{d}$, giving the first identity immediately.
+For the second, write $a_i = \frac{n}{2} + \delta_i$, $b_i = \frac{n}{2} - \delta_i$ and average over the
+$2^p$ independent involutions $a_i \leftrightarrow b_i$ ($\delta_i \mapsto \varepsilon_i\delta_i$,
+$\varepsilon_i \in \{\pm 1\}$), which preserve $a_i + b_i = n$ and the weight $r^{pn}$. Setting
+$S_a := \sum a_i$ and $S_b := \sum b_i$, we obtain
+$\E_\varepsilon[S_a S_b] = \frac{p^2 n^2}{4} - \sum_{i=1}^p \delta_i^2$ and
+$\E_\varepsilon\bigl[\sum_{i<j}(a_i-a_j)^2\bigr] = \E_\varepsilon\bigl[\sum_{i<j}(\varepsilon_i\delta_i - \varepsilon_j\delta_j)^2\bigr] = (p-1)\sum_{i=1}^p \delta_i^2$.
+Hence $\E_\varepsilon\bigl[S_a S_b + \frac{1}{p-1}\sum_{i<j} d_{ij}^2\bigr] = \frac{p^2 n^2}{4}$; multiplying by
+$r^{pn}$ and summing over all $2p$-tuples indexed by $\mathbf{d}$ gives the second identity. The obstruction
+follows from the stated dimension count.
+\end{proof}
+
 For $p=3$ the universal kernel $(u+v)^{-3}$ is exactly PSD, because
 $(u+v)^{-3}=\frac12\int_0^\infty s^2 e^{-s(u+v)}\,ds$, and
 $\langle\sigma_0,(u+v)^{-3}\sigma_0\rangle=1/64$. After the normalization of
@@ -885,7 +904,7 @@ generator and interval-arithmetic verifier, assisting with the Lean~4
 formalization, and polishing the LaTeX exposition. All mathematical arguments,
 computations, references, and final text were reviewed by the author, who takes
 full responsibility for the entire manuscript. All finite inequalities used in
-the proofs of Theorems~\ref{thm:B}--\ref{thm:C} are independently certified by
+the proofs of Theorems~\ref{thm:B}--\ref{thm:C} and Corollary~\ref{cor:sandor} are independently certified by
 the self-contained interval-arithmetic verifier \texttt{verify\_certificates\_iv.py}.
 
 % ==============================================================================
