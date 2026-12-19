@@ -4948,6 +4948,66 @@ minus sign (which would force $\tilde{a}$ constant) and gives
 $\tilde{P}(\zeta_m^p) = \tilde{P}(\zeta_m)$, proving~(ii) and~(iii).
 \end{proof}
 
+\begin{theorem}[Reciprocal-trace obstruction at the $Q = 1$ threshold]
+\label{thm:reciprocal_trace_Q1}
+Retain the hypotheses and notation of Theorem~\ref{thm:unit_rigidity_Q1}, and
+let $K_0^+ := K_0 \cap \mathbb{R} = \mathbb{Q}(\zeta_m)^{\pm H}$, of degree
+$D := e$ if $d$ is even and $D := e/2$ if $d$ is odd. Set
+$E_p := 2(e - r)$ if $d$ is even and $E_p := e - r$ if $d$ is odd, and put
+$\alpha := \tilde{P}(\zeta_m)\overline{\tilde{P}(\zeta_m)} \in \mathcal{O}_{K_0^+}$
+and $\mu(w) := (mw - w^2)/(m - 1)$. Then:
+\begin{enumerate}
+\item[\rm(i)] $\beta := p^2/\alpha$ is a totally positive algebraic integer in
+  $\mathcal{O}_{K_0^+}$.
+\item[\rm(ii)] For every integer $s \ge 1$, the trace
+  $\operatorname{Tr}_{K_0^+/\mathbb{Q}}(\beta^s) \in \mathbb{Z}$ satisfies
+  \begin{equation}\label{eq:recip_trace_cong}
+    \operatorname{Tr}_{K_0^+/\mathbb{Q}}(\beta^s)
+    \equiv D\,p^{2s}\,w^{-2s} \pmod m
+  \end{equation}
+  and
+  \begin{equation}\label{eq:recip_trace_bounds}
+    \frac{D\,p^{2s}}{\mu(w)^s}
+    \;\le\; \operatorname{Tr}_{K_0^+/\mathbb{Q}}(\beta^s)
+    \;\le\; \max_{1 \le k \le D-1}
+      p^{2s}\!\left(\frac{k}{a_k^s} + \frac{D - k}{b_k^s}\right),
+  \end{equation}
+  where $0 < a_k \le \mu(w) \le b_k$ is the unique pair satisfying
+  $k a_k + (D - k) b_k = D\mu(w)$ and $a_k^k b_k^{D-k} = p^{E_p}$.
+\end{enumerate}
+Consequently, no nonconstant binary word exists at the $Q = 1$ threshold $r = k$
+for $(m,p) \in \{(307,17),(631,43),(1657,71),(1741,59)\}$; in particular, for
+the first Singer pair $(307,17)$ the surviving threshold rises strictly from
+$r = 24$ to $r \ge 25$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:unit_rigidity_Q1}, $Q = 1$ and $\tilde{P}(\zeta_m) \in \mathcal{O}_{K_0}$
+has norm $\pm p^{e - r}$ over $\mathbb{Q}$ while being divisible by each of the
+$e - r$ distinct prime ideals $\mathfrak{p}_j \subset \mathcal{O}_{K_0}$
+($j \notin T_{\mathrm{orb}}$, each of norm $p$). Hence every exponent in
+$(\tilde{P}(\zeta_m)) = \prod_{j \notin T_{\mathrm{orb}}} \mathfrak{p}_j$ is
+exactly $1$. Passing to $K_0^+$, each prime ideal $\mathfrak{P} \mid p$ of
+$\mathcal{O}_{K_0^+}$ divides $(\alpha) = (\tilde{P}\overline{\tilde{P}})$ to
+order in $\{0,1,2\}$, whereas $(p^2) = \prod_{\mathfrak{P}\mid p}\mathfrak{P}^2$.
+Thus $(\beta) = (p^2/\alpha)$ is an integral ideal, proving~(i).
+
+For~(ii), the unique prime $\mathfrak{q}_m = (1 - \zeta_m) \cap \mathcal{O}_{K_0^+}$
+above $m$ is totally ramified with $\tilde{P}(\zeta_m) \equiv w \pmod{\mathfrak{q}_m}$,
+so $\beta^s \equiv p^{2s} w^{-2s} \pmod{\mathfrak{q}_m}$; taking the trace
+gives~\eqref{eq:recip_trace_cong}. The real conjugates $\alpha_1,\dots,\alpha_D > 0$
+satisfy $\sum \alpha_j = D\mu(w)$ (by Parseval) and $\prod \alpha_j = p^{E_p}$.
+The lower bound in~\eqref{eq:recip_trace_bounds} is Jensen's inequality for
+$x \mapsto x^{-s}$. For the upper bound, compactness ensures an interior global
+maximizer of $\sum \alpha_j^{-s}$; the Lagrange equation
+$\lambda \alpha_j^{s+1} + \nu \alpha_j^s - s = 0$ has at most two positive roots
+by Descartes' rule of signs, giving~\eqref{eq:recip_trace_bounds}. Evaluating
+\eqref{eq:recip_trace_cong}--\eqref{eq:recip_trace_bounds} in $50$-dps interval
+arithmetic (\texttt{Erdos28/certificates/verify\_paper5\_reciprocal\_trace.py})
+eliminates all surviving weights for $(307,17)$ ($s = 1$), $(631,43)$ ($s = 1$),
+$(1657,71)$ ($s = 1$), and $(1741,59)$ ($s \in \{1,2\}$).
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
