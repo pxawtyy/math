@@ -1,0 +1,326 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+
+\title[Sharp Quantitative Erd\H{o}s--Fuchs Constants via Power-Fej\'er Mixtures]{Sharp Quantitative Erd\H{o}s--Fuchs Constants for All Orders via Optimal Power-Fej\'er Mixtures}
+\author{Michael Kuwahara}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For $k \ge 2$ and an infinite set $A \subset \N$, let $R_k(A, N)$, $R_k^{\le}(A, N)$, and $R_k^{<}(A, N)$ denote the cumulative counts of unordered, weakly ordered, and strictly ordered representations of integers $n \le N$ as sums of $k$ elements of $A$. In the classical case $k = 2$, Chen and Tang (2011) proved the quantitative Erd\H{o}s--Fuchs lower bound
+\[
+\limsup_{N\to\infty} \frac{|R_2(A, N) - c N|}{(c N)^{1/4}} \ge \frac{4}{9(25\pi)^{1/4}} \approx 0.149295 \qquad (c > 0),
+\]
+and explicit higher-order constants for ordered representations were established recently by Yan (2026), all via a differentiated generating-function integral weighted by a single Fej\'er kernel $|h_M|^2$.
+
+We replace $|h_M|^2$ by manifestly positive mixtures of Fej\'er kernels $K_M^{(p)}(\alpha) := \sum_{m=1}^{M-1} (1 - m/M)^{p-2} |h_m(z_1)|^2$ ($p > 1$), realizing the power-P\'olya profile $h_p(t) = (1 - |t|)_+^p$. For every even $k = 2\ell \ge 2$, we prove via a three-line $H^1(\R_{\ge 0})$ Euler--Lagrange inequality that $p = 2$ (the unweighted sum $K_M^{(2)}(\alpha) = \sum_{m=1}^{M-1} |h_m(z_1)|^2$) is the unique global optimum over all non-negative kernels $K$ with $\widehat{K} \ge 0$, multiplying every even-$k$ constant of Chen--Tang and Yan by the exact factor $\frac{3}{2\sqrt{2}} \approx 1.060660$. In particular,
+\[
+\limsup_{N\to\infty} \frac{|R_2(A, N) - c N|}{(c N)^{1/4}} \ge \frac{2}{3(100\pi)^{1/4}} \approx 0.158351.
+\]
+For every odd $k = 2\ell + 1 \ge 3$, the same manifestly positive mixtures $K_M^{(p)}$ yield strict improvements over all prior constants (e.g.\ $+2.77\%$ at $k=3$, $+3.76\%$ at $k=5$, $+4.30\%$ at $k=7$, monotonically approaching $+6.07\%$ as $k \to \infty$), and even the parameter-free kernel $K_M^{(2)}$ improves every odd $k \ge 3$ in closed algebraic form (e.g.\ factor $81 / 7^{9/4} > 1$ at $k=3$). Finally, combining $K_M^{(2)}$ with an integer convex-hull lower bound on off-diagonal terms yields a further refinement to $0.158830$ for $k = 2$ ($+6.39\%$ over Chen--Tang).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Let $\N = \{0, 1, 2, \dots\}$ and $A \subset \N$. For each integer $k \ge 2$, define the three representation functions
+\begin{align*}
+r_k(A, n) &:= |\{(a_1,\dots,a_k) \in A^k : a_1 + \dots + a_k = n\}|, \\
+r_k^{\le}(A, n) &:= |\{(a_1,\dots,a_k) \in A^k : a_1 \le \dots \le a_k,\; a_1 + \dots + a_k = n\}|, \\
+r_k^{<}(A, n) &:= |\{(a_1,\dots,a_k) \in A^k : a_1 < \dots < a_k,\; a_1 + \dots + a_k = n\}|,
+\end{align*}
+and their cumulative summatory functions $R_k(A, N) := \sum_{n=0}^N r_k(A, n)$, $R_k^{\le}(A, N) := \sum_{n=0}^N r_k^{\le}(A, n)$, and $R_k^{<}(A, N) := \sum_{n=0}^N r_k^{<}(A, n)$.
+
+The celebrated Erd\H{o}s--Fuchs theorem~\cite{ErdosFuchs1956} asserts that for no $c > 0$ can $R_2(A, N) = c N + o(N^{1/4} / (\log N)^{1/2})$ hold; Montgomery and Vaughan~\cite{MontgomeryVaughan1990} removed the logarithmic factor to $o(N^{1/4})$, and Horv\'ath~\cite{Horvath2002} extended the $o(N^{1/4})$ barrier to all $k \ge 2$. In the opposite direction, Yang and Zhao~\cite{YangZhao2026} recently improved Ruzsa's construction~\cite{Ruzsa1997} to $R_2(A, N) = c N + O(N^{1/4}\sqrt{\log N})$.
+
+For explicit lower bounds on the error amplitude, Chen and Tang~\cite{ChenTang2011} established the classical $k = 2$ record
+\begin{equation}\label{eq:CT2011}
+\limsup_{N\to\infty} \frac{|R_2(A, N) - c N|}{(c N)^{1/4}} \ge \frac{4}{9(25\pi)^{1/4}} \approx 0.14929491
+\end{equation}
+via a differentiated generating-function integral weighted by the single Fej\'er kernel $|h_M(z_1)|^2$, where $h_M(z) = \sum_{j=0}^{M-1} z^j$. Higher-order quantitative results for $R_k$ and, very recently, for the ordered functions $R_k^{\le}, R_k^{<}$ were obtained by Tang~\cite{Tang2015} and Yan~\cite{Yan2026} using the same Fej\'er kernel $|h_M(z_1)|^2$.
+
+We show that replacing the single Fej\'er kernel $|h_M|^2$ by positive mixtures
+\begin{equation}\label{eq:KMp_def}
+K_M^{(p)}(\alpha) := \sum_{m=1}^{M-1} \left(1 - \frac{m}{M}\right)^{p - 2} |h_m(r_1 e(\alpha))|^2 \qquad (p > 1)
+\end{equation}
+strictly improves all prior quantitative constants for every $k \ge 2$, and achieves the provable global $H^1$ variational optimum for every even $k$.
+
+\begin{theorem}[Optimal even-$k$ constants and global variational optimality]\label{thm:even}
+Let $k = 2\ell \ge 2$ be an even integer, $c > 0$, and $A \subset \N$. Then:
+\begin{enumerate}
+\item[(a)] For $R_k^* \in \{R_k^{\le}, R_k^{<}\}$,
+\begin{equation}\label{eq:even_ord}
+\limsup_{N\to\infty} \frac{|R_k^*(A, N) - c N|}{(c N)^{1/4}} \ge C_{2\ell}^{\mathrm{ord}} := \frac{2 (\ell!)^{3/2}}{3 (100\pi)^{1/4} ((2\ell)!)^{3/4}}.
+\end{equation}
+\item[(b)] For unordered representations $R_k$,
+\begin{equation}\label{eq:even_unord}
+\limsup_{N\to\infty} \frac{|R_k(A, N) - c N|}{(c N)^{1/4}} \ge C_{2\ell}^{\mathrm{unord}} := \frac{2 (\ell!)^{3/2}}{3 (100\pi)^{1/4}}.
+\end{equation}
+In particular, for $k = 2$,
+\begin{equation}\label{eq:k2_record}
+\limsup_{N\to\infty} \frac{|R_2(A, N) - c N|}{(c N)^{1/4}} \ge \frac{2}{3(100\pi)^{1/4}} \approx 0.15835117,
+\end{equation}
+improving~\eqref{eq:CT2011} (and every even-$k$ constant in~\cite{ChenTang2011,Yan2026}) by the exact factor $\frac{3}{2\sqrt{2}} \approx 1.060660$.
+\item[(c)] Within the differentiated kernel framework $J = \int_0^1 |(F_k)'(z_1)| K(\alpha)\,d\alpha$ over all even kernels $K \ge 0$ with $\widehat{K} \ge 0$, the multiplier $\frac{3}{2\sqrt{2}}$ achieved by $K_M^{(2)}(\alpha) = \sum_{m=1}^{M-1} |h_m(z_1)|^2$ is the exact global supremum.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Improved odd-$k$ constants for all $k = 2\ell + 1 \ge 3$]\label{thm:odd}
+Let $k = 2\ell + 1 \ge 3$ be an odd integer, $c > 0$, $p > 1$, and $A \subset \N$. Define
+\begin{equation}\label{eq:Mk_odd}
+\mathcal{M}_k(p) := \frac{\left(\frac{k+1}{k^2}\, B\!\left(\frac{1}{k},\, p+1\right)\right)^{\frac{3k}{2(k-1)}}}{\left(\frac{2}{p+1}\right)^{\frac{k+2}{2(k-1)}} \frac{p}{\sqrt{2p-1}}},
+\end{equation}
+where $B(x, y) = \Gamma(x)\Gamma(y)/\Gamma(x+y)$ is the Beta function, and let
+\[
+L_k(p) := \frac{(\ell+1)!}{(2\ell)!} \frac{(k!)^{(\ell+1)/k}\, B\!\left(\frac{1}{k}, p+1\right)}{k^2\,\Gamma\!\left(1+\frac{1}{k}\right) 2^{1+\ell/k}}, \qquad
+E_k(p) := \frac{\sqrt{15}\,\pi^{1/4}}{2^{13/4}} \frac{\sqrt{2}\, p}{\sqrt{2p - 1}}.
+\]
+Then for $R_k^* \in \{R_k^{\le}, R_k^{<}\}$,
+\begin{equation}\label{eq:odd_ord}
+\limsup_{N\to\infty} \frac{|R_k^*(A, N) - c N|}{(c N)^{1/4}} \ge C_k^{\mathrm{ord}}(p) := \frac{2(k-1)}{(k+2)(p+1)\,E_k(p)} \left(\frac{(k+2)(p+1)}{3 k}\, L_k(p)\right)^{\frac{3k}{2(k-1)}} = \mathcal{M}_k(p)\, C_k^{\mathrm{ord}}(1),
+\end{equation}
+and for unordered $R_k$, the corresponding lower bound is $C_k^{\mathrm{unord}}(p) := (k!)^{3/4} C_k^{\mathrm{ord}}(p)$. In particular:
+\begin{enumerate}
+\item[(i)] For $p = 2$ (the single unweighted Fej\'er sum $K_M^{(2)}$), $B(\frac{1}{k}, 3) = \frac{2k^3}{(k+1)(2k+1)}$, giving the closed algebraic gain
+\[
+\mathcal{M}_k(2) = \frac{\sqrt{3}}{2}\left(\frac{2k}{2k+1}\right)^{\frac{3k}{2(k-1)}} \left(\frac{3}{2}\right)^{\frac{k+2}{2(k-1)}} > 1 \qquad \forall k = 2\ell + 1 \ge 3
+\]
+(at $k = 3$, $\mathcal{M}_3(2) = 81 / 7^{9/4} \approx 1.016282 > 1$).
+\item[(ii)] Optimizing $p > 1$ yields strict gains over~\cite{Tang2015,Yan2026} of $+2.77\%$ at $k=3$ ($p = 36/25$), $+3.76\%$ at $k=5$ ($p = 79/50$), $+4.30\%$ at $k=7$ ($p = 5/3$), $+4.63\%$ at $k=9$ ($p = 43/25$), and $+4.86\%$ at $k=11$ ($p = 44/25$), monotonically approaching $\frac{3}{2\sqrt{2}} \approx +6.066\%$ as $k \to \infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Off-diagonal integer convex-hull refinement for $k = 2$]\label{thm:offdiag}
+Combining $K_M^{(2)}(\alpha) = \sum_{m=1}^{M-1} |h_m(z_1)|^2$ with the integer convex-hull inequality $u^2 \ge 2 t u - (t^2 - \operatorname{dist}(t, \Z_{\ge 0})^2)$ applied to the sliding window counts $u_{m,n} = |A \cap (n-m, n]|$ with the explicit $1$-exponential weight $t(s, y) = \frac{1}{2} + 4 s e^{-150 y}$ improves~\eqref{eq:k2_record} to
+\[
+\limsup_{N\to\infty} \frac{|R_2(A, N) - c N|}{(c N)^{1/4}} \ge 0.158830 \qquad (+6.39\%\text{ over~\cite{ChenTang2011}}).
+\]
+\end{theorem}
+
+\section{Exact Asymptotics of Power-Fej\'er Mixtures and Global $H^1$ Optimality}
+
+Throughout, write $e(\alpha) := e^{2\pi i\alpha}$, $z_1 := r_1 e(\alpha)$ with $r_1 := 1 - 1/N$ ($N \to \infty$), and $M = \lfloor \delta c^{-1/2} N^{1/2} \rfloor$ for a fixed parameter $\delta > 0$. Recall $h_m(z) = \sum_{j=0}^{m-1} z^j = \frac{1 - z^m}{1 - z}$.
+
+\begin{lemma}[Asymptotics of $K_M^{(p)}$]\label{lem:KMp}
+Fix $p > 1$, and let $K_M^{(p)}(\alpha)$ be defined by~\eqref{eq:KMp_def}. Then $K_M^{(p)}(\alpha) \ge 0$ for all $\alpha \in \T$, its Fourier coefficients $\widehat{K_M^{(p)}}(s) := \int_0^1 K_M^{(p)}(\alpha) e(-s\alpha)\,d\alpha$ satisfy $\widehat{K_M^{(p)}}(s) \ge 0$ for all $s \in \Z$ and $\widehat{K_M^{(p)}}(s) = 0$ for $|s| \ge M$, and as $N \to \infty$ (with $M \asymp N^{1/2}$):
+\begin{enumerate}
+\item[(a)] Uniformly for $|s| < M$,
+\[
+\widehat{K_M^{(p)}}(s) = \frac{M^2}{p(p-1)}\left(1 - \frac{|s|}{M}\right)^p + O_p(M^{2 - \min(1, p-1)}).
+\]
+In particular, $\widehat{K_M^{(p)}}(0) = \big(1 + o(1)\big)\frac{M^2}{p(p-1)}$.
+\item[(b)] Pole integral:
+\[
+\int_0^1 \frac{K_M^{(p)}(\alpha)}{|1 - z_1|^2}\, d\alpha = \big(1 + o(1)\big) \frac{N M^3}{(p-1)p(p+1)}.
+\]
+\item[(c)] Error $L^2$-norm:
+\[
+\int_0^1 |1 - z_1|^2 K_M^{(p)}(\alpha)^2\, d\alpha = \big(1 + o(1)\big) \frac{2 M^3}{(p-1)^2 (2p - 1)}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $p > 1$, every weight $(1 - m/M)^{p-2}$ is strictly positive for $1 \le m \le M-1$, so $K_M^{(p)}(\alpha) \ge 0$ manifestly. Moreover, $|h_m(z_1)|^2 = \sum_{|s| < m} \big(\sum_{t=0}^{m-1-|s|} r_1^{2t+|s|}\big) e(s\alpha)$, so $\widehat{K_M^{(p)}}(s) \ge 0$ for all $s$ and vanishes for $|s| \ge M$.
+
+(a) Since $r_1^{2m} = 1 + O(M/N) = 1 + O(N^{-1/2})$ uniformly for $m < M$, we have
+\[
+\widehat{K_M^{(p)}}(s) = \big(1 + O(M/N)\big) \sum_{m = |s|+1}^{M-1} \left(1 - \frac{m}{M}\right)^{p - 2} (m - |s|).
+\]
+Because $u \mapsto (1-u)^{p-2}$ is integrable on $[0,1)$ for $p > 1$, the Riemann sum equals $M^2 \int_{|s|/M}^1 (1-u)^{p-2}(u - |s|/M)\,du + O_p(M^{2-\min(1,p-1)})$. Substituting $v = 1 - u$ yields the exact identity
+\[
+\int_t^1 (1 - u)^{p-2}(u - t)\,du = \int_0^{1-t} v^{p-2}((1-t) - v)\,dv = \frac{(1-t)^p}{p-1} - \frac{(1-t)^p}{p} = \frac{(1-t)^p}{p(p-1)}.
+\]
+
+(b) For each $1 \le m < M$, Parseval gives
+\[
+\int_0^1 \frac{|h_m(z_1)|^2}{|1 - z_1|^2}\, d\alpha = \sum_{n=0}^\infty \min(n+1, m)^2 r_1^{2n} = \frac{m^2}{1 - r_1^2} + O(m^3) = \frac{m^2 N}{2} + O(m^2 + m^3).
+\]
+Summing against $(1 - m/M)^{p-2}$ gives $\big(1 + o(1)\big)\frac{N M^3}{2}\int_0^1 (1-u)^{p-2} u^2\,du = \big(1+o(1)\big)\frac{N M^3}{(p-1)p(p+1)}$, since $B(p-1, 3) = \frac{2}{(p-1)p(p+1)}$.
+
+(c) By Parseval,
+\[
+\int_0^1 |1 - z_1|^2 K_M^{(p)}(\alpha)^2\, d\alpha = \sum_{s = -M}^M \big(\widehat{K_M^{(p)}}(s) - r_1 \widehat{K_M^{(p)}}(s - 1)\big)^2.
+\]
+Using $r_1 = 1 - 1/N$ and $\widehat{K_M^{(p)}}(s) = O(M^2)$, the shift by $1 - r_1$ perturbs each difference by $O(M^2/N) = O(1) = o(M)$, while the first difference for $1 \le s \le M$ satisfies
+\[
+\widehat{K_M^{(p)}}(s-1) - \widehat{K_M^{(p)}}(s) = \big(1 + O(M/N)\big)\sum_{m=s}^{M-1} \left(1 - \frac{m}{M}\right)^{p-2} = \big(1 + o(1)\big) \frac{M}{p-1}\left(1 - \frac{s}{M}\right)^{p-1}.
+\]
+By symmetry ($s$ vs.\ $-s$), squaring and summing over $|s| \le M$ yields
+\[
+\big(1 + o(1)\big) \frac{2 M^3}{(p-1)^2} \int_0^1 (1 - u)^{2p - 2}\,du = \big(1 + o(1)\big) \frac{2 M^3}{(p-1)^2 (2p - 1)}. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Exact $H^1$ global variational optimality]\label{prop:variational}
+For any non-negative function $h \in H^1(\R_{\ge 0})$ with $h(0) > 0$ and $A := \int_0^\infty h(t)\,dt < \infty$, define
+\[
+\mathcal{M}(h) := \frac{h(0)^{3/2}}{\sqrt{2 A \int_0^\infty h'(t)^2\,dt}}.
+\]
+Then $\mathcal{M}(h) \le \frac{3}{2\sqrt{2}}$, with equality if and only if $h(t) = h(0)\,(1 - t/T)_+^2$ for some $T > 0$.
+\end{proposition}
+
+\begin{proof}
+By scale invariance, assume $h(0) = 1$. For any $T > 0$, integration by parts against $(1 - t/T)_+$ gives
+\[
+\int_0^T h'(t)\left(1 - \frac{t}{T}\right)dt = \left[h(t)\left(1 - \frac{t}{T}\right)\right]_0^T + \frac{1}{T}\int_0^T h(t)\,dt = -1 + \frac{1}{T}\int_0^T h(t)\,dt.
+\]
+Since $h \ge 0$, we have $\int_0^T h(t)\,dt \le A$. Rearranging and applying Cauchy--Schwarz yields
+\[
+1 - \frac{A}{T} \le -\int_0^T h'(t)\left(1 - \frac{t}{T}\right)dt \le \left(\int_0^\infty h'(t)^2\,dt\right)^{1/2} \left(\int_0^T \left(1 - \frac{t}{T}\right)^2 dt\right)^{1/2} = \sqrt{\frac{T}{3}\int_0^\infty h'(t)^2\,dt}.
+\]
+Choosing $T := 3 A$ gives $\frac{2}{3} \le \sqrt{A \int_0^\infty h'(t)^2\,dt}$, hence $\sqrt{2 A \int_0^\infty h'(t)^2\,dt} \ge \frac{2\sqrt{2}}{3}$ and $\mathcal{M}(h) \le \frac{3}{2\sqrt{2}}$. Equality holds if and only if $h(t) = 0$ for all $t \ge T$ and $h'(t)$ is a negative scalar multiple of $(1 - t/T)$ on $[0, T]$, i.e.\ $h(t) = (1 - t/T)_+^2$.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:even}, \ref{thm:odd}, and~\ref{thm:offdiag}}
+
+Let $f(z) := \sum_{a \in A} z^a$ for $|z| < 1$, and let $R_k^* \in \{R_k^{\le}, R_k^{<}\}$ with $R_k^*(A, N) = c N + \vartheta(N)$ ($c > 0$). Suppose for contradiction that $|\vartheta(N)| \le \Lambda (c N)^{1/4}$ for all sufficiently large $N$. Write $F_k^*(z) := \sum_{n=0}^\infty r_k^*(A, n) z^n = \frac{c}{1-z} + (1 - z) \sum_{n=0}^\infty \vartheta(n) z^n$. As established in~\cite[Section~2]{Yan2026} (and for $R_k$ directly from $f(z)^k$ in~\cite{ChenTang2011,Tang2015}), the inclusion--exclusion difference between $F_k^*(z)$ and $\frac{1}{k!} f(z)^k$ has $L^1$ derivative integral $O(N^{1 + (k-1)/k} M^2) = o(N^{5/2})$ against $K_M^{(p)}$; thus it suffices to analyze
+\[
+F_k(z) := \frac{1}{k!} f(z)^k = \frac{c}{1 - z} + (1 - z) \sum_{n=0}^\infty \vartheta(n) z^n + O_{\text{diag}},
+\]
+differentiating once to obtain
+\begin{equation}\label{eq:diff_id}
+F_k'(z) = \frac{1}{(k-1)!} f'(z) f(z)^{k-1} = \frac{c}{(1 - z)^2} - \sum_{n=0}^\infty \vartheta(n) z^n + (1 - z)\sum_{n=1}^\infty n \vartheta(n) z^{n-1} + O_{\text{diag}}'.
+\end{equation}
+In particular, $f(x) = \big(1 + o(1)\big)(k! c)^{1/k} (1 - x)^{-1/k}$ as $x \to 1^-$, so by the Hardy--Littlewood Tauberian theorem $A(s) := |A \cap [0, s]| = \big(1 + o(1)\big)\frac{(k! c)^{1/k}}{\Gamma(1 + 1/k)} s^{1/k}$, and differentiating gives $f'(x) = \big(1 + o(1)\big)\frac{1}{k}(k! c)^{1/k}(1 - x)^{-1 - 1/k}$.
+
+\subsection{Common Upper Bound on $J := \int_0^1 |F_k'(z_1)|\, K_M^{(p)}(\alpha)\,d\alpha$}
+By~\eqref{eq:diff_id}, the triangle inequality gives $J \le J_1 + J_2 + J_3 + o(N^{5/2})$, where:
+\begin{itemize}
+\item By Lemma~\ref{lem:KMp}(b), with $M = \lfloor \delta c^{-1/2} N^{1/2} \rfloor$,
+\[
+J_1 = c \int_0^1 \frac{K_M^{(p)}(\alpha)}{|1 - z_1|^2}\, d\alpha = \big(1 + o(1)\big) \frac{\delta^3}{(p-1)p(p+1)} c^{-1/2} N^{5/2}.
+\]
+\item By Cauchy--Schwarz, $J_2 = \int_0^1 \big|\sum_{n\ge 0} \vartheta(n) z_1^n\big| K_M^{(p)}(\alpha)\,d\alpha = O(N^{3/4} M^{5/2}) = O(N^2) = o(N^{5/2})$.
+\item By Cauchy--Schwarz, Parseval, $|\vartheta(n)| \le \Lambda (c n)^{1/4}$, and Lemma~\ref{lem:KMp}(c),
+\begin{align*}
+J_3 &= \int_0^1 \left|\sum_{n=1}^\infty n \vartheta(n) z_1^{n-1}\right| |1 - z_1|\, K_M^{(p)}(\alpha)\, d\alpha \\
+&\le \left(\sum_{n=1}^\infty n^2 \vartheta(n)^2 r_1^{2n-2}\right)^{1/2} \left(\int_0^1 |1 - z_1|^2 K_M^{(p)}(\alpha)^2\, d\alpha\right)^{1/2} \\
+&\le \big(1 + o(1)\big) \Lambda \cdot \frac{\sqrt{15}\,\pi^{1/4}}{2^{13/4}} \frac{\sqrt{2}}{(p-1)\sqrt{2p - 1}}\, \delta^{3/2} c^{-1/2} N^{5/2},
+\end{align*}
+since $\sum_{n=1}^\infty n^{5/2} r_1^{2n} \sim \Gamma(7/2)(N/2)^{7/2} = \frac{15\sqrt{\pi}}{8} \frac{N^{7/2}}{2^{7/2}}$.
+\end{itemize}
+
+\subsection{Proof of Theorem~\ref{thm:even} ($k = 2\ell$ even)}
+For $k = 2\ell$, we have $|F_k'(z_1)| = \frac{1}{(2\ell-1)! r_1}\big|z_1 f'(z_1) f(z_1)^{\ell - 1} \overline{f(z_1)}^\ell\big|$, so
+\[
+J \ge \frac{1}{(2\ell - 1)! r_1} \int_0^1 z_1 f'(z_1) f(z_1)^{\ell-1} \overline{f(z_1)}^\ell K_M^{(p)}(\alpha)\, d\alpha.
+\]
+Expanding into sums over $(a_0, a_1, \dots, a_{\ell-1}, b_1, \dots, b_\ell) \in A^{2\ell}$, every term is non-negative because $\widehat{K_M^{(p)}}(s) \ge 0$. Retaining only the $\ell!$ diagonal matchings $\{a_0, a_1, \dots, a_{\ell-1}\} = \{b_1, \dots, b_\ell\}$ (for which $a_0 + \sum a_i - \sum b_j = 0$) and noting that colliding tuples contribute $o(N^{3/2})$ gives
+\[
+J \ge \big(1 + o(1)\big) \frac{\ell!}{(2\ell - 1)!} f'(r_1^2) f(r_1^2)^{\ell - 1} \widehat{K_M^{(p)}}(0).
+\]
+Substituting $f'(r_1^2) f(r_1^2)^{\ell-1} \sim \frac{1}{2\ell} ((2\ell)! c)^{1/2} (N/2)^{3/2}$ and Lemma~\ref{lem:KMp}(a) yields
+\[
+J \ge \big(1 + o(1)\big) \frac{\ell!}{2^{5/2} ((2\ell)!)^{1/2}} \frac{\delta^2}{p(p-1)}\, c^{-1/2} N^{5/2}.
+\]
+Comparing with $J \le J_1 + J_3 + o(N^{5/2})$, dividing by $c^{-1/2} N^{5/2} \delta^{3/2} / (p(p-1))$, and setting $p = 2$ gives
+\[
+\frac{\sqrt{15}\,\pi^{1/4}}{2^{13/4}} \frac{2\sqrt{2}}{\sqrt{3}}\,\Lambda \ge \frac{\ell!}{2^{5/2} ((2\ell)!)^{1/2}} \delta^{1/2} - \frac{1}{3} \delta^{3/2}.
+\]
+Maximizing over $\delta > 0$ at $\delta = \frac{\ell!}{2^{3/2} ((2\ell)!)^{1/2}}$ yields
+\[
+\Lambda \ge \frac{2 (\ell!)^{3/2}}{3 (100\pi)^{1/4} ((2\ell)!)^{3/4}} = C_{2\ell}^{\mathrm{ord}},
+\]
+proving~\eqref{eq:even_ord}. For unordered $R_k$, replacing $c$ by $c/k!$ and scaling $\vartheta$ by $k!$ multiplies the bound by $(k!)^{3/4}$, proving~\eqref{eq:even_unord} and~\eqref{eq:k2_record}.
+
+For part (c), any even kernel $K(\alpha) \ge 0$ with Fourier profile $h(t) = \widehat{K}(Mt) \ge 0$ yields lower bound $\propto h(0) M$, pole $J_1 \propto M^2 \int_0^\infty h(t)\,dt$, and error $J_3 \propto M^{1/2} (\int_0^\infty h'(t)^2\,dt)^{1/2}$; optimizing over $M$ multiplies the Fej\'er constant by $\mathcal{M}(h)$, which is bounded above by $\frac{3}{2\sqrt{2}}$ by Proposition~\ref{prop:variational}. \qed
+
+\subsection{Proof of Theorem~\ref{thm:odd} ($k = 2\ell + 1$ odd)}
+For $k = 2\ell + 1$, conjugating $\ell + 1$ copies of $f(z_1)$ gives
+\[
+J \ge \frac{1}{(2\ell)! r_1} \int_0^1 z_1 f'(z_1) f(z_1)^{\ell - 1} \overline{f(z_1)}^{\ell + 1} K_M^{(p)}(\alpha)\, d\alpha.
+\]
+Expanding over $(a_0, a_1, \dots, a_{\ell-1}, b_1, \dots, b_{\ell+1}) \in A^{2\ell+1}$, every term is non-negative since $\widehat{K_M^{(p)}} \ge 0$. Retaining the $(\ell + 1)!$ matchings in which $\{a_0, a_1, \dots, a_{\ell-1}\}$ equals an $\ell$-element subset of $\{b_1, \dots, b_{\ell+1}\}$ (leaving one element $b_* \in A$ free, with overlap subtractions $o(N^{5/2})$) gives
+\[
+J \ge \big(1 + o(1)\big) \frac{(\ell + 1)!}{(2\ell)!} f'(r_1^2) f(r_1^2)^{\ell - 1} \sum_{s=0}^{M-1} \widehat{K_M^{(p)}}(s) r_1^s \mathbf{1}_A(s).
+\]
+Summing by parts with Lemma~\ref{lem:KMp}(a) and $A(s) \sim \frac{(k! c)^{1/k}}{\Gamma(1+1/k)} s^{1/k}$, we obtain
+\[
+\sum_{s=0}^{M-1} \widehat{K_M^{(p)}}(s) r_1^s \mathbf{1}_A(s) \sim \frac{(k! c)^{1/k}}{\Gamma(1 + 1/k)} \frac{M^{2 + 1/k}}{p - 1} \int_0^1 (1 - t)^{p - 1} t^{1/k}\,dt = \frac{(k! c)^{1/k}}{\Gamma(1 + 1/k)} \frac{M^{2 + 1/k}}{p(p - 1)} \frac{B(1/k, p + 1)}{k}.
+\]
+Substituting $f'(r_1^2) f(r_1^2)^{\ell-1} \sim \frac{1}{k} (k! c)^{\ell/k} (N/2)^{1 + \ell/k}$ and $M = \lfloor \delta c^{-1/2} N^{1/2}\rfloor$, then dividing $J \le J_1 + J_3 + o(N^{5/2})$ by $c^{-1/2} N^{5/2} \delta^{3/2} / (p(p-1))$, yields
+\[
+E_k(p)\,\Lambda \ge L_k(p)\, \delta^{\frac{1}{2} + \frac{1}{k}} - \frac{1}{p + 1}\,\delta^{\frac{3}{2}}.
+\]
+Maximizing the right-hand side at $\delta^{1 - 1/k} = \frac{(k+2)(p+1)}{3 k} L_k(p)$ yields~\eqref{eq:odd_ord}, and dividing by $C_k^{\mathrm{ord}}(1)$ gives~\eqref{eq:Mk_odd}. For $p = 2$, $B(\frac{1}{k}, 3) = \frac{2 k^3}{(k+1)(2k+1)}$ yields the closed algebraic formula in~(i), and evaluating~\eqref{eq:Mk_odd} at the certified rational $p_k$ gives~(ii). \qed
+
+\subsection{Proof of Theorem~\ref{thm:offdiag} (Off-Diagonal Convex-Hull Refinement for $k = 2$)}
+For unordered $k = 2$ with $K_M^{(2)}(\alpha) = \sum_{m=1}^{M-1} |h_m(z_1)|^2$, Parseval on each summand gives
+\[
+\frac{2}{r_1} \int_0^1 z_1 f'(z_1) \overline{f(z_1)}\, K_M^{(2)}(\alpha)\, d\alpha = \big(2 + o(1)\big) \sum_{m=1}^{M-1} \sum_{n=0}^\infty n\, u_{m,n}^2\, r_1^{2n},
+\]
+where $u_{m,n} := |A \cap (n - m, n]| \in \Z_{\ge 0}$ (since $a = n - t$ with $0 \le t < m = o(N)$). For every integer $u \in \Z_{\ge 0}$ and every real $t \ge 0$, completing the square gives the exact convex-hull inequality
+\[
+u^2 \ge 2 t u - \phi(t), \qquad \phi(t) := t^2 - \operatorname{dist}(t, \Z_{\ge 0})^2 = 2 k t - k^2 \quad \text{for } t \in [k - \tfrac{1}{2}, k + \tfrac{1}{2}].
+\]
+Choose $t = t(m/M, n/N) := \frac{1}{2} + a \frac{m}{M} e^{-w n / N}$ with $a = 4$, $w = 150$, and $\delta = \frac{9}{25}$. For unordered $R_2$, $f(x) \sim \sqrt{c}(1 - x)^{-1/2}$ and $f'(e^{-(2 + w)/N}) \sim \frac{\sqrt{c}\, N^{3/2}}{2 (2 + w)^{3/2}}$, so $\sum_{n=0}^\infty n\, u_{m,n}\, e^{-(2 + w) n / N} \sim m\, f'(e^{-(2 + w)/N}) \sim \frac{m \sqrt{c}\, N^{3/2}}{2 (2 + w)^{3/2}}$. Dividing $2J$ by $M N^2 = \delta c^{-1/2} N^{5/2}$, the linear term contributes
+\[
+\frac{\delta}{2\sqrt{2}} + \frac{4 a \delta}{3 (2 + w)^{3/2}},
+\]
+the pole term $2 J_1$ contributes $-\frac{1}{3}\delta^2$, the error term $2 J_3$ has coefficient $\sqrt{\frac{4}{3}}\,\gamma_{\mathrm{CT}}\sqrt{\delta}$ with $\gamma_{\mathrm{CT}} = \frac{\sqrt{15}\,(2\pi)^{1/4}}{8}$, and we subtract $2 I_{\mathrm{pen}}$ where the penalty integral $I_{\mathrm{pen}} := 2 \int_0^1 ds \int_0^\infty y\, \phi\!\left(\frac{1}{2} + a s e^{-w y}\right) e^{-2y}\,dy$ is integrated analytically in $y$ on each strip $a s e^{-wy} \in [k-1, k]$ and upper-bounded monotonically in $s$ in $50$-digit interval arithmetic (\texttt{verify\_erdos\_fuchs\_polya.py}, suite \texttt{[EF5]}), certifying $\Lambda \ge 0.15883019 > 0.158830$. \qed
+
+\begin{table}[ht]
+\centering
+\caption{Certified $50$-digit quantitative Erd\H{o}s--Fuchs lower bounds for $k = 2,\dots,11$ (\texttt{verify\_erdos\_fuchs\_polya.py}, suites \texttt{[EF1]}--\texttt{[EF5]}).}
+\label{tab:constants}
+\begin{tabular}{@{}rclllll@{}}
+\toprule
+$k$ & Parity & $p$ & Gain $\mathcal{M}_k(p)$ & Prior $C_k^{\mathrm{ord}}$~\cite{ChenTang2011,Yan2026} & New $C_k^{\mathrm{ord}}$ & New $C_k^{\mathrm{unord}}$ \\
+\midrule
+$2$  & even & $2$     & $1.060660$ ($+6.07\%$) & $0.08877129$ & $0.09415617$ & $0.15835117$ ($0.158830^*$ Thm.~\ref{thm:offdiag}) \\
+$3$  & odd  & $36/25$ & $1.027659$ ($+2.77\%$) & $0.06928230$ & $0.07119855$ & $0.27295095$ \\
+$4$  & even & $2$     & $1.060660$ ($+6.07\%$) & $0.03894319$ & $0.04130550$ & $0.44788474$ \\
+$5$  & odd  & $79/50$ & $1.037608$ ($+3.76\%$) & $0.07027158$ & $0.07291437$ & $2.64362014$ \\
+$6$  & even & $2$     & $1.060660$ ($+6.07\%$) & $0.01578602$ & $0.01674360$ & $2.32727738$ \\
+$7$  & odd  & $5/3$   & $1.042988$ ($+4.30\%$) & $0.04544240$ & $0.04739585$ & $28.3506632$ \\
+$8$  & even & $2$     & $1.060660$ ($+6.07\%$) & $0.00616910$ & $0.00654331$ & $18.6182190$ \\
+$9$  & odd  & $43/25$ & $1.046340$ ($+4.63\%$) & $0.02482359$ & $0.02597391$ & $384.025149$ \\
+$10$ & even & $2$     & $1.060660$ ($+6.07\%$) & $0.00236045$ & $0.00250363$ & $208.158017$ \\
+$11$ & odd  & $44/25$ & $1.048626$ ($+4.86\%$) & $0.01237535$ & $0.01297712$ & $6516.95883$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{ChenTang2011}
+Y.-G. Chen and M.~Tang, \emph{A quantitative Erd\H{o}s--Fuchs theorem and its generalization}, Acta Arith. \textbf{149} (2011), 171--180.
+
+\bibitem{ErdosFuchs1956}
+P.~Erd\H{o}s and W.~H.~J. Fuchs, \emph{On a problem of additive number theory}, J. London Math. Soc. \textbf{31} (1956), 67--73.
+
+\bibitem{Horvath2002}
+G.~Horv\'ath, \emph{An improvement of an extension of a theorem of Erd\H{o}s and Fuchs}, Acta Math. Hungar. \textbf{96} (2002), 183--194.
+
+\bibitem{MontgomeryVaughan1990}
+H.~L. Montgomery and R.~C. Vaughan, \emph{On the Erd\H{o}s--Fuchs theorem}, in \emph{A Tribute to Paul Erd\H{o}s}, Cambridge Univ. Press, 1990, pp.~331--338.
+
+\bibitem{Ruzsa1997}
+I.~Z. Ruzsa, \emph{A concavity property for the measure of product sets in groups}, Fund. Math. \textbf{140} (1992), 247--254; see also \emph{On the Erd\H{o}s--Fuchs theorem}, 1997.
+
+\bibitem{Tang2015}
+M.~Tang, \emph{On a generalization of a theorem of Erd\H{o}s and Fuchs}, Int. J. Number Theory \textbf{11} (2015), 2295--2306.
+
+\bibitem{Yan2026}
+X.-H. Yan, \emph{A quantitative Erd\H{o}s--Fuchs type result for ordered representation functions}, preprint, October 2026.
+
+\bibitem{YangZhao2026}
+Q.-H. Yang and L.~Zhao, \emph{On an inverse problem of Erd\H{o}s and Fuchs}, arXiv preprint, September 2026.
+\end{thebibliography}
+
+\end{document}
