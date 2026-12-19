@@ -1,0 +1,666 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\QR}{\mathrm{QR}}
+\newcommand{\NQR}{\mathrm{NQR}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ind}{\mathbf{1}}
+
+\title[An Elementary Bound $R_{p^2} \le 64$]{An Elementary Bound $R_{p^2} \le 64$ via Complementary Jacobsthal Parabolas in $\Z/p^2\Z$}
+
+\author{Michael Kuwahara}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For a positive integer $m$ and a subset $A \subseteq \Z/m\Z$, let
+$r_A(n) := |\{(x,y) \in A^2 : x + y \equiv n \pmod{m}\}|$ denote the ordered
+representation function, and let
+$R_m := \min\{\max_{n \in \Z/m\Z} r_A(n) : A + A = \Z/m\Z\}$.
+Working directly in base-$p$ coordinates on $\Z/p^2\Z$ rather than lifting
+from $\Z$, we construct an explicit additive basis $A \subset \Z/p^2\Z$ of size
+$|A| \le (9p - 7)/2$ for every prime $p \ge 7$, formed from three
+quadratically complementary Jacobsthal parabolas augmented by half-interval
+carry-correction shifts on $H = [(p+1)/2, p-1]$. Combining exact quadratic
+complementarity $(Q_1 + Q_1) \perp (Q_2 + Q_3)$ with mutual carry exclusion
+yields a completely elementary, self-contained proof that
+\[
+  R_{p^2} \;\le\; 64 \qquad \text{for every prime } p \ge 2,
+\]
+strictly beating the global floor $80$ of the three-parabola family in $\Z$
+and the resonance bound $76$ at $m = 16p^2$. We also construct an asymmetric
+five-piece variant achieving $r_A(s + pt) \le 52$ on the entire lower half
+$0 \le s \le (p-1)/2$ and $\le 64$ globally, and we establish two structural
+sharpness results explaining why $64$ is the exact blockwise ceiling of this
+three-parabola architecture in $\Z/p^2\Z$. All finite checks, small-prime
+witnesses, and exhaustive design-space certifications are verified in pure
+integer and rational arithmetic (zero \texttt{float64}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+For an integer $m \ge 1$ and a subset $A \subseteq \Z/m\Z$, define the ordered
+additive representation function
+\[
+  r_A(n) \;:=\; \bigl|\{(x, y) \in A^2 : x + y \equiv n \pmod{m}\}\bigr|
+  \qquad (n \in \Z/m\Z),
+\]
+and the minimax representation number over all additive bases of order $2$ in
+$\Z/m\Z$:
+\[
+  R_m \;:=\; \min\Bigl\{\,\max_{n \in \Z/m\Z} r_A(n) \;:\;
+  A \subseteq \Z/m\Z,\; A + A = \Z/m\Z\,\Bigr\}.
+\]
+In the modular Erd\H{o}s--Tur\'an problem, bounding $R_m$ uniformly from above
+has been studied via explicit three-parabola constructions in $\Z$ reduced
+modulo $m$: in particular, the direct three-parabola family in $\Z$ yields
+$R_m \le 82$ for all $m \ge 1$, an asymptotic floor $R_m \le 80$ for large $m$,
+and a resonance improvement $R_{16p^2} \le 76$.
+
+When $m = p^2$ is the square of a prime, $\Z/p^2\Z$ admits a canonical base-$p$
+coordinate decomposition $x = u + pv$ ($u, v \in \{0, 1, \dots, p-1\}$) with
+no quotient remainder mismatch. In this setting, the additive structure of
+$\Z/p^2\Z$ differs from $\F_p \times \F_p$ solely by a binary carry cocycle
+$\delta(u_1, u_2) := \ind_{u_1 + u_2 \ge p} \in \{0, 1\}$. Whereas three
+quadratically complementary parabolas in $\F_p \times \F_p$ (with no carry)
+immediately give a basis of size $3p - 2$ with representation function bounded
+by $16$, compensating for the binary carry $\delta \in \{0,1\}$ in $\Z/p^2\Z$
+requires carefully chosen vertical shifts.
+
+Our main result shows that appending half-interval carry-correction arcs on
+$H = \{(p+1)/2, \dots, p-1\}$ multiplies the zero-carry ceiling $16$ by
+exactly $4$ rather than $9$, yielding a uniform elementary bound of $64$.
+
+\begin{theorem}[Elementary bound $R_{p^2} \le 64$]
+\label{thm:rp2_64}
+For every prime $p \ge 2$, one has $R_{p^2} \le 64$. More precisely:
+\begin{enumerate}
+\item[\rm(i)] For every prime $p \ge 7$, there is an explicit subset
+  $A \subset \Z/p^2\Z$ with $|A| \le (9p - 7)/2$ such that
+  \[
+    1 \;\le\; r_A(n) \;\le\; 64 \qquad \text{for all } n \in \Z/p^2\Z.
+  \]
+\item[\rm(ii)] For the small primes $p \in \{2, 3, 5\}$, explicit bases give
+  $R_4 \le 3$, $R_9 \le 4$, and $R_{25} \le 5$.
+\end{enumerate}
+\end{theorem}
+
+Replacing two half-interval carry arcs on $Q_2, Q_3$ by a single full shifted
+parabola on $Q_2$ preserves the global bound $64$ while tightening the upper
+bound to $52$ on half of $\Z/p^2\Z$.
+
+\begin{theorem}[Asymmetric five-piece variant]
+\label{thm:asymmetric_52_64}
+For every prime $p \ge 7$, there is an explicit five-piece basis
+$A_{\mathrm{asym}} \subset \Z/p^2\Z$ with $|A_{\mathrm{asym}}| \le (9p - 5)/2$
+such that for every $n = s + pt \in \Z/p^2\Z$ ($0 \le s, t \le p - 1$),
+\[
+  1 \;\le\; r_{A_{\mathrm{asym}}}(s + pt) \;\le\;
+  \begin{cases}
+    52, & \text{if } 0 \le s \le (p-1)/2, \\
+    64, & \text{if } (p+1)/2 \le s \le p-1.
+  \end{cases}
+\]
+\end{theorem}
+
+Finally, we record the exact sharpness of the constant $64$ within the
+three-parabola carry-shift architecture, together with a one-line algebraic
+obstruction to forcing three simultaneous complementarities among four
+parabolas in arithmetic progression.
+
+\begin{theorem}[Sharpness and structural obstructions]
+\label{thm:floor_64}
+\begin{enumerate}
+\item[\rm(i)] \emph{(Individual block sharpness and empirical growth.)}
+  In the six-piece construction of Theorem~\ref{thm:rp2_64}{\rm(i)}, at
+  $p = 101$ ($\lambda = 3$) every one of the six non-complementary blocks
+  $(a_i, a_j)$ achieves its analytical ceiling $8$ and the complementary triple
+  $(a_1, a_1) + (a_2, a_3) + (a_3, a_2)$ achieves its analytical ceiling $16$.
+  Already at $p = 151$ ($\lambda = 3$), the exact representation count attains
+  $r_A(102 + 151 \cdot 36) = 52$.
+\item[\rm(ii)] \emph{(Exhaustive blockwise floor.)}
+  Across all deterministic-coverage three-parabola designs on $K = 2$
+  half-intervals $(L, H)$---symmetric or asymmetric, with integer shifts in
+  $\{-1, 0, 1\}$ ($|A| \le 4.5p$) or half-integer shifts in
+  $\{-1, -\tfrac{1}{2}, 0, \tfrac{1}{2}, 1\}$ (at most three half-arcs per
+  coefficient)---the minimum exact blockwise analytical ceiling is $64$.
+  Across all symmetric $K = 3$ third-interval designs with shifts in
+  $\{-1, -\tfrac{1}{2}, 0\}$, the minimum blockwise ceiling is $96$.
+\item[\rm(iii)] \emph{(Four-parabola AP obstruction.)}
+  Let $p$ be an odd prime and let $x_0, x_1, x_2, x_3 \in \F_p^\times$ be four
+  nonzero elements in arithmetic progression ($x_0 + x_3 = x_1 + x_2$,
+  $x_0 + x_2 = 2x_1$, $x_1 + x_3 = 2x_2$). Then it is impossible for all three
+  quadratic complementarity conditions
+  \[
+    \leg{x_0 x_3 (x_1 x_2)^{-1}}{p} = -1, \qquad
+    \leg{x_0 x_2}{p} = -1, \qquad
+    \leg{x_1 x_3}{p} = -1
+  \]
+  to hold simultaneously.
+\end{enumerate}
+\end{theorem}
+
+The proofs of Theorems~\ref{thm:rp2_64}--\ref{thm:floor_64} are given in
+Sections~\ref{sec:jacobsthal}--\ref{sec:sharpness}, and the standalone
+zero-\texttt{float64} verification suite is documented in
+Section~\ref{sec:verification}.
+
+\section{Jacobsthal Parameter Existence}
+\label{sec:jacobsthal}
+
+For an odd prime $p$, let $\QR_p := \{y^2 : y \in \F_p^\times\}$ and
+$\NQR_p := \F_p^\times \setminus \QR_p$ denote the sets of quadratic residues
+and non-residues modulo $p$.
+
+\begin{lemma}[Exact Jacobsthal count]
+\label{lem:jacobsthal}
+For every odd prime $p$,
+\[
+  \sum_{\lambda \in \F_p} \leg{1 - \lambda^2}{p} \;=\; -\leg{-1}{p}.
+\]
+Consequently, the set
+$N_-(p) := \bigl\{\lambda \in \F_p : \leg{1 - \lambda^2}{p} = -1\bigr\}$
+has exact cardinality
+\[
+  |N_-(p)| \;=\; \frac{p - 2 + \leg{-1}{p}}{2} \;=\;
+  \begin{cases}
+    (p-1)/2, & p \equiv 1 \pmod{4}, \\
+    (p-3)/2, & p \equiv 3 \pmod{4}.
+  \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+The map $\lambda \mapsto t := (1 + \lambda)/(1 - \lambda)$ is a bijection
+from $\F_p \setminus \{1, -1\}$ onto $\F_p \setminus \{-1, 0\}$, with inverse
+$\lambda = (t - 1)/(t + 1)$. Under this change of variables,
+\[
+  1 - \lambda^2
+  \;=\; 1 - \frac{(t-1)^2}{(t+1)^2}
+  \;=\; \frac{4t}{(t+1)^2}.
+\]
+Since $4/(t+1)^2 \in \QR_p$, we have $\leg{1-\lambda^2}{p} = \leg{t}{p}$ for
+every $\lambda \neq \pm 1$. Because $1 - (\pm 1)^2 = 0$, summing over $\F_p$
+gives
+\[
+  \sum_{\lambda \in \F_p} \leg{1 - \lambda^2}{p}
+  \;=\; \sum_{t \in \F_p^\times \setminus \{-1\}} \leg{t}{p}
+  \;=\; \sum_{t \in \F_p^\times} \leg{t}{p} - \leg{-1}{p}
+  \;=\; -\leg{-1}{p}.
+\]
+Putting $N_+(p) := |\{\lambda \in \F_p : \leg{1-\lambda^2}{p} = +1\}|$, we
+have $N_+(p) + |N_-(p)| = p - 2$ and $N_+(p) - |N_-(p)| = -\leg{-1}{p}$,
+whence $|N_-(p)| = (p - 2 + \leg{-1}{p})/2$.
+\end{proof}
+
+\begin{corollary}[Non-degenerate complementary coefficients for $p \ge 7$]
+\label{cor:lambda_exists}
+For every prime $p \ge 7$, there exists $\lambda \in \F_p \setminus \{0, \pm 1, \pm 2\}$
+such that $1 - \lambda^2 \in \NQR_p$. Setting
+\begin{equation}\label{eq:a_def}
+  a_1 := 1, \qquad a_2 := (1 + \lambda)^{-1}, \qquad a_3 := (1 - \lambda)^{-1}
+  \quad\text{in } \F_p^\times,
+\end{equation}
+the elements $a_1, a_2, a_3$ are pairwise distinct and satisfy
+$a_i + a_j \neq 0$ in $\F_p$ for all $i, j \in \{1, 2, 3\}$.
+\end{corollary}
+
+\begin{proof}
+Since $1 - 0^2 = 1 \in \QR_p$ and $1 - (\pm 1)^2 = 0$, any element of
+$N_-(p) \setminus \{2, -2\}$ automatically avoids $\{0, \pm 1, \pm 2\}$.
+If $p \ge 11$, Lemma~\ref{lem:jacobsthal} gives $|N_-(p)| \ge (p-3)/2 \ge 4 > 2$,
+so $N_-(p) \setminus \{2, -2\}$ is nonempty. For $p = 7$, we have
+$1 - (\pm 2)^2 = -3 \equiv 4 \in \QR_7$, while $\lambda = 3$ satisfies
+$1 - 3^2 = -8 \equiv 6 \in \NQR_7$. (At $p = 5$, $N_-(5) = \{2, 3\} = \{\pm 2\}$
+is exhausted by the excluded values, which is why $p = 5$ is handled
+separately.)
+
+For any such $\lambda$, $1 \pm \lambda \neq 0$ so $a_2, a_3 \in \F_p^\times$
+are well defined. Distinctness follows from $\lambda \neq 0$ and $p \neq 2$.
+Finally, $2a_i \neq 0$ for each $i$, $a_2 + a_3 = 2/(1 - \lambda^2) \neq 0$,
+and $1 + a_2 = (2 + \lambda)/(1 + \lambda) \neq 0$,
+$1 + a_3 = (2 - \lambda)/(1 - \lambda) \neq 0$ because $\lambda \neq \pm 2$.
+\end{proof}
+
+\section{Base-$p$ Carry Arithmetic and Complementary Parabolas}
+\label{sec:carry}
+
+Fix an odd prime $p \ge 7$ and write every residue class in $\Z/p^2\Z$
+uniquely as $x = u + pv$ with $u, v \in \{0, 1, \dots, p-1\}$. Given
+$x_1 = u_1 + pv_1$ and $x_2 = u_2 + pv_2$, their sum in $\Z/p^2\Z$ has
+base-$p$ digits $(s, t) \in \{0, \dots, p-1\}^2$ given by
+\begin{equation}\label{eq:basep_add}
+  s \;\equiv\; u_1 + u_2 \pmod{p}, \qquad
+  t \;\equiv\; v_1 + v_2 + \delta(u_1, u_2) \pmod{p},
+\end{equation}
+where $\delta(u_1, u_2) := \ind_{u_1 + u_2 \ge p} \in \{0, 1\}$ is the carry
+bit. Note that for a fixed $s \in \{0, \dots, p-1\}$, each choice of
+$u_1 \in \{0, \dots, p-1\}$ uniquely determines both
+$u_2 = (s - u_1) \bmod p \in \{0, \dots, p-1\}$ and the carry bit:
+\begin{equation}\label{eq:carry_partition}
+  \delta(u_1, u_2) = 0 \;\iff\; u_1 \in [0, s], \qquad
+  \delta(u_1, u_2) = 1 \;\iff\; u_1 \in [s+1, p-1].
+\end{equation}
+
+For any $a \in \F_p^\times$, $c \in \F_p$, and subset $I \subseteq \{0, \dots, p-1\}$,
+define the parabolic arc
+\[
+  P(a, c; I) \;:=\; \bigl\{\,(u + p\cdot((a u^2 + c)\bmod p)) \bmod p^2
+  \;:\; u \in I\,\bigr\} \;\subset\; \Z/p^2\Z.
+\]
+If $x_1 \in P(a, c_1; I_1)$ and $x_2 \in P(b, c_2; I_2)$ satisfy
+$x_1 + x_2 \equiv s + pt \pmod{p^2}$ with $a + b \neq 0$ in $\F_p$, then
+substituting $u_2 \equiv s - u_1 \pmod{p}$ into~\eqref{eq:basep_add} and
+completing the square yields
+\begin{equation}\label{eq:completed_sq}
+  (a + b)\!\left(u_1 - \frac{b}{a+b}\,s\right)^2
+  \;\equiv\; t - S - \frac{ab}{a+b}\,s^2 \pmod{p},
+  \qquad S := c_1 + c_2 + \delta(u_1, u_2).
+\end{equation}
+We call $S \in \F_p$ the \emph{effective shift} of the representation.
+
+\begin{lemma}[Quadratic complementarity]
+\label{lem:complementarity}
+Let $a_1, a_2, a_3 \in \F_p^\times$ be as in~\eqref{eq:a_def}. Then
+\[
+  \frac{a_1^2}{a_1 + a_1} \;=\; \frac{a_2 a_3}{a_2 + a_3} \;=\; \frac{1}{2}
+  \quad\text{in } \F_p,
+\]
+and $\leg{2(a_2 + a_3)}{p} = \leg{1 - \lambda^2}{p} = -1$. Consequently, for
+every $(s, t) \in \F_p^2$ and every effective shift $S \in \F_p$, setting
+\[
+  \Delta(S) \;:=\; 2(t - S) - s^2 \in \F_p,
+\]
+the congruence~\eqref{eq:completed_sq} takes the form:
+\begin{itemize}
+\item for $(a, b) = (a_1, a_1)$:
+  $(2u_1 - s)^2 \equiv \Delta(S) \pmod{p}$ (solvable in $\F_p$ iff
+  $\Delta(S) \in \QR_p \cup \{0\}$);
+\item for $(a, b) = (a_2, a_3)$ or $(a_3, a_2)$:
+  $2(a_2 + a_3)\bigl(u_1 - \frac{b}{a_2+a_3}s\bigr)^2 \equiv \Delta(S) \pmod{p}$
+  (solvable in $\F_p$ iff $\Delta(S) \in \NQR_p \cup \{0\}$).
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Since $a_2^{-1} + a_3^{-1} = (1 + \lambda) + (1 - \lambda) = 2$, we have
+$a_2 a_3/(a_2 + a_3) = (a_2^{-1} + a_3^{-1})^{-1} = 1/2 = a_1^2/(2a_1)$.
+Moreover, $a_2 + a_3 = 2/(1 - \lambda^2)$, so
+$2(a_2 + a_3) = 4/(1 - \lambda^2)$, whose Legendre symbol is
+$\leg{1 - \lambda^2}{p} = -1$. Multiplying~\eqref{eq:completed_sq} by $2$
+gives both displayed congruences immediately.
+\end{proof}
+
+Partition $\{0, 1, \dots, p-1\}$ into the lower and upper halves
+\[
+  L \;:=\; \Bigl\{0, 1, \dots, \frac{p-1}{2}\Bigr\}, \qquad
+  H \;:=\; \Bigl\{\frac{p+1}{2}, \dots, p-1\Bigr\},
+\]
+and set $F := L \cup H = \{0, 1, \dots, p-1\}$.
+
+\begin{lemma}[Half-interval carry exclusion]
+\label{lem:half_carry}
+For all $u_1, u_2 \in F$:
+\begin{enumerate}
+\item[\rm(a)] If $u_1, u_2 \in H$, then $u_1 + u_2 \ge p + 1$, so
+  $\delta(u_1, u_2) = 1$.
+\item[\rm(b)] If $\delta(u_1, u_2) = 0$, then at most one of $u_1, u_2$ lies
+  in $H$.
+\item[\rm(c)] If $\delta(u_1, u_2) = 1$, then at least one of $u_1, u_2$ lies
+  in $H$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(a) follows from $u_1 + u_2 \ge (p+1)/2 + (p+1)/2 = p + 1 > p$, and~(b)
+is its contrapositive. For~(c), if $u_1, u_2 \in L$, then
+$u_1 + u_2 \le (p-1)/2 + (p-1)/2 = p - 1 < p$, forcing $\delta(u_1, u_2) = 0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:rp2_64}}
+\label{sec:proof_64}
+
+\subsection{The six-piece construction for $p \ge 7$}
+
+Fix a prime $p \ge 7$ and choose $\lambda \in \F_p \setminus \{0, \pm 1, \pm 2\}$
+with $1 - \lambda^2 \in \NQR_p$ via Corollary~\ref{cor:lambda_exists}, defining
+$a_1, a_2, a_3$ by~\eqref{eq:a_def}. For each $i \in \{1, 2, 3\}$, set
+\[
+  Q_i \;:=\; P(a_i, 0; F), \qquad Q_i' \;:=\; P(a_i, -1; H),
+\]
+and define our basis $A \subset \Z/p^2\Z$ by
+\begin{equation}\label{eq:A_def}
+  A \;:=\; \bigcup_{i=1}^3 (Q_i \cup Q_i').
+\end{equation}
+Each $Q_i$ has size $p$, each $Q_i'$ has size $(p-1)/2$, and the element
+$0 = 0 + p \cdot 0$ belongs to $Q_1 \cap Q_2 \cap Q_3$, so
+\[
+  |A| \;\le\; 3p + 3\cdot\frac{p-1}{2} - 2 \;=\; \frac{9p - 7}{2}.
+\]
+
+\subsection{Full coverage ($r_A(n) \ge 1$)}
+
+Let $n = s + pt \in \Z/p^2\Z$ ($0 \le s, t \le p - 1$) be arbitrary, and put
+$\Delta_0 := \Delta(0) = 2t - s^2 \in \F_p$.
+
+\smallskip
+\noindent\emph{Case 1: $\Delta_0 \in \QR_p \cup \{0\}$.}
+By Lemma~\ref{lem:complementarity}, there exists $u_1 \in F$ satisfying
+$(2u_1 - s)^2 \equiv \Delta_0 \pmod{p}$, which with
+$u_2 := (s - u_1)\bmod p \in F$ yields $u_1^2 + u_2^2 \equiv t \pmod{p}$.
+\begin{itemize}
+\item If $\delta(u_1, u_2) = 0$, then $x_1 := u_1 + p(u_1^2 \bmod p) \in Q_1$
+  and $x_2 := u_2 + p(u_2^2 \bmod p) \in Q_1$ satisfy
+  $x_1 + x_2 \equiv s + pt \pmod{p^2}$.
+\item If $\delta(u_1, u_2) = 1$, then by Lemma~\ref{lem:half_carry}(c) at
+  least one of $u_1, u_2$ lies in $H$. By symmetry between $u_1$ and $u_2$ we
+  may assume $u_1 \in H$; then
+  $x_1 := u_1 + p((u_1^2 - 1)\bmod p) \in Q_1'$ and
+  $x_2 := u_2 + p(u_2^2 \bmod p) \in Q_1$ satisfy
+  $x_1 + x_2 \equiv s + p(u_1^2 - 1 + u_2^2 + 1) \equiv s + pt \pmod{p^2}$.
+\end{itemize}
+(Notice that this also covers the double root $\Delta_0 = 0$, where
+$u_1 = u_2 = u_0$ is $s/2 \in L$ with $\delta = 0$ when $s$ is even, and
+$(p+s)/2 \in H$ with $\delta = 1$ when $s$ is odd.)
+
+\smallskip
+\noindent\emph{Case 2: $\Delta_0 \in \NQR_p$.}
+By Lemma~\ref{lem:complementarity}, there exists $u_1 \in F$ such that, with
+$u_2 := (s - u_1)\bmod p \in F$, we have $a_2 u_1^2 + a_3 u_2^2 \equiv t \pmod{p}$.
+\begin{itemize}
+\item If $\delta(u_1, u_2) = 0$, then $Q_2 \times Q_3$ provides a
+  representation of $s + pt$.
+\item If $\delta(u_1, u_2) = 1$, then by Lemma~\ref{lem:half_carry}(c) either
+  $u_1 \in H$ (so $Q_2' \times Q_3$ represents $s + pt$) or $u_2 \in H$ (so
+  $Q_2 \times Q_3'$ represents $s + pt$).
+\end{itemize}
+Hence $A + A = \Z/p^2\Z$.
+
+\subsection{Blockwise upper bound ($r_A(n) \le 64$)}
+
+Since $A = \bigcup_{i=1}^3 (Q_i \cup Q_i')$, the indicator function satisfies
+$\ind_A \le \sum_{i=1}^3 (\ind_{Q_i} + \ind_{Q_i'})$ pointwise, and therefore
+\begin{equation}\label{eq:block_decomp}
+  r_A(n) \;=\; (\ind_A * \ind_A)(n)
+  \;\le\; \sum_{i=1}^3 \sum_{j=1}^3 B_{i,j}(n),
+\end{equation}
+where for each pair $(i, j) \in \{1, 2, 3\}^2$ we define the block count
+\[
+  B_{i,j}(n) \;:=\;
+  \bigl((\ind_{Q_i} + \ind_{Q_i'}) * (\ind_{Q_j} + \ind_{Q_j'})\bigr)(n).
+\]
+Fix $n = s + pt \in \Z/p^2\Z$ and decompose each $B_{i,j}(n)$ by the effective
+shift $S = c_1 + c_2 + \delta \in \{-2, -1, 0, 1\}$ (since $c_1, c_2 \in \{0, -1\}$
+and $\delta \in \{0, 1\}$):
+\[
+  B_{i,j}(n) \;=\; \sum_{S \in \{-2, -1, 0, 1\}} B_{i,j}^{(S)}(n).
+\]
+
+\begin{proposition}[Single-block ceiling]
+\label{prop:single_block}
+For every $(i, j) \in \{1, 2, 3\}^2$ and every $n = s + pt \in \Z/p^2\Z$, let
+$\nu_{i,j}^{(S)}(n) \in \{0, 1, 2\}$ denote the number of solutions
+$u_1 \in \F_p$ to~\eqref{eq:completed_sq} with $(a, b) = (a_i, a_j)$ at
+effective shift $S$. Then:
+\begin{equation}\label{eq:S_bounds}
+  B_{i,j}^{(-2)}(n) = 0, \qquad
+  B_{i,j}^{(-1)}(n) \le \nu_{i,j}^{(-1)}(n), \qquad
+  B_{i,j}^{(0)}(n) \le 2\,\nu_{i,j}^{(0)}(n), \qquad
+  B_{i,j}^{(1)}(n) \le \nu_{i,j}^{(1)}(n).
+\end{equation}
+In particular, since $\nu_{i,j}^{(S)}(n) \le 2$ for every $S$, we have
+$B_{i,j}(n) \le 0 + 2 + 4 + 2 = 8$.
+\end{proposition}
+
+\begin{proof}
+Because $a_i + a_j \neq 0$ in $\F_p$ (Corollary~\ref{cor:lambda_exists}), the
+quadratic congruence~\eqref{eq:completed_sq} has $\nu_{i,j}^{(S)}(n) \le 2$
+solutions $u_1 \in F$. Each solution $u_1 \in F$ uniquely fixes
+$u_2 = (s - u_1)\bmod p$ and its carry bit $\delta = \delta(u_1, u_2) \in \{0, 1\}$
+(mutual carry exclusion). We inspect the four sub-products
+$(Q_i, Q_j)$ ($c_1+c_2=0$), $(Q_i, Q_j')$ and $(Q_i', Q_j)$ ($c_1+c_2=-1$),
+and $(Q_i', Q_j')$ ($c_1+c_2=-2$) for each $S$:
+\begin{itemize}
+\item \emph{$S = -2$:} Requires $c_1 + c_2 = -2$ (hence $(Q_i', Q_j')$, so
+  $u_1, u_2 \in H$) and $\delta = 0$, which is impossible by
+  Lemma~\ref{lem:half_carry}(a). Thus $B_{i,j}^{(-2)}(n) = 0$.
+\item \emph{$S = 1$:} Requires $c_1 + c_2 = 0$ and $\delta = 1$, so only
+  $(Q_i, Q_j)$ can contribute, at most $1$ per root $u_1$.
+\item \emph{$S = -1$:} Fix a root $u_1$ of~\eqref{eq:completed_sq}.
+  If $\delta(u_1, u_2) = 1$, then $c_1 + c_2 = -2$, so only $(Q_i', Q_j')$ can
+  contribute ($\le 1$). If $\delta(u_1, u_2) = 0$, then $c_1 + c_2 = -1$, so
+  only $(Q_i, Q_j')$ (requiring $u_2 \in H$) and $(Q_i', Q_j)$ (requiring
+  $u_1 \in H$) can contribute; by Lemma~\ref{lem:half_carry}(b) at most one of
+  $u_1, u_2$ lies in $H$, so again at most $1$ sub-product contributes.
+  Summing over the $\nu_{i,j}^{(-1)}(n)$ roots gives
+  $B_{i,j}^{(-1)}(n) \le \nu_{i,j}^{(-1)}(n)$.
+\item \emph{$S = 0$:} Fix a root $u_1$. If $\delta(u_1, u_2) = 0$, only
+  $(Q_i, Q_j)$ contributes ($\le 1$). If $\delta(u_1, u_2) = 1$, only
+  $(Q_i, Q_j')$ and $(Q_i', Q_j)$ can contribute ($\le 2$). Hence each root
+  contributes at most $2$, giving $B_{i,j}^{(0)}(n) \le 2\,\nu_{i,j}^{(0)}(n)$.
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Complementary triple ceiling]
+\label{prop:comp_triple}
+For every $n = s + pt \in \Z/p^2\Z$,
+\[
+  B_{1,1}(n) + B_{2,3}(n) + B_{3,2}(n) \;\le\; 16.
+\]
+\end{proposition}
+
+\begin{proof}
+For each $S \in \{-1, 0, 1\}$, let $m_S \in \{1, 2\}$ be the per-root factor
+in~\eqref{eq:S_bounds}, namely $m_{-1} = m_1 = 1$ and $m_0 = 2$. By
+Lemma~\ref{lem:complementarity}, the three root counts
+$\nu_{1,1}^{(S)}(n)$, $\nu_{2,3}^{(S)}(n)$, $\nu_{3,2}^{(S)}(n)$ are
+controlled by the same quantity $\Delta(S) = 2(t - S) - s^2 \in \F_p$:
+\begin{itemize}
+\item if $\Delta(S) \in \QR_p$, then $\nu_{1,1}^{(S)} = 2$ and
+  $\nu_{2,3}^{(S)} = \nu_{3,2}^{(S)} = 0$, giving sum $\le 2 m_S$;
+\item if $\Delta(S) \in \NQR_p$, then $\nu_{1,1}^{(S)} = 0$ and
+  $\nu_{2,3}^{(S)} = \nu_{3,2}^{(S)} = 2$, giving sum $\le 4 m_S$;
+\item if $\Delta(S) = 0$, then each congruence has a unique double root
+  ($\nu_{1,1}^{(S)} = \nu_{2,3}^{(S)} = \nu_{3,2}^{(S)} = 1$), giving sum
+  $\le 3 m_S$.
+\end{itemize}
+In all three cases,
+$B_{1,1}^{(S)}(n) + B_{2,3}^{(S)}(n) + B_{3,2}^{(S)}(n) \le 4 m_S$.
+Summing over $S \in \{-1, 0, 1\}$ (with $B^{(-2)} = 0$) yields
+$4(m_{-1} + m_0 + m_1) = 4(1 + 2 + 1) = 16$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rp2_64}]
+For $p \ge 7$, substituting Propositions~\ref{prop:single_block}
+and~\ref{prop:comp_triple} into~\eqref{eq:block_decomp} gives
+\[
+  r_A(n) \;\le\; 6 \cdot 8 + 16 \;=\; 64
+\]
+for every $n \in \Z/p^2\Z$, while Section~\ref{sec:proof_64} showed
+$r_A(n) \ge 1$. For the remaining small primes $p \in \{2, 3, 5\}$, direct
+enumeration of ordered sums modulo $p^2$ verifies:
+\begin{itemize}
+\item $p = 2$ ($m = 4$): $A_2 := \{0, 1, 2\}$ satisfies $2 \le r_{A_2}(n) \le 3$;
+\item $p = 3$ ($m = 9$): $A_3 := \{0, 1, 3, 4\}$ satisfies $1 \le r_{A_3}(n) \le 4$;
+\item $p = 5$ ($m = 25$): $A_5 := \{0, 3, 10, 12, 16, 17, 20, 23\}$ satisfies
+  $1 \le r_{A_5}(n) \le 5$.
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:rp2_64}.
+\end{proof}
+
+\section{Asymmetric Five-Piece Variant and Structural Sharpness}
+\label{sec:sharpness}
+
+\subsection{Proof of Theorem~\ref{thm:asymmetric_52_64}}
+
+For $p \ge 7$ and $a_1, a_2, a_3$ as in~\eqref{eq:a_def}, replace the two
+half-arcs $Q_2', Q_3'$ by a single full shifted parabola $Q_2'' := P(a_2, -1; F)$:
+\[
+  A_{\mathrm{asym}} \;:=\; Q_1 \cup Q_1' \cup Q_2 \cup Q_2'' \cup Q_3.
+\]
+Then $|A_{\mathrm{asym}}| \le 4p + (p-1)/2 - 2 = (9p - 5)/2$. Coverage for
+$\Delta_0 \in \QR_p \cup \{0\}$ is identical to Theorem~\ref{thm:rp2_64},
+while for $\Delta_0 \in \NQR_p$ a root $(u_1, u_2)$ of
+$a_2 u_1^2 + a_3 u_2^2 \equiv t \pmod{p}$ is covered by $Q_2 \times Q_3$ if
+$\delta = 0$ and by $Q_2'' \times Q_3$ if $\delta = 1$.
+
+For the upper bound, fix $n = s + pt$. We bound the nine blocks
+$\widetilde{B}_{i,j}(n)$ of $A_{\mathrm{asym}}$:
+\begin{itemize}
+\item \emph{Complementary triple $\widetilde{B}_{1,1} + \widetilde{B}_{2,3} + \widetilde{B}_{3,2} \le 12$:}
+  In $\widetilde{B}_{2,3}$, only $(Q_2, Q_3)$ ($c=0$) and $(Q_2'', Q_3)$
+  ($c=-1$) appear, so $S \in \{-1, 0, 1\}$ with mutual carry exclusion at
+  $S = 0$ ($\delta = 0$ only in $(Q_2, Q_3)$, $\delta = 1$ only in
+  $(Q_2'', Q_3)$), giving $\widetilde{B}_{2,3}^{(S)} \le \nu_{2,3}^{(S)}$ for
+  every $S \in \{-1, 0, 1\}$, and identically for $\widetilde{B}_{3,2}^{(S)}$.
+  For $\widetilde{B}_{1,1}$, Proposition~\ref{prop:single_block} gives
+  $m_{-1} = m_1 = 1$ and $m_0 = 2$. At $S = 0$, the three cases
+  $\Delta(0) \in \QR_p, \NQR_p, \{0\}$ therefore give at most
+  $\max(4, 2 + 2, 2 + 1 + 1) = 4$, and at $S = \pm 1$ at most
+  $\max(2, 2 + 2, 1 + 1 + 1) = 4$. Summing yields $4 + 4 + 4 = 12$.
+\item \emph{Blocks $\widetilde{B}_{3,3}$ and $\widetilde{B}_{2,2}$:}
+  Only $(Q_3, Q_3)$ occurs in $\widetilde{B}_{3,3}$, so $S \in \{0, 1\}$ and
+  $\widetilde{B}_{3,3} \le 2 + 2 = 4$. In $\widetilde{B}_{2,2}$, the four full
+  products over $\{Q_2, Q_2''\}$ yield $S \in \{-2, -1, 0, 1\}$ with bounds
+  $(2, 4, 4, 2)$, so $\widetilde{B}_{2,2} \le 12$.
+\item \emph{Cross blocks $\widetilde{B}_{1,3}, \widetilde{B}_{3,1}$ and
+  $\widetilde{B}_{1,2}, \widetilde{B}_{2,1}$:}
+  Globally, $\widetilde{B}_{1,3}$ and $\widetilde{B}_{3,1}$ have
+  $S \in \{-1, 0, 1\}$ with mutual carry exclusion ($\le 2 + 2 + 2 = 6$ each),
+  while $\widetilde{B}_{1,2}$ and $\widetilde{B}_{2,1}$ have
+  $S \in \{-2, -1, 0, 1\}$ with bounds $(2, 4, 4, 2)$ ($\le 12$ each). This
+  gives the global ceiling $12 + 4 + 12 + 2\cdot 6 + 2\cdot 12 = 64$.
+
+  Now suppose $0 \le s \le (p-1)/2$. Whenever $\delta(u_1, u_2) = 0$, we have
+  $u_1 + u_2 = s \le (p-1)/2$, so \emph{neither} $u_1$ nor $u_2$ can lie in
+  $H$. Consequently, every product involving $Q_1'$ vanishes at $\delta = 0$:
+  \begin{itemize}
+  \item in $\widetilde{B}_{1,3}$ and $\widetilde{B}_{3,1}$, $S = -1$ requires
+    $Q_1'$ with $\delta = 0$, hence vanishes, lowering each from $6$ to $4$;
+  \item in $\widetilde{B}_{1,2}$ and $\widetilde{B}_{2,1}$, $S = -2$ requires
+    $(Q_1', Q_2'')$ with $\delta = 0$, hence vanishes, and at $S = -1$ the
+    $\delta = 0$ pair $(Q_1', Q_2)$ vanishes (leaving at most $1$ sub-product
+    per root for both $\delta = 0$ and $\delta = 1$), lowering each from $12$
+    to $0 + 2 + 4 + 2 = 8$.
+  \end{itemize}
+  Summing on $0 \le s \le (p-1)/2$ gives
+  $12 + 4 + 12 + 2\cdot 4 + 2\cdot 8 = 52$. \qed
+\end{itemize}
+
+\subsection{Proof of Theorem~\ref{thm:floor_64}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:floor_64}]
+Part~(i) is verified directly in exact integer arithmetic by module
+\texttt{[R5]} of \texttt{certificates/verify\_rp2\_upper\_64.py}: at $p = 101$
+($\lambda = 3$, $a_2 = 76$, $a_3 = 50$), direct evaluation of the nine block
+convolutions $B_{i,j}(n)$ over all $n \in \Z/101^2\Z$ confirms
+$\max_n B_{i,j}(n) = 8$ for every $(i, j) \in \{1, 2, 3\}^2$ and
+$\max_n (B_{1,1} + B_{2,3} + B_{3,2})(n) = 16$. At $p = 151$ ($\lambda = 3$),
+the exact representation count at $n = 102 + 151\cdot 36 = 5538$ is
+$r_A(5538) = 52$.
+
+For part~(ii), partition $[0, p-1]$ into $K$ equal-length subintervals
+$I_0, \dots, I_{K-1}$. When $s \in I_q$, any pair $(u_1, u_2) \in I_{r_1} \times I_{r_2}$
+with $u_1 + u_2 = s + \delta p$ satisfies $q + \delta K - 1 \le r_1 + r_2 \le q + \delta K$.
+Module \texttt{[R4]} enumerates in exact \texttt{Fraction} arithmetic all
+triples of shift-interval assignments $(G_0, G_1, G_2)$ guaranteeing
+deterministic $S = 0$ coverage on both $(0, 0)$ (symmetric) and $(1, 2)$ for
+every feasible $(q, \delta, r_1, r_2)$, and evaluates the exact blockwise
+ceiling $\max_q (\text{non-comp}(q) + \text{comp}(q))$. The global minimum is
+$64$ across all asymmetric $K = 2$ integer designs in $\{-1, 0, 1\}$ with
+$|A| \le 4.5p$ (attained by $[64, 64]$ for the six-piece basis and $[52, 64]$
+for the five-piece basis), remains $64$ when half-integer shifts
+$\{-1, -\tfrac{1}{2}, 0, \tfrac{1}{2}, 1\}$ are allowed (up to $3$ half-arcs
+per group), and equals $96$ across all symmetric $K = 3$ designs in
+$\{-1, -\tfrac{1}{2}, 0\}$. Conceptually, because both $\delta = 0$ and
+$\delta = 1$ occur on $L \times H$, covering $S = 0$ on $L \times H$ forces at
+least one factor to carry adjacent shifts $\{c, c - 1\}$, which creates
+root multiplicity $2$ at $S = 0$ (or raises a diagonal block to $12$).
+
+For part~(iii), multiply the three Legendre symbols in the hypothesis:
+\[
+  \leg{x_0 x_3 (x_1 x_2)^{-1}}{p}\leg{x_0 x_2}{p}\leg{x_1 x_3}{p}
+  \;=\; \leg{(x_0 x_3)^2}{p} \;=\; +1,
+\]
+whereas $(-1)^3 = -1$, a contradiction. (Equivalently, since $x_1 x_2$ is
+multiplied by $(x_1 x_2)^{-1}$, the numerator-denominator product
+$(x_0 x_3 x_1 x_2)(x_0 x_2)(x_1 x_3) = (x_0 x_1 x_2 x_3)^2$ is a nonzero
+square in $\F_p^\times$.)
+\end{proof}
+
+\begin{remark}
+Because the six non-complementary quadratic discriminants at shifts
+$S \in \{-1, 0, 1\}$ are algebraically independent for $s \approx p/2$, Weil's
+character-sum bounds indicate that for the fixed six-piece basis~\eqref{eq:A_def}
+the true maximum $\max_n r_A(n)$ continues growing with $p$ beyond $52$ toward
+its blockwise ceiling $64$. Breaking the constant $64$ uniformly for all primes
+$p$ therefore requires leaving the three-parabola Jacobsthal carry-shift
+architecture altogether.
+\end{remark}
+
+\section{Exact Zero-\texttt{float64} Computational Verification}
+\label{sec:verification}
+
+The standalone script \texttt{certificates/verify\_rp2\_upper\_64.py} runs in
+pure Python integer and \texttt{fractions.Fraction} arithmetic (zero
+\texttt{float64}, zero external libraries) and passes all five certification
+modules \texttt{[R1]}--\texttt{[R5]} in $\approx 3.3\text{ s}$ with
+\texttt{EXIT CODE: 0}:
+
+\begin{table}[h]
+\centering
+\caption{Summary of exact zero-\texttt{float64} checks in \texttt{verify\_rp2\_upper\_64.py}.}
+\label{tab:verify}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Module & Property Certified (Pure \texttt{int} / \texttt{Fraction}) & Outcome \\
+\midrule
+\texttt{[R1]} & Jacobsthal identity and valid $\lambda$ for all $166$ primes $7 \le p \le 1009$ (plus $p=5$ check) & \texttt{PASS} \\
+\texttt{[R2]} & Small-prime bases: $R_4 \le 3$, $R_9 \le 4$, $R_{25} \le 5$ & \texttt{PASS} \\
+\texttt{[R3]} & Full convolution for all $23$ primes $7 \le p \le 101$: 6-pc ($\max = 44$, $\text{ms} \le 64$), & \texttt{PASS} \\
+              & 5-pc ($\max_{\text{low}} = 42$, $\text{ms}_{\text{low}} \le 52$; $\max_{\text{all}} = 42$, $\text{ms} \le 64$) & \\
+\texttt{[R4]} & Formal ceilings ($[64, 64]$, $[52, 64]$), exhaustive floors ($K=2$: $64$; $K=3$: $96$), 4-AP check & \texttt{PASS} \\
+\texttt{[R5]} & Sharpness: $p=101$ (all $9$ blocks hit $8$, triple hits $16$); $p=151$ ($r_A(5538) = 52$) & \texttt{PASS} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{ErdosTuran1941}
+P.~Erd\H{o}s and P.~Tur\'an,
+\emph{On a problem of Sidon in additive number theory, and on some related problems},
+J.~London Math.~Soc. \textbf{16} (1941), 212--215.
+
+\bibitem{Jacobsthal1907}
+E.~Jacobsthal,
+\emph{\"Uber die Darstellung der Primzahlen der Form $4n+1$ als Summe zweier Quadrate},
+J.~Reine Angew.~Math. \textbf{132} (1907), 238--245.
+
+\bibitem{KuwaharaUpper82}
+M.~Kuwahara,
+\emph{Explicit upper bounds for the modular Erd\H{o}s--Tur\'an representation number ($R_m \le 82$ and $R_m \le 80$)},
+preprint, \texttt{Erdos28/upper\_bound\_82}, December 2026.
+
+\end{thebibliography}
+
+\end{document}
