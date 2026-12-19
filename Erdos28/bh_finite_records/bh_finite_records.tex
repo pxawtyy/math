@@ -61,7 +61,7 @@ yielding the first bounds below $14$ for $B_3[g]$ and below $70$ for $B_4[g]$:
   F_{3,g}(N) \le \left(\frac{125}{9}\,gN\right)^{1/3} < (13.888889\,gN)^{1/3}, \qquad
   F_{4,g}(N) \le \left(\frac{24000}{347}\,gN\right)^{1/4} < (69.164266\,gN)^{1/4}
 \]
-for every $N \ge 1$ and $g \ge 1$, improving upon the Fourier-kernel records of Cilleruelo--Ruzsa--Trujillo (2002), Timmons (2016), and Huang et al.\ (2026). We further exhibit explicit rational witnesses in $\Delta_7$ showing $\inf_{p \in \Delta_7} \Phi_{3,8}(p) \le 0.432660$ and $\inf_{p \in \Delta_7} \Phi_{4,8}(p) \le 0.347745$, establishing that both bounds are sharp at the $10^{-3}$ scale for $M=8$.
+for every $N \ge 1$ and $g \ge 1$, improving upon the Fourier-kernel records of Cilleruelo--Ruzsa--Trujillo (2002), Timmons (2016), and Huang et al.\ (2026). We further exhibit explicit rational witnesses in $\Delta_7$ showing $\inf_{p \in \Delta_7} \Phi_{3,8}(p) \le 0.432660$ and $\inf_{p \in \Delta_7} \Phi_{4,8}(p) \le 0.347745$, establishing that both bounds are sharp at the $10^{-3}$ scale for $M=8$. Finally, extending the exact-integer engine with midpoint window filtering and coupled higher-order fractional-knapsack pruning (up to order $5$) certifies $M_3 \ge 87/200 = 0.435$ at $M = 9$ ($C_3 = 400/29 < 13.793104$), $M_5 \ge 119/400 = 0.2975$ at $M = 8$ ($C_5 = 48000/119 < 403.361345$, improving upon $408.104454$), and $M_6 \ge 13/50 = 0.260$ at $M = 8$ ($C_6 = 36000/13 < 2769.230770$), all valid for every $N, g \ge 1$.
 \end{abstract}
 
 \maketitle
@@ -127,6 +127,34 @@ Huang et al.\ / \'{E}pi (2026)~\cite{Epi2026} & $14.287390$ & $2.426522$ & $70.2
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{theorem}[Non-Asymptotic Finite {$B_h[g]$} Records for $h \in \{3, 4, 5, 6\}$]
+\label{thm:bh_records_3456}
+For all integers $N \ge 1$ and $g \ge 1$, every $B_h[g]$ subset $A \subseteq \{1,\dots,N\}$
+satisfies $F_{h,g}(N) \le (C_h\, gN)^{1/h}$ with the exact constants:
+\begin{align*}
+  h = 3\; (M = 9):&\quad M_3 \ge \frac{87}{200} = 0.435,
+    & C_3 &= \frac{400}{29} < 13.793104, \\
+  h = 4\; (M = 8):&\quad M_4 \ge \frac{347}{1000} = 0.347,
+    & C_4 &= \frac{24000}{347} < 69.164266, \\
+  h = 5\; (M = 8):&\quad M_5 \ge \frac{119}{400} = 0.2975,
+    & C_5 &= \frac{48000}{119} < 403.361345, \\
+  h = 6\; (M = 8):&\quad M_6 \ge \frac{13}{50} = 0.260,
+    & C_6 &= \frac{36000}{13} < 2769.230770.
+\end{align*}
+In particular, $C_3$, $C_4$, and $C_5$ strictly improve the Fourier-kernel records
+of~\cite{Epi2026} ($14.28739$, $70.289553$, and $408.104454$, respectively) with
+zero asymptotic error term $O(N^{-1/h})$. The bounds for $h = 3$ ($M = 9$),
+$h = 5$ ($M = 8$), and $h = 6$ ($M = 8$) are certified independently in
+\texttt{certificates/verify\_bh\_higher\_records.py} (pure
+\texttt{int64\_t}/\texttt{\_\_int128} with compile-time \texttt{\_Static\_assert}
+overflow checks, zero \texttt{float64}):
+\begin{itemize}
+  \item $h=3, M=9, D=2^{14}$: \texttt{PROVEN} ($333{,}015$ nodes, $4.94\text{ s}$);
+  \item $h=5, M=8, D=2^{11}$: \texttt{PROVEN} ($295{,}695$ nodes, $4.58\text{ s}$);
+  \item $h=6, M=8, D=2^{10}$: \texttt{PROVEN} ($198{,}437$ nodes, $6.02\text{ s}$).
+\end{itemize}
+\end{theorem}
 
 It is natural to ask whether a tighter bound can be squeezed from the same $M=8$ block discretization. The following companion result shows that our certified rationals $432/1000$ and $347/1000$ are exact ceilings at resolution $10^{-3}$ for $M=8$.
 
@@ -445,8 +473,34 @@ The self-contained Python verification script \texttt{certificates/verify\_bh\_f
   \item[\texttt{[BH5]}] $50$-dps interval arithmetic (\texttt{mpmath.iv}) certification of $C_3$, $C_4$, their roots, and strict improvement over~\cite{CRT2002,Timmons2016,Epi2026}.
 \end{description}
 
-\begin{remark}[Finer Partitions and Higher Order $h=5$]
-Proposition~\ref{prop:sharp} shows that pushing $M_3$ past $0.433$ or $M_4$ past $0.348$ requires a finer discretization $M \ge 9$ (or non-uniform partitions). Likewise, for $h=5$, breaking the current Fourier-kernel record $C_5 \approx 408.104454$ of~\cite{Epi2026} requires proving $M_5 > 120 / 408.104454 \approx 0.294042$. Preliminary experiments indicate that $M=8$ has potential margin above $0.295$, whereas $M=7$ does not suffice; scaling the branch-and-bound engine to $h=5, M=8$ or $M \ge 9$ for $h=3,4$ (for instance via coupled third-order terms or parallel cluster execution) is a promising direction for future work.
+\paragraph{Exact midpoint filtering and higher-order coupled knapsack pruning.}
+On each simplex box $B = \prod_{i=0}^{M-1}[L_i, U_i]$ with residual mass
+$R := D - \sum_i L_i$ and widths $w_i := U_i - L_i$, we first construct an exact
+integer feasible point $x_{\mathrm{mid}} \in B \cap D\Delta_{M-1}$. Any window
+$(A, B)$ with $M T_{\mathrm{den}} \sum_{j=A}^{B-h} (x_{\mathrm{mid}}^{*h})_j <
+(B-A) T_{\mathrm{num}} D^h$ cannot certify $B$ and is discarded before pruning;
+surviving windows are ordered by midpoint margin. On surviving windows, every
+term in the binomial expansion $(L + \delta)^{*h} = \sum_{r=0}^h \binom{h}{r}
+(L^{*(h-r)} * \delta^{*r})$ is nonnegative, and the coefficient of
+$\delta_{i_1}\cdots\delta_{i_r}$ depends only on the index sum
+$i_1 + \dots + i_r$. Chaining exact unit-weight fractional knapsack minimizations
+(exact over the continuous polytope $\{0 \le \delta_i \le w_i,\; \sum \delta_i = R\}$
+by total unimodularity) yields rigorous integer lower bounds coupling orders
+$1$ through $3$ ($h=3$), $1$ through $4$ ($h=5$), and $1$ through $5$ ($h=6$)
+entirely in \texttt{int64\_t}/\texttt{\_\_int128} with compile-time
+\texttt{\_Static\_assert} overflow checks.
+
+\begin{remark}[Sharpness Witnesses and Finer Partitions]
+Exact rational witnesses certified in \texttt{verify\_bh\_higher\_records.py} give
+$\Phi_{3,9}(p^{(3,9)}) = 0.443447885822\ldots < 0.4435$,
+$\Phi_{5,8}(p^{(5,8)}) = 0.298169303771\ldots < 0.2982$, and
+$\Phi_{6,8}(p^{(6,8)}) = 0.261772473403\ldots < 0.2618$ (alongside
+$\Phi_{4,8}(p^{(4,8)}) = 0.347744838355\ldots < 0.348$ for $h=4$).
+Thus our $M=8$ bounds for $h=4,5,6$ lie within $7\times 10^{-4}$ to $1.8\times 10^{-3}$
+of the $M=8$ discretization ceiling, and our $M=9$ bound for $h=3$ already beats
+the $M=8$ ceiling $0.43266$. Pushing $M_4$ past $0.348$ (where $M=9$ has witness
+$\approx 0.35378$) or scaling to $h \ge 7$ via parallel branch-and-bound is a
+natural direction for future work.
 \end{remark}
 
 \begin{thebibliography}{99}
