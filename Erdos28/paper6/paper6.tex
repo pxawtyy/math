@@ -76,8 +76,8 @@ purely PSD proof of $\limsup r_A(n) \ge 8$ up to
 $\bar{D}_{\mathrm{Abel}}(E) < 1/220$;
 (iii)~conversely, dual certificates show that no purely spherical PSD kernel
 of any degree crosses $8 - 4\sqrt{3}$ ($c_{\mathrm{sph}}^{(\infty)} \le 1.07177416$),
-while an elementary Schur-test bound proves the universal non-spherical PSD
-ceiling $f_K(0) \le 2 - \frac{3}{2\pi} < 1.52254 < 2$, ruling out $\limsup r_A \ge 10$
+while an elementary Hilbert--Schmidt bound proves the universal non-spherical PSD
+ceiling $f_K(0) \le 2 - \frac{3}{\pi\sqrt{2}} < 1.3248 < 2$, ruling out $\limsup r_A \ge 10$
 by linear variance alone;
 (iv)~extending the Laplace--SOS method to $\beta=0$ yields a universal
 $H^4(\mathbb{D})$ flatness obstruction for all real power series with regular
@@ -250,7 +250,7 @@ non-polynomial spherical cone $M = \infty$, proving
 $c_{\mathrm{sph}}^{(\infty)} \le 1.07177416 < 8 - 4\sqrt{3}$ via an Arb
 ball-arithmetic certificate (Theorem~\ref{thm:spherical-ceiling-inf}), and also
 establishes the universal non-spherical PSD ceiling
-$f_K(0) \le 2 - \frac{3}{2\pi} < 1.52254 < 2$ (Theorem~\ref{thm:nonspherical_psd_ceiling}).
+$f_K(0) \le 2 - \frac{3}{\pi\sqrt{2}} < 1.3248 < 2$ (Theorem~\ref{thm:nonspherical_psd_ceiling}).
 \end{proposition}
 
 \begin{corollary}[S\'andor's Constant, All Critical Intervals, and Purely PSD $\limsup r_A \ge 8$]\label{cor:sandor}
@@ -1007,7 +1007,7 @@ Hence $\Delta(\tau) > 0$ for all $\tau > 0$, completing the proof.
 
 \subsection{The universal non-spherical PSD ceiling and unconditional extensions}
 
-\begin{theorem}[Universal Non-Spherical PSD Ceiling $f_K(0) \le 2 - \frac{3}{2\pi} < 1.52254 < 2$]
+\begin{theorem}[Universal Non-Spherical PSD Ceiling $f_K(0) \le 2 - \frac{3}{\pi\sqrt{2}} < 1.3248 < 2$]
 \label{thm:nonspherical_psd_ceiling}
 Let $K \colon [1, \infty)^2 \to \R$ be any continuous symmetric positive
 semidefinite kernel (spherical or non-spherical, polynomial or non-polynomial)
@@ -1023,11 +1023,11 @@ where $d\sigma_0(u) := \frac{du}{\pi\sqrt{u^2 - 1}}$.
     \;\le\; 2 - \iint_{[1,\infty)^2} W(u, v) K_0(u, v)\,d\sigma_0(u)\,d\sigma_0(v).
   \]
 \item[\rm(ii)] \emph{(Explicit universal ceiling):}
-  Taking $W := \frac{3\pi}{2} W_0$ with $W_0(u, v) := \frac{2|u-v|}{(u+v)^2}$
+  Taking $W := \frac{3\pi}{\sqrt{2}}\,W_0$ with $W_0(u, v) := \frac{2|u-v|}{(u+v)^2}$
   yields $T_W \preceq I$ and $\iint W_0 K_0\,d\sigma_0\,d\sigma_0 = \frac{1}{\pi^2}$,
   whence
   \[
-    f_K(0) \;\le\; 2 - \frac{3}{2\pi} \;<\; 1.52254 \;<\; 2.
+    f_K(0) \;\le\; 2 - \frac{3}{\pi\sqrt{2}} \;<\; 1.3248 \;<\; 2.
   \]
   In particular, no purely PSD kernel $K \succeq 0$ with $K + \J K = 2 K_0$ can
   reach the $c_* > 2$ threshold required for $\limsup r_A(n) \ge 10$ via linear
@@ -1046,13 +1046,20 @@ and $T_K \succeq 0$, $I - T_W \succeq 0$ yield $\operatorname{Tr}(T_K) \ge \oper
 proving~(i). For~(ii), in $u = \cosh\alpha, v = \cosh\beta$ ($d\sigma_0 = d\alpha/\pi$),
 $W_0$ factors as $W_0(\cosh\alpha, \cosh\beta) = g(\frac{\alpha+\beta}{2})g(\frac{|\alpha-\beta|}{2})$
 with $g(x) := \frac{\sinh x}{\cosh^2 x}$ and $\int_0^\infty g(x)^2\,dx = \frac{1}{3}$.
-Splitting $\beta \in [0,\alpha]$ and $\beta \in [\alpha,\infty)$, setting
-$A := \int_0^{\alpha/2} g(x)^2\,dx \in [0, 1/3]$ and $B := \int_{\alpha/2}^\alpha g(x)^2\,dx$,
-and applying Cauchy--Schwarz twice gives
-$\int_1^\infty W_0(u,v)\,d\sigma_0(v) \le \frac{2}{\pi}\bigl(\sqrt{AB} + \sqrt{\frac{1}{3}(\frac{1}{3}-A-B)}\bigr) \le \frac{2}{\pi}\sqrt{\frac{1}{9} - A^2} \le \frac{2}{3\pi}$,
-so $T_W = \frac{3\pi}{2}T_{W_0} \preceq I$ by Schur's test, while changing variables to
-$x = (\alpha+\beta)/2$, $y = (\alpha-\beta)/2$ evaluates
-$\iint W_0 K_0\,d\sigma_0\,d\sigma_0 = \frac{4}{\pi^2}(\int_0^\infty \frac{\sinh x}{\cosh^3 x}\,dx)^2 = \frac{1}{\pi^2}$.
+By symmetry in $(\alpha,\beta)$ and the substitution $x = (\alpha+\beta)/2$,
+$y = (\alpha-\beta)/2$ (Jacobian $2$, mapping $\{\alpha \ge \beta \ge 0\}$ onto
+$\{x \ge y \ge 0\}$), the Hilbert--Schmidt norm of $T_{W_0}$ is exact:
+\[
+  \|T_{W_0}\|_{\mathrm{HS}}^2
+  \;=\; \frac{4}{\pi^2}\int_0^\infty g(x)^2\!\left(\int_0^x g(y)^2\,dy\right)dx
+  \;=\; \frac{2}{\pi^2}\!\left(\int_0^\infty g(x)^2\,dx\right)^2
+  \;=\; \frac{2}{9\pi^2}.
+\]
+Since $W_0 \ge 0$ is real symmetric, $\|T_{|W_0|}\|_{\mathrm{op}} = \|T_{W_0}\|_{\mathrm{op}} \le \|T_{W_0}\|_{\mathrm{HS}} = \frac{\sqrt{2}}{3\pi}$,
+so $T_W = \frac{3\pi}{\sqrt{2}}\,T_{W_0} \preceq I$ (and $T_{|W|}$ is bounded).
+The same change of variables evaluates
+$\iint W_0 K_0\,d\sigma_0\,d\sigma_0 = \frac{4}{\pi^2}\bigl(\int_0^\infty \frac{\sinh x}{\cosh^3 x}\,dx\bigr)^2 = \frac{1}{\pi^2}$,
+giving $f_K(0) \le 2 - \frac{3}{\pi\sqrt{2}} < 1.3248 < 2$.
 \end{proof}
 
 \begin{proposition}[Unconditional {$B_k[1]$} Reduction, Threshold-Free Linear Variance, and Spherical Rigidity]
