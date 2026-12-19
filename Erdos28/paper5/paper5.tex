@@ -5045,6 +5045,363 @@ eliminates all surviving weights for $(307,17)$ ($s = 1$), $(631,43)$ ($s = 1$),
 $(1657,71)$ ($s = 1$), and $(1741,59)$ ($s \in \{1,2\}$).
 \end{proof}
 
+\begin{theorem}[Unconditional maximal transcendence degree in $M = 5$ and exact quadratic tower for weight $M - 1$]
+\label{thm:m5_all_trdeg_and_tower}
+Let $M \ge 5$ be an odd prime with $\operatorname{ord}_M(2) = M - 1$, let
+$p \nmid 2M$ be prime, let $\varepsilon \in k^M$ be a nonzero mask of support
+$S := \operatorname{supp}(\varepsilon)$ and weight $w := |S|$, and let
+$R(x) = \frac{c}{1-x} + P(x)$ as in~\eqref{eq:R}. Put $L := \overline{k(x)}$,
+$E_0 := L(f(\omega^r x) : r \bmod M)$, $F_u(x) := \sum_{n \equiv u \bmod M} a_n x^n$,
+$\mathbf{W}_0 := (F_u(x))_{u \in S}$, and $\mathbf{W}_n := \sigma^n(\mathbf{W}_0)$.
+\begin{enumerate}
+\item[\rm(i)] \emph{(All nonzero masks in $M = 5$):}
+  When $M = 5$, one has $\operatorname{tr.deg}_{k(x)} E_0 = w$ unconditionally
+  for every nonzero mask $\varepsilon \in k^5$ (every weight $w \in \{1, 2, 3, 4, 5\}$)
+  and every prime $p \nmid 10$.
+\item[\rm(ii)] \emph{(Weight $M - 1$ in all $\operatorname{ord}_M(2) = M - 1$ primes):}
+  Whenever $w = M - 1$ (with unique zero index $u_0 \in \mathbb{Z}/M\mathbb{Z}$),
+  one has $\operatorname{tr.deg}_{k(x)} E_0 = M - 1$ unconditionally. Moreover,
+  setting $K_0 := L(\mathbf{W}_0)$,
+  \[
+    \mathcal{D}_0 \;:=\; R_{2u_0}(x)
+    \;-\; \sum_{\substack{a,b \in S \\ a + b \equiv 2u_0 \bmod M}} F_a(x) F_b(x)
+    \;=\; F_{u_0}(x)^2,
+  \]
+  and $K_{n+1} := K_n(\mathbf{W}_{n+1}) = K_n(\sqrt{\mathcal{D}_n})$, the
+  iterate tower satisfies $[K_{n+1} : K_n] = 2$ and
+  $\sigma(K_n) \cap K_n = \sigma(K_{n-1})$ for all $n \ge 1$; in particular,
+  all base Hasse--Schmidt obstructions descend from $K_\infty$ to $K_0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $M = 5$, $w = 1$ is Theorem~\ref{thm:odd_weight_one_full} and $w = 5$ is
+Theorem~\ref{thm:odd_prime_ord2_hypertrans}(ii); assume $w \in \{M-3, M-2, M-1\}$
+with $M = 5$ if $w < M - 1$. Put $S^c := (\mathbb{Z}/M\mathbb{Z}) \setminus S$
+($|S^c| = M - w \in \{1, 2, 3\}$) and $y_j := f(\omega^j x)$, so
+$y_j^2 = R(\omega^j x) - L_j(\mathbf{W}_1)$ where
+$L_j(\mathbf{W}) := \sum_{u \in S} \varepsilon_u \omega^{2uj} W_u$, and
+$F_u = \frac{1}{M}\sum_{j=0}^{M-1} \omega^{-uj} y_j$.
+
+\emph{Step 1 (Base-point-free correspondence).}
+Eliminating $\mathbf{W}_1$ cuts out a complete intersection
+$\mathcal{X}_w \subset \mathbb{P}^M_L$ of $M - w$ diagonal quadrics
+$\sum_{j=0}^{M-1} \omega^{-2aj} y_j^2 = M R_{2a}(x)$ ($a \in S^c$).
+At infinity, the center $\Lambda_0 = \operatorname{span}\{\mathbf{e}_b : b \in S^c\}$
+of the linear projection $\pi_0 \colon (1:\mathbf{y}) \mapsto (1:\mathbf{W}_0)$
+meets $\mathcal{X}_{w,\infty}$ in the system
+$\sum_{b,d \in S^c,\, b+d \equiv 2a} c_b c_d = 0$ ($a \in S^c$). For
+$|S^c| \in \{1, 2, 3\}$ this system is triangular (in a $3$-term AP $\{a-d,a,a+d\}$:
+$c_{a-d}^2 = c_{a+d}^2 = 0$ and $c_a^2 + 2 c_{a-d} c_{a+d} = 0$, valid for all
+$p \ne 2$; certified in \texttt{verify\_paper5\_m5\_hypertrans.py}, \texttt{[M5-1]}),
+so $\Lambda_0 \cap \mathcal{X}_{w,\infty} = \emptyset$. Since
+$(L_0,\dots,L_{M-1})$ has rank $w$, both projections
+$\mathbb{P}^w_{\mathbf{W}_0} \xleftarrow{\pi_0} \mathcal{X}_w \xrightarrow{\pi_1} \mathbb{P}^w_{\mathbf{W}_1}$
+are finite and base-point-free, with $\deg\pi_0 = 2^{M-w}$, $\deg\pi_1 = 2^M$,
+$\pi_0^*\mathcal{O}(1) = \mathcal{O}_{\mathcal{X}_w}(1)$, and
+$\pi_1^*\mathcal{O}(1) = \mathcal{O}_{\mathcal{X}_w}(2)$.
+
+\emph{Step 2 (Transcendence $r \ge 1$).}
+Put $r := \operatorname{tr.deg}_L L(\mathbf{W}_0) \le w$. Suppose $r = 0$, so
+$f \in L$ has a finite pole set $B \subset k$. If $B$ meets no root of unity
+of order $M 2^n$, then $y_j$ and $\mathbf{W}_1$ are regular at $x = 1$,
+contradicting the simple pole of $R(x) = y_0^2 + L_0(\mathbf{W}_1)$. Otherwise
+take $n_0 \ge 0$ maximal such that some $\beta \in B$ satisfies
+$\beta^{M 2^{n_0}} = 1$. If $n_0 \ge 1$, pick $\zeta$ with $\zeta^2 = \beta$;
+maximality of $n_0$ implies $\omega^j\zeta \notin B$ for all $j$, so
+$\mathbf{W}_1(x) = \mathbf{W}_0(x^2)$ is regular at $x = \zeta$, i.e.\ $\mathbf{W}_0(z)$
+is regular at $z = \beta \notin \mu_M$, and finiteness (integrality) of $\pi_0$
+forces all $y_j(z)$ to be regular at $\beta$, contradicting $\beta \in B$. If
+$n_0 = 0$, taking $\zeta = -1$ ($-\omega^j \notin \mu_M$ as $M$ is odd) makes
+$\mathbf{W}_0(z)$ and $\mathbf{W}_1(z) = \mathbf{W}_0(z^2)$ regular at $z = 1$;
+then $y_0(z)$ has a pole of order $1/2$ at $z = 1$ while $y_j(z)$ ($j \ne 0$)
+are regular, forcing $F_u(z)$ to have a pole of order $1/2$ at $z = 1$,
+contradiction. Hence $r \ge 1$.
+
+\emph{Step 3 (Kummer ideal dichotomy).}
+Suppose $1 \le r \le w - 1$. Let $V := \overline{\{\mathbf{W}_0\}} \subset \mathbb{P}^w_L$,
+$\widetilde{V} := \overline{\{\mathbf{y}\}} \subset \mathcal{X}_w$, and
+$G := \operatorname{Gal}(E_0 / L(\mathbf{W}_1)) \le \mathbb{F}_2^M$. By the
+projection formula on $\pi_0|_{\widetilde{V}}$ and $\pi_1|_{\widetilde{V}}$,
+\[
+  2^r \;\le\; 2^r \deg(\pi_0|_{\widetilde{V}})
+  \;=\; \deg(\pi_1|_{\widetilde{V}}) \;=\; |G|
+  \;\le\; 2^r \deg(\pi_0) \;=\; 2^{M - w + r} \;\le\; 2^{M - 1} \;<\; 2^M.
+\]
+The automorphism $\tau(x) = \omega x$ fixes $L(\mathbf{W}_1)$ and cyclically
+shifts $y_j \mapsto y_{j+1}$, so $G^\perp \le \mathbb{F}_2[X]/(X^M - 1) \cong
+\mathbb{F}_2 \times \mathbb{F}_{2^{M-1}}$ is a nonzero ideal. Thus either:
+(a) $|G| \le 2$, or (b) $|G| = 2^{M-1}$ and $G^\perp = \langle (1,\dots,1)\rangle$.
+
+\emph{Step 4 (Elimination of Case (a)).}
+If $|G| \le 2$, then $2^r \deg(\pi_0|_{\widetilde{V}}) \le 2$ forces $r = 1$,
+$|G| = 2$, and $\deg(\pi_0|_{\widetilde{V}}) = 1$, so $E_0 = L(\mathbf{W}_0)$
+is $\sigma$-stable ($\sigma(E_0) = L(\mathbf{W}_1) \subset E_0$). Pick $n \ge 1$
+large enough that $\zeta \in k^\times$ of exact order $2^n$ avoids the finitely
+many bad fibers of the curve $V$, and equip $E_0 = L(\mathbf{W}_0)$ with the
+Gauss valuation $v_\zeta$ centered at $x = \zeta$ ($\Gamma(E_0, v_\zeta) = \mathbb{Z}$,
+$\mathbf{W}_0 \in \mathcal{O}_{v_\zeta}^w$). Upward induction on
+$j = 0, \dots, n - 1$ using finiteness of $\pi_0$ and regularity of
+$R(\omega^s x^{2^j})$ at $\zeta$ gives $\mathbf{W}_n \in \mathcal{O}_{v_\zeta}^w$.
+Since $\sigma^n(E_0) \subset E_0$, every $F_{b,n}$ ($b \in S^c$) has integer
+valuation; putting $-\lambda := \min_{b \in S^c} v_\zeta(F_{b,n}) \in \mathbb{Z}$,
+the simple pole $v_\zeta(R_{2a}(x^{2^n})) = -1$ rules out $\lambda \le 0$, so
+$\lambda \ge 1$ and $2\lambda \ge 2 > 1$. Multiplying
+$\sum_{u+v \equiv 2a} F_{u,n} F_{v,n} = R_{2a}(x^{2^n})$ ($a \in S^c$) by
+$\pi^{2\lambda}$ and reducing mod $\mathfrak{m}_{v_\zeta}$ produces a nonzero
+point $c_b := \overline{\pi^\lambda F_{b,n}}$ in $\Lambda_0 \cap \mathcal{X}_{w,\infty}$,
+contradicting Step~1.
+
+\emph{Step 5 (Elimination of Case (b)).}
+If $|G| = 2^{M-1}$, equality throughout Step~3 forces $r = w - 1$ ($V$ is a
+hypersurface of degree $d$), $\widetilde{V} = \pi_0^{-1}(V)$ irreducible, and
+since $M$ is odd, global negation $\nu(\mathbf{y}) = -\mathbf{y}$ lies outside
+$G$, giving $\pi_1^*(\sigma(V)) = \pi_0^*(V) + \pi_0^*(-V)$ as Cartier divisors
+on $\mathcal{X}_w$. Restricting to $\mathcal{X}_{w,\infty}$ yields the exact
+divisor equality
+\[
+  \pi_{1,\infty}^*(\sigma(V)_\infty) \;=\; 2\,\pi_{0,\infty}^*(V_\infty).
+\]
+Let $m_{\min} := \min_\alpha v_2(e_\alpha)$ over the irreducible components of
+$V_\infty$ (identical for $\sigma(V)_\infty$), and let $S_{\min}$ be the
+nonempty set of irreducible components of $\sigma(V)_\infty$ with
+$v_2(e_\alpha) = m_{\min}$. Since every component on the right-hand side has
+$v_2 \ge m_{\min} + 1$, $\pi_{1,\infty}$ must ramify along every component in
+$S_{\min}$, so $S_{\min} \subseteq \{H_0^\infty, \dots, H_{M-1}^\infty\}$ where
+$H_j^\infty := \{L_j(\mathbf{W}) = 0\} \subset \mathbb{P}^{w-1}$. Pick
+$H_j^\infty \in S_{\min}$ with multiplicity $e_j$ ($v_2(e_j) = m_{\min}$); on
+the left-hand side, every irreducible component $Z$ of
+$Z_j := \{y_j = 0\} \cap \mathcal{X}_{w,\infty}$ appears with multiplicity $2 e_j$.
+Since $\pi_{0,\infty}$ and $Z_j$ are defined over $k$, every component
+$W \subseteq \pi_{0,\infty}(Z_j)$ is fixed by $\sigma$ and has the same
+multiplicity $e_W$ in $V_\infty$ and $\sigma(V)_\infty$. Whenever $\pi_{0,\infty}$
+is unramified along $Z$, matching multiplicities gives $2 e_j = 2 e_W$, hence
+$W \in S_{\min}$:
+\begin{itemize}
+\item For $w = M - 1$ (any prime $M \ge 5$ with $\operatorname{ord}_M(2)=M-1$,
+  $p \nmid 2M$): $Z_j$ is irreducible, $\pi_{0,\infty}$ branches only along
+  $\{F_{u_0} = 0\} \ne Z_j$, and $\pi_{0,\infty}(Z_j)$ is the quadric
+  $Q_j^\infty(\mathbf{W}) = \mathcal{D}_0^{\mathrm{hom}}(\mathbf{W}) - (\sum_{u\in S}\omega^{uj}W_u)^2 = 0$,
+  which after shifting $u_0 \mapsto 0$ has Hessian $-J - \mathbf{1}\mathbf{1}^T$
+  with eigenvalues $\pm 1$ and $-M \not\equiv 0 \pmod p$ (rank $M - 1 \ge 4$,
+  hence irreducible of degree $2$; certified in \texttt{[M5-2]}), contradicting
+  $S_{\min} \subseteq \{H_k^\infty\}$ (degree $1$).
+\item For $M = 5, w = 3$ (all $p \nmid 10$): up to affine equivalence
+  $S = \{0,1,2\}$; $Z_0$ is a smooth irreducible elliptic curve in $\mathbb{P}^3$,
+  the $5 \times 5$ Jacobian of $\pi_{0,\infty}$ at $y_0 = 0$ is a nonzero
+  off-diagonal quadratic form whose $6$ coefficients all have norm $5^4$ in
+  $\mathbb{Q}(\omega_5)/\mathbb{Q}$ (certified in
+  \texttt{verify\_paper5\_m5\_hypertrans.py}, \texttt{[M5-3]}), so $\pi_{0,\infty}$ is unramified
+  along $Z_0$, and $\pi_{0,\infty}(Z_0) \subset \mathbb{P}^2$ cannot be a line
+  $H_k^\infty$ (as $y_0 \notin \operatorname{span}\{F_u : u \in S\}$),
+  contradicting $\pi_{0,\infty}(Z_0) \in S_{\min}$.
+\item For $M = 5, w = 2$ (all $p \nmid 10$): $Z_0$ consists of $8$ points in
+  $\mathbb{P}^4$; exact symbolic certification in
+  \texttt{verify\_paper5\_m5\_hypertrans.py} (\texttt{[M5-4]}) gives $\operatorname{Norm}(\prod_{Q\in Z_0} J(Q)) = 2^{16}\cdot 5^{44}$
+  (so $\pi_{0,\infty}$ is unramified at all $8$ points for all $p \nmid 10$),
+  forcing $\pi_{0,\infty}(Z_0) \subseteq S_{\min}$ and hence
+  $|\pi_{0,\infty}(Z_0)| \le 5$. Yet for both affine orbits $S = \{0,1\}$ and
+  $S = \{0,2\}$, the $8$ images $W_1/W_2 \in \mathbb{P}^1$ are the roots of the
+  primitive integer polynomial
+  $P_{5,2}(X) = 19 X^8 + 128 X^7 - 228 X^6 + 256 X^5 - 750 X^4 + 256 X^3 - 228 X^2 + 128 X + 19$
+  with leading coefficient $19$ and discriminant $2^{64}\cdot 5^{14}\cdot 11^2\cdot 29^4$,
+  which has $7, 8, 6$ distinct roots in $\mathbb{P}^1(\overline{\mathbb{F}}_p)$
+  at $p = 11, 19, 29$ and $8$ for all other $p \nmid 10$, contradicting
+  $|\pi_{0,\infty}(Z_0)| \le 5$.
+\end{itemize}
+This proves $\operatorname{tr.deg}_{k(x)} E_0 = w$ in both~(i) and~(ii).
+
+\emph{Step 6 (Exact quadratic tower for $w = M - 1$).}
+Fix $n \ge 1$ and $\zeta \in k^\times$ of exact order $2^n$, and equip
+$L(\mathbf{W}_n)$ (transcendence degree $M - 1$ over $L$) with the Gauss
+valuation $v_\zeta$ centered at $x = \zeta$. For $0 \le j \le n - 1$,
+$\operatorname{ord}(\zeta^{2^j}) = 2^{n-j}$ is coprime to odd $M$, so every
+$R(\omega^s x^{2^j})$ is $v_\zeta$-integral; by downward induction on $j$,
+since $\operatorname{tr.deg}_k k(\overline{\mathbf{W}}_{j+1}) = M - 1$ ensures
+each $L_s(\overline{\mathbf{W}}_{j+1}) \notin k$, every
+$y_{s,j}^2 = R(\omega^s x^{2^j}) - L_s(\mathbf{W}_{j+1})$ is a $v_\zeta$-unit
+($p \ne 2$), and finiteness of $\pi_0$ gives
+$\mathbf{W}_j \in \mathcal{O}_{v_\zeta}^{M-1}$ with
+$\operatorname{tr.deg}_k k(\overline{\mathbf{W}}_j) = M - 1$ and
+$K_n / L(\mathbf{W}_n)$ completely unramified at $v_\zeta$. At layer $n$,
+$\zeta^{2^n} = 1$ gives $v_\zeta(R_{2u_0}(x^{2^n})) = -1$ ($p \nmid 2M$) while
+$\mathbf{W}_n \in \mathcal{O}_{v_\zeta}^{M-1}$, so $v_\zeta(\mathcal{D}_n) = -1$
+(odd) and $\sqrt{\mathcal{D}_n}$ has ramification index $2$ at $v_\zeta$.
+Thus $\sqrt{\mathcal{D}_n} \notin K_n$, yielding $[K_{n+1} : K_n] = 2$ and
+$\sigma(K_n) \cap K_n = \sigma(K_{n-1})$ for every $n \ge 1$.
+\end{proof}
+
+\begin{theorem}[Complete Hasse--Schmidt hypertranscendence for weight-$4$ masks in $M = 5$]
+\label{thm:m5_weight4_hypertrans}
+Let $M = 5$, let $p \nmid 10$ be prime, let $\varepsilon \in k^5$ be any
+weight-$4$ mask (four nonzero entries in $k^\times$ and one zero entry), and
+let $R(x) = \frac{c}{1-x} + P(x)$ as in~\eqref{eq:R}. Then every solution
+$f(x) \in k[[x]]$ of~\eqref{eq:main} is Hasse--Schmidt hypertranscendental
+over $k(x)$---in fact, with $\mathbf{W}_0 = (F_u(x))_{u \in S}$, the
+derivatives $\{D^{[m]}\mathbf{W}_0 : m \ge 0\}$ are algebraically independent
+over $k(x)$---and every lift $F_A(z) \in \mathbb{Z}[[z]]$ is differentially
+hypertranscendental over $\mathbb{C}(z)$.
+\end{theorem}
+
+\begin{proof}
+By cyclic shifting, assume $\varepsilon_4 = 0$ and
+$\varepsilon_0, \varepsilon_1, \varepsilon_2, \varepsilon_3 \in k^\times$.
+By Theorem~\ref{thm:m5_all_trdeg_and_tower}, $K_0 := L(\mathbf{W}_0)$ has
+$\operatorname{tr.deg}_L K_0 = 4$, and the quadratic tower
+$K_{n+1} = K_n(\sqrt{\mathcal{D}_n})$ satisfies $[K_{n+1} : K_n] = 2$ and
+$\sigma(K_n) \cap K_n = \sigma(K_{n-1})$ for all $n \ge 1$, so all
+differential-algebraic relations descend from $K_\infty$ to $K_0$.
+
+Put $\mathbf{Y}_m := D^{[m]}\mathbf{W}_0$ ($m \ge 1$) and
+$F_k := K_0(\mathbf{Y}_1, \dots, \mathbf{Y}_k)$ ($F_0 := K_0$). Since
+$p \ne 2$, Hasse--Schmidt differentiation of the five section equations gives,
+for every $m \ge 1$,
+\begin{equation}\label{eq:m5_w4_hs}
+  \sigma(\mathbf{Y}_m)
+  \;=\; \alpha_m A_1 \mathbf{Y}_m
+        \;+\; \mathbf{Q}_m(\mathbf{Y}_1, \dots, \mathbf{Y}_{m-1}),
+  \qquad \alpha_m := (2x)^{1-m} \in k(x)^\times,
+\end{equation}
+where $A_1 = -\frac{1}{x} E^{-1} M_J \in \mathrm{GL}_4(K_1)$
+($E = \operatorname{diag}(\varepsilon_0, \varepsilon_1, \varepsilon_2, \varepsilon_3)$,
+$(F_4 M_J)_{u,b} = F_4 F_{(2u-b)\bmod 5} - F_{(2u-4)\bmod 5} F_{(3-b)\bmod 5}$),
+$\mathbf{Q}_1 = \mathbf{b}_1$, and for $m \ge 2$, $\mathbf{Q}_m$ is a
+polynomial in $\mathbf{Y}_1, \dots, \mathbf{Y}_{m-1}$ over $K_1$ with finite
+poles on $Q_4$ only along $\{F_4 = 0\}$. By exact symbolic verification in
+\texttt{verify\_paper5\_m5\_hypertrans.py} (\texttt{[M5-5]}),
+$\det(F_4 M_J) = -F_4^3 \prod_{j=0}^4 y_j$ and
+$F_4^2 \mid \operatorname{adj}(F_4 M_J)$ (as $F_4 M_J$ has rank $1$ mod $F_4$).
+
+We prove by induction on $m \ge 1$ that $\operatorname{tr.deg}_{F_{m-1}} F_m = 4$.
+Assume $\operatorname{tr.deg}_{K_0} F_k = 4k$ ($k := m - 1 \ge 0$).
+
+\emph{Step 1 (Pl\"ucker descent $(P_k)$ for all $k \ge 0$, $D \ge 0$, $S_1 + Dq \ge 1$, and $q = p^e \ge 1$).}
+Suppose a nonzero polynomial $P \in F_k[X_0, X_1, X_2, X_3]$ (homogeneous of
+degree $D \ge 0$ in $X$) satisfies $P^\sigma(A_1^{(q)} X) = \mu P(X)$ with
+$\mu \in F_k^\times$, where $P$ is nonconstant in $(\mathbf{Y}_1, \dots, \mathbf{Y}_k, X)$.
+Normalizing $P$ to be primitive in $K_0[\mathbf{Y}_1, \dots, \mathbf{Y}_k][X]$
+and using that $(\mathbf{Y}, X) \mapsto (\sigma(\mathbf{Y}), A_1^{(q)} X)$ is
+an automorphism over $K_1$ with $K_1 \cap F_k = K_0$ forces $\mu \in K_0^\times$.
+Taking the lexicographically leading homogeneous part
+$\Phi \in L[\mathbf{W}_0][\mathbf{Y}_1, \dots, \mathbf{Y}_k, X]$ (primitive in
+$L[\mathbf{W}_0]$ of $\mathbf{W}_0$-degree $d \ge 0$, homogeneous of degree
+$d_r \ge 0$ in $\mathbf{Y}_r$ and $D$ in $X$, with
+$S_{\mathrm{tot}} := \sum_{r=1}^k d_r + Dq \ge 1$) yields
+\[
+  Q_0(\mathbf{W}_0)\,
+  \Phi\bigl(x^2, \mathbf{W}_1;\; \alpha_1 (F_4 A_1)\mathbf{Y}_1, \dots, (F_4 A_1)^{(q)} X\bigr)
+  \;=\; P_0(\mathbf{W}_0)\, F_4^{S_{\mathrm{tot}}}\, \Phi(x, \mathbf{W}_0;\; \mathbf{Y}, X),
+\]
+where $\mu = P_0 / Q_0$ with $P_0, Q_0 \in L[\mathbf{W}_0]$ coprime. Matching
+degrees at $Q_{4,\infty}$ gives $\deg P_0 - \deg Q_0 = d + S_{\mathrm{tot}} > 0$.
+Substituting $\mathbf{Y}_r \mapsto \alpha_r^{-1}\operatorname{adj}(F_4 M_J)(-xE)\mathbf{Z}_r$
+and $X \mapsto \operatorname{adj}(F_4 M_J)^{(q)}(-xE)^{(q)} Z$ yields
+\[
+  Q_0(\mathbf{W}_0)\, \bigl(-F_4^3 \!\prod_{j=0}^4 y_j\bigr)^{S_{\mathrm{tot}}}
+  \Phi(x^2, \mathbf{W}_1;\; \mathbf{Z}, Z)
+  \;=\; P_0(\mathbf{W}_0)\, F_4^{S_{\mathrm{tot}}}\,
+        \Phi\bigl(x, \mathbf{W}_0;\; \operatorname{adj}(F_4 M_J)(\cdots)\bigr).
+\]
+In the UFD $L[Q_4]$, primitivity of $\Phi$ forces every factor of $Q_0$ to
+divide $F_4^{S_{\mathrm{tot}}}$ and every factor of $P_0$ to divide
+$F_4^3 \prod_{j=0}^4 y_j$; since each quadric
+$Q_j(\mathbf{W}_0) = y_j(2F_4 - y_j)$ has an irreducible factor $2F_4 - y_j$
+coprime to $F_4^3 \prod y_s$, both $P_0$ and $Q_0$ are powers of
+$\mathcal{D}_0 = F_4^2$. Coprimality and $\deg P_0 - \deg Q_0 = d + S_{\mathrm{tot}} > 0$
+force $Q_0 = 1$ and $P_0 = c_0(x) F_4^{2a}$ with $2a = d + S_{\mathrm{tot}} > 0$.
+Since $F_4^2 \mid \operatorname{adj}(F_4 M_J)$, comparing $\operatorname{ord}_{F_4}$
+on both sides gives $3 S_{\mathrm{tot}} \ge (2a + S_{\mathrm{tot}}) + 2 S_{\mathrm{tot}}
+= 2a + 3 S_{\mathrm{tot}}$, contradicting $2a > 0$.
+(The identical argument on $\Lambda^s(A_{1,\infty}^{(r)})$ for $1 \le s \le 3$,
+using $F_4^{s-1} \mid \Lambda^s(F_4 M_J)$ and $F_4^{3-s} \mid \Lambda^{4-s}(F_4 M_J)$
+with $s r + (3 - s)r = 3r$, rules out any $\Lambda^s(A_{1,\infty}^{(r)})$-invariant
+subspace over $K_0$.)
+
+\emph{Step 2 (Inhomogeneous obstruction $(U_1)$ for all $q = p^e \ge 1$).}
+Suppose $\mathbf{g} = \mathbf{N}/Q \in K_0^4$ ($\gcd(Q, \mathbf{N}) = 1$)
+satisfies $\sigma(\mathbf{g}) = A_1^{(q)}\mathbf{g} + \mathbf{b}_1^{(q)}$.
+Comparing polar divisors on $Q_4$ gives
+$\pi_1^*(\operatorname{div}_0 Q(x^2, \cdot)) \le \pi_0^*(\operatorname{div}_0 Q(x, \cdot)) + q\{F_4 = 0\}$.
+Put $Z_* := \pi_1(\{F_4 = 0\}) \subset \mathbb{A}^4_{\mathbf{W}_1}$; since the
+pure squares $F_u^2$ ($u \le 3$) do not occur in $\mathcal{D}_0$, we have
+$\deg Z_* \ge 2$. As $\pi_1$ is unramified along $\{F_4 = 0\}$, writing
+$Q(x^2, \cdot) = Z_*^b Q_1$ ($Z_* \nmid Q_1$) and discarding $\{F_4 = 0\}$
+gives $b(2\deg Z_* - 1) + 2\deg Q_1 \le \deg Q = b\deg Z_* + \deg Q_1$,
+forcing $b = 0$ and $\deg Q_1 = 0$, so $\mathbf{g} \in L[\mathbf{W}_0]^4$.
+Matching degrees at $Q_{4,\infty}$ forces $\deg \mathbf{g} = q$.
+
+We claim $\mathbf{g}_{\mathrm{top}} \in L[\mathbf{W}_0^q]^4$. Otherwise, let
+$r = p^a < q$ be minimal with $H(x, \mathbf{W}_0) := (D_{W_b}^{[r]} g_{\mathrm{top},u}) \not\equiv 0$
+(degree $q - r > 0$). Differentiating
+$\mathbf{g}_{\mathrm{top}}(x^2, \mathbf{W}_{1,\mathrm{hom}}) = A_{1,\infty}^{(q)}\mathbf{g}_{\mathrm{top}}(x, \mathbf{W}_0)$
+via $D_{\mathbf{W}_0}^{[r]}$ gives
+$2^r x^r H(x^2, \mathbf{W}_{1,\mathrm{hom}}) A_{1,\infty}^{(r)} = A_{1,\infty}^{(q)} H(x, \mathbf{W}_0)$.
+If $s := \operatorname{rank}_{K_0} H \in \{1, 2, 3\}$, then $\ker H$ is
+$A_{1,\infty}^{(r)}$-invariant, contradicting the exterior-power bound of
+Step~1. If $s = 4$, taking determinants and setting $h := \det H \in L[\mathbf{W}_0] \setminus \{0\}$
+(degree $4(q - r)$) yields
+\[
+  \tilde{c}(x)\, F_4^{q-r}\, \pi_{1,\infty}^*\bigl(h(x^2, \cdot)\bigr)
+  \;=\; \Bigl(\prod_{j=0}^4 y_j\Bigr)^{q-r}\, \pi_{0,\infty}^*\bigl(h(x, \cdot)\bigr).
+\]
+Since $q - r$ is even ($p \ne 2$) and $\pi_{1,\infty}^*(L_j) = -y_j^2$, every
+$L_j^{(q-r)/2}$ divides $h(x^2, \cdot)$; setting
+$h_1 := h / \prod_{j=0}^4 L_j^{(q-r)/2}$ ($\deg h_1 = \frac{3}{2}(q - r)$) gives
+\[
+  (q - r)\{F_4 = 0\} + \pi_{1,\infty}^*(\operatorname{div}_0 h_1(x^2, \cdot))
+  \;=\; \pi_{0,\infty}^*(\operatorname{div}_0 h_1(x, \cdot))
+        + \frac{q-r}{2}\sum_{j=0}^4 \pi_{0,\infty}^*(H_j^\infty).
+\]
+Each hyperplane $\{L_j(C\mathbf{y}) = 0\} \cap Q_{4,\infty}$ is distinct from
+$\{F_4 = 0\}$ and therefore lies in $\pi_{1,\infty}^*(\operatorname{div}_0 h_1)$
+with multiplicity $\ge (q - r)/2$. Since $\varepsilon_4 = 0$ and
+$\varepsilon \not\equiv 0$, $s_0 := |\operatorname{supp}(\widehat{\varepsilon})| \ge 2$;
+as $M = 5$ is prime, the $(\pm 1)^5$-sign-flip orbits of $\{L_j(C\mathbf{y}) = 0\}$
+yield at least $\min(10, 2^4) = 10$ distinct hyperplanes in
+$\pi_{1,\infty}^*(\operatorname{div}_0 h_1)$ (disjoint orbits of size $2^{s_0-1} \ge 2$
+for $s_0 < 5$, or a single orbit of size $16$ for $s_0 = 5$), contributing degree
+at least $10\cdot\frac{q-r}{2} = 5(q - r) > 3(q - r) = 2\deg h_1$, a contradiction.
+
+Thus $\mathbf{g}_{\mathrm{top}} = C \mathbf{W}_0^{(q)}$. Taking $q$-th roots
+and applying the symbolic Euler uniqueness (\texttt{[M5-6]} in
+\texttt{verify\_paper5\_m5\_hypertrans.py}) yields
+$\mathbf{g}_{\mathrm{top}} = \kappa x^{-q} \mathbf{W}_0^{(q)}$. Putting
+$\tilde{\mathbf{g}} := \mathbf{g} - \kappa x^{-q} \mathbf{W}_0^{(q)}$
+($\deg \tilde{\mathbf{g}} < q$), Euler's identity cancels the degree-$2q$
+terms and leaves $\sigma(\tilde{\mathbf{g}}) - A_1^{(q)}\tilde{\mathbf{g}}$ of
+degree $0$ at $Q_{4,\infty}$, forcing $\tilde{\mathbf{g}} \equiv \mathbf{0}$
+and hence $R_3'(x) = \frac{2\kappa^{1/q}}{x} R_3(x)$, impossible at the simple
+pole $x = 1$.
+
+\emph{Step 3 (Inhomogeneous obstruction $(U_m)$ for all $m \ge 2$ and $q = p^e \ge 1$).}
+Suppose $\mathbf{g} \in F_{m-1}^4$ satisfies
+$\sigma(\mathbf{g}) = \alpha_m^{(q)} A_1^{(q)}\mathbf{g} + \mathbf{Q}_m^{(q)}$.
+Step~1 with $D = 0, S_1 \ge 1$ rules out any nonconstant denominator in
+$K_0[\mathbf{Y}_1, \dots, \mathbf{Y}_{m-1}]$, and the polar-divisor argument of
+Step~2 in $\operatorname{Pic}(Q_4)$ rules out any nonconstant denominator in
+$L[\mathbf{W}_0]$, so $\mathbf{g} \in L[\mathbf{W}_0][\mathbf{Y}_1, \dots, \mathbf{Y}_{m-1}]^4$.
+Assign weight $r$ to $\mathbf{Y}_r$. Any homogeneous part of maximal weight
+$W_{\max} > m q$ satisfies
+$\mathbf{g}_{\mathrm{top}}^\sigma(\alpha_1 A_1 \mathbf{Y}_1, \dots) = \alpha_m^{(q)} A_1^{(q)} \mathbf{g}_{\mathrm{top}}$;
+matching degrees at $Q_{4,\infty}$ gives $2\delta + S_1 = \delta + q$, so
+$S_1 = q - \delta \le q$, whence $W_{\max} \le (m - 1)S_1 \le (m - 1)q < mq$,
+a contradiction. On the weight-$mq$ part $\mathbf{g}_{mq}$ (which has total
+$\mathbf{Y}$-degree $S_1 \ge mq/(m-1) > q \ge 1$), evaluate along the
+hypersurface $Z_0 = \{y_0 = 0\} \cap Q_4$ at $\mathbf{Y}_1 = \mathbf{Y}_{m-1} = \mathbf{1}$
+(and $\mathbf{Y}_r = \mathbf{0}$ for $r \notin \{1, m-1\}$) and multiply on the
+left by $(\mathbf{1}^T E)^{(q)}$. By \texttt{[M5-7]} of
+\texttt{verify\_paper5\_m5\_hypertrans.py}, $A_1\mathbf{1}|_{Z_0} = \mathbf{0}$
+and $(\mathbf{1}^T E)A_1|_{Z_0} = \mathbf{0}$, so the left-hand side vanishes
+identically while the right-hand side equals $(-25/(4x^2))^q \ne 0$ for $m = 2$
+and $(-50/(2x)^m)^q \ne 0$ for $m \ge 3$ ($p \nmid 10$), a contradiction.
+
+By Lemma~\ref{lem:vector_lucas}, Steps~1--3 yield
+$\operatorname{tr.deg}_{F_{m-1}} F_m = 4$ for every $m \ge 1$. Thus
+$\{D^{[m]}\mathbf{W}_0 : m \ge 0\}$ are algebraically independent over $k(x)$,
+and hence $f(x)$ is Hasse--Schmidt hypertranscendental over $k(x)$ (as any
+order-$N$ relation on $f$ would bound $\operatorname{tr.deg}_{k(x)} k(x)(D^{[m]} f(\omega^j x) : m \ge 0, j \bmod 5) \le 5N$).
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
@@ -5053,7 +5410,7 @@ Two questions from Table~\ref{tab:status} remain open:
 
 \begin{enumerate}
 \item \emph{Even periods $M=2m\ge14$ in Case~II.} While Theorem~\ref{thm:universal_sigma_closure} establishes universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$, Theorem~\ref{thm:r1} proves $\Sigma_{\mathrm{bad}}=\emptyset$ for all even $M$, Theorem~\ref{thm:P1-2primary} closes all $M=2^a$, Theorem~\ref{thm:m6_case2} closes $M=6$, and Theorems~\ref{thm:m9_filtered}, \ref{thm:m13}, \ref{thm:m11_vosper}, and Corollary~\ref{cor:m11_m13_all} close all binary masks for $4p>m+1$, safe primes, primes $m\le29$, and $m\in\{9,15,21,25,35,49\}$, proving $\sigma$-generation for general binary masks in the small-order regime $4p\le m+1$, $\operatorname{ord}_m(p)\le6$ (Remark~\ref{rem:singer_obstruction})---and upgrading $\sigma$-generation to full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ for even $M\ge4$---remains open. Notice that for arbitrary non-binary $\eps\in k^M$, $\sigma$-generation can genuinely fail: for $M=2m$ with $m$ odd and $\eps_n=\eta^n$ ($\eta\in\{\omega,-\omega\}$ as in Theorem~\ref{thm:a3_composite}), one has $\operatorname{tr.deg}_{k(x)}(F)=\operatorname{ord}_m(2)<m=\operatorname{tr.deg}_{k(x)}(E(x))$ for every odd $m\ge3$ (prime or composite), by Theorem~\ref{thm:a3_composite}(iii). What remains open for $M=2m\ge4$ is: (a) binary $\sigma$-generation in the small-order regime $4p\le m+1$, $\operatorname{ord}_m(p)\le6$; and (b) full algebraic independence for binary Case-II masks of rank $r\ge2$ without~\eqref{eq:m17_maxrank}. (Excluding dyadic--Frobenius Mahler bases $\ell=2^a p^b>1$ for all $M$ with $p\nmid M$ is now settled unconditionally by Theorem~\ref{thm:nonmahler_dyadic_frobenius} and Corollary~\ref{cor:nonmahler_all_bases}.) Theorem~\ref{thm:binary_orbit_graph} and Corollary~\ref{cor:binary_orbit_graph_28} close $39$ further pairs in the regime $4p\le m+1$, $\operatorname{ord}_m(p)\le6$; the remaining pairs are those with $\alpha(\Gamma_{m,p})\ge k$, starting at $(307,17)$. (Moreover, Theorem~\ref{thm:reciprocal_trace_Q1} eliminates the $Q = 1$ threshold $r = 24$ for $(307,17)$, pushing the surviving threshold strictly to $r \ge 25$, as well as the $Q = 1$ thresholds of $(631,43)$, $(1657,71)$, and $(1741,59)$.)
-\item \emph{Hasse--Schmidt hypertranscendence for $M\ge5$.} Theorems~\ref{thm:Bhs}, \ref{thm:m2_nonzero_inductive}, Corollary~\ref{cor:m3_all_hypertrans}, Theorem~\ref{thm:odd_prime_ord2_hypertrans}, Theorem~\ref{thm:m4_hypertrans}, and Theorem~\ref{thm:odd_weight1_all_hypertrans} settle Hasse--Schmidt hypertranscendence completely for all nonzero patterns at $M=2, 3$ ($p\ge5$), for all $15/15$ binary masks at $M=4$, for all weight-$1$ masks at every odd period $M\ge3$ ($p>M$), and for all zero-free patterns at every odd prime $M$ with $\operatorname{ord}_M(2)=M-1$; extending this to general patterns in $M\ge5$ remains open.
+\item \emph{Hasse--Schmidt hypertranscendence for $M\ge5$.} Theorems~\ref{thm:Bhs}, \ref{thm:m2_nonzero_inductive}, Corollary~\ref{cor:m3_all_hypertrans}, Theorem~\ref{thm:odd_prime_ord2_hypertrans}, Theorem~\ref{thm:m4_hypertrans}, Theorem~\ref{thm:odd_weight1_all_hypertrans}, and Theorem~\ref{thm:m5_weight4_hypertrans} settle Hasse--Schmidt hypertranscendence completely for all nonzero patterns at $M=2, 3$ ($p\ge5$), for all $15/15$ binary masks at $M=4$, for all weight-$1$ masks at every odd period $M\ge3$ ($p>M$), for all zero-free patterns at every odd prime $M$ with $\operatorname{ord}_M(2)=M-1$, and for all weight-$4$ masks at $M=5$ ($p\nmid 10$, lifting $M=5$ to $11/31$ binary masks, while Theorem~\ref{thm:m5_all_trdeg_and_tower} proves maximal transcendence degree $\operatorname{tr.deg}_{k(x)}E_0 = w$ for all $31/31$ nonzero masks of $M=5$ and the exact quadratic tower for weight $M-1$ in all odd primes $M\ge 5$ with $\operatorname{ord}_M(2)=M-1$); extending this to weights $2,3$ in $M=5$ and general patterns in $M\ge6$ remains open.
 \end{enumerate}
 
 %======================================================================
