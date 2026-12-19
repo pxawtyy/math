@@ -5,9 +5,9 @@ Audit script for Paper #3:
 
 The script checks:
   (1) the CRT isolation lemma (randomised, 200 trials);
-  (2) the polynomial identities f(x^{2^a}) = G_a(x,f) and
+  (2) absence of k-Mahler relations for f (full column rank) over F_p;
+  (3) the polynomial identities f(x^{2^a}) = G_a(x,f) and
       f(x^{2^a p^b}) = G_a(x,f)^{p^b};
-  (3) absence of k-Mahler relations for f (full column rank) over F_p;
   (4) algebraic independence of (f(x), f(x^u2), f(x^u3)) up to total
       degree 3 with coefficient polynomials of degree <= 8;
   (5) the p = 5 multi-pole instance (poles of multiplicative orders 1, 2, 4);
@@ -90,7 +90,7 @@ def shift(a, s, N, p):
 
 def build(eps, R, N, p):
     """f^2 + eps f(x^2) = R over F_p; R is a list of coefficients."""
-    roots = [t for t in range(p) if (t * t + eps * t - R[0]) % p == 0]
+    roots = [t for t in range(1, p) if (t * t + eps * t - R[0]) % p == 0]
     assert roots, (p, eps, R[0])
     f = [0] * N
     f[0] = roots[0]
@@ -203,9 +203,9 @@ def algind_rank(f, us, N, p, deg=3, B=8):
     for exps in monomials:
         h = [0] * N
         h[0] = 1
-        for u, e in zip(us, exps):
+        for Y, e in zip(Ys, exps):
             for _ in range(e):
-                h = mul(h, comp(f, u, N, p), N, p)
+                h = mul(h, Y, N, p)
         ser.append(h)
     cols = []
     for h in ser:
@@ -229,7 +229,7 @@ p, N = 5, 300
 R = [(1 + ((-1) ** n) + pow(2, n, p)) % p for n in range(N)]
 eps = None
 for e in range(1, p):
-    if any((t * t + e * t - R[0]) % p == 0 for t in range(p)) and (2 * [t for t in range(p) if (t * t + e * t - R[0]) % p == 0][0]) % p:
+    if any((t * t + e * t - R[0]) % p == 0 for t in range(1, p)):
         eps = e
         break
 assert eps is not None
