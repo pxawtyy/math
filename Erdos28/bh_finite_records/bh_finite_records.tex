@@ -1,0 +1,489 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\1}{\mathbf{1}}
+
+\title[Exact Autoconvolution Bounds and Finite {$B_3[g]$}, {$B_4[g]$} Records]{Exact Autoconvolution Bounds and New Finite Records\\for $B_3[g]$ and $B_4[g]$ Sets}
+
+\author{Michael Kuwahara}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11B34; Secondary 42A85, 05C70, 65G20}
+\keywords{Generalized Sidon sets, $B_h[g]$ sets, $h$-fold autoconvolution, Hall's marriage theorem, max-flow min-cut duality, exact integer branch-and-bound}
+
+\begin{document}
+
+\begin{abstract}
+Let $F_{h,g}(N)$ denote the maximum cardinality of a $B_h[g]$ subset $A \subseteq \{1,2,\dots,N\}$, meaning that every integer $n$ has at most $g$ unordered representations $n = a_1 + \dots + a_h$ with $a_i \in A$. Let
+\[
+  M_h := \inf\left\{\|f^{*h}\|_\infty : f \in L^1(\R),\; f \ge 0,\; \supp(f) \subseteq [0,1],\; \int_0^1 f(x)\,dx = 1\right\}
+\]
+be the $h$-fold autoconvolution constant. Using a cardinal B-spline partition of unity, we first give a short, error-free reduction proving $F_{h,g}(N) \le (h!\,g N / M_h)^{1/h}$ for all integers $h \ge 2$ and all $N, g \ge 1$ (with no $o(1)$ error term). Discretizing $[0,1]$ into $M$ equal blocks, we then prove via exact Hall / max-flow min-cut duality on proper interval graphs that the optimal block-transport lower bound on $\|f^{*h}\|_\infty$ equals the maximum over contiguous sum intervals
+\[
+  \Phi_{h,M}(p) := \max_{\substack{0 \le A < B \le hM \\ B - A \ge h}} \frac{M}{B - A} \sum_{j=A}^{B-h} (p^{*h})_j, \qquad p \in \Delta_{M-1}.
+\]
+To rigorously certify global lower bounds on $\inf_{p \in \Delta_{M-1}} \Phi_{h,M}(p)$ without floating-point arithmetic, we introduce a coupled second-order fractional-knapsack pruning inequality inside an exact-integer branch-and-bound engine (\texttt{int64\_t}/\texttt{\_\_int128} with compile-time overflow assertions). For $M=8$, this certifies
+\[
+  M_3 \ge \frac{54}{125} = 0.432, \qquad M_4 \ge \frac{347}{1000} = 0.347,
+\]
+yielding the first bounds below $14$ for $B_3[g]$ and below $70$ for $B_4[g]$:
+\[
+  F_{3,g}(N) \le \left(\frac{125}{9}\,gN\right)^{1/3} < (13.888889\,gN)^{1/3}, \qquad
+  F_{4,g}(N) \le \left(\frac{24000}{347}\,gN\right)^{1/4} < (69.164266\,gN)^{1/4}
+\]
+for every $N \ge 1$ and $g \ge 1$, improving upon the Fourier-kernel records of Cilleruelo--Ruzsa--Trujillo (2002), Timmons (2016), and Huang et al.\ (2026). We further exhibit explicit rational witnesses in $\Delta_7$ showing $\inf_{p \in \Delta_7} \Phi_{3,8}(p) \le 0.432660$ and $\inf_{p \in \Delta_7} \Phi_{4,8}(p) \le 0.347745$, establishing that both bounds are sharp at the $10^{-3}$ scale for $M=8$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+For integers $h \ge 2$, $g \ge 1$, and $N \ge 1$, a subset $A \subseteq \{1,2,\dots,N\}$ is called a \emph{$B_h[g]$-set} (or \emph{generalized Sidon set}) if for every $n \in \Z$ the unordered $h$-fold representation function
+\[
+  r_h^{\mathrm{unord}}(A,n) := \#\bigl\{(a_1,\dots,a_h) \in A^h : a_1 \le a_2 \le \dots \le a_h,\; a_1 + \dots + a_h = n\bigr\}
+\]
+satisfies $r_h^{\mathrm{unord}}(A,n) \le g$. Let $F_{h,g}(N)$ denote the maximum cardinality of a $B_h[g]$-set contained in $\{1,\dots,N\}$.
+
+A trivial counting argument over all $\binom{|A|+h-1}{h}$ unordered $h$-element multisets from $A$, whose sums lie in $\{h,\dots,hN\}$, gives $\binom{|A|+h-1}{h} \le g(hN - h + 1) \le h g N$, and hence
+\[
+  F_{h,g}(N) \le (h \cdot h!\, g N)^{1/h}
+\]
+(corresponding to the constants $C_3^{\mathrm{triv}} = 18$ and $C_4^{\mathrm{triv}} = 96$ inside $(C_h g N)^{1/h}$). While the classical Sidon case $g=1$ admits specialized difference-counting improvements due to Green~\cite{Green2001} and Cilleruelo~\cite{Cilleruelo2001}, the first nontrivial general upper bounds for $h \ge 3$ and $g \ge 2$ were established by Cilleruelo, Ruzsa, and Trujillo~\cite{CRT2002} using a one-frequency cosine weight:
+\begin{equation}\label{eq:crt}
+  F_{h,g}(N) \le \left(\frac{h \cdot h!}{1 + \cos^h(\pi/h)}\,gN\right)^{1/h} + O_h(1),
+\end{equation}
+yielding $C_3 = 16$ and $C_4 = 384/5 = 76.8$. Using higher-degree trigonometric polynomials on the torus, Timmons~\cite{Timmons2016} improved these constants for small $h$ to $C_3 = 14.30$ and $C_4 = 71.49$. Very recently, Huang et al.~\cite{Epi2026} (the \'{E}pi autonomous research system) pushed the rational cosine-kernel framework further via interval arithmetic, obtaining the records $C_3 = 14.28739$ and $C_4 = 70.289552594834$ (in the asymptotic form $(1+o_N(1))(C_h g N)^{1/h}$).
+
+For $h=2$, a fundamentally different analytic viewpoint was developed by Martin--O'Bryant~\cite{MartinOBryant2009}, Cilleruelo--Ruzsa--Vinuesa~\cite{CRV2010}, Matolcsi--Vinuesa~\cite{MatolcsiVinuesa2010}, and Cloninger--Steinerberger~\cite{CloningerSteinerberger2017}: instead of bounding sums via a fixed trigonometric test function, one embeds $A$ into a nonnegative density on $[0,1]$ and bounds the $L^\infty$ norm of its autoconvolution. Define for any integer $h \ge 2$ the continuous $h$-fold autoconvolution constant
+\begin{equation}\label{eq:Mh-def}
+  M_h := \inf\left\{\|f^{*h}\|_\infty : f \in L^1(\R),\; f \ge 0,\; \supp(f) \subseteq [0,1],\; \int_0^1 f(x)\,dx = 1\right\},
+\end{equation}
+where $f^{*1} = f$ and $f^{*k} = f^{*(k-1)} * f$ denotes the standard convolution on $\R$. For $h=2$, Cloninger and Steinerberger~\cite{CloningerSteinerberger2017} established $M_2 \ge 0.64$ (often written $1.28$ on $[-1/4,1/4]$) via a discretization into equal bins and branch-and-bound.
+
+In the present paper we extend this autoconvolution paradigm to $h \ge 3$ in a unified, exact-combinatorial and zero-floating-point framework. Three technical ingredients drive our improvements:
+\begin{enumerate}
+  \item \emph{Error-free B-spline reduction} (Section~\ref{sec:bspline}): by using the exact cardinal B-spline partition of unity $\sum_{k \in \Z} \phi_h(t - k/N) = N$ together with the diagonal-free inequality $r_h^{\mathrm{ord}}(A,n) \le h!\,g$, we obtain $F_{h,g}(N) \le (h!\,gN/M_h)^{1/h}$ for \emph{all} $N \ge 1$ and $g \ge 1$, with zero asymptotic error term.
+  \item \emph{Exact Hall / max-flow min-cut duality} (Section~\ref{sec:hall}): partitioning $[0,1]$ into $M$ equal intervals, we prove that the optimal lower bound on $\|f^{*h}\|_\infty$ derivable from the block masses $(p^{*h})_j$ equals the maximum over all $\binom{hM-h+2}{2}$ contiguous interval averages $\Phi_{h,M}(p)$ in~\eqref{eq:Phi-def}, with no loss relative to the full linear program of mass transport.
+  \item \emph{Coupled second-order fractional-knapsack pruning in exact integers} (Section~\ref{sec:bnb}): inside a dyadic branch-and-bound over $\Delta_{M-1}$ reduced by reflection symmetry, we combine the linear and quadratic terms of $(L+\delta)^{*h}$ into a single exact integer fractional knapsack. This reduces the search tree by a factor of $5\times$--$7\times$ over first-order pruning while staying strictly inside \texttt{int64\_t}/\texttt{\_\_int128} with zero floating-point operations.
+\end{enumerate}
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+The $3$-fold and $4$-fold autoconvolution constants satisfy
+\[
+  M_3 \ge \frac{54}{125} = 0.432, \qquad M_4 \ge \frac{347}{1000} = 0.347.
+\]
+Consequently, for every integer $N \ge 1$ and every integer $g \ge 1$,
+\begin{align*}
+  F_{3,g}(N) &\le \left(\frac{125}{9}\,gN\right)^{1/3} < (13.888889\,gN)^{1/3} < 2.403750\,(gN)^{1/3}, \\
+  F_{4,g}(N) &\le \left(\frac{24000}{347}\,gN\right)^{1/4} < (69.164266\,gN)^{1/4} < 2.883836\,(gN)^{1/4}.
+\end{align*}
+\end{theorem}
+
+Theorem~\ref{thm:main} establishes the first constants below $14$ for $B_3[g]$ and below $70$ for $B_4[g]$, and holds non-asymptotically for all $N, g \ge 1$. Table~\ref{tab:comparison} summarizes the historical progression.
+
+\begin{table}[ht]
+\centering
+\caption{Upper bounds $F_{h,g}(N) \le (1+o(1))(C_h g N)^{1/h}$ for $g \ge 2$ (our bounds hold without the $o(1)$ term for all $N, g \ge 1$).}
+\label{tab:comparison}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method / Reference & $C_3$ & $C_3^{1/3}$ & $C_4$ & $C_4^{1/4}$ \\
+\midrule
+Trivial counting ($h \cdot h!$) & $18.000000$ & $2.620741$ & $96.000000$ & $3.130169$ \\
+Cilleruelo--Ruzsa--Trujillo (2002)~\cite{CRT2002} & $16.000000$ & $2.519842$ & $76.800000$ & $2.960331$ \\
+Timmons (2016)~\cite{Timmons2016} & $14.300000$ & $2.427236$ & $71.490000$ & $2.907779$ \\
+Huang et al.\ / \'{E}pi (2026)~\cite{Epi2026} & $14.287390$ & $2.426522$ & $70.289553$ & $2.895494$ \\
+\textbf{Theorem~\ref{thm:main} (this work)} & $\mathbf{125/9 \approx 13.888889}$ & $\mathbf{2.403749}$ & $\mathbf{24000/347 \approx 69.164265}$ & $\mathbf{2.883835}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+It is natural to ask whether a tighter bound can be squeezed from the same $M=8$ block discretization. The following companion result shows that our certified rationals $432/1000$ and $347/1000$ are exact ceilings at resolution $10^{-3}$ for $M=8$.
+
+\begin{proposition}[Sharpness of the $M=8$ Discretization]\label{prop:sharp}
+Let $\Delta_7 := \{p \in \R_{\ge 0}^8 : \sum_{i=0}^7 p_i = 1\}$. Then
+\[
+  0.432 \le \inf_{p \in \Delta_7} \Phi_{3,8}(p) \le \frac{27041235847}{62500000000} = 0.432659773552 < 0.433,
+\]
+and
+\[
+  0.347 \le \inf_{p \in \Delta_7} \Phi_{4,8}(p) \le \frac{652021571915101}{1875000000000000} < 0.347744838355 < 0.348,
+\]
+attained by the explicit asymmetric rational probability vectors
+\begin{align*}
+  p^{(3)} &= \frac{1}{10000}(2076,\, 472,\, 550,\, 636,\, 579,\, 535,\, 501,\, 4651), \\
+  p^{(4)} &= \frac{1}{10000}(2752,\, 1168,\, 933,\, 146,\, 599,\, 37,\, 4,\, 4361).
+\end{align*}
+\end{proposition}
+
+Notably, both minimizing profiles $p^{(3)}$ and $p^{(4)}$ are strongly asymmetric, confirming that imposing symmetric profiles $p_i = p_{M-1-i}$ would overestimate $\inf_{p\in\Delta_7}\Phi_{h,8}(p)$.
+
+\section{Exact Reduction from Finite $B_h[g]$ Sets to $M_h$}\label{sec:bspline}
+
+We begin by establishing the completely non-asymptotic link between $B_h[g]$ sets and the continuous autoconvolution constant $M_h$.
+
+\begin{lemma}[Ordered vs.\ Unordered Representations]\label{lem:ord}
+Let $A \subseteq \Z$ be a $B_h[g]$-set, and define the ordered $h$-fold representation function
+\[
+  r_h^{\mathrm{ord}}(A,n) := \#\bigl\{(a_1,\dots,a_h) \in A^h : a_1 + \dots + a_h = n\bigr\}.
+\]
+Then $r_h^{\mathrm{ord}}(A,n) \le h!\, r_h^{\mathrm{unord}}(A,n) \le h!\, g$ for every $n \in \Z$.
+\end{lemma}
+
+\begin{proof}
+Sort each ordered tuple $(a_1,\dots,a_h) \in A^h$ into a nondecreasing tuple $(a_{(1)},\dots,a_{(h)})$ with the same sum $n$. If the multiset $\{a_1,\dots,a_h\}$ has distinct element multiplicities $m_1,\dots,m_r$ summing to $h$, then exactly $h! / (m_1!\cdots m_r!) \le h!$ ordered tuples map to it. Summing over all at most $g$ nondecreasing representations of $n$ gives $r_h^{\mathrm{ord}}(A,n) \le h!\,g$.
+\end{proof}
+
+\begin{lemma}[Cardinal B-Spline Partition of Unity]\label{lem:bspline}
+Fix integers $N \ge 1$ and $h \ge 1$. Let $\phi_1(x) := N \cdot \1_{[0, 1/N)}(x)$ and define inductively $\phi_h := \phi_{h-1} * \phi_1$ for $h \ge 2$. Then $\phi_h \ge 0$, $\supp(\phi_h) \subseteq [0, h/N]$, $\int_\R \phi_h(x)\,dx = 1$, and
+\begin{equation}\label{eq:pou}
+  \sum_{k \in \Z} \phi_h\!\left(t - \frac{k}{N}\right) = N \qquad \text{for every } t \in \R.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Nonnegativity, $\supp(\phi_h) \subseteq [0, h/N]$, and $\int_\R \phi_h = (\int_\R \phi_1)^h = 1$ follow immediately from elementary properties of convolution. We prove~\eqref{eq:pou} by induction on $h$. For $h=1$, every $t \in \R$ belongs to $[k/N, (k+1)/N)$ for the unique integer $k = \lfloor Nt \rfloor$, so $\sum_{k\in\Z} \phi_1(t - k/N) = N$. For $h \ge 2$, the support bound $\supp(\phi_h) \subseteq [0, h/N]$ ensures that at most $h$ terms in the sum~\eqref{eq:pou} are nonzero for any fixed $t \in \R$. Interchanging the finite sum and the integral yields
+\[
+  \sum_{k \in \Z} \phi_h\!\left(t - \frac{k}{N}\right)
+  = \int_\R \left(\sum_{k \in \Z} \phi_{h-1}\!\left(t - u - \frac{k}{N}\right)\right) \phi_1(u)\,du
+  = \int_\R N\,\phi_1(u)\,du = N. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Non-Asymptotic Autoconvolution Reduction]\label{thm:reduction}
+For all integers $h \ge 2$, $g \ge 1$, and $N \ge 1$,
+\[
+  F_{h,g}(N) \le \left(\frac{h!}{M_h}\,gN\right)^{1/h}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $A \subseteq \{1,\dots,N\}$ be a nonempty $B_h[g]$-set. Define the step function
+\[
+  f(x) := \frac{1}{|A|} \sum_{a \in A} \phi_1\!\left(x - \frac{a-1}{N}\right) = \frac{N}{|A|} \sum_{a \in A} \1_{[(a-1)/N,\, a/N)}(x).
+\]
+Since $1 \le a \le N$, every interval $[(a-1)/N, a/N)$ lies inside $[0,1)$, so $f \ge 0$, $\supp(f) \subseteq [0,1]$, and $\int_0^1 f(x)\,dx = \frac{1}{|A|}\sum_{a\in A} 1 = 1$. By multilinearity and translation invariance of convolution,
+\[
+  f^{*h}(t) = \frac{1}{|A|^h} \sum_{(a_1,\dots,a_h) \in A^h} \phi_h\!\left(t - \frac{a_1 + \dots + a_h - h}{N}\right)
+  = \frac{1}{|A|^h} \sum_{n=h}^{hN} r_h^{\mathrm{ord}}(A,n)\,\phi_h\!\left(t - \frac{n-h}{N}\right).
+\]
+Applying Lemma~\ref{lem:ord}, nonnegativity of $\phi_h$, and Lemma~\ref{lem:bspline}, we obtain for every $t \in \R$:
+\[
+  f^{*h}(t) \le \frac{h!\,g}{|A|^h} \sum_{k \in \Z} \phi_h\!\left(t - \frac{k}{N}\right) = \frac{h!\,gN}{|A|^h}.
+\]
+Taking the supremum over $t \in \R$ and invoking the definition~\eqref{eq:Mh-def} of $M_h$ gives $M_h \le \|f^{*h}\|_\infty \le h!\,gN / |A|^h$, which rearranges to $|A| \le (h!\,gN / M_h)^{1/h}$.
+\end{proof}
+
+\section{Block Discretization and Exact Hall / Max-Flow Duality}\label{sec:hall}
+
+Fix integers $h \ge 2$ and $M \ge 2$. Let $\Delta_{M-1} := \{p = (p_0,\dots,p_{M-1}) \in \R_{\ge 0}^M : \sum_{i=0}^{M-1} p_i = 1\}$, and denote by $p^{*h}$ the discrete $h$-fold convolution supported on $\{0, 1, \dots, h(M-1)\}$:
+\[
+  (p^{*h})_j := \sum_{\substack{0 \le i_1,\dots,i_h \le M-1 \\ i_1 + \dots + i_h = j}} p_{i_1} \cdots p_{i_h}, \qquad 0 \le j \le hM - h.
+\]
+For every $p \in \Delta_{M-1}$, define the maximum contiguous interval average
+\begin{equation}\label{eq:Phi-def}
+  \Phi_{h,M}(p) := \max_{\substack{0 \le A < B \le hM \\ B - A \ge h}} \frac{M}{B - A} \sum_{j=A}^{B-h} (p^{*h})_j.
+\end{equation}
+There are precisely $\binom{hM - h + 2}{2}$ valid pairs $(A,B)$ in~\eqref{eq:Phi-def} (equivalently $0 \le A \le B-h \le hM-h$).
+
+\begin{proposition}[Block Discretization Lower Bound]\label{prop:disc}
+For every $h \ge 2$ and $M \ge 2$,
+\[
+  M_h \ge M_h^{\mathrm{disc}}(M) := \inf_{p \in \Delta_{M-1}} \Phi_{h,M}(p).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $f \in L^1(\R)$ satisfy $f \ge 0$, $\supp(f) \subseteq [0,1]$, and $\int_0^1 f = 1$. Partition $[0,1)$ into the $M$ half-open intervals $I_i := [i/M, (i+1)/M)$ ($0 \le i \le M-1$), set $f_i := f \cdot \1_{I_i}$, and define $p_i := \int_{I_i} f(x)\,dx$. Since the endpoint $\{1\}$ has Lebesgue measure zero, $p \in \Delta_{M-1}$. Expanding $f = \sum_{i=0}^{M-1} f_i$ yields
+\[
+  f^{*h} = \sum_{j=0}^{hM-h} g_j, \qquad g_j := \sum_{\substack{0 \le i_1,\dots,i_h \le M-1 \\ i_1 + \dots + i_h = j}} f_{i_1} * \dots * f_{i_h}.
+\]
+Each $g_j$ is nonnegative, satisfies $\int_\R g_j(t)\,dt = (p^{*h})_j$, and has support contained in the closed interval $[j/M, (j+h)/M]$ because $x_r \in I_{i_r}$ ($1 \le r \le h$) implies $j/M \le \sum_{r=1}^h x_r < (j+h)/M$. For any integers $0 \le A \le B-h$ with $B \le hM$, every $j \in \{A, \dots, B-h\}$ satisfies $[j/M, (j+h)/M] \subseteq [A/M, B/M]$, whence
+\[
+  \frac{B - A}{M}\,\|f^{*h}\|_\infty \ge \int_{A/M}^{B/M} f^{*h}(t)\,dt \ge \sum_{j=A}^{B-h} \int_{A/M}^{B/M} g_j(t)\,dt = \sum_{j=A}^{B-h} (p^{*h})_j.
+\]
+Dividing by $(B-A)/M$ and maximizing over $(A,B)$ gives $\|f^{*h}\|_\infty \ge \Phi_{h,M}(p) \ge M_h^{\mathrm{disc}}(M)$. Taking the infimum over $f$ completes the proof.
+\end{proof}
+
+A natural question is whether a sharper lower bound on $\|f^{*h}\|_\infty$ can be extracted from the discrete convolution masses $q_j = (p^{*h})_j$ and the support inclusions $\supp(g_j) \subseteq [j/M, (j+h)/M]$ by allowing fractional redistribution of each $g_j$ across the $h$ elementary cells $E_k := [k/M, (k+1)/M)$ ($j \le k \le j+h-1$). Formally, given any nonnegative vector $q = (q_0,\dots,q_{hM-h})$, consider the linear program
+\begin{equation}\label{eq:lp-flow}
+  L^*(q) := \inf \left\{ L \ge 0 : \exists\, x_{j,k} \ge 0 \text{ s.t. } \sum_{k=j}^{j+h-1} x_{j,k} = q_j \;\forall j,\; \sum_{\substack{0 \le j \le hM-h \\ k-h+1 \le j \le k}} x_{j,k} \le \frac{L}{M} \;\forall k \right\},
+\end{equation}
+where $j$ ranges over $U := \{0,\dots,hM-h\}$ and $k$ ranges over $V := \{0,\dots,hM-1\}$. The next theorem shows that no information is lost in passing from the linear program~\eqref{eq:lp-flow} to the explicit combinatorial formula $\Phi_{h,M}(p)$.
+
+\begin{theorem}[Exact Hall / Max-Flow Min-Cut Duality]\label{thm:hall}
+For every nonnegative vector $q = (q_0,\dots,q_{hM-h})$,
+\[
+  L^*(q) = \max_{\substack{0 \le A < B \le hM \\ B - A \ge h}} \frac{M}{B - A} \sum_{j=A}^{B-h} q_j.
+\]
+In particular, $L^*(p^{*h}) = \Phi_{h,M}(p)$ for every $p \in \Delta_{M-1}$.
+\end{theorem}
+
+\begin{proof}
+Construct a bipartite flow network with source $s$, sink $t$, left vertex set $U = \{0,\dots,hM-h\}$, and right vertex set $V = \{0,\dots,hM-1\}$. Place directed edges $(s, j)$ of capacity $q_j$ for $j \in U$, edges $(j, k)$ of capacity $+\infty$ whenever $j \le k \le j+h-1$, and edges $(k, t)$ of capacity $L/M$ for $k \in V$. A feasible solution $(x_{j,k})$ to~\eqref{eq:lp-flow} at level $L$ exists if and only if the maximum $s$--$t$ flow saturates all source edges, i.e., has value $\sum_{j\in U} q_j$.
+
+By the Ford--Fulkerson max-flow min-cut theorem~\cite{FordFulkerson1956} (the weighted continuous form of Hall's marriage theorem~\cite{Hall1935}), such a flow exists if and only if every subset $S \subseteq U$ satisfies
+\begin{equation}\label{eq:hall-cond}
+  \sum_{j \in S} q_j \le \frac{L}{M}\,|N(S)|, \qquad N(S) := \bigcup_{j \in S} \{j, j+1, \dots, j+h-1\} \subseteq V.
+\end{equation}
+Consequently, $L^*(q) = \max_{\emptyset \neq S \subseteq U} \frac{M}{|N(S)|} \sum_{j \in S} q_j$. Choosing $S = \{A, A+1, \dots, B-h\}$ gives $N(S) = \{A, \dots, B-1\}$ of size $B-A$, establishing the inequality $\ge$.
+
+For the reverse inequality, let $S \subseteq U$ be any nonempty subset and decompose $N(S) \subseteq V$ into its maximal contiguous integer intervals (connected components):
+\[
+  N(S) = \bigsqcup_{r=1}^t \{A_r, A_r + 1, \dots, B_r - 1\},
+\]
+where $0 \le A_r < B_r \le hM$ and $B_r < A_{r+1}$. For each $j \in S$, the block $\{j,\dots,j+h-1\}$ is a contiguous subset of $N(S)$ of cardinality $h$, so it lies entirely inside a unique component $\{A_r,\dots,B_r-1\}$; hence $B_r - A_r \ge h$ and $A_r \le j \le B_r - h$. Writing $S_r := S \cap \{A_r,\dots,B_r-h\}$, we have $S = \bigsqcup_{r=1}^t S_r$ and $|N(S)| = \sum_{r=1}^t (B_r - A_r)$. By the mediant inequality and nonnegativity of $q$,
+\[
+  \frac{M}{|N(S)|} \sum_{j \in S} q_j
+  = \frac{M \sum_{r=1}^t \sum_{j \in S_r} q_j}{\sum_{r=1}^t (B_r - A_r)}
+  \le \max_{1 \le r \le t} \frac{M}{B_r - A_r} \sum_{j \in S_r} q_j
+  \le \max_{1 \le r \le t} \frac{M}{B_r - A_r} \sum_{j=A_r}^{B_r-h} q_j.
+\]
+Taking the maximum over all nonempty $S \subseteq U$ yields the reverse inequality and completes the proof.
+\end{proof}
+
+\section{Exact-Integer Branch-and-Bound with Coupled Second-Order Pruning}\label{sec:bnb}
+
+To prove $M_h^{\mathrm{disc}}(M) \ge T := P/Q$ for positive integers $P, Q$ and an even integer $M \ge 2$, we cover the simplex $\Delta_{M-1}$ by closed axis-aligned boxes with dyadic rational endpoints and certify that $\Phi_{h,M}(p) \ge P/Q$ on every feasible box using purely integer arithmetic.
+
+\subsection{Reflection Symmetry and Simplex Propagation}
+
+Fix a dyadic scale $D := 2^b$ ($b \ge 2$), so that $D/2 = 2^{b-1}$ is an integer. A box $\mathcal{B} = \prod_{i=0}^{M-1} [l_i/D, u_i/D]$ is encoded by integer vectors $l, u \in \{0,1,\dots,D\}^M$.
+
+\begin{lemma}[Reflection Symmetry and Exact Box Propagation]\label{lem:sym-prop}
+Let $M \ge 2$ be even, and define the half-simplex
+\[
+  \Delta_{M-1}^+ := \left\{p \in \Delta_{M-1} : \sum_{i=0}^{M/2-1} p_i \le \frac{1}{2}\right\}.
+\]
+Then $\inf_{p \in \Delta_{M-1}} \Phi_{h,M}(p) = \inf_{p \in \Delta_{M-1}^+} \Phi_{h,M}(p)$. Moreover, if $\mathcal{B} = \prod_{i=0}^{M-1}[l_i/D, u_i/D]$ satisfies $p \in \mathcal{B} \cap \Delta_{M-1}^+$, then:
+\begin{enumerate}
+  \item $\sum_{i=0}^{M-1} l_i \le D \le \sum_{i=0}^{M-1} u_i$ and $\sum_{i=0}^{M/2-1} l_i \le D/2 \le \sum_{i=M/2}^{M-1} u_i$;
+  \item for every $i \in \{0,\dots,M-1\}$,
+  \[
+    D \cdot p_i \ge D - \sum_{k \ne i} u_k, \qquad D \cdot p_i \le D - \sum_{k \ne i} l_k;
+  \]
+  \item for $i < M/2$, $D \cdot p_i \le D/2 - \sum_{k < M/2,\, k \ne i} l_k$; and for $i \ge M/2$, $D \cdot p_i \ge D/2 - \sum_{k \ge M/2,\, k \ne i} u_k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For any $p \in \Delta_{M-1}$, its reversal $\tilde{p}_i := p_{M-1-i}$ satisfies $(\tilde{p}^{*h})_j = (p^{*h})_{h(M-1)-j}$. For each valid pair $(A,B)$ in~\eqref{eq:Phi-def}, setting $A' := hM - B$ and $B' := hM - A$ defines a bijection on valid pairs with $B'-A' = B-A$ and $\sum_{j=A}^{B-h}(\tilde{p}^{*h})_j = \sum_{j'=A'}^{B'-h}(p^{*h})_{j'}$, so $\Phi_{h,M}(\tilde{p}) = \Phi_{h,M}(p)$. Since $\sum_{i<M/2} p_i + \sum_{i \ge M/2} p_i = 1$, at least one of $p$ or $\tilde{p}$ lies in $\Delta_{M-1}^+$.
+
+Items (1)--(3) follow immediately by multiplying $\sum_{k=0}^{M-1} p_k = 1$, $\sum_{k<M/2} p_k \le 1/2$, and $\sum_{k \ge M/2} p_k \ge 1/2$ by $D$ and substituting $l_k \le Dp_k \le u_k$.
+\end{proof}
+
+Iterating the integer tightenings of Lemma~\ref{lem:sym-prop}(2)--(3) to a fixed point either shrinks $\mathcal{B}$ without losing any point of $\mathcal{B} \cap \Delta_{M-1}^+$ or proves $\mathcal{B} \cap \Delta_{M-1}^+ = \emptyset$ (if any $l_i > u_i$ or item~(1) fails).
+
+\subsection{Coupled Second-Order Fractional-Knapsack Pruning}
+
+Suppose $\mathcal{B} = \prod_{i=0}^{M-1}[l_i/D, u_i/D]$ is feasible after propagation, and let $p \in \mathcal{B} \cap \Delta_{M-1}$. Write $x_i := D p_i = l_i + \delta_i$, where $\delta = (\delta_0,\dots,\delta_{M-1}) \in \R^M$ belongs to the scaled remainder polytope
+\[
+  \mathcal{D}(l,u) := \left\{\delta \in \R^M : 0 \le \delta_i \le d_i \;\forall i,\quad \sum_{i=0}^{M-1} \delta_i = r\right\},
+\]
+with $d_i := u_i - l_i \in \Z_{\ge 0}$ and $r := D - \sum_{i=0}^{M-1} l_i \in \Z_{\ge 0}$. For any nonnegative integer weight vector $w = (w_0,\dots,w_{M-1}) \in \Z_{\ge 0}^M$, the minimum of the linear functional $\sum_{i=0}^{M-1} w_i \delta_i$ over $\mathcal{D}(l,u)$ is achieved by the standard greedy (fractional knapsack) allocation: sort the indices so that $w_{\pi(0)} \le w_{\pi(1)} \le \dots \le w_{\pi(M-1)}$ and assign $\delta_{\pi(t)} = \min(d_{\pi(t)}, r_{\mathrm{rem}})$ sequentially. Because $d_i, r \in \Z_{\ge 0}$ and $r \le \sum_{i=0}^{M-1} d_i$, this greedy minimizer is integral, so
+\[
+  \mathrm{Knap}(w; d, r) := \min_{\delta \in \mathcal{D}(l,u)} \sum_{i=0}^{M-1} w_i \delta_i \in \Z_{\ge 0}
+\]
+is computed exactly in integer arithmetic.
+
+\begin{lemma}[Coupled Second-Order Lower Bound]\label{lem:ord2}
+Fix a valid interval $(A,B)$ with $0 \le A \le B-h$ and $B \le hM$, and set $S_{A,B}(v) := \sum_{j=A}^{B-h} (v^{*h})_j$. Define the nonnegative integers
+\begin{align*}
+  s_0 &:= \sum_{j=A}^{B-h} (l^{*h})_j, \\
+  c_i &:= \sum_{j=A}^{B-h} (l^{*(h-1)})_{j-i} \qquad (0 \le i \le M-1), \\
+  q_s &:= \sum_{j=A}^{B-h} (l^{*(h-2)})_{j-s} \qquad (0 \le s \le 2M-2),
+\end{align*}
+with the convention $(l^{*k})_t = 0$ outside $0 \le t \le k(M-1)$ (and $l^{*0} = \delta_0$ if $h=2$). For each $0 \le i \le M-1$, set
+\[
+  \alpha_i := \mathrm{Knap}\bigl((q_{i+k})_{k=0}^{M-1};\; d, r\bigr), \qquad
+  W_i := h\,c_i + \binom{h}{2}\alpha_i,
+\]
+and define
+\[
+  \mathrm{LB}_{A,B}^{(1)} := s_0 + h\,\mathrm{Knap}(c; d, r), \qquad
+  \mathrm{LB}_{A,B}^{(2)} := s_0 + \mathrm{Knap}(W; d, r).
+\]
+Then for every $p \in \mathcal{B} \cap \Delta_{M-1}$:
+\begin{equation}\label{eq:lb2}
+  D^h \sum_{j=A}^{B-h} (p^{*h})_j = S_{A,B}(l + \delta) \ge \mathrm{LB}_{A,B}^{(2)} \ge \mathrm{LB}_{A,B}^{(1)} \ge s_0.
+\end{equation}
+Moreover, letting $q_{\max} := \max_{s} q_s$, we have the exact screening upper bound
+\begin{equation}\label{eq:screen}
+  \mathrm{LB}_{A,B}^{(2)} \le \mathrm{LB}_{A,B}^{(1)} + \binom{h}{2} q_{\max}\, r^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since discrete convolution is commutative and associative and both $l \ge 0$ and $\delta \ge 0$, the binomial expansion gives
+\[
+  (l + \delta)^{*h} = l^{*h} + h\,(l^{*(h-1)} * \delta) + \binom{h}{2}\,(l^{*(h-2)} * \delta * \delta) + \sum_{m=3}^h \binom{h}{m} (l^{*(h-m)} * \delta^{*m}).
+\]
+Dropping the nonnegative terms $m \ge 3$ and summing over $j \in \{A,\dots,B-h\}$ gives
+\[
+  S_{A,B}(l + \delta) \ge s_0 + h \sum_{i=0}^{M-1} c_i \delta_i + \binom{h}{2} \sum_{i=0}^{M-1} \delta_i \left(\sum_{k=0}^{M-1} q_{i+k} \delta_k\right).
+\]
+For every $\delta \in \mathcal{D}(l,u)$ and every index $i$, the inner sum satisfies $\sum_{k=0}^{M-1} q_{i+k} \delta_k \ge \min_{y \in \mathcal{D}(l,u)} \sum_{k=0}^{M-1} q_{i+k} y_k = \alpha_i$. Since $\delta_i \ge 0$, multiplying by $\delta_i$ and combining with the linear term yields
+\[
+  S_{A,B}(l + \delta) \ge s_0 + \sum_{i=0}^{M-1} \left(h\,c_i + \binom{h}{2}\alpha_i\right) \delta_i \ge s_0 + \mathrm{Knap}(W; d, r) = \mathrm{LB}_{A,B}^{(2)}.
+\]
+The inequalities $\mathrm{LB}_{A,B}^{(2)} \ge \mathrm{LB}_{A,B}^{(1)} \ge s_0$ follow from $\alpha_i \ge 0$ and $c_i \ge 0$. Finally, let $\delta^* \in \mathcal{D}(l,u)$ achieve $\mathrm{Knap}(c; d, r)$. Since $\alpha_i \le q_{\max} r$ for every $i$ and $\sum_{i=0}^{M-1} \delta_i^* = r$,
+\[
+  \mathrm{LB}_{A,B}^{(2)} \le s_0 + \sum_{i=0}^{M-1} W_i \delta_i^* = \mathrm{LB}_{A,B}^{(1)} + \binom{h}{2} \sum_{i=0}^{M-1} \alpha_i \delta_i^* \le \mathrm{LB}_{A,B}^{(1)} + \binom{h}{2} q_{\max}\, r^2. \qedhere
+\]
+\end{proof}
+
+By Lemma~\ref{lem:ord2}, a box $\mathcal{B}$ is certified to satisfy $\Phi_{h,M}(p) \ge P/Q$ for all $p \in \mathcal{B} \cap \Delta_{M-1}$ whenever there exists a valid pair $(A,B)$ such that
+\[
+  \frac{M}{B-A} \cdot \frac{\mathrm{LB}_{A,B}^{(2)}}{D^h} \ge \frac{P}{Q}
+  \iff \mathrm{LB}_{A,B}^{(2)} \ge \mathrm{NEED}(B-A) := \left\lceil \frac{(B-A)\,P\,D^h}{M\,Q} \right\rceil,
+\]
+where $\mathrm{NEED}(B-A)$ is precomputed once in exact \texttt{\_\_uint128\_t} arithmetic. Notice also that~\eqref{eq:screen} allows us to safely skip computing $\mathrm{LB}_{A,B}^{(2)}$ on any interval where $\mathrm{LB}_{A,B}^{(1)} + \binom{h}{2} q_{\max} r^2 < \mathrm{NEED}(B-A)$, without altering a single pruning decision.
+
+\subsection{Continuous Coverage and Static Overflow Guarantees}
+
+\begin{lemma}[Continuous Rigor and Overflow Freedom]\label{lem:rigor}
+Consider the recursive dyadic branch-and-bound starting from the root box $[0, D]^M$ (representing $[0,1]^M \supset \Delta_{M-1}^+$) that:
+\begin{enumerate}
+  \item applies Lemma~\ref{lem:sym-prop} propagation and prunes empty boxes;
+  \item prunes a feasible box $\mathcal{B}$ only when $\mathrm{LB}_{A,B}^{(2)} \ge \mathrm{NEED}(B-A)$ (or $s_0$ or $\mathrm{LB}_{A,B}^{(1)}$ meets $\mathrm{NEED}(B-A)$) for some valid pair $(A,B)$;
+  \item otherwise chooses a coordinate $c$ with $u_c - l_c \ge 2$, sets $m := l_c + \lfloor (u_c - l_c)/2 \rfloor$, and branches into the two closed sub-boxes with $[l_c, m]$ and $[m, u_c]$;
+  \item aborts with status \texttt{FAILED} if an unpruned box has $u_i - l_i \le 1$ for all $i$.
+\end{enumerate}
+If the algorithm terminates with status \texttt{PROVEN}, then $\Phi_{h,M}(p) \ge P/Q$ for \emph{every} real vector $p \in \Delta_{M-1}$. Furthermore, throughout the computation every intermediate sum in \texttt{int64\_t} is bounded by
+\begin{equation}\label{eq:overflow}
+  \max\left\{\left(1 + \frac{h(h+1)}{2}\right) D^h,\; \mathrm{NEED}(hM)\right\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $[l_c/D, u_c/D] = [l_c/D, m/D] \cup [m/D, u_c/D]$, the union of all leaf boxes covers $\Delta_{M-1}^+$ continuously (no grid sampling approximation occurs). Every leaf in a \texttt{PROVEN} run is either infeasible by Lemma~\ref{lem:sym-prop} or certified by Lemma~\ref{lem:ord2}, so $\Phi_{h,M}(p) \ge P/Q$ on all of $\Delta_{M-1}^+$, and hence on all of $\Delta_{M-1}$ by Lemma~\ref{lem:sym-prop}.
+
+For the overflow bound, since $\sum_{i=0}^{M-1} l_i \le D$ and $r \le D$, we have $\sum_j (l^{*k})_j = (\sum_i l_i)^k \le D^k$ for all $k \ge 0$. Hence $s_0 \le D^h$, $c_i \le D^{h-1}$, $q_s \le D^{h-2}$, $\alpha_i \le D^{h-2} r \le D^{h-1}$, and $W_i = h c_i + \binom{h}{2}\alpha_i \le \frac{h(h+1)}{2} D^{h-1}$. Therefore both $\mathrm{LB}_{A,B}^{(2)}$ and the screening expression $\mathrm{LB}_{A,B}^{(1)} + \binom{h}{2} q_{\max} r^2$ are bounded above by $(1 + \frac{h(h+1)}{2}) D^h$.
+\end{proof}
+
+For our two certified configurations, the bound~\eqref{eq:overflow} stays far below $\mathrm{INT64\_MAX} = 2^{63}-1 \approx 9.223 \times 10^{18}$:
+\begin{itemize}
+  \item $h = 3$, $M = 8$, $D = 2^{15}$: $(1 + 6)\cdot 2^{45} = 246{,}290{,}604{,}621{,}824$ ($0.0026\%$ of \texttt{INT64\_MAX});
+  \item $h = 4$, $M = 8$, $D = 2^{13}$: $(1 + 10)\cdot 2^{52} = 49{,}539{,}595{,}901{,}075{,}456$ ($0.5371\%$ of \texttt{INT64\_MAX}).
+\end{itemize}
+Both bounds (together with the \texttt{\_\_int128} headroom of $\mathrm{NEED}(hM)$) are enforced at compile time via C11 \texttt{\_Static\_assert} statements.
+
+\section{Proof of Main Results and Verification Audit}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We run the standalone zero-floating-point C11/OpenMP engine implementing Lemma~\ref{lem:sym-prop}--\ref{lem:rigor} (embedded inside the autonomous audit script \texttt{certificates/verify\_bh\_finite\_records.py}), parallelized across $8$ CPU cores by expanding a deterministic breadth-first frontier to depth $18$ and processing subtrees dynamically with a per-subtree watched interval pointer (testing the most recently successful interval $(A,B)$ first). Table~\ref{tab:cert} records the exact certification statistics.
+
+\begin{table}[ht]
+\centering
+\caption{Zero-\texttt{float64} exact-integer branch-and-bound certification runs ($M=8$, \texttt{gcc -std=c11 -O3 -fopenmp -Wall -Wextra -Werror}, $8$ cores).}
+\label{tab:cert}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$h$ & Target $P/Q$ & $D = 2^b$ & Frontier & Total Nodes & Watch Hits & Wall Time & Status \\
+\midrule
+$3$ & $432/1000 = 54/125$ & $2^{15}$ & $842$ & $238{,}637$ & $63{,}088$ & $4.68\text{ s}$ & \texttt{PROVEN} \\
+$4$ & $347/1000$ & $2^{13}$ & $1{,}225$ & $628{,}518$ & $221{,}168$ & $12.60\text{ s}$ & \texttt{PROVEN} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+By Proposition~\ref{prop:disc} and Lemma~\ref{lem:rigor}, these two \texttt{PROVEN} runs establish $M_3 \ge 432/1000 = 54/125$ and $M_4 \ge 347/1000$. Applying Theorem~\ref{thm:reduction} immediately yields
+\[
+  F_{3,g}(N) \le \left(\frac{3!}{54/125}\,gN\right)^{1/3} = \left(\frac{125}{9}\,gN\right)^{1/3}, \qquad
+  F_{4,g}(N) \le \left(\frac{4!}{347/1000}\,gN\right)^{1/4} = \left(\frac{24000}{347}\,gN\right)^{1/4}
+\]
+for every $N \ge 1$ and $g \ge 1$. Evaluating these exact rationals and their roots in $50$-digit interval arithmetic (\texttt{mpmath.iv}) certifies $125/9 \in [13.8888888888888, 13.8888888888890]$, $(125/9)^{1/3} \in [2.4037492838456, 2.4037492838457]$, $24000/347 \in [69.164265129682, 69.164265129684]$, and $(24000/347)^{1/4} \in [2.8838352213777, 2.8838352213778]$, giving the decimal upper bounds stated in Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharp}]
+The lower bounds $0.432$ and $0.347$ are certified in Table~\ref{tab:cert}. For the upper bounds, direct exact rational evaluation of $(p^{(3)})^{*3}$ and $(p^{(4)})^{*4}$ over all $\binom{23}{2} = 253$ (resp.\ $\binom{30}{2} = 435$) valid intervals $(A,B)$ shows that the maxima are attained at $(A,B) = (14,17)$ for $p^{(3)}$ and $(A,B) = (7,22)$ for $p^{(4)}$, with exact rational values
+\[
+  \Phi_{3,8}(p^{(3)}) = \frac{27041235847}{62500000000} = 0.432659773552 < \frac{433}{1000},
+\]
+\[
+  \Phi_{4,8}(p^{(4)}) = \frac{652021571915101}{1875000000000000} \approx 0.34774483835472 < \frac{348}{1000}. \qedhere
+\]
+\end{proof}
+
+\subsection*{Independent Verification Suite}
+The self-contained Python verification script \texttt{certificates/verify\_bh\_finite\_records.py} (containing no \texttt{float64} operations anywhere in the certification path) performs five independent audits in roughly $20\text{ s}$ total and exits with code $0$:
+\begin{description}
+  \item[\texttt{[BH1]}] Exact rational Edmonds--Karp max-flow check (in \texttt{fractions.Fraction}) confirming primal feasibility at $L = \Phi_{h,M}(p)$ and strict infeasibility at $L = \Phi_{h,M}(p) - 10^{-12}$ across $24$ test instances for $(h,M) \in \{(2,6),(3,8),(4,8)\}$, plus exact finite $B_h[g]$ reduction checks.
+  \item[\texttt{[BH2]}] Independent arbitrary-precision check of the \texttt{int64\_t}/\texttt{\_\_int128} overflow bounds~\eqref{eq:overflow} and $1{,}200$ adversarial exact-integer soundness tests of Lemma~\ref{lem:ord2} ($0$ violations).
+  \item[\texttt{[BH3]}] Compilation of the C11/OpenMP proof engine with \texttt{-Wall -Wextra -Werror} and full re-execution of both \texttt{PROVEN} runs in Table~\ref{tab:cert}.
+  \item[\texttt{[BH4]}] Exact rational verification of the sharpness witnesses $p^{(3)}, p^{(4)}$ in Proposition~\ref{prop:sharp}.
+  \item[\texttt{[BH5]}] $50$-dps interval arithmetic (\texttt{mpmath.iv}) certification of $C_3$, $C_4$, their roots, and strict improvement over~\cite{CRT2002,Timmons2016,Epi2026}.
+\end{description}
+
+\begin{remark}[Finer Partitions and Higher Order $h=5$]
+Proposition~\ref{prop:sharp} shows that pushing $M_3$ past $0.433$ or $M_4$ past $0.348$ requires a finer discretization $M \ge 9$ (or non-uniform partitions). Likewise, for $h=5$, breaking the current Fourier-kernel record $C_5 \approx 408.104454$ of~\cite{Epi2026} requires proving $M_5 > 120 / 408.104454 \approx 0.294042$. Preliminary experiments indicate that $M=8$ has potential margin above $0.295$, whereas $M=7$ does not suffice; scaling the branch-and-bound engine to $h=5, M=8$ or $M \ge 9$ for $h=3,4$ (for instance via coupled third-order terms or parallel cluster execution) is a promising direction for future work.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{Cilleruelo2001}
+J.~Cilleruelo, \emph{New upper bounds for finite $B_h$ sequences}, Adv.\ Math.\ \textbf{159} (2001), no.~1, 1--17.
+
+\bibitem{CRT2002}
+J.~Cilleruelo, I.~Z.~Ruzsa, and C.~Trujillo, \emph{Upper and lower bounds for finite $B_h[g]$ sequences}, J.\ Number Theory \textbf{97} (2002), no.~1, 26--34.
+
+\bibitem{CRV2010}
+J.~Cilleruelo, I.~Z.~Ruzsa, and C.~Vinuesa, \emph{Generalized Sidon sets}, Adv.\ Math.\ \textbf{225} (2010), no.~5, 2786--2807.
+
+\bibitem{CloningerSteinerberger2017}
+A.~Cloninger and S.~Steinerberger, \emph{On suprema of autoconvolutions with an application to Sidon sets}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{145} (2017), no.~8, 3191--3200.
+
+\bibitem{FordFulkerson1956}
+L.~R.~Ford, Jr.\ and D.~R.~Fulkerson, \emph{Maximal flow through a network}, Canad.\ J.\ Math.\ \textbf{8} (1956), 399--404.
+
+\bibitem{Green2001}
+B.~Green, \emph{The number of squares and $B_h[g]$ sets}, Acta Arith.\ \textbf{100} (2001), no.~4, 365--390.
+
+\bibitem{Hall1935}
+P.~Hall, \emph{On representatives of subsets}, J.\ London Math.\ Soc.\ \textbf{10} (1935), 26--30.
+
+\bibitem{Epi2026}
+Y.~Huang, Z.~Xu, X.~Luo, Z.~Liu, L.~Li, Y.~Wang, P.~Song, E.~G.~Ramos, E.~Xie, O.~Isayev, P.~Liang, N.~Dziri, H.~Sun, J.~Gao, Y.~Liu, M.~Sra, X.~Zhang, A.~Pentland, and Z.~Chen, \emph{Epi: Towards a persistent, self-improving agent for autonomous research}, preprint, arXiv:2610.24944 (October 2026).
+
+\bibitem{MartinOBryant2009}
+G.~Martin and K.~O'Bryant, \emph{The supremum of autoconvolutions, with applications to additive number theory}, Illinois J.\ Math.\ \textbf{53} (2009), no.~1, 219--235.
+
+\bibitem{MatolcsiVinuesa2010}
+M.~Matolcsi and C.~Vinuesa, \emph{Improved bounds on the supremum of autoconvolutions}, J.\ Math.\ Anal.\ Appl.\ \textbf{372} (2010), no.~2, 439--447.
+
+\bibitem{Timmons2016}
+C.~Timmons, \emph{Upper bounds for $B_h[g]$-sets with small $h$}, Integers \textbf{16} (2016), Paper No.~A83, 12~pp.
+
+\end{thebibliography}
+
+\end{document}
