@@ -85,18 +85,8 @@ Let $p\ge3$ be prime, let $\F=\Fp$, let $\eps\in\F^\times$, and let $R\in\F(x)$ 
 \bigl\{D^{[m]}f\;:\;m\ge0\bigr\}
 \]
 is algebraically independent over $\F(x)$.
+In particular, for every $r\ge0$ there is no nonzero polynomial $P\in\F(x)[Y_0,\dots,Y_r]$ such that $P(D^{[0]}f,\dots,D^{[r]}f)=0$.
 \end{theorem}
-
-\begin{corollary}[No algebraic Hasse--Schmidt equation]\label{cor:noODE}
-In the setting of Theorem~\ref{thm:main}, for every $r\ge0$ there is no nonzero polynomial $P\in\F(x)[Y_0,\dots,Y_r]$ such that
-\[
-P\bigl(D^{[0]}f,\dots,D^{[r]}f\bigr)=0.
-\]
-\end{corollary}
-
-\begin{proof}
-Such a polynomial $P$ is a nontrivial algebraic relation among $D^{[0]}f,\dots,D^{[r]}f$.
-\end{proof}
 
 \subsection{Hypertranscendence over \texorpdfstring{$\C(z)$}{C(z)}}
 
@@ -145,10 +135,6 @@ g\bigl((x+t)^2\bigr)=\sum_{k\ge0}D^{[k]}g(x^2)\,(2xt+t^2)^k
 \]
 Extracting $[t^m]$ selects $j=m-k$ with $0\le m-k\le k$, i.e.\ $\lceil m/2\rceil\le k\le m$.
 \end{proof}
-
-\begin{remark}
-In characteristic~$p$, if $g\in\F[[x]]$ then $g^p\in\F[[x^p]]$, whence $D^{[m]}(g^p)=0$ for $1\le m\le p-1$ and $D^{[p]}(g^p)=(D^{[1]}g)^p$.
-\end{remark}
 
 Let $f\in\F[[x]]$ solve~\eqref{eq:mahler} and put
 \[
@@ -210,7 +196,7 @@ Let $\eps\in\F^\times$ and let $R\in\F(x)$ have at least one pole in $\F^\times$
 \end{lemma}
 
 \begin{proof}
-Suppose $f$ is algebraic over $\F(x)$, and set $L_0:=\F(x,f)$ and $F_2:=\F(x^2,f(x^2))\subseteq L_0$. Since $\sigma:g(x)\mapsto g(x^2)$ is an isomorphism $\F((x))\to\F((x^2))$ carrying $L_0$ onto $F_2$, we have $[F_2:\F(x^2)]=[L_0:\F(x)]$; as $[\F(x):\F(x^2)]=2$ and $x\notin F_2\subset\F((x^2))$, it follows that $[L_0:F_2]=2$ and $L_0=F_2(x)$ with minimal polynomial $T^2-x^2$.
+Suppose $f$ is algebraic over $\F(x)$, and set $L_0:=\F(x,f)$ and $F_2:=\F(x^2,f(x^2))\subseteq L_0$. Since $\sigma:g(x)\mapsto g(x^2)$ is an isomorphism $\F((x))\to\F((x^2))$ carrying $L_0$ onto $F_2$, we have $[F_2:\F(x^2)]=[L_0:\F(x)]$. By the tower law, $[L_0:F_2]=[L_0:\F(x)][\F(x):\F(x^2)]/[F_2:\F(x^2)]=2$; since $x\notin F_2\subset\F((x^2))$, it follows that $L_0=F_2(x)$ with minimal polynomial $T^2-x^2$.
 
 Normalize every place $v$ of $L_0$ lying over $x=\alpha\in\F^\times$ by $v(x-\alpha)=1$. For any $\alpha\in\F^\times$ and any place $v'$ of $L_0$ over $x=\alpha^2$, the pushforward $w':=v'\circ\sigma^{-1}$ is a place of $F_2$ over $x^2=\alpha^2$ with $w'(x^2-\alpha^2)=1$. Since $\alpha\ne0$ and $p\ne2$, the polynomial $T^2-x^2$ splits into two distinct linear factors over the residue field at $w'$; by Hensel's lemma, $w'$ splits into two unramified places $v_\pm$ of $L_0$ over $x=\pm\alpha$ with $v_\pm(x\mp\alpha)=1$ and $v_\pm(f(x^2))=v'(f)$. Conversely, any place $v\mid\alpha$ induces a place $u\mid\alpha^2$ with $u(f)=v(f(x^2))$.
 
@@ -293,7 +279,7 @@ Write $b=a_N(x)Q_0(x,Y)$ with $a_N\in\F(x)^\times$ and $Q_0\in\F(x)[Y]$ monic of
 \begin{equation}\label{eq:B1}
 Q_0(x^{2},\psi(Y))=\Bigl(-\frac{Y}{\eps}\Bigr)^{N}Q_0(x,Y).
 \end{equation}
-For $\alpha\in\F^\times$, let $w_\alpha$ be the minimum of $v_\alpha(\theta)$ over all roots $\theta$ of $Q_0(x,\cdot)$ in an algebraic closure of $\F((x-\alpha))$ (normalized by $v_\alpha(x-\alpha)=1$), and set $M:=\max_{\alpha\in\F^\times}(-w_\alpha)$. Let $r_{\max}\ge1$ be the maximal pole order of $R$ in $\F^\times$, attained at $\zeta\in\F^\times$.
+For $\alpha\in\F^\times$, let $w_\alpha$ be the minimum of $v_\alpha(\theta)$ over all roots $\theta$ of $Q_0(x,\cdot)$ in an algebraic closure of $\F((x-\alpha))$ (normalized by $v_\alpha(x-\alpha)=1$), and set $M:=\max_{\alpha\in\F^\times}(-w_\alpha)$ (finite since $Q_0\in\F(x)[Y]$ is monic with rational coefficients). Let $r_{\max}\ge1$ be the maximal pole order of $R$ in $\F^\times$, attained at $\zeta\in\F^\times$.
 
 Evaluating~\eqref{eq:B1} at $Y=0$ (using $N\ge1$) gives $Q_0(x^2,R(x)/\eps)=0$. Since $\zeta\ne0$ and $p\ne2$, the map $x\mapsto x^2$ is unramified at $\zeta$, so $R(x)/\eps$ defines a root of $Q_0$ near $\zeta^2$ of valuation $-r_{\max}$. Hence $M\ge r_{\max}>r_{\max}/2$.
 
@@ -335,7 +321,7 @@ Write $Y:=Y_0$. Since $\sigma(u)=u(x^{2},(R-Y^{2})/\eps)$ is even in $Y$, the id
 \begin{equation}\label{eq:D2}
 \frac{2^{q}U^{q}v\bigl(x^{2},W(U)\bigr)}{(R-U)^{q}}=1-v(x,U).
 \end{equation}
-Clearly $v\ne0$. Write $v=A/B$ in lowest terms in $\F(x)[U]$ with $B$ monic, $d:=\deg_U B\ge0$, and $t:=\deg_U A-\deg_U B\in\Z$. Since $\deg_U W(U)=2$ and $U^q/(R-U)^q$ has degree~$0$ at $U=\infty$, the left-hand side of~\eqref{eq:D2} has degree $2t$ at $U=\infty$. If $t>0$, the right-hand side has degree $t<2t$; if $t<0$, the right-hand side has degree $0>2t$. Hence $t=0$, i.e.\ $\deg_U A=\deg_U B=d$. Moreover $d\ge1$: if $d=0$, then $v=c(x)\in\F(x)$ and~\eqref{eq:D2} forces $c(x^2)=0$, hence $0=1$.
+Clearly $v\ne0$ and $v\ne1$ (otherwise $v(x^2,W(U))=0$ would force $v=0$). Write $v=A/B$ in lowest terms in $\F(x)[U]$ with $B$ monic, $d:=\deg_U B\ge0$, and $t:=\deg_U A-\deg_U B\in\Z$. Since $\deg_U W(U)=2$ and $U^q/(R-U)^q$ has degree~$0$ at $U=\infty$, the left-hand side of~\eqref{eq:D2} has degree $2t$ at $U=\infty$. If $t>0$, the right-hand side has degree $t<2t$; if $t<0$, the right-hand side has degree $0>2t$. Hence $t=0$, i.e.\ $\deg_U A=\deg_U B=d$. Moreover $d\ge1$: if $d=0$, then $v=c(x)\in\F(x)$ and~\eqref{eq:D2} forces $c(x^2)=0$, hence $0=1$.
 
 Because $\gcd(A,B)=1$ in $\F(x)[U]$, applying $x\mapsto x^2$ and $U\mapsto W(U)$ keeps $A(x^2,W(U))$ and $B(x^2,W(U))$ coprime in $\F(x)[U]$. Also $\gcd(U,R-U)=1$ since $R\ne0$. Thus the only cancellations in the fraction on the left of~\eqref{eq:D2} come from factors of $U$ in $B(x^2,W(U))$ and factors of $R-U$ in $A(x^2,W(U))$. Let $m_0:=v_{U=0}(B(x^2,W(U)))$ and $m_R:=v_{U=R}(A(x^2,W(U)))$. Since $W(0)=R^2/\eps^2$ and $W'(0)=-2R/\eps^2\ne0$ (as $p\ne2$ and $R\ne0$), $m_0$ equals the multiplicity of $R^2/\eps^2$ as a root of $B(x^2,W)$, so $m_0\le\deg_W B=d$.
 
@@ -349,7 +335,7 @@ Since $\min(q,m_0)\le m_0\le d$ and $\min(q,m_R)\le q$, equality forces $m_0=d\l
 \[
 B\bigl(x^2,W(U)\bigr)=\eps^{-2d}\,U^d\bigl(U-2R(x)\bigr)^d.
 \]
-Since $d\le q$ and $m_R\ge q$, the factors $U^d$ and $(R-U)^q$ cancel completely in~\eqref{eq:D2}, leaving the monic reduced denominator $(U-2R(x))^d$ on the left-hand side. Comparing with the monic reduced denominator $B(x,U)$ on the right gives $B(x,U)=(U-2R(x))^d$, whence $B(x^2,W)=(W-2R(x^2))^d$. Comparing with $B(x^2,W)=(W-R(x)^2/\eps^2)^d$ (with $d\ge1$) yields
+Since $d\le q$, $m_R\ge q$, and $\gcd(U^q,U-2R(x))=1$ (as $2R\ne0$), the factors $U^d$ and $(R-U)^q$ cancel completely in~\eqref{eq:D2}, leaving the monic reduced denominator $(U-2R(x))^d$ on the left-hand side. Comparing with the monic reduced denominator $B(x,U)$ on the right gives $B(x,U)=(U-2R(x))^d$, whence $B(x^2,W)=(W-2R(x^2))^d$. Comparing with $B(x^2,W)=(W-R(x)^2/\eps^2)^d$ (with $d\ge1$) yields
 \[
 2R(x^{2})=\frac{R(x)^{2}}{\eps^{2}}.
 \]
@@ -383,7 +369,7 @@ Suppose $c\in K_m^\times$ satisfies $\sigma(c)=(2x)^r\alpha_1^N c$ for some $N\i
 If $\deg P\ge1$ or $\deg Q\ge1$, applying Lemma~\ref{lem:A} to $P$ or $Q$ contradicts $(\mathrm{I}_{m-1})$ or $(\mathrm{II}_{m-1})$. Thus $\deg P=\deg Q=0$, so $c=\ell\in K_{m-1}^\times$, contradicting $(\mathrm{I}_{m-1})$.
 
 \emph{Step 3: Proof of $(\mathrm{II}_m)$.}
-Suppose $a\in K_m$ satisfies $\sigma(a)=\alpha_{m+1}^q a+\beta_{m+1}^q$ for some $q=p^e$ ($e\ge0$). Write $a=P(Y_m)/Q(Y_m)$ in lowest terms in $K_{m-1}(Y_m)$ with $Q\in K_{m-1}[T]$ monic. Because $\beta_{m+1}\in K_{m-1}[Y_m]$ is a polynomial in $Y_m$, equating reduced denominators in
+Suppose $a\in K_m$ satisfies $\sigma(a)=\alpha_{m+1}^q a+\beta_{m+1}^q$ for some $q=p^e$ ($e\ge0$). Write $a=P(Y_m)/Q(Y_m)$ in lowest terms in $K_{m-1}(Y_m)$ with $Q\in K_{m-1}[T]$ monic. Because $\alpha_{m+1}\in K_{m-1}^\times$ and $\beta_{m+1}\in K_{m-1}[Y_m]$, the numerator $\alpha_{m+1}^q P+\beta_{m+1}^q Q$ remains coprime to $Q$; equating reduced denominators in
 \[
 \frac{(\sigma P)(\alpha_m T+\beta_m)}{(\sigma Q)(\alpha_m T+\beta_m)}
 =\frac{\alpha_{m+1}^q P(T)+\beta_{m+1}(T)^q Q(T)}{Q(T)}
@@ -396,7 +382,7 @@ gives $(\sigma Q)(\alpha_m T+\beta_m)=\alpha_m^{\deg Q}Q(T)$. By Lemma~\ref{lem:
 \]
 Multiplying by $(-4\eps x^2)^q$ and using $\alpha_1=-Y_0/(\eps x)$, $\alpha_2=\alpha_1/(2x)$, and that $q=p^e$ is odd, the substitution $u:=-2^q c_{2q}\in K_0$ converts this identity into $(2/\eps)^q Y_0^{2q}\sigma(u)+Y_0^q u=1$, contradicting Lemma~\ref{lem:D}.
 
-\emph{Subcase $m\ge2$.} By~\eqref{eq:betas}--\eqref{eq:gamma}, $\beta_{m+1}=\gamma_{m+1}Y_m+\delta_{m+1}$ with $\delta_{m+1}\in K_{m-1}$ and $\gamma_{m+1}=\alpha_m\bigl(\frac{Y_1}{2xY_0}-\frac{m}{4x^2}\bigr)\in K_1^\times$ (nonzero because $Y_1$ is transcendental over $K_0$). Thus $\beta_{m+1}^q=\gamma_{m+1}^q Y_m^q+\delta_{m+1}^q$ has degree~$q$ in $Y_m$. Write $a=\sum_{j=0}^{d_a}c_j Y_m^j\in K_{m-1}[Y_m]$ with $c_{d_a}\ne0$. If $d_a>q$, comparing $[Y_m^{d_a}]$ yields $\sigma(c_{d_a})\alpha_m^{d_a}=\alpha_{m+1}^q c_{d_a}$, i.e.\ $\sigma(c_{d_a})=(2x)^{(m-1)d_a-mq}\alpha_1^{q-d_a}c_{d_a}$ with $q-d_a\ne0$, contradicting $(\mathrm{I}_{m-1})$. If $d_a<q$, comparing $[Y_m^q]$ gives $0=\gamma_{m+1}^q$, impossible. Hence $d_a=q$, and dividing the $[Y_m^q]$ relation $\sigma(c_q)\alpha_m^q=\alpha_{m+1}^q c_q+\gamma_{m+1}^q$ by $\alpha_m^q$ gives
+\emph{Subcase $m\ge2$.} By~\eqref{eq:betas}--\eqref{eq:gamma}, $\beta_{m+1}=\gamma_{m+1}Y_m+\delta_{m+1}$ with $\delta_{m+1}\in K_{m-1}$ and $\gamma_{m+1}=\alpha_m\bigl(\frac{Y_1}{2xY_0}-\frac{m}{4x^2}\bigr)\in K_1^\times$ (nonzero because $Y_1$ is transcendental over $K_0$). Thus $\beta_{m+1}^q=\gamma_{m+1}^q Y_m^q+\delta_{m+1}^q$ has degree~$q$ in $Y_m$. Write $a=\sum_{j=0}^{d_a}c_j Y_m^j\in K_{m-1}[Y_m]$ with $c_{d_a}\ne0$ ($a\ne0$ since $\beta_{m+1}^q\ne0$). If $d_a>q$, comparing $[Y_m^{d_a}]$ yields $\sigma(c_{d_a})\alpha_m^{d_a}=\alpha_{m+1}^q c_{d_a}$, i.e.\ $\sigma(c_{d_a})=(2x)^{(m-1)d_a-mq}\alpha_1^{q-d_a}c_{d_a}$ with $q-d_a\ne0$, contradicting $(\mathrm{I}_{m-1})$. If $d_a<q$, comparing $[Y_m^q]$ gives $0=\gamma_{m+1}^q$, impossible. Hence $d_a=q$, and dividing the $[Y_m^q]$ relation $\sigma(c_q)\alpha_m^q=\alpha_{m+1}^q c_q+\gamma_{m+1}^q$ by $\alpha_m^q$ gives
 \begin{equation}\label{eq:cq}
 \sigma(c_q)=\frac{1}{(2x)^q}c_q+h,
 \qquad
@@ -405,7 +391,7 @@ h:=\left(\frac{Y_1}{2xY_0}-\frac{m}{4x^2}\right)^q\in K_0[Y_1].
 
 We descend $c_q$ from $K_{m-1}$ to $K_1$. If $j\in\{2,\dots,m-1\}$ and $c_q\in K_j$, write $c_q=P_j(Y_j)/Q_j(Y_j)$ in lowest terms in $K_{j-1}(Y_j)$ with $Q_j$ monic. Since $h\in K_1\subseteq K_{j-1}$, equating reduced denominators in~\eqref{eq:cq} gives $(\sigma Q_j)(\alpha_j T+\beta_j)=\alpha_j^{\deg Q_j}Q_j(T)$, so Lemma~\ref{lem:A} and $(\mathrm{I}_{j-1}),(\mathrm{II}_{j-1})$ force $Q_j=1$, i.e.\ $c_q\in K_{j-1}[Y_j]$. If $d_j:=\deg_{Y_j}(c_q)\ge1$ with leading coefficient $b\in K_{j-1}^\times$, comparing $[Y_j^{d_j}]$ in~\eqref{eq:cq} gives $\sigma(b)\alpha_j^{d_j}=(2x)^{-q}b$, i.e.\ $\sigma(b)=(2x)^{(j-1)d_j-q}\alpha_1^{-d_j}b$, contradicting $(\mathrm{I}_{j-1})$. Hence $d_j=0$ and $c_q\in K_{j-1}$. Iterating from $j=m-1$ down to $j=2$ gives $c_q\in K_1=K_0(Y_1)$.
 
-Finally, in $K_0(Y_1)$, since $h\in K_0[Y_1]$ has degree~$q$, the same denominator argument with $(\mathrm{I}_0),(\mathrm{II}_0)$ forces $c_q\in K_0[Y_1]$. Letting $d_1:=\deg_{Y_1}(c_q)$ and $u_0\in K_0^\times$ be the leading coefficient: $d_1>q$ gives $\sigma(u_0)=(2x)^{-q}\alpha_1^{-d_1}u_0$ (contradicting $(\mathrm{I}_0)$), and $d_1<q$ gives $0=(2xY_0)^{-q}$ (impossible). Thus $d_1=q$, and comparing $[Y_1^q]$ in~\eqref{eq:cq} yields
+Finally, in $K_0(Y_1)$, since $h\in K_0[Y_1]$ has degree~$q$ (in particular $h\ne0$, so $c_q\ne0$), the same denominator argument with $(\mathrm{I}_0),(\mathrm{II}_0)$ forces $c_q\in K_0[Y_1]$. Letting $d_1:=\deg_{Y_1}(c_q)$ and $u_0\in K_0^\times$ be the leading coefficient: $d_1>q$ gives $\sigma(u_0)=(2x)^{-q}\alpha_1^{-d_1}u_0$ (contradicting $(\mathrm{I}_0)$), and $d_1<q$ gives $0=(2xY_0)^{-q}$ (impossible). Thus $d_1=q$, and comparing $[Y_1^q]$ in~\eqref{eq:cq} yields
 \[
 \sigma(u_0)\alpha_1^q=\frac{1}{(2x)^q}u_0+\frac{1}{(2xY_0)^q}.
 \]
@@ -437,9 +423,9 @@ The subspaces $\ker\Phi_{N,1}\supseteq\ker\Phi_{N,2}\supseteq\cdots$ form a desc
 \begin{proof}[Proof of Theorem~\ref{thm:Cz}]
 Let $f(z):=F_A(z)\bmod p=\sum_{a\in A}z^a\in\F_p[[z]]$, so $f(z)^2=\sum_{n\ge0}r_A(n)z^n$. Put $\eps:=2-c\in\F_p^\times$. For $n\ge n_0$ with $n\notin2A$, $[z^n](f(z)^2+\eps f(z^2))=r_A(n)\equiv2\pmod p$, while for $n=2a\ge n_0$ with $a\in A$, $[z^n](f(z)^2+\eps f(z^2))=r_A(2a)+\eps\equiv c+(2-c)=2\pmod p$. Thus
 \[
-f(z)^2+\eps f(z^2)=\frac{2}{1-z}+P(z)
+f(z)^2+\eps f(z^2)=\frac{2}{1-z}+G(z)
 \]
-for some polynomial $P\in\F_p[z]$ of degree $<n_0$. Since $R(z):=2/(1-z)+P(z)$ has $z=1$ as its unique pole in $\F^\times$ and this pole is simple, Theorem~\ref{thm:main} implies that $\{D^{[m]}f:m\ge0\}$ is algebraically independent over $\F(z)$.
+for some polynomial $G\in\F_p[z]$ of degree $<n_0$. Since $R(z):=2/(1-z)+G(z)$ has $z=1$ as its unique pole in $\F^\times$ and this pole is simple, Theorem~\ref{thm:main} implies that $\{D^{[m]}f:m\ge0\}$ is algebraically independent over $\F(z)$.
 
 Suppose for contradiction that $F_A$ is not hypertranscendental over $\C(z)$. Clearing denominators in $z$ yields a nonzero polynomial $P\in\C[z,Y_0,\dots,Y_r]$ with $P(z,F_A,F_A',\dots,F_A^{(r)})=0$. By Lemma~\ref{lem:descent}, we may assume $P\in\Q[z,Y_0,\dots,Y_r]$. Define
 \begin{equation}\label{eq:tildeP}
@@ -456,10 +442,6 @@ Multiplying $\widetilde P$ by a positive integer common denominator, we may assu
 \]
 contradicting the algebraic independence of $\{D^{[m]}f:m\ge0\}$ over $\F(z)$.
 \end{proof}
-
-\begin{remark}[Why the order restriction disappears]
-Naively reducing $P(z,F_A,\dots,F_A^{(r)})=0$ modulo~$p$ sends $F_A^{(j)}\mapsto0$ for all $j\ge p$, which can collapse a nonzero $P$ to the zero polynomial. Performing the invertible substitution $Y_j=j!Z_j$ over $\Q$ before normalizing by $p^{-v}$ and reducing modulo~$p$ guarantees that at least one coefficient survives in $\F_p[z,Z_0,\dots,Z_r]$.
-\end{remark}
 
 %======================================================================
 \section{Computational verification}\label{sec:computations}
