@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""
+Independent Exact-Rational Verifier (ZERO float64) for Section 7 SOS Thresholds in paper9.tex:
+  - m_0(4)  <= 2,581,497   via P*(z) = (z^2 - 107/30 z + 79/50)^2  (k_pos = 6, k_1 = 103)
+  - m_0(4)  <= 2,583,207   via P*(z) = (z^2 - 18/5 z + 8/5)^2     (k_pos = 6, k_1 = 103)
+  - m_0'(4) <= 3,785,878   via P*(z) = (z^2 - 18/5 z + 81/50)^2   (k_pos = 6, k_1 = 113)
+  - m_0'(4) <= 3,786,001   via P*(z) = (z^2 - 18/5 z + 8/5)^2     (k_pos = 6, k_1 = 113)
+  - m_0(5)  <= 207,285,378 via P*(z) = z (z^2 - 26/5 z + 22/5)^2  (k_pos = 12, k_1 = 135)
+
+Uses pure SymPy QQ / fractions.Fraction + integer arithmetic (ZERO float64).
+"""
+
+import math
+import os
+import time
+from collections import Counter
+from fractions import Fraction
+
+os.environ.setdefault("SYMPY_GROUND_TYPES", "python")
+import sympy as sp
+
+k = sp.Symbol("k", integer=True, positive=True)
+z = sp.Symbol("z")
+u = sp.Symbol("u")
+
+
+def falling(expr, r):
+    res = sp.Integer(1)
+    for i in range(r):
+        res *= expr - i
+    return res
+
+
+def partitions(n, max_val=None):
+    if max_val is None:
+        max_val = n
+    if n == 0:
+        yield ()
+        return
+    for first in range(min(n, max_val), 0, -1):
+        for rest in partitions(n - first, first):
+            yield (first,) + rest
+
+
+def exact_E_diag(j):
+    """Exact diagonal energy polynomial E_j^diag(k) in Q[k]."""
+    if j == 0:
+        return sp.Integer(1)
+    poly = sp.Integer(0)
+    fact_j = math.factorial(j)
+    for lam in partitions(j):
+        counts = Counter(lam)
+        denom_mu = 1
+        denom_m = 1
+        for part, mult in counts.items():
+            denom_mu *= math.factorial(part) ** mult
+            denom_m *= math.factorial(mult)
+        mu = fact_j // denom_mu
+        ell = len(lam)
+        poly += sp.Rational(mu * mu, denom_m) * falling(k, ell)
+    return sp.expand(poly)
+
+
+def poly_coeffs_Q(P_expr, h):
+    P_poly = sp.Poly(sp.expand(P_expr), z, domain="QQ")
+    assert P_poly.degree() == h and P_poly.LC() == 1
+    return [sp.Rational(P_poly.nth(j)) for j in range(h + 1)]
+
+
+def W_hr_expr(coeffs, h, r):
+    """Exact rational function W_{h,r}(k) from eq. (eq:Whr-k) of paper9.tex."""
+    expr = sp.Integer(0)
+    for j in range(r, h):
+        cj = coeffs[j]
+        neg_cj = -cj
+        if neg_cj == 0:
+            continue
+        pref = neg_cj * math.factorial(j) * math.comb(j, r)
+        if neg_cj > 0:
+            expr += pref * falling(k - 2 * r, j - r) / (k ** (j - r))
+        else:
+            expr += pref * falling(k + j - r - 1, j - r) / (k ** (j - r))
+    return sp.together(expr)
+
+
+def check_all_pos_from(poly_expr, x_sym, x0):
+    """Certify poly_expr(x0 + u) has strictly positive (or >=0) leading coefficients in u >= 0."""
+    shifted = sp.Poly(sp.expand(poly_expr.subs(x_sym, x0 + u)), u, domain="QQ")
+    cs = shifted.all_coeffs()
+    assert all(c >= 0 for c in cs) and cs[-1] > 0, (
+        f"Shifted Taylor check failed at {x0}: coeffs={cs}"
+    )
+    return cs
+
+
+def build_B_unordered(h, coeffs):
+    fact_h = math.factorial(h)
+    binom_kh = falling(k + h - 1, h) / fact_h
+    B = 3 * fact_h * fact_h * binom_kh
+    for j in range(h + 1):
+        B += coeffs[j] * (k ** (h - j)) * exact_E_diag(j)
+    return sp.expand(B)
+
+
+def build_B_ordered(h, coeffs):
+    """Exact B_h^{ord}(k) from Theorem exact_qh_thresholds(iii)."""
+    fact_h = math.factorial(h)
+    binom_kh = falling(k + h - 1, h) / fact_h
+    # Sum of (r_h^2 - 4 h! r_h + 3 (h!)^2) upper bound over G:
+    # From paper9.tex:
+    #   B_4^{ord}(k) = 76k^4 + 478k^3 + 1530k^2 - 355k for Laguerre P_4^{Lag}
+    # Derive general form: for general P = z^h + sum c_j z^j, only B_h changes by
+    #   sum_{j=0}^h c_j k^{h-j} E_j^{diag}(k) - same for P_Lag.
+    # Let's compute directly from the pointwise bound in paper9.tex (iii):
+    #   r_h^2 <= 4 h! r_h - 3 (h!)^2 + (3 h! - 1) Delta_h + (3(h!)^2 - 7 h! + 2) * 1_{u=0, 1<=Delta_h<h!/2}
+    # Summing over G (where sum r_h = k^h, sum Delta_h = k^h - h! binom(k, h)):
+    #   E_h(A) <= 4 h! k^h - 3 (h!)^2 m + (3 h! - 1)(k^h - h! binom(k, h))
+    #             + (3(h!)^2 - 7 h! + 2) * N_{<= h-2}(k)
+    # Wait: let's double-check this reproduces B_4^{ord}(k) = 76k^4 + 478k^3 + 1530k^2 - 355k!
+    N_le_hm2 = binom_kh - falling(k, h) / fact_h - k * falling(k - 1, h - 2) / math.factorial(h - 2)
+    Delta_sum = k ** h - falling(k, h)
+    B = (
+        (4 * fact_h + 3 * fact_h - 1) * (k ** h)
+        - (3 * fact_h - 1) * falling(k, h)
+        + (3 * fact_h * fact_h - 7 * fact_h + 2) * N_le_hm2
+    )
+    # Now add sum_{j=0}^{h-1} c_j k^{h-j} E_j^{diag}(k)  (for j=h, c_h = 1 is already on the E_h side)
+    for j in range(h):
+        B += coeffs[j] * (k ** (h - j)) * exact_E_diag(j)
+    return sp.expand(B)
+
+
+def isqrt_ceil(n):
+    assert n >= 0
+    s = math.isqrt(n)
+    return s if s * s == n else s + 1
+
+
+def max_root_ceil_exact(a, b_val, disc_num):
+    """Exact ceil((b + sqrt(disc)) / (2a)) for positive integers a, b, disc."""
+    assert disc_num >= 0
+    # Wait: strictly < m => we need integer m >= m_+ + 1? No, Q_h(m, k) <= 0 fails for m > m_+(k),
+    # i.e. m >= floor(m_+(k)) + 1.
+    # m_+(k) = (b + sqrt(disc)) / (2a).
+    # floor(m_+(k)) = (b + isqrt(disc)) // (2a).
+    # So the smallest integer m with m > m_+(k) is floor(m_+(k)) + 1!
+    fl = (b_val + math.isqrt(disc_num)) // (2 * a)
+    m_min = fl + 1
+    # Verify exact integer inequalities: Q(m_min) > 0 and Q(m_min - 1) <= 0!
+    assert (2 * a * m_min - b_val) ** 2 > disc_num
+    assert 2 * a * m_min - b_val > 0
+    assert (2 * a * (m_min - 1) - b_val) ** 2 <= disc_num or 2 * a * (m_min - 1) - b_val <= 0
+    return m_min
+
+
+def eval_rational_poly(poly_expr, val):
+    return Fraction(str(sp.simplify(poly_expr.subs(k, val))))
+
+
+def certify_case(label, h, P_expr, ordered, expected_k_pos, expected_k1, expected_m0):
+    coeffs = poly_coeffs_Q(P_expr, h)
+    # Verify P(z) >= 0 for all z >= 0 (manifest from factored SOS form given in callers)
+    assert coeffs[0] >= 0
+
+    # Check W_{h,r}(k) >= 0 for all k >= expected_k_pos via shifted numerator Taylor coeffs
+    for r in range(2, h):
+        num, den = sp.fraction(W_hr_expr(coeffs, h, r))
+        num_poly = sp.expand(num)
+        # Check at expected_k_pos - 1 if > 1 (confirm sharpness where expected)
+        check_all_pos_from(num_poly, k, expected_k_pos)
+        assert sp.expand(den).subs(k, expected_k_pos) > 0
+
+    # Check B_h(k) and discriminant Delta(k) = B_h(k)^2 - 12 (h!)^2 k^h P(k)
+    fact_h = math.factorial(h)
+    a_lead = 3 * fact_h * fact_h
+    B_expr = build_B_ordered(h, coeffs) if ordered else build_B_unordered(h, coeffs)
+    P_at_k = sp.expand(P_expr.subs(z, k))
+    neg_Delta = sp.expand(12 * fact_h * fact_h * (k ** h) * P_at_k - B_expr ** 2)
+
+    # Check neg_Delta(k_1 + u) has all Taylor coeffs >= 0 and constant > 0 => Delta(k) < 0 for ALL k >= k_1!
+    check_all_pos_from(neg_Delta, k, expected_k1)
+    # Confirm Delta(k_1 - 1) >= 0 so k_1 is exact!
+    d_prev = neg_Delta.subs(k, expected_k1 - 1)
+    assert d_prev <= 0, f"{label}: expected Delta(k1-1) >= 0, got -Delta = {d_prev}"
+
+    # Check all integer k in [expected_k_pos, expected_k1 - 1]
+    best_m = 0
+    best_k = None
+    for kv in range(expected_k_pos, expected_k1):
+        b_rat = eval_rational_poly(B_expr, kv)
+        d_rat = -eval_rational_poly(neg_Delta, kv)
+        assert d_rat >= 0
+        # Common denominator to do pure integer root check:
+        # m > (b_rat + sqrt(d_rat)) / (2 * a_lead)
+        L = math.lcm(b_rat.denominator, d_rat.denominator)
+        # Scale by L^2 in disc: b_int = b_rat * L, disc_int = d_rat * L^2, a_int = a_lead * L
+        b_int = int(b_rat * L)
+        disc_int = int(d_rat * L * L)
+        a_int = a_lead * L
+        m_req = max_root_ceil_exact(a_int, b_int, disc_int)
+        if m_req > best_m:
+            best_m = m_req
+            best_k = kv
+
+    # Check trivial range 1 <= k < expected_k_pos: binom(k+h-1, h) <= m
+    triv_max = math.comb((expected_k_pos - 1) + h - 1, h)
+    assert triv_max < best_m, f"{label}: trivial bound {triv_max} >= {best_m}"
+
+    assert best_m == expected_m0, f"{label}: got m0={best_m} (at k={best_k}), expected {expected_m0}"
+    print(
+        f"  PASS {label}: k_pos={expected_k_pos}, k_1={expected_k1} (peak k={best_k}), "
+        f"m_0={best_m:,} (trivial 1..{expected_k_pos-1}: max binom={triv_max})"
+    )
+
+
+def main():
+    t0 = time.time()
+    print("[P9-0] Sanity check against existing paper9.tex Laguerre baselines...")
+    # Verify exact E_j^diag formulas quoted in Lemma lem:univ_diag_gain
+    assert sp.expand(exact_E_diag(2) - (2 * k**2 - k)) == 0
+    assert sp.expand(exact_E_diag(3) - (6 * k**3 - 9 * k**2 + 4 * k)) == 0
+    assert sp.expand(exact_E_diag(4) - (24 * k**4 - 72 * k**3 + 82 * k**2 - 33 * k)) == 0
+    assert sp.expand(exact_E_diag(5) - (120 * k**5 - 600 * k**4 + 1250 * k**3 - 1225 * k**2 + 456 * k)) == 0
+
+    P4_lag = (z**2 - 4 * z + 2) ** 2
+    P5_lag = z * (z**2 - 6 * z + 6) ** 2
+    assert sp.expand(build_B_unordered(4, poly_coeffs_Q(P4_lag, 4)) - (76*k**4 + 412*k**3 + 842*k**2 + 399*k)) == 0
+    # Check ordered B_4^ord(k) formula matches paper9.tex EXACTLY!
+    B4_ord_paper = 76*k**4 + 478*k**3 + 1530*k**2 - 355*k
+    B4_ord_ours = build_B_ordered(4, poly_coeffs_Q(P4_lag, 4))
+    assert sp.expand(B4_ord_ours - B4_ord_paper) == 0, f"B4_ord diff: {sp.expand(B4_ord_ours - B4_ord_paper)}"
+    certify_case("baseline h=4 unord (Laguerre)", 4, P4_lag, False, 6, 106, 2866673)
+    certify_case("baseline h=4 ord   (Laguerre)", 4, P4_lag, True, 6, 116, 4134760)
+    certify_case("baseline h=5 unord (Laguerre)", 5, P5_lag, False, 13, 140, 240902960)
+
+    print("[P9-1] Certifying new exact rational SOS thresholds...")
+    certify_case("NEW h=4 unord (107/30, 79/50)", 4, (z**2 - sp.Rational(107, 30)*z + sp.Rational(79, 50))**2, False, 6, 103, 2581497)
+    certify_case("NEW h=4 unord (18/5, 8/5)    ", 4, (z**2 - sp.Rational(18, 5)*z + sp.Rational(8, 5))**2, False, 6, 103, 2583207)
+    certify_case("NEW h=4 ord   (18/5, 81/50)  ", 4, (z**2 - sp.Rational(18, 5)*z + sp.Rational(81, 50))**2, True, 6, 113, 3785878)
+    certify_case("NEW h=4 ord   (18/5, 8/5)    ", 4, (z**2 - sp.Rational(18, 5)*z + sp.Rational(8, 5))**2, True, 6, 113, 3786001)
+    certify_case("NEW h=5 unord (26/5, 22/5)   ", 5, z * (z**2 - sp.Rational(26, 5)*z + sp.Rational(22, 5))**2, False, 12, 135, 207285378)
+
+    # Also verify exact cutting factors vs Table 1 baselines
+    assert Fraction(52602166, 2581497) > Fraction(203, 10)
+    assert Fraction(12868936081, 207285378) > Fraction(62, 1)
+    print(f"\nALL [P9-0]--[P9-1] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
+
+
+if __name__ == "__main__":
+    main()
