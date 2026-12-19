@@ -3812,10 +3812,12 @@ $\ge \frac{h}{2} - O(\log h)$ bits.
 We now formalize the exact structural boundaries separating the unconditional
 theorems of Sections~\ref{sec:gram_scale}--\ref{sec:barriers_lasserre_holographic}
 from a complete deterministic closure of Regime~II ($1 \le R_{h,A} \le 4$).
-All symbolic identities, exact rational constants, and $60$-dps interval
+All symbolic identities, exact rational constants, and $55$--$60$-dps interval
 enclosures in this section are independently certified without \texttt{float64}
 arithmetic in \texttt{Erdos28/certificates/verify\_paper12\_closure.py}
-(\texttt{[V1]}--\texttt{[V3]}).
+(\texttt{[V1]}--\texttt{[V3]}) and
+\texttt{Erdos28/certificates/verify\_paper12\_kashin\_iv.py}
+(\texttt{[K1]}--\texttt{[K4]}).
 
 \begin{proposition}[Tomographic Ceiling--Floor Obstructions]
 \label{prop:tomographic_ceiling_floor_obstructions}
@@ -4091,6 +4093,124 @@ identically; since $D(0) = \frac{1}{K_0}\sum_n B(n)^2 - 2 \ge \frac{\sqrt{2K_0 N
 we obtain $\E[\tilde Y^4] \ge D(0)^4 / N = 4\varepsilon_h^2 N$.
 \end{proof}
 
+\begin{proposition}[Kashin--Cram\'er Rigidity of Sparse Subspaces and Exponential Rarity of Corner~3]
+\label{prop:kashin_gordon_shell_rigidity}
+Let $N \ge 3$ be divisible by $3$, let $1 \le M < N$ with $\delta := M/N \in (0, 1)$,
+and let $V \subset \R^N$ be a Haar-random $M$-dimensional subspace with orthogonal
+projection $P_V$. Define the balanced Boolean family
+$\mathcal{B}_N := \{Y \in \{-1, +2\}^N : \sum_{n=1}^N Y_n = 0\}$
+($|\mathcal{B}_N| = \binom{N}{N/3} \le e^{H_2(1/3)N}$, where
+$H_2(1/3) = \ln 3 - \frac{2}{3}\ln 2$) and the exact Beta--Cram\'er rate
+\[
+  \Psi_{\mathrm{Beta}}(\delta, \rho)
+  \;:=\; \frac{1}{2}\left[
+           \delta \ln\frac{\delta}{\rho}
+           + (1 - \delta)\ln\frac{1 - \delta}{1 - \rho}
+         \right]
+  \qquad (0 < \delta < \rho < 1).
+\]
+All numerical constants below are certified in $55$-dps interval arithmetic
+(\texttt{[K1]}--\texttt{[K4]} in \texttt{Erdos28/certificates/verify\_paper12\_kashin\_iv.py}):
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Non-asymptotic Boolean projection ceiling: $\ge 28\%$ energy deficit.)}
+  For every $\rho \in (\delta, 1)$,
+  \[
+    \mathbb{P}\!\left(\max_{Y \in \mathcal{B}_N} \frac{\|P_V Y\|_2^2}{\|Y\|_2^2} \ge \rho\right)
+    \;\le\; \exp\!\Bigl(-N\bigl(\Psi_{\mathrm{Beta}}(\delta, \rho) - H_2(1/3)\bigr)\Bigr).
+  \]
+  Let $\rho_*(\delta) \in (\delta, 1)$ be the unique root of
+  $\Psi_{\mathrm{Beta}}(\delta, \rho) = H_2(1/3)$. As $\delta \to 0^+$,
+  \[
+    \lim_{\delta \to 0^+} \rho_*(\delta)
+    \;=\; 1 - \frac{2^{4/3}}{9}
+    \;\in\; [0.72001754446,\, 0.72001754447],
+  \]
+  forcing an energy deficit $1 - \rho_*(\delta) \ge \frac{2^{4/3}}{9} > 0.279982$
+  (and explicitly $\rho_*(0.01) < 0.7380$, $\rho_*(0.05) < 0.7849$,
+  $\rho_*(0.10) < 0.8271$, $\rho_*(0.20) < 0.8878$), in sharp contrast with the
+  $1 - O(h^{-2})$ concentration required by Theorem~\ref{thm:bilateral_shell_entropy}
+  in Regime~II.
+\item[\textup{(b)}] \emph{(Universal Kashin $\ell_1/\ell_2$ exclusion of near-Boolean vectors for $\delta < 0.05097$.)}
+  For $Z \sim \mathcal{N}(0, 1)$, put
+  $I_1(\gamma) := \sup_{a, b > 0}\bigl[a\gamma - b - \ln\E[e^{a|Z| - b Z^2}]\bigr]$.
+  Every $Y \in \mathcal{B}_N$ satisfies $\|Y\|_1 / (\sqrt{N}\|Y\|_2) = \frac{2\sqrt{2}}{3}$,
+  with $I_1(2\sqrt{2}/3) \ge 0.40795598$. Whenever
+  $\delta < \delta_{\mathrm{Bool}} := 0.05097231$ (in particular, $\delta = e^{-h}$
+  for every $h \ge 3$), with probability $1 - e^{-\Omega_\delta(N)}$ every
+  nonzero $g \in V$ satisfies
+  $\|g\|_1 / (\sqrt{N}\|g\|_2) < \frac{2\sqrt{2}}{3} - \frac{1}{100}$, so no
+  vector in $V$ approximates any $Y \in \mathcal{B}_N$ within relative $L^2$-error
+  $\le \frac{1}{100}$.
+\item[\textup{(c)}] \emph{(Universal $L^4/L^2 > \frac{3}{2}$ kurtosis floor without Booleanity or flatness, $\delta < e^{-8}$.)}
+  For every nonzero $g \in \R^N$, H\"older's inequality yields
+  $\|g\|_4^4 / (N^{-1}\|g\|_2^4) \ge (\sqrt{N}\|g\|_2 / \|g\|_1)^2$. Since
+  $I_1(\sqrt{2/3}) \ge 0.00403891$, whenever $\delta < \delta_{L^4} := 0.00043307$
+  (in particular, $\delta = e^{-h}$ for every $h \ge 8$), with probability
+  $1 - e^{-\Omega_\delta(N)}$ \emph{every} nonzero vector $g \in V$ (with
+  arbitrary amplitude profile and phases) satisfies
+  \[
+    \frac{\E[g^4]}{\E[g^2]^2}
+    \;:=\; \frac{N\|g\|_4^4}{\|g\|_2^4}
+    \;>\; \frac{3}{2}
+    \;=\; \frac{\E[Y^4]}{\E[Y^2]^2} \qquad (Y \in \mathcal{B}_N).
+  \]
+  (Directly on $S^{N-1}$, the point-wise quartic Cram\'er rate at kurtosis
+  $\frac{3}{2}$ is $I_4(3/2) := \sup_{a,b > 0}[- \frac{3}{2} a + b - \ln\E[e^{-a Z^4 + b Z^2}]] \ge 0.276355$.)
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(a), fix $Y \in \mathcal{B}_N$ and put $u := Y / \|Y\|_2 \in S^{N-1}$. Because
+$V$ is Haar-random of dimension $M$, $\|P_V u\|_2^2 \sim \operatorname{Beta}(\frac{M}{2}, \frac{N-M}{2}) \stackrel{d}{=} X / (X + W)$
+with independent $X \sim \chi^2_M$ and $W \sim \chi^2_{N-M}$. For any $\rho \in (\delta, 1)$,
+setting $t := \frac{\rho - \delta}{2\rho(1-\rho)} > 0$ gives
+$1 - 2t(1-\rho) = \delta/\rho > 0$ and $1 + 2t\rho = (1-\delta)/(1-\rho)$, so
+Markov's inequality yields
+\[
+  \mathbb{P}\bigl(\|P_V u\|_2^2 \ge \rho\bigr)
+  \;=\; \mathbb{P}\bigl((1-\rho)X - \rho W \ge 0\bigr)
+  \;\le\; \E\bigl[e^{t(1-\rho)X}\bigr]\E\bigl[e^{-t\rho W}\bigr]
+  \;=\; e^{-N\Psi_{\mathrm{Beta}}(\delta,\rho)}.
+\]
+Summing over $|\mathcal{B}_N| = \binom{N}{N/3} \le e^{H_2(1/3)N}$ proves~(a).
+Since $\lim_{\delta\to 0^+}\Psi_{\mathrm{Beta}}(\delta, \rho) = -\frac{1}{2}\ln(1-\rho)$,
+equating to $H_2(1/3)$ gives $1 - \rho_0 = e^{-2 H_2(1/3)} = 2^{4/3}/9$, and
+\texttt{[K1]} certifies the finite-$\delta$ bounds.
+
+For~(b) and~(c), represent a Haar-uniform vector $u_0 \in S^{N-1}$ as
+$u_0 = Z / \|Z\|_2$ with $Z \sim \mathcal{N}(0, I_N)$ independent of $\|Z\|_2$.
+For any $\eta \in (0, 1)$ and $a, b > 0$, independence gives
+\[
+  \mathbb{P}\!\left(\frac{\|u_0\|_1}{\sqrt{N}} \ge \gamma\right)
+  \mathbb{P}\!\left(\Bigl|\frac{\|Z\|_2^2}{N} - 1\Bigr| \le \eta\right)
+  \;\le\; \mathbb{P}\!\left(\|Z\|_1 \ge \gamma\sqrt{1-\eta}\,N,\; \|Z\|_2^2 \le (1+\eta)N\right)
+  \;\le\; \exp\!\Bigl(-N\bigl[a\gamma\sqrt{1-\eta} - b(1+\eta) - \ln\E[e^{a|Z|-b Z^2}]\bigr]\Bigr).
+\]
+Since $\mathbb{P}(|\|Z\|_2^2/N - 1| \le \eta) = 1 - o_N(1)$ for every fixed $\eta > 0$,
+taking $\eta \to 0^+$ yields $\mathbb{P}(\|u_0\|_1/\sqrt{N} \ge \gamma) \le e^{-N(I_1(\gamma) - o(1))}$,
+where $\E[e^{a|Z|-b Z^2}] = (2c)^{-1/2} e^{u^2}\operatorname{erfc}(-u)$ with
+$c := b + \frac{1}{2}$ and $u := a/(2\sqrt{c})$. Now let $\mathcal{N}_\varepsilon$
+be a minimal $\varepsilon$-net of the unit sphere $S(V)$ ($|\mathcal{N}_\varepsilon| \le (1 + 2/\varepsilon)^{\delta N}$).
+Because $u \mapsto \|u\|_1 / \sqrt{N}$ is $1$-Lipschitz in the Euclidean norm
+($|\|u\|_1 - \|u_0\|_1|/\sqrt{N} \le \|u - u_0\|_1/\sqrt{N} \le \|u - u_0\|_2$),
+a union bound over $\mathcal{N}_\varepsilon$ shows that whenever
+$\delta \ln(1 + 2/\varepsilon) < I_1(\gamma - \varepsilon)$, one has
+$\max_{u \in S(V)} \|u\|_1/\sqrt{N} < \gamma$ with probability
+$1 - e^{-\Omega(N)}$. For~(b), if $g \in V$ satisfies
+$\|g - Y\|_2 \le \frac{1}{100}\|Y\|_2$ ($Y \in \mathcal{B}_N$), then
+$u := g / \|g\|_2$ satisfies $\|u\|_1/\sqrt{N} \ge \frac{2\sqrt{2}}{3} - \frac{1}{100}$;
+taking $\varepsilon = \frac{1}{100}$ and $(a, b) = (\frac{571}{100}, \frac{264}{100})$
+certifies $\delta_{\mathrm{Bool}} = 0.05097231 > e^{-3}$ (\texttt{[K2]}).
+For~(c), Cauchy--Schwarz on $\sum g_n^2 = \sum |g_n|^{2/3}|g_n|^{4/3}$ yields
+$\|g\|_2^2 \le \|g\|_1^{2/3}\|g\|_4^{4/3}$, i.e.\ $N\|g\|_4^4/\|g\|_2^4 \ge (\sqrt{N}\|g\|_2/\|g\|_1)^2$.
+Hence $\max_{u \in S(V)} \|u\|_1/\sqrt{N} < \sqrt{2/3}$ forces
+$\E[g^4]/\E[g^2]^2 > \frac{3}{2}$ for all $g \in V \setminus \{0\}$; taking
+$\varepsilon = \frac{3}{1000}$ and $(a, b) = (\frac{39}{100}, \frac{16}{100})$
+certifies $\delta_{L^4} = 0.00043307 > e^{-8}$ (\texttt{[K3]}). The direct quartic
+bound $I_4(3/2) \ge 0.276355$ follows identically from independence of $u_0$ and
+$\|Z\|_2$ at $(a, b) = (\frac{21}{25}, \frac{253}{100})$ (\texttt{[K4]}).
+\end{proof}
+
 \begin{remark}[Synthesis: The Three-Corner Triangle of Regime~II]
 \label{rem:three_corner_triangle}
 Propositions~\ref{prop:tomographic_ceiling_floor_obstructions}--\ref{prop:stein_cayley_s1_lasserre},
@@ -4110,6 +4230,17 @@ mechanism coupling the degree-$4h$ quadratic fixed-point equation
 directly to the sparse $\{0, 1\}$-positivity of $f_A(\theta) = \sum_{a \in A} e(a\theta)$
 ($|A| = (2h!N)^{1/h}$), without relaxing either to moduli $|f_A|$ (linear $N$-blowup),
 to fixed-degree SOS (degree $\ge \frac{17}{3}h$), or to marginal thinning laws.
+
+Furthermore, Proposition~\ref{prop:kashin_gordon_shell_rigidity} sharpens the
+structural role of Corner~3: generic subspaces $V$ of thin-shell dimension
+$e^{-h} N$ forbid both $1 - O(h^{-2})$ Boolean $\{-1, +2\}$ concentration
+(enforcing a $\ge 28\%$ energy deficit, $1 - 2^{4/3}/9 \approx 0.7200$) and any
+vector of kurtosis $\le \frac{3}{2}$ (already for $h \ge 8$). Thus any genuine
+Regime~II basis $A$ must produce a peak shell $\mathcal{S}_h(A)$ belonging to an
+exponentially rare ($e^{-\Omega(N)}$) arithmetic subset of spectral subspaces
+that violates the generic Kashin $\ell_1/\ell_2$ property, reducing the
+deterministic closure of Corner~3 to certifying explicit Kashin / Fourier-RIP
+anti-concentration on $V_{\mathcal{S}_h(A)}$.
 \end{remark}
 
 \begin{table}[tbp]
