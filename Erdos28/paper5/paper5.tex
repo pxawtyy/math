@@ -1241,9 +1241,10 @@ branch-and-bound with greedy proper-coloring bounds in
 arithmetic) certifies $\alpha(\Gamma_{m,p}) < k$ (for instance, at
 $(331, 31)$ one has $d = 3$, $k = 40$, and $\alpha(\Gamma_{331,31}) < 40$).
 For the remaining $11$ pairs, let $\mathcal{C}$ be a finite collection of
-induced subgraphs of $\Gamma_{m,p}$, each isomorphic to a clique $K_1, K_2, K_3$
-(capacity $\kappa(C) := 1$) or a $5$-cycle $C_5$ (capacity $\kappa(C) := 2$,
-since $\alpha(C_5) = 2$), carrying positive integer weights $w_C$ and an
+subgraphs of $\Gamma_{m,p}$, each isomorphic to a clique $K_1, K_2, K_3$
+(capacity $\kappa(C) := 1$) or a $5$-cycle $C_5$, not necessarily induced
+(capacity $\kappa(C) := \alpha(C_5) = 2$; additional chords can only lower
+$|I \cap C|$), carrying positive integer weights $w_C$ and an
 integer denominator $D \ge 1$ such that $\sum_{C \in \mathcal{C} : v \in C} w_C \ge D$
 for every vertex $v \in V(\Gamma_{m,p})$. Then any independent set
 $I \subseteq V(\Gamma_{m,p})$ satisfies $|I \cap C| \le \kappa(C)$ for all
