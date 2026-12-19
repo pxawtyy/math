@@ -5883,6 +5883,211 @@ Let $M = 5$ and $R(x) = \frac{c}{1-x} + P(x)$ as in~\eqref{eq:R}.
 \end{enumerate}
 \end{corollary}
 
+\begin{theorem}[Hypertranscendence for odd primes with weight-$(M-2)$ masks]
+\label{thm:odd_prime_weight_M_minus_2_hypertrans}
+Let $M \ge 5$ be an odd prime, let $p \nmid 2M$ be prime, let
+$\varepsilon \in k^M$ be any mask of weight $w = M - 2$ (two zero entries and
+$M - 2$ nonzero entries in $k^\times$), and let $R(x) = \frac{c}{1-x} + P(x)$
+as in~\eqref{eq:R}. Put $E_0 := k(x)(f(\omega^r x) : r \bmod M)$.
+\begin{enumerate}
+\item[\rm(i)] \emph{(Conditional reduction for every odd prime $M \ge 5$):}
+  If $\operatorname{tr.deg}_{k(x)} E_0 = M - 2$, then
+  $\{D^{[m]}\mathbf{W}_0 : m \ge 0\}$ are algebraically independent over $k(x)$;
+  in particular, $f(x)$ is Hasse--Schmidt hypertranscendental over $k(x)$, and
+  every lift $F_A(z) \in \mathbb{Z}[[z]]$ is differentially hypertranscendental
+  over $\mathbb{C}(z)$.
+\item[\rm(ii)] \emph{(Unconditional infinite family):}
+  Whenever $\operatorname{ord}_M(2) = M - 1$ (e.g.\ $M = 5, 11, 13, 19, 29, 37,
+  53, 59, 61, \dots$), one has $\operatorname{tr.deg}_{k(x)} E_0 = M - 2$
+  unconditionally, so every solution $f(x) \in k[[x]]$ of~\eqref{eq:main} is
+  Hasse--Schmidt hypertranscendental over $k(x)$ for every weight-$(M-2)$ mask
+  $\varepsilon \in k^M$ and every $p \nmid 2M$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The case $M = 5$ is Theorem~\ref{thm:m5_weight3_hypertrans}; assume $M \ge 7$.
+Because $\mathrm{AGL}_1(\mathbb{F}_M)$ acts $2$-transitively on $\mathbb{F}_M$
+and preserves both the five-type section structure and the common simple pole
+$c/(1 - x^M)$ of all $R_v(x)$ at $x = 1$, we may assume the two zeros of
+$\varepsilon$ lie at $S^c := \{+1, -1\}$, so $S := \mathbb{F}_M \setminus \{\pm 1\}$
+has size $w := M - 2 \ge 5$, and $3, -3 \in S$. The complete intersection
+$\mathcal{X}_w \subset \mathbb{P}^M_L$ of dimension $w \ge 5$ is cut out by
+\[
+  q_2 := F_1^2 + 2 F_3 F_{-1} - A = 0, \qquad
+  q_{-2} := F_{-1}^2 + 2 F_{-3} F_1 - B = 0,
+\]
+where $A := R_2(x) - A_{\mathrm{hom}}(\mathbf{W}_0)$,
+$B := R_{-2}(x) - B_{\mathrm{hom}}(\mathbf{W}_0)$, and
+$A_{\mathrm{hom}} := \sum_{a,b \in S,\, a+b \equiv 2} F_a F_b$,
+$B_{\mathrm{hom}} := \sum_{a,b \in S,\, a+b \equiv -2} F_a F_b$.
+By Lefschetz ($\dim \mathcal{X}_w \ge 5$), $\operatorname{Pic}(\mathcal{X}_w) =
+\mathbb{Z}\cdot\mathcal{O}_{\mathcal{X}_w}(1)$ and $L[\mathcal{X}_w]$ is a UFD.
+The $2\times 2$ Jacobian of $\frac{1}{2}(q_2, q_{-2})$ with respect to
+$(F_1, F_{-1})$ is
+$J_2 = \begin{psmallmatrix} F_1 & F_3 \\ F_{-3} & F_{-1} \end{psmallmatrix}$,
+with determinant $\Delta := F_1 F_{-1} - F_3 F_{-3}$.
+
+\emph{Step 1 (Unconditional $\operatorname{tr.deg}_{k(x)} E_0 = M - 2$ when $\operatorname{ord}_M(2) = M - 1$).}
+Steps~1--4 of Theorem~\ref{thm:m5_all_trdeg_and_tower} apply verbatim to
+$S^c = \{\pm 1\}$ ($\Lambda_0 \cap \mathcal{X}_{w,\infty} = \{c_1^2 = c_{-1}^2 = 0\} = \emptyset$),
+ruling out $r = 0$ and Case~(a). For Case~(b), it suffices to verify that
+$\pi_{0,\infty}$ is unramified along $Z_0 = \{y_0 = 0\} \cap \mathcal{X}_{w,\infty}$,
+i.e.\ that $\Delta|_{y_0=0}$ does not vanish identically on $Z_0$. Expanding in
+Fourier coordinates $y_1, \dots, y_{M-1}$ (with $y_0 = 0$), the diagonal terms
+cancel identically ($1 - 1 = 0$):
+\[
+  M^2\,\Delta|_{y_0=0}
+  \;=\; \sum_{1 \le j < k \le M-1}
+        \bigl(\omega^{k-j} + \omega^{j-k} - \omega^{3(k-j)} - \omega^{3(j-k)}\bigr)\, y_j y_k.
+\]
+Since $Z_0$ is cut out by purely diagonal quadrics in $y_j^2$ (hence invariant
+under all sign flips $y_j \mapsto \pm y_j$) and the $y_1 y_2$-coefficient equals
+$-(\omega - \omega^{-1})(\omega^2 - \omega^{-2}) \ne 0$ ($p \nmid 2M$),
+$\Delta|_{y_0=0}$ does not vanish identically on $Z_0$. Thus $\pi_{0,\infty}$
+is unramified along $Z_0$, ruling out Case~(b) and proving~(ii) from~(i).
+
+\emph{Step 2 (Exact degree-$4$ tower and $V_4$-transitivity descent).}
+Assume $\operatorname{tr.deg}_L K_0 = w$ ($K_0 := L(\mathbf{W}_0)$). Eliminating
+$F_{-1} = (A - F_1^2)/(2 F_3)$ gives the minimal quartic
+$Q(F_1) = (A - F_1^2)^2 + 4 F_3^2(2 F_{-3} F_1 - B) = 0$. Specializing to
+$F_3 = 1$ and $F_u = 0$ for $u \in S \setminus \{3, -3\}$ yields
+$A_{\mathrm{hom}} = B_{\mathrm{hom}} = 0$ (as $0, \pm 6 \not\equiv \pm 2 \pmod M$
+for prime $M \ge 7$), leaving $A = R_2$ and $B = R_{-2}$ independent of $F_{-3}$.
+Hence $Q(F_1)$ is linear in $F_{-3}$ with nonzero constant term
+$R_2^2 - 4 R_{-2}$ at $x = 1$ (irreducible over $L(F_{-3})$), and its cubic
+resolvent $(y + 2 R_2)(y^2 - 4 R_2^2 + 16 R_{-2}) - 64 F_{-3}^2 = 0$ defines a
+smooth genus-$1$ curve over $L$ (irreducible over $L(F_{-3})$). Thus
+$\operatorname{Gal}(\widehat{K_1}/K_0) \in \{A_4, S_4\}$. At $x = \zeta$ of
+exact order $2^n$, $K_n / L(\mathbf{W}_n)$ is unramified above $v_\zeta$,
+whereas $Q_n(F_{1,n}) = 0$ has Puiseux roots
+$\pm\sqrt{c}\,t^{-1/2} \pm F_{3,n} + O(\sqrt{t})$ ($t := 1 - x^{M 2^n}$),
+producing an inertia double transposition $(12)(34) \in V_4$. Its conjugacy
+class in $A_4$ or $S_4$ is the full transitive group $V_4$, forcing
+$[K_{n+1} : K_n] = 4$ and $\sigma(K_n) \cap K_n = \sigma(K_{n-1})$ for all
+$n \ge 1$.
+
+\emph{Step 3 (Pl\"ucker descent $(P_k)$ and exterior powers).}
+Differentiation gives $\sigma(\mathbf{Y}_m) = \alpha_m A_1 \mathbf{Y}_m + \mathbf{Q}_m$
+with $A_1 = -\frac{1}{x} E^{-1} M_J$, $\det(\Delta M_J) = \pm \Delta^{w-1}\prod_{j=0}^{M-1} y_j$,
+and $\Delta^{w-2} \mid \operatorname{adj}(\Delta M_J)$ (since $\Delta M_J \bmod \Delta$
+has rank $1$). In the adjugate equation of $(P_k)$ over the UFD $L[\mathcal{X}_w]$,
+restricting $\mathbf{W}_0$ to $\{F_u = 0 : u \notin \{0, 3\}\}$ forces
+$A_{\mathrm{hom}} = B_{\mathrm{hom}} = 0$ and $F_1 = F_{-1} = 0$ on all four
+branches, whence $N_{K_1/K_0}(y_j)|_{F_u=0\,(u\notin\{0,3\})} = (F_0 + \omega^{3j} F_3)^4$.
+Because $\omega^{3j}$ ($j \bmod M$) are pairwise distinct ($\gcd(3, M) = 1$),
+the $M$ quartics $N_{K_1/K_0}(y_j)$ are pairwise distinct; moreover at the
+point $\mathbf{P}_3$ ($F_3 = 1$, all other $F_u = 0$), which lies on
+$\{\Delta = 0\} \cap \mathcal{X}_{w,\infty}$, one has
+$N_{K_1/K_0}(y_0)(\mathbf{P}_3) = 1 \ne 0$. Hence no $y_j$ can divide
+$\pi_0^*(P_0)$ for any $p \nmid 2M$. All factors of $P_0, Q_0$ in
+$L[\mathcal{X}_w]$ therefore divide $\Delta$, forcing $Q_0 = 1$,
+$c_\Delta := \operatorname{ord}_\Delta(P_0) > 0$, and
+$(w - 1)S_{\mathrm{tot}} \ge (c_\Delta + S_{\mathrm{tot}}) + (w - 2)S_{\mathrm{tot}}$,
+contradicting $c_\Delta > 0$. The same holds for $\Lambda^s(A_{1,\infty}^{(r)})$
+($1 \le s \le w - 1$, using $sr + (w - s - 1)r = (w - 1)r$).
+
+\emph{Step 4 (Inhomogeneous $(U_1)$: $\deg Z_* \ge 3$, $q = p^e > 1$, and Euler uniqueness).}
+To show $\deg Z_* \ge 3$ for $Z_* := \pi_1(\{\Delta = 0\})$, suppose a nonzero
+homogeneous quadric $G(\mathbf{W}_1)$ vanishes on $\pi_{1,\infty}(\{\Delta = 0\} \cap \mathcal{X}_{w,\infty})$.
+Every basis point $\mathbf{P}_u$ ($F_u = 1$, other $F_v = 0$; $u \in S$) lies
+on $\{\Delta = 0\} \cap \mathcal{X}_{w,\infty}$ and maps to $\mathbf{e}_u \in \mathbb{P}^{w-1}$,
+so $G(\mathbf{W}_1) = \sum_{u < v} \gamma_{u,v} W_{1,u} W_{1,v}$ is purely
+off-diagonal. For any pair $\{u, v\} \subset S$ with $u + v \not\equiv \pm 2$
+and $\{u, v\} \ne \{3, -3\}$, the line $\{F_u = s, F_v = t, F_k = 0\}$ lies in
+$\{\Delta = 0\} \cap \mathcal{X}_{w,\infty}$ and maps to
+$(W_{1,u}, W_{1,v}, W_{1,(u+v)/2}) \propto (s^2, t^2, 2st)$, whose $s^2 t^2$,
+$s^3 t$, and $st^3$ coefficients force $\gamma_{u,v} = \gamma_{u,(u+v)/2} = \gamma_{v,(u+v)/2} = 0$.
+For any excluded pair $\{a, b\}$ (either $\{3, -3\}$ or $a + b \equiv \pm 2$),
+at least one of $v := 2b - a$ or $v' := 2a - b$ lies in $S$ with
+$\{a, v\} \ne \{3, -3\}$ (and $a + v = 2b \not\equiv \pm 2$), killing
+$\gamma_{a,b}$ via the $s^3 t$ coefficient; hence $G \equiv 0$ and
+$\deg Z_* \ge 3$. Discarding $\{\Delta = 0\}$ from
+$\pi_1^*(\operatorname{div}_0 Q(x^2,\cdot)) \le \pi_0^*(\operatorname{div}_0 Q(x,\cdot)) + q\{\Delta = 0\}$
+gives $b(\deg Z_* - 2) + \deg Q_1 \le 0$, forcing $Q \in L^\times$ and
+$\mathbf{g} \in L[\mathbf{W}_0]^w$ of exact degree $q$.
+
+If $\mathbf{g}_{\mathrm{top}} \notin L[\mathbf{W}_0^q]^w$, minimal $r = p^a < q$
+with $H := (D_{W_b}^{[r]} g_{\mathrm{top}, u}) \not\equiv 0$ violates Step~3
+if $1 \le \operatorname{rank} H < w$, while if $\operatorname{rank} H = w$
+then $h_1 := (\det H)/\prod_{j=0}^{M-1} L_j^{(q-r)/2}$ has
+$2\deg h_1 = (M - 3)(q - r)$, whereas the $(\pm 1)^M$-sign-flip orbits of
+$\{L_j(C\mathbf{y}) = 0\}$ contribute degree $\ge M(q - r) > (M - 3)(q - r)$
+(as $2 \le |\operatorname{supp}(\widehat{\varepsilon})| \le M$ and $M$ is prime),
+contradiction. Hence $\mathbf{g}_{\mathrm{top}} = C \mathbf{W}_0^{(q)}$.
+
+Putting $C_0 := x C^{(1/q)}$ and $D_{u,v} := (\varepsilon_u/\varepsilon_v)(C_0)_{u,v}$,
+restrict the Euler identity $\Delta D \mathbf{W}_{1,\mathrm{num}} = (\Delta M_J) C_0 \mathbf{W}_0$
+to $Y_0 := \{F_1 = F_{-1} = 0\} \cap \mathcal{X}_{w,\infty}$, where
+$\Delta|_{Y_0} = -F_3 F_{-3}$, $F_3$ does not appear in $A_{\mathrm{hom}}$,
+and $F_{-3}$ does not appear in $B_{\mathrm{hom}}$. Writing
+$L_\pm(C_0\mathbf{W}) := \sum_{b \in S} F_{\pm 2 - b}(C_0\mathbf{W})_b$,
+setting $F_3 = 0$ and $F_{-3} = 0$ forces
+$L_+(C_0\mathbf{W}) = \alpha_+ A_{\mathrm{hom}} + \beta_+ B_{\mathrm{hom}} + F_3 \ell_+(\mathbf{W})$
+and
+$L_-(C_0\mathbf{W}) = \alpha_- A_{\mathrm{hom}} + \beta_- B_{\mathrm{hom}} + F_{-3} \ell_-(\mathbf{W})$.
+Dividing the $Y_0$-equation by $F_3 F_{-3}$ yields:
+\begin{itemize}
+\item From pure squares $F_a^2$ ($a \in S$, absent from $A_{\mathrm{hom}}, B_{\mathrm{hom}}$):
+  $c_{2-a,a} = 0$ ($a \in S \setminus \{3\}$), $c_{-2-a,a} = 0$ ($a \in S \setminus \{-3\}$),
+  and $D_{u,a} = c_{2u-a,a}$ whenever $a \in S \setminus \{2u \pm 1\}$.
+\item From $F_a F_b$ ($a + b \not\equiv \pm 2$): reflections
+  $c_{x,y} = -c_{2-y,2-x}$ ($x, y \in S \setminus \{3, -1\}$) and
+  $c_{x,y} = -c_{-2-y,-2-x}$ ($x, y \in S \setminus \{-3, 1\}$), plus the
+  $3$-term identity $c_{2u-a,c} + c_{2u-c,a} = 2 c_{2u-b,b}$ whenever
+  $a + c \equiv 2b \not\equiv \pm 2$ and $a, b, c \notin \{2u \pm 1\}$.
+\item \emph{Off-diagonals $d := x - y \notin \{0, \pm 4\}$:}
+  In the centered coordinate $v := y + d/2 \in \mathbb{F}_M$, the reflections
+  $R_\pm(v) = \pm 2 - v$ form a single linear path $P_M$ from $v = +1$
+  ($z_0 = 1 - d/2$, where $c_{z_0+d,z_0} = 0$) to $v = -1$ ($z_1 = -1 - d/2$,
+  where $c_{z_1+d,z_1} = 0$) with midpoint $v = 0$ ($b_* = -d/2$). The four
+  omitted values $y \in \{\pm 1, \pm 1 - d\}$ form two adjacent pairs
+  $\{\frac{d}{2}+1, 1-\frac{d}{2}\}$ (joined by $R_+$) and
+  $\{\frac{d}{2}-1, -1-\frac{d}{2}\}$ (joined by $R_-$) on $P_M$, and the
+  exclusions $y = \pm 3$ are incident to those same omitted vertices
+  ($R_\pm(\pm 3 + d/2) = \mp 1 - d/2$), creating no additional cuts. Hence
+  $P_M \setminus \{\text{omitted}\}$ has at most one middle component, which
+  is empty when $d = \pm 2$ and contains $v = 0$ ($b_* = -d/2$) when
+  $d \notin \{0, \pm 2, \pm 4\}$; in the latter case the $3$-term identity at
+  $(a, c, b, u) = (z_0, z_1, b_*, 0)$ gives $c_{b_*+d, b_*} = \frac{1}{2}(0 + 0) = 0$,
+  killing the entire middle component. Thus $c_{x,y} = 0$ for all
+  $x - y \notin \{0, \pm 4\}$.
+\item \emph{Off-diagonals $d = \pm 4$:}
+  From $F_a F_{-2-a}$ in $L_+$ and $F_a F_{2-a}$ in $L_-$, one has
+  $c_{y+4,y} = \beta_+$ and $c_{y-4,y} = \alpha_-$ identically. At
+  $(u, a) = (2, 0)$ (so $u - a = 2 \notin \{0, \pm 4\}$ for prime $M \ge 7$),
+  $c_{2,0} = 0$ forces $\beta_+ = c_{4,0} = D_{2,0} = (\varepsilon_2/\varepsilon_0)c_{2,0} = 0$,
+  and symmetrically at $(u, a) = (-2, 0)$, $\alpha_- = c_{-4,0} = D_{-2,0} = 0$.
+\item \emph{Diagonal $x = y$:}
+  From $L_+$ ($c_{a,a} + c_{2-a,2-a} = 2\alpha_+$) and the $3$-term identity at
+  $u = 0$ ($c_{a,a} + c_{-a,-a} = 2 c_{0,0}$), one obtains
+  $c_{x+2,x+2} - c_{x,x} = \eta := 2(\alpha_+ - c_{0,0})$ along the unbroken
+  step-$2$ chain $x_j := 1 + 2j \bmod M$ ($1 \le j \le M - 2$). Evaluating the
+  $3$-term identity at $(a, c, u) = (3, 5, 4)$ ($j_1 = 1$, $j_2 = 2$,
+  $j_3 = (M+3)/2$, all side conditions valid for every prime $M \ge 7$) yields
+  $M\eta = 0$, hence $\eta = 0$ ($p \nmid M$) and $C_0 = \kappa_0 I_w$.
+\end{itemize}
+Thus $\mathbf{g} = \kappa x^{-q}\mathbf{W}_0^{(q)}$ by matching degrees at
+$\mathcal{X}_{w,\infty}$. In row $u = 0$, the Euler residual equation reads
+$\Delta^q(R_0' - \frac{2\kappa^{1/q}}{x} R_0)^q =
+(F_{-1}^2 - F_1 F_{-3})^q(R_2' - \frac{2\kappa^{1/q}}{x} R_2)^q +
+(F_1^2 - F_{-1} F_3)^q(R_{-2}' - \frac{2\kappa^{1/q}}{x} R_{-2})^q$;
+restricting to $Y_0 = \{F_1 = F_{-1} = 0\}$ kills the right-hand side while
+$\Delta|_{Y_0} = -F_3 F_{-3} \ne 0$, forcing $R_0'(x) = \frac{2\kappa^{1/q}}{x} R_0(x)$,
+impossible at the simple pole $x = 1$.
+
+\emph{Step 5 (Inhomogeneous $(U_m)$ for all $m \ge 2$, $q = p^e \ge 1$).}
+Step~3 ($D = 0, S_1 \ge 1$) and Step~4 ($\operatorname{Pic}(\mathcal{X}_w) = \mathbb{Z}$)
+force $\mathbf{g} \in L[\mathbf{W}_0][\mathbf{Y}_1, \dots, \mathbf{Y}_{m-1}]^w$;
+any weight $W_{\max} > mq$ yields $S_1 \le q \implies W_{\max} \le (m-1)q < mq$.
+Evaluating the weight-$mq$ part along $Z_0 = \{y_0 = 0\} \cap \mathcal{X}_w$
+at $\mathbf{Y}_1 = \mathbf{Y}_{m-1} = \mathbf{1}$ (other $\mathbf{Y}_r = \mathbf{0}$)
+and multiplying on the left by $(\mathbf{1}^T E)^{(q)}$ gives
+$0 - 0 = (-c_m M^2/(2x)^m)^q \ne 0$ ($c_2 = 1$, $c_m = 2$ for $m \ge 3$),
+contradiction. Lemma~\ref{lem:vector_lucas} closes the induction
+$\operatorname{tr.deg}_{F_{m-1}} F_m = w$ for all $m \ge 1$.
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
@@ -5891,7 +6096,7 @@ Two questions from Table~\ref{tab:status} remain open:
 
 \begin{enumerate}
 \item \emph{Even periods $M=2m\ge14$ in Case~II.} While Theorem~\ref{thm:universal_sigma_closure} establishes universal $\sigma$-closure $E(y^2)\subseteq\overline{E(y)}$, Theorem~\ref{thm:r1} proves $\Sigma_{\mathrm{bad}}=\emptyset$ for all even $M$, Theorem~\ref{thm:P1-2primary} closes all $M=2^a$, Theorem~\ref{thm:m6_case2} closes $M=6$, and Theorems~\ref{thm:m9_filtered}, \ref{thm:m13}, \ref{thm:m11_vosper}, and Corollary~\ref{cor:m11_m13_all} close all binary masks for $4p>m+1$, safe primes, primes $m\le29$, and $m\in\{9,15,21,25,35,49\}$, proving $\sigma$-generation for general binary masks in the small-order regime $4p\le m+1$, $\operatorname{ord}_m(p)\le6$ (Remark~\ref{rem:singer_obstruction})---and upgrading $\sigma$-generation to full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ for even $M\ge4$---remains open. Notice that for arbitrary non-binary $\eps\in k^M$, $\sigma$-generation can genuinely fail: for $M=2m$ with $m$ odd and $\eps_n=\eta^n$ ($\eta\in\{\omega,-\omega\}$ as in Theorem~\ref{thm:a3_composite}), one has $\operatorname{tr.deg}_{k(x)}(F)=\operatorname{ord}_m(2)<m=\operatorname{tr.deg}_{k(x)}(E(x))$ for every odd $m\ge3$ (prime or composite), by Theorem~\ref{thm:a3_composite}(iii). What remains open for $M=2m\ge4$ is: (a) binary $\sigma$-generation in the small-order regime $4p\le m+1$, $\operatorname{ord}_m(p)\le6$; and (b) full algebraic independence for binary Case-II masks of rank $r\ge2$ without~\eqref{eq:m17_maxrank}. (Excluding dyadic--Frobenius Mahler bases $\ell=2^a p^b>1$ for all $M$ with $p\nmid M$ is now settled unconditionally by Theorem~\ref{thm:nonmahler_dyadic_frobenius} and Corollary~\ref{cor:nonmahler_all_bases}.) Theorem~\ref{thm:binary_orbit_graph} and Corollary~\ref{cor:binary_orbit_graph_28} close $39$ further pairs in the regime $4p\le m+1$, $\operatorname{ord}_m(p)\le6$; the remaining pairs are those with $\alpha(\Gamma_{m,p})\ge k$, starting at $(307,17)$. (Moreover, Theorem~\ref{thm:reciprocal_trace_Q1} eliminates the $Q = 1$ threshold $r = 24$ for $(307,17)$, pushing the surviving threshold strictly to $r \ge 25$, as well as the $Q = 1$ thresholds of $(631,43)$, $(1657,71)$, and $(1741,59)$.)
-\item \emph{Hasse--Schmidt hypertranscendence for $M\ge6$.} Theorems~\ref{thm:Bhs}, \ref{thm:m2_nonzero_inductive}, Corollary~\ref{cor:m3_all_hypertrans}, Theorem~\ref{thm:m4_hypertrans}, Corollary~\ref{cor:m5_all_hypertrans}, Theorem~\ref{thm:odd_weight1_all_hypertrans}, Theorem~\ref{thm:odd_prime_weight_M_minus_1_hypertrans}, and Theorem~\ref{thm:odd_prime_ord2_hypertrans} settle Hasse--Schmidt hypertranscendence completely for all nonzero patterns at $M=2, 3$ ($p\ge5$), for all $15/15$ binary masks at $M=4$, for all $31/31$ nonzero masks at $M=5$ ($p\ge7$, and all $26/31$ of weight $\ge 2$ for every $p\nmid 10$), for all weight-$1$ masks at every odd period $M\ge3$ ($p>M$), and for all weight-$(M-1)$ and zero-free patterns at every odd prime $M$ with $\operatorname{ord}_M(2)=M-1$ ($p\nmid 2M$); extending this to general patterns in $M\ge6$ remains open.
+\item \emph{Hasse--Schmidt hypertranscendence for $M\ge6$.} Theorems~\ref{thm:Bhs}, \ref{thm:m2_nonzero_inductive}, Corollary~\ref{cor:m3_all_hypertrans}, Theorem~\ref{thm:m4_hypertrans}, Corollary~\ref{cor:m5_all_hypertrans}, Theorem~\ref{thm:odd_weight1_all_hypertrans}, Theorem~\ref{thm:odd_prime_weight_M_minus_2_hypertrans}, Theorem~\ref{thm:odd_prime_weight_M_minus_1_hypertrans}, and Theorem~\ref{thm:odd_prime_ord2_hypertrans} settle Hasse--Schmidt hypertranscendence completely for all nonzero patterns at $M=2, 3$ ($p\ge5$), for all $15/15$ binary masks at $M=4$, for all $31/31$ nonzero masks at $M=5$ ($p\ge7$, and all $26/31$ of weight $\ge 2$ for every $p\nmid 10$), for all weight-$1$ masks at every odd period $M\ge3$ ($p>M$), and for all weights $M-2$, $M-1$, and $M$ (zero-free) at every odd prime $M\ge 5$ with $\operatorname{ord}_M(2)=M-1$ ($p\nmid 2M$); extending this to general patterns in $M\ge6$ remains open.
 \end{enumerate}
 
 %======================================================================
@@ -5917,6 +6122,7 @@ All accompanying verification scripts reside in \texttt{Erdos28/certificates/} a
 \item \texttt{verify\_paper5\_m11\_vosper.py} (\texttt{[V1]--[V5]}), \texttt{verify\_paper5\_m12.py}, \texttt{verify\_paper5\_composite.py}, \texttt{verify\_paper5\_singer\_obstruction.py} (\texttt{[S1]--[S4]}): Corollary~\ref{cor:m11_m13_all} and Remark~\ref{rem:singer_obstruction}.
 \item \texttt{verify\_paper5\_jacobi.py} (\texttt{[J1]--[J3]}): Theorem~\ref{thm:m11_jacobi} and Remark~\ref{rem:singer_obstruction}.
 \item \texttt{verify\_paper5\_orbit\_graph.py}, \texttt{verify\_paper5\_orbit\_dual.py}, \texttt{verify\_paper5\_reciprocal\_trace.py}: Theorem~\ref{thm:binary_orbit_graph}, Corollary~\ref{cor:binary_orbit_graph_28} ($28$ pairs by exact branch-and-bound plus $11$ pairs by pure-integer dual $K_1,K_2,K_3,C_5$ covers), and Theorem~\ref{thm:reciprocal_trace_Q1} ($50$-dps \texttt{mpmath.iv} elimination of $Q = 1$ thresholds including $(307,17)$ at $r = 24$).
+\item \texttt{verify\_paper5\_m5\_hypertrans.py} (\texttt{[M5-1]--[M5-7]}), \texttt{verify\_paper5\_m5\_weight3\_hypertrans.py} (\texttt{[W3-1]--[W3-6]}), \texttt{verify\_paper5\_m5\_weight2\_hypertrans.py} (\texttt{[W2-1]--[W2-7]}): pure symbolic/integer certifications for Theorems~\ref{thm:m5_all_trdeg_and_tower}, \ref{thm:m5_weight4_hypertrans}, \ref{thm:m5_weight3_hypertrans}, and~\ref{thm:m5_weight2_hypertrans} (zero \texttt{float64}).
 \item \texttt{verify\_paper5\_scalar\_descent.py}: Theorem~M14 (scalar pole separation, Theorem~\ref{thm:m14_scalar}).
 \item \texttt{verify\_paper5\_m15.py}: Theorem~M15 (cofinite separation, Theorem~\ref{thm:m15_cofinite}).
 \item \texttt{verify\_paper5\_m16.py}, \texttt{verify\_m16\_forward.py}: Theorem~M16 (full algebraic independence via finite Fourier projections, Theorem~\ref{thm:m16_full}).
