@@ -9,14 +9,12 @@ Audited claims
       (radial profiles and one genuine two-dimensional point);
   (3) one-dimensional spectral representation of Phi_lambda;
   (4) two-sided softplus error at lambda = 52;
-  (5) closed-form elementary error bound at lambda = 160;
+  (5) closed-form tail bound delta <= 30 lambda exp(-(pi/2)sqrt(lambda+1)) at lambda = 80;
   (6) global quadratic gaps eliminating t = 3, 4, 5;
-  (6b) the sharp closed-form bound delta <= 15 lambda exp(-(pi/2)sqrt(lambda+1)),
-       lambda >= 52, which eliminates every t >= 4 analytically;
-  (7) interval bounds [x_-, x_+] for all lambda >= 160;
+  (7) interval bounds [x_-, x_+] for all lambda >= 80 (eliminating all t >= 4);
   (8) optimality formula and asymptotic constant c^2 = pi^2/4;
-  (9) convergence of p0_max/[pi^2/(16 t^2 log^2 t)] to 1/(1+delta)^2,
-      confirming the exact constant pi^2/16 of Theorem 1.5.
+  (8c) convergence of p0_max/[pi^2/(16 t^2 log^2 t)] to 1/(1+delta)^2,
+       confirming the exact constant pi^2/16 of Theorem 1.4.
 
 Symbolic work uses SymPy, the integral representations in (1)--(3) are
 evaluated with high-order Gauss--Legendre rules, section (4) is a rigorous
@@ -643,8 +641,11 @@ def C4_Sabs_up(tb_scalar,X0):
     # tb_scalar iv point >=0 upper for |t| in box; sum_{n} |coeff_n| X0^{-2n} upper
     ssum=iv.mpf(1); term=iv.mpf(1); n=0
     while True:
-        # ratio term_{n+1}/term_n upper bound
-        first=iv.mpf(2*n+1)/(iv.mpf(n)+iv.mpf('1.5'))
+        # ratio term_{n+1}/term_n upper bound:
+        # |2n+1 - it|/|n+3/2 - it| <= 1 for n=0 (since 1 < 3/2), and
+        # <= (2n+1)/(n+3/2) for n>=1 (since 2n+1 > n+3/2).
+        first = (iv.mpf(1) if n == 0
+                 else iv.mpf(2*n+1)/(iv.mpf(n)+iv.mpf('1.5')))
         second=iv.sqrt(iv.mpf((2*n+2)**2)+tb_scalar*tb_scalar)/(4*iv.mpf(n+1)*X0*X0)
         ratio=first*second
         term_next=term*ratio
@@ -727,26 +728,26 @@ print(f"[PASS] 4. Two-sided softplus bound at lambda=52 (mpmath.iv, 40 dps): "
 iv.dps = 30
 
 # ----------------------------------------------------------------------
-# 5. CLOSED-FORM ELEMENTARY BOUND AT lambda = 160
+# 5. CLOSED-FORM TAIL BOUND AT lambda = 80 (Lemma 5.2 / eq:eps-30)
 # ----------------------------------------------------------------------
-lam160 = iv.mpf(160)
-delta160 = iv.mpf(5) / 2 * lam160 ** 2 * iv.exp(-iv.pi / 2 * iv.sqrt(lam160 + 1))
-S0_160 = lam160 - 1 + delta160
-prod = 2 * delta160 * S0_160
-assert prod.b < iv.mpf('0.05'), prod
-print(f"[PASS] 5. lambda=160: delta_elem = {float(delta160.b):.4e}, 2 delta S0 = {float(prod.b):.4e} < 0.05")
+lam80 = iv.mpf(80)
+delta80 = 30 * lam80 * iv.exp(-iv.pi / 2 * iv.sqrt(lam80 + 1))
+S0_80 = lam80 - 1 + delta80
+prod80 = 2 * delta80 * S0_80
+assert prod80.b < iv.mpf('0.28'), prod80
+print(f"[PASS] 5. lambda=80: delta <= {float(delta80.b):.4e}, 2 delta S0 <= {float(prod80.b):.5f} < 0.28")
 
 # ----------------------------------------------------------------------
-# 6. GLOBAL QUADRATIC GAPS FOR t = 3, 4, 5
+# 6. GLOBAL QUADRATIC GAPS FOR t = 3, 4, 5 (Lemma 5.1)
 # ----------------------------------------------------------------------
 # Corrected convention: (minorant-bound) yields P >= M - eps_+ K_A and
 # P <= M + eps_- K_A, hence S_0 = lambda - 1 + eps_-(lambda) and
-# L = lambda - 1 - eps_+(lambda).  At lambda = 52, eps_-(52) < 3.25e-3.
+# L = lambda - 1 - eps_+(lambda).  At lambda = 52, S_0 < 51.01 and delta < 4.4e-3.
 del52 = iv.mpf('4.4e-3')
-S0_52 = iv.mpf('51.0') + iv.mpf('3.25e-3')   # 51.00325 < 51.01
-for t, gap_min, eps_min in [(3, iv.mpf('1.2e-2'), iv.mpf('5.1e-5')),
-                            (4, iv.mpf('1.2e-1'), iv.mpf('2.0e-4')),
-                            (5, iv.mpf('2.2e-1'), iv.mpf('1.8e-4'))]:
+S0_52 = iv.mpf('51.01')
+for t, gap_min, eps_min in [(3, iv.mpf('1.23e-2'), iv.mpf('5.1e-5')),
+                            (4, iv.mpf('1.26e-1'), iv.mpf('2.0e-4')),
+                            (5, iv.mpf('2.28e-1'), iv.mpf('1.8e-4'))]:
     mut = iv.mpf((t + 1) ** 2) - iv.mpf(1) / 2
     ut = iv.mpf(t * (t + 1)); vt = iv.mpf((t + 1) * (t + 2))
     A = 1 - 2 * del52 / S0_52
@@ -759,49 +760,18 @@ for t, gap_min, eps_min in [(3, iv.mpf('1.2e-2'), iv.mpf('5.1e-5')),
     print(f"[PASS] 6. t={t}: min(S-Q_{t}) >= {float(gap.a):.5f}, tolerated density >= {float(eps.a):.2e}")
 
 # ----------------------------------------------------------------------
-# 6b. SHARP CLOSED-FORM BOUND delta <= 15 lambda exp(-(pi/2)sqrt(lambda+1))
+# 7. INTERVAL BOUNDS FOR ALL lambda >= 80 (Lemma 5.2)
 # ----------------------------------------------------------------------
-print("[6b] closed-form bound 15*lambda*exp(-(pi/2)*sqrt(lambda+1)), lambda >= 52")
-lam52b = iv.mpf(52)
-delta52b = 15 * lam52b * iv.exp(-iv.pi / 2 * iv.sqrt(lam52b + 1))
-prod52b = 2 * delta52b * (lam52b - 1 + delta52b)
-assert prod52b.b < iv.mpf('0.9'), prod52b
-print(f"    lambda=52: delta <= {float(delta52b.b):.4e}, 2 delta S0 <= {float(prod52b.b):.4f} < 0.9")
-S0_52b = lam52b - 1 + delta52b
-for t, gap_min, eps_min in [(4, iv.mpf('3.1e-2'), iv.mpf('5.3e-5')),
-                            (5, iv.mpf('2.9e-2'), iv.mpf('2.3e-5'))]:
-    mut = iv.mpf((t + 1) ** 2) - iv.mpf(1) / 2
-    ut = iv.mpf(t * (t + 1)); vt = iv.mpf((t + 1) * (t + 2))
-    A = 1 - 2 * delta52b / S0_52b
-    B = 2 * mut - 1 / S0_52b
-    C = mut ** 2 - iv.mpf(1) / 4
-    gap = C - B ** 2 / (4 * A)
-    eps = gap / (ut * vt)
-    assert gap.a > gap_min and eps.a > eps_min, (t, gap, eps)
-    print(f"    t={t}: gap >= {float(gap.a):.5f}, tolerated density >= {float(eps.a):.2e}")
-
-lam160b = iv.mpf(160)
-delta160b = 15 * lam160b * iv.exp(-iv.pi / 2 * iv.sqrt(lam160b + 1))
-S0_160b = lam160b - 1 + delta160b
-discb = 1 - 2 * delta160b * S0_160b
-xmb = (1 - iv.sqrt(discb)) / (4 * delta160b)
-xpb = (1 + iv.sqrt(discb)) / (4 * delta160b)
-assert xmb.b < iv.mpf('41.6') and xpb.a > iv.mpf('592'), (xmb, xpb)
-print(f"    lambda=160: x_- <= {float(xmb.b):.4f} <= 0.26*160 and x_+ >= {float(xpb.a):.3e} >= 3.7*160")
-print("[PASS] 6b. every t >= 4 is eliminated by the closed-form bound (t=4,5 at 52; t>=6 at 160)")
-
-# ----------------------------------------------------------------------
-# 7. INTERVAL BOUNDS FOR ALL lambda >= 160
-# ----------------------------------------------------------------------
-disc = 1 - 2 * delta160 * (lam160 + 1)
-assert disc.a > iv.mpf('0.95')
-xm = (1 - iv.sqrt(disc)) / (4 * delta160)
-xp = (1 + iv.sqrt(disc)) / (4 * delta160)
-assert xm.b < iv.mpf('0.257') * lam160, xm
-assert xp.a > iv.mpf('3.73') * lam160, xp
-assert xm.b < iv.mpf('43.2')
-print(f"[PASS] 7. lambda=160: x_- <= {float(xm.b):.4f} < 43.2  and  x_+ >= {float(xp.a):.3e}; "
-      "union covers [43.2, inf), so every t>=6 is eliminated")
+disc80 = 1 - 2 * delta80 * S0_80
+assert disc80.a > iv.mpf('0.72'), disc80
+xm80 = S0_80 / (2 * (1 + iv.sqrt(disc80)))
+xp80 = (1 + iv.sqrt(disc80)) / (4 * delta80)
+assert xm80.b < iv.mpf('0.271') * lam80, xm80
+assert xm80.b < iv.mpf('21.7'), xm80
+assert xp80.a > iv.mpf('1.7') * lam80, xp80
+assert (iv.exp(iv.pi / 2 * iv.sqrt(lam80 + 1)) - 204 * lam80 ** 2).a > 0
+print(f"[PASS] 7. lambda=80: x_- <= {float(xm80.b):.4f} < 21.7 < 22  and  x_+ >= {float(xp80.a):.3f} > 136; "
+      "union covers [22, inf), so every t>=4 is eliminated analytically")
 
 # ----------------------------------------------------------------------
 # 8. OPTIMALITY FORMULA AND ASYMPTOTIC CONSTANT
@@ -825,7 +795,7 @@ assert abs(c2 - mp.mpf('2.4674011002723396547')) < mp.mpf('1e-18')
 print(f"[PASS] 8b. c^2 = pi^2/4 = {mp.nstr(c2, 15)}")
 
 # ----------------------------------------------------------------------
-# 8c. EXACT CONSTANT pi^2/16 OF THEOREM 1.5
+# 8c. EXACT CONSTANT pi^2/16 OF THEOREM 1.4
 # ----------------------------------------------------------------------
 # Evaluate the exact quadratic gap at lambda = 16(1+delta)^2/pi^2 * log(t)^2
 # in the stable form of 4 A_q C_q - B_q^2, and compare with
@@ -838,7 +808,7 @@ mp.mp.dps = 60
 def ratio_16(t, delta):
     L = mp.log(t)
     lam = 16 * (1 + delta) ** 2 / mp.pi ** 2 * L ** 2
-    eps = 15 * lam * mp.exp(-mp.pi / 2 * mp.sqrt(lam + 1))
+    eps = 30 * lam * mp.exp(-mp.pi / 2 * mp.sqrt(lam + 1))
     S0 = lam - 1 + eps
     u = 1 / S0
     mu = (t + 1) ** 2 - mp.mpf(1) / 2
