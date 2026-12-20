@@ -110,62 +110,21 @@ two distinct spectral regimes:
 \end{itemize}
 
 \subsection*{Organization of the paper}
-Section~\ref{sec:gram_scale} proves Multiscale Gram--Permanent Persistence
-(Theorem~\ref{thm:gram_permanent}), the $h=2$ Two-Radius PSD Kernel
-(Proposition~\ref{prop:two_radius_psd}), the Disjoint-Core Laguerre Cumulant
-Lemma (Lemma~\ref{lem:disjoint_core}), and Universal Scale-Decoupling beyond
-the Laguerre floor for every $h \ge 3$ without regularity
-(Theorem~\ref{thm:universal_scale_decoupling}).
-Section~\ref{sec:sunflower_wick} establishes the sharpened sunflower
-$B_{\lfloor(h+2)/4\rfloor}[1]$ reduction (Theorem~\ref{thm:s1_sunflower}),
-$\mathrm{Exp}(1)$ rigidity (Theorem~\ref{thm:s2_exp1}), the universal analytic
-$\frac{1}{4h}$ same-set profile lock for all $h \ge 4$
-(Theorems~\ref{thm:mk_profile_lock_univ} and~\ref{thm:mk_profile_lock}),
-multiscale separation and explicit Fourier decay
-(Proposition~\ref{prop:multiscale_s1_ufd}), complex Wick--permanent decoupling
-(Theorem~\ref{thm:wick_complex}), and $O(h^{-1/4})$ peak-shell phase
-equidistribution (Theorem~\ref{thm:phase_equidistribution}).
-Section~\ref{sec:excision_tomography} proves Laguerre and Christoffel--Darboux
-spectral excision (Theorems~\ref{thm:laguerre_excision}, \ref{thm:cd_ule},
-Lemma~\ref{lem:full_cd_cumulant}, and Theorem~\ref{thm:sharp_universal_excision}),
-bilateral thin-shell concentration and H\"older--R\'enyi entropy
-(Theorems~\ref{thm:bilateral_shell_entropy} and~\ref{thm:holder_renyi_tomography}),
-and tomographic stratification rendering weighted Hankel collapse unconditional
-(Theorems~\ref{thm:tomographic_stratification} and~\ref{thm:r2_4}).
-Section~\ref{sec:fourwave_regime1} proves the four-wave-free spectral wall
-(Theorem~\ref{thm:four_wave_wall}), Barrier~XVIII
-(Proposition~\ref{prop:barrier_xviii}), Shifted Laguerre Positivity
-(Theorem~\ref{thm:lshift}), the sharp four-wave transition at $h \ge 6$
-(Theorems~\ref{thm:ae_q2plus}, \ref{thm:Q2-4wave}, Corollary~\ref{cor:Q2-macromicro},
-and Proposition~\ref{prop:quintic_phase_h5}), and closes Regime~I via the
-Permanent--Shift hierarchy (\textsf{PS-1}/\textsf{PS-2}/\textsf{PS-$k$},
-Theorems~\ref{thm:ps1}, \ref{thm:ps2}, \ref{thm:psk_hierarchy}),
-Multi-Harmonic Excision and uniform $3$-point pattern rigidity
-(Theorems~\ref{thm:mh1}, \ref{thm:u2_3ap_uniform}, and
-Proposition~\ref{prop:narrow_pattern_cule}), difference-set resonance
-(Theorem~\ref{thm:diff_resonance_energy}), and the triple elimination of
-Barrier~XXI (Proposition~\ref{prop:b21} and Theorem~\ref{thm:b21_kill}).
-Section~\ref{sec:barriers_lasserre_holographic} analyzes phase-free barriers
-XXII and XXIII-A/B (Propositions~\ref{prop:barrier22_jensen},
-\ref{prop:l4_rho_and_lasserre2}, Theorems~\ref{thm:barrier23a}
-and~\ref{thm:barrier23b}), Lasserre degree barriers (Lemma~\ref{lem:triple_intersection},
-Theorems~\ref{thm:lasserre3_collapse} and~\ref{thm:order_h_lasserre_3h2}),
-quadratic Regime~II obstructions (Theorem~\ref{thm:r2_1},
-Propositions~\ref{prop:r2_2}, \ref{prop:r2_3}, \ref{prop:a1_channel_laguerre},
-\ref{prop:a3_1_disjoint}, \ref{prop:a3_2_psl4}, \ref{prop:unitary_percolation_wick},
-and~\ref{prop:charlier_bilinear_break}), cumulant inversion and Rademacher/dead-bulk
-rigidity (Theorems~\ref{thm:detector_k4_sunflower}--\ref{thm:dirichlet_deadbulk_cayley_2part}),
-and holographic/mod-$3$ rigidity
-(Theorem~\ref{thm:bernoulli_holographic_radau},
-Proposition~\ref{prop:mod3_macroscopic_jacobsthal}, and
-Corollaries~\ref{cor:dyadic_f3_q2_rigidity} and~\ref{cor:ball_unimodular_h10}).
-Section~\ref{sec:regime2_closure} establishes the structural closure of
-Regime~II via tomographic ceiling--floor obstructions, macroscopic disjoint
-channels, Stein--Cayley/Lasserre refinements, and the Three-Corner Triangle
-(Propositions~\ref{prop:tomographic_ceiling_floor_obstructions}--\ref{prop:stein_cayley_s1_lasserre},
-Remark~\ref{rem:three_corner_triangle}, and Table~\ref{tab:three_corners}).
-Superseded intermediate bounds and Corner-1 refinements are archived in
-Appendix~\ref{app:superseded}.
+Section~\ref{sec:gram_scale} proves multiscale Gram--permanent persistence and
+universal scale-decoupling beyond the Laguerre floor for all $h \ge 3$.
+Section~\ref{sec:sunflower_wick} establishes sunflower $B_{\lfloor(h+2)/4\rfloor}[1]$
+reduction, $\mathrm{Exp}(1)$ rigidity, the $\frac{1}{4h}$ same-set profile lock,
+complex Wick decoupling, and peak-shell phase equidistribution.
+Section~\ref{sec:excision_tomography} develops Laguerre and Christoffel--Darboux
+spectral excision, bilateral $e^{-h}$ thin-shell concentration, and tomographic
+stratification. Section~\ref{sec:fourwave_regime1} proves the sharp $h \ge 6$
+four-wave transition and closes Regime~I via the Permanent--Shift hierarchy,
+multi-harmonic excision, and difference-set resonance.
+Section~\ref{sec:barriers_lasserre_holographic} maps the phase-free, Lasserre,
+cumulant-inversion, and holographic/mod-$3$ obstructions, and
+Section~\ref{sec:regime2_closure} synthesizes the Regime~II frontier via
+tomographic ceiling--floor obstructions, Kashin subspace rigidity, and the
+Three-Corner Triangle.
 
 \subsection*{Unified global notation}
 Table~\ref{tab:notation} standardizes all symbols across the Abel setting
@@ -649,10 +608,14 @@ $M_h := \E_{\Omega_r}[Z_r^h]/h! \le 1 + o(1)$ and
 $M_j := \E_{\Omega_r}[Z_r^j]/j! = 1 + \sum_{k=2}^j \binom{j}{k} \tilde{v}_k + o(1)$
 ($\tilde{v}_k := v_k/k! \ge 0$ by Lemma~\ref{lem:disjoint_core}) yields constant term
 $\frac{2h^2 + h + 114}{8(h-3)(h-2)(h-1)}$. Meanwhile, for every $2 \le k \le h-1$
-(putting $k = s + 2$, $m = h - 1 - k \ge 0$), the normalized cumulant coefficient
+(putting $k = s + 2$ and $m = h - 1 - k$, so $s, m \ge 0$ with $s + m = h - 3 \ge 1$),
+the normalized cumulant coefficient
 $C_{h,k} := \operatorname{coeff}_{\tilde{v}_k}/\binom{h-1}{k}$ satisfies
-$-(C_{h,k} + 1) = \frac{P(s, m)}{8(s+m)^2(s+m+1)^2(s+m+2)^2} > 0$, where every
-monomial coefficient of $P(s, m)$ is strictly positive ($\ge 8$). Hence
+$-(C_{h,k} + 1) = \frac{P(s, m)}{8(s+m)^2(s+m+1)^2(s+m+2)^2} > 0$: indeed,
+writing $m = m' + 1$ ($m' \ge 0$) makes every monomial coefficient of
+$P(s, m' + 1)$ strictly positive ($\ge 8$), while on $m = 0$ writing
+$s = s' + 1$ ($s' \ge 0$) makes every coefficient of $P(s' + 1, 0)$ strictly
+positive ($\ge 19$). Hence
 $C_{h,k} < -1 < 0$ for all $h \ge 4$ and $2 \le k \le h-1$, so dropping all
 $\tilde{v}_k \ge 0$ terms yields the result.
 \end{proof}
@@ -1533,23 +1496,6 @@ Substituting into~\eqref{eq:r2_4_hankel} with $\log\binom{N}{k_B} = O_h(\sqrt{N}
 yields the unconditional collapse.
 \end{proof}
 
-\begin{remark}[Revocation of the Amplitude-Only Scale Barrier and Linear $\Omega_h(N)$ Explosion]
-\label{rem:revocation_amp_barrier}
-Theorems~\ref{thm:sharp_universal_excision} and~\ref{thm:bilateral_shell_entropy}
-revoke the amplitude-only scale barrier of Remark~\ref{rem:amp_scale_barrier}
-below: because $\mu(\mathcal{S}_\delta) = e^{-h \pm O(\sqrt{h\ln h})}$,
-Cauchy--Schwarz on $\mathcal{S}_\delta$ pinches
-$\|v\|_{\ell^1(\widehat{G})}^4 / N \ge 4 e^{-2h - O(\sqrt{h\ln h})} N$, so the
-dephased $L^4$ excess in Theorem~\ref{thm:ae_q2plus}{\rm(b)} explodes
-\emph{linearly} in $N$:
-\[
-  \E\bigl[\tilde{R}^4\bigr] - \E\bigl[\mathring{R}^4\bigr]
-  \;\ge\; 4 e^{-2h - O(\sqrt{h\ln h})}\,N - 6 \;=\; \Omega_h(N),
-\]
-reducing the remaining Regime~II gap to phase cancellation on the bilateral
-shell $\mathcal{S}_\delta$.
-\end{remark}
-
 \section{Shifted Laguerre Positivity, Four-Wave Transition ($h \ge 6$), and Closure of Regime~I}
 \label{sec:fourwave_regime1}
 
@@ -1698,6 +1644,40 @@ non-paired $4$-wave resonance energy
   \widehat{R}(\xi_1)\widehat{R}(\xi_2)\widehat{R}(\xi_3)\widehat{R}(\xi_4).
 \]
 
+\begin{theorem}[Model-Independent Four-Wave Transition at $h \ge 7$ (\textsf{Q2})]
+\label{thm:Q2-4wave}
+Let $R : \Z/b\Z \to \{1, 2, 3, 4\}$ be \emph{any} function (not necessarily
+coming from an additive basis) satisfying $V = \operatorname{Var}(R) \ge c_h \mu$.
+Then:
+\begin{enumerate}
+\item $\kappa_4(R) = \E[\mathring{R}^4] - 3V^2 = -D(R) + J_{\mathrm{4W}}(R)$,
+  where $D(R) := \frac{3}{b^4}\sum_{\xi \neq 0} |\widehat{R}(\xi)|^4 - \frac{\mathbf{1}_{b\text{ even}}}{b^4}|\widehat{R}(b/2)|^4$.
+\item For every $h \ge 7$, $J_{\mathrm{4W}}(R) \le -\Phi_h < 0$, certified over
+  $\Delta_3$ in \texttt{Erdos28/certificates/verify\_quartic\_4wave.py}:
+  $\Phi_7 = \frac{1}{20}$, $\Phi_8 = \frac{16}{25}$ ($\frac{41}{50}$ odd $b$),
+  $\Phi_9 = \frac{26}{25}$ ($\frac{129}{100}$), $\Phi_{10} = \frac{29}{20}$
+  ($\frac{169}{100}$), $\Phi_{12} = \frac{191}{100}$ ($\frac{213}{100}$), and
+  $\lim_{h\to\infty}\Phi_h \ge 2.394274$ ($b$ even) and
+  $\frac{81}{\pi^2} - \frac{2187}{4\pi^4} \approx 2.594090$ ($b$ odd).
+\item $\E[\tilde{R}^4] - \E[\mathring{R}^4] = J_{\mathrm{4W}}(\tilde{R}) - J_{\mathrm{4W}}(R) \ge \Phi_h > 0$ for all $h \ge 7$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is inclusion--exclusion over the three zero-sum pairings of
+$\xi_1+\xi_2+\xi_3+\xi_4 \equiv 0$. For~(2), symmetric decreasing
+rearrangement on $\mathbb{T}$ bounds
+$\max_{\xi \notin \{0,b/2\}}|\widehat{R}(\xi)|/b \le M_{\mathrm{circ}}(p)$ and
+$|\widehat{R}(b/2)|/b \le M_{\mathrm{alt}}(p)$, whence
+$D(R) \le D_{\max}(V, M_{\mathrm{circ}}^2, M_{\mathrm{alt}}^2)$; adaptive
+interval branch-and-bound in \texttt{verify\_quartic\_4wave.py} certifies
+$-\kappa_4 - D_{\max} \ge \Phi_h$ in $27$--$135$ boxes per order (and in the
+limit $c_h \to 1$, $p_1 = 2/3, p_4 = 1/3$ gives $x := M_{\mathrm{circ}}^2 = \frac{27}{4\pi^2}$,
+whence $6 - 6(x^2 + (1-x)^2) = \frac{81}{\pi^2} - \frac{2187}{4\pi^4}$ for
+odd $b$ and $6 - 8(1-x)^2 - 6x^2 \approx 2.394274$ for even $b$). Part~(3) is
+immediate from $J_{\mathrm{4W}}(\tilde{R}) \ge 0$ and $D(\tilde{R}) = D(R)$.
+\end{proof}
+
 \begin{theorem}[H\"older--Laguerre Atomic Excision and Sharp Four-Wave Transition at $h \ge 6$ (\textsf{AE} $+$ \textsf{Q2+})]
 \label{thm:ae_q2plus}
 Let $h \ge 3$ and suppose $1 \le R_{h,A}(n) \le 4$ eventually (zero regularity).
@@ -1735,40 +1715,6 @@ $\le -2599/400 < 0$), reducing to $p_3 = 0$, where $F$ is strictly increasing
 in $s \ge c_h\lambda$ so $s = c_h\lambda$ at the minimum; Sturm certification
 over $\Q$ shows $\partial_\lambda G(\lambda, c_h) > 12 > 0$, yielding the
 unique minimum $3s_h(2s_h - 3)$ at $\lambda = \lambda_-(c_h)$.
-\end{proof}
-
-\begin{theorem}[Model-Independent Four-Wave Transition at $h \ge 7$ (\textsf{Q2})]
-\label{thm:Q2-4wave}
-Let $R : \Z/b\Z \to \{1, 2, 3, 4\}$ be \emph{any} function (not necessarily
-coming from an additive basis) satisfying $V = \operatorname{Var}(R) \ge c_h \mu$.
-Then:
-\begin{enumerate}
-\item $\kappa_4(R) = \E[\mathring{R}^4] - 3V^2 = -D(R) + J_{\mathrm{4W}}(R)$,
-  where $D(R) := \frac{3}{b^4}\sum_{\xi \neq 0} |\widehat{R}(\xi)|^4 - \frac{\mathbf{1}_{b\text{ even}}}{b^4}|\widehat{R}(b/2)|^4$.
-\item For every $h \ge 7$, $J_{\mathrm{4W}}(R) \le -\Phi_h < 0$, certified over
-  $\Delta_3$ in \texttt{Erdos28/certificates/verify\_quartic\_4wave.py}:
-  $\Phi_7 = \frac{1}{20}$, $\Phi_8 = \frac{16}{25}$ ($\frac{41}{50}$ odd $b$),
-  $\Phi_9 = \frac{26}{25}$ ($\frac{129}{100}$), $\Phi_{10} = \frac{29}{20}$
-  ($\frac{169}{100}$), $\Phi_{12} = \frac{191}{100}$ ($\frac{213}{100}$), and
-  $\lim_{h\to\infty}\Phi_h \ge 2.394274$ ($b$ even) and
-  $\frac{81}{\pi^2} - \frac{2187}{4\pi^4} \approx 2.594090$ ($b$ odd).
-\item $\E[\tilde{R}^4] - \E[\mathring{R}^4] = J_{\mathrm{4W}}(\tilde{R}) - J_{\mathrm{4W}}(R) \ge \Phi_h > 0$ for all $h \ge 7$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Part~(1) is inclusion--exclusion over the three zero-sum pairings of
-$\xi_1+\xi_2+\xi_3+\xi_4 \equiv 0$. For~(2), symmetric decreasing
-rearrangement on $\mathbb{T}$ bounds
-$\max_{\xi \notin \{0,b/2\}}|\widehat{R}(\xi)|/b \le M_{\mathrm{circ}}(p)$ and
-$|\widehat{R}(b/2)|/b \le M_{\mathrm{alt}}(p)$, whence
-$D(R) \le D_{\max}(V, M_{\mathrm{circ}}^2, M_{\mathrm{alt}}^2)$; adaptive
-interval branch-and-bound in \texttt{verify\_quartic\_4wave.py} certifies
-$-\kappa_4 - D_{\max} \ge \Phi_h$ in $27$--$135$ boxes per order (and in the
-limit $c_h \to 1$, $p_1 = 2/3, p_4 = 1/3$ gives $x := M_{\mathrm{circ}}^2 = \frac{27}{4\pi^2}$,
-whence $6 - 6(x^2 + (1-x)^2) = \frac{81}{\pi^2} - \frac{2187}{4\pi^4}$ for
-odd $b$ and $6 - 8(1-x)^2 - 6x^2 \approx 2.394274$ for even $b$). Part~(3) is
-immediate from $J_{\mathrm{4W}}(\tilde{R}) \ge 0$ and $D(\tilde{R}) = D(R)$.
 \end{proof}
 
 \begin{corollary}[Macro--Micro Variance Law]
@@ -1835,16 +1781,27 @@ base from $(2/e)^{1/2} \approx 0.8578$ to $(3/e^2)^{1/3} \approx 0.7405$
 do not close Regime~II.
 \end{remark}
 
-\begin{remark}[Scale barrier for amplitude-only bounds]
+\begin{remark}[Amplitude-only scale barrier and its linear $\Omega_h(N)$ revocation]
 \label{rem:amp_scale_barrier}
+\label{rem:revocation_amp_barrier}
 On $G = \Z/N\Z$, for $Y : G \to \R$ with $\E Y = 0$, $\E Y^2 = 2$, $\E Y^4 = 6$,
 $u = \widehat{Y}$ unnormalized, $P \subset \widehat{G}$ of size $m = |P|$,
 $u_P = u\mathbf{1}_P$, and $\theta = \|u_P\|_{2,\#}^2 / \|u\|_{2,\#}^2$,
 Parseval at $0$ and $\|u*u\|_{2,\#}^2 = 6N^4$ give
 $\||u_P|*|u_P|\|_{2,\#}^2 / \|u*u\|_{2,\#}^2 \ge \frac{2}{3}\theta^2 \mathcal{R}_{1,\#}^2 / N$
 with $\mathcal{R}_{1,\#} := \|u_P\|_{1,\#}^2 / \|u_P\|_{2,\#}^2 \le m$, which
-exceeds $1$ only when $m^2 \gg N$ (cf.\ Remark~\ref{rem:revocation_amp_barrier},
-which supplies $m \asymp e^{-h} N$ unconditionally via thin-shell excision).
+exceeds $1$ only when $m^2 \gg N$. Theorems~\ref{thm:sharp_universal_excision}
+and~\ref{thm:bilateral_shell_entropy} revoke this barrier unconditionally:
+since $\mu(\mathcal{S}_\delta) = e^{-h \pm O(\sqrt{h\ln h})}$,
+Cauchy--Schwarz on $\mathcal{S}_\delta$ gives
+$\|v\|_{\ell^1(\widehat{G})}^4 / N \ge 4 e^{-2h - O(\sqrt{h\ln h})} N$, so the
+dephased $L^4$ excess in Theorem~\ref{thm:ae_q2plus}{\rm(b)} explodes
+\emph{linearly} in $N$:
+\[
+  \E\bigl[\tilde{R}^4\bigr] - \E\bigl[\mathring{R}^4\bigr]
+  \;\ge\; 4 e^{-2h - O(\sqrt{h\ln h})}\,N - 6 \;=\; \Omega_h(N),
+\]
+reducing the remaining Regime~II gap to phase cancellation on $\mathcal{S}_\delta$.
 \end{remark}
 
 \subsection{The Permanent--Shift Hierarchy (\textsf{PS-1}, \textsf{PS-2}, \textsf{PS-$k$}) and Multi-Harmonic Excision (\textsf{MH-1})}
@@ -2198,11 +2155,15 @@ Under $1 \le R_{h,A} \le 4$:
 For~(i), the symmetric tridiagonal Jacobi matrix of $L_p^{(\alpha)}$
 ($p = \lfloor h/2\rfloor$, $\alpha = h \bmod 2$) has diagonal entries
 $a_n = 2n + \alpha + 1$ ($0 \le n \le p-1$) and off-diagonal entries
-$b_n = \sqrt{n(n+\alpha)}$ ($1 \le n \le p-1$). The largest Gershgorin disk
-endpoint is $a_{p-1} + b_{p-1} = (2p - 1 + \alpha) + \sqrt{(p-1)(p-1+\alpha)} \le 4p - 3 + 2\alpha$
-(and strictly $\le 2h - 3$ for $h = 2p$ since $2p - 1 + (p-1) = 3p - 2 \le 4p - 3$
-for $p \ge 1$, and for $h = 2p+1$ since $2p + \sqrt{(p-1)p} \le 3p - \frac{1}{2} \le 4p - 1 = 2h - 3$
-for $p \ge 1$). Confinement to $[(1-\delta)h, (2+\delta)h]$ then follows from
+$b_n = \sqrt{n(n+\alpha)} \le n + \frac{\alpha}{2}$ ($1 \le n \le p-1$).
+For every interior row $0 \le n \le p - 2$, the Gershgorin disk endpoint
+satisfies
+$a_n + b_n + b_{n+1} \le (2n + \alpha + 1) + (n + \frac{\alpha}{2}) + (n + 1 + \frac{\alpha}{2})
+= 4n + 2\alpha + 2 \le 4p + 2\alpha - 6 < 2h - 3$,
+while the final row $n = p - 1$ satisfies
+$a_{p-1} + b_{p-1} \le (2p - 1 + \alpha) + (p - 1 + \frac{\alpha}{2})
+= 3p - 2 + \frac{3\alpha}{2} \le 4p + 2\alpha - 3 = 2h - 3$ for all $p \ge 1$
+(i.e.\ $h \ge 2$). Confinement to $[(1-\delta)h, (2+\delta)h]$ then follows from
 Markov on $Z_A^{\lfloor(1-\delta)h\rfloor}$ and Theorem~\ref{thm:laguerre_excision}
 at $T = (2+\delta)h > 2h - 3 \ge r_{\max}(D_h)$.
 
@@ -3309,7 +3270,9 @@ strictly positive for every $h \ge 6$ since $\operatorname{Var}(R) \ge c_h\lambd
   $\kappa_{2k} \equiv +\lambda$ ($\forall k \ge 1$), whereas every basis
   $1 \le R_{h,A} \le 4$ with $h \ge 4$ (using only $c_4 = 5/6$) satisfies
   $\kappa_8(R_\varepsilon) \le -118.67$ ($h = 4$) $\to -838$ ($h \to \infty$)
-  and $\kappa_8(\tilde{R}_{\rho=0}) \le -82.00$ ($h = 4$) $\to -190$ ($h \to \infty$).
+  and (for the complex $(4,4)$-cumulant
+  $\kappa_{4,4}(W) := (4!)^2[|t|^8]\log\E[e^{t\overline{W}+\bar t W}]$)
+  $\kappa_{4,4}(\tilde{R}_{\rho=0}) \le -82.00$ ($h = 4$) $\to -190$ ($h \to \infty$).
 \item[\rm(ii)] \emph{(Universal $4$-partition suppression for all $h \ge 3$, without $c_h$):}
   Under a uniform random $4$-partition $A = B_1 \sqcup B_2 \sqcup B_3 \sqcup B_4$,
   the quadruple-product expectation
@@ -3330,8 +3293,9 @@ $\E[e^{it R_\varepsilon}] = \sum_{k=1}^4 p_k (\cos t)^k$, whereas for
 $\mathrm{Pois}(\lambda)$ it is $\exp(\lambda(\cos t - 1))$ (giving
 $\kappa_{2k} \equiv +\lambda$). At $\{1, 4\}$ ($p_1 = 2/3, p_4 = 1/3$),
 expanding $\log(\frac{2}{3}\cos t + \frac{1}{3}\cos^4 t)$ to $O(t^8)$ yields
-$\kappa_8(R_\varepsilon) = -838$; similarly $\log(\frac{2}{3}I_0(t) + \frac{1}{3}I_0(t)^4)$
-for $\rho = 0$ gives $\kappa_8 = -190$. Optimizing $\kappa_8$ over the simplex
+$\kappa_8(R_\varepsilon) = -838$; similarly, since $\E[e^{t\bar Z + \bar t Z}] = I_0(2|t|)$
+for $Z \sim \mathrm{Unif}(S^1)$, $(4!)^2[|t|^8]\log(\frac{2}{3}I_0(2|t|) + \frac{1}{3}I_0(2|t|)^4)$
+yields $\kappa_{4,4}(\tilde{R}_{\rho=0}) = -190$ (versus $+\lambda$ for $\mathrm{Pois}(\lambda)$ via $\lambda(I_0(2|t|)-1)$). Optimizing over the simplex
 $\{p \in \Delta_3 : \operatorname{Var}(R) \ge c_h\lambda\}$ in
 \texttt{verify\_paper12\_r1\_r10.py} certifies the $h \ge 4$ upper bounds.
 For~(ii), at each $n$ with pairwise disjoint representations (or by upper
@@ -3445,7 +3409,8 @@ for $\theta \neq 0$, $\mathcal{L}_A g = |A|^{-1}(\mathbf{1}_A * g)$):
 \begin{enumerate}
 \item[\rm(i)] \emph{(Deterministic Dirichlet scale-cutoff realization):}
   On $\N$ with $A(x) \sim c_h x^{1/h}$, $f_\pi^{(L)}(z) = \sum_{a>L} z^a - \sum_{a\le L} z^a$
-  ($L = \theta N$) realizes $\rho = \rho_{\mathrm{Dir}}^{(h)}(\theta)$ with
+  ($L = \theta N$) has sharp-sum sign bias
+  $\rho_{\mathrm{Dir}}^{(h)}(\theta) := \lim_{N\to\infty}\frac{[z^N]f_\pi^{(L)}(z)^h}{[z^N]f_A(z)^h}$ with
   $\lim_{h\to\infty}\rho_{\mathrm{Dir}}^{(h)}((\frac{\lambda}{2h})^h) = e^{-\lambda}$,
   crossing $\rho = 0$ at $\theta_* = \frac{2-\sqrt{2}}{4}$ ($h = 2$) and
   $\theta_* = 0.0304495806$ ($h = 3$, with $\rho = 1/\sqrt{2}$ at $\theta = 0.0002573449$).
@@ -3475,12 +3440,21 @@ for $\theta \neq 0$, $\mathcal{L}_A g = |A|^{-1}(\mathbf{1}_A * g)$):
 \end{theorem}
 
 \begin{proof}
-For~(i), the Abel mass below $L = \theta N$ is
-$p(\theta) = \frac{1}{\Gamma(1+1/h)}\int_0^{\theta^{1/h}} e^{-u^h}\,du$,
-giving $\rho_{\mathrm{Dir}}^{(h)}(\theta) = (1 - 2p(\theta))^h$. At
-$\theta = (\lambda/(2h))^h$, $p(\theta) = \frac{\lambda}{2h} + O(h^{-2})$
-yields $(1 - \lambda/h)^h \to e^{-\lambda}$, and solving $p(\theta_*) = 1/2$
-at $h = 2, 3$ yields the stated roots.
+For~(i), under $A(x) \sim c_h x^{1/h}$ the normalized summands $(a_1/N, \dots, a_h/N)$
+conditioned on $\sum_{i=1}^h a_i = N$ converge in law to the symmetric Dirichlet
+distribution $(u_1, \dots, u_h) \sim \mathrm{Dir}(1/h, \dots, 1/h)$ on the
+$(h-1)$-simplex, giving
+$\rho_{\mathrm{Dir}}^{(h)}(\theta) = \E_{\mathrm{Dir}}[\prod_{i=1}^h(\mathbf{1}_{u_i > \theta} - \mathbf{1}_{u_i \le \theta})]$.
+At $\theta = (\frac{\lambda}{2h})^h$, each marginal obeys
+$\Pr(u_i \le \theta) = I_\theta(\frac{1}{h}, 1 - \frac{1}{h}) = \frac{\lambda}{2h} + O(h^{-2})$
+and the coordinates become asymptotically independent on $\{u_i \le \theta\}$,
+yielding $(1 - \lambda/h)^h \to e^{-\lambda}$. At $h = 2$,
+$\rho_{\mathrm{Dir}}^{(2)}(\theta) = 1 - \frac{8}{\pi}\arcsin\sqrt{\theta}$
+vanishes at $\theta_* = \sin^2(\pi/8) = \frac{2-\sqrt{2}}{4}$; at $h = 3$,
+inclusion--exclusion on $\mathrm{Dir}(\frac13, \frac13, \frac13)$ gives
+$\rho_{\mathrm{Dir}}^{(3)}(\theta) = 1 - 6 I_\theta(\frac13, \frac23) + 12\Pr(u_1, u_2 \le \theta)$
+for $\theta < \frac13$, crossing $0$ at $\theta_* = 0.0304495806$ and
+$1/\sqrt{2}$ at $\theta = 0.0002573449$.
 
 For~(ii), on $Y \in \{-1, +2\}$ we have $Y^k = a_k Y + b_k$ identically, so
 $P_{\mathcal{B}_\alpha}(Y^k) = a_k P_{\mathcal{B}_\alpha}(Y)$ on $\theta \neq 0$.
@@ -3807,7 +3781,6 @@ $\ge \frac{h}{2} - O(\log h)$ bits.
 
 \section{Structural Closure of Regime~II: Tomographic Obstructions, Disjoint Channels, and the Three-Corner Triangle}
 \label{sec:regime2_closure}
-\label{subsec:regime2_structural_closure}
 
 We now formalize the exact structural boundaries separating the unconditional
 theorems of Sections~\ref{sec:gram_scale}--\ref{sec:barriers_lasserre_holographic}
@@ -4269,106 +4242,6 @@ Surviving Corner Model & Properties Satisfied & Property Violated \\
 \caption{The Three-Corner Triangle of Regime~II: every purely marginal/partition, purely modulus/tomographic, or phase-free ceiling argument is survived by at least one corner.}
 \label{tab:three_corners}
 \end{table}
-
-\appendix
-
-\section{Superseded Intermediate Bounds and Corner-1 Variations}
-\label{app:superseded}
-
-For completeness and label compatibility with earlier drafts and verification
-scripts, we record here the intermediate results superseded in the main text
-by Theorem~\ref{thm:tomographic_stratification},
-Proposition~\ref{prop:unitary_percolation_wick}, and
-Corollary~\ref{cor:ball_unimodular_h10}.
-
-\begin{theorem}[Exponential Spectral Disjointness of $R_{h/2,A}$ vs.\ $R_{h,A}$ across {$[\ln 2\cdot h, h]$}]
-\label{thm:half_full_spectral_disjointness}
-Under the hypotheses of Theorem~\ref{thm:tomographic_stratification} for even
-$h = 2m \ge 4$, $B := R_{m,A}$, $c \in (\ln 2, 1)$, and
-$\mathcal{P}_c := \{\xi \neq 0 : Z_A(\xi) \ge ch\}$:
-\begin{enumerate}
-\item[\rm(i)] $\alpha(\mathcal{P}_c) \le \frac{k!(1+2\varepsilon_h)}{(ch)^k}$
-  at $k := \lfloor ch\rfloor$, whence $\alpha(\mathcal{P}_c)/\varepsilon_h = O((2e^{-c})^h) \to 0$;
-\item[\rm(ii)] $\delta_w(c) \le \sqrt{\alpha(\mathcal{P}_c)/\varepsilon_h}(1+o(1)) = O((2e^{-c})^{h/2}) \to 0$;
-\item[\rm(iii)] $(1 - O((2e^{-c})^{h/2}))\varepsilon_h \le \frac{1}{h!}\E_{\Omega_r}[Z_A^h\mathbf{1}_{Z_A < ch}] \le O(\sqrt{h})(ce^{1-c})^h$.
-\end{enumerate}
-(Superseded by Theorem~\ref{thm:tomographic_stratification}, which widens the
-empty band to $[\frac{1}{2}h + O(\sqrt{h\ln h}), h - O(\sqrt{h\ln h})]$.)
-\end{theorem}
-
-\begin{proof}
-Part~(i) is Markov's inequality on $Z_A^k$ using $\E[Z_A^k] \le k!(1+2\varepsilon_h)$
-(Theorem~\ref{thm:s2_exp1}(2)); part~(ii) substitutes~(i) into
-Proposition~\ref{prop:r2_3}(iii); part~(iii) combines Proposition~\ref{prop:r2_3}(iii)
-for the lower bound with Markov on $Z_A^k$ for the upper bound.
-\end{proof}
-
-\begin{theorem}[Cross-Scale Cumulant Polytope Bound at $q = 1/2$ (\textsf{1B})]
-\label{thm:1b_cross_cumulant}
-In Proposition~\ref{prop:a1_channel_laguerre} at $q = 1/2$, setting
-$(X, Y_{\ge 1}) := (R_0, R_{\ge 1})$,
-\begin{equation}\label{eq:1b_bound}
-  \mathcal{K}_{\mathrm{cross}}(X, Y_{\ge 1})
-  \;:=\; \kappa_4(X + Y_{\ge 1}) - \kappa_4(X) - \kappa_4(Y_{\ge 1})
-  \;\le\; -2 v_0 (5 - 3 v_0) + O(\sqrt{\varepsilon_h})
-  \;\approx\; -3.65509 + O(\sqrt{\varepsilon_h}),
-\end{equation}
-tightening to $-6v_0(2 - v_0) \approx -4.73777$ under
-$\operatorname{Cov}_r(R_0, R_{\ge 1}) \ge 0$. (Superseded in the Bernoulli
-split by Proposition~\ref{prop:unitary_percolation_wick}{\rm(ii)}, which gives
-$\mathcal{K}_{\mathrm{cross}} = -7 + O(\sqrt{h}\,2^{-h/4})$.)
-\end{theorem}
-
-\begin{proof}
-Maximizing $-6 - \kappa_4(X) - \kappa_4(Y_{\ge 1})$ over the $4$-dimensional
-polytope of joint laws on $\{X + Y_{\ge 1} \in \{1, 4\}\}$ with
-$\E[Y_{\ge 1}] = 1$ and $\operatorname{Var}(Y_{\ge 1}) \ge v_0$ yields the
-unique maximizer supported on $\{(0,1),(0,4),(3,1),(4,0)\}$ with weights
-$(\frac{2}{3}, \frac{v_0}{12}, \frac{1-v_0}{3}, \frac{v_0}{4})$, where
-$\mathcal{K}_{\mathrm{cross}} = -2v_0(5 - 3v_0)$; imposing
-$\operatorname{Cov}(X, Y_{\ge 1}) \ge 0$ restricts $\operatorname{Var}(X) \le 2 - v_0$,
-giving $-6v_0(2 - v_0)$ (verified in \texttt{verify\_paper12\_cross\_scale\_a3.py}).
-\end{proof}
-
-\begin{proposition}[Quadratic $O(2^{-h})$ Fidelity on $Q_{\ge 2}(A_1)$ and Zero-Background Detector $W_\perp$]
-\label{prop:zero_bg_detector_wperp}
-Under Corollary~\ref{cor:dyadic_f3_q2_rigidity} on $I_{1/2} = (N/2, N]$ (with
-survival probability $q_0 \in (0, 1)$ and $Z_{\ge 2} \equiv 0$), set
-$W_Q(Y_1) := \mathbf{1}_{Y_1 \ge 2}(4 - Y_1)$,
-$\beta(q_0) := \frac{4(1-q_0)(3-2q_0)}{q_0^2}$, and
-$W_\perp(Y_1) := W_Q(Y_1) - \beta(q_0)\mathbf{1}_{Y_1 = 4}$. Then:
-\begin{enumerate}
-\item[\textup{(a)}] $\|\mathbf{1}_{Q_{\ge 2}} Y_2 - W_Q\|_{L^2}^2 / \|W_Q\|_{L^2}^2 \le \frac{3d_h}{q_0^2(1-q_0)(6-5q_0)} + O(d_h^2) = O(\sqrt{h}\,2^{-h})$;
-\item[\textup{(b)}] $\E[W_\perp(Y_1)] = O(d_h)$, while for every $a \in A_2$,
-  $\E[(W_\perp \star R_{h-1,A_1})(a)]/G_1 = \frac{2}{3}q_0^2(6 - 5q_0) + O(d_h)$
-  ($\max \frac{64}{75}$ at $q_0 = \frac{4}{5}$) and
-  $\mathrm{sig}(A_2)/\operatorname{std}(W_\perp) \sim (3(1-q_0))^{-1/2} \to +\infty$ as $q_0 \to 1^-$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-Part~(a) divides the pointwise bound of Corollary~\ref{cor:dyadic_f3_q2_rigidity}(b)
-by $\|W_Q\|_{L^2}^2 = \frac{1}{3}\bigl(4\binom{4}{2}q_0^2(1-q_0)^2 + \binom{4}{3}q_0^3(1-q_0)\bigr) + O(d_h) = \frac{4}{3}q_0^2(1-q_0)(6 - 5q_0) + O(d_h)$.
-Part~(b) chooses $\beta(q_0)$ so that $\E[W_Q] = \beta(q_0)\Pr(Y_1 = 4) + O(d_h)$,
-while Corollary~\ref{cor:dyadic_f3_q2_rigidity}(b) guarantees
-$(\mathbf{1}_{Y_1=4} \star R_{h-1,A_1})(a) \equiv 0$ for every $a \in A_2$,
-leaving the full signal from $W_Q \star R_{h-1,A_1}$.
-\end{proof}
-
-\begin{remark}[Spherical-Geometry Sharpening, Bayes-Weighted $h=8$ Break, and Macroscopic $W_\perp$ Shell]
-\label{rem:spherical_bayes_h8}
-\label{rem:wperp_macro_shell}
-Using the tangent-sphere bound of Corollary~\ref{cor:ball_unimodular_h10}
-raises the unconditional Radau--Laguerre kurtosis of $\mathbf{1}_{B_1}$ to
-$5.041$ ($h=12$) and $141.630$ ($h=20$), and for the Bayes-weighted predictor
-$B_w := \mathbf{1}_{Y_1=0} + w\mathbf{1}_{Y_1=3}$ ($w \in (0,1]$), exhaustive
-pointwise evaluation over the $34$ admissible integer triples
-$(Y_1, Y_2, Z_{\ge 2})$ with $1 \le Y_1+Y_2+Z_{\ge 2} \le 4$ yields
-$K_{\mathrm{Exp}}(B_w) \ge 2.066860 > 2$ at $h = 8$ ($\varepsilon = 0.03, w = 0.72, \tau = 0.025$).
-Likewise, at fixed $q_0 = 4/5$ ($\beta = 7/4$), $W_\perp(Y_1)$ obeys
-$\operatorname{Corr}(W_\perp(Y_1), Y_2) \ge 0.5162$ ($h=6$) to $0.6193$ ($h=20$)
-and $K_{\mathrm{Exp}}(W_\perp) \ge 2.075$ ($h=12$) to $42.123$ ($h=20$).
-\end{remark}
 
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
