@@ -607,7 +607,7 @@ R_{K_{\mathrm{sph}}^{(3)}}(\omega) - 1
 = \frac{3x}{34(1+x)} + \frac{387x + 222x^2 + 6x^3}{255(1+x)(4+x)(9+x)} \ge 0 \qquad (\forall x \ge 0).
 \]
 For $K_{\mathrm{ns}}$, writing $T = u^2 - uS + \frac14 S^2$ ($S = u+v$) expresses
-each $\psi_{A_k}(u)$ as a $\Q$-linear combination of $u^{m-1}I_m(u)$ ($1 \le m \le 7$,
+each $\psi_{A_k}(u)$ as a $\Q$-linear combination of $u^r I_m(u)$ ($0 \le r < m \le 7$,
 $I_m(u) := \int_1^\infty S^{-m}\,d\sigma_0(v)$), hence $H_{K_{\mathrm{ns}}}(\Delta)$
 lies in $\operatorname{span}_\Q\{B_0,B_1,B_2,B_3,B_4,B_5\}$. Exact symbolic reduction in
 \texttt{verify\_laplace\_sos.py} verifies
@@ -742,17 +742,20 @@ giving $F_{\mathrm{Abel}}(g) \le (\frac{116731}{105000} - 1)^{-1} = \frac{105000
 Let $b_n := R_{k,A}(n)$ be the unordered $k$-fold representation function of $A$,
 so $F_k(z) := \sum b_n z^n = \frac{1}{k!} f_A(z)^k + O_{\text{diag}}$ and
 $r_{2k,A}(n) = (2k)!\,R_{2k,A}(n) + O_{\text{diag}}$, where
-$(b*b)(n) = \binom{2k}{k} R_{2k,A}(n) + O_{\text{diag}}$. Applying $K_{\mathrm{ns}} \succeq 0$
+$(b*b)(n) = \binom{2k}{k} R_{2k,A}(n) + O_{\text{diag}}$. Since $R_{2k,A}$ is
+bounded, $|A \cap [0,x]| = O(x^{1/(2k)})$, so the coincidence set where
+$(b*b)(n) \neq \binom{2k}{k}R_{2k,A}(n)$ has cardinality $O(x^{1-1/(2k)})$ and
+contributes $O(t^{1/(2k)}) = o(1)$ to $\bar{\lambda}_{2k}$ and $\bar{M}_2$.
+Applying $K_{\mathrm{ns}} \succeq 0$
 to the nonnegative weights $b_n$:
 \begin{itemize}
 \item If $A$ is eventually $B_k[1]$, then $b_n \in \{0,1\}$ eventually, so $b_n^2 = b_n$
-and Theorem~\ref{thm:2B} applies verbatim to the set $B = \{n : b_n = 1\}$, giving
+and (as $\bar{\mu}_B = \binom{2k}{k}\bar{\lambda}_{2k} \ge \binom{2k}{k} - o(1) > \frac{7}{50}$)
+Theorem~\ref{thm:2B} applies verbatim to the set $B = \{n : b_n = 1\}$, giving
 $\bar{M}_2(b*b) \ge \bar{\mu}_B^2 + c_*\bar{\mu}_B - o(1)$. Dividing by $\binom{2k}{k}^2$
 (since $\bar{\mu}_B = \binom{2k}{k}\bar{\lambda}_{2k}$) gives
 $\bar{M}_2(R_{2k,A}) \ge \bar{\lambda}_{2k}^2 + (c_*/\binom{2k}{k})\bar{\lambda}_{2k} - o(1)$.
-\item If both $f_A(r)^k \sim c_0(1-r)^{-1/2}$ and $\sum_n b_n^2 r^{2n} \sim c_2(1-r)^{-1/2}$ are regular, then the diagonal spectrum $S_{b^2}(\omega)$
-concentrates at $\omega = 0$ and $\sum b_n^2 e^{-2nt} \ge \sum b_n e^{-2nt}$ (as $b_n \in \Z_{\ge 0}$)
-yields the same lower bound without requiring $b_n \le 1$.
+\item If both $f_A(r)^k \sim c_0(1-r)^{-1/2}$ and $\sum_n b_n^2 r^{2n} \sim c_2(1-r)^{-1/2}$ are regular, then the off-diagonal term gives $\bar{\mu}_b^2$ (with $\bar{\mu}_b := \operatorname{Avg}[2t(\sum b_n e^{-2nt})^2]$), while the diagonal spectrum $S_{b^2}(\omega)$ concentrates at $\omega = 0$ with total mass $\tilde{\mu} := \operatorname{Avg}[2t(\sum b_n^2 e^{-2nt})^2] \ge \bar{\mu}_b$ (since $b_n \in \Z_{\ge 0} \implies b_n^2 \ge b_n$), yielding the same lower bound without requiring $b_n \le 1$.
 \end{itemize}
 For $h = 4$ ($k=2$), suppose $R_{4,A}(n) \le 2$ for all $n \ge n_0$. If there
 were two distinct integers $m_1, m_2 \ge n_0$ with $R_{2,A}(m_1) \ge 2$ and
@@ -762,7 +765,8 @@ multisets summing to $m_1 + m_2 \ge n_0$ (indeed, if $\{a,b\} \neq \{c,d\}$ sum
 to $m_1$ and $\{e,f\} \neq \{g,h\}$ sum to $m_2$, the four combinations
 $\{a,b,e,f\},\{a,b,g,h\},\{c,d,e,f\},\{c,d,g,h\}$ contain at least $3$ distinct
 multisets), contradicting $R_{4,A}(m_1+m_2) \le 2$. Hence $A$ is unconditionally
-eventually $B_2[1]$, so $\bar{M}_2(R_{4,A}) \ge \bar{\lambda}_4^2 + c_4\bar{\lambda}_4 - o(1)$
+eventually $B_2[1]$; since $\bar{\mu}_B \ge 6(1 - p_0) - o(1) > \frac{7}{50}$ for
+$p_0 < \frac{1}{147}$, Theorem~\ref{thm:2B} gives $\bar{M}_2(R_{4,A}) \ge \bar{\lambda}_4^2 + c_4\bar{\lambda}_4 - o(1)$
 with $c_4 = \frac{17401}{96000}$. On the other hand, $R_{4,A} \in \{0,1,2\}$
 satisfies $R^2 = 3R - 2(1-\mathbf{1}_{E_4})$, so completing the square forces
 $p_0 \ge 1 - \frac{(3-c_4)^2}{8} \approx 0.006838 > \frac{1}{147}$, a contradiction.
@@ -775,8 +779,17 @@ into shifted quadruples $a+b = c+e + (j_1 - j_2)$. Applying the swap $c \leftrig
 with $K_{\mathrm{ns}} \succeq 0$ to each difference $d$ yields the PSD lower bound
 for $\mathrm{Var}_{\mathrm{Abel}}(\sum p_j r_A(n-j))$.
 (1)~When $p_j = 1/H$, $P(1) = 1$, so the mean measure is unchanged ($\bar{\nu}_P = \bar{\nu}$),
-preserving the full $K_{\mathrm{ns}}$-slack in Lemma~\ref{lem:absorption} and
-scaling only the diagonal term by $\sum |p_j|^2 = 1/H$; S\'andor's bound for
+preserving the full $K_{\mathrm{ns}}$-slack in Lemma~\ref{lem:absorption}.
+Across the $H$ shifted diagonal blocks $d = -m$ ($0 \le m < H$), the associated
+nonnegative measures $d\alpha_m = \frac{1}{H}d\alpha + \frac{1}{H}\sum_{j\neq m}d\alpha^{(j-m)}$
+satisfy $d\alpha_m \ge \frac{1}{H}d\alpha$; because the physical-space diagonal kernel
+$2K_0(u,u) - K_{\mathrm{ns}}(u,u) = \frac{2}{u}\bigl((1 - \frac{3}{25u^2}) + \frac{766 - 447u^{-2}}{1000u^4}\bigr)$
+is strictly positive for all $u \ge 1$, discarding the nonnegative cross terms
+$j \neq m$ in physical space bounds the diagonal contribution below by
+$\frac{1}{H}\cdot\frac{1}{2\pi}\int_\R f_{\mathrm{ns}}(\omega)w_0(\omega)S(\omega)\,d\omega - o(1)$.
+Applying Lemma~\ref{lem:absorption} (with the $1/H$ factor scaling the diagonal
+term while the full off-diagonal slack remains) yields the stated variance bound,
+and S\'andor's bound for
 $r_A^{(H)}$ follows as in Corollary~\ref{cor:sandor}(1).
 (2)~For any finite $F \subset (\Q/\Z)\setminus\{0\}$, projecting the measure $\nu_d$ inside the PSD form $\sum_{d\ge 1} d^{-1}\langle\nu_d, K_{\mathrm{ns}}\nu_d\rangle$ onto the orthogonal span of the modulated vectors $e^{2\pi i\alpha d}\sigma_0$ ($\alpha \in F \cup \{0\}$) adds $\sum_{\alpha \in F} |\widehat{\gamma}_r(\alpha)|^4 \mu(r)^2$
 to the $\alpha = 0$ pole $\mu(r)^2$, while $K_{\mathrm{ns}} \succeq 0$ on the
@@ -796,8 +809,9 @@ pair-correlation inequality (summing the $d \ge 1$ shifted diagonals $2\rho_d^2$
 
 \begin{proof}[Proof of Theorem~\ref{thm:crest}]
 Applying the $e=3$ Laplace--SOS certificate $K^{(3)} \succeq 0$ (verified in
-\texttt{verify\_laplace\_sos.py}) to $H := G^2$ (whose regular $L^2$ growth is
-the assumed $L^4$ regularity of $G$) gives
+\texttt{verify\_laplace\_sos.py}) to $H := G^2 \in \R[[z]]$ (whose regular $L^2$
+growth $\|H_r\|_{H^2}^2 = \|G_r\|_{H^4}^4 \sim c_4(1-r^2)^{-2}$ matches the
+$\alpha = 4$, $e = 3$ scale weight) gives
 $\limsup_{r\to 1^-}\|G_r\|_{H^8}^8 / \|G_r\|_{H^4}^8 \ge C(4) = \frac{3389}{3000}$.
 Since regular $L^2$ and $L^4$ growth of $G$ ensures the existence of the limit
 $\lim_{r\to 1^-}\|G_r\|_{H^4}^4 / \|G_r\|_{H^2}^4 = c_4/c_2^2 \ge C(2)$ (Theorem~\ref{thm:H4}),
@@ -983,7 +997,9 @@ $\Delta(\tau) > 0$ for all $\tau \ge e^{18}$.
 
 \item \emph{Intermediate range $\tau \in [160, e^{18}]$.}
 Writing $g(L) := \frac{2}{\pi}\operatorname{Re}\int_0^{26} F_{\mathrm{mel}}(\xi)e^{-2i\xi L}\,d\xi$
-(evaluated at $h_\xi = \frac{1}{192}$, strip error $< 10^{-39}$), we have
+for the asymptotic $\operatorname{Re} z = \frac12^-$ Mellin integrand
+$F_{\mathrm{mel}}(\xi)$ of $(\widetilde{\mathcal{T}}u_{\mathrm{tot}})(e^L)$
+(with exact ratio $W_\tau(\xi)$, evaluated at $h_\xi = \frac{1}{192}$, strip error $< 10^{-39}$), we have
 $|g''(L)| \le 4S_2$, so $g(L) \le \max(g(l),g(r)) + \frac12 S_2(r-l)^2$ on
 $[l,r]$. Combining this with the cubic Stirling--Binet phase bound
 $|W_\tau(\xi)e^{2i\xi\log\tau}-1| \le \frac{\xi^2}{\tau^2} + \frac{\xi^3}{3(\tau^2-26^2)}
@@ -1036,7 +1052,11 @@ where $d\sigma_0(u) := \frac{du}{\pi\sqrt{u^2 - 1}}$.
 \end{theorem}
 
 \begin{proof}
-Since $f_K(0) = 2 - \operatorname{Tr}(T_K)$ with $T_K \succeq 0$, writing $s := (u+v)/2$ and $r := |u-v|/2$, the
+Under $u = \coth(\Delta/2)$, we have $d\sigma_0(u) = \frac{d\Delta}{2\pi\sinh(\Delta/2)}$,
+so the zero-frequency diagonal symbol equals
+$\frac{1}{\pi}\int_0^\infty \frac{K(\coth(\Delta/2),\coth(\Delta/2))}{2\sinh(\Delta/2)}\,d\Delta
+= \int_1^\infty K(u,u)\,d\sigma_0(u) = \operatorname{Tr}(T_K)$, giving
+$f_K(0) = 2 - \operatorname{Tr}(T_K)$ with $T_K \succeq 0$. Writing $s := (u+v)/2$ and $r := |u-v|/2$, the
 involution $(U, V) = (\frac{s+1}{r}, \frac{s-1}{r})$ transforms the measure as
 $d\sigma_0(U)\,d\sigma_0(V) = \frac{2}{|u-v|}d\sigma_0(u)\,d\sigma_0(v)$, so any
 $\J$-invariant $W$ satisfies
@@ -1073,7 +1093,10 @@ giving $f_K(0) \le 2 - \frac{3}{\pi\sqrt{2}} < 1.3248 < 2$.
   unconditionally for every $k \ge 2$, removing both regularity and $B_k[1]$
   from Theorem~\ref{thm:even} in that regime.
 \item[\rm(ii)] \emph{(Threshold-free, regularity-free linear variance for all $h = 2k \ge 2$):}
-  Since $R_{K_{\mathrm{ns}}}(\omega) \ge 1$ and $m_{\mathrm{ns}} := \min_{\R} f_{\mathrm{ns}} \approx 0.330784 > \frac{33}{100}$,
+  For any $A \subseteq \N$ with bounded $R_{2k,A}$, since
+  $R_{K_{\mathrm{ns}}}(\omega)\frac{\sinh(\pi\omega)}{\pi\omega} \ge 1$
+  (giving $\langle\bar{\nu}^{(b)}, K_{\mathrm{ns}}\sigma_0\rangle \ge \bar{\mu}_b - o(1)$
+  without regularity) and $m_{\mathrm{ns}} := \min_{\R} f_{\mathrm{ns}} \approx 0.330784 > \frac{33}{100}$,
   using $b_n^2 \ge b_n$ for $b_n := R_{k,A}(n) \in \Z_{\ge 0}$ yields unconditionally
   (with no $B_k[1]$, no regularity, and no lower threshold on $\bar{\lambda}_{2k}$)
   \[
