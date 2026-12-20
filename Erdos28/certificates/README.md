@@ -6,32 +6,34 @@ arithmetic and/or rigorous interval arithmetic (`mpmath.iv`, `SymPy QQ`,
 exact `Fraction`, and small C11/OpenMP or C11 helpers), with no `float64`
 operations in the certification paths.
 
-The suites are grouped by the manuscript or topic they support, mirroring
-`Erdos28/papers/`:
+All manuscript verification scripts and certificates live here, grouped by
+the manuscript or topic they support, mirroring `Erdos28/papers/`.  The
+manuscript directories contain only the LaTeX sources and compiled PDFs.
 
 | Directory | Manuscript / topic | Files | Notes |
 |-----------|--------------------|-------|-------|
 | `paper1/` | `papers/paper1/main.tex` | 6 | Sándor critical intervals and copositive certificates; see [`paper1/README.md`](paper1/README.md) |
-| `paper5/` | `papers/paper5/paper5.tex` | 45 | Periodic Mahler coefficients, hypertranscendence, orbit graphs, holes, M10–M18 |
+| `paper2/` | `papers/paper2/paper2.tex` | 1 | Copositive deficit decay verifier |
+| `paper3/` | `papers/paper3/paper3.tex` | 1 | Algebraic independence / Mahler verifier |
+| `paper4/` | `papers/paper4/paper4.tex` | 1 | Hasse–Schmidt hypertranscendence verifier |
+| `paper5/` | `papers/paper5/paper5.tex` | 51 | Periodic Mahler coefficients, hypertranscendence, orbit graphs, holes, M10–M18 |
 | `paper6/` | `papers/paper6/paper6.tex` | 8 | Laplace-SOS, spherical ceiling, degree-6 copositive and spherical-infinity certificates |
 | `paper7/` | `papers/paper7/paper7.tex` | 1 | Effective $R_{624}$ obstruction |
-| `paper9/` | `papers/paper9/paper9.tex` | 2 | SOS thresholds and order-3 gluing/cubic barriers |
-| `paper11/` | `papers/paper11/paper11.tex` | 4 | Asymptotic 1-tiling spectral moments and unconditional $K=9$/$c=1$ bounds |
+| `paper8/` | `papers/paper8/paper8.tex` | 1 | Witt-carry rigidity verifier |
+| `paper9/` | `papers/paper9/paper9.tex` | 3 | Rational verifier, SOS thresholds and order-3 gluing/cubic barriers |
+| `paper10/` | `papers/paper10/paper10.tex` | 1 | Sparse free $2A$, de Bruijn and 2-DFAO verifier |
+| `paper11/` | `papers/paper11/paper11.tex` | 6 | Ordered thresholds and asymptotic 1-tiling spectral/unconditional bounds |
 | `paper12/` | `papers/paper12/paper12.tex` | 22 | Regime II, Laguerre excision, $Q_3$ barriers, quartic phase and scale decoupling |
-| `barriers/` | `papers/barriers/barriers.tex` | 5 | Barriers to $R_{2,m} \ge 8$ in $\mathbb{Z}/m\mathbb{Z}$ |
-| `bh_finite_records/` | `papers/bh_finite_records/` | 1 | Exact autoconvolution and finite $B_h[g]$ records (compiles embedded C11/OpenMP) |
+| `barriers/` | `papers/barriers/barriers.tex` | 9 | Barriers to $R_{2,m} \ge 8$ in $\mathbb{Z}/m\mathbb{Z}$ |
+| `bh_finite_records/` | `papers/bh_finite_records/` | 2 | Exact autoconvolution and finite $B_h[g]$ records (compiles embedded C11/OpenMP) |
 | `erdos_fuchs_polya/` | `papers/erdos_fuchs_polya/` | 1 | Sharp quantitative Erdős–Fuchs constants |
 | `just_basis_16473/` | `papers/just_basis_16473/` | 1 | Explicit order-2 basis below $16{,}473$ |
+| `rp2_upper_64/` | `papers/rp2_upper_64/` | 1 | Elementary bound $R_{p^2} \le 64$ via Jacobsthal parabolas |
 | `upper_bound_82/` | `papers/upper_bound_82/` | 2 | $R_m \le 82$ and asymptotic $R_m \le 80$ (compiles embedded C11) |
 | `upper_bound_84/` | `papers/upper_bound_84/` | 1 | $R_m \le 86$ and $\limsup R_m \le 84$ |
 
 Each group also keeps its manuscript-specific JSON certificates and generators
-in the same directory.  Some papers have additional paper-local verifiers that
-remain next to the manuscript, e.g.
-`papers/bh_finite_records/certificates/verify_bh_higher_records.py`,
-`papers/rp2_upper_64/certificates/verify_rp2_upper_64.py`, and the
-`verify_*.py` scripts directly inside `papers/paper2/`, `paper3/`, `paper4/`,
-`paper5/`, `paper8/`, `paper9/`, `paper10/`, and `paper11/`.
+in the same directory.
 
 ## Running
 
@@ -59,11 +61,26 @@ a temporary directory.
 See [`paper1/README.md`](paper1/README.md) for the certificate format, pillar
 checks, SHA-256 hashes and reproduction commands.
 
-### `paper5/` — Paper 5 verifiers (45 files)
+### `paper2/` — Paper 2 verifier (1 file)
 
-All files are self-contained Python verifiers (some with sibling imports in
-this directory):
+`verify_paper2.py`.
 
+### `paper3/` — Paper 3 verifier (1 file)
+
+`verify_modular.py`.
+
+### `paper4/` — Paper 4 verifier (1 file)
+
+`verify_paper4.py`.
+
+### `paper5/` — Paper 5 verifiers (51 files)
+
+All files are self-contained Python verifiers/scanners (with a few sibling
+imports inside this directory):
+
+- Main audits, scans and closure: `verify_paper5.py`, `verify_paper5_extra.py`,
+  `verify_paper5_closure.py`, `verify_paper5_m2_ind.py`, `free2A_scan3.py`,
+  `free2A_scan4.py`
 - Orbit/graph and recurrence: `verify_paper5_orbit_graph.py`,
   `verify_paper5_orbit_dual.py`, `verify_paper5_reciprocal_trace.py`,
   `verify_paper5_singer_obstruction.py`, `verify_paper5_jacobi.py`,
@@ -95,10 +112,13 @@ Note: `verify_paper5_prime_power_moments.py` and
 `verify_paper5_reduced_observation.py` import
 `verify_paper5_generic_irregular_holes`, which is not tracked in this
 repository (pre-existing issue; it exists only in the local scratch workspace).
-The other sibling imports (`verify_m16_forward.py` →
+All other sibling imports resolve inside this directory: `free2A_scan3.py` →
+`verify_paper5.py`, `free2A_scan4.py` → `free2A_scan3.py`,
+`verify_paper5_extra.py` → `verify_paper5.py`, `verify_m16_forward.py` →
 `verify_paper5_m16.py`, `verify_paper5_m10_orbit.py` →
-`verify_paper5_m14_descent.py`, `verify_paper5_two_holes_transcendence.py` →
-`verify_paper5_two_holes_degree.py`) resolve inside this directory.
+`verify_paper5_m14_descent.py`, and
+`verify_paper5_two_holes_transcendence.py` →
+`verify_paper5_two_holes_degree.py`.
 
 ### `paper6/` — Paper 6 verifiers and certificates (8 files)
 
@@ -111,14 +131,24 @@ The other sibling imports (`verify_m16_forward.py` →
 
 `verify_r624_effective.py`.
 
-### `paper9/` — Paper 9 verifiers (2 files)
+### `paper8/` — Paper 8 verifier (1 file)
 
-`verify_paper9_sos_thresholds.py`, `verify_order3_gluing_and_barriers.py`.
+`verify_paper8.py`.
 
-### `paper11/` — Paper 11 verifiers (4 files)
+### `paper9/` — Paper 9 verifiers (3 files)
 
-`verify_tiling_cross_uniq.py`, `verify_tiling_k9_uncond.py`,
-`verify_tiling_c1_uncond.py`, `verify_tiling_zero_reg.py`.
+`verify_paper9.py`, `verify_paper9_sos_thresholds.py`,
+`verify_order3_gluing_and_barriers.py`.
+
+### `paper10/` — Paper 10 verifier (1 file)
+
+`verify_paper10.py`.
+
+### `paper11/` — Paper 11 verifiers (6 files)
+
+`verify_paper11.py`, `verify_m0_ord3.py`, `verify_tiling_cross_uniq.py`,
+`verify_tiling_k9_uncond.py`, `verify_tiling_c1_uncond.py`,
+`verify_tiling_zero_reg.py`.
 
 ### `paper12/` — Paper 12 verifiers (22 files)
 
@@ -136,16 +166,19 @@ The other sibling imports (`verify_m16_forward.py` →
 - Quartic phase and slice/Rademacher identities: `verify_quartic_4wave.py`,
   `verify_quartic_phase.py`, `verify_slice_l4_rademacher.py`
 
-### `barriers/` — Barriers manuscript verifiers (5 files)
+### `barriers/` — Barriers manuscript verifiers (9 files)
 
-`verify_barriers_closure.py`, `verify_barriers_parity_paley.py`,
-`verify_barriers_pd_extra.py`, `verify_barriers_r1_r10.py`,
-`verify_barriers_r11_r18.py`.
+`verify_barriers.py`, `verify_barriers_closure.py`,
+`verify_barriers_parity_paley.py`, `verify_barriers_pd_extra.py`,
+`verify_barriers_r1_r10.py`, `verify_barriers_r11_r18.py`,
+`verify_clipped_kurtosis_iv.py`, `verify_clipped_kurtosis_2d_iv.py`,
+`verify_phase_doubling_pd.py`.
 
-### `bh_finite_records/` — $B_h[g]$ records (1 file)
+### `bh_finite_records/` — $B_h[g]$ records (2 files)
 
 `verify_bh_finite_records.py` (compiles an embedded C11/OpenMP branch-and-bound
-engine with `gcc` in a temporary directory).
+engine with `gcc` in a temporary directory) and
+`verify_bh_higher_records.py`.
 
 ### `erdos_fuchs_polya/` — Erdős–Fuchs constants (1 file)
 
@@ -154,6 +187,10 @@ engine with `gcc` in a temporary directory).
 ### `just_basis_16473/` — Explicit order-2 basis (1 file)
 
 `verify_just_basis_16473.py`.
+
+### `rp2_upper_64/` — $R_{p^2} \le 64$ (1 file)
+
+`verify_rp2_upper_64.py`.
 
 ### `upper_bound_82/` — Upper bound 82/80 (2 files)
 

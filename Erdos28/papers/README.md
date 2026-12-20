@@ -1,9 +1,10 @@
 # Erdos28 manuscripts
 
 All manuscripts of the Erdős #28 research program live here. Each directory
-contains the LaTeX source and compiled PDF; some paper directories also carry
-paper-local verification scripts. Directories below are relative to
-`Erdos28/papers/`.
+contains the LaTeX source and compiled PDF. Verification scripts and
+certificates are kept separately under
+[`../certificates/`](../certificates/README.md), grouped by manuscript.
+Directories below are relative to `Erdos28/papers/`.
 
 ## Index (19 manuscript directories, author: Michael Kuwahara)
 

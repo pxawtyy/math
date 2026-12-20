@@ -38,7 +38,7 @@ mpmath.iv.mpf, the [C3] diagnostic uses mpmath.mp.mpf/mp.mpc built from
 int/str, and [C4] is pure int.  There is no float() call and no **0.5
 on Python floats.
 
-Run:  python Erdos28/papers/barriers/verify_clipped_kurtosis_iv.py
+Run:  python Erdos28/certificates/barriers/verify_clipped_kurtosis_iv.py
 """
 from mpmath import iv, mp
 

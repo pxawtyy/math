@@ -26,8 +26,9 @@ lake build Erdos28
 
 All **19 manuscript directories** (12 numbered papers + 7 thematic manuscripts)
 live under [`papers/`](papers/README.md). Each directory contains the LaTeX
-source and compiled PDF; some also contain paper-local verification scripts.
-See [`papers/README.md`](papers/README.md) for the full index and topics.
+source and compiled PDF; all verification scripts and certificates live under
+[`certificates/`](certificates/README.md), grouped by manuscript/topic. See
+[`papers/README.md`](papers/README.md) for the full index and topics.
 
 Rebuild any manuscript with Tectonic from the repository root, e.g.:
 

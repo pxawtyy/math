@@ -29,7 +29,7 @@ Checks
 The level-2 Lasserre runs (Barrier #3) and projection statistics (Barrier #5)
 of Table 1 are not reproduced here; they are recorded in the Front 2 audit.
 
-Run:  python Erdos28/papers/barriers/verify_barriers.py
+Run:  python Erdos28/certificates/barriers/verify_barriers.py
 """
 import cmath
 import math

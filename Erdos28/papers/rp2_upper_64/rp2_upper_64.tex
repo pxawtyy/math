@@ -576,7 +576,7 @@ $\widetilde{B}_{i,j}(n)$ of $A_{\mathrm{asym}}$:
 
 \begin{proof}[Proof of Theorem~\ref{thm:floor_64}]
 Part~(i) is verified directly in exact integer arithmetic by module
-\texttt{[R5]} of \texttt{certificates/verify\_rp2\_upper\_64.py}: at $p = 101$
+\texttt{[R5]} of \texttt{Erdos28/certificates/rp2\_upper\_64/verify\_rp2\_upper\_64.py}: at $p = 101$
 ($\lambda = 3$, $a_2 = 76$, $a_3 = 50$), direct evaluation of the nine block
 convolutions $B_{i,j}(n)$ over all $n \in \Z/101^2\Z$ confirms
 $\max_n B_{i,j}(n) = 8$ for every $(i, j) \in \{1, 2, 3\}^2$ and
@@ -626,7 +626,7 @@ architecture altogether.
 \section{Exact Zero-\texttt{float64} Computational Verification}
 \label{sec:verification}
 
-The standalone script \texttt{certificates/verify\_rp2\_upper\_64.py} runs in
+The standalone script \texttt{Erdos28/certificates/rp2\_upper\_64/verify\_rp2\_upper\_64.py} runs in
 pure Python integer and \texttt{fractions.Fraction} arithmetic (zero
 \texttt{float64}, zero external libraries) and passes all five certification
 modules \texttt{[R1]}--\texttt{[R5]} in $\approx 3.3\text{ s}$ with

@@ -147,7 +147,7 @@ In particular, $C_3$, $C_4$, and $C_5$ strictly improve the Fourier-kernel recor
 of~\cite{Epi2026} ($14.28739$, $70.289553$, and $408.104454$, respectively) with
 zero asymptotic error term $O(N^{-1/h})$. The bounds for $h = 3$ ($M = 9$),
 $h = 5$ ($M = 8$), and $h = 6$ ($M = 8$) are certified independently in
-\texttt{certificates/verify\_bh\_higher\_records.py} (pure
+\texttt{Erdos28/certificates/bh\_finite\_records/verify\_bh\_higher\_records.py} (pure
 \texttt{int64\_t}/\texttt{\_\_int128} with compile-time \texttt{\_Static\_assert}
 overflow checks, zero \texttt{float64}):
 \begin{itemize}
@@ -465,7 +465,7 @@ The lower bounds $0.432$ and $0.347$ are certified in Table~\ref{tab:cert}. For 
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:bh_records_3456}]
-The $h = 4$ bound is already proved in Theorem~\ref{thm:main}. For $(h, M) \in \{(3, 9), (5, 8), (6, 8)\}$, we extend the exact-integer branch-and-bound of Section~\ref{sec:bnb} with three sound ingredients implemented in \texttt{certificates/verify\_bh\_higher\_records.py}:
+The $h = 4$ bound is already proved in Theorem~\ref{thm:main}. For $(h, M) \in \{(3, 9), (5, 8), (6, 8)\}$, we extend the exact-integer branch-and-bound of Section~\ref{sec:bnb} with three sound ingredients implemented in \texttt{Erdos28/certificates/bh\_finite\_records/verify\_bh\_higher\_records.py}:
 \begin{enumerate}
   \item \emph{Endpoint reflection symmetry:} reducing $\Delta_{M-1}$ to $\Delta_{M-1}^{\mathrm{end}} = \{p \in \Delta_{M-1} : p_0 \le p_{M-1}\}$ (valid for both odd and even $M \ge 2$) together with simplex propagation.
   \item \emph{Exact midpoint window filtering:} on each feasible box $\mathcal{B} = \prod_{i=0}^{M-1}[L_i/D, U_i/D]$ with residual mass $R := D - \sum_i L_i$ and widths $w_i := U_i - L_i$, we construct an exact integer feasible point $x_{\mathrm{mid}} \in \mathcal{B} \cap D\Delta_{M-1}$. Any window $(A, B)$ with $M T_{\mathrm{den}} \sum_{j=A}^{B-h} (x_{\mathrm{mid}}^{*h})_j < (B - A) T_{\mathrm{num}} D^h$ fails at $x_{\mathrm{mid}}$ and therefore cannot certify $\mathcal{B}$, so discarding it (and ordering surviving windows by midpoint margin) preserves soundness.
