@@ -1239,7 +1239,7 @@ condition~\eqref{eq:orbit_graph_bound} is equivalent to
 $\alpha(\Gamma_{m,p}) < k$, i.e.\ the nonexistence of a $k$-clique in the
 complement $\overline{\Gamma}_{m,p}$. For the original $28$ pairs, exact
 branch-and-bound with greedy proper-coloring bounds in
-\texttt{Erdos28/certificates/verify\_paper5\_orbit\_graph.py} (pure integer
+\texttt{Erdos28/certificates/paper5/verify\_paper5\_orbit\_graph.py} (pure integer
 arithmetic) certifies $\alpha(\Gamma_{m,p}) < k$ (for instance, at
 $(331, 31)$ one has $d = 3$, $k = 40$, and $\alpha(\Gamma_{331,31}) < 40$).
 For the remaining $11$ pairs, let $\mathcal{C}$ be a finite collection of
@@ -1258,7 +1258,7 @@ $C \in \mathcal{C}$, whence
 \]
 and therefore $\alpha(\Gamma_{m,p}) \le \lfloor W / D \rfloor$. Pure-integer
 dual-cover certificates in
-\texttt{Erdos28/certificates/verify\_paper5\_orbit\_dual.py} certify
+\texttt{Erdos28/certificates/paper5/verify\_paper5\_orbit\_dual.py} certify
 $\lfloor W/D \rfloor < k$ using only cliques ($K_1, K_2, K_3$) for
 \begin{align*}
   (1601, 163)&:\; d=5,\; \alpha \le \lfloor 263/2 \rfloor = 131 < 132 = k, \\
@@ -1376,7 +1376,7 @@ maximizer of $\sum \alpha_j^{-s}$; the Lagrange equation
 $\lambda \alpha_j^{s+1} + \nu \alpha_j^s - s = 0$ has at most two positive roots
 by Descartes' rule of signs, giving~\eqref{eq:recip_trace_bounds}. Evaluating
 \eqref{eq:recip_trace_cong}--\eqref{eq:recip_trace_bounds} in $50$-dps interval
-arithmetic (\texttt{Erdos28/certificates/verify\_paper5\_reciprocal\_trace.py})
+arithmetic (\texttt{Erdos28/certificates/paper5/verify\_paper5\_reciprocal\_trace.py})
 eliminates all surviving weights for $(307,17)$ ($s = 1$), $(631,43)$ ($s = 1$),
 $(1657,71)$ ($s = 1$), and $(1741,59)$ ($s \in \{1,2\}$).
 \end{proof}
@@ -1946,7 +1946,7 @@ $\sigma$-generation assumption. For example:
 \end{enumerate}
 The finite-layer inequalities and binary-mask examples behind
 Theorem~\ref{thm:m15_cofinite} are audited without floating-point arithmetic in
-\texttt{Erdos28/certificates/verify\_paper5\_m15.py}.
+\texttt{Erdos28/certificates/paper5/verify\_paper5\_m15.py}.
 \end{remark}
 
 \subsection{Full algebraic independence via finite Fourier projections (Theorem~M16)}
@@ -2181,7 +2181,7 @@ Theorem~\ref{thm:G}, and Theorem~\ref{thm:m16_full}{\rm(i)} yields full
 algebraic independence. (The determinant identity and forward-propagation
 checks, including sparse odd-support witnesses for~{\rm(ii)}, are audited
 without floating-point arithmetic in
-\texttt{Erdos28/certificates/verify\_paper5\_m16.py} and
+\texttt{Erdos28/certificates/paper5/verify\_paper5\_m16.py} and
 \texttt{verify\_m16\_forward.py}.)
 \end{proof}
 
@@ -2445,7 +2445,7 @@ all admissible dilates to the individual transcendence of $f$, while
 criterion~\eqref{eq:m17_signed} encounters the balanced cancellation
 $i + j = 0$ (verified across sign vectors and Fourier rank-$1$ factorizations
 without floating-point arithmetic in
-\texttt{Erdos28/certificates/verify\_m17\_rank.py}).
+\texttt{Erdos28/certificates/paper5/verify\_m17\_rank.py}).
 \end{remark}
 
 \subsection{Local moment rigidity and binary weight-one masks of period four (Theorem~M18)}
@@ -2894,7 +2894,7 @@ forces $p$ to divide one of the six nonzero integers
 $N_{\mathbb{Z}[i]/\mathbb{Z}}(2^{21}(a + bi)^4 - t)$ for
 $(a, b) \in \{(0, 1), (0, 2), (2, 1)\}$ and $t \in \{16, -4\}$. Every prime
 $p \ge 7$ dividing one of these norms is included in the $48$-prime exact
-audit \texttt{Erdos28/certificates/verify\_m18\_audit.py} (zero floating-point
+audit \texttt{Erdos28/certificates/paper5/verify\_m18\_audit.py} (zero floating-point
 arithmetic), which enumerates all tuples satisfying the first- and
 second-order identities~\eqref{eq:m18_order2} under $|S_t| = 1$ and certifies
 that the only nonempty survivor sets $\mathcal{R}_p$ are:
@@ -3160,7 +3160,7 @@ Because $\xi^{-2(r+m)j} = \xi^{-2rj}$, the triples $(u_j, u_j^2, v_j)$ depend
 only on $r \bmod m$, and replacing $\xi$ by another primitive $M$-th root
 merely permutes $\{1, \dots, M - 1\}$. Working over $\mathbb{Q}(\xi)$ with
 $a = c = 1$ and $P = 0$, the exact integer audit
-\texttt{Erdos28/certificates/verify\_m18\_three\_moments.py} (zero
+\texttt{Erdos28/certificates/paper5/verify\_m18\_three\_moments.py} (zero
 floating-point arithmetic, $14{,}781{,}699$ subset sums) verifies that all
 subset sums of $(u_j, u_j^2, v_j)$ of each size $1 \le s \le m - 1$ are
 pairwise distinct for every $r \bmod m$ and every listed $M$ (and directly
@@ -3203,7 +3203,7 @@ $\sum_{j \in I} v_j - \sum_{j \in J} v_j = c\bigl(\sum_{j \in I} \tilde{U}_j'(1)
 
 \emph{Case~1: $p \equiv 13 \pmod{24}$.}
 Here $6 \mid (p - 1)$, so $F = \mathbb{F}_p$ contains $\xi$. The exact audit
-\texttt{Erdos28/certificates/verify\_m18\_six\_complete.py} verifies over
+\texttt{Erdos28/certificates/paper5/verify\_m18\_six\_complete.py} verifies over
 $\mathbb{Z}[\xi]$ (and directly at the only exceptional primes
 $p \in \{13, 37, 61\}$ for $r \equiv 1 \pmod 3$) that whenever
 $\sum_I \tilde{u}_j = \sum_J \tilde{u}_j$ in $\mathbb{F}_p$, either
@@ -3345,7 +3345,7 @@ than $(h + 1)(M - 1)$ satisfying
 Binary weights $2^{j-1}$ (for $p \ge 2^{M-1}$) and $\mathbb{F}_p$-linearly
 independent weights both satisfy the subset-sum condition (audited end-to-end
 without floating-point arithmetic in
-\texttt{Erdos28/certificates/verify\_m18\_contact.py}).
+\texttt{Erdos28/certificates/paper5/verify\_m18\_contact.py}).
 \end{proof}
 
 \subsection{Complete closure of period-four binary masks and non-$k$-Mahlerianity (Theorem~M19)}
@@ -6296,7 +6296,7 @@ author, who takes full responsibility for the entire manuscript.
 \section{Computational verification}\label{app:comp}
 %======================================================================
 
-All accompanying verification scripts reside in \texttt{Erdos28/certificates/} and use exact arithmetic over $\Z$, $\F_p$, or explicit finite extensions $\F_{p^d}$:
+All accompanying verification scripts reside in \texttt{Erdos28/certificates/paper5/} and use exact arithmetic over $\Z$, $\F_p$, or explicit finite extensions $\F_{p^d}$:
 \begin{itemize}
 \item \texttt{verify\_paper5.py}, \texttt{verify\_paper5\_extra.py}, \texttt{free2A\_scan3.py}, \texttt{free2A\_scan4.py}: inversion formula~\eqref{eq:inv} modulo $x^{100}$ for $(p,M)=(7,3),(17,4),(11,5),(13,6),(5,3),(3,4)$; closed equations~\eqref{eq:C0}--\eqref{eq:C1} modulo $y^{80}$; $M=3$ identity~\eqref{eq:48} modulo $y^{36}$ over $\F_5$ and independence rank $60/60$ for all $7$ patterns; $M=2$ mixed-zero Hasse--Schmidt rank $280/280$; Theorem~\ref{thm:D} to $x^{150}$; the $132$ labelled matrices of Proposition~\ref{prop:class}; and the period-$16$ scan and verification of Example~\ref{ex:period16} for $22\le n\le2000$ (\texttt{[V6]}).
 \item \texttt{verify\_paper5\_m2\_ind.py}: symbolic checks for Proposition~\ref{prop:m2_homog_clean}, Theorem~\ref{thm:m2_nonzero_inductive}, and Remark~\ref{rem:m2_sharp_pole} (to $O(y^{104})$ in $\F_5[[y]]$).

@@ -48,4 +48,8 @@ gcc -O3 -std=c11 -Wall -Wextra -o Erdos159/experiments/subM/src/subM_dense.exe E
 The external local-search binary `subE_is_search.c` is not part of this
 directory; see the reports for how it was invoked. The full argument lists
 for the recorded runs are in `subL/results/subL_report.txt` and
-`subM/results/subM_report.txt`.
+`subM/results/subM_report.txt`. With no arguments, `subL` defaults to input
+`Erdos159/experiments/subL/data/subK_edges_N8000.txt` (falling back to a
+generated Bohman–Keevash graph if absent) and output
+`Erdos159/experiments/subL/data/subL_edges_N8000.txt`; `subM` takes its input
+and output paths on the command line.

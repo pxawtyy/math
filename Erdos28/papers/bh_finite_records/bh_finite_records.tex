@@ -430,7 +430,7 @@ Both bounds (together with the \texttt{\_\_int128} headroom of $\mathrm{NEED}(hM
 \section{Proof of Main Results and Verification Audit}\label{sec:proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-We run the standalone zero-floating-point C11/OpenMP engine implementing Lemma~\ref{lem:sym-prop}--\ref{lem:rigor} (embedded inside the autonomous audit script \texttt{certificates/verify\_bh\_finite\_records.py}), parallelized across $8$ CPU cores by expanding a deterministic breadth-first frontier to depth $18$ and processing subtrees dynamically with a per-subtree watched interval pointer (testing the most recently successful interval $(A,B)$ first). Table~\ref{tab:cert} records the exact certification statistics.
+We run the standalone zero-floating-point C11/OpenMP engine implementing Lemma~\ref{lem:sym-prop}--\ref{lem:rigor} (embedded inside the autonomous audit script \texttt{Erdos28/certificates/bh\_finite\_records/verify\_bh\_finite\_records.py}), parallelized across $8$ CPU cores by expanding a deterministic breadth-first frontier to depth $18$ and processing subtrees dynamically with a per-subtree watched interval pointer (testing the most recently successful interval $(A,B)$ first). Table~\ref{tab:cert} records the exact certification statistics.
 
 \begin{table}[ht]
 \centering
@@ -481,7 +481,7 @@ for every $N, g \ge 1$.
 \end{proof}
 
 \subsection*{Independent Verification Suite}
-The self-contained Python verification script \texttt{certificates/verify\_bh\_finite\_records.py} (containing no \texttt{float64} operations anywhere in the certification path) performs five independent audits in roughly $20\text{ s}$ total and exits with code $0$:
+The self-contained Python verification script \texttt{Erdos28/certificates/bh\_finite\_records/verify\_bh\_finite\_records.py} (containing no \texttt{float64} operations anywhere in the certification path) performs five independent audits in roughly $20\text{ s}$ total and exits with code $0$:
 \begin{description}
   \item[\texttt{[BH1]}] Exact rational Edmonds--Karp max-flow check (in \texttt{fractions.Fraction}) confirming primal feasibility at $L = \Phi_{h,M}(p)$ and strict infeasibility at $L = \Phi_{h,M}(p) - 10^{-12}$ across $24$ test instances for $(h,M) \in \{(2,6),(3,8),(4,8)\}$, plus exact finite $B_h[g]$ reduction checks.
   \item[\texttt{[BH2]}] Independent arbitrary-precision check of the \texttt{int64\_t}/\texttt{\_\_int128} overflow bounds~\eqref{eq:overflow} and $1{,}200$ adversarial exact-integer soundness tests of Lemma~\ref{lem:ord2} ($0$ violations).

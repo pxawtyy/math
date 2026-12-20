@@ -38,7 +38,10 @@ tectonic -X compile Erdos28/papers/paper12/paper12.tex
 ## Verification
 
 The zero-`float64` numerical verification scripts and their exact/interval
-certificates live in `certificates/` (`SymPy QQ`, Sturm chains, exact integer
-arithmetic, and `mpmath.iv` at 30–60 dps). See
-[`certificates/README.md`](certificates/README.md) for the Sándor and
-$\lambda = 6, 8, 20, 44$ certificates and the full list of verifiers.
+certificates live in `certificates/`, grouped by manuscript/topic (for example
+`certificates/paper1/`, `certificates/paper5/`, `certificates/paper12/`,
+`certificates/barriers/`, `certificates/upper_bound_82/`).  They use `SymPy QQ`,
+Sturm chains, exact integer arithmetic, and `mpmath.iv` at 30–60 dps. See
+[`certificates/README.md`](certificates/README.md) for the full index, and
+[`certificates/paper1/README.md`](certificates/paper1/README.md) for the Sándor
+and $\lambda = 6, 8, 20, 44$ certificates.

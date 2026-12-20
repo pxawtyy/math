@@ -1103,7 +1103,7 @@ standardized.
   and subsets $S, T \subset \mathbb{Z}/m\mathbb{Z}$ certified without
   floating-point arithmetic via $140$-bit integer-ball Bluestein FFT in
   $65$-digit \texttt{mpmath.iv}
-  (\texttt{Erdos28/certificates/verify\_barriers\_pd\_extra.py}) satisfying
+  (\texttt{Erdos28/certificates/barriers/verify\_barriers\_pd\_extra.py}) satisfying
   $\mathcal{J}_{\mathrm{PD}}(\omega; k) < C_{\mathrm{PD}} \approx 0.1351356455$:
   \begin{itemize}
   \item $q = 19$, $m = 127$, $k = 19$ ($\mu = 2.8425$):
@@ -1314,7 +1314,7 @@ Theorem~\ref{thm:pd5_quant_swamp} without requiring $\mathcal{D}_{\mathrm{bin}}(
 or multiplicative hypotheses, and isolate the exact two surviving density points
 in $(\mu, p_T)$. All numerical bounds in this section are certified at $55$~dps
 without \texttt{float64} arithmetic in
-\texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py}.
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_parity\_paley.py}.
 (Results stated without inline proofs in Sections~\ref{sec:parity_paley}--\ref{sec:structural_obstruction_closure}
 summarize derivations and exact rational/interval certificates archived in the
 verification scripts of Section~\ref{sec:repro}.)
@@ -2018,7 +2018,7 @@ Set $p^*(\mu) := (\mu - 2)/4 \in [\frac{1}{4}, \frac{1}{2}]$ and
 $\mathcal{J}_{\mathrm{PD}}^*(\omega; k) := \mathcal{D}_k(\omega) + \mathcal{D}_{\mathrm{bin}}^{(p^*(\mu))}(\omega^2)$
 (restricting the $2$-means optimizer to $|T| = \lfloor p^*(\mu) m\rfloor$;
 all bounds certified at $60$~dps without \texttt{float64} in
-\texttt{Erdos28/certificates/verify\_barriers\_r1\_r10.py}).
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_r1\_r10.py}).
 \begin{enumerate}
 \item[\textup{(a)}] \emph{(All-steps analytic refutation of Barrier~\#15-$\varepsilon$):}
   For any $S \subset \Z/m\Z$ with $V_S \to 0$ and
@@ -2622,7 +2622,7 @@ and the Ky~Fan phase-alignment defect $\mathcal{D}_k(\omega_A) \le \mathcal{A}(A
 (with equality when $A$ is the top-$k$ optimizer). All symbolic identities,
 exact integer computations, and $55$-dps interval certifications in this
 section are independently verified without \texttt{float64} arithmetic in
-\texttt{Erdos28/certificates/verify\_barriers\_closure.py} (\texttt{[B1]}--\texttt{[B4]}).
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_closure.py} (\texttt{[B1]}--\texttt{[B4]}).
 
 \begin{theorem}[Constructive Refutation of Dirac-Spike $L^4$ Explosion in $H_{\omega^2}(U)$ as $\eta \to 1^-$]
 \label{thm:hankel_dirac_refutation}
@@ -2840,8 +2840,8 @@ The verification suite (zero \texttt{float64} in all certified bounds) comprises
 \item \texttt{Erdos28/papers/barriers/verify\_barriers.py}: Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5{,}285$ sets ($1\le r_A\le7$, odd $m\le13$), all witnesses of Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, $R_{127}=R_{133}=6$), finite Table~\ref{tab:barriers} configurations, exact \texttt{[scale]} arithmetic (Remark~\ref{rem:scale}), and $40$-dps \texttt{mpmath.iv} \texttt{[entropic]} bounds (Remark~\ref{rem:entropic});
 \item \texttt{Erdos28/papers/barriers/verify\_phase\_doubling\_pd.py}: exact rational identities and $30$-dps \texttt{mpmath.iv} enclosures for Theorems~PD1--PD3;
 \item \texttt{Erdos28/papers/barriers/verify\_clipped\_kurtosis\_iv.py} and \texttt{verify\_clipped\_kurtosis\_2d\_iv.py}: $40$-dps \texttt{mpmath.iv} certification of Theorem~\ref{thm:pd5_universal}{\rm(iii)}, Proposition~\ref{prop:pd6_sharp}{\rm(i)}, Proposition~\ref{prop:hankel_duality_clip}{\rm(ii)}, and Theorem~\ref{thm:l4_phase_dichotomy};
-\item \texttt{Erdos28/certificates/verify\_barriers\_pd\_extra.py}: $65$-dps Bluestein FFT certification of Barrier~\#15-$\varepsilon$ (Proposition~\ref{prop:barrier15_eps}), Theorems~\ref{thm:pd5_quant_swamp} and~\ref{thm:paley_mellin_jacobi}, Proposition~\ref{prop:bilateral_pinch}, and CP-SAT even-moduli exclusions (\texttt{--cpsat});
-\item \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py}, \texttt{verify\_barriers\_r1\_r10.py}, \texttt{verify\_barriers\_r11\_r18.py}, and \texttt{verify\_barriers\_closure.py}: $55$--$60$-dps \texttt{mpmath.iv}, SymPy \texttt{QQ}, and exact integer certifications for Sections~\ref{sec:parity_paley}--\ref{sec:structural_obstruction_closure} and the $6/6$ CRT C-solver positive audits.
+\item \texttt{Erdos28/certificates/barriers/verify\_barriers\_pd\_extra.py}: $65$-dps Bluestein FFT certification of Barrier~\#15-$\varepsilon$ (Proposition~\ref{prop:barrier15_eps}), Theorems~\ref{thm:pd5_quant_swamp} and~\ref{thm:paley_mellin_jacobi}, Proposition~\ref{prop:bilateral_pinch}, and CP-SAT even-moduli exclusions (\texttt{--cpsat});
+\item \texttt{Erdos28/certificates/barriers/verify\_barriers\_parity\_paley.py}, \texttt{verify\_barriers\_r1\_r10.py}, \texttt{verify\_barriers\_r11\_r18.py}, and \texttt{verify\_barriers\_closure.py}: $55$--$60$-dps \texttt{mpmath.iv}, SymPy \texttt{QQ}, and exact integer certifications for Sections~\ref{sec:parity_paley}--\ref{sec:structural_obstruction_closure} and the $6/6$ CRT C-solver positive audits.
 \end{itemize}
 
 \section*{AI Declaration}

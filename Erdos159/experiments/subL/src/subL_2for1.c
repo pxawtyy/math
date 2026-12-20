@@ -3,7 +3,7 @@
  *                 (maximise |E|, no anti-LS bias), then (1,2)-swap LS
  *                 for the independence number alpha, before and after.
  *
- * Intended input : experiments/subK_edges_N8000.txt  ("N m" then m lines "u v", 0-based)
+ * Intended input : Erdos159/experiments/subL/data/subK_edges_N8000.txt  ("N m" then m lines "u v", 0-based)
  * Fallback       : if that file is absent, a Bohman-Keevash graph at N=8000 is
  *                  generated here (random-permutation greedy = BK process in
  *                  distribution), so the experiment is still runnable and the
@@ -619,8 +619,8 @@ static int write_edges(const char *path){
 }
 
 int main(int argc,char **argv){
-    const char *inpath  = argc>1?argv[1]:"experiments/subK_edges_N8000.txt";
-    const char *outpath = argc>2?argv[2]:"experiments/subL_edges_N8000.txt";
+    const char *inpath  = argc>1?argv[1]:"Erdos159/experiments/subL/data/subK_edges_N8000.txt";
+    const char *outpath = argc>2?argv[2]:"Erdos159/experiments/subL/data/subL_edges_N8000.txt";
     double swap_sec     = argc>3?atof(argv[3]):300.0;
     uint64_t seed       = argc>4?strtoull(argv[4],NULL,10):20261210ULL;
     double ls_before    = argc>5?atof(argv[5]):20.0;

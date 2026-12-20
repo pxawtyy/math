@@ -64,8 +64,9 @@ lake build Erdos159   # Erdős #159 only
 ## Verification
 
 - **Erdos28**: see [`Erdos28/certificates/README.md`](Erdos28/certificates/README.md)
-  for the zero-`float64` certificate verifiers (`SymPy QQ`, Sturm chains,
-  exact integer arithmetic, `mpmath.iv` 30–60 dps).
+  for the zero-`float64` certificate verifiers, grouped by manuscript under
+  `Erdos28/certificates/<group>/` (`SymPy QQ`, Sturm chains, exact integer
+  arithmetic, `mpmath.iv` 30–60 dps).
 - **Erdos128**:
 
   ```powershell
