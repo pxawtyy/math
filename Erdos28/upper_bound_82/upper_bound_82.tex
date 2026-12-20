@@ -81,7 +81,9 @@ so that $4p D < m \le 4p(D+1)$. Throughout this section we assume
 In particular $D \ge 2p$, so $B \ge 2p+1$, and $B \le 3p+1$.
 
 \begin{lemma}[$\lambda$-rescaled complementary parabolas and double-endpoint NQR shift]\label{lem:jacobsthal}
-Let $p \ge 7$ be a prime and let $B \ge 2p+1$ be an integer. Fix any quadratic nonresidue $m_0 \in \F_p^\times \setminus (\F_p^\times)^2$ and define
+Let $p \ge 7$ be a prime and let $B \ge 2p+1$ be an integer. Fix a quadratic nonresidue
+$m_0 \in \F_p^\times \setminus ((\F_p^\times)^2 \cup \{-1, -3, -3^{-1}\})$
+(which exists for all $p \ge 11$ since $(p-1)/2 \ge 5 > 3$, and for $p = 7$ via $m_0 \in \{3, 5\}$) and define
 \[
   \lambda \;:=\; (2m_0)^{-1} \bmod p, \qquad
   k_1 \;:=\; \lambda(m_0+1), \qquad
@@ -96,7 +98,7 @@ Let $\mathcal{Q}_{k_i} := \{(u, k_i u^2) : u \in \F_p\} \subseteq \F_p^2$ ($i=1,
 \end{lemma}
 
 \begin{proof}
-For~(a), the discriminant of $k_1 u_1^2 + k_2(u_0 - u_1)^2 = v_0$ is $\Delta_{12}(u_0,v_0) = \lambda(m_0+1)^2(v_0 - \lambda m_0 u_0^2)$, while that of $k_3 u_1^2 + k_3(u_0 - u_1)^2 = v_0$ is $\Delta_{33}(u_0,v_0) = 4\lambda m_0(v_0 - \lambda m_0 u_0^2)$. Their ratio $(m_0+1)^2/(4m_0)$ is a quadratic nonresidue modulo~$p$, yielding Dichotomy~$D_1$.
+For~(a), because $m_0 \notin \{-1, -3, -3^{-1}\}$, all three coefficients $k_1, k_2, k_3$ and all pairwise sums $k_i + k_j$ ($k_1 + k_2 = \lambda(m_0+1)^2$, $k_1 + k_3 = \frac{3m_0+1}{2m_0}$, $k_2 + k_3 = \frac{m_0+3}{2}$) are nonzero in $\F_p$, giving $r_{ij}(u_0, v_0) \le 2$ for all $1 \le i, j \le 3$. The discriminant of $k_1 u_1^2 + k_2(u_0 - u_1)^2 = v_0$ is $\Delta_{12}(u_0,v_0) = \lambda(m_0+1)^2(v_0 - \lambda m_0 u_0^2)$, while that of $k_3 u_1^2 + k_3(u_0 - u_1)^2 = v_0$ is $\Delta_{33}(u_0,v_0) = 4\lambda m_0(v_0 - \lambda m_0 u_0^2)$. Their ratio $(m_0+1)^2/(4m_0)$ is a quadratic nonresidue modulo~$p$, yielding Dichotomy~$D_1$.
 
 For~(b), put $a := (B-1) \bmod p$. If $a = 0$, any of the $(p-1)/2 \ge 3$ nonresidues $c$ works. If $a \neq 0$, using $\sum_{c \in \F_p} (\frac{c}{p}) = 0$ and the exact Jacobsthal identity $\sum_{c \in \F_p} (\frac{c}{p})(\frac{c+a}{p}) = -1$, the number of $c \in \F_p \setminus \{0,-a\}$ with $(\frac{c}{p}) = (\frac{c+a}{p}) = -1$ equals
 \[
