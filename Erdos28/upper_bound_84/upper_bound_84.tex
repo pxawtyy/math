@@ -263,31 +263,36 @@ For every $m \ge 1$, every prime $p \ge 7$, every $a_1 \in \mathbb{Q}$, and
 every $n \in \{p, \dots, p + m - 1\}$ (with $n + k m = c_k + \varepsilon_k p + 4 p d_k$,
 $d_0 = d \in [0, Q]$, $d_{-1} \le d - Q$, and $d_{+1} \ge d + Q$):
 \begin{enumerate}
-\item[\textup{(D1)}] $N_I(V_2, V_2; d_{-1}) + N_I(V_2, V_2; d_{+1}) \le 2p$,
-  so $w_{22}(d_{-1}) + w_{22}(d_{+1}) \le 3$ (and $\omega_{22}$ occurs solely at $h = 0$);
-\item[\textup{(D2+)}] $N_I(V_3, V_3; d) + N_I(V_3, V_3; d_{+1}) \le 2p + 1$,
-  so either $d \le p$ (forcing $w_{33}(d - h) \le 2$ for $h \ge 0$) or
+\item[\textup{(D1)}] Whenever both $N_I(V_2, V_2; d_{-1}) > 0$ and $N_I(V_2, V_2; d_{+1}) > 0$,
+  one has $N_I(V_2, V_2; d_{-1}) + N_I(V_2, V_2; d_{+1}) \le 2p$, hence
+  $w_{22}(d_{-1}) + w_{22}(d_{+1}) \le 3$. More generally, if
+  $Q - 2a_1^{\mathrm{int}} + 1 \le 3p$ and $2(p - 1 + a_1^{\mathrm{int}}) + 1 \le 3p$
+  (in particular in Tier~3, where $a_1 = 1/4$ and $Q \le 2.96p$), then
+  $w_{22}(d_{-1}) + w_{22}(d_{+1}) \le 3$ unconditionally (and $\omega_{22}$ occurs solely at $h = 0$);
+\item[\textup{(D2+)}] Either $d \le p$ (forcing $w_{33}(d - h) \le 2$ for $h \ge 0$) or
   $d \ge p + 1$ (forcing $w_{33}(d_{+1} - h) = 0$ for $h \le 0$ and $\le 1$ for $h = 1$);
-\item[\textup{(D2$-$)}] $N_I(V_3, V_3; d) + N_I(V_3, V_3; d_{-1}) \le 2p + 1$,
-  so either $d \ge Q - p$ (forcing $w_{33}(d - h) \le 2$ for $h \le 0$) or
-  $d \le Q - p - 1$ (forcing $w_{33}(d_{-1} - h) = 0$ for $h \ge 0$ and $\le 1$ for $h = -1$).
+\item[\textup{(D2$-$)}] Either $d \ge Q - p + 1$ (forcing $w_{33}(d - h) \le 2$ for $h \le 0$) or
+  $d \le Q - p$ (forcing $w_{33}(d_{-1} - h) = 0$ for $h \ge 0$ and $\le 1$ for $h = -1$).
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 Since $m = 4 p Q + \mathrm{rem}$ with $1 \le \mathrm{rem} \le 4p$, we have
 $d_{+1} \ge d + Q$ and $d_{-1} \le d - Q$. Using $2r + 1 = p$ and
-$2 b_3 \le Q + p$, direct addition gives:
-\begin{align*}
-  N_I(V_2, V_2; d_{-1}) + N_I(V_2, V_2; d_{+1})
-  &\le \bigl((d - Q) + 2(p - 1 + a_1^{\mathrm{int}}) + 1\bigr)
-     + \bigl(2(Q - a_1^{\mathrm{int}}) - (d + Q) + 1\bigr) = 2p,\\
-  N_I(V_3, V_3; d) + N_I(V_3, V_3; d_{+1})
-  &\le (d + p) + \bigl((Q + p) - (d + Q) + 1\bigr) = 2p + 1,\\
-  N_I(V_3, V_3; d) + N_I(V_3, V_3; d_{-1})
-  &\le \bigl((Q + p) - d + 1\bigr) + \bigl((d - Q) + p\bigr) = 2p + 1.
-\end{align*}
-Each dichotomy follows immediately since $w_{ij}(x) \ge t \iff N_I(V_i, V_j; x) \ge (t - 1)p + 1$.
+$2 b_3 \le Q + p$:
+for~\textup{(D1)}, when both terms are positive,
+$N_I(V_2, V_2; d_{-1}) + N_I(V_2, V_2; d_{+1}) \le ((d - Q) + 2(p - 1 + a_1^{\mathrm{int}}) + 1) + (2(Q - a_1^{\mathrm{int}}) - (d + Q) + 1) = 2p$,
+giving $w_{22}(d_{-1}) + w_{22}(d_{+1}) \le 3$; when $N_I(V_2, V_2; d_{-1}) = 0$,
+$N_I(V_2, V_2; d_{+1}) \le 2(Q - a_1^{\mathrm{int}}) - Q + 1 = Q - 2a_1^{\mathrm{int}} + 1 \le 3p$,
+and when $N_I(V_2, V_2; d_{+1}) = 0$,
+$N_I(V_2, V_2; d_{-1}) \le 2(p - 1 + a_1^{\mathrm{int}}) + 1 \le 3p$,
+so $w_{22}(d_{-1}) + w_{22}(d_{+1}) \le 3$ in all cases.
+For~\textup{(D2+)}, if $d \le p$ then $N_I(V_3, V_3; d - h) \le d - h + 2r + 1 = d - h + p \le 2p$ for $h \ge 0$,
+whereas if $d \ge p + 1$ then $d_{+1} - h \ge Q + p + 1 - h \ge 2b_3 + 1 - h$, so $N_I(V_3, V_3; d_{+1} - h) = 0$
+for $h \le 0$ and $\le 1$ for $h = 1$.
+Symmetrically, for~\textup{(D2$-$)}, if $d \ge Q - p + 1$ then $N_I(V_3, V_3; d - h) \le 2b_3 - (d - h) + 1 \le 2p + h \le 2p$ for $h \le 0$,
+whereas if $d \le Q - p$ then
+$d_{-1} - h \le -p - h = -2r - 1 - h$, giving $N_I(V_3, V_3; d_{-1} - h) = 0$ for $h \ge 0$ and $\le 1$ for $h = -1$.
 \end{proof}
 
 \section{Proof of Theorems~\ref{thm:main_86} and~\ref{thm:main_84} and Certification}
