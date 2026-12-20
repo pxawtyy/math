@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Zero-float64 interval verifier for the Markov--Krein / Hermite--Laguerre
-profile lock in Erdos28/paper12/paper12.tex (Theorem on the unconditional
+profile lock in Erdos28/papers/paper12/paper12.tex (Theorem on the unconditional
 same-set amplitude profile lock, subsection on the mk profile lock).
 
 All certifications are performed with sixty-digit mpmath.iv arithmetic.

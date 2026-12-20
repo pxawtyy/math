@@ -3,7 +3,7 @@
 verify_paper5_closure.py -- Exact Algebraic Verification (SymPy QQ + Finite Fields)
 for Theorems R1 (Circulant Subgroup Lemma / Sigma_bad = empty for ALL even M = 2m),
 R2 (Uniform Polar Regularity), M7 (Universal Weight-3 Full Rank for ALL odd m >= 5),
-and M8 (Universal Primitive-Root-2 Full Rank for ALL k <= m - 1) in Erdos28/paper5/paper5.tex.
+and M8 (Universal Primitive-Root-2 Full Rank for ALL k <= m - 1) in Erdos28/papers/paper5/paper5.tex.
 
 Uses EXCLUSIVELY exact integer/rational/polynomial arithmetic (SymPy QQ, F_p[z]).
 ZERO float / float64 operations anywhere.

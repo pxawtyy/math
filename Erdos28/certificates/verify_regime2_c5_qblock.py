@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Exact verifier for the cubic/quintic sign proposition at h >= 5
-(Proposition prop:quintic_phase_h5 in Erdos28/paper12/paper12.tex).
+(Proposition prop:quintic_phase_h5 in Erdos28/papers/paper12/paper12.tex).
 
 All checks are exact or interval-enclosed:
   [C1a] SymPy QQ identities for a {1,2,3,4}-supported R with

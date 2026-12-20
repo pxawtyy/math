@@ -2,7 +2,7 @@
 """
 Zero-float64 certification (SymPy QQ + mpmath.iv at 30 dps) of the
 Zero-Regularity K-Scale Chain Lower Bounds for h = 3 (K = 4, 5), h = 4 (K = 4),
-and h = 5 (K = 4) for Erdos28/paper12/paper12.tex.
+and h = 5 (K = 4) for Erdos28/papers/paper12/paper12.tex.
 
 Certifies unconditionally (NO regularity, NO upper-growth hypothesis) for every
 asymptotic additive basis A of order h:

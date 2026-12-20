@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Zero-float64 certification suite (SymPy QQ + 60 dps mpmath.iv) for
-Section "Structural Closure of Regime II" of Erdos28/paper12/paper12.tex:
+Section "Structural Closure of Regime II" of Erdos28/papers/paper12/paper12.tex:
   [V1] Multinomial disjoint-channel covariances ({1,4} vs {1,5}) & R^2
   [V2] Stein-Cayley nullspace collapse, Rademacher kappa_8({1,5}), parity poly, S^1 variance
   [V3] Macroscopic dead-bulk and disjoint-channel thresholds in mpmath.iv (60 dps)

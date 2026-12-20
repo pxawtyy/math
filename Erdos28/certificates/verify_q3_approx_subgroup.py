@@ -2,7 +2,7 @@
 """
 verify_q3_approx_subgroup.py — Zero-float64 rigorous verification of Theorems
 S1-Sharp, UFD, WSE, and Q3-AS (Approximate Subgroup & Bohr-Set Obstruction for
-the Theorem Q3 spectral peak set S_delta in Erdos28/paper12/paper12.tex).
+the Theorem Q3 spectral peak set S_delta in Erdos28/papers/paper12/paper12.tex).
 
 Uses exclusively exact rational/integer arithmetic (fractions.Fraction, SymPy QQ)
 and 30-digit interval arithmetic (mpmath.iv). Zero IEEE-754 float64 operations

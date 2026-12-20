@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Standalone zero-float64 verifier for the upgraded finite B_h[g] records in
-Erdos28/bh_finite_records/:
+Erdos28/papers/bh_finite_records/:
   [BH-3M9] h=3, M=9: M_3 >= 87/200  = 0.435  ==> C_3 = 400/29   < 13.793104
   [BH-5M8] h=5, M=8: M_5 >= 119/400 = 0.2975 ==> C_5 = 48000/119 < 403.361345
   [BH-6M8] h=6, M=8: M_6 >= 13/50   = 0.260  ==> C_6 = 36000/13 < 2769.230770

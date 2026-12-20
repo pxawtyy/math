@@ -4,7 +4,7 @@ Exact zero-float64 symbolic certificate verifier for:
   - Lemma lem:universal_fourier_euler (Cauchy-Binet, Euler uniqueness, residual)
   - Corollary cor:odd_prime_3ap_free_trdeg
   - Theorem thm:odd_prime_weight_M_minus_3_hypertrans
-in Erdos28/paper5/paper5.tex.
+in Erdos28/papers/paper5/paper5.tex.
 """
 import sys
 import time

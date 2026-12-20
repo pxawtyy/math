@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 verify_barriers_pd_extra.py — Unified zero-float64 verification suite for the
-Phase-Doubling / Paley / Barrier #15-eps extensions to Erdos28/barriers/barriers.tex.
+Phase-Doubling / Paley / Barrier #15-eps extensions to Erdos28/papers/barriers/barriers.tex.
 
 Usage:
   python3 verify_barriers_pd_extra.py           # runs blocks [1/5]..[5/5] (~19s)

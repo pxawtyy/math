@@ -3,7 +3,7 @@
 verify_q3_dscov.py -- Zero-float64 Rigorous Verification of
 Theorems Q3 (Off-Support Convolution Annihilation & Exponential Self-Trapping Contrast),
 Q4 (Shifted Four-Wave Rigidity), and DS-Cov (Disjoint-Scale Laguerre Covariance Lock)
-for Erdos28/paper12/paper12.tex.
+for Erdos28/papers/paper12/paper12.tex.
 
 Uses EXCLUSIVELY exact integer/rational arithmetic (fractions.Fraction, SymPy QQ)
 and 30-digit rigorous interval arithmetic (mpmath.iv, mp.iv.dps = 30).

@@ -2,7 +2,7 @@
 """
 verify_barriers_r1_r10.py
 Zero-float64 certification script (60-dps mpmath.iv + exact SymPy + exact integer
-arithmetic) auditing all repairs and new theorems for Erdos28/barriers/barriers.tex
+arithmetic) auditing all repairs and new theorems for Erdos28/papers/barriers/barriers.tex
 obtained in Rounds 1-9.
 """
 import math

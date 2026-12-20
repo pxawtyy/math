@@ -3,7 +3,7 @@
 verify_paper12_cd_ule_resonance.py
 Self-contained zero-float64 verifier (mpmath.iv at 45 dps) for the
 Christoffel-Darboux Laguerre Excision (C-ULE) curve C_ULE(gamma) and its
-three critical phase transitions in Erdos28/paper12/paper12.tex:
+three critical phase transitions in Erdos28/papers/paper12/paper12.tex:
 
   C_ULE(gamma) = max(1, 2 * exp(2*sqrt(gamma) - 1) * ((1 - sqrt(gamma))/(1 + sqrt(gamma)))^(1 - gamma))
 

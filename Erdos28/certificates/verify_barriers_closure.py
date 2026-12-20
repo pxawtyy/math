@@ -2,7 +2,7 @@
 """
 Zero-float64 certification suite (SymPy QQ/Sturm + exact integers/Fraction +
 55 dps mpmath.iv) for Section "Structural Obstruction Closure" of
-Erdos28/barriers/barriers.tex:
+Erdos28/papers/barriers/barriers.tex:
   [B1] Symbolic SymPy QQ audit: E[W^4]-3 < 0, K=7 isolation, Swamping Conservation, C_PD(mu)
   [B2] Exact integer + 55-dps mpmath.iv audit of deterministic F_401 Hankel counterexamples
   [B3] Exact integer + 55-dps spectral audit of real witnesses A_103 (E_delta=0) and A_133

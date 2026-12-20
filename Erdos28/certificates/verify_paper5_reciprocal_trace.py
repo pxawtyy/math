@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Independent Zero-Float64 Verifier (50-dps mpmath.iv + exact modular arithmetic)
-for Theorem thm:reciprocal_trace_Q1 of Erdos28/paper5/paper5.tex.
+for Theorem thm:reciprocal_trace_Q1 of Erdos28/papers/paper5/paper5.tex.
 
 Certifies that at the Q = 1 threshold r = k, EVERY surviving H-invariant weight w
 is eliminated by the reciprocal-trace obstruction on K_0^+ = Q(zeta_m)^{+/- H}:

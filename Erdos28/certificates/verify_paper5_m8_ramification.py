@@ -1,7 +1,7 @@
 """
 verify_paper5_m8_ramification.py
 Self-contained SymPy verification for Section 8 (Theorem thm:m8_mixed_complete)
-of Erdos28/paper5/paper5.tex: complete 255/255 ramification survival in M = 8
+of Erdos28/papers/paper5/paper5.tex: complete 255/255 ramification survival in M = 8
 for every odd prime p >= 3.
 """
 

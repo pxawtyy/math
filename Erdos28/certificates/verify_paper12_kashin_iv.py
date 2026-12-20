@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Exact zero-float64 55-dps interval certificate verifier for
-Proposition prop:kashin_gordon_shell_rigidity in Erdos28/paper12/paper12.tex.
+Proposition prop:kashin_gordon_shell_rigidity in Erdos28/papers/paper12/paper12.tex.
 """
 import sys
 import time

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Zero-float64 verifier for the Laguerre Spectral Excision Theorem
-(Erdos28/paper12/paper12.tex).
+(Erdos28/papers/paper12/paper12.tex).
 
 Uses exclusively exact SymPy QQ/ZZ arithmetic (Laguerre polynomials, Sturm
 root counts, rational bounds) and 30-digit mpmath.iv interval arithmetic.

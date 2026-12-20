@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Self-contained zero-float64 verifier for 1-tiling spectral moment identities
-and zero-regularity bounds in Erdos28/paper11/paper11.tex.
+and zero-regularity bounds in Erdos28/papers/paper11/paper11.tex.
 
 Uses exclusively exact arithmetic in SymPy QQ / ZZ (symbolic Bessel-Weber
 recursion, hyperbolic involution check, Sturm root counting, symbolic Gamma

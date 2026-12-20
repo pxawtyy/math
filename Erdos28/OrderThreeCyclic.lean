@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Order-3 Cyclic Threshold `R_{3,m} >= 4` and Universal Quasi-Sidon Law
 
-Formalizes the algebraic core of Theorem D of Paper #8 (`Erdos28/paper8/paper8.tex`):
+Formalizes the algebraic core of Theorem D of Paper #8 (`Erdos28/papers/paper8/paper8.tex`):
 - `R_{3,m} >= 4` for all `m >= 142587` via exact SOS polynomial certificates;
 - Universal Quasi-Sidon bounds `p_{2,3} <= 25/72` and `Delta_2 <= (sqrt 6 - 2) / 4`.
 -/

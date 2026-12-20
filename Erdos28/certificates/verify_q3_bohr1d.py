@@ -3,7 +3,7 @@
 verify_q3_bohr1d.py — Zero-float64 rigorous verification of Theorem Q3-Bohr-1D
 (Unified Elimination of Barrier XIX, Barrier XX, and All 1D Bohr / Arithmetic-
 Progression Regime II Partitions pi_q for B = m A' >= 0) and the Multiscale
-Squaring-Scale B_r[1] Cantor-Block Barrier in Erdos28/paper12/paper12.tex.
+Squaring-Scale B_r[1] Cantor-Block Barrier in Erdos28/papers/paper12/paper12.tex.
 
 Uses exclusively exact integer/rational arithmetic (fractions.Fraction, SymPy QQ)
 and 30-digit interval arithmetic (mpmath.iv). Zero IEEE-754 float64 operations

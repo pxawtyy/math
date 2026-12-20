@@ -3,7 +3,7 @@
 Exact zero-float64 symbolic certificate verifier for:
   - Theorem thm:odd_prime_all_k_hypertrans
   - Corollary cor:odd_prime_all_k_explicit_and_density
-in Erdos28/paper5/paper5.tex.
+in Erdos28/papers/paper5/paper5.tex.
 """
 import sys
 import time

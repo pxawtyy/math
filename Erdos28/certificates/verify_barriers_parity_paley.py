@@ -4,7 +4,7 @@ verify_barriers_parity_paley.py
 Self-contained zero-float64 verifier (SymPy QQ + mpmath.iv at 50 dps)
 for the Variance-Parity Law, Spherical Phase-Doubling Transfer (Theorem A),
 and Additive-Energy Breaking of the Paley Square-Root Barrier (Theorem B)
-in Erdos28/barriers/barriers.tex.
+in Erdos28/papers/barriers/barriers.tex.
 
 Audits:
   [V1] Theorem A (mu = 3, V_S -> 0):

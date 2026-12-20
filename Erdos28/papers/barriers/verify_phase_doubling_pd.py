@@ -2,7 +2,7 @@
 """
 verify_phase_doubling_pd.py -- Zero-float64 Rigorous Verification of
 Theorems PD1-PD3 (Pure-Phase Doubling Functional J_PD(omega; k) for R_{2,m} >= 8,
-Erdos28/barriers/barriers.tex).
+Erdos28/papers/barriers/barriers.tex).
 
 Uses EXCLUSIVELY exact integer/rational arithmetic (fractions.Fraction, SymPy QQ)
 and 30-digit rigorous interval arithmetic (mpmath.iv, mp.iv.dps = 30).

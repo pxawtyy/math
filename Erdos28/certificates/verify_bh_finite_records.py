@@ -2,7 +2,7 @@
 """
 Standalone Zero-Float64 Verification Suite for:
   "Exact Autoconvolution Bounds and New Finite Records for B_3[g] and B_4[g] Sets"
-  (Erdos28/bh_finite_records/)
+  (Erdos28/papers/bh_finite_records/)
 
 Certifies:
   [BH1] Exact Hall / Max-Flow Min-Cut duality on proper interval graphs (pure Fraction

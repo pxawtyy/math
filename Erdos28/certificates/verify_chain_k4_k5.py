@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Zero-float64 certification (SymPy QQ + mpmath.iv at 30 dps) of the K=4 and K=5
-Scale-Chain Lower Bounds for h = 3 (Theorem for Erdos28/paper12/paper12.tex):
+Scale-Chain Lower Bounds for h = 3 (Theorem for Erdos28/papers/paper12/paper12.tex):
 
   K = 4 (S = 23/20, theta = 4, c0 = -1/2500):
       max_{1<=k<=4} E_Omega[Z_k^3] >= 4.050522509251...  =>  c_3 >= 0.675087084875...

@@ -29,9 +29,7 @@ the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 │   ├── HyperbolicHierarchy.lean, PolarExcision.lean, OrderThreeCyclic.lean
 │   ├── CyclicLaguerre.lean, SumsetReduction.lean, ScaleDecoupling.lean, QuarticPhase.lean
 │   ├── certificates/       # zero-float64 verifiers (SymPy QQ + mpmath.iv 30-60 dps)
-│   ├── paper/ .. paper12/  # 12 numbered research manuscripts
-│   └── barriers/, bh_finite_records/, erdos_fuchs_polya/,
-│       just_basis_16473/, rp2_upper_64/, upper_bound_82/, upper_bound_84/
+│   └── papers/             # 19 manuscripts: paper1/ .. paper12/ + 7 thematic dirs
 ├── Erdos41/                # Erdős #41 Riesz energy manuscript & verifiers
 │   ├── README.md
 │   ├── paper/

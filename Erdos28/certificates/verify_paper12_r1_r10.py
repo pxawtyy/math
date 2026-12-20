@@ -2,7 +2,7 @@
 """
 verify_paper12_r1_r10.py
 Zero-float64 certification script (60-dps mpmath.iv + exact SymPy + exact integer
-enumeration) auditing all new Regime II theorems for Erdos28/paper12/paper12.tex
+enumeration) auditing all new Regime II theorems for Erdos28/papers/paper12/paper12.tex
 obtained in Rounds 1-9.
 """
 import math

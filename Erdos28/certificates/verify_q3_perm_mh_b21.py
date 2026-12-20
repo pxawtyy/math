@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone zero-float64 verifier for Erdos28/paper12/paper12.tex:
+Standalone zero-float64 verifier for Erdos28/papers/paper12/paper12.tex:
   [V1] Theorem PS-1 (Exact Permanent-Shift Master Inequality):
        - SymPy QQ symbolic verification of block permanent J_{a,b}(rho) for h = 2..7.
        - Non-asymptotic finite-group verification in mpmath.iv (30 dps) on Z/N Z (h = 2..5, 25/25 cases).

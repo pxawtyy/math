@@ -3,7 +3,7 @@
 verify_paper12_cross_scale_a3.py
 Self-contained zero-float64 verifier (SymPy QQ + mpmath.iv at 30 dps)
 for the Cross-Scale Cumulant Rigidity, Pairwise Disjointness, and
-Convolution Fixed-Point results in Erdos28/paper12/paper12.tex:
+Convolution Fixed-Point results in Erdos28/papers/paper12/paper12.tex:
 
   [V1] Proposition A1: Bivariate Laguerre variance floor v_0 = I_0(2 ln 2) - 1
        and finite-h q = 1/2 channel variance lower bounds for h = 6..20.

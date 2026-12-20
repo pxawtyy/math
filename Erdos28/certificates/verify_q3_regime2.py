@@ -2,7 +2,7 @@
 """
 verify_q3_regime2.py — Zero-float64 rigorous verification of Theorems Q3-E,
 Q3-Cascade, and Q3-Quad (Additive Energy Decay, Dyadic Amplitude Cascade, and
-Quadratic Factorization Obstruction for Regime II in Erdos28/paper12/paper12.tex).
+Quadratic Factorization Obstruction for Regime II in Erdos28/papers/paper12/paper12.tex).
 
 Uses exclusively exact rational/integer arithmetic (fractions.Fraction, SymPy QQ)
 and 30-digit interval arithmetic (mpmath.iv). Zero IEEE-754 float64 operations

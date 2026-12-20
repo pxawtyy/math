@@ -3,7 +3,7 @@
 verify_q3_stanley_b19.py — Zero-float64 rigorous verification of Theorem
 Q3-Stanley (Stanley L(m,m) Antichain + Weighted Large-Sieve Obstruction to
 Piecewise Regime II) and Barrier XIX (Signed Phase-Doubled Regime II
-Realization) in Erdos28/paper12/paper12.tex.
+Realization) in Erdos28/papers/paper12/paper12.tex.
 
 Uses exclusively exact integer/rational arithmetic (fractions.Fraction, SymPy QQ)
 and 30-digit interval arithmetic (mpmath.iv). Zero IEEE-754 float64 operations

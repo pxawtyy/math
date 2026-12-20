@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Standalone zero-float64 symbolic verifier for thm:m5_all_trdeg_and_tower and
-thm:m5_weight4_hypertrans in Erdos28/paper5/paper5.tex (pure sympy/int, ZERO float64).
+thm:m5_weight4_hypertrans in Erdos28/papers/paper5/paper5.tex (pure sympy/int, ZERO float64).
 """
 import sys, time
 import sympy as sp
