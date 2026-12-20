@@ -30,13 +30,17 @@ C_TEMPLATE = r"""
 typedef __int128 i128;
 
 _Static_assert(sizeof(i128) == 16, "Need 128-bit integers");
+_Static_assert(((H_VAL * M - H_VAL + 2) * (H_VAL * M - H_VAL + 1)) / 2 <= 1024, "WINS buffer overflow");
 #if H_VAL == 3
+_Static_assert(3 * D_BITS < 63, "H=3 shift overflow");
 _Static_assert((1ULL << (3 * D_BITS)) < (uint64_t)INT64_MAX, "H=3 int64 overflow");
 #elif H_VAL == 5
-_Static_assert((1ULL << (4 * D_BITS)) < (uint64_t)INT64_MAX, "H=5 L^4 overflow");
+_Static_assert(5 * D_BITS < 63, "H=5 shift overflow");
+_Static_assert((1ULL << (5 * D_BITS)) < (uint64_t)INT64_MAX, "H=5 knap/L^5 int64 overflow");
 _Static_assert((15ULL * (1ULL << (3 * D_BITS))) < (uint64_t)INT64_MAX, "H=5 u_r overflow");
 #elif H_VAL == 6
-_Static_assert((1ULL << (5 * D_BITS)) < (uint64_t)INT64_MAX, "H=6 L^5 overflow");
+_Static_assert(6 * D_BITS < 63, "H=6 shift overflow");
+_Static_assert((1ULL << (6 * D_BITS)) < (uint64_t)INT64_MAX, "H=6 knap/L^6 int64 overflow");
 _Static_assert((41ULL * (1ULL << (4 * D_BITS))) < (uint64_t)INT64_MAX, "H=6 u_r overflow");
 #endif
 

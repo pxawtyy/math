@@ -33,9 +33,10 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\1}{\mathbf{1}}
 
-\title[Exact Autoconvolution Bounds and Finite {$B_3[g]$}, {$B_4[g]$} Records]{Exact Autoconvolution Bounds and New Finite Records\\for $B_3[g]$ and $B_4[g]$ Sets}
+\title[Exact Autoconvolution Bounds and Finite {$B_h[g]$} Records]{Exact Autoconvolution Bounds and New Finite Records\\for $B_h[g]$ Sets ($3 \le h \le 6$)}
 
 \author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
 \date{December 2026}
 
 \subjclass[2020]{Primary 11B34; Secondary 42A85, 05C70, 65G20}
@@ -302,7 +303,7 @@ Taking the maximum over all nonempty $S \subseteq U$ yields the reverse inequali
 
 \section{Exact-Integer Branch-and-Bound with Coupled Second-Order Pruning}\label{sec:bnb}
 
-To prove $M_h^{\mathrm{disc}}(M) \ge T := P/Q$ for positive integers $P, Q$ and an even integer $M \ge 2$, we cover the simplex $\Delta_{M-1}$ by closed axis-aligned boxes with dyadic rational endpoints and certify that $\Phi_{h,M}(p) \ge P/Q$ on every feasible box using purely integer arithmetic.
+To prove $M_h^{\mathrm{disc}}(M) \ge T := P/Q$ for positive integers $P, Q$ and an integer $M \ge 2$, we cover the simplex $\Delta_{M-1}$ by closed axis-aligned boxes with dyadic rational endpoints and certify that $\Phi_{h,M}(p) \ge P/Q$ on every feasible box using purely integer arithmetic.
 
 \subsection{Reflection Symmetry and Simplex Propagation}
 
@@ -330,7 +331,7 @@ For any $p \in \Delta_{M-1}$, its reversal $\tilde{p}_i := p_{M-1-i}$ satisfies 
 Items (1)--(3) follow immediately by multiplying $\sum_{k=0}^{M-1} p_k = 1$, $\sum_{k<M/2} p_k \le 1/2$, and $\sum_{k \ge M/2} p_k \ge 1/2$ by $D$ and substituting $l_k \le Dp_k \le u_k$.
 \end{proof}
 
-Iterating the integer tightenings of Lemma~\ref{lem:sym-prop}(2)--(3) to a fixed point either shrinks $\mathcal{B}$ without losing any point of $\mathcal{B} \cap \Delta_{M-1}^+$ or proves $\mathcal{B} \cap \Delta_{M-1}^+ = \emptyset$ (if any $l_i > u_i$ or item~(1) fails).
+Iterating the integer tightenings of Lemma~\ref{lem:sym-prop}(2)--(3) to a fixed point either shrinks $\mathcal{B}$ without losing any point of $\mathcal{B} \cap \Delta_{M-1}^+$ or proves $\mathcal{B} \cap \Delta_{M-1}^+ = \emptyset$ (if any $l_i > u_i$ or item~(1) fails). For arbitrary (including odd) $M \ge 2$, the same reflection invariance $\Phi_{h,M}(\tilde{p}) = \Phi_{h,M}(p)$ reduces $\Delta_{M-1}$ to the endpoint half-simplex $\Delta_{M-1}^{\mathrm{end}} := \{p \in \Delta_{M-1} : p_0 \le p_{M-1}\}$, yielding the exact endpoint tightenings $u_0 \leftarrow \min(u_0, u_{M-1})$ and $l_{M-1} \leftarrow \max(l_{M-1}, l_0)$ (with infeasibility if $l_0 > u_{M-1}$) used for $M = 9$ in Theorem~\ref{thm:bh_records_3456}.
 
 \subsection{Coupled Second-Order Fractional-Knapsack Pruning}
 
@@ -421,7 +422,7 @@ For the overflow bound, since $\sum_{i=0}^{M-1} l_i \le D$ and $r \le D$, we hav
 
 For our two certified configurations, the bound~\eqref{eq:overflow} stays far below $\mathrm{INT64\_MAX} = 2^{63}-1 \approx 9.223 \times 10^{18}$:
 \begin{itemize}
-  \item $h = 3$, $M = 8$, $D = 2^{15}$: $(1 + 6)\cdot 2^{45} = 246{,}290{,}604{,}621{,}824$ ($0.0026\%$ of \texttt{INT64\_MAX});
+  \item $h = 3$, $M = 8$, $D = 2^{15}$: $(1 + 6)\cdot 2^{45} = 246{,}290{,}604{,}621{,}824$ ($0.0027\%$ of \texttt{INT64\_MAX});
   \item $h = 4$, $M = 8$, $D = 2^{13}$: $(1 + 10)\cdot 2^{52} = 49{,}539{,}595{,}901{,}075{,}456$ ($0.5371\%$ of \texttt{INT64\_MAX}).
 \end{itemize}
 Both bounds (together with the \texttt{\_\_int128} headroom of $\mathrm{NEED}(hM)$) are enforced at compile time via C11 \texttt{\_Static\_assert} statements.
@@ -463,6 +464,22 @@ The lower bounds $0.432$ and $0.347$ are certified in Table~\ref{tab:cert}. For 
 \]
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{thm:bh_records_3456}]
+The $h = 4$ bound is already proved in Theorem~\ref{thm:main}. For $(h, M) \in \{(3, 9), (5, 8), (6, 8)\}$, we extend the exact-integer branch-and-bound of Section~\ref{sec:bnb} with three sound ingredients implemented in \texttt{certificates/verify\_bh\_higher\_records.py}:
+\begin{enumerate}
+  \item \emph{Endpoint reflection symmetry:} reducing $\Delta_{M-1}$ to $\Delta_{M-1}^{\mathrm{end}} = \{p \in \Delta_{M-1} : p_0 \le p_{M-1}\}$ (valid for both odd and even $M \ge 2$) together with simplex propagation.
+  \item \emph{Exact midpoint window filtering:} on each feasible box $\mathcal{B} = \prod_{i=0}^{M-1}[L_i/D, U_i/D]$ with residual mass $R := D - \sum_i L_i$ and widths $w_i := U_i - L_i$, we construct an exact integer feasible point $x_{\mathrm{mid}} \in \mathcal{B} \cap D\Delta_{M-1}$. Any window $(A, B)$ with $M T_{\mathrm{den}} \sum_{j=A}^{B-h} (x_{\mathrm{mid}}^{*h})_j < (B - A) T_{\mathrm{num}} D^h$ fails at $x_{\mathrm{mid}}$ and therefore cannot certify $\mathcal{B}$, so discarding it (and ordering surviving windows by midpoint margin) preserves soundness.
+  \item \emph{Higher-order coupled knapsack pruning:} on surviving windows, every term in the binomial expansion $(L + \delta)^{*h} = \sum_{r=0}^h \binom{h}{r}(L^{*(h-r)} * \delta^{*r})$ is nonnegative, and the coefficient of $\delta_{i_1}\cdots\delta_{i_r}$ depends only on the index sum $i_1 + \dots + i_r$. Chaining exact fractional knapsack minimizations over the continuous polytope $\{0 \le \delta_i \le w_i,\; \sum_i \delta_i = R\}$ inductively from the innermost sum outward (dropping $\delta^{*h} \ge 0$ for $h = 5, 6$) yields rigorous integer lower bounds coupling orders $1$ through $3$ ($h = 3$), $1$ through $4$ ($h = 5$), and $1$ through $5$ ($h = 6$) entirely in \texttt{int64\_t}/\texttt{\_\_int128} with compile-time \texttt{\_Static\_assert} overflow checks.
+\end{enumerate}
+All three runs terminate with status \texttt{PROVEN} ($333{,}015$, $295{,}695$, and $198{,}437$ nodes, respectively), certifying $M_3 \ge 87/200$, $M_5 \ge 119/400$, and $M_6 \ge 13/50$ via Proposition~\ref{prop:disc} and Lemma~\ref{lem:rigor}. Applying Theorem~\ref{thm:reduction} gives
+\[
+  C_3 = \frac{3!}{87/200} = \frac{400}{29}, \qquad
+  C_5 = \frac{5!}{119/400} = \frac{48000}{119}, \qquad
+  C_6 = \frac{6!}{13/50} = \frac{36000}{13}
+\]
+for every $N, g \ge 1$.
+\end{proof}
+
 \subsection*{Independent Verification Suite}
 The self-contained Python verification script \texttt{certificates/verify\_bh\_finite\_records.py} (containing no \texttt{float64} operations anywhere in the certification path) performs five independent audits in roughly $20\text{ s}$ total and exits with code $0$:
 \begin{description}
@@ -472,23 +489,6 @@ The self-contained Python verification script \texttt{certificates/verify\_bh\_f
   \item[\texttt{[BH4]}] Exact rational verification of the sharpness witnesses $p^{(3)}, p^{(4)}$ in Proposition~\ref{prop:sharp}.
   \item[\texttt{[BH5]}] $50$-dps interval arithmetic (\texttt{mpmath.iv}) certification of $C_3$, $C_4$, their roots, and strict improvement over~\cite{CRT2002,Timmons2016,Epi2026}.
 \end{description}
-
-\paragraph{Exact midpoint filtering and higher-order coupled knapsack pruning.}
-On each simplex box $B = \prod_{i=0}^{M-1}[L_i, U_i]$ with residual mass
-$R := D - \sum_i L_i$ and widths $w_i := U_i - L_i$, we first construct an exact
-integer feasible point $x_{\mathrm{mid}} \in B \cap D\Delta_{M-1}$. Any window
-$(A, B)$ with $M T_{\mathrm{den}} \sum_{j=A}^{B-h} (x_{\mathrm{mid}}^{*h})_j <
-(B-A) T_{\mathrm{num}} D^h$ cannot certify $B$ and is discarded before pruning;
-surviving windows are ordered by midpoint margin. On surviving windows, every
-term in the binomial expansion $(L + \delta)^{*h} = \sum_{r=0}^h \binom{h}{r}
-(L^{*(h-r)} * \delta^{*r})$ is nonnegative, and the coefficient of
-$\delta_{i_1}\cdots\delta_{i_r}$ depends only on the index sum
-$i_1 + \dots + i_r$. Chaining exact unit-weight fractional knapsack minimizations
-(exact over the continuous polytope $\{0 \le \delta_i \le w_i,\; \sum \delta_i = R\}$
-by total unimodularity) yields rigorous integer lower bounds coupling orders
-$1$ through $3$ ($h=3$), $1$ through $4$ ($h=5$), and $1$ through $5$ ($h=6$)
-entirely in \texttt{int64\_t}/\texttt{\_\_int128} with compile-time
-\texttt{\_Static\_assert} overflow checks.
 
 \begin{remark}[Sharpness Witnesses and Finer Partitions]
 Exact rational witnesses certified in \texttt{verify\_bh\_higher\_records.py} give
@@ -502,6 +502,15 @@ the $M=8$ ceiling $0.43266$. Pushing $M_4$ past $0.348$ (where $M=9$ has witness
 $\approx 0.35378$) or scaling to $h \ge 7$ via parallel branch-and-bound is a
 natural direction for future work.
 \end{remark}
+
+\section*{AI Declaration}
+The author used the generative AI system Gemini as a research assistant
+during the development of this work---specifically for exploring the
+B-spline reduction, Hall duality, and coupled knapsack pruning strategies,
+drafting the exact-integer C11/Python verification scripts, and polishing the
+LaTeX exposition. All mathematical arguments, computations, witnesses,
+references, and final text were reviewed by the author, who takes full
+responsibility for the entire manuscript.
 
 \begin{thebibliography}{99}
 
