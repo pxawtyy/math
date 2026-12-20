@@ -138,7 +138,7 @@ Table~\ref{tab:barriers} is the single inventory of the barriers. For each entry
 \caption{The barriers to $R_m\ge8$ and their status. Barrier \#14 is not an obstruction: the coupled $(S,T)$ almost-difference alignment isolated by PD4 is the surviving route. Barrier \#15 is the hypothetical zero-loss pure-phase obstruction ruled out by PD4.}\label{tab:barriers}
 \end{table}
 
-The explicit witnesses of Section~\ref{sec:witnesses} show that $K=7$ bases persist through $m=185$ (and prime $m=151$), with exact $R_m=6$ witnesses up to $m=133$ (and prime $m=127$), so any assertion $R_m\ge8$ for all $m\ge m_0$ requires $m_0\ge186$ (and $m_0^{\mathrm{prime}}\ge152$ for primes). The paper is organised as follows. Section~\ref{sec:identity} proves the exact identity and its consequences. Sections~\ref{sec:phase_doubling_pd}--\ref{sec:pd4} prove PD1--PD4, and Section~\ref{sec:pd5_pd6} proves PD5--PD6. Section~\ref{sec:witnesses} records all explicit witnesses and the subgroup-invariance boundary scan, Section~\ref{sec:repro} summarizes reproducibility, and Appendix~\ref{app:singer} constructs the Singer difference set at $q=11$.
+The explicit witnesses of Section~\ref{sec:witnesses} show that $K=7$ bases persist through $m=185$ (and prime $m=151$), with exact $R_m=6$ witnesses up to $m=133$ (and prime $m=127$), so any assertion $R_m\ge8$ for all $m\ge m_0$ requires $m_0\ge186$ (and $m_0^{\mathrm{prime}}\ge152$ for primes). The paper is organised as follows. Section~\ref{sec:identity} proves the exact identity and its consequences. Sections~\ref{sec:phase_doubling_pd}--\ref{sec:pd4} prove PD1--PD4, and Section~\ref{sec:pd5_pd6} proves PD5--PD6. Section~\ref{sec:witnesses} records all explicit witnesses and the subgroup-invariance boundary scan. Section~\ref{sec:parity_paley} develops the variance--parity law, Paley/biquadratic obstructions, Fourier-uniformity ceilings, and Lasserre Levels $5$--$7$; Section~\ref{sec:structural_obstruction_closure} closes the structural obstruction map (Hankel dilution, swamping conservation, $G_{S_6}$ diagnostics, and the Four-Corner Map). Section~\ref{sec:repro} summarizes reproducibility, and Appendix~\ref{app:singer} constructs the Singer difference set at $q=11$.
 
 \section{The exact \texorpdfstring{$K=7$}{K=7} identity}\label{sec:identity}
 
@@ -288,7 +288,7 @@ Finally, Corollary~\ref{cor:E2} gives $\sum_{\xi=1}^{m-1}Z_\xi^2\le m(8-\mu-12/\
 Let $k=\lfloor\sqrt{\mu m}\rfloor$ with $\mu\in[3,4]$ and let $C_{\mathrm{PD}}:=\frac{10-2\sqrt6-2\sqrt2-\sqrt3}{4}\approx 0.135136$. As $m\to\infty$, every pure-phase barrier family violates~\eqref{eq:pd1_asymp} strictly:
 \begin{enumerate}
 \item[\textup{(a)}] \emph{Barriers \#1A (Lifted Singer $g_1$) and \#11 (Singer $D$, $\mu_D=1$):} $\mathcal{D}_k(\omega_D)\to 2-2\mu^{-1/4}\ge 2-2\cdot 3^{-1/4}\approx 0.480329>C_{\mathrm{PD}}$ ($2-\sqrt2\approx 0.585786$ at $\mu=4$).
-\item[\textup{(b)}] \emph{Barrier \#1B (Lifted Singer $g_2$ on $2D+H_2$, even $M=2m'$):} under the unit-torus convention $\omega_\xi=1$ whenever $\widehat{g_2}(\xi)=0$, $\mathcal{D}_k(\omega_{g_2})\to 2-2(2\mu)^{-1/4}\ge 2-2\cdot 6^{-1/4}\approx 0.722106>C_{\mathrm{PD}}$ (and even the $L^2$-renormalized indicator $\tilde{\1}_{2D+H_2}$ off the torus gives $2-2(2/\mu)^{1/4}\ge 0.192796>C_{\mathrm{PD}}$).
+\item[\textup{(b)}] \emph{Barrier \#1B (Lifted Singer $g_2$ on $2D+H_2$, even $M=2m'$):} under the unit-torus convention $\omega_\xi=1$ whenever $\widehat{g_2}(\xi)=0$, $\mathcal{D}_k(\omega_{g_2})\to 2-2(2\mu)^{-1/4}\ge 2-2\cdot 6^{-1/4}\approx 0.722114>C_{\mathrm{PD}}$ (and even the $L^2$-renormalized indicator $\tilde{\1}_{2D+H_2}$ off the torus gives $2-2(2/\mu)^{1/4}\ge 0.192796>C_{\mathrm{PD}}$).
 \item[\textup{(c)}] \emph{Barrier \#2 (Signed Paley $g$):} for both the principal square-root branch and random square-root signs, $\mathcal{D}_k(\omega)\to 2>C_{\mathrm{PD}}$ (and $\mathcal{D}_{\mathrm{bin}}(\omega)\to 1-2/\pi\approx 0.363380$ for random signs).
 \item[\textup{(d)}] \emph{Barrier \#5 (Singer projection mod $(q^2+q+1)/3$, $\mu=3$):} $h_2$ converges in law to standardized $\mathrm{Bin}(3,\tfrac12)$, whose exact $2$-means error is $\mathcal{D}_{\mathrm{bin}}(\omega^2)\to\frac14=0.250000>C_{\mathrm{PD}}$ (vs.\ $0$ at $\mu=3$).
 \item[\textup{(e)}] \emph{Barrier \#13 (Double-Singer $D\cup(D+t)$, $\mu=4$):} for the multiset $\1_D+\1_{D+t}$ (where $\mathcal{D}_{\mathrm{bin}}(\omega^2)\to 0$), the sign modulation $\operatorname{sgn}(\cos(\pi t\xi/m))e(-\pi t\xi/m)$ forces $\mathcal{D}_k(\omega_{\mathrm{DS}})\to 2-\frac{4\sqrt2}{\pi}\approx 0.199367>C_{\mathrm{PD}}$ (deduplicated $0$-$1$ Double-Singer gives $\mathcal{J}_{\mathrm{PD}}\approx 0.4454$).
@@ -758,10 +758,10 @@ $X_S(V_+(\beta)) = \frac{1}{\sqrt N}\sum_{\xi=1}^N r_\xi |\cos\phi_\xi|$ with
 $\phi_\xi := \frac{\beta_\xi}{2} - \theta_\xi$ i.i.d.\ uniform mod~$\pi$.
 Put $L(u) := \log\mathbb{E}[e^{u|\cos\phi|}]$ ($u \ge 0$) and let $C_u \in [0,1]$
 have density proportional to $e^{u\cos x}$ on $[0,\pi/2]$ (with normalizer
-$I_0(u) = \int_0^{\pi/2} e^{u\cos x}\,dx$), so $L'(u) = \mathbb{E}[C_u]$ and
+$J(u) := \int_0^{\pi/2} e^{u\cos x}\,dx$), so $L'(u) = \mathbb{E}[C_u]$ and
 $L''(u) = \operatorname{Var}(C_u)$. Integrating
 $\frac{d}{dx}(\sin x\,e^{u\cos x}) = (\cos x - u + u\cos^2 x)e^{u\cos x}$ on
-$[0,\pi/2]$ gives $u(1 - \mathbb{E}[C_u^2]) = \mathbb{E}[C_u] - I_0(u)^{-1} < \mathbb{E}[C_u]$.
+$[0,\pi/2]$ gives $u(1 - \mathbb{E}[C_u^2]) = \mathbb{E}[C_u] - J(u)^{-1} < \mathbb{E}[C_u]$.
 Since $C_u \in [0,1]$ implies $\mathbb{E}[C_u^2] \le \mathbb{E}[C_u]$, we have
 $(1 - \mathbb{E}[C_u^2]) - \operatorname{Var}(C_u) = 1 - 2\mathbb{E}[C_u^2] + \mathbb{E}[C_u]^2 \ge (1 - \mathbb{E}[C_u])^2 > 0$,
 hence $uL''(u) < L'(u)$ and $\frac{d^2}{dy^2}L(\sqrt y) = \frac{uL''(u)-L'(u)}{4u^3} < 0$
@@ -1281,12 +1281,15 @@ whence asymptotically (using $|S_4| \le 3k - 3$ from Corollary~\ref{cor:norm})
 \[
   \mathbb{E}_{1\text{-swap}}\bigl[\#\mathrm{bad}(A')\bigr]
   \;\ge\; \left(\frac{\mu}{4} - 1 + \frac{3}{\mu}\right)k - O(1)
-  \;\ge\; (\sqrt{3} - 1)\,k - O(1)
-  \;\ge\; \frac{3\sqrt{3}}{4}\sqrt{m} - O(1)
-  \;\approx\; 1.299038\sqrt{m},
+  \;\ge\;
+  \begin{cases}
+    (\sqrt{3} - 1)\,k - O(1) & (\text{minimized at }\mu_* = 2\sqrt{3}),\\[4pt]
+    \dfrac{3\sqrt{3}}{4}\sqrt{m} - O(1) \approx 1.299038\sqrt{m} & (\text{attained at }\mu = 3),
+  \end{cases}
 \]
-with the unique minimizer of the $k$-coefficient occurring again at
-$\mu_* = 2\sqrt{3}$ (giving expected violation energy
+since $\mu \mapsto (\frac{\mu}{4} - 1 + \frac{3}{\mu})\sqrt{\mu}$ is strictly
+increasing on $[3, 4]$ (its unique positive critical point lies at
+$\mu \approx 2.775 < 3$), giving expected violation energy
 $\mathbb{E}_{1\text{-swap}}[V(A')] \ge 2.598076\sqrt{m} - O(1)$).
 Direct $1$-swap enumeration confirms this golf-hole isolation across all witnesses:
 $\min_{1\text{-swap}} V$ rises from $2$ ($A_{65}, A_{89}, A_{101}$) to $4$
@@ -1312,6 +1315,9 @@ or multiplicative hypotheses, and isolate the exact two surviving density points
 in $(\mu, p_T)$. All numerical bounds in this section are certified at $55$~dps
 without \texttt{float64} arithmetic in
 \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py}.
+(Results stated without inline proofs in Sections~\ref{sec:parity_paley}--\ref{sec:structural_obstruction_closure}
+summarize derivations and exact rational/interval certificates archived in the
+verification scripts of Section~\ref{sec:repro}.)
 
 \begin{lemma}[Non-square prime order and $k$-free stability]
 \label{lem:prime_nonsquare_kfree}
@@ -2811,7 +2817,7 @@ Surviving Corner Model & Properties Satisfied & Property Violated \\
 \textbf{Corner~B:} Smooth Paley spectrum $D_4 = QR_p$ at $\mu = 3.5$ &
   Dual equation $\Delta*\Delta = c_\Delta\Delta + O(p^{-1/2})$ with $c_\Delta = T_3 = V_{D_4} = 0$,
   $v(3.5) = 1/14$, compatible $\tilde d_{S_6^*}$ via $E_r$ &
-  No $\{0,1\}$-set $A$ known with $Z_\xi = 1 + \frac{1}{\sqrt{14}}\chi(\xi)$ and $r_A \in \{2,6\}$ ($E_\delta\equiv 0$ killed only to $p \le 10.28\text{M}$) \\
+  No $\{0,1\}$-set $A$ known with $Z_\xi = 1 + \frac{1}{\sqrt{14}}\chi(\xi)$ and $r_A \in \{2,6\}$ ($E_\delta\equiv 0$ killed to $p \le 10^8$, Theorem~\ref{thm:unified_12_spectrum_100M}) \\
 \addlinespace
 \textbf{Corner~C:} Fourier-uniform corners ($\mu \to 3^+, 4^-$) $+$ $S_4 \cup 2A$ swamping &
   $v(\mu) \to 0$, $C_{\mathrm{PD}}(\mu) \to 0$, Fourier-uniform $A, S_6^*$,
@@ -2829,7 +2835,14 @@ Surviving Corner Model & Properties Satisfied & Property Violated \\
 
 \section{Reproducibility}\label{sec:repro}
 
-The script \texttt{Erdos28/barriers/verify\_barriers.py} reproduces Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5285$ sets with $1\le r_A\le7$ and odd $m\le13$, audits every witness in Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, and $R_{127}=R_{133}=6$), checks the finite configurations behind Table~\ref{tab:barriers}, and verifies the exact \texttt{[scale]} arithmetic of Remark~\ref{rem:scale} and the $40$-digit \texttt{mpmath.iv} \texttt{[entropic]} enclosure of Remark~\ref{rem:entropic}. The script \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py} reproduces the exact rational identities and $30$-digit interval enclosures behind PD1--PD4, \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py} audits Theorems~\ref{thm:variance_parity_spherical} and~\ref{thm:paley_additive_energy} and Lemma~\ref{lem:prime_nonsquare_kfree} at $55$~dps without \texttt{float64}, and \texttt{Erdos28/certificates/verify\_barriers\_r11\_r18.py} independently certifies Theorems~\ref{thm:universal_vd4_free_hankel}--\ref{thm:nonlinear_reverse_stability} and the $6/6$ CRT C-solver positive audits (\texttt{[V1]}--\texttt{[V10]}) at $60$~dps in \texttt{mpmath.iv}, exact SymPy, and exact integer arithmetic (zero \texttt{float64}).
+The verification suite (zero \texttt{float64} in all certified bounds) comprises:
+\begin{itemize}
+\item \texttt{Erdos28/barriers/verify\_barriers.py}: Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5{,}285$ sets ($1\le r_A\le7$, odd $m\le13$), all witnesses of Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, $R_{127}=R_{133}=6$), finite Table~\ref{tab:barriers} configurations, exact \texttt{[scale]} arithmetic (Remark~\ref{rem:scale}), and $40$-dps \texttt{mpmath.iv} \texttt{[entropic]} bounds (Remark~\ref{rem:entropic});
+\item \texttt{Erdos28/barriers/verify\_phase\_doubling\_pd.py}: exact rational identities and $30$-dps \texttt{mpmath.iv} enclosures for Theorems~PD1--PD3;
+\item \texttt{Erdos28/barriers/verify\_clipped\_kurtosis\_iv.py} and \texttt{verify\_clipped\_kurtosis\_2d\_iv.py}: $40$-dps \texttt{mpmath.iv} certification of Theorem~\ref{thm:pd5_universal}{\rm(iii)}, Proposition~\ref{prop:pd6_sharp}{\rm(i)}, Proposition~\ref{prop:hankel_duality_clip}{\rm(ii)}, and Theorem~\ref{thm:l4_phase_dichotomy};
+\item \texttt{Erdos28/certificates/verify\_barriers\_pd\_extra.py}: $65$-dps Bluestein FFT certification of Barrier~\#15-$\varepsilon$ (Proposition~\ref{prop:barrier15_eps}), Theorems~\ref{thm:pd5_quant_swamp} and~\ref{thm:paley_mellin_jacobi}, Proposition~\ref{prop:bilateral_pinch}, and CP-SAT even-moduli exclusions (\texttt{--cpsat});
+\item \texttt{Erdos28/certificates/verify\_barriers\_parity\_paley.py}, \texttt{verify\_barriers\_r1\_r10.py}, \texttt{verify\_barriers\_r11\_r18.py}, and \texttt{verify\_barriers\_closure.py}: $55$--$60$-dps \texttt{mpmath.iv}, SymPy \texttt{QQ}, and exact integer certifications for Sections~\ref{sec:parity_paley}--\ref{sec:structural_obstruction_closure} and the $6/6$ CRT C-solver positive audits.
+\end{itemize}
 
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant

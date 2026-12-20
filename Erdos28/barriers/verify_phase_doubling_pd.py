@@ -72,10 +72,12 @@ def audit_pd2(c_pd_iv):
     assert b_1a_min.a > c_pd_iv.b
     print(f"  #1A/#11 Singer / Lifted g1 (mu=3..4): D_k >= {fmt_iv(b_1a_min)} (mu=4: {fmt_iv(b_1a_mu4)})  >> C_PD")
 
+    b_1b_torus = 2 - 2 / mp.iv.power(6, mp.iv.mpf(1) / 4)
     b_1b_min = 2 - 2 * mp.iv.power(mp.iv.mpf(2) / 3, mp.iv.mpf(1) / 4)
     b_1b_mu4 = 2 - mp.iv.power(2, mp.iv.mpf(3) / 4)
-    assert b_1b_min.a > c_pd_iv.b
-    print(f"  #1B     Lifted Singer g2   (mu=3..4): D_k >= {fmt_iv(b_1b_min)} (mu=4: {fmt_iv(b_1b_mu4)})  >> C_PD")
+    assert b_1b_torus.a > c_pd_iv.b and b_1b_min.a > c_pd_iv.b
+    print(f"  #1B     Lifted Singer g2   (torus)  : D_k >= {fmt_iv(b_1b_torus)}  >> C_PD")
+    print(f"  #1B     Lifted Singer g2   (renorm) : D_k >= {fmt_iv(b_1b_min)} (mu=4: {fmt_iv(b_1b_mu4)})  >> C_PD")
 
     b_2_free = 1 - 2 / pi_iv
     assert b_2_free.a > c_pd_iv.b

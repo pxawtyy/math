@@ -26,8 +26,8 @@ Checks
      witness, and the updated [scale] bound at m=185.  No float64 is
      used in this item: only int, Fraction and mpmath.iv.
 
-The level-2 Lasserre runs of Section 3.3 and the projection statistics of
-Section 3.5 are not reproduced here; they are recorded in the Front 2 audit.
+The level-2 Lasserre runs (Barrier #3) and projection statistics (Barrier #5)
+of Table 1 are not reproduced here; they are recorded in the Front 2 audit.
 
 Run:  python Erdos28/barriers/verify_barriers.py
 """
@@ -286,7 +286,7 @@ for m in (13, 19):
 # ---------------------------------------------------------------------------
 print()
 print("=" * 74)
-print("6. Rademacher signed-energy discrepancy (Proposition 3.6)")
+print("6. Rademacher signed-energy discrepancy (Table 1, Barrier #6)")
 print("=" * 74)
 for m in (13, 19, 23):
     A = WIT[m]
@@ -318,7 +318,7 @@ for m in (13, 19, 23):
 # ---------------------------------------------------------------------------
 print()
 print("=" * 74)
-print("7. Three-variable Shannon entropy asymmetry (Proposition 3.7)")
+print("7. Three-variable Shannon entropy asymmetry (Table 1, Barrier #7)")
 print("=" * 74)
 # Check asymptotic KL formula at mu=3, 3.5, 4
 for mu, target_kl in [(3.0, math.log(2 / math.sqrt(3))), (4.0, 0.75 * math.log(3) - math.log(2))]:
