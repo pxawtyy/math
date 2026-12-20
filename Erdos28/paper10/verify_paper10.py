@@ -8,7 +8,7 @@ Suites:
   [S1] Base de Bruijn obstruction (25/25 cases across 5 mixed-radix sequences)
   [S2] Finite-perturbation stability (73/73 cases, adversarial F2 = [0..M0])
   [S3] Hole-density dichotomy (exact finite-window product to 1e-12 & infinite product > 5/6)
-  [S4] Exhaustive sparse 2-DFAO scan for s = 2 (44 automata) and s = 3 (4,824 automata)
+  [S4] Exhaustive sparse 2-DFAO scan for s = 2 (48 automata) and s = 3 (10,080 automata), both n = 0 conventions
 """
 import itertools
 import math
@@ -209,64 +209,68 @@ def suite4_2dfao_s2_s3():
         mats = [M for M in itertools.product(opts, repeat=s) if has_rho_sqrt2(M)]
         assert len(mats) == expected_mats, f"s={s}: got {len(mats)} != {expected_mats}"
 
-        # Exhaustive scan of all compatible 2-DFAOs on these matrices (both LSB and MSB, all nonempty masks)
+        # Exhaustive scan of all compatible 2-DFAOs on these matrices
+        # (both LSB and MSB, all nonempty masks, and both n = 0 conventions)
         N_check = 256
-        n_aut = 0
-        odd_survivors = set()
-        h1_survivors = 0
-        for M in mats:
-            ropts = [row_options_tab(M[i], s) for i in range(s)]
-            for tab in itertools.product(*ropts):
-                # Add dead state self-loop
-                full_tab = list(tab) + [(s, s)]
-                for init in range(s):
-                    for order in ("lsb", "msb"):
-                        # Precompute state reached for each n in [0, N_check)
-                        states = [0] * N_check
-                        for n in range(N_check):
-                            st = init
-                            if n == 0:
-                                st = full_tab[st][0]
-                            else:
-                                digs = []
-                                x = n
-                                while x:
-                                    digs.append(x & 1)
-                                    x >>= 1
-                                if order == "msb":
-                                    digs.reverse()
-                                for d in digs:
-                                    st = full_tab[st][d]
-                            states[n] = st
-                        for mask in range(1, 1 << s):
-                            n_aut += 1
-                            seq = [1 if (states[n] < s and ((mask >> states[n]) & 1)) else 0 for n in range(N_check)]
-                            # Quick check: odd part r_A(2m+1) = 2 mod 3 for m in [30, 100]
-                            odd_ok = True
-                            for m in range(30, 100):
-                                n = 2 * m + 1
-                                r = sum(seq[a] * seq[n - a] for a in range(n + 1))
-                                if r % 3 != 2:
-                                    odd_ok = False
-                                    break
-                            if odd_ok:
-                                odd_survivors.add(tuple(seq[:64]))
-                                # Check full H1 on [60, 200]
-                                h1_ok = True
-                                for n in range(60, 200):
-                                    if n % 2 == 0 and seq[n // 2] == 1:
-                                        continue
+        for zero_reads_0 in (True, False):
+            n_aut = 0
+            odd_survivors = set()
+            h1_survivors = 0
+            for M in mats:
+                ropts = [row_options_tab(M[i], s) for i in range(s)]
+                for tab in itertools.product(*ropts):
+                    # Add dead state self-loop
+                    full_tab = list(tab) + [(s, s)]
+                    for init in range(s):
+                        for order in ("lsb", "msb"):
+                            # Precompute state reached for each n in [0, N_check)
+                            states = [0] * N_check
+                            for n in range(N_check):
+                                st = init
+                                if n == 0:
+                                    if zero_reads_0:
+                                        st = full_tab[st][0]
+                                else:
+                                    digs = []
+                                    x = n
+                                    while x:
+                                        digs.append(x & 1)
+                                        x >>= 1
+                                    if order == "msb":
+                                        digs.reverse()
+                                    for d in digs:
+                                        st = full_tab[st][d]
+                                states[n] = st
+                            for mask in range(1, 1 << s):
+                                n_aut += 1
+                                seq = [1 if (states[n] < s and ((mask >> states[n]) & 1)) else 0 for n in range(N_check)]
+                                # Quick check: odd part r_A(2m+1) = 2 mod 3 for m in [30, 100]
+                                odd_ok = True
+                                for m in range(30, 100):
+                                    n = 2 * m + 1
                                     r = sum(seq[a] * seq[n - a] for a in range(n + 1))
                                     if r % 3 != 2:
-                                        h1_ok = False
+                                        odd_ok = False
                                         break
-                                if h1_ok:
-                                    h1_survivors += 1
-        assert h1_survivors == 0
-        print(
-            f"[S4 PASS] s={s}: {len(mats)} matrices (exact), {n_aut:,d} automata scanned, "
-            f"{len(odd_survivors)} distinct odd-part supports, {h1_survivors} full H1 survivors."
-        )
+                                if odd_ok:
+                                    odd_survivors.add(tuple(seq[:64]))
+                                    # Check full H1 on [60, 200]
+                                    h1_ok = True
+                                    for n in range(60, 200):
+                                        if n % 2 == 0 and seq[n // 2] == 1:
+                                            continue
+                                        r = sum(seq[a] * seq[n - a] for a in range(n + 1))
+                                        if r % 3 != 2:
+                                            h1_ok = False
+                                            break
+                                    if h1_ok:
+                                        h1_survivors += 1
+            assert h1_survivors == 0
+            print(
+                f"[S4 PASS] s={s} (zero_reads_0={zero_reads_0}): {len(mats)} matrices (exact), "
+                f"{n_aut:,d} automata scanned, {len(odd_survivors)} distinct odd-part supports, "
+                f"{h1_survivors} full H1 survivors."
+            )
 
 
 if __name__ == "__main__":

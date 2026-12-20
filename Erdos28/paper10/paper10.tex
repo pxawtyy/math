@@ -50,7 +50,7 @@ For $A\subseteq\N$, let $r_A(n):=|\{(a,b)\in A^2:a+b=n\}|$ be the ordered repres
 \begin{equation}\label{eq:H1}
   r_A(n)\equiv 2\pmod 3 \qquad (\forall\, n\notin 2A,\ n\ge n_0).
 \end{equation}
-In \cite{KuwaharaPaper3,KuwaharaPaper4,KuwaharaPaper5}, we proved that when $r_A(2a)\bmod 3$ is constrained to be constant or periodic (of period $M$ with $p\nmid M$), the generating series $f_A(x)=\sum_{a\in A}x^a\in\F_p[[x]]$ is transcendental, non-$k$-Mahler, and hypertranscendental. By contrast, when $2A$ is left completely free as in \eqref{eq:H1}, \cite[\S 7]{KuwaharaPaper5} exhibited an explicit dense eventually periodic $\{0,1\}$ solution of minimal period $M_{\min}=16$ and density $10/16=0.625$ (with exact phase transition at $n_0=22$).
+In \cite{KuwaharaPaper3,KuwaharaPaper4,KuwaharaPaper5}, we proved that when $r_A(2a)\bmod 3$ is constrained to be constant or periodic (of period $M$ with $p\nmid M$), the generating series $f_A(x)=\sum_{a\in A}x^a\in\F_p[[x]]$ is transcendental, non-$k$-Mahler, and hypertranscendental. By contrast, when $2A$ is left completely free as in \eqref{eq:H1}, \cite[\S 6]{KuwaharaPaper5} exhibited an explicit dense eventually periodic $\{0,1\}$ solution of minimal period $M_{\min}=16$ and density $10/16=0.625$ (with exact phase transition at $n_0=22$).
 
 A natural question is whether \eqref{eq:H1} admits any \emph{sparse} solution with Erd\H{o}s--Tur\'an growth $|A\cap[0,N]|=\Theta(\sqrt{N})$. Splitting $A=(2S)\cup(2T+1)$ separates \eqref{eq:H1} into an \emph{odd part}
 \[
@@ -90,13 +90,13 @@ Let $A=(2S)\cup(2T+1)$ be as in Theorem~\ref{thm:debruijn}.
   \item \emph{Bounded radices:} If $g_i\le B$ for all $i\ge 0$, then $D(S+S)=D(T+T)=0$, hence $D(E_A)=1/2$ (asymptotically $100\%$ of even integers are holes).
   \item \emph{Exotic unbounded radices:} For $g_{2j}=4^{j+1}$ and $g_{2j+1}=2$ ($j\ge 0$),
   \[
-    D(S+S) = \prod_{j=0}^{\infty}\left(1-\frac{1}{2\cdot 4^{j+1}}\right) = 0.838845\ldots > \frac{5}{6},
+    D(S+S) = \prod_{j=0}^{\infty}\left(1-\frac{1}{2\cdot 4^{j+1}}\right) = 0.838844\ldots > \frac{5}{6},
   \]
-  so $\overline{D}(E_A)\le \frac{1}{2}(1-D(S+S))<0.0806$, yet Theorem~\ref{thm:debruijn} still forces $r_{A'}(2m_k)=0$ for infinitely many $k$.
+  and $D(T+T)=0$, so $D(E_A)=\frac{1}{2}(1-D(S+S))<0.0806$, yet Theorem~\ref{thm:debruijn} still forces $r_{A'}(2m_k)=0$ for infinitely many $k$.
 \end{enumerate}
 \end{theorem}
 
-Third, we complement the sparse $3$-DFAO scan of \cite{KuwaharaPaper5} ($0/185{,}688$ automata of spectral radius $\sqrt{3}$) with an exhaustive classification and scan of all sparse $2$-DFAOs of spectral radius $\sqrt{2}$ up to $s\le 4$ active states.
+Third, we complement the sparse $3$-DFAO scan of \cite{KuwaharaPaper5} ($0/60{,}300$ automata of spectral radius $\sqrt{3}$ for $s\le 3$) with an exhaustive classification and scan of all sparse $2$-DFAOs of spectral radius $\sqrt{2}$ up to $s\le 4$ active states.
 
 \begin{theorem}[Exhaustive Sparse $2$-DFAO Scan for $s\le 4$]\label{thm:2dfao}
 Let $A\subseteq\N$ be $2$-automatic with transition matrix $M$ of size $s\le 4$ and $|A\cap[0,N]|=\Theta(\sqrt{N})$. Then $\rho(M)=\sqrt{2}$ with a simple peripheral eigenvalue, and the nonnegative integer matrices with row sums at most $2$ and $\rho(M)=\sqrt{2}$ classify into:
@@ -170,11 +170,11 @@ If $g_i\le B$ for all $i$, then each factor satisfies
 \]
 so the product in \eqref{eq:exact-dens} tends to $0$ as $K\to\infty$; hence $P_\infty=0$ and $D(S+S)=P_\infty=0$, and symmetrically $D(T+T)=0$ from its product formula above. Since every even integer in $A+A$ lies in $2(S+S)\cup(2(T+T)+2)$, $D((A+A)\cap 2\N)=0$, while $r_A(2m+1)=2\ge 1$ covers all odd integers; thus $D(E_A)=1/2$.
 
-For $g_{2j}=4^{j+1}$ and $g_{2j+1}=2$, \eqref{eq:exact-dens} becomes $\prod_{j=0}^{K-1}(1-\frac{1}{2\cdot 4^{j+1}})$, whose infinite product is $P_\infty=D(S+S)$ and converges to $0.838845\ldots > 5/6$ (certified rigorously in \texttt{verify\_paper10.py} via exact rational arithmetic on the first $4$ factors plus the geometric tail bound). Since $2(S+S)\subseteq A+A$, at most $\frac{1}{2}(1-D(S+S))<0.0806$ of all integers can be missing from $A+A$.
+For $g_{2j}=4^{j+1}$ and $g_{2j+1}=2$, \eqref{eq:exact-dens} becomes $\prod_{j=0}^{K-1}(1-\frac{1}{2\cdot 4^{j+1}})$, whose infinite product is $P_\infty=D(S+S)$ and converges to $0.838844\ldots > 5/6$ (certified rigorously in \texttt{verify\_paper10.py} via exact rational arithmetic on the first $4$ factors plus the geometric tail bound). Meanwhile $D(T+T)=\frac{1}{4}\prod_{j=0}^{\infty}\frac{3}{2\cdot 4^{j+2}}=0$; since $r_A(2m+1)=2$ covers all odd integers and $(A+A)\cap 2\N=2(S+S)\cup(2(T+T)+2)$, it follows that $D(E_A)=\frac{1}{2}(1-D(S+S))<0.0806$.
 \end{proof}
 
 \begin{proof}[Proof and Computation for Theorem~\ref{thm:2dfao}]
-By the spectral radius argument of \cite[Lemma~7.1]{KuwaharaPaper5} adapted to base $2$, $|A\cap[0,N]|=\Theta(\sqrt{N})$ forces $\rho(M)=\sqrt{2}$ with no Jordan block of size $\ge 2$ at $\sqrt{2}$. For $s=2$ this requires $\operatorname{tr}(M)=0$ and $\det(M)=-2$ ($2$ matrices, $48$ automata); for $s=3$ the characteristic polynomial is $(T^2-2)(T-\operatorname{tr}M)$ with $|\operatorname{tr}M|\le 1$, i.e.\ $c_2=-2$ and $\det(M)=-2\operatorname{tr}(M)$ ($69$ matrices: $45$ with $\operatorname{tr}=0$ and $24$ with $\operatorname{tr}=1$; $10{,}080$ automata); for $s=4$, exact enumeration modulo $S_4$ permutation equivalence yields $5$ irreducible classes ($4{,}309$ automata, $1{,}908$ distinct sequences) and $148$ reducible classes ($88{,}193$ automata, $4{,}885$ new distinct sequences), totalling $92{,}502$ automata ($6{,}793$ distinct sequences).
+By the spectral radius argument of \cite[Lemma~6.1]{KuwaharaPaper5} adapted to base $2$, $|A\cap[0,N]|=\Theta(\sqrt{N})$ forces $\rho(M)=\sqrt{2}$ with no Jordan block of size $\ge 2$ at $\sqrt{2}$. For $s=2$ this requires $\operatorname{tr}(M)=0$ and $\det(M)=-2$ ($2$ matrices, $48$ automata); for $s=3$ the characteristic polynomial is $(T^2-2)(T-\operatorname{tr}M)$ with $|\operatorname{tr}M|\le 1$, i.e.\ $c_2=-2$ and $\det(M)=-2\operatorname{tr}(M)$ ($69$ matrices: $45$ with $\operatorname{tr}=0$ and $24$ with $\operatorname{tr}=1$; $10{,}080$ automata); for $s=4$, exact enumeration modulo $S_4$ permutation equivalence yields $5$ irreducible classes ($4{,}309$ automata, $1{,}908$ distinct sequences) and $148$ reducible classes ($88{,}193$ automata, $4{,}885$ new distinct sequences), totalling $92{,}502$ automata ($6{,}793$ distinct sequences).
 
 For each automaton (in both LSB and MSB digit orders and over all nonempty output masks), the sequence $(a_n)$ is generated and $r_A=a*a$ is checked against the odd part $r_A(2m+1)\equiv 2\pmod 3$ and against full \eqref{eq:H1}. At $s=2$, $0$ automata pass the odd part. At $s=3$, only $2$ distinct supports pass the odd part (binary de Bruijn type, failing \eqref{eq:H1} at $n=14$ and $2m_k=218,866,\dots$). At $s=4$, $0$ irreducible automata pass the odd part, and only $4$ reducible automata pass it (the binary de Bruijn set, its $S\leftrightarrow T$ swap, and finite shifts), with $0$ full \eqref{eq:H1} survivors.
 \end{proof}
