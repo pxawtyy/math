@@ -1,7 +1,7 @@
 name = "Cerny"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["Cerny", "Erdos28"]
+defaultTargets = ["Cerny", "Erdos28", "Erdos159"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -20,4 +20,8 @@ srcDir = "Cerny"
 
 [[lean_lib]]
 name = "Erdos28"
-roots = ["Erdos28.All", "Erdos28.HyperbolicHierarchy", "Erdos28.PolarExcision", "Erdos28.OrderThreeCyclic", "Erdos28.CyclicLaguerre", "Erdos28.SumsetReduction", "Erdos28.ScaleDecoupling", "Erdos28.QuarticPhase"]
+roots = ["Erdos28.All", "Erdos28.QuadrupleIdentities", "Erdos28.ContinuousKernel", "Erdos28.WindowReduction", "Erdos28.SpectralContradiction", "Erdos28.HyperbolicHierarchy", "Erdos28.PolarExcision", "Erdos28.OrderThreeCyclic", "Erdos28.CyclicLaguerre", "Erdos28.SumsetReduction", "Erdos28.ScaleDecoupling", "Erdos28.QuarticPhase"]
+
+[[lean_lib]]
+name = "Erdos159"
+roots = ["Erdos159.All", "Erdos159.Analysis", "Erdos159.AxiomCheck", "Erdos159.Basic", "Erdos159.BinaryTree", "Erdos159.BlockAlignment", "Erdos159.BlockProjections", "Erdos159.Cayley", "Erdos159.CrossAlgebra", "Erdos159.Degree4Trace", "Erdos159.Derangement", "Erdos159.FiniteStructure", "Erdos159.Hankel3", "Erdos159.HankelGen", "Erdos159.HardCore", "Erdos159.HardCoreIdentities", "Erdos159.InternalDensity", "Erdos159.Irregularity", "Erdos159.K23Free", "Erdos159.LemmaA", "Erdos159.MatchingSystems", "Erdos159.Projective", "Erdos159.ProjectiveMoments", "Erdos159.Saturation", "Erdos159.SwapM3", "Erdos159.ShearerBarrier", "Erdos159.TraceConditions", "Erdos159.Turan"]
