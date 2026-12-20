@@ -287,8 +287,8 @@ for $h = 2$). Whenever $\mathrm{GAP}_h(L) > 0$, at every scale $L \in [n_0, (1-r
 In particular, at $L = 2^h(1-r^2)^{-1/2}$, this breaks incoherent
 piecewise-Bohr sequences ($M = 2^{-h}N^{1/2}$ independent blocks of length $L$)
 for every $h \ge 3$ by a polynomial margin $N^{\frac14 - \frac{1}{2h}}/\sqrt{\log N}$,
-and unconditionally for all $R_{h,A} \le 4$ with $\varepsilon_{\mathrm{long}} = 1$
-when $h \ge 4$ ($A_4 \ge 1.7144$, $A_5 \ge 2.2237$).
+and whenever $\varepsilon_{\mathrm{long}}(L) \le 1$ and $\Delta_2(r) = o(1)$ for
+all $R_{h,A} \le 4$ when $h \ge 4$ ($A_4 \ge 1.7144 > 1$, $A_5 \ge 2.2237 > 1$).
 
 \item \emph{(Bilateral $0$-$1$ autocorrelation window.)} In the extremal
 regime $R_{h,A} \in \{1,4\}$ (outside diagonal tuples), every short lag
@@ -307,8 +307,9 @@ In order $h = 3$, it obeys the exact bilateral window
 tightening the $\rho_{d_*} = 0$ window to $[-\frac13, \frac56]$, forcing
 $C_X(d_*) > 0$ whenever $\rho_{d_*} > 0.16$, and forcing
 $\rho_{d_*} \le \rho_{\mathrm{XIV}} \approx 0.588228$ (where the two bounds
-cross). In order $h = 2$ under regular growth, $\sum_{d\ge 1}\rho_d^2 \le 0.394$
-from~\cite{Paper6} rules out $C_X(d_*)/C_X(0) > 0.9307$.
+cross). In order $h = 2$ under regular growth,
+$\sum_{d\ge 1}\rho_d^2 \le \frac{2 - c_*}{2c_*} \approx 0.4195$
+from~\cite{Paper6} ($c_* = \frac{17401}{16000}$) rules out $C_X(d_*)/C_X(0) > 0.9380$.
 
 \item \emph{(Bochner--$R_1^+$ third-moment bound.)} Let
 $\sigma^2 := \E_{\Omega_L}[(Z_r - 1)^2] = 1 + 4\Delta_2(r) \ge 1$ and define
@@ -383,7 +384,7 @@ giving $\mathrm{GAP}_2(\varepsilon_{\mathrm{long}} = 1) \ge 7.29663\times 10^{-5
 Let $F \subset \R/\Z$ be finite with $0 \in F$, and put
 $\Delta_F := \min_{\alpha \neq \beta \in F} \|\alpha - \beta\|_{\R/\Z} > 0$.
 Choose a scale parameter $L = L(r) \to \infty$ slowly enough that
-$L(1-r^2)^{1/h} \to 0$ and $2L(1-r^2) < \Delta_F$, and define the pairwise
+$L(1-r^2) \to 0$ and $2L(1-r^2) < \Delta_F$, and define the pairwise
 disjoint major arcs $\Pi_L(\alpha) := \{\theta \in \T : |\theta - 2\pi\alpha| \le L(1-r^2)\}$
 and minor-arc complement $\Omega_L := \T \setminus \bigcup_{\alpha \in F} \Pi_L(\alpha)$.
 
@@ -514,7 +515,7 @@ $1 + B_{2h} > \frac{(5 - c_h)^2}{16}$. For equidistributed
 $A \subseteq B(\theta,\delta)$, already the modes $m = \pm 1, \pm 2$ give
 $1 + B_{2h} \ge 1 + 2\sum_{m=1}^2 \bigl(\frac{\sin(2\pi m\delta)}{2\pi m\delta}\bigr)^{2h}$,
 which exceeds $\frac{(5-c_h)^2}{16} = 1.17361, 1.08507, 1.05063, 1.02516$ for
-$2\delta < 0.4771, 0.4704, 0.4552, 0.4533$ at $h = 3, 4, 5, 6$, respectively.
+$2\delta < 0.4771, 0.4702, 0.4551, 0.4533$ at $h = 3, 4, 5, 6$, respectively.
 
 (3) If $A$ is a $B_h$ set attaining $\liminf_{N\to\infty} A(N)/N^{1/h} = C_{\mathrm{Lag}}$, then integration by parts forces $\liminf_{r\to 1^-}\lambda_h(r) \ge 1 - c_h$, and combined with $\limsup_{r\to 1^-}\lambda_h(r) \le 1 - c_h$ we have $\lim_{r\to 1^-}\lambda_h(r) = 1 - c_h$. Then~\eqref{eq:laguerre-master}
 with $F = \{0, m\theta\}$ forces $(1-c_h)^2|\hat{\gamma}_r(m\theta)|^{2h} \le o(1)$,
@@ -543,7 +544,7 @@ where $D_{h,0} = \int_0^\infty H_{h-1}(z)e^{-z}\,dz = (h!)^2 K_{\mathrm{GL}}(h)$
 is the exact Gauss--Laguerre (resp.\ Gauss--Radau--Laguerre) quadrature of
 $z^{2h}$ of precision $h-1$. Multiplying by $f(r^2)^{2h} = \mu_h(r)^2/(1-r^2)^2$
 gives the displayed $H^{4h}$ bound. When $D_{h,j} > 0$ for $2 \le j \le h-1$
-(verified symbolically for $3 \le h \le 12$) and $R_{h,A} \le 4$ (where
+(verified symbolically for $3 \le h \le 12$) and $1 \le R_{h,A} \le 4$ eventually (where
 $\|f_r^h\|_{L^2(\Omega_L)}^2 = (h!)^2\frac{C_X(0)}{1-r^2} \le (h!)^2\frac{\lambda_h(r)}{1-r^2}$
 by $\operatorname{Var}(R_{h,A}) \le \lambda_h$), the $L^\infty$ peak bound
 follows from
@@ -557,19 +558,21 @@ would force some $n \in (ha, ha+hL]$ to have $R_{h,A}(n) \ge 5$). Hence
 \[
 \sum_{d=1}^L \rho_d(r) = \frac{1}{f(r^2)}\sum_{a\in A} r^{2a}|A\cap(a,a+L]| \le C_h L^{1/h}.
 \]
-Choose a major-arc width $L_{\mathrm{arc}} \to \infty$ satisfying $L\cdot L_{\mathrm{arc}}(1-r^2) \to 0$ (e.g.\ $L_{\mathrm{arc}} = (1-r^2)^{-1/4}$ for $L = 2^h(1-r^2)^{-1/2}$, valid for any $L = o((1-r^2)^{-1})$), and let $\Omega := \Omega_{L_{\mathrm{arc}}}$. Split $Z_r(\theta) = 1 + 2\sum_{d=1}^L \rho_d\cos(d\theta) + Z_{>L}(\theta)$
-on $\Omega$, where $Z_{>L}(\theta) = 2\sum_{d>L}\rho_d\cos(d\theta)$ has
-$\|Z_{>L}\|_{L^2}^2 = 2\sum_{d>L}\rho_d^2 \le \operatorname{Var}_{\Omega}(Z_r) = 1 + 4\Delta_2(r)$.
+Choose a major-arc width $L_{\mathrm{arc}} \to \infty$ satisfying $L\cdot L_{\mathrm{arc}}(1-r^2) \to 0$ (e.g.\ $L_{\mathrm{arc}} = (1-r^2)^{-1/4}$ for $L = 2^h(1-r^2)^{-1/2}$, valid for any $L = o((1-r^2)^{-1})$), and let $\Omega := \Omega_{L_{\mathrm{arc}}}$. Put $Z_{\Omega} := Z_r \mathbf{1}_{\Omega}$ and expand its Fourier series on $\T$ as
+$Z_{\Omega}(\theta) = \hat{Z}_{\Omega}(0) + 2\sum_{d=1}^L \hat{Z}_{\Omega}(d)\cos(d\theta) + Z_{\Omega,>L}(\theta)$,
+where $\hat{Z}_{\Omega}(0) = 1 + o(1)$, $\hat{Z}_{\Omega}(d) = \rho_d + o(1)$ uniformly for $1 \le d \le L$
+(as $\int_{\T\setminus\Omega} Z_r = o(1)$), and
+$\|Z_{\Omega,>L}\|_{L^2(\T)}^2 \le \operatorname{Var}_{\Omega}(Z_r) + o(1) = 1 + 4\Delta_2(r) + o(1)$.
 On the other hand, letting $p(\theta) := Z_r(\theta)^h/\E_{\Omega}[Z_r^h]$
 (so $\E_{\Omega}[p\cos(d\theta)] = C_X(d)/C_X(0) + o(1)$ uniformly for $1 \le d \le L$ since $d\cdot L_{\mathrm{arc}}(1-r^2) \to 0$), H\"older's
-inequality $\E_{\Omega_L}[Z_r^h] \le (\E_{\Omega_L}[Z_r])^{1/h}(\E_{\Omega_L}[Z_r^{h+1}])^{(h-1)/h}$
+inequality $\E_{\Omega}[Z_r^h] \le (\E_{\Omega}[Z_r])^{1/h}(\E_{\Omega}[Z_r^{h+1}])^{(h-1)/h}$
 gives for $h \ge 3$:
 \[
-\E_{\Omega_L}[p\,Z_r] = \frac{\E_{\Omega_L}[Z_r^{h+1}]}{\E_{\Omega_L}[Z_r^h]}
-\ge (\E_{\Omega_L}[Z_r^h])^{\frac{1}{h-1}} = (h!\,c_h(r))^{\frac{1}{h-1}} = 1 + A_h(r)
+\E_{\Omega}[p\,Z_r] = \frac{\E_{\Omega}[Z_r^{h+1}]}{\E_{\Omega}[Z_r^h]}
+\ge (\E_{\Omega}[Z_r^h])^{\frac{1}{h-1}} = (h!\,c_h(r))^{\frac{1}{h-1}} = 1 + A_h(r)
 \]
-(and for $h = 2$, $\E_{\Omega_L}[Z_r^3]/\E_{\Omega_L}[Z_r^2] = 2R_{624}(f_r) - o(1)$
-since $\E_{\Omega_L}[Z_r^2] = 2 + o(1)$). Expanding $\E_{\Omega_L}[p\,Z_r]$
+(and for $h = 2$, $\E_{\Omega}[Z_r^3]/\E_{\Omega}[Z_r^2] = \frac{\E_{\Omega}[Z_r^2]}{\E_{\Omega}[Z_r]} R_{624}^{\Omega}(f_r) \ge 2R_{624}^{\Omega}(f_r) - o(1)$
+since $\E_{\Omega}[Z_r^2] = 2 + 4\Delta_2(r) + o(1) \ge 2 - o(1)$). Expanding $\E_{\Omega}[p\,Z_r] = \E_{\T}[(p\mathbf{1}_{\Omega})\,Z_{\Omega}]$
 and applying Cauchy--Schwarz to the $d > L$ tail yields
 \[
 A_h(r) \le 2\sum_{d=1}^L \rho_d\frac{C_X(d)}{C_X(0)} + \sqrt{(1+4\Delta_2(r))\varepsilon_{\mathrm{long}}(L)} + o(1)
@@ -592,8 +595,9 @@ $\E_{\mu_{-1}}[Z_r^2] \ge 2 + 4\rho_{d_*} - o(1)$. Applying Cauchy--Schwarz
 $\E_{\mu_{-1}}[Z_r^3] \ge (\E_{\mu_{-1}}[Z_r^2])^2/\E_{\mu_{-1}}[Z_r]$ yields
 $6(1 + C_X(d_*)/C_X(0)) \ge (2+4\rho_{d_*})^2/(1+\rho_{d_*}) - o(1)$, which
 rearranges to $C_X(d_*)/C_X(0) \ge \frac{8\rho_{d_*}^2+5\rho_{d_*}-1}{3(1+\rho_{d_*})} - o(1)$.
-In $h = 2$ under regular growth, $\rho_{d_*} \le \sqrt{0.394} \approx 0.6277$
-from~\cite{Paper6} gives $C_X(d_*)/C_X(0) \le 1 - (1 - 0.6277)^2/2 \approx 0.9307$.
+In $h = 2$ under regular growth,~\cite[Theorem~2.1(3)]{Paper6} ($c_* = \frac{17401}{16000}$)
+and $M_2 \le 10\bar{\mu} - 16$ give $\sum_{d\ge 1}\rho_d^2 \le \frac{2-c_*}{2c_*} \approx 0.4195$,
+whence $\rho_{d_*} \le \sqrt{0.4195} \approx 0.6477$ and $C_X(d_*)/C_X(0) \le 1 - (1 - 0.6477)^2/2 \approx 0.9380$.
 
 (3) Write $W := Z_r - 1 = W_+ - W_-$, where $W_+ = \max(W,0)$ and
 $0 \le W_- = \max(-W,0) \le 1$ (since $Z_r \ge 0$). Then
@@ -642,18 +646,19 @@ $\mathbb{H}_- := \{\operatorname{Re} z < 0\}$ via
 $\mathcal{F}_n(z) := M_n^{-1/2} G^{(n)}(r_n e^{i\theta_n} e^{(1-r_n)z})$
 ($M_n := \|G_{r_n}^{(n)}\|_{H^4}^4 / \|G_{r_n}^{(n)}\|_{H^2}^2$) with
 $\theta_n$ chosen from the size-biased probability measure
-$|G_{r_n}^{(n)}(e^{i\theta})|^2 d\theta / \|G_{r_n}^{(n)}\|_{H^2}^2$,
+$|G^{(n)}(r_n e^{i\theta})|^2 \frac{d\theta}{2\pi} / \|G_{r_n}^{(n)}\|_{H^2}^2$,
 Helly's selection theorem and Montel--Prokhorov tightness extract a
 holomorphic limit $\mathcal{F} \in \mathrm{Hol}(\mathbb{H}_-)$ whose boundary
 values satisfy $|\mathcal{F}(iy)| = 1$ almost everywhere (because
 $R_{624} - 1 \to 0$ collapses the size-biased variance of $|G_{r_n}|^2 / M_n$
-to $0$) while obeying the bilateral decay bound
-$|\mathcal{F}(x + iy)| \le \Lambda_0^{1/2}(1 - x)^{-\alpha/2}$ as $x \to -\infty$.
+to $0$) while obeying the horizontal $L^2$ decay bound
+$\limsup_{T\to\infty}\frac{1}{2T}\int_{-T}^T |\mathcal{F}(x + iy)|^2\,dy \le \Lambda_0(1 - x)^{-\alpha}$ as $x \to -\infty$.
 The inner--outer factorization of $\mathcal{F}$ (with boundary modulus $1$)
 forces $\log|\mathcal{F}| \le 0$ and $\Delta\log|\mathcal{F}| = 0$ on the
-zero-free region; combined with the exact cancellation of $\Psi_\infty$ in
-the size-biased normalization and the bilateral $L^2$ growth bound (which rules out any singular inner factor $e^{cz}$, $c > 0$), $\mathcal{F}$ is outer with $|\mathcal{F}| \equiv 1$ on $\mathbb{H}_-$,
-contradicting $1 \le \Lambda_0^{1/2}(1-x)^{-\alpha/2} \to 0$ as $x \to -\infty$.
+zero-free region; combined with the size-biased normalization and the bilateral
+$L^2$ growth bound (which rules out any singular inner factor $e^{cz}$, $c > 0$),
+$\mathcal{F}$ is outer with $|\mathcal{F}| \equiv 1$ on $\mathbb{H}_-$,
+contradicting $1 \le \Lambda_0(1-x)^{-\alpha} \to 0$ as $x \to -\infty$.
 
 (2) For an order-$3$ additive basis with $R_{3,A} \le 4$ eventually, if
 $\mathrm{Var}_r(R_{3,A})/\lambda_3(r) \le \frac23 + \eta$ for all large $r$,
