@@ -261,8 +261,11 @@ def check_R4():
     assert w5 == 64 and pq5 == [52, 64]
 
     pool_int = [Fraction(-1), Fraction(0), Fraction(1)]
-    sub_int = [c for sz in (1, 2) for c in itertools.combinations(pool_int, sz)]
-    cands_int = [[(c, 0) for c in sL] + [(c, 1) for c in sH] for sL in sub_int for sH in sub_int]
+    sub_int = [c for sz in (1, 2, 3) for c in itertools.combinations(pool_int, sz)]
+    cands_int = [
+        [(c, 0) for c in sL] + [(c, 1) for c in sH]
+        for sL in sub_int for sH in sub_int if len(sL) + len(sH) <= 5
+    ]
     vG0 = [g for g in cands_int if covers_00(2, g)]
     v12 = [(g1, g2) for g1 in cands_int for g2 in cands_int if len(g1) + len(g2) <= 7 and covers_12(2, g1, g2)]
     min_int = min(

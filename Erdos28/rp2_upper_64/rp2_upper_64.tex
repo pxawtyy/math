@@ -25,7 +25,11 @@
 \title[An Elementary Bound $R_{p^2} \le 64$]{An Elementary Bound $R_{p^2} \le 64$ via Complementary Jacobsthal Parabolas in $\Z/p^2\Z$}
 
 \author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
 \date{December 2026}
+
+\subjclass[2020]{11B13, 11B34}
+\keywords{additive bases, Ruzsa number, Jacobsthal sums, quadratic residues, carry arithmetic}
 
 \begin{document}
 
@@ -512,6 +516,7 @@ This completes the proof of Theorem~\ref{thm:rp2_64}.
 
 \subsection{Proof of Theorem~\ref{thm:asymmetric_52_64}}
 
+\begin{proof}[Proof of Theorem~\ref{thm:asymmetric_52_64}]
 For $p \ge 7$ and $a_1, a_2, a_3$ as in~\eqref{eq:a_def}, replace the two
 half-arcs $Q_2', Q_3'$ by a single full shifted parabola $Q_2'' := P(a_2, -1; F)$:
 \[
@@ -563,8 +568,9 @@ $\widetilde{B}_{i,j}(n)$ of $A_{\mathrm{asym}}$:
     to $0 + 2 + 4 + 2 = 8$.
   \end{itemize}
   Summing on $0 \le s \le (p-1)/2$ gives
-  $12 + 4 + 12 + 2\cdot 4 + 2\cdot 8 = 52$. \qed
+  $12 + 4 + 12 + 2\cdot 4 + 2\cdot 8 = 52$.
 \end{itemize}
+\end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:floor_64}}
 
@@ -643,6 +649,15 @@ Module & Property Certified (Pure \texttt{int} / \texttt{Fraction}) & Outcome \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section*{AI Declaration}
+The author used the generative AI system Gemini as a research assistant during
+the development of this work---specifically for exploring complementary
+Jacobsthal parabola designs, carry-exclusion arguments, and exhaustive
+blockwise floor checks, drafting the exact verification script
+\texttt{verify\_rp2\_upper\_64.py}, and polishing the LaTeX exposition. All
+mathematical arguments, computations, references, and final text were reviewed
+by the author, who takes full responsibility for the entire manuscript.
 
 \begin{thebibliography}{9}
 
