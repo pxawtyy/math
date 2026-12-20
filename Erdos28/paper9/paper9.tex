@@ -86,7 +86,7 @@ Let $h\ge 3$ and set
 \]
 \begin{enumerate}[label=\textup{(\roman*)}]
   \item For every $h\ge 3$ and every $\delta>0$, there exists $m_0(h,\delta)$ such that if $|G|\ge m_0(h,\delta)$ and $A\subseteq G$ has exceptional set $E:=\{n\in G: R_{h,A}(n)=0\}$ satisfying $|E|/|G|\le p_0^*(h)-\delta$, then $\max_{n\in G} R_{h,A}(n)\ge 4$. Note that $p_0^*(3)=2/27\approx 7.41\%$, $p_0^*(4)=71/432\approx 16.44\%$, $p_0^*(5)=239/1200\approx 19.92\%$, and $p_0^*(h)\to 1/4$ as $h\to\infty$.
-  \item In particular, $R_h(G)\ge 4$ for every finite abelian group $G$ with $|G|\ge m_0(h)$. Effective certified thresholds from the direct Laguerre criterion are $m_0(4)=52{,}602{,}166$, $m_0(5)=12{,}868{,}936{,}081$, $m_0(6)=8{,}840{,}685{,}347{,}209$, and $m_0(7)=12{,}667{,}255{,}449{,}994{,}081$ (and $m_0(3)=142{,}587$ by Theorem~\ref{thm:sharp3}); these are sharpened by factors of $20\times$--$2{,}700\times$ in Theorem~\ref{thm:exact_qh_thresholds} (e.g.\ $m_0(4)\le 2{,}581{,}497$ and $m_0(5)\le 207{,}285{,}378$).
+  \item In particular, $R_h(G)\ge 4$ for every finite abelian group $G$ with $|G|\ge m_0(h)$. Effective certified thresholds from the direct Laguerre criterion are $m_0(4)=52{,}602{,}166$, $m_0(5)=12{,}868{,}936{,}081$, $m_0(6)=8{,}840{,}685{,}347{,}209$, and $m_0(7)=12{,}667{,}255{,}449{,}994{,}081$ (and $m_0(3)=142{,}587$ by Theorem~\ref{thm:sharp3}); these are sharpened by factors of $20\times$--$2{,}300\times$ in Theorem~\ref{thm:exact_qh_thresholds} (e.g.\ $m_0(4)\le 2{,}581{,}497$ and $m_0(5)\le 207{,}285{,}378$).
 \end{enumerate}
 \end{corollary}
 
@@ -119,7 +119,7 @@ $7$ & $34/35$ & $673$ & $12{,}667{,}255{,}449{,}994{,}081$ & $866/3675\ (23.56\%
 \end{tabular}}
 \end{table}
 
-For $h=3$, Theorem~\ref{thm:sharp3} sharpens the threshold in Table~\ref{tab:thresholds} from $1{,}235{,}781$ to $142{,}587$; for $h\ge 4$, the exact quadratic and rational SOS refinement in Theorem~\ref{thm:exact_qh_thresholds} reduces Table~\ref{tab:thresholds} to $m_0(4)\le 2{,}581{,}497$, $m_0(5)\le 207{,}285{,}378$, $m_0(6)\approx 2.82\times 10^{10}$, and $m_0(7)\approx 4.7\times 10^{12}$.
+For $h=3$, Theorem~\ref{thm:sharp3} sharpens the threshold in Table~\ref{tab:thresholds} from $1{,}235{,}781$ to $142{,}587$; for $h\ge 4$, the exact quadratic and rational SOS refinement in Theorem~\ref{thm:exact_qh_thresholds} reduces Table~\ref{tab:thresholds} to $m_0(4)\le 2{,}581{,}497$, $m_0(5)\le 207{,}285{,}378$, $m_0(6)\le 31{,}014{,}580{,}159$, and $m_0(7)\le 5{,}469{,}220{,}187{,}483$.
 
 A second, purely combinatorial mechanism controls all orders at once and is valid beyond the finite-group setting.
 
@@ -134,7 +134,7 @@ In particular, if $h \ge K r$, then $R_{r,A}(u) \le 1$ for all $u \in M$, i.e., 
 The Lean~4 mechanization of Theorem~\ref{thm:reduction} is complete with zero \texttt{sorry} in \texttt{SumsetReduction.lean} \cite{sumset_lean}. Coupling the reduction with exact dual certificates yields the ordered analogue of Corollary~\ref{cor:Rh4}; the constants $\kappa_h$ below are certified lower bounds for the normalized $h$-th Fourier energy and are weaker than the Laguerre constants $c_h$ of Theorem~\ref{thm:master}.
 
 \begin{theorem}[Ordered Lower Bound $r_{h,G} \ge 4\cdot h!$]\label{thm:ordered_rh}
-For every integer $h \ge 3$, there exists $m_0(h) \ge 1$ such that every finite abelian group $G$ of order $m = |G| \ge m_0(h)$ satisfies
+For every integer $h \ge 3$, there exists $m_0'(h) \ge 1$ such that every finite abelian group $G$ of order $m = |G| \ge m_0'(h)$ satisfies
 \[
 r_{h,G} \ge 4 \cdot h!.
 \]
@@ -174,7 +174,7 @@ where $r_{2,A}(n):=\#\{(a,b)\in A^2:a+b=n\}$.
 \]
 \end{theorem}
 
-The paper is organised as follows. Section~\ref{sec:decomp} proves the exact multiset decomposition of the additive energies. Section~\ref{sec:laguerre} establishes the closed-form Legendre--Jacobi positivity of the Laguerre weights, and Section~\ref{sec:master_proof} proves Theorem~\ref{thm:master} and Corollaries~\ref{cor:Rh4}--\ref{cor:quasiBh}. Section~\ref{sec:reduction} proves the universal sumset reduction, Section~\ref{sec:excision} the ordered bound, and Section~\ref{sec:order3} the sharp order-$3$ theorem. Section~\ref{sec:m4} records the Poisson-saturation barrier.
+The paper is organised as follows. Section~\ref{sec:decomp} proves the exact multiset decomposition of the additive energies. Section~\ref{sec:laguerre} establishes the closed-form Legendre--Jacobi positivity of the Laguerre weights, and Section~\ref{sec:master_proof} proves Theorem~\ref{thm:master} and Corollaries~\ref{cor:Rh4}--\ref{cor:quasiBh}. Section~\ref{sec:reduction} proves the universal sumset reduction, Section~\ref{sec:excision} the ordered bound, Section~\ref{sec:order3} the sharp order-$3$ theorem, and Section~\ref{sec:sharp_h4_plus} the universal diagonal gain and sharpened $h\ge 4$ thresholds. Section~\ref{sec:m4} records the Poisson-saturation barrier.
 
 \section{Exact Multiset Decomposition of $E_j(A)$}\label{sec:decomp}
 
@@ -306,7 +306,7 @@ whenever $W_{h,r}(k)\ge 0$ for all $2\le r\le h-1$, \eqref{eq:fourier-step} give
 \begin{equation}\label{eq:eff-cond}
   4 - \rho(k)c_{\mathrm{eff}}(k) > 0 \qquad\text{and}\qquad \bigl(4-\rho(k)c_{\mathrm{eff}}(k)\bigr)^2 < 12\,\rho(k)^2.
 \end{equation}
-Because $\rho(k)$, every $W_{h,r}(k)$, and $c_{\mathrm{eff}}(k)$ are strictly increasing in $k$ for $k\ge 2h$, verifying $W_{h,r}(k_1)\ge 0$ ($2\le r\le h-1$) and \eqref{eq:eff-cond} at a single integer $k_1$ certifies the contradiction for \emph{all} $k\ge k_1$. Finally, $|G|=m\ge m_0(h):=\binom{k_1+h-2}{h}+1$ forces $\binom{k+h-1}{h}\ge m > \binom{k_1+h-2}{h}$, hence $k\ge k_1$. Exact rational verification in \texttt{verify\_paper9.py} certifies the values in Table~\ref{tab:thresholds}.
+Because every $W_{h,r}(k)$ is nondecreasing and $\rho(k)$, $c_{\mathrm{eff}}(k)$ are strictly increasing in $k$ for $k\ge 2h$, verifying $W_{h,r}(k_1)\ge 0$ ($2\le r\le h-1$) and \eqref{eq:eff-cond} at a single integer $k_1$ certifies the contradiction for \emph{all} $k\ge k_1$. Finally, $|G|=m\ge m_0(h):=\binom{k_1+h-2}{h}+1$ forces $\binom{k+h-1}{h}\ge m > \binom{k_1+h-2}{h}$, hence $k\ge k_1$. Exact rational verification in \texttt{verify\_paper9.py} certifies the values in Table~\ref{tab:thresholds}.
 
 \textbf{Corollary~\ref{cor:quasiBh}:} For \textup{(i)}, $1\le R_{h,A}\le 4$ gives $M_2(R_{h,A})\le 5\lambda_h - 4 - 2p_{2,3}$. Subtracting \eqref{eq:master} yields
 \begin{multline*}
@@ -374,7 +374,7 @@ Assume \eqref{eq:hyp_ord} with $k \ge 4(h-1)(h-1)! + h$. Then:
 \end{lemma}
 
 \begin{proof}
-(i) The required pad exists because each of the at most $4\cdot j!$ $j$-multisets in question has support of size at most $j$, so their union has at most $4j\cdot j!$ elements and $k\ge 4j\cdot j!+h$ leaves at least $h\ge h-j$ elements of $A$ outside it from which to choose a disjoint $(h-j)$-set $Y$. Four distinct $j$-sets summing to $u$ can then be padded by such a disjoint $Y$ to give $r_{h,A} \ge 4\cdot h!$, a contradiction; similarly, padding distinct $j$-multisets by $Y$ gives $M \cdot (h!/j!) \le 4\cdot h! - 1$.
+(i) Pick $M := \min(R_{j,A}(u), 4\cdot j!)$ distinct $j$-multisets summing to $u$. Each has support of size at most $j$, so their union has at most $4j\cdot j!$ elements, and $k\ge 4j\cdot j!+h$ leaves at least $h\ge h-j$ elements of $A$ outside it from which to choose a disjoint $(h-j)$-set $Y$. Padding these $M$ multisets by $Y$ gives $M\cdot(h!/j!) \le r_{h,A}(u+\sum Y) \le 4\cdot h!-1$, forcing $M < 4\cdot j!$, hence $R_{j,A}(u) \le 4\cdot j!-1$ and $\Delta_j(u) \le r_{j,A}(u) \le 4\cdot(j!)^2$ (in fact $r_{j,A}(u)\le 4\cdot j!-1$). Likewise, four distinct $j$-sets summing to $u$ could be padded by such a disjoint $Y$ to give $r_{h,A} \ge 4\cdot h!$, forcing $R_{j,A}^{\dist}(u) \le 3$.
 (ii) If two disjoint $t$-collisions $(X_1, Y_1)$ and $(X_2, Y_2)$ existed, padding by a disjoint $(h - 2t)$-set $Z \subseteq A$ would produce four distinct $h$-sets $S_{a,b}$ with equal sum, giving $r_{h,A} \ge 4\cdot h!$. Removing a single collision $F = X_1 \cup Y_1$ ($|F| \le 2t$) eliminates all $t$-collisions. For the energy bound, (i) with $j=t$ gives $r_{t,A}(u)=O_t(1)$ and $r_{t,A'}(u)=t!R_{t,A'}^{\dist}(u)+\Delta_{t,A'}(u)=O_t(1)$ for all $u$ (as $A'\subseteq A$, $\Delta_{t,A'}(u)\le\Delta_t(u)=O_t(1)$, and $\sum_u\Delta_{t,A'}(u)=O_t(k^{t-1})$, since only the at most $\binom{t}{2}k^{t-1}$ tuples with a repeated coordinate contribute). Hence $E_t(A')=\sum_u r_{t,A'}(u)^2\le\sum_u r_{t,A'}(u)(t!+\Delta_{t,A'}(u))\le t!k^t+O_t(k^{t-1})$, while pairs of $t$-tuples meeting $F$ number $O_t(|F|k^{t-1})=O_t(k^{t-1})$ and contribute $O_t(k^{t-1})$ since $r_{t,A}(u)=O_t(1)$; thus $E_t(A)/k^t\le t!+O_t(1/k)$.
 \end{proof}
 
@@ -412,7 +412,7 @@ By Lemma~\ref{lem:ordered_padding}(ii) with $t = \lfloor h/2 \rfloor$, \texttt{v
 \[
 \kappa_h \ge \frac{2}{e}\left(1 - \frac{1}{101}\right)^2\left(1 - \frac{1}{2 \cdot 101^3}\right) > 0.72126 > 4 - 2\sqrt{3},
 \]
-yielding $p_{0,\mathrm{ord}}^*(h) > 0.10$ and $r_{h,G} \ge 4\cdot h!$ for all $h \ge 3$ and $m \ge m_0(h)$.
+(where the last factor bounds the rational approximation loss $1 - \frac{m_t}{2}\eta^2$ of Lemma~\ref{lem:two_term} for $\eta \le h^{-2}$), yielding $p_{0,\mathrm{ord}}^*(h) > 0.10$ and $r_{h,G} \ge 4\cdot h!$ for all $h \ge 3$ and $m \ge m_0'(h)$.
 \end{proof}
 \section{The Order-3 Threshold $142{,}587$ and the Quasi-Sidon Law}\label{sec:order3}
 
@@ -438,7 +438,7 @@ and $-(\lambda-2)^2+(1-\frac{2}{3}(1+2\Delta_2)^2)\lambda-2p_{2,3}+o(1)\ge 0\imp
 
 We record four elementary analytical sharpenings that unify the unordered and
 ordered effective thresholds for all $h \ge 4$, cutting the Table~1 bounds by
-factors of $18\times$ to $2{,}700\times$ without computer assistance.
+factors of $18\times$ to $2{,}300\times$ without computer assistance.
 
 \begin{lemma}[Universal diagonal gain for all $h \ge 2$]
 \label{lem:univ_diag_gain}
@@ -492,8 +492,8 @@ $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In partic
   (a $20.4\times$ reduction from $52{,}602{,}166$).
 \item[\rm(ii)] For $h = 5, 6, 7$, the exact Laguerre quadratics give
   $k_1(5) = 140$, $m_0(5) \le 240{,}902{,}960$ ($53\times$ cut);
-  $k_1(6) \approx 186$, $m_0(6) \approx 2.82 \times 10^{10}$ ($\sim 310\times$ cut);
-  $k_1(7) \approx 242$, $m_0(7) \approx 4.7 \times 10^{12}$ ($\sim 2{,}700\times$ cut).
+  $k_1(6) = 186$, $m_0(6) \le 31{,}014{,}580{,}159$ ($285\times$ cut);
+  $k_1(7) = 243$, $m_0(7) \le 5{,}469{,}220{,}187{,}483$ ($2{,}316\times$ cut).
   Replacing $P_5^{\mathrm{Lag}}(z)$ by the exact rational SOS polynomial
   $P_5^*(z) := z(z^2 - \frac{26}{5}z + \frac{22}{5})^2$ lowers
   $k_{\mathrm{pos}}(5)$ from $13$ to $12$ (with $1 \le k \le 11$ excluded
@@ -503,22 +503,28 @@ $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In partic
     m_0(5) \;\le\; 207{,}285{,}378
   \]
   (a $62.1\times$ reduction from $12{,}868{,}936{,}081$).
-  Asymptotically, $k_1(h) = \bigl(\frac{3}{2\ln(4/3)} + o(1)\bigr) h^2 \approx 5.21408\,h^2$
+  Asymptotically, $k_1(h) = \bigl(\frac{3}{2\ln(4/3)} + o(1)\bigr) h^2 \approx 5.21409\,h^2$
   as $h \to \infty$.
 \item[\rm(iii)] \emph{(Effective ordered thresholds for $h \ge 4$, $14\times$ sharpened):}
-  Under $1 \le r_{h,A}(n) \le 4\cdot h! - 1$, bounding
-  $r_h^2 - 4h! r_h + 3(h!)^2$ by $(3h!-1)\Delta_h$ whenever $u \in \{1,2,3\}$
-  or ($u = 0$ and $\Delta_h \ge h!/2$), and by $(3(h!)^2 - 7h! + 2)$ on the at
-  most $N_{\le h-2}(k) := \binom{k+h-1}{h} - \binom{k}{h} - k\binom{k-1}{h-2}$
-  residues with $u = 0$ and $1 \le \Delta_h < h!/2$, yields the tightened
+  Under $1 \le r_{h,A}(n) \le 4\cdot h! - 1$, writing $r_h = h!\,u + \Delta_h$
+  ($u := R_{h,A}^{\dist} \in \{0,1,2,3\}$), the pointwise bound
+  \[
+    r_h^2 - 4h!\,r_h + 3(h!)^2 \;\le\; (3h! - 1)\Delta_h
+    + \bigl(3(h!)^2 - 7h! + 2\bigr)\ind_{\{u = 0,\ 1 \le \Delta_h < h!/2\}}
+  \]
+  holds for all $n \in G$. Because any multiset of type $(2,1,\dots,1)$ contributes
+  $h!/2$ to $\Delta_h$, every residue with $u = 0$ and $1 \le \Delta_h < h!/2$ is
+  represented by a multiset with at most $h - 2$ distinct elements, numbering at
+  most $N_{\le h-2}(k) := \binom{k+h-1}{h} - \binom{k}{h} - k\binom{k-1}{h-2}$.
+  Summing over $G$ yields the tightened
   ordered quadratic
   $Q_h^{\mathrm{ord}}(m, k) := 3(h!)^2 m^2 - B_h^{\mathrm{ord}}(k)m + k^h P_h^{\mathrm{Lag}}(k) \le 0$
   with discriminant $\Delta_h^{\mathrm{ord}}(k) := B_h^{\mathrm{ord}}(k)^2 - 12(h!)^2 k^h P_h^{\mathrm{Lag}}(k)$ and
-  $k_1^{\mathrm{ord}}(h) = (c_{\mathrm{ord}} + o(1))h^2 \approx 5.98176\,h^2$ (where $c_{\mathrm{ord}} = \frac{1}{2x_*}$ and $x_* \approx 0.083588$ is the unique positive root of $7 + 3e^x - (6+6x)e^{-x} - (1+2\sqrt{3})e^{-x/2} = 0$).
+  $k_1^{\mathrm{ord}}(h) = (c_{\mathrm{ord}} + o(1))h^2 \approx 5.98169\,h^2$ (where $c_{\mathrm{ord}} = \frac{1}{2x_*}$ and $x_* \approx 0.083588$ is the unique positive root of $7 + 3e^x - (6+6x)e^{-x} - (1+2\sqrt{3})e^{-x/2} = 0$).
   For $h = 4$: $B_4^{\mathrm{ord}}(k) = 76k^4 + 478k^3 + 1530k^2 - 355k$,
   $\Delta_4^{\mathrm{ord}}(k) < 0$ for all $k \ge 116$, and
   $m_0'(4) \le 4{,}134{,}760$, attained at $k = 115$---a $14\times$ reduction
-  from $5.84 \times 10^7$. Replacing $P_4^{\mathrm{Lag}}(z)$ by the exact
+  from the direct ordered Laguerre threshold $5.84 \times 10^7$. Replacing $P_4^{\mathrm{Lag}}(z)$ by the exact
   rational SOS polynomial $P_{4,\mathrm{ord}}^*(z) := (z^2 - \frac{18}{5}z + \frac{81}{50})^2$
   preserves $k_{\mathrm{pos}}(4) = 6$ and lowers $k_1^{\mathrm{ord}}(4)$ to $113$
   (peak at $k = 112$), certifying
@@ -539,7 +545,7 @@ $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In partic
 \end{theorem}
 
 \begin{proof}
-Combining $1 \le R_{h,A} \le 3 \implies \sum_n R_{h,A}(n)^2 \le 4\binom{k+h-1}{h} - 3m$ with Lemma~\ref{lem:univ_diag_gain} and $\sum_{\xi\ne 0} P_h^{\mathrm{Lag}}(Z_\xi) \ge 0$ (dropping the nonnegative off-diagonal terms for $k \ge k_{\mathrm{pos}}(h)$) yields $Q_h(m,k) \le 0$ directly. For~(i)--(ii), setting $k = c h^2$ gives $\binom{k+h-1}{h}/(k^h/h!) \to e^{1/(2c)}$, $P_h^{\mathrm{Lag}}(k)/k^h \to e^{-1/(2c)}$, and $E_h^{\mathrm{diag}}(k)/(h!\,k^h) \to e^{-1/(4c)}$, so $B_h(k)^2 < 12(h!)^2 k^h P_h^{\mathrm{Lag}}(k)$ reduces asymptotically to $9e^{1/c} < 12e^{-1/(2c)}$, i.e.\ $c > \frac{3}{2\ln(4/3)} \approx 5.21408$. For~(iii), summing the stated pointwise upper bound on $r_h^2 - 4h! r_h + 3(h!)^2$ over $G$ gives $Q_h^{\mathrm{ord}}(m,k) \le 0$; with $x := \frac{1}{2c}$, $B_h^{\mathrm{ord}}(ch^2)/(h!\,k^h) \to 7 + 3e^x - (6+6x)e^{-x} - e^{-x/2}$, whose equality with $2\sqrt{3}e^{-x/2}$ determines $x_* \approx 0.083588$ and $c_{\mathrm{ord}} = \frac{1}{2x_*} \approx 5.98176$, while direct evaluation at $h=4$ gives $\max_{6\le k\le 115} m_+^{\mathrm{ord}}(k) = m_+^{\mathrm{ord}}(115) < 4{,}134{,}760$. Item~(iv) follows immediately from $\rho(k) W_{h,r}(k) \to W_{h,r}$ as $k \to \infty$ in the proof of Corollary~\ref{cor:quasiBh}.
+In Lemma~\ref{lem:decomp} (valid for all $j \le h-1$ whenever $k \ge k_{\mathrm{pos}}(h) \ge 2h-4$), the $r=0$ contribution ($M_1 = M_2 = S$) to $E_j(A)$ equals $\sum_{|S|=j}\mu(S)^2 = E_j^{\mathrm{diag}}(k)$ exactly. Combining $1 \le R_{h,A} \le 3 \implies \sum_n R_{h,A}(n)^2 \le 4\binom{k+h-1}{h} - 3m$ with Lemma~\ref{lem:univ_diag_gain} and $\sum_{\xi\ne 0} P_h^{\mathrm{Lag}}(Z_\xi) \ge 0$ (dropping the nonnegative $r \ge 2$ terms for $k \ge k_{\mathrm{pos}}(h)$) yields $Q_h(m,k) \le 0$ directly. For~(i)--(ii), expanding the discriminant $\Delta_h(k_1 + u)$ in powers of $u \ge 0$ certifies $\Delta_h(k) < 0$ for all $k \ge k_1$ in each certified case. Setting $k = c h^2$ gives $\binom{k+h-1}{h}/(k^h/h!) \to e^{1/(2c)}$, $P_h^{\mathrm{Lag}}(k)/k^h \to e^{-1/(2c)}$, $E_h^{\mathrm{diag}}(k)/(h!\,k^h) \to e^{-1/(4c)}$, and $\sum_{j=0}^h c_j k^{h-j}E_j^{\mathrm{diag}}(k)/(h!\,k^h) \to 0$, so $B_h(k)^2 < 12(h!)^2 k^h P_h^{\mathrm{Lag}}(k)$ reduces asymptotically to $9e^{1/c} < 12e^{-1/(2c)}$, i.e.\ $c > \frac{3}{2\ln(4/3)} \approx 5.21409$. For~(iii), summing the stated pointwise upper bound on $r_h^2 - 4h! r_h + 3(h!)^2$ over $G$ gives $Q_h^{\mathrm{ord}}(m,k) \le 0$; with $x := \frac{1}{2c}$, $B_h^{\mathrm{ord}}(ch^2)/(h!\,k^h) \to 7 + 3e^x - (6+6x)e^{-x} - e^{-x/2}$, whose equality with $2\sqrt{3}e^{-x/2}$ determines $x_* \approx 0.083588$ and $c_{\mathrm{ord}} = \frac{1}{2x_*} \approx 5.98169$, while direct evaluation at $h=4$ gives $\max_{6\le k\le 115} m_+^{\mathrm{ord}}(k) = m_+^{\mathrm{ord}}(115) < 4{,}134{,}760$. Item~(iv) follows immediately from $\rho(k) W_{h,r}(k) \to W_{h,r}$ as $k \to \infty$ in the proof of Corollary~\ref{cor:quasiBh}.
 \end{proof}
 
 \section{Poisson Saturation and the $M_4$ Barrier}\label{sec:m4}
