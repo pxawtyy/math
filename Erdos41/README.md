@@ -25,14 +25,20 @@ forced oscillation of infinite $B_3$ and odd $B_{2k-1}$ sets).
 
 ## Files
 
-- `verify_riesz_b3.py` — Independent 30-digit `mpmath` audit of $I_h$, all
-  bounds $C_-^h$ for $h = 3, 5, 7, 9, 11$, and exact injectivity on a concrete
-  $B_3$ set.
+- `verification/verify_riesz_b3.py` — Independent 30-digit `mpmath` audit of
+  $I_h$, all bounds $C_-^h$ for $h = 3, 5, 7, 9, 11$, and exact injectivity on
+  a concrete $B_3$ set.
+- `verification/verify_b2k_even.py` — Exact rational dual-polynomial
+  certificates $P_{h,g}(Z), Q_{h,g}(Z) \in \mathbb{Q}[Z]$ for even $B_{2k}[g]$
+  bounds.
 - `paper/main.tex` / `paper/main.pdf` — Self-contained manuscript
   (*Michael Kuwahara*, December 2026).
 
 ## Verification
 
+From the repository root:
+
 ```powershell
-python Erdos41/verify_riesz_b3.py
+python Erdos41/verification/verify_riesz_b3.py
+python Erdos41/verification/verify_b2k_even.py
 ```
