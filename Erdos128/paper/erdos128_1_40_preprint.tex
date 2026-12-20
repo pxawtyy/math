@@ -204,8 +204,8 @@ Our certificate \texttt{erdos128\_1\_40\_cert\_zero.json} consists of exactly \t
     \item \textbf{Maximum absorbed SOS residual:} $\max \eta = 7.215\times 10^{-9}$ (fully absorbed before exact Bareiss PD verification).
     \item \textbf{From-scratch verification:} with site-packages disabled, zero \texttt{numpy}, zero \texttt{.npz}, and zero floating-point operations, the command
     \begin{center}
-    \texttt{python -S verify\_zero\_residual\_1\_40.py}\\
-    \texttt{erdos128\_1\_40\_cert\_zero.json -{}-from-scratch}
+    \texttt{python -S Erdos128/verification/verify\_zero\_residual\_1\_40.py}\\
+    \texttt{Erdos128/verification/erdos128\_1\_40\_cert\_zero.json -{}-from-scratch}
     \end{center}
     rebuilds all $107$ graphs and exact integer flag tensors in $9.1\text{ s}$ and completes the full audit in $44.0\text{ s}$.
 \end{itemize}
@@ -219,7 +219,7 @@ Our certificate \texttt{erdos128\_1\_40\_cert\_zero.json} consists of exactly \t
     \item \texttt{build\_algebra\_pure.py}:\\
     \texttt{\footnotesize 284b6c396834a94bad18a308cb03d97091ea429f1981ddae803762ebe9906513}
 \end{itemize}
-The three artifacts above are available at \url{https://github.com/pxawtyy/math} (in \texttt{Erdos128/}) and are included as arXiv ancillary files; the SHA-256 digests above refer to these versions.
+The three artifacts above are available at \url{https://github.com/pxawtyy/math} (in \texttt{Erdos128/verification/}) and are included as arXiv ancillary files; the SHA-256 digests above refer to these versions.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 Combining Lemma~\ref{lem:closure} with the $25$ exact rational certificates verified by \texttt{verify\_zero\_residual\_1\_40.py} via Lemma~\ref{lem:absorb} completes the proof.
