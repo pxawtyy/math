@@ -230,15 +230,14 @@ def main() -> int:
     # PILLAR 4: Rigorous Crossing Bonus vs. Straddling Loss Surplus (> 0)
     # ------------------------------------------------------------------
     n_bon = 200
-    dt_bon = c0_mp / n_bon
-    bonus_iv_lb = mp.mpf(0)
+    c0_iv = iv.mpf(23) / 100
+    dt_bon_iv = c0_iv / n_bon
+    bonus_iv = iv.mpf(0)
     for k in range(n_bon):
-        ta = k * dt_bon
-        tb = (k + 1) * dt_bon
-        T_i = iv.mpf([ta, tb])
-        val_lo = mp.mpf(V_excess_iv(T_i).a.mid)
-        assert val_lo > 0
-        bonus_iv_lb += 4 * val_lo * dt_bon
+        T_i = iv.mpf([(k * dt_bon_iv).a, ((k + 1) * dt_bon_iv).b])
+        val_iv = V_excess_iv(T_i)
+        assert val_iv.a > 0
+        bonus_iv += 4 * iv.mpf(val_iv.a) * dt_bon_iv
 
     n_box = 24
     lo_x, hi_x = -gmax_up, -c0_mp
@@ -263,31 +262,31 @@ def main() -> int:
                 worst_ex = ex_lo
         return max(mp.mpf(0), -worst_ex)
 
-    sig_mp = mp.mpf(sig_frac.numerator) / sig_frac.denominator
+    sig_iv = iv.mpf(sig_frac.numerator) / sig_frac.denominator
     n_v = 200
-    v_lo, v_hi = 4 * c0_mp, mp.mpf(8)
-    dv = (v_hi - v_lo) / n_v
-    loss_iv_ub = mp.mpf(0)
+    v_lo_iv, v_hi_iv = 4 * c0_iv, iv.mpf(8)
+    dv_iv = (v_hi_iv - v_lo_iv) / n_v
+    loss_iv = iv.mpf(0)
     for k in range(n_v):
-        va = v_lo + k * dv
-        vb = va + dv
-        if vb <= sig_mp:
-            v_exp_ub = vb * mp.exp(-vb ** 2 / (2 * sig_mp ** 2))
-        elif va >= sig_mp:
-            v_exp_ub = va * mp.exp(-va ** 2 / (2 * sig_mp ** 2))
+        va = v_lo_iv + k * dv_iv
+        vb = va + dv_iv
+        if vb.b <= sig_iv.a:
+            v_exp_ub = vb * iv.exp(-vb ** 2 / (2 * sig_iv ** 2))
+        elif va.a >= sig_iv.b:
+            v_exp_ub = va * iv.exp(-va ** 2 / (2 * sig_iv ** 2))
         else:
-            v_exp_ub = sig_mp * mp.exp(mp.mpf('-0.5'))
-        Bv_v_ub = v_exp_ub / (mp.sqrt(2 * mp.pi) * sig_mp)
-        loss_iv_ub += 2 * Bv_v_ub * L_iv_ub(vb / 2) * dv
+            v_exp_ub = sig_iv * iv.exp(-iv.mpf(1) / 2)
+        Bv_v_ub = v_exp_ub / (iv.sqrt(2 * iv.pi) * sig_iv)
+        loss_iv += 2 * Bv_v_ub * iv.mpf(L_iv_ub(mp.mpf((vb / 2).b))) * dv_iv
 
-    tail_iv_ub = L_iv_ub(mp.mpf(10)) * 2 * sig_mp / mp.sqrt(2 * mp.pi) * mp.exp(-64 / (2 * sig_mp ** 2))
-    total_loss_ub = loss_iv_ub + tail_iv_ub
-    net_margin = bonus_iv_lb - total_loss_ub
-    assert net_margin > mp.mpf('1.20')
+    tail_iv = iv.mpf(L_iv_ub(mp.mpf(10))) * 2 * sig_iv / iv.sqrt(2 * iv.pi) * iv.exp(-64 / (2 * sig_iv ** 2))
+    total_loss_iv = loss_iv + tail_iv
+    net_margin_iv = bonus_iv - total_loss_iv
+    assert net_margin_iv.a > (iv.mpf(6) / 5).b
 
-    print(f"[PILLAR 4 PASS] Crossing bonus (iv lower bound): {mp.nstr(bonus_iv_lb, 12)}")
-    print(f"                Straddling loss (iv upper bound): {mp.nstr(total_loss_ub, 12)}")
-    print(f"                NET MARGIN per crossing:         +{mp.nstr(net_margin, 12)} > 0")
+    print(f"[PILLAR 4 PASS] Crossing bonus (iv lower bound): {mp.nstr(bonus_iv.a, 12)}")
+    print(f"                Straddling loss (iv upper bound): {mp.nstr(total_loss_iv.b, 12)}")
+    print(f"                NET MARGIN per crossing:         +{mp.nstr(net_margin_iv.a, 12)} > 0")
     print(f"\nALL 4 PILLARS PASSED in {time.time() - t_start:.2f}s.")
     return 0
 

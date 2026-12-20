@@ -22,26 +22,32 @@ import mpmath as mp
 def verify_theorem_q1():
     print("[1/2] Auditing Theorem Q1 (Quartic Phase Transition & 27/32 Ceiling) ...")
     mp.mp.dps = 30
+    mp.iv.dps = 30
+    iv = mp.iv
 
     # Exact phase transition: 2*lam0^2 - 10*lam0 + 11 = 0 => lam0* = (5 - sqrt(3))/2
     lam0_star = (5 - sp.sqrt(3)) / 2
     # Since lam0*(5 - c - lam0) = 4 => c = 5 - lam0 - 4/lam0
     c_star = sp.simplify(5 - lam0_star - 4 / lam0_star)
     assert sp.simplify(c_star - (15 + 3 * sp.sqrt(3)) / 22) == 0
-    assert sp.N(c_star, 15) > sp.Rational(9180069, 10000000)
-    assert sp.N(c_star, 15) < sp.Rational(9180070, 10000000)
+    c_star_iv = (iv.mpf(15) + iv.mpf(3) * iv.sqrt(3)) / iv.mpf(22)
+    assert c_star_iv.a > (iv.mpf(9180069) / iv.mpf(10000000)).b
+    assert c_star_iv.b < (iv.mpf(9180070) / iv.mpf(10000000)).a
 
     # Check h = 6 (c_6 = 19/20): lam0(19/20) and kappa_{4,0}(lam0) < -1.19145
     c6 = sp.Rational(19, 20)
     lam0_6 = (5 - c6 - sp.sqrt((5 - c6) ** 2 - 16)) / 2
     kappa4_6 = sp.simplify(-3 * (lam0_6 - 4) * (lam0_6 - 1) * (2 * lam0_6**2 - 10 * lam0_6 + 11))
-    assert sp.N(kappa4_6, 20) < sp.Rational(-119145, 100000)
+    c6_iv = iv.mpf(19) / iv.mpf(20)
+    lam0_6_iv = (iv.mpf(5) - c6_iv - iv.sqrt((iv.mpf(5) - c6_iv) ** 2 - iv.mpf(16))) / iv.mpf(2)
+    kappa4_6_iv = -iv.mpf(3) * (lam0_6_iv - iv.mpf(4)) * (lam0_6_iv - iv.mpf(1)) * (iv.mpf(2) * lam0_6_iv**2 - iv.mpf(10) * lam0_6_iv + iv.mpf(11))
+    assert kappa4_6_iv.b < (iv.mpf(-119145) / iv.mpf(100000)).a
 
     # Check 27/32 factorial moment ceiling at c = 2/3 (lam0 = 4/3)
     lam0_3 = sp.Rational(4, 3)
     fac4_3 = 8 * (lam0_3 - 1) / lam0_3**4
     assert fac4_3 == sp.Rational(27, 32)
-    print(f"  [PASS] c_* = (15+3*sqrt(3))/22 = {sp.N(c_star, 12)}, kappa4(h=6) = {sp.N(kappa4_6, 10)} < 0, fac4(c=2/3) = 27/32.")
+    print(f"  [PASS] c_* = (15+3*sqrt(3))/22 in [{mp.nstr(c_star_iv.a, 12)}, {mp.nstr(c_star_iv.b, 12)}], kappa4(h=6) <= {mp.nstr(kappa4_6_iv.b, 10)} < 0, fac4(c=2/3) = 27/32.")
 
 
 def verify_theorem_t1():
@@ -77,12 +83,12 @@ def verify_theorem_t1():
     )
     assert num_poly == expected or num_poly == -expected
 
-    # Check sign change around 5.012403110363
-    f = sp.lambdify(a0, expected.as_expr(), "mpmath")
-    mp.mp.dps = 30
-    root = mp.findroot(f, mp.mpf("5.0124"))
-    assert abs(root - mp.mpf("5.012403110363")) < mp.mpf("1e-11")
-    print(f"  [PASS] Weighted identity exact; quintic matches exactly; alpha_0^max = {mp.nstr(root, 14)}.")
+    # Exact QQ sign-change enclosure of alpha_0^max in (5.012403110363, 5.012403110364)
+    r_lo = sp.Rational(5012403110363, 10**12)
+    r_hi = sp.Rational(5012403110364, 10**12)
+    assert expected.eval(r_lo) > 0 and expected.eval(r_hi) < 0
+    assert sp.count_roots(expected, r_lo, r_hi) == 1
+    print("  [PASS] Weighted identity exact; quintic matches exactly; alpha_0^max in (5.012403110363, 5.012403110364) certified in QQ.")
 
 
 if __name__ == "__main__":

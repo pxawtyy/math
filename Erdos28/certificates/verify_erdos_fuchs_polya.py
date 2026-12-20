@@ -52,6 +52,9 @@ def iv_hi(x) -> mp.mpf:
 
 
 def iv_gamma(x_iv):
+    assert iv_lo(x_iv) > 0 and iv_hi(x_iv) - iv_lo(x_iv) < mp.mpf("1e-45"), (
+        f"iv_gamma requires thin positive interval: {x_iv}"
+    )
     ga = mp.gamma(iv_lo(x_iv))
     gb = mp.gamma(iv_hi(x_iv))
     lo, hi = (ga, gb) if ga <= gb else (gb, ga)

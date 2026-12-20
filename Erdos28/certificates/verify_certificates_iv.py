@@ -285,15 +285,19 @@ def verify_certificate_file(cert_path, theorems):
     # ------------------------------------------------------------------
     # PILLAR 5: H_*(Delta) > L(Delta) on ALL of (0, inf) in pure mpmath.iv
     # ------------------------------------------------------------------
+    assert all(x >= 0 for x in c_int), "PILLAR 5 requires non-negative c_int for monotonicity of L(Delta)!"
+    assert all(beta_int[i] < beta_int[i + 1] for i in range(len(beta_int) - 1)), "beta_int must be strictly increasing!"
     c_iv = [iv_frac(x, c_scale) for x in c_int]
     b_iv = [iv_frac(x, beta_scale) for x in beta_int]
     assert b_iv[0] == iv_frac(1, 2), "The first beta must be 1/2!"
 
     D_max_int = 30
+    assert (-iv.log(iv_tanh(iv_frac(D_max_int, 4)))).b <= h_iv.a, "z(D_max) must lie in the first cell [0, h]!"
     tail_L = c_iv[0]
     for ck, bk in zip(c_iv[1:], b_iv[1:]):
         tail_L += ck * iv.exp(-(bk - iv_frac(1, 2)) * iv.mpf(D_max_int))
-    assert (psi_iv[0] - tail_L).a > 0, f"PILLAR 5 (tail) FAILED: {(psi_iv[0] - tail_L).a}"
+    psi_min_first = min(psi_iv[0].a, psi_iv[1].a)
+    assert psi_min_first > tail_L.b, f"PILLAR 5 (tail) FAILED: {psi_min_first} <= {tail_L.b}"
 
     D_N_iv = -iv.mpf(2) * iv.log(iv_tanh(iv_frac(z_max, 2)))
     tail_H_pref = (psi_iv[N_int] * iv.exp(iv_frac(z_max, 2))) / (iv.mpf(2) * iv.sqrt(iv.mpf(2)))

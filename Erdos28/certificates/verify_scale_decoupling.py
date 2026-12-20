@@ -18,9 +18,18 @@ import mpmath as mp
 
 
 def verify_pointwise_lemmas():
-    print("[1/3] Auditing pointwise ramp lemmas in exact SymPy QQ ...")
-    x, y = sp.symbols("x y", real=True)
-    D = lambda t: t * (t - 2) ** 2
+    print("[1/3] Auditing pointwise ramp lemmas globally (SymPy QQ + mpmath.iv 30 dps) ...")
+    mp.mp.dps = 30
+    iv = mp.iv
+    iv.dps = 30
+
+    def iv_f(p, q=1):
+        return iv.mpf(p) / iv.mpf(q)
+
+    def abs_max(z):
+        a = -z.a if z.a < 0 else z.a
+        b = -z.b if z.b < 0 else z.b
+        return a if a > b else b
 
     b = sp.Rational(8, 5)
     beta = sp.Rational(9, 20)
@@ -28,44 +37,70 @@ def verify_pointwise_lemmas():
     C_ind = sp.Rational(24, 5)
     C_err = sp.Rational(63, 25)
 
-    # Lemma 1: |psi(x) - psi(y)| <= alpha*(D(x)+D(y)) + beta*(x-y)^2
-    # Region 1: 0 <= x, y <= b => psi(x)-psi(y) = (5/8)(x-y)
-    # Check P1(x,y) = alpha*(D(x)+D(y)) + beta*(x-y)^2 - (5/8)*(x-y) >= 0 on [0,b]^2
-    # Since x-y <= |x-y|, checking both signs of (x-y) on [0,b]^2:
-    P1_pos = sp.expand(alpha * (D(x) + D(y)) + beta * (x - y) ** 2 - sp.Rational(5, 8) * (x - y))
-    # Critical points inside (0,b)^2 and on boundaries
-    # Notice P1_pos is quadratic in y: A*y^2 + B*y + C? No, D(y) is cubic.
-    # Let's check along boundaries and interior critical points via resultant.
-    dP1_x = sp.diff(P1_pos, x)
-    dP1_y = sp.diff(P1_pos, y)
-    # Also check Region 2: 0 <= x <= b <= y => psi(y)-psi(x) = 1 - (5/8)x
-    P1_mix = sp.expand(alpha * (D(x) + D(y)) + beta * (x - y) ** 2 - (1 - sp.Rational(5, 8) * x))
+    # Exact algebraic boundary / tail proofs in QQ:
+    # Lemma 1 on 0 <= y <= x <= 1/20: alpha*D(x) >= alpha*(39/20)^2*x >= (5/8)*(x-y)
+    assert alpha * sp.Rational(39, 20) ** 2 > sp.Rational(5, 8)
+    # Lemma 1 on 0 <= x <= b, y >= 4: beta*(y-x)^2 >= beta*(4-b)^2 > 1 >= 1 - (5/8)x
+    assert beta * (4 - b) ** 2 > 1
+    # Lemma 2 on [0,b]^2: C_ind*(5/8) = 3 >= b >= |x-y|
+    assert C_ind * sp.Rational(5, 8) == 3 and 3 >= b
+    # Lemma 2 on [b,inf)^2: C_err*b = 504/125 > 2 => C_err*(D(x)+D(y)) >= 2*(u^2+v^2) >= (x-y)^2
+    assert C_err * b == sp.Rational(504, 125) and sp.Rational(504, 125) > 2
+    # Lemma 2 on 0 <= x <= b, y >= 4: C_err*(y-2)^2 - y > 0 (increasing for y >= 4) => C_err*D(y) > y^2 >= (y-x)^2
+    assert C_err * 4 - 4 > 0 and 2 * C_err * 2 - 1 > 0
 
-    # Lemma 2: (x-y)^2 <= C_ind*|psi(x)-psi(y)| + C_err*(D(x)+D(y))
-    # On [0,b]^2: P2_pos = C_ind*(5/8)*(x-y) + C_err*(D(x)+D(y)) - (x-y)^2
-    # Note C_ind * (5/8) = (24/5)*(5/8) = 3.
-    assert C_ind * sp.Rational(5, 8) == 3
+    b_f = Fraction(8, 5)
+    alpha_iv, beta_iv = iv_f(93, 500), iv_f(9, 20)
+    C_ind_iv, C_err_iv = iv_f(24, 5), iv_f(63, 25)
+    D_iv = lambda t: t * (t - 2) ** 2
+    dD_iv = lambda t: (t - 2) * (3 * t - 2)
 
-    # On [b, inf)^2: x = 2+u, y = 2+v with u, v >= -2/5.
-    # D(2+u) = (2+u)*u^2 >= (8/5)*u^2.
-    # C_err * (D(x)+D(y)) >= (63/25)*(8/5)*(u^2+v^2) = (504/125)*(u^2+v^2) > 4*(u^2+v^2) >= 2*(u^2+v^2) >= (u-v)^2.
-    assert C_err * b == sp.Rational(504, 125)
-    assert sp.Rational(504, 125) > 2
+    def cert_2d_mv(fn, dfx, dfy, boxes, tri=False, max_depth=14):
+        stack = [(a, bb, c, d, 0) for (a, bb, c, d) in boxes]
+        checked = 0
+        while stack:
+            x0, x1, y0, y1, dep = stack.pop()
+            if tri and y0 > x1:
+                continue
+            X = iv.mpf([iv_f(x0.numerator, x0.denominator).a, iv_f(x1.numerator, x1.denominator).b])
+            Y = iv.mpf([iv_f(y0.numerator, y0.denominator).a, iv_f(y1.numerator, y1.denominator).b])
+            if fn(X, Y).a > 0:
+                checked += 1
+                continue
+            xm, ym = (x0 + x1) / 2, (y0 + y1) / 2
+            Xm, Ym = iv_f(xm.numerator, xm.denominator), iv_f(ym.numerator, ym.denominator)
+            rx = iv_f((x1 - x0).numerator, 2 * (x1 - x0).denominator)
+            ry = iv_f((y1 - y0).numerator, 2 * (y1 - y0).denominator)
+            if fn(Xm, Ym).a - abs_max(dfx(X, Y)) * rx.b - abs_max(dfy(X, Y)) * ry.b > 0:
+                checked += 1
+                continue
+            assert dep < max_depth, f"2D iv cert failed on [{x0},{x1}]x[{y0},{y1}]"
+            stack.extend([
+                (x0, xm, y0, ym, dep + 1), (xm, x1, y0, ym, dep + 1),
+                (x0, xm, ym, y1, dep + 1), (xm, x1, ym, y1, dep + 1),
+            ])
+        return checked
 
-    # Spot-check grid in QQ for all regions (fast exact sanity)
-    pts = [sp.Rational(k, 10) for k in range(0, 31)]
-    for xv in pts:
-        psix = sp.Min(sp.Rational(5, 8) * xv, 1)
-        for yv in pts:
-            psiy = sp.Min(sp.Rational(5, 8) * yv, 1)
-            lhs1 = abs(psix - psiy)
-            rhs1 = alpha * (D(xv) + D(yv)) + beta * (xv - yv) ** 2
-            assert lhs1 <= rhs1, f"Lemma 1 failed at ({xv}, {yv})"
-            lhs2 = (xv - yv) ** 2
-            rhs2 = C_ind * abs(psix - psiy) + C_err * (D(xv) + D(yv))
-            assert lhs2 <= rhs2, f"Lemma 2 failed at ({xv}, {yv})"
-
-    print("  [PASS] Pointwise lemmas verified in exact QQ (including C_err * b = 504/125 > 2).")
+    c1a = cert_2d_mv(
+        lambda X, Y: alpha_iv * (D_iv(X) + D_iv(Y)) + beta_iv * (X - Y) ** 2 - iv_f(5, 8) * (X - Y),
+        lambda X, Y: alpha_iv * dD_iv(X) + 2 * beta_iv * (X - Y) - iv_f(5, 8),
+        lambda X, Y: alpha_iv * dD_iv(Y) - 2 * beta_iv * (X - Y) + iv_f(5, 8),
+        [(Fraction(1, 20), b_f, Fraction(0), b_f)],
+        tri=True,
+    )
+    c1b = cert_2d_mv(
+        lambda X, Y: alpha_iv * (D_iv(X) + D_iv(Y)) + beta_iv * (X - Y) ** 2 - (1 - iv_f(5, 8) * X),
+        lambda X, Y: alpha_iv * dD_iv(X) + 2 * beta_iv * (X - Y) + iv_f(5, 8),
+        lambda X, Y: alpha_iv * dD_iv(Y) - 2 * beta_iv * (X - Y),
+        [(Fraction(0), b_f, b_f, Fraction(4))],
+    )
+    c2b = cert_2d_mv(
+        lambda X, Y: C_ind_iv * (1 - iv_f(5, 8) * X) + C_err_iv * (D_iv(X) + D_iv(Y)) - (Y - X) ** 2,
+        lambda X, Y: -iv_f(3) + C_err_iv * dD_iv(X) + 2 * (Y - X),
+        lambda X, Y: C_err_iv * dD_iv(Y) - 2 * (Y - X),
+        [(Fraction(0), b_f, b_f, Fraction(4))],
+    )
+    print(f"  [PASS] Pointwise lemmas certified globally on [0,inf)^2 ({c1a}+{c1b}+{c2b} iv boxes + exact QQ tails).")
 
 
 def verify_chaining_and_bounds():
@@ -101,16 +136,16 @@ def verify_chaining_and_bounds():
     K0_reg = (R_reg - 1) + C_ind * beta - 4 * (C_ind * alpha + C_err)
     KM_reg = (1 / R_reg - 1) + C_ind * beta - 4 * (C_ind * alpha + C_err)
     Kint_reg = 2 * C_ind * beta - 8 * C_ind * alpha
-    assert float(K0_reg.b) < -8.5
-    assert float(KM_reg.b) < -12.2
-    assert float(Kint_reg.b) < -2.8
+    assert K0_reg.b < iv_frac(-17, 2).a
+    assert KM_reg.b < iv_frac(-61, 5).a
+    assert Kint_reg.b < iv_frac(-14, 5).a
 
     gap_reg = 2 * (1 - rho_reg_sq(Lam_reg)) - 2 * C_ind * beta * M_reg * (1 - rho_reg_sq(lam_step_reg))
     sum_w_reg = 2 * (C_ind * alpha + C_err) + 2 * C_ind * alpha * (M_reg - 1)
     eps3_reg = gap_reg / sum_w_reg
     eta_reg = eps3_reg / 6
-    assert float(eps3_reg.a) > 0.026442
-    assert float(eta_reg.a) > 0.004407
+    assert eps3_reg.a > iv_frac(26442, 1000000).b
+    assert eta_reg.a > iv_frac(4407, 1000000).b
     print(f"  [PASS] Regular (Lam=60, M=12): E[Z^3]-4 >= {mp.nstr(eps3_reg.a, 8)}, eta >= {mp.nstr(eta_reg.a, 8)}")
 
     # --- Regime 2: Zero-Regularity (Lambda = 80, M = 16) ---
@@ -122,9 +157,9 @@ def verify_chaining_and_bounds():
     K0_zr = (R_zr - 1) + C_ind * beta - 4 * (C_ind * alpha + C_err)
     KM_zr = (1 / R_zr - 1) + C_ind * beta - 4 * (C_ind * alpha + C_err)
     Kint_zr = 2 * C_ind * beta - 8 * C_ind * alpha
-    assert float(K0_zr.b) < -5.6
-    assert float(KM_zr.b) < -12.1
-    assert float(Kint_zr.b) < -2.8
+    assert K0_zr.b < iv_frac(-28, 5).a
+    assert KM_zr.b < iv_frac(-121, 10).a
+    assert Kint_zr.b < iv_frac(-14, 5).a
 
     d0_Lam = (iv.mpf(2) / 3) * iv.log((Lam_zr + 1) / (2 * iv.sqrt(Lam_zr)))
     dmax_Lam = d0_Lam + (iv.mpf(2) / 3) * iv.log(4)
@@ -132,13 +167,13 @@ def verify_chaining_and_bounds():
     rhs_zr = 2 * C_ind * beta * M_zr * (1 - rho_reg_sq(lam_step_zr))
     sum_w_zr = 2 * (C_ind * alpha + C_err) + 2 * C_ind * alpha * (M_zr - 1)
     eps3_zr = (lhs_zr - rhs_zr) / sum_w_zr
-    assert float(eps3_zr.a) > 0.013753
+    assert eps3_zr.a > iv_frac(13753, 1000000).b
 
     # Solve eta from (12 + 24*eta)*log(1 + 1.5*eta) / (ln 4 + log(1 + 1.5*eta)) >= eps3_zr
     eta_test = iv_frac(105903, 100000000)
     log_term = iv.log(1 + iv_frac(3, 2) * eta_test)
     upper_bound_at_eta = (12 + 24 * eta_test) * log_term / (iv.log(4) + log_term)
-    assert float(upper_bound_at_eta.b) < float(eps3_zr.a)
+    assert upper_bound_at_eta.b < eps3_zr.a
     print(f"  [PASS] Zero-Reg (Lam=80, M=16): E_u[E[Z^3]-4] >= {mp.nstr(eps3_zr.a, 8)}, eta >= {mp.nstr(eta_test.a, 8)}")
 
 

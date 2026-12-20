@@ -129,9 +129,10 @@ def audit_v3():
     alpha = (iv.mpf(k * t) - iv.mpf(k) * sqrt_nT) / iv.mpf(p)
     u = abs(alpha - iv.mpf(37))
     v = abs(alpha + sqrt_nT - iv.mpf(56))
-    psi = ((iv.mpf(p - k) / iv.mpf(p)) * (u ** 2) + (iv.mpf(k) / iv.mpf(p)) * (v ** 2)) / (iv.mpf(4) * iv.mpf(362))
+    denom = iv.mpf(4) * iv.mpf(362) * (iv.mpf(k * (p - k)) / iv.mpf(p))
+    psi = (iv.mpf(p - k) * (u ** 2) + iv.mpf(k) * (v ** 2)) / denom
     scaled = psi * (iv.mpf(p) ** (iv.mpf(3) / iv.mpf(2)))
-    assert scaled.a > iv.mpf("0.01") and scaled.b < iv.mpf("1"), f"Unexpected scaling: {scaled}"
+    assert scaled.a > iv.mpf("0.473") and scaled.b < iv.mpf("0.474"), f"Unexpected scaling: {scaled}"
     print(f"[V3 PASS] Prime p=1447 (n_T=362 non-square): Psi_p * p^(3/2) in "
           f"[{mp.nstr(mp.mpf(scaled.a), 6)}, {mp.nstr(mp.mpf(scaled.b), 6)}].")
 

@@ -157,7 +157,17 @@ def check_B3():
         eigs_D, _ = mp.eigh(D_mat)
         lam_min_D = min(eigs_D)
         assert lam_min_D > 10
-        print(f"  Witness m={m}, k={k}, E_delta={Edelta}, |S6|={len(S6)}, lam_min(M)={mp.nstr(min(eigs_M),6)}, lam_min(D_A)={mp.nstr(lam_min_D,6)}>0")
+        # Exact Fraction LDL^T certification of D_A - 10*I > 0 (zero rounding error)
+        mat_q = [[Fraction(dA[(A[i] - A[j]) % m]) - (Fraction(10) if i == j else Fraction(0)) for j in range(k)] for i in range(k)]
+        D_piv = [Fraction(0)] * k
+        L_mat = [[Fraction(0)] * k for _ in range(k)]
+        for i in range(k):
+            L_mat[i][i] = Fraction(1)
+            for j in range(i):
+                L_mat[i][j] = (mat_q[i][j] - sum(L_mat[i][t] * L_mat[j][t] * D_piv[t] for t in range(j))) / D_piv[j]
+            D_piv[i] = mat_q[i][i] - sum(L_mat[i][t] ** 2 * D_piv[t] for t in range(i))
+        assert all(piv > 0 for piv in D_piv), f"LDL^T failed for m={m}"
+        print(f"  Witness m={m}, k={k}, E_delta={Edelta}, |S6|={len(S6)}, lam_min(M)={mp.nstr(min(eigs_M),6)}, lam_min(D_A)={mp.nstr(lam_min_D,6)}>10 (LDL^T min_piv={float(min(D_piv)):.4f}>0)")
     print("  [B3] PASS")
 
 

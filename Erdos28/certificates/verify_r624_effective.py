@@ -76,13 +76,13 @@ def certify_regime(name, alpha, kappa, rho, R, b, g_hi, p1, p3, p4, target_eps):
     delta_A = (p4 / kappa) * ((r_b / rho) ** 2) * m2
 
     eps_lo = min(delta_A.a, delta_B.a, delta_E.a)
-    assert eps_lo >= target_eps, f"{name}: eps_lo={float(eps_lo):.9e} < target={target_eps:.9e}"
+    assert eps_lo >= target_eps.b, f"{name}: eps_lo={float(eps_lo):.9e} < target={float(target_eps.b):.9e}"
 
     print(
         f"[PASS] {name}\n"
         f"       delta_A >= {float(delta_A.a):.6e}, delta_B >= {float(delta_B.a):.6e}, "
         f"delta_E >= {float(delta_E.a):.6e}\n"
-        f"       eps_eff >= {float(eps_lo):.7e} (target {target_eps:.7e})"
+        f"       eps_eff >= {float(eps_lo):.7e} (target {float(target_eps.b):.7e})"
     )
     return eps_lo
 
@@ -96,7 +96,7 @@ def main():
         alpha=r_iv(1, 3), kappa=r_iv(1, 1),
         rho=r_iv(3, 5), R=r_iv(99, 100), b=r_iv(7, 20), g_hi=r_iv(83, 100),
         p1=r_iv(38, 100), p3=r_iv(30, 100), p4=r_iv(28, 100),
-        target_eps=2.65955e-5,
+        target_eps=r_iv(265955, 10**10),
     )
 
     # 2. h=3 (alpha=1/3, kappa=1.0001) + self-consistency check
@@ -105,7 +105,7 @@ def main():
         alpha=r_iv(1, 3), kappa=r_iv(10001, 10000),
         rho=r_iv(3, 5), R=r_iv(99, 100), b=r_iv(7, 20), g_hi=r_iv(83, 100),
         p1=r_iv(38, 100), p3=r_iv(30, 100), p4=r_iv(28, 100),
-        target_eps=2.64416e-5,
+        target_eps=r_iv(264416, 10**10),
     )
     eta3 = iv.mpf(2) / iv.mpf(3) * iv.mpf(eps_h3)
     kappa_req = iv.sqrt(iv.mpf(1) + iv.mpf(3) / iv.mpf(2) * eta3)
@@ -121,7 +121,7 @@ def main():
         alpha=r_iv(1, 2), kappa=r_iv(1, 1),
         rho=r_iv(3, 5), R=r_iv(49, 50), b=r_iv(1, 4), g_hi=r_iv(4, 5),
         p1=r_iv(39, 100), p3=r_iv(29, 100), p4=r_iv(28, 100),
-        target_eps=3.64831e-5,
+        target_eps=r_iv(364831, 10**10),
     )
     print(f"[PASS] h=2 GAP_2(1) >= {float(2 * eps_h2):.7e}")
 
@@ -131,7 +131,7 @@ def main():
         alpha=r_iv(1, 1), kappa=r_iv(1, 1),
         rho=r_iv(43, 100), R=r_iv(9, 10), b=r_iv(1, 4), g_hi=r_iv(4, 5),
         p1=r_iv(24, 100), p3=r_iv(43, 100), p4=r_iv(29, 100),
-        target_eps=4.83528e-5,
+        target_eps=r_iv(483528, 10**10),
     )
 
     print("ALL 4 REGIMES + SELF-CONSISTENCY CERTIFIED IN PURE MPMATH.IV (30 DPS).")

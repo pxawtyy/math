@@ -295,21 +295,24 @@ def check_V6():
     eff_prod = (2**H2_2s3) * iv.mpf([0, max_eq])
     assert hi(eff_prod) < mp.mpf("0.9076")
 
-    d1_7 = iv.mpf("0.025")
+    d1_7 = iv.mpf("0.015")
     d2_7 = cpd_iv - d1_7
-    b1_7 = b1_iv_upper(d1_7, "40.0")
-    b2_7 = b2_iv_upper(d2_7, "8.8")
-    d1_hi = iv.mpf("0.045")
+    b1_7 = b1_iv_upper(d1_7, "66.0")
+    b2_7 = b2_iv_upper(d2_7, "8.1")
+    d1_hi = iv.mpf("0.032")
     d2_hi = cpd_iv - d1_hi
-    b1_hi = b1_iv_upper(d1_hi, "22.0")
-    b2_hi = b2_iv_upper(d2_hi, "11.0")
-    p_mid = (lo(p_2s3) + hi(p_2s3)) / 2
+    b1_hi = b1_iv_upper(d1_hi, "31.0")
+    b2_hi = b2_iv_upper(d2_hi, "9.6")
     for m in [7, 9, 11, 13, 15, 17, 19, 21, 23]:
-        k = math.isqrt(4 * m)
-        t_sz = int(mp.nint(p_mid * m))
-        ub1 = math.comb(m, k) * (b1_7**(m - 1)) + 2 * math.comb(m, t_sz) * (b2_7**(m - 1))
-        ub2 = math.comb(m, k) * (b1_hi**(m - 1)) + 2 * math.comb(m, t_sz) * (b2_hi**(m - 1))
+        k_lo, k_hi = math.isqrt(3 * m), math.isqrt(4 * m)
+        max_ck = max(math.comb(m, kv) for kv in range(k_lo, k_hi + 1))
+        t_sz = int(mp.floor(hi(p_2s3) * m))
+        ub1 = max_ck * (b1_7**(m - 1)) + 2 * math.comb(m, t_sz) * (b2_7**(m - 1))
+        ub2 = max_ck * (b1_hi**(m - 1)) + 2 * math.comb(m, t_sz) * (b2_hi**(m - 1))
         assert min(hi(ub1), hi(ub2)) < 1, f"Failed at m={m}: ub={min(hi(ub1), hi(ub2))}"
+        if m >= 9:
+            ub_unif = max_ck * (b1_hi**(m - 1)) + 2 * math.comb(m, m // 2) * (b2_hi**(m - 1))
+            assert hi(ub_unif) < 1, f"Uniform p* failed at m={m}: ub={hi(ub_unif)}"
     print(f"     Equal-base max(b1,b2) <= {mp.nstr(max_eq, 8)}, 2^H2(p*)*max <= {mp.nstr(hi(eff_prod), 8)} << 1; ALL odd m >= 7 at C_PD certified PASS")
 
 if __name__ == "__main__":
