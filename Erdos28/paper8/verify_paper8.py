@@ -259,7 +259,7 @@ assert sp.simplify(Q_qs.subs(D2_s, 0) - (sp.Rational(25, 36) - (lam_s - sp.Ratio
 assert sp.simplify(Q_qs.subs(p23_s, 0) - (-(lam_s - 2)**2 + (1 - sp.Rational(2, 3) * (1 + 2 * D2_s)**2) * lam_s)) == 0
 Delta2_iv = (mp.iv.sqrt(6) - 2) / 4
 p23_iv = mp.iv.mpf(25) / 72
-print("[V5] PASS: Theorem D exact algebraic proof (m>=142,587; Q(142586,114)=-41868, Q(142587,114)=+472374)")
+print("[V5] PASS: Companion Paper 9 exact algebraic proof (m>=142,587; Q(142586,114)=-41868, Q(142587,114)=+472374)")
 print(f"     Quasi-Sidon (30 dps): Delta_2 <= {mp.nstr(Delta2_iv.b, 15)}, p_{{2,3}} <= {mp.nstr(p23_iv.b, 15)}")
 print("=" * 72)
 print(f"ALL 5 SUITES PASSED IN {time.time() - t0:.2f} s!")
