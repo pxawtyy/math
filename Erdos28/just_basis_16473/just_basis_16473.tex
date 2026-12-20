@@ -15,7 +15,11 @@
 
 \title[An Explicit Order-$2$ Basis with Quadratic Average Below $16{,}473$]{An Explicit Additive Basis of Order $2$ with Quadratic Representation Average Below $16{,}473$}
 \author{Michael Kuwahara}
+\email{michaelkuwahara5@gmail.com}
 \date{December 2026}
+
+\subjclass[2020]{11B13, 11B34}
+\keywords{additive bases, Erd\H{o}s Problem \#1192, Ruzsa just basis, Sidon sets, Jacobsthal sums, interval arithmetic}
 
 \begin{document}
 
@@ -57,7 +61,7 @@ There exists an explicit, deterministic additive basis $A \subset \N$ of order $
 \end{theorem}
 
 \begin{remark}
-With $(L,\beta,\alpha)=(10,36,3)$, the same method yields an explicit asymptotic constant $\limsup_{N\to\infty} N^{-1}\sum_{n=0}^N \sigma_A(n)^2 \le 6{,}842$ (a $156{,}340\times$ improvement over~\cite{Tang2010}); in Theorem~\ref{thm:main} we adopt $(L,\beta,\alpha)=(6,24,2)$ to optimize the universal bound valid for all $N \ge 1$ on a single basis $A$.
+With $(L,\beta,\alpha)=(10,36,3)$, the same method yields an explicit asymptotic constant $\limsup_{N\to\infty} N^{-1}\sum_{n=0}^N \sigma_A(n)^2 \le 6{,}842$ (a $156{,}342\times$ improvement over~\cite{Tang2010}); in Theorem~\ref{thm:main} we adopt $(L,\beta,\alpha)=(6,24,2)$ to optimize the universal bound valid for all $N \ge 1$ on a single basis $A$.
 \end{remark}
 
 \subsection*{Key Innovations}
@@ -131,7 +135,7 @@ E_2(B_-(b)) = \left(\sum_{s=0}^{2b-2} \rho_b(s)^2\right) (2p^2 - p) = \frac{2b^3
 \end{equation}
 and for every integer $m \ge 0$,
 \begin{equation}\label{eq:E2_Bminus_cum}
-\sum_{n \le 2 S_- + m L p^2} \sigma_{B_-(b)}(n)^2 \le \left(\sum_{s=0}^{\min(2b-2, m-1)} \rho_b(s)^2\right) 2p^2.
+\sum_{n < 2 S_- + m L p^2} \sigma_{B_-(b)}(n)^2 \le \left(\sum_{s=0}^{\min(2b-2, m-1)} \rho_b(s)^2\right) 2p^2.
 \end{equation}
 \end{enumerate}
 \end{lemma}
@@ -145,7 +149,7 @@ Since $Q_- + Q_- \subset [0, 2 L p^2)$, every $n = 2 S_- + m + s L p^2$ ($0 \le 
 \[
 \sigma_{B_-(b)}(n) = \rho_b(s)\sigma_{Q_-}(m) + \rho_b(s-1)\sigma_{Q_-}(m + L p^2),
 \]
-whose two summands have disjoint supports by the above. Squaring and summing over $m, s$ gives~\eqref{eq:E2_Bminus}, and restricting to $n \le 2 S_- + m L p^2$ (where only $0 \le s \le m-1$ can contribute) yields~\eqref{eq:E2_Bminus_cum}.
+whose two summands have disjoint supports by the above. Squaring and summing over $m, s$ gives~\eqref{eq:E2_Bminus}, and restricting to $n < 2 S_- + m_0 L p^2$ (where every summand has $0 \le s \le m_0 - 1$) yields~\eqref{eq:E2_Bminus_cum}.
 \end{proof}
 
 \begin{lemma}[Jacobsthal bound for $E_2(B_+)$]\label{lem:E2_Bplus}
@@ -179,7 +183,7 @@ so $\sum_{\Delta q \in \{-1,0,1\}} I(L h + \Delta q) \le p(p-1) < p^2$. Pulling 
 \end{proof}
 
 \begin{lemma}[Cross-energy between $B_+$ and $B_-$]\label{lem:E2_pm}
-For every odd prime $p \ge 5$, $L \ge 2$, $b \ge 1$ with $L < \frac{1}{2} b p^2$, and arbitrary shifts $S_+, S_-$,
+For every odd prime $p \ge 5$, $L \ge 2$, $b \ge 1$ with $L + b < \frac{1}{2} b p^2$, and arbitrary shifts $S_+, S_-$,
 \begin{equation}\label{eq:E2_pm}
 E_2(B_+, B_-(b)) \le (2L + 4) b p^2.
 \end{equation}
@@ -221,11 +225,11 @@ and if moreover $p \mid d$, then $\Delta_1(B_+ \cup B_-(b), d) \le 8$.
 
 (c) In $B_+ - B_+$, if $p \mid d$, then $u_1 = u_2$, $v_1 = v_2$, so $d = (e_1 - e_2) p \in \{0\} \cup \mathcal{E}_1$. If $p \nmid d$, write $d = c + p\varepsilon + L p D$ ($1 \le c < p$, $0 \le \varepsilon < L$). Any solution has $e_1 - e_2 = \varepsilon + L h - q$ with $q \in \{0,-1\}$ and $h \in \{-1,0,1\}$; for each $h$, $u_1 - u_2 \equiv c$ and $u_1^2 - u_2^2 \equiv D - h \pmod p$ determine $(u_1,u_2)$ (and $q$) uniquely. Hence $\Delta_1(B_+, d) \le \sum_{h=-1}^{1} \max_{q\in\{0,-1\}} \rho_{E_+ - E_+}(\varepsilon + L h - q) \le 2 + (L+1) + 1 = L + 4$.
 
-(d) For $B_+ - B_-(b)$, write $d - (S_+ - S_-) = c + p\varepsilon + L p D$ ($0 \le c < p$, $0 \le \varepsilon < L$). Any solution has $e + q = \varepsilon + L h$ ($e \in \{0,\dots,L\}$, $q \in \{0,-1\}$, so $h \in \{0,1\}$) and $v_1 - v_2 = D - h$. For each fixed $h \in \{0,1\}$, the system $u_1 - u_2 \equiv c$ and $u_1^2 + u_2^2 \equiv D - h \pmod p$ has at most $2$ solutions $(u_1,u_2) \in \{0,\dots,p-1\}^2$ (even if $c=0$, since $2 u_1^2 \equiv D - h \pmod p$ has at most $2$ roots). Each solution fixes $q$, hence $e = \varepsilon + L h - q$ uniquely, $v_1 = u_1^2 \bmod p$ uniquely, and $v_2 = v_1 - (D-h)$ uniquely. Thus $r_{B_+ - B_-(b)}(d) \le 2 + 2 = 4$, and symmetrically $r_{B_-(b) - B_+}(d) \le 4$. Combining with (b) and (c) proves both bounds in (d).
+(d) For $B_+ - B_-(b)$, write $d - (S_+ - S_-) = c + p\varepsilon + L p D$ ($0 \le c < p$, $0 \le \varepsilon < L$). Any solution has $e + q = \varepsilon + L h$ ($e \in \{0,\dots,L\}$, $q \in \{0,-1\}$) and $v_1 - v_2 = D - h$. Because $e + q \in \{-1,0,\dots,L\}$ and $L \ge 2$, for any fixed $\varepsilon \in \{0,\dots,L-1\}$ at most two integers $h$ satisfy $\varepsilon + L h \in \{-1,\dots,L\}$ ($h \in \{0,1\}$ if $\varepsilon = 0$, $h = 0$ if $1 \le \varepsilon \le L-2$, and $h \in \{-1,0\}$ if $\varepsilon = L-1$). For each admissible $h$, the system $u_1 - u_2 \equiv c$ and $u_1^2 + u_2^2 \equiv D - h \pmod p$ has at most $2$ solutions $(u_1,u_2) \in \{0,\dots,p-1\}^2$ (even if $c=0$, since $2 u_1^2 \equiv D - h \pmod p$ has at most $2$ roots). Each solution fixes $q$, hence $e = \varepsilon + L h - q$ uniquely, $v_1 = u_1^2 \bmod p$ uniquely, and $v_2 = v_1 - (D-h)$ uniquely. Thus $r_{B_+ - B_-(b)}(d) \le 2 + 2 = 4$, and symmetrically $r_{B_-(b) - B_+}(d) \le 4$. Combining with (b) and (c) proves both bounds in (d).
 \end{proof}
 
 \begin{lemma}[Coprime $c=0$ patch energy and cross-energy]\label{lem:patch}
-Suppose $L = 6$, $\beta \ge 1$, $\alpha \ge 2$, and $p$ is a prime satisfying $p > \max(6, \beta/L)$ and $\sqrt{\beta L p} > \beta$. Then the coprime radix $r_0$ in~\eqref{eq:B0_def} satisfies $r_0 \le \sqrt{\beta L p} + 7$, $|B_0| \le 2 r_0$,
+Suppose $L = 6$, $\beta \ge 1$, $\alpha \ge 2$, and $p$ is a prime satisfying $p > 6$, $\sqrt{\beta L p} > \beta$, and $L p > \sqrt{\beta L p} + 7$. Then the coprime radix $r_0$ in~\eqref{eq:B0_def} satisfies $r_0 < \sqrt{\beta L p} + 7 < L p$, $|B_0| \le 2 r_0$,
 \begin{equation}\label{eq:E2_B0}
 E_2(B_0) \le \left( 2\sqrt{\frac{2 r_0^3 + r_0}{3}} + 2 r_0 \right)^2,
 \end{equation}
@@ -266,7 +270,7 @@ For $k \ge 10$, since $p_k \ge p_{10} = 25{,}265{,}833 > 2{,}010{,}760$, Schoenf
 \]
 Set $N_{k-1} := 12 p_k^2$ for all $k \ge 1$, and $\lambda_k := N_k / N_{k-1} = (p_{k+1}/p_k)^2$. By direct check for $2 \le k \le 9$ and Schoenfeld's theorem for $k \ge 10$, every $k \ge 2$ satisfies
 \begin{equation}\label{eq:lam_range}
-\lambda_{\min} := \left(\frac{3191}{887}\right)^2 \approx 12.9419 \le \lambda_k \le 13, \qquad \lambda_k \ge \lambda_{\mathrm{tail}} := 13\left(1 + \frac{1}{16597}\right)^{-2} \quad (k \ge 10).
+\lambda_{\min} := \left(\frac{3191}{887}\right)^2 \approx 12.9421 \le \lambda_k \le 13, \qquad \lambda_k \ge \lambda_{\mathrm{tail}} := 13\left(1 + \frac{1}{16597}\right)^{-2} \quad (k \ge 10).
 \end{equation}
 In particular, $s_- \lambda_k > 1.0224 > 1$ for all $k \ge 2$.
 
@@ -301,7 +305,7 @@ For an arbitrary integer $N \in [N_{k-1}, N_k]$, write $N = \theta N_{k-1}$ with
 \[
 A \cap [0, N] = Y_k(N) \cup B_{k+1}^{\le N}, \qquad Y_k(N) := X_{k-1} \cup B_k^{\le N}.
 \]
-We partition $[1, \lambda_k]$ into explicit sub-intervals $[\theta_j, \theta_{j+1}]$ containing all support thresholds ($s_+$, $s_- \lambda_k$, $s_+ \lambda_k$, $\frac{1}{2}\lambda_k$, $2 s_- \lambda_k$). On each $[\theta_j, \theta_{j+1}]$, every monotone numerator bound on $\sum_{n=0}^N \sigma_{Y_k(N) \cup B_{k+1}^{\le N}}(n)^2$ is evaluated at $\theta_{j+1}$ and divided by $\theta_j$. When $N / N_k \in (s_-, \min(s_+, s_- + 1/\alpha))$ (so $B_{k+1}^{\le N}$ is a proper subset of the Sidon set $S_{k+1,-} + Q_-$ of width $w p_{k+1}$ with $w < 1$), at most $1 + 2\lfloor w p_{k+1}\rfloor < (2w + 2/p_{k+1})p_{k+1}$ elements of $Q_-$ lie in $B_{k+1}^{\le N}$, giving $E_2(B_{k+1}^{\le N}) \le 2(2w + 2/p_{k+1})^2 p_{k+1}^2$, which we combine with~\eqref{eq:cross_diff} via $\min(\text{difference bound}, \sqrt{E_2(Y_k) E_2(B_{k+1}^{\le N})})$.
+We partition $[1, \lambda_k]$ into explicit sub-intervals $[\theta_j, \theta_{j+1}]$ containing all support thresholds ($s_+$, $s_- \lambda_k$, $s_+ \lambda_k$, $\frac{1}{2}\lambda_k$, $2 s_- \lambda_k$). On each $[\theta_j, \theta_{j+1}]$, every monotone numerator bound on $\sum_{n=0}^N \sigma_{Y_k(N) \cup B_{k+1}^{\le N}}(n)^2$ is evaluated at $\theta_{j+1}$ and divided by $\theta_j$. When $N / N_k \in (s_-, \min(s_+, s_- + 1/\alpha))$ (so $B_{k+1}^{\le N}$ is a proper prefix of the Sidon set $S_{k+1,-} + Q_-$ of width $w L p_{k+1}^2$ with $0 < w < 1$), each residue $v = (-u^2) \bmod p_{k+1} \in \{1,\dots,\lfloor w p_{k+1}\rfloor\}$ admits at most $2$ roots $u \in \F_{p_{k+1}}$ (plus $u = 0$ at $v = 0$), so at most $1 + 2\lfloor w p_{k+1}\rfloor < (2w + 2/p_{k+1})p_{k+1}$ elements of $Q_-$ lie in $B_{k+1}^{\le N}$, giving $E_2(B_{k+1}^{\le N}) \le 2(2w + 2/p_{k+1})^2 p_{k+1}^2$, which we combine with~\eqref{eq:cross_diff} via $\min(\text{difference bound}, \sqrt{E_2(Y_k) E_2(B_{k+1}^{\le N})})$.
 
 \subsection{Zero-\texttt{float64} Certification}
 All numerical steps are certified in \texttt{verify\_just\_basis\_16473.py} (runtime $3.17\,\mathrm{s}$, zero \texttt{float64} in the certification path):
@@ -336,6 +340,9 @@ $\infty$ & $\limsup_{N\to\infty}$ & $p_k \to \infty$ & $1{,}312.40$ & $\mathbf{7
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section*{AI Declaration}
+The author used the generative AI system Gemini as a research assistant during the development of this work---specifically for exploring two-parabola block constructions, difference-profile bounds, and multiscale energy recursions, drafting the exact-integer and interval-arithmetic verification script \texttt{verify\_just\_basis\_16473.py}, and polishing the LaTeX exposition. All mathematical arguments, computations, references, and final text were reviewed by the author, who takes full responsibility for the entire manuscript.
 
 \begin{thebibliography}{9}
 \bibitem{ChenYang2013}
