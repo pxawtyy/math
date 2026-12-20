@@ -69,7 +69,7 @@ def verify_tail_iv(M_alg: int, n_sub: int = 400):
         k_hi_ratio = (iv.mpf(6) * xb) ** (iv.mpf(1) / iv.mpf(3))
         s2_lo = iv.mpf(2) - iv.mpf(1) / k_lo - (k_hi_ratio ** 2) / (m_lo ** (iv.mpf(1) / iv.mpf(3)))
         assert s2_lo.a > 0
-        s1_hi = iv.mpf(1) - (iv.mpf(6) * xa) ** (iv.mpf(1) / iv.mpf(3)) / (m_lo ** (iv.mpf(2) / iv.mpf(3)))
+        s1_hi = iv.mpf(1)  # exact upper bound on 1 - k/m for all m >= m_lo
         B = (s2_lo ** 2) / (iv.mpf(6) * s1_hi) - iv.mpf(4)
         delta = (iv.mpf(5) / iv.mpf(4)) * (k_hi_ratio ** 2) / (m_lo ** (iv.mpf(1) / iv.mpf(3))) + (iv.mpf(10) / iv.mpf(9)) * k_hi_ratio / (m_lo ** (iv.mpf(2) / iv.mpf(3)))
         C = iv.mpf(3) - delta
@@ -103,11 +103,11 @@ def run_all():
     assert gap_prev < 0
     print(f"[2] Exact boundary m = 142586 (k = 114): gap = {mp.nstr(iv_from_frac(gap_prev).mid, 7)} < 0")
 
-    n_pairs = verify_window_exact(142587, 144999)
-    print(f"[3] Finite window m in [142587, 144999]: {n_pairs} integer (m, k) pairs closed [PASS]")
+    n_pairs = verify_window_exact(142587, 145999)
+    print(f"[3] Finite window m in [142587, 145999]: {n_pairs} integer (m, k) pairs closed [PASS]")
 
-    worst_iv = verify_tail_iv(145000, n_sub=400)
-    print(f"[4] Algebraic tail m >= 145000 (400 mpmath.iv 30-dps cells): min margin = {mp.nstr(worst_iv.a, 8)} > 0 [PASS]")
+    worst_iv = verify_tail_iv(146000, n_sub=400)
+    print(f"[4] Algebraic tail m >= 146000 (400 mpmath.iv 30-dps cells): min margin = {mp.nstr(worst_iv.a, 8)} > 0 [PASS]")
 
     print("\n[PASS] PROVED AND CERTIFIED: r_{3,G} >= 24 for every finite abelian group G with |G| >= 142,587.")
 

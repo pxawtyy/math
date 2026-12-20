@@ -94,7 +94,7 @@ Define the log-scale counting measures
 \]
 their local averages
 \(G_j^{(h)}(x):=\frac1h\int_x^{x+h}d\alpha_j\) at log-scale \(h>0\), and let
-\(\rho_{01}\) denote any weak-\(*\) limit of the log-windowed
+\(\E_x[\cdot]\) and \(\rho_{01}\) denote the log-window average and any weak-\(*\) limit of the log-windowed
 cross-correlation along log-scale windows \([X_1,X_2]\) with
 \(X_1\to\infty\) and \(X_1=o(X_2)\) (hence \(X_2-X_1\to\infty\) and
 \(X_2/(X_2-X_1)\to1\)).
@@ -126,9 +126,8 @@ with no upper bound on \(r_A(2m)\) and no regularity assumption.  Then:
     \int_{-\infty}^{\infty}\frac{d\rho_{01}(\Delta)}{2\cosh(\Delta/2)}=1,
   \end{equation}
   so \(dP(\Delta):=\frac{d\rho_{01}(\Delta)}{2\cosh(\Delta/2)}\) is a
-  probability measure and \(\E_P[\coth(|\Delta|/2)]\le2\).  In particular
-  there is no regular asymptotic \(1\)-tiling with
-  \(|A_j\cap[0,x]|\sim c_j\sqrt{x}\) (\(c_j>0\)).  Equality holds in the binary
+  probability measure and \(\E_P[\coth(|\Delta|/2)]\le2\).  Equality holds in
+  both bounds of \eqref{eq:cross-hyp} for the binary
   de Bruijn tiling \(A_0=\{\sum\epsilon_j4^j\}\), \(A_1=2A_0\), where
   \(\max\coth(|\Delta|/2)=5\).
 
@@ -147,8 +146,9 @@ with no upper bound on \(r_A(2m)\) and no regularity assumption.  Then:
   \(g_0(x)g_1(x)=0\) almost everywhere.  In particular, no regular asymptotic
   \(1\)-tiling exists in \(\N\).
 
-  \item \emph{(Exact log-period floor.)} If \(\rho_{01}\) is \(L\)-periodic
-  with \(L>0\), then \(R(L)\le2\), where
+  \item \emph{(Exact log-period floor.)} If \eqref{eq:cross-hyp-eq} holds
+  (in particular whenever \(|A_j\cap[0,x]|=O(\sqrt{x})\)) and \(\rho_{01}\)
+  is \(L\)-periodic with \(L>0\), then \(R(L)\le2\), where
   \[
     R(L):=\frac{\sum_{n=0}^{\infty}\operatorname{csch}\!\big((n+\frac12)\frac L2\big)}
     {\sum_{n=0}^{\infty}\operatorname{sech}\!\big((n+\frac12)\frac L2\big)}.
@@ -283,7 +283,7 @@ and \(\frac1{2|\Delta|}=\frac{\sinh(|\Delta|/2)}{|\Delta|}\cdot
 (3) Let \(I_{\sinh}(u):=\sum_{n\in\Z}\operatorname{csch}(|u-nL|/2)\) and
 \(I_{\cosh}(u):=\sum_{n\in\Z}\operatorname{sech}((u-nL)/2)\) be the
 periodized kernels, \(g(u):=I_{\sinh}(u)-2I_{\cosh}(u)\).  For \(L\le2\),
-pairing \(n=0,-1\) in \(I_{\sinh}''(u)\) (each term
+pairing \(n=0,1\) in \(I_{\sinh}''(u)\) on \((0,L)\) (each term
 \(\tfrac14\operatorname{csch}(y)(1+2\operatorname{csch}^2y)
 >\tfrac12\operatorname{csch}^3y\), and \(\operatorname{csch}^3\) convex)
 gives \(I_{\sinh}''(u)\ge\operatorname{csch}^3(L/4)>54/L^3\), since
@@ -295,8 +295,10 @@ already counted in the coefficient) gives
 <0.11/L^3\) for \(L\in(0,2]\) (increasing in \(L\), value
 \(0.102660\ldots/L^3\) at \(L=2\)).  Hence \(g\) is strictly convex on
 \((0,L)\); by symmetry \(g(L-u)=g(u)\) its minimum is at \(u=L/2\), so
-\(g(u)\ge g(L/2)=I_{\cosh}(L/2)(R(L)-2)\), while (1) gives \(g(u)\le0\);
-therefore \(R(L)\le2\).  (For \(L>2\) already \(R(L)<2\) termwise.)
+\(g(u)\ge g(L/2)=I_{\cosh}(L/2)(R(L)-2)\) on \((0,L)\).  By
+\eqref{eq:cross-hyp}--\eqref{eq:cross-hyp-eq}, \(\rho_{01}\) has positive
+mass on \((0,L)\) and satisfies \(\int_0^L g(u)\,d\rho_{01}(u)\le0\); hence
+\(g(L/2)\le0\) and \(R(L)\le2\).  (For \(L>2\) already \(R(L)<2\) termwise.)
 Interval certification (\texttt{verify\_tiling\_cross\_uniq.py}
 \texttt{[V2]}) gives \(R(1.228229175)>2>R(1.228229177)\).
 \end{proof}
@@ -452,7 +454,7 @@ Set
 Since \(\cosh(\pi\omega)\ge1+4\omega^2\) (as \(\pi^2/2>4\)) and
 \(K_{12}(\omega)\ge K_{12}(0)/(1+4\omega^2)\), we have
 \(\Phi_{12}\ge0\).  Choose the two-atom test measure
-\(v=a\,\delta_0+b\,\delta_4\) with
+\(v:=2\pi(a\,\delta_0+b\,\delta_4)\) with
 \[
   a:=\frac{343}{500},\qquad b:=\frac{279}{200},\qquad
   \lambda_2:=\frac{15}{4},\qquad
@@ -463,9 +465,10 @@ Using
 \(\langle S_{\tilde h}^{(B)},GS_{\tilde h}^{(B)}\rangle
 \ge2\langle v,GS_{\tilde h}^{(B)}\rangle-\langle v,Gv\rangle\)
 together with \(\frac1{2\pi}\int k_cr=1+o(1)\) and
-\(\frac1{2\pi}\int K_{12}r\le2+o(1)\) (the equality case of
-Theorem~\ref{thm:T6}(1), applicable since \(r_A(2m)\le9\) gives
-\(|A_j\cap[0,x]|=O(\sqrt{x})\)) yields
+\(\frac1{2\pi}\int K_{12}r\le2+o(1)\) (from Theorem~\ref{thm:T6}(1) under
+\(|A_j\cap[0,x]|=O(\sqrt{x})\), as the inverse Fourier transforms of \(k_c\)
+and \(K_{12}\) are \((2\cosh(\Delta/2))^{-1}\) and
+\(\sum_{k=0}^{11}e^{-(k+\frac12)|\Delta|}<(2\sinh(|\Delta|/2))^{-1}\)) yields
 \begin{equation}\label{eq:T9-dual}
   16\bar p_0\ge C_{\mathrm{gap}}+\frac1{2\pi}\int_{\R}
   \bigl[F_s(\omega)s_{\mathrm{ex}}(\omega)
