@@ -230,8 +230,7 @@ def zero(a):
 
 def solve_f(p, M, eps, c, N):
     """f^2 + sum_n eps(n mod M) a_n x^{2n} = c/(1-x), triangular recursion."""
-    roots = poly_roots_quadratic((p - 1), eps[0], (p - c) % p) if False else \
-        [t for t in range(p) if (t * t + eps[0] * t - c) % p == 0]
+    roots = [t for t in range(1, p) if (t * t + eps[0] * t - c) % p == 0]
     if not roots:
         return None
     f = [0] * (N + 1)
@@ -822,7 +821,7 @@ def _periodic_scan(maxM=18):
 
 
 def _example_period16(N=2000):
-    """Direct data for the explicit period-16 example of Section 7."""
+    """Direct data for the explicit period-16 example of Section 6."""
     M = 16
     B = {0, 2, 3, 7, 8, 9, 10, 11, 13, 15}
     P0 = {0, 1, 2, 3, 4, 5, 11, 12, 13, 15}
@@ -923,16 +922,19 @@ if __name__ == "__main__":
             if flag != "ok":
                 bad += 1
             print("   p=%-2d eps=%-7s c=%-2d : %-70s %s" % (p, eps, c, out, flag))
+    assert bad == 0, f"[V1] failed on {bad} rows"
     print("   -> rows not matching 'system=True closed(C)=True':", bad)
 
     print("\n[V2] inverted formula (minimal period M)")
     for (p, M) in [(7, 3), (17, 4), (11, 5), (13, 6), (5, 3), (3, 4)]:
         mask = [1, 2] + [1] * (M - 2)
         ok, msg = check_inverted(p, M, mask)
+        assert ok, f"[V2] failed for p={p}, M={M}: {msg}"
         print("   p=%-2d M=%d mask=%s : %-5s %s" % (p, M, mask, "PASS" if ok else "FAIL", msg))
 
     print("\n[V3] p | M counterexample")
     ok_sq, ok_supp, pref = check_p_divides_M()
+    assert ok_sq and ok_supp, "[V3] failed"
     print("   f^2 = 1/(1-x) mod x^150 :", "PASS" if ok_sq else "FAIL")
     print("   a_{3m+2} = 0            :", "PASS" if ok_supp else "FAIL")
     print("   f[:20] =", pref)
@@ -953,17 +955,21 @@ if __name__ == "__main__":
     print("   (a) isometry v_r^(a) = sum_k T f(omega^k x^2) mod x^100")
     for p, M in pairs:
         ok, info = check_G4_identity(p, M, N=100)
+        assert ok, f"[V5a] failed: {info}"
         print("       p=%-2d M=%d : %-5s %s"
               % (p, M, "PASS" if ok else "FAIL", info))
     print("   (b) invertibility of T^(a) when eps(j) != 0")
     for p, M in pairs:
         bad = check_G4_invertibility(p, M)
+        assert not bad, f"[V5b] failed for p={p}, M={M}: {bad}"
         print("       p=%-2d M=%d : %-5s" % (p, M, "PASS" if not bad else "FAIL " + str(bad)))
     print("   (c) odd eps_hat vanish  <=>  eps(j+M/2) = eps(j)  (M even)")
     for p, M in [(5, 4), (7, 4), (7, 6)]:
         bad = check_G4_equivalence(p, M)
+        assert not bad, f"[V5c] failed for p={p}, M={M}: {bad}"
         print("       p=%-2d M=%d : %-5s" % (p, M, "PASS" if not bad else "FAIL " + str(bad)))
 
     print("\n[V6] eventually periodic solutions of H1 (free 2A, F_3)")
     ok, msg = check_free2A_periodic()
+    assert ok, f"[V6] failed: {msg}"
     print("   %-5s %s" % ("PASS" if ok else "FAIL", msg))

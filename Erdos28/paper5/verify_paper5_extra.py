@@ -7,8 +7,6 @@ Extra audits for the Paper #5 package.
 
 [B] M = 2 mixed eps = (1,0): Hasse-Schmidt derivatives D^{[m]}u, m = 0..3,
     independence over F_3(y) by a bounded-degree linear system.
-
-[C] structural dump of the reducible 3x3 classes with rho = sqrt(3).
 """
 
 import itertools
@@ -84,6 +82,7 @@ def run_M3():
             while k ** (J + 1) < N // 2:
                 J += 1
             r, ncol = mahler_rank(f, p, k, N - 30, J, 2)
+            assert r == ncol, f"[A] unexpected relation for eps={eps}, k={k}: {r}/{ncol}"
             line += "  k=%d rank %d/%d%s" % (k, r, ncol, "" if r == ncol else "  <-- RELATION")
         print(line)
 
@@ -164,13 +163,10 @@ def run_hs():
     for (D, B) in [(1, 8), (2, 6), (2, 10), (3, 4), (3, 6), (4, 3)]:
         N_valid = len(u) - D
         r, ncol = hs_independence(p, u, D, B, N_valid)
+        assert r == ncol, f"[B] unexpected relation for D={D}, B={B}: {r}/{ncol}"
         print("    deg <= %d, deg_y <= %-2d (N=%d) : rank %d/%d %s"
               % (D, B, N_valid, r, ncol, "FULL -> independent" if r == ncol else "RELATION"))
 
-
-# ---------------------------------------------------------------------------
-# [C] structure of the reducible 3x3 classes
-# ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
     run_M3()

@@ -1,5 +1,5 @@
 """
-Independent re-run of the exhaustive search of Section 4 (free-2A system).
+Independent re-run of the exhaustive search of Section 6 (free-2A system).
 
 Universe: 3-DFAOs whose transition matrix M (active states, entries = number of
 digits sent to that state, row sums <= 3) has spectral radius exactly sqrt(3).
@@ -69,6 +69,8 @@ def gen_lsb(tab, out, s0, N, ndead):
             n = 3 * m + d
             if n > N:
                 break
+            if m == 0 and d == 0:
+                continue  # keep empty-word identity transition at n = 0
             nxt = [tm[tab[s][d]] for s in range(S)]
             T[n] = sum(nxt[s] * S ** s for s in range(S))
     a = np.zeros(N + 1, dtype=np.int64)
@@ -110,15 +112,12 @@ def max_violation(a):
 
 def main():
     mats = matrices_with_rho_sqrt3()
-    tot_irr = 0
-    tot_red = 0
     sur = []
     hist = {}
     for A in mats:
         tables = [multinomial_tables(A[i]) for i in range(3)]
         if any(not t for t in tables):
             continue
-        irr = A  # classify only for reporting
         for T0, T1, T2 in itertools.product(*tables):
             tab = [list(T0), list(T1), list(T2), [3, 3, 3]]
             for mask in range(1, 8):
