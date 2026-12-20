@@ -1,0 +1,157 @@
+SubL report: BK (subK) graph at N=8000 + pure 2-for-1 edge swaps in C,
+             maximising |E| (no anti-LS bias), then LS alpha before/after
+=================================================================================
+Question (Hydrogen pt3 turn 12, notes/87 sec.1.3): at N=1000 BK+2-for-1 in
+Python gave |E| 9038->9128 (+90) and LS alpha 192->188.  Bridge request:
+run BK+2-for-1 in C at N=8000 maximising |E| only, report LS alpha before/after.
+
+Compiler (checked with `gcc --version`):
+  gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0
+Build:
+  gcc -O3 -std=c11 -Wall -Wextra -o subL_2for1.exe subL_2for1.c -lm
+External LS build (subE_is_search.c, unmodified):
+  gcc -O2 -std=gnu11 -Wall -Wextra -o subE_is_search.exe subE_is_search.c -lm
+Source: experiments/subL_2for1.c  (this folder: .local/Erdos159/experiments/;
+        a mirror copy is also at repo-root experiments/)
+Final run (from repo root; arg order: input output swap_sec seed
+ls_before_sec ls_after_sec equal_pct repair_tries deprioritize_removed near_pct):
+  .local/Erdos159/experiments/subL_2for1.exe \
+    .local/Erdos159/experiments/subK_edges_N8000.txt \
+    .local/Erdos159/experiments/subL_edges_N8000.txt \
+    300 20261210 20 60 5 1 1 50
+Full log: subL_run_log.txt.  External subE logs: subL_subE_log_before.txt /
+subL_subE_log_after.txt; saved subE best sets: subL_best_subE_before.txt (958),
+subL_best_subE_after.txt (939).
+
+--------------------------------------------------------------------------------
+HEADLINE RESULT
+--------------------------------------------------------------------------------
+  |E|: 156977 -> 161190   (+4213, +2.6838%)
+  LS alpha (in-programme, identical code before/after): 974 -> 955  (-19)
+  LS alpha (external subE_is_search, 60s/60s, same seed): 958 -> 939  (-19)
+  Quoted pre-swap baseline for this graph: 963 (subK in-programme, 60s) /
+  958 (subE, 30s, seed 42).  Best found after swaps = 955 (in-programme),
+  i.e. -8 vs 963 but with different LS code/budgets (see caveat below).
+  The graph stayed C4-free throughout (max codegree = 1 before and after).
+
+--------------------------------------------------------------------------------
+INPUT VERIFICATION (step 1)
+--------------------------------------------------------------------------------
+Loaded .local/Erdos159/experiments/subK_edges_N8000.txt: header "8000 156977",
+m_read=156977 (exactly the expected 156977).  Degrees: min 33, max 45,
+mean 39.2443, sd 1.6517 (matches subK_report.txt).  C4 verification (exact,
+both endpoints of the experiment): enumerate every neighbour-pair {a,b} of
+every vertex, sort the 6.2M pair codes, longest run = max codegree.
+Initial: max_codegree=1, pairs with codegree>=2: 0  =>  C4-free YES.
+(Note: subL_2for1.c also contains a BK-generation fallback used only if the
+input file is absent; it was NOT used in the final run: LOADED, input_found=1.)
+
+--------------------------------------------------------------------------------
+METHOD (exact acceptance rule)
+--------------------------------------------------------------------------------
+Graph stored as adjacency bitsets + dynamic adjacency lists.  A pair (u,v)
+can be added C4-freely iff no length-3 path u-x-y-v exists (creates_c4 test:
+nonedge, u!=v, and no x in N(u), y in N(x) with y in N(v); early exit).
+
+Each attempt:
+ 1. Pick two distinct edges e1=(a1,b1), e2=(a2,b2).  e1 uniform from the edge
+    list.  e2: with prob. 50% uniform from the edge list; with prob. 50%
+    "near" e1 (random endpoint of e1 -> random neighbour -> random incident
+    edge there; fall back to uniform on failure).
+ 2. Snapshot N(.) and N2(.) of the four endpoints BEFORE removal.
+ 3. Candidate superset = all pairs that had a length-3 path using e1 or e2:
+    for e=(a,b): N(a)xN(b), (a, N(b) u N2(b) u {b}), (b, N(a) u N2(a) u {a}).
+    Every pair open after removing e1,e2 lies in this set (pre-removal graph
+    is saturated, and pairs outside the set keep a blocking path using
+    neither removed edge).  Mean candidate count 9384.0/attempt.
+ 4. Remove e1,e2.  ONE greedy repair (repair_tries=1): shuffle candidates,
+    scan and add every pair passing creates_c4 in the current graph
+    (maximal w.r.t. the candidate set), EXCEPT the two removed edges
+    themselves are scanned last (deprioritize_removed=1).
+ 5. ACCEPT iff the repair adds >2 edges (strict |E| gain).  Equal moves
+    (adds exactly 2 edges forming a DIFFERENT set from {e1,e2}) are accepted
+    with probability 5% (plateau traversal; never decreases |E|).  Otherwise
+    roll back exactly (remove trial edges, restore e1,e2).  Pure |E| objective:
+    no term involving alpha/LS anywhere in the swap phase.
+
+Parameter choice: preliminary 10s A/B tests (same-seed regenerated BK graph,
+m=156890) gave gains/10s of +319 (tries1+deprioritize), +260 (tries1 uniform),
++162 (tries3+deprioritize), +125 (tries3 uniform); near_pct 0/50/100 and
+equal_pct 0/5/25 variants all lay in 307..344 (noise).  Hence tries=1,
+deprioritize=1, near=50, equal=5 above.
+
+Independence-number LS (identical code before and after): ARW-style (1,2)-swap
+local search in-programme (degree-ordered greedy start; cnt/sole maintained
+exactly; (1,2) swaps via vertices with >=2 tight neighbours; (1,1) plateau
+walks with tabu tenure 20; remove-k perturbations and restarts; best set kept
+and verified 0 internal edges).  This is the "equivalent (1,2)-swap LS in your
+program" option of the task; additionally the original subE_is_search.c was
+compiled unmodified and run externally (60s per graph, seed 20261210).
+
+--------------------------------------------------------------------------------
+SWAP PHASE RESULTS (300.0s)
+--------------------------------------------------------------------------------
+  attempts            = 14926
+  accepted strict     = 3201   (repair added >2 edges)
+  accepted equal (5%) = 341    (|E| unchanged, different edge set)
+  best-added histogram: added=1: 11, 2: 11714, 3: 2399, 4: 627, 5: 146,
+                        6: 24, 7: 4, 8: 1   (mean best added 2.2815)
+  |E| trajectory (swap-phase elapsed): 10s -> 157309 (500 att),
+    98s -> 159197 (5000 att), 209s -> 160430 (10000 att), 300s -> 161190.
+  Final degrees: min 35, max 46, mean 40.2975, sd 1.6114.
+  Final C4 verification: max_codegree=1, pairs codegree>=2: 0 (C4-free YES).
+  Improved dump written (only because |E| increased):
+    subL_edges_N8000.txt  header "8000 161190", 161191 lines total.
+  Reload-from-disk check (fresh load of the dump, swaps off): m=161190,
+  degrees and max_codegree=1 reproduced exactly.
+
+Ratios: |E|/N^(3/2): 0.219382 -> 0.225270  (N^(3/2)=715541.75).
+
+--------------------------------------------------------------------------------
+LS ALPHA BEFORE/AFTER  (heuristic lower bounds on alpha(G), not certified)
+--------------------------------------------------------------------------------
+N^(3/4) = 845.8970.
+
+  Search                                   before        after         delta
+  subL in-programme LS (20s / 60s)         974           955           -19
+    ratio /N^(3/4)                         1.1514        1.1290
+  subE_is_search.c external (60s / 60s,
+    seed 20261210, verified)               958           939           -19
+    ratio /N^(3/4)                         1.1325        1.1101
+  Quoted baseline (subK report)            963 (in-prog 60s, ratio 1.1384)
+                                           958 (subE 30s seed42, ratio 1.1325)
+
+Both LS implementations agree on a drop of 19 (each internally comparable:
+the in-programme pair differs in budget 20s vs 60s, but the after-graph had
+MORE time and still scored lower; the subE pair is equal-budget/equal-seed).
+Versus the quoted 963 baseline the after value 955 is -8, but that mixes
+code/budget differences (our in-programme LS also found 974 on the ORIGINAL
+graph in 20s, i.e. +11 over the quoted best-known 963 -- its best sets were
+size-verified in-programme, 0 internal edges, but not dumped; the subE best
+sets above are dumped).  Treat absolute cross-code comparisons cautiously;
+the within-code deltas (-19, -19) are the robust signal.
+
+--------------------------------------------------------------------------------
+RUNTIMES
+--------------------------------------------------------------------------------
+  Final program total (clock/CPU): 381.86s = load+verify + LS-before 20.00s
+    + swaps 300.01s + LS-after 60.00s + verifies.
+  External subE: 60.00s per graph (before and after), not included above.
+  Swap rate: 14926 attempts / 300s (~50/s); gains were still occurring at
+  the end (m +62 in the last ~9s / final 426 attempts: 161128@14500 att ->
+  161190) but at a much reduced rate vs the first 10s (+332).
+
+--------------------------------------------------------------------------------
+INTERPRETATION
+--------------------------------------------------------------------------------
+Pure |E|-maximising 2-for-1 swaps at N=8000 work well as an |E| improver
+(+2.68% edges over the BK graph, still C4-free, degrees stay near-regular),
+and, exactly as in the N=1000 Python test (alpha 192->188 while m +90),
+the found independence number goes DOWN (here -19 by both LS codes,
+ratio 1.1514->1.1290 in-programme).  So denser-by-2-for-1 does not hurt the
+"small alpha" direction here -- but all alpha numbers are heuristic lower
+bounds from fixed-budget LS, not proofs about true alpha(G).
+
+Files: subL_2for1.c (source), subL_edges_N8000.txt (improved dump,
+C4-verified), subL_run_log.txt, subL_subE_log_{before,after}.txt,
+subL_best_subE_{before,after}.txt, this report.

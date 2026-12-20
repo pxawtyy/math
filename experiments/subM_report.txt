@@ -1,0 +1,228 @@
+SubM report: Algorithm C -- maximal Uniform BK C4-free graph + Weighted
+             1-Drop Edge-Packing (hydrogen pt3 turn 16, sec.3.2), N=2000,4000
+================================================================================
+Question (notes/95-pt3-turno16-export.txt, lines ~456-502): start from a
+maximal Uniform Bohman-Keevash C4-free graph, then repeatedly drop one edge
+(chosen with bias toward low-degree endpoints), collect the open pairs it
+unblocks, reinsert greedily by an increasing degree-weighted score (with
+noise), accept Delta|E|>=0 always and Delta|E|=-1 only with annealing
+probability exp(-1/T), T: 0.35 -> 0.02, to push the average degree toward
+sqrt(N).  Model expectation at N=4000: dbar only ~36-42 (from ~30.2 BK) and
+LS alpha ~475-525.
+
+Compiler (checked with `gcc --version`):
+  gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0
+Build:
+  gcc -O3 -std=c11 -Wall -Wextra -o subM_dense.exe subM_dense.c -lm   (clean, no warnings)
+External LS build (subE_is_search.c from .local/Erdos159/experiments/, unmodified):
+  gcc -O2 -std=gnu11 -Wall -Wextra -o subM_subE.exe subE_is_search.c -lm
+Input graphs (in this repo they live in .local/Erdos159/experiments/):
+  subK_edges_N2000.txt  "2000 23445"      subK_edges_N4000.txt  "4000 60678"
+Headline runs (mode 1, seed 20261210; arg order: in out packing_sec seed
+ls_before ls_after max_iters patience lanczos_steps cand_mode):
+  subM_dense.exe .local/Erdos159/experiments/subK_edges_N2000.txt \
+    experiments/subM_edges_N2000.txt 360 20261210 30 30 0 5000 150 1
+  subM_dense.exe .local/Erdos159/experiments/subK_edges_N4000.txt \
+    experiments/subM_edges_N4000.txt 360 20261210 30 30 0 5000 150 1
+Logs: subM_log_N2000.txt / subM_log_N4000.txt (verbatim stdout).
+External subE (30s each, seed 20261210, run on before AND after graphs):
+  logs subM_subE_log_{before,after}_N{2000,4000}.txt;
+  best sets subM_best_subE_{before,after}_N{2000,4000}.txt (verified=1).
+
+--------------------------------------------------------------------------------
+HEADLINE RESULT (mode 1 = post-removal textual candidates, removed edge excluded)
+--------------------------------------------------------------------------------
+N=2000: |E| 23445 -> 25799 (+2354, +10.04%); dbar 23.4450 -> 25.7990 (0.524->0.577 sqrt(N))
+        deg [19,29] sd1.4078 -> [21,30] sd1.3999
+        stopped by PATIENCE (5000 iters w/o best improvement) at 340825/400000 iters,
+        T_end=0.0305, packing 50.92s CPU (timebox 360s never bound)
+N=4000: |E| 60678 -> 66525 (+5847, +9.64%); dbar 30.3390 -> 33.2625 (0.480->0.526 sqrt(N))
+        deg [25,37] sd1.5452 -> [28,39] sd1.5372
+        stopped by MAX_ITERS cap 200N=800000, T_end=0.0200, packing 246.20s CPU
+LS alpha (heuristic lower bounds, paired within-code):
+        in-programme ARW (30s/30s):  2000: 342 -> 316 (-26);  4000: 575 -> 540 (-35)
+        external subE     (30s/30s):  2000: 337 -> 314 (-23);  4000: 571 -> 533 (-38)
+Best found after packing (max over the two searches): 316 (N=2000), 540 (N=4000),
+vs quoted BK baselines 331/334 (N=2000) and 569 (N=4000) -- see caveats: our
+searches also find MORE on the original graphs than the quoted numbers.
+lambda_min (Lanczos, 150 steps, cheap: 0.25-0.41s each): 2000: -8.370809 -> -8.680178;
+        4000: -9.753405 -> -10.078613 (before-estimates reproduce subK's values exactly).
+Both final graphs verified C4-free in-programme (max codegree=1) AND by an
+independent Python recount from the dumps (max_codegree=1, degrees identical).
+
+VERDICT vs MODEL EXPECTATION (N=4000): direction confirmed, magnitude SHORT.
+  dbar achieved 33.26 vs expected 36-42 (below the band; 0.526 sqrt(N) vs
+  expected 0.57-0.66 sqrt(N); dbar=36 would need m=72000, we reached 66525).
+  Best-found alpha 540 (in-prog) / 533 (subE) vs expected 475-525 (just above
+  the band; ratios 1.074 / 1.060 x N^(3/4) vs expected ~0.94-1.04).
+  The falsification criterion of notes/95 (dbar>=0.8 sqrt(N)=50.6 AND
+  alpha<0.75 N^(3/4)=377 simultaneously) is nowhere near met (33.26 and 540).
+
+--------------------------------------------------------------------------------
+INPUT VERIFICATION (on load, before packing)
+--------------------------------------------------------------------------------
+N=2000: header "2000 23445", m_read=23445. VERIFY[initial] m=23445 deg_min=19
+  deg_max=29 deg_mean=23.4450 deg_sd=1.4078 max_codegree=1 maxA2=1
+  pairs_codegree>=2=0 C4_free=YES (matches subK_report.txt exactly).
+N=4000: header "4000 60678", m_read=60678. deg [25,37] mean 30.3390 sd 1.5452,
+  max_codegree=1, C4_free=YES (matches subK_report.txt exactly).
+Verification method: enumerate every neighbour pair {a,b} of every vertex;
+a pair seen twice = codegree>=2 = C4.  A2 (codegree matrix) cross-checked.
+
+--------------------------------------------------------------------------------
+METHOD (exact Algorithm C as implemented, with interpretation choices stated)
+--------------------------------------------------------------------------------
+Graph state: adjacency lists + adjacency matrix + A2 codegree matrix
+(uint16, maintained on every add/remove exactly as in subK_bk.c) + dynamic
+edge list with position map (O(1) best-|E| snapshots).  Open test is the
+subK exact test: is_open(a,b) iff a!=b, nonedge, and
+  forall w in N(b): A2[a][w]==0  and  forall z in N(a): A2[b][z]==0
+(no length-3 a..b path; triangles allowed).
+
+One iteration:
+ 1. Pick u with probability proportional to 1/d_u (EXACT Fenwick-tree sampler
+    over current degrees; isolated vertices would get weight 1/max(d,1)=1),
+    then v uniformly in N(u).  [Choice: the spec's weighted rule for every
+    iteration; the "or u uniform" alternative in the spec text was NOT
+    alternated in -- all headline iterations use the 1/d_u rule.]
+ 2. Remove e=(u,v) (A2 decremented).  Collect DISTINCT candidates from
+      (N(u) x N(v)) u ({u} x N2(v)) u ({v} x N2(u))
+    with N(.), N2(.) taken in the POST-REMOVAL graph G-e (primary mode 1),
+    where N2(s) = {z : exists x in N(s), z in N(x)} (subK/subL convention),
+    filtered by the exact is_open test in G-e.  The removed edge (u,v)
+    itself is EXPLICITLY EXCLUDED from candidacy in mode 1.
+    [Interpretation choice, load-bearing: if the removed edge were a
+    candidate (pre-removal snapshot superset, mode 0 below), it is always
+    open after removal, the greedy scan always inserts >=1 edge, and
+    Delta|E|=-1 can NEVER occur -- the exp(-1/T) rule would be vacuous.
+    Empirically mode 0 gave acc_downhill=0 in both full control runs.
+    Mode 1 is the reading under which the spec's acceptance rule operates,
+    and follows the transcript's remove-then-collect order.]
+ 3. Score each open candidate ONCE (post-removal degrees, dbar=2m/N then):
+      score(a,b) = d_a d_b + sum_{w in N(b)} d_w + sum_{z in N(a)} d_z
+                   - 4 * A2[a][b] * dbar
+    multiply by independent uniform noise in [0.85,1.15], sort ASCENDING,
+    insert greedily in that order, re-testing is_open exactly before each
+    insertion (insertions update A2/degrees).
+ 4. Acceptance by Delta|E| = (#inserted - 1):
+      Delta>=0: accept.  Delta=-1 (inserted 0): accept with probability
+      exp(-1/T), T(i) = 0.35*(0.02/0.35)^(i/max_iters), i = iterations done,
+      max_iters = 200*N.  Otherwise roll back exactly (remove insertions,
+      restore (u,v)).  Best-|E| snapshot kept throughout; restored before
+      final verification / LS / dump, so "after" = best graph seen.
+ 5. Stop at the first of: 200*N iterations, 5000 consecutive iterations
+    without improving max|E|, or the 360s packing timebox (never bound in
+    headline runs: N=2000 stopped on patience at 50.9s, N=4000 hit the
+    iteration cap at 246.2s with T reaching 0.02).
+LS alpha: ARW-style (1,2)-swap LS copied from subL_2for1.c (identical code
+and equal 30s budgets before/after in-programme), plus external
+subE_is_search.c (unmodified, 30s/side, seed 20261210) as cross-check.
+lambda_min: Lanczos with full reorthogonalisation + cyclic-Jacobi Ritz
+(subK code), 150 steps both sides (~0.3s each; cheap, so reported).
+
+Acceptance statistics (headline mode 1):
+  N=2000 (340825 attempts, 6693/s): gain(Delta>0)=3555, equal(Delta=0,
+    different edge)=37738, downhill(Delta=-1 accepted)=1533,
+    rejected=297999.  Inserted histogram 0/1/2/3/4/5/6+=
+    299532/37738/3259/267/23/5/1 (sum=340825; hist0=downhill+rejected).
+    Mean candidates 1785.8/iter, mean OPEN candidates only 0.135/iter.
+  N=4000 (800000 attempts, 3249/s): gain=8082, equal=85226, downhill=3102,
+    rejected=703590.  Histogram 706692/85226/7285/730/65/1/1 (sum=800000).
+    Mean candidates 3028.7/iter, mean open 0.129/iter.
+  Note: most 1-drops unblock <1 textual candidate (removed edge excluded),
+  hence ~99.5% of Delta=-1 proposals are rejected (acceptance exp(-1/T):
+  0.057 at T=0.35 decaying to ~0 at T=0.02); the ~1-2% gain/equal moves do
+  the work.  Downhill-accepted share of ins=0 proposals: 0.51% / 0.44%.
+
+--------------------------------------------------------------------------------
+LS ALPHA BEFORE/AFTER (heuristic lower bounds on alpha(G), not certified)
+--------------------------------------------------------------------------------
+N=2000 (N^(3/4)=299.0698, N^(2/3)=158.7401):
+  Search                              before      after       delta
+  in-programme ARW (30s/30s)          342         316         -26
+    ratio /N^(3/4)                    1.1435      1.0566
+    ratio /N^(2/3)                    2.1545      1.9907
+  external subE (30s/30s, seed20261210) 337       314         -23
+    ratio /N^(3/4)                    1.1268      1.0499
+    ratio /N^(2/3)                    2.1230      1.9781
+  quoted BK baseline (subK report)    331 in-prog 60s / 334 subE 30s seed42
+    ratio /N^(3/4)                    1.1068 / 1.1168
+N=4000 (N^(3/4)=502.9734, N^(2/3)=251.9842, sqrt(N)=63.2456):
+  in-programme ARW (30s/30s)          575         540         -35
+    ratio /N^(3/4)                    1.1432      1.0736
+    ratio /N^(2/3)                    2.2819      2.1430
+  external subE (30s/30s, seed20261210) 571       533         -38
+    ratio /N^(3/4)                    1.1352      1.0597
+    ratio /N^(2/3)                    2.2660      2.1152
+  quoted BK baseline                  569 (both subK searches)
+    ratio /N^(3/4)                    1.1313 ; /N^(2/3) 2.2581
+Caveat on absolute comparisons: our searches find MORE on the ORIGINAL
+graphs than the quoted baselines (in-prog 342 vs 331, 575 vs 569; subE
+paired rerun 337 vs 334 quoted, 571 vs 569 quoted) -- different LS code /
+seeds / budgets.  The within-code paired deltas (-26/-23 at N=2000,
+-35/-38 at N=4000) are the robust signal.  Versus quoted best-knowns the
+after-values are still lower: 316/314 vs 334 (-18/-20) at N=2000 and
+540/533 vs 569 (-29/-36) at N=4000.
+
+lambda_min (Lanczos 150 steps, resid): N=2000 before -8.370809 (2.8e-06,
+reproduces subK's -8.370809) -> after -8.680178 (2.4e-08);
+N=4000 before -9.753405 (2.0e-04, reproduces subK) -> after -10.078613 (2.7e-06).
+Denser graph, slightly more negative lambda_min (as in subK/subL patterns).
+
+--------------------------------------------------------------------------------
+RUNTIMES (clock()/CPU)
+--------------------------------------------------------------------------------
+N=2000 headline program total 111.79s = load+verify + lambda 0.26s +
+  LS-before 30s + packing 50.92s (340825 iters) + lambda 0.25s + LS-after 30s.
+N=4000 headline program total 308.31s = ... + packing 246.20s (800000 iters).
+External subE: 30.00s per graph x4 (before/after, both N), not included above.
+Packing throughput: ~6693 iters/s (N=2000), ~3249 iters/s (N=4000).
+
+--------------------------------------------------------------------------------
+INTERPRETATION
+--------------------------------------------------------------------------------
+Weighted 1-drop packing is a strong |E| improver on BK graphs: +10.0% /
++9.6% edges in minutes, degrees stay near-regular (sd unchanged), graph
+stays strictly C4-free, and found alpha drops by ~7% under both LS codes
+-- the same qualitative direction as subL's pure 2-for-1 (+2.68% edges,
+alpha -19 at N=8000), here with much larger edge gains per minute.
+Quantitatively at N=4000 it falls SHORT of the turn-16 model expectation:
+dbar 33.26 vs expected 36-42, best-found alpha 533-540 vs expected 475-525
+(ratios ~1.06-1.07 x N^(3/4) vs expected ~0.94-1.04).  So this run does NOT
+falsify the alpha_min(beta) picture (its criterion needs dbar>=50.6 with
+alpha<377 jointly); it confirms the direction (denser BK-derived C4-free
+graph -> smaller found independence number) without reaching the predicted
+density.  Possible reasons (not tested here): the textual candidate set
+(mode 1) leaves the graph non-maximal after accepted downhill moves and
+mean open candidates is only ~0.13/iter, so most iterations are wasted on
+rejected Delta=-1 proposals; the 200N cap / cooling to T=0.02 freezes late
+gains (N=2000 already stalled on patience at T=0.03).
+
+APPENDIX: mode-0 interpretation control (pre-removal superset candidates,
+removed edge included; same seed, packing timebox 360s, cap 200N,
+patience 5000, LS 15s/15s in-programme, Lanczos 80 steps; dumps
+subM_mode0_edges_N{2000,4000}.txt, logs subM_mode0_log_N*.txt):
+  N=2000: m 23445 -> 25444 (+1999, +8.53%; mode1 +2354), dbar 25.4440,
+    deg [22,29] sd1.0945 (more regular than mode1), alpha 342 -> 315,
+    attempts 248631 (patience stop, 33.14s), acc_downhill=0, rejected=0,
+    equal-identical (reinserted removed edge) 232956/248631.
+  N=4000: m 60678 -> 65966 (+5288, +8.71%; mode1 +5847), dbar 32.9830,
+    deg [28,37] sd1.2246, alpha 575 -> 540, attempts 800000 (cap, 232.47s),
+    acc_downhill=0, rejected=0, equal-identical 754886/800000.
+  Conclusion: mode 0 (complete superset, maximality preserved) gains
+  slightly FEWER edges than mode 1 but yields more regular degrees and the
+  same alpha; and it proves the Delta=-1 annealing branch is vacuous
+  under that reading (inserted>=1 always).  Headline dumps are mode 1.
+
+VERIFICATION: in-programme VERIFY[initial] and VERIFY[best_restored]
+(max codegree=1, A2 max=1, degree sum=2m) before dumping; dump written
+only if C4-free.  Independent Python recount from the written dumps:
+  subM_edges_N2000.txt N=2000 m=25799 deg[21,30] mean25.7990 sd1.3999 max_codegree=1
+  subM_edges_N4000.txt N=4000 m=66525 deg[28,39] mean33.2625 sd1.5372 max_codegree=1
+  (no duplicates, line counts = header m).  All LS best sets verified
+  0 internal edges (in-programme and subE verified=1).
+
+Files: subM_dense.c (source), subM_edges_N2000.txt / subM_edges_N4000.txt
+("N m" + "u v", mode-1 best graphs), subM_log_N*.txt (headline runs),
+subM_subE_log_*.txt + subM_best_subE_*.txt (external LS), mode-0 control
+dumps/logs (subM_mode0_*), this report.

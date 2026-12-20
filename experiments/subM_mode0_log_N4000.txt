@@ -1,0 +1,176 @@
+START subM_dense input=.local\Erdos159\experiments\subK_edges_N4000.txt output=experiments\subM_mode0_edges_N4000.txt packing_sec=360.0 seed=20261210 ls_before=15.0 ls_after=15.0 max_iters_arg=0 patience=5000 lanczos_steps=80 cand_mode=0 (PRE_REMOVAL_SUPERSET_incl_removed_edge)
+LOADED input=.local\Erdos159\experiments\subK_edges_N4000.txt N=4000 m_header=60678 m_read=60678
+N=4000 N^(3/4)=502.9734 N^(2/3)=251.9842 N^(3/2)=252982.21 sqrt(N)=63.2456 max_iters=800000 (200*N=800000)
+VERIFY[initial] m=60678 deg_min=25 deg_max=37 deg_mean=30.3390 deg_sd=1.5452 max_codegree=1 maxA2=1 pairs_codegree_ge2=0 C4_free=YES
+RESULT initial_m=60678 initial_dbar=30.3390 initial_m_over_N32=0.239851
+RESULT lambda_min_before_est=-9.742650 resid=1.158e-02 steps=80 seconds=0.09
+VERIFY_IS[before] claimed=575 counted=575 internal_edges=0 OK
+RESULT alpha_before_LS=575 alpha_before_over_N34=1.1432 alpha_before_over_N23=2.2819 ls_before_seconds=15.00
+PACKPROGRESS elapsed=1.5 attempts=5000 m=61546 best=61546 T=0.3438 acc_gain=658 acc_eq=927 acc_eq_ident=3415 acc_down=0 rej=0 since_best=3 mean_cand=2691.0 mean_open=1.84
+PACKPROGRESS elapsed=2.9 attempts=10000 m=62017 best=62017 T=0.3377 acc_gain=1034 acc_eq=1720 acc_eq_ident=7246 acc_down=0 rej=0 since_best=14 mean_cand=2719.4 mean_open=1.73
+PACKPROGRESS elapsed=4.3 attempts=15000 m=62346 best=62346 T=0.3317 acc_gain=1308 acc_eq=2463 acc_eq_ident=11229 acc_down=0 rej=0 since_best=24 mean_cand=2739.1 mean_open=1.65
+PACKPROGRESS elapsed=5.8 attempts=20000 m=62572 best=62572 T=0.3258 acc_gain=1497 acc_eq=3112 acc_eq_ident=15391 acc_down=0 rej=0 since_best=48 mean_cand=2755.9 mean_open=1.60
+PACKPROGRESS elapsed=7.3 attempts=25000 m=62797 best=62797 T=0.3201 acc_gain=1697 acc_eq=3682 acc_eq_ident=19621 acc_down=0 rej=0 since_best=8 mean_cand=2769.7 mean_open=1.56
+PACKPROGRESS elapsed=8.8 attempts=30000 m=62966 best=62966 T=0.3144 acc_gain=1853 acc_eq=4277 acc_eq_ident=23870 acc_down=0 rej=0 since_best=96 mean_cand=2782.1 mean_open=1.52
+PACKPROGRESS elapsed=10.3 attempts=35000 m=63111 best=63111 T=0.3088 acc_gain=1983 acc_eq=4856 acc_eq_ident=28161 acc_down=0 rej=0 since_best=30 mean_cand=2793.3 mean_open=1.50
+PACKPROGRESS elapsed=11.8 attempts=40000 m=63241 best=63241 T=0.3033 acc_gain=2101 acc_eq=5415 acc_eq_ident=32484 acc_down=0 rej=0 since_best=2 mean_cand=2803.4 mean_open=1.48
+PACKPROGRESS elapsed=13.3 attempts=45000 m=63354 best=63354 T=0.2980 acc_gain=2203 acc_eq=5918 acc_eq_ident=36879 acc_down=0 rej=0 since_best=96 mean_cand=2812.2 mean_open=1.46
+PACKPROGRESS elapsed=14.8 attempts=50000 m=63443 best=63443 T=0.2927 acc_gain=2287 acc_eq=6435 acc_eq_ident=41278 acc_down=0 rej=0 since_best=67 mean_cand=2820.4 mean_open=1.44
+PACKPROGRESS elapsed=16.4 attempts=55000 m=63541 best=63541 T=0.2875 acc_gain=2373 acc_eq=6948 acc_eq_ident=45679 acc_down=0 rej=0 since_best=49 mean_cand=2827.4 mean_open=1.42
+PACKPROGRESS elapsed=17.9 attempts=60000 m=63632 best=63632 T=0.2824 acc_gain=2461 acc_eq=7439 acc_eq_ident=50100 acc_down=0 rej=0 since_best=11 mean_cand=2834.2 mean_open=1.41
+PACKPROGRESS elapsed=19.4 attempts=65000 m=63712 best=63712 T=0.2774 acc_gain=2533 acc_eq=7907 acc_eq_ident=54560 acc_down=0 rej=0 since_best=5 mean_cand=2840.6 mean_open=1.40
+PACKPROGRESS elapsed=21.0 attempts=70000 m=63777 best=63777 T=0.2725 acc_gain=2597 acc_eq=8334 acc_eq_ident=59069 acc_down=0 rej=0 since_best=65 mean_cand=2846.8 mean_open=1.39
+PACKPROGRESS elapsed=22.5 attempts=75000 m=63831 best=63831 T=0.2676 acc_gain=2647 acc_eq=8760 acc_eq_ident=63593 acc_down=0 rej=0 since_best=43 mean_cand=2852.2 mean_open=1.38
+PACKPROGRESS elapsed=24.1 attempts=80000 m=63910 best=63910 T=0.2629 acc_gain=2721 acc_eq=9182 acc_eq_ident=68097 acc_down=0 rej=0 since_best=22 mean_cand=2857.5 mean_open=1.37
+PACKPROGRESS elapsed=25.7 attempts=85000 m=63970 best=63970 T=0.2582 acc_gain=2777 acc_eq=9565 acc_eq_ident=72658 acc_down=0 rej=0 since_best=184 mean_cand=2862.5 mean_open=1.36
+PACKPROGRESS elapsed=27.3 attempts=90000 m=64025 best=64025 T=0.2536 acc_gain=2829 acc_eq=9945 acc_eq_ident=77226 acc_down=0 rej=0 since_best=105 mean_cand=2867.3 mean_open=1.35
+PACKPROGRESS elapsed=28.8 attempts=95000 m=64073 best=64073 T=0.2491 acc_gain=2872 acc_eq=10359 acc_eq_ident=81769 acc_down=0 rej=0 since_best=154 mean_cand=2871.8 mean_open=1.34
+PACKPROGRESS elapsed=30.4 attempts=100000 m=64136 best=64136 T=0.2447 acc_gain=2932 acc_eq=10720 acc_eq_ident=86348 acc_down=0 rej=0 since_best=57 mean_cand=2876.2 mean_open=1.33
+PACKPROGRESS elapsed=31.9 attempts=105000 m=64185 best=64185 T=0.2404 acc_gain=2976 acc_eq=11103 acc_eq_ident=90921 acc_down=0 rej=0 since_best=19 mean_cand=2880.5 mean_open=1.33
+PACKPROGRESS elapsed=33.3 attempts=110000 m=64219 best=64219 T=0.2361 acc_gain=3008 acc_eq=11464 acc_eq_ident=95528 acc_down=0 rej=0 since_best=82 mean_cand=2884.4 mean_open=1.32
+PACKPROGRESS elapsed=34.8 attempts=115000 m=64253 best=64253 T=0.2319 acc_gain=3041 acc_eq=11770 acc_eq_ident=100189 acc_down=0 rej=0 since_best=6 mean_cand=2888.1 mean_open=1.31
+PACKPROGRESS elapsed=36.2 attempts=120000 m=64286 best=64286 T=0.2278 acc_gain=3073 acc_eq=12122 acc_eq_ident=104805 acc_down=0 rej=0 since_best=272 mean_cand=2891.7 mean_open=1.31
+PACKPROGRESS elapsed=37.5 attempts=125000 m=64337 best=64337 T=0.2238 acc_gain=3117 acc_eq=12465 acc_eq_ident=109418 acc_down=0 rej=0 since_best=138 mean_cand=2895.1 mean_open=1.30
+PACKPROGRESS elapsed=38.9 attempts=130000 m=64374 best=64374 T=0.2198 acc_gain=3151 acc_eq=12808 acc_eq_ident=114041 acc_down=0 rej=0 since_best=86 mean_cand=2898.5 mean_open=1.30
+PACKPROGRESS elapsed=40.3 attempts=135000 m=64409 best=64409 T=0.2159 acc_gain=3185 acc_eq=13165 acc_eq_ident=118650 acc_down=0 rej=0 since_best=38 mean_cand=2901.6 mean_open=1.29
+PACKPROGRESS elapsed=41.6 attempts=140000 m=64460 best=64460 T=0.2121 acc_gain=3233 acc_eq=13489 acc_eq_ident=123278 acc_down=0 rej=0 since_best=6 mean_cand=2904.7 mean_open=1.29
+PACKPROGRESS elapsed=43.0 attempts=145000 m=64492 best=64492 T=0.2083 acc_gain=3265 acc_eq=13844 acc_eq_ident=127891 acc_down=0 rej=0 since_best=172 mean_cand=2907.8 mean_open=1.29
+PACKPROGRESS elapsed=44.5 attempts=150000 m=64527 best=64527 T=0.2046 acc_gain=3300 acc_eq=14163 acc_eq_ident=132537 acc_down=0 rej=0 since_best=9 mean_cand=2910.7 mean_open=1.28
+PACKPROGRESS elapsed=45.8 attempts=155000 m=64553 best=64553 T=0.2010 acc_gain=3325 acc_eq=14464 acc_eq_ident=137211 acc_down=0 rej=0 since_best=97 mean_cand=2913.5 mean_open=1.28
+PACKPROGRESS elapsed=47.2 attempts=160000 m=64578 best=64578 T=0.1975 acc_gain=3348 acc_eq=14807 acc_eq_ident=141845 acc_down=0 rej=0 since_best=217 mean_cand=2916.2 mean_open=1.27
+PACKPROGRESS elapsed=48.6 attempts=165000 m=64606 best=64606 T=0.1940 acc_gain=3375 acc_eq=15141 acc_eq_ident=146484 acc_down=0 rej=0 since_best=84 mean_cand=2918.8 mean_open=1.27
+PACKPROGRESS elapsed=50.0 attempts=170000 m=64633 best=64633 T=0.1905 acc_gain=3401 acc_eq=15442 acc_eq_ident=151157 acc_down=0 rej=0 since_best=392 mean_cand=2921.5 mean_open=1.27
+PACKPROGRESS elapsed=51.4 attempts=175000 m=64654 best=64654 T=0.1871 acc_gain=3422 acc_eq=15762 acc_eq_ident=155816 acc_down=0 rej=0 since_best=473 mean_cand=2923.9 mean_open=1.26
+PACKPROGRESS elapsed=52.8 attempts=180000 m=64678 best=64678 T=0.1838 acc_gain=3444 acc_eq=16074 acc_eq_ident=160482 acc_down=0 rej=0 since_best=420 mean_cand=2926.4 mean_open=1.26
+PACKPROGRESS elapsed=54.2 attempts=185000 m=64707 best=64707 T=0.1806 acc_gain=3473 acc_eq=16362 acc_eq_ident=165165 acc_down=0 rej=0 since_best=233 mean_cand=2928.7 mean_open=1.26
+PACKPROGRESS elapsed=55.5 attempts=190000 m=64741 best=64741 T=0.1774 acc_gain=3502 acc_eq=16650 acc_eq_ident=169848 acc_down=0 rej=0 since_best=242 mean_cand=2931.0 mean_open=1.25
+PACKPROGRESS elapsed=56.9 attempts=195000 m=64765 best=64765 T=0.1742 acc_gain=3524 acc_eq=16947 acc_eq_ident=174529 acc_down=0 rej=0 since_best=297 mean_cand=2933.3 mean_open=1.25
+PACKPROGRESS elapsed=58.3 attempts=200000 m=64783 best=64783 T=0.1711 acc_gain=3542 acc_eq=17235 acc_eq_ident=179223 acc_down=0 rej=0 since_best=182 mean_cand=2935.4 mean_open=1.25
+PACKPROGRESS elapsed=59.7 attempts=205000 m=64804 best=64804 T=0.1681 acc_gain=3561 acc_eq=17498 acc_eq_ident=183941 acc_down=0 rej=0 since_best=58 mean_cand=2937.6 mean_open=1.25
+PACKPROGRESS elapsed=61.1 attempts=210000 m=64827 best=64827 T=0.1651 acc_gain=3583 acc_eq=17774 acc_eq_ident=188643 acc_down=0 rej=0 since_best=124 mean_cand=2939.7 mean_open=1.24
+PACKPROGRESS elapsed=62.5 attempts=215000 m=64847 best=64847 T=0.1622 acc_gain=3601 acc_eq=18032 acc_eq_ident=193367 acc_down=0 rej=0 since_best=1 mean_cand=2941.8 mean_open=1.24
+PACKPROGRESS elapsed=63.8 attempts=220000 m=64866 best=64866 T=0.1593 acc_gain=3620 acc_eq=18340 acc_eq_ident=198040 acc_down=0 rej=0 since_best=68 mean_cand=2943.8 mean_open=1.24
+PACKPROGRESS elapsed=65.2 attempts=225000 m=64881 best=64881 T=0.1565 acc_gain=3635 acc_eq=18605 acc_eq_ident=202760 acc_down=0 rej=0 since_best=104 mean_cand=2945.8 mean_open=1.24
+PACKPROGRESS elapsed=66.7 attempts=230000 m=64897 best=64897 T=0.1537 acc_gain=3651 acc_eq=18860 acc_eq_ident=207489 acc_down=0 rej=0 since_best=587 mean_cand=2947.7 mean_open=1.23
+PACKPROGRESS elapsed=68.1 attempts=235000 m=64911 best=64911 T=0.1510 acc_gain=3665 acc_eq=19109 acc_eq_ident=212226 acc_down=0 rej=0 since_best=532 mean_cand=2949.5 mean_open=1.23
+PACKPROGRESS elapsed=69.5 attempts=240000 m=64924 best=64924 T=0.1483 acc_gain=3678 acc_eq=19380 acc_eq_ident=216942 acc_down=0 rej=0 since_best=0 mean_cand=2951.3 mean_open=1.23
+PACKPROGRESS elapsed=70.9 attempts=245000 m=64938 best=64938 T=0.1457 acc_gain=3692 acc_eq=19662 acc_eq_ident=221646 acc_down=0 rej=0 since_best=485 mean_cand=2953.0 mean_open=1.23
+PACKPROGRESS elapsed=72.5 attempts=250000 m=64957 best=64957 T=0.1431 acc_gain=3710 acc_eq=19909 acc_eq_ident=226381 acc_down=0 rej=0 since_best=208 mean_cand=2954.7 mean_open=1.22
+PACKPROGRESS elapsed=74.0 attempts=255000 m=64967 best=64967 T=0.1406 acc_gain=3719 acc_eq=20156 acc_eq_ident=231125 acc_down=0 rej=0 since_best=392 mean_cand=2956.4 mean_open=1.22
+PACKPROGRESS elapsed=75.4 attempts=260000 m=64993 best=64993 T=0.1381 acc_gain=3745 acc_eq=20405 acc_eq_ident=235850 acc_down=0 rej=0 since_best=464 mean_cand=2958.0 mean_open=1.22
+PACKPROGRESS elapsed=76.8 attempts=265000 m=65025 best=65025 T=0.1356 acc_gain=3776 acc_eq=20667 acc_eq_ident=240557 acc_down=0 rej=0 since_best=111 mean_cand=2959.7 mean_open=1.22
+PACKPROGRESS elapsed=78.2 attempts=270000 m=65047 best=65047 T=0.1332 acc_gain=3797 acc_eq=20902 acc_eq_ident=245301 acc_down=0 rej=0 since_best=407 mean_cand=2961.3 mean_open=1.22
+PACKPROGRESS elapsed=79.5 attempts=275000 m=65063 best=65063 T=0.1308 acc_gain=3812 acc_eq=21160 acc_eq_ident=250028 acc_down=0 rej=0 since_best=512 mean_cand=2963.0 mean_open=1.22
+PACKPROGRESS elapsed=80.9 attempts=280000 m=65078 best=65078 T=0.1285 acc_gain=3827 acc_eq=21404 acc_eq_ident=254769 acc_down=0 rej=0 since_best=124 mean_cand=2964.5 mean_open=1.21
+PACKPROGRESS elapsed=82.3 attempts=285000 m=65096 best=65096 T=0.1263 acc_gain=3845 acc_eq=21665 acc_eq_ident=259490 acc_down=0 rej=0 since_best=131 mean_cand=2966.1 mean_open=1.21
+PACKPROGRESS elapsed=83.6 attempts=290000 m=65113 best=65113 T=0.1240 acc_gain=3861 acc_eq=21892 acc_eq_ident=264247 acc_down=0 rej=0 since_best=761 mean_cand=2967.6 mean_open=1.21
+PACKPROGRESS elapsed=85.0 attempts=295000 m=65123 best=65123 T=0.1218 acc_gain=3871 acc_eq=22123 acc_eq_ident=269006 acc_down=0 rej=0 since_best=316 mean_cand=2969.1 mean_open=1.21
+PACKPROGRESS elapsed=86.4 attempts=300000 m=65144 best=65144 T=0.1197 acc_gain=3892 acc_eq=22356 acc_eq_ident=273752 acc_down=0 rej=0 since_best=184 mean_cand=2970.5 mean_open=1.21
+PACKPROGRESS elapsed=87.8 attempts=305000 m=65154 best=65154 T=0.1175 acc_gain=3902 acc_eq=22562 acc_eq_ident=278536 acc_down=0 rej=0 since_best=441 mean_cand=2971.9 mean_open=1.20
+PACKPROGRESS elapsed=89.2 attempts=310000 m=65175 best=65175 T=0.1154 acc_gain=3921 acc_eq=22777 acc_eq_ident=283302 acc_down=0 rej=0 since_best=135 mean_cand=2973.3 mean_open=1.20
+PACKPROGRESS elapsed=90.7 attempts=315000 m=65185 best=65185 T=0.1134 acc_gain=3931 acc_eq=23027 acc_eq_ident=288042 acc_down=0 rej=0 since_best=126 mean_cand=2974.6 mean_open=1.20
+PACKPROGRESS elapsed=92.1 attempts=320000 m=65202 best=65202 T=0.1114 acc_gain=3945 acc_eq=23263 acc_eq_ident=292792 acc_down=0 rej=0 since_best=20 mean_cand=2976.0 mean_open=1.20
+PACKPROGRESS elapsed=93.5 attempts=325000 m=65208 best=65208 T=0.1094 acc_gain=3951 acc_eq=23493 acc_eq_ident=297556 acc_down=0 rej=0 since_best=1572 mean_cand=2977.4 mean_open=1.20
+PACKPROGRESS elapsed=94.9 attempts=330000 m=65219 best=65219 T=0.1075 acc_gain=3962 acc_eq=23716 acc_eq_ident=302322 acc_down=0 rej=0 since_best=123 mean_cand=2978.7 mean_open=1.20
+PACKPROGRESS elapsed=96.3 attempts=335000 m=65232 best=65232 T=0.1056 acc_gain=3974 acc_eq=23971 acc_eq_ident=307055 acc_down=0 rej=0 since_best=400 mean_cand=2980.0 mean_open=1.20
+PACKPROGRESS elapsed=97.7 attempts=340000 m=65245 best=65245 T=0.1037 acc_gain=3987 acc_eq=24174 acc_eq_ident=311839 acc_down=0 rej=0 since_best=640 mean_cand=2981.3 mean_open=1.20
+PACKPROGRESS elapsed=99.1 attempts=345000 m=65260 best=65260 T=0.1019 acc_gain=4002 acc_eq=24405 acc_eq_ident=316593 acc_down=0 rej=0 since_best=147 mean_cand=2982.5 mean_open=1.19
+PACKPROGRESS elapsed=100.6 attempts=350000 m=65271 best=65271 T=0.1001 acc_gain=4013 acc_eq=24608 acc_eq_ident=321379 acc_down=0 rej=0 since_best=1110 mean_cand=2983.7 mean_open=1.19
+PACKPROGRESS elapsed=102.1 attempts=355000 m=65280 best=65280 T=0.0983 acc_gain=4022 acc_eq=24818 acc_eq_ident=326160 acc_down=0 rej=0 since_best=760 mean_cand=2985.0 mean_open=1.19
+PACKPROGRESS elapsed=103.4 attempts=360000 m=65290 best=65290 T=0.0965 acc_gain=4032 acc_eq=25014 acc_eq_ident=330954 acc_down=0 rej=0 since_best=93 mean_cand=2986.1 mean_open=1.19
+PACKPROGRESS elapsed=104.8 attempts=365000 m=65297 best=65297 T=0.0948 acc_gain=4038 acc_eq=25214 acc_eq_ident=335748 acc_down=0 rej=0 since_best=155 mean_cand=2987.3 mean_open=1.19
+PACKPROGRESS elapsed=106.2 attempts=370000 m=65310 best=65310 T=0.0931 acc_gain=4051 acc_eq=25431 acc_eq_ident=340518 acc_down=0 rej=0 since_best=124 mean_cand=2988.5 mean_open=1.19
+PACKPROGRESS elapsed=107.7 attempts=375000 m=65317 best=65317 T=0.0915 acc_gain=4058 acc_eq=25679 acc_eq_ident=345263 acc_down=0 rej=0 since_best=132 mean_cand=2989.6 mean_open=1.19
+PACKPROGRESS elapsed=109.2 attempts=380000 m=65330 best=65330 T=0.0899 acc_gain=4070 acc_eq=25879 acc_eq_ident=350051 acc_down=0 rej=0 since_best=112 mean_cand=2990.7 mean_open=1.19
+PACKPROGRESS elapsed=110.6 attempts=385000 m=65342 best=65342 T=0.0883 acc_gain=4082 acc_eq=26085 acc_eq_ident=354833 acc_down=0 rej=0 since_best=899 mean_cand=2991.8 mean_open=1.18
+PACKPROGRESS elapsed=112.1 attempts=390000 m=65357 best=65357 T=0.0867 acc_gain=4096 acc_eq=26283 acc_eq_ident=359621 acc_down=0 rej=0 since_best=30 mean_cand=2992.8 mean_open=1.18
+PACKPROGRESS elapsed=113.6 attempts=395000 m=65366 best=65366 T=0.0852 acc_gain=4105 acc_eq=26484 acc_eq_ident=364411 acc_down=0 rej=0 since_best=129 mean_cand=2993.9 mean_open=1.18
+PACKPROGRESS elapsed=115.0 attempts=400000 m=65375 best=65375 T=0.0837 acc_gain=4114 acc_eq=26705 acc_eq_ident=369181 acc_down=0 rej=0 since_best=940 mean_cand=2995.0 mean_open=1.18
+PACKPROGRESS elapsed=116.4 attempts=405000 m=65384 best=65384 T=0.0822 acc_gain=4123 acc_eq=26920 acc_eq_ident=373957 acc_down=0 rej=0 since_best=811 mean_cand=2996.0 mean_open=1.18
+PACKPROGRESS elapsed=117.9 attempts=410000 m=65398 best=65398 T=0.0807 acc_gain=4136 acc_eq=27135 acc_eq_ident=378729 acc_down=0 rej=0 since_best=479 mean_cand=2997.1 mean_open=1.18
+PACKPROGRESS elapsed=119.4 attempts=415000 m=65406 best=65406 T=0.0793 acc_gain=4144 acc_eq=27332 acc_eq_ident=383524 acc_down=0 rej=0 since_best=171 mean_cand=2998.1 mean_open=1.18
+PACKPROGRESS elapsed=120.8 attempts=420000 m=65421 best=65421 T=0.0779 acc_gain=4156 acc_eq=27558 acc_eq_ident=388286 acc_down=0 rej=0 since_best=648 mean_cand=2999.2 mean_open=1.18
+PACKPROGRESS elapsed=122.4 attempts=425000 m=65429 best=65429 T=0.0765 acc_gain=4163 acc_eq=27746 acc_eq_ident=393091 acc_down=0 rej=0 since_best=89 mean_cand=3000.2 mean_open=1.18
+PACKPROGRESS elapsed=123.8 attempts=430000 m=65440 best=65440 T=0.0752 acc_gain=4174 acc_eq=27967 acc_eq_ident=397859 acc_down=0 rej=0 since_best=373 mean_cand=3001.1 mean_open=1.18
+PACKPROGRESS elapsed=125.2 attempts=435000 m=65445 best=65445 T=0.0738 acc_gain=4179 acc_eq=28192 acc_eq_ident=402629 acc_down=0 rej=0 since_best=823 mean_cand=3002.1 mean_open=1.17
+PACKPROGRESS elapsed=126.7 attempts=440000 m=65460 best=65460 T=0.0725 acc_gain=4193 acc_eq=28394 acc_eq_ident=407413 acc_down=0 rej=0 since_best=351 mean_cand=3003.1 mean_open=1.17
+PACKPROGRESS elapsed=128.2 attempts=445000 m=65469 best=65469 T=0.0712 acc_gain=4202 acc_eq=28609 acc_eq_ident=412189 acc_down=0 rej=0 since_best=898 mean_cand=3004.1 mean_open=1.17
+PACKPROGRESS elapsed=129.6 attempts=450000 m=65478 best=65478 T=0.0700 acc_gain=4211 acc_eq=28811 acc_eq_ident=416978 acc_down=0 rej=0 since_best=312 mean_cand=3005.0 mean_open=1.17
+PACKPROGRESS elapsed=130.9 attempts=455000 m=65489 best=65489 T=0.0687 acc_gain=4220 acc_eq=29021 acc_eq_ident=421759 acc_down=0 rej=0 since_best=100 mean_cand=3005.9 mean_open=1.17
+PACKPROGRESS elapsed=132.3 attempts=460000 m=65499 best=65499 T=0.0675 acc_gain=4230 acc_eq=29230 acc_eq_ident=426540 acc_down=0 rej=0 since_best=1082 mean_cand=3006.9 mean_open=1.17
+PACKPROGRESS elapsed=133.7 attempts=465000 m=65506 best=65506 T=0.0663 acc_gain=4237 acc_eq=29442 acc_eq_ident=431321 acc_down=0 rej=0 since_best=43 mean_cand=3007.8 mean_open=1.17
+PACKPROGRESS elapsed=135.3 attempts=470000 m=65517 best=65517 T=0.0651 acc_gain=4248 acc_eq=29623 acc_eq_ident=436129 acc_down=0 rej=0 since_best=154 mean_cand=3008.7 mean_open=1.17
+PACKPROGRESS elapsed=136.8 attempts=475000 m=65527 best=65527 T=0.0640 acc_gain=4258 acc_eq=29856 acc_eq_ident=440886 acc_down=0 rej=0 since_best=353 mean_cand=3009.6 mean_open=1.17
+PACKPROGRESS elapsed=138.3 attempts=480000 m=65538 best=65538 T=0.0628 acc_gain=4269 acc_eq=30033 acc_eq_ident=445698 acc_down=0 rej=0 since_best=135 mean_cand=3010.5 mean_open=1.17
+PACKPROGRESS elapsed=139.8 attempts=485000 m=65547 best=65547 T=0.0617 acc_gain=4278 acc_eq=30240 acc_eq_ident=450482 acc_down=0 rej=0 since_best=106 mean_cand=3011.3 mean_open=1.17
+PACKPROGRESS elapsed=141.2 attempts=490000 m=65557 best=65557 T=0.0606 acc_gain=4288 acc_eq=30425 acc_eq_ident=455287 acc_down=0 rej=0 since_best=19 mean_cand=3012.2 mean_open=1.17
+PACKPROGRESS elapsed=142.8 attempts=495000 m=65565 best=65565 T=0.0596 acc_gain=4294 acc_eq=30631 acc_eq_ident=460075 acc_down=0 rej=0 since_best=537 mean_cand=3013.0 mean_open=1.16
+PACKPROGRESS elapsed=144.3 attempts=500000 m=65572 best=65572 T=0.0585 acc_gain=4301 acc_eq=30810 acc_eq_ident=464889 acc_down=0 rej=0 since_best=168 mean_cand=3013.9 mean_open=1.16
+PACKPROGRESS elapsed=145.8 attempts=505000 m=65581 best=65581 T=0.0575 acc_gain=4309 acc_eq=30994 acc_eq_ident=469697 acc_down=0 rej=0 since_best=281 mean_cand=3014.7 mean_open=1.16
+PACKPROGRESS elapsed=147.2 attempts=510000 m=65595 best=65595 T=0.0564 acc_gain=4323 acc_eq=31169 acc_eq_ident=474508 acc_down=0 rej=0 since_best=57 mean_cand=3015.5 mean_open=1.16
+PACKPROGRESS elapsed=148.8 attempts=515000 m=65610 best=65610 T=0.0554 acc_gain=4338 acc_eq=31350 acc_eq_ident=479312 acc_down=0 rej=0 since_best=278 mean_cand=3016.3 mean_open=1.16
+PACKPROGRESS elapsed=150.3 attempts=520000 m=65618 best=65618 T=0.0545 acc_gain=4346 acc_eq=31545 acc_eq_ident=484109 acc_down=0 rej=0 since_best=2674 mean_cand=3017.2 mean_open=1.16
+PACKPROGRESS elapsed=151.9 attempts=525000 m=65627 best=65627 T=0.0535 acc_gain=4354 acc_eq=31741 acc_eq_ident=488905 acc_down=0 rej=0 since_best=52 mean_cand=3018.0 mean_open=1.16
+PACKPROGRESS elapsed=153.3 attempts=530000 m=65635 best=65635 T=0.0525 acc_gain=4362 acc_eq=31894 acc_eq_ident=493744 acc_down=0 rej=0 since_best=357 mean_cand=3018.8 mean_open=1.16
+PACKPROGRESS elapsed=154.8 attempts=535000 m=65645 best=65645 T=0.0516 acc_gain=4372 acc_eq=32066 acc_eq_ident=498562 acc_down=0 rej=0 since_best=301 mean_cand=3019.5 mean_open=1.16
+PACKPROGRESS elapsed=156.3 attempts=540000 m=65653 best=65653 T=0.0507 acc_gain=4379 acc_eq=32241 acc_eq_ident=503380 acc_down=0 rej=0 since_best=567 mean_cand=3020.4 mean_open=1.16
+PACKPROGRESS elapsed=157.7 attempts=545000 m=65664 best=65664 T=0.0498 acc_gain=4390 acc_eq=32418 acc_eq_ident=508192 acc_down=0 rej=0 since_best=153 mean_cand=3021.1 mean_open=1.16
+PACKPROGRESS elapsed=159.1 attempts=550000 m=65669 best=65669 T=0.0489 acc_gain=4394 acc_eq=32595 acc_eq_ident=513011 acc_down=0 rej=0 since_best=731 mean_cand=3021.9 mean_open=1.16
+PACKPROGRESS elapsed=160.6 attempts=555000 m=65677 best=65677 T=0.0481 acc_gain=4402 acc_eq=32780 acc_eq_ident=517818 acc_down=0 rej=0 since_best=455 mean_cand=3022.7 mean_open=1.16
+PACKPROGRESS elapsed=162.0 attempts=560000 m=65682 best=65682 T=0.0472 acc_gain=4407 acc_eq=32950 acc_eq_ident=522643 acc_down=0 rej=0 since_best=606 mean_cand=3023.5 mean_open=1.16
+PACKPROGRESS elapsed=163.5 attempts=565000 m=65686 best=65686 T=0.0464 acc_gain=4411 acc_eq=33149 acc_eq_ident=527440 acc_down=0 rej=0 since_best=3176 mean_cand=3024.2 mean_open=1.15
+PACKPROGRESS elapsed=164.9 attempts=570000 m=65695 best=65695 T=0.0455 acc_gain=4419 acc_eq=33319 acc_eq_ident=532262 acc_down=0 rej=0 since_best=798 mean_cand=3025.0 mean_open=1.15
+PACKPROGRESS elapsed=166.3 attempts=575000 m=65699 best=65699 T=0.0447 acc_gain=4423 acc_eq=33508 acc_eq_ident=537069 acc_down=0 rej=0 since_best=1445 mean_cand=3025.7 mean_open=1.15
+PACKPROGRESS elapsed=167.7 attempts=580000 m=65704 best=65704 T=0.0439 acc_gain=4428 acc_eq=33706 acc_eq_ident=541866 acc_down=0 rej=0 since_best=1135 mean_cand=3026.4 mean_open=1.15
+PACKPROGRESS elapsed=169.2 attempts=585000 m=65709 best=65709 T=0.0432 acc_gain=4433 acc_eq=33852 acc_eq_ident=546715 acc_down=0 rej=0 since_best=1136 mean_cand=3027.1 mean_open=1.15
+PACKPROGRESS elapsed=170.6 attempts=590000 m=65725 best=65725 T=0.0424 acc_gain=4448 acc_eq=34013 acc_eq_ident=551539 acc_down=0 rej=0 since_best=131 mean_cand=3027.9 mean_open=1.15
+PACKPROGRESS elapsed=172.1 attempts=595000 m=65730 best=65730 T=0.0416 acc_gain=4453 acc_eq=34223 acc_eq_ident=556324 acc_down=0 rej=0 since_best=2249 mean_cand=3028.6 mean_open=1.15
+PACKPROGRESS elapsed=173.5 attempts=600000 m=65738 best=65738 T=0.0409 acc_gain=4461 acc_eq=34402 acc_eq_ident=561137 acc_down=0 rej=0 since_best=648 mean_cand=3029.3 mean_open=1.15
+PACKPROGRESS elapsed=174.9 attempts=605000 m=65744 best=65744 T=0.0402 acc_gain=4467 acc_eq=34574 acc_eq_ident=565959 acc_down=0 rej=0 since_best=184 mean_cand=3030.0 mean_open=1.15
+PACKPROGRESS elapsed=176.3 attempts=610000 m=65751 best=65751 T=0.0395 acc_gain=4474 acc_eq=34722 acc_eq_ident=570804 acc_down=0 rej=0 since_best=365 mean_cand=3030.7 mean_open=1.15
+PACKPROGRESS elapsed=177.9 attempts=615000 m=65762 best=65762 T=0.0388 acc_gain=4485 acc_eq=34883 acc_eq_ident=575632 acc_down=0 rej=0 since_best=462 mean_cand=3031.4 mean_open=1.15
+PACKPROGRESS elapsed=179.3 attempts=620000 m=65768 best=65768 T=0.0381 acc_gain=4490 acc_eq=35052 acc_eq_ident=580458 acc_down=0 rej=0 since_best=196 mean_cand=3032.1 mean_open=1.15
+PACKPROGRESS elapsed=180.8 attempts=625000 m=65775 best=65775 T=0.0374 acc_gain=4497 acc_eq=35205 acc_eq_ident=585298 acc_down=0 rej=0 since_best=556 mean_cand=3032.7 mean_open=1.15
+PACKPROGRESS elapsed=182.2 attempts=630000 m=65778 best=65778 T=0.0367 acc_gain=4500 acc_eq=35381 acc_eq_ident=590119 acc_down=0 rej=0 since_best=2160 mean_cand=3033.4 mean_open=1.15
+PACKPROGRESS elapsed=183.7 attempts=635000 m=65788 best=65788 T=0.0361 acc_gain=4510 acc_eq=35569 acc_eq_ident=594921 acc_down=0 rej=0 since_best=1771 mean_cand=3034.1 mean_open=1.15
+PACKPROGRESS elapsed=185.1 attempts=640000 m=65792 best=65792 T=0.0355 acc_gain=4514 acc_eq=35714 acc_eq_ident=599772 acc_down=0 rej=0 since_best=264 mean_cand=3034.7 mean_open=1.15
+PACKPROGRESS elapsed=186.6 attempts=645000 m=65799 best=65799 T=0.0348 acc_gain=4521 acc_eq=35852 acc_eq_ident=604627 acc_down=0 rej=0 since_best=352 mean_cand=3035.4 mean_open=1.15
+PACKPROGRESS elapsed=188.0 attempts=650000 m=65809 best=65809 T=0.0342 acc_gain=4529 acc_eq=36000 acc_eq_ident=609471 acc_down=0 rej=0 since_best=900 mean_cand=3036.0 mean_open=1.14
+PACKPROGRESS elapsed=189.5 attempts=655000 m=65813 best=65813 T=0.0336 acc_gain=4533 acc_eq=36155 acc_eq_ident=614312 acc_down=0 rej=0 since_best=153 mean_cand=3036.7 mean_open=1.14
+PACKPROGRESS elapsed=191.0 attempts=660000 m=65821 best=65821 T=0.0330 acc_gain=4541 acc_eq=36335 acc_eq_ident=619124 acc_down=0 rej=0 since_best=9 mean_cand=3037.4 mean_open=1.14
+PACKPROGRESS elapsed=192.4 attempts=665000 m=65828 best=65828 T=0.0324 acc_gain=4548 acc_eq=36508 acc_eq_ident=623944 acc_down=0 rej=0 since_best=403 mean_cand=3038.0 mean_open=1.14
+PACKPROGRESS elapsed=193.9 attempts=670000 m=65830 best=65830 T=0.0318 acc_gain=4550 acc_eq=36635 acc_eq_ident=628815 acc_down=0 rej=0 since_best=478 mean_cand=3038.7 mean_open=1.14
+PACKPROGRESS elapsed=195.4 attempts=675000 m=65837 best=65837 T=0.0313 acc_gain=4557 acc_eq=36765 acc_eq_ident=633678 acc_down=0 rej=0 since_best=840 mean_cand=3039.3 mean_open=1.14
+PACKPROGRESS elapsed=196.9 attempts=680000 m=65842 best=65842 T=0.0307 acc_gain=4562 acc_eq=36924 acc_eq_ident=638514 acc_down=0 rej=0 since_best=539 mean_cand=3039.9 mean_open=1.14
+PACKPROGRESS elapsed=198.4 attempts=685000 m=65850 best=65850 T=0.0302 acc_gain=4570 acc_eq=37071 acc_eq_ident=643359 acc_down=0 rej=0 since_best=1477 mean_cand=3040.5 mean_open=1.14
+PACKPROGRESS elapsed=199.9 attempts=690000 m=65857 best=65857 T=0.0296 acc_gain=4577 acc_eq=37240 acc_eq_ident=648183 acc_down=0 rej=0 since_best=262 mean_cand=3041.2 mean_open=1.14
+PACKPROGRESS elapsed=201.4 attempts=695000 m=65864 best=65864 T=0.0291 acc_gain=4584 acc_eq=37385 acc_eq_ident=653031 acc_down=0 rej=0 since_best=895 mean_cand=3041.8 mean_open=1.14
+PACKPROGRESS elapsed=202.9 attempts=700000 m=65868 best=65868 T=0.0286 acc_gain=4588 acc_eq=37527 acc_eq_ident=657885 acc_down=0 rej=0 since_best=1329 mean_cand=3042.4 mean_open=1.14
+PACKPROGRESS elapsed=204.4 attempts=705000 m=65874 best=65874 T=0.0281 acc_gain=4594 acc_eq=37672 acc_eq_ident=662734 acc_down=0 rej=0 since_best=1095 mean_cand=3043.0 mean_open=1.14
+PACKPROGRESS elapsed=206.0 attempts=710000 m=65880 best=65880 T=0.0276 acc_gain=4600 acc_eq=37841 acc_eq_ident=667559 acc_down=0 rej=0 since_best=223 mean_cand=3043.5 mean_open=1.14
+PACKPROGRESS elapsed=207.5 attempts=715000 m=65884 best=65884 T=0.0271 acc_gain=4604 acc_eq=38005 acc_eq_ident=672391 acc_down=0 rej=0 since_best=57 mean_cand=3044.1 mean_open=1.14
+PACKPROGRESS elapsed=209.1 attempts=720000 m=65893 best=65893 T=0.0266 acc_gain=4613 acc_eq=38144 acc_eq_ident=677243 acc_down=0 rej=0 since_best=12 mean_cand=3044.7 mean_open=1.14
+PACKPROGRESS elapsed=210.6 attempts=725000 m=65899 best=65899 T=0.0262 acc_gain=4619 acc_eq=38286 acc_eq_ident=682095 acc_down=0 rej=0 since_best=36 mean_cand=3045.3 mean_open=1.14
+PACKPROGRESS elapsed=212.1 attempts=730000 m=65906 best=65906 T=0.0257 acc_gain=4626 acc_eq=38432 acc_eq_ident=686942 acc_down=0 rej=0 since_best=2555 mean_cand=3045.9 mean_open=1.14
+PACKPROGRESS elapsed=213.6 attempts=735000 m=65911 best=65911 T=0.0252 acc_gain=4631 acc_eq=38567 acc_eq_ident=691802 acc_down=0 rej=0 since_best=2158 mean_cand=3046.4 mean_open=1.14
+PACKPROGRESS elapsed=215.2 attempts=740000 m=65912 best=65912 T=0.0248 acc_gain=4632 acc_eq=38706 acc_eq_ident=696662 acc_down=0 rej=0 since_best=3917 mean_cand=3047.0 mean_open=1.14
+PACKPROGRESS elapsed=216.8 attempts=745000 m=65915 best=65915 T=0.0243 acc_gain=4635 acc_eq=38853 acc_eq_ident=701512 acc_down=0 rej=0 since_best=559 mean_cand=3047.6 mean_open=1.14
+PACKPROGRESS elapsed=218.3 attempts=750000 m=65922 best=65922 T=0.0239 acc_gain=4642 acc_eq=38983 acc_eq_ident=706375 acc_down=0 rej=0 since_best=986 mean_cand=3048.1 mean_open=1.13
+PACKPROGRESS elapsed=219.7 attempts=755000 m=65926 best=65926 T=0.0235 acc_gain=4645 acc_eq=39147 acc_eq_ident=711208 acc_down=0 rej=0 since_best=627 mean_cand=3048.7 mean_open=1.13
+PACKPROGRESS elapsed=221.2 attempts=760000 m=65929 best=65929 T=0.0231 acc_gain=4648 acc_eq=39303 acc_eq_ident=716049 acc_down=0 rej=0 since_best=1867 mean_cand=3049.2 mean_open=1.13
+PACKPROGRESS elapsed=222.6 attempts=765000 m=65937 best=65937 T=0.0227 acc_gain=4656 acc_eq=39437 acc_eq_ident=720907 acc_down=0 rej=0 since_best=428 mean_cand=3049.8 mean_open=1.13
+PACKPROGRESS elapsed=224.0 attempts=770000 m=65941 best=65941 T=0.0223 acc_gain=4660 acc_eq=39572 acc_eq_ident=725768 acc_down=0 rej=0 since_best=650 mean_cand=3050.3 mean_open=1.13
+PACKPROGRESS elapsed=225.4 attempts=775000 m=65943 best=65943 T=0.0219 acc_gain=4662 acc_eq=39726 acc_eq_ident=730612 acc_down=0 rej=0 since_best=382 mean_cand=3050.9 mean_open=1.13
+PACKPROGRESS elapsed=226.8 attempts=780000 m=65947 best=65947 T=0.0215 acc_gain=4666 acc_eq=39868 acc_eq_ident=735466 acc_down=0 rej=0 since_best=2232 mean_cand=3051.4 mean_open=1.13
+PACKPROGRESS elapsed=228.2 attempts=785000 m=65951 best=65951 T=0.0211 acc_gain=4670 acc_eq=40007 acc_eq_ident=740323 acc_down=0 rej=0 since_best=581 mean_cand=3051.9 mean_open=1.13
+PACKPROGRESS elapsed=229.6 attempts=790000 m=65961 best=65961 T=0.0207 acc_gain=4680 acc_eq=40153 acc_eq_ident=745167 acc_down=0 rej=0 since_best=2078 mean_cand=3052.4 mean_open=1.13
+PACKPROGRESS elapsed=231.1 attempts=795000 m=65964 best=65964 T=0.0204 acc_gain=4683 acc_eq=40294 acc_eq_ident=750023 acc_down=0 rej=0 since_best=907 mean_cand=3052.9 mean_open=1.13
+PACKPROGRESS elapsed=232.5 attempts=800000 m=65966 best=65966 T=0.0200 acc_gain=4685 acc_eq=40429 acc_eq_ident=754886 acc_down=0 rej=0 since_best=1070 mean_cand=3053.5 mean_open=1.13
+PACKDONE attempts=800000 acc_gain=4685 acc_equal=40429 acc_equal_ident=754886 acc_downhill=0 rejected=0 m_current=65966 best_m=65966 hist_inserted[0..5]=0 795315 4152 474 48 11 (6plus=0) mean_candidates=3053.5 mean_open=1.130 stop=MAX_ITERS(200N) T_end=0.02000 elapsed=232.47
+VERIFY[best_restored] m=65966 deg_min=28 deg_max=37 deg_mean=32.9830 deg_sd=1.2246 max_codegree=1 maxA2=1 pairs_codegree_ge2=0 C4_free=YES
+RESULT best_m=65966 delta_m=5288 best_dbar=32.9830 best_m_over_N32=0.260754 best_dbar_over_sqrtN=0.5215
+RESULT lambda_min_after_est=-10.019377 resid=4.259e-02 steps=80 seconds=0.09
+VERIFY_IS[after] claimed=540 counted=540 internal_edges=0 OK
+RESULT alpha_after_LS=540 alpha_after_over_N34=1.0736 alpha_after_over_N23=2.1430 ls_after_seconds=15.00
+WROTE experiments\subM_mode0_edges_N4000.txt N=4000 m=65966
+RESULT summary initial_m=60678 final_best_m=65966 delta=5288 dbar_before=30.3390 dbar_after=32.9830 deg_before=[25,37] sd=1.5452 deg_after=[28,37] sd=1.2246 alpha_before=575 alpha_after=540 alpha_before_over_N34=1.1432 alpha_after_over_N34=1.0736 alpha_before_over_N23=2.2819 alpha_after_over_N23=2.1430 lambda_before=-9.742650 lambda_after=-10.019377 lambda_ok=1/1 attempts=800000 acc_gain=4685 acc_equal=40429 acc_equal_ident=754886 acc_down=0 rejected=0 stop=MAX_ITERS(200N) T_end=0.02000 packing_seconds=232.47 C4_bad_before=0 C4_bad_after=0 wrote=1 total_program_seconds=263.90
