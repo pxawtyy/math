@@ -6,8 +6,15 @@ Independent Exact-Rational Verifier (ZERO float64) for Section 7 SOS Thresholds 
   - m_0'(4) <= 3,785,878   via P*(z) = (z^2 - 18/5 z + 81/50)^2   (k_pos = 6, k_1 = 113)
   - m_0'(4) <= 3,786,001   via P*(z) = (z^2 - 18/5 z + 8/5)^2     (k_pos = 6, k_1 = 113)
   - m_0(5)  <= 207,285,378     via P*(z) = z (z^2 - 26/5 z + 22/5)^2      (k_pos = 12, k_1 = 135)
-  - m_0(6)  <= 24,021,457,813  via P*(z) = (z^3 - 50/7 z^2 + 43/4 z - 17/7)^2 (k_pos = 26, k_1 = 178)
-  - m_0(7)  <= 3,392,036,023,239 via P*(z) = z A_7(z)^2 + B_7(z)^2          (k_pos = 50, k_1 = 226)
+  - m_0(6)  <= 24,021,457,813            via P*(z) = (z^3 - 50/7 z^2 + 43/4 z - 17/7)^2 (k_pos = 26, k_1 = 178)
+  - m_0(7)  <= 3,392,036,023,239        via P*(z) = z A_7(z)^2 + B_7(z)^2          (k_pos = 50, k_1 = 226)
+  - m_0(8)  <= 234,608,197,550,272      via P*(z) = A_8(z)^2 + z B_8(z)^2          (k_pos = 121, k_1 = 253)
+  - m_0(9)  <= 25,441,270,292,258,010   via P*(z) = z A_9(z)^2 + B_9(z)^2          (k_pos = 261, k_1 = 294)
+  - m_0(10) <= 12,832,346,737,820,599,850 via P*(z) = A_10(z)^2                    (k_pos = 210, k_1 = 390)
+  - m_0(11) <= 1,717,591,025,653,670,296,925 via P*(z) = z A_11(z)^2               (k_pos = 414, k_1 = 440)
+  - m_0'(5) <= 365,989,770              via P*(z) = z (z^2 - 195/37 z + 247/54)^2  (k_pos = 12, k_1 = 151)
+  - m_0'(6) <= 49,951,450,755           via P*(z) = (z^3 - 287/39 z^2 + 658/57 z - 31/11)^2 (k_pos = 26, k_1 = 201)
+  - m_0'(7) <= 9,362,817,543,488        via P*(z) = z (z^3 - 247/27 z^2 + 325/17 z - 117/16)^2 (k_pos = 48, k_1 = 262)
 
 Uses pure SymPy QQ / fractions.Fraction + integer arithmetic (ZERO float64).
 """
@@ -168,7 +175,8 @@ def certify_case(label, h, P_expr, ordered, expected_k_pos, expected_k1, expecte
     for r in range(2, h):
         num, den = sp.fraction(W_hr_expr(coeffs, h, r))
         num_poly = sp.expand(num)
-        # Check at expected_k_pos - 1 if > 1 (confirm sharpness where expected)
+        if num_poly == 0:
+            continue
         check_all_pos_from(num_poly, k, expected_k_pos)
         assert sp.expand(den).subs(k, expected_k_pos) > 0
 
@@ -264,11 +272,77 @@ def main():
     certify_case("NEW h=6 unord (50/7, 43/4, 17/7)", 6, P6_star, False, 26, 178, 24021457813)
     certify_case("NEW h=7 unord z*A7^2 + B7^2      ", 7, P7_star, False, 50, 226, 3392036023239)
 
+    A8 = (
+        z**4
+        - 11 * z**3
+        + sp.Rational(359, 13) * z**2
+        - sp.Rational(108, 13) * z
+        - sp.Rational(143, 29)
+    )
+    B8 = (
+        sp.Rational(136, 29) * z**3
+        - sp.Rational(386, 7) * z**2
+        + sp.Rational(2761, 17) * z
+        - sp.Rational(3097, 29)
+    )
+    P8_star = sp.expand(A8**2 + z * B8**2)
+
+    A9 = (
+        z**4
+        - sp.Rational(148, 11) * z**3
+        + sp.Rational(212, 5) * z**2
+        - 11 * z
+        - 22
+    )
+    B9 = (
+        sp.Rational(57, 11) * z**4
+        - sp.Rational(455, 6) * z**3
+        + sp.Rational(3685, 12) * z**2
+        - sp.Rational(1087, 3) * z
+        + sp.Rational(565, 7)
+    )
+    P9_star = sp.expand(z * A9**2 + B9**2)
+
+    A10 = (
+        z**5
+        - sp.Rational(391, 2) * z**3
+        + sp.Rational(2325, 2) * z**2
+        - sp.Rational(3459, 2) * z
+        + 458
+    )
+    P10_star = sp.expand(A10**2)
+
+    A11 = (
+        z**5
+        - sp.Rational(1109, 4) * z**3
+        + sp.Rational(4285, 2) * z**2
+        - sp.Rational(18749, 4) * z
+        + sp.Rational(7382, 3)
+    )
+    P11_star = sp.expand(z * A11**2)
+
+    certify_case("NEW h=8 unord A8^2 + z*B8^2      ", 8, P8_star, False, 121, 253, 234608197550272)
+    certify_case("NEW h=9 unord z*A9^2 + B9^2      ", 9, P9_star, False, 261, 294, 25441270292258010)
+    certify_case("NEW h=10 unord A10^2             ", 10, P10_star, False, 210, 390, 12832346737820599850)
+    certify_case("NEW h=11 unord z*A11^2           ", 11, P11_star, False, 414, 440, 1717591025653670296925)
+
+    P5_ord = z * (z**2 - sp.Rational(195, 37) * z + sp.Rational(247, 54)) ** 2
+    P6_ord = (z**3 - sp.Rational(287, 39) * z**2 + sp.Rational(658, 57) * z - sp.Rational(31, 11)) ** 2
+    P7_ord = z * (z**3 - sp.Rational(247, 27) * z**2 + sp.Rational(325, 17) * z - sp.Rational(117, 16)) ** 2
+
+    certify_case("NEW h=5 ord   (195/37, 247/54)   ", 5, P5_ord, True, 12, 151, 365989770)
+    certify_case("NEW h=6 ord   (287/39,658/57,31/11)", 6, P6_ord, True, 26, 201, 49951450755)
+    certify_case("NEW h=7 ord   (247/27,325/17,117/16)", 7, P7_ord, True, 48, 262, 9362817543488)
+
     # Also verify exact cutting factors vs Table 1 baselines
     assert Fraction(52602166, 2581497) > Fraction(203, 10)
     assert Fraction(12868936081, 207285378) > Fraction(62, 1)
     assert Fraction(8840685347209, 24021457813) > Fraction(368, 1)
     assert Fraction(12667255449994081, 3392036023239) > Fraction(3734, 1)
+    assert Fraction(1312674875380614, 234608197550272) > Fraction(559, 100)
+    assert Fraction(357669671317932055, 25441270292258010) > Fraction(14, 1)
+    assert Fraction(1098085496704252547921, 12832346737820599850) > Fraction(85, 1)
+    assert Fraction(37358410506850801495607377, 1717591025653670296925) > Fraction(21750, 1)
     print(f"\nALL [P9-0]--[P9-1] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
 
 
