@@ -1,5 +1,5 @@
-START subL_2for1 input=.local/Erdos159/experiments/subK_edges_N8000.txt output=.local/Erdos159/experiments/subL_edges_N8000.txt swap_seconds=300.0 seed=20261210 ls_before=20.0 ls_after=60.0 equal_pct=5 repair_tries=1 deprioritize_removed=1 near_pct=50
-LOADED input=.local/Erdos159/experiments/subK_edges_N8000.txt N=8000 m_header=156977 m_read=156977
+START subL_2for1 input=Erdos159/experiments/subL/data/subK_edges_N8000.txt output=Erdos159/experiments/subL/data/subL_edges_N8000.txt swap_seconds=300.0 seed=20261210 ls_before=20.0 ls_after=60.0 equal_pct=5 repair_tries=1 deprioritize_removed=1 near_pct=50
+LOADED input=Erdos159/experiments/subL/data/subK_edges_N8000.txt N=8000 m_header=156977 m_read=156977
 NOTE expected_subK_m=156977 (from task statement)
 N=8000 N^(3/4)=845.8970 N^(3/2)=715541.75
 VERIFY[initial] m=156977 deg_min=33 deg_max=45 deg_mean=39.2443 deg_sd=1.6517 max_codegree=1 pairs_codegree_ge2=0 C4_free=YES
@@ -40,5 +40,5 @@ VERIFY[after_swaps] m=161190 deg_min=35 deg_max=46 deg_mean=40.2975 deg_sd=1.611
 RESULT final_m=161190 delta_m=4213 final_m_over_N32=0.225270 swap_seconds=300.01 attempts=14926 accepted_strict=3201 accepted_equal=341
 VERIFY_IS[after] claimed=955 counted=955 internal_edges=0 OK
 RESULT alpha_after_LS=955 alpha_after_over_N34=1.1290 ls_after_seconds=60.00
-WROTE .local/Erdos159/experiments/subL_edges_N8000.txt N=8000 m=161190
+WROTE Erdos159/experiments/subL/data/subL_edges_N8000.txt N=8000 m=161190
 RESULT summary input_found=1 initial_m=156977 final_m=161190 delta=4213 alpha_before=974 alpha_after=955 alpha_before_over_N34=1.1514 alpha_after_over_N34=1.1290 C4_bad_before=0 C4_bad_after=0 wrote_improved_dump=1 total_program_seconds=381.86

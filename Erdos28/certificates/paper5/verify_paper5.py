@@ -34,7 +34,7 @@ import os
 
 
 # ---------------------------------------------------------------------------
-# Self-contained finite field F_{p^d} (previously imported from .local/)
+# Self-contained finite field F_{p^d}
 # ---------------------------------------------------------------------------
 class GF:
     def __init__(self, p, d):

@@ -16,7 +16,7 @@ All Lean builds and checks must run on the GCP VM `leancompiler`
 gcloud compute instances start leancompiler --zone=us-central1-f
 
 # 2. Refresh the SSH alias IP and upload the working tree
-#    (exclude .git, .lake, .local; keep .lake/packages on the VM)
+#    (exclude .git, .lake, and ignored scratch directories; keep .lake/packages on the VM)
 $ip = gcloud compute instances list --filter="name=leancompiler" --format="value(networkInterfaces[0].accessConfigs[0].natIP)"
 (Get-Content -Raw "$env:USERPROFILE\.ssh\config") -replace 'HostName .*', "HostName $ip" | Set-Content "$env:USERPROFILE\.ssh\config" -Encoding ascii
 
@@ -28,15 +28,12 @@ gcloud compute instances stop leancompiler --zone=us-central1-f
 ```
 
 Keep the VM's persistent `.lake/packages` (Mathlib cache). A clean rebuild only
-needs `rm -rf ~/math/.lake/build` on the VM. The existing local `mutagen` recipe
-is in `.local/Erdos159/notes/05-vm-workflow.md`, but note that its old session
-ignores `Cerny/`, `Erdos28/`, `Erdos41/`, and `Erdos128/`; those directories
-must be synced when compiling the full monorepo.
+needs `rm -rf ~/math/.lake/build` on the VM.
 
 ## Repository hygiene
 
-- `.local/` is a git-ignored scratch workspace. Do not commit it.
-- Build logs (`*.log`, `__pycache__/`) are ignored local artifacts; keep them
-  under `.local/` or remove them rather than leaving clutter in the tree.
+- The git-ignored scratch workspace must never be committed.
+- Build logs (`*.log`, `__pycache__/`) are ignored local artifacts; remove them
+  rather than leaving clutter in the tree.
 - Do not move Lean source files casually: module paths are coupled to the
   `lean_lib` roots in `lakefile.toml`.

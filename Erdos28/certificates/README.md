@@ -110,9 +110,8 @@ imports inside this directory):
 
 Note: `verify_paper5_prime_power_moments.py` and
 `verify_paper5_reduced_observation.py` import
-`verify_paper5_generic_irregular_holes`, which is not tracked in this
-repository (pre-existing issue; it exists only in the local scratch workspace).
-All other sibling imports resolve inside this directory: `free2A_scan3.py` →
+`verify_paper5_generic_irregular_holes`, which is tracked alongside them in
+this directory. All sibling imports resolve inside this directory: `free2A_scan3.py` →
 `verify_paper5.py`, `free2A_scan4.py` → `free2A_scan3.py`,
 `verify_paper5_extra.py` → `verify_paper5.py`, `verify_m16_forward.py` →
 `verify_paper5_m16.py`, `verify_paper5_m10_orbit.py` →

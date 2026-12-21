@@ -14,16 +14,16 @@ Compiler (checked with `gcc --version`):
   gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0
 Build:
   gcc -O3 -std=c11 -Wall -Wextra -o subM_dense.exe subM_dense.c -lm   (clean, no warnings)
-External LS build (subE_is_search.c from .local/Erdos159/experiments/, unmodified):
+External LS build (Erdos159/experiments/subM/src/subE_is_search.c, unmodified):
   gcc -O2 -std=gnu11 -Wall -Wextra -o subM_subE.exe subE_is_search.c -lm
-Input graphs (in this repo they live in .local/Erdos159/experiments/):
+Input graphs (tracked under Erdos159/experiments/subL/data/):
   subK_edges_N2000.txt  "2000 23445"      subK_edges_N4000.txt  "4000 60678"
 Headline runs (mode 1, seed 20261210; arg order: in out packing_sec seed
 ls_before ls_after max_iters patience lanczos_steps cand_mode):
-  subM_dense.exe .local/Erdos159/experiments/subK_edges_N2000.txt \
-    experiments/subM_edges_N2000.txt 360 20261210 30 30 0 5000 150 1
-  subM_dense.exe .local/Erdos159/experiments/subK_edges_N4000.txt \
-    experiments/subM_edges_N4000.txt 360 20261210 30 30 0 5000 150 1
+  subM_dense.exe Erdos159/experiments/subL/data/subK_edges_N2000.txt \
+    Erdos159/experiments/subM/data/subM_edges_N2000.txt 360 20261210 30 30 0 5000 150 1
+  subM_dense.exe Erdos159/experiments/subL/data/subK_edges_N4000.txt \
+    Erdos159/experiments/subM/data/subM_edges_N4000.txt 360 20261210 30 30 0 5000 150 1
 Logs: subM_log_N2000.txt / subM_log_N4000.txt (verbatim stdout).
 External subE (30s each, seed 20261210, run on before AND after graphs):
   logs subM_subE_log_{before,after}_N{2000,4000}.txt;

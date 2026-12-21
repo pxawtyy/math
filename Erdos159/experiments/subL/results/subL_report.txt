@@ -9,15 +9,14 @@ Compiler (checked with `gcc --version`):
   gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0
 Build:
   gcc -O3 -std=c11 -Wall -Wextra -o subL_2for1.exe subL_2for1.c -lm
-External LS build (subE_is_search.c, unmodified):
+External LS build (Erdos159/experiments/subM/src/subE_is_search.c, unmodified):
   gcc -O2 -std=gnu11 -Wall -Wextra -o subE_is_search.exe subE_is_search.c -lm
-Source: experiments/subL_2for1.c  (this folder: .local/Erdos159/experiments/;
-        a mirror copy is also at repo-root experiments/)
+Source: Erdos159/experiments/subL/src/subL_2for1.c
 Final run (from repo root; arg order: input output swap_sec seed
 ls_before_sec ls_after_sec equal_pct repair_tries deprioritize_removed near_pct):
-  .local/Erdos159/experiments/subL_2for1.exe \
-    .local/Erdos159/experiments/subK_edges_N8000.txt \
-    .local/Erdos159/experiments/subL_edges_N8000.txt \
+  Erdos159/experiments/subL/src/subL_2for1.exe \
+    Erdos159/experiments/subL/data/subK_edges_N8000.txt \
+    Erdos159/experiments/subL/data/subL_edges_N8000.txt \
     300 20261210 20 60 5 1 1 50
 Full log: subL_run_log.txt.  External subE logs: subL_subE_log_before.txt /
 subL_subE_log_after.txt; saved subE best sets: subL_best_subE_before.txt (958),
@@ -37,7 +36,7 @@ HEADLINE RESULT
 --------------------------------------------------------------------------------
 INPUT VERIFICATION (step 1)
 --------------------------------------------------------------------------------
-Loaded .local/Erdos159/experiments/subK_edges_N8000.txt: header "8000 156977",
+Loaded Erdos159/experiments/subL/data/subK_edges_N8000.txt: header "8000 156977",
 m_read=156977 (exactly the expected 156977).  Degrees: min 33, max 45,
 mean 39.2443, sd 1.6517 (matches subK_report.txt).  C4 verification (exact,
 both endpoints of the experiment): enumerate every neighbour-pair {a,b} of
