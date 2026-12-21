@@ -5,7 +5,9 @@ Independent Exact-Rational Verifier (ZERO float64) for Section 7 SOS Thresholds 
   - m_0(4)  <= 2,583,207   via P*(z) = (z^2 - 18/5 z + 8/5)^2     (k_pos = 6, k_1 = 103)
   - m_0'(4) <= 3,785,878   via P*(z) = (z^2 - 18/5 z + 81/50)^2   (k_pos = 6, k_1 = 113)
   - m_0'(4) <= 3,786,001   via P*(z) = (z^2 - 18/5 z + 8/5)^2     (k_pos = 6, k_1 = 113)
-  - m_0(5)  <= 207,285,378 via P*(z) = z (z^2 - 26/5 z + 22/5)^2  (k_pos = 12, k_1 = 135)
+  - m_0(5)  <= 207,285,378     via P*(z) = z (z^2 - 26/5 z + 22/5)^2      (k_pos = 12, k_1 = 135)
+  - m_0(6)  <= 24,021,457,813  via P*(z) = (z^3 - 50/7 z^2 + 43/4 z - 17/7)^2 (k_pos = 26, k_1 = 178)
+  - m_0(7)  <= 3,392,036,023,239 via P*(z) = z A_7(z)^2 + B_7(z)^2          (k_pos = 50, k_1 = 226)
 
 Uses pure SymPy QQ / fractions.Fraction + integer arithmetic (ZERO float64).
 """
@@ -240,9 +242,33 @@ def main():
     certify_case("NEW h=4 ord   (18/5, 8/5)    ", 4, (z**2 - sp.Rational(18, 5)*z + sp.Rational(8, 5))**2, True, 6, 113, 3786001)
     certify_case("NEW h=5 unord (26/5, 22/5)   ", 5, z * (z**2 - sp.Rational(26, 5)*z + sp.Rational(22, 5))**2, False, 12, 135, 207285378)
 
+    P6_star = (
+        z**3
+        - sp.Rational(50, 7) * z**2
+        + sp.Rational(43, 4) * z
+        - sp.Rational(17, 7)
+    ) ** 2
+    A7 = (
+        z**3
+        - sp.Rational(53, 6) * z**2
+        + sp.Rational(35, 2) * z
+        - sp.Rational(29, 5)
+    )
+    B7 = (
+        sp.Rational(21, 5) * z**3
+        - sp.Rational(187, 5) * z**2
+        + 74 * z
+        - sp.Rational(122, 5)
+    )
+    P7_star = sp.expand(z * A7**2 + B7**2)
+    certify_case("NEW h=6 unord (50/7, 43/4, 17/7)", 6, P6_star, False, 26, 178, 24021457813)
+    certify_case("NEW h=7 unord z*A7^2 + B7^2      ", 7, P7_star, False, 50, 226, 3392036023239)
+
     # Also verify exact cutting factors vs Table 1 baselines
     assert Fraction(52602166, 2581497) > Fraction(203, 10)
     assert Fraction(12868936081, 207285378) > Fraction(62, 1)
+    assert Fraction(8840685347209, 24021457813) > Fraction(368, 1)
+    assert Fraction(12667255449994081, 3392036023239) > Fraction(3734, 1)
     print(f"\nALL [P9-0]--[P9-1] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
 
 

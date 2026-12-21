@@ -86,7 +86,7 @@ Let $h\ge 3$ and set
 \]
 \begin{enumerate}[label=\textup{(\roman*)}]
   \item For every $h\ge 3$ and every $\delta>0$, there exists $m_0(h,\delta)$ such that if $|G|\ge m_0(h,\delta)$ and $A\subseteq G$ has exceptional set $E:=\{n\in G: R_{h,A}(n)=0\}$ satisfying $|E|/|G|\le p_0^*(h)-\delta$, then $\max_{n\in G} R_{h,A}(n)\ge 4$. Note that $p_0^*(3)=2/27\approx 7.41\%$, $p_0^*(4)=71/432\approx 16.44\%$, $p_0^*(5)=239/1200\approx 19.92\%$, and $p_0^*(h)\to 1/4$ as $h\to\infty$.
-  \item In particular, $R_h(G)\ge 4$ for every finite abelian group $G$ with $|G|\ge m_0(h)$. Effective certified thresholds from the direct Laguerre criterion are $m_0(4)=52{,}602{,}166$, $m_0(5)=12{,}868{,}936{,}081$, $m_0(6)=8{,}840{,}685{,}347{,}209$, and $m_0(7)=12{,}667{,}255{,}449{,}994{,}081$ (and $m_0(3)=142{,}587$ by Theorem~\ref{thm:sharp3}); these are sharpened by factors of $20\times$--$2{,}300\times$ in Theorem~\ref{thm:exact_qh_thresholds} (e.g.\ $m_0(4)\le 2{,}581{,}497$ and $m_0(5)\le 207{,}285{,}378$).
+  \item In particular, $R_h(G)\ge 4$ for every finite abelian group $G$ with $|G|\ge m_0(h)$. Effective certified thresholds from the direct Laguerre criterion are $m_0(4)=52{,}602{,}166$, $m_0(5)=12{,}868{,}936{,}081$, $m_0(6)=8{,}840{,}685{,}347{,}209$, and $m_0(7)=12{,}667{,}255{,}449{,}994{,}081$ (and $m_0(3)=142{,}587$ by Theorem~\ref{thm:sharp3}); these are sharpened by factors of $20\times$--$3{,}734\times$ in Theorem~\ref{thm:exact_qh_thresholds} (e.g.\ $m_0(4)\le 2{,}581{,}497$, $m_0(5)\le 207{,}285{,}378$, $m_0(6)\le 24{,}021{,}457{,}813$, and $m_0(7)\le 3{,}392{,}036{,}023{,}239$).
 \end{enumerate}
 \end{corollary}
 
@@ -119,7 +119,7 @@ $7$ & $34/35$ & $673$ & $12{,}667{,}255{,}449{,}994{,}081$ & $866/3675\ (23.56\%
 \end{tabular}}
 \end{table}
 
-For $h=3$, Theorem~\ref{thm:sharp3} sharpens the threshold in Table~\ref{tab:thresholds} from $1{,}235{,}781$ to $142{,}587$; for $h\ge 4$, the exact quadratic and rational SOS refinement in Theorem~\ref{thm:exact_qh_thresholds} reduces Table~\ref{tab:thresholds} to $m_0(4)\le 2{,}581{,}497$, $m_0(5)\le 207{,}285{,}378$, $m_0(6)\le 31{,}014{,}580{,}159$, and $m_0(7)\le 5{,}469{,}220{,}187{,}483$.
+For $h=3$, Theorem~\ref{thm:sharp3} sharpens the threshold in Table~\ref{tab:thresholds} from $1{,}235{,}781$ to $142{,}587$; for $h\ge 4$, the exact quadratic and rational SOS refinement in Theorem~\ref{thm:exact_qh_thresholds} reduces Table~\ref{tab:thresholds} to $m_0(4)\le 2{,}581{,}497$, $m_0(5)\le 207{,}285{,}378$, $m_0(6)\le 24{,}021{,}457{,}813$, and $m_0(7)\le 3{,}392{,}036{,}023{,}239$.
 
 A second, purely combinatorial mechanism controls all orders at once and is valid beyond the finite-group setting.
 
@@ -438,7 +438,7 @@ and $-(\lambda-2)^2+(1-\frac{2}{3}(1+2\Delta_2)^2)\lambda-2p_{2,3}+o(1)\ge 0\imp
 
 We record four elementary analytical sharpenings that unify the unordered and
 ordered effective thresholds for all $h \ge 4$, cutting the Table~1 bounds by
-factors of $18\times$ to $2{,}300\times$ without computer assistance.
+factors of $20\times$ to $3{,}734\times$ without computer assistance.
 
 \begin{lemma}[Universal diagonal gain for all $h \ge 2$]
 \label{lem:univ_diag_gain}
@@ -503,6 +503,31 @@ $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In partic
     m_0(5) \;\le\; 207{,}285{,}378
   \]
   (a $62.1\times$ reduction from $12{,}868{,}936{,}081$).
+  For $h = 6$, replacing $P_6^{\mathrm{Lag}}(z)$ by the exact rational square
+  $P_6^*(z) := (z^3 - \frac{50}{7}z^2 + \frac{43}{4}z - \frac{17}{7})^2$ yields
+  $k_{\mathrm{pos}}(6) = 26$ (with $1 \le k \le 25$ excluded trivially since
+  $\binom{30}{6} = 593{,}775$) and $k_1(6) = 178$ (peak at $k = 177$),
+  certifying in exact rational arithmetic
+  \[
+    m_0(6) \;\le\; 24{,}021{,}457{,}813
+  \]
+  (a $368.0\times$ reduction from $8{,}840{,}685{,}347{,}209$, and $22.55\%$
+  below the Laguerre quadratic bound $31{,}014{,}580{,}159$).
+  For $h = 7$, replacing $P_7^{\mathrm{Lag}}(z)$ by the Markov--Luk\'acs
+  rational SOS polynomial $P_7^*(z) := z A_7(z)^2 + B_7(z)^2$ with
+  \[
+    A_7(z) := z^3 - \tfrac{53}{6}z^2 + \tfrac{35}{2}z - \tfrac{29}{5},
+    \qquad
+    B_7(z) := \tfrac{21}{5}z^3 - \tfrac{187}{5}z^2 + 74z - \tfrac{122}{5},
+  \]
+  yields $k_{\mathrm{pos}}(7) = 50$ (with $1 \le k \le 49$ excluded trivially
+  since $\binom{55}{7} = 202{,}927{,}725$) and $k_1(7) = 226$ (peak at $k = 225$),
+  certifying in exact rational arithmetic
+  \[
+    m_0(7) \;\le\; 3{,}392{,}036{,}023{,}239
+  \]
+  (a $3{,}734.4\times$ reduction from $12{,}667{,}255{,}449{,}994{,}081$, and
+  $37.98\%$ below the Laguerre quadratic bound $5{,}469{,}220{,}187{,}483$).
   Asymptotically, $k_1(h) = \bigl(\frac{3}{2\ln(4/3)} + o(1)\bigr) h^2 \approx 5.21409\,h^2$
   as $h \to \infty$.
 \item[\rm(iii)] \emph{(Effective ordered thresholds for $h \ge 4$, $14\times$ sharpened):}
@@ -534,7 +559,7 @@ $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In partic
   (a $15.4\times$ reduction from $5.84 \times 10^7$). Moreover, the single
   polynomial $(z^2 - \frac{18}{5}z + \frac{8}{5})^2$ simultaneously certifies
   $m_0(4) \le 2{,}583{,}207$ ($k_1 = 103$) and $m_0'(4) \le 3{,}786{,}001$
-  ($k_1^{\mathrm{ord}} = 113$). All five SOS certificates are verified in exact
+  ($k_1^{\mathrm{ord}} = 113$). All seven SOS certificates are verified in exact
   rational arithmetic in \texttt{Erdos28/certificates/paper9/verify\_paper9\_sos\_thresholds.py}.
 \item[\rm(iv)] \emph{($2\times$ sharpening of the asymptotic quasi-$B_{h-1}$ law):}
   Passing directly to the limit $W_{h,r}(k) \to W_{h,r}$ as $k \to \infty$
