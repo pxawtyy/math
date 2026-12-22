@@ -2833,6 +2833,101 @@ Surviving Corner Model & Properties Satisfied & Property Violated \\
 \label{tab:four_corners}
 \end{table}
 
+\subsection{Exact $P_2 + Q^2$ Conservation, Paley-Root Phase Folding, and Expanded Orbital Closure}
+\label{subsec:conservation_paley_orbital}
+
+We record three structural closures verified in pure \texttt{int}, \texttt{Fraction},
+SymPy \texttt{QQ}, and $30$-dps \texttt{mpmath.iv} arithmetic in
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_conservation.py}.
+
+\begin{theorem}[Exact $P_2 + Q^2$ Conservation Law and Flat-Amplitude Exclusion]
+\label{thm:p2q2_conservation}
+Let $m \ge 3$ be odd and let $A \subseteq \Z/m\Z$ ($|A| = k$, $\mu = k^2/m$) satisfy
+$1 \le r_A(n) \le 7$ for all $n \in \Z/m\Z$. Define
+$Q(n) := (r_A(n) - 2)(r_A(n) - 4)(r_A(n) - 6)$,
+$\mathrm{Var}_{\mathrm{flat}} := \frac{k^2(m-k)^2}{m^2(m-1)}$,
+$\Delta V := \mathrm{Var}(r_A) - \mathrm{Var}_{\mathrm{flat}} \ge 0$,
+$N_4^{\mathrm{off}} := \#\{n \notin 2A : r_A(n) = 4\}$, and
+$N_{1,7}^{2A} := \#\{n \in 2A : r_A(n) \in \{1, 7\}\}$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact conservation identity):}
+\begin{equation}\label{eq:p2q2_cons}
+  4 N_4^{\mathrm{off}} + m\,\Delta V
+  \;=\; m(4 - \mu)(\mu - 3) + (2\mu - 3)k - \mu^2 - \mathrm{Var}_{\mathrm{flat}} + 8 N_{1,7}^{2A}.
+\end{equation}
+In particular, if $A$ has flat Fourier amplitude ($\Delta V = 0$), then
+$4 N_4^{\mathrm{off}} \ge m(4 - \mu)(\mu - 3) + (2\mu - 3)k - \mu^2 - \mathrm{Var}_{\mathrm{flat}} > 0$
+for all $\mu \in [3, 4]$ and sufficiently large $m$, ruling out two-valued $\{2, 6\}$
+profiles outside $2A$ with flat spectrum regardless of the Fourier phases $\omega_\xi$.
+\item[\textup{(b)}] \emph{(Pearson identity on $\{2, 4, 6\}$ and coupled ceiling):}
+For any probability measure $(p_2, p_4, p_6)$ on $\{2, 4, 6\}$ with mean $\mu$ and
+variance $V = (6 - \mu)(\mu - 2) - 4 p_4$, the Pearson excess satisfies
+\[
+  \Delta_{\mathrm{bin}}(\mu, p_4)
+  \;:=\; \frac{M_4}{V^2} - 1 - \frac{M_3^2}{V^3}
+  \;=\; \frac{256\,p_2\,p_4\,p_6}{V^3}.
+\]
+Along the conservation locus $4 p_4 = (1 - t)(4 - \mu)(\mu - 3)$,
+$\mu\,\delta_V = t(4 - \mu)(\mu - 3)$ ($t \in [0, 1]$, $\mu \in [3, 4]$), rigorous
+$2$D interval branch-and-bound certifies
+\[
+  \sup_{\mu \in [3, 4],\, t \in [0, 1]} \bigl(\Delta_{\mathrm{bin}}(\mu, p_4) + \delta_V\bigr)
+  \;<\; 0.078 \;<\; C_{\mathrm{PD}} \;\approx\; 0.135136
+\]
+(with numerical peak $\approx 0.07775$ near $(\mu, t) = (3.425, 0)$), while on the
+interior $\mu \in (3, 4)$ the conservation identity prevents $(p_4, \delta_V)$ from
+vanishing simultaneously.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~\textup{(a)}, evaluating $P_2(r) := (r-2)(r-6)$ on $\{1, \dots, 7\}$ gives
+$P_2(r) = -4\cdot\1_{\{r=4\}}$ for $n \notin 2A$ (where $r_A$ is even) and
+$P_2(r) = 5\cdot\1_{\{r\in\{1,7\}\}} - 3\cdot\1_{\{r\in\{3,5\}\}}$ for $n \in 2A$
+(where $r_A$ is odd, $|2A| = k$ since $m$ is odd). Summing over $\Z/m\Z$ yields
+$\sum_n P_2(r_A(n)) = -4 N_4^{\mathrm{off}} + 8 N_{1,7}^{2A} - 3k$. On the other hand,
+$\sum_n (r_A^2 - 8 r_A + 12) = m(\mathrm{Var}(r_A) + \mu^2 - 8\mu + 12) = m\,\mathrm{Var}(r_A) - m(4-\mu)(\mu-3) - k^2$,
+and the exact rational identity
+$k^2 - m\,\mathrm{Var}_{\mathrm{flat}} = 2\mu k - \mu^2 - \mathrm{Var}_{\mathrm{flat}}$
+gives~\eqref{eq:p2q2_cons}. Item~\textup{(b)} follows by solving
+$p_2 + p_4 + p_6 = 1$, $2p_2 + 4p_4 + 6p_6 = \mu$ for $(p_2, p_6)$ and substituting
+into $M_4/V^2 - 1 - M_3^2/V^3$, verified symbolically in SymPy~\texttt{QQ}; the
+global upper bound $< 0.078$ is certified across $12{,}304$ \texttt{mpmath.iv} boxes
+($30$~dps) in \texttt{verify\_barriers\_conservation.py} \texttt{[C3]}.
+\end{proof}
+
+\begin{remark}[Phase-folding elimination of the Paley root and expanded orbital closure]
+\label{rem:paley_folding_orbital}
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Phase-folding identity $S_{2\xi}$):}
+By Parseval, every basis $A \subseteq \Z/m\Z$ with $1 \le r_A \le 7$ obeys
+\[
+  S_{2\xi}(A)
+  \;:=\; \frac{1}{mk}\sum_{\xi=0}^{m-1} \widehat{\1_A}(\xi)^2\,\overline{\widehat{\1_A}(2\xi)}
+  \;=\; \frac{1}{k}\sum_{a \in A} r_A(2a) \;\in\; [1, 7].
+\]
+For the unshuffled Paley root $\omega_\xi = e^{-i\chi(\xi)\pi/4}$ ($p \equiv 3 \pmod 4$
+prime with $\chi(2) = -1$) and flat amplitude at $k = \lfloor\sqrt{7p/2}\rfloor$,
+$S_{2\xi} = \mu - (1 - k/p)^{3/2}\sqrt{k/2}$ drops strictly below $[1, 7]$ by
+$\Omega(\sqrt{k})$ (certified negative already at $p = 307$, $S_{2\xi} \approx -0.0557$,
+and at $p = 1019$, $S_{2\xi} \approx -1.5505$; \texttt{[C5]}). While random sign
+shuffles $\sigma(\xi) \in \{\pm 1\}$ can restore $S_{2\xi} \in [1, 7]$, the exact
+quadratic-support condition $\sum_{n=0}^{m-1} Q(n)^2(1 - \1_{2A}(n)) = 0$ with
+$Q(n)^2 \ge 9\,\1_{2A}(n)$ (verified together with~\eqref{eq:p2q2_cons} and $S_{2\xi}$
+in \texttt{Fraction} on all five witnesses $m \in \{65, 103, 151, 171, 185\}$ in \texttt{[C4]})
+rules out both odd ($\omega_\xi^2 = -i\chi(\xi)$) and even ($\omega_\xi^2 = \chi(\xi) \in \{\pm 1\}$)
+binary Paley phases even under $2\%$--$8\%$ amplitude boosts, violating either
+the $Q^2$ support, the floor $\sum Q^2 \ge 9k$, or the variance/$E_2$ ceiling.
+\item[\textup{(b)}] \emph{(Expanded orbital closure):}
+Alongside the exact integer witnesses $m \in \{65, 103, 151, 171, 185\}$
+(including the explicit order-$6$ witness at $m = 171$, $g = 26$, and
+$m = 185$, $g \in \{11, 14\}$), CP-SAT certifies \texttt{INFEASIBLE} for over $418$
+$\langle g \rangle$-invariant families across $m \in [186, 229]$ (including $96/96$
+families in $[218, 229]$ with $\operatorname{ord}_m(g) \ge 6$, $L \le 42$, and the
+prime modulus $m = 211$ with $\operatorname{ord}_{211}(g) \ge 5$).
+\end{enumerate}
+\end{remark}
+
 \section{Reproducibility}\label{sec:repro}
 
 The verification suite (zero \texttt{float64} in all certified bounds) comprises:
@@ -2841,7 +2936,7 @@ The verification suite (zero \texttt{float64} in all certified bounds) comprises
 \item \texttt{Erdos28/certificates/barriers/verify\_phase\_doubling\_pd.py}: exact rational identities and $30$-dps \texttt{mpmath.iv} enclosures for Theorems~PD1--PD3;
 \item \texttt{Erdos28/certificates/barriers/verify\_clipped\_kurtosis\_iv.py} and \texttt{verify\_clipped\_kurtosis\_2d\_iv.py}: $40$-dps \texttt{mpmath.iv} certification of Theorem~\ref{thm:pd5_universal}{\rm(iii)}, Proposition~\ref{prop:pd6_sharp}{\rm(i)}, Proposition~\ref{prop:hankel_duality_clip}{\rm(ii)}, and Theorem~\ref{thm:l4_phase_dichotomy};
 \item \texttt{Erdos28/certificates/barriers/verify\_barriers\_pd\_extra.py}: $65$-dps Bluestein FFT certification of Barrier~\#15-$\varepsilon$ (Proposition~\ref{prop:barrier15_eps}), Theorems~\ref{thm:pd5_quant_swamp} and~\ref{thm:paley_mellin_jacobi}, Proposition~\ref{prop:bilateral_pinch}, and CP-SAT even-moduli exclusions (\texttt{--cpsat});
-\item \texttt{Erdos28/certificates/barriers/verify\_barriers\_parity\_paley.py}, \texttt{verify\_barriers\_r1\_r10.py}, \texttt{verify\_barriers\_r11\_r18.py}, and \texttt{verify\_barriers\_closure.py}: $55$--$60$-dps \texttt{mpmath.iv}, SymPy \texttt{QQ}, and exact integer certifications for Sections~\ref{sec:parity_paley}--\ref{sec:structural_obstruction_closure} and the $6/6$ CRT C-solver positive audits.
+\item \texttt{Erdos28/certificates/barriers/verify\_barriers\_parity\_paley.py}, \texttt{verify\_barriers\_r1\_r10.py}, \texttt{verify\_barriers\_r11\_r18.py}, \texttt{verify\_barriers\_closure.py}, and \texttt{verify\_barriers\_conservation.py}: $30$--$60$-dps \texttt{mpmath.iv}, SymPy \texttt{QQ}, and exact integer/\texttt{Fraction} certifications for Sections~\ref{sec:parity_paley}--\ref{sec:structural_obstruction_closure} (including Theorem~\ref{thm:p2q2_conservation} and Remark~\ref{rem:paley_folding_orbital}) and the $6/6$ CRT C-solver positive audits.
 \end{itemize}
 
 \section*{AI Declaration}
