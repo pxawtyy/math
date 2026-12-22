@@ -15,6 +15,10 @@ Independent Exact-Rational Verifier (ZERO float64) for Section 7 SOS Thresholds 
   - m_0'(5) <= 365,989,770              via P*(z) = z (z^2 - 195/37 z + 247/54)^2  (k_pos = 12, k_1 = 151)
   - m_0'(6) <= 49,951,450,755           via P*(z) = (z^3 - 287/39 z^2 + 658/57 z - 31/11)^2 (k_pos = 26, k_1 = 201)
   - m_0'(7) <= 9,362,817,543,488        via P*(z) = z (z^3 - 247/27 z^2 + 325/17 z - 117/16)^2 (k_pos = 48, k_1 = 262)
+  - m_0'(8) <= 1,015,933,340,848,310    via P_8*(z)                                (k_pos = 121, k_1 = 303)
+  - m_0'(9) <= 137,283,797,533,844,871  via P_9*(z)                                (k_pos = 261, k_1 = 354)
+  - m_0'(10) <= 86,880,921,094,129,978,195 via P_10*(z)                            (k_pos = 210, k_1 = 472)
+  - m_0'(11) <= 14,500,104,795,047,957,823,947 via P_11*(z)                        (k_pos = 414, k_1 = 534)
 
 Uses pure SymPy QQ / fractions.Fraction + integer arithmetic (ZERO float64).
 """
@@ -333,6 +337,10 @@ def main():
     certify_case("NEW h=5 ord   (195/37, 247/54)   ", 5, P5_ord, True, 12, 151, 365989770)
     certify_case("NEW h=6 ord   (287/39,658/57,31/11)", 6, P6_ord, True, 26, 201, 49951450755)
     certify_case("NEW h=7 ord   (247/27,325/17,117/16)", 7, P7_ord, True, 48, 262, 9362817543488)
+    certify_case("NEW h=8 ord   P8*                  ", 8, P8_star, True, 121, 303, 1015933340848310)
+    certify_case("NEW h=9 ord   P9*                  ", 9, P9_star, True, 261, 354, 137283797533844871)
+    certify_case("NEW h=10 ord  P10*                 ", 10, P10_star, True, 210, 472, 86880921094129978195)
+    certify_case("NEW h=11 ord  P11*                 ", 11, P11_star, True, 414, 534, 14500104795047957823947)
 
     # Also verify exact cutting factors vs Table 1 baselines
     assert Fraction(52602166, 2581497) > Fraction(203, 10)
@@ -343,6 +351,10 @@ def main():
     assert Fraction(357669671317932055, 25441270292258010) > Fraction(14, 1)
     assert Fraction(1098085496704252547921, 12832346737820599850) > Fraction(85, 1)
     assert Fraction(37358410506850801495607377, 1717591025653670296925) > Fraction(21750, 1)
+    assert Fraction(3414002746234274, 1015933340848310) > Fraction(336, 100)
+    assert Fraction(1074607698160084360, 137283797533844871) > Fraction(782, 100)
+    assert Fraction(1098085496704252547921, 86880921094129978195) > Fraction(1263, 100)
+    assert Fraction(37358410506850801495607377, 14500104795047957823947) > Fraction(2576, 1)
     print(f"\nALL [P9-0]--[P9-1] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
 
 
