@@ -433,6 +433,31 @@ if $k=114-v\le 114$ and $m=142{,}587+w$, $Q=v^2(v^2-340v+38543)^2+v^2(1313040+61
 and $-(\lambda-2)^2+(1-\frac{2}{3}(1+2\Delta_2)^2)\lambda-2p_{2,3}+o(1)\ge 0\implies\limsup(1+2\Delta_2)^2\le\tfrac{3}{2}$, i.e., $\limsup\Delta_2\le(\sqrt{6}-2)/4$.
 \end{proof}
 
+\begin{remark}[PDS/SRG moment barrier at $m_0'(3) = 142{,}587$]
+\label{rem:order3_pds_barrier}
+Equality in the Cauchy--Schwarz step $S_3 S_1 = S_2^2$ (with $S_4 = 0$ on the
+residual spectrum of $D := (A - A)\setminus\{0\}$, $|D| = K = k(k-1)$) forces
+the Cayley graph $\mathrm{Cay}(G, D)$ to be a strongly regular graph / partial
+difference set $\mathrm{SRG}(m, K, \lambda, \mu_s)$ with smaller eigenvalue
+$s = -k$. Exact enumeration in
+\texttt{Erdos28/certificates/paper9/verify\_order3\_pds\_barrier.py}
+(zero \texttt{float64}) shows that among all pairs $(m, k)$ with
+$240 \le m \le 142{,}586$, $m \le k^3$, and $k(k-1)(k-2) \le 18m$ surviving
+the ordered inequality of \texttt{verify\_m0\_ord3.py}, there are $22$ integral
+SRG parameter sets ($5$ degenerate $r = 0$ with $m = k^2 \in \{256,\dots,400\}$
+and $17$ non-degenerate $r > 0$). All $22/22$ satisfy both Krein inequalities
+($0$ failures), and all $17/17$ non-degenerate sets satisfy the absolute bound;
+Ma's integrality criterion ($(r-s)\mid m$ and $(r-s)\mid (K-s)$) eliminates
+$14/17$ non-degenerate sets, leaving $(4096, 40)$, $(10935, 45)$, and
+$(27951, 66)$ (the last two for odd $m$). Moreover, the domain-squeeze
+substitution $m' = m - N_{010} - N_{100}$ is already absorbed without loss
+by the pointwise bound $r_3^2 \le 144 R - 108 + 117 d_{21} + 109 d_3$ of
+\texttt{verify\_m0\_ord3.py} (exact equality at $R = 1, d_{21} = d_3 = 0$,
+and difference identically zero when $N_0 = 0$). Thus improving below
+$142{,}587$ requires leaving the moment ring of $D$ (e.g.\ via $2A + A$
+collisions or $\{0,1\}$ anti-concentration of $\mathbf{1}_A$).
+\end{remark}
+
 \section{Universal Diagonal Gain, Sharp Thresholds for $h \ge 4$, and Effective Ordered Bounds}
 \label{sec:sharp_h4_plus}
 

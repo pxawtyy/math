@@ -20,11 +20,11 @@ manuscript directories contain only the LaTeX sources and compiled PDFs.
 | `paper6/` | `papers/paper6/paper6.tex` | 8 | Laplace-SOS, spherical ceiling, degree-6 copositive and spherical-infinity certificates |
 | `paper7/` | `papers/paper7/paper7.tex` | 1 | Effective $R_{624}$ obstruction |
 | `paper8/` | `papers/paper8/paper8.tex` | 1 | Witt-carry rigidity verifier |
-| `paper9/` | `papers/paper9/paper9.tex` | 3 | Rational verifier, 22 SOS thresholds ($h=4\text{--}13$ unord & ord) and order-3 gluing/cubic barriers |
+| `paper9/` | `papers/paper9/paper9.tex` | 4 | Rational verifier, 22 SOS thresholds ($h=4\text{--}13$ unord & ord), order-3 gluing/cubic barriers and PDS/SRG barrier |
 | `paper10/` | `papers/paper10/paper10.tex` | 1 | Sparse free $2A$, de Bruijn and 2-DFAO verifier |
 | `paper11/` | `papers/paper11/paper11.tex` | 6 | Ordered thresholds and asymptotic 1-tiling spectral/unconditional bounds |
-| `paper12/` | `papers/paper12/paper12.tex` | 22 | Regime II, Laguerre excision, $Q_3$ barriers, quartic phase and scale decoupling |
-| `barriers/` | `papers/barriers/barriers.tex` | 9 | Barriers to $R_{2,m} \ge 8$ in $\mathbb{Z}/m\mathbb{Z}$ |
+| `paper12/` | `papers/paper12/paper12.tex` | 23 | Regime II, Laguerre excision, $Q_3$ barriers, quartic phase, scale decoupling and hereditary phase promotion |
+| `barriers/` | `papers/barriers/barriers.tex` | 10 | Barriers to $R_{2,m} \ge 8$ in $\mathbb{Z}/m\mathbb{Z}$ (incl. $P_2+Q^2$ conservation and Paley-root folding) |
 | `bh_finite_records/` | `papers/bh_finite_records/` | 2 | Exact autoconvolution and finite $B_h[g]$ records (compiles embedded C11/OpenMP) |
 | `erdos_fuchs_polya/` | `papers/erdos_fuchs_polya/` | 1 | Sharp quantitative Erdős–Fuchs constants |
 | `just_basis_16473/` | `papers/just_basis_16473/` | 1 | Explicit order-2 basis below $16{,}473$ |
@@ -134,10 +134,10 @@ this directory. All sibling imports resolve inside this directory: `free2A_scan3
 
 `verify_paper8.py`.
 
-### `paper9/` — Paper 9 verifiers (3 files)
+### `paper9/` — Paper 9 verifiers (4 files)
 
 `verify_paper9.py`, `verify_paper9_sos_thresholds.py`,
-`verify_order3_gluing_and_barriers.py`.
+`verify_order3_gluing_and_barriers.py`, `verify_order3_pds_barrier.py`.
 
 ### `paper10/` — Paper 10 verifier (1 file)
 
@@ -149,10 +149,11 @@ this directory. All sibling imports resolve inside this directory: `free2A_scan3
 `verify_tiling_k9_uncond.py`, `verify_tiling_c1_uncond.py`,
 `verify_tiling_zero_reg.py`.
 
-### `paper12/` — Paper 12 verifiers (22 files)
+### `paper12/` — Paper 12 verifiers (23 files)
 
 - Regime II and structural closure: `verify_paper12_r1_r10.py`,
   `verify_paper12_closure.py`, `verify_paper12_kashin_iv.py`,
+  `verify_paper12_hereditary_phases.py`,
   `verify_paper12_cd_ule_resonance.py`, `verify_paper12_cross_scale_a3.py`,
   `verify_laguerre_excision.py`, `verify_laguerre_shift_q2plus.py`,
   `verify_mk_profile_lock_iv.py`, `verify_scale_decoupling.py`,
@@ -165,9 +166,10 @@ this directory. All sibling imports resolve inside this directory: `free2A_scan3
 - Quartic phase and slice/Rademacher identities: `verify_quartic_4wave.py`,
   `verify_quartic_phase.py`, `verify_slice_l4_rademacher.py`
 
-### `barriers/` — Barriers manuscript verifiers (9 files)
+### `barriers/` — Barriers manuscript verifiers (10 files)
 
 `verify_barriers.py`, `verify_barriers_closure.py`,
+`verify_barriers_conservation.py`,
 `verify_barriers_parity_paley.py`, `verify_barriers_pd_extra.py`,
 `verify_barriers_r1_r10.py`, `verify_barriers_r11_r18.py`,
 `verify_clipped_kurtosis_iv.py`, `verify_clipped_kurtosis_2d_iv.py`,
