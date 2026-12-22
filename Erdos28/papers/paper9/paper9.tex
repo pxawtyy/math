@@ -32,7 +32,7 @@
 
 \begin{document}
 \begin{abstract}
-Let $G$ be a finite abelian group of order $m=|G|$ and let $h\ge 3$. For $A\subseteq G$ of size $k=|A|$, denote by $R_{h,A}(n)$ the number of unordered $h$-tuples (multisets) from $A$ summing to $n\in G$, with mean $\lambda_h=\binom{k+h-1}{h}/m$ and second moment $M_2(R_{h,A})=\frac{1}{m}\sum_{n\in G}R_{h,A}(n)^2$. By decomposing the $2j$-fold additive energies into disjoint multiset remainders and applying the nonnegative Laguerre polynomials $P_{2s}^{\mathrm{Lag}}(z)=(s!L_s(z))^2$ and $P_{2s+1}^{\mathrm{Lag}}(z)=z(s!L_s^{(1)}(z))^2$ to the normalized Fourier energies $Z_\xi=|\widehat{\mathbf{1}_A}(\xi)|^2/k$ ($\xi\neq 0$), we prove a completely elementary, computer-free \emph{Master Laguerre Inequality} in every finite abelian group, with the sharp constant $c_h=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$. Consequently $R_h(G)\ge 4$ for every $h\ge 3$ and every $|G|\ge m_0(h)$, with explicit certified thresholds, and every order-$h$ basis with $1\le R_{h,A}\le 4$ obeys an exponential quasi-$B_{h-1}$ law. We also prove a universal sumset reduction valid in any additive commutative monoid, $R_{r,A}(u)\le1+\lfloor(K-1)/\lfloor h/r\rfloor\rfloor$ whenever $R_{h,A}\le K$, and an ordered lower bound $r_{h,G}\ge4\cdot h!$ for all $h\ge3$ and all sufficiently large $|G|$, with exceptional-set thresholds obtained from diagonal excision, ordered padding, and exact two-term dual certificates. For $h=3$ the threshold is sharpened to $142{,}587$ by a computer-free SOS argument, together with the universal quasi-Sidon law $\Delta_2\le(\sqrt6-2)/4$ and $p_{2,3}\le25/72$. All rational identities and Sturm certificates are verified in exact rational or high-precision interval arithmetic.
+Let $G$ be a finite abelian group of order $m=|G|$ and let $h\ge 3$. For $A\subseteq G$ of size $k=|A|$, denote by $R_{h,A}(n)$ the number of unordered $h$-tuples (multisets) from $A$ summing to $n\in G$, with mean $\lambda_h=\binom{k+h-1}{h}/m$ and second moment $M_2(R_{h,A})=\frac{1}{m}\sum_{n\in G}R_{h,A}(n)^2$. By decomposing the $2j$-fold additive energies into disjoint multiset remainders and applying the nonnegative Laguerre polynomials $P_{2s}^{\mathrm{Lag}}(z)=(s!L_s(z))^2$ and $P_{2s+1}^{\mathrm{Lag}}(z)=z(s!L_s^{(1)}(z))^2$ to the normalized Fourier energies $Z_\xi=|\widehat{\mathbf{1}_A}(\xi)|^2/k$ ($\xi\neq 0$), we prove a completely elementary, computer-free \emph{Master Laguerre Inequality} in every finite abelian group, with the sharp constant $c_h=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$. Consequently $R_h(G)\ge 4$ for every $h\ge 3$ and every $|G|\ge m_0(h)$, with explicit certified thresholds, and every order-$h$ basis with $1\le R_{h,A}\le 4$ obeys an exponential quasi-$B_{h-1}$ law. We also prove a universal sumset reduction valid in any additive commutative monoid, $R_{r,A}(u)\le1+\lfloor(K-1)/\lfloor h/r\rfloor\rfloor$ whenever $R_{h,A}\le K$, and an ordered lower bound $r_{h,G}\ge4\cdot h!$ for all $h\ge3$ and all sufficiently large $|G|$, with exceptional-set thresholds obtained from diagonal excision, ordered padding, and exact two-term dual certificates. For $h=3$ the threshold is sharpened to $142{,}587$ by a computer-free SOS argument, together with the universal quasi-Sidon law $\Delta_2\le(\sqrt6-2)/4$ and $p_{2,3}\le25/72$. For $h\ge 4$, replacing the Laguerre polynomial by rational SOS polynomials sharpens $m_0(h)$ and $m_0'(h)$ by orders of magnitude (certified for all $4\le h\le 16$ and $h\in\{20,24,28,32\}$); in particular, the explicit sparse SOS family $P_h^\star(z)=z^{h-2}(z-h)^2$ cuts the asymptotic threshold scale $k_1(h)/h^2$ by exactly one third, from $\frac{3}{2\ln(4/3)}\approx 5.21409$ down to $\frac{1}{\ln(4/3)}\approx 3.47606$ (and from $5.98169$ to $4.29883$ in the ordered setting). All rational identities and Sturm certificates are verified in exact rational or high-precision interval arithmetic.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 43A25}
@@ -463,7 +463,10 @@ collisions or $\{0,1\}$ anti-concentration of $\mathbf{1}_A$).
 
 We record four elementary analytical sharpenings that unify the unordered and
 ordered effective thresholds for all $h \ge 4$, cutting the Table~1 bounds by
-factors of $20\times$ to $3{,}734\times$ without computer assistance.
+factors of $20\times$ to $3{,}734\times$ for $4\le h\le 7$ (and by orders of
+magnitude for larger $h$), and reducing the asymptotic quadratic threshold
+scale $k_1(h)/h^2$ by one third via the sparse SOS family
+$P_h^\star(z) = z^{h-2}(z-h)^2$ (Theorem~\ref{thm:sparse_sos_optimal}).
 
 \begin{lemma}[Universal diagonal gain for all $h \ge 2$]
 \label{lem:univ_diag_gain}
@@ -655,6 +658,154 @@ $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In partic
 \begin{proof}
 In Lemma~\ref{lem:decomp} (valid for all $j \le h-1$ whenever $k \ge k_{\mathrm{pos}}(h) \ge 2h-4$), the $r=0$ contribution ($M_1 = M_2 = S$) to $E_j(A)$ equals $\sum_{|S|=j}\mu(S)^2 = E_j^{\mathrm{diag}}(k)$ exactly. Combining $1 \le R_{h,A} \le 3 \implies \sum_n R_{h,A}(n)^2 \le 4\binom{k+h-1}{h} - 3m$ with Lemma~\ref{lem:univ_diag_gain} and $\sum_{\xi\ne 0} P_h^{\mathrm{Lag}}(Z_\xi) \ge 0$ (dropping the nonnegative $r \ge 2$ terms for $k \ge k_{\mathrm{pos}}(h)$) yields $Q_h(m,k) \le 0$ directly. For~(i)--(ii), expanding the discriminant $\Delta_h(k_1 + u)$ in powers of $u \ge 0$ certifies $\Delta_h(k) < 0$ for all $k \ge k_1$ in each certified case. Setting $k = c h^2$ gives $\binom{k+h-1}{h}/(k^h/h!) \to e^{1/(2c)}$, $P_h^{\mathrm{Lag}}(k)/k^h \to e^{-1/(2c)}$, $E_h^{\mathrm{diag}}(k)/(h!\,k^h) \to e^{-1/(4c)}$, and $\sum_{j=0}^h c_j k^{h-j}E_j^{\mathrm{diag}}(k)/(h!\,k^h) \to 0$, so $B_h(k)^2 < 12(h!)^2 k^h P_h^{\mathrm{Lag}}(k)$ reduces asymptotically to $9e^{1/c} < 12e^{-1/(2c)}$, i.e.\ $c > \frac{3}{2\ln(4/3)} \approx 5.21409$. For~(iii), summing the stated pointwise upper bound on $r_h^2 - 4h! r_h + 3(h!)^2$ over $G$ gives $Q_h^{\mathrm{ord}}(m,k) \le 0$; with $x := \frac{1}{2c}$, $B_h^{\mathrm{ord}}(ch^2)/(h!\,k^h) \to 7 + 3e^x - (6+6x)e^{-x} - e^{-x/2}$, whose equality with $2\sqrt{3}e^{-x/2}$ determines $x_* \approx 0.083588$ and $c_{\mathrm{ord}} = \frac{1}{2x_*} \approx 5.98169$, while direct evaluation at $h=4$ gives $\max_{6\le k\le 115} m_+^{\mathrm{ord}}(k) = m_+^{\mathrm{ord}}(115) < 4{,}134{,}760$. Item~(iv) follows immediately from $\rho(k) W_{h,r}(k) \to W_{h,r}$ as $k \to \infty$ in the proof of Corollary~\ref{cor:quasiBh}.
 \end{proof}
+
+\begin{theorem}[Optimal Asymptotic Thresholds via the Sparse SOS Family $P_h^\star(z)=z^{h-2}(z-h)^2$]
+\label{thm:sparse_sos_optimal}
+For every integer $h \ge 3$, define the monic nonnegative SOS polynomial
+\[
+  P_h^\star(z) \;:=\; z^{h-2}(z - h)^2
+  \;=\;
+  \begin{cases}
+    \bigl(z^{h/2 - 1}(z - h)\bigr)^2, & h\ \text{even},\\[4pt]
+    z\bigl(z^{(h-3)/2}(z - h)\bigr)^2, & h\ \text{odd}.
+  \end{cases}
+\]
+Let $W_{h,r}(k)$, $B_h(k)$, $B_h^{\mathrm{ord}}(k)$, $\Delta_h(k)$, and
+$\Delta_h^{\mathrm{ord}}(k)$ be formed as in Theorem~\ref{thm:exact_qh_thresholds}
+with $P_h^\star$ replacing $P_h^{\mathrm{Lag}}$, and let $k_{\mathrm{pos}}(h)$
+be the least integer such that $W_{h,r}(k) \ge 0$ for all $2 \le r \le h - 1$
+and all $k \ge k_{\mathrm{pos}}(h)$. Denote by $k_1^\star(h)$ (resp.\
+$k_1^{\mathrm{ord},\star}(h)$) the least integer $\ge k_{\mathrm{pos}}(h)$ such
+that $\Delta_h(k) < 0$ (resp.\ $\Delta_h^{\mathrm{ord}}(k) < 0$) for all
+$k \ge k_1^\star(h)$ (resp.\ $k \ge k_1^{\mathrm{ord},\star}(h)$). Then, as
+$h \to \infty$:
+\begin{enumerate}
+\item[\rm(i)] \emph{(Positivity threshold):}
+  \[
+    k_{\mathrm{pos}}(h) \;=\; \left(\frac{1}{\ln 2} + o(1)\right) h^2
+    \;\approx\; (1.442695\ldots + o(1))\,h^2.
+  \]
+\item[\rm(ii)] \emph{(Unordered threshold, $1/3$ reduction over Laguerre):}
+  \[
+    k_1^\star(h) \;=\; \left(\frac{1}{\ln(4/3)} + o(1)\right) h^2
+    \;=\; (3.476059\ldots + o(1))\,h^2,
+  \]
+  cutting the Laguerre constant $\frac{3}{2\ln(4/3)} \approx 5.21409$ by exactly
+  $1/3$. More precisely,
+  \[
+    k_1^\star(h) \;=\; \frac{h^2}{\ln(4/3)} + K_0 h + O(1),
+    \qquad
+    K_0 \;:=\; \frac{1}{\ln(4/3)} + \frac{\sqrt{3}\,(4/3)^{-1/4}}{3\ln^2(4/3)} - \frac{1}{3}
+    \;\approx\; 9.634735.
+  \]
+\item[\rm(iii)] \emph{(Ordered threshold, $28.13\%$ reduction over Laguerre):}
+  \[
+    k_1^{\mathrm{ord},\star}(h) \;=\; (c_{\mathrm{ord}}^\star + o(1))\,h^2,
+    \qquad c_{\mathrm{ord}}^\star \;\approx\; 4.298833,
+  \]
+  (versus $5.98169$ for Laguerre), where $c_{\mathrm{ord}}^\star$ is the unique
+  positive root of
+  \[
+    7 + 3 e^{1/(2c)} - \left(6 + \frac{3}{c}\right) e^{-1/(2c)} - e^{-1/(4c)} \;=\; 2\sqrt{3}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $e_j(k) := E_j^{\mathrm{diag}}(k)/(j!\,k^j)$,
+$R_h(k) := h!\binom{k+h-1}{h}/k^h = \prod_{i=1}^{h-1}(1 + i/k)$, and
+$U_h(k) := k^{\underline{h}}/k^h$. Since $P_h^\star(z) = z^h - 2hz^{h-1} + h^2 z^{h-2}$,
+substitution into Theorem~\ref{thm:exact_qh_thresholds} gives the exact identities
+\[
+  \frac{B_h(k)}{h!\,k^h} = 3 R_h(k) + e_h(k) - 2 e_{h-1}(k) + \frac{h}{h-1} e_{h-2}(k),
+  \qquad
+  \frac{P_h^\star(k)}{k^h} = \left(1 - \frac{h}{k}\right)^2,
+\]
+and, setting $M_h(k) := R_h(k) - U_h(k) - \frac{h(h-1)}{k} U_{h-1}(k)$,
+\[
+  \frac{B_h^{\mathrm{ord}}(k)}{h!\,k^h}
+  = \left(7 - \frac{1}{h!}\right) - \left(3 - \frac{1}{h!}\right) U_h(k)
+    + \left(3 - \frac{7}{h!} + \frac{2}{(h!)^2}\right) M_h(k)
+    - 2 e_{h-1}(k) + \frac{h}{h-1} e_{h-2}(k).
+\]
+For $k = c h^2$ ($c \ge c_1 > 0$) and $l \in \{0, 1, 2\}$, grouping partitions
+$\lambda \vdash (h - l)$ by their collision number $r = j - \ell(\lambda)$ shows
+that double collisions dominate, with parts $\ge 3$ contributing $O_c(h^{-1})$
+relative, yielding
+$e_{h-l}(k) = e^{-1/(4c)}\bigl(1 + \frac{l}{2ch} + \frac{a(c)}{h} + O_c(h^{-2})\bigr)$
+with $a(c)$ independent of $l$. Hence
+$e_h(k) - 2e_{h-1}(k) + e_{h-2}(k) = O_c(h^{-2})$ and
+$-2e_{h-1}(k) + \frac{h}{h-1}e_{h-2}(k) = -e^{-1/(4c)} + \frac{e^{-1/(4c)}}{h} + O_c(h^{-2})$.
+
+For~(i), $W_{h,h-1}(k) = 2h! > 0$. For $2 \le r \le h - 2$, setting
+$s := h - 1 - r \in \{1, \dots, h - 3\}$, the ratio of the positive ($j = h - 1$)
+and negative ($j = h - 2$) terms of $W_{h,r}(k)$ is exactly
+\[
+  L_{h,s}(k)
+  \;:=\; \frac{2(h-1)^2}{hs}
+  \frac{\prod_{t=0}^{s-1}(k - 2h + 3 + s + t)}{k \prod_{j=0}^{s-2}(k + j)}
+\]
+(empty product $= 1$ when $s = 1$), so $W_{h,r}(k) \ge 0 \iff L_{h,s}(k) \ge 1$.
+For $k = c h^2$ and $s = \theta h$ ($\theta \in (0, 1]$), the numerator product
+contributes $\bigl(\frac{3}{2}\theta^2 - 2\theta\bigr)/c$ to $\log L_{h,s}(k)$
+and the denominator product contributes $\theta^2/(2c)$, giving
+$\log L_{h,s}(k) = \log(2/\theta) + (\theta^2 - 2\theta)/c + O_c(h^{-1})$.
+The function $\theta \mapsto \log(2/\theta) + (\theta^2 - 2\theta)/c$ decreases
+on $(0, 1]$ to $\log 2 - 1/c$ at $\theta = 1$, which is positive iff
+$c > 1/\ln 2$; for $s = o(h)$, the prefactor is $\ge h^{2 - o(1)}$ while the
+product ratio is $\Omega(1)$, so $L_{h,s}(k) > 1$. Conversely, at $r = 2$
+fixed ($\theta \to 1$), positivity requires $c \ge 1/\ln 2$, proving~(i).
+
+For~(ii), $\log R_h(k) = \frac{1}{2c} - \frac{1}{h}(\frac{1}{2c} + \frac{1}{6c^2}) + O_c(h^{-2})$
+and $P_h^\star(k)/k^h = 1 - \frac{2}{ch} + O_c(h^{-2})$, yielding
+\[
+  \frac{\Delta_h(k)}{(h!)^2 k^{2h}}
+  = \bigl(9 e^{1/c} - 12\bigr) + \frac{C_1(c)}{h} + O_c(h^{-2}),
+  \qquad
+  C_1(c) = 6 e^{1/(2c)}\left[e^{-1/(4c)} - 3 e^{1/(2c)}\left(\frac{1}{2c} + \frac{1}{6c^2}\right)\right] + \frac{24}{c}.
+\]
+Thus $k_1^\star(h)/h^2 \to c_0 := 1/L$ with $L := \ln(4/3)$. At $c_0$,
+$C_1(c_0) = 12L - 4L^2 + 4\sqrt{3}\,(4/3)^{-1/4}$ and
+$\frac{d}{dc}(9e^{1/c} - 12)|_{c_0} = -12 L^2$, so expanding $c = c_0 + K/h$
+gives $K_0 = C_1(c_0)/(12L^2) = \frac{1}{L} + \frac{\sqrt{3}\,(4/3)^{-1/4}}{3L^2} - \frac{1}{3}$.
+
+For~(iii), for $k = ch^2$ we have $R_h(k) \to e^{1/(2c)}$,
+$U_h(k), U_{h-1}(k) \to e^{-1/(2c)}$, and $h(h-1)/k \to 1/c$, so
+$B_h^{\mathrm{ord}}(k)/(h!\,k^h) \to g(1/(2c))$ where
+$g(x) := 7 + 3e^x - (6+6x)e^{-x} - e^{-x/2}$, while $P_h^\star(k)/k^h \to 1$.
+Since $g'(x) = 3e^x + 6xe^{-x} + \frac{1}{2}e^{-x/2} > 0$ for all $x > 0$ and
+$g(0) = 3 < 2\sqrt{3}$, the equation $g(x) = 2\sqrt{3}$ has a unique positive
+root, yielding $c_{\mathrm{ord}}^\star = 1/(2x) \approx 4.298833$ (certified at
+$40$~dps in \texttt{Erdos28/certificates/paper9/verify\_paper9\_sparse\_family.py}).
+\end{proof}
+
+\begin{remark}[Exact certified thresholds for $h = 14, 15, 16$ and $h \in \{20, 24, 28, 32\}$]
+\label{rem:exact_h14_32}
+Exact rational certification in
+\texttt{Erdos28/certificates/paper9/verify\_paper9\_sparse\_family.py}
+(zero \texttt{float64}, using \texttt{SymPy QQ} and Python integers) extends
+the finite table of certified thresholds both via rationalized optimized
+squares at $h = 14, 15, 16$ and directly via the sparse family $P_h^\star$
+at $h \in \{20, 24, 28, 32\}$:
+\begin{itemize}
+  \item $h = 14$ ($A_{14}$ roots $\{-\frac{22769}{1000},-\frac{3039}{1000},\frac{19}{100},\frac{99}{125},\frac{709}{200},\frac{7581}{1000},\frac{6851}{500}\}$, $k_{\mathrm{pos}} = 675$):
+    $m_0(14) \le 52{,}369{,}542{,}389{,}628{,}673{,}381{,}684{,}532{,}475$ ($k_1 = 708$, trivial max dominates);
+    $m_0'(14) \le 839{,}152{,}020{,}903{,}117{,}570{,}150{,}922{,}311{,}936$ ($k_1^{\mathrm{ord}} = 863$).
+  \item $h = 15$ ($zA_{15}^2$, roots $\{-\frac{564}{25},-3,\frac{9}{50},\frac{17}{25},\frac{102}{25},\frac{833}{100},\frac{368}{25}\}$, $k_{\mathrm{pos}} = 777$):
+    $m_0(15) \le 19{,}492{,}884{,}457{,}253{,}960{,}175{,}065{,}473{,}610{,}554$ ($k_1 = 813$);
+    $m_0'(15) \le 365{,}367{,}785{,}407{,}238{,}398{,}095{,}070{,}259{,}885{,}096$ ($k_1^{\mathrm{ord}} = 988$).
+  \item $h = 16$ ($A_{16}^2$, roots $\{-23,-\frac{177}{50},-\frac{9}{25},\frac{3}{20},\frac{61}{100},\frac{227}{50},\frac{233}{25},\frac{1573}{100}\}$, $k_{\mathrm{pos}} = 885$):
+    $m_0(16) \le 7{,}607{,}274{,}184{,}623{,}242{,}703{,}934{,}698{,}700{,}060{,}296$ ($k_1 = 923$, trivial max dominates);
+    $m_0'(16) \le 173{,}187{,}678{,}171{,}477{,}708{,}689{,}387{,}271{,}993{,}019{,}217$ ($k_1^{\mathrm{ord}} = 1122$).
+  \item Sparse family $P_h^\star(z) = z^{h-2}(z - h)^2$:
+    $h = 20$ ($k_{\mathrm{pos}} = 433, k_1 = 1622, k_1/h^2 = 4.0550, k_1^{\mathrm{ord}} = 1945$);
+    $h = 24$ ($k_{\mathrm{pos}} = 656, k_1 = 2271, k_1/h^2 = 3.9427, k_1^{\mathrm{ord}} = 2737$);
+    $h = 28$ ($k_{\mathrm{pos}} = 924, k_1 = 3032, k_1/h^2 = 3.8673, k_1^{\mathrm{ord}} = 3667$);
+    $h = 32$ ($k_{\mathrm{pos}} = 1239, k_1 = 3904, k_1/h^2 = 3.8125, k_1^{\mathrm{ord}} = 4735$), with exact integer threshold
+    $m_0(32) \le 18{,}418{,}657{,}300{,}297{,}520{,}667{,}211{,}572{,}654{,}933{,}240{,}554{,}376{,}747{,}138{,}619{,}271{,}212{,}752{,}944{,}030{,}313{,}875{,}802{,}625{,}092$
+    (all four exact thresholds for both unordered and ordered settings are certified in \texttt{verify\_paper9\_sparse\_family.py}).
+\end{itemize}
+\end{remark}
 
 \section{Poisson Saturation and the $M_4$ Barrier}\label{sec:m4}
 
