@@ -588,12 +588,23 @@ $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In partic
   $m_0'(5) \le 365{,}989{,}770$ ($k_{\mathrm{pos}}=12, k_1^{\mathrm{ord}}=151$, peak $150$, vs.\ Laguerre $413{,}461{,}090$);
   $m_0'(6) \le 49{,}951{,}450{,}755$ ($k_{\mathrm{pos}}=26, k_1^{\mathrm{ord}}=201$, peak $200$, vs.\ $60{,}807{,}828{,}540$); and
   $m_0'(7) \le 9{,}362{,}817{,}543{,}488$ ($k_{\mathrm{pos}}=48, k_1^{\mathrm{ord}}=262$, peak $261$, vs.\ $12{,}468{,}726{,}786{,}304$).
-  Reusing the unordered SOS polynomials $P_8^*, \dots, P_{11}^*$ from~{\rm(ii)} in the ordered quadratic further certifies:
+  For $h = 8$, reusing $P_8^*$ from~{\rm(ii)} in the ordered quadratic, and for $h = 9, 10, 11$ applying the ordered-optimized SOS polynomials
+  \begin{align*}
+    P_{9,\mathrm{ord}}^*(z) &:= z A_{9,\mathrm{ord}}(z)^2 + B_{9,\mathrm{ord}}(z)^2, &
+      A_{9,\mathrm{ord}}(z) &= z^4 - \tfrac{92}{7}z^3 + \tfrac{264}{7}z^2 + \tfrac{55}{7}z - 44,\\
+      && B_{9,\mathrm{ord}}(z) &= \tfrac{41}{8}z^4 - \tfrac{641}{8}z^3 + \tfrac{2811}{8}z^2 - \tfrac{3655}{8}z + 111,\\
+    P_{10,\mathrm{ord}}^*(z) &:= A_{10,\mathrm{ord}}(z)^2 + z B_{10,\mathrm{ord}}(z)^2, &
+      A_{10,\mathrm{ord}}(z) &= z^5 - \tfrac{1}{3}z^4 - \tfrac{575}{3}z^3 + \tfrac{2299}{2}z^2 - 1717z + 456,\\
+      && B_{10,\mathrm{ord}}(z) &= \tfrac{1}{3}z^2 - \tfrac{2}{3}z + \tfrac{1}{3},\\
+    P_{11,\mathrm{ord}}^*(z) &:= z A_{11,\mathrm{ord}}(z)^2, &
+      A_{11,\mathrm{ord}}(z) &= z^5 - 292z^3 + \tfrac{4617}{2}z^2 - \tfrac{10255}{2}z + \tfrac{5339}{2},
+  \end{align*}
+  further certifies:
   \begin{itemize}
     \item $h = 8$: $k_{\mathrm{pos}} = 121$, $k_1^{\mathrm{ord}} = 303$ (peak $302$), $m_0'(8) \le 1{,}015{,}933{,}340{,}848{,}310$ ($3.36\times$ vs.\ ordered Laguerre $3{,}414{,}002{,}746{,}234{,}274$);
-    \item $h = 9$: $k_{\mathrm{pos}} = 261$, $k_1^{\mathrm{ord}} = 354$ (peak $353$), $m_0'(9) \le 137{,}283{,}797{,}533{,}844{,}871$ ($7.83\times$ vs.\ $1{,}074{,}607{,}698{,}160{,}084{,}360$);
-    \item $h = 10$: $k_{\mathrm{pos}} = 210$, $k_1^{\mathrm{ord}} = 472$ (peak $471$), $m_0'(10) \le 86{,}880{,}921{,}094{,}129{,}978{,}195$ ($12.64\times$ vs.\ $1{,}098{,}085{,}496{,}704{,}252{,}547{,}921$);
-    \item $h = 11$: $k_{\mathrm{pos}} = 414$, $k_1^{\mathrm{ord}} = 534$ (peak $533$), $m_0'(11) \le 14{,}500{,}104{,}795{,}047{,}957{,}823{,}947$ ($2{,}576.4\times$ vs.\ $37{,}358{,}410{,}506{,}850{,}801{,}495{,}607{,}377$).
+    \item $h = 9$: $k_{\mathrm{pos}} = 296$, $k_1^{\mathrm{ord}} = 352$ (peak $351$), $m_0'(9) \le 129{,}271{,}049{,}732{,}132{,}455$ ($8.31\times$ vs.\ $1{,}074{,}607{,}698{,}160{,}084{,}360$);
+    \item $h = 10$: $k_{\mathrm{pos}} = 207$, $k_1^{\mathrm{ord}} = 472$ (peak $471$), $m_0'(10) \le 86{,}632{,}745{,}009{,}446{,}554{,}232$ ($12.68\times$ vs.\ $1{,}098{,}085{,}496{,}704{,}252{,}547{,}921$);
+    \item $h = 11$: $k_{\mathrm{pos}} = 450$, $k_1^{\mathrm{ord}} = 533$ (peak $532$), $m_0'(11) \le 14{,}154{,}013{,}658{,}044{,}392{,}180{,}839$ ($2{,}639.4\times$ vs.\ $37{,}358{,}410{,}506{,}850{,}801{,}495{,}607{,}377$).
   \end{itemize}
   All eighteen SOS certificates are verified in exact
   rational arithmetic in\\ \texttt{Erdos28/certificates/paper9/verify\_paper9\_sos\_thresholds.py}.

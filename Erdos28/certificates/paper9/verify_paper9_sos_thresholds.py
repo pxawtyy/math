@@ -16,9 +16,9 @@ Independent Exact-Rational Verifier (ZERO float64) for Section 7 SOS Thresholds 
   - m_0'(6) <= 49,951,450,755           via P*(z) = (z^3 - 287/39 z^2 + 658/57 z - 31/11)^2 (k_pos = 26, k_1 = 201)
   - m_0'(7) <= 9,362,817,543,488        via P*(z) = z (z^3 - 247/27 z^2 + 325/17 z - 117/16)^2 (k_pos = 48, k_1 = 262)
   - m_0'(8) <= 1,015,933,340,848,310    via P_8*(z)                                (k_pos = 121, k_1 = 303)
-  - m_0'(9) <= 137,283,797,533,844,871  via P_9*(z)                                (k_pos = 261, k_1 = 354)
-  - m_0'(10) <= 86,880,921,094,129,978,195 via P_10*(z)                            (k_pos = 210, k_1 = 472)
-  - m_0'(11) <= 14,500,104,795,047,957,823,947 via P_11*(z)                        (k_pos = 414, k_1 = 534)
+  - m_0'(9) <= 129,271,049,732,132,455  via P_{9,ord}^*(z) = z A_{9,ord}^2 + B_{9,ord}^2 (k_pos = 296, k_1 = 352)
+  - m_0'(10) <= 86,632,745,009,446,554,232 via P_{10,ord}^*(z) = A_{10,ord}^2 + z B_{10,ord}^2 (k_pos = 207, k_1 = 472)
+  - m_0'(11) <= 14,154,013,658,044,392,180,839 via P_{11,ord}^*(z) = z A_{11,ord}^2      (k_pos = 450, k_1 = 533)
 
 Uses pure SymPy QQ / fractions.Fraction + integer arithmetic (ZERO float64).
 """
@@ -338,9 +338,46 @@ def main():
     certify_case("NEW h=6 ord   (287/39,658/57,31/11)", 6, P6_ord, True, 26, 201, 49951450755)
     certify_case("NEW h=7 ord   (247/27,325/17,117/16)", 7, P7_ord, True, 48, 262, 9362817543488)
     certify_case("NEW h=8 ord   P8*                  ", 8, P8_star, True, 121, 303, 1015933340848310)
-    certify_case("NEW h=9 ord   P9*                  ", 9, P9_star, True, 261, 354, 137283797533844871)
-    certify_case("NEW h=10 ord  P10*                 ", 10, P10_star, True, 210, 472, 86880921094129978195)
-    certify_case("NEW h=11 ord  P11*                 ", 11, P11_star, True, 414, 534, 14500104795047957823947)
+
+    A9_ord = (
+        z**4
+        - sp.Rational(92, 7) * z**3
+        + sp.Rational(264, 7) * z**2
+        + sp.Rational(55, 7) * z
+        - 44
+    )
+    B9_ord = (
+        sp.Rational(41, 8) * z**4
+        - sp.Rational(641, 8) * z**3
+        + sp.Rational(2811, 8) * z**2
+        - sp.Rational(3655, 8) * z
+        + 111
+    )
+    P9_ord = sp.expand(z * A9_ord**2 + B9_ord**2)
+
+    A10_ord = (
+        z**5
+        - sp.Rational(1, 3) * z**4
+        - sp.Rational(575, 3) * z**3
+        + sp.Rational(2299, 2) * z**2
+        - 1717 * z
+        + 456
+    )
+    B10_ord = sp.Rational(1, 3) * z**2 - sp.Rational(2, 3) * z + sp.Rational(1, 3)
+    P10_ord = sp.expand(A10_ord**2 + z * B10_ord**2)
+
+    A11_ord = (
+        z**5
+        - 292 * z**3
+        + sp.Rational(4617, 2) * z**2
+        - sp.Rational(10255, 2) * z
+        + sp.Rational(5339, 2)
+    )
+    P11_ord = sp.expand(z * A11_ord**2)
+
+    certify_case("NEW h=9 ord   z*A9_ord^2+B9_ord^2  ", 9, P9_ord, True, 296, 352, 129271049732132455)
+    certify_case("NEW h=10 ord  A10_ord^2+z*B10_ord^2", 10, P10_ord, True, 207, 472, 86632745009446554232)
+    certify_case("NEW h=11 ord  z*A11_ord^2          ", 11, P11_ord, True, 450, 533, 14154013658044392180839)
 
     # Also verify exact cutting factors vs Table 1 baselines
     assert Fraction(52602166, 2581497) > Fraction(203, 10)
@@ -352,9 +389,9 @@ def main():
     assert Fraction(1098085496704252547921, 12832346737820599850) > Fraction(85, 1)
     assert Fraction(37358410506850801495607377, 1717591025653670296925) > Fraction(21750, 1)
     assert Fraction(3414002746234274, 1015933340848310) > Fraction(336, 100)
-    assert Fraction(1074607698160084360, 137283797533844871) > Fraction(782, 100)
-    assert Fraction(1098085496704252547921, 86880921094129978195) > Fraction(1263, 100)
-    assert Fraction(37358410506850801495607377, 14500104795047957823947) > Fraction(2576, 1)
+    assert Fraction(1074607698160084360, 129271049732132455) > Fraction(831, 100)
+    assert Fraction(1098085496704252547921, 86632745009446554232) > Fraction(1267, 100)
+    assert Fraction(37358410506850801495607377, 14154013658044392180839) > Fraction(2639, 1)
     print(f"\nALL [P9-0]--[P9-1] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
 
 
