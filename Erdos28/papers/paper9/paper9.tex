@@ -86,7 +86,7 @@ Let $h\ge 3$ and set
 \]
 \begin{enumerate}[label=\textup{(\roman*)}]
   \item For every $h\ge 3$ and every $\delta>0$, there exists $m_0(h,\delta)$ such that if $|G|\ge m_0(h,\delta)$ and $A\subseteq G$ has exceptional set $E:=\{n\in G: R_{h,A}(n)=0\}$ satisfying $|E|/|G|\le p_0^*(h)-\delta$, then $\max_{n\in G} R_{h,A}(n)\ge 4$. Note that $p_0^*(3)=2/27\approx 7.41\%$, $p_0^*(4)=71/432\approx 16.44\%$, $p_0^*(5)=239/1200\approx 19.92\%$, and $p_0^*(h)\to 1/4$ as $h\to\infty$.
-  \item In particular, $R_h(G)\ge 4$ for every finite abelian group $G$ with $|G|\ge m_0(h)$. Effective certified thresholds from the direct Laguerre criterion are $m_0(4)=52{,}602{,}166$, $m_0(5)=12{,}868{,}936{,}081$, $m_0(6)=8{,}840{,}685{,}347{,}209$, and $m_0(7)=12{,}667{,}255{,}449{,}994{,}081$ (and $m_0(3)=142{,}587$ by Theorem~\ref{thm:sharp3}); these are sharpened by factors of $20\times$--$3{,}734\times$ for $4\le h\le 7$ (and up to $21{,}750\times$ at $h=11$) in Theorem~\ref{thm:exact_qh_thresholds} (e.g.\ $m_0(4)\le 2{,}581{,}497$, $m_0(5)\le 207{,}285{,}378$, $m_0(6)\le 24{,}021{,}457{,}813$, and $m_0(7)\le 3{,}392{,}036{,}023{,}239$).
+  \item In particular, $R_h(G)\ge 4$ for every finite abelian group $G$ with $|G|\ge m_0(h)$. Effective certified thresholds from the direct Laguerre criterion are $m_0(4)=52{,}602{,}166$, $m_0(5)=12{,}868{,}936{,}081$, $m_0(6)=8{,}840{,}685{,}347{,}209$, and $m_0(7)=12{,}667{,}255{,}449{,}994{,}081$ (and $m_0(3)=142{,}587$ by Theorem~\ref{thm:sharp3}); these are sharpened by factors of $20\times$--$3{,}734\times$ for $4\le h\le 7$ (and up to $6.49\times 10^9\times$ at $h=13$) in Theorem~\ref{thm:exact_qh_thresholds} (e.g.\ $m_0(4)\le 2{,}581{,}497$, $m_0(5)\le 207{,}285{,}378$, $m_0(6)\le 24{,}021{,}457{,}813$, and $m_0(7)\le 3{,}392{,}036{,}023{,}239$).
 \end{enumerate}
 \end{corollary}
 
@@ -529,25 +529,31 @@ $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In partic
   (a $3{,}734.4\times$ reduction from $12{,}667{,}255{,}449{,}994{,}081$, and
   $37.98\%$ below the Laguerre quadratic bound $5{,}469{,}220{,}187{,}483$).
   The same Markov--Luk\'acs and square SOS method extends directly to
-  $h = 8, 9, 10, 11$:
+  $h = 8, \dots, 13$:
   \begin{align*}
     P_8^*(z) &:= A_8(z)^2 + z B_8(z)^2, &
-      A_8(z) &= z^4 - 11z^3 + \tfrac{359}{13}z^2 - \tfrac{108}{13}z - \tfrac{143}{29},\\
-      && B_8(z) &= \tfrac{136}{29}z^3 - \tfrac{386}{7}z^2 + \tfrac{2761}{17}z - \tfrac{3097}{29},\\
+      A_8(z) &= z^4 - 11z^3 + \tfrac{2016}{73}z^2 - \tfrac{565}{68}z - \tfrac{143}{29},\\
+      && B_8(z) &= \tfrac{333}{71}z^3 - \tfrac{386}{7}z^2 + \tfrac{11856}{73}z - \tfrac{3097}{29},\\
     P_9^*(z) &:= z A_9(z)^2 + B_9(z)^2, &
-      A_9(z) &= z^4 - \tfrac{148}{11}z^3 + \tfrac{212}{5}z^2 - 11z - 22,\\
-      && B_9(z) &= \tfrac{57}{11}z^4 - \tfrac{455}{6}z^3 + \tfrac{3685}{12}z^2 - \tfrac{1087}{3}z + \tfrac{565}{7},\\
+      A_9(z) &= z^4 - \tfrac{635}{47}z^3 + \tfrac{2073}{47}z^2 - \tfrac{427}{24}z - \tfrac{1016}{41},\\
+      && B_9(z) &= \tfrac{291}{56}z^4 - \tfrac{388}{5}z^3 + \tfrac{1933}{6}z^2 - \tfrac{5077}{13}z + \tfrac{4266}{49},\\
     P_{10}^*(z) &:= A_{10}(z)^2, &
       A_{10}(z) &= z^5 - \tfrac{391}{2}z^3 + \tfrac{2325}{2}z^2 - \tfrac{3459}{2}z + 458,\\
     P_{11}^*(z) &:= z A_{11}(z)^2, &
-      A_{11}(z) &= z^5 - \tfrac{1109}{4}z^3 + \tfrac{4285}{2}z^2 - \tfrac{18749}{4}z + \tfrac{7382}{3},
+      A_{11}(z) &= z^5 - \tfrac{1109}{4}z^3 + \tfrac{4285}{2}z^2 - \tfrac{18749}{4}z + \tfrac{7382}{3},\\
+    P_{12}^*(z) &:= A_{12}(z)^2, &
+      A_{12}(z) &= z^6 - \tfrac{621}{2}z^4 + \tfrac{4787}{2}z^3 - \tfrac{8493}{2}z^2 - 1258z + 2757,\\
+    P_{13}^*(z) &:= z A_{13}(z)^2, &
+      A_{13}(z) &= z^6 - 2z^5 - \tfrac{1293}{4}z^4 + \tfrac{11343}{4}z^3 - \tfrac{22851}{4}z^2 - \tfrac{5693}{4}z + \tfrac{16645}{4},
   \end{align*}
   certifying in exact rational arithmetic:
   \begin{itemize}
-    \item $h = 8$: $k_{\mathrm{pos}} = 121$, $k_1 = 253$ (peak $252$), $m_0(8) \le 234{,}608{,}197{,}550{,}272$ ($5.60\times$ vs.\ Laguerre baseline $1{,}312{,}674{,}875{,}380{,}614$);
-    \item $h = 9$: $k_{\mathrm{pos}} = 261$, $k_1 = 294$ (peak $293$), $m_0(9) \le 25{,}441{,}270{,}292{,}258{,}010$ ($14.06\times$ vs.\ $357{,}669{,}671{,}317{,}932{,}055$);
+    \item $h = 8$: $k_{\mathrm{pos}} = 121$, $k_1 = 253$ (peak $252$), $m_0(8) \le 234{,}520{,}794{,}670{,}139$ ($5.60\times$ vs.\ Laguerre baseline $1{,}312{,}674{,}875{,}380{,}614$);
+    \item $h = 9$: $k_{\mathrm{pos}} = 271$, $k_1 = 292$ (peak $291$), $m_0(9) \le 24{,}385{,}018{,}797{,}780{,}805$ ($14.67\times$ vs.\ $357{,}669{,}671{,}317{,}932{,}055$);
     \item $h = 10$: $k_{\mathrm{pos}} = 210$, $k_1 = 390$ (peak $389$), $m_0(10) \le 12{,}832{,}346{,}737{,}820{,}599{,}850$ ($85.57\times$ vs.\ $1{,}098{,}085{,}496{,}704{,}252{,}547{,}921$);
-    \item $h = 11$: $k_{\mathrm{pos}} = 414$, $k_1 = 440$ (peak $439$), $m_0(11) \le 1{,}717{,}591{,}025{,}653{,}670{,}296{,}925$ ($21{,}750.5\times$ vs.\ $37{,}358{,}410{,}506{,}850{,}801{,}495{,}607{,}377$;\\ trivial max $\binom{423}{11} = 1{,}704{,}694{,}917{,}687{,}449{,}337{,}468$).
+    \item $h = 11$: $k_{\mathrm{pos}} = 414$, $k_1 = 440$ (peak $439$), $m_0(11) \le 1{,}717{,}591{,}025{,}653{,}670{,}296{,}925$ ($21{,}750.5\times$ vs.\ $37{,}358{,}410{,}506{,}850{,}801{,}495{,}607{,}377$;\\ trivial max $\binom{423}{11} = 1{,}704{,}694{,}917{,}687{,}449{,}337{,}468$);
+    \item $h = 12$: $k_{\mathrm{pos}} = 498$, $k_1 = 527$ (peak $526$), $m_0(12) \le 542{,}397{,}409{,}666{,}340{,}389{,}281{,}047$ ($\approx 1.025\times 10^7\times$ vs.\ Laguerre baseline $\approx 5.56\times 10^{30}$);
+    \item $h = 13$: $k_{\mathrm{pos}} = 583$, $k_1 = 614$ (peak $613$), $m_0(13) \le 161{,}693{,}102{,}163{,}293{,}320{,}437{,}769{,}489$ ($\approx 6.49\times 10^9\times$ vs.\ Laguerre baseline $\approx 1.05\times 10^{36}$).
   \end{itemize}
   Asymptotically, $k_1(h) = \bigl(\frac{3}{2\ln(4/3)} + o(1)\bigr) h^2 \approx 5.21409\,h^2$
   as $h \to \infty$.
@@ -588,8 +594,11 @@ $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In partic
   $m_0'(5) \le 365{,}989{,}770$ ($k_{\mathrm{pos}}=12, k_1^{\mathrm{ord}}=151$, peak $150$, vs.\ Laguerre $413{,}461{,}090$);
   $m_0'(6) \le 49{,}951{,}450{,}755$ ($k_{\mathrm{pos}}=26, k_1^{\mathrm{ord}}=201$, peak $200$, vs.\ $60{,}807{,}828{,}540$); and
   $m_0'(7) \le 9{,}362{,}817{,}543{,}488$ ($k_{\mathrm{pos}}=48, k_1^{\mathrm{ord}}=262$, peak $261$, vs.\ $12{,}468{,}726{,}786{,}304$).
-  For $h = 8$, reusing $P_8^*$ from~{\rm(ii)} in the ordered quadratic, and for $h = 9, 10, 11$ applying the ordered-optimized SOS polynomials
+  For $h = 8, 9, 10, 11$, applying the ordered-optimized SOS polynomials
   \begin{align*}
+    P_{8,\mathrm{ord}}^*(z) &:= A_{8,\mathrm{ord}}(z)^2 + z B_{8,\mathrm{ord}}(z)^2, &
+      A_{8,\mathrm{ord}}(z) &= z^4 - \tfrac{664}{59}z^3 + \tfrac{1707}{59}z^2 - \tfrac{319}{37}z - \tfrac{226}{49},\\
+      && B_{8,\mathrm{ord}}(z) &= \tfrac{204}{43}z^3 - \tfrac{1233}{22}z^2 + \tfrac{6128}{37}z - \tfrac{4235}{39},\\
     P_{9,\mathrm{ord}}^*(z) &:= z A_{9,\mathrm{ord}}(z)^2 + B_{9,\mathrm{ord}}(z)^2, &
       A_{9,\mathrm{ord}}(z) &= z^4 - \tfrac{92}{7}z^3 + \tfrac{264}{7}z^2 + \tfrac{55}{7}z - 44,\\
       && B_{9,\mathrm{ord}}(z) &= \tfrac{41}{8}z^4 - \tfrac{641}{8}z^3 + \tfrac{2811}{8}z^2 - \tfrac{3655}{8}z + 111,\\
@@ -599,14 +608,16 @@ $1 \le R_{h,A}(n) \le 3$ for all $n \in G$, one has $Q_h(m, k) \le 0$. In partic
     P_{11,\mathrm{ord}}^*(z) &:= z A_{11,\mathrm{ord}}(z)^2, &
       A_{11,\mathrm{ord}}(z) &= z^5 - 292z^3 + \tfrac{4617}{2}z^2 - \tfrac{10255}{2}z + \tfrac{5339}{2},
   \end{align*}
-  further certifies:
+  and for $h = 12, 13$ reusing $P_{12}^*, P_{13}^*$ from~{\rm(ii)}, further certifies:
   \begin{itemize}
-    \item $h = 8$: $k_{\mathrm{pos}} = 121$, $k_1^{\mathrm{ord}} = 303$ (peak $302$), $m_0'(8) \le 1{,}015{,}933{,}340{,}848{,}310$ ($3.36\times$ vs.\ ordered Laguerre $3{,}414{,}002{,}746{,}234{,}274$);
+    \item $h = 8$: $k_{\mathrm{pos}} = 124$, $k_1^{\mathrm{ord}} = 303$ (peak $302$), $m_0'(8) \le 1{,}013{,}250{,}715{,}612{,}764$ ($3.37\times$ vs.\ ordered Laguerre $3{,}414{,}002{,}746{,}234{,}274$);
     \item $h = 9$: $k_{\mathrm{pos}} = 296$, $k_1^{\mathrm{ord}} = 352$ (peak $351$), $m_0'(9) \le 129{,}271{,}049{,}732{,}132{,}455$ ($8.31\times$ vs.\ $1{,}074{,}607{,}698{,}160{,}084{,}360$);
     \item $h = 10$: $k_{\mathrm{pos}} = 207$, $k_1^{\mathrm{ord}} = 472$ (peak $471$), $m_0'(10) \le 86{,}632{,}745{,}009{,}446{,}554{,}232$ ($12.68\times$ vs.\ $1{,}098{,}085{,}496{,}704{,}252{,}547{,}921$);
-    \item $h = 11$: $k_{\mathrm{pos}} = 450$, $k_1^{\mathrm{ord}} = 533$ (peak $532$), $m_0'(11) \le 14{,}154{,}013{,}658{,}044{,}392{,}180{,}839$ ($2{,}639.4\times$ vs.\ $37{,}358{,}410{,}506{,}850{,}801{,}495{,}607{,}377$).
+    \item $h = 11$: $k_{\mathrm{pos}} = 450$, $k_1^{\mathrm{ord}} = 533$ (peak $532$), $m_0'(11) \le 14{,}154{,}013{,}658{,}044{,}392{,}180{,}839$ ($2{,}639.4\times$ vs.\ $37{,}358{,}410{,}506{,}850{,}801{,}495{,}607{,}377$);
+    \item $h = 12$: $k_{\mathrm{pos}} = 498$, $k_1^{\mathrm{ord}} = 640$ (peak $639$), $m_0'(12) \le 5{,}673{,}549{,}498{,}881{,}405{,}865{,}128{,}468$ ($\approx 9.80\times 10^5\times$ vs.\ $\approx 5.56\times 10^{30}$);
+    \item $h = 13$: $k_{\mathrm{pos}} = 583$, $k_1^{\mathrm{ord}} = 744$ (peak $743$), $m_0'(13) \le 1{,}977{,}938{,}325{,}499{,}525{,}549{,}836{,}868{,}066$ ($\approx 5.31\times 10^8\times$ vs.\ $\approx 1.05\times 10^{36}$).
   \end{itemize}
-  All eighteen SOS certificates are verified in exact
+  All twenty-two SOS certificates are verified in exact
   rational arithmetic in\\ \texttt{Erdos28/certificates/paper9/verify\_paper9\_sos\_thresholds.py}.
 \item[\rm(iv)] \emph{($2\times$ sharpening of the asymptotic quasi-$B_{h-1}$ law):}
   Passing directly to the limit $W_{h,r}(k) \to W_{h,r}$ as $k \to \infty$
