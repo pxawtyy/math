@@ -20,7 +20,7 @@ manuscript directories contain only the LaTeX sources and compiled PDFs.
 | `paper6/` | `papers/paper6/paper6.tex` | 8 | Laplace-SOS, spherical ceiling, degree-6 copositive and spherical-infinity certificates |
 | `paper7/` | `papers/paper7/paper7.tex` | 1 | Effective $R_{624}$ obstruction |
 | `paper8/` | `papers/paper8/paper8.tex` | 1 | Witt-carry rigidity verifier |
-| `paper9/` | `papers/paper9/paper9.tex` | 5 | Rational verifier, 22 SOS thresholds ($h=4\text{--}13$), sparse optimal family $P_h^\star$ ($h=14\text{--}16, 20\text{--}32$) and order-3 barriers |
+| `paper9/` | `papers/paper9/paper9.tex` | 5 | Rational verifier, 22 SOS thresholds ($h=4\text{--}13$), sparse optimal families $P_h^\star, P_h^\sharp$ ($h=14\text{--}16, 20\text{--}32$) and order-3 barriers |
 | `paper10/` | `papers/paper10/paper10.tex` | 1 | Sparse free $2A$, de Bruijn and 2-DFAO verifier |
 | `paper11/` | `papers/paper11/paper11.tex` | 6 | Ordered thresholds and asymptotic 1-tiling spectral/unconditional bounds |
 | `paper12/` | `papers/paper12/paper12.tex` | 23 | Regime II, Laguerre excision, $Q_3$ barriers, quartic phase, scale decoupling and hereditary phase promotion |

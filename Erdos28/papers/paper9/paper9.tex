@@ -32,7 +32,7 @@
 
 \begin{document}
 \begin{abstract}
-Let $G$ be a finite abelian group of order $m=|G|$ and let $h\ge 3$. For $A\subseteq G$ of size $k=|A|$, denote by $R_{h,A}(n)$ the number of unordered $h$-tuples (multisets) from $A$ summing to $n\in G$, with mean $\lambda_h=\binom{k+h-1}{h}/m$ and second moment $M_2(R_{h,A})=\frac{1}{m}\sum_{n\in G}R_{h,A}(n)^2$. By decomposing the $2j$-fold additive energies into disjoint multiset remainders and applying the nonnegative Laguerre polynomials $P_{2s}^{\mathrm{Lag}}(z)=(s!L_s(z))^2$ and $P_{2s+1}^{\mathrm{Lag}}(z)=z(s!L_s^{(1)}(z))^2$ to the normalized Fourier energies $Z_\xi=|\widehat{\mathbf{1}_A}(\xi)|^2/k$ ($\xi\neq 0$), we prove a completely elementary, computer-free \emph{Master Laguerre Inequality} in every finite abelian group, with the sharp constant $c_h=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$. Consequently $R_h(G)\ge 4$ for every $h\ge 3$ and every $|G|\ge m_0(h)$, with explicit certified thresholds, and every order-$h$ basis with $1\le R_{h,A}\le 4$ obeys an exponential quasi-$B_{h-1}$ law. We also prove a universal sumset reduction valid in any additive commutative monoid, $R_{r,A}(u)\le1+\lfloor(K-1)/\lfloor h/r\rfloor\rfloor$ whenever $R_{h,A}\le K$, and an ordered lower bound $r_{h,G}\ge4\cdot h!$ for all $h\ge3$ and all sufficiently large $|G|$, with exceptional-set thresholds obtained from diagonal excision, ordered padding, and exact two-term dual certificates. For $h=3$ the threshold is sharpened to $142{,}587$ by a computer-free SOS argument, together with the universal quasi-Sidon law $\Delta_2\le(\sqrt6-2)/4$ and $p_{2,3}\le25/72$. For $h\ge 4$, replacing the Laguerre polynomial by rational SOS polynomials sharpens $m_0(h)$ and $m_0'(h)$ by orders of magnitude (certified for all $4\le h\le 16$ and $h\in\{20,24,28,32\}$); in particular, the explicit sparse SOS family $P_h^\star(z)=z^{h-2}(z-h)^2$ cuts the asymptotic threshold scale $k_1(h)/h^2$ by exactly one third, from $\frac{3}{2\ln(4/3)}\approx 5.21409$ down to $\frac{1}{\ln(4/3)}\approx 3.47606$ (and from $5.98169$ to $4.29883$ in the ordered setting). All rational identities and Sturm certificates are verified in exact rational or high-precision interval arithmetic.
+Let $G$ be a finite abelian group of order $m=|G|$ and let $h\ge 3$. For $A\subseteq G$ of size $k=|A|$, denote by $R_{h,A}(n)$ the number of unordered $h$-tuples (multisets) from $A$ summing to $n\in G$, with mean $\lambda_h=\binom{k+h-1}{h}/m$ and second moment $M_2(R_{h,A})=\frac{1}{m}\sum_{n\in G}R_{h,A}(n)^2$. By decomposing the $2j$-fold additive energies into disjoint multiset remainders and applying the nonnegative Laguerre polynomials $P_{2s}^{\mathrm{Lag}}(z)=(s!L_s(z))^2$ and $P_{2s+1}^{\mathrm{Lag}}(z)=z(s!L_s^{(1)}(z))^2$ to the normalized Fourier energies $Z_\xi=|\widehat{\mathbf{1}_A}(\xi)|^2/k$ ($\xi\neq 0$), we prove a completely elementary, computer-free \emph{Master Laguerre Inequality} in every finite abelian group, with the sharp constant $c_h=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$. Consequently $R_h(G)\ge 4$ for every $h\ge 3$ and every $|G|\ge m_0(h)$, with explicit certified thresholds, and every order-$h$ basis with $1\le R_{h,A}\le 4$ obeys an exponential quasi-$B_{h-1}$ law. We also prove a universal sumset reduction valid in any additive commutative monoid, $R_{r,A}(u)\le1+\lfloor(K-1)/\lfloor h/r\rfloor\rfloor$ whenever $R_{h,A}\le K$, and an ordered lower bound $r_{h,G}\ge4\cdot h!$ for all $h\ge3$ and all sufficiently large $|G|$, with exceptional-set thresholds obtained from diagonal excision, ordered padding, and exact two-term dual certificates. For $h=3$ the threshold is sharpened to $142{,}587$ by a computer-free SOS argument, together with the universal quasi-Sidon law $\Delta_2\le(\sqrt6-2)/4$ and $p_{2,3}\le25/72$. For $h\ge 4$, replacing the Laguerre polynomial by rational SOS polynomials sharpens $m_0(h)$ and $m_0'(h)$ by orders of magnitude (certified for all $4\le h\le 16$ and $h\in\{20,24,28,32\}$); in particular, the explicit sparse SOS family $P_h^\star(z)=z^{h-2}(z-h)^2$ cuts the asymptotic threshold scale $k_1(h)/h^2$ by exactly one third, from $\frac{3}{2\ln(4/3)}\approx 5.21409$ down to $\frac{1}{\ln(4/3)}\approx 3.47606$ (and from $5.98169$ to $4.29883$ in the ordered setting), while the refined family $P_h^\sharp(z)=z^{h-6}(z-h)^2(z-\frac{7}{10}h)^2(z+\frac{9}{10}h)^2$ ($h\ge 7$) keeps both optimal leading constants and cuts the unordered linear correction from $K_0\approx 9.63473$ down to $K^\sharp\approx 3.86156$ ($-59.92\%$), yielding $4.6\times$--$6.2\times$ further reductions in the certified exact thresholds for $h\in\{20,24,28,32\}$. All rational identities and Sturm certificates are verified in exact rational or high-precision interval arithmetic.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 43A25}
@@ -779,32 +779,189 @@ root, yielding $c_{\mathrm{ord}}^\star = 1/(2x) \approx 4.298833$ (certified at
 $40$~dps in \texttt{Erdos28/certificates/paper9/verify\_paper9\_sparse\_family.py}).
 \end{proof}
 
+\begin{theorem}[Refined Sparse SOS Family $P_h^\sharp$ and Linear Correction Reduction]
+\label{thm:sparse_sos_refined}
+For every integer $h \ge 7$, define the monic nonnegative SOS polynomial
+\[
+  P_h^\sharp(z)
+  \;:=\; z^{h-6}(z - h)^2\left(z - \frac{7}{10}h\right)^2\left(z + \frac{9}{10}h\right)^2
+  \;=\;
+  \begin{cases}
+    A_h^\sharp(z)^2, & h\ \text{even},\\[3pt]
+    z\,A_h^\sharp(z)^2, & h\ \text{odd},
+  \end{cases}
+\]
+where $A_h^\sharp(z) := z^{\lfloor(h-6)/2\rfloor}(z - h)(z - \frac{7}{10}h)(z + \frac{9}{10}h)$.
+Form $W_{h,r}(k)$, $B_h(k)$, $B_h^{\mathrm{ord}}(k)$, $\Delta_h(k)$, and
+$\Delta_h^{\mathrm{ord}}(k)$ as in Theorem~\ref{thm:exact_qh_thresholds} with
+$P_h^\sharp$ replacing $P_h^{\mathrm{Lag}}$, and let $k_1^\sharp(h)$ and
+$k_1^{\mathrm{ord},\sharp}(h)$ denote the corresponding discriminant thresholds
+above $k_{\mathrm{pos}}^\sharp(h)$. Then, as $h \to \infty$:
+\begin{enumerate}
+\item[\rm(i)] \emph{(Optimal leading constants preserved):}
+  \[
+    k_1^\sharp(h) \;=\; \left(\frac{1}{\ln(4/3)} + o(1)\right) h^2,
+    \qquad
+    k_1^{\mathrm{ord},\sharp}(h) \;=\; (c_{\mathrm{ord}}^\star + o(1))\,h^2,
+  \]
+  with the same optimal constants $1/\ln(4/3) \approx 3.476059$ and
+  $c_{\mathrm{ord}}^\star \approx 4.298833$ as in
+  Theorem~\ref{thm:sparse_sos_optimal}.
+\item[\rm(ii)] \emph{($59.92\%$ reduction of the unordered linear correction):}
+  Writing $L := \ln(4/3)$,
+  \[
+    k_1^\sharp(h) \;=\; \frac{h^2}{L} + K^\sharp h + O(1),
+    \qquad
+    K^\sharp \;:=\; \frac{3}{5L} - \frac{1}{3}
+      + \frac{1083\sqrt{3}\,(4/3)^{-1/4}}{10000\,L^2}
+    \;\approx\; 3.861556,
+  \]
+  reducing the linear coefficient of Theorem~\ref{thm:sparse_sos_optimal}{\rm(ii)}
+  from $K_0 \approx 9.634735$ to $K^\sharp$ ($K^\sharp / K_0 \approx 0.400795$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $q(t) := (1-t)^2(1 - \frac{7}{10}t)^2(1 + \frac{9}{10}t)^2 = \sum_{l=0}^6 q_l t^l$,
+so that $P_h^\sharp(z) = \sum_{l=0}^6 q_l h^l z^{h-l}$ with
+\[
+  (q_0, \dots, q_6)
+  = \left(1,\, -\frac{8}{5},\, -\frac{51}{50},\, \frac{647}{250},\,
+    -\frac{3191}{10000},\, -\frac{5229}{5000},\, \frac{3969}{10000}\right).
+\]
+One has $q(1) = q'(1) = 0$ and
+$R := \frac{1}{2}q''(1) = \bigl(\frac{3}{10}\bigr)^2\bigl(\frac{19}{10}\bigr)^2 = \frac{3249}{10000}$.
+Moreover,
+$1 - q(t) = -\frac{t}{10000}(63t^2 - 83t - 80)(63t^3 - 83t^2 - 80t + 200) > 0$
+for $t \in (0, 1)$, since the quadratic factor is strictly negative on $[0, 1]$
+and the cubic factor has convex derivative $189t^2 - 166t - 80 \le -57 < 0$ on
+$[0, 1]$ and equals $100$ at $t = 1$.
+
+\emph{Positivity of $W_{h,r}(k)$ for $k \ge c_0 h^2$ ($c_0 := 1/L$).}
+At $r = h - 1$, $W_{h,h-1}(k) = \frac{8}{5}h! > 0$. For $2 \le r \le h - 2$,
+write $s := h - r$ and $u := s/h \in (0, 1)$. In $W_{h,r}(k)/(h!\binom{h}{r})$,
+each term $l \in \{1, \dots, \min(6, s)\}$ carries the factor
+$(-q_l)\frac{h^l(h-l)!}{h!}\frac{s^{\underline{l}}}{h^l}$ times a falling-factorial
+ratio $\phi_l(k, r)$ satisfying, uniformly for all $k \ge c_0 h^2$:
+\[
+  \phi_l(k, r) \;\ge\; \frac{(k-2r)^{\underline{s}}}{k^s}
+  \;\ge\; \exp\!\left(-\frac{u(2 - \frac{3}{2}u)}{c_0} - O(h^{-1})\right)
+  \quad (-q_l > 0),
+\]
+\[
+  \phi_l(k, r) \;\le\; \frac{(k+s-1)^{\underline{s}}}{k^s}
+  \;\le\; \exp\!\left(\frac{u^2}{2c_0}\right)
+  \quad (-q_l < 0),
+\]
+using $\sum_{i=0}^{s-1}(2r + i) = 2rs + \frac{1}{2}s(s-1) = h^2(2u - \frac{3}{2}u^2) + O(h)$.
+Separating the positive and negative terms of $1 - q(u) = P(u) - N(u)$,
+\[
+  P(u) := \frac{8}{5}u + \frac{51}{50}u^2 + \frac{3191}{10000}u^4 + \frac{5229}{5000}u^5,
+  \qquad
+  N(u) := \frac{647}{250}u^3 + \frac{3969}{10000}u^6.
+\]
+For $s \le h/4$ ($u \le 1/4$), the $l = 1$ positive term alone is at least
+$\frac{8}{5} u e^{-1/(2c_0)}(1 - O(h^{-1})) > 1.38 u (1 - O(h^{-1}))$, whereas
+$s^{\underline{l}}/h^l \le u^l$ bounds the sum of the negative terms ($l = 3, 6$)
+by $u(\frac{647}{4000} + \frac{3969}{10240000})e^{1/(2c_0)}(1 + O(h^{-1})) < 0.2 u$
+(all $l = 2, 4, 5$ terms are nonnegative). For $s > h/4$ ($u \in (1/4, 1]$),
+$\frac{h^l(h-l)!}{h!}\frac{s^{\underline{l}}}{h^l} = u^l(1 + O(h^{-1}))$ uniformly,
+and the ratio of the exponential bounds is
+$\exp\bigl(u(2-u)/c_0\bigr) \le \exp(1/c_0) = 4/3$. Now
+$P(u)N(1) - N(u)P(1) = 10^{-8} u(1-u) Q(u)$ with
+\[
+  Q(u) = 158160681 u^4 - 154000161 u^3 - 249248320 u^2 + 782043800 u + 477584000,
+\]
+whose degree-$4$ Bernstein coefficients on $[0, 1]$ are
+\[
+  \left(477584000,\; 673094950,\; \frac{2481193540}{3},\; \frac{3603970599}{4},\; 1014540000\right),
+\]
+all strictly positive. Thus
+$\frac{P(u)}{N(u)} \ge \frac{P(1)}{N(1)} = \frac{39849}{29849} = \frac{4}{3} + \frac{151}{89547} > \frac{4}{3}$
+on $(0, 1]$, certifying $W_{h,r}(k) > 0$ uniformly for all $2 \le r \le h - 1$
+and all $k \ge c_0 h^2$ when $h$ is sufficiently large (hence
+$k_{\mathrm{pos}}^\sharp(h) \le c_0 h^2$).
+
+\emph{Discriminant expansion.}
+For $k = c h^2$ with $c \ge c_0$ in a compact interval, set $S := \frac{7}{10} - \frac{9}{10} = -\frac{1}{5}$
+and $E_0 := e^{-1/(4c)}$. Then $P_h^\sharp(k)/k^h = 1 - \frac{2(1+S)}{ch} + O_c(h^{-2}) = 1 - \frac{8}{5ch} + O_c(h^{-2})$.
+Using $\frac{h^l(h-l)!}{h!} = 1 + \frac{l(l-1)}{2h} + O(h^{-2})$ together with
+$e_{h-l}(k) = E_0\bigl(1 + \frac{l}{2ch} + \frac{a(c)}{h} + O_c(h^{-2})\bigr)$
+from the proof of Theorem~\ref{thm:sparse_sos_optimal} (for $0 \le l \le 6$),
+the relations $q(1) = q'(1) = 0$ and $\frac{1}{2}q''(1) = R$ yield
+\[
+  \sum_{l=0}^6 q_l \frac{h^l(h-l)!}{h!} e_{h-l}(k)
+  \;=\; \frac{E_0 R}{h} + O_c(h^{-2}).
+\]
+Combining this with $R_h(k) = e^{1/(2c)}\bigl[1 - \frac{1}{h}(\frac{1}{2c} + \frac{1}{6c^2}) + O_c(h^{-2})\bigr]$
+gives
+\[
+  \frac{\Delta_h(k)}{(h!)^2 k^{2h}}
+  \;=\; \bigl(9 e^{1/c} - 12\bigr) + \frac{C_1^\sharp(c)}{h} + O_c(h^{-2}),
+\]
+where, with $N_0 := 3 e^{1/(2c)}$,
+\[
+  C_1^\sharp(c)
+  \;=\; 2 N_0\left[E_0 R - N_0\left(\frac{1}{2c} + \frac{1}{6c^2}\right)\right]
+    + \frac{24(1 + S)}{c}.
+\]
+At $c_0 = 1/L$ ($N_0 = 2\sqrt{3}$, $E_0 = (4/3)^{-1/4}$, $R = \frac{3249}{10000}$,
+$1 + S = \frac{4}{5}$), we obtain
+$C_1^\sharp(c_0) = \frac{36}{5}L - 4L^2 + \frac{3249}{2500}\sqrt{3}\,(4/3)^{-1/4} \approx 3.835034 > 0$,
+and dividing by $-\frac{d}{dc}(9e^{1/c} - 12)|_{c_0} = 12L^2$ gives
+$K^\sharp = C_1^\sharp(c_0)/(12L^2) \approx 3.861556$. For any fixed $\varepsilon > 0$
+and all $k = ch^2 \ge (c_0 + \varepsilon)h^2$, we have $9e^{1/c} - 12 \le 9e^{1/(c_0+\varepsilon)} - 12 < 0$
+while $P_h^\sharp(k)/k^h = 1 + O(h^{-1})$ and the diagonal sum is $O(h^{-1})$
+uniformly in $c \ge c_0 + \varepsilon$, proving $\Delta_h(k) < 0$ for all
+$k \ge (c_0 + \varepsilon)h^2$ and $h$ sufficiently large. This establishes~(ii)
+and the unordered half of~(i). For the ordered functional, omitting $l = 0$
+leaves $-q_0 e_h(k) + O_c(h^{-1}) = -e^{-1/(4c)} + O_c(h^{-1})$ since $q_0 = 1$,
+so the leading equation agrees identically with
+Theorem~\ref{thm:sparse_sos_optimal}{\rm(iii)}, giving
+$k_1^{\mathrm{ord},\sharp}(h) = (c_{\mathrm{ord}}^\star + o(1))h^2$.
+All symbolic identities, the Bernstein certificate, and the $40$-dps interval
+enclosures are verified in
+\texttt{Erdos28/certificates/paper9/verify\_paper9\_sparse\_family.py}.
+\end{proof}
+
 \begin{remark}[Exact certified thresholds for $h = 14, 15, 16$ and $h \in \{20, 24, 28, 32\}$]
 \label{rem:exact_h14_32}
 Exact rational certification in
 \texttt{Erdos28/certificates/paper9/verify\_paper9\_sparse\_family.py}
 (zero \texttt{float64}, using \texttt{SymPy QQ} and Python integers) extends
 the finite table of certified thresholds both via rationalized optimized
-squares at $h = 14, 15, 16$ and directly via the sparse family $P_h^\star$
-at $h \in \{20, 24, 28, 32\}$:
+squares at $h = 14, 15, 16$ and via the sparse families $P_h^\star$ and
+$P_h^\sharp$ at $h \in \{20, 24, 28, 32\}$:
 \begin{itemize}
   \item $h = 14$ ($A_{14}$ roots $\{-\frac{22769}{1000},-\frac{3039}{1000},\frac{19}{100},\frac{99}{125},\frac{709}{200},\frac{7581}{1000},\frac{6851}{500}\}$, $k_{\mathrm{pos}} = 675$):
     $m_0(14) \le 52{,}369{,}542{,}389{,}628{,}673{,}381{,}684{,}532{,}475$ ($k_1 = 708$, trivial max dominates);
     $m_0'(14) \le 839{,}152{,}020{,}903{,}117{,}570{,}150{,}922{,}311{,}936$ ($k_1^{\mathrm{ord}} = 863$).
-  \item $h = 15$ ($zA_{15}^2$, roots $\{-\frac{564}{25},-3,\frac{9}{50},\frac{17}{25},\frac{102}{25},\frac{833}{100},\frac{368}{25}\}$, $k_{\mathrm{pos}} = 777$):
-    $m_0(15) \le 19{,}492{,}884{,}457{,}253{,}960{,}175{,}065{,}473{,}610{,}554$ ($k_1 = 813$);
+  \item $h = 15$ ($zA_{15}^2$, roots $\{-\frac{564}{25},-3,\frac{9}{50},\frac{17}{25},\frac{102}{25},\frac{833}{100},\frac{368}{25}\}$, $k_{\mathrm{pos}} = 777$):\\
+    $m_0(15) \le 19{,}492{,}884{,}457{,}253{,}960{,}175{,}065{,}473{,}610{,}554$ ($k_1 = 813$);\\
     $m_0'(15) \le 365{,}367{,}785{,}407{,}238{,}398{,}095{,}070{,}259{,}885{,}096$ ($k_1^{\mathrm{ord}} = 988$).
-  \item $h = 16$ ($A_{16}^2$, roots $\{-23,-\frac{177}{50},-\frac{9}{25},\frac{3}{20},\frac{61}{100},\frac{227}{50},\frac{233}{25},\frac{1573}{100}\}$, $k_{\mathrm{pos}} = 885$):
-    $m_0(16) \le 7{,}607{,}274{,}184{,}623{,}242{,}703{,}934{,}698{,}700{,}060{,}296$ ($k_1 = 923$, trivial max dominates);
+  \item $h = 16$ ($A_{16}^2$, roots $\{-23,-\frac{177}{50},-\frac{9}{25},\frac{3}{20},\frac{61}{100},\frac{227}{50},\frac{233}{25},\frac{1573}{100}\}$, $k_{\mathrm{pos}} = 885$):\\
+    $m_0(16) \le 7{,}607{,}274{,}184{,}623{,}242{,}703{,}934{,}698{,}700{,}060{,}296$ ($k_1 = 923$, trivial max dominates);\\
     $m_0'(16) \le 173{,}187{,}678{,}171{,}477{,}708{,}689{,}387{,}271{,}993{,}019{,}217$ ($k_1^{\mathrm{ord}} = 1122$).
-  \item Sparse family $P_h^\star(z) = z^{h-2}(z - h)^2$:
-    $h = 20$ ($k_{\mathrm{pos}} = 433, k_1 = 1622, k_1/h^2 = 4.0550, k_1^{\mathrm{ord}} = 1945$);
-    $h = 24$ ($k_{\mathrm{pos}} = 656, k_1 = 2271, k_1/h^2 = 3.9427, k_1^{\mathrm{ord}} = 2737$);
-    $h = 28$ ($k_{\mathrm{pos}} = 924, k_1 = 3032, k_1/h^2 = 3.8673, k_1^{\mathrm{ord}} = 3667$);
-    $h = 32$ ($k_{\mathrm{pos}} = 1239, k_1 = 3904, k_1/h^2 = 3.8125, k_1^{\mathrm{ord}} = 4735$), with exact integer threshold
-    $m_0(32) \le 18{,}418{,}657{,}300{,}297{,}520{,}667{,}211{,}572{,}654{,}933{,}240{,}554{,}376{,}747{,}138{,}619{,}271{,}212{,}752{,}944{,}030{,}313{,}875{,}802{,}625{,}092$
-    (all four exact thresholds for both unordered and ordered settings are certified in \texttt{verify\_paper9\_sparse\_family.py}).
+  \item Refined sparse family $P_h^\sharp(z) = z^{h-6}(z-h)^2(z-\frac{7}{10}h)^2(z+\frac{9}{10}h)^2$ (superseding $P_h^\star$ by $4.62\times$--$6.23\times$ unordered and $4.16\times$--$5.53\times$ ordered; all root maxima dominate):
+    {\scriptsize
+    \begin{itemize}
+      \item $h = 20$ ($k_{\mathrm{pos}}^\sharp = 860$, $k_1^\sharp = 1502$, $k_1^{\mathrm{ord},\sharp} = 1811$):\\
+        $m_0(20) \le 801{,}513{,}030{,}201{,}568{,}262{,}523{,}765{,}037{,}913{,}427{,}630{,}548{,}478{,}807$,\\
+        $m_0'(20) \le 33{,}820{,}863{,}107{,}074{,}294{,}018{,}922{,}833{,}929{,}226{,}296{,}516{,}862{,}225{,}061$;
+      \item $h = 24$ ($k_{\mathrm{pos}}^\sharp = 1350$, $k_1^\sharp = 2113$, $k_1^{\mathrm{ord},\sharp} = 2559$):\\
+        $m_0(24) \le 57{,}835{,}483{,}144{,}602{,}793{,}001{,}151{,}331{,}625{,}409{,}824{,}779{,}733{,}501{,}334{,}162{,}421{,}597$,\\
+        $m_0'(24) \le 5{,}736{,}594{,}728{,}820{,}097{,}818{,}258{,}630{,}911{,}561{,}878{,}623{,}299{,}444{,}142{,}295{,}419{,}594{,}946$;
+      \item $h = 28$ ($k_{\mathrm{pos}}^\sharp = 1951$, $k_1^\sharp = 2843$, $k_1^{\mathrm{ord},\sharp} = 3453$):\\
+        $m_0(28) \le 9{,}513{,}963{,}011{,}066{,}371{,}496{,}772{,}603{,}106{,}894{,}137{,}318{,}452{,}219{,}605{,}148{,}373{,}752{,}199{,}351{,}458{,}056$,\\
+        $m_0'(28) \le 2{,}206{,}610{,}328{,}444{,}980{,}244{,}245{,}159{,}946{,}532{,}720{,}618{,}157{,}897{,}430{,}574{,}141{,}880{,}191{,}816{,}635{,}044{,}869$;
+      \item $h = 32$ ($k_{\mathrm{pos}}^\sharp = 2663$, $k_1^\sharp = 3687$, $k_1^{\mathrm{ord},\sharp} = 4489$):\\
+        $m_0(32) \le 2{,}958{,}441{,}540{,}565{,}622{,}787{,}986{,}738{,}369{,}751{,}762{,}078{,}894{,}962{,}620{,}671{,}$\\
+        \hspace*{3em}$822{,}450{,}999{,}453{,}783{,}510{,}597{,}433{,}254{,}123$,\\
+        $m_0'(32) \le 1{,}607{,}261{,}742{,}914{,}274{,}018{,}850{,}157{,}905{,}719{,}891{,}240{,}283{,}877{,}056{,}757{,}$\\
+        \hspace*{3em}$959{,}842{,}017{,}700{,}583{,}318{,}489{,}996{,}131{,}765{,}423$.
+    \end{itemize}}
 \end{itemize}
+(The baseline $P_h^\star$ certificates at $h = 20, 24, 28, 32$---e.g.\ $k_1 = 1622, 2271, 3032, 3904$ and $k_1^{\mathrm{ord}} = 1945, 2737, 3667, 4735$---are retained in suite~\texttt{[S4]} of \texttt{verify\_paper9\_sparse\_family.py} for reproducibility.)
 \end{remark}
 
 \section{Poisson Saturation and the $M_4$ Barrier}\label{sec:m4}

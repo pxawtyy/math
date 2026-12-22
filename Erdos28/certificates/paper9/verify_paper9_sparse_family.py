@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """
-verify_paper9_sparse_family.py -- Zero-float64 Certification for Theorem thm:sparse_sos_optimal
-and the h = 14, 15, 16, 20, 24, 28, 32 exact SOS thresholds in paper9.tex:
+verify_paper9_sparse_family.py -- Zero-float64 Certification for Theorems
+thm:sparse_sos_optimal and thm:sparse_sos_refined and the h = 14, 15, 16, 20, 24, 28, 32
+exact SOS thresholds in paper9.tex:
   [S1] SymPy QQ proof of exact W_{h,r} ratio L_{h,s}(k) and K_0 symbolic identity
   [S2] mpmath.iv (40 dps) certification of 1/ln(2), 1/ln(4/3), K_0, and c_ord
   [S3] Exact rationalized square SOS thresholds for h = 14, 15, 16 (unordered & ordered)
   [S4] Exact integer/rational thresholds for the sparse family P_h*(z) = z^{h-2}(z-h)^2
        at h = 20, 24, 28, 32 (unordered & ordered)
+  [S5] SymPy QQ + Bernstein + mpmath.iv (40 dps) certification for the refined sparse
+       family P_h^#(z) = z^{h-6}(z-h)^2(z-7h/10)^2(z+9h/10)^2 and K^#
+  [S6] Exact integer/rational thresholds for P_h^# at h = 20, 24, 28, 32 (unordered & ordered)
 
 Uses exclusively int, fractions.Fraction, SymPy QQ, and mpmath.iv (ZERO float64).
 """
@@ -268,12 +272,122 @@ def verify_s4_sparse_family():
     print("[S4] PASS: All 8 sparse-family h=20,24,28,32 SOS thresholds certified.")
 
 
+def verify_s5_refined_asymptotics():
+    t, u_s, y_s, L_s, alpha_s = sp.symbols("t u_s y_s L_s alpha_s", positive=True)
+    q = sp.expand(
+        (1 - t) ** 2 * (1 - sp.Rational(7, 10) * t) ** 2 * (1 + sp.Rational(9, 10) * t) ** 2
+    )
+    q_poly = sp.Poly(q, t, domain="QQ")
+    q_coeffs = [sp.Rational(q_poly.nth(l)) for l in range(7)]
+    assert q_coeffs == [
+        sp.Integer(1),
+        sp.Rational(-8, 5),
+        sp.Rational(-51, 50),
+        sp.Rational(647, 250),
+        sp.Rational(-3191, 10000),
+        sp.Rational(-5229, 5000),
+        sp.Rational(3969, 10000),
+    ]
+    assert q.subs(t, 1) == 0 and sp.diff(q, t).subs(t, 1) == 0
+    R = sp.diff(q, t, 2).subs(t, 1) / 2
+    assert R == sp.Rational(3249, 10000)
+
+    # Exact factorization of 1 - q(t) > 0 on (0, 1)
+    g2 = 63 * t**2 - 83 * t - 80
+    g3 = 63 * t**3 - 83 * t**2 - 80 * t + 200
+    assert sp.expand(1 - q + t * g2 * g3 / 10000) == 0
+    assert g2.subs(t, 0) < 0 and g2.subs(t, 1) < 0  # convex quadratic < 0 on [0, 1]
+    g3p = sp.diff(g3, t)
+    assert g3p.subs(t, 0) < 0 and g3p.subs(t, 1) < 0 and g3.subs(t, 1) == 100
+
+    # P(u)/N(u) >= P(1)/N(1) = 39849/29849 > 4/3 via degree-4 Bernstein positivity
+    P_u = (
+        sp.Rational(8, 5) * u_s
+        + sp.Rational(51, 50) * u_s**2
+        + sp.Rational(3191, 10000) * u_s**4
+        + sp.Rational(5229, 5000) * u_s**5
+    )
+    N_u = sp.Rational(647, 250) * u_s**3 + sp.Rational(3969, 10000) * u_s**6
+    assert sp.expand(P_u - N_u - (1 - q.subs(t, u_s))) == 0
+    ratio_1 = sp.Rational(P_u.subs(u_s, 1), N_u.subs(u_s, 1))
+    assert ratio_1 == sp.Rational(39849, 29849)
+    assert ratio_1 - sp.Rational(4, 3) == sp.Rational(151, 89547) > 0
+
+    diff_PN = sp.expand(P_u * N_u.subs(u_s, 1) - N_u * P_u.subs(u_s, 1))
+    Q_u = sp.cancel(diff_PN * 10**8 / (u_s * (1 - u_s)))
+    Q_y = sp.Poly(sp.expand(sp.cancel((1 + y_s) ** 4 * Q_u.subs(u_s, y_s / (1 + y_s)))), y_s, domain="QQ")
+    bern = [sp.Rational(Q_y.nth(j), sp.binomial(4, j)) for j in range(5)]
+    assert bern == [
+        sp.Integer(477584000),
+        sp.Integer(673094950),
+        sp.Rational(2481193540, 3),
+        sp.Rational(3603970599, 4),
+        sp.Integer(1014540000),
+    ]
+    assert all(b > 0 for b in bern)
+
+    # Symbolic C_1(c_0) and K^# identities
+    N0_s = 2 * sp.sqrt(3)
+    S_s = sp.Rational(-1, 5)
+    C1_s = 2 * N0_s * (alpha_s * R - N0_s * (L_s / 2 + L_s**2 / 6)) + 24 * (1 + S_s) * L_s
+    assert sp.expand(C1_s - (sp.Rational(36, 5) * L_s - 4 * L_s**2 + sp.Rational(3249, 2500) * sp.sqrt(3) * alpha_s)) == 0
+    K_sharp_s = 3 / (5 * L_s) - sp.Rational(1, 3) + sp.Rational(1083, 10000) * sp.sqrt(3) * alpha_s / L_s**2
+    assert sp.simplify(C1_s / (12 * L_s**2) - K_sharp_s) == 0
+
+    # 40-dps interval enclosures
+    L_iv = iv.log(iv.mpf(4) / 3)
+    alpha_iv = (iv.mpf(4) / 3) ** (-iv.mpf(1) / 4)
+    K0_iv = 1 / L_iv + iv.sqrt(3) * alpha_iv / (3 * L_iv * L_iv) - iv.mpf(1) / 3
+    K_sharp_iv = iv.mpf(3) / (5 * L_iv) - iv.mpf(1) / 3 + iv.mpf(1083) * iv.sqrt(3) * alpha_iv / (10000 * L_iv * L_iv)
+    C1_iv = iv.mpf(36) * L_iv / 5 - 4 * L_iv * L_iv + iv.mpf(3249) * iv.sqrt(3) * alpha_iv / 2500
+    assert iv.mpf("3.835033647") < C1_iv.a and C1_iv.b < iv.mpf("3.835033648")
+    assert iv.mpf("3.861555981") < K_sharp_iv.a and K_sharp_iv.b < iv.mpf("3.861555982")
+    rel_cut = 1 - K_sharp_iv / K0_iv
+    assert iv.mpf("0.599204") < rel_cut.a and rel_cut.b < iv.mpf("0.599205")
+    print(
+        f"[S5] PASS: Refined family q(t)<=1, Bernstein Q(u)>0, P(1)/N(1)=39849/29849, "
+        f"C_1(c_0)={mp.nstr(C1_iv.mid, 11)}, K^#={mp.nstr(K_sharp_iv.mid, 11)} "
+        f"(-{mp.nstr(100 * rel_cut.mid, 6)}% vs K_0)."
+    )
+
+
+def verify_s6_refined_family():
+    print("[S6] Certifying refined sparse family P_h^# for h = 20, 24, 28, 32 ...")
+    cases = [
+        (20, 860,
+         1502, 801513030201568262523765037913427630548478807,
+         1811, 33820863107074294018922833929226296516862225061),
+        (24, 1350,
+         2113, 57835483144602793001151331625409824779733501334162421597,
+         2559, 5736594728820097818258630911561878623299444142295419594946),
+        (28, 1951,
+         2843, 9513963011066371496772603106894137318452219605148373752199351458056,
+         3453, 2206610328444980244245159946532720618157897430574141880191816635044869),
+        (32, 2663,
+         3687, 2958441540565622787986738369751762078894962620671822450999453783510597433254123,
+         4489, 1607261742914274018850157905719891240283877056757959842017700583318489996131765423),
+    ]
+    for h, kpos, k1_u, m0_u, k1_o, m0_o in cases:
+        P = sp.expand(
+            z ** (h - 6)
+            * (z - h) ** 2
+            * (z - sp.Rational(7, 10) * h) ** 2
+            * (z + sp.Rational(9, 10) * h) ** 2
+        )
+        E_map = {j: exact_E_diag(j) for j in range(h - 6, h + 1)}
+        certify_case(f"refined h={h}", h, P, kpos, False, k1_u, m0_u, E_map)
+        certify_case(f"refined h={h}", h, P, kpos, True, k1_o, m0_o, E_map)
+    print("[S6] PASS: All 8 refined-family h=20,24,28,32 SOS thresholds certified.")
+
+
 def main():
     t0 = time.time()
     verify_s1_s2_asymptotics()
     verify_s3_h14_16()
     verify_s4_sparse_family()
-    print(f"\nALL [S1]--[S4] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
+    verify_s5_refined_asymptotics()
+    verify_s6_refined_family()
+    print(f"\nALL [S1]--[S6] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
 
 
 if __name__ == "__main__":
