@@ -449,7 +449,29 @@ and $17$ non-degenerate $r > 0$). All $22/22$ satisfy both Krein inequalities
 ($0$ failures), and all $17/17$ non-degenerate sets satisfy the absolute bound;
 Ma's integrality criterion ($(r-s)\mid m$ and $(r-s)\mid (K-s)$) eliminates
 $14/17$ non-degenerate sets, leaving $(4096, 40)$, $(10935, 45)$, and
-$(27951, 66)$ (the last two for odd $m$). Moreover, the domain-squeeze
+$(27951, 66)$ (the last two for odd $m$). All three survivors are further
+ruled out in the cyclic case $G = \Z/m\Z$ by cyclotomic/Galois integrality
+in \texttt{Erdos28/certificates/paper9/verify\_order3\_pds\_cyclotomic.py}
+(zero \texttt{float64}): because $r, s \in \Z$, $\widehat{\mathbf{1}_D}(\chi) \in \{r, s\}$
+is constant on each Galois orbit of exact order $e \mid m$ (a single orbit of
+size $\varphi(e)$ when $G$ is cyclic), and the orthogonality condition
+$\sum_{\operatorname{ord}(\chi)\mid d}\widehat{\mathbf{1}_D}(\chi) = d\,|\{x\in D : d\mid x\}| \in [0, m]$
+(divisible by $d$) eliminates every assignment with multiplicity $m_r$:
+$m = 4096$ fails the range bound at $d = 256$ (sum $6144 > 4096$);
+$m = 10935$ fails divisibility at $d = 5$ ($2124 \equiv 4 \pmod{5}$) or
+$d = 15$ ($1512 \equiv 12, 1998 \equiv 3 \pmod{15}$); and
+$m = 27951$ fails divisibility at $d = 3$ ($4400 \equiv 2 \pmod{3}$) or
+$d = 7$ ($3894 \equiv 2 \pmod{7}$). In fact, for \emph{any} finite abelian
+group $G$ of order $27951 = 3 \cdot 7 \cdot 11^3$, the $3$- and $7$-Sylow
+subgroups are cyclic, so the congruences for $H = dG$ at $d = 3, 7, 21$ force
+$b_3 = 0$, $b_7 = 1$, $b_{21} = 0$, whence
+$m_r = 15210 = \sum_{e>1}\varphi(e)b_e \equiv 2b_3 + 6b_7 + 12b_{21} = 6 \pmod{10}$
+(since $10 \mid \varphi(e)$ whenever $11 \mid e$), a contradiction; exact integer
+CP-SAT confirms $3/3$ abelian structures of order $27951$ (and $4/15$ of order
+$10935$, $4/77$ of order $4096$, including both cyclic groups) are infeasible.
+Hence equality in the Cauchy--Schwarz step is impossible in $\Z/m\Z$ throughout
+$[240, 142{,}586]$ (this does not by itself alter $m_0'(3) = 142{,}587$, which
+governs strict moment inequalities as well). Moreover, the domain-squeeze
 substitution $m' = m - N_{010} - N_{100}$ is already absorbed without loss
 by the pointwise bound $r_3^2 \le 144 R - 108 + 117 d_{21} + 109 d_3$ of
 \texttt{verify\_m0\_ord3.py} (exact equality at $R = 1, d_{21} = d_3 = 0$,
