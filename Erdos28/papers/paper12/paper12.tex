@@ -4243,6 +4243,76 @@ Surviving Corner Model & Properties Satisfied & Property Violated \\
 \label{tab:three_corners}
 \end{table}
 
+\begin{lemma}[{Hereditary $B_p[4]$ Inheritance}]
+\label{lem:hereditary_bp4}
+If $A \subset \N$ is an infinite set satisfying $R_{h,A}(n) \le 4$ for all
+$n \ge N_0$, then $R_{p,A}(x) \le 4$ for every integer $1 \le p \le h - 1$
+and every $x \in \N$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that some $x \in \N$ admits five distinct unordered
+$p$-multisets $S_1, \dots, S_5 \subset A$ each summing to $x$. Because $A$ is
+infinite, we may choose $h - p$ elements $b_1 < \dots < b_{h-p}$ in $A$ all
+strictly larger than $\max(\{N_0\} \cup \bigcup_{i=1}^5 S_i)$. Then the five
+$h$-multisets $S_i \cup \{b_1, \dots, b_{h-p}\}$ ($1 \le i \le 5$) are pairwise
+distinct and all sum to $n := x + \sum_{j=1}^{h-p} b_j \ge N_0$, forcing
+$R_{h,A}(n) \ge 5$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Uniform Phase Promotion Beyond Barrier~XVI]
+\label{thm:uniform_phase_promotion}
+Under the hypotheses of Lemma~\ref{lem:hereditary_bp4}, let
+$A_N := A \cap [0, N]$ ($|A_N| = K$). For every choice of unit-modulus phases
+$u_a = e^{i\phi_a} \in \mathbb{T}$ ($a \in A_N$) and every integer
+$1 \le p \le h - 1$,
+\begin{equation}\label{eq:uniform_l2p_phase}
+  \frac{1}{2\pi}\int_0^{2\pi} \left|\sum_{a \in A_N} e^{i\phi_a} e^{ia\theta}\right|^{2p} d\theta
+  \;\le\; \sum_{n=0}^{pN} r_{p,A_N}(n)^2
+  \;\le\; 4\,p!\,K^p.
+\end{equation}
+Consequently, writing $X_N(\theta) := K^{-1}\bigl|\sum_{a\in A_N} e^{ia\theta}\bigr|^2$,
+for every measurable shell $S \subseteq [0, 2\pi)$ of measure $\mu(S) > 0$ and
+every $1 \le q < p \le h - 1$,
+\begin{equation}\label{eq:uniform_shell_translate}
+  \sup_{\xi \in [0, 2\pi]} \int_{S + \xi} X_N(\theta)^q\,\frac{d\theta}{2\pi}
+  \;\le\; \mu(S)^{1 - q/p}\,(4\,p!)^{q/p}.
+\end{equation}
+In particular, on a bilateral shell of measure $\mu(S) \approx e^{-h}$, taking
+$p = h - 1$ strictly improves upon Barrier~XVI ($p_{\mathrm{XVI}} = \lfloor(h-1)/2\rfloor$)
+for every $h \ge 4$: normalized by the shell reference scale $\mu(S) h^2$ at
+$q = 2$, the uniform ceiling drops from $89.65\times$ to $3.62\times$ at $h = 6$,
+from $26.93\times$ to $2.61\times$ at $h = 8$, from $14.54\times$ to $2.16\times$
+at $h = 10$, and from $9.97\times$ to $1.91\times$ at $h = 12$
+(certified at $30$~dps in \texttt{Erdos28/certificates/paper12/verify\_paper12\_hereditary\_phases.py}).
+\end{theorem}
+
+\begin{proof}
+Expanding $\bigl(\sum_{a\in A_N} u_a e^{ia\theta}\bigr)^p = \sum_{n=0}^{pN} c_n e^{in\theta}$,
+the triangle inequality gives $|c_n| \le r_{p,A_N}(n)$ for every $n$ (since $|u_a| = 1$).
+Parseval therefore yields the first inequality in~\eqref{eq:uniform_l2p_phase}.
+For the second, Lemma~\ref{lem:hereditary_bp4} gives $R_{p,A_N}(x) \le 4$ for
+all $x$, hence $r_{p,A_N}(n) \le 4\,p!$ and
+$\sum_n r_{p,A_N}(n)^2 \le 4\,p!\sum_n r_{p,A_N}(n) = 4\,p!\,K^p$.
+Finally, applying H\"older's inequality with exponents $(p/q, p/(p-q))$ to
+$\int_{S+\xi} X_N(\theta)^q\,\frac{d\theta}{2\pi}$ and substituting
+$\int_0^{2\pi} X_N(\theta)^p\,\frac{d\theta}{2\pi} \le 4\,p!$ from~\eqref{eq:uniform_l2p_phase}
+(with $\phi_a \equiv 0$) yields~\eqref{eq:uniform_shell_translate} uniformly in $\xi$.
+\end{proof}
+
+\begin{remark}[Four-wave split $B*B$, $2B*S$, $S*S$ and the Young $\ell^{4/3}$ bottleneck]
+\label{rem:four_wave_split_bs}
+Splitting the minor arc (after DC excision) into the bulk $B := \{X < T\}$ and
+the bilateral peak shell $S := \{X \ge T\}$, the four-wave convolution evaluated
+at $\eta \in S$ decomposes into $B*B$, $2B*S$, and $S*S$. The contributions
+$B*B$ and $2B*S$ are controlled by Theorem~\ref{thm:uniform_phase_promotion} and
+subdominant relative to the self-interaction $S*S \to S$, isolating phase
+cancellation inside $S*S$ on the peak shell as the core obstruction of
+Regime~II. Note, however, that controlling $S*S$ purely by modulus via Young's
+$\ell^{4/3}$ inequality incurs a $\sqrt{M}$ loss ($M = |S|$), matching the
+amplitude-only barrier of Remark~\ref{rem:amp_scale_barrier}.
+\end{remark}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
