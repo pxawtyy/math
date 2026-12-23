@@ -16,7 +16,7 @@ manuscript directories contain only the LaTeX sources and compiled PDFs.
 | `paper2/` | `papers/paper2/paper2.tex` | 1 | Copositive deficit decay verifier |
 | `paper3/` | `papers/paper3/paper3.tex` | 1 | Algebraic independence / Mahler verifier |
 | `paper4/` | `papers/paper4/paper4.tex` | 1 | Hasse–Schmidt hypertranscendence verifier |
-| `paper5/` | `papers/paper5/paper5.tex` | 51 | Periodic Mahler coefficients, hypertranscendence, orbit graphs, holes, M10–M18 |
+| `paper5/` | `papers/paper5/paper5.tex` | 54 | Periodic Mahler coefficients, hypertranscendence, orbit graphs, holes, M10–M18, Jelonek M17, 3-AP peeling, Step 3 layers, $M=11$ Galois |
 | `paper6/` | `papers/paper6/paper6.tex` | 8 | Laplace-SOS, spherical ceiling, degree-6 copositive and spherical-infinity certificates |
 | `paper7/` | `papers/paper7/paper7.tex` | 1 | Effective $R_{624}$ obstruction |
 | `paper8/` | `papers/paper8/paper8.tex` | 1 | Witt-carry rigidity verifier |
@@ -73,7 +73,7 @@ checks, SHA-256 hashes and reproduction commands.
 
 `verify_paper4.py`.
 
-### `paper5/` — Paper 5 verifiers (51 files)
+### `paper5/` — Paper 5 verifiers (54 files)
 
 All files are self-contained Python verifiers/scanners (with a few sibling
 imports inside this directory):
@@ -102,8 +102,11 @@ imports inside this directory):
   `verify_paper5_m5_weight2_hypertrans.py`,
   `verify_paper5_m5_weight3_hypertrans.py`,
   `verify_paper5_weight_M_minus_3.py`, `verify_paper5_all_k_hypertrans.py`,
+  `verify_paper5_peeling_step3.py`, `verify_paper5_m11_galois.py` (embeds a C11
+  Macaulay/DDF engine compiled with `gcc` in a temporary directory),
   `verify_paper5_m15.py`, `verify_paper5_m16.py`, `verify_m16_forward.py`,
-  `verify_m17_rank.py`, `verify_paper5_scalar_descent.py`,
+  `verify_m17_rank.py`, `verify_paper5_m17_jelonek.py`,
+  `verify_paper5_scalar_descent.py`,
   `verify_m18_audit.py`, `verify_m18_five.py`, `verify_m18_six.py`,
   `verify_m18_six_complete.py`, `verify_m18_three_moments.py`,
   `verify_m18_contact.py`

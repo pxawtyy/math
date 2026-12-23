@@ -52,7 +52,7 @@ f(x)^2+\sum_{n\ge0}\eps(n\bmod M)\,a_nx^{2n}=R(x),
 \]
 We prove that $f$ is transcendental whenever $\eps$ is nowhere zero; for odd $M$ this upgrades to algebraic independence of $\{f(x^u):\gcd(u,2Mp)=1\}$ and non-$k$-Mahlerianity for $\gcd(k,M)=1$. For $M=2$ and $M=3$ ($p\ge5$) we treat \emph{all} nonzero patterns, including mixed zeros, obtaining transcendence, algebraic independence, non-$k$-Mahlerianity (all $k\ge2$ for $M=2$), and full Hasse--Schmidt hypertranscendence. We show that $p\nmid M$ is sharp via the algebraic solution $(1-x)^{-1/2}$ at $p=M=3$, $\eps=(0,0,1)$, and for the free $2A$ system over $\F_3$ we classify the spectral-radius-$\sqrt3$ transition matrices, rule out all associated automata up to transient $60$, and exhibit a dense eventually periodic $\{0,1\}$ solution of minimal period~$16$.
 
-For general even periods $M=2m\ge4$ ($p\nmid M$), we prove universal $\sigma$-closure, $2$-primary $\sigma$-generation (closing all $M=2^a$), and universal ramification survival ($\Sigma_{\mathrm{bad}}=\emptyset$), together with Fourier-orbit, Vosper, Jacobi-sum, and orbit-graph criteria closing binary $\sigma$-generation across safe primes, primes $m\le29$, $4p>m+1$, $m\in\{9,15,21,25,35,49\}$, and $39$ further small-order prime pairs (plus a reciprocal-trace obstruction at $Q=1$). Using residual dimension descent, local moment rigidity (including a shared four-coset filtration for $p\equiv5\pmod8$), and dyadic--Frobenius closure, we establish full algebraic independence in Case~I, unconditional Case~II families with $M-2$ zeros, non-$k$-Mahlerianity for \emph{every} $k\ge2$, and complete closure of all $15/15$ binary masks in $M=4$ ($p\ge5$, $R=1/(1-x)$; $11/15$ for all $p\ge3$ and all $R$). Finally, we establish Hasse--Schmidt hypertranscendence for all $31/31$ nonzero patterns in $M=5$ ($p\ge7$), all weight-$1$ masks in odd periods ($p>M$), and---for odd primes $M$ with $\operatorname{ord}_M(2)=M-1$---all masks of weights $M,M-1,M-2,M-3$ as well as a bi-infinite family for every codimension $k\ge2$ ($M>4k^3$) covering a $1-O_k(1/M)$ fraction of all weight-$(M-k)$ masks.
+For general even periods $M=2m\ge4$ ($p\nmid M$), we prove universal $\sigma$-closure, $2$-primary $\sigma$-generation (closing all $M=2^a$), and universal ramification survival ($\Sigma_{\mathrm{bad}}=\emptyset$), together with Fourier-orbit, Vosper, Jacobi-sum, and orbit-graph criteria closing binary $\sigma$-generation across safe primes, primes $m\le29$, $4p>m+1$, $m\in\{9,15,21,25,35,49\}$, and $39$ further small-order prime pairs (plus a reciprocal-trace obstruction at $Q=1$). Using residual dimension descent, local moment rigidity (including a shared four-coset filtration for $p\equiv5\pmod8$), and dyadic--Frobenius closure, we establish full algebraic independence in Case~I, unconditional Case~II families with $M-2$ zeros, non-$k$-Mahlerianity for \emph{every} $k\ge2$, and complete closure of all $15/15$ binary masks in $M=4$ ($p\ge5$, $R=1/(1-x)$; $11/15$ for all $p\ge3$ and all $R$). For singular Fourier projections in Theorem~M17, we prove the closed rank formula $r=|S\bmod m|$, reduce the Jelonek non-properness locus to $\overline{\mathbf{d}}=\mathbf{0}$ and its $2^m$ reduced charts $\Psi_{\boldsymbol{\sigma}}$ (closed analytically for $r\in\{1,m-1,m\}$ and certified exhaustively with $0$ jumps for all $333$ nonzero binary masks at $M=4,6,8$), and replace maximal rank by the chart condition \textup{(B-dim)} plus a $2$-cycle non-inclusion condition \textup{(H-cyc)}, while refuting the sufficiency of mere regularity of $\mathbf{R}_v$ at $M=4$. Finally, we establish Hasse--Schmidt hypertranscendence for all $31/31$ nonzero patterns in $M=5$ ($p\ge7$), all weight-$1$ masks in odd periods ($p>M$), and---for odd primes $M$ with $\operatorname{ord}_M(2)=M-1$---all masks of weights $M,M-1,M-2,M-3$, a $3$-AP midpoint peeling theorem (with zero bad primes for $100\%$ of masks of weight $w\ge M-4$, $M\ge7$, and exact Nullstellensatz bad-prime tables for $M=7,11,13$), certified physical-field Galois groups $G_1^{\mathrm{geom}}=S_{2^k}$ across all $17/17$ orbits at $M=7$ ($w=3,4,5$) and $M=11$ ($w=5,6$), and a bi-infinite family for every codimension $k\ge2$ covering a $1-O_k(1/M)$ fraction of all weight-$(M-k)$ masks, with the Step~3 threshold refined from $4k^3$ to $k^2(\lfloor\log_2 k\rfloor+3)$ (and $3k^2$) universally, Stepanov--sumset bounds for $k=3,4$, and $k(\lfloor\log_2 k\rfloor+4)-1$ via Chebotarev--Hadamard.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B85, 11J81, 11J85, 12H10}
@@ -2353,6 +2353,209 @@ Theorem~\ref{thm:m15_cofinite} then gives
 $Y \sim_{2^{-n-2}} \overline{k(x)}$, contradicting $v$-integrality of $Y$ with
 $\overline{Y} \notin k$.
 \end{proof}
+
+\begin{theorem}[Rank formula, Jelonek reduction to $\overline{\mathbf{d}}=\mathbf{0}$, and replacement of~\eqref{eq:m17_maxrank}]
+\label{thm:m17_jelonek}
+Let $M = 2m \ge 4$, let $p \nmid 2m$ be prime, let $k = \overline{\mathbb{F}}_p$,
+let $\varepsilon \in k^M$ have support $S := \operatorname{supp}(\varepsilon)$,
+and let $A := (c_{j-2s})_{s,j \bmod M}$ with $H := \operatorname{im} A \subseteq k^M$
+and $r := \operatorname{rank}_k A$.
+\begin{enumerate}
+\item[\rm(i)] \emph{(Closed rank formula):}
+  One has
+  \[
+    r \;=\; \operatorname{rank}_k A \;=\; |S \bmod m|
+    \;=\; \#\bigl\{a \in \mathbb{Z}/m\mathbb{Z} : S \cap \{a, a+m\} \neq \emptyset\bigr\}.
+  \]
+\item[\rm(ii)] \emph{(Jelonek reduction to $\overline{\mathbf{d}} = \mathbf{0}$):}
+  Let $\pi_\perp \colon k^M \to k^M / H \cong k^{M-r}$ be the quotient projection,
+  and define the polynomial map
+  \[
+    \widetilde{\Phi} \colon \mathbb{A}^M_k \longrightarrow \mathbb{A}^{M-r}_k \times H \cong \mathbb{A}^M_k,
+    \qquad
+    \widetilde{\Phi}(\mathbf{y}) := \bigl(\pi_\perp(\mathbf{y}^{\circ 2}),\, A\mathbf{y}\bigr).
+  \]
+  Let $S_{\widetilde{\Phi}} \subset \mathbb{A}^{M-r}_k \times H$ be the Jelonek
+  non-properness locus of $\widetilde{\Phi}$, and for any $\overline{\mathbf{d}} \in k^M$
+  let $\mathcal{B}_{\overline{\mathbf{d}}} := S_{\widetilde{\Phi}} \cap (\{\pi_\perp(\overline{\mathbf{d}})\} \times H) \subseteq H$
+  (identifying $\mathcal{B}_{\overline{\mathbf{d}}}$ with its projection to $H$).
+  Then
+  \[
+    \max_{\overline{\mathbf{d}} \in k^M} \dim \mathcal{B}_{\overline{\mathbf{d}}}
+    \;=\; \dim \mathcal{B}_{\mathbf{0}},
+  \]
+  and in particular $\dim \mathcal{B}_{\overline{\mathbf{d}}} \le r - 1$ for
+  every $\overline{\mathbf{d}} \in k^M$ if and only if
+  $\mathcal{B}_{\mathbf{0}} \neq H$.
+\item[\rm(iii)] \emph{(Reduced charts $\Psi_{\boldsymbol{\sigma}}$ and certified cases):}
+  Because $H \subseteq H_{\mathrm{sym}} := \{\mathbf{z} \in k^M : z_s = z_{s+m}\ \forall s\}$,
+  write $\pi_\perp(\mathbf{y}^{\circ 2}) = \bigl((y_a^2 - y_{a+m}^2)_{0 \le a < m},\, N_V (y_0^2, \dots, y_{m-1}^2)^T\bigr)$,
+  where $N_V \in k^{(m-r)\times m}$ has rows spanning $(H|_{\{0,\dots,m-1\}})^\perp$.
+  At $\overline{\mathbf{d}} = \mathbf{0}$, the antipodal equations $y_{a+m} = \sigma_a y_a$
+  ($\boldsymbol{\sigma} \in \{\pm 1\}^m$) define the $2^m$ reduced charts
+  \[
+    \Psi_{\boldsymbol{\sigma}} \colon \mathbb{A}^m_k \longrightarrow \mathbb{A}^{m-r}_k \times H \cong \mathbb{A}^m_k,
+    \qquad
+    \Psi_{\boldsymbol{\sigma}}(\mathbf{x}) := \bigl(N_V \mathbf{x}^{\circ 2},\, A_{\boldsymbol{\sigma}}\mathbf{x}\bigr),
+  \]
+  where $(A_{\boldsymbol{\sigma}})_{s,a} := A_{s,a} + \sigma_a A_{s,a+m}$.
+  For fixed $\mathbf{d} = \overline{\mathbf{d}}$, the graph-closure locus
+  $B_{\overline{\mathbf{d}}}^{\mathrm{fix}}$ satisfies
+  $\dim B_{\overline{\mathbf{d}}}^{\mathrm{fix}} \le r - 1$ for all $r \le m$
+  (and in the valuation setting $\mathbf{d} \in \mathcal{O}_v^M$, $\overline{\mathbf{d}} \in k^M$,
+  Lemma~\ref{lem:m17_rank} already forces $\operatorname{tr.deg}_k k(\overline{A\mathbf{y}}) \le r - 1$
+  whenever $\mathbf{y}$ has a pole). Moreover, for the reduced charts
+  $\Psi_{\boldsymbol{\sigma}}$ themselves,
+  \begin{equation}\label{eq:m17_bdim}
+    \mathcal{B}_{\mathbf{0}}(\Psi_{\boldsymbol{\sigma}}) \neq H
+    \qquad (\forall\, \boldsymbol{\sigma} \in \{\pm 1\}^m)
+    \tag{\textup{B-dim}}
+  \end{equation}
+  holds analytically for all $M = 2m$ whenever $r \in \{1, m-1, m\}$, and is
+  certified exhaustively with zero degree jumps
+  ($\deg_{\mathrm{gen}} = \deg_{\mathbf{q}=\mathbf{0}}$ over $\mathbb{F}_p$)
+  across all $15 + 63 + 255 = 333$ nonzero binary masks at $M = 4$ ($p = 5$,
+  $60$ pairs, $28$ dominant), $M = 6$ ($p = 7$, $504$ pairs, $364$ dominant),
+  and $M = 8$ ($p = 17$, $4{,}080$ pairs, $1{,}944$ dominant) in
+  \texttt{verify\_paper5\_m17\_jelonek.py} (\texttt{[J1]--[J2]}).
+  (For $2 \le r \le m - 2$ and $M \ge 10$,~\eqref{eq:m17_bdim} is retained as an
+  explicit hypothesis.)
+\item[\rm(iv)] \emph{(Replacing~\eqref{eq:m17_maxrank}):}
+  In Theorem~\ref{thm:m17_rank}, the maximal-rank assumption~\eqref{eq:m17_maxrank}
+  may be replaced by the pair consisting of~\eqref{eq:m17_bdim} (automatic for
+  $r \in \{1, m-1, m\}$ and all $M \le 8$) and the $2$-cycle non-inclusion
+  condition~\textup{(H-cyc)}: for every $\beta \in \mu_{Mu}$ and every
+  $e$-dimensional irreducible component $Y \subseteq X_{V,\beta} \subseteq H^{|V|}$
+  in the $2$-cycle correspondence at $\beta$, one has
+  $Y \not\subseteq \mathcal{B}_{\mathbf{R}_0(\beta)}$ (while the generic
+  non-inclusion $X_V(z) \not\subseteq \mathcal{B}_{\mathbf{R}_0(z)}$ propagates
+  automatically along all transient layers $0 \le t < n - C_1$ by
+  $\sigma$-invariance).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} Because $2m \equiv 0 \pmod M$, row $s + m$ of $A$ coincides with row
+$s$. Restricting to $0 \le s < m$ and splitting columns into even indices
+$j = 2a$ and odd indices $j = 2a + 1$ ($0 \le a < m$) yields two $m \times m$
+circulant blocks $A_{\mathrm{even}}(s, a) = c_{2(a-s)}$ and
+$A_{\mathrm{odd}}(s, a) = c_{2(a-s)+1}$. Setting $\zeta := \xi^2$ (a primitive
+$m$-th root of unity) and $\tilde{\varepsilon}_u := \varepsilon_u$ for $u \in S$
+($0$ otherwise), the $m$-point DFT ($p \nmid m$) simultaneously diagonalizes
+both blocks: on the eigenvector $\mathbf{v}_t = (\zeta^{ta})_{a=0}^{m-1}$
+($t \in \mathbb{Z}/m\mathbb{Z}$), the eigenvalues are
+\[
+  \lambda_{\mathrm{even}}(t) = \tfrac{1}{2}(\tilde{\varepsilon}_t + \tilde{\varepsilon}_{t+m}),
+  \qquad
+  \lambda_{\mathrm{odd}}(t) = \tfrac{1}{2}\xi^{-t}(\tilde{\varepsilon}_t - \tilde{\varepsilon}_{t+m}).
+\]
+Since $p \neq 2$, the pair $(\lambda_{\mathrm{even}}(t), \lambda_{\mathrm{odd}}(t))$
+is nonzero (contributing rank~$1$ to $A$) if and only if
+$S \cap \{t, t+m\} \neq \emptyset$. Summing over $t \in \mathbb{Z}/m\mathbb{Z}$
+gives $r = |S \bmod m|$.
+
+\emph{(ii)} For every $t \in k^\times$, $\widetilde{\Phi}(t\mathbf{y}) = (t^2 \pi_\perp(\mathbf{y}^{\circ 2}), t A\mathbf{y})$,
+so the Zariski-closed Jelonek locus $S_{\widetilde{\Phi}}$ is invariant under
+the weighted $\mathbb{G}_m$-action $(\mathbf{q}, \mathbf{w}) \mapsto (t^2 \mathbf{q}, t\mathbf{w})$.
+Given any $\overline{\mathbf{d}} \in k^M$ with $\overline{\mathbf{q}} := \pi_\perp(\overline{\mathbf{d}})$
+and any irreducible component $F \subseteq \mathcal{B}_{\overline{\mathbf{d}}}$
+of dimension $d \ge 0$, consider the Zariski closure $\overline{\mathcal{F}}$
+of $\{(t^2 \overline{\mathbf{q}}, t\mathbf{w}) : t \in k^\times,\, \mathbf{w} \in F\} \subseteq S_{\widetilde{\Phi}}$.
+Its fiber over $\mathbf{q} = \mathbf{0}$ contains the asymptotic cone
+$C_\infty(F) \subseteq H$ (cut out by the top-degree homogeneous parts of the
+ideal $I(F)$, hence sharing the same Hilbert function and dimension $d$ for
+$d \ge 1$, and containing $\mathbf{0}$ for $d = 0$). Since
+$\{\mathbf{0}\} \times C_\infty(F) \subseteq S_{\widetilde{\Phi}}$, we obtain
+$\dim \mathcal{B}_{\mathbf{0}} \ge d = \dim \mathcal{B}_{\overline{\mathbf{d}}}$.
+The equivalence follows because $\mathcal{B}_{\mathbf{0}}$ is a closed subset
+of the irreducible $r$-dimensional affine space $H$.
+
+\emph{(iii)} For fixed $\mathbf{d} = \overline{\mathbf{d}}$, the graph-closure
+bound $\dim B_{\overline{\mathbf{d}}}^{\mathrm{fix}} \le r - 1$ follows from
+Lemma~\ref{lem:m17_rank} (indeed, the Abhyankar step in Lemma~\ref{lem:m17_rank}
+applies uniformly to any $\mathbf{d} \in \mathcal{O}_v^M$ with
+$\overline{\mathbf{d}} \in k^M$). For the reduced charts $\Psi_{\boldsymbol{\sigma}}$:
+\begin{itemize}
+\item If $r = m$, then $N_V$ is empty and $\Psi_{\boldsymbol{\sigma}}(\mathbf{x}) = A_{\boldsymbol{\sigma}}\mathbf{x}$
+  is linear; hence $\mathcal{B}_{\mathbf{0}}(\Psi_{\boldsymbol{\sigma}})$ is
+  either $\emptyset$ (if $\det A_{\boldsymbol{\sigma}} \neq 0$) or
+  $\operatorname{im} A_{\boldsymbol{\sigma}}$ (of dimension $\le m - 1 < r$).
+\item If $r = m - 1$, then $N_V$ has a single row $\mathbf{n} \in k^m \setminus \{\mathbf{0}\}$.
+  If $\operatorname{rank} A_{\boldsymbol{\sigma}} < r$, the image projects into
+  $\operatorname{im} A_{\boldsymbol{\sigma}}$ of dimension $\le r - 1$. Otherwise
+  $\ker A_{\boldsymbol{\sigma}} = k\mathbf{v}$ ($\mathbf{v} \neq \mathbf{0}$),
+  and writing $\mathbf{x} = \mathbf{x}_0(\mathbf{w}) + t\mathbf{v}$ turns
+  $\mathbf{n}\cdot \mathbf{x}^{\circ 2} = q_1$ into
+  $(\mathbf{n}\cdot \mathbf{v}^{\circ 2})t^2 + 2(\mathbf{n}\cdot (\mathbf{x}_0\circ\mathbf{v}))t + \mathbf{n}\cdot \mathbf{x}_0^{\circ 2} = q_1$.
+  The leading coefficient is independent of $(q_1, \mathbf{w})$ and the linear
+  coefficient is independent of $q_1$: if the leading coefficient is nonzero,
+  $\mathcal{B}_{\mathbf{0}}(\Psi_{\boldsymbol{\sigma}}) = \emptyset$; otherwise
+  roots escape only where $\mathbf{n}\cdot (\mathbf{x}_0(\mathbf{w})\circ\mathbf{v}) = 0$,
+  a proper subset of $H$ of dimension $\le r - 1$.
+\item If $r = 1$, then $S \bmod m = \{r_0\}$ and $H$ is spanned by
+  $\mathbf{b} = (1, \xi^{2r_0}, \dots, \xi^{2r_0(m-1)})^T$ with all $b_a \neq 0$.
+  Thus $N_V \mathbf{x}^{\circ 2} = \mathbf{q}_1$ reads $x_a^2 = b_a t + q_a$
+  ($q_0 = 0$, $b_0 = 1$), while $A_{\boldsymbol{\sigma}}\mathbf{x} = w$ is a
+  single linear form $\sum_{a=0}^{m-1} \alpha_a x_a$. As $t \to \infty$,
+  $x_a = \tau_a \sqrt{b_a t} + O(t^{-1/2})$ ($\tau_a \in \{\pm 1\}$), so any
+  finite limit $w$ must have $\sum_a \alpha_a \tau_a \sqrt{b_a} = 0$ and hence
+  $w = 0$; therefore $\mathcal{B}_{\mathbf{0}}(\Psi_{\boldsymbol{\sigma}}) \subseteq \{0\} \subsetneq H$.
+\end{itemize}
+For $M \in \{4, 6, 8\}$, every pair $(S, \boldsymbol{\sigma})$ with
+$\operatorname{rank} A_{\boldsymbol{\sigma}} = r$ and $m - r = 2$ ($M = 6$,
+$r = 1$: $66$ pairs, split as $48$ strictly proper of degree~$4$ and $18$ of
+degree $(2, 2)$; $M = 8$, $r = 2$: $608$ pairs, split as $528$ of degree~$4$,
+$40$ of degree $(2, 2)$, $8$ of degree $(1, 1)$, and $32$ non-dominant with
+empty generic fiber) is checked via exact Sylvester resultants and exact
+Gr\"obner quotient dimensions $\dim \mathbb{F}_p[t_0, t_1]/I$ in
+\texttt{verify\_paper5\_m17\_jelonek.py} (\texttt{[J2]}), with $0$ jumps.
+
+\emph{(iv)} In the proof of Theorem~\ref{thm:m17_rank}, Lemma~\ref{lem:m17_rank}
+is invoked at each layer $0 \le t < N$ only to rule out poles of
+$(\mathbf{W}_t, \mathbf{Z}_{t+1})$ under the valuation $v$ centered at
+$x = \alpha_n$. Condition~\eqref{eq:m17_bdim} together with~(ii) ensures that
+$\mathcal{B}_{\overline{\mathbf{d}}}$ is a proper closed subset of $H$ for
+every $\overline{\mathbf{d}}$, while~\textup{(H-cyc)} rules out containment of
+any $e$-dimensional component of $X_{V,\beta}$ inside
+$\mathcal{B}_{\mathbf{R}_0(\beta)}$ at the $2$-cycle fibers above
+$\beta \in \mu_{Mu}$. Along the remaining transient layers $0 \le t < n - C_1$,
+the generic non-inclusion $X_V(z) \not\subseteq \mathcal{B}_{\mathbf{R}_0(z)}$
+is preserved under the Frobenius shift $\sigma$, replacing the global
+maximal-rank hypothesis~\eqref{eq:m17_maxrank}.
+\end{proof}
+
+\begin{remark}[Essential diagonality and failure of mere regularity at $2$-cycles]
+\label{rem:m17_nondiag_and_2cycle}
+Two sharp obstructions clarify the structure of Theorem~\ref{thm:m17_jelonek}:
+\begin{enumerate}
+\item[\rm(a)] \emph{(Non-diagonal counterexample):} The diagonal square
+  structure $\mathbf{y}^{\circ 2}$ is essential for
+  $\mathcal{B}_{\mathbf{0}} \neq H$. For the non-diagonal map
+  $\widetilde{\Phi}(x, y, z) := (yz, y^2 + xy, x)$ ($M = 3, r = 1$), the
+  generic fiber over $(q_1, q_2, w)$ is finite of degree~$2$ ($x = w$,
+  $y^2 + wy = q_2$, $z = q_1/y$), yet along the curve $y = s^2, z = s^{-1}, x = w$
+  we have $(q_1, q_2) = (s, s^4 + ws^2) \to (0, 0)$ while $z \to \infty$ for
+  \emph{every} $w \in k$, giving $\dim \mathcal{B}_{(0,0)} = 1 = r$
+  (\texttt{[J3]} in \texttt{verify\_paper5\_m17\_jelonek.py}).
+\item[\rm(b)] \emph{(Regularity of $\mathbf{R}_v$ alone does not rule out $2$-cycles):}
+  Take $M = 4$, $S = \{0, 1\}$, $r = 2$, $p \equiv 1 \pmod 4$ ($i^2 = -1$), and
+  the everywhere-regular forcing $R(z) = \frac{1+i}{2}z + \frac{1-i}{2}z^3$, so
+  $\mathbf{R}(1) = (1, -1, -1, 1)^T$. Writing $(w_0, w_1) \in H \cong k^2$,
+  the singular projections $A_{(+1,+1)}$ and $A_{(-1,-1)}$ yield the two
+  lines $L_+ := \{w_0 = w_1\}$ and $L_- := \{w_0 = -w_1\}$ inside
+  $\mathcal{B}_{\mathbf{R}(1)}$ (i.e.\ $\{\beta_{\mathrm{coord}} = 0\}$ and
+  $\{\alpha = 0\}$ in coordinates $\alpha = w_0 + w_1$,
+  $\beta_{\mathrm{coord}} = w_0 - w_1$). On $L_+$ ($z = (u, u, u, u)$), the
+  sheet $(y_0, y_1, -y_1, -y_0)$ of $\mathbf{y}^{\circ 2} = \mathbf{R}(1) - \mathbf{z}$
+  maps via $A$ to $w_0 + w_1 = 0$, $w_0 - w_1 = \frac{1-i}{2}(y_0 + y_1)$,
+  dominating $L_-$; symmetrically, on $L_-$ ($z = (u, -u, u, -u)$), the sheet
+  $(y_0, -iy_0, y_2, -iy_2)$ maps to $w_0 - w_1 = 0$,
+  $w_0 + w_1 = \frac{1-i}{2}(y_0 + y_2)$, dominating $L_+$. Thus $L_+$ and
+  $L_-$ form a $\mathcal{C}_1$-invariant $2$-cycle contained entirely in
+  $\mathcal{B}_{\mathbf{R}(1)}$, showing that~\textup{(H-cyc)} cannot be
+  deduced from regularity of $\mathbf{R}_v$ alone (\texttt{[J4]}).
+\end{enumerate}
+\end{remark}
 
 Notice that when $\operatorname{rank}_k A = 1$ (e.g.\ antipodal support
 $\{r, r+m\}$ with $\varepsilon_r \ne \varepsilon_{r+m}$), we automatically
@@ -5833,6 +6036,132 @@ to non-ramification of $\pi_{0,\infty}$ along $Z_0$, which holds by
 Lemma~\ref{lem:universal_fourier_euler}(i).
 \end{proof}
 
+\begin{theorem}[$3$-AP midpoint peeling and small-cores lemma]
+\label{thm:3ap_midpoint_peeling}
+Let $M \ge 7$ be an odd prime and let $Z := S^c \subset \mathbb{F}_M$ be the
+zero set of a mask $\varepsilon \in k^M$ of weight $w = M - |Z|$. Define the
+\emph{$3$-AP core} $\operatorname{core}_{3\mathrm{AP}}(Z) \subseteq Z$ as the
+maximal subset obtained by iteratively deleting every $z \in Z_{\mathrm{rem}}$
+that is not the midpoint of any nontrivial $3$-term arithmetic progression
+$(a, z, b)$ in $Z_{\mathrm{rem}}$ (i.e.\ no distinct $a, b \in Z_{\mathrm{rem}} \setminus \{z\}$
+satisfy $a + b \equiv 2z \pmod M$).
+\begin{enumerate}
+\item[\rm(i)] \emph{(Zero bad primes):}
+  If $\operatorname{core}_{3\mathrm{AP}}(Z) = \emptyset$, then
+  $\Lambda_0 \cap \mathcal{X}_{w,\infty} = \emptyset$ for \emph{every} prime
+  $p \nmid 2M$ (zero bad primes), even when $Z$ contains $3$-APs. In
+  particular, whenever $\operatorname{ord}_M(2) = M - 1$,
+  Corollary~\ref{cor:odd_prime_3ap_free_trdeg} gives
+  $\operatorname{tr.deg}_{k(x)} E_0 = w$ unconditionally for every $p \nmid 2M$.
+\item[\rm(ii)] \emph{(Small-cores lemma):}
+  For every odd prime $M \ge 7$, there is no nonempty $3$-AP core in
+  $\mathbb{F}_M$ of size at most~$4$; hence $100\%$ of all masks of weight
+  $w \ge M - 4$ satisfy $\Lambda_0 \cap \mathcal{X}_{w,\infty} = \emptyset$
+  with zero bad primes. Moreover, for $M \in \{13, 17, 19\}$ there is no
+  $3$-AP core of size~$5$ (so $100\%$ of masks of weight $w \ge M - 5$ have
+  zero bad primes).
+\item[\rm(iii)] \emph{(Exact peeling and bad-prime closure for $M = 7, 11, 13$):}
+  Table~\ref{tab:3ap_peeling} lists the exact $\mathrm{AGL}_1(\mathbb{F}_M)$
+  peeling counts and the exact sets of all bad primes $p \nmid 2M$ (certified
+  over $\mathbb{Z}$ via Nullstellensatz cofactors across all projective charts
+  in \texttt{verify\_paper5\_peeling\_step3.py}, \texttt{[P2]}). At $M = 7$,
+  $w = 2$, the unique bad prime $p = 23$ is closed by the linear
+  specialization $y_3 - y_0 = c_1$, $y_6 = c_2$, whose homogeneous $5 \times 5$
+  coefficient matrix on $(y_0^2, y_1^2, y_2^2, y_4^2, y_5^2)$ has nonzero
+  determinant in $\mathbb{F}_{23}[\omega]/(\Phi_7(\omega))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}cccll@{}}
+\hline
+$M$ & $w$ & Peeled orbits & Residual $3$-AP cores & Exact bad primes ($p \nmid 2M$) \\
+\hline
+$7$ & $5$ & $1/1$ & --- & $\emptyset$ \\
+$7$ & $4$ & $2/2$ & --- & $\emptyset$ \\
+$7$ & $3$ & $2/2$ & --- & $\emptyset$ \\
+$7$ & $2$ & $0/1$ & $(0,1,2,3,4)$ & $\{23\}$ (closed by $y_3-y_0=c_1,\, y_6=c_2$) \\
+$11$ & $6$ & $5/6$ & $(0,1,2,4,7)$ & $\{3\}$ \\
+$11$ & $5$ & $3/6$ & $(0,1,2,4,7)$;\; $(0,1,2,3,5,9)$;\; $(0,1,2,3,4,7)$ & $\{3\}$;\; $\{3,5,17\}$;\; $\{3329\}$ \\
+$13$ & $7$ & $11/14$ & $(0,1,2,3,6,10)$;\; $(0,1,2,4,5,8)$;\; $(0,1,2,3,5,8)$ & $\{3,7\}$;\; $\{3,19\}$;\; $\{11,29\}$ \\
+\hline
+\end{tabular}
+\caption{Exact $3$-AP midpoint peeling and Nullstellensatz-certified bad-prime sets for $M \in \{7, 11, 13\}$.}
+\label{tab:3ap_peeling}
+\end{table}
+
+\begin{proof}
+\emph{(i)} Let $\mathbf{c} \in \Lambda_0 \cap \mathcal{X}_{w,\infty}$. At each
+$z \in Z$, the quadric $q_{2z}(\mathbf{c}) = 0$ reads
+$c_z^2 + 2 \sum_{\{a,b\}\subset Z\setminus\{z\},\, a+b\equiv 2z} c_a c_b = 0$.
+By induction along the deletion order, once $c_u = 0$ for all previously
+deleted elements $u$, any $z \in Z_{\mathrm{rem}}$ that is not the midpoint of
+a nontrivial $3$-AP in $Z_{\mathrm{rem}}$ has an empty remaining sum, leaving
+$c_z^2 = 0$ and hence $c_z = 0$. When $\operatorname{core}_{3\mathrm{AP}}(Z) = \emptyset$,
+this forces $\mathbf{c} = \mathbf{0}$ for every $p \nmid 2M$.
+
+\emph{(ii)} A nonempty core clearly has size $\ge 3$, and a set of size~$3$
+cannot be a core because the endpoints of a $3$-AP are not midpoints. For size
+$4$, normalizing via $\mathrm{AGL}_1(\mathbb{F}_M)$ to $\{0, 1, a, b\}$ and
+picking one midpoint equation $2z_i = z_j + z_k$ for each $i$ yields $3^4 = 81$
+linear $4 \times 3$ augmented systems over $\mathbb{Z}$. Exact computation
+(\texttt{[P1]} in \texttt{verify\_paper5\_peeling\_step3.py}) shows that no
+system has a $\mathbb{Q}$-solution with four distinct points and that every
+prime divisor of the greatest common divisor of its $3 \times 3$ minors is at
+most~$5$; thus no size-$4$ core exists for any prime $M \ge 7$. The absence of
+size-$5$ cores in $M \in \{13, 17, 19\}$ (and uniqueness of $(0,1,2,4,7)$ in
+$M = 11$) is verified exhaustively in \texttt{[P1]}.
+
+\emph{(iii)} For each residual core, exact Buchberger cofactor tracking over
+$\mathbb{Q}$ on every projective chart $c_0 = \dots = c_{i-1} = 0$, $c_i = 1$
+produces an integer $D_i \ge 1$ with $D_i \in I$ in $\mathbb{Z}[\mathbf{c}]$,
+proving emptiness for all $p \nmid D_i$; testing Gr\"obner bases over
+$\mathbb{F}_p$ for each prime $p \mid D_i$ ($p \nmid 2M$) yields the exact
+sets in Table~\ref{tab:3ap_peeling} (\texttt{[P2]}). The specialization
+$y_3 = y_0, y_6 = 0$ at $(M, w, p) = (7, 2, 23)$ yields a $5 \times 5$ matrix
+whose determinant modulo $(\Phi_7(\omega), 23)$ is nonzero (\texttt{[P2]}).
+\end{proof}
+
+\begin{proposition}[Certified physical-field Galois groups $G_1^{\mathrm{geom}} = S_{2^k}$ with $3$-APs and $w < M/2$]
+\label{prop:m11_physical_galois}
+Let $K_0 = L(\mathbf{W}_0)$ be the physical base field of the degree-$2^k$
+cover $\pi_0 \colon \mathcal{X}_w \to \mathbb{P}^w_{\mathbf{W}_0}$ for
+$R(x) = \frac{1}{1-x}$ ($k = M - w$). Via explicit Frobenius cycle types at
+$p = 101$ and Jordan's theorem (a transitive subgroup of $S_n$ containing a
+prime cycle $q \in (n/2, n-3]$ and an odd permutation equals $S_n$, with
+$q=3$ plus a $4$-cycle for $n=4$), every $\mathrm{AGL}_1(\mathbb{F}_M)$ orbit
+in the following regimes has full geometric Galois group
+$G_1^{\mathrm{geom}} = S_{2^k}$ over $\overline{\mathbb{F}}_{101}(x)(\mathbf{W}_0)$
+(and hence over $\overline{\mathbb{F}}_p(x)(\mathbf{W}_0)$ for all sufficiently
+large primes $p$):
+\begin{itemize}
+\item $M = 7$: $w = 5$ ($1/1$ orbit, $S_4$), $w = 4$ ($2/2$ orbits, $S_8$, with and without $3$-AP), and $w = 3$ ($2/2$ orbits, $S_{16}$, both with $3$-AP, including the Paley orbit $(0,1,2,4)$);
+\item $M = 11$, $w = 6$: $6/6$ orbits ($100\%$ of all $462$ masks, all containing $3$-APs, including the residual core $(0,1,2,4,7)$), giving $G_1^{\mathrm{geom}} = S_{32}$;
+\item $M = 11$, $w = 5$: $6/6$ orbits ($100\%$ of all $462$ masks, in the regime $w < M/2$), giving $G_1^{\mathrm{geom}} = S_{64}$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+For each of the $17$ $\mathrm{AGL}_1(\mathbb{F}_M)$ orbits,
+\texttt{Erdos28/certificates/paper5/verify\_paper5\_m11\_galois.py} stores two
+deterministic specializations $(x_0, \mathbf{W}_0) \in \mathbb{F}_{101}^{1+w}$
+($x_0^M \neq 1$, $R_v(x_0) = x_0^v/(1 - x_0^M)$) and linear forms
+$\ell(\mathbf{F}_{S^c})$. Using an embedded C11 Macaulay/multiplication-matrix
+engine over $\mathbb{F}_{101}$, it certifies that each affine fiber is
+$0$-dimensional of exact degree $2^k$, that the characteristic polynomial
+$P(T)$ of multiplication by $\ell$ is separable ($\gcd(P, P') = 1$, hence the
+fiber is finite \'etale over $\mathbb{F}_{101}$), and that distinct-degree
+factorization yields both a $2^k$-cycle (transitivity) and a prime cycle
+$q \in (2^{k-1}, 2^k - 3]$ (for $k \ge 3$; $q = 3$ for $k = 2$) together with
+an odd permutation (for $k \ge 3$, $q$ appears uniquely and $2q > 2^k$, so
+raising the Frobenius element to the $\operatorname{lcm}$ of all other cycle
+lengths produces a pure $q$-cycle). Jordan's theorem yields
+$G_1^{\mathrm{geom}} = S_{2^k}$. (The $M = 7, w = 5$ orbit is independently
+cross-checked in pure SymPy $\mathbb{F}_{101}$.)
+\end{proof}
+
 \begin{theorem}[Hypertranscendence for odd primes with weight-$(M-3)$ masks]
 \label{thm:odd_prime_weight_M_minus_3_hypertrans}
 Let $M \ge 7$ be an odd prime, let $p \nmid 2M$ be prime, let
@@ -6267,6 +6596,115 @@ nontrivial linear hyperplanes in $\mathbb{F}_M^k$ (\texttt{[AK-5]}), each
 containing at most $M^{k-1}$ ordered $k$-tuples, out of $M(M-1)\cdots(M-k+1) = (1 - O_k(1/M)) M^k$.
 \end{proof}
 
+\begin{theorem}[Three-layer refinement of Step~3 in Theorem~\ref{thm:odd_prime_all_k_hypertrans}]
+\label{thm:step3_three_layers}
+Retain the notation of Step~3 in the proof of
+Theorem~\ref{thm:odd_prime_all_k_hypertrans} ($k \ge 2$, $M$ an odd prime,
+$p \nmid 2M$, $Z = S^c$ of size $k$, $K^\perp \le \{v \in \mathbb{F}_2^M : \sum v_r = 0\}$
+with $|K^\perp| \le 2^{s+1} \le 4k$). The Step~3 threshold $M > 4k^3$ needed
+to rule out $N_C \le 2m_C$ admits the following three-layer refinement
+(certified in \texttt{verify\_paper5\_peeling\_step3.py}, \texttt{[P3]--[P4]}):
+\begin{enumerate}
+\item[\rm(i)] \emph{(Layer~1: universal $p$-independent cut):}
+  Choosing an $\mathbb{F}_2$-basis $\{b_1, \dots, b_d\}$ of
+  $\operatorname{span}_{\mathbb{F}_2}(W_0)$ from
+  $W_0 := \{\mathbf{1}_A + \mathbf{1}_{A_0} : A \in \operatorname{supp}_{\mathrm{sf}}(F_C)\}$
+  ($b_i = \mathbf{1}_{A_i} + \mathbf{1}_{A_0}$, $d \le \dim_{\mathbb{F}_2}(K^\perp) \le s + 1 \le \lfloor\log_2 k\rfloor + 2$)
+  gives $U \subseteq A_0 \cup \bigcup_{i=1}^d A_i$, whence
+  \[
+    |U| \;\le\; (d + 1)\,d_C \;\le\; k\bigl(\lfloor\log_2 k\rfloor + 3\bigr).
+  \]
+  Thus the $k$-arc condition $M > k|U|$ lowers the universal $p$-independent
+  Step~3 cutoff from $M > 4k^3$ to $M > k^2(\lfloor\log_2 k\rfloor + 3)$ for
+  every $p \nmid 2M$. (Using in addition $m_C d_C \le \deg \Delta_\infty = k$
+  and $m_C \ge 2^{s-1}$ gives $d_C \le \lfloor k / 2^{\max(0, s-1)}\rfloor$,
+  hence $|U| \le \max_{s \ge 0} (s + 2)\lfloor k / 2^{\max(0, s-1)}\rfloor \le 3k$
+  and the sharper universal Step~3 bound $M > 3k^2$, strictly below the Step~2
+  cutoff $6k^2 - 3$ for every $k \ge 2$.)
+\item[\rm(ii)] \emph{(Layer~2: Stepanov--sumset bound over $\mu_M(\overline{\mathbb{F}}_p)$, $p \ge R$):}
+  For any integer $L \ge 1$ and $R \le p$, the Stepanov operator identity
+  $\theta^j((x^M - 1)^c x^r) \equiv 0 \pmod{(x^M - 1)^{c-j}}$ ($0 \le j < c$)
+  and $\theta^c((x^M - 1)^c x^r) \equiv c!\, M^c x^r \pmod{x^M - 1}$
+  ($\theta = x\frac{d}{dx}$) supports the zero-set bound for any nontrivial
+  $k$-nomial $g(x) = \sum_{i=1}^k c_i x^{z_i}$ on $\mu_M(\overline{\mathbb{F}}_p)$,
+  \[
+    |W| \;<\; \left(\frac{\binom{L+k-2}{k-2}}{|L\cdot Z|} + \frac{1}{R}\right) M.
+  \]
+  Combining with $|U| + 2w_{\max} - (k - 1) < M$ yields the Step~3 cutoffs:
+  for $k = 3$ ($3$-AP-free, $|L\cdot Z| = \binom{L+2}{2} \le M$), $M \ge 29$
+  ($p \ge 17$, $L = 5$), $M \ge 37$ ($p \ge 7$, $L = 7$), and $M \ge 53$
+  ($p \ge 5$, $L = 8$); and for $k = 4$ (in the $B_L$ branch of Freiman's
+  dichotomy, $|L\cdot Z| = \binom{L+3}{3}$, using $|U| \le 3k = 12$),
+  $M \ge 61$ ($p \ge 191$, $L = 5$), $M \ge 67$ ($p \ge 29$, $L = 5$), and
+  $M \ge 83$ ($p \ge 11$, $L = 6$). Note that Stepanov--sumset alone faces an
+  intrinsic $\Omega(k^2)$ barrier and does not reach $O(k\log k)$.
+\item[\rm(iii)] \emph{(Layer~3: Chebotarev--Hadamard corollary, $O(k\log k)$ for $100\%$ of masks):}
+  Let $f := \operatorname{ord}_M(p)$. If $p^f > k^{\frac{k}{2}(M-1)}$ (in
+  particular, whenever $\operatorname{ord}_M(p) = M - 1$ and $p > k^{k/2}$),
+  then every $k \times k$ minor of both $V_1 = (\omega^{z_i r})$ and
+  $V_2 = (\omega^{-2z_i r})$ is nonzero in $\overline{\mathbb{F}}_p$ (so
+  $|W| \le k - 1$ for every $k$-nomial $g$). Consequently, $M - |U| \ge k$
+  suffices in Step~3, lowering the cutoff to
+  \[
+    M \;>\; k\bigl(\lfloor\log_2 k\rfloor + 4\bigr) - 1
+  \]
+  (e.g.\ $k = 3$: $M \ge 19, p \ge 7$; $k = 4$: $M \ge 29, p \ge 17$;
+  $k = 5$: $M \ge 37, p \ge 59$; $k = 6$: $M \ge 37, p \ge 223$;
+  $k = 8$: $M \ge 59, p \ge 4{,}099$; and using $|U| \le 3k$ from~(i), $M \ge 4k$
+  already suffices in Step~3).
+\end{enumerate}
+(Note that layers~(i)--(iii) sharpen Step~3 specifically; in
+Theorem~\ref{thm:odd_prime_all_k_hypertrans} one still enforces the
+compatibility bounds of the other steps, such as $M > 6k^2 - 3$ in Step~2.)
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} For any $A \in \operatorname{supp}_{\mathrm{sf}}(F_C)$, write
+$\mathbf{1}_A + \mathbf{1}_{A_0} = \sum_{i \in I} (\mathbf{1}_{A_i} + \mathbf{1}_{A_0})$
+in $\mathbb{F}_2^M$. Any $r \in A \setminus A_0$ has bit~$1$ on the left, so
+some $i \in I$ has bit~$1$ at $r$ in $\mathbf{1}_{A_i} + \mathbf{1}_{A_0}$ and
+hence $r \in A_i$. Thus $U \subseteq A_0 \cup \bigcup_{i=1}^d A_i$, giving
+$|U| \le (d + 1) d_C$. Since $d \le s + 1 \le \lfloor\log_2 k\rfloor + 2$ and
+$d_C \le k$, we get $|U| \le k(\lfloor\log_2 k\rfloor + 3)$ and
+$M > k|U| \implies M > k^2(\lfloor\log_2 k\rfloor + 3)$. For the sharper bound,
+all $m_C$ distinct divisors in $(G_{\mathrm{sign}}\cdot C) \cap \operatorname{div}_0(\Delta_\infty)$
+share degree $d_C$ and divide $\Delta_\infty$ (degree~$k$), so
+$m_C d_C \le k$. Because $N_C = 2^s \le 2m_C$, we have
+$m_C \ge 2^{\max(0, s-1)}$, whence
+$|U| \le (s + 2)\lfloor k / 2^{\max(0, s-1)}\rfloor \le 3k$ for all $k \ge 1$
+and $s \ge 0$ ($2k$ at $s=0$, $3k$ at $s=1$, $\le 2k$ for $s \ge 2$).
+
+\emph{(ii)} The operator identity for $\theta = x\frac{d}{dx}$ follows by
+induction from the Leibniz rule since $\theta(x^M - 1) = Mx^M$ (\texttt{[P3]}).
+To guarantee a $k$-subset $\{r_1, \dots, r_k\} \subseteq \mathbb{F}_M \setminus U$
+with $C(r_1, \dots, r_k) = \det V_1 \det V_2 \neq 0$, select $r_1, \dots, r_k$
+sequentially: at the final step $k$, the $k - 1$ chosen residues lie in both
+zero sets $W_1, W_2$ of the nontrivial linear relations on the preceding
+columns of $V_1, V_2$, so $|U \cup W_1 \cup W_2| \le |U| + 2w_{\max} - (k - 1)$
+where $w_{\max} := \lceil \alpha M \rceil - 1$ and
+$\alpha := \binom{L+k-2}{k-2}/|L\cdot Z| + 1/R$. Exact rational verification
+for $k = 3$ ($|U| \le 12$, and also $|U| \le 9$) and $k = 4$ ($|U| \le 3k = 12$)
+is carried out in \texttt{[P4]}: e.g.\ $(k, M, p, L) = (3, 29, 17, 5)$ gives
+$12 + 2\cdot 9 - 2 = 28 < 29$, $(3, 37, 7, 7)$ gives $36 < 37$, $(3, 53, 5, 8)$
+gives $52 < 53$, $(4, 61, 191, 5)$ gives $12 + 2\cdot 23 - 3 = 55 < 61$,
+$(4, 67, 29, 5)$ gives $63 < 67$, and $(4, 83, 11, 6)$ gives $79 < 83$.
+
+\emph{(iii)} Let $\zeta = e^{2\pi i/M} \in \mathbb{C}$. By Chebotarev's
+theorem on roots of unity, for prime $M$ every $k \times k$ submatrix
+$(\zeta^{z_i r_j})$ (and $(\zeta^{-2z_i r_j})$) has nonzero determinant
+$D \in \mathbb{Z}[\zeta]$. By Hadamard's inequality, $|D| \le k^{k/2}$ at
+every archimedean embedding of $\mathbb{Q}(\zeta)$, so
+$0 < |N_{\mathbb{Q}(\zeta)/\mathbb{Q}}(D)| \le k^{\frac{k}{2}(M-1)}$. Any
+prime ideal $\mathfrak{p} \mid p$ in $\mathbb{Z}[\zeta]$ has norm $p^f$
+($f = \operatorname{ord}_M(p)$); thus $p^f > k^{\frac{k}{2}(M-1)}$ precludes
+$\mathfrak{p} \mid D$, making $C(r_1, \dots, r_k) \neq 0$ in
+$\overline{\mathbb{F}}_p$ for \emph{every} $k$-subset
+$\{r_1, \dots, r_k\} \subseteq \mathbb{F}_M$. Hence any subset
+$\mathbb{F}_M \setminus U$ of size $\ge k$ contains a good $k$-subset, giving
+$M \ge |U| + k$. The numerical pairs are checked against $\operatorname{prevprime}(p)$
+in \texttt{[P4]}.
+\end{proof}
+
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
@@ -6277,9 +6715,9 @@ Two questions from Table~\ref{tab:status} remain open:
 \item \emph{Even periods $M=2m\ge14$ in Case~II.}
 Two obstructions remain in the general even-period theory:
 \textup{(a)} binary $\sigma$-generation $\overline{G(x)}=\overline{E(x)}$ in the small-order regime $4p\le m+1$, $\operatorname{ord}_m(p)\le6$ whenever $\alpha(\Gamma_{m,p})\ge k$ (starting at the Singer pair $(307,17)$, where Theorem~\ref{thm:reciprocal_trace_Q1} pushes the surviving threshold strictly to $r\ge25$, while Theorem~\ref{thm:a3_composite} shows that $\sigma$-generation genuinely fails for non-binary character masks $\eps_n=\eta^n$); and
-\textup{(b)} full algebraic independence of $\{f(x^u):\gcd(u,2p)=1\}$ for binary Case~II masks of Fourier rank $r\ge2$ without the maximal-rank hypothesis~\eqref{eq:m17_maxrank}.
+\textup{(b)} proving the reduced-chart condition~\eqref{eq:m17_bdim} analytically for $2\le r\le m-2$ and $M\ge10$ (Theorem~\ref{thm:m17_jelonek} resolves $r\in\{1,m-1,m\}$ for all $M=2m$ and certifies all $M\le8$) as well as ruling out $2$-cycle containment~\textup{(H-cyc)} unconditionally (Remark~\ref{rem:m17_nondiag_and_2cycle}(b) shows regularity of $\mathbf{R}_v$ alone does not suffice).
 \item \emph{Hasse--Schmidt hypertranscendence for $M\ge6$.}
-While Section~\ref{sec:higher_hs} settles all nonzero patterns at $M\in\{2,3,4,5\}$ (binary in $M=4$), all weight-$1$ odd-period masks ($p>M$), and---for odd primes $M$ with $\operatorname{ord}_M(2)=M-1$---weights $M,M-1,M-2,M-3$ plus a $1-O_k(1/M)$ fraction of weight-$(M-k)$ masks for every $k\ge2$ ($M>4k^3$), extending Hasse--Schmidt hypertranscendence to arbitrary even periods $M\ge6$ and to composite or non-primitive-root-$2$ odd periods remains open.
+While Section~\ref{sec:higher_hs} settles all nonzero patterns at $M\in\{2,3,4,5\}$ (binary in $M=4$), all weight-$1$ odd-period masks ($p>M$), and---for odd primes $M$ with $\operatorname{ord}_M(2)=M-1$---weights $M,M-1,M-2,M-3$, $3$-AP midpoint peeling ($100\%$ of $w\ge M-4$ for $M\ge7$ with zero bad primes, plus full closure tables for $M=7$, $M=11$ at $w=5,6$, and $M=13$ at $w=7$), certified physical-field $G_1^{\mathrm{geom}}=S_{2^k}$ across all $17/17$ orbits at $M=7$ ($w=3,4,5$) and $M=11$ ($w=5,6$), and a $1-O_k(1/M)$ fraction of weight-$(M-k)$ masks for every $k\ge2$ (with Step~3 lowered from $4k^3$ to $k^2(\lfloor\log_2 k\rfloor+3)$ and $3k^2$ universally, Stepanov--sumset at $k=3,4$, and $O(k\log k)$ via Chebotarev--Hadamard), extending Hasse--Schmidt hypertranscendence to arbitrary even periods $M\ge6$, proving $G_1^{\mathrm{geom}}$ primitivity over $K_0$ uniformly in the presence of $3$-APs for all $M$, and treating composite or non-primitive-root-$2$ odd periods (and the remaining SGM obstruction) remain open.
 \end{enumerate}
 
 %======================================================================
@@ -6310,7 +6748,8 @@ All accompanying verification scripts reside in \texttt{Erdos28/certificates/pap
 \item \texttt{verify\_paper5\_scalar\_descent.py}: Theorem~M14 (scalar pole separation, Theorem~\ref{thm:m14_scalar}).
 \item \texttt{verify\_paper5\_m15.py}: Theorem~M15 (cofinite separation, Theorem~\ref{thm:m15_cofinite}).
 \item \texttt{verify\_paper5\_m16.py}, \texttt{verify\_m16\_forward.py}: Theorem~M16 (full algebraic independence via finite Fourier projections, Theorem~\ref{thm:m16_full}).
-\item \texttt{verify\_m17\_rank.py}: Theorem~M17 (residual dimension and singular Fourier projections, Theorem~\ref{thm:m17_rank}).
+\item \texttt{verify\_m17\_rank.py}, \texttt{verify\_paper5\_m17\_jelonek.py} (\texttt{[J1]--[J4]}): Theorem~M17 (residual dimension and singular Fourier projections, Theorem~\ref{thm:m17_rank}), closed rank formula $r=|S\bmod m|$, exhaustive zero-jump checks on reduced Jelonek charts $\Psi_{\boldsymbol{\sigma}}$ over $\mathbb{F}_p$ ($M=4,6,8$; exact Sylvester resultants and Gr\"obner quotient dimensions), non-diagonal counterexample, and regular $M=4$ $2$-cycle refutation (Theorem~\ref{thm:m17_jelonek} and Remark~\ref{rem:m17_nondiag_and_2cycle}; zero \texttt{float64}).
+\item \texttt{verify\_paper5\_peeling\_step3.py} (\texttt{[P1]--[P4]}), \texttt{verify\_paper5\_m11\_galois.py} (\texttt{[G-7-3]--[G-11-6]}, \texttt{[G-X]}): $3$-AP midpoint peeling, symbolic small-cores lemma ($\le 4$ for all primes $M\ge7$, $\le 5$ for $M\in\{13,17,19\}$), Nullstellensatz-certified exact bad-prime sets over $\mathbb{Z}$ for $M=7,11,13$, Stepanov identity and three-layer Step~3 bounds (Theorems~\ref{thm:3ap_midpoint_peeling} and~\ref{thm:step3_three_layers}), and embedded C11 Frobenius/Jordan certification of $G_1^{\mathrm{geom}}=S_{2^k}$ over $K_0$ across all $17/17$ orbits at $M=7$ ($w=3,4,5$) and $M=11$ ($w=5,6$) (Proposition~\ref{prop:m11_physical_galois}; zero \texttt{float64}).
 \item \texttt{verify\_m18\_audit.py}, \texttt{verify\_m18\_five.py}: Theorem~M18 (binary weight-one masks of period four, Theorem~\ref{thm:m18_four}).
 \item \texttt{verify\_m18\_six.py}: Theorem~\ref{thm:m18_six} (period six for $p\equiv5\pmod{24}$: exact cyclotomic norms and the unique first-moment tie).
 \item \texttt{verify\_m18\_three\_moments.py}: Theorem~\ref{thm:m18_three_moments} and Corollary~\ref{cor:m18_pure_pole_periods} ($14{,}781{,}699$ subset sums over $\mathbb{Q}(\xi)$, plus the six audited modular pairs).
