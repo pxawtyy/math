@@ -449,29 +449,38 @@ and $17$ non-degenerate $r > 0$). All $22/22$ satisfy both Krein inequalities
 ($0$ failures), and all $17/17$ non-degenerate sets satisfy the absolute bound;
 Ma's integrality criterion ($(r-s)\mid m$ and $(r-s)\mid (K-s)$) eliminates
 $14/17$ non-degenerate sets, leaving $(4096, 40)$, $(10935, 45)$, and
-$(27951, 66)$ (the last two for odd $m$). All three survivors are further
-ruled out in the cyclic case $G = \Z/m\Z$ by cyclotomic/Galois integrality
-in \texttt{Erdos28/certificates/paper9/verify\_order3\_pds\_cyclotomic.py}
-(zero \texttt{float64}): because $r, s \in \Z$, $\widehat{\mathbf{1}_D}(\chi) \in \{r, s\}$
-is constant on each Galois orbit of exact order $e \mid m$ (a single orbit of
-size $\varphi(e)$ when $G$ is cyclic), and the orthogonality condition
-$\sum_{\operatorname{ord}(\chi)\mid d}\widehat{\mathbf{1}_D}(\chi) = d\,|\{x\in D : d\mid x\}| \in [0, m]$
-(divisible by $d$) eliminates every assignment with multiplicity $m_r$:
-$m = 4096$ fails the range bound at $d = 256$ (sum $6144 > 4096$);
-$m = 10935$ fails divisibility at $d = 5$ ($2124 \equiv 4 \pmod{5}$) or
-$d = 15$ ($1512 \equiv 12, 1998 \equiv 3 \pmod{15}$); and
-$m = 27951$ fails divisibility at $d = 3$ ($4400 \equiv 2 \pmod{3}$) or
-$d = 7$ ($3894 \equiv 2 \pmod{7}$). In fact, for \emph{any} finite abelian
-group $G$ of order $27951 = 3 \cdot 7 \cdot 11^3$, the $3$- and $7$-Sylow
-subgroups are cyclic, so the congruences for $H = dG$ at $d = 3, 7, 21$ force
-$b_3 = 0$, $b_7 = 1$, $b_{21} = 0$, whence
-$m_r = 15210 = \sum_{e>1}\varphi(e)b_e \equiv 2b_3 + 6b_7 + 12b_{21} = 6 \pmod{10}$
-(since $10 \mid \varphi(e)$ whenever $11 \mid e$), a contradiction; exact integer
-CP-SAT confirms $3/3$ abelian structures of order $27951$ (and $4/15$ of order
-$10935$, $4/77$ of order $4096$, including both cyclic groups) are infeasible.
-Hence equality in the Cauchy--Schwarz step is impossible in $\Z/m\Z$ throughout
-$[240, 142{,}586]$ (this does not by itself alter $m_0'(3) = 142{,}587$, which
-governs strict moment inequalities as well). Moreover, the domain-squeeze
+$(27951, 66)$ (the last two for odd $m$). In fact, all three survivors---and
+hence all $22/22$ enumerated SRG parameter sets---are completely ruled out in
+\emph{every} finite abelian group $G$ (certified with zero \texttt{float64} in
+\texttt{Erdos28/certificates/paper9/verify\_order3\_pds\_all\_abelian.py}):
+\begin{itemize}
+  \item \emph{$(10935, 45)$ and $(27951, 66)$ via Ma's prime-divisor theorem:}
+    for any nontrivial regular $(v, K, \lambda, \mu)$-PDS with $\lambda \ne \mu$
+    in a finite abelian group, $v$, $\Delta := (r - s)^2$, and $v^2/\Delta$
+    share the same prime divisors \cite{Ma1984} (see also
+    \cite[Prop.~2.4]{DKWN2020}). Here $10935 = 3^7\cdot 5$ ($\lambda = 351 \ne 360 = \mu_s$)
+    has primes $\{3, 5\}$ whereas $\Delta = 81^2 = 3^8$ has $\{3\}$; and
+    $27951 = 3\cdot 7\cdot 11^3$ ($\lambda = 649 \ne 660 = \mu_s$) has primes
+    $\{3, 7, 11\}$ whereas $\Delta = 121^2 = 11^4$ has $\{11\}$. (An independent
+    cyclotomic/Galois congruence check eliminating all $3/3$ abelian structures
+    of order $27951$---and all three Ma survivors in $\Z/m\Z$---is retained in
+    \texttt{verify\_order3\_pds\_cyclotomic.py}.)
+  \item \emph{$(4096, 40)$ via Frobenius modulo~$2$:} equality forces $A$ to be
+    a Sidon set of size $k = 40$ with $|\widehat{\mathbf{1}_A}(\chi)|^2 = k + \widehat{\mathbf{1}_D}(\chi) \in \{0, 64\}$
+    for every $\chi \ne 1$, whence
+    $\widehat{\mathbf{1}_A}(\chi)^2\overline{\widehat{\mathbf{1}_A}(\chi)} = 64\,\widehat{\mathbf{1}_A}(\chi)$
+    for all $\chi \ne 1$ and $40^3 = 64\cdot 40 + 15\cdot 4096$ at $\chi = 1$.
+    By Fourier inversion in $\Z[G]$,
+    $\mathbf{1}_A * \mathbf{1}_A * \mathbf{1}_{-A} = 64\,\mathbf{1}_A + 15\,\mathbf{1}_G$.
+    Reducing into $\mathbb{F}_2[G]$ ($G$ abelian) and applying Frobenius
+    gives $\sum_{a,b\in A} a^2 b^{-1} = \mathbf{1}_G$, impossible because the
+    left-hand side has at most $k^2 = 1600$ nonzero terms whereas the right-hand
+    side has $m = 4096$ nonzero terms.
+\end{itemize}
+Hence equality in the Cauchy--Schwarz step is impossible in \emph{every} finite
+abelian group throughout $[240, 142{,}586]$ (this does not by itself alter
+$m_0'(3) = 142{,}587$, which governs strict moment inequalities as well).
+Moreover, the domain-squeeze
 substitution $m' = m - N_{010} - N_{100}$ is already absorbed without loss
 by the pointwise bound $r_3^2 \le 144 R - 108 + 117 d_{21} + 109 d_3$ of
 \texttt{verify\_m0\_ord3.py} (exact equality at $R = 1, d_{21} = d_3 = 0$,
@@ -479,6 +488,41 @@ and difference identically zero when $N_0 = 0$). Thus improving below
 $142{,}587$ requires leaving the moment ring of $D$ (e.g.\ via $2A + A$
 collisions or $\{0,1\}$ anti-concentration of $\mathbf{1}_A$).
 \end{remark}
+
+\begin{corollary}[No rigid abelian Singer group for $\mathrm{pg}(s, s, \alpha)$ with $\alpha$ odd]
+\label{cor:pg_odd_alpha_singer}
+No proper partial geometry $\mathrm{pg}(s, s, \alpha)$ ($0 < \alpha < s$) with
+$\alpha$ odd admits an abelian Singer group of rigid type (every line has
+trivial stabilizer). In particular, the open parameter set
+$\mathrm{pg}(39, 39, 15)$ on $4096$ points from~\cite{DKWN2020} admits no
+abelian Singer group of rigid type.
+\end{corollary}
+
+\begin{proof}
+Let $G$ be a rigid abelian Singer group for $\mathrm{pg}(s, s, \alpha)$. Then
+the number of points and lines coincide:
+$v = b = |G| = (s + 1)(s^2 + \alpha)/\alpha$. Since every line has trivial
+stabilizer, all $v$ lines are distinct translates $L_0 + g$ ($g \in G$) of a
+fixed line $L_0 \subset G$ of size $s + 1$. Because distinct lines meet in at
+most one point, $L_0$ is a Sidon set and $D := (L_0 - L_0)\setminus\{0\}$ is
+precisely the set of nonzero elements collinear with $0$, giving
+$\mathbf{1}_{L_0} * \mathbf{1}_{-L_0} = (s + 1)\mathbf{1}_0 + \mathbf{1}_D$ in
+$\Z[G]$. For any $x \in G$, $(\mathbf{1}_{L_0} * \mathbf{1}_D)(x)$ counts the
+points $a \in L_0 \setminus \{x\}$ collinear with $x$, which equals $s$ for
+$x \in L_0$ and $\alpha$ for $x \notin L_0$ (the $\alpha$ lines through $x$
+meeting $L_0$ intersect it in $\alpha$ distinct points). Hence
+$\mathbf{1}_{L_0} * \mathbf{1}_D = (s - \alpha)\mathbf{1}_{L_0} + \alpha\,\mathbf{1}_G$,
+so
+\[
+  \mathbf{1}_{L_0} * \mathbf{1}_{L_0} * \mathbf{1}_{-L_0}
+  \;=\; (2s + 1 - \alpha)\mathbf{1}_{L_0} + \alpha\,\mathbf{1}_G.
+\]
+Since $\alpha$ is odd, $2s + 1 - \alpha$ is even; reducing into
+$\mathbb{F}_2[G]$ ($G$ abelian) and applying Frobenius gives
+$\sum_{a, b \in L_0} a^2 b^{-1} = \mathbf{1}_G$. Comparing support sizes forces
+$(s + 1)^2 \ge v = (s + 1)(s^2 + \alpha)/\alpha$, i.e.\ $\alpha \ge s$,
+contradicting $\alpha < s$.
+\end{proof}
 
 \section{Universal Diagonal Gain, Sharp Thresholds for $h \ge 4$, and Effective Ordered Bounds}
 \label{sec:sharp_h4_plus}
@@ -1002,6 +1046,9 @@ references, and final text were reviewed by the author, who takes full
 responsibility for the entire manuscript.
 
 \begin{thebibliography}{9}
+\bibitem{DKWN2020}
+S.~De~Winter, E.~Kamischke, E.~Neubert, and Z.~Wang, \emph{Results on partial geometries with an abelian Singer group of rigid type}, arXiv:2007.14115 (2020).
+
 \bibitem{DingSunZhao2026}
 Y.~Ding, Y.-C.~Sun, and L.~Zhao, \emph{An improved upper bound on the Ruzsa number}, arXiv:2607.06167 (2026).
 
@@ -1013,6 +1060,9 @@ M.~Kuwahara, \emph{The Laguerre Master Theorem for Higher-Order Additive Bases, 
 
 \bibitem{KuwaharaPaper8}
 M.~Kuwahara, \emph{Witt-Carry Rigidity in $W_2(\mathbb{F}_3)[[x]]$ and Non-$3$-Automaticity of Order-$3$ Additive Bases}, Erdos28/papers/paper8/paper8.tex (2026).
+
+\bibitem{Ma1984}
+S.~L.~Ma, \emph{Partial difference sets}, Discrete Math.\ \textbf{52} (1984), 75--89.
 
 \bibitem{SandorYang2017}
 C.~S\'andor and Q.-H.~Yang, \emph{A lower bound of Ruzsa's number related to the Erd\H{o}s--Tur\'an conjecture}, Acta Arith.\ \textbf{180} (2017), 161--169.
