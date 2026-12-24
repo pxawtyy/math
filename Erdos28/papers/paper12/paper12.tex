@@ -63,10 +63,11 @@ Christoffel--Darboux excision (\textsf{C-ULE}), this closes Regime~I by
 eliminating all finite-dimensional Bohr, piecewise-Bohr, tensor-product,
 block-localized, and algebraic hypersurface realizations (including
 Barriers~XXI and~XXIII-A/B).  Finally, we chart the remaining Regime~II
-frontier via Lasserre degree barriers (Level-$2$/$3$ collapse, Level-$4$
-symmetry breaking, and linear Boolean SOS degree $3h+2$, rising to
-$\frac{17}{3}h$ under Barrier~XVI), holographic and mod-$3$ rigidity, and
-the structural Three-Corner Triangle.
+frontier via Lasserre degree barriers (Level-$2$/$3$ collapse, Level-$4$ symmetry breaking, and linear Boolean SOS
+degree $3h+2$, rising for monomial conditioning localizers to $\frac{17}{3}h$
+under Barrier~XVI and to $7h$ under Bose--Chowla $B_{h-1}[1]$ subsets while
+falling to exact degree $5h$ for univariate polynomial localizers $p(R)$),
+holographic and mod-$3$ rigidity, and the structural Three-Corner Triangle.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A05, 43A25}
@@ -3420,7 +3421,7 @@ for $\theta \neq 0$, $\mathcal{L}_A g = |A|^{-1}(\mathbf{1}_A * g)$):
   $\|P_{\mathcal{B}_\alpha}(Y^k)\|_2^2 \le a_k^2\frac{2j!}{h!}(\alpha h)^{h-j} \to 0$
   exponentially for all $\alpha < 1/e$ (Parseval alone, $j = 1$) and all
   $\alpha < 4^{1/3}/e \approx 0.583972$ ($B_{r_0}[1]$, $j = r_0$), versus
-  $\|P_{\mathcal{B}_{1/2}}(Y^2)\|_2^2 \to 8$ and $\|P_{\mathcal{B}_{1/2}}(Y^3)\|_2^2 \to 184$
+  $\|P_{\mathcal{B}_{1/2}}(Y^2)\|_2^2 \to 8$ and $\|P_{\mathcal{B}_{1/2}}(Y^3)\|_2^2 \to 120$
   in $\mathrm{Pois}(2)$.
 \item[\rm(iii)] \emph{(Cayley eigenvalue lock, $h$-independent detector $D_1$, and degree-$3$ skewness flip):}
   $\|(\mathcal{L}_A - (h+1)I)\tilde{\mathbf{1}}_E\|_2^2 = h + 1$
@@ -3463,9 +3464,9 @@ $\E[Z_A^j] = j!(1 + o(1))$ for $1 \le j \le r_0$ (Theorem~\ref{thm:s2_exp1}(1)),
 integrating and multiplying by $2 a_k^2 / h!$ gives the upper bound. At $j = 1$,
 $\frac{(\alpha h)^{h-1}}{h!} \asymp (\alpha e)^h \to 0$ for $\alpha < 1/e$; at
 $j = r_0 \sim h/4$, $\frac{r_0!}{h!}(\alpha h)^{h-r_0} \asymp (4^{-1/4}\alpha^{3/4} e^{3/4})^h \to 0$
-for $\alpha < 4^{1/3}/e$. In $\mathrm{Pois}(2)$, $Y^2 = C_2 + 3Y + 2$ and
-$Y^3 = C_3 + 3C_2 + 7Y + 2$ carry white-noise Charlier energy $8$ and $184$
-in the bulk $\mathcal{B}_{1/2}$.
+for $\alpha < 4^{1/3}/e$. In $\mathrm{Pois}(2)$, $Y^2 = C_2 + Y + 2$ and
+$Y^3 = C_3 + 3C_2 + 7Y + 2$ carry white-noise Charlier energy $\E[C_2^2] = 8$
+and $\E[(C_3 + 3C_2)^2] = 48 + 9\cdot 8 = 120$ in the bulk $\mathcal{B}_{1/2}$.
 
 For~(iii), Parseval gives
 $\|(\mathcal{L}_A - (h+1)I)\tilde{\mathbf{1}}_E\|_2^2 = \frac{1}{9}\E[(Z_A - (h+1))^2 \cdot \frac{2}{h!}Z_A^h] = h + 1$
@@ -4001,13 +4002,17 @@ and~\ref{thm:dirichlet_deadbulk_cayley_2part}:
   $\operatorname{Var}_\alpha(\E_r[|\tilde R_\alpha|^2]) = O(\varepsilon_h)$
   (and $O(\varepsilon_h^2)$ at $\lambda_h = 2$) unconditionally.
 \item[\textup{(c)}] \emph{(Lasserre shift under Barrier~XVI and $D(t) \equiv \tilde Y(t)$.)}
-  Conditioning the Boolean Lasserre relaxation of
-  Theorem~\ref{thm:order_h_lasserre_3h2} to $B_{\lfloor(h-1)/2\rfloor}[1]$ sets
-  (Barrier~XVI) annihilates the $2$-sum collision witness $S = \{0,\dots,5\}\cup C$
+  Restricting the Boolean Lasserre localizers of
+  Theorem~\ref{thm:order_h_lasserre_3h2} to monomial witnesses $p(x) = x_S$
+  and conditioning to $B_{\lfloor(h-1)/2\rfloor}[1]$ sets (Barrier~XVI)
+  annihilates the $2$-sum collision witness $S = \{0,\dots,5\}\cup C$
   ($|S| = h+2$, SOS degree $3h+4$): forcing three equal $r$-sums in a set of
   size $K \asymp N^{1/h}$ requires $K^{3r} \gtrsim N^2$, i.e.\ $r \ge \frac{2}{3}h$,
-  shifting the minimal localizer witness to $|S| = h + 2r \ge \frac{7}{3}h$
-  (SOS degree $\ge \frac{17}{3}h$). In Proposition~\ref{prop:r2_3}, the
+  shifting the minimal \emph{monomial} localizer witness to $|S| = h + 2r \ge \frac{7}{3}h$
+  (SOS degree $\ge \frac{17}{3}h$, and $|S| \ge 3h$, SOS degree $7h$, under the
+  $B_{h-1}[1]$ Bose--Chowla refinement of Proposition~\ref{prop:corner2plus_bose_chowla});
+  however, general polynomial localizers refute $\mathrm{Pois}(2)$ already at
+  exact SOS degree $5h$ (Proposition~\ref{prop:lasserre_5h_vs_7h}). In Proposition~\ref{prop:r2_3}, the
   autocorrelation variable $D(t) = (B\star B)(t)/K_0 - 2$ equals the dephased
   profile $\tilde Y(t) := \mathcal{F}^{-1}(|v|)(t)$ identically, upgrading the
   amplitude explosion of Remark~\ref{rem:revocation_amp_barrier} from
@@ -4204,16 +4209,22 @@ directly to the sparse $\{0, 1\}$-positivity of $f_A(\theta) = \sum_{a \in A} e(
 ($|A| = (2h!N)^{1/h}$), without relaxing either to moduli $|f_A|$ (linear $N$-blowup),
 to fixed-degree SOS (degree $\ge \frac{17}{3}h$), or to marginal thinning laws.
 
-Furthermore, Proposition~\ref{prop:kashin_gordon_shell_rigidity} sharpens the
-structural role of Corner~3: generic subspaces $V$ of thin-shell dimension
+Furthermore, Proposition~\ref{prop:kashin_gordon_shell_rigidity} and
+Proposition~\ref{prop:fourier_subspace_sdp_collapse} sharpen the structural
+role of Corner~3: while generic Haar subspaces $V$ of thin-shell dimension
 $e^{-h} N$ forbid both $1 - O(h^{-2})$ Boolean $\{-1, +2\}$ concentration
-(enforcing a $\ge 28\%$ energy deficit, $1 - 2^{4/3}/9 \approx 0.7200$) and any
-vector of kurtosis $\le \frac{3}{2}$ (already for $h \ge 8$). Thus any genuine
-Regime~II basis $A$ must produce a peak shell $\mathcal{S}_h(A)$ belonging to an
-exponentially rare ($e^{-\Omega(N)}$) arithmetic subset of spectral subspaces
-that violates the generic Kashin $\ell_1/\ell_2$ property, reducing the
-deterministic closure of Corner~3 to certifying explicit Kashin / Fourier-RIP
-anti-concentration on $V_{\mathcal{S}_h(A)}$.
+(enforcing a $\ge 28\%$ energy deficit, $1 - 2^{4/3}/9 \approx 0.7200$) and
+any vector of kurtosis $\le \frac{3}{2}$ ($h \ge 8$), \emph{every} nonempty
+Fourier subspace $V_{\mathcal{S}}$ trivially violates the unrestricted
+linear-subspace bounds (a single cosine mode already attains kurtosis
+$\frac{3}{2}$ and $\ell_1/\ell_2$-ratio $\frac{2\sqrt{2}}{\pi} > \sqrt{2/3}$),
+and the degree-$2$ Nesterov SDP relaxation of
+$\max_{\sigma \in \{\pm 1\}^N}\|P_{\mathcal{S}}\sigma\|_2^2$ collapses
+identically to the trivial ceiling $N$. Consequently, deterministic closure
+of Corner~3 cannot proceed via unrestricted linear-subspace Kashin bounds or
+degree-$2$ SDP relaxations on $P_{\mathcal{S}_h(A)}$; it must target the
+\emph{spectrally flat manifold} in $V_{\mathcal{S}_h(A)}$ (or couple directly
+to the $h$-th-power phase law $h\arg f_A$).
 \end{remark}
 
 \begin{table}[tbp]
@@ -4228,10 +4239,15 @@ Surviving Corner Model & Properties Satisfied & Property Violated \\
   $\operatorname{Cov}(U^2,V^2) = -8q_1^2q_2^2$, mod-$3$/parity locks, Stein--Cayley &
   Not realized by a sparse set $A \subset \Z/N\Z$ (no $f_A^h/h!$) \\
 \addlinespace
-\textbf{Corner~2:} Barrier~XVI (random $B_{\lfloor(h-1)/2\rfloor}[1]$, $\mathrm{Pois}(2)$) &
-  Sparse $\{0,1\}$-set $A$, $f_A^h/h!$, $\mathrm{Exp}(1)$, tomographic shells $\mathcal{S}_j$ ($e^{-j}$),
-  $[\frac{1}{2}h, h]$ band, \textsf{PS-$k$}, \textsf{MH-1}, \textsf{C-ULE}, $A-A$ resonance, Wick, $D(t)=\tilde Y(t)$ &
-  Fails $v*v = v$ ($\kappa_4 = +2 \neq -6$) \\
+\textbf{Corner~2 / 2+:} Barrier~XVI (random $B_{\lfloor(h-1)/2\rfloor}[1]$) and
+  random Bose--Chowla $B_{h-1}[1]$ (Prop.~\ref{prop:corner2plus_bose_chowla}) &
+  Sparse $\{0,1\}$-set $A$, $f_A^h/h!$, exact $B_{h-1}[1]$ (absorbing
+  Lemma~\ref{lem:hereditary_bp4} and Theorem~\ref{thm:uniform_phase_promotion}),
+  exact moments $(2,6,22)$ of $R_{h,A}$, $\mathrm{Exp}(1)$, tomographic shells
+  $\mathcal{S}_j$ ($e^{-j}$), \textsf{PS-$k$}, \textsf{MH-1}, \textsf{C-ULE},
+  $A-A$ resonance, Wick up to $h-1$, $D(t)=\tilde Y(t)$ &
+  Fails $v*v = v$ at order $\ge 4$ ($\E[R^{\underline{4}}]=16 \neq 8$,
+  $\kappa_4 = +2 \neq -6$; refuted at SOS degree $5h$) \\
 \addlinespace
 \textbf{Corner~3:} Barriers~XXIII-A/B $+$ $U = R - V$ &
   Boolean $Y \in \{-1,+2\}$, $v*v = v$ ($\kappa_4 = -6$), thin shell ($e^{-h}$),
@@ -4258,6 +4274,13 @@ strictly larger than $\max(\{N_0\} \cup \bigcup_{i=1}^5 S_i)$. Then the five
 $h$-multisets $S_i \cup \{b_1, \dots, b_{h-p}\}$ ($1 \le i \le 5$) are pairwise
 distinct and all sum to $n := x + \sum_{j=1}^{h-p} b_j \ge N_0$, forcing
 $R_{h,A}(n) \ge 5$, a contradiction.
+The same conclusion holds in any finite abelian group $G$ whenever
+$R_{h,A}(n) \le 4$ for all $n \in G$ and $|A| \ge 5p + 1$: picking any
+$b \in A \setminus \bigcup_{i=1}^5 \operatorname{supp}(S_i)$, the five
+$h$-multisets $S_i \uplus \{b^{(h-p)}\}$ ($1 \le i \le 5$) are pairwise
+distinct and sum to $x + (h-p)b$ (and if $R_{h,A}$ restricts to distinct
+elements, $|A| \ge 4p + h$ suffices by picking $h - p$ distinct elements
+outside $\bigcup_{i=1}^5 S_i$).
 \end{proof}
 
 \begin{theorem}[Uniform Phase Promotion Beyond Barrier~XVI]
@@ -4313,6 +4336,332 @@ $\ell^{4/3}$ inequality incurs a $\sqrt{M}$ loss ($M = |S|$), matching the
 amplitude-only barrier of Remark~\ref{rem:amp_scale_barrier}.
 \end{remark}
 
+\subsection{Refinements of the Three-Corner Triangle: Bose--Chowla $B_{h-1}[1]$ (Corner~2+), Degree-$5h$ Lasserre vs.\ Fourier-Subspace Collapse, Physical Entropy Gap, and Exact $\mathbb{F}_3$ Rigidity at $h = 2$}
+\label{subsec:triangle_refinements}
+
+All finite-field constructions, exact rational localizer determinants, $65$-dps
+interval enclosures, and $\mathbb{F}_3$ prime verifications in
+Propositions~\ref{prop:corner2plus_bose_chowla}--\ref{prop:f3_h2_rigid} are
+audited without \texttt{float64} arithmetic (with embedded AST verification) in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_triangle\_refinement.py}
+(\texttt{[AST]}, \texttt{[T1]}--\texttt{[T6]}).
+
+\begin{proposition}[Corner~2+: Random Subsets of Bose--Chowla {$B_{h-1}[1]$} Sets]
+\label{prop:corner2plus_bose_chowla}
+Fix $h \ge 3$. For every prime power $q \ge h$, let
+$\mathcal{B} \subset \Z/N\Z$ ($N := q^{h-1} - 1$, $|\mathcal{B}| = q$) be the
+Bose--Chowla $B_{h-1}[1]$ set $\mathcal{B} = \{\log_\theta(\alpha + t) : t \in \mathbb{F}_q\}$
+associated with a primitive element $\theta$ of $\mathbb{F}_{q^{h-1}}^\times$
+and $\mathbb{F}_{q^{h-1}} = \mathbb{F}_q(\alpha)$ \cite{BoseChowla1962}. Let
+$A \subseteq \mathcal{B}$ retain each element independently with probability
+$p_0 := (2 h! / q)^{1/h} \to 0$ (so $\E[|A|] = (2 h! (N+1))^{1/h}$). Then:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact $B_{h-1}[1]$ inheritance and pairwise disjointness in $h\mathcal{B}$.)}
+  Every subset $A \subseteq \mathcal{B}$ satisfies $R_{p,A}(x) \le 1$ for all
+  $1 \le p \le h - 1$ and all $x \in \Z/N\Z$, strengthening
+  Lemma~\ref{lem:hereditary_bp4} and Theorem~\ref{thm:uniform_phase_promotion}
+  (replacing $4\,p!\,K^p$ in~\eqref{eq:uniform_l2p_phase} by $p!\,K^p$).
+  Moreover, for every $n \in \Z/N\Z$, all $m(n) := R_{h,\mathcal{B}}^{\mathrm{dist}}(n)$
+  distinct $h$-subsets of $\mathcal{B}$ summing to $n$ are \emph{strictly
+  pairwise disjoint}, forcing $0 \le m(n) \le \lfloor q/h \rfloor$ everywhere
+  and exact conditional independence $R_{h,A}^{\mathrm{dist}}(n) \sim \mathrm{Bin}(m(n), p_0^h)$
+  for every $n \in \Z/N\Z$.
+\item[\textup{(b)}] \emph{($L^r$ uniformity of $m(n)$ via Katz's bound and $\mathrm{Pois}(2)$ convergence.)}
+  By Katz's character-sum estimate \cite{Katz1989},
+  $|f_{\mathcal{B}}(\xi)| \le (h - 2)\sqrt{q}$ for every $\xi \in (\Z/N\Z)\setminus\{0\}$,
+  whence $\bar{m} := \E_n[m(n)] = \frac{q}{h!}(1 + O_h(q^{-1}))$,
+  $\operatorname{Var}_n(m(n)) = O_h(q)$, and for every fixed integer $r \ge 1$,
+  \[
+    \E_n\biggl[\Bigl|\frac{m(n)}{\bar{m}} - 1\Bigr|^r\biggr] = O_{h,r}(q^{-1}),
+    \qquad
+    \E_A\E_n\Bigl[\bigl(R_{h,A}^{\mathrm{dist}}(n)\bigr)^{\underline{r}}\Bigr] = 2^r + O_{h,r}(q^{-1}),
+  \]
+  while repeated $h$-tuples contribute $\E_A\E_n[R_{h,A}^{\mathrm{rep}}(n)] = O_h(q^{-1/h})$.
+  Consequently, with high probability as $q \to \infty$, $A$ matches the Regime~II
+  law $\{1, 4\}$ across all $B_{h-1}[1]$ moment/phase bounds and all three
+  lowest moments $\E[R_{h,A}^k] \in \{2, 6, 22\}$ ($k = 1, 2, 3$), diverging
+  strictly only from order $4$ onward ($\E[R_{h,A}^{\underline{4}}] = 16 \neq 8$,
+  $\E[R_{h,A}^4] = 94 \neq 86$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(a), $\mathcal{B}$ is $B_{h-1}[1]$ by \cite{BoseChowla1962}, and any
+subset $A \subseteq \mathcal{B}$ inherits $R_{p,A}(x) \le R_{p,\mathcal{B}}(x) \le 1$
+for all $1 \le p \le h - 1$ and $x \in \Z/N\Z$ (giving $r_{p,A}(n) \le p!$
+and hence $p!\,K^p$ in~\eqref{eq:uniform_l2p_phase}). If two distinct
+$h$-subsets $M_1, M_2 \subset \mathcal{B}$ with $\Sigma(M_1) = \Sigma(M_2) = n$
+shared an element $b \in M_1 \cap M_2$, then $M_1\setminus\{b\} \neq M_2\setminus\{b\}$
+would be two distinct $(h-1)$-subsets of $\mathcal{B}$ summing to $n - b$,
+contradicting $B_{h-1}[1]$. Disjointness immediately forces
+$h\,m(n) \le |\mathcal{B}| = q$, so $0 \le m(n) \le \lfloor q/h \rfloor$,
+and makes the indicator events $\{M \subseteq A\}$ mutually independent across
+the $m(n)$ representations of $n$, yielding $R_{h,A}^{\mathrm{dist}}(n) \sim \mathrm{Bin}(m(n), p_0^h)$.
+
+For~(b), each nontrivial character $\chi_\xi$ of $\mathbb{F}_{q^{h-1}}^\times$
+($\xi \in (\Z/N\Z)\setminus\{0\}$) satisfies
+$|f_{\mathcal{B}}(\xi)| = \bigl|\sum_{t \in \mathbb{F}_q} \chi_\xi(\alpha + t)\bigr| \le (h - 2)\sqrt{q}$
+by \cite[Theorem~1]{Katz1989}. Writing
+$h!\,m(n) = R_{h,\mathcal{B}}^{\mathrm{ord}}(n) - r_{\mathrm{rep}}(n)$,
+Parseval gives
+$\operatorname{Var}_n(R_{h,\mathcal{B}}^{\mathrm{ord}}) = N^{-2}\sum_{\xi\neq 0}|f_{\mathcal{B}}(\xi)|^{2h} \le N^{-1}(h-2)^{2h} q^h = O_h(q)$.
+For each partition $\pi$ of $\{1,\dots,h\}$ into $k \le h-1$ blocks of sizes
+$c_1, \dots, c_k$ ($\sum c_i = h$), the associated repetition count $r_\pi(n)$
+has Fourier transform $\prod_{i=1}^k f_{\mathcal{B}}(c_i\xi)$: at most
+$\sum_{i=1}^k \gcd(c_i, N) \le h$ frequencies $\xi \neq 0$ have some
+$c_i\xi \equiv 0 \pmod N$ (each contributing $\le q^{2k}/N^2 \le O(1)$),
+while all remaining frequencies obey Katz's bound and contribute
+$\le N^{-1}(h-2)^{2k} q^k = O_h(1)$, whence $\E_n[r_{\mathrm{rep}}^2] = O_h(1)$
+and $\operatorname{Var}_n(m) = O_h(q)$. Since $0 \le m(n) \le q/h$ implies
+$|m(n)/\bar{m} - 1| \le (h-1)!$ uniformly, we obtain
+$\E_n[|m(n)/\bar{m} - 1|^r] \le ((h-1)!)^{r-2}\operatorname{Var}_n(m)/\bar{m}^2 = O_{h,r}(q^{-1})$
+for every $r \ge 2$. Taking expectations of
+$(R_{h,A}^{\mathrm{dist}}(n))^{\underline{r}}$ yields
+$m(n)^{\underline{r}} p_0^{rh} = (m(n)/\bar{m})^r 2^r(1 + O_{h,r}(q^{-1}))$,
+and averaging over $n$ gives $2^r + O_{h,r}(q^{-1})$. Finally, each $h$-tuple
+with $k \le h - 1$ distinct elements survives with probability $p_0^k$, giving
+$\E_A\E_n[R_{h,A}^{\mathrm{rep}}] \le \sum_{k=1}^{h-1} O_h(1) p_0^k = O_h(q^{-1/h})$.
+\end{proof}
+
+\begin{proposition}[Lasserre Degree Dichotomy: Monomial $7h$ under Corner~2+ vs.\ Univariate Polynomial $5h$ and Integrality $Q_4$]
+\label{prop:lasserre_5h_vs_7h}
+Consider the Boolean Lasserre relaxation of
+$\{x_i^2 = x_i,\; \sum x_i = K,\; 1 \le R_{h,x}(n) \le 4\;\forall n\}$
+(Theorem~\ref{thm:order_h_lasserre_3h2}) tested on $\mathrm{Pois}(2)$-like
+laws, including the Bose--Chowla $B_{h-1}[1]$ ensemble of
+Proposition~\ref{prop:corner2plus_bose_chowla}:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Monomial localizer barrier $7h$ under $B_{h-1}[1]$.)}
+  For any subset $S \subseteq \mathcal{B}$ of a $B_{h-1}[1]$ set $\mathcal{B}$,
+  pairwise disjointness of equal-sum $h$-subsets in $\mathcal{B}$ implies
+  that $S$ contains at most $2$ distinct $h$-subsets summing to $n$ whenever
+  $|S| \le 3h - 1$, and at most $|S|$ additional representations of $n$ in
+  $h\mathcal{B}$ intersect $S$ (each surviving with probability $\le p_0 = O_h(q^{-1/h})$).
+  Thus conditioning on $S \subseteq A$ with $p_0^h = (2 - \delta)/\bar{m}$
+  ($\delta \to 0^+$ slowly) obeys $\E[R_{h,A}(n) \mid S \subseteq A] \le 4$ for
+  every $|S| \le 3h - 1$, pushing the minimal \emph{monomial} refutation
+  $p(x) = x_S$ to $|S| = 3h$ (SOS degree $2|S| + h = 7h$, upgrading
+  $\frac{17}{3}h$ in Proposition~\ref{prop:stein_cayley_s1_lasserre}{\rm(c)}).
+\item[\textup{(b)}] \emph{(Exact univariate polynomial refutation at SOS degree $5h$ and integrality degree $4h$.)}
+  In the full Lasserre relaxation (allowing general polynomials $p(x)$), the
+  $3 \times 3$ univariate localizer matrices $L_4 := (\E[(4-R)R^{i+j}])_{0\le i,j\le 2}$
+  and $L_1 := (\E[(R-1)R^{i+j}])_{0\le i,j\le 2}$ (SOS degree $5h$) are
+  strictly indefinite for $R \sim \mathrm{Pois}(2)$ with exact determinants
+  $\det L_4 = -128 < 0$ and $\det L_1 = -64 < 0$ (while their $2\times 2$
+  degree-$3h$ principal submatrices are PSD of determinant $0$). Explicitly,
+  $p(x) = R_{h,x}(n)^2$ and $p(x) = (R_{h,x}(n)-3)(R_{h,x}(n)-4)$ certify
+  \[
+    \E_{\mathrm{Pois}(2)}\bigl[(4 - R)\,R^4\bigr] = -78 < 0,
+    \qquad
+    \E_{\mathrm{Pois}(2)}\bigl[(R - 1)(R - 3)^2(R - 4)^2\bigr] = -8 < 0
+  \]
+  (and $\E_{\mathrm{Pois}(2)}[(R-1)(R-4)^2(R-5)^2] = -40 < 0$), refuting both
+  Barrier~XVI and Corner~2+ at exact SOS degree $5h < \frac{17}{3}h < 7h$,
+  while the bimodal law $\{1, 4\}$ satisfies $\E_{\{1,4\}}[(4-R)R^4] = +2 > 0$
+  and $\E_{\{1,4\}}[(R-1)(R-3)^2(R-4)^2] = 0$. Furthermore, adjoining the
+  degree-$4h$ integrality identity
+  $Q_4(R) := (R-1)(R-2)(R-3)(R-4) = (R-1)^2(R-4)^2 + 2(R-1)(R-4) = 0$
+  already refutes $\mathrm{Pois}(2)$ at degree $4h$ via
+  $\E_{\mathrm{Pois}(2)}[Q_4(R)] = +8 \neq 0$, whereas the degree-$4h$
+  Fourier--Walsh moment perturbation reducing $\tilde{\E}[x_{M_1\sqcup M_2\sqcup M_3\sqcup M_4}]$
+  to $\frac{1}{2} p^{4h}$ hits the exact PSD boundary
+  $\lambda_{\min} = 1 - \frac{1}{2}p^{2h}D_n = 0$ on the Charlier-$2$
+  subspace $p^h P_n(x) = \frac{1}{2}C_2^{(2)}(R_{h,x}(n))$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(a) follows directly from Proposition~\ref{prop:corner2plus_bose_chowla}(a):
+three distinct $h$-subsets of $\mathcal{B}$ summing to $n$ must be pairwise
+disjoint, requiring $|S| \ge 3h$; moreover, each $s \in S$ belongs to at most
+one $h$-subset of $\mathcal{B}$ summing to $n$, so at most $|S|$ external
+representations meet $S$, contributing $O_h(q^{-1/h})$.
+For~(b), the raw moments of $R \sim \mathrm{Pois}(2)$ are
+$(m_0,\dots,m_5) = (1, 2, 6, 22, 94, 454)$ (vs.\ $(1, 2, 6, 22, 86, 342)$ for
+$\{1, 4\}$), giving
+\[
+  L_4 = \begin{pmatrix} 2 & 2 & 2 \\ 2 & 2 & -6 \\ 2 & -6 & -78 \end{pmatrix},
+  \qquad
+  L_1 = \begin{pmatrix} 1 & 4 & 16 \\ 4 & 16 & 72 \\ 16 & 72 & 360 \end{pmatrix},
+\]
+with $\det L_4 = -128$, $\det L_1 = -64$, $4 m_4 - m_5 = -78$ (vs.\ $+2$ on
+$\{1, 4\}$), and direct evaluation of $(R-1)(R-3)^2(R-4)^2$ and $Q_4(R)$
+(\texttt{[T2]}). Finally, with $p^h = 2h!/N^{h-1}$ and
+$D_n = \frac{N^{2h-2}}{2(h!)^2}$ unordered disjoint pairs $\{M_1, M_2\}$
+summing to $n$, the identity $\frac{1}{2}p^{2h} D_n = 1$ forces
+$\tilde{\E}[P_n(x)^2] = D_n(1 - \frac{1}{2}p^{2h} D_n) = 0$ on the
+degree-$2h$ Charlier-$2$ block (\texttt{[T5]}).
+\end{proof}
+
+\begin{proposition}[Corner~3 Obstruction: Single-Mode Failure in Fourier Subspaces and Exact Degree-$2$ SDP Collapse]
+\label{prop:fourier_subspace_sdp_collapse}
+Let $N \ge 5$ be odd and let $\mathcal{S} \subseteq (\Z/N\Z)\setminus\{0\}$ be
+\emph{any} nonempty symmetric frequency set ($-\mathcal{S} = \mathcal{S}$, of
+arbitrary density $|\mathcal{S}|/N \in (0, 1)$), with real Fourier subspace
+$V_{\mathcal{S}} := \{g \in \R^N : \operatorname{supp}(\widehat{g}) \subseteq \mathcal{S}\}$
+and orthogonal projection $P_{\mathcal{S}}$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Universal failure of unrestricted linear-subspace kurtosis and $\ell_1/\ell_2$ bounds.)}
+  For any $\xi_0 \in \mathcal{S}$ with $m := N/\gcd(\xi_0, N) \ge 5$, the
+  single-mode function $g(n) := \sqrt{2}\cos(2\pi\xi_0 n/N) \in V_{\mathcal{S}}$
+  satisfies $\E_n[g^2] = 1$ and $\E_n[g^4] = \frac{3}{2}$ \emph{identically},
+  and as $m \to \infty$,
+  \[
+    \frac{\|g\|_1}{\sqrt{N}\,\|g\|_2}
+    \;\longrightarrow\; \frac{2\sqrt{2}}{\pi}
+    \;\in\; [0.900316316157,\, 0.900316316158]
+    \;>\; \sqrt{\frac{2}{3}}
+    \;\in\; [0.816496580927,\, 0.816496580928],
+  \]
+  refuting the Haar-subspace conclusion of
+  Proposition~\ref{prop:kashin_gordon_shell_rigidity}{\rm(c)} on every
+  nonempty Fourier subspace $V_{\mathcal{S}}$. Moreover, the balanced Boolean
+  threshold $Y_0(n) := 3\mathbf{1}_{\{\cos(2\pi\xi_0 n/N) > 1/2\}} - 1$ achieves
+  $\|P_{\mathcal{S}} Y_0\|_2^2 / \|Y_0\|_2^2 \ge \frac{27}{4\pi^2} - o(1) \approx 0.683918$
+  using a single frequency pair $\{\pm \xi_0\}$ (and $\frac{135}{16\pi^2} \approx 0.854897 > 1 - \frac{2^{4/3}}{9}$
+  whenever $\{\pm \xi_0, \pm 2\xi_0\} \subseteq \mathcal{S}$).
+\item[\textup{(b)}] \emph{(Exact collapse of the degree-$2$ Grothendieck--Nesterov SDP relaxation.)}
+  By $\ell_1$--$\ell_\infty$ duality,
+  $\max_{g \in V_{\mathcal{S}}, \|g\|_2=1} \|g\|_1/\sqrt{N} = \max_{\sigma \in \{-1,+1\}^N}\|P_{\mathcal{S}}\sigma\|_2/\sqrt{N}$.
+  However, for \emph{every} nonempty symmetric $\mathcal{S}$, the canonical
+  degree-$2$ SDP relaxation collapses identically to the trivial ceiling:
+  \[
+    \mathrm{SDP}(P_{\mathcal{S}})
+    \;:=\; \max_{\substack{X \succeq 0 \\ X_{jj} = 1\;\forall j}} \langle P_{\mathcal{S}}, X \rangle
+    \;=\; N.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(a), since $m \ge 5$ we have $2\xi_0 \not\equiv 0$ and $4\xi_0 \not\equiv 0 \pmod N$.
+Expanding $g(n)^2 = 1 + \cos(4\pi\xi_0 n/N)$ and
+$g(n)^4 = \frac{3}{2} + 2\cos(4\pi\xi_0 n/N) + \frac{1}{2}\cos(8\pi\xi_0 n/N)$
+and summing over $n \in \Z/N\Z$ yields $\E[g^2] = 1$ and $\E[g^4] = \frac{3}{2}$
+identically; the Riemann sum for $\E[|g|]$ converges to
+$\frac{\sqrt{2}}{2\pi}\int_0^{2\pi}|\cos\theta|\,d\theta = \frac{2\sqrt{2}}{\pi}$,
+and the first two Fourier coefficients of
+$3\mathbf{1}_{\{|\theta|<\pi/3\}} - 1$ give $\frac{27}{4\pi^2}$ and
+$\frac{27}{4\pi^2} + \frac{27}{16\pi^2} = \frac{135}{16\pi^2}$ (\texttt{[T3]}).
+For~(b), since $P_{\mathcal{S}} \preceq I_N$, every feasible $X \succeq 0$
+with $X_{jj} = 1$ obeys $\langle P_{\mathcal{S}}, X \rangle \le \operatorname{Tr}(X) = N$.
+Conversely, fixing any $\xi_0 \in \mathcal{S}$, the rank-$2$ matrix
+$X_{j,k} := \cos(2\pi\xi_0(j-k)/N) = u_j u_k + v_j v_k$
+($u_j := \cos(2\pi\xi_0 j/N)$, $v_j := \sin(2\pi\xi_0 j/N)$) satisfies
+$X \succeq 0$, $X_{jj} = 1$, and $u, v \in V_{\mathcal{S}}$, whence
+$P_{\mathcal{S}} X = X$ and $\langle P_{\mathcal{S}}, X \rangle = \operatorname{Tr}(X) = N$.
+\end{proof}
+
+\begin{proposition}[Physical-Space Entropy Gap and Homogeneous Phase-Rotation Family $T_a$]
+\label{prop:entropy_phase_family}
+Let $A \subset \Z/N\Z$ ($|A| = K = (2 h! N)^{1/h}$, $h \ge 4$) and let
+$S_h := X_1 + \dots + X_h$ with $X_1, \dots, X_h \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Unif}(A)$,
+so $\mathbb{P}(S_h = n) = \frac{R_{h,A}(n)}{2N} + O_h(N^{-1-1/h})$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact physical-space Shannon and R\'enyi entropy gap.)}
+  Denoting by $H_q(S_h) := \frac{1}{1-q}\ln\sum_n \mathbb{P}(S_h = n)^q$ the
+  order-$q$ R\'enyi entropy in nats ($H_1$ Shannon):
+  \begin{itemize}[leftmargin=1.6em]
+  \item $H_2(S_h) = \ln N - \ln\frac{3}{2} + o(1)$ and
+    $H_3(S_h) = \ln N - \frac{1}{2}\ln\frac{11}{4} + o(1)$ agree identically
+    between Regime~II ($\{1, 4\}$, up to $O(\sqrt{\varepsilon_h})$) and
+    Corner~2+ ($\mathrm{Pois}(2)$);
+  \item both $H_1(S_h)$ and $H_4(S_h)$ are \emph{strictly larger} in Regime~II
+    than in Corner~2+ (certified at $65$~dps in \texttt{[T4]}):
+    \begin{align*}
+      H_1^{\mathrm{RegII}}(S_h) &= \ln N - \frac{1}{3}\ln 2 \approx \ln N - 0.2310490602, \\
+      H_1^{\mathrm{Pois}(2)}(S_h) &= \ln N - e^{-2}\sum_{j=0}^\infty \frac{2^j}{j!}\ln\frac{j+1}{2} \approx \ln N - 0.2848509604,
+    \end{align*}
+    yielding a strict excess $\Delta H_1 \in [0.053801900235,\, 0.053801900236]$
+    nats ($[0.077619734659,\, 0.077619734660]$ bits) and
+    $\Delta H_4 = \frac{1}{3}\ln\frac{47}{43} \in [0.029649162005,\, 0.029649162006]$
+    nats. Thus closing Regime~II is equivalent to proving a universal
+    \emph{upper} bound on $H_1(S_h)$ or $H_4(S_h)$ for $h$-fold sumsets of
+    size-$(2h!N)^{1/h}$ subsets beating the $\{1, 4\}$ ceiling.
+  \end{itemize}
+\item[\textup{(b)}] \emph{(Homogeneous modulus-preserving phase family $T_a$.)}
+  For each $0 \le a \le h$, the homogeneous degree-$h$ convolution
+  $T_a(n) := \frac{1}{h!}(r_{a,A} * r_{h-a,-A})(n)$ satisfies
+  $\E_n[T_a] = \lambda_h$, $\operatorname{Var}(T_a) = \operatorname{Var}(R_{h,A})$,
+  and $|\widehat{T_a}(\xi)| = |\widehat{R_{h,A}}(\xi)|$ identically for all
+  $\xi \neq 0$, rotating only the spectral phase to
+  $\widehat{T_a}(\xi) = e^{i(2a - h)\phi(\xi)}|\widehat{R_{h,A}}(\xi)|$.
+  This interpolates between the super-flat Regime~II target $T_h = R_{h,A}$
+  (kurtosis $\frac{3}{2}$) and the dephased profile $T_{h/2} = \tilde{R}$
+  ($h$ even), while for every $1 \le k \le \lfloor h/2\rfloor$ multiplying
+  $v(\xi)$ by $e^{-2ik\phi(\xi)}$ collapses the exact fraction
+  $\frac{(h-k)!^2}{h!(h-2k)!}$ of the variance (equal to
+  $1 - \frac{k^2}{h} + O(k^3/h^2)$ for $k = o(\sqrt{h})$, and to
+  $\binom{h}{h/2}^{-1}$ at $k = h/2$ for even $h$) into the sparse peak
+  $\frac{K^k}{h^{\underline{k}}} R_{h-2k,A}(n)$ supported on $(h-2k)A$ of
+  cardinality $O_h(N^{1 - 2k/h})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(a), substituting $p_n = \frac{R(n)}{2N}$ into
+$H_1(S_h) = \ln N - \E[\frac{R}{2}\ln\frac{R}{2}]$ gives $\frac{1}{3}\ln 2$ on
+$\{1, 4\}$ ($\Pr(1)=2/3, \Pr(4)=1/3$) and
+$e^{-2}\sum_{k=1}^\infty \frac{2^k}{k!}\frac{k}{2}\ln\frac{k}{2} = e^{-2}\sum_{j=0}^\infty \frac{2^j}{j!}\ln\frac{j+1}{2}$
+on $\mathrm{Pois}(2)$ (evaluated with rigorous tail bound $< 10^{-55}$ at
+$J = 80$ in \texttt{[T4]}), while $H_q(S_h) = \ln N - \frac{1}{q-1}\ln(\E[R^q]/2^q)$
+uses $\E[R^q] = (2, 6, 22, 86)$ vs.\ $(2, 6, 22, 94)$.
+For~(b), $\widehat{T_a}(\xi) = \frac{1}{h!} f_A(\xi)^a \overline{f_A(\xi)}^{h-a} = e^{i(2a-h)\phi(\xi)}\frac{|f_A(\xi)|^h}{h!}$,
+preserving $|\widehat{T_a}(\xi)|$ and hence $\operatorname{Var}(T_a)$ for all
+$a$. Expanding $r_{h-k,A} * r_{k,-A}$ by overlap size $s \in \{0,\dots,k\}$
+shows that the $s = k$ diagonal term
+$\binom{h-k}{k}k!\,(h-2k)!\,K^{\underline{k}} R_{h-2k,A}(n)/h! = \frac{K^k}{h^{\underline{k}}} R_{h-2k,A}(n)(1-o(1))$
+carries variance
+$\frac{K^{h-2k}}{(h-2k)! N}\cdot\frac{K^{2k}}{(h^{\underline{k}})^2} = \frac{(h-k)!^2}{h!(h-2k)!}\lambda_h = \prod_{j=0}^{k-1}\!\left(1 - \frac{k}{h-j}\right)\lambda_h$
+(which obeys $1 - \frac{k^2}{h} + O(k^3/h^2)$ for $k = o(\sqrt{h})$ and
+collapses to $\binom{h}{h/2}^{-1}\lambda_h$ at $k = h/2$ for even $h$,
+verified in \texttt{[T5]}).
+\end{proof}
+
+\begin{proposition}[Exact $\mathbb{F}_3$ Rigidity for $h = 2$ in $\Z/p\Z$ and Witt Obstruction for $h \ge 3$]
+\label{prop:f3_h2_rigid}
+Let $p \ge 5$ be a prime such that $2$ is a primitive root modulo $p$, let
+$2 \le r \le p - 2$ be the unique exponent with $2^r \equiv 3 \pmod p$, and
+suppose $\gcd(2^r - 3,\; 2^{p-1} - 1) = p$ (certified for $33$ primes in
+$[5, 500]$ in \texttt{[T6]}, beginning $5, 11, 13, 19, 29, 37, 53, 59, 61, 67$).
+Then the congruence $R_{2,A}(n) \equiv 1 \pmod 3$ for all $n \in \Z/p\Z$ admits:
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{no} subset $A \subseteq \Z/p\Z$ when $p \equiv 5 \pmod 6$, and
+\item \emph{only} the trivial full set $A = \Z/p\Z$ ($R_{2,A} \equiv \frac{p+1}{2}$)
+  when $p \equiv 1 \pmod 6$.
+\end{itemize}
+In particular, no such prime $p > 7$ admits a subset $A \subseteq \Z/p\Z$ with
+$R_{2,A}(n) \in \{1, 4\}$ everywhere. For all $h \ge 3$, however, $3 \mid h!$
+forces $R_{h,A}(n) \bmod 3$ into the Witt-carry components of $f_A$,
+obstructing direct $\mathbb{F}_3$-algebraic elimination even at $p_{2,3} = 0$.
+\end{proposition}
+
+\begin{proof}
+Since $2 R_{2,A}(n) = r_{2,A}(n) + \mathbf{1}_{n \in 2A}$ and
+$2 \equiv -1 \pmod 3$, the condition $R_{2,A}(n) \equiv 1 \pmod 3$ for all
+$n \in \Z/p\Z$ is equivalent in $\mathbb{F}_3[z]/(z^p - 1)$ to
+$f_A(z)^2 + f_A(z^2) \equiv 2\frac{z^p - 1}{z - 1} \pmod 3$. Evaluating at any
+primitive $p$-th root of unity $\zeta \in \overline{\mathbb{F}_3}$ gives
+$f_A(\zeta^2) = -f_A(\zeta)^2$, and by induction
+$f_A(\zeta^{2^m}) = -f_A(\zeta)^{2^m}$ for every $m \ge 1$. Taking $m = p - 1$
+and $m = r$ (together with Frobenius $f_A(\zeta)^3 = f_A(\zeta^3) = f_A(\zeta^{2^r})$)
+forces every nonzero value $u := f_A(\zeta) \neq 0$ to obey simultaneously
+$u^{2^{p-1} - 1} = -1$ and $u^{2^r - 3} = -1$. Hence $u^{2g} = 1$ with
+$g := \gcd(2^r - 3,\, 2^{p-1} - 1) = p$; moreover $u^p = -1$ (since $u^p = 1$
+would imply $u^{2^{p-1}-1} = (u^p)^{(2^{p-1}-1)/p} = +1 \neq -1$, as
+$(2^{p-1}-1)/p$ is odd). Thus $f_A(\zeta) = -\zeta^c$ for some
+$c \in \Z/p\Z$ (or $f_A(\zeta) = 0$). Since $f_A(\zeta^2) = -f_A(\zeta)^2$
+preserves the exponent $c$ along the orbit of $2$, and $2$ generates
+$(\Z/p\Z)^\times$, either $f_A(\zeta) = 0$ for all $\zeta \neq 1$ (giving
+$A \in \{\emptyset, \Z/p\Z\}$) or $f_A(\zeta) = -\zeta^c$ for all $\zeta \neq 1$,
+giving $f_A(z) \equiv \alpha\frac{z^p - 1}{z - 1} - z^c \pmod 3$ for some
+$\alpha \in \mathbb{F}_3$. Since $f_A$ has $\{0, 1\}$-coefficients,
+$\alpha = 1$ and $A = (\Z/p\Z)\setminus\{c\}$, which has constant
+$R_{2,A}(n) = \frac{p-1}{2} \not\equiv 1 \pmod 3$ for every prime $p \ge 5$;
+likewise $A = \emptyset$ fails $R_{2,A} \equiv 1$, and $A = \Z/p\Z$ has
+$R_{2,A}(n) = \frac{p+1}{2} \equiv 1 \pmod 3$ iff $p \equiv 1 \pmod 6$.
+\end{proof}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
@@ -4346,6 +4695,16 @@ J. London Math. Soc. \textbf{16} (1941), 212--215.
 M.~Kuwahara,
 \emph{Barriers to the Ruzsa Number Bound $R_m\ge 8$ in $\Z/m\Z$: A Unified Pure-Phase Collapse},
 repository \texttt{Erdos28/papers/barriers/barriers.tex} (2026).
+
+\bibitem{BoseChowla1962}
+R.~C.~Bose and S.~Chowla,
+\emph{Theorems in the additive theory of numbers},
+Comment. Math. Helv. \textbf{37} (1962/63), 141--147.
+
+\bibitem{Katz1989}
+N.~M.~Katz,
+\emph{An estimate for character sums},
+J. Amer. Math. Soc. \textbf{2} (1989), no.~2, 197--200.
 
 \end{thebibliography}
 

@@ -23,7 +23,7 @@ manuscript directories contain only the LaTeX sources and compiled PDFs.
 | `paper9/` | `papers/paper9/paper9.tex` | 7 | Rational verifier, 22 SOS thresholds ($h=4\text{--}13$), sparse optimal families $P_h^\star, P_h^\sharp$ ($h=14\text{--}16, 20\text{--}32$) and order-3 PDS/abelian/cyclotomic barriers |
 | `paper10/` | `papers/paper10/paper10.tex` | 1 | Sparse free $2A$, de Bruijn and 2-DFAO verifier |
 | `paper11/` | `papers/paper11/paper11.tex` | 6 | Ordered thresholds and asymptotic 1-tiling spectral/unconditional bounds |
-| `paper12/` | `papers/paper12/paper12.tex` | 23 | Regime II, Laguerre excision, $Q_3$ barriers, quartic phase, scale decoupling and hereditary phase promotion |
+| `paper12/` | `papers/paper12/paper12.tex` | 24 | Regime II, Laguerre excision, $Q_3$ barriers, quartic phase, scale decoupling, hereditary phase promotion and Three-Corner Triangle refinements |
 | `barriers/` | `papers/barriers/barriers.tex` | 10 | Barriers to $R_{2,m} \ge 8$ in $\mathbb{Z}/m\mathbb{Z}$ (incl. $P_2+Q^2$ conservation and Paley-root folding) |
 | `bh_finite_records/` | `papers/bh_finite_records/` | 2 | Exact autoconvolution and finite $B_h[g]$ records (compiles embedded C11/OpenMP) |
 | `erdos_fuchs_polya/` | `papers/erdos_fuchs_polya/` | 1 | Sharp quantitative Erdős–Fuchs constants |
@@ -154,11 +154,12 @@ this directory. All sibling imports resolve inside this directory: `free2A_scan3
 `verify_tiling_k9_uncond.py`, `verify_tiling_c1_uncond.py`,
 `verify_tiling_zero_reg.py`.
 
-### `paper12/` — Paper 12 verifiers (23 files)
+### `paper12/` — Paper 12 verifiers (24 files)
 
 - Regime II and structural closure: `verify_paper12_r1_r10.py`,
   `verify_paper12_closure.py`, `verify_paper12_kashin_iv.py`,
   `verify_paper12_hereditary_phases.py`,
+  `verify_paper12_triangle_refinement.py`,
   `verify_paper12_cd_ule_resonance.py`, `verify_paper12_cross_scale_a3.py`,
   `verify_laguerre_excision.py`, `verify_laguerre_shift_q2plus.py`,
   `verify_mk_profile_lock_iv.py`, `verify_scale_decoupling.py`,
