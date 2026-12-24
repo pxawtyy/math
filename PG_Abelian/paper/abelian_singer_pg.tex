@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\pg}{\mathrm{pg}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\rk}{\mathrm{rank}}
+
+\title[Abelian Singer Partial Geometries]{Complete Resolution of the Four Open Abelian Singer Partial Geometries of De~Winter, Kamischke, Neubert, and Wang}
+
+\author{Michael Akira de Lima Kuwahara}
+\address{FATEC Diadema -- Luigi Papaiz, Diadema, SP, Brazil}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We resolve all four remaining open parameter sets in the classification of rigid-type partial geometries with an abelian Singer group by De~Winter, Kamischke, Neubert, and Wang (\texttt{arXiv:2007.14115}): Case~5 ($\pg(39,39,15)$, $v=2^{12}$), Case~11 ($\pg(272,272,104)$, $v=3^4 7^4$), Case~19 ($\pg(2295,4591,615)$, $v=2^{14} 7^4$), and Case~2 ($\pg(11,23,3)$, $v=2^{10}$). First, a four-line Frobenius argument in $\F_2[G]$ proves that no proper rigid-type $\pg(s,s,\alpha)$ with $\alpha$ odd admits an abelian Singer group, immediately eliminating Case~5. Second, Ma's local subgroup theorem combined with exact character-orbit divisibility eliminates Cases~11 and~19 in every finite abelian group. Finally, we eliminate Case~2 across all $p(10) = 42$ abelian groups of order $1024$ via new exact character-theoretic obstructions in $\Z[G]$, $\Z[i]$, $\Z[\zeta_8]$, and $\Z[\zeta_{16}]$---including a $C_4 \times C_2$ linearity theorem on the $2$-torsion character space, a cyclotomic vanishing bound, and bent-quadratic and block-sign obstructions---coupled with a deterministic, zero-\texttt{float64} exact integer verification.
+\end{abstract}
+
+\subjclass[2020]{Primary 05B25; Secondary 05E30, 51E14, 11R18}
+\keywords{partial geometry, Singer group, partial difference set, abelian group, character theory}
+
+\maketitle
+
+\section{Introduction and Main Theorem}
+
+A \emph{partial geometry} $\pg(s,t,\alpha)$ is a finite partial linear space with $s+1$ points per line, $t+1$ lines per point, and the property that for every non-incident point-line pair $(P,\ell)$, there are exactly $\alpha$ lines through $P$ intersecting $\ell$. It is \emph{proper} if $0 < \alpha < \min(s,t)$, and has
+\[
+  v = \frac{(s+1)(st+\alpha)}{\alpha} \quad \text{points}, \qquad
+  b = \frac{(t+1)(st+\alpha)}{\alpha} \quad \text{lines}.
+\]
+Its collinearity graph is strongly regular with parameters $(v, k, \lambda, \mu)$, where
+\[
+  k = s(t+1), \qquad
+  \lambda = (s-1) + t(\alpha-1), \qquad
+  \mu = \alpha(t+1),
+\]
+and restricted eigenvalues $r_{\mathrm{ev}} = s - \alpha$ and $s_{\mathrm{ev}} = -(t+1)$.
+
+De~Winter, Kamischke, Neubert, and Wang~\cite{DKNW20} initiated the systematic study of partial geometries admitting a \emph{Singer group} $G$ (a group acting regularly on the point set) of \emph{rigid type}, meaning every line has trivial stabilizer in $G$. In this setting, the set $D \subset G \setminus \{0\}$ of collinear differences is a regular partial difference set (PDS) in $G$ with parameters $(v,k,\lambda,\mu)$ and eigenvalues $r_{\mathrm{ev}}, s_{\mathrm{ev}}$. In their classification table of open parameter sets, four cases remained unresolved in the rigid abelian setting:
+\begin{itemize}
+  \item \textbf{Case~2:} $\pg(11,23,3)$, $v = 1024 = 2^{10}$;
+  \item \textbf{Case~5:} $\pg(39,39,15)$, $v = 4096 = 2^{12}$;
+  \item \textbf{Case~11:} $\pg(272,272,104)$, $v = 194481 = 3^4 7^4$;
+  \item \textbf{Case~19:} $\pg(2295,4591,615)$, $v = 39337984 = 2^{14} 7^4$.
+\end{itemize}
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+None of the four parameter sets $\pg(39,39,15)$, $\pg(272,272,104)$, $\pg(2295,4591,615)$, or $\pg(11,23,3)$ admits a partial geometry of rigid type with an abelian Singer group.
+\end{theorem}
+
+Section~\ref{sec:cases5_11_19} resolves Cases~5, 11, and~19 purely algebraically across all finite abelian groups of the relevant orders. Sections~\ref{sec:case2_alg}--\ref{sec:case2_table} completely eliminate Case~2 across all $p(10) = 42$ abelian groups of order $1024$. Section~\ref{sec:repro} documents the exact zero-\texttt{float64} verification scripts.
+
+\section{Resolution of Cases~5, 11, and~19}\label{sec:cases5_11_19}
+
+\begin{theorem}[Frobenius Obstruction for Odd $\alpha$]\label{thm:odd_alpha}
+No proper partial geometry $\pg(s,s,\alpha)$ ($0 < \alpha < s$) with $\alpha$ odd admits an abelian Singer group $G$ of rigid type. In particular, Case~5 ($\pg(39,39,15)$, $v = 4096$) does not exist in any abelian group of order $4096$.
+\end{theorem}
+\begin{proof}
+Since $s = t$, we have $b = v = |G| = (s+1)(s^2+\alpha)/\alpha$. Because $G$ acts regularly on points and every line has trivial stabilizer, all $b = |G|$ lines are translates of a single base line $L_0 \subset G$ of size $|L_0| = s + 1$. Any two distinct translates intersect in at most one point, so $L_0$ is a Sidon set satisfying
+\[
+  1_{L_0} 1_{-L_0} = (s+1)\,1_0 + 1_D \qquad \text{in } \Z[G].
+\]
+For any $x \in G$, the coefficient of $x$ in $1_{L_0} 1_D$ counts the points $a \in L_0 \setminus \{x\}$ collinear with $x$: this count is $s$ if $x \in L_0$ and $\alpha$ if $x \notin L_0$. Thus
+\[
+  1_{L_0} 1_D = (s - \alpha)\,1_{L_0} + \alpha\,1_G,
+\]
+and adding $(s+1)\,1_{L_0}$ yields the exact group-ring identity
+\[
+  1_{L_0} 1_{L_0} 1_{-L_0} = (2s + 1 - \alpha)\,1_{L_0} + \alpha\,1_G \qquad \text{in } \Z[G].
+\]
+Because $\alpha$ is odd, $2s + 1 - \alpha$ is even. Reducing modulo~$2$ in $\F_2[G]$ and using that $G$ is abelian (so $1_{L_0}^2 = \sum_{a \in L_0} a^2$ by Frobenius), we obtain
+\[
+  \sum_{a, b \in L_0} a^2 b^{-1} \equiv 1_G \pmod 2.
+\]
+The left-hand side has at most $|L_0|^2 = (s+1)^2$ nonzero terms, whereas $1_G$ has $|G| = (s+1)(s^2+\alpha)/\alpha$ nonzero terms. Therefore
+\[
+  (s+1)^2 \ge \frac{(s+1)(s^2+\alpha)}{\alpha}
+  \iff \alpha(s+1) \ge s^2 + \alpha
+  \iff \alpha \ge s,
+\]
+contradicting $\alpha < s$. Setting $(s, \alpha) = (39, 15)$ yields $2s+1-\alpha = 64$ and $(s+1)^2 = 1600 < 4096$, eliminating Case~5 immediately.
+\end{proof}
+
+\begin{theorem}[Elimination of Case~11]\label{thm:case11}
+No abelian group of order $v = 194481 = 3^4 7^4$ supports a regular PDS with parameters $(194481, 74256, 28287, 28392)$. Consequently, no rigid-type $\pg(272,272,104)$ admits an abelian Singer group.
+\end{theorem}
+\begin{proof}
+Here $v = 441^2$, $r_{\mathrm{ev}} = 168$, $s_{\mathrm{ev}} = -273$, and $r_{\mathrm{ev}} - s_{\mathrm{ev}} = 441 = \sqrt{v}$, so $D$ is of Negative Latin Square type $\mathrm{NL}_{168}(441)$. Write $G = P_3 \times P_7$ with $|P_3| = 81$ and $|P_7| = 2401 = 49^2$. By character orthogonality on $P_7^\perp \cong \widehat{P_3}$,
+\[
+  81\,|D \cap P_7| = \sum_{\chi \in P_7^\perp} \chi(D) = 74256 + 80(-273) + 441 a = 52416 + 441 a,
+\]
+where $a := \#\{\chi \in P_7^\perp \setminus \{1\} : \chi(D) = 168\} \in [0, 80]$. Dividing by~$9$ yields $9\,|D \cap P_7| \equiv 5824 \pmod{49}$, i.e., $|D \cap P_7| \equiv 21 \pmod{49}$. This immediately rules out all trivial and subgroup-type sizes $7^j - 1$ and $2401 - 7^j$ ($0 \le j \le 4$). By Ma's local subgroup theorem for regular PDS~\cite{Ma84,Ma94}, $D \cap P_7$ is a regular PDS in $P_7$ of type $\mathrm{NL}_{g_1}(49)$ ($|D \cap P_7| = 50g_1$) or $\mathrm{L}_{g_1}(49)$ ($|D \cap P_7| = 48g_1$) with $0 < g_1 < 49$. Modulo~$49$, these have the unique solutions $g_1 = 21$ ($|D \cap P_7| = 1050$) and $g_1 = 28$ ($|D \cap P_7| = 1344$).
+
+The root $|D \cap P_7| = 1344$ yields $a = 128 > 80$, impossible. Hence $|D \cap P_7| = 1050$, $a = 74$, and $B := \{\chi \in P_7^\perp \setminus \{1\} : \chi(D) = -273\}$ has size $|B| = 6$. For every $g \in P_3 \setminus \{0\}$, Fourier inversion on $P_3$ gives the coset intersection count $m(g) := |D \cap (g + P_7)|$:
+\[
+  81\,m(g) = 74256 + 168(-1) - 441 S_B(g) = 74088 - 441 S_B(g), \qquad
+  S_B(g) := \sum_{\chi \in B} \chi(-g).
+\]
+Dividing by~$9$ gives $m(g) = (8232 - 49 S_B(g))/9 \in \Z$, so $49 S_B(g) \equiv 8232 \equiv 6 \pmod 9$, i.e., $S_B(g) \equiv 6 \pmod 9$ for all $g \in P_3 \setminus \{0\}$. By Ma's Multiplier Theorem, $B$ is a union of Galois orbits in the $3$-group $\widehat{P_3}$; since nontrivial Galois orbits have sizes $\varphi(3^j) = 2\cdot 3^{j-1} \in \{2, 6, 18, 54\}$ and $|B| = 6$, only two cases arise:
+\begin{enumerate}
+  \item $B$ is a single orbit of characters of order~$9$. Choosing $g \in P_3$ such that $\chi(g)$ has exact order~$9$ for $\chi \in B$ yields $S_B(g) = \sum_{\gcd(u,9)=1} \zeta_9^u = 0 \not\equiv 6 \pmod 9$, a contradiction.
+  \item $B$ is a union of three orbits of characters of order~$3$. This requires $d := \rk(P_3) \in \{2,3,4\}$ (excluding $C_{81}$), and $B \subset \widehat{P_3}[3] \setminus \{1\}$ projects to a $3$-point subset $\overline{B} \subset \mathrm{PG}(d-1, 3)$. For each $g \in P_3$ not annihilating $\widehat{P_3}[3]$, the kernel of evaluation at $g$ defines a hyperplane $H_g \subset \mathrm{PG}(d-1, 3)$ with
+  \[
+    S_B(g) = 2|\overline{B} \cap H_g| - (3 - |\overline{B} \cap H_g|) = 3|\overline{B} \cap H_g| - 3.
+  \]
+  Thus $S_B(g) \equiv 6 \pmod 9$ forces $|\overline{B} \cap H| \in \{0, 3\}$ for every hyperplane $H \subset \mathrm{PG}(d-1, 3)$. This is impossible: if $\overline{B}$ is collinear on a line $\ell$, any hyperplane through one point of $\overline{B}$ not containing $\ell$ meets $\overline{B}$ in~$1$ point; if $\overline{B}$ is non-collinear (so $d \ge 3$), any hyperplane through two points of $\overline{B}$ avoiding the third meets $\overline{B}$ in~$2$ points.
+\end{enumerate}
+(Verified exhaustively over all $4 + 286 + 9880 = 10170$ three-point subsets of $\mathrm{PG}(d-1,3)$, $d \in \{2,3,4\}$, in \texttt{verify\_cases\_5\_11\_19.py}.)
+\end{proof}
+
+\begin{theorem}[Elimination of Case~19]\label{thm:case19}
+No abelian group of order $v = 39337984 = 2^{14} 7^4$ supports a regular PDS with parameters $(39337984, 10538640, 2821168, 2824080)$. Consequently, no rigid-type $\pg(2295,4591,615)$ admits an abelian Singer group.
+\end{theorem}
+\begin{proof}
+Here $v = 6272^2$, $r_{\mathrm{ev}} = 1680$, $s_{\mathrm{ev}} = -4592$, and $r_{\mathrm{ev}} - s_{\mathrm{ev}} = 6272 = \sqrt{v}$, so $D$ is of type $\mathrm{NL}_{1680}(6272)$. Write $G = P_2 \times P_7$ with $|P_2| = 2^{14} = 128^2$ and $|P_7| = 7^4 = 2401$. Orthogonality on $P_2^\perp \cong \widehat{P_7}$ yields
+\[
+  2401\,|D \cap P_2| = 10538640 + 2400(-4592) + 6272 a = -482160 + 6272 a,
+\]
+where $a := \#\{\chi \in P_2^\perp \setminus \{1\} : \chi(D) = 1680\} \in [0, 2400]$. Dividing by~$49$ gives $49\,|D \cap P_2| \equiv -9840 \pmod{128}$, i.e., $|D \cap P_2| \equiv 16 \pmod{128}$, excluding all trivial and subgroup-type sizes $2^j - 1$ and $16384 - 2^j$ ($0 \le j \le 14$). By Ma's local theorem~\cite{Ma84,Ma94}, the unique $\mathrm{NL}_{g_2}(128)$ and $\mathrm{L}_{g_2}(128)$ candidates ($0 < g_2 < 128$) are $g_2 = 16$ ($|D \cap P_2| = 2064$) and $g_2 = 112$ ($|D \cap P_2| = 14224$).
+
+The root $|D \cap P_2| = 14224$ gives $a = 5522 > 2400$, impossible. The remaining root $|D \cap P_2| = 2064$ gives $a = 867$. However, since $\widehat{P_7}$ is a $7$-group and $D$ is Galois-invariant, the set of characters in $P_2^\perp \setminus \{1\}$ with value $1680$ is a union of Galois orbits of sizes $\varphi(7^j) = 6\cdot 7^{j-1}$, all divisible by~$6$. Since $867 \equiv 3 \pmod 6$, this is impossible.
+\end{proof}
+
+\section{Case~2 (\texorpdfstring{$\pg(11,23,3)$}{pg(11,23,3)}): Group-Ring Setup and Algebraic Obstructions}\label{sec:case2_alg}
+
+For $\pg(11,23,3)$, we have $v = 1024 = 2^{10}$ and $b = 2048 = 2v$. Since $G$ is abelian and acts regularly on points with trivial line stabilizers, the $2048$ lines partition into exactly two regular $G$-orbits $L_1 + G$ and $L_2 + G$, where $L_1, L_2 \subset G$ satisfy $|L_1| = |L_2| = s + 1 = 12$. Letting $D := (L_1 - L_1)\setminus\{0\} \sqcup (L_2 - L_2)\setminus\{0\} \subset G$, the partial geometry axioms yield:
+\begin{enumerate}
+  \item \textbf{Coupled Sidon partition:}
+  \begin{equation}\label{eq:sidon}
+    1_{L_1} 1_{-L_1} + 1_{L_2} 1_{-L_2} = 24\cdot 1_0 + 1_D.
+  \end{equation}
+  \item \textbf{Strict absence of involutions:} If $g \in G[2]\setminus\{0\}$ and $a - b = g$ with $a,b \in L_i$, then $b - a = g$ as well, yielding multiplicity $\ge 2$ in $1_{L_i} 1_{-L_i}$, contradicting~\eqref{eq:sidon}. Hence
+  \begin{equation}\label{eq:no-inv}
+    D \cap G[2] = \emptyset,
+  \end{equation}
+  where $G[2] := \{g \in G : 2g = 0\}$ ($|G[2]| = 2^{\rk(G)}$). Equivalently, $L_1$ and $L_2$ are each injective modulo $G[2]$.
+  \item \textbf{Regular PDS structure:} $D$ is a regular PDS in $G$ of type $\mathrm{NL}_8(32)$ with parameters $(v,k,\lambda,\mu) = (1024, 264, 56, 72)$ and eigenvalues $r_{\mathrm{ev}} = 8$ (multiplicity $759$) and $s_{\mathrm{ev}} = -24$ (multiplicity $264$).
+  \item \textbf{Exact spectral coupling:} Let $E := \{\chi \in \widehat{G}\setminus\{1\} : \chi(D) = -24\}$ ($|E| = 264$) and define $y_\chi := 1 - 1_E(\chi) \in \{0,1\}$, so $\chi(D) = -24 + 32 y_\chi$. Applying $\chi \in \widehat{G}\setminus\{1\}$ to~\eqref{eq:sidon} gives
+  \begin{equation}\label{eq:spectral}
+    |\chi(L_1)|^2 + |\chi(L_2)|^2 = 24 + \chi(D) = 32 y_\chi =
+    \begin{cases}
+      0 & \text{if } \chi \in E \quad (\Longrightarrow \chi(L_1) = \chi(L_2) = 0), \\
+      32 & \text{if } \chi \notin E.
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+
+Throughout Sections~\ref{sec:case2_alg}--\ref{sec:case2_table}, we write $G \cong \prod_{i=1}^r C_{2^{e_i}}$ with $e_1 \ge e_2 \ge \dots \ge e_r \ge 1$, $\sum_{i=1}^r e_i = 10$, $\exp(G) = 2^{e_1}$, $r = \rk(G)$, and $r_2 := \#\{i : e_i \ge 2\}$.
+
+\begin{theorem}[Socle Injection Bound]\label{thm:socle}
+$r \le 6$. This eliminates all $7$ abelian groups of order $1024$ with $r \ge 7$.
+\end{theorem}
+\begin{proof}
+Since $L_1$ is injective modulo $G[2]$, we have $2^{10-r} = |G/G[2]| \ge |L_1| = 12$, forcing $2^{10-r} \ge 16$, i.e., $r \le 6$.
+\end{proof}
+
+\begin{theorem}[Exponent Bound]\label{thm:exp}
+$\exp(G) \le 32$ ($e_1 \le 5$). This eliminates all $12$ abelian groups of order $1024$ with $e_1 \ge 6$.
+\end{theorem}
+\begin{proof}
+Because $\chi(D) \in \{264, 8, -24\} \subset \Z$ for every $\chi \in \widehat{G}$, any Galois automorphism $\sigma_u \in \mathrm{Gal}(\Q(\zeta_{1024})/\Q)$ ($u$ odd) satisfies $\chi(uD) = \sigma_u(\chi(D)) = \chi(D)$, whence $uD = D$ by Fourier inversion (Ma's Multiplier Theorem). For any $\chi \in \widehat{G}\setminus\{1\}$, the odd-multiplier orbit of $g \in D$ sums to $0$ under $\chi$ whenever $\chi(g) \notin \{\pm 1\}$, so
+\[
+  \chi(D) = |D \cap \ker(\chi)| - |D \cap K^-(\chi)|, \qquad
+  K^-(\chi) := \{g \in G : \chi(g) = -1\},
+\]
+with $|\ker(\chi)| = |K^-(\chi)| = 1024/\ord(\chi)$.
+
+Suppose $\exp(G) \ge 64$. Pick $h \in G$ of order $64$ and set $g := 32h \in G[2]\setminus\{0\}$. Each of the $512$ characters $\chi \in \widehat{G}$ with $\chi(g) = -1$ has $\ord(\chi) \ge 64$, hence $|\chi(D)| \le 1024/64 = 16 < 24$. Thus $\chi(D) = +8$ ($y_\chi = 1$) for all $512$ such characters, giving $S^- := \#\{\chi : \chi(g)=-1,\, y_\chi=1\} = 512$. On the other hand, since $g \in G[2]\setminus\{0\}$ implies $g \notin D$, Fourier inversion at $g$ yields
+\[
+  0 = 1024\cdot 1_D(g) = 264 + \sum_{\chi \neq 1} (-24 + 32 y_\chi)\chi(g) = 288 + 32(S^+ - S^-),
+\]
+where $S^+ + S^- = 759$. Solving $S^- - S^+ = 9$ and $S^+ + S^- = 759$ gives $S^- = 384 \neq 512$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Dual Coset Theorem]\label{thm:coset}
+For every $c \in (\widehat{G}/2\widehat{G})\setminus\{0\}$,
+\[
+  |E \cap (c + 2\widehat{G})| = 2^{8-r}, \qquad |E \cap 2\widehat{G}| = 8 + 2^{8-r}.
+\]
+Consequently, $e_1 + r \le 9$. This eliminates $(5,2,1,1,1)$, $(5,1^5)$, and $(4,2,1^4)$.
+\end{theorem}
+\begin{proof}
+For every $g \in G[2]\setminus\{0\}$, $1_D(g) = 0$ and $\chi(-g) = \chi(g)$ give
+\[
+  0 = 264 + 8\sum_{\chi \neq 1}\chi(g) - 32\sum_{\chi \in E}\chi(g) = 256 - 32\sum_{\chi \in E}\chi(g),
+\]
+so $\sum_{\chi \in E} \chi(g) = +8$. Since $G[2]$ is the character group of $\widehat{G}/G[2]^\perp = \widehat{G}/2\widehat{G} \cong C_2^r$, Fourier inversion on $\widehat{G}/2\widehat{G}$ gives $|E \cap (c + 2\widehat{G})| = (264 - 8)/2^r = 2^{8-r}$ for $c \neq 0$, and $|E \cap 2\widehat{G}| = (264 + 8(2^r-1))/2^r = 8 + 2^{8-r}$.
+
+Taking $c = (1,0,\dots,0)$, every $\chi \in c + 2\widehat{G}$ has exact order $2^{e_1}$, and its odd-multiplier orbit $\{u\chi : u \text{ odd}\}$ of size $\phi(2^{e_1}) = 2^{e_1-1}$ stays inside $c + 2\widehat{G}$. Because $E$ is closed under odd multipliers, $2^{e_1-1} \mid |E \cap (c + 2\widehat{G})| = 2^{8-r}$, forcing $e_1 - 1 \le 8 - r$, i.e., $e_1 + r \le 9$.
+\end{proof}
+
+\begin{theorem}[Master Cyclotomic Theorem]\label{thm:cyclo}
+Let $\Gamma = \langle \chi \rangle \le \widehat{G}$ be any cyclic subgroup of order $2^e$, and let $Z := \{j \in \{1,\dots,e\} : \chi^{2^{e-j}} \in E\}$. Then:
+\begin{enumerate}
+  \item $|Z| \le 2$;
+  \item no pair $\{1, k\}$ with $k \ge 3$ is contained in $Z$. In particular, for every $\chi \in \widehat{G}$ of order $2^k \ge 8$,
+  \begin{equation}\label{eq:cyclo-ord8}
+    y_\chi + y_{\chi^{2^{k-1}}} \ge 1.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Identify the projection of $L_1, L_2$ onto $G/\ker(\chi) \cong C_{2^e}$ with polynomials $\overline{L}_1(X), \overline{L}_2(X) \in \Z_{\ge 0}[X]$ of degree $< 2^e$ with $\overline{L}_1(1) = \overline{L}_2(1) = 12$.
+(1) The monic polynomial $P(X) := \prod_{j \in Z} \Phi_{2^j}(X) \in \Z[X]$ divides $\overline{L}_1(X)$ in $\Q[X]$, hence in $\Z[X]$ by Gauss's Lemma. Since $\Phi_{2^j}(1) = 2$ for all $j \ge 1$, evaluating at $X=1$ gives $2^{|Z|} = P(1) \mid 12$, so $|Z| \le 2$.
+
+(2) Suppose $1, k \in Z$ with $k \ge 3$. By (1), $2 \notin Z$, so $Z = \{1, k\}$ and $\overline{L}_m(X) = (X+1)(X^{2^{k-1}}+1) Q_m(X)$ in $\Z[X]$ with $Q_m(1) = 12/4 = 3$ (odd) for $m \in \{1,2\}$. Evaluating at $i = \zeta_4$ gives $(1+i)(i^{2^{k-1}}+1) = 2(1+i)$, whose squared modulus is $8$. Writing $Q_m(i) = u_m + v_m i$, we have $u_m + v_m \equiv Q_m(1) \equiv 1 \pmod 2$, so $|Q_m(i)|^2 = u_m^2 + v_m^2 \equiv 1 \pmod 4$. Thus
+\[
+  |\overline{L}_1(i)|^2 + |\overline{L}_2(i)|^2 = 8\bigl(|Q_1(i)|^2 + |Q_2(i)|^2\bigr) \equiv 8(1+1) = 16 \pmod{32},
+\]
+contradicting~\eqref{eq:spectral} (which requires $0$ or $32$).
+\end{proof}
+
+\begin{theorem}[Order-2/Order-4 Divisibility and $C_4 \times C_2$ Linearity]\label{thm:lin}
+Let $V := \widehat{G}[2] \cong \F_2^r$ and $W := V \cap 2\widehat{G} \cong \F_2^{r_2}$. Define $f : V \to \F_2$ by $f(0) = 0$ and $f(\psi) = 1 - y_\psi$ for $\psi \in V\setminus\{0\}$. Then:
+\begin{enumerate}
+  \item For every $\psi \in V\setminus\{0\}$, $\psi(L_1), \psi(L_2) \in \{0, +4, -4\}$ and $|\psi(L_1)| = |\psi(L_2)| = 4 y_\psi$.
+  \item For every $\chi \in \widehat{G}$ of order $4$, $\chi(L_1), \chi(L_2) \in 4\Z[i]$ with $\mathrm{Re}(\chi(L_m)), \mathrm{Im}(\chi(L_m)) \in \{-4, 0, +4\}$. Moreover, in $G/\ker(\chi) \cong C_4$, all four coset multiplicities of $L_1$ satisfy $n_k \equiv 1 - y_{\chi^2} \pmod 2$.
+  \item For every $v \in V$ and every $w \in W$,
+  \begin{equation}\label{eq:f-lin}
+    f(v + w) = f(v) + f(w) \quad \text{in } \F_2.
+  \end{equation}
+  In particular, $f|_W : W \to \F_2$ is linear, and $f$ is affine on every coset of $W$ in $V$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) For $\psi$ of order $2$, $\psi(L_1), \psi(L_2) \in \Z$ satisfy $\psi(L_1)^2 + \psi(L_2)^2 \in \{0, 32\}$. The unique integer solutions to $a^2 + b^2 = 32$ are $|a| = |b| = 4$.
+
+(2) Let $(n_0, n_1, n_2, n_3)$ be the multiplicities of $L_1$ in $G/\ker(\chi) \cong C_4$. By (1) applied to $\chi^2$, $(n_0+n_2) - (n_1+n_3) \in \{0, \pm 4\}$ with sum $12$, so $(n_0+n_2, n_1+n_3) \in \{(6,6), (8,4), (4,8)\}$. Hence $a = n_0 - n_2$ and $b = n_1 - n_3$ are even; similarly $\chi(L_2) = c + di$ has $c, d$ even. Dividing $a^2+b^2+c^2+d^2 \in \{0, 32\}$ by $4$ gives $(a/2)^2 + (b/2)^2 + (c/2)^2 + (d/2)^2 \in \{0, 8\}$, whose only integer solutions have all four entries in $\{0, \pm 2\}$. Thus $a,b,c,d \in \{-4, 0, +4\}$. From $2n_0 = (n_0+n_2) + (n_0-n_2) \equiv (n_0+n_2) \pmod 4$, we obtain $n_0 \equiv (n_0+n_2)/2 \equiv 1 - y_{\chi^2} \pmod 2$, and similarly for $n_1, n_2, n_3$.
+
+(3) Fix $\psi_1 \in W\setminus\{0\}$ and $\psi_2 \in V\setminus\{0, \psi_1\}$. Since $\psi_1 \in 2\widehat{G}$, pick $\chi$ of order $4$ with $\chi^2 = \psi_1$, and set $\chi' := \chi \psi_2$, which also has $(\chi')^2 = \psi_1$. In the quotient $Q = G/(\ker\chi \cap \ker\psi_2) \cong C_4 \times C_2$ with coordinates $(x \bmod 4,\, y \bmod 2)$, the cosets $A = \{x \equiv 0 \pmod 4\}$ of $\ker\chi$ and $B = \{x + 2y \equiv 0 \pmod 4\}$ of $\ker\chi'$ satisfy the indicator identity $1_{C_{01}} \equiv 1_A + 1_B \pmod 2$, where $C_{01} = \{(0,1), (2,1)\}$ is a coset of $2Q$. By (2), $|L_1 \cap A| \equiv |L_1 \cap B| \equiv 1 - y_{\psi_1} \pmod 2$, so $|L_1 \cap C_{01}| \equiv 0 \pmod 2$. On the other hand, Fourier inversion on $Q/2Q \cong C_2^2$ via (1) gives $|L_1 \cap C_{01}| = 3 + \epsilon_1 - \epsilon_2 - \epsilon_3 \equiv 1 + y_{\psi_1} + y_{\psi_2} + y_{\psi_1\psi_2} \pmod 2$. Hence $y_{\psi_1} + y_{\psi_2} + y_{\psi_1\psi_2} \equiv 1 \pmod 2$, which is $f(\psi_1 + \psi_2) = f(\psi_1) + f(\psi_2)$.
+\end{proof}
+
+\begin{corollary}\label{cor:Wge8}
+If $\exp(G) \le 16$, then $f(\psi) = 0$ (i.e., $y_\psi = 1$) for every $\psi \in W_{\ge 8} := 4\widehat{G} \cap \widehat{G}[2]$.
+\end{corollary}
+\begin{proof}
+First, if $e_j = e_1 \ge 3$, every $\chi \in e_j + 2\widehat{G}$ has exact order $2^{e_1} \ge 8$ and $\chi^{2^{e_1-1}} = \psi_j \in W_{\max} := 2^{e_1-1}\widehat{G}$. If $f(\psi_j) = 1$, then~\eqref{eq:cyclo-ord8} forces $y_\chi = 1$ for all $\chi \in e_j + 2\widehat{G}$, contradicting $|E \cap (e_j + 2\widehat{G})| = 2^{8-r} > 0$. By linearity of $f|_W$, $f|_{W_{\max}} \equiv 0$. Next, if $e_1 = 4$ and $e_j = 3$, every $\chi \in e_j + 2\widehat{G}$ has exact order $8$ and $\chi^4 = \psi_j + w_{\max}$ with $w_{\max} \in W_{\max}$, so $f(\chi^4) = f(\psi_j) + f(w_{\max}) = f(\psi_j)$ by~\eqref{eq:f-lin}. Again $f(\psi_j) = 1$ contradicts $|E \cap (e_j + 2\widehat{G})| > 0$.
+\end{proof}
+
+\begin{corollary}[Rank-6 Reduction]\label{cor:rk6}
+If $r = 6$, then $f|_W \equiv 0$ and $r_2 \le 2$. This eliminates $(3,2,2,1,1,1)$ and $(2,2,2,2,1,1)$.
+\end{corollary}
+\begin{proof}
+Let $a_x$ ($x \in G/2G \cong C_2^6$) be the multiplicities of $\overline{L}_1$ ($\sum a_x = 12$). By Theorem~\ref{thm:lin}(1) and Parseval on $C_2^6$, $64 \sum a_x^2 = 144 + 16m$, i.e., $4\sum a_x^2 = 9 + m$ where $m = 63 - |E \cap V|$. If $f|_W \not\equiv 0$, then by~\eqref{eq:f-lin} every coset of $W$ in $V$ is half in $E$, giving $|E \cap V| = 32$, $m = 31$, and $\sum a_x^2 = 10 < 12$, impossible. Thus $f|_W \equiv 0$, so all $2^{r_2} - 1$ non-zero elements of $W \subseteq 2\widehat{G} = G[2]^\perp$ have $y = 1$. On the other hand, by Theorem~\ref{thm:coset}, $|E \cap 2\widehat{G}| = 8 + 2^{8-6} = 12$, so only $15 - 12 = 3$ non-zero elements of $2\widehat{G}$ have $y = 1$. Hence $2^{r_2} - 1 \le 3$, i.e., $r_2 \le 2$.
+\end{proof}
+
+\begin{theorem}[Closed-Form Eliminations of $C_4^5$, $C_8^2\times C_2^4$, and $C_8\times C_4^3\times C_2$]\label{thm:three-closed}
+None of the groups $(2^5)$, $(3,3,1^4)$, or $(3,2^3,1)$ admits a rigid-type $\pg(11,23,3)$.
+\end{theorem}
+\begin{proof}
+\textbf{(1) $G = C_4^5$:} Here $W = V \cong \F_2^5$, $2G = G[2]$, and $|E \cap V| = 8 + 2^3 = 16$, so $f : V \to \F_2$ is a non-zero linear functional with hyperplane kernel $H_0 = \ker(f)$. Up to $\Aut(C_4^5)$, $H_0 = \{0\} \times \{0,2\}^4$, so in $G/2G \cong C_2^5$, $\overline{L}_1$ is invariant under $+(1,0,0,0,0)$ and injective mod $2G$, giving $\overline{L}_1 = \{0,1\} \times S_1$ with $|S_1| = 6$ and $\phi(S_1) = \pm 2$ for all $\phi \in \widehat{C_2^4}\setminus\{1\}$. Thus $S_1$ is a bent set of size $6$ in $\F_2^4$; up to $\mathrm{AGL}(4,2)$ (which lifts to $\Aut(C_4^5)\ltimes C_4^5$), $S_1 = \{x \in \F_2^4 : x_1 x_2 + x_3 x_4 = 1\}$. Lift each $u \in S_1$ to $P_u = (a_u, u+2r_u)$ ($a_u \in \{0,2\}$) and $Q_u = (b_u, u+2(r_u\oplus d_u))$ ($b_u \in \{1,3\}$). For each $\psi \in \F_2^4\setminus\{0\}$, $S_1$ splits into a minority pair $\{u_1, u_2\}$ and a majority quadruple $\{u_3,u_4,u_5,u_6\}$. Applying Theorem~\ref{thm:lin}(2) to $(0, \chi')$ (with $\chi'^2 = \psi$) forces $\langle \psi, d_{u_1} \rangle = \langle \psi, d_{u_2} \rangle$ and $\sum_{j=3}^6 \langle \psi, d_{u_j} \rangle \equiv 0 \pmod 2$, whence $\sum_{u \in S_1} \langle \psi, u \rangle \langle \psi, d_u \rangle \equiv 0 \pmod 2$. Applying Theorem~\ref{thm:lin}(2) to $(1, 0)$ gives $\prod_{u} (-1)^{a_u/2} = \prod_{u} (-1)^{(b_u-1)/2} = -1$. Finally, for each $\psi \in \F_2^4\setminus\{0\}$ and its lift $\chi' = (\psi_1,\psi_2,\psi_3,\psi_4) \in \{0,1\}^4$, $\mathrm{Re}((1,\chi')(L_1))$ is a sum of six $\pm 1$'s; being $\equiv 0 \pmod 4$ requires the product of those six signs to equal $-1$. Expanding this product yields
+\[
+  \psi_1\psi_2 + \psi_3\psi_4 = \Bigl\langle \psi,\; \sum_{a_u=2} u \oplus \sum_{b_u=3} u \oplus \sum_{u \in S_1} r_u \Bigr\rangle \qquad (\forall \psi \in \F_2^4\setminus\{0\}),
+\]
+contradicting that $\psi_1\psi_2 + \psi_3\psi_4$ has Hamming distance $\ge 6$ from every linear functional on $\F_2^4$.
+
+\textbf{(2) $G = C_8^2 \times C_2^4$:} By Corollaries~\ref{cor:Wge8} and~\ref{cor:rk6}, the $3$ non-zero elements of $2\widehat{G} = G[2]^\perp$ with $y=1$ are precisely $W = 4\widehat{G}$, so in $G/G[2] = C_4^2$, $\overline{L}_1$ is the complement of a coset of $K = W^\perp = 2C_4^2$, wlog $C_4^2 \setminus \{0,2\}^2$. Since $f|_W \equiv 0$, $y_\psi$ is constant on cosets of $W$ in $V = \widehat{G}[2]$. Let $S_{01}, S_{10}, S_{11} \subset C_2^4$ (each of size $4$) be the three non-empty blocks of $\overline{L}_1$ in $G/2G = C_2^2 \times C_2^4$. For any $z \in \widehat{C_2^4}\setminus\{1\}$, the four values $(a,b,z)(\overline{L}_1)$ ($a,b\in\{0,1\}$) are either all $0$ or all $\pm 4$ (two $+4$, two $-4$), which forces at most one of $z(S_{01}), z(S_{10}), z(S_{11})$ to equal $\pm 4$ and the other two to be $0$. Thus the subgroups $H_i := \{z : z(S_i) = \pm 4\} \le \widehat{C_2^4}$ ($i \in \{01,10,11\}$) intersect trivially pairwise; in particular $\dim H_i + \dim H_j \le \dim\F_2^4 = 4$ for all $i \neq j$. On the other hand, Parseval on $C_2^4$ gives $|H_i| = \sum_{x \in S_i} a_x^2 \ge 4$, so $\dim H_i \ge 2$ for every $i$. Combining both inequalities forces $\dim H_i = 2$ (hence $|H_i| = 4$) and $S_i = c_i + K_i$ with $K_i = H_i^\perp$ pairwise complementary $2$-spaces ($K_{01} \oplus K_{10} = \F_2^4$). Lifting to $G/4G = C_4^2 \times C_2^4$, on $B_{01} = \{(0,1),(0,3),(2,1),(2,3)\} \to c_{01} + K_{01}$ there is a unique non-zero $z_1 \in \widehat{K_{01}}$ matching the partition $\{(0,1),(2,3)\}$ vs.\ $\{(0,3),(2,1)\}$, and similarly $z_2 \in \widehat{K_{10}}$ for $B_{10}$. For the unique $z^* = (z_1, z_2) \in \widehat{\F_2^4}$, evaluating $\chi = (1,1,z^*)$ and $(1,3,z^*)$ gives $\mathrm{Im}(B_{01}) = \pm 4$ (reversing sign between $(1,1)$ and $(1,3)$) and $\mathrm{Im}(B_{10}) = \pm 4$ (preserving sign). Hence one of the two characters has $|\mathrm{Im}(\chi(L_1))| = 8$, contradicting $|\chi(L_1)|^2 \le 32$.
+
+\textbf{(3) $G = C_8 \times C_4^3 \times C_2$:} Here $r = 5$, $r_2 = 4$, and $G/4G = C_4^4 \times C_2$.
+(i) If $f|_W \not\equiv 0$, then $H_0 = \ker(f)$ is a hyperplane with $g_0 \in H_0^\perp$ lying in a $C_4$ factor of $G/4G$, so $14$ of the $15$ non-zero $\psi \in \F_2^4$ lift to order-$4$ characters in $C_4^3 \times C_2$; the argument of (1) forces a bent quadratic form on $\F_2^4$ to agree with a linear functional on $14$ of $15$ non-zero points, contradicting minimum distance $6$.
+(ii) If $f|_W \equiv 0$ and $k = 1$ ($H_0 = W$), then $g_0 = (0,0,0,0,1) \in G[2]$ and $\overline{L}_1 = S_1 \times C_2$. Injectivity mod $G[2]$ forces the two lifts above every $u \in S_1$ to differ by $2$ in the $C_8$ coordinate ($d_{u,1} = 1$ for all $6$ points $u \in S_1$). For $\psi = (1,0,0,0)$, the $4$ majority points of $S_1$ are affinely independent in $\F_2^4$ and all have $\psi(d_u) = -1$, so some lift $(2, \chi')$ achieves $|\chi(L_1)|^2 \ge 64$, contradiction.
+(iii) If $f|_W \equiv 0$ and $k = 0$, then $m = 31$ on $G/2G \cong C_2^5$, giving $\sum a_x^2 = 20$. The only partitions of $12$ with sum of squares $20$ are $(2^4, 1^4)$ and $(3,2,1^7)$. Projecting along $x \oplus y$ (for $a_x = 2, a_y = 1$ in the first case, or $a_x = 3, a_y = 0$ in the second) yields a multiset on $C_2^4$ with $m = 15$ containing a multiplicity $3$. However, the only arithmetic profiles on $C_2^4$ with $m=15$ ($S=24$) containing a $3$ are $(3,3,1^6)$ and $(3,2^3,1^3)$, both of which are certified infeasible by exact integer CP-SAT (\texttt{linearization\_level=0}).
+\end{proof}
+
+\begin{remark}
+The same bent-quadratic obstruction of Theorem~\ref{thm:three-closed}(3)(i) holds in \emph{every} rank-$5$ group with $r_2 \ge 2$: at least one of the four remaining coordinates in $G/4G$ has order $4$, so at least an entire affine hyperplane of $\F_2^4$ lifts to order $4$; the minimum Hamming distance between a bent quadratic form and any affine function on any of the $15$ affine hyperplanes of $\F_2^4$ is $2 > 0$. Consequently, $f|_W \equiv 0$ and $m \neq 31$ are forced in all rank-$5$ groups.
+\end{remark}
+
+\section{Exact Cyclotomic Criteria in \texorpdfstring{$\Z[\zeta_8]$}{Z[zeta\_8]} and \texorpdfstring{$\Z[\zeta_{16}]$}{Z[zeta\_16]} and the \texorpdfstring{$C_4^3$}{C\_4\^3} Parity Lemma}
+
+To eliminate the remaining $15$ groups without floating-point arithmetic, we establish three exact integer lemmas (each verified in Module~A/C of \texttt{verify\_case2\_pg11\_23\_3.py}).
+
+\begin{lemma}[$C_4^3$ Even-Multiplicity Lemma]\label{lem:C43}
+If $Q = G/H \cong C_4^3$, then the mod-$2$ projection $\overline{L}_1 \bmod 2Q$ on $C_2^3$ cannot have odd multiplicities: the profiles $P_1 = (5,1^7)$ ($m=7$) and $P_3 = (3,3,1^6)$ ($m=3$) admit no lift to $C_4^3$ satisfying Theorem~\ref{thm:lin}(2). Hence $\overline{L}_1 \bmod 2Q$ must be $P_2 = (4,2^4,0^3)$ ($m=7$) or $P_4 = (2^6,0^2)$ ($m=3$). In particular, if $G/4G \cong C_4^4$, then $\overline{L}_1 \bmod 2G$ must be $2\cdot S_1 = (2^6, 0^{10})$.
+\end{lemma}
+\begin{proof}
+In $C_2^3$ with $m \in \{3,7\}$, Fourier inversion shows all $8$ multiplicities have the same parity, leaving only $\{P_1, P_2\}$ ($m=7$) and $\{P_3, P_4\}$ ($m=3$). Exact CP-SAT (\texttt{linearization\_level=0}, $1$ worker) proves $P_1$ and $P_3$ infeasible on $C_4^3$. For $C_4^4$, every projection along $v \in \F_2^4\setminus\{0\}$ onto $C_4^3$ must be all-even, ruling out any mixed-parity profile and leaving only $2\cdot S_1$.
+\end{proof}
+
+\begin{lemma}[Exact Order-8 Criterion in {$\Z[\zeta_8]$}]\label{lem:ord8}
+Let $\exp(G) \le 16$ and let $\chi \in \widehat{G}$ have order $8$. Then $\chi(L_1) = 2\alpha$ with $\alpha = \sum_{k=0}^3 a_k \zeta_8^k \in \Z[\zeta_8]$. Writing $R := \sum_{k=0}^3 a_k^2$ and $S := a_1(a_0+a_2) + a_3(a_2-a_0)$ (so $|\alpha|^2 = R + S\sqrt{2}$), there exists $\beta \in \Z[\zeta_8]$ with $|\alpha|^2 + |\beta|^2 \in \{0, 8\}$ if and only if
+\begin{equation}\label{eq:ord8}
+  R \neq 1, \qquad R + S \le 8, \qquad R - S \le 8.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $\chi^4 \in W_{\ge 8}$, Corollary~\ref{cor:Wge8} gives $y_{\chi^4} = 1$, so by Theorem~\ref{thm:lin}(2) all four coset multiplicities in $G/\ker(\chi^2) \cong C_4$ are even. Hence $n_k - n_{k+4} \equiv n_k + n_{k+4} \equiv 0 \pmod 2$ for $k=0,1,2,3$, giving $\chi(L_1) \in 2\Z[\zeta_8]$ and $|\alpha|^2 + |\beta|^2 \in \{0,8\}$. Exhaustive exact enumeration over $\{-3,\dots,3\}^4$ verifies that~\eqref{eq:ord8} is equivalent to the existence of $\beta \in \Z[\zeta_8]$ with $|\beta|^2 \in \{0, 8 - |\alpha|^2\}$ (in particular, $R=1$ is excluded because $7 + 0\sqrt{2}$ is not a norm in $\Z[\zeta_8]$).
+\end{proof}
+
+\begin{lemma}[Exact Order-16 Criterion in {$\Z[\zeta_{16}]$}]\label{lem:ord16}
+Let $\chi \in \widehat{G}$ have order $16$, and write $\chi(L_1) = \sum_{k=0}^7 c_k \zeta_{16}^k \in \Z[\zeta_{16}]$. In the quotient ring $\Z[X]/(X^8+1)$, with $\eta_j := \zeta_{16}^j + \zeta_{16}^{-j}$ ($j=1,2,3$), we have the exact identity
+\[
+  |\chi(L_1)|^2 = u_0 + u_1 \eta_1 + u_2 \eta_2 + u_3 \eta_3,
+\]
+where $u_0 = \sum_{k=0}^7 c_k^2$, $u_1 = \sum_{k=0}^6 c_k c_{k+1} - c_7 c_0$, $u_2 = \sum_{k=0}^5 c_k c_{k+2} - c_6 c_0 - c_7 c_1$, and $u_3 = \sum_{k=0}^4 c_k c_{k+3} - c_5 c_0 - c_6 c_1 - c_7 c_2$. Since $|\chi(L_1)|^2 \le 32$ under all four real embeddings $\sigma_1, \sigma_3, \sigma_5, \sigma_7$, the integer brackets
+\[
+  18477 < 10^4 \eta_1 < 18478, \qquad
+  14142 < 10^4 \eta_2 < 14143, \qquad
+  7653 < 10^4 \eta_3 < 7654
+\]
+yield four sound, purely integer necessary inequalities (with $e := |u_1| + |u_2| + |u_3|$):
+\begin{align*}
+  10^4 u_0 + 18478 u_1 + 14143 u_2 + 7654 u_3 - e &\le 320000, \\
+  10^4 u_0 + 7654 u_1 - 14143 u_2 - 18478 u_3 - e &\le 320000, \\
+  10^4 u_0 - 7654 u_1 - 14143 u_2 + 18478 u_3 - e &\le 320000, \\
+  10^4 u_0 - 18478 u_1 + 14143 u_2 - 7654 u_3 - e &\le 320000.
+\end{align*}
+\end{lemma}
+\begin{proof}
+The polynomial identity and Galois action on $(\eta_1,\eta_2,\eta_3)$ are verified symbolically in $\Z[X]/(X^8+1)$. The integer brackets follow from $14142^2 < 2\cdot 10^8 < 14143^2$ and $\eta_{1,3}^2 = 2 \pm \sqrt{2}$, verified purely in $\Z$. For any $x \in \Z$ and $B-1 < 10^4 \eta < B$, we have $Bx - |x| < 10^4 \eta x$, so each left-hand side is a strict integer lower bound for $10^4 \sigma_k(|\chi(L_1)|^2) \le 320000$.
+\end{proof}
+
+\section{Exact Elimination of the Remaining 15 Groups (Modules B--E)}
+
+All remaining $15$ abelian groups of order $1024$ are eliminated deterministically without floating-point arithmetic by the unified certifier \texttt{verify\_case2\_pg11\_23\_3.py} (\texttt{num\_search\_workers=1}, \texttt{linearization\_level=0}):
+
+\begin{itemize}
+  \item \textbf{Module B (6 groups: $(5,5), (5,4,1), (5,3,2), (5,3,1,1), (5,2,2,1), (4,4,1,1)$).} By Ma's Multiplier Theorem, an involution-free regular PDS$(1024,264,56,72)$ is equivalent to a $0$-$1$ solution $(x_C, y_\Gamma)$ to the exact Ramanujan-sum linear system $\sum_C R_{\mathrm{Ram}}(\Gamma, C) x_C = -24 + 32 y_\Gamma$ (with $D \cap G[2] = \emptyset$). Pure-integer CP-SAT (\texttt{linearization\_level=0}) certifies \texttt{INFEASIBLE} for all five exponent-$32$ groups (three at the root node with $0$ branches) and, adding Theorems~\ref{thm:coset}--\ref{thm:lin}, for $(4,4,1,1)$.
+  \item \textbf{Module C (4 groups: $(3,3,2,2), (4,2,2,2), (4,3,3), (3,3,3,1)$).}
+    \begin{enumerate}
+      \item For $(3,3,2,2)$ and $(4,2,2,2)$, $G/4G \cong C_4^4$ forces $2\cdot S_1$ by Lemma~\ref{lem:C43}. The $252$ valid difference tuples $(d_0,\dots,d_5)$ on $C_4^4$ form $10$ orbits under $\mathrm{Stab}_{\Aut(C_8\times C_4^3)}(S_1)$; shear automorphisms on an affine basis of $\F_2^4$ reduce each orbit to $2^{11} = 2048$ states. Exhaustive \texttt{int64} evaluation of~\eqref{eq:ord8} on all $64$ order-$8$ characters of $C_8 \times C_4^3$ yields $0/20480$ survivors.
+      \item For $(4,3,3)$ and $(3,3,3,1)$, both surject onto $C_8^3$ with $m=7$ forced by Corollary~\ref{cor:Wge8}, leaving only $P_2$ by Lemma~\ref{lem:C43} ($2458$ anchored $C_4^3$ lifts). Filtering by~\eqref{eq:ord8} across all $7$ order-$8$ cosets of $\widehat{C_8^3}$ and checking $3$-way compatibility leaves $0/2458$ survivors.
+    \end{enumerate}
+  \item \textbf{Module D (4 groups: $(3,3,2,1,1), (4,2,2,1,1), (4,3,2,1), (4,3,1,1,1)$).}
+    \begin{enumerate}
+      \item \textbf{$(3,3,2,1,1)$:} Rank-$5$ restrictions leave only $k=2$ (hyperplane: $0/105$ embeddings admit valid $d_u$ avoiding $G[2]$) and $k=1$ ($P_2$ on $C_8^2\times C_4$ injective mod $(4,4,2)$: only $6$ $P_{2a}$ and $8$ $P_{2b}$ lifts survive, all $14$ admitting $0$ extensions to $C_4^3 \times C_2^2$).
+      \item \textbf{$(4,2,2,1,1)$:} Rank-$5$ restrictions leave only $k=1$ ($P_2$ with cap $\le 2$ per $G[2]$-coset in $C_4^3$). Using strictly genuine automorphisms of $C_{16}\times C_4^2\times C_2^2$, both orientations of the $C_{16}$-coordinate yield $0$ survivors on the $64$ order-$8$ characters of $C_8\times C_4^2\times C_2^2$.
+      \item \textbf{$(4,3,2,1)$:} Surjecting onto $C_8^2\times C_4\times C_2$ leaves $P_{2a}$, $P_{2b}$ (cases $m=15$ and $H_0=W$), and $P_4$ (case $H_0 = \{c_{C_4}=0\}$, unique up to $(x_2,y)\mapsto(x_2,y+x_2)$). All three yield $0$ survivors across the $48$ order-$8$ characters with $d=1$.
+      \item \textbf{$(4,3,1,1,1)$:} Corollary~\ref{cor:Wge8} forces $f|_W \equiv 0$, leaving $k=4\text{a}$ (hyperplane: dynamically enumerating $\{0,1,4,5\}^6$ under the $12$ active $\psi$-constraints on $S_1$ produces exactly $4$ isotropic $d$-tuples, all $4$ \texttt{INFEASIBLE} on $C_8^2\times C_2^3$ under $18$-bit shear reduction) and $k\in\{2, 4\text{b}\}$ (dynamic CP-SAT enumeration on $C_2^5 = C_2^2 \times C_2^3$ across both admissible $C_2^2$-projections $(6,2,2,2)$ and $(0,4,4,4)$ gives $256 + 192 + 0 + 48 = 496$ profiles, which collapse under $\Aut(C_8^2\times C_2^3)$ and $y$-translations to exactly $4$ orbits---$2$ for $k_{2,(6,2,2,2)}$, $1$ for $k_{2,(0,4,4,4)}$, $0$ for $k_{4\mathrm{b},(6,2,2,2)}$, and $1$ for $k_{4\mathrm{b},(0,4,4,4)}$---all $4$ yielding $0$ survivors on $C_8^2\times C_2^3$ injective mod $(8,4)$).
+    \end{enumerate}
+  \item \textbf{Module E (1 group: $(4,4,2) = C_{16}^2 \times C_4$).} By Lemma~\ref{lem:C43}, only $P_{2a}$, $P_{2b}$ ($m=7$), and $P_4$ ($m=3$) survive on $C_2^3$. Using strictly genuine automorphisms of $C_{16}^2\times C_4$, injectivity mod $(8,8,2)$, difference multiplicity $\le 4$ on $Q = C_8^2\times C_4$, and Theorem~\ref{thm:coset} zero counts ($z_{\mathrm{even}} \ge 40$, $z_{\mathrm{odd}} \ge 32$ in $\widehat{Q}$): $P_{2a}$ yields $0$ survivors; $P_{2b}$ yields $352$ survivors on $Q$, of which $0/352$ survive Lemma~\ref{lem:ord16} on the first $C_{16}$ coordinate; and $P_4$ yields $352$ survivors on $Q$, of which $0/352$ survive Lemma~\ref{lem:ord16}.
+\end{itemize}
+
+\section{Complete Classification of All 42 Abelian Groups of Order 1024}\label{sec:case2_table}
+
+Table~\ref{tab:all42} records the exact elimination mechanism for every partition of $10$, completing the proof of Theorem~\ref{thm:main}.
+
+\begin{longtable}{r l r r r >{\raggedright\arraybackslash}p{0.49\textwidth}}
+\caption{Complete zero-\texttt{float64} elimination of all $p(10)=42$ abelian groups of order $1024$.}\label{tab:all42}\\
+\toprule
+\# & Partition $(e_1,\dots,e_r)$ & $\exp$ & $r$ & $r_2$ & Elimination Certificate \\
+\midrule
+\endfirsthead
+\toprule
+\# & Partition $(e_1,\dots,e_r)$ & $\exp$ & $r$ & $r_2$ & Elimination Certificate \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+ 1 & $(10)$ & 1024 & 1 & 1 & Theorem~\ref{thm:exp} ($\exp \ge 64$) \\
+ 2 & $(9,1)$ & 512 & 2 & 1 & Theorem~\ref{thm:exp} ($\exp \ge 64$) \\
+ 3 & $(8,2)$ & 256 & 2 & 2 & Theorem~\ref{thm:exp} ($\exp \ge 64$) \\
+ 4 & $(8,1,1)$ & 256 & 3 & 1 & Theorem~\ref{thm:exp} ($\exp \ge 64$) \\
+ 5 & $(7,3)$ & 128 & 2 & 2 & Theorem~\ref{thm:exp} ($\exp \ge 64$) \\
+ 6 & $(7,2,1)$ & 128 & 3 & 2 & Theorem~\ref{thm:exp} ($\exp \ge 64$) \\
+ 7 & $(7,1,1,1)$ & 128 & 4 & 1 & Theorem~\ref{thm:exp} ($\exp \ge 64$) \\
+ 8 & $(6,4)$ & 64 & 2 & 2 & Theorem~\ref{thm:exp} ($\exp \ge 64$) \\
+ 9 & $(6,3,1)$ & 64 & 3 & 2 & Theorem~\ref{thm:exp} ($\exp \ge 64$) \\
+10 & $(6,2,2)$ & 64 & 3 & 3 & Theorem~\ref{thm:exp} ($\exp \ge 64$) \\
+11 & $(6,2,1,1)$ & 64 & 4 & 2 & Theorem~\ref{thm:exp} ($\exp \ge 64$) \\
+12 & $(6,1,1,1,1)$ & 64 & 5 & 1 & Theorem~\ref{thm:exp} ($\exp \ge 64$) \\
+13 & $(5,5)$ & 32 & 2 & 2 & Module~B: PDS \texttt{lin=0} (0 branches) \\
+14 & $(5,4,1)$ & 32 & 3 & 2 & Module~B: PDS \texttt{lin=0} (UNSAT) \\
+15 & $(5,3,2)$ & 32 & 3 & 3 & Module~B: PDS \texttt{lin=0} (UNSAT) \\
+16 & $(5,3,1,1)$ & 32 & 4 & 2 & Module~B: PDS \texttt{lin=0} (0 branches) \\
+17 & $(5,2,2,1)$ & 32 & 4 & 3 & Module~B: PDS \texttt{lin=0} (0 branches) \\
+18 & $(5,2,1,1,1)$ & 32 & 5 & 2 & Theorem~\ref{thm:coset} ($e_1 + r = 10 > 9$) \\
+19 & $(5,1^5)$ & 32 & 6 & 1 & Theorem~\ref{thm:coset} ($e_1 + r = 11 > 9$) \\
+20 & $(4,4,2)$ & 16 & 3 & 3 & Module~E: Lemmas~\ref{lem:C43}--\ref{lem:ord16} ($P_{2a}, P_{2b}, P_4 = 0$) \\
+21 & $(4,4,1,1)$ & 16 & 4 & 2 & Module~B: PDS + Thms.~\ref{thm:coset}--\ref{thm:lin} \texttt{lin=0} (UNSAT) \\
+22 & $(4,3,3)$ & 16 & 3 & 3 & Module~C: $P_2$ on $C_8^3$ ($0/2458$) \\
+23 & $(4,3,2,1)$ & 16 & 4 & 3 & Module~D3: $P_{2a}, P_{2b}, P_4$ on $C_8^2\times C_4\times C_2$ ($0$) \\
+24 & $(4,3,1,1,1)$ & 16 & 5 & 2 & Module~D4: $k=4\text{a}$ ($0/4$), $k\in\{2,4\text{b}\}$ ($0/4$ orbits) \\
+25 & $(4,2,2,2)$ & 16 & 4 & 4 & Module~C: $2\cdot S_1$ on $C_8\times C_4^3$ ($0/20480$) \\
+26 & $(4,2,2,1,1)$ & 16 & 5 & 3 & Module~D2: $P_2$ on $C_8\times C_4^2\times C_2^2$ ($0$ hits) \\
+27 & $(4,2,1^4)$ & 16 & 6 & 2 & Theorem~\ref{thm:coset} ($e_1 + r = 10 > 9$) \\
+28 & $(4,1^6)$ & 16 & 7 & 1 & Theorem~\ref{thm:socle} ($r = 7 \ge 7$) \\
+29 & $(3,3,3,1)$ & 8 & 4 & 3 & Module~C: $P_2$ on $C_8^3$ ($0/2458$) \\
+30 & $(3,3,2,2)$ & 8 & 4 & 4 & Module~C: $2\cdot S_1$ on $C_8\times C_4^3$ ($0/20480$) \\
+31 & $(3,3,2,1,1)$ & 8 & 5 & 3 & Module~D1: $k=2$ ($0/105$), $k=1$ ($0/14$) \\
+32 & $(3,3,1^4)$ & 8 & 6 & 2 & Theorem~\ref{thm:three-closed}(2) (block-sign obstruction) \\
+33 & $(3,2,2,2,1)$ & 8 & 5 & 4 & Theorem~\ref{thm:three-closed}(3) (bent + $m=31$ UNSAT) \\
+34 & $(3,2,2,1^3)$ & 8 & 6 & 3 & Corollary~\ref{cor:rk6} ($r=6, r_2 = 3 > 2$) \\
+35 & $(3,2,1^5)$ & 8 & 7 & 2 & Theorem~\ref{thm:socle} ($r = 7 \ge 7$) \\
+36 & $(3,1^7)$ & 8 & 8 & 1 & Theorem~\ref{thm:socle} ($r = 8 \ge 7$) \\
+37 & $(2^5)$ & 4 & 5 & 5 & Theorem~\ref{thm:three-closed}(1) (bent quadratic form) \\
+38 & $(2^4,1,1)$ & 4 & 6 & 4 & Corollary~\ref{cor:rk6} ($r=6, r_2 = 4 > 2$) \\
+39 & $(2^3,1^4)$ & 4 & 7 & 3 & Theorem~\ref{thm:socle} ($r = 7 \ge 7$) \\
+40 & $(2^2,1^6)$ & 4 & 8 & 2 & Theorem~\ref{thm:socle} ($r = 8 \ge 7$) \\
+41 & $(2,1^8)$ & 4 & 9 & 1 & Theorem~\ref{thm:socle} ($r = 9 \ge 7$) \\
+42 & $(1^{10})$ & 2 & 10 & 0 & Theorem~\ref{thm:socle} ($r = 10 \ge 7$) \\
+\end{longtable}
+
+\section{Reproducibility}\label{sec:repro}
+
+All computational assertions in Sections~\ref{sec:cases5_11_19}--\ref{sec:case2_table} are reproduced deterministically by the scripts in \texttt{PG\_Abelian/certificates/} using Python~3.10+, \texttt{numpy} (\texttt{int64} only), \texttt{sympy} (exact polynomial arithmetic in $\Z[X]/(X^8+1)$), and Google OR-Tools CP-SAT with \texttt{num\_search\_workers=1} and \texttt{linearization\_level=0}:
+\begin{itemize}
+  \item \texttt{python verify\_cases\_5\_11\_19.py} certifies Cases~5, 11, and~19 in under~$1$\,s.
+  \item \texttt{python verify\_case2\_pg11\_23\_3.py --module all} certifies all $p(10)=42$ abelian groups of order~$1024$ in approximately $75$\,s on a single CPU core (Modules~A: $<1$\,s, B: $\approx 2$\,s, C: $\approx 4$\,s, D1--D4b: $\approx 41$\,s, E1--E3: $\approx 27$\,s).
+\end{itemize}
+Both scripts contain zero \texttt{float} literals and zero true-division (\texttt{/}) operators (confirmed by Python \texttt{ast} inspection), so no floating-point arithmetic is invoked anywhere in the certification path.
+
+\section*{AI Declaration}
+The author used the generative AI system Gemini as a research assistant during the development of this work---specifically for exploring character-theoretic and cyclotomic obstructions, drafting the accompanying exact integer verification scripts, and polishing the LaTeX exposition. All mathematical arguments, computations, references, and final text were reviewed by the author, who takes full responsibility for the entire manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{DKNW20}
+S.~De~Winter, E.~Kamischke, J.~Neubert, and Z.~Wang,
+\emph{Partial geometries with an abelian Singer group},
+preprint \texttt{arXiv:2007.14115}, 2020.
+
+\bibitem{Ma84}
+S.~L.~Ma,
+\emph{Partial difference sets},
+Discrete Math.\ \textbf{52} (1984), 75--89.
+
+\bibitem{Ma94}
+S.~L.~Ma,
+\emph{A survey of partial difference sets},
+Des.\ Codes Cryptogr.\ \textbf{4} (1994), 221--261.
+\end{thebibliography}
+
+\end{document}
