@@ -6724,6 +6724,7 @@ The ideal argument applies more generally to integral profiles
 with the stated factorization. It gives no such factorization for
 arbitrary signs in N. The unclassified counts are upper bounds on
 the number of surviving profiles, with no assertion of realizability.
+Section~\ref{subsec:profile233} further reduces the list at $233$.
 
 \paragraph{Audit of the remaining profiles.}
 For each of the $595$ profiles outside the preceding lists, remove
@@ -6822,10 +6823,187 @@ affine maps enlarge the family of cuts tested. No near-invariance
 of the underlying set is assumed. The result leaves other cut
 pairs open, including for strictly positive profiles.
 
+\subsection{The residual exchanges at 233}\label{subsec:profile233}
+
+The $145$ profiles in the last column of Theorem~\ref{thm:compositeex}
+include the four already excluded by $89$ immediately after that
+theorem. We keep the original list fixed to avoid double counting.
+There are two separate questions. Can an orientation of the prime
+ideals be excluded? Does a projected orientation actually admit a
+generator with the required relative norm?
+
+\begin{lemma}[Exact test for a projected orientation]\label{lem:traceattain}
+Let $K=\mathbb Q(\zeta_{233})$, $\beta=B(\zeta_{233})$, and let
+$I$ be an integral ideal of $K$ satisfying $I\bar I=(\beta)$.
+For $L=K$ or its degree-eight subfield $E$, put
+\[
+ J=N_{K/L}I,\qquad \nu=N_{K/L}\beta,\qquad d=[L:\mathbb Q],
+ \qquad
+ m_L(I)=\min_{0\ne x\in J}
+ \operatorname{Tr}_{L/\mathbb Q}\left(\frac{x\bar x}{\nu}\right).
+\]
+Then $m_L(I)\ge d$. Equality holds precisely when
+$J=(x)$ with $x\bar x=\nu$. For this orientation the degree-eight
+test is therefore passed exactly at $m_E(I)=8$. An integral lift
+in $K$ exists exactly at $m_K(I)=232$.
+\end{lemma}
+\begin{proof}
+Norms of ideals commute with conjugation here, so
+$J\bar J=(\nu)$. For $0\ne x\in J$, the element
+$z=x\bar x/\nu$ is integral and totally positive. Its absolute
+norm is a positive integer. The arithmetic-geometric mean
+inequality gives $\operatorname{Tr}z\ge d$, with equality only
+if all conjugates are one. In that case $(x)\subseteq J$ and
+the two ideals have equal norm, hence coincide. The converse
+follows by substitution. In particular, when equality holds,
+every other $x'\in J$ satisfies $x'\bar x'/\nu=y\bar y$
+with $y=x'/x$ integral. Thus no forbidden trace certificate for
+this orientation is possible at that level.
+\end{proof}
+
+This criterion includes the unit condition. Principality alone
+would allow the ratio $x\bar x/\nu$ to be a nontrivial unit.
+There is a further test in the full field if the degree-eight
+test is passed. If $m_K(I)=232$, multiplication by a generator
+identifies the normalized trace form on $I$ with the usual trace
+form on $\mathcal O_K$. Consequently its only nonzero vectors
+of value below $462$ are the $466$ vectors
+$\pm\zeta_{233}^j x$, all of value $232$.
+Indeed write $y=\sum_{i=0}^{232}v_i\zeta_{233}^i$ with
+$v_i\in\Z$. Its trace form is
+\[
+ 233\sum_i v_i^2-\left(\sum_i v_i\right)^2
+ =\sum_{i<j}(v_i-v_j)^2 .
+\]
+If the most frequent value occurs at most $231$ times, the
+number of unequal pairs is at least $2\cdot231$, by maximizing
+the sum of squares of the multiplicities subject to that cap.
+Otherwise a single exceptional coefficient must differ by one
+in absolute value for a nonzero value below $462$. This proves
+the assertion. Thus one vector of value strictly between $232$
+and $462$ excludes a lift even if the projected ideal passed.
+At value $232$ the augmentation argument following
+Theorem~\ref{thm:localall} recovers a binary indicator, with no
+range imposed.
+
+\begin{lemma}[Counting the places above one divisor]\label{lem:places233}
+Let $q\ne233$ have even order modulo $233$ and set
+$D_q=\deg\gcd(B,\Phi_{233})$ over $\F_q$.
+An integral factor implies $v_q(P)\ge D_q$.
+\end{lemma}
+\begin{proof}
+The prime is unramified, and conjugation fixes each prime ideal
+above it since $-1$ is a power of $q$ modulo $233$. Each such
+ideal dividing $\beta=\alpha\bar\alpha$ must occur to exponent
+at least two. The distinct irreducible factors in the gcd
+correspond exactly to these ideals, and their degrees are the
+residue degrees. Taking norms gives $2v_q(P)\ge2D_q$.
+\end{proof}
+
+In particular $(a,b)=(3,23)$ has $v_{5591}(P)=2$, compatible
+with the residue degree two taken alone. However $5591\equiv-1$
+modulo $233$ and the monic gcd is
+\[
+ X^4+5454X^3+3606X^2+5454X+1 .
+\]
+The two places each have exponent one in $(\beta)$, excluding
+this exchange without completing its factorization.
+
+\begin{proposition}[Classification of the original 145 profiles]\label{prop:profile233}
+Among these profiles $65$ are excluded, including the four
+order-four exclusions. The split cases with complete factorizations
+have no surviving orientation in degree eight. The certified
+partition is
+\[
+\begin{array}{l|rr|r}
+ &\text{complete}&\text{partial}&\text{total}\\\hline
+ \text{order four at }89 &0&4&4\\
+ \text{odd exponent at a prime of order two}&13&41&54\\
+ \text{two places at }5591&0&1&1\\
+ \text{all orientations excluded in degree eight}&6&0&6\\
+ \text{unclassified}&0&80&80\\\hline
+ \text{total}&19&126&145
+\end{array}
+\]
+Here completeness refers to the supplied rational prime
+factorization of $P$. At most $80$ of the original $230$
+normalized exchanges at $233$ remain possible.
+\end{proposition}
+\begin{proof}
+The verifier reconstructs the norms and removes the $6+69+10$
+rows of Theorem~\ref{thm:compositeex} by their normalized indices.
+For each remaining row it proves primality of the proposed factors,
+checks their full multiplicities and verifies the product including
+the residual cofactor. Every cofactor greater than one fails the
+base-two Fermat test and is coprime to the primorial through $10^8$.
+The first two lines follow from residue degrees in $K$ and the
+third from Lemma~\ref{lem:places233}.
+
+For the fourth line, each of the six rows has distinct split factors.
+The table gives the number of prime factors $r$, the number of
+orientations up to conjugation and the distinct forbidden trace
+values used in their certificates.
+\[
+\begin{array}{rr|rr|l}
+a&b&r&2^{r-1}&T\\\hline
+1&54&3&4&64,66,100,116\\
+1&69&4&8&64,74,76,92,100,116\\
+3&20&3&4&58,74,110,116\\
+3&67&3&4&74,116\\
+3&80&4&8&58,64,74,76,100,102,116\\
+3&83&2&2&58,116
+\end{array}
+\]
+In particular $(3,83)$ is a semiprime whose smaller factor is
+$1791620884055593807$, beyond the previous cutoff.
+The verifier checks the individual evaluations, norm identities
+and forbidden traces of Lemma~\ref{lem:oriented} for all $30$
+choices. Each certificate implies $m_E(I)>8$ by
+Lemma~\ref{lem:traceattain}. Adding the $85$ earlier exclusions
+to $65$ gives $150$.
+\end{proof}
+
+For reference, the remaining indices are listed by excess
+$e_\delta=4(\1_{a=3}+\1_{b\in QR_{233}})$. A decrease from
+$3$ to $2$ or an increase from $4$ to $5$ contributes two at
+each of two opposite positions. Thus only the first group
+consists of pure exchanges.
+\[
+\begin{array}{rr|l}
+a&e_\delta& b\\\hline
+1&0&5,6,11,20,24,27,35,41,45,53,57,67\\
+ &&70,73,80,83,86,87,95,99,111,114,115\\
+1&4&4,7,14,18,19,23,25,28,30,31,36,37\\
+ &&38,52,55,56,60,63,85,89,98,104,105,110\\
+3&4&11,22,27,39,42,43,47,54,57,68,70,75,77,86,103,108\\
+3&8&1,2,8,9,25,31,36,46,49,52,63,72,89,104,109,112,113
+\end{array}
+\]
+In particular there are at most $23$ pure exchanges left out
+of the $58$ normalized pure exchanges at $233$.
+Among the $80$ unclassified profiles, respectively $28,22,19,11$
+have zero, one, two or three recorded prime factors counted with
+multiplicity. They all require further analysis. In particular,
+an incomplete factorization gives no evidence that the projected
+norm equation is soluble. No positive lower bound above four for
+the unrestricted minimum at $233$ follows from this count.
+As a positive control, for both $233$ indicators of
+Section~\ref{subsec:gk} the verifier recomputes the product of
+the $29$ conjugates of the indicator and its autocorrelation.
+The resulting principal ideals attain both trace minima for their
+own profiles. Neither indicator is a cost-four exchange.
+
 \section{Reproducibility}\label{sec:repro}
 
 The verification suite (zero \texttt{float64} in all certified bounds) comprises:
 \begin{itemize}
+\item \path{verify_profile233.py} and \path{profile233.json}
+certify Section~\ref{subsec:profile233}. Run with \texttt{python -B}
+and the integer backend below. The script reads the two earlier
+trace catalogs to recover the index set and \path{gk.json} for
+positive controls. It recomputes all norms and verifies the supplied
+prime factors, cofactors and orientation certificates independently
+of the exploratory computations.
 \item \path{verify_composite_trace.py} recomputes the exchange
 norms and verifies Section~\ref{subsec:compositetrace} using
 \path{composite_trace.json}, \path{global_trace.json} and the
