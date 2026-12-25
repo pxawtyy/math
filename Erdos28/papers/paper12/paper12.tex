@@ -77,7 +77,12 @@ kurtosis--skewness projection law ($\rho \le \frac{3}{4}$ at kurtosis
 $\frac{3}{2}$, $\rho \le \frac{\sqrt{3}}{2}$ at kurtosis $3$), and on the
 bimodal law $\{1, 4\}$ universal Hermite-cubic R\'enyi--Shannon extremality
 across all $q > 0$, exact $1$-swap Cayley Markov rigidity, and polynomial
-$H_3$/$H_4$ collapse under phase rotation $T_{h-k}$.
+$H_3$/$H_4$ collapse under phase rotation $T_{h-k}$, complemented by three
+exact skewness barriers on Corner~3 / $\mathcal{S}_h(A)$ (arithmetic masks,
+all polynomial radial multipliers $P(Z_A)$, and phase-cone spikes) together
+with an unconditional bulk $L^4$/$L^\infty$ explosion law and a generalized
+$F$-detector conservation law coupling the Johnson $1$-swap spectral floor
+to the R\'enyi windows $q \in (2, 3)$ and $q > 3$.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A05, 43A25}
@@ -4372,7 +4377,12 @@ Corner~3 obstructions and bimodal $\{1, 4\}$ separation theorems
 (Theorems~\ref{thm:corner3_flat_manifold_sos} and~\ref{thm:bimodal_14_separation})
 are certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_corner3\_bimodal.py}
-(\texttt{[AST]}, \texttt{[CB1]}--\texttt{[CB6]}).
+(\texttt{[AST]}, \texttt{[CB1]}--\texttt{[CB6]}), while the skewness barriers,
+unconditional bulk $L^4$ law, and generalized R\'enyi--$1$-swap conservation
+coupling (Theorems~\ref{thm:tau_barriers_bulk_l4} and~\ref{thm:renyi_swap_conservation_coupling})
+are certified in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_tau\_renyi\_swap.py}
+(\texttt{[AST]}, \texttt{[TR1]}--\texttt{[TR6]}).
 
 \begin{proposition}[Corner~2+: Random Subsets of Bose--Chowla {$B_{h-1}[1]$} Sets]
 \label{prop:corner2plus_bose_chowla}
@@ -5200,6 +5210,204 @@ per $\xi_3$ and hence $T_3(\mathcal{S}) \le 2M$. For $M \ge 10$,
 $2/\sqrt{M} < 1/\sqrt{2}$, so~(c) applies directly (\texttt{[CB3]}).
 \end{proof}
 
+\begin{theorem}[Skewness Barriers on $\mathcal{S}_h(A)$: Arithmetic Masks, All Polynomial Radial Multipliers, Phase-Cone Kurtosis Blowup, and Unconditional Bulk $L^4$ Explosion]
+\label{thm:tau_barriers_bulk_l4}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact arithmetic frequency-mask $\tau$-barrier.)}
+  Let $G$ be any finite abelian group of order $N \ge 2$ and let
+  $\mathcal{F} \subseteq G\setminus\{0\}$ be any nonempty subset of density
+  $\delta := |\mathcal{F}|/N \in (0, 1)$ with complement $B := G\setminus\mathcal{F}$
+  ($\alpha := |B|/N = 1 - \delta$). Then the zero-sum triple count
+  $T_3(\mathcal{F}) := \#\{(x, y, z) \in \mathcal{F}^3 : x + y + z = 0\}$
+  obeys the exact identity and lower bound
+  \[
+    \frac{T_3(\mathcal{F})}{N^2}
+    \;=\; 1 - 3\alpha + 3\alpha^2 - \frac{T_3(B)}{N^2}
+    \;\ge\; 1 - 3\alpha + 2\alpha^2
+    \;=\; \delta(2\delta - 1),
+  \]
+  with equality if and only if $B$ is a subgroup of $G$ (in particular, the
+  inequality is strict for every proper $\mathcal{F} \subsetneq (\Z/p\Z)\setminus\{0\}$
+  at prime $N = p$, whereas allowing $0 \in \mathcal{F}$ admits non-subgroup
+  cosets $B = g + H$ with $3g \in H$, e.g.\ $G = \Z/3\Z$, $B = \{1\}$;
+  \texttt{[TR1]}). Consequently, for every deterministic symmetric mask
+  $\mathcal{F} \subseteq (\Z/N\Z)\setminus\{0\}$ of density $\delta > \frac{1}{2}$,
+  the Corner~2 projection skewness satisfies
+  $\frac{T_3(\mathcal{F})/N^2}{\sqrt{2}\,\delta^{3/2}} \ge \frac{2\delta - 1}{\sqrt{2\delta}}$,
+  never entering the strict skewness-obstruction region of
+  Theorem~\ref{thm:corner3_flat_manifold_sos}{\rm(c)}.
+\item[\textup{(b)}] \emph{(Exact polynomial radial-multiplier $\tau$-barrier and coupled Gaussian-channel sharpness.)}
+  Fix $h \ge 2$, let $K := (2 h! N)^{1/h}$ ($p := K/N$), and let
+  $A \sim \mathrm{Ber}(p)^N$ on $\Z/N\Z$. Set
+  $Y_{\mathrm{ord}}(n) := \frac{1}{h!}r_{h,A}(n) - \frac{K^h}{h! N}$ (so
+  $\widehat{Y_{\mathrm{ord}}}(\xi) = \frac{1}{h!}f_A(\xi)^h$ for $\xi \neq 0$)
+  and $Z_A(\xi) := |f_A(\xi)|^2 / K$. For \emph{every} real polynomial
+  $P(Z) = \sum_{r=0}^d c_r Z^r \in \R[Z]$ (positive or sign-changing) with
+  $c_1(P) := \E_{Z \sim \mathrm{Exp}(1)}[\frac{Z^h}{h!}P(Z)] > 0$ and
+  $c_2(P) := \E_{Z \sim \mathrm{Exp}(1)}[\frac{Z^h}{h!}P(Z)^2] > 0$, the
+  radial Fourier multiplier $(T_P Y_{\mathrm{ord}})^{\wedge}(\xi) := P(Z_A(\xi))\widehat{Y_{\mathrm{ord}}}(\xi)$
+  ($\xi \neq 0$) obeys as $N \to \infty$ (with fixed $h, P$):
+  \[
+    \E_A\E_n[Y_{\mathrm{ord}}\,T_P Y_{\mathrm{ord}}] = 2 c_1(P) + O_{h,P}(K^{-1}),
+    \qquad
+    \E_A\E_n[(T_P Y_{\mathrm{ord}})^2] = 2 c_2(P) + O_{h,P}(K^{-1}),
+  \]
+  \[
+    \E_A\E_n\bigl[(T_P Y_{\mathrm{ord}})^3\bigr] = 2 c_1(P)^3 + O_{h,P}(K^{-1}).
+  \]
+  Hence, setting $\rho(P) := c_1(P)^2/c_2(P) \in (0, 1]$ (for monomials
+  $P(Z) = Z^r$, $\rho(Z^r) = \frac{((h+r)!)^2}{h!(h+2r)!}$), the skewness of
+  every radial multiplier universally locks strictly above the threshold
+  $\tau_{\mathrm{crit}}(\rho) := \frac{2\rho - 1}{\sqrt{2\rho}}$ of
+  Theorem~\ref{thm:corner3_flat_manifold_sos}{\rm(c)} by the exact algebraic
+  margin
+  \[
+    \frac{\E_A\E_n[(T_P Y_{\mathrm{ord}})^3]}{\bigl(\E_A\E_n[(T_P Y_{\mathrm{ord}})^2]\bigr)^{3/2}}
+    \;=\; \frac{\rho(P)^{3/2}}{\sqrt{2}} + O_{h,P}(K^{-1})
+    \;=\; \tau_{\mathrm{crit}}(\rho(P)) + \frac{(1 - \rho(P))^2}{\sqrt{2\rho(P)}} + O_{h,P}(K^{-1}).
+  \]
+  Moreover, for every $\rho \in (0, 1)$, the explicit coupled Gaussian channel
+  $g_\rho := \rho Y + \sqrt{2\rho(1 - \rho)}\,Z$ ($Z \sim \mathcal{N}(0, 1)$
+  independent of $Y \in \{-1, +2\}$) satisfies $\E[g_\rho] = 0$,
+  $\E[g_\rho^2] = \E[Y g_\rho] = 2\rho$, $\tau(g_\rho) = \frac{\rho^{3/2}}{\sqrt{2}}$,
+  and bounded kurtosis $\kappa(g_\rho) = 3 - \frac{3}{2}\rho^2 \in (\frac{3}{2}, 3)$
+  (improving to $\kappa = 1 + 4\rho - \frac{7}{2}\rho^2$ for Rademacher $Z$),
+  proving that Theorem~\ref{thm:corner3_flat_manifold_sos}{\rm(c)} cannot be
+  extended to the radial curve $\tau = \rho^{3/2}/\sqrt{2}$ (\texttt{[TR2]}).
+\item[\textup{(c)}] \emph{(Phase-cone spike kurtosis blowup and sharp unconditional bulk $L^4$/$L^\infty$ explosion law.)}
+  \begin{enumerate}
+  \item[\rm(i)] For any zero-mean $Y \colon \Z/N\Z \to \R$, any symmetric
+    $\mathcal{S} \subseteq (\Z/N\Z)\setminus\{0\}$, and any angle
+    $\psi \in (0, \frac{\pi}{2})$, let
+    $\mathcal{S}_{\mathrm{opp}}(\psi) := \{\xi \in \mathcal{S} : \widehat{Y}(\xi) \neq 0,\; |\arg\widehat{Y}(\xi)| > \pi - \psi\}$
+    (assumed nonempty, $M_\psi := |\mathcal{S}_{\mathrm{opp}}(\psi)| \ge 1$)
+    and $g_\psi := P_{\mathcal{S}_{\mathrm{opp}}(\psi)} Y$ (so $\E[g_\psi^2] = 2\rho_\psi > 0$). At
+    $\psi = \frac{\pi}{6}$, every zero-sum triple in $\mathcal{S}_{\mathrm{opp}}(\pi/6)$
+    has $\cos(\theta_1+\theta_2+\theta_3) < 0$ pointwise, forcing
+    $\E[g_{\pi/6}^3] \le 0$. However, for every $\psi \in (0, \frac{\pi}{2})$,
+    coherent alignment at $n = 0$ forces the deterministic kurtosis floor
+    \[
+      \kappa(g_\psi)
+      \;\ge\; \gamma_\psi^2\,\frac{M_\psi^2}{N}\,\cos^4\psi,
+      \qquad
+      \gamma_\psi := \frac{\bigl(\sum_{\xi \in \mathcal{S}_{\mathrm{opp}}(\psi)} |\widehat{Y}(\xi)|\bigr)^2}{M_\psi \sum_{\xi \in \mathcal{S}_{\mathrm{opp}}(\psi)} |\widehat{Y}(\xi)|^2} \in (0, 1]
+    \]
+    ($\gamma_\psi = 1$ on $\mathcal{M}_{\mathcal{S}}^{\mathrm{flat}}$),
+    diverging linearly in $N$ whenever $M_\psi \asymp \delta N$ and defeating
+    the $O(\kappa^{-1})$ deficit of Theorem~\ref{thm:corner3_flat_manifold_sos}{\rm(c)}.
+  \item[\rm(ii)] Conversely, without \emph{any} skewness hypothesis on $\tau$,
+    let $(Y, g)$ be any coupled pair with $Y \in \{-1, +2\}$, $\E[Y] = \E[g] = 0$,
+    and $\E[g^2] = \E[Yg] = 2\rho$ ($\rho = 1 - \eta \in (0, 1)$), and set
+    $b := Y - g$ (so $\E[b] = 0$, $\E[b^2] = \E[Yb] = 2\eta$). Then
+    \[
+      \E[g^3] = 2 - 6\eta + 3\E[Y b^2] - \E[b^3],
+      \qquad
+      \E[g^4] = 6 + 6\E[Y b^2] - 4\E[Y b^3] + \E[b^4]
+    \]
+    identically. Consequently, whenever $4(1-\eta)^2\kappa(g) > 6 + 24\eta$,
+    the bulk residual $b$ obeys the sharp unconditional $L^4$ and $L^\infty$
+    explosion bounds
+    \[
+      \E[b^4]^{1/2} \;\ge\; \sqrt{4(1 - \eta)^2\kappa(g) - 6 + 8\eta} - 4\sqrt{2\eta} \;>\; 0,
+      \qquad
+      \|b\|_\infty \;\ge\; \sqrt{\frac{\E[b^4]}{2\eta}},
+      \qquad
+      \|g\|_\infty \;\ge\; \|b\|_\infty - 2,
+    \]
+    so any kurtosis $\kappa(g) \ge \kappa_0 > \frac{3}{2}$ as $\eta \to 0$
+    forces $\E[b^4] \ge (4\kappa_0 - 6) - O_{\kappa_0}(\sqrt{\eta})$,
+    $\kappa(b) \ge \frac{\kappa_0 - 3/2}{\eta^2} - O_{\kappa_0}(\eta^{-3/2})$,
+    and $\|g\|_\infty \ge \sqrt{\frac{2\kappa_0 - 3}{\eta}} - O_{\kappa_0}(1)$
+    (attained sharply in both leading constants by $b = \eta Y + \widetilde{b}$
+    with $\widetilde{b} \in \{0, \pm L\}$ independent of $Y$; \texttt{[TR3]}).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), substituting $\mathbf{1}_{\mathcal{F}} = 1 - \mathbf{1}_B$ into
+$T_3(\mathcal{F}) = \sum_{x+y+z=0} \mathbf{1}_{\mathcal{F}}(x)\mathbf{1}_{\mathcal{F}}(y)\mathbf{1}_{\mathcal{F}}(z)$
+gives $T_3(\mathcal{F}) = N^2 - 3N|B| + 3|B|^2 - T_3(B)$. Since
+$T_3(B) = \sum_{x, y \in B} \mathbf{1}_B(-x-y) \le |B|^2$, dividing by $N^2$
+yields $T_3(\mathcal{F})/N^2 \ge 1 - 3\alpha + 2\alpha^2 = \delta(2\delta - 1)$.
+Equality holds iff $-x - y \in B$ for all $x, y \in B$; since $0 \notin \mathcal{F}$
+forces $0 \in B$, setting $y = 0$ gives $-x \in B$ and hence $x + y = -(-x) - (-y) \in B$
+for all $x, y \in B$, i.e.\ $B$ is a subgroup of $G$ (\texttt{[TR1]}).
+
+For~(b), by multilinearity in $P(Z) = \sum_{r=0}^d c_r Z^r$ it suffices to
+evaluate $\E_A[\prod_{j=1}^3 f_A(\xi_j)^{h+r_j}\overline{f_A(\xi_j)}^{r_j}]$
+for $\xi_1 + \xi_2 + \xi_3 \equiv 0 \pmod N$ ($\xi_j \neq 0$) and
+$r_1, r_2, r_3 \in \{0, \dots, d\}$ ($R := r_1 + r_2 + r_3$). Replacing
+$\mathbf{1}_A(x)$ by centered $X_x := \mathbf{1}_A(x) - p$ (valid since
+$\xi_j \neq 0$, with $\E[X_x] = 0$ and $\E[X_x^m] = p(1 + O_m(p))$ for $m \ge 2$)
+and expanding over $S$ distinct elements $x_1, \dots, x_S \in \Z/N\Z$ forces
+every appearing element $x_i$ to occur $c_i \ge 2$ times, whence
+$S \le \lfloor \frac{3h}{2} \rfloor + R$. Call a triple $(\xi_1, \xi_2, \xi_3)$
+\emph{degenerate} if $a\xi_1 + b\xi_2 \equiv 0 \pmod N$ for some $(a, b) \neq (0, 0)$
+with $|a|, |b| \le 2(h + 2d)$; there are at most $O_{h,d}(N)$ degenerate triples,
+each contributing at most $O_{h,d}(K^{\lfloor 3h/2 \rfloor + R})$, for a total
+contribution to $\E_A\E_n[(T_P Y_{\mathrm{ord}})^3]$ of at most
+$O_{h,d}(N \cdot K^{\lfloor 3h/2 \rfloor} / N^3) = O_{h,d}(N^{-1/2}) \le O_{h,d}(K^{-1})$.
+On any non-degenerate triple, pull out the translation-invariant factor
+$\prod_{i=1}^S \E[X_0^{c_i}] = O_{h,d}(p^S)$ and expand
+$\sum_{x_1, \dots, x_S \text{ distinct}} \prod_{i=1}^S e(-x_i\eta_i/N)$
+by inclusion--exclusion into unrestricted sums over partitions of $\{1, \dots, S\}$
+into $L \le S$ blocks. Every block partition with $L \le S - 1$ contributes at
+most $O_{h,d}(p^S N^{S-1}) = O_{h,d}(K^S / N) \le O_{h,d}(K^{h+R} N^{-1/2})$
+(since $K^{\lfloor h/2 \rfloor}/N \le O_h(N^{-1/2})$).
+For the uncollided term $L = S$, the exponential sum vanishes unless
+$\sum_{j=1}^3 m_i^{(j)} \xi_j \equiv 0 \pmod N$ for every $i = 1, \dots, S$,
+where $m_i^{(j)} := u_i^{(j)} - v_i^{(j)}$ is the net multiplicity (positive
+minus negative slots) of $x_i$ in frequency $j$. Non-degeneracy forces
+$m_i^{(1)} = m_i^{(2)} = m_i^{(3)} =: m_i \in \Z$ for every $i$, with
+$\sum_i m_i = h$. Partition $\{1, \dots, S\}$ into $S_0 := \{i : m_i = 0\}$,
+$S_+ := \{i : m_i > 0\}$, and $S_- := \{i : m_i < 0\}$. Every $i \in S_0$ uses
+at least one negative slot ($\sum_j v_i^{(j)} \ge 1$), and every $i \in S_-$
+uses at least $3|m_i|$ negative slots ($v_i^{(j)} \ge |m_i|$ for $j = 1, 2, 3$),
+so $|S_0| + 3\sum_{i \in S_-}|m_i| \le \sum_{i,j} v_i^{(j)} = R$. Combining this
+with $|S_+| \le \sum_{i \in S_+} m_i = h + \sum_{i \in S_-}|m_i|$ and
+$|S_-| \le \sum_{i \in S_-}|m_i|$ yields
+\[
+  S \;=\; |S_0| + |S_+| + |S_-|
+  \;\le\; h + R - \sum_{i \in S_-}|m_i|
+  \;\le\; h + R.
+\]
+Terms with $S \le h + R - 1$ contribute $O_{h,d}(K^{h+R-1})$. Equality
+$S = h + R$ holds iff $S_- = \emptyset$, $|S_+| = h$ with $(u_i^{(j)}, v_i^{(j)}) = (1, 0)$
+for all $j = 1, 2, 3$ ($h$ matched cross-frequency triples, $(h!)^2$ slot
+matchings), and $|S_0| = R$ with $(u_i^{(j)}, v_i^{(j)}) = (1, 1)$ in a single
+frequency $j$ ($\prod_{j=1}^3 \frac{(h+r_j)!}{h!}$ intra-frequency pairings).
+Summing over all $(1 - O_{h,d}(N^{-1}))N^2$ non-degenerate triples and dividing
+by $N^3 K^R (h!)^3$ gives $\frac{K^h}{h! N}\prod_{j=1}^3 \frac{(h+r_j)!}{h!} + O_{h,d}(K^{-1}) = 2\prod_{j=1}^3 \frac{(h+r_j)!}{h!} + O_{h,d}(K^{-1})$;
+summing over $(r_1, r_2, r_3)$ weighted by $c_{r_1} c_{r_2} c_{r_3}$ yields
+$2 c_1(P)^3 + O_{h,P}(K^{-1})$. The analogous two-frequency pairing count
+gives $\E_A\E_n[Y_{\mathrm{ord}}\,T_P Y_{\mathrm{ord}}] = 2 c_1(P) + O_{h,P}(K^{-1})$
+and $\E_A\E_n[(T_P Y_{\mathrm{ord}})^2] = 2 c_2(P) + O_{h,P}(K^{-1})$. The
+algebraic identity $\frac{\rho^{3/2}}{\sqrt{2}} - \frac{2\rho-1}{\sqrt{2\rho}} = \frac{(1-\rho)^2}{\sqrt{2\rho}}$
+and the Gaussian/Rademacher channel moments are verified in \texttt{[TR2]}.
+
+For~(c)(i), if $|\theta_j| > \frac{5\pi}{6}$ for $j = 1, 2, 3$ then
+$\theta_1 + \theta_2 + \theta_3 \in (\frac{\pi}{2}, \frac{3\pi}{2}) \pmod{2\pi}$,
+so $\cos(\theta_1+\theta_2+\theta_3) < 0$ pointwise and $\E[g_{\pi/6}^3] \le 0$.
+For any $\psi \in (0, \frac{\pi}{2})$,
+$-g_\psi(0) = -\frac{1}{N}\sum_{\xi \in \mathcal{S}_{\mathrm{opp}}(\psi)} |\widehat{Y}(\xi)|\cos(\arg\widehat{Y}(\xi)) \ge \frac{\cos\psi}{N}\sum_{\mathcal{S}_{\mathrm{opp}}(\psi)} |\widehat{Y}(\xi)| = \sqrt{2\rho_\psi \gamma_\psi M_\psi}\,\cos\psi$,
+whence $\kappa(g_\psi) \ge \frac{g_\psi(0)^4 / N}{(2\rho_\psi)^2} \ge \gamma_\psi^2 \frac{M_\psi^2}{N}\cos^4\psi$.
+For~(c)(ii), reducing $(Y - b)^3$ and $(Y - b)^4$ modulo $Y^2 - Y - 2 = 0$
+and taking expectation using $\E[Y] = \E[b] = 0$, $\E[Y b] = \E[b^2] = 2\eta$
+gives $\E[g^3] = 2 - 6\eta + 3\E[Yb^2] - \E[b^3]$ and
+$\E[g^4] = 6 + 6\E[Yb^2] - 4\E[Yb^3] + \E[b^4]$ identically. Since
+$Y \in \{-1, +2\}$, we have $6\E[Y b^2] \le 12\E[b^2] = 24\eta$ and
+$-4\E[Y b^3] \le 8\E[|b|^3] \le 8\sqrt{\E[b^2]\E[b^4]} = 8\sqrt{2\eta}\,M_4^2$
+($M_4 := \E[b^4]^{1/4}$), so
+$(M_4^2 + 4\sqrt{2\eta})^2 = M_4^4 + 8\sqrt{2\eta}\,M_4^2 + 32\eta \ge 4(1-\eta)^2\kappa(g) - 6 + 8\eta$,
+yielding the $L^4$ bound; $\E[b^4] \le \|b\|_\infty^2 \E[b^2] = 2\eta\|b\|_\infty^2$
+and $\|g\|_\infty = \|Y - b\|_\infty \ge \|b\|_\infty - 2$ give the $L^\infty$
+bounds, and the sharpness family $b = \eta Y + \widetilde{b}$ with
+$L^2 := \frac{2\kappa_0 - 3}{\eta(1-\eta)}$, $\varepsilon := \frac{2\eta^2(1-\eta)^2}{2\kappa_0 - 3}$
+is certified symbolically in \texttt{[TR3]}.
+\end{proof}
+
 \begin{proposition}[Physical-Space Entropy Gap and Homogeneous Phase-Rotation Family $T_a$]
 \label{prop:entropy_phase_family}
 Let $A \subset \Z/N\Z$ ($|A| = K = (2 h! N)^{1/h}$, $h \ge 4$) and let
@@ -5493,6 +5701,208 @@ pointwise (as $R_{h-2k,A}^{\mathrm{dist}}(n) \in \Z_{\ge 0}$), summing
 $\sum_n R_{h-2k,A}^{\mathrm{dist}}(n) = \binom{K}{h-2k} = (1 - O_h(K^{-1}))\frac{K^{h-2k}}{(h-2k)!}$,
 and substituting $K^h = 2h!N$ yields both moment lower bounds and hence the
 stated upper bounds on $H_3$ and $H_4$.
+\end{proof}
+
+\begin{theorem}[Generalized $F$-Detector Conservation Law, Johnson $1$-Swap Spectral Floor, and Coupling to the R\'enyi Windows $q \in (2, 3)$ and $q > 3$]
+\label{thm:renyi_swap_conservation_coupling}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact Johnson $1$-swap spectral floor, generalized $F$-detector conservation law, and $2 \times 2$ spectral--swap PSD matrix without any $\{1, 4\}$ assumption.)}
+  Let $A \subset \Z/N\Z$ be any subset of size $K \ge h + 1$ ($h \ge 2$) with
+  $R(n) := R_{h,A}^{\mathrm{dist}}(n)$, $m_1 := \E_n[R] = \binom{K}{h}/N > 0$,
+  size-biased law $\pi_r := r \Pr_n(R = r)/m_1$, and $1$-swap Markov transition
+  $M \mapsto M' = (M\setminus\{b\})\cup\{a\}$ on $\binom{A}{h}$. For every
+  observable $F \colon \Z_{\ge 0} \to \R$ with $\operatorname{Var}_n(F(R)) > 0$,
+  set $\widetilde{F}(n) := F(R(n)) - \E_n[F(R)]$,
+  $M_F := \max_n |\widetilde{F}(n)|$,
+  $T_F(M_0) := \sum_{a \in A\setminus M_0} F(R(\Sigma(M_0) + a))$,
+  $W_F(u) := (\widetilde{F} * \mathbf{1}_{-A})(u)$,
+  $U := \operatorname{supp}(R_{h-1,A}^{\mathrm{dist}})$,
+  $\beta_{\mathrm{bulk}}(F) := \frac{1}{KN}\sum_{u \notin U} W_F(u)^2 \ge 0$,
+  $\delta_{\mathrm{coll}}(A) := \frac{1}{\binom{K}{h-1}}\sum_{u \in U}(R_{h-1,A}^{\mathrm{dist}}(u) - 1) \ge 0$
+  ($\delta_{\mathrm{coll}}(A) = 0$ identically under $B_{h-1}[1]$), and
+  $\overline{Z}(F) := \frac{\sum_{\xi \neq 0} |\widehat{\widetilde{F}}(\xi)|^2 Z_A(\xi)}{\sum_{\xi \neq 0} |\widehat{\widetilde{F}}(\xi)|^2}$.
+  Then:
+  \begin{enumerate}
+  \item[\rm(i)] \emph{(Exact Johnson spectral floor):}
+    \[
+      \operatorname{Cov}_{\mathrm{1\text{-}swap}}\bigl(F(R(\Sigma(M))),\, F(R(\Sigma(M')))\bigr)
+      \;=\; \frac{\operatorname{Var}_{M_0}(T_F(M_0))}{(K - h + 1)(K - h)} - \frac{\operatorname{Var}_\pi(F)}{K - h}
+      \;\ge\; -\frac{\operatorname{Var}_\pi(F)}{K - h},
+    \]
+    so the lumped reversible $1$-swap Markov operator $P$ on $L^2(\Z_{\ge 0}, \pi)$
+    satisfies $P \succeq -\frac{1}{K - h} I$ unconditionally.
+  \item[\rm(ii)] \emph{(Exact finite-$N$ $F$-detector conservation law):}
+    \[
+      \operatorname{Var}_n(F)\,\overline{Z}(F)
+      \;=\; \frac{h(K - h + 1)}{K}\frac{\operatorname{Cov}_n(R, F)^2}{m_1}
+            + \frac{h(K - h)}{K}\,m_1 \operatorname{Cov}_{\mathrm{1\text{-}swap}}(F, F')
+            + \beta_{\mathrm{bulk}}(F) - \mathcal{E}_{\mathrm{coll}}(F) + \mathcal{E}_K(F),
+    \]
+    where $0 \le \mathcal{E}_{\mathrm{coll}}(F) \le \frac{K}{K - h + 1}\,h m_1 M_F^2\,\delta_{\mathrm{coll}}(A)$
+    and $|\mathcal{E}_K(F)| \le \frac{h m_1}{K}\operatorname{Var}_\pi(F) + \frac{2 h^2 m_1 M_F^2}{K - h + 1}$.
+    In particular, every subset $A$ obeys the unconditional spectral-weight floor
+    $\overline{Z}(F) \ge \frac{h(K-h+1)}{K}\frac{\operatorname{Cov}_n(R, F)^2}{m_1 \operatorname{Var}_n(F)} - O_F(h\delta_{\mathrm{coll}}(A) + h^2 K^{-1})$.
+  \item[\rm(iii)] \emph{(Exact $2 \times 2$ spectral--swap PSD coupling for the linear-orthogonal residual):}
+    Writing $\widetilde{F} = \alpha_F (R - m_1) + G$ with
+    $\alpha_F := \operatorname{Cov}_n(R, F)/\operatorname{Var}_n(R)$ and
+    $\operatorname{Cov}_n(R, G) = 0$, the $2 \times 2$ matrix
+    \[
+      \mathbf{M}(R, G)
+      \;:=\; \begin{pmatrix}
+        \operatorname{Var}_n(R)\,\overline{Z}(R) - \frac{h(K-h+1)}{K}\frac{\operatorname{Var}_n(R)^2}{m_1} &
+        \langle \widehat{R}, \widehat{G} \rangle_{Z_A} \\
+        \langle \widehat{R}, \widehat{G} \rangle_{Z_A} &
+        \operatorname{Var}_n(G)\,\overline{Z}(G)
+      \end{pmatrix}
+    \]
+    (where $\langle \widehat{R}, \widehat{G} \rangle_{Z_A} := \frac{1}{N^2}\sum_{\xi \neq 0} \widehat{R}(\xi)\overline{\widehat{G}(\xi)} Z_A(\xi)$)
+    decomposes as the sum of two exact positive semidefinite matrices
+    (core covariance plus off-support bulk Gram) minus the collision/edge
+    perturbation $O_{R,G}(h\delta_{\mathrm{coll}}(A) + h^2 K^{-1})$
+    (\texttt{[TR4]}).
+  \end{enumerate}
+\item[\textup{(b)}] \emph{(Universal Hermite sign-reversal of $\operatorname{Cov}_n(R, R^{q-1})$ across $q \in (1, 2)$, $q \in (2, 3)$, and $q \in (3, 4]$, and exact $q = 3$/$q = 4$ spectral--R\'enyi coupling.)}
+  Let $R \ge 0$ be any nonnegative random variable with $\E[R] = 2$,
+  $\E[R^2] = 6$, and finite required moments, and set $F_q(R) := R^{q-1}$
+  ($\operatorname{Cov}_n(R, F_q(R)) = \E[\psi_q(R)]$, $\psi_q(x) := x^q - 2 x^{q-1}$).
+  \begin{itemize}[leftmargin=1.6em]
+  \item \emph{(Sign-reversal across the three R\'enyi windows):}
+    For every $q \in (2, 3)$, under $\E[R^3] \le 22$,
+    $\operatorname{Cov}_n(R, R^{q-1}) \le \frac{2}{3}(4^{q-1} - 1) = \operatorname{Cov}_{\{1,4\}}(R, R^{q-1})$
+    (uniquely \emph{maximized} at $\{1, 4\}$); conversely, for every
+    $q \in (3, 4]$ under $\E[R^3] \ge 22$ (and every $q \in (1, 2)$ under
+    $\E[R^3] \le 22$), the inequality reverses to
+    $\operatorname{Cov}_n(R, R^{q-1}) \ge \frac{2}{3}(4^{q-1} - 1)$
+    (uniquely \emph{minimized} at $\{1, 4\}$), with equality in every window
+    iff $R \in \{1, 4\}$ a.s. On $[0, M]$ ($M \ge 4$), explicit rational
+    Hermite cubics yield
+    \[
+      \frac{14}{3} - \operatorname{Cov}_n(R, R^{3/2})
+      \;\ge\; \frac{5M + 6}{128 M^{5/2}}\,\E\bigl[(R-1)^2(R-4)^2\bigr]
+              + \frac{13}{54}\bigl(22 - \E[R^3]\bigr) \qquad (q = \tfrac{5}{2}),
+    \]
+    \[
+      \operatorname{Cov}_n(R, R^{5/2}) - \frac{62}{3}
+      \;\ge\; \frac{5(7M + 2)}{128 M^{3/2}}\,\E\bigl[(R-1)^2(R-4)^2\bigr]
+              + \frac{163}{54}\bigl(\E[R^3] - 22\bigr) \qquad (q = \tfrac{7}{2}),
+    \]
+    and at $q = 4$ the exact identity
+    $\operatorname{Cov}_n(R, R^3) - 42 = \E[(R-1)^2(R-4)^2] + 8(\E[R^3] - 22)$
+    holds without any ceiling $M$ (\texttt{[TR5]}).
+  \item \emph{(Exact $q = 3$/$q = 4$ spectral--R\'enyi coupling and Corner~2+ drop):}
+    Under $(\E[R], \E[R^2], \E[R^3]) = (2, 6, 22)$, the linear-orthogonal
+    residual at $q = 3$ is the exact $\{1, 4\}$-annihilator
+    $G_3(R) = (R - 1)(R - 4) = C_2^{(2)}(R)$ with
+    $\operatorname{Var}_n(G_3) = \E[(R-1)^2(R-4)^2] = \E[R^4] - 86 = 86(e^{3\Delta D_4} - 1)$
+    ($\Delta D_4 := D_4(R/2) - D_4^{\{1,4\}} \ge 0$), locking the leading
+    $O(h)$ spectral-weight slope $r^2(R, R^2) := \frac{\operatorname{Cov}_n(R, R^2)^2}{2\operatorname{Var}_n(R^2)}$
+    directly to the order-$4$ R\'enyi gap:
+    \[
+      r^2(R, R^2)
+      \;=\; \frac{50}{50 + \E[(R - 1)^2(R - 4)^2]}
+      \;=\; \frac{50}{86\,e^{3\Delta D_4} - 36}
+      \;\le\; 1
+      \qquad \bigl(= 1 \iff R \in \{1, 4\}\text{ a.s.}\bigr).
+    \]
+    On an actual $\{1, 4\}$ sumset, $G_q \equiv 0$, $r^2(R, F_q) \equiv 1$,
+    $\frac{2\operatorname{Cov}_{\mathrm{1\text{-}swap}}(F_q, F_q')}{\operatorname{Var}_n(F_q)} = 2 - 3p_{1\to 4}$,
+    and $\overline{Z}(F_q) = \overline{Z}(R) = h + \mu_{h+1} + o(1)$ are flat
+    across all $q \in (0, \infty)\setminus\{1\}$. By contrast, in Corner~2+
+    ($\mathrm{Pois}(2)$), certified in \texttt{[TR5]}:
+    $\operatorname{Cov}(R, R^{3/2}) \in [4.5117765777,\, 4.5117765778] < \frac{14}{3}$
+    with $r^2(R, R^{3/2}) \in [0.9537275995,\, 0.9537275996]$ ($q = \frac{5}{2}$),
+    $r^2(R, R^2) = \frac{25}{29}$ ($q = 3$, a strict $\frac{4}{29}h$ slope drop),
+    $\operatorname{Cov}(R, R^{5/2}) \in [22.2270863911,\, 22.2270863912] > \frac{62}{3}$
+    ($q = \frac{7}{2}$), and $\operatorname{Cov}(R, R^3) = 50 > 42$ with
+    $r^2(R, R^3) = \frac{625}{973}$ ($q = 4$, a strict $\frac{348}{973}h$ drop).
+    Moreover, assuming $\delta_{\mathrm{coll}}(A) = o(h^{-1})$ and $h^2/K = o(1)$,
+    whenever $\mu_{h+1} := \overline{Z}(R) - h = O(1)$ (necessarily $\mu_{h+1} \ge -o(1)$
+    by Part~(a)(ii)) and $\overline{Z}(G_q) = O(1)$, Part~(a)(iii) locks the
+    $O(h)$ spectral slope via
+    \[
+      \bigl|\overline{Z}(F_q) - r^2 \overline{Z}(R) - (1-r^2)\overline{Z}(G_q)\bigr|
+      \;\le\; 2\sqrt{r^2(1-r^2)\max(\mu_{h+1}, 0)\,\overline{Z}(G_q)} + o(1)
+    \]
+    and Part~(a)(ii) applied to $G_q$ forces
+    $\operatorname{Cov}_{\mathrm{1\text{-}swap}}(G_q, G_q')/\operatorname{Var}_n(G_q) \le \frac{\overline{Z}(G_q)}{2h} + O_{G_q}(\delta_{\mathrm{coll}}(A) + h K^{-1})$,
+    whereas dead-bulk collapse $\overline{Z}(G_3) \ge \alpha h$ on any non-$\{1, 4\}$
+    sumset forces $2h\,\operatorname{Cov}_{\mathrm{1\text{-}swap}}(G_3, G_3')/\operatorname{Var}_n(G_3) + \beta_{\mathrm{bulk}}(G_3)/\operatorname{Var}_n(G_3) \ge \alpha h - O_{G_3}(h\delta_{\mathrm{coll}}(A) + h^2 K^{-1})$.
+  \end{itemize}
+\item[\textup{(c)}] \emph{(Exact $\{1, 2, 3, 4\}$ interior-mass perturbation of the $1$-swap conservation law and $r^2(R, R^2)$.)}
+  For any distribution supported on $\{1, 2, 3, 4\}$ with $\E[R] = 2$ and
+  interior mass $\delta_V := p_2 + p_3 \in [0, 1)$, one has
+  $\operatorname{Var}_n(R) = 2(1 - \delta_V)$,
+  $\E[R^3] = 22 - 14 p_2 - 16 p_3$, $\E[R^4] = 86 - 70 p_2 - 90 p_3$,
+  \[
+    1 - r^2(R, R^2)
+    \;=\; \frac{2\delta_V(1 - \delta_V)^2 - p_3^2}{(1 - \delta_V)\bigl(25 - 23 p_2 - 33 p_3 - 2\delta_V^2\bigr)}
+    \;=\; \frac{2}{25}\,\delta_V + O(\delta_V^2)
+  \]
+  (vanishing iff $R$ is supported on two points: $\{1, 4\}$ at $\delta_V = 0$
+  or $\{1, 3\}$ at $(p_2, p_3) = (0, \frac{1}{2})$; \texttt{[TR6]}), and the
+  $F(R) = R$ conservation law of Part~(a)(ii) becomes
+  \[
+    \overline{Z}(R)
+    \;=\; h(1 - \delta_V) + \frac{h\,\operatorname{Cov}_{\mathrm{1\text{-}swap}}(R, R')}{1 - \delta_V}
+          + \frac{\beta_{\mathrm{bulk}}(R) - \mathcal{E}_{\mathrm{coll}}(R)}{2(1 - \delta_V)}
+          + O_h(K^{-1}),
+  \]
+  quantifying directly how interior mass $\delta_V > 0$ reduces the $O(h)$
+  drift floor from $h$ to $h(1 - \delta_V)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a)(i), grouping the $\binom{K}{h}h(K-h) = \binom{K}{h-1}(K-h+1)(K-h)$
+ordered swap triples $(M, b, a)$ by their core $M_0 = M\setminus\{b\}$ yields
+$\E_{M_0}[T_F(M_0)] = (K-h+1)\mu_\pi(F)$,
+$\E_{M_0}[\sum_{a \notin M_0} F(R(\Sigma(M_0)+a))^2] = (K-h+1)\E_\pi[F^2]$,
+and $\E[F(R(\Sigma(M)))F(R(\Sigma(M')))] = \frac{\E_{M_0}[T_F^2]}{(K-h+1)(K-h)} - \frac{\E_\pi[F^2]}{K-h}$;
+subtracting $\mu_\pi(F)^2$ gives~(i). For~(a)(ii), Parseval yields
+$\operatorname{Var}_n(F)\overline{Z}(F) = \frac{1}{KN}\sum_u W_F(u)^2 = \frac{1}{KN}\sum_{M_0} W_F(\Sigma(M_0))^2 + \beta_{\mathrm{bulk}}(F) - \mathcal{E}_{\mathrm{coll}}(F)$,
+where $\mathcal{E}_{\mathrm{coll}}(F) := \frac{1}{KN}\sum_{u \in U}(R_{h-1,A}^{\mathrm{dist}}(u) - 1)W_F(u)^2$
+satisfies $0 \le \mathcal{E}_{\mathrm{coll}}(F) \le \frac{K^2 M_F^2}{KN}\binom{K}{h-1}\delta_{\mathrm{coll}}(A) = \frac{K}{K-h+1} h m_1 M_F^2 \delta_{\mathrm{coll}}(A)$
+since $|W_F(u)| \le K M_F$ and $\binom{K}{h-1} = \frac{h m_1 N}{K-h+1}$.
+Writing $W_F(\Sigma(M_0)) = S_F(M_0) + e_F(M_0)$ with
+$S_F(M_0) := \sum_{a \in A\setminus M_0}\widetilde{F}(\Sigma(M_0)+a) = (T_F(M_0) - \E_{M_0}[T_F]) + (K-h+1)\frac{\operatorname{Cov}_n(R,F)}{m_1}$
+and $|e_F(M_0)| = |\sum_{a \in M_0}\widetilde{F}(\Sigma(M_0)+a)| \le (h-1)M_F$,
+orthogonality of $T_F - \E_{M_0}[T_F]$ and constants gives
+$\frac{1}{KN}\sum_{M_0} S_F(M_0)^2 = \frac{h(K-h+1)}{K}\frac{\operatorname{Cov}_n(R,F)^2}{m_1} + \frac{h(K-h)}{K}m_1(\operatorname{Cov}_{\mathrm{1\text{-}swap}}(F,F') + \frac{\operatorname{Var}_\pi(F)}{K-h})$,
+while $|W_F(\Sigma(M_0))^2 - S_F(M_0)^2| \le 2 K h M_F^2$ bounds the edge term
+by $\frac{2 h^2 m_1 M_F^2}{K-h+1}$. For~(a)(iii), since
+$\E_{M_0}[S_G(M_0)] = (K-h+1)\frac{\operatorname{Cov}_n(R,G)}{m_1} = 0$, the
+same decomposition applied to the vector $(R - m_1, G)$ expresses
+$\mathbf{M}(R, G)$ as the sum of the two PSD matrices
+\[
+  \frac{1}{KN}\sum_{M_0}\binom{S_R - \E[S_R]}{S_G}\binom{S_R - \E[S_R]}{S_G}^T
+  \;+\;
+  \frac{1}{KN}\sum_{u \notin U}\binom{W_R(u)}{W_G(u)}\binom{W_R(u)}{W_G(u)}^T
+\]
+minus the collision and edge perturbations (\texttt{[TR4]}).
+
+For~(b), direct differentiation gives
+$\psi_q'''(x) = (q-1)(q-2)x^{q-4}(q x - 2(q-3))$ and
+$\psi_q^{(4)}(x) = (q-1)(q-2)(q-3)x^{q-5}(q x - 2(q-4))$. For $q \in (2, 3)$,
+$\psi_q^{(4)}(x) < 0$ and $\psi_q'''(x) > 0$ on all of $(0, \infty)$; for
+$q \in (3, 4]$, $\psi_q^{(4)}(x) > 0$ on $(0, \infty)$ and
+$q x - 2(q-3) \ge 6 - q \ge 2 > 0$ on $[1, 4]$ so $\psi_q'''(x) > 0$ on $[1, 4]$;
+for $q \in (1, 2)$, $\psi_q^{(4)}(x) > 0$ and $\psi_q'''(x) < 0$ on $(0, \infty)$.
+Applying Hermite cubic interpolation at $\{1, 4\}$ exactly as in the proof of
+Theorem~\ref{thm:bimodal_14_separation}{\rm(a)} (including strict sign at
+$x = 0$ by Rolle's theorem) proves all three sign-reversal windows and the
+explicit rational stability bounds at $q = \frac{5}{2}, \frac{7}{2}$ (where
+$x \mapsto |\psi_q^{(4)}(x)|$ is strictly decreasing on $(0, M]$, and the
+$x = 0$ margins $\frac{16}{27} > \frac{13}{128}$ and $\frac{104}{27} > \frac{75}{32}$
+dominate for all $M \ge 4$), as well as the exact $q = 4$ polynomial identity
+and the $65$-dps $\mathrm{Pois}(2)$ enclosures (\texttt{[TR5]}). Under
+$(\E[R], \E[R^2], \E[R^3]) = (2, 6, 22)$, $\alpha_3 = 5$ gives
+$G_3(R) = R^2 - 6 - 5(R-2) = (R-1)(R-4)$ and
+$\operatorname{Var}_n(R^2) = 50 + \E[(R-1)^2(R-4)^2] = \E[R^4] - 36 = 86 e^{3\Delta D_4} - 36$;
+the $O(h)$ slope lock and $1$-swap bound follow directly from
+$\det(\mathbf{M}(R, G_q)) \ge -o(1)$ and Part~(a)(ii) applied to $G_q$.
+Part~(c) is direct rational algebra from $p_1 = \frac{2}{3} - \frac{2}{3}p_2 - \frac{1}{3}p_3$
+and $p_4 = \frac{1}{3} - \frac{1}{3}p_2 - \frac{2}{3}p_3$ (\texttt{[TR6]}).
 \end{proof}
 
 \begin{proposition}[Sign-Modulation Bases, Exact Dyadic Dirichlet Profile, Multi-Radius Gram Permanent, and $1$-Swap Glauber Drift]
