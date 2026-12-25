@@ -5935,10 +5935,698 @@ multiset fails the indicator hypothesis, and its deduplicated size
 $2q+1$ at $q^2+q+1$ fails the parameter equation for $q>3$.
 No lower bound on its phase loss is inferred.
 
+\subsection{Local norms, binary lifts and a mixed parity test}\label{subsec:localnorm}
+
+We retain the prime parameter equation and write $D=D_*$.
+The binary and positive controls have quite different phase losses.
+
+\begin{proposition}[The two small positive controls]\label{prop:localphases}
+For the $53$-point group take
+\[
+ A=\{0,2,3,19,20,26,30,31,32,35,39,41,45,48\}.
+\]
+Then $\mu=196/53$, $G=E_{16}=\eta_{\rm II}=0$ and
+$(s_1,\ldots,s_7)=(1,13,13,13,0,13,0)$, where $s_j=|\{r_A=j\}|$.
+Its losses are
+\[
+ \mathcal D_k=2-\frac1{53}-
+ \frac{52\sqrt{21+2\sqrt{97}}}{\sqrt{53\cdot14\cdot39}},
+ \qquad \mathcal D_{\rm bin}=\frac{6266}{28227}.
+\]
+At both $53$ and $61$ there are real profiles with
+$\eta_{\rm II}=0$, $0<F<\sqrt7$, $1<r_F<7$ and
+$\mathcal D_{\rm bin}<C_{\rm PD}$.
+\end{proposition}
+\begin{proof}
+Direct counts give the binary assertions. The top fourteen positions
+of $h_1$ are exactly $A$, so their sum is
+$26(\sqrt{\alpha_+}+\sqrt{\alpha_-})/\sqrt{53}$ with
+$\alpha_\pm=(21\pm\sqrt{53})/2$.
+The optimal upper class for $h_2$ is $T=\{x:r_A(x)\in\{1,4,6\}\}$
+of size $27$. The verifier separates both cuts at their boundaries
+and checks all $52$ partition sizes by interval order statistics.
+Since $\widehat r_A=\widehat{\1_A}^{\,2}$, division by the squared
+moduli at nonzero frequencies gives
+\[
+ h_2=\frac{\sqrt{53}}{97}
+ \left(\frac{21}{2}(r_A-\mu)-\frac12\chi*r_A\right).
+\]
+The sums of $r_A$ and $\chi*r_A$ on $T$ are $131$ and $39$.
+Thus $\sum_T h_2=\sqrt{53}\cdot16302/5141$, giving the stated loss.
+
+Use the $53$ angles of Proposition~\ref{prop:gkphase} and the new
+$61$ angles in \path{local_norm61.json} with the same exact
+parametrization. The search at $61$ minimized the binary term on
+this fixed spectrum with $1550$ starts. Only the returned profile
+is certified. Entries except $p$, the optimal upper class size $t$
+and the last column are floors in millionths. Both minima of $F$
+are strictly positive.
+\[
+\begin{array}{r|rrrr|rrr|r}
+p&\min F&\max F&\min r&\max r&t&\mathcal D_k&\mathcal D_{\rm bin}&E_{16}\\\hline
+53&0&1747118&1000001&6426183&22&385813&116747&296\\
+61&0&1864949&1035389&6856363&26&373460&133366&380
+\end{array}
+\]
+The binary term alone falls below the ceiling in both cases.
+Neither sum $\mathcal J_{\rm PD}$ does. In particular this behavior
+persists where $g_{15}=16$.
+\end{proof}
+
+Use $R_S=S[X]/(X^p-1)$, $f^*(X)=f(X^{-1})$, identifying a vector
+with its coefficient polynomial. Write $\zeta=\exp(2\pi i/p)$,
+$K=\mathbb Q(\zeta)$, $K^+=\mathbb Q(\zeta+\zeta^{-1})$,
+$\alpha_\pm=(2k-7\pm\sqrt p)/2$ and $N=\alpha_+\alpha_-$.
+Here $D(\zeta^i)=\alpha_{\chi(i)}$ for $i\ne0$.
+
+\begin{lemma}[What a self-conjugate prime forces]\label{lem:localzero}
+Let $q\ne p$ divide $N$, with $d=\operatorname{ord}_p(q)$ even,
+$q\bmod p$ a square and $e=v_q(N)$ odd. Suppose
+$f f^*=D+U$ in $R_{\Z_q}$, with $U$ the polynomial of $u$.
+Fix a prime $\mathfrak Q$ over $q$. On exactly one of the two
+character classes $v_{\mathfrak Q}(D(\zeta^i))=e$, normalized by
+$v_{\mathfrak Q}(q)=1$. On this class
+\[
+ v_{\mathfrak Q}(U(\zeta^i))\in\{0,2,4,\ldots,e-1\}\cup\{e\}.
+\]
+For $e=1$ the only possibilities are zero and one. At every index
+of this class the reduction of $f$ vanishes exactly when $U$ vanishes
+modulo $\mathfrak Q$.
+\end{lemma}
+\begin{proof}
+The two values differ by a unit $\sqrt p$ and have product $N$.
+Inversion is the Frobenius power $q^{d/2}$ on the roots, so the
+valuation of the product is twice that of $f$. Subtracting terms
+of unequal valuations proves the claim, including a zero product.
+The forced zeros form a union of $q$-orbits. If the whole class
+vanishes, the reduction of $f$ lies in the cyclic quadratic-residue
+code with that defining class. A partial set of forced zeros defines
+a larger code, with no full-code distance bound implied.
+\end{proof}
+
+For any $a\ne\pm b$ in $\F_p^\times$ the minimal nonzero error
+\[
+ U=X^b+X^{-b}-X^a-X^{-a}
+   =(X^b-X^a)(1-X^{-a-b})
+\]
+is a unit at every nontrivial root modulo every $q\ne p$.
+Consequently the forced zero set above is empty. In fact, taking
+$a=1,b=2$ handles both classes whenever $d>4$ under the lemma's
+hypotheses. The reduced $D$-value is in $\F_q$ by Frobenius
+invariance, and $X^2(U+D(\zeta^i))$ then gives a monic quartic
+which cannot vanish at a root of degree $d$. This argument works
+simultaneously for the odd-valuation self-conjugate primes in
+the following table. The second column lists $(q,d)$, all with $e=1$.
+\[
+\begin{array}{r|l}
+673 &(2,48),(3,168),(317,336)\\
+881 &(317,220)\\
+1153&(3,576),(281,192)\\
+1993&(2,996),(3,498),(997,996)\\
+2393&(2,598),(3617,598)\\
+3121&(2,156)
+\end{array}
+\]
+The list is empty at $17,53,61,233,701$. At $673$ the quartic
+example is not a pure exchange. We next give a pure exchange
+satisfying even the local norm conditions at primes outside this table.
+
+\begin{theorem}[Cost four at every local norm test]\label{thm:localall}
+For the three rows below take $B=D+X^b+X^{-b}-X-X^{-1}$.
+The error has cost four and $e_\delta(B)=0$ off zero. For every
+rational prime $\ell$ there exists $f_\ell\in R_{\Z_\ell}$ with
+\[
+ f_\ell(1)=k,\qquad f_\ell f_\ell^*=B .
+\]
+There is also a solution over $\mathbb Q$. The last two columns
+give the decimal length and first twelve digits of the prime
+$P=N_{K^+/\mathbb Q}(B(\zeta))$.
+\[
+\begin{array}{rrr|rr}
+ p& k& b&\text{digits}&\text{leading digits}\\\hline
+61&15&2&31&909155645226\\
+233&29&82&161&577053869016\\
+673&49&22&551&746075620280
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Each $b$ is a nonsquare. The exchange preserves $\{3,4\}$, and
+every conjugate is positive since $\alpha_->4$.
+Here are details for reproducing the integer norm calculation.
+Put $n=(p-1)/2$, $U=B-D$ and $v_j=U^j$ in $R_\Z$.
+For $T_{i,j}=\operatorname{Tr}_{K^+/\mathbb Q}
+(D(\zeta)^iU(\zeta)^j)$ the initial values and recurrence are
+\[
+\begin{aligned}
+ 2T_{0,j}&=p[v_j]_0-\1_{j=0},\\
+ 2T_{1,j}&=p\langle D,v_j\rangle-k^2\1_{j=0},\\
+ T_{i+2,j}&=(2k-7)T_{i+1,j}-NT_{i,j}.
+\end{aligned}
+\]
+The first two follow by summing over all nontrivial roots and
+pairing inverses. The third follows from the quadratic equation
+for $D(\zeta)$. Newton's identities applied to the power sums
+$\sum_{j=0}^m\binom mjT_{m-j,j}$, $1\le m\le n$, give $P$.
+The verifier proves primality by a Lucas certificate for the first
+row and the integer primality proof in FLINT \cite{flintnorm} for the other two.
+In all rows $P\equiv1\bmod p$.
+
+At $\ell\ne p$, the group ring splits into its augmentation factor
+and unramified factors indexed by Frobenius orbits. Set the
+augmentation to $k$. On two factors exchanged by inversion choose
+one component to be $1$ and the other to be the required component
+of $B$. On a fixed nontrivial factor inversion is the nonidentity
+involution of an unramified quadratic extension of its fixed ring.
+Here $B$ is a unit, since only $P$ can divide its real norm and
+$P$ splits completely. Every fixed unit is a norm. Indeed the norm
+is onto on residue-field units by cyclicity, and at step $j\ge1$
+multiplying a lift by $1+\ell^j x$ corrects the next digit by
+$x+\bar x$, a surjective residue-field trace even at $2$.
+
+At $\ell=p$ the group ring is complete local with maximal ideal
+$(p,X-1)$. The square root of $B$ congruent to $k$ in the residue
+field exists uniquely by Hensel's lemma since $p\nmid2k$.
+It is fixed by inversion and has augmentation $k$.
+Finally the norm form of $K/K^+$ represents $B(\zeta)$ locally
+everywhere, including at the real places by positivity. The
+Hasse--Minkowski representation theorem
+\cite[Theorem~6.2]{SPforms} over $K^+$ therefore supplies a
+field element of norm $B(\zeta)$. Combining this element with
+augmentation $k$ gives the rational solution.
+\end{proof}
+
+In particular at $673$ the pure exchange with $b=22$ kills no
+frequency in either class modulo $2,3,317$. Indeed the shifted
+polynomial $X^{22}(U+D(\zeta^i))$ has degree $44$ after reduction,
+below all three residue degrees, and $U$ itself is a unit there.
+Thus neither a forced QR zero nor a forced consecutive run of
+zeros for a BCH bound survives.
+
+The local factors give one solution modulo every positive integer
+by the Chinese remainder theorem, with no binary restriction.
+The distinction is substantial. If $f$ is integral with the same
+augmentation and autocorrelation then
+$\sum_x(f_x^2-f_x)=B_0-k=0$ forces every coefficient to be zero
+or one. In fact an integral solution in $K$ already suffices.
+For $\gamma\in\Z[\zeta]$ with $\gamma\bar\gamma=B(\zeta)$,
+reduce modulo $1-\zeta$ to get $\gamma\equiv\pm k\bmod(1-\zeta)$.
+Choose the sign and add an integer multiple of $\sum_{i=0}^{p-1}X^i$
+to a polynomial representative to obtain augmentation $k$.
+The autocorrelation is then correct at every root.
+
+Moreover there is at most one such binary orbit up to translations
+and reflection in each row. Indeed the norm in $K^+$ is prime and
+splits completely in $K$, so $(\gamma)$ must be one of two
+conjugate primes above $(B(\zeta))$. After conjugating if necessary,
+the ratio of two solutions is a unit with all conjugates of modulus
+one. Kronecker's theorem gives $\pm\zeta^j$ and reduction at
+$1-\zeta$ excludes the minus sign. The global integral question
+at $233$ and $673$ is settled for these profiles in
+Theorem~\ref{thm:traceex}.
+
+The scalar range tests also admit formal profiles. For $p=61,233,673$
+respectively take the following $(s_1,\ldots,s_7)$:
+\[
+ (0,18,15,12,0,16,0),\quad
+ (0,105,28,26,1,73,0),\quad
+ (0,350,48,46,1,228,0).
+\]
+They have $\sum_{j\ {\rm odd}}s_j=k$, the required
+first two moments $\sum j s_j=k^2$, $\sum j^2s_j=\sum B_h^2$,
+and satisfy both the range identity and the locked budget with
+$e_\delta=0$. They do not provide a common factor realizing the
+sum and difference profiles.
+
+\begin{proposition}[Failure of a binary lift, even without the range]
+\label{prop:binarylocal}
+For the $61$ row of Theorem~\ref{thm:localall},
+\[
+ \min_{\substack{|A|=15\\\delta_A\equiv B\bmod 2}}
+              \|\delta_A-B\|_2^2=48 .
+\]
+In particular $B$ has no integral factor of augmentation $15$.
+This is a statement about the specified exchange, not the minimum
+over exchanges.
+\end{proposition}
+\begin{proof}
+Since $2$ has order $60$ modulo $61$,
+$R_{\F_2}\simeq\F_2\times\F_{2^{60}}$, with involution
+$x\mapsto x^{2^{30}}$ on the second factor.
+Both components of $B$ are units. The first is odd and the second
+is nonzero by the odd real norm. A starting factor is
+$f_0=B^{2^{59}}$, since $B=B^*$ and the square of $f_0$ is $B$.
+All others form its coset under the norm-one group of order
+$n=2^{30}+1=5^2\cdot13\cdot41\cdot61\cdot1321$.
+The verifier checks that $a=(1+X+X^3)^{2^{30}-1}$ has this order
+by testing the prime divisors of $n$. Translations are the unique
+subgroup of order $61$. Enumerating $f_0a^j$ for
+$0\le j<n/61=17\,602\,325$ therefore takes one representative
+per translation class. Exactly $2180$ have Hamming weight $15$.
+For each, the unique coefficientwise binary lift is evaluated by
+integer intersections with all its shifts. The least cost relative
+to $B$ is $48$.
+\end{proof}
+
+\begin{theorem}[A mixed parity inequality without an affine hypothesis]
+\label{thm:mixedparity}
+Write $Y=2A$, $W=\{x:r_A(x)\equiv0,1\bmod 4\}$ and let
+$M_A(h)$ be the parity of
+\[
+ |Y\cap(W+h)|+|W\cap(Y+h)|.
+\]
+In range, $W=S_1\cup S_4\cup S_5$ and $|W|\le4k-3$.
+Put $c=(k-4+\1_{\chi(2)=-1})\bmod 2$ and
+$S=\{h:u(h)\text{ is odd}\}$. For $G=G(A)$, even without the range,
+\[
+ \mathcal P(A):=\left|\sum_{h\ne0}\chi(h)^{1-c}(-1)^{M_A(h)}\right|
+ \le |S|\sqrt p+G^2+3G,\qquad
+ G\ge\frac{\mathcal P(A)}{3\sqrt p}.
+\]
+For $c=1$, including $233$ and $673$, this measures ordinary parity
+imbalance. In either case $\mathcal P(A)\ge\epsilon p$ implies
+$G\ge\epsilon\sqrt p/3$.
+\end{theorem}
+\begin{proof}
+Write $v^{(2)}(h)=v(h/2)$ and
+$M(v)=(v*v-v^{(2)})/2\bmod 2$, an integer expression before
+reduction since squaring modulo two doubles the indices.
+We first claim $M_A=M(\delta_A)$. Indeed
+$r_A=\1_Y+2L'$ with $L'\equiv\1-\1_W\bmod 2$.
+Expand $r_A*r_A^-$ modulo four, where $v^-(h)=v(-h)$.
+The left side is $\delta_A*\delta_A$ and
+$\1_Y*\1_Y^-=\delta_A^{(2)}$. The two constant cross terms
+cancel modulo two after division by two, proving the claim.
+The bound on $|W|$ follows from Theorem~\ref{thm:identity} and
+the $k$ odd positions.
+
+Let $Q=\1_{QR_p}$, $J=\1_{\F_p}$ and $\delta_0$ be the point mass.
+Using $D=(k-3)\delta_0+3J+Q$ and
+$Q*Q=(p-1)(J+\delta_0)/4-Q$ shows that $M(D)$ off zero is
+a constant plus $cQ$ modulo two. In particular
+\[
+ M_A=M(D)+D*u+M(u)\pmod 2.
+\]
+For $H=\operatorname{supp}u$ the set $E=H\cup(H+H)$ has size
+at most $G+G(G+1)/2$. Outside $E$ the last term vanishes and
+$D*u=Q*u$ since $\sum u=0$. As $|S|$ is even, for $h\ne0$
+outside $E$ the signed summand defining $\mathcal P$ is, up to
+one common sign,
+\[
+ \chi\left(h\prod_{s\in S}(h-s)\right).
+\]
+The polynomial is squarefree since $0\notin S$. The multiplicative
+Weil bound \cite[Theorem~5.41]{LNfinite} gives $|S|\sqrt p$
+for the complete sum, also valid for the linear case. Restoring
+exceptional positions costs at most $2|E|$. For $G\le\sqrt p$
+use $|S|\le G$ and $p\ge 13$ to obtain $3G\sqrt p$.
+For larger $G$ the trivial bound suffices.
+\end{proof}
+
+\begin{corollary}[All nonzero shifts]\label{cor:parityshifts}
+Let $t=|S|+c$ in Theorem~\ref{thm:mixedparity}. If $0<t<p$, then
+for every $j\ne0$,
+\[
+ \left|\sum_h(-1)^{M_A(h)+M_A(h+j)}\right|
+ \le (2t-1)\sqrt p+t+2G^2+6G+4.
+\]
+In particular when $c=1$ any sequence with $G=o(k)$ has all these
+correlations $o(p)$ uniformly. A correlation of size at least
+$\epsilon p$ for some nonzero shift forces $G=\Omega_\epsilon(k)$
+in this case.
+\end{corollary}
+\begin{proof}
+Off $E\cup\{0\}$ the sign $(-1)^{M_A(h)}$ agrees up to a constant
+with the character of the monic polynomial with root set $S$,
+adjoining zero if $c=1$. Its product with its translate has a
+nonempty set of simple roots, since a proper nonempty subset of
+$\F_p$ has no nonzero additive period. Removing the double roots
+changes the character sum by at most $t$. Apply the same Weil bound
+to the remaining polynomial and charge at most $4(|E|+1)$ for the
+two exceptional sets. Use $t\le G+1$ and $p\asymp k^2$ for the
+consequences. If $t=p$, then already $G\ge p-1$.
+\end{proof}
+
+\begin{remark}[Scope and remaining obstruction]
+The inequality requires no affine overlap and no range for the
+residue-class definition of $W$. Its linear consequence requires
+a positive fractional imbalance. No such imbalance is proved for
+minimizers. In fact applying $M$ to the three formal profiles $B$
+gives weights $28,120,336$ and respective weighted imbalances
+$\mathcal P=0,8,0$.
+The binary control at $53$ has weight $26$ and zero imbalance.
+The character estimate uses the spatial Paley target, so it gives
+no analogous conclusion for N. The unit calculation for $U$ alone
+is independent of the target, whereas the prime norms concern II.
+Neither the local obstruction nor the parity test yields an
+unconditional growing floor. The ten witness checks include the
+two composite $133$ cases. The same parameter and primality
+exclusions as in Section~\ref{subsec:gk} apply to $401$, Baer
+(including two cosets), twin primes, projective examples and Double
+Singer. The mixed counting identity itself is checked on all ten
+and the $17,53,61$ controls.
+\end{remark}
+
+\subsection{Mixed parity data and a global integral obstruction}\label{subsec:globaltrace}
+
+\paragraph{Two statistics of the same word.}
+Write $m$ for the modulus, $w=|W|$, and report the integer numerators
+\[
+ b=m\Delta_{\rm bal}=|m-1-2|\operatorname{supp}M_A||,\qquad
+ l=m\Delta_{\rm corr}=\max_{j\ne0}
+ \left|\sum_h(-1)^{M_A(h)+M_A(h+j)}\right|.
+\]
+The zero position is included in the correlation. We use the ten
+witnesses in verifier order, followed by the free (F) and range (R)
+minimizers or penalized (P) samples of Section~\ref{subsec:gk}.
+The two $53$ entries coincide. All six large samples violate the range.
+The last four columns give order statistics $512,973$ out of $1024$
+independent-pair controls with the same $(m,k,w)$, drawing $Y,W$
+separately and uniformly by rejection. The generator is Python's
+\texttt{Random} seeded by $2^{32}m+2^{16}k+w$, using only random bits.
+These are reproducible sample statistics.
+\[
+\begin{array}{c|rrr|rr|rr|rr}
+ &m&k&w&b&l&b_{50}&b_{95}&l_{50}&l_{95}\\\hline
+1&65&14&22&8&21&8&24&25&35\\
+2&103&18&52&34&19&10&30&35&47\\
+3&151&26&26&50&23&10&34&43&59\\
+4&171&25&39&50&99&14&38&47&63\\
+5&185&26&60&184&185&12&36&49&65\\
+6&127&22&40&6&25&10&30&39&51\\
+7&133&22&10&24&21&12&32&41&53\\
+8&139&22&42&42&43&10&30&41&55\\
+9&103&19&46&6&35&10&30&35&45\\
+10&133&22&42&12&31&12&32&41&53\\\hline
+{\rm F}&17&8&9&16&17&4&12&9&13\\
+{\rm R}&17&8&9&0&15&4&12&9&13\\
+{\rm F,R}&53&14&14&0&3&8&20&21&31\\
+{\rm F}&61&15&16&60&61&8&20&23&33\\
+{\rm R}&61&15&24&8&25&8&20&23&33\\
+{\rm F}&233&29&145&4&55&16&44&57&75\\
+{\rm P}&233&29&85&8&55&12&40&57&73\\
+{\rm F}&673&49&281&112&89&24&68&111&137\\
+{\rm P}&673&49&197&0&65&24&72&113&137\\
+{\rm F}&701&50&330&20&81&24&72&113&141\\
+{\rm P}&701&50&276&60&83&24&72&115&141
+\end{array}
+\]
+For $w>4k-3$ we additionally use $4k-3$ in the controls, keeping
+the actual residue-class word for $A$. The four columns then read
+$(16,40,57,73)$ at $233$, $(24,68,111,139)$ at $673$ and
+$(24,76,115,145)$ at $701$.
+
+The two statistics are simultaneously at or below the respective
+sample $95$th percentiles for five of the ten witnesses and the
+range minimizers at $53,61$. At $185$ the word vanishes.
+For the three formal $B$ of Theorem~\ref{thm:localall}, the pairs
+$(b,l)$ are $(4,21),(8,45),(0,99)$. At $61$ the weighted
+$\mathcal P$ vanishes despite $b=4$. At $233,673,701$ one has
+$c=1$ in Theorem~\ref{thm:mixedparity}, including the nonsquare
+doubling case $701$.
+
+In fact whenever $G=0$ and $c=1$, one has $(b,l)=(0,3)$.
+Off zero the sign is $\pm\chi$ by Theorem~\ref{thm:mixedparity}.
+Restoring the sign $1$ at zero gives correlation $-1\pm2\chi(j)$
+by the quadratic character sum and $\chi(-1)=1$. The admissible
+$53$ example realizes this exactly. Thus balance and small
+correlations are compatible with the range at finite size.
+The data give no uniform bias hypothesis for a linear bound.
+
+\begin{lemma}[A trace obstruction to an integral norm]\label{lem:traceaux}
+Let $p$ be an odd prime, $K=\mathbb Q(\zeta_p)$, and
+$\beta\in\mathcal O_{K^+}$ totally positive of prime absolute
+norm $P$ from $K^+$. Choose $H\le\F_p^\times$ of odd order $h$,
+$d=(p-1)/h$, $E=K^H$, and $\nu=N_{K/E}\beta$.
+Suppose $x,z\in\mathcal O_E$ satisfy
+\[
+ x\bar x=\nu z,\qquad T=\operatorname{Tr}_{E/\mathbb Q}z>0.
+\]
+If $\beta=\alpha\bar\alpha$ with $\alpha\in\mathcal O_K$, then
+some integer $0\le s\le\sqrt{dT}$, written $s=dq+r$, $0\le r<d$,
+satisfies
+\[
+ n=\frac{T+hs^2}{p}\in\Z,\qquad
+ n\equiv s\bmod 2,\qquad n\ge dq^2+(2q+1)r .
+\]
+\end{lemma}
+\begin{proof}
+The element $\gamma=N_{K/E}\alpha$ has
+$\gamma\bar\gamma=\nu$ and absolute norm $P$ by transitivity.
+Thus $(\gamma)$ is prime, so $\gamma$ divides either $x$ or
+$\bar x$. In either case $z=y\bar y$ for an integral $y\in E$.
+The sums $\theta_C=\sum_{i\in C}\zeta_p^i$ over cosets of $H$
+form an integral basis of $E$. Indeed $\zeta_p,\ldots,\zeta_p^{p-1}$
+form an integral basis of $K$ permuted by $H$, and the invariant
+vectors have constant coefficients on each coset.
+Writing $y=\sum_C v_C\theta_C$ and $s=|\sum_C v_C|$ yields
+\[
+ T=p\sum_C v_C^2-hs^2
+\]
+by taking the trace in $K$ and dividing by $h$. Cauchy gives
+$T\ge s^2/d$. Squares preserve parity, and the minimum sum of
+squares at fixed sum occurs when entries differ by at most one,
+by transferring a unit from the largest to the smallest.
+\end{proof}
+
+\begin{theorem}[Prime-norm exchanges]\label{thm:traceex}
+Let $(p,k)$ be $(61,15)$, $(233,29)$ or $(673,49)$.
+If $G(A)=4$, then the real norm
+$N_{K^+/\mathbb Q}(\delta_A(\zeta_p))$ is composite.
+In particular none of the three profiles of Theorem~\ref{thm:localall}
+admits an integral cyclotomic factor, even without the range.
+\end{theorem}
+\begin{proof}
+By integrality, even symmetry and mass zero the only possible
+profiles are
+\[
+ B=D-X^a-X^{-a}+X^b+X^{-b},\qquad a\ne\pm b,\quad ab\ne0 .
+\]
+Multiplying indices by squares preserves $D$ and conjugates the
+cyclotomic value. Normalize $a$ to $1$ or the least positive
+nonsquare and take $1\le b\le (p-1)/2$. This is a change of
+coordinates valid for every set. Each conjugate of $\beta=B(\zeta_p)$
+is at least $\alpha_- -4>1$. Their average in $K^+$ is $k-7/2$
+by the trace formula, so $1<P\le(k-3)^{(p-1)/2}$ by AM--GM.
+
+The table counts normalized profiles and gives details for the
+specific rows of Theorem~\ref{thm:localall}, all with $a=1$.
+The last column is the least nonnegative $s$ solving
+$hs^2\equiv-T\bmod p$.
+\[
+\begin{array}{r|rr|rrrrr}
+p&\#B&\#\{P\text{ prime}\}& b & d & h & T & s_{\min}\\\hline
+61 &58&12&2&20&3&74&4\\
+233&230&6&82&8&29&92&81\\
+673&670&7&22&32&21&1490&124
+\end{array}
+\]
+At $61$ the only possible $s$ gives $n=2<4$.
+At $233$ one has $s_{\min}^2>dT$. At $673$ only $124$ lies in
+range and $n=482<484$. Thus all three are obstructed.
+
+For completeness, the verifier computes every $P$ by multiplying
+$B(u^i)$ for $1\le i\le(p-1)/2$ modulo successive primes
+$\ell\equiv1\bmod p$, with $u$ of order $p$ modulo $\ell$.
+This evaluates the norm since $B=B^*$. Chinese remaindering
+stops once the modulus exceeds the bound above. A failed base-two
+Fermat test proves compositeness. All survivors have primality proofs.
+For each of the $25$ survivors the file \path{global_trace.json}
+supplies $d,T$ and the vectors of $x,z$ in the period basis ordered
+by least coset member. The verifier multiplies in $\Z[X]/(X^p-1)$,
+checking that $x\bar x-\nu z$ has constant coefficients, hence
+vanishes at $\zeta_p$. It checks $T=-\sum_C z_C$ and excludes
+every $s$ in Lemma~\ref{lem:traceaux}. This proves the claim
+since an indicator would give $\alpha=\1_A(\zeta_p)$.
+In fact all $25$ profiles admit the local and rational solutions of
+Theorem~\ref{thm:localall}. Its factorization argument applies
+unchanged since $P\equiv1\bmod p$, $B=B^*$, $B(1)=k^2$ and
+$\beta$ is totally positive. Only the three designated rows here
+are required to have $e_\delta=0$.
+\end{proof}
+
+The trace lemma uses neither the range nor the Paley target.
+It applies to any integral real cyclotomic profile satisfying its
+hypotheses. Arbitrary signs in N need not give such a profile.
+The finite enumeration uses II and the prime parameter equation.
+The exclusions at the end of Section~\ref{subsec:gk} cover all ten
+witnesses, $401$, Baer including two cosets, twin primes, the
+projective examples and Double Singer. The exact free controls
+at $17,53,61$ have cost zero. Composite norms at cost four remain
+outside the conclusion, so this gives no unconditional growing floor.
+
+\begin{corollary}[Separation by the full parity word]\label{cor:wordsep}
+At $61,233,673$ the minimum Hamming distance between distinct
+cost-four exchange words $M(B)$ is exactly four. For any of the
+$25$ excluded profiles in Theorem~\ref{thm:traceex}, including
+their square dilates, one has
+\[
+ d_{\rm Ham}(M_A,M(B))<4
+ \quad\Longrightarrow\quad
+ G(A)\ge
+ \begin{cases}
+ 8 & p=61,233,\\
+ 16 & p=673 .
+ \end{cases}
+\]
+No range condition is needed.
+\end{corollary}
+\begin{proof}
+More generally take two symmetric profiles $D+u,D+v$ of the
+prescribed mass and diagonal, with integer errors of costs $G,F$.
+Let $t$ count positions where the errors differ modulo two and
+let $l$ be the distance of their words. If $t>0$, then
+\[
+ p-2l\le (t-1)\sqrt p+G^2+3G+F^2+3F .                 \tag{*}
+\]
+Indeed outside the union of the two exceptional sets in the proof
+of Theorem~\ref{thm:mixedparity}, the product of signs equals
+$\chi(\prod_{s}(x-s))$ over those $t$ positions. This also holds
+at zero by the convolution expansion, since the common $M(D)$
+cancels. The polynomial is squarefree, and the Weil bound plus
+twice the size of the union proves $(*)$.
+
+If $t=0$, write $u-v=2w$. The same expansion now gives
+$M(D+u)-M(D+v)=w^{(2)}\bmod2$. The weight is a multiple of
+four since $w$ is even under reflection, vanishes at zero and
+sums to zero on a half-system. Hence $l<4$ forces $u=v\bmod4$.
+
+Take $F=4$. At $233$ for $G\le4$, and at $673$ for $G\le12$,
+the right side of $(*)$ with $t\le G+4$ is less than $p-8$.
+Thus $l<4$ implies congruence modulo four. Each nonzero change
+from $v$ then costs at least $3^2$ at each of two opposite
+positions, impossible within these budgets. At $61$ direct
+enumeration of the $30\cdot29$ words gives minimum distance
+four and minimum distance $22$ from $M(D)$. At all three moduli
+reversing the exchange gives distance four by the $t=0$ formula.
+Apply Theorem~\ref{thm:traceex} and $4\mid G(A)$ to finish.
+\end{proof}
+
+There is a conditional linear consequence of $(*)$ for general
+prime parameters. Suppose $B=D+v$ is a cost-four exchange with
+off-diagonal entries in $\{3,4\}$ and no integral factor.
+If $e_\delta(A)<8$ and $d_{\rm Ham}(M_A,M(B))\le(1/2-\epsilon)p$
+for fixed $\epsilon>0$, then $G(A)=\Omega_\epsilon(k)$ as
+$k\to\infty$. Indeed, equal parity of the two profiles would
+force equality. Any nonzero even change preserving the mass
+and symmetry affects at least four positions, each contributing
+at least two to $e_\delta$. Hence $t>0$ and $(*)$ gives
+$2\epsilon p\le(G+3)\sqrt p+G^2+3G+28$. Neither proximity to
+such a word nor the small excess follows from the range budget
+alone in this argument.
+
+\paragraph{Heuristic search for small coupled loss.}
+A separate search used $480$ starts per modulus, mixing perturbed
+controls, random phases, sign changes and restarts near the best
+points, with the objective $\mathcal J_{\rm PD}$ itself. We retained
+the spectrum of II and rounded angles to multiples of $10^{-13}$
+radians. For the two resulting profiles the verifier encloses
+$0<F<\sqrt7$, $1<r_F<7$ and the displayed quantities by interval
+arithmetic. The identity $\eta_{\rm II}=0$ follows from the exact
+parametrization. Entries except $p,t$ and the last column are floors
+in millionths. Here $t$ is the size of the optimal upper class.
+\[
+\begin{array}{r|rrrr|r|rrr|r}
+p&\min F&\max F&\min r_F&\max r_F&t&
+\mathcal D_k&\mathcal D_{\rm bin}&\mathcal J_{\rm PD}&E_{16}\\\hline
+53&0&1658511&1197004&6604974&27&255271&151755&407027&207\\
+61&0&1867046&1000000&6797811&28&295229&166160&461389&528
+\end{array}
+\]
+The strict inequalities are checked before flooring.
+The best values found in the $480$ starts per modulus are search
+diagnostics. For the two retained points the certified intervals are
+\[
+ 0.407027<\mathcal J_{\rm PD}(F_{53})<0.407028,\qquad
+ 0.461389<\mathcal J_{\rm PD}(F_{61})<0.461390,
+\]
+where the functional is evaluated on the phases of each profile
+at its prescribed $k$. Only the right endpoints give certified
+upper bounds on the respective infima. Neither search establishes
+global optimality or rules out a point below $C_{\rm PD}$.
+
+\paragraph{Certified bounds for fixed cuts.}
+Proposition~\ref{prop:fourcuts} uses the selected sets $S,T$.
+Its proof is independent of the number of starts and of any
+optimality claim for the returned phases.
+
+\begin{proposition}[Phase loss for four fixed pairs of cuts]\label{prop:fourcuts}
+For each of the four profiles below, fix its maximizing top-$k$ set
+$S$ for $h_1$ and its optimal upper class $T$ for $h_2$.
+For every phase vector retaining these two optimal cuts,
+$\mathcal J_{\rm PD}>L$, and if $\mathcal D_{\rm bin}\le C_{\rm PD}$
+then $\mathcal D_k>R$, with
+\[
+\begin{array}{c|rr|rr}
+\text{source}&p&|T|&L&R\\\hline
+\text{Proposition~\ref{prop:localphases}}&53&22&0.193&0.271\\
+\text{Proposition~\ref{prop:localphases}}&61&26&0.201&0.258\\
+\text{direct search}&53&27&0.158&0.170\\
+\text{direct search}&61&28&0.240&0.262
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+Write $f=(p-1)/p$ and $\langle v\rangle=p^{-1}\sum_{\xi\ne0}v_\xi$.
+With the negative exponential for the forward transform put
+\[
+ a=\sqrt{\frac p{k(p-k)}}\,\widehat{\1_S},\qquad
+ b=\sqrt{\frac p{t(p-t)}}\,\widehat{\1_T}.
+\]
+The two top sums give
+\[
+ 1+f-\mathcal D_k=2\langle\Re(\bar a\omega)\rangle,\qquad
+ \sqrt{f-\mathcal D_{\rm bin}}=\langle\Re(\bar b\omega^2)\rangle .
+\]
+The sign of the square root follows from the upper cut of a
+mean-zero signal. Consequently
+\[
+ \mathcal J_{\rm PD}\ge
+ 1+2f-2\langle|a|\rangle-\langle|b|\rangle^2 .
+\]
+This first bound even permits independent translations and unit
+dilations of the two cuts, since it depends only on the two
+magnitude sums. To retain the common phase define
+\[
+ U_\xi=\max_{\theta\in\mathbb R}
+ 2\Re(\bar a_\xi e^{i\theta}+\bar b_\xi e^{2i\theta}).
+\]
+If $\mathcal D_{\rm bin}\le C_{\rm PD}$, addition gives
+\[
+ \mathcal D_k\ge1+f+2\sqrt{f-C_{\rm PD}}-\langle U\rangle .
+\]
+To certify $U_\xi$ from above use the largest value on the $256$
+equally spaced angles plus
+$(\pi/256)^2(|a_\xi|+4|b_\xi|)$. This follows by Taylor expansion
+at a maximizer, where the derivative vanishes. The verifier
+separates both cuts by interval comparison, checks all binary
+partition sizes and evaluates both bounds with outward rounding.
+\end{proof}
+
+The cut inequalities use no positivity, range or spectral target.
+They also apply to N for the indicated cuts. A point below the
+ceiling would have to change the cuts in a way that evades the
+magnitude bound. These estimates neither impose a universal
+$E_{16}$ penalty nor bound the infimum over all cuts.
+
 \section{Reproducibility}\label{sec:repro}
 
 The verification suite (zero \texttt{float64} in all certified bounds) comprises:
 \begin{itemize}
+\item \path{verify_global_trace.py} and \path{global_trace.json}
+certify Section~\ref{subsec:globaltrace} with the same integer
+backend as \path{verify_local_norm.py}. Invoke the new verifier
+with \texttt{python -B}. It also
+reads \path{gk.json} and \path{local_norm61.json}. The integer
+norm, trace and parity checks and the 50-digit phase enclosures
+are independent of the searches.
+\item \path{verify_local_norm.py} checks Section~\ref{subsec:localnorm}
+with \path{gk.json} and \path{local_norm61.json}. Run
+\texttt{python -B verify\_local\_norm.py} with SymPy's
+\texttt{ZZ} backed by \texttt{python-flint} (tested with 0.9.0,
+FLINT 3.6.0). Norm reconstruction uses Python integers. The two
+large primality proofs use \texttt{is\_prime} on integers of more
+than 256 bits. Phase enclosures use 50-digit intervals.
 \item \path{verify_gk.py} and \path{gk.json} certify Section~\ref{subsec:gk} with integer counts, rational inequalities and 50-digit intervals. Run \texttt{python -B verify\_gk.py} with \texttt{g++} on the path. The script builds \path{enumerate_gk61.cpp} in a temporary directory.
 \item \path{verify_controls.py} and \path{control_profiles.json} certify Sections~\ref{subsec:controls} and~\ref{subsec:parity_window} with integer counts, exact algebra and 50-digit intervals.
 \item \path{verify_island_bounds.py} checks the rational inequalities of Sections~\ref{subsec:physical_island} and~\ref{subsec:rank_weights}, the finite atom iteration and the witness tests.
@@ -5984,6 +6672,19 @@ arXiv:2607.06167 (2026).
 C.~S\'andor and Q.-H.~Yang,
 \emph{A lower bound of Ruzsa's number related to the Erd\H{o}s--Tur\'an conjecture},
 Acta Arith.\ \textbf{180} (2017), no.~2, 161--169.
+
+\bibitem{LNfinite}
+R.~Lidl and H.~Niederreiter,
+\emph{Finite Fields}, 2nd ed., Cambridge University Press, 1997.
+
+\bibitem{SPforms}
+R.~Schulze-Pillot,
+\emph{Lecture Notes on Quadratic Forms and their Arithmetic},
+\url{https://www.math.uni-sb.de/~ag-schulze/rsp_lecturenotes_quadraticforms.pdf}.
+
+\bibitem{flintnorm}
+The FLINT team, \emph{FLINT documentation}, integer primality testing,
+\url{https://flintlib.org/doc/fmpz/index.html}.
 
 \end{thebibliography}
 
