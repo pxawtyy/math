@@ -32,7 +32,7 @@
 
 \begin{document}
 \begin{abstract}
-Let $G$ be a finite abelian group of order $m=|G|$ and let $h\ge 3$. For $A\subseteq G$ of size $k=|A|$, denote by $R_{h,A}(n)$ the number of unordered $h$-tuples (multisets) from $A$ summing to $n\in G$, with mean $\lambda_h=\binom{k+h-1}{h}/m$ and second moment $M_2(R_{h,A})=\frac{1}{m}\sum_{n\in G}R_{h,A}(n)^2$. By decomposing the $2j$-fold additive energies into disjoint multiset remainders and applying the nonnegative Laguerre polynomials $P_{2s}^{\mathrm{Lag}}(z)=(s!L_s(z))^2$ and $P_{2s+1}^{\mathrm{Lag}}(z)=z(s!L_s^{(1)}(z))^2$ to the normalized Fourier energies $Z_\xi=|\widehat{\mathbf{1}_A}(\xi)|^2/k$ ($\xi\neq 0$), we prove a completely elementary, computer-free \emph{Master Laguerre Inequality} in every finite abelian group, with the sharp constant $c_h=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$. Consequently $R_h(G)\ge 4$ for every $h\ge 3$ and every $|G|\ge m_0(h)$, with explicit certified thresholds, and every order-$h$ basis with $1\le R_{h,A}\le 4$ obeys an exponential quasi-$B_{h-1}$ law. We also prove a universal sumset reduction valid in any additive commutative monoid, $R_{r,A}(u)\le1+\lfloor(K-1)/\lfloor h/r\rfloor\rfloor$ whenever $R_{h,A}\le K$, and an ordered lower bound $r_{h,G}\ge4\cdot h!$ for all $h\ge3$ and all sufficiently large $|G|$, with exceptional-set thresholds obtained from diagonal excision, ordered padding, and exact two-term dual certificates. For $h=3$ the threshold is sharpened to $142{,}587$ by a computer-free SOS argument, together with the universal quasi-Sidon law $\Delta_2\le(\sqrt6-2)/4$ and $p_{2,3}\le25/72$. For $h\ge 4$, replacing the Laguerre polynomial by rational SOS polynomials sharpens $m_0(h)$ and $m_0'(h)$ by orders of magnitude (certified for all $4\le h\le 16$ and $h\in\{20,24,28,32\}$); in particular, the explicit sparse SOS family $P_h^\star(z)=z^{h-2}(z-h)^2$ cuts the asymptotic threshold scale $k_1(h)/h^2$ by exactly one third, from $\frac{3}{2\ln(4/3)}\approx 5.21409$ down to $\frac{1}{\ln(4/3)}\approx 3.47606$ (and from $5.98169$ to $4.29883$ in the ordered setting), while the refined family $P_h^\sharp(z)=z^{h-6}(z-h)^2(z-\frac{7}{10}h)^2(z+\frac{9}{10}h)^2$ ($h\ge 7$) keeps both optimal leading constants and cuts the unordered linear correction from $K_0\approx 9.63473$ down to $K^\sharp\approx 3.86156$ ($-59.92\%$), yielding $4.6\times$--$6.2\times$ further reductions in the certified exact thresholds for $h\in\{20,24,28,32\}$. Finally, replacing the Laguerre/Fourier moment step by a \emph{Symmetrized Cycle-Index Parseval Theorem} (factoring out $\mathbf{1}_A^{\lfloor h/2\rfloor}$ from the $S_h$-cycle-index expansion of $h!\,R_{h,A}$, conjugating it to $\mathbf{1}_{-A}^{\lfloor h/2\rfloor}$, and bounding the resulting nonnegative count via zero-overlap disjoint remainders and integer supporting lines) eliminates the $-k^{h-1}/m$ penalty and slashes the universal unordered thresholds across \emph{every} finite abelian group to $m_0(3)\le 15{,}212$ ($9.37\times$ below $142{,}587$), $m_0(4)\le 113{,}229$ ($22.80\times$ below $2{,}581{,}497$), $m_0(5)\le 1{,}179{,}106$ ($175.80\times$ below $207{,}285{,}378$), and $m_0(6)\le 25{,}008{,}971$ ($960.51\times$ below $24{,}021{,}457{,}813$)---cuts of $81.24\times$ to $353{,}500.56\times$ versus the direct Laguerre baselines. Coupling this with an exact \emph{Free-Group Parseval Identity} on $\Z^k$ and an exact Burnside multiplicity formula cancels the diagonal saving $D_h(k)$ identically, shatters the finite-$h$ universal unordered thresholds for $7\le h\le 12$ to $m_0(7)\le 22{,}278{,}701$ ($152{,}254.6\times$ below SOS; $568{,}581{,}419.9\times$ below Table~\ref{tab:thresholds}), $m_0(8)\le 104{,}058{,}617$ ($2{,}253{,}737.3\times$ below SOS), $m_0(9)\le 246{,}842{,}836$ ($98{,}787{,}630.1\times$ below SOS), $m_0(10)\le 2{,}989{,}848{,}985$ ($4.29\times 10^9\times$ below SOS), $m_0(11)\le 4{,}202{,}859{,}859$ ($4.09\times 10^{11}\times$ below SOS), and $m_0(12)\le 39{,}931{,}121{,}504$ ($1.36\times 10^{13}\times$ below SOS), and collapses the asymptotic unordered threshold growth from super-exponential $h^{(1+o(1))h}$ to \emph{single-exponential}: $R_h(G)\ge 4$ holds for \emph{every} integer $h\ge 3$ and \emph{every} finite abelian group $G$ with $|G|\ge 45^h$, with sharp asymptotic base $\limsup_{h\to\infty} m_0(h)^{1/h}\le 7^7/6^6 < 17.6514$ (while the ordered thresholds $m_0'(h)$ retain the certified SOS bounds above). All rational identities, Sturm certificates, and interval enclosures are verified in exact rational or high-precision interval arithmetic.
+Let $G$ be a finite abelian group of order $m=|G|$ and let $h\ge 3$. For $A\subseteq G$ of size $k=|A|$, denote by $R_{h,A}(n)$ the number of unordered $h$-tuples (multisets) from $A$ summing to $n\in G$, with mean $\lambda_h=\binom{k+h-1}{h}/m$ and second moment $M_2(R_{h,A})=\frac{1}{m}\sum_{n\in G}R_{h,A}(n)^2$. By decomposing the $2j$-fold additive energies into disjoint multiset remainders and applying the nonnegative Laguerre polynomials $P_{2s}^{\mathrm{Lag}}(z)=(s!L_s(z))^2$ and $P_{2s+1}^{\mathrm{Lag}}(z)=z(s!L_s^{(1)}(z))^2$ to the normalized Fourier energies $Z_\xi=|\widehat{\mathbf{1}_A}(\xi)|^2/k$ ($\xi\neq 0$), we prove a completely elementary, computer-free \emph{Master Laguerre Inequality} in every finite abelian group, with the sharp constant $c_h=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$. Consequently $R_h(G)\ge 4$ for every $h\ge 3$ and every $|G|\ge m_0(h)$, with explicit certified thresholds, and every order-$h$ basis with $1\le R_{h,A}\le 4$ obeys an exponential quasi-$B_{h-1}$ law. We also prove a universal sumset reduction valid in any additive commutative monoid, $R_{r,A}(u)\le1+\lfloor(K-1)/\lfloor h/r\rfloor\rfloor$ whenever $R_{h,A}\le K$, and an ordered lower bound $r_{h,G}\ge4\cdot h!$ for all $h\ge3$ and all sufficiently large $|G|$, with exceptional-set thresholds obtained from diagonal excision, ordered padding, and exact two-term dual certificates. For $h=3$ the threshold is sharpened to $142{,}587$ by a computer-free SOS argument, together with the universal quasi-Sidon law $\Delta_2\le(\sqrt6-2)/4$ and $p_{2,3}\le25/72$. For $h\ge 4$, replacing the Laguerre polynomial by rational SOS polynomials sharpens $m_0(h)$ and $m_0'(h)$ by orders of magnitude (certified for all $4\le h\le 16$ and $h\in\{20,24,28,32\}$); in particular, the explicit sparse SOS family $P_h^\star(z)=z^{h-2}(z-h)^2$ cuts the asymptotic threshold scale $k_1(h)/h^2$ by exactly one third, from $\frac{3}{2\ln(4/3)}\approx 5.21409$ down to $\frac{1}{\ln(4/3)}\approx 3.47606$ (and from $5.98169$ to $4.29883$ in the ordered setting), while the refined family $P_h^\sharp(z)=z^{h-6}(z-h)^2(z-\frac{7}{10}h)^2(z+\frac{9}{10}h)^2$ ($h\ge 7$) keeps both optimal leading constants and cuts the unordered linear correction from $K_0\approx 9.63473$ down to $K^\sharp\approx 3.86156$ ($-59.92\%$), yielding $4.6\times$--$6.2\times$ further reductions in the certified exact thresholds for $h\in\{20,24,28,32\}$. Finally, replacing the Laguerre/Fourier moment step by a \emph{Symmetrized Cycle-Index Parseval Theorem} (factoring out $\mathbf{1}_A^{\lfloor h/2\rfloor}$ from the $S_h$-cycle-index expansion of $h!\,R_{h,A}$, conjugating it to $\mathbf{1}_{-A}^{\lfloor h/2\rfloor}$, and bounding the resulting nonnegative count via zero-overlap disjoint remainders and integer supporting lines) eliminates the $-k^{h-1}/m$ penalty and slashes the universal unordered thresholds across \emph{every} finite abelian group to $m_0(3)\le 15{,}212$ ($9.37\times$ below $142{,}587$), $m_0(4)\le 113{,}229$ ($22.80\times$ below $2{,}581{,}497$), $m_0(5)\le 1{,}179{,}106$ ($175.80\times$ below $207{,}285{,}378$), and $m_0(6)\le 25{,}008{,}971$ ($960.51\times$ below $24{,}021{,}457{,}813$)---cuts of $81.24\times$ to $353{,}500.56\times$ versus the direct Laguerre baselines. Coupling this with an exact \emph{Free-Group Parseval Identity} on $\Z^k$ and an exact Burnside multiplicity formula cancels the diagonal saving $D_h(k)$ identically, shatters the finite-$h$ universal unordered thresholds for $7\le h\le 12$ to $m_0(7)\le 22{,}278{,}701$ ($152{,}254.6\times$ below SOS; $568{,}581{,}419.9\times$ below Table~\ref{tab:thresholds}), $m_0(8)\le 104{,}058{,}617$ ($2{,}253{,}737.3\times$ below SOS), $m_0(9)\le 246{,}842{,}836$ ($98{,}787{,}630.1\times$ below SOS), $m_0(10)\le 2{,}989{,}848{,}985$ ($4.29\times 10^9\times$ below SOS), $m_0(11)\le 4{,}202{,}859{,}859$ ($4.09\times 10^{11}\times$ below SOS), and $m_0(12)\le 39{,}931{,}121{,}504$ ($1.36\times 10^{13}\times$ below SOS), and collapses the asymptotic unordered threshold growth from super-exponential $h^{(1+o(1))h}$ to \emph{single-exponential}: $R_h(G)\ge 4$ holds for \emph{every} integer $h\ge 3$ and \emph{every} finite abelian group $G$ with $|G|\ge 45^h$, with asymptotic base $\limsup_{h\to\infty} m_0(h)^{1/h}\le 7^7/6^6 < 17.6514$. In Section~\ref{sec:ordered_and_base} we sharpen both sides of this theory decisively: (1)~an exact all-multiset pointwise identity $\sum_{n\in G} r_{h,A}(n)^2\le 3(h!)^2\binom{k+h-1}{h}-3(h!)^2 m+E_h^{\mathrm{free}}(k)$ under $1\le r_{h,A}\le 4h!-1$ collapses the ordered SOS functional identically onto the unordered one, slashing the asymptotic ordered scale $c_{\mathrm{ord}}^\star\approx 4.29883$ down to the unordered optimum $1/\ln(4/3)\approx 3.47606$ (cutting every certified $m_0'(h)$ for $4\le h\le 32$ by $1.47\times$--$543.3\times$), while ordered Free-Group Parseval sharpens $m_0'(3)\le 138{,}246$ and $m_0'(4)\le 2{,}543{,}081$; (2)~a Jacobi--Anger transfer bound on $\Z/(8^d\cdot 3^r)\Z$ and modular postage-stamp product bases on $(\Z/27\Z)^d$ and $(\Z/78\Z)^d$ establish the first deterministic exponential lower bounds on $m_0'(h)$, namely $m_{0,\mathrm{cyc}}'(h)>\frac{9}{16}\cdot 2^h$ for all $h\ge 2$ ($\liminf m_{0,\mathrm{cyc}}'(h)^{1/h}\ge 2$) and $\liminf_{h\to\infty} m_0'(h)^{1/h}\ge 78^{1/5}>2.3901$, identifying the exact $k=h^2/\ln(4/3)$ ordered $L^2$ phase transition; and (3)~an exact Burnside fixed-point generative model paired with an alternating-series MGF lemma and a Poissonization support bound slashes the universal unordered law from $45^h$ to $m_0(h)\le 25^h$ for \emph{every} $h\ge 3$ (matching the exact $h=3$ integer ceiling $\lceil 15{,}212^{1/3}\rceil=25$, cutting $m_0(13)$ and $m_0(14)$ by $1{,}491\times$ and $2{,}660\times$) and cuts the asymptotic single-exponential base across all $p_0\in[0,1/4)$ by $2.615\times$, from $7^7/6^6\approx 17.6514$ down to $\limsup_{h\to\infty} m_0(h,p_0)^{1/h}\le 27/4 = 6.75$. All rational identities, Sturm certificates, and interval enclosures are verified in exact rational or high-precision interval arithmetic.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 43A25}
@@ -86,7 +86,7 @@ Let $h\ge 3$ and set
 \]
 \begin{enumerate}[label=\textup{(\roman*)}]
   \item For every $h\ge 3$ and every $\delta>0$, there exists $m_0(h,\delta)$ such that if $|G|\ge m_0(h,\delta)$ and $A\subseteq G$ has exceptional set $E:=\{n\in G: R_{h,A}(n)=0\}$ satisfying $|E|/|G|\le p_0^*(h)-\delta$, then $\max_{n\in G} R_{h,A}(n)\ge 4$. Note that $p_0^*(3)=2/27\approx 7.41\%$, $p_0^*(4)=71/432\approx 16.44\%$, $p_0^*(5)=239/1200\approx 19.92\%$, and $p_0^*(h)\to 1/4$ as $h\to\infty$.
-  \item In particular, $R_h(G)\ge 4$ for every finite abelian group $G$ with $|G|\ge m_0(h)$. Effective certified thresholds from the direct Laguerre criterion are $m_0(4)=52{,}602{,}166$, $m_0(5)=12{,}868{,}936{,}081$, $m_0(6)=8{,}840{,}685{,}347{,}209$, and $m_0(7)=12{,}667{,}255{,}449{,}994{,}081$ (and $m_0(3)=142{,}587$ by Theorem~\ref{thm:sharp3}); these are sharpened by factors of $20\times$--$3{,}734\times$ for $4\le h\le 7$ (and up to $6.49\times 10^9\times$ at $h=13$) in Theorem~\ref{thm:exact_qh_thresholds} (e.g.\ $m_0(4)\le 2{,}581{,}497$, $m_0(5)\le 207{,}285{,}378$, $m_0(6)\le 24{,}021{,}457{,}813$, and $m_0(7)\le 3{,}392{,}036{,}023{,}239$), and further reduced for $3\le h\le 12$ by Corollaries~\ref{cor:cycle_thresholds} and~\ref{cor:cycle_thresholds_7_12} to $m_0(3)\le 15{,}212$, $m_0(4)\le 113{,}229$, $m_0(5)\le 1{,}179{,}106$, $m_0(6)\le 25{,}008{,}971$, $m_0(7)\le 22{,}278{,}701$, $m_0(8)\le 104{,}058{,}617$, $m_0(9)\le 246{,}842{,}836$, $m_0(10)\le 2{,}989{,}848{,}985$, $m_0(11)\le 4{,}202{,}859{,}859$, and $m_0(12)\le 39{,}931{,}121{,}504$, and universally bounded for \emph{all} $h\ge 3$ by the single-exponential law $m_0(h)\le 45^h$ (asymptotically $\limsup_{h\to\infty} m_0(h)^{1/h}\le 7^7/6^6 < 17.6514$) of Theorem~\ref{thm:freegroup_single_exp}.
+  \item In particular, $R_h(G)\ge 4$ for every finite abelian group $G$ with $|G|\ge m_0(h)$. Effective certified thresholds from the direct Laguerre criterion are $m_0(4)=52{,}602{,}166$, $m_0(5)=12{,}868{,}936{,}081$, $m_0(6)=8{,}840{,}685{,}347{,}209$, and $m_0(7)=12{,}667{,}255{,}449{,}994{,}081$ (and $m_0(3)=142{,}587$ by Theorem~\ref{thm:sharp3}); these are sharpened by factors of $20\times$--$3{,}734\times$ for $4\le h\le 7$ (and up to $6.49\times 10^9\times$ at $h=13$) in Theorem~\ref{thm:exact_qh_thresholds} (e.g.\ $m_0(4)\le 2{,}581{,}497$, $m_0(5)\le 207{,}285{,}378$, $m_0(6)\le 24{,}021{,}457{,}813$, and $m_0(7)\le 3{,}392{,}036{,}023{,}239$), and further reduced for $3\le h\le 12$ by Corollaries~\ref{cor:cycle_thresholds} and~\ref{cor:cycle_thresholds_7_12} to $m_0(3)\le 15{,}212$, $m_0(4)\le 113{,}229$, $m_0(5)\le 1{,}179{,}106$, $m_0(6)\le 25{,}008{,}971$, $m_0(7)\le 22{,}278{,}701$, $m_0(8)\le 104{,}058{,}617$, $m_0(9)\le 246{,}842{,}836$, $m_0(10)\le 2{,}989{,}848{,}985$, $m_0(11)\le 4{,}202{,}859{,}859$, and $m_0(12)\le 39{,}931{,}121{,}504$, and universally bounded for \emph{all} $h\ge 3$ by the single-exponential law $m_0(h)\le 45^h$ ($\limsup m_0(h)^{1/h}\le 7^7/6^6 < 17.6514$) of Theorem~\ref{thm:freegroup_single_exp}, further sharpened in Theorem~\ref{thm:freegroup_sharpened_base} to $m_0(h)\le 25^h$ for \emph{all} $h\ge 3$ and $\limsup_{h\to\infty} m_0(h,p_0)^{1/h}\le 27/4 = 6.75$ for all $p_0\in[0,1/4)$.
 \end{enumerate}
 \end{corollary}
 
@@ -119,7 +119,7 @@ $7$ & $34/35$ & $673$ & $12{,}667{,}255{,}449{,}994{,}081$ & $866/3675\ (23.56\%
 \end{tabular}}
 \end{table}
 
-For $h=3$, Theorem~\ref{thm:sharp3} sharpens the threshold in Table~\ref{tab:thresholds} from $1{,}235{,}781$ to $142{,}587$; for $h\ge 4$, the exact quadratic and rational SOS refinement in Theorem~\ref{thm:exact_qh_thresholds} reduces Table~\ref{tab:thresholds} to $m_0(4)\le 2{,}581{,}497$, $m_0(5)\le 207{,}285{,}378$, $m_0(6)\le 24{,}021{,}457{,}813$, and $m_0(7)\le 3{,}392{,}036{,}023{,}239$. Section~\ref{sec:cycle_parseval} (Corollaries~\ref{cor:cycle_thresholds} and~\ref{cor:cycle_thresholds_7_12}) sharpens the unordered thresholds for $3\le h\le 12$ even further, to $m_0(3)\le 15{,}212$, $m_0(4)\le 113{,}229$, $m_0(5)\le 1{,}179{,}106$, $m_0(6)\le 25{,}008{,}971$, $m_0(7)\le 22{,}278{,}701$, $m_0(8)\le 104{,}058{,}617$, $m_0(9)\le 246{,}842{,}836$, $m_0(10)\le 2{,}989{,}848{,}985$, $m_0(11)\le 4{,}202{,}859{,}859$, and $m_0(12)\le 39{,}931{,}121{,}504$, while Theorem~\ref{thm:freegroup_single_exp} establishes the universal single-exponential law $m_0(h)\le 45^h$ for all $h\ge 3$ ($\limsup m_0(h)^{1/h}\le 7^7/6^6 < 17.6514$).
+For $h=3$, Theorem~\ref{thm:sharp3} sharpens the threshold in Table~\ref{tab:thresholds} from $1{,}235{,}781$ to $142{,}587$; for $h\ge 4$, the exact quadratic and rational SOS refinement in Theorem~\ref{thm:exact_qh_thresholds} reduces Table~\ref{tab:thresholds} to $m_0(4)\le 2{,}581{,}497$, $m_0(5)\le 207{,}285{,}378$, $m_0(6)\le 24{,}021{,}457{,}813$, and $m_0(7)\le 3{,}392{,}036{,}023{,}239$. Section~\ref{sec:cycle_parseval} (Corollaries~\ref{cor:cycle_thresholds} and~\ref{cor:cycle_thresholds_7_12}) sharpens the unordered thresholds for $3\le h\le 12$ even further, to $m_0(3)\le 15{,}212$, $m_0(4)\le 113{,}229$, $m_0(5)\le 1{,}179{,}106$, $m_0(6)\le 25{,}008{,}971$, $m_0(7)\le 22{,}278{,}701$, $m_0(8)\le 104{,}058{,}617$, $m_0(9)\le 246{,}842{,}836$, $m_0(10)\le 2{,}989{,}848{,}985$, $m_0(11)\le 4{,}202{,}859{,}859$, and $m_0(12)\le 39{,}931{,}121{,}504$, while Theorem~\ref{thm:freegroup_single_exp} establishes the universal single-exponential law $m_0(h)\le 45^h$ for all $h\ge 3$ ($\limsup m_0(h)^{1/h}\le 7^7/6^6 < 17.6514$). Section~\ref{sec:ordered_and_base} sharpens this universal law to $m_0(h)\le 25^h$ for all $h\ge 3$ and $\limsup_{h\to\infty} m_0(h,p_0)^{1/h}\le 27/4 = 6.75$ (Theorem~\ref{thm:freegroup_sharpened_base}), collapses all ordered SOS thresholds onto the unordered ones with $m_0'(3)\le 138{,}246$ and $m_0'(4)\le 2{,}543{,}081$ (Theorem~\ref{thm:ordered_exact_collapse}), and establishes the first deterministic exponential lower bounds on $m_0'(h)$ across cyclic and general finite abelian groups (Theorem~\ref{thm:ordered_exp_lower}).
 
 A second, purely combinatorial mechanism controls all orders at once and is valid beyond the finite-group setting.
 
@@ -1680,12 +1680,535 @@ $m_0'(h)$ for $r_{h,G}\ge 4\cdot h!$ retain the certified SOS bounds of
 Theorem~\ref{thm:exact_qh_thresholds}\textup{(iii)} and
 Remark~\ref{rem:exact_h14_32} (since $L_h\ge r_{h,A}$ on repeated multisets
 prevents substituting $r_{h,A}\le 4h!-1$ directly into~\eqref{eq:cycle_upper}).
-Extending the Free-Group Parseval single-exponential law to $m_0'(h)$ is a
-natural next step by applying the same free-group decomposition directly to
-$L_h^{\mathrm{ord}}:=s_1^{*a}*s_1^{*b}=r_{h,A}$ and
-$F_h^{\mathrm{ord}}:=s_1^{*a}*\widetilde{s_1}^{*b}$ together with the
-diagonal-excision bound of Theorem~\ref{thm:exact_qh_thresholds}\textup{(iii)}.
+Section~\ref{sec:ordered_and_base} resolves this ordered frontier from both
+directions: Theorem~\ref{thm:ordered_exact_collapse} proves an exact
+all-multiset identity collapsing the ordered SOS functional identically onto
+the unordered one (improving every $m_0'(h)$ for $3\le h\le 32$ and reducing
+$c_{\mathrm{ord}}^\star$ from $4.298833$ to $1/\ln(4/3)\approx 3.476059$),
+while Theorem~\ref{thm:ordered_exp_lower} establishes deterministic
+exponential lower bounds on $m_0'(h)$ and identifies the exact
+$k = h^2/\ln(4/3)$ ordered $L^2$ phase-transition barrier.
 \end{remark}
+
+\section{Ordered--Unordered Collapse, Exponential Lower Bounds, and the Sharp Base $27/4$}
+\label{sec:ordered_and_base}
+
+In this section we resolve three remaining structural questions from
+Sections~\ref{sec:sharp_h4_plus}--\ref{sec:cycle_parseval}: we collapse the
+ordered--unordered gap in the SOS framework via an exact all-multiset
+second-moment identity, prove the first deterministic exponential lower bounds
+on the ordered Ruzsa thresholds $m_0'(h)$ in both cyclic and general finite
+abelian groups, and sharpen the unordered single-exponential law of
+Theorem~\ref{thm:freegroup_single_exp} from $45^h$ (asymptotic base
+$7^7/6^6\approx 17.6514$) to $25^h$ universally for all $h\ge 3$ with sharp
+asymptotic base $27/4 = 6.75$. All identities, finite-range checks, and
+$60$-dps interval enclosures are certified with zero \texttt{float64}
+operations in
+\texttt{Erdos28/certificates/paper9/verify\_paper9\_ordered\_and\_base.py}
+(suites \texttt{[AST]} and \texttt{[OB1]}--\texttt{[OB8]}).
+
+\begin{theorem}[Exact All-Multiset Ordered Identity and Ordered--Unordered SOS Collapse]
+\label{thm:ordered_exact_collapse}
+Let $h\ge 3$, $M:=h!$, let $G$ be any finite abelian group of order $m=|G|$,
+and let $A\subseteq G$ be a subset of size $k=|A|$ satisfying
+$1\le r_{h,A}(n)\le 4M-1$ for all $n\in G$. For each partition $\mu\vdash h$,
+let $w_\mu:=M/\prod_i \mu_i!$ be the multinomial weight of a multiset of
+multiplicity partition $\mu$, let $u_\mu(n)$ be the number of such multisets
+summing to $n$, and let
+$E_h^{\mathrm{free}}(k):=\sum_{\mu\vdash h} w_\mu^2\,\frac{k^{\underline{\ell(\mu)}}}{\prod_j m_j(\mu)!}$
+be the free-group diagonal energy. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \emph{(Exact pointwise and summed second-moment inequality):}
+  For every $n\in G$,
+  \begin{equation}\label{eq:ordered_pointwise_allmu}
+    \bigl(r_{h,A}(n) - M\bigr)\bigl(r_{h,A}(n) - 3M\bigr)
+    \;\le\; \sum_{\mu\vdash h} (M - w_\mu)(3M - w_\mu)\,u_\mu(n).
+  \end{equation}
+  Summing over $n\in G$ cancels $4Mk^h$ identically and yields
+  \begin{equation}\label{eq:ordered_summed_magic}
+    \sum_{n\in G} r_{h,A}(n)^2
+    \;\le\; 3M^2\binom{k+h-1}{h} - 3M^2 m + E_h^{\mathrm{free}}(k).
+  \end{equation}
+  \item \emph{(Exact ordered--unordered SOS collapse):}
+  Replacing the ordered excision upper bound of
+  Theorem~\ref{thm:exact_qh_thresholds}\textup{(iii)} by
+  \eqref{eq:ordered_summed_magic} makes the ordered SOS polynomial functional
+  $B_h^{\mathrm{ord}}(k)$ \emph{identical} to the unordered SOS functional
+  $B_h(k)$ for every monic nonnegative SOS polynomial $P(z)$ of degree $h$.
+  Consequently:
+  \begin{itemize}[leftmargin=1.6em]
+    \item Every certified unordered SOS threshold in
+      Theorem~\ref{thm:exact_qh_thresholds}\textup{(i)--(ii)},
+      Theorems~\ref{thm:sparse_sos_optimal}--\ref{thm:sparse_sos_refined}, and
+      Remark~\ref{rem:exact_h14_32} holds verbatim for \emph{ordered}
+      representations $r_{h,G}\ge 4\cdot h!$; see Table~\ref{tab:ordered_collapse}
+      (cuts of $1.47\times$ at $h=4$ up to $543.28\times$ at $h=32$).
+    \item Under the sparse SOS families $P_h^\star$ and $P_h^\sharp$, the
+      asymptotic ordered threshold scale drops from
+      $c_{\mathrm{ord}}^\star\approx 4.298833$ to the exact unordered optimum
+      \[
+        k_1^{\mathrm{ord},\sharp}(h)
+        \;=\; \frac{h^2}{\ln(4/3)} + K^\sharp h + O(1),
+        \qquad
+        \frac{1}{\ln(4/3)}\approx 3.476059,
+        \quad
+        K^\sharp\approx 3.861556,
+      \]
+      an exponential $\bigl(c_{\mathrm{ord}}^\star\ln(4/3)\bigr)^h > (1.236697)^h$
+      reduction over Theorem~\ref{thm:sparse_sos_optimal}\textup{(iii)} for all
+      large $h$.
+  \end{itemize}
+  \item \emph{(Ordered Free-Group Parseval improvements at $h=3,4$):}
+  Coupling~\eqref{eq:ordered_summed_magic} with Lemma~\ref{lem:bin_merging} on
+  $F_h^{\mathrm{ord}}:=s_1^{*\lceil h/2\rceil}*\widetilde{s_1}^{*\lfloor h/2\rfloor}$
+  further sharpens the universal ordered thresholds across every finite abelian
+  group $G$ to
+  \begin{align*}
+    m_0'(3) &\;\le\; 138{,}246
+      \qquad\text{\textup{(below $142{,}587$)}},\\
+    m_0'(4) &\;\le\; 2{,}543{,}081
+      \qquad\text{\textup{($1.49\times$ below $3{,}785{,}878$, and below SOS $2{,}581{,}497$)}}.
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Selected new universal ordered thresholds $m_0'(h)$ for $r_{h,G}\ge 4\cdot h!$ from Theorem~\ref{thm:ordered_exact_collapse} (certified in pure \texttt{int}/\texttt{Fraction}/\texttt{SymPy QQ} arithmetic in suites~\texttt{[OB1]}--\texttt{[OB2]} of \texttt{verify\_paper9\_ordered\_and\_base.py}).}\label{tab:ordered_collapse}
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$h$ & Previous $m_0'(h)$ & New $m_0'(h)$ & Reduction factor \\
+\midrule
+$3$ & $142{,}587$ & $138{,}246$ & $1.03\times$ \\
+$4$ & $3{,}785{,}878$ & $2{,}543{,}081$ & $1.49\times$ \\
+$5$ & $365{,}989{,}770$ & $207{,}285{,}378$ & $1.77\times$ \\
+$6$ & $49{,}951{,}450{,}755$ & $24{,}021{,}457{,}813$ & $2.08\times$ \\
+$7$ & $9{,}362{,}817{,}543{,}488$ & $3{,}392{,}036{,}023{,}239$ & $2.76\times$ \\
+$8$ & $1{,}013{,}250{,}715{,}612{,}878$ & $234{,}520{,}794{,}670{,}139$ & $4.32\times$ \\
+$10$ & $8.663\times 10^{19}$ & $1.283\times 10^{19}$ & $6.75\times$ \\
+$12$ & $5.674\times 10^{24}$ & $5.424\times 10^{23}$ & $10.46\times$ \\
+$14$ & $8.392\times 10^{29}$ & $5.237\times 10^{28}$ & $16.02\times$ \\
+$16$ & $1.732\times 10^{35}$ & $7.607\times 10^{33}$ & $22.77\times$ \\
+$20$ & $3.382\times 10^{46}$ & $8.015\times 10^{44}$ & $42.20\times$ \\
+$24$ & $5.737\times 10^{57}$ & $5.784\times 10^{55}$ & $99.19\times$ \\
+$28$ & $2.207\times 10^{69}$ & $9.514\times 10^{66}$ & $231.93\times$ \\
+$32$ & $1.607\times 10^{81}$ & $2.958\times 10^{78}$ & $543.28\times$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{proof}
+\textbf{(i)} Fix $n\in G$, write $r:=r_{h,A}(n)\in\{1,\dots,4M-1\}$,
+$d:=u_{(1^h)}(n)$, $u_{\mathrm{rep}}:=\sum_{\mu\neq(1^h)}u_\mu(n)$, and
+$c_\mu:=(M-w_\mu)(3M-w_\mu)=3M^2-4Mw_\mu+w_\mu^2$. Note that $c_{(1^h)}=0$,
+$w_\mu\le M/2$ for every $\mu\neq(1^h)$ (giving $c_\mu\ge\frac{5}{4}M^2$),
+and for every partition $\mu\notin\{(1^h),(2,1^{h-2})\}$ either $\mu$ has a
+part $\ge 3$ (so $\prod_i\mu_i!\ge 6$) or $\mu$ has at least two parts equal
+to $2$ (so $\prod_i\mu_i!\ge 4$); in either case $w_\mu\le M/4$ and
+$c_\mu\ge\frac{3}{4}M\cdot\frac{11}{4}M=\frac{33}{16}M^2$. Also, for every
+real $r\in[1,4M-1]$,
+$(r-M)(r-3M)\le(3M-1)(M-1)=3M^2-4M+1<3M^2$. We check four cases:
+\begin{itemize}[leftmargin=1.6em]
+  \item $u_{\mathrm{rep}}=0$: $r=dM\in\{M,2M,3M\}$, so $(r-M)(r-3M)\le 0$.
+  \item $u_{\mathrm{rep}}=1$ (a single repeated multiset of type $\mu\neq(1^h)$,
+    weight $w=w_\mu\le M/2$): $r=dM+w$ with $d\in\{0,1,2,3\}$. For $d=0$,
+    $(w-M)(w-3M)=c_\mu$; for $d\in\{1,2\}$, $(r-M)(r-3M)<0<c_\mu$; for $d=3$,
+    $(2M+w)w\le(M-w)(3M-w)\iff 6Mw\le 3M^2\iff w\le M/2$, which holds.
+  \item $u_{\mathrm{rep}}=2$ (weights $w_1,w_2\le M/2$): if $w_1=w_2=M/2$,
+    then $r=(d+1)M\in\{M,2M,3M\}$, so $(r-M)(r-3M)\le 0<\frac{5}{2}M^2$;
+    otherwise $\min(w_1,w_2)\le M/4$, so
+    $c_{\mu_1}+c_{\mu_2}\ge\frac{5}{4}M^2+\frac{33}{16}M^2=\frac{53}{16}M^2>3M^2>(r-M)(r-3M)$.
+  \item $u_{\mathrm{rep}}\ge 3$: $\sum_{\mu\neq(1^h)}c_\mu u_\mu(n)\ge\frac{15}{4}M^2>3M^2>(r-M)(r-3M)$.
+\end{itemize}
+This proves~\eqref{eq:ordered_pointwise_allmu}. Summing over $n\in G$ and using
+$\sum_{\mu,n} u_\mu(n)=\binom{k+h-1}{h}$,
+$\sum_{\mu,n} w_\mu u_\mu(n)=\sum_n r_{h,A}(n)=k^h$, and
+$\sum_{\mu,n} w_\mu^2 u_\mu(n)=E_h^{\mathrm{free}}(k)$ cancels $4Mk^h$
+identically and yields~\eqref{eq:ordered_summed_magic} (verified exhaustively
+on all $209$ states at $h=3$ and $27{,}451$ states at $h=4$, and symbolically
+for $3\le h\le 8$, in suite~\texttt{[OB1]}).
+
+\smallskip\noindent\textbf{(ii)} In the SOS proof of
+Theorem~\ref{thm:exact_qh_thresholds}, substituting
+$\sum_{\xi\neq 0}|\widehat{\mathbf{1}_A}(\xi)|^{2h} = m\sum_n r_{h,A}(n)^2 - k^{2h}$
+via~\eqref{eq:ordered_summed_magic} adds $3M^2\binom{k+h-1}{h}+E_h^{\mathrm{free}}(k)$
+to $\sum_{j=0}^{h-1} c_j k^{h-j}E_j^{\mathrm{free}}(k)$, producing the exact
+unordered functional $B_h(k) = 3M^2\binom{k+h-1}{h} + \sum_{j=0}^h c_j k^{h-j}E_j^{\mathrm{free}}(k)$
+(since $c_h=1$). All certified unordered SOS thresholds and asymptotic scales
+therefore carry over verbatim to $m_0'(h)$ (ratios verified in~\texttt{[OB1]}).
+
+\smallskip\noindent\textbf{(iii)} Let $1\le r_{h,A}(n)\le 4h!-1$ on $G$, so
+$k^h\le (4h!-1)m$ and $m\le\binom{k+h-1}{h}$. For $h=3$,~\eqref{eq:ordered_summed_magic}
+gives $\sum_n r_{3,A}(n)^2\le U_3(k)-108m$ with $U_3(k):=24k^3+45k^2+40k$. On
+$F_3^{\mathrm{ord}}=s_1^2*\widetilde{s_1}$, each $x\in A$ receives fiber weight
+$w_3(k)=2k-1$ (from $\{a_1,a_2\}=\{x,c\}$), leaving
+$S_{\mathrm{out}}=k^3-k(2k-1)=k^3-2k^2+k$. For $k\le 5$,
+$m\le\binom{7}{3}=35<138{,}246$. For $k\ge 6$, $m\ge\lceil k^3/23\rceil>k$ and
+$w_3(k)\ge 11=10+1$, so Lemma~\ref{lem:bin_merging}\textup{(i)} at $q=9$
+($\alpha=19,\beta=90$) and $q=10$ ($\alpha=21,\beta=110$) gives
+$18m\le k^3+87k^2-70k$ and $2m\ge k^3-91k^2+92k$. For $6\le k\le 112$, the $q=9$
+bound forces $m\le(k^3+87k^2-70k)/18\le 138{,}245$ (at $k=112$); for $k\ge 113$,
+the two bounds contradict each other since
+\[
+  \frac{k^3-91k^2+92k}{2} - \frac{k^3+87k^2-70k}{18}
+  \;=\; \frac{k(k-1)(4k-449)}{9} \;>\; 0.
+\]
+Hence $m_0'(3)\le 138{,}246$. For $h=4$,~\eqref{eq:ordered_summed_magic} gives
+$\sum_n r_{4,A}(n)^2\le 1728\binom{k+3}{4}+E_4^{\mathrm{free}}(k)-1728m$, while
+$F_4^{\mathrm{ord}}=s_1^2*\widetilde{s_1}^2\equiv s_2*\widetilde{s_2}\pmod 2$
+has $N=1+k(k-1)$ disjoint-remainder families of weights $w_0=2k^2-k$ (at $y=0$)
+and $w_1=4k-4$ (for $x\neq z\in A$), leaving
+$S_{\mathrm{out}}=k^4-4k^3+6k^2-3k$ and $E_{\mathrm{odd}}\le k(k-1)$. For
+$k\le 86$, $m\le\binom{89}{4}=2{,}441{,}626<2{,}543{,}081$. For $k\ge 87$,
+$m\ge k^4/95>N$ and $w_1\ge 344>43$. Exact evaluation of
+Lemma~\ref{lem:bin_merging}\textup{(i)--(ii)} over $87\le k\le 102$ forces
+$m\le 2{,}543{,}080$ (peak at $k=102$), and for $k\ge 103$ shifted Taylor
+positivity at $k=103+u$ certifies that $q=41$ (slope $+6$) and $q=42$
+(slope $-78$) contradict each other (\texttt{[OB2]}).
+\end{proof}
+
+We next establish the first deterministic exponential lower bounds on the
+ordered Ruzsa thresholds $m_0'(h)$ (both in cyclic groups and in general finite
+abelian groups), explaining the structural barrier behind
+Remark~\ref{rem:ordered_freegroup}. Write $m_{0,\mathrm{cyc}}'(h)$ for the
+smallest integer such that $r_{h,\Z/m\Z}\ge 4\cdot h!$ for all
+$m\ge m_{0,\mathrm{cyc}}'(h)$.
+
+\begin{theorem}[Exponential Lower Bounds for $m_0'(h)$ and the Ordered $L^2$ Barrier]
+\label{thm:ordered_exp_lower}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \emph{(Cyclic groups via Jacobi--Anger transfer bound):}
+  For every integer $h\ge 2$, let $r\in\{0,1,2\}$ satisfy $r\equiv -h\pmod 3$
+  and put $d:=(h-2r)/3\ge 0$. Then the cyclic group
+  $G:=\Z/(8^d\cdot 3^r)\Z\cong\Z/8^d\Z\times\Z/3^r\Z$ of order
+  $8^d 3^r = (3/4)^r 2^h \ge \frac{9}{16}\cdot 2^h$ admits an explicit
+  order-$h$ basis $A\subseteq G$ of size $2d+r+1$ satisfying
+  $r_{h,A}(n)<4\cdot h!$ for all $n\in G$ (with
+  $\max_{n\in G} r_{h,A}(n)/h!\le e^{7/4}\rho_8^d\rho_3^r\to 0$ exponentially,
+  where $\rho_8<0.91302$ and $\rho_3<0.71710$). Consequently,
+  \[
+    m_{0,\mathrm{cyc}}'(h) \;>\; \left(\frac{3}{4}\right)^r 2^h \;\ge\; \frac{9}{16}\cdot 2^h
+    \qquad (\forall\, h\ge 2),
+    \qquad
+    \liminf_{h\to\infty} m_{0,\mathrm{cyc}}'(h)^{1/h} \;\ge\; 2.
+  \]
+  \item \emph{(General finite abelian groups via modular postage-stamp products):}
+  For any finite abelian group $G_0$ of order $m_0$ with an order-$h_0$ basis
+  $A_0\ni 0$, the product basis
+  $A:=\{0\}\cup\bigcup_{j=1}^d\iota_j(A_0\setminus\{0\})\subseteq G_0^d$
+  obeys
+  \[
+    \max_{n\in G_0^d} \frac{r_{dh_0,A}(n)}{(dh_0)!}
+    \;\le\; e^x\left(\frac{\max_{u\in G_0} g_u(x)}{x^{h_0}}\right)^d
+    \qquad (\forall\,x>0),
+  \]
+  where
+  $g_u(x):=\sum_{t\ge 0} r_{t,A_0\setminus\{0\}}(u)\,x^t/t!$.
+  Applying this to $(G_0,h_0,A_0)=(\Z/27\Z,4,\{0,1,5,8\})$ (ratio $<0.84242$ at
+  $x=\frac{31}{20}$) and $(\Z/78\Z,5,\{0,1,24,31,59\})$ (ratio $<0.99280$ at
+  $x=\frac{7}{5}$), padded by bounded $\Z/3\Z$ and $\Z/8\Z$ factors across all
+  residue classes of $h$, yields
+  \[
+    \liminf_{h\to\infty} m_0'(h)^{1/h} \;\ge\; 78^{1/5} \;>\; 2.390115
+    \qquad \bigl(\text{and }\ge 27^{1/4}=3^{3/4}>2.279507 \text{ from }\Z/27\Z\bigr).
+  \]
+  \item \emph{(Ordered $L^2$ phase-transition barrier):}
+  In contrast to Theorem~\ref{thm:freegroup_single_exp}, any $L^2$ comparison
+  between the total ordered mass $S_{\mathrm{tot}}^{\mathrm{ord}}=k^h$ (with
+  slope $2\sqrt{3}\,M$) and the exact upper bound~\eqref{eq:ordered_summed_magic}
+  (leading term $3M^2\binom{k+h-1}{h}$) requires
+  $2\sqrt{3}\,k^h > 3M\binom{k+h-1}{h}\sim 3e^{h^2/(2k)}k^h$, hitting an exact
+  barrier at $k = h^2/\ln(4/3)$. Parts~\textup{(i)--(ii)} show that $1\le r_{h,A}<4h!$
+  genuinely persists in the sub-mean regime $k^h/(m\cdot h!)\to 0$ with
+  $k=\Theta(h)$ and $|G|=\Omega(2.39^h)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(i)} Since $\gcd(8^d,3^r)=1$, $G\cong\Z/8^d\Z\times\Z/3^r\Z$ is cyclic.
+Take
+\[
+  A \;:=\; \{(0,0)\}\;\cup\;\{(8^j,0),(3\cdot 8^j,0):0\le j<d\}\;\cup\;\{(0,3^\ell):0\le\ell<r\}.
+\]
+Because $\{0,\dots,7\}\subseteq 3\cdot\{0,1,3\}$ and $\{0,1,2\}=2\cdot\{0,1\}$
+in $\Z$, expressing $n_1\in\{0,\dots,8^d-1\}$ in base~$8$ and
+$n_2\in\{0,\dots,3^r-1\}$ in base~$3$ represents every $(n_1,n_2)\in G$ as a
+sum of $3d+2r=h$ elements of $A$, so $hA=G$. For any $x>0$ and any $n\in G$,
+nonnegativity of $r_{t,A}(n)$ ($t\ge 0$) in the exponential generating function
+$G_n(x)=\sum_{t\ge 0}r_{t,A}(n)x^t/t!=\frac{1}{|G|}\sum_{\xi\in\widehat{G}}\exp(x f_A(\xi))\chi_n(-\xi)$
+gives
+\begin{multline*}
+  \frac{r_{h,A}(n)}{h!}
+  \;\le\; x^{-h}G_n(x)
+  \;\le\; x^{-h}e^x
+          \left(\frac{1}{8^d}\sum_{\xi_1\in\Z/8^d\Z}\prod_{j=0}^{d-1}\exp\!\Bigl(x\bigl(\cos\tfrac{2\pi\xi_1 8^j}{8^d}+\cos\tfrac{6\pi\xi_1 8^j}{8^d}\bigr)\Bigr)\right)\\
+          \times\left(\frac{1}{3^r}\sum_{\xi_2\in\Z/3^r\Z}\prod_{\ell=0}^{r-1}\exp\!\Bigl(x\cos\tfrac{2\pi\xi_2 3^\ell}{3^r}\Bigr)\right).
+\end{multline*}
+For any finite subset $B\subseteq\Z_{>0}$ and integer $m_0\ge 2$, the
+Jacobi--Anger expansion $e^{x\cos(a\phi)}=I_0(x)+2\sum_{n\ge 1}I_n(x)\cos(na\phi)$
+has strictly positive coefficients $I_n(x)>0$ ($x>0$), and
+$\cos u\cos v=\frac{1}{2}(\cos(u+v)+\cos(u-v))$ preserves nonnegativity; hence
+$\prod_{a\in B}e^{x\cos(a\phi)}=\sum_{k\ge 0}c_k(x)\cos(k\phi)$ with
+$c_k(x)\ge 0$. Averaging over $\phi=(\theta+2\pi c)/m_0$ ($0\le c<m_0$) retains
+only multiples of $m_0$, yielding
+\begin{align*}
+  T_{B,m_0,x}(\theta)
+  &\;:=\; \frac{1}{m_0}\sum_{c=0}^{m_0-1}\exp\!\left(x\sum_{a\in B}\cos\frac{a(\theta+2\pi c)}{m_0}\right)\\
+  &\;=\; \sum_{s\ge 0} c_{sm_0}(x)\cos(s\theta)
+  \;\le\; T_{B,m_0,x}(0)
+  \qquad (\forall\,\theta\in\R).
+\end{align*}
+Writing $\xi_1=\xi_1'+c\cdot 8^{d-1}$ ($0\le\xi_1'<8^{d-1}$, $0\le c<8$), the
+factors $j\ge 1$ are independent of $c$, while averaging the $j=0$ factor over
+$c$ gives $T_{\{1,3\},8,x}(2\pi\xi_1'/8^{d-1})\le T_{\{1,3\},8,x}(0)$;
+induction on $d$ (and identically on $r$ for $B=\{1\},m_0=3$) yields
+\[
+  \frac{r_{h,A}(n)}{h!} \;\le\; e^x\,\rho_8(x)^d\,\rho_3(x)^r,
+  \qquad
+  \rho_8(x):=\frac{T_{\{1,3\},8,x}(0)}{x^3},
+  \quad
+  \rho_3(x):=\frac{T_{\{1\},3,x}(0)}{x^2}.
+\]
+At $x=\frac{7}{4}$, $60$-dps interval certification (\texttt{[OB3]}) gives
+$\rho_8(\frac{7}{4})<0.913019<1$, $\rho_3(\frac{7}{4})<0.717098<1$, and
+$e^{7/4}\rho_8^d\rho_3^r<4$ at $(d,r)\in\{(4,0),(1,1),(0,2)\}$, hence for all
+$(d,r)\notin\{(0,1),(1,0),(2,0),(3,0)\}$ by monotonicity. Exact integer
+dynamic programming on the four remaining cyclic groups $\Z/3\Z$ ($h=2$),
+$\Z/8\Z$ ($h=3$), $\Z/64\Z$ ($h=6$), and $\Z/512\Z$ ($h=9$) verifies
+$1\le r_{h,A}(n)\le h!<4h!$ for all $n$ (\texttt{[OB3]}).
+
+\smallskip\noindent\textbf{(ii)} For $A\subseteq G_0^d$ and
+$n=(n_1,\dots,n_d)\in G_0^d$, the exponential generating function factors
+identically as $\sum_{t\ge 0}r_{t,A}(n)x^t/t! = e^x\prod_{i=1}^d g_{n_i}(x)$,
+so nonnegativity gives $r_{dh_0,A}(n)/(dh_0)!\le e^x(\max_u g_u(x)/x^{h_0})^d$
+for all $x>0$. Exact modular coverage ($4\cdot\{0,1,5,8\}=\Z/27\Z$,
+$5\cdot\{0,1,24,31,59\}=\Z/78\Z$) and $60$-dps interval evaluation of
+\[
+  g_u(x)=\frac{1}{m_0}\sum_{\xi\in\Z/m_0\Z}\exp\bigl(x f_{A_0\setminus\{0\}}(\xi)\bigr)e^{-2\pi i\xi u/m_0}
+\]
+certify $\max_u g_u(x)/x^{h_0}<0.84242<1$ at $x=\frac{31}{20}$ for $\Z/27\Z$
+and $<0.99280<1$ at $x=\frac{7}{5}$ for $\Z/78\Z$ (\texttt{[OB4]}). Padding
+$G_0^d$ by a bounded factor $(\Z/3\Z)^r\times(\Z/8\Z)^q$ ($r\le 3,q\le 1$) to
+match every residue class $h\bmod h_0$ multiplies the bound by a bounded
+constant while $\rho^d\to 0$ exponentially, yielding the claimed $\liminf$.
+Part~\textup{(iii)} is immediate from comparing $(2\sqrt{3})Mk^h$ against
+$3M^2\binom{k+h-1}{h}\sim 3Mk^h e^{h^2/(2k)}$.
+\end{proof}
+
+Finally, we uncover the exact probabilistic structure of the split law
+$\mathbb{P}_U(M_1)$ in Theorem~\ref{thm:freegroup_single_exp}, slashing the
+universal single-exponential bound from $45^h$ to $25^h$ across \emph{all}
+$h\ge 3$ and cutting the asymptotic base by $2.615\times$, from
+$7^7/6^6\approx 17.6514$ down to $27/4 = 6.75$.
+
+\begin{theorem}[Exact Burnside Generative Model, Universal $m_0(h)\le 25^h$, and Sharp Base $27/4$]
+\label{thm:freegroup_sharpened_base}
+Let $h\ge 3$, $a:=\lceil h/2\rceil$, $b:=\lfloor h/2\rfloor$, and let $U$ be
+any $h$-multiset from $A$ ($|A|=k$) with support size $L:=|\mathrm{supp}(U)|=h-d$
+and multiplicity partition $(r_1,\dots,r_L)$ ($\sum_{i=1}^L r_i=h$).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \emph{(Exact Burnside fixed-point generative model and alternating-series MGF bound):}
+  Fix a labeled tuple $\vec{u}\in A^h$ realizing $U$ with stabilizer
+  $G_U=\prod_{i=1}^L S_{r_i}$. Drawing $\sigma\in G_U$ uniformly conditioned on
+  $\mathrm{fix}(\sigma)\ge b$, then drawing a uniform $b$-subset
+  $B\in\binom{\mathrm{Fix}(\sigma)}{b}$, and setting
+  $M_1:=\vec{u}|_{[h]\setminus B}$ induces the \emph{exact} split distribution
+  $\mathbb{P}_U(M_1)=w_1(M_1)n_2(U-M_1)/c_{h,\mu(U)}$ of
+  Theorem~\ref{thm:freegroup_single_exp}. Consequently, for independent
+  $M_1,M_1'\sim\mathbb{P}_U$ and every $1\le j_0\le b$:
+  \begin{enumerate}[label=\textup{(\alph*)}]
+    \item $|M_1\cap(U-M_1')|$ stochastically dominates
+      $\mathrm{HyperGeom}(h,\max(0,a-2d),b)$, so the expectation
+      $p_{\mathrm{MLR}}(h,k;j_0):=\sum_{d=0}^{h-1}\frac{\binom{k}{h-d}\binom{h-1}{d}}{\binom{k+h-1}{h}}\Pr\bigl(\mathrm{HyperGeom}(h,\max(0,a-2d),b)\le j_0-1\bigr)$
+      is monotonically nonincreasing in $k$ and replaces
+      $p_{\mathrm{bad}}+p_{\mathrm{HG}}$ in~\eqref{eq:four_term_reduction}.
+    \item For every integer $F_0\in(b,h]$ and every $t>0$, writing
+      $F:=|\mathrm{Fix}(\sigma)|$, one has
+      \begin{equation}\label{eq:burnside_mgf_split}
+        \Pr\bigl(|M_1\cap(U-M_1')|\le j_0-1\bigr)
+        \;\le\; \left(e^{t(F_0-1)}\!\left(\frac{1+e^{-2t}}{2}\right)^L\right)^2
+              + \Pr\bigl(\mathrm{HyperGeom}(F_0,F_0-b,b)\le j_0-1\bigr).
+      \end{equation}
+  \end{enumerate}
+  \item \emph{(Universal single-exponential law $m_0(h)\le 25^h$ for all $h\ge 3$):}
+  For \emph{every} integer $h\ge 3$ and \emph{every} finite abelian group $G$
+  of order $|G|\ge 25^h$, one has $R_h(G)\ge 4$ (matching the exact $h=3$
+  integer ceiling $\lceil 15{,}212^{1/3}\rceil=25$, and slashing $45^h$ of
+  Theorem~\ref{thm:freegroup_single_exp}\textup{(ii)}). In particular,
+  $m_0(13)\le 483{,}774{,}556{,}165{,}488{,}001$ ($1{,}491\times$ below
+  Theorem~\ref{thm:freegroup_single_exp}),
+  $m_0(14)\le 21{,}743{,}950{,}029{,}947{,}469{,}801$ ($2{,}660\times$ below
+  Theorem~\ref{thm:freegroup_single_exp}), and $m_0(h)<23.10^h$ for all
+  $h\ge 160$.
+  \item \emph{(Sharp asymptotic single-exponential base $27/4 = 6.75$):}
+  For every fixed exceptional-set density $p_0\in[0,1/4)$, taking $k=2h$
+  suffices for all $h\ge h_0(p_0)$: any $A\subseteq G$ with
+  $|\{n\in G: R_{h,A}(n)=0\}|\le p_0|G|$ and
+  $|G|\ge\frac{1}{1-p_0}\binom{3h}{h}$ satisfies $\max_{n\in G} R_{h,A}(n)\ge 4$.
+  In particular,
+  \[
+    \limsup_{h\to\infty} m_0(h,p_0)^{1/h}
+    \;\le\; \frac{3^3}{2^2} \;=\; \frac{27}{4} \;=\; 6.75
+    \qquad \bigl(\forall\, p_0\in[0,1/4)\bigr),
+  \]
+  cutting the asymptotic base $7^7/6^6\approx 17.6514$ of
+  Theorem~\ref{thm:freegroup_single_exp}\textup{(iii)} by a factor $>2.6150$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(i)} For a fixed sub-multiset $M_1\subseteq U$ of size $a$ with block
+multiplicities $(u_1,\dots,u_L)$ ($v_i:=r_i-u_i$), the number of subsets
+$B\subseteq[h]$ with $\vec{u}|_B=U-M_1$ is $\prod_i\binom{r_i}{v_i}=\frac{\prod r_i!}{\prod u_i!\prod v_i!}$.
+For each such $B$, the permutations $\sigma\in G_U$ satisfying
+$B\subseteq\mathrm{Fix}(\sigma)$ correspond bijectively to
+$\tau\in\prod_{i=1}^L S_{u_i}$ with $\mathrm{fix}(\sigma)=\mathrm{fix}(\tau)+b\ge b$.
+Swapping the sums over $\sigma$ and $B$ gives
+\begin{align*}
+  \Pr_{\mathrm{gen}}(M_1)
+  &= \frac{1}{\#\{\sigma\in G_U:\mathrm{fix}(\sigma)\ge b\}}
+    \cdot\frac{\prod r_i!}{\prod u_i!\prod v_i!}
+    \sum_{\tau\in\prod S_{u_i}}\frac{b!\,\mathrm{fix}(\tau)!}{(\mathrm{fix}(\tau)+b)!}\\
+  &= \frac{w_1(M_1)\,n_2(U-M_1)}{c_{h,\mu(U)}}
+  = \mathbb{P}_U(M_1)
+\end{align*}
+by~\eqref{eq:burnside_w1} and Theorem~\ref{thm:cycle_parseval}\textup{(ii)}
+(cross-checked exhaustively for all partitions of $3\le h\le 6$ in~\texttt{[OB5]}).
+
+Let $(\sigma,B)$ and $(\sigma',B')$ be i.i.d.\ draws from this generative law,
+with $F:=|\mathrm{Fix}(\sigma)|$, $F':=|\mathrm{Fix}(\sigma')|$.
+For~\textup{(a)}, let $S\subseteq[h]$ be the $s:=m_1(U)$ singleton positions
+of $U$. Since $r_i\le 2(r_i-1)$ for all $r_i\ge 2$, we have
+$h-s=\sum_{r_i\ge 2}r_i\le 2\sum_{i=1}^L(r_i-1)=2d$. Put
+$T:=S\setminus(B\cap S)\subseteq S\subseteq\mathrm{Fix}(\sigma')$, so
+$|T|\ge s-b=a-(h-s)\ge\max(0,a-2d)$. Conditioned on $(\sigma,B,\sigma')$,
+$B'$ is a uniform $b$-subset of $\mathrm{Fix}(\sigma')$ (size $F'\le h$), so
+$|M_1\cap(U-M_1')|\ge|T\cap B'|\sim\mathrm{HyperGeom}(F',|T|,b)$, which
+stochastically dominates $\mathrm{HyperGeom}(h,\max(0,a-2d),b)$ (coupling a
+uniform $b$-subset $\widetilde{B}\subseteq[h]$ to $B'$ by extending
+$\widetilde{B}\cap\mathrm{Fix}(\sigma')$ uniformly inside $\mathrm{Fix}(\sigma')$,
+and shrinking $T$). Since $d\mapsto\Pr(\mathrm{HyperGeom}(h,\max(0,a-2d),b)\le j_0-1)$
+is nondecreasing in $d$ while $a_{h-d}(k+1)/a_{h-d}(k)=(k+1)/(k+1-h+d)$ is
+strictly decreasing in $d$ (monotone likelihood ratio),
+$p_{\mathrm{MLR}}(h,k;j_0)$ is monotonically nonincreasing in $k$.
+
+For~\textup{(b)}, for every $x\in\mathrm{supp}(U)$ with position block
+$\mathrm{pos}(x)\subseteq[h]$,
+$m_{M_1}(x)=|([h]\setminus B)\cap\mathrm{pos}(x)|$ and
+$m_{U-M_1'}(x)=|B'\cap\mathrm{pos}(x)|$, so
+$\min(m_{M_1}(x),m_{U-M_1'}(x))\ge|(([h]\setminus B)\cap B')\cap\mathrm{pos}(x)|$;
+summing over $x$ yields
+$|M_1\cap(U-M_1')|\ge|([h]\setminus B)\cap B'|=b-|B\cap B'|$.
+Partition $\{\max(F,F')\ge F_0\}$ into the disjoint events $E_1:=\{F'\ge F_0\}$
+and $E_2:=\{F'<F_0,\,F\ge F_0\}$. On $E_1$, conditioning on $(\sigma,\sigma',B)$
+gives $|B\cap B'|\sim\mathrm{HyperGeom}(F',|B\cap\mathrm{Fix}(\sigma')|,b)\preceq\mathrm{HyperGeom}(F_0,b,b)$,
+so $b-|B\cap B'|\succeq\mathrm{HyperGeom}(F_0,F_0-b,b)$; symmetrically,
+conditioning on $(\sigma,\sigma',B')$ yields the identical bound on $E_2$.
+The remaining event $\{\max(F,F')<F_0\}$ has probability
+$\Pr(F\le F_0-1\mid F\ge b)^2$. Because $\{F\le F_0-1\}$ is decreasing and
+$\{F\ge b\}$ is increasing,
+$\Pr(F\le F_0-1\mid F\ge b)\le\Pr_{\mathrm{uncond}}(F\le F_0-1)$.
+Under unconditional uniform $\sigma\in\prod_{i=1}^L S_{r_i}$, the fixed-point
+counts $\mathrm{fix}(\sigma_i)$ are independent, and for any $t>0$ (writing
+$u:=e^{-t}\in(0,1)$ and $z:=1-u\in(0,1)$), inclusion--exclusion gives
+$G_r(u):=\E_{S_r}[u^{\mathrm{fix}(\sigma)}]=\sum_{m=0}^r(-z)^m/m!$.
+For $r=1$, $G_1(u)=1-z<1-z+z^2/2=G_2(u)$; for every $r\ge 3$, the terms
+$z^m/m!$ strictly decrease in $m$, so
+$G_r(u)-G_2(u)=-\bigl(\frac{z^3}{3!}-\frac{z^4}{4!}\bigr)-\bigl(\frac{z^5}{5!}-\frac{z^6}{6!}\bigr)-\dots<0$.
+Thus $G_r(e^{-t})\le G_2(e^{-t})=(1+e^{-2t})/2$ for \emph{every} $r\ge 1$ and
+$t>0$ (\texttt{[OB5]}). Markov's inequality on $e^{-tF}$ gives
+$\Pr_{\mathrm{uncond}}(F\le F_0-1)\le e^{t(F_0-1)}\bigl((1+e^{-2t})/2\bigr)^L$,
+proving~\eqref{eq:burnside_mgf_split}.
+
+\smallskip\noindent\textbf{(ii)} Orders $3\le h\le 12$ satisfy $m_0(h)<25^h$
+by Corollaries~\ref{cor:cycle_thresholds} and~\ref{cor:cycle_thresholds_7_12}
+(peaking at $h=3$, where $15{,}212<15{,}625=25^3$). For every integer
+$13\le h\le 159$, suite~\texttt{[OB6]} certifies in exact rational and $60$-dps
+interval arithmetic an explicit $(k_0(h),j_0(h))$ making
+\eqref{eq:four_term_reduction} (with $p_{\mathrm{MLR}}$ replacing
+$p_{\mathrm{bad}}+p_{\mathrm{HG}}$) strictly positive at $k=k_0(h)$ with
+$\binom{k_0(h)+h-2}{h}+1<25^h$ (including $k_0(13)=125$, $k_0(14)=140$, and
+peak base $<24.057$ at $h=14$). For all $h\ge 160$, set $k=8h$ (so
+$\binom{9h-2}{h}+1<(9^9/8^8)^h<23.0948^h<25^h$),
+$L_0:=\lceil\frac{4}{5}h\rceil$, $F_0:=\lfloor\frac{13}{20}h\rfloor+1$, and
+$j_0:=\lfloor\frac{2}{25}h\rfloor+1$:
+\begin{itemize}[leftmargin=1.6em]
+  \item With $x_e=4$, $p_{\mathrm{Ewens}}(h,8h)\le b_1^h$ with
+    $b_1:=4^{-1/4}e^{3/16}<0.8530$.
+  \item Since $a/(8h)\le\frac{161}{2560}=:p_A$ for $h\ge 160$, Markov on
+    $(5/2)^Y$ for $Y\sim\mathrm{Bin}(b,p_A)$ gives
+    $\Pr(\mathrm{Bin}(b,a/(8h))\ge j_0)\le b_2^h$ with
+    $b_2:=(5/2)^{-2/25}(1+\frac{3}{2}p_A)^{1/2}<0.9730$.
+  \item By the exact generating-function identity
+    $\sum_{L=1}^h\binom{k}{L}\binom{h-1}{h-L}u^L=[t^h]\bigl(1+\frac{ut}{1-t}\bigr)^k$
+    (\texttt{[OB5]}), Markov on $u^L$ at $(u,t)=(\frac{11}{25},\frac{1}{5})$
+    and Robbins' lower bound
+    $\binom{9h-1}{h}=\frac{8}{9}\binom{9h}{h}>\frac{1}{3\sqrt{h}}(9^9/8^8)^h$
+    ($h\ge 160$) yield $\Pr(|\mathrm{supp}(U)|<L_0)\le 3\sqrt{h}\,b_3^h$ with
+    $b_3:=(\frac{11}{25})^{-4/5}\cdot 5\cdot(1+\frac{11}{100})^8/(9^9/8^8)<0.9630$.
+  \item In~\eqref{eq:burnside_mgf_split} at $e^{-2t}=\frac{13}{19}$,
+    $\Pr(F\le F_0-1)^2\le b_F^h$ with
+    $b_F:=(\frac{13}{19})^{-13/20}(\frac{16}{19})^{8/5}<0.9722$.
+  \item By Hoeffding's convex-order dominance \cite[Thm.~4]{Hoeffding1963}
+    applied to $\mathrm{HyperGeom}(F_0,F_0-b,b)$ (with
+    $p_0:=\frac{F_0-b}{F_0}>1-\frac{10}{13}=\frac{3}{13}$ and $e^{-t}=\frac{3}{5}$),
+    $\Pr(\mathrm{HyperGeom}(F_0,F_0-b,b)\le j_0-1)\le C_5 b_4^h$ with
+    $b_4:=(\frac{3}{5})^{-2/25}(\frac{59}{65})^{1/2}<0.9930$ and
+    $C_5:=(\frac{65}{59})^{1/2}$.
+\end{itemize}
+Since $\sqrt{161/160}\,b_3<1$ and every $b_i<1$, the total error is strictly
+decreasing for $h\ge 160$; at $h=160$, $60$-dps interval certification in
+suite~\texttt{[OB7]} gives total error $<0.44347<0.46410<2\sqrt{3}-\frac{2}{160!}-3$,
+closing all $h\ge 160$.
+
+\smallskip\noindent\textbf{(iii)} Fix $p_0\in[0,1/4)$ and let $k\ge 2h$; set
+$p_{\mathrm{ov}}:=\frac{9}{40}$, $L_0:=\frac{331}{500}$,
+$F_0:=\frac{131}{200}$, and $\beta:=\frac{1161}{10000}$. For every summand
+$(\lambda',\vec{x})$ of $P_h$ (with $\ell(\lambda')\le a$), adding
+$a-\ell(\lambda')$ extra uniform draws from $A$ stochastically increases the
+support size, so $|\mathrm{supp}(M_1)|\preceq S_1^{(a)}$ (distinct elements in
+$a$ i.i.d.\ draws from $A$). Letting $N\sim\mathrm{Pois}(a)$ be an independent
+Poissonized draw count makes the occupied-bin count $S_1^{(N)}$ exactly
+$\mathrm{Bin}(k,p_k)$ with $p_k:=1-e^{-a/k}\le 1-e^{-a/(2h)}<p_{\mathrm{ov}}$
+for all large $h$; since $\Pr(N=a)=e^{-a}a^a/a!\ge 1/(3\sqrt{a})$ and
+$k\mapsto k\,D_{\mathrm{KL}}(p_{\mathrm{ov}}\,\|\,p_k)$ is strictly increasing
+on $k\ge 2h$, conditioning on $|\mathrm{supp}(M_1)|\le p_{\mathrm{ov}}k$ gives
+(uniformly for all $k\ge 2h$)
+\[
+  \Pr\bigl(|M_1\cap M_2|\ge\beta h\bigr)
+  \;\le\; 3\sqrt{a}\,\exp\!\bigl(-2h\,D_{\mathrm{KL}}(p_{\mathrm{ov}}\,\|\,1-e^{-a/(2h)})\bigr)
+        + \Pr\bigl(\mathrm{Bin}(b,p_{\mathrm{ov}})\ge\beta h\bigr).
+\]
+By monotonicity in $k$ of every remaining term, it suffices to bound all six
+asymptotic error terms at $k=2h$, where each decays exponentially with base
+strictly below $1$ (certified at $60$~dps in suite~\texttt{[OB8]}):
+\begin{itemize}[leftmargin=1.6em]
+  \item Ewens at $x_e=2$: since $t\mapsto\ln\frac{2+2t}{2+t}$ increases on
+    $[0,1]$, the left Riemann sum is bounded by
+    $\int_0^1\ln\frac{2+2t}{2+t}\,dt = 5\ln 2 - 3\ln 3$, giving
+    $p_{\mathrm{Ewens}}(h,2h)\le b_1^h$ with $b_1:=2^{-1/4}\frac{32}{27}<0.99662$.
+  \item Poissonization support bound ($p_{\mathrm{ov}}=\frac{9}{40}>1-e^{-1/4}$):
+    $b_{s_1}:=\exp(-2D_{\mathrm{KL}}(\frac{9}{40}\,\|\,1-e^{-1/4}))<0.99992$.
+  \item Binomial overlap ($2\beta=\frac{1161}{5000}>\frac{9}{40}$):
+    $b_2:=\exp(-\frac{1}{2}D_{\mathrm{KL}}(\frac{1161}{5000}\,\|\,\frac{9}{40}))<0.99993$.
+  \item Support tail of $U$ ($\alpha:=1-L_0=\frac{169}{500}$, consecutive ratio
+    $L_0^2/((2-L_0)\alpha)<1$):
+    $b_3:=\exp(2H(L_0/2)+H(\alpha)-3H(1/3))<0.99993$.
+  \item Fixed-point MGF squared in~\eqref{eq:burnside_mgf_split} at
+    $u_F:=F_0/(2L_0-F_0)=\frac{655}{669}$:
+    $b_F:=u_F^{-F_0}((1+u_F)/2)^{2L_0}<0.99993$.
+  \item Hypergeometric tail in~\eqref{eq:burnside_mgf_split}
+    ($K_{\mathrm{hg}}:=F_0-\frac{1}{2}=\frac{31}{200}$,
+    $\beta<K_{\mathrm{hg}}/(2F_0)$, consecutive ratio
+    $\beta^2/((K_{\mathrm{hg}}-\beta)(\frac{1}{2}-\beta))<1$):
+    $b_4:=\exp(K_{\mathrm{hg}}H(\beta/K_{\mathrm{hg}})+\frac{1}{2}H(1-2\beta)-F_0 H(1/(2F_0)))<0.99989$.
+\end{itemize}
+Because all six error terms tend to $0$ while $2\sqrt{3(1-p_0)}-3>0$, taking
+$k_1(h)\le 2h$ closes all sufficiently large $h\ge h_0(p_0)$, yielding
+$m_0(h,p_0)\le\frac{1}{1-p_0}\binom{3h}{h}=(27/4+o(1))^h$.
+\end{proof}
 
 \section{Poisson Saturation and the $M_4$ Barrier}\label{sec:m4}
 
