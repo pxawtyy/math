@@ -66,7 +66,9 @@ Barriers~XXI and~XXIII-A/B).  Finally, we chart the remaining Regime~II
 frontier via Lasserre degree barriers (Level-$2$/$3$ collapse, Level-$4$ symmetry breaking, and linear Boolean SOS
 degree $3h+2$, rising for monomial conditioning localizers to $\frac{17}{3}h$
 under Barrier~XVI and to $7h$ under Bose--Chowla $B_{h-1}[1]$ subsets while
-falling to exact degree $5h$ for univariate polynomial localizers $p(R)$),
+falling to exact degree $5h$ for univariate polynomial localizers $p(R)$ and
+to degree $3h$ (under $\mathrm{Bern}(p_0)$) or $3h+2$ (at fixed $|A|$) for
+multivariate cross-pair Walsh localizers),
 holographic and mod-$3$ rigidity, and the structural Three-Corner Triangle.
 \end{abstract}
 
@@ -4011,8 +4013,11 @@ and~\ref{thm:dirichlet_deadbulk_cayley_2part}:
   shifting the minimal \emph{monomial} localizer witness to $|S| = h + 2r \ge \frac{7}{3}h$
   (SOS degree $\ge \frac{17}{3}h$, and $|S| \ge 3h$, SOS degree $7h$, under the
   $B_{h-1}[1]$ Bose--Chowla refinement of Proposition~\ref{prop:corner2plus_bose_chowla});
-  however, general polynomial localizers refute $\mathrm{Pois}(2)$ already at
-  exact SOS degree $5h$ (Proposition~\ref{prop:lasserre_5h_vs_7h}). In Proposition~\ref{prop:r2_3}, the
+  however, general univariate polynomial localizers refute $\mathrm{Pois}(2)$
+  already at exact SOS degree $5h$ (Proposition~\ref{prop:lasserre_5h_vs_7h}),
+  and multivariate cross-pair Walsh localizers refute Corner~2+ at SOS degree
+  $3h$ under $\mathrm{Bern}(p_0)$ and $3h+2$ at fixed $|A|$
+  (Theorem~\ref{thm:lasserre_3h_corner2plus}). In Proposition~\ref{prop:r2_3}, the
   autocorrelation variable $D(t) = (B\star B)(t)/K_0 - 2$ equals the dephased
   profile $\tilde Y(t) := \mathcal{F}^{-1}(|v|)(t)$ identically, upgrading the
   amplitude explosion of Remark~\ref{rem:revocation_amp_barrier} from
@@ -4247,7 +4252,8 @@ Surviving Corner Model & Properties Satisfied & Property Violated \\
   $\mathcal{S}_j$ ($e^{-j}$), \textsf{PS-$k$}, \textsf{MH-1}, \textsf{C-ULE},
   $A-A$ resonance, Wick up to $h-1$, $D(t)=\tilde Y(t)$ &
   Fails $v*v = v$ at order $\ge 4$ ($\E[R^{\underline{4}}]=16 \neq 8$,
-  $\kappa_4 = +2 \neq -6$; refuted at SOS degree $5h$) \\
+  $\kappa_4 = +2 \neq -6$; refuted at SOS degree $5h$ univariately, $3h$ under
+  $\mathrm{Bern}(p_0)$, and $3h+2$ at fixed $|A|$) \\
 \addlinespace
 \textbf{Corner~3:} Barriers~XXIII-A/B $+$ $U = R - V$ &
   Boolean $Y \in \{-1,+2\}$, $v*v = v$ ($\kappa_4 = -6$), thin shell ($e^{-h}$),
@@ -4344,7 +4350,11 @@ interval enclosures, and $\mathbb{F}_3$ prime verifications in
 Propositions~\ref{prop:corner2plus_bose_chowla}--\ref{prop:f3_h2_rigid} are
 audited without \texttt{float64} arithmetic (with embedded AST verification) in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_triangle\_refinement.py}
-(\texttt{[AST]}, \texttt{[T1]}--\texttt{[T6]}).
+(\texttt{[AST]}, \texttt{[T1]}--\texttt{[T6]}), and the multivariate
+degree-$3h$/$(3h+2)$ collapse of Theorem~\ref{thm:lasserre_3h_corner2plus}
+is independently certified in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_lasserre\_3h.py}
+(\texttt{[AST]}, \texttt{[L1]}--\texttt{[L5]}).
 
 \begin{proposition}[Corner~2+: Random Subsets of Bose--Chowla {$B_{h-1}[1]$} Sets]
 \label{prop:corner2plus_bose_chowla}
@@ -4491,6 +4501,356 @@ $D_n = \frac{N^{2h-2}}{2(h!)^2}$ unordered disjoint pairs $\{M_1, M_2\}$
 summing to $n$, the identity $\frac{1}{2}p^{2h} D_n = 1$ forces
 $\tilde{\E}[P_n(x)^2] = D_n(1 - \frac{1}{2}p^{2h} D_n) = 0$ on the
 degree-$2h$ Charlier-$2$ block (\texttt{[T5]}).
+\end{proof}
+
+\begin{theorem}[Collapse of the $5h$ Lasserre Barrier on Corner~2+ to SOS Degree $3h$ / $3h+2$]
+\label{thm:lasserre_3h_corner2plus}
+Let $M_1, \dots, M_m$ be pairwise disjoint $h$-subsets of a finite ground set
+and set $R(x) := \sum_{i=1}^m x_{M_i}$ ($x_u \in \{0,1\}$,
+$x_M := \prod_{u \in M} x_u$). Define the elementary symmetric centered
+polynomials $e_r(M - p) := \sum_{A \subseteq M,\,|A|=r}\prod_{u \in A}(x_u - p)$,
+and consider the Boolean Lasserre localizers for $1 \le R(x) \le 4$:
+\[
+  L_1(p) := \E\bigl[(R - 1)\,p(x)^2\bigr],
+  \qquad
+  L_4(p) := \E\bigl[(4 - R)\,p(x)^2\bigr],
+\]
+of SOS degree $h + 2\deg p$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(i.i.d.\ $\mathrm{Bern}(p_0)$: exact refutation at SOS degree $3h$ for all $h \ge 2$.)}
+  Let $x_u \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Bern}(p_0)$ ($p_0 \in (0, 1)$)
+  with $\mu := m p_0^h$. Put $r_1 := \lfloor h/2\rfloor$, $r_2 := \lceil h/2\rceil$,
+  $C_h^{(0)} := \binom{h}{r_1}^2$ ($h$ even) or $2\binom{h}{r_1}\binom{h}{r_2}$ ($h$ odd),
+  $T := \binom{m}{2} C_h^{(0)}$, and the degree-$h$ cross-pair Walsh polynomial
+  \[
+    f_n^{(h)}(x) \;:=\; \sum_{1 \le i < j \le m}
+    \Bigl(e_{r_1}(M_i - p_0)\,e_{r_2}(M_j - p_0)
+          + \mathbf{1}_{r_1 < r_2}\,e_{r_2}(M_i - p_0)\,e_{r_1}(M_j - p_0)\Bigr).
+  \]
+  Then the following closed-form identities hold identically for all $h \ge 2$,
+  $m \ge 2$, and $p_0 \in (0, 1)$:
+  \begin{align*}
+    b_1 &:= \E\bigl[(R - 1)(R - 4)\,f_n^{(h)}\bigr]
+          = -b_4 := -\E\bigl[(4 - R)(R - 1)\,f_n^{(h)}\bigr]
+          = 2 T\,p_0^{2h}(1 - p_0)^h, \\
+    \E\bigl[(f_n^{(h)})^2\bigr] &= T\bigl(p_0(1 - p_0)\bigr)^h, \\
+    \E\bigl[R\,(f_n^{(h)})^2\bigr] &= T\bigl(p_0(1 - p_0)\bigr)^h
+      \Bigl[(m - 2)p_0^h + \tbinom{h}{r_1}p_0^{r_2}(1 - p_0)^{r_1}
+            + \tbinom{h}{r_2}p_0^{r_1}(1 - p_0)^{r_2}\Bigr].
+  \end{align*}
+  Consequently, for every $h \ge 2$, every sufficiently large $m \ge m_0(h)$
+  (e.g.\ $m \ge 18$ for $h = 2$, $m \ge 16$ for $h = 3$ at $p_0 = 1/2$), and
+  \emph{every} $p_0 \in (0, 1)$, there exists a degree-$h$ polynomial $p(x)$
+  (either $R - 4$, $R - 1$, $(R - 4) + t f_n^{(h)}$, or $(R - 1) + t f_n^{(h)}$)
+  yielding $L_1(p) < 0$ or $L_4(p) < 0$ at exact SOS degree $3h$. In the
+  critical window $\mu \in [2 - 6/m^2, 2 + 6/m]$ (where
+  $0 \le L_1(R-4) + L_4(R-1) = 3(\mu^2/m - (\mu-2)^2) \le 12/m + O(m^{-2})$),
+  both localizers fail simultaneously with Schur ratios
+  \begin{align*}
+    \frac{b_4^2}{L_4(R-1)\,L_4(f_n^{(h)})}
+    &\;\ge\; \frac{2}{3}\,C_h^{(0)}\bigl(1 - o_m(1)\bigr)
+    \;\ge\; \frac{8}{3}\bigl(1 - o_m(1)\bigr) \;>\; 1, \\
+    \frac{b_1^2}{L_1(R-4)\,L_1(f_n^{(h)})}
+    &\;\ge\; \frac{4}{3}\,C_h^{(0)}\bigl(1 - o_m(1)\bigr)
+    \;\ge\; \frac{16}{3}\bigl(1 - o_m(1)\bigr) \;>\; 1
+  \end{align*}
+  (attaining $\frac{8}{3}, 12, 24, \frac{400}{3}$ for $L_4$ at $h = 2, 3, 4, 5$;
+  and at exact $\mu = 2$, $L_1(R-4) = 16/m^2$, giving
+  $b_1^2/(L_1(R-4)L_1(f_n^{(h)})) \sim m C_h^{(0)} \to \infty$).
+\item[\textup{(b)}] \emph{(Corner~2+ fixed cardinality $A \sim \mathrm{Unif}\binom{\mathcal{B}}{K}$: refutation at SOS degree $3h+2$ for all $h \ge 3$ and all $K$.)}
+  Let $h \ge 3$, let $\mathcal{B} \subset \Z/N\Z$ ($N = q^{h-1}-1$,
+  $|\mathcal{B}| = q$) be a Bose--Chowla $B_{h-1}[1]$ set as in
+  Proposition~\ref{prop:corner2plus_bose_chowla}, and fix any $n \in \Z/N\Z$
+  with $m := m(n) = \frac{q}{h!}(1 + O_h(q^{-1/4}))$ pairwise disjoint
+  $h$-subsets $M_1, \dots, M_m \subset \mathcal{B}$ summing to $n$ (a
+  $1 - O_h(q^{-1/2})$ fraction of $n$). For $A \sim \mathrm{Unif}\binom{\mathcal{B}}{K}$
+  with \emph{any} $K \in \{0, \dots, q\}$ (putting $p := K/q$,
+  $\mu := m K^{\underline{h}}/q^{\underline{h}}$, $R(x) := R_{h,x}^{\mathrm{dist}}(n)$),
+  define $r_1' := \lfloor(h+1)/2\rfloor$, $r_2' := \lceil(h+1)/2\rceil$
+  (so $2 \le r_1' \le r_2' \le h - 1$),
+  $C_h := \binom{h}{r_1'}^2$ ($h$ odd) or $2\binom{h}{r_1'}\binom{h}{r_2'}$ ($h$ even),
+  and the degree-$(h+1)$ cross-pair Walsh polynomial
+  \[
+    f_n^{(h+1)}(x) \;:=\; \sum_{1 \le i < j \le m}
+    \Bigl(e_{r_1'}(M_i - p)\,e_{r_2'}(M_j - p)
+          + \mathbf{1}_{r_1' < r_2'}\,e_{r_2'}(M_i - p)\,e_{r_1'}(M_j - p)\Bigr).
+  \]
+  Then for all sufficiently large prime powers $q \ge q_0(h)$ and every
+  $K \in \{0, \dots, q\}$, $1 \le R_{h,A}^{\mathrm{dist}}(n) \le 4$ fails
+  Lasserre positivity at SOS degree $3h + 2$ (at degree $h$ if $\mu \notin [1, 4]$;
+  at degree $3h$ via $R - 4$ or $R - 1$ if $\mu \notin [2 - 1/K, 2 + 4h^2/K]$;
+  and via $(R - 4) + t f_n^{(h+1)}$ and $(R - 1) + t f_n^{(h+1)}$ inside
+  $[2 - 1/K, 2 + 4h^2/K]$, where $L_1(R-4) + L_4(R-1) = \frac{12h^2}{K}(1+o(1)) - 3(\mu-2)^2$
+  and both Schur ratios satisfy
+  \begin{align*}
+    \frac{b_4^2}{L_4(R-1)\,L_4(f_n^{(h+1)})}
+    &\;\ge\; \frac{2(h-1)!\,C_h}{3h}\bigl(1 - o_q(1)\bigr) \;\ge\; 4\bigl(1 - o_q(1)\bigr), \\
+    \frac{b_1^2}{L_1(R-4)\,L_1(f_n^{(h+1)})}
+    &\;\ge\; \frac{4(h-1)!\,C_h}{3h}\bigl(1 - o_q(1)\bigr) \;\ge\; 8\bigl(1 - o_q(1)\bigr),
+  \end{align*}
+  reaching $4, 48, 320, 8000$ for $L_4$ at $h = 3, 4, 5, 6$). Moreover, since
+  $R_{h,A}(n) \ge R_{h,A}^{\mathrm{dist}}(n)$ pointwise, the $L_4$ refutation
+  transfers unconditionally to the multiset count $R_{h,A}(n)$ for all $h \ge 3$
+  (and for $h \ge 4$, $\E_n[m_{\mathrm{rep}}(n)] \le \frac{1}{(h-2)!} + O_h(q^{-1}) \le \frac{1}{2} + o(1)$
+  provides $n$ with $m_{\mathrm{rep}}(n) = 0$ where $R_{h,A}(n) = R_{h,A}^{\mathrm{dist}}(n)$ identically).
+\item[\textup{(c)}] \emph{(Infeasibility of degree-$4h$ extensions, non-PSD refutation of $\tilde{\E}_\Delta$, and degree-$(2h+2)$ radical obstruction.)}
+  \begin{enumerate}
+  \item[\textup{(i)}] Since $3h \le 4h - 1$ ($\forall h \ge 1$) and $3h + 2 \le 4h - 1$
+    ($\forall h \ge 3$), \emph{any} degree-$4h$ Boolean Lasserre pseudoexpectation
+    $\tilde{\E}$ agreeing with $\mathrm{Bern}(p_0)$ ($m \ge m_0(h)$, $h \ge 2$)
+    resp.\ $\mathrm{Unif}\binom{\mathcal{B}}{K}$ ($q \ge q_0(h)$, $h \ge 3$)
+    on degrees $\le 4h - 1$ is infeasible for the relaxation of $1 \le R \le 4$,
+    because its localizer matrices $L_1, L_4$ fail PSD already at SOS degree
+    $3h$ (resp.\ $3h + 2$) by~\textup{(a)}--\textup{(b)}.
+  \item[\textup{(ii)}] For the specific degree-$4h$ Fourier--Walsh perturbation
+    $\tilde{\E}_\Delta$ of Proposition~\ref{prop:lasserre_5h_vs_7h}{\rm(b)}
+    ($\mu = m p_0^h = 2$, keeping degrees $\le 4h - 1$ equal to
+    $\mathrm{Bern}(p_0)$ and reducing $\tilde{\E}_\Delta[x_{M_1\sqcup M_2\sqcup M_3\sqcup M_4}]$
+    to $\frac{1}{2}p_0^{4h}$), finite-$m$ evaluation gives
+    \[
+      \tilde{\E}_\Delta\bigl[Q_4(R)\bigr] = \frac{24(m - 2)}{m^3},
+      \qquad
+      \tilde{\E}_\Delta\bigl[C_2^{(2)}(R)^2\bigr] = \frac{8(m^2 + 3m - 6)}{m^3}
+      = \frac{8}{m}\bigl(1 + O(m^{-1})\bigr) > 0
+    \]
+    ($m \ge 3$; vanishing only as $m \to \infty$), and the \emph{unrestricted}
+    degree-$2h$ moment matrix $M_{2h}(\tilde{\E}_\Delta)$ itself is strictly
+    non-PSD for all $m \ge m_0'(h)$ on the $2 \times 2$ block indexed by
+    $\{C_2^{(2)}(R),\, f_n^{(h)}\}$, with Schur ratio
+    $b_1^2 / (\tilde{\E}_\Delta[C_2^{(2)}(R)^2]\,\tilde{\E}_\Delta[(f_n^{(h)})^2])
+    = 2 C_h^{(0)}(1 - o_m(1)) \ge 8(1 - o_m(1)) > 1$.
+  \item[\textup{(iii)}] Moreover, \emph{any} degree-$4h$ perturbation agreeing
+    with $\mathrm{Bern}(p_0)$ on degrees $\le 4h - 1$ that adjusts degree-$4h$
+    moments to force $\tilde{\E}[C_2^{(2)}(R)^2] = 0$ identically (placing
+    $C_2^{(2)}(R)$ in the radical of $M_{2h}$) already breaks $M_{2h} \succeq 0$
+    at degree $2h + 2 \le 4h - 1$ ($\forall h \ge 2$) on the $2 \times 2$ block
+    with $(x_a - p_0)(x_b - p_0)$ ($a \in M_1, b \in M_2$), since
+    $\tilde{\E}[C_2^{(2)}(R)(x_a - p_0)(x_b - p_0)] = 2 p_0^{2h}(1 - p_0)^2 > 0$.
+  \end{enumerate}
+  (By contrast, any genuine $\{1,4\}$ law satisfies
+  $L_1(R-4) = L_4(R-1) = b_1 = b_4 = 0$, and the dense overlapping ensemble
+  $\mathrm{Unif}\binom{\Z/N\Z}{K}$ of Theorem~\ref{thm:order_h_lasserre_3h2}
+  escapes $f_n^{(h+1)}$ because its pair multiplicities are nearly constant
+  modulo $\sum x_i = K$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All algebraic identities and finite-parameter checks are certified without
+\texttt{float64} in \texttt{Erdos28/certificates/paper12/verify\_paper12\_lasserre\_3h.py}
+(\texttt{[AST]}, \texttt{[L1]}--\texttt{[L5]}).
+
+\smallskip\noindent\emph{Proof of~\textup{(a)}.}
+Expanding in falling factorials gives
+$(R-1)(R-4)^2 = R^{\underline{3}} - 6R^{\underline{2}} + 16R - 16$ and
+$(4-R)(R-1)^2 = -R^{\underline{3}} + 3R^{\underline{2}} - 4R + 4$.
+Since $R \sim \mathrm{Bin}(m, p_0^h)$ has
+$\E[R^{\underline{k}}] = \mu^k \prod_{j=0}^{k-1}(1 - j/m)$, setting
+$a_1 := L_1(R-4)$ and $a_4 := L_4(R-1)$ yields
+\begin{align*}
+  a_1 &= \mu^3\bigl(1 - \tfrac{1}{m}\bigr)\bigl(1 - \tfrac{2}{m}\bigr) - 6\mu^2\bigl(1 - \tfrac{1}{m}\bigr) + 16\mu - 16, \\
+  a_4 &= -\mu^3\bigl(1 - \tfrac{1}{m}\bigr)\bigl(1 - \tfrac{2}{m}\bigr) + 3\mu^2\bigl(1 - \tfrac{1}{m}\bigr) - 4\mu + 4,
+\end{align*}
+with exact sum $a_1 + a_4 = 3(\mu^2/m - (\mu - 2)^2)$ (\texttt{[L1]}).
+Assume $m \ge 12$. If $\mu < 2 - 6/m^2$, set $\delta := 2 - \mu \in (6/m^2, 2]$;
+then $a_1 = -\delta(4 + \delta^2 - 3\mu^2/m) + 2\mu^3/m^2 \le -3\delta + 16/m^2 < -2/m^2 < 0$,
+refuting $L_1(R-4) \ge 0$ at degree $3h$. If $\mu > 2 + 6/m$, set
+$\delta := \mu - 2 > 6/m$; using
+$3(2+\delta)^2(1+\delta) = 12 + \delta(24 + 15\delta + 3\delta^2)$ and $m \ge 12$,
+\[
+  a_4 = -\delta(4 + 3\delta + \delta^2) + \frac{12 + \delta(24 + 15\delta + 3\delta^2)}{m} - \frac{2(2+\delta)^3}{m^2}
+  < \frac{12}{m} - \delta\Bigl(2 + \frac{7}{4}\delta + \frac{3}{4}\delta^2\Bigr) < \frac{12}{m} - 2\delta < 0,
+\]
+refuting $L_4(R-1) \ge 0$ at degree $3h$.
+
+Now suppose $\mu \in [2 - 6/m^2, 2 + 6/m]$ (so $p_0 = (\mu/m)^{1/h} \to 0$ as
+$m \to \infty$). If $a_1 < 0$ or $a_4 < 0$ we are done; otherwise
+$0 \le a_1, a_4 \le a_1 + a_4 \le 3\mu^2/m = \frac{12}{m}(1 + O(m^{-1}))$.
+Because $M_1, \dots, M_m$ are pairwise disjoint and $r_1 < r_2$ when $h$ is
+odd, each summand $\chi_S(x) := \prod_{u \in S}(x_u - p_0)$ in $f_n^{(h)}$ has
+$|S| = h$, appears with multiplicity $1$, and uniquely identifies the pair
+$\{i, j\}$ and nonempty subsets $A_1 = S \cap M_i$, $A_2 = S \cap M_j$
+($T = \binom{m}{2} C_h^{(0)}$ terms total). Writing
+$C_2^{(2)}(R) := (R-1)(R-4) = 2\sum_{i<j} x_{M_i \cup M_j} - 4\sum_i x_{M_i} + 4$,
+independence gives $\E[x_{M_i\cup M_j}\chi_S] = p_0^{2h}(1-p_0)^h$ for the
+unique pair $\{i, j\}$ containing $S$ and $0$ for every other pair, every
+single $M_k$, and the constant $+4$, proving
+$b_1 = -b_4 = 2 T p_0^{2h}(1-p_0)^h$. Likewise, orthogonality of $\{\chi_S\}$
+gives $\E[(f_n^{(h)})^2] = T(p_0(1-p_0))^h$. For $\E[x_{M_k}\chi_S\chi_{S'}]$,
+independence vanishes unless $S \triangle S' \subseteq M_k$:
+\begin{itemize}[leftmargin=1.6em]
+\item if $S = S'$ and $k \notin \{i, j\}$ ($m - 2$ choices), the term equals
+  $p_0^h(p_0(1-p_0))^h$;
+\item if $k = i$ (so $M_i \cap S = A_1$ of size $r_1$), then
+  $S \triangle S' \subseteq M_i$ holds iff $\{i', j'\} = \{i, j\}$, $A_2' = A_2$,
+  and $A_1' \subseteq M_i$ is any of the $\binom{h}{r_1}$ subsets of size $r_1$
+  (note that when $h$ is odd, flipping $(r_1, r_2) \leftrightarrow (r_2, r_1)$
+  changes $|S \cap M_j|$ from $r_2$ to $r_1$, contradicting $A_2' = A_2$);
+  each such $A_1'$ gives, using $x_u(x_u-p_0) = x_u(1-p_0)$ on $A_1 \triangle A_1'$
+  and $x_u(x_u-p_0)^2 = x_u(1-p_0)^2$ on $A_1 \cap A_1'$,
+  \[
+    p_0^{h - |A_1\cup A_1'|}
+    \cdot p_0^{|A_1\cap A_1'|}(1-p_0)^{2|A_1\cap A_1'|}
+    \cdot p_0^{|A_1\triangle A_1'|}(1-p_0)^{|A_1\triangle A_1'|}
+    \cdot \bigl(p_0(1-p_0)\bigr)^{r_2}
+    = p_0^{r_2}(1-p_0)^{r_1}\bigl(p_0(1-p_0)\bigr)^h;
+  \]
+\item symmetrically, $k = j$ yields $\binom{h}{r_2}$ terms each equal to
+  $p_0^{r_1}(1-p_0)^{r_2}(p_0(1-p_0))^h$.
+\end{itemize}
+Summing over $k$ and $(S, S')$ proves the exact formula for
+$\E[R(f_n^{(h)})^2]$ (cross-checked against exact multinomial sums in
+\texttt{[L2]}). As $m \to \infty$, $b_1 = -b_4 = 4 C_h^{(0)}(1-o(1))$,
+$L_1(f_n^{(h)}) = m C_h^{(0)}(1+o(1)) > 0$, and
+$L_4(f_n^{(h)}) = 2m C_h^{(0)}(1+o(1)) > 0$. Setting $t_j = -b_j/L_j(f_n^{(h)})$
+yields $L_j((R-c_j)+t_j f_n^{(h)}) = a_j - b_j^2/L_j(f_n^{(h)}) < 0$
+(with $c_1 = 4, c_4 = 1$) since $C_h^{(0)} \ge 4$ implies
+$\frac{2}{3} C_h^{(0)} \ge \frac{8}{3} > 1$ and $\frac{4}{3} C_h^{(0)} \ge \frac{16}{3} > 1$.
+At exact $\mu = 2$, $a_1(2, m) = 16/m^2$, yielding
+$b_1^2/(a_1 L_1(f_n^{(h)})) = m C_h^{(0)}(1 - o(1))$.
+
+\smallskip\noindent\emph{Proof of~\textup{(b)}.}
+We first record an elementary deterministic hypergeometric estimate. For
+$x \sim \mathrm{Unif}\binom{[q]}{K}$ with $p := K/q \in (0, 1/2]$ and
+$y_u := x_u - p$, the first power sum vanishes identically ($p_1(y) = K - qp = 0$),
+while for every $r \ge 2$,
+$|p_r(y)| = qp(1-p)|(1-p)^{r-1} - (-p)^{r-1}| \le qp = K$.
+By Newton's identity $d e_d(y) = \sum_{r=2}^d (-1)^{r-1} p_r(y) e_{d-r}(y)$
+and induction (since $1 + \lfloor(d-r)/2\rfloor \le \lfloor d/2\rfloor$ for
+$r \ge 2$ and $K \ge 1$), $|e_d(y)| \le K^{\lfloor d/2\rfloor}$ for all
+$d \ge 0$ (\texttt{[L4]}). Dividing by $\binom{q}{d}$ yields
+$|\E[\prod_{v \in V}(x_v - p)]| = |e_d(y)|/\binom{q}{d} \le d!\,2^d\, p^{\lfloor d/2\rfloor} q^{-\lceil d/2\rceil}$
+for $q \ge 2d$. Consequently, for any pairwise disjoint subsets
+$U, V, W \subseteq [q]$ of sizes $s, d, t$ with $K \ge 2(s+t)$,
+$q - K \ge 2(s+t)$, $q \ge 2(s+d+t)$, setting
+$\Psi_{U,V}(x) := \prod_{u \in U}(x_u - p)^2 \prod_{v \in V}(x_v - p)$,
+conditioning on $x_W = \mathbf{1}$ (probability $K^{\underline{t}}/q^{\underline{t}} \le p^t$)
+and $x_U = z \in \{0,1\}^s$ of weight $u = |z|$ (shifting $p$ to
+$p' = \frac{K-t-u}{q-t-s}$ by $|\delta| = |p - p'| \le \frac{s+t}{q-t-s}$),
+and expanding $\prod_{v \in V}((x_v - p') - \delta)$ yields
+\begin{equation}\label{eq:hyp_centered}
+  \bigl|\E\bigl[x_W \Psi_{U,V}(x)\bigr]\bigr|
+  \;\le\; C_{s,d,t}\, p^{t + s}\, \frac{p^{\lfloor d/2\rfloor}}{q^{\lceil d/2\rceil}},
+\end{equation}
+and for $d = 0$,
+$\E[x_W \Psi_{U,\emptyset}(x)] = p^t (p(1-p))^s(1 + O_{s,t}(p + K^{-1}))$.
+
+Now fix $h \ge 3$, $n$ with $m = m(n) = \frac{q}{h!}(1 + O_h(q^{-1/4}))$
+pairwise disjoint $h$-subsets $M_1, \dots, M_m \subset \mathcal{B}$ summing
+to $n$, and any $K \in \{0, \dots, q\}$. If $\mu < 1$ (resp.\ $\mu > 4$),
+then $\E[R - 1] < 0$ (resp.\ $\E[4 - R] < 0$) refutes positivity at degree $h$.
+Thus assume $\mu \in [1, 4]$, which forces
+$K = \Theta_h(q^{1-1/h}) \to \infty$, $p = K/q = \Theta_h(q^{-1/h}) \to 0$,
+and $q^{-1} = o_h(K^{-1})$ (and $m^{-1} = O_h(q^{-1}) = o_h(K^{-1})$).
+Using $\E[R^{\underline{r}}] = m^{\underline{r}} K^{\underline{rh}}/q^{\underline{rh}}
+= \mu^r\bigl(1 - \binom{r}{2}h^2 K^{-1} + O_h(K^{-2} + q^{-1})\bigr)$:
+\begin{itemize}[leftmargin=1.6em]
+\item if $\mu \in [1, 2 - 1/K)$, then $\delta := 2 - \mu \in (1/K, 1]$ gives
+  $a_1 = -\delta(4 + \delta^2 - 3\mu^2 h^2/K) + O_h(K^{-2} + q^{-1}) \le -3/K + o_h(K^{-1}) < 0$
+  for large $q$ (refuted at degree $3h$ by $R - 4$);
+\item if $\mu \in (2 + 4h^2/K, 4]$, then $\delta := \mu - 2 \in (4h^2/K, 2]$ gives,
+  for $K \ge 100 h^2$,
+  $a_4 = -\delta(4 + 3\delta + \delta^2) + \frac{12h^2 + \delta(24+15\delta+3\delta^2)h^2}{K} + O_h(K^{-2}+q^{-1})
+  \le \frac{12h^2}{K} - \frac{15}{4}\delta + o_h(K^{-1}) < -\frac{3h^2}{K} + o_h(K^{-1}) < 0$
+  (refuted at degree $3h$ by $R - 1$).
+\end{itemize}
+It remains to handle $\mu \in [2 - 1/K, 2 + 4h^2/K]$ (where
+$m p^h = \mu(1 + O_h(K^{-1})) = 2 + o(1)$ and $0 \le a_1, a_4 \le a_1 + a_4
+= 3(\mu - \operatorname{Var}(R) - (\mu - 2)^2) \le \frac{12h^2}{K}(1 + o(1))$
+if both $a_1, a_4 \ge 0$). Set $T := \binom{m}{2} C_h$ and consider
+$f_n^{(h+1)}$ ($\deg f_n^{(h+1)} = h + 1$, SOS degree $3h + 2$). Since
+$2 \le r_1' \le r_2' \le h - 1$, applying~\eqref{eq:hyp_centered} to each
+$S = A_1 \sqcup A_2$ ($A_1 \subset M_i, A_2 \subset M_j$) yields:
+\begin{itemize}[leftmargin=1.6em]
+\item In $b_1 = T\,\E[C_2^{(2)}(R)\chi_S]$, the unique pair $\{i, j\}$
+  contributes $2\frac{K^{\underline{2h}}}{q^{\underline{2h}}}(1-p)^{h+1} = 2p^{2h}(1-o(1))$.
+  Each of the $2(m-2) = O_h(q)$ pairs sharing one set (say $M_i$) leaves
+  $d = |A_2| \ge 2$ elements outside, contributing
+  $O_h(q \cdot p^{2h} p^{\lfloor d/2\rfloor} q^{-\lceil d/2\rceil}) = O_h(p\cdot p^{2h})$;
+  the $O_h(q^2)$ disjoint pairs leave $d = h+1 \ge 4$, contributing
+  $O_h(p^2 \cdot p^{2h})$; the two single sets $M_i, M_j$ leave $d \ge 2$,
+  contributing $O_h(p^h \cdot pq^{-1}) = O_h(p\cdot p^{2h})$; the $m-2$
+  disjoint single sets and constant $+4$ contribute $O_h(p^2\cdot p^{2h})$.
+  Thus $b_1 = -b_4 = 2 T p^{2h}(1 - o(1)) = 4 C_h(1 - o(1))$.
+\item In $\E[(f_n^{(h+1)})^2] = T\sum_{S'} \E[\chi_S \chi_{S'}]$, the diagonal
+  $S' = S$ gives $T(p(1-p))^{h+1}(1 + o(1))$. For $S' \neq S$ with
+  $s = |S \cap S'|$ and $d = 2(h+1-s) \ge 2$, \eqref{eq:hyp_centered} gives
+  $O_h(p^{h+1} q^{-(h+1-s)})$: pairs in $\{M_i, M_j\}$ ($O_h(1)$ choices,
+  $s \le h$) give $O_h(q^{-1}p^{h+1})$; pairs sharing one set ($O_h(q)$ choices,
+  $s \le r_2' \le h-1$ so $h+1-s \ge 2$) give $O_h(q^{-1}p^{h+1})$; disjoint
+  pairs ($O_h(q^2)$ choices, $s = 0$, $h+1 \ge 4$) give $O_h(q^{-2}p^{h+1})$.
+  Thus $\E[(f_n^{(h+1)})^2] = T p^{h+1}(1 + o(1)) = \frac{K}{h!} C_h(1 + o(1))$
+  (as $m p^h = 2 + o(1)$ and $mp = \frac{K}{h!}(1 + o(1))$).
+\item In $\E[R(f_n^{(h+1)})^2] = T\sum_{S'}\sum_{k=1}^m \E[x_{M_k}\chi_S\chi_{S'}]$,
+  the terms $k \notin \{i, j, i', j'\}$ ($\le m$ choices) give
+  $(m p^h)(1 + o(1)) = 2(1 + o(1))$ times the diagonal (and $O_h(q^{-1}p^{h+1})$
+  for $S' \neq S$). For $k \in \{i, j, i', j'\}$ ($\le 4$ choices), write
+  $s_{\mathrm{out}} := |(S \cap S')\setminus M_k|$ and
+  $d_{\mathrm{out}} := |(S \triangle S')\setminus M_k|$, so~\eqref{eq:hyp_centered}
+  gives $O_h(p^{h + s_{\mathrm{out}} + \lfloor d_{\mathrm{out}}/2\rfloor} q^{-\lceil d_{\mathrm{out}}/2\rceil})$.
+  For $\{i', j'\} = \{i, j\}$ ($O_h(1)$ choices, say $k = i$),
+  $s_{\mathrm{out}} + d_{\mathrm{out}}/2 = (|A_2| + |A_2'|)/2 \ge r_1' \ge 2$,
+  giving $O_h(p^{h+2}) = O_h(p \cdot p^{h+1})$ (including $S' = S$).
+  For one shared set ($M_i = M_i'$, $M_j \neq M_j'$, $O_h(q)$ choices):
+  at $k = i$, $d_{\mathrm{out}} = |A_2| + |A_2'| \ge 4$, giving
+  $O_h(q^{-1}p^{h+2})$; at $k = j$ (and symmetrically $k = j'$),
+  $s_{\mathrm{out}} = |A_1 \cap A_1'|$,
+  $d_{\mathrm{out}} = |A_1 \triangle A_1'| + |A_2'| \ge 2$, and
+  $s_{\mathrm{out}} + \lfloor d_{\mathrm{out}}/2\rfloor = \lfloor(|A_1|+|A_1'|+|A_2'|)/2\rfloor \ge 3$,
+  giving $O_h(p^{h+3})$ if $d_{\mathrm{out}} = 2$ and $O_h(q^{-1}p^{h+3})$ if
+  $d_{\mathrm{out}} \ge 3$. For disjoint pairs ($O_h(q^2)$ choices),
+  $d_{\mathrm{out}} \ge h + 1 + r_1' \ge 6$, giving $O_h(q^{-1}p^{h+1})$.
+  Hence $\E[R(f_n^{(h+1)})^2] = 2 T p^{h+1}(1 + o(1)) = \frac{2K}{h!} C_h(1 + o(1))$,
+  so $L_1(f_n^{(h+1)}) = \frac{K}{h!} C_h(1 + o(1))$ and
+  $L_4(f_n^{(h+1)}) = \frac{2K}{h!} C_h(1 + o(1))$.
+\end{itemize}
+Comparing $b_j^2 / L_j(f_n^{(h+1)})$ with $a_j \le \frac{12h^2}{K}(1 + o(1))$
+yields the stated Schur ratios; for $h = 3$, $C_3 = 9$ gives $4$ ($L_4$) and
+$8$ ($L_1$); for $h = 4$, $C_4 = 48$ gives $48$ ($L_4$); for $h \ge 5$,
+$r_1' \ge 3$ gives $C_h \ge \binom{h}{r_1'}\binom{h}{r_2'} > h^2$ and
+$(h-1)! \ge 24$, so $\frac{2(h-1)! C_h}{3h} > 16h > 4$ (all cross-checked
+against exact rational sums in \texttt{[L3]}). Finally, for the multiset count,
+$R_{h,A}(n) \ge R_{h,A}^{\mathrm{dist}}(n)$ yields
+$L_4(p) \le \E[(4 - R_{h,A}^{\mathrm{dist}}(n))p(x)^2] < 0$ directly; and for
+$h \ge 4$, there is a unique repeated $h$-multiset type with $k = h - 1$,
+namely $(2, 1^{h-2})$, contributing
+$q\binom{q-1}{h-2} = q^{h-1}/(h-2)! + O_h(q^{h-2})$ to $\sum_n m_{\mathrm{rep}}(n)$,
+while all types with $k \le h - 2$ contribute $O_h(q^{h-2})$, so
+$\E_n[m_{\mathrm{rep}}(n)] = \frac{1}{(h-2)!} + O_h(q^{-1}) \le \frac{1}{2} + o(1)$,
+ensuring positive density of $n$ with both $m(n) = \frac{q}{h!}(1 + O_h(q^{-1/4}))$
+and $m_{\mathrm{rep}}(n) = 0$.
+
+\smallskip\noindent\emph{Proof of~\textup{(c)}.}
+For~\textup{(i)}, every witness in~\textup{(a)} (resp.~\textup{(b)}) has SOS
+degree $3h \le 4h - 1$ for all $h \ge 1$ (resp.\ $3h + 2 \le 4h - 1$ for all
+$h \ge 3$), so any degree-$4h$ pseudoexpectation $\tilde{\E}$ agreeing with
+$\mathrm{Bern}(p_0)$ (resp.\ $\mathrm{Unif}\binom{\mathcal{B}}{K}$) on
+degrees $\le 4h - 1$ inherits $L_j(p) < 0$ identically (even though the
+unrestricted moment matrix $M_{2h}$ of $\mathrm{Bern}(p_0)$ or
+$\mathrm{Unif}\binom{\mathcal{B}}{K}$ itself is PSD).
+For~\textup{(ii)}, expanding $Q_4(R) = R^{\underline{4}} - 4R^{\underline{3}} + 12R^{\underline{2}} - 24R + 24$
+and $C_2^{(2)}(R)^2 = R^{\underline{4}} - 4R^{\underline{3}} + 10R^{\underline{2}} - 16R + 16$,
+and substituting $\tilde{\E}_\Delta[R^{\underline{k}}] = 2^k \prod_{j=0}^{k-1}(1 - j/m)$
+for $k \le 3$ together with
+$\tilde{\E}_\Delta[R^{\underline{4}}] = \frac{1}{2}\cdot 16\prod_{j=0}^{3}(1 - j/m) = 8(1 - \frac{1}{m})(1 - \frac{2}{m})(1 - \frac{3}{m})$,
+yields $\tilde{\E}_\Delta[Q_4(R)] = 24(m - 2)/m^3$ and
+$\tilde{\E}_\Delta[C_2^{(2)}(R)^2] = 8(m^2 + 3m - 6)/m^3 = \frac{8}{m}(1 + O(m^{-1}))$
+identically (\texttt{[L4]}). Because $\deg(C_2^{(2)}(R)f_n^{(h)}) = 3h \le 4h - 1$
+and $\deg((f_n^{(h)})^2) = 2h \le 4h - 1$, both entries agree identically with
+$\mathrm{Bern}(p_0)$ in~\textup{(a)}, giving
+$\tilde{\E}_\Delta[C_2^{(2)}(R)f_n^{(h)}] = b_1 = 4 C_h^{(0)}(1 - o_m(1))$ and
+$\tilde{\E}_\Delta[(f_n^{(h)})^2] = m C_h^{(0)}(1 - o_m(1))$, whence the
+$2 \times 2$ principal submatrix of $M_{2h}(\tilde{\E}_\Delta)$ on
+$\{C_2^{(2)}(R), f_n^{(h)}\}$ has determinant
+$\frac{8}{m}\cdot m C_h^{(0)}(1+o_m(1)) - 16 (C_h^{(0)})^2(1-o_m(1)) < 0$
+(Schur ratio $2 C_h^{(0)}(1 - o_m(1)) \ge 8(1 - o_m(1)) > 1$).
+For~\textup{(iii)}, for any $a \in M_1$ and $b \in M_2$ ($m \ge 2$),
+$\deg(C_2^{(2)}(R)(x_a-p_0)(x_b-p_0)) = 2h + 2 \le 4h - 1$ ($h \ge 2$), so
+$\tilde{\E}[C_2^{(2)}(R)(x_a-p_0)(x_b-p_0)]$ equals its $\mathrm{Bern}(p_0)$
+expectation, in which only $2 x_{M_1 \cup M_2}$ survives, yielding
+$2p_0^{2h}(1-p_0)^2 > 0$ (\texttt{[L4]}, \texttt{[L5]}). By Cauchy--Schwarz,
+if $M_{2h}(\tilde{\E}) \succeq 0$ and $\tilde{\E}[C_2^{(2)}(R)^2] = 0$, then
+$\tilde{\E}[C_2^{(2)}(R)(x_a-p_0)(x_b-p_0)]$ would vanish, a contradiction.
 \end{proof}
 
 \begin{proposition}[Corner~3 Obstruction: Single-Mode Failure in Fourier Subspaces and Exact Degree-$2$ SDP Collapse]
