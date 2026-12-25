@@ -32,7 +32,7 @@
 
 \begin{document}
 \begin{abstract}
-Let $G$ be a finite abelian group of order $m=|G|$ and let $h\ge 3$. For $A\subseteq G$ of size $k=|A|$, denote by $R_{h,A}(n)$ the number of unordered $h$-tuples (multisets) from $A$ summing to $n\in G$, with mean $\lambda_h=\binom{k+h-1}{h}/m$ and second moment $M_2(R_{h,A})=\frac{1}{m}\sum_{n\in G}R_{h,A}(n)^2$. By decomposing the $2j$-fold additive energies into disjoint multiset remainders and applying the nonnegative Laguerre polynomials $P_{2s}^{\mathrm{Lag}}(z)=(s!L_s(z))^2$ and $P_{2s+1}^{\mathrm{Lag}}(z)=z(s!L_s^{(1)}(z))^2$ to the normalized Fourier energies $Z_\xi=|\widehat{\mathbf{1}_A}(\xi)|^2/k$ ($\xi\neq 0$), we prove a completely elementary, computer-free \emph{Master Laguerre Inequality} in every finite abelian group, with the sharp constant $c_h=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$. Consequently $R_h(G)\ge 4$ for every $h\ge 3$ and every $|G|\ge m_0(h)$, with explicit certified thresholds, and every order-$h$ basis with $1\le R_{h,A}\le 4$ obeys an exponential quasi-$B_{h-1}$ law. We also prove a universal sumset reduction valid in any additive commutative monoid, $R_{r,A}(u)\le1+\lfloor(K-1)/\lfloor h/r\rfloor\rfloor$ whenever $R_{h,A}\le K$, and an ordered lower bound $r_{h,G}\ge4\cdot h!$ for all $h\ge3$ and all sufficiently large $|G|$, with exceptional-set thresholds obtained from diagonal excision, ordered padding, and exact two-term dual certificates. For $h=3$ the threshold is sharpened to $142{,}587$ by a computer-free SOS argument, together with the universal quasi-Sidon law $\Delta_2\le(\sqrt6-2)/4$ and $p_{2,3}\le25/72$. For $h\ge 4$, replacing the Laguerre polynomial by rational SOS polynomials sharpens $m_0(h)$ and $m_0'(h)$ by orders of magnitude (certified for all $4\le h\le 16$ and $h\in\{20,24,28,32\}$); in particular, the explicit sparse SOS family $P_h^\star(z)=z^{h-2}(z-h)^2$ cuts the asymptotic threshold scale $k_1(h)/h^2$ by exactly one third, from $\frac{3}{2\ln(4/3)}\approx 5.21409$ down to $\frac{1}{\ln(4/3)}\approx 3.47606$ (and from $5.98169$ to $4.29883$ in the ordered setting), while the refined family $P_h^\sharp(z)=z^{h-6}(z-h)^2(z-\frac{7}{10}h)^2(z+\frac{9}{10}h)^2$ ($h\ge 7$) keeps both optimal leading constants and cuts the unordered linear correction from $K_0\approx 9.63473$ down to $K^\sharp\approx 3.86156$ ($-59.92\%$), yielding $4.6\times$--$6.2\times$ further reductions in the certified exact thresholds for $h\in\{20,24,28,32\}$. All rational identities and Sturm certificates are verified in exact rational or high-precision interval arithmetic.
+Let $G$ be a finite abelian group of order $m=|G|$ and let $h\ge 3$. For $A\subseteq G$ of size $k=|A|$, denote by $R_{h,A}(n)$ the number of unordered $h$-tuples (multisets) from $A$ summing to $n\in G$, with mean $\lambda_h=\binom{k+h-1}{h}/m$ and second moment $M_2(R_{h,A})=\frac{1}{m}\sum_{n\in G}R_{h,A}(n)^2$. By decomposing the $2j$-fold additive energies into disjoint multiset remainders and applying the nonnegative Laguerre polynomials $P_{2s}^{\mathrm{Lag}}(z)=(s!L_s(z))^2$ and $P_{2s+1}^{\mathrm{Lag}}(z)=z(s!L_s^{(1)}(z))^2$ to the normalized Fourier energies $Z_\xi=|\widehat{\mathbf{1}_A}(\xi)|^2/k$ ($\xi\neq 0$), we prove a completely elementary, computer-free \emph{Master Laguerre Inequality} in every finite abelian group, with the sharp constant $c_h=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$. Consequently $R_h(G)\ge 4$ for every $h\ge 3$ and every $|G|\ge m_0(h)$, with explicit certified thresholds, and every order-$h$ basis with $1\le R_{h,A}\le 4$ obeys an exponential quasi-$B_{h-1}$ law. We also prove a universal sumset reduction valid in any additive commutative monoid, $R_{r,A}(u)\le1+\lfloor(K-1)/\lfloor h/r\rfloor\rfloor$ whenever $R_{h,A}\le K$, and an ordered lower bound $r_{h,G}\ge4\cdot h!$ for all $h\ge3$ and all sufficiently large $|G|$, with exceptional-set thresholds obtained from diagonal excision, ordered padding, and exact two-term dual certificates. For $h=3$ the threshold is sharpened to $142{,}587$ by a computer-free SOS argument, together with the universal quasi-Sidon law $\Delta_2\le(\sqrt6-2)/4$ and $p_{2,3}\le25/72$. For $h\ge 4$, replacing the Laguerre polynomial by rational SOS polynomials sharpens $m_0(h)$ and $m_0'(h)$ by orders of magnitude (certified for all $4\le h\le 16$ and $h\in\{20,24,28,32\}$); in particular, the explicit sparse SOS family $P_h^\star(z)=z^{h-2}(z-h)^2$ cuts the asymptotic threshold scale $k_1(h)/h^2$ by exactly one third, from $\frac{3}{2\ln(4/3)}\approx 5.21409$ down to $\frac{1}{\ln(4/3)}\approx 3.47606$ (and from $5.98169$ to $4.29883$ in the ordered setting), while the refined family $P_h^\sharp(z)=z^{h-6}(z-h)^2(z-\frac{7}{10}h)^2(z+\frac{9}{10}h)^2$ ($h\ge 7$) keeps both optimal leading constants and cuts the unordered linear correction from $K_0\approx 9.63473$ down to $K^\sharp\approx 3.86156$ ($-59.92\%$), yielding $4.6\times$--$6.2\times$ further reductions in the certified exact thresholds for $h\in\{20,24,28,32\}$. Finally, replacing the Laguerre/Fourier moment step by a \emph{Symmetrized Cycle-Index Parseval Theorem} (factoring out $\mathbf{1}_A^{\lfloor h/2\rfloor}$ from the $S_h$-cycle-index expansion of $h!\,R_{h,A}$, conjugating it to $\mathbf{1}_{-A}^{\lfloor h/2\rfloor}$, and bounding the resulting nonnegative count via zero-overlap disjoint remainders and integer supporting lines) eliminates the $-k^{h-1}/m$ penalty and slashes the universal thresholds across \emph{every} finite abelian group to $m_0(3)\le 15{,}212$ ($9.37\times$ below $142{,}587$), $m_0(4)\le 113{,}229$ ($22.80\times$ below $2{,}581{,}497$), $m_0(5)\le 1{,}179{,}106$ ($175.80\times$ below $207{,}285{,}378$), and $m_0(6)\le 25{,}008{,}971$ ($960.51\times$ below $24{,}021{,}457{,}813$)---cuts of $81.24\times$ to $353{,}500.56\times$ versus the direct Laguerre baselines. All rational identities and Sturm certificates are verified in exact rational or high-precision interval arithmetic.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 43A25}
@@ -86,7 +86,7 @@ Let $h\ge 3$ and set
 \]
 \begin{enumerate}[label=\textup{(\roman*)}]
   \item For every $h\ge 3$ and every $\delta>0$, there exists $m_0(h,\delta)$ such that if $|G|\ge m_0(h,\delta)$ and $A\subseteq G$ has exceptional set $E:=\{n\in G: R_{h,A}(n)=0\}$ satisfying $|E|/|G|\le p_0^*(h)-\delta$, then $\max_{n\in G} R_{h,A}(n)\ge 4$. Note that $p_0^*(3)=2/27\approx 7.41\%$, $p_0^*(4)=71/432\approx 16.44\%$, $p_0^*(5)=239/1200\approx 19.92\%$, and $p_0^*(h)\to 1/4$ as $h\to\infty$.
-  \item In particular, $R_h(G)\ge 4$ for every finite abelian group $G$ with $|G|\ge m_0(h)$. Effective certified thresholds from the direct Laguerre criterion are $m_0(4)=52{,}602{,}166$, $m_0(5)=12{,}868{,}936{,}081$, $m_0(6)=8{,}840{,}685{,}347{,}209$, and $m_0(7)=12{,}667{,}255{,}449{,}994{,}081$ (and $m_0(3)=142{,}587$ by Theorem~\ref{thm:sharp3}); these are sharpened by factors of $20\times$--$3{,}734\times$ for $4\le h\le 7$ (and up to $6.49\times 10^9\times$ at $h=13$) in Theorem~\ref{thm:exact_qh_thresholds} (e.g.\ $m_0(4)\le 2{,}581{,}497$, $m_0(5)\le 207{,}285{,}378$, $m_0(6)\le 24{,}021{,}457{,}813$, and $m_0(7)\le 3{,}392{,}036{,}023{,}239$).
+  \item In particular, $R_h(G)\ge 4$ for every finite abelian group $G$ with $|G|\ge m_0(h)$. Effective certified thresholds from the direct Laguerre criterion are $m_0(4)=52{,}602{,}166$, $m_0(5)=12{,}868{,}936{,}081$, $m_0(6)=8{,}840{,}685{,}347{,}209$, and $m_0(7)=12{,}667{,}255{,}449{,}994{,}081$ (and $m_0(3)=142{,}587$ by Theorem~\ref{thm:sharp3}); these are sharpened by factors of $20\times$--$3{,}734\times$ for $4\le h\le 7$ (and up to $6.49\times 10^9\times$ at $h=13$) in Theorem~\ref{thm:exact_qh_thresholds} (e.g.\ $m_0(4)\le 2{,}581{,}497$, $m_0(5)\le 207{,}285{,}378$, $m_0(6)\le 24{,}021{,}457{,}813$, and $m_0(7)\le 3{,}392{,}036{,}023{,}239$), and further reduced for $3\le h\le 6$ by Corollary~\ref{cor:cycle_thresholds} to $m_0(3)\le 15{,}212$, $m_0(4)\le 113{,}229$, $m_0(5)\le 1{,}179{,}106$, and $m_0(6)\le 25{,}008{,}971$.
 \end{enumerate}
 \end{corollary}
 
@@ -119,7 +119,7 @@ $7$ & $34/35$ & $673$ & $12{,}667{,}255{,}449{,}994{,}081$ & $866/3675\ (23.56\%
 \end{tabular}}
 \end{table}
 
-For $h=3$, Theorem~\ref{thm:sharp3} sharpens the threshold in Table~\ref{tab:thresholds} from $1{,}235{,}781$ to $142{,}587$; for $h\ge 4$, the exact quadratic and rational SOS refinement in Theorem~\ref{thm:exact_qh_thresholds} reduces Table~\ref{tab:thresholds} to $m_0(4)\le 2{,}581{,}497$, $m_0(5)\le 207{,}285{,}378$, $m_0(6)\le 24{,}021{,}457{,}813$, and $m_0(7)\le 3{,}392{,}036{,}023{,}239$.
+For $h=3$, Theorem~\ref{thm:sharp3} sharpens the threshold in Table~\ref{tab:thresholds} from $1{,}235{,}781$ to $142{,}587$; for $h\ge 4$, the exact quadratic and rational SOS refinement in Theorem~\ref{thm:exact_qh_thresholds} reduces Table~\ref{tab:thresholds} to $m_0(4)\le 2{,}581{,}497$, $m_0(5)\le 207{,}285{,}378$, $m_0(6)\le 24{,}021{,}457{,}813$, and $m_0(7)\le 3{,}392{,}036{,}023{,}239$. Section~\ref{sec:cycle_parseval} (Corollary~\ref{cor:cycle_thresholds}) sharpens the unordered thresholds for $3\le h\le 6$ even further, to $m_0(3)\le 15{,}212$, $m_0(4)\le 113{,}229$, $m_0(5)\le 1{,}179{,}106$, and $m_0(6)\le 25{,}008{,}971$.
 
 A second, purely combinatorial mechanism controls all orders at once and is valid beyond the finite-group setting.
 
@@ -174,7 +174,7 @@ where $r_{2,A}(n):=\#\{(a,b)\in A^2:a+b=n\}$.
 \]
 \end{theorem}
 
-The paper is organised as follows. Section~\ref{sec:decomp} proves the exact multiset decomposition of the additive energies. Section~\ref{sec:laguerre} establishes the closed-form Legendre--Jacobi positivity of the Laguerre weights, and Section~\ref{sec:master_proof} proves Theorem~\ref{thm:master} and Corollaries~\ref{cor:Rh4}--\ref{cor:quasiBh}. Section~\ref{sec:reduction} proves the universal sumset reduction, Section~\ref{sec:excision} the ordered bound, Section~\ref{sec:order3} the sharp order-$3$ theorem, and Section~\ref{sec:sharp_h4_plus} the universal diagonal gain and sharpened $h\ge 4$ thresholds. Section~\ref{sec:m4} records the Poisson-saturation barrier.
+The paper is organised as follows. Section~\ref{sec:decomp} proves the exact multiset decomposition of the additive energies. Section~\ref{sec:laguerre} establishes the closed-form Legendre--Jacobi positivity of the Laguerre weights, and Section~\ref{sec:master_proof} proves Theorem~\ref{thm:master} and Corollaries~\ref{cor:Rh4}--\ref{cor:quasiBh}. Section~\ref{sec:reduction} proves the universal sumset reduction, Section~\ref{sec:excision} the ordered bound, Section~\ref{sec:order3} the sharp order-$3$ theorem, Section~\ref{sec:sharp_h4_plus} the universal diagonal gain and sharpened $h\ge 4$ thresholds, and Section~\ref{sec:cycle_parseval} the Symmetrized Cycle-Index Parseval Theorem and the sharpest certified thresholds for $3\le h\le 6$. Section~\ref{sec:m4} records the Poisson-saturation barrier.
 
 \section{Exact Multiset Decomposition of $E_j(A)$}\label{sec:decomp}
 
@@ -479,7 +479,11 @@ hence all $22/22$ enumerated SRG parameter sets---are completely ruled out in
 \end{itemize}
 Hence equality in the Cauchy--Schwarz step is impossible in \emph{every} finite
 abelian group throughout $[240, 142{,}586]$ (this does not by itself alter
-$m_0'(3) = 142{,}587$, which governs strict moment inequalities as well).
+$m_0'(3) = 142{,}587$, which governs strict ordered moment inequalities as well;
+for the \emph{unordered} bound $R_3(G)\ge 4$, however,
+Corollary~\ref{cor:cycle_thresholds} below supersedes $142{,}587$ to $15{,}212$
+by leaving the moment ring of $D$ via the symmetrized convolution
+$L_3 = (\mathbf{1}_A^2 + 3 s_2)*\mathbf{1}_A$).
 Moreover, the domain-squeeze
 substitution $m' = m - N_{010} - N_{100}$ is already absorbed without loss
 by the pointwise bound $r_3^2 \le 144 R - 108 + 117 d_{21} + 109 d_3$ of
@@ -1029,6 +1033,328 @@ $P_h^\sharp$ at $h \in \{20, 24, 28, 32\}$:
 \end{itemize}
 (The baseline $P_h^\star$ certificates at $h = 20, 24, 28, 32$---e.g.\ $k_1 = 1622, 2271, 3032, 3904$ and $k_1^{\mathrm{ord}} = 1945, 2737, 3667, 4735$---are retained in suite~\texttt{[S4]} of \texttt{verify\_paper9\_sparse\_family.py} for reproducibility.)
 \end{remark}
+
+\section{Symmetrized Cycle-Index Parseval and Sharp Thresholds for $3\le h\le 6$}
+\label{sec:cycle_parseval}
+
+In Theorem~\ref{thm:sharp3}\textup{(D1)}, the main finite-size obstruction keeping
+$m_0(3)$ at $142{,}587$ is the penalty $-k^2/m$ in
+$S_2 = m(2k^2 - k) - k^4$, and analogously $-k^{h-1}/m$ for $h\ge 4$.
+Here we introduce a purely elementary, Laguerre-free mechanism that leaves
+the moment ring of $D=(A-A)\setminus\{0\}$: keep only those permutations in
+the $S_h$-cycle-index expansion of $h!\,R_{h,A}$ having at least
+$b:=\lfloor h/2\rfloor$ fixed points, factor out $\mathbf{1}_A^{*b}$,
+conjugate it to $\mathbf{1}_{-A}^{*b}$ by Parseval's identity, and lower-bound
+the resulting nonnegative count using pairwise disjoint multiset-remainder
+fibers and integer supporting lines. This recovers the exact optimal constant
+$c_h = 1 - \binom{h}{\lfloor h/2\rfloor}^{-1}$ by Chu--Vandermonde while
+eliminating the $-k^{h-1}/m$ penalty, cutting the universal unordered
+thresholds across all finite abelian groups by factors of $9.37\times$ to
+$960.51\times$ relative to Theorems~\ref{thm:sharp3}--\ref{thm:exact_qh_thresholds}
+(and $81.24\times$ to $353{,}500.56\times$ relative to Table~\ref{tab:thresholds}).
+
+For any finite abelian group $G$, any subset $A\subseteq G$, and any integer
+$j\ge 1$, define the $j$-dilation count $s_j\in\Z_{\ge 0}[G]$ by
+\[
+  s_j(y) := \#\{a\in A : j a = y\} \qquad (y\in G),
+\]
+so $s_1 = \mathbf{1}_A$, and write $\widetilde{s_1}(y) := \mathbf{1}_{-A}(y) = s_1(-y)$.
+For a partition $\lambda' = (\lambda'_1,\dots,\lambda'_\ell)$, write
+$s_{\lambda'} := s_{\lambda'_1} * \dots * s_{\lambda'_\ell}$ (convolution in $\Z[G]$).
+Let $m_1(\lambda)$ denote the multiplicity of $1$ in a partition $\lambda$, and
+$z_\lambda := \prod_{i\ge 1} i^{m_i(\lambda)} m_i(\lambda)!$ the centralizer order
+in $S_h$.
+
+\begin{lemma}[Bin-Merging Supporting-Line Bound]\label{lem:bin_merging}
+Let $m \ge N \ge 0$ be integers, let $w_1,\dots,w_N \ge w_{\min}$ be positive
+integers assigned to $m$ bins via pairwise disjoint subsets
+$B_1,\dots,B_m \subseteq \{1,\dots,N\}$ with $\bigsqcup_{y=1}^m B_y = \{1,\dots,N\}$,
+put $W_y := \sum_{i\in B_y} w_i$, and let $e_1,\dots,e_m \in \Z_{\ge 0}$ satisfy
+$\sum_{y=1}^m e_y = S_{\mathrm{out}}$. Set $F(y) := W_y + e_y$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every integer $q \ge 0$ with $w_{\min} \ge q + 1$,
+  \[
+    \sum_{y=1}^m F(y)^2 \;\ge\; \sum_{i=1}^N w_i^2 + (2q + 1) S_{\mathrm{out}} - q(q + 1)(m - N).
+  \]
+  \item Suppose $e_y$ is even for all empty bins ($B_y = \emptyset$) except at
+  most $E_{\mathrm{odd}}$ bins. Then for every integer $p \ge 0$ with
+  $w_{\min} \ge 2p + 1$,
+  \[
+    \sum_{y=1}^m F(y)^2 \;\ge\; \sum_{i=1}^N w_i^2 + (4p + 2) S_{\mathrm{out}} - 4p(p + 1)(m - N) - E_{\mathrm{odd}}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $(\alpha,\beta)$ be either $(2q+1, q(q+1))$ in~\textup{(i)} or
+$(4p+2, 4p(p+1))$ in~\textup{(ii)}, and let $\varepsilon_y := 0$ in~\textup{(i)}
+and $\varepsilon_y := \ind_{\{B_y=\emptyset,\;e_y\text{ odd}\}}$ in~\textup{(ii)}.
+For every integer $e\ge 0$:
+in~\textup{(i)}, $(e-q)(e-q-1)\ge 0$ gives $e^2 \ge \alpha e - \beta$;
+in~\textup{(ii)}, $(e-2p)(e-2p-2)\ge 0$ gives $e^2\ge \alpha e-\beta$ for $e$ even,
+while $(e-(2p+1))^2\ge 0$ gives $e^2\ge \alpha e-\beta-1$ for $e$ odd.
+Hence $F(y)^2 \ge \alpha e_y - \beta - \varepsilon_y$ on every empty bin.
+Using $m - |\{y: B_y\neq\emptyset\}| = (m - N) + \sum_{y: B_y\neq\emptyset}(|B_y|-1)$,
+the difference between $\sum_y F(y)^2$ and
+$\sum_{i=1}^N w_i^2 + \alpha S_{\mathrm{out}} - \beta(m-N) - \sum_y \varepsilon_y$
+is at least
+\[
+  \sum_{y:\,B_y\neq\emptyset}
+  \Biggl[\Biggl(\sum_{\substack{i,j\in B_y\\ i\neq j}} w_i w_j - \beta(|B_y|-1)\Biggr)
+  + (2W_y - \alpha) e_y + e_y^2\Biggr].
+\]
+For $r := |B_y|\ge 1$, we have $\sum_{i\neq j\in B_y} w_i w_j \ge r(r-1)w_{\min}^2 \ge 2(r-1)w_{\min}^2$.
+In~\textup{(i)}, $w_{\min}\ge q+1$ implies $2W_y\ge 2w_{\min}\ge 2q+2 > \alpha$ and
+$2w_{\min}^2 \ge 2(q+1)^2 = q^2+3q+2+q(q+1) > \beta$.
+In~\textup{(ii)}, $w_{\min}\ge 2p+1$ implies $2W_y\ge 2w_{\min}\ge 4p+2 = \alpha$ and
+$2w_{\min}^2 \ge 2(2p+1)^2 = 4p^2+4p+2+4p(p+1) > \beta$.
+Thus every bracketed summand is nonnegative, completing the proof.
+\end{proof}
+
+\begin{theorem}[Symmetrized Cycle-Index Parseval Theorem]\label{thm:cycle_parseval}
+Let $h \ge 3$, set $a := \lceil h/2\rceil$ and $b := \lfloor h/2\rfloor$, and
+let $G$ be any finite abelian group of order $m = |G|$ and $A\subseteq G$ a
+nonempty subset of size $k = |A|\ge 1$. Define
+\[
+  P_h := \sum_{\substack{\lambda'\vdash a}} \frac{h!}{z_{\lambda'\cup (1^b)}}\,s_{\lambda'},
+  \qquad
+  L_h := P_h * s_1^{*b},
+  \qquad
+  F_h := P_h * \widetilde{s_1}^{*b}
+  \qquad \text{in }\Z_{\ge 0}[G].
+\]
+Then, with no torsion assumption on $G$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \emph{(Exact Parseval duality):}
+  \[
+    \sum_{n\in G} L_h(n)^2 \;=\; \sum_{y\in G} F_h(y)^2,
+    \qquad
+    \sum_{y\in G} F_h(y) \;=\; \sum_{\lambda'\vdash a} \frac{h!}{z_{\lambda'\cup(1^b)}}\,k^{\ell(\lambda')+b}.
+  \]
+  \item \emph{(Exact multiset expansion and universal upper bound):}
+  Decomposing $R_{h,A}(n) = \sum_{\mu\vdash h} u_\mu(n)$ by multiplicity
+  partition $\mu\vdash h$, one has $L_h(n) = \sum_{\mu\vdash h} c_{h,\mu}\,u_\mu(n)$,
+  where $c_{h,\mu} := \frac{h!}{\prod_i \mu_i!}\,|\{\sigma\in\prod_i S_{\mu_i} : \mathrm{fix}(\sigma)\ge b\}|$
+  satisfies $0 < c_{h,\mu} \le h!$ (with equality $c_{h,\mu} = h!$ whenever
+  $m_1(\mu) \ge b$). In particular, if $1 \le R_{h,A}(n) \le 3$ for all $n\in G$, then
+  \begin{equation}\label{eq:cycle_upper}
+    \sum_{n\in G} L_h(n)^2
+    \;\le\; 4(h!)^2\binom{k+h-1}{h} - 3(h!)^2 m
+    - \sum_{\mu\vdash h} \bigl((h!)^2 - c_{h,\mu}^2\bigr)\frac{k^{\underline{\ell(\mu)}}}{\prod_j m_j(\mu)!}.
+  \end{equation}
+  \item \emph{(Zero-overlap disjoint-remainder lower bound):}
+  For each ordered pair $(R_1, R_2)$ of disjoint multisets from $A$ with
+  $|R_1| - |R_2| = a - b$ and $r := |R_2| \le b$, let $w_h(R_1, R_2; k)\in\Z_{>0}$
+  be the total weight of all summands $(\lambda',\vec{x},\vec{z})$ in $F_h$
+  whose induced multisets $M_1 = \sum_{i=1}^{\ell(\lambda')}\lambda'_i\{x_i\}$
+  and $M_2 = \sum_{j=1}^b\{z_j\}$ satisfy $(M_1\setminus M_2,\,M_2\setminus M_1) = (R_1, R_2)$
+  (a polynomial in $k$ of degree at most $b - r$ for $k \ge |\mathrm{supp}(R_1\cup R_2)|$).
+  Then the corresponding families map into the bins $y = \sum R_1 - \sum R_2\in G$
+  with zero pairwise overlap, so for every $y\in G$,
+  \[
+    F_h(y) \;\ge\; \sum_{\substack{(R_1,R_2)\text{ disjoint}\\ |R_1|-|R_2|=a-b,\;|R_2|\le b\\ \sum R_1 - \sum R_2 = y}} w_h(R_1, R_2; k).
+  \]
+  In particular, summing $w_h(R_1,R_2;k)^2$ over all $0\le r\le b-1$ yields
+  \[
+    \sum_{r=0}^{b-1}\sum_{(R_1,R_2)} w_h(R_1,R_2;k)^2
+    \;=\; \bigl(c_h\,h! + O_h(1/k)\bigr)k^h,
+    \qquad
+    c_h = 1 - \binom{h}{\lfloor h/2\rfloor}^{-1}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(i)} For every $\chi\in\widehat{G}$, $\widehat{\widetilde{s_1}}(\chi) = \overline{\widehat{s_1}}(\chi)$, so $\widehat{L_h}(\chi) = \widehat{P_h}(\chi)\widehat{s_1}(\chi)^b$ and $\widehat{F_h}(\chi) = \widehat{P_h}(\chi)\overline{\widehat{s_1}}(\chi)^b$ have identical modulus. Parseval's identity yields $\sum_n L_h(n)^2 = \sum_y F_h(y)^2$. The sum $\sum_y F_h(y)$ follows from $\sum_y s_j(y) = |A| = k$.
+
+\textbf{(ii)} A permutation $\sigma\in S_h$ fixes an $h$-tuple $\vec{a}\in A^h$
+if and only if $\vec{a}$ is constant on every cycle of $\sigma$. Hence for
+each $\lambda\vdash h$ with $m_1(\lambda)\ge b$, the convolution
+$(s_{\lambda'} * s_1^{*b})(n)$ counts pairs $(\sigma,\vec{a})$ with $\sigma$ of
+a fixed cycle type $\lambda$ fixing $\vec{a}$ and $\sum a_i = n$ (independently
+of torsion in $G$, since $s_j$ counts multiplicity in $A$). Summing over the
+$h!/z_\lambda$ permutations of cycle type $\lambda$ shows that $L_h(n)$ counts
+all pairs $(\sigma,\vec{a})\in S_h\times A^h$ with $\mathrm{fix}(\sigma)\ge b$
+and $\sum a_i = n$. Grouping $\vec{a}$ by its underlying multiset $M$ of
+multiplicity partition $\mu\vdash h$ (which has $h!/\prod_i \mu_i!$ ordered
+realizations, each with stabilizer isomorphic to $\prod_i S_{\mu_i}$) gives
+$L_h(n) = \sum_\mu c_{h,\mu} u_\mu(n)$ with $0 < c_{h,\mu} \le h!$ (since
+$\mathrm{id}$ fixes $h\ge b$ points, and $|\prod_i S_{\mu_i}| = \prod_i \mu_i!$).
+To deduce~\eqref{eq:cycle_upper}, put $M := h!$, $d_\mu := M - c_{h,\mu}\in[0,M]$,
+$R := R_{h,A}(n) = \sum_\mu u_\mu(n)\in\{1,2,3\}$, and $S := \sum_\mu d_\mu u_\mu(n)$.
+For each $\mu$ with $u_\mu(n)\ge 1$,
+$S - d_\mu \le M(\sum_\nu u_\nu(n) - 1) = M(R - 1)$, whence
+$S^2 - \sum_\mu d_\mu^2 u_\mu(n) = \sum_\mu d_\mu u_\mu(n)(S - d_\mu) \le M(R-1)S$.
+Since $R\in\{1,2,3\}$ gives $R^2 \le 4R - 3$ and $R + 1 \ge 2$,
+\begin{align*}
+  L_h(n)^2 = (MR - S)^2
+  &\le M^2(4R - 3) - 2MRS + M(R - 1)S + \sum_\mu d_\mu^2 u_\mu(n)\\
+  &\le M^2(4R - 3) - \sum_\mu (2Md_\mu - d_\mu^2) u_\mu(n)
+   = M^2(4R - 3) - \sum_\mu (M^2 - c_{h,\mu}^2) u_\mu(n).
+\end{align*}
+Summing over $n\in G$ and using $\sum_n u_\mu(n) = k^{\underline{\ell(\mu)}}/\prod_j m_j(\mu)!$
+yields~\eqref{eq:cycle_upper}.
+
+\textbf{(iii)} Each summand $(\lambda',\vec{x},\vec{z})$ in $F_h(y)$ induces
+multisets $M_1, M_2$ in $A$ of sizes $a, b$ satisfying $\sum M_1 - \sum M_2 = y$.
+Setting $I := M_1\cap M_2$ (multiset intersection) and
+$(R_1, R_2) := (M_1\setminus I, M_2\setminus I)$ gives a uniquely determined
+ordered pair of disjoint multisets in $A$ with $|R_1| - |R_2| = a - b$,
+$r := |R_2| \le b$, and $\sum R_1 - \sum R_2 = y$; hence distinct pairs
+$(R_1,R_2)$ index pairwise disjoint fibers. Writing $I = I_{\mathrm{in}} + I_{\mathrm{out}}$
+with $\mathrm{supp}(I_{\mathrm{in}})\subseteq U := \mathrm{supp}(R_1\cup R_2)$
+and $\mathrm{supp}(I_{\mathrm{out}})\subseteq A\setminus U$, summing over the
+finitely many choices of $I_{\mathrm{in}}$ and the multiplicity partition of
+$I_{\mathrm{out}}$ expresses $w_h(R_1,R_2;k)$ as a linear combination of
+$\binom{k-|U|}{\ell}$ ($0\le\ell\le b-r$), hence a polynomial in $k$ of degree
+at most $b-r$ for $k\ge |U|$. For the leading constant, pairs $(R_1,R_2)$ of
+distinct elements of sizes $(a-b+r, r)$ ($0\le r\le b-1$) number
+$\binom{k}{a-b+r}\binom{k-(a-b+r)}{r}\sim k^{a-b+2r}/((a-b+r)!\,r!)$, each weighted by
+$(a!\,b!/(b-r)! + O_h(1/k))k^{b-r}$ (from $\lambda'=(1^a)$ and distinct $I$);
+setting $j := b - r \in \{1,\dots,b\}$ gives
+\[
+  \sum_{r=0}^{b-1}\frac{1}{(a-b+r)!\,r!}\left(\frac{a!\,b!}{(b-r)!}\right)^2 k^h
+  = a!\,b!\sum_{j=1}^b \binom{a}{j}\binom{b}{j} k^h
+  = a!\,b!\left(\binom{h}{b}-1\right)k^h
+  = c_h\,h!\,k^h
+\]
+by Chu--Vandermonde.
+\end{proof}
+
+\begin{corollary}[Sharp Universal Thresholds for $3\le h\le 6$]
+\label{cor:cycle_thresholds}
+For every finite abelian group $G$ of order $m = |G|$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $R_3(G) \ge 4$ for all $|G| \ge 15{,}212$ ($9.37\times$ below $142{,}587$; $81.24\times$ below Table~\ref{tab:thresholds}).
+  \item $R_4(G) \ge 4$ for all $|G| \ge 113{,}229$ ($22.80\times$ below $2{,}581{,}497$; $464.56\times$ below Table~\ref{tab:thresholds}).
+  \item $R_5(G) \ge 4$ for all $|G| \ge 1{,}179{,}106$ ($175.80\times$ below $207{,}285{,}378$; $10{,}914.15\times$ below Table~\ref{tab:thresholds}).
+  \item $R_6(G) \ge 4$ for all $|G| \ge 25{,}008{,}971$ ($960.51\times$ below $24{,}021{,}457{,}813$; $353{,}500.56\times$ below Table~\ref{tab:thresholds}).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Suppose $A\subseteq G$ ($|A|=k$) satisfies $1\le R_{h,A}(n)\le 3$ for all $n\in G$,
+so $m\le\binom{k+h-1}{h}\le 3m$. All exact polynomial identities, finite-range
+checks, and shifted Taylor positivity proofs below are certified in pure
+\texttt{int}/\texttt{Fraction}/\texttt{SymPy QQ} arithmetic (zero
+\texttt{float64}) in
+\texttt{Erdos28/certificates/paper9/verify\_paper9\_cycle\_parseval.py}.
+
+\smallskip\noindent\textbf{(i) $h = 3$ ($a=2, b=1$).}
+Here $P_3 = s_1^2 + 3 s_2$, $L_3 = (s_1^2 + 3 s_2)*s_1 = 6u_{(1^3)} + 6u_{(2,1)} + 4u_{(3)} = 6R_{3,A} - 2u_{(3)}$,
+and~\eqref{eq:cycle_upper} gives
+\[
+  \sum_{n\in G} L_3(n)^2 \;\le\; 24k(k+1)(k+2) - 108m - 20k.
+\]
+On the dual side, $F_3(x) = \#\{(a_1,a_2,c)\in A^3 : a_1+a_2-c=x\} + 3\#\{(a_1,c)\in A^2 : 2a_1-c=x\}$.
+Pairing $(a_1,a_2,c)\leftrightarrow(a_2,a_1,c)$ for $a_1\neq a_2$ and combining
+$a_1=a_2$ with $3s_2*\widetilde{s_1}$ shows $F_3(x)\in 2\Z_{\ge 0}$ for
+\emph{every} $x\in G$ (with zero exceptional bins). For each $x\in A$, the
+$k$ fibers $(\{x\},\emptyset)$ contribute $w_3(\{x\},\emptyset;k) = 2k+2$
+(namely $2(k-1)$ from $\{a_1,a_2\}=\{x,c\}$ with $c\neq x$, plus $4$ from
+$a_1=a_2=c=x$), leaving $S_{\mathrm{out}} = k^3 + 3k^2 - k(2k+2) = k(k-1)(k+2)$.
+For $k\le 4$, $m\le\binom{6}{3}=20<15{,}212$. For $k\ge 5$,
+$m\ge\binom{k+2}{3}/3 > k^3/18 > k$ and $w_{\min} = 2k+2 \ge 12 > 2p+1$ for
+$p\in\{4,5\}$. Applying Lemma~\ref{lem:bin_merging}\textup{(ii)} with
+$E_{\mathrm{odd}}=0$ yields
+\[
+  \sum_{y\in G} F_3(y)^2 \;\ge\; 4k(k+1)^2 + (4p+2)k(k-1)(k+2) - 4p(p+1)(m-k).
+\]
+Comparing with the upper bound gives $28m \le 2k^3 + 46k^2 - 20k$ at $p=4$
+($\alpha=18,\beta=80$) and $12m \ge 2k^3 - 42k^2 + 52k$ at $p=5$
+($\alpha=22,\beta=120$). For $5\le k\le 53$, the $p=4$ inequality forces
+$m \le (2k^3+46k^2-20k)/28 \le 425{,}908/28 = 15{,}211$ (attained at $k=53$),
+contradicting $m\ge 15{,}212$. For $k\ge 54$, the two bounds contradict each
+other since
+\[
+  \frac{2k^3-42k^2+52k}{12} - \frac{2k^3+46k^2-20k}{28}
+  \;=\; \frac{2k(k-1)(k-53)}{21} \;>\; 0.
+\]
+Hence $R_3(G)\ge 4$ for every finite abelian group $G$ with $|G|\ge 15{,}212$.
+
+\smallskip\noindent\textbf{(ii) $h = 4$ ($a=2, b=2$).}
+Here $P_4 = s_1^2 + 6s_2$, giving $(c_{4,\mu}) = (24,24,18,16,7)$ on
+$((1^4),(2,1^2),(2^2),(3,1),(4))$ and exact diagonal saving
+$\sum((24^2 - c_{4,\mu}^2)\sum u_\mu) = 446k^2 + 81k$.
+On the dual side, writing $s_1^2 = 2u_2 + s_2$ gives
+$F_4 = (2u_2 + 7s_2)*(2\widetilde{u_2} + \widetilde{s_2}) \equiv s_2*\widetilde{s_2}\pmod 2$,
+so $F_4(y)$ is even on every $y\in G$ outside $\mathrm{supp}(s_2*\widetilde{s_2})$.
+We retain the $N = 1 + k(k-1)$ disjoint-remainder families:
+$(\emptyset,\emptyset)$ at $y=0$ with weight $w_0(k) = 2k^2 + 5k$ (since
+$s_1^2\widetilde{s_1}^2$ gives $2k^2-k$ from $I$ of size $2$ and $6s_2\widetilde{s_1}^2$
+gives $6k$ from $I=\{a,a\}$), and $(\{x\},\{z\})$ ($x,z\in A$, $x\neq z$) with
+weight $w_1(k) = 4k + 8$ (namely $4(k-2)+4=4k-4$ from $s_1^2\widetilde{s_1}^2$
+and $6\cdot 2=12$ from $6s_2\widetilde{s_1}^2$), leaving
+$S_{\mathrm{out}} = k^4 + 6k^3 - w_0(k) - k(k-1)w_1(k) = k^4 + 2k^3 - 6k^2 + 3k$.
+Because bin $y=0$ is already nonempty (it contains $(\emptyset,\emptyset)$),
+the odd empty bins are contained in $\mathrm{supp}(s_2*\widetilde{s_2})\setminus\{0\}$,
+numbering at most $\sum_{y\neq 0}(s_2*\widetilde{s_2})(y) = k^2 - \sum_z s_2(z)^2 \le k^2 - k = k(k-1)$.
+For $k\le 35$, $m\le\binom{38}{4}=73{,}815<113{,}229$. For $k\ge 36$,
+$m\ge\binom{k+3}{4}/3 > N$ and $w_{\min} = 4k+8 \ge 152 > 2p+1$ for all $p\le 21$.
+Applying Lemma~\ref{lem:bin_merging}\textup{(ii)} with $E_{\mathrm{odd}} = k(k-1)$
+gives a contradiction whenever
+\begin{align*}
+  \Delta_{4,p}(m,k) :={}& w_0^2 + k(k-1)w_1^2 + (4p+2)S_{\mathrm{out}} - 4p(p+1)(m-N)\\
+  &- k(k-1) - \bigl(2304\tbinom{k+3}{4} - 1728m - 446k^2 - 81k\bigr) > 0,
+\end{align*}
+with $m$-slope $1728 - 4p(p+1)$ (equals $+48$ at $p=20$ and $-120$ at $p=21$).
+For $36\le k\le 46$, exact evaluation certifies that some $p\in\{15,\dots,20\}$
+forces $\Delta_{4,p}(m,k)>0$ for all $m\ge 113{,}229$ (peaking at $k=46, p=20$,
+where $\Delta_{4,20}(113{,}229,46)>0$). For $47\le k\le 55$, the $p=20$ lower
+bound is $\le 113{,}229$ and strictly below the $p=21$ upper bound plus $1$.
+For all $k\ge 56$, Taylor expansions at $k=56+u$ ($u\ge 0$) in
+\texttt{verify\_paper9\_cycle\_parseval.py} have all nonnegative coefficients
+and strictly positive constant term for $\Delta_{4,20}(0,k)$,
+$\Delta_{4,21}(0,k)-120(N+1)$, and $\frac{1}{3}\binom{k+3}{4}-N$, proving
+$\Delta_{4,20}(m,k)>0$ or $\Delta_{4,21}(m,k)>0$ for every valid $(m,k)$.
+
+\smallskip\noindent\textbf{(iii) $h = 5$ ($a=3, b=2$).}
+Here $P_5 = s_1^3 + 10s_2 s_1 + 20s_3$, $\sum_y F_5(y) = k^5 + 10k^4 + 20k^3$,
+$(c_{5,\mu}) = (120,120,90,120,70,75,31)$ on
+$((1^5),(2,1^3),(2^2,1),(3,1^2),(3,2),(4,1),(5))$, and the diagonal saving in
+\eqref{eq:cycle_upper} equals $3150k(k-1)(k-2) + 18275k(k-1) + 13439k$.
+We retain the $N = k + \frac{1}{2}k(k-1)(k-2) + k(k-1)$ disjoint-remainder
+families: $(\{x\},\emptyset)$ with weight $w_A(k) = 6k^2 + 21k + 4$,
+$(\{x_1,x_2\},\{z\})$ ($x_1,x_2,z$ distinct) with weight $w_{2,1}(k) = 12k + 22$,
+and $(\{x,x\},\{z\})$ ($x\neq z$) with weight $w_{2,0}(k) = 26k + 23$
+(exact degree $\le 2-r$ polynomials verified at $k=4,\dots,8$ in
+\texttt{verify\_paper9\_cycle\_parseval.py}). For $k\le 36$,
+$m\le\binom{40}{5}=658{,}008<1{,}179{,}106$. For $k\ge 37$,
+$w_{\min} = w_{2,1}(k) \ge 466 \ge q+1$ for all $q\le 208$, and
+Lemma~\ref{lem:bin_merging}\textup{(i)} gives a contradiction whenever the
+corresponding linear inequality $\Delta_{5,q}(m,k)>0$ holds (with $m$-slope
+$3\cdot 120^2 - q(q+1) = 43{,}200 - q(q+1)$, equal to $+144$ at $q=207$ and
+$-272$ at $q=208$). Exact evaluation closes $37\le k\le 46$ for all
+$m\ge 1{,}179{,}106$ (peak at $k=46$, where $m=1{,}179{,}105$ fails all
+$q\le 208$), confirms the $q=207/208$ overlap at $k=47$ (with $q=207$ killing
+all $m\ge 771{,}386$), and shifted Taylor positivity at $k=48+u$ closes all
+$k\ge 48$.
+
+\smallskip\noindent\textbf{(iv) $h = 6$ ($a=3, b=3$).}
+Here $P_6 = s_1^3 + 15s_2 s_1 + 40s_3$, $\sum_y F_6(y) = k^6 + 15k^5 + 40k^4$,
+and $(c_{6,\mu})$ takes values $720$ on $(1^6),(2,1^4),(3,1^3)$ and
+$(540,360,420,220,450,240,186,56)$ on
+$((2^2,1^2),(2^3),(3,2,1),(3^2),(4,1^2),(4,2),(5,1),(6))$, yielding exact
+diagonal savings $(720^2-c_{6,\mu}^2) = (226800,388800,342000,470000,315900,460800,483804,515264)$.
+We retain the $N = 1 + k(k-1) + \frac{1}{4}k(k-1)(k-2)(k-3) + \frac{1}{2}k(k-1)(k-2)$
+disjoint-remainder families: $(\emptyset,\emptyset)$ with $w_0(k) = 6k^3+36k^2+14k$,
+$(\{x\},\{z\})$ ($x\neq z$) with $w_1(k) = 18k^2+90k-12$,
+$(\{x_1,x_2\},\{z_1,z_2\})$ (four distinct) with $w_{2,\mathrm{dd}}(k) = 36k+108$,
+and $(\{x,x\},\{z_1,z_2\})$ (three distinct) with $w_{2,\mathrm{ed}}(k) = 108k+120$
+(exact degree $\le 3-r$ polynomials verified at $k=4,\dots,9$ in
+\texttt{verify\_paper9\_cycle\_parseval.py}; the remaining $r=2$ families are
+left in $S_{\mathrm{out}}\ge 0$). For $k\le 48$,
+$m\le\binom{53}{6}=22{,}957{,}480<25{,}008{,}971$. For $k\ge 49$,
+$w_{\min} = w_{2,\mathrm{dd}}(k) \ge 1872 \ge q+1$ for all $q\le 1247$, and
+Lemma~\ref{lem:bin_merging}\textup{(i)} gives $\Delta_{6,q}(m,k)>0$ with
+$m$-slope $3\cdot 720^2 - q(q+1) = 1{,}555{,}200 - q(q+1)$ (equal to $+1438$ at
+$q=1246$ and $-1056$ at $q=1247$). Exact evaluation closes $49\le k\le 54$ for
+all $m\ge 25{,}008{,}971$ (peaking at $k=54, q=1194$, where
+$\Delta_{6,1194}(25{,}008{,}971,54)>0$ while $m=25{,}008{,}970$ fails the
+globally optimal $q$), and shifted Taylor positivity at $k=55+u$ certifies
+$\Delta_{6,1246}(0,k)>0$, $\Delta_{6,1247}(0,k)-1056(N+1)>0$, and
+$\frac{1}{3}\binom{k+5}{6}-N>0$ for all $k\ge 55$.
+\end{proof}
 
 \section{Poisson Saturation and the $M_4$ Barrier}\label{sec:m4}
 
