@@ -35,7 +35,7 @@ We replace $|h_M|^2$ by manifestly positive mixtures of Fej\'er kernels $K_M^{(p
 \[
 \limsup_{N\to\infty} \frac{|R_2(A, N) - c N|}{(c N)^{1/4}} \ge \frac{2}{3(100\pi)^{1/4}} \approx 0.158351.
 \]
-For every odd $k = 2\ell + 1 \ge 3$, the same manifestly positive mixtures $K_M^{(p)}$ yield strict improvements over all prior constants (e.g.\ $+2.77\%$ at $k=3$, $+3.76\%$ at $k=5$, $+4.30\%$ at $k=7$, monotonically approaching $+6.07\%$ as $k \to \infty$), and even the parameter-free kernel $K_M^{(2)}$ improves every odd $k \ge 3$ in closed algebraic form (e.g.\ factor $81 / 7^{9/4} > 1$ at $k=3$). Finally, combining $K_M^{(2)}$ with an integer convex-hull lower bound on off-diagonal terms yields a further refinement to $0.158830$ for $k = 2$ ($+6.39\%$ over Chen--Tang).
+For every odd $k = 2\ell + 1 \ge 3$, we solve the variational problem over \emph{all} manifestly positive Fej\'er mixtures $K_M(\alpha) = \sum_{m=1}^{M-1} w(m/M)|h_m(z_1)|^2$ ($w \ge 0$) in closed form: the Myerson-ironed profile $g_*(t) = \min\bigl(t_*^{1/k} - t_*,\, (t^{1/k} - t)_+\bigr)$ with $t_* = \bigl(\frac{2}{k+1}\bigr)^{k/(k-1)}$ is the unique global optimum, strictly beating both all prior constants and the power-Fej\'er family $K_M^{(p)}$ on every odd $k \ge 3$ (e.g.\ $+3.43\%$ vs.\ $+2.77\%$ at $k=3$, $+4.13\%$ vs.\ $+3.76\%$ at $k=5$, $+4.53\%$ vs.\ $+4.30\%$ at $k=7$, $+4.79\%$ vs.\ $+4.63\%$ at $k=9$, $+4.98\%$ vs.\ $+4.86\%$ at $k=11$, monotonically approaching $\frac{3}{2\sqrt{2}} \approx +6.07\%$ as $k \to \infty$). Finally, combining $K_M^{(2)}$ with an exact finite $K$-step integer convex-hull inequality on sliding window counts $u_{m,n} = |A \cap (n-m, n]|$ (replacing the 1-exponential ansatz $0.158830$) improves the $k = 2$ record further to $0.159338$ ($+6.73\%$ over Chen--Tang).
 \end{abstract}
 
 \maketitle
@@ -114,6 +114,62 @@ Combining $K_M^{(2)}(\alpha) = \sum_{m=1}^{M-1} |h_m(z_1)|^2$ with the integer c
 \[
 \limsup_{N\to\infty} \frac{|R_2(A, N) - c N|}{(c N)^{1/4}} \ge 0.158830 \qquad (+6.39\%\text{ over~\cite{ChenTang2011}}).
 \]
+\end{theorem}
+
+\begin{theorem}[Global optimum over all positive Fej\'er mixtures for odd $k$]\label{thm:odd_opt}
+Let $k = 2\ell + 1 \ge 3$ be an odd integer, set
+\[
+t_* \;:=\; \left(\frac{2}{k+1}\right)^{\frac{k}{k-1}} \in (0, 1),
+\qquad
+w_*(s) \;:=\; \left(1 - \frac{1}{k} s^{-\frac{k-1}{k}}\right)\mathbf{1}_{(t_*, 1)}(s),
+\]
+and consider the manifestly positive, bounded-weight Fej\'er mixture
+$K_M^{\mathrm{opt},k}(\alpha) := \sum_{m=1}^{M-1} w_*(m/M)\,|h_m(z_1)|^2$.
+Let $Q_k := (k+1)^2 - \bigl(\frac{2}{k+1}\bigr)^{\frac{k+2}{k-1}} > 0$ and define
+\begin{align*}
+L_* &\;:=\; \frac{k(k-1)\,Q_k}{(k+1)^2(k+2)(2k+1)}, &
+P_* &\;:=\; \frac{(k-1)\,Q_k}{3(k+1)^2(2k+1)}, &
+E_*^2 &\;:=\; \frac{2(k-1)^2\,Q_k}{3(k+1)^2(k+2)(2k+1)}.
+\end{align*}
+Then:
+\begin{enumerate}
+\item[\textup{(a)}] $w_*(s) \ge \frac{k-1}{2k} > 0$ on $(t_*, 1)$, and
+$K_M^{\mathrm{opt},k}$ yields the bound
+$\limsup_{N\to\infty} |R_k^*(A, N) - cN|/(cN)^{1/4} \ge \mathcal{M}_k^{\mathrm{opt}}\,C_k^{\mathrm{ord}}(1)$
+(and $(k!)^{3/4}\mathcal{M}_k^{\mathrm{opt}}\,C_k^{\mathrm{ord}}(1)$ for unrestricted $R_k$),
+where
+\begin{equation}\label{eq:Mk_opt}
+\mathcal{M}_k^{\mathrm{opt}}
+\;:=\; \frac{L_*^{\frac{3k}{2(k-1)}} P_*^{-\frac{k+2}{2(k-1)}} E_*^{-1}}{\bigl(\frac{k}{k+1}\bigr)^{\frac{3k}{2(k-1)}} \bigl(\frac{1}{2}\bigr)^{-\frac{k+2}{2(k-1)}}}.
+\end{equation}
+This strictly beats every power-Fej\'er kernel $K_M^{(p)}$ on every odd $k \ge 3$
+(by uniqueness in~\textup{(b)}, since $g_*(t)$ is constant on $[0, t_*]$ and
+thus not of the form $(1 - t)_+^{p-1}$; Table~\ref{tab:opt_constants} records
+the certified values for $k \in \{3, 5, 7, 9, 11\}$), achieving $+3.43\%$ at $k=3$ ($C_3^{\mathrm{ord}} \ge 0.071656$,
+$C_3^{\mathrm{unord}} \ge 0.274708$), $+4.13\%$ at $k=5$, $+4.53\%$ at $k=7$,
+$+4.79\%$ at $k=9$, and $+4.98\%$ at $k=11$, approaching $\frac{3}{2\sqrt{2}}$ as $k \to \infty$.
+\item[\textup{(b)}] Over all non-negative, non-increasing profiles
+$g = -h' \in L^2(\R_{\ge 0})$ with $\int_0^\infty t\,g(t)\,dt < \infty$
+(equivalently, all non-negative Fej\'er mixtures
+$K_M(\alpha) = \sum w_m |h_m(z_1)|^2$ with $w_m \ge 0$), the Myerson-ironed
+profile $g_*(t) := \int_t^\infty w_*(s)\,ds$ is the unique (up to scaling)
+global maximizer of $\mathcal{M}_k(g) := L(g)^{\frac{3k}{2(k-1)}} P(g)^{-\frac{k+2}{2(k-1)}} E(g)^{-1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact $K$-step off-diagonal convex-hull refinement for $k = 2$]\label{thm:offdiag_kstep}
+Combining $K_M^{(2)}(\alpha) = \sum_{m=1}^{M-1} |h_m(z_1)|^2$ with the exact
+finite $K$-step integer convex-hull inequality
+\[
+u^2 \;\ge\; u + \sum_{j=1}^K 2(u - j)\,\mathbf{1}_{\{y \le y_j(s)\}}
+\qquad \bigl(u \in \Z_{\ge 0},\; y_j(s) := (\delta s)^2 / (\pi j^2)\bigr)
+\]
+at $K = 25$ and $\delta = 73/200$ yields
+\[
+\limsup_{N\to\infty} \frac{|R_2(A, N) - c N|}{(c N)^{1/4}}
+\;\ge\; 0.159338 \qquad (+6.73\%\text{ over~\cite{ChenTang2011}}),
+\]
+strictly improving Theorem~\ref{thm:offdiag} \textup{($0.158830$)}.
 \end{theorem}
 
 \section{Exact Asymptotics of Power-Fej\'er Mixtures and Global $H^1$ Optimality}
@@ -285,6 +341,156 @@ Choose $t = t(m/M, n/N) := \frac{1}{2} + a \frac{m}{M} e^{-w n / N}$ with $a = 4
 \]
 the pole term $2 J_1$ contributes $-\frac{1}{3}\delta^2$, the error term $2 J_3$ has coefficient $\sqrt{\frac{4}{3}}\,\gamma_{\mathrm{CT}}\sqrt{\delta}$ with $\gamma_{\mathrm{CT}} = \frac{\sqrt{15}\,(2\pi)^{1/4}}{8}$, and we subtract $2 I_{\mathrm{pen}}$ where the penalty integral $I_{\mathrm{pen}} := 2 \int_0^1 ds \int_0^\infty y\, \phi\!\left(\frac{1}{2} + a s e^{-w y}\right) e^{-2y}\,dy$ is integrated analytically in $y$ on each strip $a s e^{-wy} \in [k-1, k]$ and upper-bounded monotonically in $s$ in $50$-digit interval arithmetic (\texttt{verify\_erdos\_fuchs\_polya.py}, suite \texttt{[EF5]}), certifying $\Lambda \ge 0.15883019 > 0.158830$. \qed
 
+\subsection{Proof of Theorem~\ref{thm:odd_opt} (Global Odd-$k$ Variational Optimality)}
+First note that for $s \in (t_*, 1)$, $s^{(k-1)/k} > t_*^{(k-1)/k} = \frac{2}{k+1}$,
+so $w_*(s) = 1 - \frac{1}{k} s^{-(k-1)/k} > 1 - \frac{k+1}{2k} = \frac{k-1}{2k} > 0$,
+and $w_*$ is continuous and bounded on $(t_*, 1)$.  Integrating $w_*$ gives
+\[
+g_*(t) := \int_t^1 w_*(s)\,ds =
+\begin{cases}
+  t_*^{1/k} - t_*, & 0 \le t \le t_*, \\
+  t^{1/k} - t,     & t_* \le t \le 1, \\
+  0,               & t > 1.
+\end{cases}
+\]
+By direct summation of the finite-$M$ Fej\'er mixture
+$K_M^{\mathrm{opt},k}(\alpha) = \sum_{m=1}^{M-1} w_*(m/M)\,|h_m(z_1)|^2$
+(exactly as in Lemma~\ref{lem:KMp}, with Riemann error $O(M^{-1})$ since $w_*$
+is bounded and piecewise continuous), as $N \to \infty$ with
+$M = \lfloor \delta c^{-1/2} N^{1/2}\rfloor$:
+\begin{align*}
+\widehat{K_M^{\mathrm{opt},k}}(s-1) - \widehat{K_M^{\mathrm{opt},k}}(s)
+&= M\,g_*(s/M) + O(1) \qquad (1 \le s \le M), \\
+\int_0^1 \frac{K_M^{\mathrm{opt},k}(\alpha)}{|1 - z_1|^2}\,d\alpha
+&= \big(1 + o(1)\big) \frac{N M^3}{2}\int_0^1 s^2 w_*(s)\,ds
+= \big(1 + o(1)\big) N M^3 P_*, \\
+\int_0^1 |1 - z_1|^2 K_M^{\mathrm{opt},k}(\alpha)^2\,d\alpha
+&= \big(1 + o(1)\big) 2 M^3 \int_0^1 g_*(t)^2\,dt
+= \big(1 + o(1)\big) 2 M^3 E_*^2,
+\end{align*}
+where the pole integral uses integration by parts
+$\frac{1}{2}\int_0^1 s^2 w_*(s)\,ds = \int_0^1 t\,g_*(t)\,dt =: P(g_*)$.
+Likewise, summing $\widehat{K_M^{\mathrm{opt},k}}(s) r_1^s \mathbf{1}_A(s)$ by
+parts against $A(s) \sim \frac{(k! c)^{1/k}}{\Gamma(1+1/k)} s^{1/k}$ replaces
+$\frac{1}{p-1}\int_0^1 (1-t)^{p-1} t^{1/k}\,dt$ by
+$L(g_*) := \int_0^1 g_*(t)\,t^{1/k}\,dt$.  Optimizing over $\delta > 0$ multiplies
+the single-Fej\'er bound ($g_{\mathrm{Fej}} = \mathbf{1}_{[0,1]}$, for which
+$L = \frac{k}{k+1}$, $P = \frac{1}{2}$, $E = 1$) by
+$\mathcal{M}_k(g_*) / \mathcal{M}_k(g_{\mathrm{Fej}})$.
+
+Writing $u := t_*^{1 + 2/k} = \bigl(\frac{2}{k+1}\bigr)^{\frac{k+2}{k-1}}$ and
+using $t_*^{(k-1)/k} = \frac{2}{k+1}$ (whence $t_*^{2+1/k} = \frac{2}{k+1}u$,
+$t_*^3 = \bigl(\frac{2}{k+1}\bigr)^2 u$, and $g_*(0) = \frac{k-1}{k+1}t_*^{1/k}$),
+direct evaluation of the three piecewise integrals gives the exact closed forms
+$L_*$, $P_*$, $E_*^2$ stated in Theorem~\ref{thm:odd_opt}, satisfying the exact
+universal identities
+\begin{equation}\label{eq:myerson_EL}
+\frac{k+2}{3k}\,L_* \;=\; P_*, \qquad
+E_*^2 \;=\; \frac{2k - 2}{3k}\,L_*, \qquad
+L_* - P_* \;=\; E_*^2.
+\end{equation}
+This proves~(a), and since $g_*(t)$ is constant on $[0, t_*]$ it differs from
+every power-Fej\'er profile $(1 - t)_+^{p-1}$ ($p > 1$), so uniqueness in~(b)
+implies $\mathcal{M}_k^{\mathrm{opt}} > \mathcal{M}_k(p)$ for every odd $k \ge 3$
+and every $p > 1$.  The 50-digit \texttt{mpmath.iv} certification in
+\texttt{verify\_erdos\_fuchs\_polya\_v2.py} (suites \texttt{[EFV1]}--\texttt{[EFV2]})
+verifies all entries of Table~\ref{tab:opt_constants}.
+
+For~(b), put $\psi(t) := t^{1/k} - t$ and
+$\Psi(t) := \int_0^t (\psi(s) - g_*(s))\,ds$ for $t \ge 0$.  Clearly
+$\Psi(0) = 0$, and at $t = t_*$ we have
+\[
+\Psi(t_*) = \frac{k}{k+1} t_*^{1+1/k} - \frac{1}{2} t_*^2 - (t_*^{1/k} - t_*) t_*
+= t_*^2\!\left(\frac{1}{2} - \frac{1}{k+1} t_*^{-(k-1)/k}\right) = 0.
+\]
+On $(0, t_*)$, $\Psi'(t) = \psi(t) - \psi(t_*)$ is strictly concave with
+$\Psi'(0) < 0$ and $\Psi'(t_*) = 0$, and $\psi$ attains its unique maximum at
+$k^{-k/(k-1)} < t_*$; hence $\Psi'$ changes sign once from negative to positive
+on $(0, t_*)$, forcing $\Psi(t) \le 0$ for all $t \in [0, t_*]$.  On $[t_*, 1]$,
+$\Psi \equiv 0$; on $(1, \infty)$, $\Psi'(t) = t^{1/k} - t < 0$, so
+$\Psi(t) < 0$.  Thus $\Psi(t) \le 0$ for all $t \ge 0$.
+
+Now let $g \in L^2(\R_{\ge 0})$ be any nonzero, non-negative, non-increasing
+function with $P(g) := \int_0^\infty t\,g(t)\,dt < \infty$.  Observe that
+$\frac{3}{8} t^2 g(t) \le \int_{t/2}^t s\,g(s)\,ds \to 0$ as $t \to \infty$
+(so $\lim_{t\to\infty}\Psi(t)g(t) = 0$) and $t\,g(t)^2 \le \int_0^t g(s)^2\,ds \to 0$
+as $t \to 0^+$ (giving $g(t) = o(t^{-1/2})$, which with $\Psi(t) = O(t)$ ensures
+$\lim_{t\to 0^+}\Psi(t)g(t) = 0$).  Under the scaling
+$g_{c,\alpha}(t) := c\,g(\alpha t)$ ($c, \alpha > 0$), we have
+$L \mapsto c\alpha^{-1-1/k}L$, $P \mapsto c\alpha^{-2}P$, and
+$E \mapsto c\alpha^{-1/2}E$; choosing $\alpha = \bigl(\frac{E_* P(g)}{E(g) P_*}\bigr)^{2/3}$
+and $c = (E_*/E(g))\alpha^{1/2}$ normalizes $P(g) = P_*$ and $E(g) = E_*$
+without changing $\mathcal{M}_k(g)$.  Integrating by parts (using $dg \le 0$,
+$\Psi \le 0$, and Cauchy--Schwarz) together with~\eqref{eq:myerson_EL} gives
+\[
+L(g) - P_*
+= \int_0^\infty \psi(t)\,g(t)\,dt
+= \int_0^\infty g_*(t)\,g(t)\,dt + \int_0^\infty \Psi(t)\,(-dg(t))
+\le \int_0^\infty g_*(t)\,g(t)\,dt
+\le E_* E(g) = E_*^2 = L_* - P_*,
+\]
+whence $L(g) \le L_*$ and $\mathcal{M}_k(g) \le \mathcal{M}_k(g_*)$.  Equality
+requires equality in Cauchy--Schwarz, so $g = \lambda g_*$ a.e., and
+$E(g) = E_*$ forces $\lambda = 1$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:offdiag_kstep} (Exact $K$-Step Off-Diagonal Refinement)}
+As in the proof of Theorem~\ref{thm:offdiag}, for unrestricted $k = 2$ with
+$K_M^{(2)}(\alpha) = \sum_{m=1}^{M-1} |h_m(z_1)|^2$ we have
+\[
+2J \;\ge\; \big(4 + o(1)\big)\sum_{m=1}^{M-1}\sum_{n=0}^\infty n\,u_{m,n}^2\,r_1^{2n},
+\qquad u_{m,n} := |A \cap (n - m, n]| \in \Z_{\ge 0}.
+\]
+Fix an integer $K \ge 1$ and $\delta > 0$, and set $y_j(s) := (\delta s)^2/(\pi j^2)$
+($1 \le j \le K$).  For any integer $u \in \Z_{\ge 0}$ and any integer
+$r \in \{0, 1, \dots, K\}$, one has the exact algebraic identity
+\[
+u^2 - \left(u + \sum_{j=1}^r 2(u - j)\right)
+\;=\; u^2 - (2r + 1)u + r(r + 1)
+\;=\; (u - r)(u - r - 1) \;\ge\; 0.
+\]
+Fix any small $\eta > 0$; apply the $r = 0$ bound $u_{m,n}^2 \ge u_{m,n}$ for
+$1 \le m \le \eta M$, and the $K$-step bound
+\[
+u_{m,n}^2 \;\ge\; u_{m,n} + \sum_{j=1}^K 2(u_{m,n} - j)\,\mathbf{1}_{\{n \le y_j(m/M)\,N\}}
+\]
+for $\eta M < m < M$ (for which $Y := y_j(m/M) \in [y_j(\eta), y_j(1)]$ is
+bounded strictly away from $0$).  Writing $u_{m,n} = \sum_{r=0}^{m-1} \mathbf{1}_A(n - r)$ and using
+$r_1^{2n} = (1 - 1/N)^{2n} = (1 + O(1/N)) e^{-2n/N}$ on $[0, YN]$, the pointwise
+Hardy--Littlewood Tauberian asymptotic $A(x) = (1 + o(1))\frac{2\sqrt{c}}{\sqrt{\pi}}x^{1/2}$
+implies (since $r < M = O(N^{1/2})$ gives $A(YN) - A(YN - M) = o(N^{1/2})$ and
+$r_1^{2r} = 1 + O(N^{-1/2})$) that uniformly for $m \in (\eta M, M]$:
+\begin{align*}
+\sum_{n=0}^{\lfloor YN\rfloor} n\,u_{m,n}\,r_1^{2n}
+&= \big(1 + o(1)\big) m \sum_{a=0}^{\lfloor YN\rfloor} a\,e^{-2a/N}\,\mathbf{1}_A(a)
+= \big(1 + o(1)\big) \frac{m\sqrt{c}\,N^{3/2}}{\sqrt{\pi}} \int_0^Y y^{1/2} e^{-2y}\,dy, \\
+\sum_{n=0}^{\lfloor YN\rfloor} n\,j\,r_1^{2n}
+&\le \big(1 + o(1)\big) j\,N^2 \int_0^Y y\,e^{-2y}\,dy.
+\end{align*}
+Summing over $m \in (\eta M, M-1]$, multiplying by $4$, dividing by
+$M N^2 = \delta c^{-1/2} N^{5/2}$, and letting $N \to \infty$ followed by
+$\eta \to 0^+$ yields
+\[
+\frac{2J}{M N^2}
+\;\ge\; \frac{\delta}{2\sqrt{2}} + 8\sum_{j=1}^K \int_0^1 F_j(s)\,ds - o(1),
+\]
+where
+\[
+F_j(s) \;:=\; \frac{\delta s}{\sqrt{\pi}}\int_0^{y_j(s)} y^{1/2} e^{-2y}\,dy
+- j\int_0^{y_j(s)} y\,e^{-2y}\,dy.
+\]
+By Leibniz's rule, the boundary term at $y = y_j(s) = (\delta s)^2/(\pi j^2)$
+cancels identically, leaving
+$F_j'(s) = \frac{\delta}{\sqrt{\pi}}\int_0^{y_j(s)} y^{1/2} e^{-2y}\,dy \ge 0$,
+strictly increasing on $[0, 1]$ (with $F_j(0) = 0$).  Therefore the left Riemann
+sum $\frac{1}{N_s}\sum_{i=1}^{N_s - 1} F_j(i/N_s)$ is a rigorous lower bound on
+$\int_0^1 F_j(s)\,ds$.  Evaluating with $K = 25$, $\delta = 73/200$, and
+$N_s = 400$ in 50-digit \texttt{mpmath.iv} (using the alternating Taylor series
+$\int_0^Y y^{1/2} e^{-2y}\,dy = \sum_{r=0}^\infty \frac{(-2)^r Y^{r+3/2}}{r!(r+3/2)}$
+for $0 \le Y < 1/4$ and the exact antiderivative
+$\int_0^Y y e^{-2y}\,dy = \frac{1 - (1+2Y)e^{-2Y}}{4}$) in suite \texttt{[EFV3]}
+of \texttt{verify\_erdos\_fuchs\_polya\_v2.py} certifies
+$\Lambda \ge 0.1593382865 > 0.159338$. \qed
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant during the development of this work---specifically for exploring power-Fej\'er mixtures, $H^1$ variational bounds, and the off-diagonal convex-hull refinement, drafting the interval-arithmetic verification script \texttt{verify\_erdos\_fuchs\_polya.py}, and polishing the LaTeX exposition. All mathematical arguments, computations, references, and final text were reviewed by the author, who takes full responsibility for the entire manuscript.
 
@@ -306,6 +512,23 @@ $8$  & even & $2$     & $1.060660$ ($+6.07\%$) & $0.00616910$ & $0.00654331$ & $
 $9$  & odd  & $43/25$ & $1.046340$ ($+4.63\%$) & $0.02482359$ & $0.02597391$ & $384.025149$ \\
 $10$ & even & $2$     & $1.060660$ ($+6.07\%$) & $0.00236045$ & $0.00250363$ & $208.158017$ \\
 $11$ & odd  & $44/25$ & $1.048626$ ($+4.86\%$) & $0.01237535$ & $0.01297712$ & $6516.95883$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Globally optimal positive Fej\'er mixtures (Theorem~\ref{thm:odd_opt}) vs.\ power-Fej\'er mixtures (Theorem~\ref{thm:odd}) for odd $k = 3,\dots,11$ (\texttt{verify\_erdos\_fuchs\_polya\_v2.py}, suites \texttt{[EFV1]}--\texttt{[EFV2]}).}
+\label{tab:opt_constants}
+\begin{tabular}{@{}rlllll@{}}
+\toprule
+$k$ & $t_* = \bigl(\frac{2}{k+1}\bigr)^{\frac{k}{k-1}}$ & PF Gain & Opt.\ Gain $\mathcal{M}_k^{\mathrm{opt}}$ & Opt.\ $C_k^{\mathrm{ord}}$ & Opt.\ $C_k^{\mathrm{unord}}$ \\
+\midrule
+$3$  & $0.353553$ & $1.027659$ & $1.034274$ ($+3.43\%$) & $0.07165688$ & $0.27470803$ \\
+$5$  & $0.253279$ & $1.037608$ & $1.041284$ ($+4.13\%$) & $0.07317265$ & $2.65298450$ \\
+$7$  & $0.198425$ & $1.042988$ & $1.045318$ ($+4.53\%$) & $0.04750173$ & $28.4139997$ \\
+$9$  & $0.163553$ & $1.046340$ & $1.047949$ ($+4.79\%$) & $0.02601385$ & $384.615636$ \\
+$11$ & $0.139326$ & $1.048626$ & $1.049804$ ($+4.98\%$) & $0.01299170$ & $6524.28141$ \\
 \bottomrule
 \end{tabular}
 \end{table}
