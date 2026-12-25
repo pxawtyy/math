@@ -86,10 +86,16 @@ fixed-modulus phase torus $\mathcal{M}_{\mathcal{S}, a}$ on every
 deterministic frequency set $\mathcal{S}$ (yielding a $> 40.5\%$ energy
 deficit $\rho_\infty < 0.594922$ with tail $\exp(-\Omega(m_{\mathrm{eff}}(a)))$),
 a generalized $F$-detector conservation law coupling the Johnson $1$-swap
-spectral floor to the R\'enyi windows $q \in (2, 3)$ and $q > 3$, and an
-exact finite-$K$ Johnson harmonic degree-lock forcing $w_h \ge \frac{1}{2}-o(1)$,
+spectral floor to the R\'enyi windows $q \in (2, 3)$ and $q > 3$, an exact
+finite-$K$ Johnson harmonic degree-lock forcing $w_h \ge \frac{1}{2}-o(1)$,
 $d$-subset $q_4(S)$ $L^2$-rigidity, and $O(h^{-2})$ $(h-1)$-swap pinning on
-genuine $\{1, 4\}$ sumsets.
+genuine $\{1, 4\}$ sumsets, an exact quartic radial-multiplier law
+($\E[b_P^4] = 12\eta^2 + 2\eta^4$ on Corner~2 vs.\ $\Omega(1)$ bulk-kurtosis
+chasm in Regime~II and phase-map codimension barrier), a degree-$h$
+linear-phase convolution fixed-point equation for $f_A(\zeta)$ itself, a
+cubic $3$-star detector conservation law with Abel negative-half-line split,
+and an unconditional deterministic Glauber drift ($+32\varepsilon$) with
+strict Hamming-distance-$1$ isolation of $\{1, 4\}$ sumsets.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A05, 43A25}
@@ -4395,7 +4401,13 @@ finite-$K$ Johnson harmonic degree-lock
 (Theorems~\ref{thm:corner3_phase_torus_closure} and~\ref{thm:johnson_harmonic_degree_lock})
 are certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_corner3\_johnson.py}
-(\texttt{[AST]}, \texttt{[CJ1]}--\texttt{[CJ5]}).
+(\texttt{[AST]}, \texttt{[CJ1]}--\texttt{[CJ5]}), and the exact quartic
+radial-multiplier bulk dichotomy, degree-$h$ convolution fixed-point for
+$f_A$, cubic $3$-star conservation law, and deterministic Glauber isolation
+(Theorems~\ref{thm:radial_quartic_bulk_dichotomy} and~\ref{thm:degree_h_fA_fixedpoint_glauber})
+are certified in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_radial\_glauber.py}
+(\texttt{[AST]}, \texttt{[RG1]}--\texttt{[RG5]}).
 
 \begin{proposition}[Corner~2+: Random Subsets of Bose--Chowla {$B_{h-1}[1]$} Sets]
 \label{prop:corner2plus_bose_chowla}
@@ -5570,6 +5582,136 @@ combining with~(b)(i) and certifying $z_0, \Psi_\infty, \rho_\infty$ in $65$-dps
 \texttt{mpmath.iv} (\texttt{[CJ2]}) completes the proof.
 \end{proof}
 
+\begin{theorem}[Exact Quartic Radial-Multiplier Law, Corner~2 vs.\ Regime~II Bulk-Kurtosis Dichotomy, and Phase-Map Codimension Barrier]
+\label{thm:radial_quartic_bulk_dichotomy}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact fourth moment of every polynomial radial multiplier on $A \sim \mathrm{Ber}(p)^N$.)}
+  In the setting of Theorem~\ref{thm:tau_barriers_bulk_l4}{\rm(b)}
+  ($h \ge 2$, $K = (2h!N)^{1/h}$, $p = K/N$, $A \sim \mathrm{Ber}(p)^N$ on
+  $\Z/N\Z$), for \emph{every} real polynomial $P(Z) = \sum_{r=0}^d c_r Z^r$
+  with $c_1 := \E_{Z \sim \mathrm{Exp}(1)}[\frac{Z^h}{h!}P(Z)] > 0$ and
+  $c_2 := \E_{Z \sim \mathrm{Exp}(1)}[\frac{Z^h}{h!}P(Z)^2] > 0$, one has
+  as $N \to \infty$ (with fixed $h, P$):
+  \[
+    \E_A\E_n\bigl[(T_P Y_{\mathrm{ord}})^4\bigr]
+    \;=\; 12\,c_2^2 + 2\,c_1^4 + O_{h,P}(K^{-1}).
+  \]
+  Consequently, setting $\rho := c_1^2/c_2 \in (0, 1]$, $\eta := 1 - \rho$,
+  $\widetilde{g}_P := \frac{c_1}{c_2} T_P Y_{\mathrm{ord}}$ (so
+  $\E_A\E_n[Y_{\mathrm{ord}}\widetilde{g}_P] = \E_A\E_n[\widetilde{g}_P^2] = 2\rho + O_{h,P}(K^{-1})$),
+  and $b_P := Y_{\mathrm{ord}} - \widetilde{g}_P = T_{1 - \frac{c_1}{c_2}P} Y_{\mathrm{ord}}$,
+  the Corner~2 kurtosis, quadratic fixed-point residual, and bulk fourth
+  moment obey
+  \[
+    \kappa(\widetilde{g}_P) \;=\; 3 + \frac{1}{2}\rho^2 + O_{h,P}(K^{-1}),
+    \qquad
+    L_{\mathrm{quad}}(\widetilde{g}_P) \;=\; 2\rho(1 + 4\rho - 2\rho^2 + \rho^3) + O_{h,P}(K^{-1}),
+  \]
+  \[
+    \E_A\E_n\bigl[b_P^4\bigr] \;=\; 12\eta^2 + 2\eta^4 + O_{h,P}(K^{-1}),
+    \qquad
+    \kappa(b_P) \;=\; 3 + \frac{1}{2}\eta^2 + O_{h,P}(K^{-1})
+  \]
+  (\texttt{[RG1]}).
+\item[\textup{(b)}] \emph{(Quantitative $\Omega(\eta^{-2})$ bulk-kurtosis chasm between Corner~2 and Regime~II.)}
+  Whereas every Corner~2 radial thin-shell approximation with $\eta = 1 - \rho \ll 1$
+  has $L_{\mathrm{quad}}(\widetilde{g}_P) = 8 - O(\eta)$ alongside bounded
+  bulk kurtosis $\kappa(b_P) = 3 + \frac{1}{2}\eta^2 \to 3$ ($\E[b_P^4] = O(\eta^2)$),
+  on any Regime~II $\{1, 4\}$ sumset ($Y \in \{-1, +2\}$,
+  Theorem~\ref{thm:corner3_phase_torus_closure}{\rm(a)}) the two properties
+  are mutually exclusive:
+  \begin{itemize}[leftmargin=1.6em]
+  \item if $L_{\mathrm{quad}}(\mathcal{S}, g) \ge c > 0$ (in particular any
+    Corner-2-like leakage $c \approx 8$), then the bulk residual must explode
+    to $\E[b^4] \ge c - O_c(\sqrt{\eta})$, i.e.\
+    $\kappa(b) \ge \frac{c}{4\eta^2} - O_c(\eta^{-3/2})$ ($\Omega(\eta^{-2})$
+    above Corner~2);
+  \item conversely, if $\kappa(b) = O(1)$ (no bulk spike, $\E[b^4] = O(\eta^2)$),
+    then $L_{\mathrm{quad}}(\mathcal{S}, g) \le O(\eta)$ and
+    $\kappa(g) \le \frac{3}{2} + O(\sqrt{\eta})$, forcing the unpaired
+    four-wave energy on $\mathcal{S}$ to obey
+    $J_{\mathrm{4W}}(\mathcal{S}) \le -6 + O(\sqrt{\eta})$.
+  \end{itemize}
+\item[\textup{(c)}] \emph{(Dimensional codimension barrier for transferring Theorem~\ref{thm:corner3_phase_torus_closure}{\rm(b)} to the deterministic phase map $A \mapsto h\arg f_A|_{\mathcal{S}_h(A)}$.)}
+  Although the cardinality of all $K$-element subsets of $\Z/N\Z$ obeys
+  $\binom{N}{K} \le \exp(O_h(N^{1/h}\ln N))$, which is exponentially smaller
+  than the inverse phase-torus probability
+  $\exp(\Omega_h(e^{-h - O(\sqrt{h\ln h})} N))$ of
+  Theorem~\ref{thm:corner3_phase_torus_closure}{\rm(b)(ii)}, the
+  deterministic phase map
+  $\Psi_h \colon \mathbb{T}^K \to \mathbb{T}^m$,
+  $(x_1, \dots, x_K) \mapsto (h\arg\sum_{r=1}^K e(-x_r\xi_j))_{j=1}^m$,
+  maps a $K$-dimensional manifold into an $m$-dimensional torus of
+  codimension $m - K \sim m = \Omega_h(e^{-h - O(\sqrt{h\ln h})} N)$.
+  Hence closing Corner~3 deterministically via
+  Theorem~\ref{thm:corner3_phase_torus_closure}{\rm(b)} requires showing
+  that the codimension-$(m - K)$ image $\Psi_h(\mathbb{T}^K)$ avoids the
+  exponentially small exceptional corner of $\mathbb{T}^m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), by multilinearity in $P(Z) = \sum_{r=0}^d c_r Z^r$, fix
+$r_1, r_2, r_3, r_4 \in \{0, \dots, d\}$ ($R := r_1+r_2+r_3+r_4$) and expand
+$\frac{1}{N^4 K^R (h!)^4}\sum_{\xi_1+\xi_2+\xi_3+\xi_4 \equiv 0}\E_A[\prod_{j=1}^4 f_A(\xi_j)^{h+r_j}\overline{f_A(\xi_j)}^{r_j}]$
+in centered variables $X_x := \mathbf{1}_A(x) - p$ ($\xi_j \neq 0$). Every
+appearing distinct element $x_1, \dots, x_S \in \Z/N\Z$ occurs with total
+multiplicity $c_i \ge 2$, giving $S \le 2h + R$ unconditionally. Partition
+zero-sum $4$-tuples $(\xi_1, \xi_2, \xi_3, \xi_4)$ into three classes
+relative to integer relations $\sum_{j=1}^3 a_j\xi_j \equiv 0 \pmod N$ with
+$|a_j| \le 2(h + 2d)$:
+\begin{enumerate}
+\item \emph{Rank-$3$ (generic) $4$-tuples ($N^3 - O_{h,d}(N^2)$ tuples):}
+  Pulling out $\prod_{i=1}^S \E[X_0^{c_i}] = O_{h,d}(p^S)$ and expanding
+  $\sum_{x_1, \dots, x_S \text{ distinct}}$ into partitions into $L \le S$
+  blocks $B_1, \dots, B_L$, every surviving block satisfies
+  $\sum_{i \in B_\ell} \eta_i \equiv 0 \pmod N$, which by Rank-$3$
+  non-degeneracy forces the block net multiplicity
+  $M_\ell^{(j)} := \sum_{i \in B_\ell} m_i^{(j)}$ to be independent of
+  $j \in \{1, 2, 3, 4\}$ (call it $M_\ell \in \Z$, $\sum_\ell M_\ell = h$).
+  Every block with $M_\ell = 0$ uses $\ge 1$ negative slot, and every block
+  with $M_\ell < 0$ uses $\ge 4|M_\ell|$ negative slots, so
+  $L_0 + 4\sum_{M_\ell < 0}|M_\ell| \le R$, $L_+ \le h + \sum_{M_\ell < 0}|M_\ell|$,
+  and $L_- \le \sum_{M_\ell < 0}|M_\ell|$, forcing
+  $L = L_0 + L_+ + L_- \le h + R - 2\sum_{M_\ell < 0}|M_\ell| \le h + R$.
+  Hence every collided partition ($t := S - L \ge 1$) contributes
+  $O_{h,d}(p^S N^L) = O_{h,d}(K^L p^t) \le O_{h,d}(K^{h+R} p) \le O_{h,d}(K^{h+R-1})$
+  (since $p = K/N \le O_h(K^{-1})$ for all $h \ge 2$). Among uncollided terms
+  ($L = S$), $S \le h + R - 1$ contributes $O_{h,d}(K^{h+R-1})$, while
+  equality $S = h + R$ holds iff $h$ elements form matched $4$-tuples across
+  $(\xi_1, \dots, \xi_4)$ ($(h!)^3$ matchings) and $r_j$ elements form
+  intra-frequency pairs in frequency $j$ ($\prod_{j=1}^4 \frac{(h+r_j)!}{h!}$
+  matchings), giving
+  $\frac{N^3 \cdot (h!)^3 K^{h+R}}{N^4 K^R (h!)^4}\prod_{j=1}^4 \frac{(h+r_j)!}{h!} = 2\prod_{j=1}^4 \frac{(h+r_j)!}{h!}$;
+  summing over $(r_1, \dots, r_4)$ yields $2 c_1^4 + O_{h,P}(K^{-1})$.
+\item \emph{Rank-$2$ $4$-tuples ($O_{h,d}(N^2)$ tuples):}
+  The $3$ diagonal pairings $\{\xi, -\xi, \zeta, -\zeta\}$ ($3N^2 - O(N)$
+  tuples) factor into two independent two-frequency expectations, yielding
+  $3(2 c_2)^2 + O_{h,P}(K^{-1}) = 12 c_2^2 + O_{h,P}(K^{-1})$. On any
+  non-pairing Rank-$2$ tuple ($\xi_i + \xi_j \not\equiv 0$ for all $i \neq j$
+  and $2\xi_i \not\equiv 0$), no element with zero negative slots ($v_i = 0$)
+  can satisfy $\sum_j u_i^{(j)} \xi_j \equiv 0 \pmod N$ with only $2$
+  positive slots, so every $i \in S_{\mathrm{pos}}$ ($v_i = 0$) has
+  $u_i \ge 3$ while every $i \in S_{\mathrm{neg}}$ ($v_i \ge 1$, $|S_{\mathrm{neg}}| \le R$)
+  has $u_i + v_i \ge 2$. Summing gives
+  $3 S \le 4h + 2R + |S_{\mathrm{neg}}| \le 4h + 3R$, so
+  $S \le \lfloor 4h/3 \rfloor + R$ (and by the same block argument,
+  $L \le \lfloor 4h/3 \rfloor + R$), contributing at most
+  $O_{h,d}(N^2 K^{\lfloor 4h/3 \rfloor} / N^4) = O_{h,d}(N^{-2/3}) \le O_{h,d}(K^{-1})$
+  for all $h \ge 2$ (\texttt{[RG1]}).
+\item \emph{Rank-$1$ $4$-tuples ($O_{h,d}(N)$ tuples):}
+  Since $S \le 2h + R$, they contribute at most
+  $O_{h,d}(N K^{2h} / N^4) = O_{h,d}(N^{-1})$.
+\end{enumerate}
+Summing all classes yields $12 c_2^2 + 2 c_1^4 + O_{h,P}(K^{-1})$. Setting
+$Q(Z) := 1 - \frac{c_1}{c_2}P(Z)$ gives $c_1(Q) = c_2(Q) = 1 - c_1^2/c_2 = \eta$
+and hence $\E_A\E_n[b_P^4] = 12\eta^2 + 2\eta^4 + O_{h,P}(K^{-1})$; the
+algebraic formulas for $\kappa(\widetilde{g}_P)$, $L_{\mathrm{quad}}(\widetilde{g}_P)$,
+and $\kappa(b_P)$ are verified symbolically in \texttt{[RG1]}. Parts~(b)
+and~(c) follow directly from~(a) and Theorem~\ref{thm:corner3_phase_torus_closure}.
+\end{proof}
+
 \begin{proposition}[Physical-Space Entropy Gap and Homogeneous Phase-Rotation Family $T_a$]
 \label{prop:entropy_phase_family}
 Let $A \subset \Z/N\Z$ ($|A| = K = (2 h! N)^{1/h}$, $h \ge 4$) and let
@@ -6218,6 +6360,159 @@ $-O_h(K^{-1}) \le 2 - 3 p_{1\to 4}^{(k)} \le \frac{h-k}{h(h-1)}\mu_{h+1} + O(\sq
 proving~(b)(iii). Part~(c) follows immediately from~(a)(ii) with
 $\operatorname{Cov}_n(R, G_3) = 0$ and the Chu--Vandermonde identity
 (\texttt{[CJ5]}).
+\end{proof}
+
+\begin{theorem}[Degree-$h$ Convolution Fixed-Point for $f_A$, Cubic $3$-Star Detector Conservation, Abel Half-Line Split, and Deterministic Glauber Isolation of $\{1, 4\}$]
+\label{thm:degree_h_fA_fixedpoint_glauber}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Degree-$h$ linear-phase convolution fixed-point equation for $f_A(\zeta)$ itself.)}
+  Let $A \subset \Z/N\Z$ ($|A| = K \ge 2h$, $h \ge 4$) satisfy $R_{h,A}(n) \le 4$
+  for unordered $h$-multisets (so $R_{h,A}^{\mathrm{rep}}(n) \le 4$
+  everywhere) and $R(n) := R_{h,A}^{\mathrm{dist}}(n) \in \{1, 4\}$ with
+  $\E_n[R] = 2$. Then the normalized $(h - 1)$-step detector
+  $I_A^{(h-1)}(u) := W^{(h-1)}(u)/\binom{K-1}{h-1}$ cancels all $h$-th-power
+  phases down to $\widehat{I_A^{(h-1)}}(\xi) = \frac{Z_A(\xi)^{h-1}}{h!}f_A(\xi) + O_{\mathrm{rep}}$,
+  obeys $I_A^{(h-1)}(a) = 1 + 3(q_4(a) - \frac{2}{3}) + O_h(K^{-1})$ on
+  $a \in A$, and via Theorem~\ref{thm:johnson_harmonic_degree_lock}{\rm(b)(ii)}
+  ($d = 1$) and Parseval forces $f_A(\zeta)$ to satisfy the degree-$h$
+  convolution fixed-point equation
+  \[
+    \E_{\zeta \in \Z/N\Z}\!\left[\left|\frac{1}{N\sqrt{K}}\sum_{\xi \neq 0}\frac{Z_A(\xi)^{h-1}}{h!}\,f_A(\xi)\,f_A(\zeta - \xi) \;-\; \frac{f_A(\zeta)}{\sqrt{K}}\right|^2\right]
+    \;\le\; \frac{\mu_{h+1}}{h(h - 1)} + O\!\left(\frac{\sqrt{\varepsilon_h}}{h^2}\right) + O_h(K^{-1/2}),
+  \]
+  while $\frac{1}{K}\sum_{a \in A} I_A^{(h-1)}(a)^2 \le 1 + \frac{\mu_{h+1}}{h(h-1)} + o(h^{-2})$
+  contrasts with the global $L^2$ norm
+  $\frac{1}{K}\sum_{u \in \Z/N\Z} I_A^{(h-1)}(u)^2 = \frac{1}{(h!)^2}\E_\xi[Z_A(\xi)^{2h-1}] + o(1)$
+  (equal to $\frac{1}{2h}\binom{2h}{h}$ under $\mathrm{Exp}(1)$; \texttt{[RG2]}).
+\item[\textup{(b)}] \emph{(Exact cubic $3$-star detector conservation law and Abel negative-half-line bulk split on $\N$.)}
+  \begin{enumerate}
+  \item[\rm(i)] For any subset $A \subset \Z/N\Z$ ($K \ge h + 2$) with
+    $R \in \{1, 4\}$, $\E_n[R] = 2$, and $f(M) := R(\Sigma(M)) - 3 \in \{-2, +1\}$,
+    let
+    $S_3^{\mathrm{star}}(A) := \E_{M_0 \in \binom{A}{h-1};\, a_1,a_2,a_3 \in A\setminus M_0 \text{ dist}}[f(M_0\cup\{a_1\})f(M_0\cup\{a_2\})f(M_0\cup\{a_3\})]$
+    and $\gamma_{\mathrm{bulk}}^{(3)} := \frac{1}{K^2 N}\sum_{u \notin U} W(u)^3$.
+    Exact triple expansion of $(W(u) - K)^3$ yields
+    \[
+      2h\Bigl(S_3^{\mathrm{star}}(A) + 3(2 - 3 p_{1\to 4})\Bigr) + \gamma_{\mathrm{bulk}}^{(3)}
+      \;=\; \frac{1}{K^2 N}\sum_{u \in \Z/N\Z} W(u)^3 - 2h + O(h\delta_{\mathrm{coll}}(A) + h^2 K^{-1}),
+    \]
+    coupling the $3$-star correlation and $1$-swap rate directly to the
+    $(h-1)\arg f_A$ spectral triple sum
+    $\frac{1}{K^2 N}\sum_u W(u)^3 = \frac{K^{(3h-1)/2}}{N^3 (h!)^3}\sum_{\xi_1+\xi_2+\xi_3=0}\prod_{j=1}^3 Z_A(\xi_j)^{(h+1)/2} e^{i(h-1)\phi(\xi_j)} + O_{\mathrm{rep}}$.
+  \item[\rm(ii)] On $\N$ with Abel weight $r^{2n}$ ($r \to 1^-$) and
+    $A(x) \sim c_h x^{1/h}$, Parseval on $\mathbb{T}$ for
+    $G(r e^{i\theta})\overline{f(r e^{i\theta})}$ splits the off-support
+    bulk energy $\beta_{\mathrm{bulk}}^{(r)} = \beta_{\mathrm{bulk}, +}^{(r)} + \beta_{\mathrm{bulk}, -}^{(r)}$
+    across $u \ge 0$ and the strictly disjoint negative half-line $u < 0$
+    ($W_r^-(v) := \sum_{a \in A, a \ge v} Y(a - v) r^{2a}$, $v = -u \ge 1$),
+    whose uncorrelated benchmark fraction is
+    $1 - 2^{-1/h}$ (certified in \texttt{[RG3]}:
+    $[0.2062994740,\, 0.2062994741]$, $[0.1591035847,\, 0.1591035848]$,
+    $[0.1294494367,\, 0.1294494368]$, $[0.1091012818,\, 0.1091012819]$ at
+    $h = 3, 4, 5, 6$).
+  \end{enumerate}
+\item[\textup{(c)}] \emph{(Unconditional deterministic $1$-swap Glauber drift and strict Hamming-distance-$1$ isolation of $\{1, 4\}$ sumsets.)}
+  Let $A \subset \Z/N\Z$ ($|A| = K \ge h + 1$, $h \ge 4$) be any deterministic
+  subset with $R(n) := R_{h,A}^{\mathrm{dist}}(n) \in \{1, 4\}$ everywhere
+  ($\E_n[R] = 2$, $\varepsilon := h/K$), and for $a \in A$ and
+  $x \in \Z/N\Z$ put $A_{a \to x} := (A\setminus\{a\}) \cup \{x\}$,
+  $R_a^-(u) := R_{h-1, A\setminus\{a\}}^{\mathrm{dist}}(u)$,
+  $D_a(n) := R_a^-(n - a)$, and $I_{a, x}(n) := R_a^-(n - x)$ (so
+  $R_{a \to x}(n) := R_{h, A_{a \to x}}^{\mathrm{dist}}(n) = R(n) - D_a(n) + I_{a, x}(n)$
+  for $x \notin A$). Then:
+  \begin{enumerate}
+  \item[\rm(i)] \emph{(Zero mean-field deterministic Glauber drift):}
+    Because $I_{a, x}(n)$ is an exact uniform cyclic shift of $R_a^-$
+    independent of $(R(n), D_a(n))$ over $x \in \Z/N\Z$, averaging over all
+    deterministic replacements $(a, x) \in A \times ((\Z/N\Z)\setminus A)$
+    gives unconditionally (removing the independence hypothesis of
+    Proposition~\ref{prop:sign_filter_dirichlet_glauber}{\rm(c)}):
+    \[
+      \E_{a, x}\E_n\bigl[R_{a \to x}^k - R^k\bigr] \;=\; O(\varepsilon\Delta_{h-1} + \varepsilon^2)
+      \qquad (k = 1, 2, 3),
+    \]
+    \[
+      \E_{a, x}\E_n\bigl[R_{a \to x}^4 - R^4\bigr]
+      \;=\; \E_{a, x}\E_n\bigl[(R_{a \to x} - 1)^2(R_{a \to x} - 4)^2\bigr] + O(\varepsilon\Delta_{h-1} + \varepsilon^2)
+      \;=\; 32\,\varepsilon + O(\varepsilon\Delta_{h-1} + \varepsilon^2),
+    \]
+    with first-order order-$4$ R\'enyi entropy drop
+    $\Delta H_4 = -\frac{16}{129}\varepsilon + O(\varepsilon\Delta_{h-1} + \varepsilon^2)$
+    (\texttt{[RG4]}). Thus every $\{1, 4\}$ sumset is a strict isolated
+    local minimum of $\E[R^4]$ (and local maximum of $H_4$) in the Hamming
+    graph $\binom{\Z/N\Z}{K}$.
+  \item[\rm(ii)] \emph{(Pointwise Hamming-distance-$1$ isolation on prime $\Z/p\Z$):}
+    If $N = p$ is prime, $R_{h-1, A}^{\mathrm{dist}} \le 1$ (exact $B_{h-1}[1]$),
+    and $1 \le \binom{K-1}{h-1} < p$, then \emph{no} single-element replacement
+    $a \to x$ ($a \in A$, $x \in (\Z/p\Z)\setminus A$) preserves
+    $R_{a \to x} \in \{1, 4\}$: every individual swap obeys
+    \[
+      \sum_{n \in \Z/p\Z}\bigl(R_{a \to x}(n) - 1\bigr)^2\bigl(R_{a \to x}(n) - 4\bigr)^2
+      \;\ge\; 4\,\#\{n : D_a(n) \neq I_{a, x}(n)\}
+      \;=\; \frac{4}{p}\sum_{\xi \neq 0} \bigl|\widehat{R_a^-}(\xi)\bigr|^2 \bigl|1 - e((x - a)\xi/p)\bigr|^2
+      \;>\; 0
+    \]
+    (\texttt{[RG5]}).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), splitting $W^{(h-1)}(a) = \sum_{M_0 \in \binom{A}{h-1}} Y(\Sigma(M_0) + a)$
+into $a \notin M_0$ ($\binom{K-1}{h-1}$ cores, summing to
+$\sum_{M \ni a} Y(\Sigma(M)) = \binom{K-1}{h-1}(3 q_4(a) - 1)$) and
+$a \in M_0$ ($\binom{K-1}{h-2}$ cores, bounded in magnitude by
+$2\binom{K-1}{h-2} = \frac{2(h-1)}{K-h+1}\binom{K-1}{h-1}$) gives
+$I_A^{(h-1)}(a) = 1 + 3(q_4(a) - \frac{2}{3}) + O_h(K^{-1})$. Comparing
+$I_A^{(h-1)}$ with the ordered convolution
+$I_{A,\mathrm{ord}}^{(h-1)}(u) := \frac{1}{N}\sum_{\xi \neq 0}\frac{Z_A(\xi)^{h-1}}{h!} f_A(\xi) e(u\xi/N)$,
+the repeated $(h-1)$-tuple error has $L^\infty$ norm $O_h(K^{-1})$, while
+$E(a) := \binom{K-1}{h-1}^{-1}\sum_{M_0} R_{h,A}^{\mathrm{rep}}(\Sigma(M_0)+a)$
+satisfies $0 \le E(a) \le 4$ pointwise (as $R_{h,A}^{\mathrm{rep}} \le 4$)
+and $\frac{1}{K}\sum_{a \in A} E(a) \le \frac{4h}{K\binom{K-1}{h-1}}\sum_n R_{h,A}^{\mathrm{rep}}(n) = O_h(K^{-1})$,
+whence $\E_{a \in A}[E(a)^2] \le 4\E_{a \in A}[E(a)] = O_h(K^{-1})$. Setting
+$\delta(a) := I_{A,\mathrm{ord}}^{(h-1)}(a) - 1$, Parseval gives
+$\E_\zeta[|\widehat{\delta \mathbf{1}_A}(\zeta)|^2/K] = \E_{a \in A}[\delta(a)^2] \le 9\operatorname{Var}_{a \in A}(q_4(a)) + O_h(K^{-1/2})$,
+and $\widehat{I_{A,\mathrm{ord}}^{(h-1)}\mathbf{1}_A}(\zeta) = \frac{1}{N}\sum_{\xi \neq 0}\frac{Z_A(\xi)^{h-1}}{h!} f_A(\xi) f_A(\zeta - \xi)$
+together with Theorem~\ref{thm:johnson_harmonic_degree_lock}{\rm(b)(ii)}
+gives~(a) (\texttt{[RG2]}).
+
+For~(b)(i), writing $S(M_0) := \sum_{a \in A\setminus M_0} Y(\Sigma(M_0)+a)$
+with mean $\mu_S = K - h + 1$, expanding
+$\E_{M_0}[S(M_0)^3] = \E_{M_0}[(S - \mu_S)^3] + 3\mu_S\operatorname{Var}_{M_0}(S) + \mu_S^3$,
+and splitting $(S(M_0) - \mu_S)^3 = (\sum_{a \notin M_0} f(M_0\cup\{a\}))^3$
+into $1$-, $2$-, and $3$-star terms (using $f^2 = 2 - f$ on $\{-2, +1\}$ so
+$\E[f(M)^2 f(M')] = -(2 - 3p_{1\to 4})$ and $\E_\pi[f^3] = -2$) yields
+$\E_{M_0}[(S - \mu_S)^3] = (K-h+1)^{\underline{3}} S_3^{\mathrm{star}}(A) - 3(K-h+1)^{\underline{2}}(2 - 3p_{1\to 4}) - 2(K-h+1)$.
+Multiplying by $\binom{K}{h-1}/(K^2 N) = \frac{2h}{K^2(K-h+1)}$ and comparing
+with $\sum_{u \in \Z/N\Z} W(u)^3 = \sum_{u \in U} W(u)^3 + \sum_{u \notin U} W(u)^3$
+gives~(b)(i). For~(b)(ii), $[e^{iu\theta}]G(re^{i\theta})\overline{f(re^{i\theta})}$
+equals $r^u W_r(u)$ for $u \ge 0$ and $r^{-v} W_r^-(v)$ for $u = -v \le -1$;
+for uncorrelated variance-$2$ $Y$, $\sum_{v \ge 1} 2\sum_{a \ge v} r^{4a-2v} = \frac{2}{1-r^2}(F_r - f(r^4)) = \frac{2 F_r}{1-r^2}(1 - 2^{-1/h} + o(1))$
+under $A(x) \sim c_h x^{1/h}$ (\texttt{[RG3]}).
+
+For~(c)(i), because $I_{a, x}(n) = R_a^-(n - x)$ ranges uniformly over all
+cyclic shifts as $x$ varies over $\Z/N\Z$ (with $x \in A$ contributing
+probability $K/N = O_h(K^{-(h-1)}) \ll \varepsilon^2$ for $h \ge 4$),
+$I_{a, x}(n)$ is exactly independent of $(R(n), D_a(n))$, with
+$\E_x[I_{a,x}(n)] = \binom{K-1}{h-1}/N = 2\varepsilon$ and
+$2\varepsilon \le \E_x[I_{a,x}(n)^j] \le 2\varepsilon(1 + 4^{j-1}\Delta_{h-1}(A\setminus\{a\}))$
+for $j \ge 1$ (since $R_a^- \le 4$ by Lemma~\ref{lem:hereditary_bp4}).
+Expanding $(R - D_a + I)^k - R^k$ ($k \in \{1, 2, 3, 4\}$), using
+$D_a \in \{0, 1\}$ up to $O(\Delta_{h-1})$ and $\sum_{a \in A} D_a(n) = h R(n)$
+identically, gives the four transition weights
+$(\frac{2}{3}\varepsilon, \frac{4}{3}\varepsilon, \frac{4}{3}\varepsilon, \frac{2}{3}\varepsilon)$
+for $(1\to 0, 1\to 2, 4\to 3, 4\to 5)$, summing to $0$ for $k = 1, 2, 3$ and
+to $+32\varepsilon$ for both $\Delta\E[R^4]$ and $\E[(R_{a\to x}-1)^2(R_{a\to x}-4)^2]$
+(\texttt{[RG4]}). For~(c)(ii), $R_a^- \in \{0, 1\}$ gives
+$R_{a\to x}(n) - R(n) = I_{a,x}(n) - D_a(n) \in \{-1, 0, +1\}$, so every $n$
+with $D_a(n) \neq I_{a,x}(n)$ lands in $\{0, 2, 3, 5\}$ where
+$(r - 1)^2(r - 4)^2 \ge 4$. By Parseval,
+$\#\{n : D_a(n) \neq I_{a,x}(n)\} = \sum_n (R_a^-(n-a) - R_a^-(n-x))^2 = \frac{1}{p}\sum_{\xi \neq 0}|\widehat{R_a^-}(\xi)|^2 |1 - e((x-a)\xi/p)|^2$,
+which is strictly positive because $p$ is prime, $x - a \not\equiv 0 \pmod p$,
+and $1 \le \sum_u R_a^-(u) = \binom{K-1}{h-1} < p$ forces $R_a^-$ to be
+nonconstant (\texttt{[RG5]}).
 \end{proof}
 
 \begin{proposition}[Sign-Modulation Bases, Exact Dyadic Dirichlet Profile, Multi-Radius Gram Permanent, and $1$-Swap Glauber Drift]
