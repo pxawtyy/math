@@ -40,18 +40,31 @@ and Forced Oscillation in Erd\H{o}s Problem~\#41}
 We establish a purely analytic, computer-free \emph{Riesz Self-Cluster Energy
 Theorem} for infinite $B_3$ and odd $B_{2k-1}$ sets (and more generally
 $g$-Golomb rulers $B_{2k-1}^-[g]$), requiring \emph{no} upper density input
-$C_+$.  For every infinite $B_3^-[g]$ set $A \subseteq \N$, we prove
+$C_+$.  For every infinite $B_3^-[g]$ set $A \subseteq \N$, the base
+Class-1+2 kernel yields
 \[
 \liminf_{N\to\infty} \frac{|A \cap [0, N]|}{(g N)^{1/3}}
 \le \left(\frac{3}{I_3}\right)^{1/3} = 1.1998559643\ldots < \frac{6}{5},
 \]
 where $I_3 := \int_0^1 \int_0^1 \frac{dx\,dy}{1 + y^3 - x^3} = 1.7367364161\ldots$
-and $3/I_3 = 1.7273778404\ldots$  For $g = 1$ (infinite $B_3$ sets, Erd\H{o}s
-Problem~\#41), this cuts Ben Green's (2001) $25$-year record $(7/2)^{1/3}
-\approx 1.51829$ by more than half inside the cube root ($-50.65\%$).
+and $3/I_3 = 1.7273778404\ldots$.  Incorporating the previously discarded
+Class-3 representation sector ($a_1 < a_2 < b_1 < a_1 + a_2$) via a
+singularity-free boundary-capped Stieltjes minorant and a self-contained
+disjoint-counting upper bound $C_+^3 \le 6g - 6 v_2 C_-^3$
+($v_2 = \frac{1}{12} + \frac{1}{6}\int_0^{1/2}(\frac{t}{1-t})^{2/3}\,dt$)
+sharpens this unconditionally to
+\[
+\liminf_{N\to\infty} \frac{|A \cap [0, N]|}{(g N)^{1/3}}
+< 1.17112 \qquad (C_-^3 / g \le 1.6062,\; -7.02\%\text{ vs.\ }3/I_3),
+\]
+with exact fixed point $C_-^3/g \approx 1.605333$ ($C_-/g^{1/3} \approx 1.170905$).
+For ordinary infinite $B_3$ sets ($g = 1$, Erd\H{o}s Problem~\#41), inserting
+Ben Green's (2001) finite upper bound $C_+^3 \le 7/2$ yields
+$C_- < 1.15954$ ($C_-^3 \le 1.559$, $-9.75\%$ vs.\ $3/I_3$ and $-55.46\%$ vs.\
+Green's $7/2 = 3.500$, exact fixed point $C_-^3 \approx 1.557623$, $C_- \approx 1.159189$).
 
 For every odd $h = 2k - 1 \ge 3$ and every infinite $B_{2k-1}^-[g]$ set, the
-same completely monotone Riesz kernel yields
+completely monotone Riesz kernel yields
 \[
 \liminf_{N\to\infty} \frac{|A \cap [0, N]|}{(g N)^{1/h}}
 \le \left(\frac{\kappa_k}{(c_{k-1}\beta)^2\,h\,I_h}\right)^{1/h}
@@ -59,8 +72,10 @@ same completely monotone Riesz kernel yields
 \]
 improving Ben Green's bound by a growing factor $\Theta(k^{3/2})$ ($3.02\times$
 at $h=5$, $4.82\times$ at $h=7$, $6.85\times$ at $h=9$, $9.08\times$ at
-$h=11$).  We also prove a complementary \emph{Monotone-Cap Master Theorem}
-showing that no infinite $B_{2k-1}^-[g]$ set can have a positive limit
+$h=11$), and the Class-3 augmentation strictly lowers every odd-$h$ bound
+further (e.g.\ $C_-^5/g \le 12.01$ vs.\ $12.186$).  We also prove a
+complementary \emph{Monotone-Cap Master Theorem} showing that no infinite
+$B_{2k-1}^-[g]$ set can have a positive limit
 $\lim_{N\to\infty} |A \cap [0, N]|/N^{1/h} = C > 0$.
 \end{abstract}
 
@@ -363,6 +378,279 @@ $\log\Gamma(1+1/h) \sim -\gamma/h$ and $k-1 \sim h/2$), $\kappa_k = k$,
 and $h \sim 2k$ gives
 $\frac{\kappa_k}{(c_{k-1}\beta)^2 h I_h}
 \sim \frac{\pi e^\gamma}{2k^2}(k!)^2$, completing the proof. \qed
+
+\section{Class-3 Representation Sector Augmentation}\label{sec:class3}
+
+The proofs of Theorems~\ref{thm:B3} and~\ref{thm:Bodd} retain only triples
+$(P', a, Q)$ with $q = \sum Q < p = \sum P'$, discarding the entire disjoint
+\emph{Class-3 sector} $p < q < p + a$ in which $d = a + p - q$ remains
+positive.  We recover this sector unconditionally via a refined self-contained
+upper-density bound and a singularity-free boundary-capped Stieltjes minorant,
+strictly improving every odd-$h$ record in Theorems~\ref{thm:B3}
+and~\ref{thm:Bodd}.
+
+\begin{lemma}[Refined self-contained upper bounds]\label{lem:upper_refined}
+Let $A \subseteq \N$ be an infinite $B_{2k-1}^-[g]$ set ($h = 2k - 1 \ge 3$),
+with $C_- = \liminf_{N\to\infty} A(N)/N^{1/h}$ and
+$C_+ = \limsup_{N\to\infty} A(N)/N^{1/h}$.
+\begin{enumerate}
+\item[\textup{(a)}] For every $x \ge 1$, $\binom{A(x)}{h} \le gx$, hence
+$C_+^h \le h!\,g$ (improving Lemma~\ref{lem:upperA} by a factor of $k$).
+\item[\textup{(b)}] For $h = 3$, define
+\[
+v_2 \;:=\; \frac{1}{12} + \frac{1}{6}\int_0^{1/2}
+\left(\frac{t}{1 - t}\right)^{2/3}\,dt \;=\; 0.124516909297\ldots
+\]
+Then $C_+^3 \le 6g - 6 v_2 C_-^3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), assign to each $h$-subset $T = \{a_1 < \cdots < a_h\} \subset A \cap [0,x]$
+the disjoint partition $P := \{a_1, a_3, \dots, a_h\}$ ($|P| = k$) and
+$Q := \{a_2, a_4, \dots, a_{h-1}\}$ ($|Q| = k-1$).  Then
+$d(T) := \sum P - \sum Q = a_1 + \sum_{j=1}^{k-1}(a_{2j+1} - a_{2j})$ satisfies
+$1 \le k - 1 \le d(T) = a_h - \sum_{j=1}^{k-1}(a_{2j} - a_{2j-1}) < x$, and
+$P \cup Q$ recovers $T$ uniquely.  Hence $\binom{A(x)}{h} \le gx$ and
+$C_+^h \le h!\,g$.
+
+For~(b), take $h = 3$ and let $x \ge 1$.  For every $3$-subset
+$T = \{a_1 < a_2 < a_3\} \subset A$, set
+$(P_1(T), Q_1(T)) := (\{a_1, a_3\}, \{a_2\})$ (giving
+$d_1 = a_1 + a_3 - a_2 \in [1, x]$ whenever $a_3 \le x$) and
+$(P_2(T), Q_2(T)) := (\{a_2, a_3\}, \{a_1\})$ (giving
+$d_2 = a_2 + a_3 - a_1 \in [1, x]$ whenever $a_2 + a_3 \le x$, since
+$d_2 = a_3 + (a_2 - a_1) \ge 1$).  Because $P_i(T) \cup Q_i(T) = T$ recovers $T$
+and $Q_i(T)$ distinguishes the middle element ($i=1$) from the smallest ($i=2$),
+all such pairs are pairwise distinct, yielding
+$\binom{A(x)}{3} + S(x) \le gx$, where
+$S(x) := \#\{a_1 < a_2 < a_3 \in A : a_2 + a_3 \le x\}$.
+
+If $C_- = 0$, the claim reduces to~(a); otherwise fix $\varepsilon \in (0, C_-)$
+and put $C_-' := C_- - \varepsilon$, so $A(y) \ge C_-' y^{1/3}$ for all
+$y \ge x_0(\varepsilon)$.  Fix an integer $m \ge 2$, let
+$s_j := (m - j)/(2m)$ ($0 \le j \le m - 1$), $t_j := s_j x$,
+$u_j := A(x - t_j)$, and $v_j := A(t_j)$, so $u_0 = v_0 = A(x/2) \le u_1 \le \cdots \le u_{m-1}$
+and $v_0 \ge v_1 \ge \cdots \ge v_{m-1}$.  Triples with $a_1 < a_2 < a_3 \le x/2$
+contribute $\binom{u_0}{3}$, and for each $1 \le j \le m-1$ triples with
+$a_1 < a_2 \le t_j$ and $a_3 \in (x - t_{j-1}, x - t_j]$ satisfy
+$a_2 \le t_j < x/2 < a_3$ and $a_2 + a_3 \le x$.  These families are pairwise
+disjoint, giving
+\[
+S(x) \;\ge\; \binom{u_0}{3} + \sum_{j=1}^{m-1} \binom{v_j}{2}(u_j - u_{j-1}).
+\]
+For $x \ge 2m x_0(\varepsilon)$, every $t_j$ and $x - t_j$ is at least
+$x_0(\varepsilon)$, so $v_j \ge L_j := \lfloor C_-' t_j^{1/3}\rfloor$ and
+$u_j \ge U_j := \lfloor C_-'(x - t_j)^{1/3}\rfloor$ (with $U_0 = L_0$).
+Since $u_j - u_{j-1} \ge 0$, first replacing each $v_j$ by $L_j$ and then
+summing by parts yields
+\[
+S(x) \;\ge\; \left[\binom{u_0}{3} - \binom{L_1}{2} u_0\right]
++ \sum_{j=1}^{m-2}\left[\binom{L_j}{2} - \binom{L_{j+1}}{2}\right] u_j
++ \binom{L_{m-1}}{2} u_{m-1}.
+\]
+Because $L_0 \ge L_1 \ge \cdots \ge L_{m-1}$, every coefficient of $u_j$
+($1 \le j \le m-1$) is nonnegative; moreover, for every integer $u \ge L_1$,
+the forward difference
+$[\binom{u+1}{3} - \binom{u}{3}] - \binom{L_1}{2} = \binom{u}{2} - \binom{L_1}{2} \ge 0$.
+Since $u_0 \ge U_0 = L_0 \ge L_1$, replacing each $u_j$ by $U_j$ and summing
+back by parts gives
+$S(x) \ge \binom{L_0}{3} + \sum_{j=1}^{m-1}\binom{L_j}{2}(U_j - U_{j-1})$.
+Dividing by $(C_-')^3 x$ and letting $x \to \infty$ gives
+\[
+\liminf_{x\to\infty} \frac{S(x)}{(C_-')^3 x}
+\;\ge\; \frac{1}{12} + \frac{1}{2}\sum_{j=1}^{m-1}
+s_j^{2/3}\bigl((1 - s_j)^{1/3} - (1 - s_{j-1})^{1/3}\bigr).
+\]
+By the mean value theorem,
+$(1 - s_j)^{1/3} - (1 - s_{j-1})^{1/3} \ge \frac{1}{3}(1 - s_j)^{-2/3}(s_{j-1} - s_j)$;
+letting $m \to \infty$ and $\varepsilon \to 0^+$ yields
+$\liminf_{x\to\infty} S(x)/x \ge v_2 C_-^3$.  Evaluating
+$\binom{A(x_n)}{3} + S(x_n) \le gx_n$ along a sequence $x_n \to \infty$ with
+$A(x_n)/x_n^{1/3} \to C_+$ gives $C_+^3/6 + v_2 C_-^3 \le g$.
+\end{proof}
+
+\begin{theorem}[Class-3 Riesz Self-Cluster Energy Theorem]\label{thm:Bodd_class3}
+Let $h = 2k - 1 \ge 3$ be odd, $\beta := (k-1)/h$, $c_{k-1}$, $\kappa_k$, and
+$I_h$ be as in Theorem~\ref{thm:Bodd}, and for $\theta \in (0, 1/2]$ define
+\begin{equation}\label{eq:J2h_def}
+J_{2,h}(\theta) \;:=\; \theta \int_0^1 \frac{y^{h-2}}{1 - \theta y^h}
+\left(\int_0^y \frac{ds}{(1 + \theta s^h)^{1 - \beta}}\right) dy \;>\; 0,
+\end{equation}
+setting $J_{2,h}(0) := 0$.
+Then $J_{2,h}(\theta)$ is continuous and strictly increasing on $[0, 1/2]$, and for every
+infinite $B_{2k-1}^-[g]$ set $A \subseteq \N$ with $C_+^h/g \le U_h$:
+\begin{equation}\label{eq:class3_master}
+\frac{C_-^h}{g}\Bigl(I_h + J_{2,h}\!\bigl(\min(\tfrac{1}{2},\, C_-^h / (g U_h))\bigr)\Bigr)
+\;\le\; \frac{\kappa_k}{(c_{k-1}\beta)^2\,h}.
+\end{equation}
+In particular, taking $U_h = h!$ from Lemma~\ref{lem:upper_refined}\textup{(a)}
+(and $U_3 = 6 - 6 v_2 C_-^3/g$ from Lemma~\ref{lem:upper_refined}\textup{(b)}
+at $h = 3$) yields the self-contained bounds:
+\begin{enumerate}
+\item[\textup{(i)}] For every infinite $B_3^-[g]$ set ($g \ge 1$),
+\[
+\liminf_{N\to\infty} \frac{|A \cap [0, N]|}{(g N)^{1/3}}
+\;<\; 1.17112 \qquad (C_-^3 / g \le 1.6062,\; -7.02\%\text{ vs.\ }3/I_3),
+\]
+strictly improving Theorem~\ref{thm:B3} (exact fixed point
+$C_-^3/g \approx 1.605333$, $C_-/g^{1/3} \approx 1.170905$).
+\item[\textup{(ii)}] For every odd $h = 2k - 1 \ge 5$ and every infinite
+$B_{2k-1}^-[g]$ set, $C_-^h/g$ is strictly improved below
+Theorem~\ref{thm:Bodd} (for $h = 5$: $C_-^5/g \le 12.01$ vs.\ $12.186$;
+for $h = 7, 9, 11$: certified strict improvement factors
+$\le 0.999359$, $\le 0.999892$, $\le 0.999981$).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Infinite $B_3$ sets, Erd\H{o}s Problem~\#41]\label{cor:B3_green}
+For every infinite $B_3$ set $A \subseteq \N$ ($g = 1$), inserting Ben Green's
+\textup{(2001)} finite upper bound $C_+^3 \le 7/2$ \cite{Green2001} into
+\eqref{eq:class3_master} gives
+\[
+\liminf_{N\to\infty} \frac{|A \cap [0, N]|}{N^{1/3}}
+\;<\; 1.15954 \qquad (C_-^3 \le 1.559,\; -9.75\%\text{ vs.\ }3/I_3,\; -55.46\%\text{ vs.\ }7/2),
+\]
+with exact fixed point $C_-^3 \approx 1.557623$ ($C_- \approx 1.159189$).
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Bodd_class3} and Corollary~\ref{cor:B3_green}]
+Strict monotonicity of $J_{2,h}(\theta)$ on $(0, 1/2]$ follows immediately
+from~\eqref{eq:J2h_def}, because $(1 - \theta y^h)^{-1}$ increases with
+$\theta$ and $\frac{\partial}{\partial\theta}\bigl(\theta(1 + \theta s^h)^{-(1-\beta)}\bigr)
+= (1 + \beta\theta s^h)(1 + \theta s^h)^{-(2-\beta)} > 0$.
+
+If $C_- = 0$, \eqref{eq:class3_master} is trivial (with $J_{2,h}(0) = 0$).
+Assume $C_- > 0$ and pick any $\theta \in (0, \min(\tfrac{1}{2}, C_-^h / (g U_h)))$
+(strictly below $C_-^h / (g U_h)$; once $\frac{C_-^h}{g}(I_h + J_{2,h}(\theta))
+\le \frac{\kappa_k}{(c_{k-1}\beta)^2 h}$ is proved for every such $\theta$,
+letting $\theta \uparrow \min(\tfrac{1}{2}, C_-^h/(g U_h))$ yields
+\eqref{eq:class3_master} by continuity of $J_{2,h}$).  Because
+$\theta < C_-^h / (g U_h)$, we may fix $\varepsilon > 0$ small enough
+that $C_-' := C_- - \varepsilon > 0$ and $C_+' := (g U_h)^{1/h} + \varepsilon$
+satisfy $(C_-' / C_+')^h \ge \theta$.  Note $A(x) \ge C_-' x^{1/h}$ and
+$A(x) \le C_+' x^{1/h}$ for all $x \ge x_0(\varepsilon)$.
+
+We augment the sum~\eqref{eq:count} over disjoint triples $(P', a, Q)$ with
+$|P'| = |Q| = k-1$, $p = \sum P' \le N/2$, $q = \sum Q \le N/2$, $a < p$ by
+retaining the Class-3 triples with $p < q < (1 + \theta)p$ and $q - p < a < p$.
+In Class-3, $d = a + p - q \in [1, p - 1] \subseteq [1, N]$, and Class-3 is
+disjoint from Class-1+2 ($q < p$).  Each disjoint pair $(P, Q) = (P' \cup \{a\}, Q)$
+still arises from at most $\kappa_k$ choices of $(P', a)$ ($\kappa_2 = 1$ since
+$a < p$ makes $a$ the smaller element of $P$; $\kappa_k = k$ for $k \ge 3$),
+so
+\begin{equation}\label{eq:count_c3}
+\sum_{\text{Class 1+2}} \frac{1}{(p-q)+a}
++ \sum_{\text{Class 3}} \frac{1}{a-(q-p)}
+\;\le\; \kappa_k g \log N + O(1).
+\end{equation}
+
+Fix $\delta_1 > 0$ and restrict Class-3 to $c := q - p \ge \delta_1 p$ (dropping
+nonnegative terms with $0 < c < \delta_1 p$).  For such $(p, q)$ with
+$c < \theta p$, set $y_0 := c/\theta < p$ and define the continuous,
+nonincreasing, bounded minorant
+$\widetilde{\phi}(y) := \min\bigl((y - c)^{-1},\, (y_0 - c)^{-1}\bigr)$ on
+$[c, p]$, which obeys $0 < \widetilde{\phi}(y) \le (y - c)^{-1}$ and
+$\widetilde{\phi}(y) \le (\delta_1(1/\theta - 1)p)^{-1} = O_{\delta_1,\theta}(p^{-1})$.
+Because $\widetilde{\phi}' = 0$ on $[c, y_0]$, Stieltjes integration by parts
+gives, for all $p \ge x_0(\varepsilon)/\delta_1$,
+\begin{align*}
+\sum_{\substack{a \in A \\ c < a < p}} \frac{1}{a - c}
+&\ge \int_{c^+}^{p^-} \widetilde{\phi}(y)\,dA(y)
+= \frac{A(p^-)}{p - c} - \frac{A(c)}{y_0 - c}
++ \int_{y_0}^p \frac{A(y)}{(y - c)^2}\,dy \\
+&\ge \frac{C_-' p^{1/h} - 1}{p - c} - \frac{C_+' c^{1/h}}{y_0 - c}
++ C_-'\int_{y_0}^p \frac{y^{1/h}}{(y - c)^2}\,dy \\
+&\ge \frac{C_-'}{h}\int_{y_0}^p \frac{y^{1/h - 1}}{y - c}\,dy - \frac{1}{p - c},
+\end{align*}
+where the last inequality uses $C_+' c^{1/h} = C_-'(C_+'/C_-') c^{1/h} \le C_-' y_0^{1/h}$
+(followed by integration by parts on $[y_0, p]$).
+Since $\widetilde{\phi}(y) = O_{\delta_1,\theta}(p^{-1})$ and
+$(p - c)^{-1} \le ((1-\theta)p)^{-1}$, the overlap errors ($a \in P' \cup Q$
+and $|P' \cap Q| = r \ge 1$) and boundary error $-(p-c)^{-1}$ contribute
+$O_{\delta_1,\theta}(X^{-1/h})$ per dyadic shell $p \in [X, 2X]$, summing
+dyadically to $O_{\delta_1,\theta}(1)$.
+
+In logarithmic coordinates $p = e^t$, $q = e^s$ ($\tau = s - t > 0$,
+$r = e^\tau - 1$), since $\beta + 1/h - 1 = -\beta$, substituting $y = z^h p$
+and symmetrizing $(t, s)$ with $(s, t)$ adds to $H_h(\tau)$ the compactly
+supported even kernel
+\[
+\Delta H_{h,\theta}(\tau) \;:=\; \frac{1}{2} e^{\beta|\tau|}
+\int_{(r/\theta)^{1/h}}^1 \frac{dz}{z^h - r}\;\mathbf{1}_{\{r < \theta\}}
+\;=\; \frac{1}{2}\,\phi(|\tau|)\,F(|\tau|)\;\mathbf{1}_{\{r < \theta\}},
+\]
+where $\phi(\tau) := (1 + r)^\beta r^{-2\beta}$ and
+$F(\tau) := \int_{\theta^{-1/h}}^{r^{-1/h}} \frac{du}{u^h - 1}$ (via
+$z = r^{1/h} u$, using $1/h - 1 = -2\beta$).  Using
+$\frac{d}{d\tau} = (1+r)\frac{d}{dr}$ and $2h\beta = h - 1$, direct
+differentiation on $0 < r < \theta \le 1/2$ gives
+\[
+\frac{\phi'}{\phi} = -\frac{\beta(r + 2)}{r} < 0, \qquad
+\frac{\phi''}{\phi} = \frac{\beta\bigl(\beta(r+2)^2 + 2(1+r)\bigr)}{r^2} > 0,
+\]
+\[
+F'(\tau) = -\frac{1}{h} r^{-1/h}\frac{1+r}{1-r} < 0, \qquad
+\frac{2\phi' F' + \phi F''}{\phi}
+= \frac{(1+r)\bigl((2h - 1) - (3h - 1)r - h r^2\bigr)}{h^2 r^{1 + 1/h}(1-r)^2}.
+\]
+For every odd $h \ge 3$ and every $0 < r \le 1/2$, we have
+$(2h - 1) - (3h - 1)r - h r^2 \ge (2h - 1) - \frac{3h-1}{2} - \frac{h}{4} = \frac{h-2}{4} > 0$.
+Hence $\Delta H_{h,\theta}' < 0$ and
+$\Delta H_{h,\theta}'' = \frac{1}{2}(\phi'' F + 2\phi' F' + \phi F'') > 0$ on
+$(0, \log(1+\theta))$; extending continuously by $0$ on $[\log(1+\theta), \infty)$
+preserves continuity, monotonicity, and convexity on $(0, \infty)$.
+
+Fix $\delta_0 \in (0, \log(1+\theta))$ and let
+$K(\tau) := H_{h,\delta_0}^{\mathrm{tan}}(\tau) + \Delta H_{h,\theta,\delta_0}^{\mathrm{tan}}(\tau)$
+be the sum of the two $C^1$ tangent truncations at $\delta_0$ (each PSD by
+P\'olya's criterion \cite{Polya1949}).  Because $H_h(\tau) \to +\infty$ as
+$\tau \to 0^+$, choose $\tau_1 \in (0, \delta_0)$ so small that
+$H_h(\tau_1) \ge K(0)$, and put $\delta := 1 - e^{-\tau_1} \in (0, 1)$ and
+$\delta_1 := e^{\tau_1} - 1 > 0$.  For $|\tau| \le \tau_1$, the Class-1+2
+kernel satisfies $H_{h,\delta}(\tau) \ge H_h(\tau_1) \ge K(0) \ge K(\tau)$
+(while Class-3 is dropped); for $|\tau| > \tau_1$, both $H_{h,\delta} = H_h$
+and $\Delta H_{h,\theta}$ lie above their tangents by convexity, giving
+$H_{h,\delta}(\tau) + \Delta H_{h,\theta}(\tau) \ge K(\tau)$.  The
+Cauchy--Schwarz cutoff of Section~2 with~\eqref{eq:count_c3}, followed by
+$N \to \infty$, $R \to \infty$, $\delta_0, \tau_1 \to 0^+$, and
+$\varepsilon \to 0^+$, yields
+\[
+C_-^h (c_{k-1}\beta)^2 \bigl(\widehat{H}_h(0) + \widehat{\Delta H_{h,\theta}}(0)\bigr)
+\;\le\; \kappa_k g.
+\]
+Finally, substituting $r = e^\tau - 1 = \theta s^h$ ($s \in [0, 1]$,
+$d\tau = h\theta s^{h-1}(1+\theta s^h)^{-1}ds$) and $z = s/y$ ($y \in [s, 1]$,
+$dz = -s\,dy/y^2$), and exchanging the order of integration, gives
+\[
+\widehat{\Delta H_{h,\theta}}(0)
+= 2\int_0^{\log(1+\theta)} \Delta H_{h,\theta}(\tau)\,d\tau
+= h\theta\int_0^1 \frac{y^{h-2}}{1 - \theta y^h}
+\left(\int_0^y \frac{ds}{(1 + \theta s^h)^{1-\beta}}\right) dy
+= h\,J_{2,h}(\theta).
+\]
+This establishes~\eqref{eq:class3_master}.  For parts~(i)--(ii) and Corollary~\ref{cor:B3_green}, suppose for
+contradiction that $C_-^h/g > X_0$ at the certified threshold $X_0$ ($1.6062$
+for $B_3^-[g]$ using $U_3 = 6 - 6 v_2 X_0$; $1.559$ for $B_3[1]$ using
+$U_3 = 7/2$; $12.01$ for $h = 5$ using $U_5 = 5!$).  Setting
+$\theta_0 := X_0 / U_h < 1/2$, \eqref{eq:class3_master} gives
+$C_-^h/g \le \kappa_k / \bigl((c_{k-1}\beta)^2 h (I_h + J_{2,h}(\theta_0))\bigr) < X_0$,
+a contradiction.  For $h \in \{7, 9, 11\}$, using the elementary upper bound
+$I_h \le I_{h,\mathrm{ub}} := \frac{2h}{h-1}\frac{\Gamma(1+1/h)^2}{\Gamma(1+2/h)}$
+and $X_{\mathrm{safe}} := \frac{9}{10}\frac{\kappa_k}{(c_{k-1}\beta)^2 h I_{h,\mathrm{ub}}}
+\le \frac{9}{10} B_{\mathrm{old}}$ (where $B_{\mathrm{old}}$ is the
+Theorem~\ref{thm:Bodd} bound), set $\theta_{\mathrm{safe}} := X_{\mathrm{safe}}/h! < 1/2$
+and $\gamma_h := \frac{I_{h,\mathrm{ub}}}{I_{h,\mathrm{ub}} + J_{2,h}(\theta_{\mathrm{safe}})}$;
+since $\gamma_h \in (\frac{9}{10}, 1)$, assuming $C_-^h/g > \gamma_h B_{\mathrm{old}}$
+implies $C_-^h/g > X_{\mathrm{safe}}$ and hence, by~\eqref{eq:class3_master},
+$C_-^h/g \le \frac{I_h}{I_h + J_{2,h}(\theta_{\mathrm{safe}})} B_{\mathrm{old}}
+\le \gamma_h B_{\mathrm{old}}$, a contradiction.  All required enclosures of
+$v_2$, $I_h$ (with exact Wendel tails), and $J_{2,h}(\theta_0)$ (via strictly
+monotone Riemann sums on $[0,1]^2$) are certified in pure 50-digit
+\texttt{mpmath.iv} interval arithmetic (zero \texttt{float64}) by
+\texttt{Erdos41/verification/verify\_class3\_b3.py} (suites
+\texttt{[C1]}--\texttt{[C6]}).
+\end{proof}
 
 \section{Proof of Theorem~\ref{thm:cap}}\label{sec:cap}
 
