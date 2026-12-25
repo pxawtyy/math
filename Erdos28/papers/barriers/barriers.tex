@@ -45,6 +45,12 @@
 \begin{document}
 \begin{abstract}
 We give a unified treatment of the barriers to proving $R_m\ge 8$ for the Ruzsa number of $\Z/m\Z$. The exact $K=7$ moment identity reduces a putative basis with $1\le r_A\le 7$ to a pure-phase functional $\mathcal{J}_{\mathrm{PD}}$ on the unit torus. Theorem~PD1 gives the universal ceiling $C_{\mathrm{PD}}\approx 0.135136$; Theorem~PD2 proves in closed form that every pure-phase barrier family \#1--\#13 violates it strictly; Theorem~PD3 records the difference-set rigidity behind the surviving configurations; and Theorem~PD4 proves that the concave extension of $\mathcal{J}_{\mathrm{PD}}$ over the Carath\'eodory--Toeplitz spectrahedron attains its minimum on the phase torus and gives quantitative reverse stability, ruling out a zero-loss pure-phase Barrier~\#15. Theorem~PD5 recasts the PD4 alignment as a Hankel involution and proves exact zero-error impossibility for every Paley target $QR_m$ ($m$ an odd prime). Theorem~PD6 gives closed-form non-asymptotic Haar-subspace and random-Hankel concentration bounds contrasting the two targets. Table~\ref{tab:barriers} collects every barrier, the hypothesis it satisfies, and the reason it fails. On the constructive side, exploiting invariance under multiplicative subgroups $H\le(\Z/m\Z)^\times$ with $-1\notin H$ together with vectorized local search, we establish explicit bases with $1\le r_A\le 7$ up to $m=185$ ($R_{185}\le 7$, $H=\langle 14\rangle$ of order~$12$), up to prime $m=151$ via the closed formula $A_{151}=\{0\}\cup(\F_{151}^\times)^6$, and exact $R_m=6$ witnesses at $m=103$, $m=127$ (prime), and $m=133$. Consequently, any theorem of the form ``$R_m\ge 8$ for all $m\ge m_0$'' requires $m_0\ge 186$ (and $m_0^{\mathrm{prime}}\ge 152$ for primes).
+For odd moduli with $k^2/m\to7/2$, we prove
+$\liminf\sqrt{k}\,\mathcal D_k\ge1/14$ without prescribing the optimizing
+set. Two rational sums-of-squares certificates control exchanges between
+the optimizer and the generating set. A permutation argument on the
+Fourier side gives a positive quarter-power bound for every limiting
+density in $((91-\sqrt{31})/25,4)$, including $2\sqrt3$.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 43A25, 90C22}
@@ -2157,15 +2163,17 @@ cutting the per-bit random-torus base at $\mu = 2\sqrt{3}$ by $14.5\%$--$29.6\%$
 \label{cor:peak_explosion_m5_torus}
 All numerical certificates below are audited at $60$~dps in \texttt{mpmath.iv} (zero \texttt{float64}):
 \begin{enumerate}
-\item[\textup{(a)}] \emph{(Forced major-arc spectral peak outside $\mathcal{D}_k$-only):}
+\item[\textup{(a)}] \emph{(Spectral range of the $\mathcal{D}_k$-only measure estimate).}
   For any basis $1 \le r_A \le 7$ with $\max_{\xi\ne 0} Z_{A,\xi} \le M_Z$,
   $(y+a)(y_{\max}-y)y^2 \ge 0$ forces $1 + V_{D_4} \le (y_{\max}-a)T_3 + a y_{\max}$.
   Coupling with Theorem~\ref{thm:t3_coupled_cramer_bessel}, $\mathcal{D}_k$ alone
   defeats $2\binom{m}{\lfloor p^*(\mu)m\rfloor}\binom{m}{k}$ across $100\%$ of $[3, 4]$
   for every basis with $\max_{\xi\ne 0} Z_{A,\xi} \le 5.2396$ (certified at worst point
   $\mu = 3.52, M_Z = 5.23, T_3 = -0.7, c = 26$: $2^{H_2(p^*)}b_{\mathrm{joint}} \le 0.999915 < 1$;
-  $5.703$ at $2\sqrt{3}$, $23.879$ at $3.30$; and $2.9453$ against classical $2^m\binom{m}{k}$),
-  forcing $-\lambda_{\min}(\mathrm{Cay}(\Z/m\Z, D_3)) > 7.954\sqrt{m}$ ($59.5\times$ Theorem~\ref{thm:s6_d4_duality}{\rm(iii)}).
+  $5.703$ at $2\sqrt{3}$, $23.879$ at $3.30$, and $2.9453$ against classical $2^m\binom{m}{k}$).
+  This controls Haar measure only. Inferring a necessary spectral peak or
+  a bound on the least eigenvalue for an individual basis would require
+  an additional deterministic argument.
 \item[\textup{(b)}] \emph{(Sharpened equal-base product $0.8110$ and all-odd-$m \ge 5$ concentration for $S_6^*$):}
   Combining $b_1(d_1) = b_{\mathrm{abs}}(1-d_1/2)$ with $b_2^{\mathrm{real}}(d_2)$ of
   Remark~\ref{rem:s6_second_channel_b2} cuts $2^{H_2(p^*(\mu))}\max(b_1, b_2^{\mathrm{real}})$
@@ -2837,7 +2845,7 @@ Surviving Corner Model & Properties Satisfied & Property Violated \\
 \label{subsec:conservation_paley_orbital}
 
 We record three structural closures verified in pure \texttt{int}, \texttt{Fraction},
-SymPy \texttt{QQ}, and $30$-dps \texttt{mpmath.iv} arithmetic in
+SymPy \texttt{QQ}, and $50$-dps \texttt{mpmath.iv} arithmetic in
 \texttt{Erdos28/certificates/barriers/verify\_barriers\_conservation.py}.
 
 \begin{theorem}[Exact $P_2 + Q^2$ Conservation Law and Flat-Amplitude Exclusion]
@@ -2908,9 +2916,10 @@ By Parseval, every basis $A \subseteq \Z/m\Z$ with $1 \le r_A \le 7$ obeys
 \]
 For the unshuffled Paley root $\omega_\xi = e^{-i\chi(\xi)\pi/4}$ ($p \equiv 3 \pmod 4$
 prime with $\chi(2) = -1$) and flat amplitude at $k = \lfloor\sqrt{7p/2}\rfloor$,
-$S_{2\xi} = \mu - (1 - k/p)^{3/2}\sqrt{k/2}$ drops strictly below $[1, 7]$ by
-$\Omega(\sqrt{k})$ (certified negative already at $p = 307$, $S_{2\xi} \approx -0.0557$,
-and at $p = 1019$, $S_{2\xi} \approx -1.5505$; \texttt{[C5]}). While random sign
+with $|\widehat{\1_A}(\xi)|^2=k(p-k)/(p-1)$ for $\xi\ne0$, the model value
+$S_{2\xi} = \mu - (1 - k/p)^{3/2}\sqrt{kp/(2(p-1))}$ drops below $[1, 7]$ by
+$\Omega(\sqrt{k})$ (certified negative already at $p = 307$, $S_{2\xi} \approx -0.0612$,
+and at $p = 1019$, $S_{2\xi} \approx -1.5529$; \texttt{[C5]}). While random sign
 shuffles $\sigma(\xi) \in \{\pm 1\}$ can restore $S_{2\xi} \in [1, 7]$, the exact
 quadratic-support condition $\sum_{n=0}^{m-1} Q(n)^2(1 - \1_{2A}(n)) = 0$ with
 $Q(n)^2 \ge 9\,\1_{2A}(n)$ (verified together with~\eqref{eq:p2q2_cons} and $S_{2\xi}$
@@ -2928,15 +2937,3026 @@ prime modulus $m = 211$ with $\operatorname{ord}_{211}(g) \ge 5$).
 \end{enumerate}
 \end{remark}
 
+\subsection{Mixed integer counts for the actual Ky Fan optimizer}
+\label{subsec:mixed_integer}
+
+The two sets in this argument have different roles. The phase is generated
+by $A$, whereas $S$ can be \emph{any} $k$-set, including a minimizer in
+$\mathcal D_k$. Write $\langle\cdot\rangle$ for the average on nonzero
+frequencies, and put
+\[
+ f=1-1/m,\quad L=\frac{k(m-k)}{m-1},\quad B=fL,\quad N=fL^2,
+\]
+\[
+ a=\frac{|\widehat{\1_A}|}{\sqrt L},\quad
+ s=\frac{\widehat{\1_S}\,\overline{\omega_A}}{\sqrt L},
+ \quad M=\max a^2,\quad w=\langle a^4\rangle-1 .
+\]
+Thus $\langle a^2\rangle=\langle |s|^2\rangle=1$. Define
+\[
+ x=\langle |s-1|^2\rangle,\qquad
+ c=\langle a\operatorname{Re}s\rangle,\quad d=1-c=\frac{k-|A\cap S|}{B},
+ \qquad q=\langle a^2|s|^2\rangle,\quad u=\langle a^3\operatorname{Re}s\rangle .
+\]
+For a top-$k$ optimizer Parseval gives the exact conversion
+$\mathcal D_k=(1-\sqrt f)^2+\sqrt f\,x$.
+We use $e_\delta$ from~\eqref{eq:exact_s4_edelta_budget},
+$n_{17}=|S_1|+|S_7|$ (level sets of $r_A$), and $\beta=(2k-7)/L$.
+
+\begin{theorem}[Mixed sum and difference lower bound]\label{thm:mixed_ky_fan}
+Let $m$ be odd, $1\le r_A\le7$ and $0<k<m$. For every $S$ as above,
+\begin{align}
+ (9M-1)x+8\sqrt{Mwx}
+ &\ \ge\ w-\frac{4e_\delta+n_{17}}{N}
+             -\frac{(\beta-2)_+^2}{f}.
+ \label{eq:mixed_finite}
+\end{align}
+In particular, along any such sequence with $\mu\to\mu_0\in(3,4)$,
+\begin{equation}\label{eq:mixed_lim}
+ \liminf M\,\mathcal D_k(\omega_A)\ \ge\ \frac{v(\mu_0)}{49}.
+\end{equation}
+This holds also for unbounded $M$. If $\limsup M\le2$ there is a stronger
+bound $\liminf\mathcal D_k\ge 7v(\mu_0)/120$, exceeding $0.00418$
+at $\mu_0=2\sqrt3$.
+Without a peak assumption, conjugate pairing gives
+$M\le1+\sqrt{(m-1)w/2}$, so
+$\liminf\sqrt m\,\mathcal J_{\rm PD}\ge\sqrt{2v(\mu_0)}/49$.
+\end{theorem}
+
+\begin{proof}
+Set $R=1+w$, $C=\1_A*\1_{-S}$, $V=\1_A*\1_S$, $Y=r_A-V$,
+$H=\sum_n Y(n)^2/N$. Both counts $C,V$ are integral and their centered
+energies coincide, each equal to $Nq$. Parseval gives
+\[
+ H=R+q-2u,\qquad \sum_n (r_A(n)-4)Y(n)=N(R-u).
+\]
+In the difference channel, subtract the corresponding identity for
+$\delta_A$ and remove the term $C(0)=k-Bd$. This gives
+\begin{equation}\label{eq:mixed_C}
+ 0\le\frac1N\sum_{h\ne0}(C(h)-3)(C(h)-4)
+ =q-R+\beta d-fd^2+e_\delta/N .
+\end{equation}
+In the sum channel the integer $y=Y(n)$ satisfies
+$2(r_A(n)-4)y\le5y^2+\1_{\{1,7\}}(r_A(n))$.
+Indeed $6|y|\le5y^2+1$ on the integers, and elsewhere $4|y|\le4y^2$ suffices.
+Consequently $5q-8u+3R+n_{17}/N\ge0$. Adding four times
+\eqref{eq:mixed_C} yields
+\[
+ 9(q-1)-8(c+u-2)\ \ge\
+ w+4fd^2-4(\beta-2)d-(4e_\delta+n_{17})/N .
+\]
+For $e=s-1$ and arbitrary real coefficients $b_j,j$ we have
+\begin{align}
+ b_j(q-1)-2j(c+u-2)
+ &= \langle[b_j(a^2-1)+2j]|e|^2\rangle-2j\langle a(a-1)^2\rangle \notag\\
+ &\quad+2\left\langle(a^2-1)
+ \left[b_j-j\left(a+\frac{2}{a+1}\right)\right]\operatorname{Re} e\right\rangle .
+ \label{eq:mixed_expand}
+\end{align}
+Here $\langle 2\operatorname{Re}e+|e|^2\rangle=0$ and
+$a^3+a-2=(a^2-1)(a+2/(a+1))$. In particular the constant $2$
+in this factorization contributes $+2jx$.
+For $j=3,4$ with $b_j=2j+1$, the absolute bracket is at most $j\sqrt M$:
+$2\sqrt2-1\le a+2/(a+1)\le\sqrt M+1$.
+Use $j=4$, Cauchy--Schwarz and completion of the square to obtain
+\eqref{eq:mixed_finite}.
+
+For the limit, it suffices to consider subsequences with $Mx$ bounded.
+Then $q\le(1+\sqrt{Mx})^2$, $H\le(\sqrt R+\sqrt q)^2$, and
+$NR=k^2(1+v(\mu))-7k+12+e_\delta$ by the difference identity.
+Thus $w\to v(\mu_0)$ and $H=O(1)$. Now use the tighter integer inequality
+$2(r_A-4)Y\le4Y^2+2\1_{\{1,7\}}(r_A)|Y|$.
+Its last term costs at most $2\sqrt{n_{17}H/N}=o(1)$ after normalization.
+Adding three times~\eqref{eq:mixed_C} gives
+\[
+ 7(q-1)-6(c+u-2)\ge w+3fd^2-3(\beta-2)d-3e_\delta/N
+                       -2\sqrt{n_{17}H/N}.
+\]
+Since $\beta\to2$, \eqref{eq:mixed_expand} with $j=3$ gives
+$7Mx+6\sqrt{Mwx}\ge w-o(1)$. The positive root of $7z^2+6z=1$
+is $1/7$. This proves~\eqref{eq:mixed_lim}; the peak estimate follows
+by retaining a conjugate pair in $\sum_{\xi\ne0}(a_\xi^2-1)^2$.
+
+For the improvement retain the negative term of~\eqref{eq:mixed_expand}.
+For $0\le a\le\sqrt2$,
+\[
+ \left(7-3a-\frac6{a+1}\right)^2
+ \le (16-7a^2)\left(\frac18+\frac{6a}{(a+1)^2}\right).
+\]
+This follows by bounding the factors separately on $[0,1/10]$,
+$[1/10,1]$ and $[1,\sqrt2]$ (strict interval bounds in the verifier).
+Apply $2uv\le u^2+v^2$ to the cross term with
+$u=\sqrt{16-7a^2}\,|e|$. The cost besides $u^2$ is at most
+$(a^2-1)^2/8+6a(a-1)^2$. Thus $w\le15x+w/8+o(1)$,
+also for $\limsup M\le2$ by continuity and the strict margins.
+\end{proof}
+
+\begin{theorem}[Coupling to the free two-means partition]\label{thm:mixed_binary}
+Keep the notation above. For \emph{any} nonempty proper $T$ put
+$p_T=|T|/m$, $D_T=f-(\mathbb E h_2\tilde{\1}_T)^2$,
+$\gamma=2\sqrt{mp_T(1-p_T)}/(\sqrt f L)$. Then
+\begin{equation}\label{eq:mixed_Y}
+ H+\gamma\sqrt{H D_T/f}\ \ge\ \gamma d.
+\end{equation}
+In particular for $H>0$ this adds $f(d-H/\gamma)_+^2/H$ to any lower
+bound on $\mathcal D_k$ when $T$ is optimal. For any $\eta>0$ put
+$g=\gamma/(1+\eta)$, $\ell=1+g/2$, $b=1+\ell$ and
+$K=\max_{0\le t\le\sqrt M}|b-t-2/(1+t)|$. Then
+\begin{align}
+ [b(M-1)+2]x+2K\sqrt{wx}+\frac{\gamma^2 D_T}{4\eta(1+\eta)f}
+ \ \ge\ \frac g2 w-\ell\left(\frac{e_\delta}{N}
+              +\frac{(\beta-2)_+^2}{4f}\right).
+ \label{eq:mixed_joint}
+\end{align}
+One may take the two optimizers simultaneously, with no density restriction on $T$.
+\end{theorem}
+
+\begin{proof}
+The phases of the two factors give the exact identity
+$\sum_n Y(n)h_2(n)=\sqrt m B d$ by Parseval, since
+$\widehat Y=L a(a-s)\omega_A^2$ away from zero. Subtract the orthogonal
+projection of $h_2$ onto $\tilde{\1}_T$. Its coefficient has modulus at
+most $\sqrt f$ and the residual has squared norm $mD_T$. Now $\sum Y=0$
+and integrality imply $2|\sum_T Y|\le\sum |Y|\le NH$. Hence
+\[
+ \sqrt m B d\le\frac{\sqrt f\,NH}{2\sqrt{p_T(1-p_T)}}+\sqrt{NHmD_T}.
+\]
+This proves~\eqref{eq:mixed_Y}. Young's inequality yields
+$H\ge gd-\gamma^2D_T/(4\eta(1+\eta)f)$. Substitute $H=R+q-2u$
+and add $\ell$ times~\eqref{eq:mixed_C}. Since $2\ell-g=2$,
+the left side after rearrangement is $b(q-1)-2(c+u-2)$ plus the binary
+error. Apply~\eqref{eq:mixed_expand} with $j=1$, $b_1=b$, and complete the square.
+\end{proof}
+
+\begin{theorem}[A coprime incidence gap for arbitrary partitions]\label{thm:coprime_binary_gap}
+Let $\gcd(k,m)=1$, $0<k<m$, and $\max r_A<k$. For every nonempty proper
+$T$, writing $t=|T|$, one has
+\begin{equation}\label{eq:coprime_gap}
+ \mathcal J_{\rm PD}(\omega_A;k)-\mathcal D_k(\omega_A)
+ =\min_T D_T\ \ge\ \frac{2}{k(m+1)},\qquad
+ D_T\ \ge\ \frac{m-1}{2kt(m-t)}
+ \quad (m\text{ odd}).
+\end{equation}
+In particular this applies to every prime basis with $k>7$ and $r_A\le7$.
+Neither a difference set nor a rounded square order is assumed.
+\end{theorem}
+
+\begin{proof}
+Put $I(x)=\sum_{a\in A}\1_T(x+a)$. If constant on each of $A,A^c$, then
+$I=v_0+b_0\1_A$ with integral coefficients, and $mv_0=k(t-b_0)$.
+Coprimality forces $b_0\equiv t\pmod m$. Since $0\le I\le t$ and also
+$0\le k-I\le m-t$, we have $|b_0|\le\min(t,m-t)$, so $b_0=t$ or $t-m$.
+After complementing $T$ if necessary, $I=t\1_A$. Then each $z\in T$
+satisfies $z-A=A$, contrary to $r_A(z)<k$.
+
+Thus some $x,y$ in the same cell of $A$ have $|I(x)-I(y)|\ge1$.
+Set $F=\1_{x+A}-\1_{y+A}$. It is orthogonal to $h_2$ because
+$h_2*\1_{-A}=\sqrt m(\1_A-k/m)$, including at Fourier zeros.
+The projection of $\tilde{\1}_T$ off $h_2$ has squared counting norm
+$mD_T/f$. Hence
+\[
+ \frac{1}{p_T(1-p_T)}
+ \le |\langle F,\tilde{\1}_T\rangle_{\rm count}|^2
+ \le 2(k-\delta_A(x-y))\,mD_T/f .
+\]
+Use $t(m-t)\le(m^2-1)/4$. Without coprimality the precise exception
+to this two-row argument is cellwise constant incidence, necessarily
+$m/\gcd(k,m)\mid t-b_0$. The Baer, twin-prime and projective coset
+examples have a common divisor or a reflection; this argument does
+not exclude them.
+\end{proof}
+
+\begin{corollary}[Exact top set on the smooth Paley ridge]\label{cor:paley_top_set}
+Suppose $k\ge8$ and $\delta_A(h)=3+\1_{D_4}(h)$ for $h\ne0$ in $\F_p$,
+with $D_4=QR_p$ or $NQR_p$. Then $S=A$ uniquely, without a bound on $p$.
+Along any such sequence,
+\[
+ \mathcal D_k\ \longrightarrow\
+ 2-\sqrt{1+1/\sqrt{14}}-\sqrt{1-1/\sqrt{14}}>0.01827 .
+\]
+\end{corollary}
+\begin{proof}
+The two squared Fourier magnitudes are
+$z_\pm=k-7/2\pm\sqrt p/2$, where $p=1+2k(k-1)/7$.
+Their product exceeds $9$ for $k\ge8$ by substitution.
+On these two nodes $z^{-1/2}=V_0(U_0-z)$ with $V_0>0$ and
+$U_0=z_++z_-+\sqrt{z_+z_-}>2k-4$.
+Thus $h_1$ has the ordering of $U_0\1_A-\delta_A*\1_A$.
+The convolution is at most $k+4(k-1)$ on $A$ and at least $3k$ outside.
+The strict gap proves the claim. Substitution in the top-$k$ formula gives
+the limit, conditional on existence along an infinite sequence.
+\end{proof}
+
+\begin{theorem}[Stability of the top set without a peak hypothesis]
+\label{thm:mixed_stable}
+Let $1\le r_A\le7$ and $\mu\to\mu_0\in[3,4]$. For fixed $U>2$, $P>0$ put
+\[
+ \sigma^2=\left\langle\frac{[P-(U-a^2)a]^2}{1+a^2}\right\rangle,\quad
+ \epsilon=4\sigma+\sqrt{14e_\delta/N},\qquad
+ G=U-(2k-4)/L .
+\]
+For all sufficiently large $m$, the actual top set satisfies
+\[
+ d\le\epsilon^2/G^2,\qquad
+ 0\le\mathbb E(h_1-\tilde{\1}_A)^2-\mathcal D_k
+ \le \frac{\sqrt f\,\epsilon^2}{2PG}.
+\]
+In particular if $\mu_0=7/2$ and
+$\langle\min_{\pm}|a^2-(1\pm1/\sqrt{14})|^2\rangle\to0$,
+then $|S\triangle A|=o(k)$ and the limit in
+Corollary~\ref{cor:paley_top_set} holds for arbitrary odd moduli.
+No exact two-spectrum, multiplier, or bound on $\max a$ is needed.
+\end{theorem}
+\begin{proof}
+Write $D=\1_A-\1_S$, $l=Bd$, and clip $\delta_A$ off zero to $[3,4]$,
+writing $\delta_A=\delta^{\rm cl}+E$. Then $\sum E^2\le e_\delta$ and
+$\sum|D|=\sum D^2=2l$. For the signed correlation
+$C_D=D*\check D$ with $\check D(x)=D(-x)$, Young's inequality yields
+$\|C_D\|_2\le(2l)^{3/2}$ in counting norm. Since $\sum C_D=0$,
+subtracting $7/2$ from $\delta_A$ gives
+\[
+ NH=\|\1_A*D\|_2^2=\sum_h\delta_A(h)C_D(h)
+ \le 2kl+2l^2+\sqrt{e_\delta}(2l)^{3/2}.
+\]
+As $l\le k$, $e_\delta\le12k$ and $N\sim k^2$, this gives
+$H\le14d$ eventually ($4+\sqrt{96}<14$).
+The convolution $\delta^{\rm cl}*\1_A$ is at most $5k-4$ on $A$ and
+at least $3k$ outside. The error paired with $D$ costs at most
+$\sqrt{e_\delta NH}$ by Cauchy--Schwarz, since
+$\|\1_{-A}*D\|_2^2=NH$. Consequently
+\[
+ N(R-u)=\sum_x D(x)(\delta_A*\1_A)(x)
+ \le (2k-4)l+\sqrt{e_\delta NH}.
+\]
+Put $y=a-\operatorname{Re}s$. We have
+$\langle ay\rangle=d$, $\langle a^3y\rangle=R-u$ and
+$\langle(1+a^2)y^2\rangle\le 2d+H\le16d$.
+Weighted Cauchy--Schwarz and optimality of $S$ now give
+\[
+ 0\ge P\langle y\rangle\ge Gd-\epsilon\sqrt d.
+\]
+Complete the square and use the exact improvement $-2\sqrt f\langle y\rangle$.
+Finally let $r_\pm=\sqrt{1\pm1/\sqrt{14}}$, choose
+$U=2+r_+r_-$, $P=r_+r_-(r_++r_-)$. The numerator before squaring
+factors as $(a-r_+)(a-r_-)(a+r_++r_-)$. After division by
+$\sqrt{1+a^2}$ its absolute value is at most a constant times
+$\min_\pm|a^2-r_\pm^2|$ by cancellation at each root and quadratic
+growth at infinity. Hence $\sigma=o(1)$, and $\langle a^2\rangle=1$
+forces asymptotically equal weights at the two nodes. This proves the limit.
+\end{proof}
+
+\begin{remark}[Scope and higher convolution powers]\label{rem:mixed_scope}
+The integer slacks require actual mixed counts. For an even Paley square
+as in the $\F_{401}$ models, $\widehat r_A$ would be real, so $r_A$
+would be even under reflection. Parity~\eqref{eq:parity} would then give
+$A=-A$, hence $r_A(0)=k$. For the odd Paley square, $\widehat r_A$
+would be purely imaginary away from zero, forcing $r_A(0)=k^2/p$,
+impossible for $0<k<p$. Neither test depends on the square-root signs.
+At $\mu\to3$ or $4$
+the leading $v$ term disappears, and even on the interior the factor $M$
+can grow. The coprime gap also decays. None of these bounds reaches PD1.
+The localizers of Level~7 alone cannot supply the mixed counts: their
+two displayed tests vanish on $N\in\{1,3\}$. In the notation of
+\texttt{paper12}, replacing $Y$ by
+$\1_A^{*(h-1)}*(\1_A-\1_S)$ gives an integral zero-sum test against
+the $h$-th phase. Its spectral pairing is weighted by
+$|\widehat{\1_A}|^{h-1}$, so only at $h=2$ does it immediately recover
+the intersection deficit. The quadratic fixed point alone gives no
+corresponding two-row identity for higher $h$.
+\end{remark}
+
+\subsection{Global incidence, two spectral levels and escaping peaks}
+\label{subsec:incidence_tail}
+We keep the notation of Section~\ref{subsec:mixed_integer}. In particular,
+\[
+ M=\frac{m-1}{m-k}\max_{\xi\ne0}Z_{A,\xi}.
+\]
+The $5.2396$ cutoff in Corollary~\ref{cor:peak_explosion_m5_torus}
+concerns the range of a Haar measure estimate. A measure bound below
+one does not exclude an individual phase. It gives no deterministic
+lower bound on $M$. Also, \eqref{eq:identity} places $\delta_A$ off zero
+mostly in $\{3,4\}$ and $r_A$ mostly in $\{2,6\}$.
+At $\mu\to7/2$ the competitor $S_6^*$ gives
+$\mathcal D_{\rm bin}\le1/15+o(1)$ by Theorem~\ref{thm:pd1}.
+A larger constant lower bound in this regime would imply nonexistence.
+
+\begin{theorem}[Aggregate incidence and the arithmetic of the modulus]
+\label{thm:aggregate_incidence}
+Suppose $1\le r_A\le7$ and $m$ is odd. For any nontrivial $T$, oriented
+by complementation so that $\lambda=\mathbb E(h_2\tilde{\1}_T)/f\ge0$, put
+\[
+ p=|T|/m,\quad P=p(1-p),\quad b=\lambda\sqrt{mP},\quad
+ \alpha=kp-kb/m,\quad v_0=\operatorname{nint}(\alpha),\quad
+ \theta=\|mv_0/k\|_{\R/\Z}.
+\]
+Here $\operatorname{nint}$ denotes a nearest integer with either tie rule.
+For $D_T$ from Theorem~\ref{thm:mixed_binary},
+\begin{align}
+ mD_T &\ge
+ \frac{f\theta}{4P[1+(4-\mu)_+\theta+\sqrt{(e_\delta/k)\theta}]},
+ \label{eq:aggregate_theta}\\
+ D_T &\ge
+ \frac{f[(m-k)\|\alpha\|_{\R/\Z}^2+k\|\alpha+b\|_{\R/\Z}^2]}{mPLM}.
+ \label{eq:aggregate_bulk}
+\end{align}
+In particular if $\mu\to7/2$, $\limsup M\le M_0<\infty$ and the
+optimizer satisfies $\liminf\|\alpha\|_{\R/\Z}\ge\epsilon>0$, then
+$\liminf k\mathcal D_{\rm bin}\ge4\epsilon^2/M_0$.
+
+For all sequences with the Paley parameter equation
+$7(m-1)=2k(k-1)$, even with arbitrary difference defects
+allowed by~\eqref{eq:identity}, one has
+\begin{equation}\label{eq:aggregate_B}
+ \liminf m\mathcal D_{\rm bin}
+ \ge\frac{\theta_0}{1+\theta_0/2+\sqrt{12\theta_0}}>0.022,
+ \qquad \theta_0=\frac{6}{161}.
+\end{equation}
+If $e_\delta=o(k)$ the right side improves to $3/82$.
+The parameter equation is an extra arithmetic hypothesis in the
+approximate two-level regime.
+\end{theorem}
+\begin{proof}
+Let $I=\1_T*\1_{-A}$. Subtracting $\lambda h_2$ from $\tilde{\1}_T$
+gives a mean-zero residual $E$ of squared counting norm $mD_T/f$.
+The identity $h_2*\1_{-A}=\sqrt m(\1_A-k/m)$ gives
+$X:=I-\alpha-b\1_A=\sqrt P\,E*\1_{-A}$. Parseval bounds
+$\sum X^2$ by $PLM\,mD_T/f$, proving~\eqref{eq:aggregate_bulk}.
+For~\eqref{eq:aggregate_theta} use instead the integer vector
+\[
+ J=I-v_0-(\operatorname{nint}(\alpha+b)-v_0)\1_A .
+\]
+Its sum is congruent to $-mv_0$ modulo $k$. Thus, if $l_0=k\theta>0$,
+one sign of $J$ has mass at least $l_0$. Select at most $l_0$ nonzero
+entries of this sign with total absolute mass at least $l_0$, using integrality.
+On this set $U$ of size $l$, $X$ has the same sign and
+$|X|\ge|J|/2$. Since $E$ has mean zero, Cauchy--Schwarz gives
+\[
+ l_0^2/4\le P(mD_T/f)\,\|(\1_U*\1_A)^{\rm ctr}\|_2^2 .
+\]
+The last squared counting norm is $\sum_h\delta_A(h)\delta_U(h)-\mu l^2$.
+Clip the nonzero differences of $A$ to $[3,4]$ as in
+Theorem~\ref{thm:mixed_stable}. Since $\sum\delta_U^2\le l^3$,
+the result is at most $kl+(4-\mu)_+l^2+\sqrt{e_\delta l^3}$.
+Use $l\le l_0$. For $\theta=0$ the bound is trivial.
+
+For~\eqref{eq:aggregate_B} take a subsequence on which $mD_T$
+is bounded, with $T$ optimal and $p$ convergent. Then
+$\tilde{\1}_T=h_2+o_{L^2}(1)$ in probability norm and
+$\mathbb E[(r_A-\mu)\tilde{\1}_T]=B/\sqrt m+o(1)\to\sqrt{7/2}$
+by Parseval and boundedness of $r_A$.
+Replacing $r_A$ by $2+4\1_{S_6^*}$ costs $o(1)$ uniformly in $T$
+by~\eqref{eq:norm}. Thus $p$ stays away from zero and one by boundedness
+and the nonzero pairing. The two bounds on the intersection give
+\[
+ \sqrt{7/2}\le\min\left\{\tfrac32\sqrt{(1-p)/p},
+                         \tfrac52\sqrt{p/(1-p)}\right\}+o(1).
+\]
+Consequently every limiting density lies in $[14/39,9/23]$.
+Now $v_0/k=p+o(1)$ since $b=O(\sqrt m)$, and the parameter equation gives
+$7\theta\ge\|7mv_0/k\|_{\R/\Z}=\|7v_0/k\|_{\R/\Z}\ge6/23-o(1)$.
+Use $4P\le1$, $e_\delta\le12k$ and monotonicity in $\theta$.
+No primality is needed. For cellwise constant integral
+incidence with $D_T=0$, $k\mid mv_0$ and the aggregate bound vanishes.
+\end{proof}
+
+\begin{proposition}[A bounded two-level torus obstruction at $1153$]
+\label{prop:quartic_torus_1153}
+There is a real Fourier model with zero frequency $k=64$ on
+$\F_{1153}$, exact normalized squared amplitudes $1\pm1/\sqrt{14}$,
+$1\le r\le7$, folding statistic $S_{2\xi}=\mu$ and
+$\mathcal D_{\rm bin}<0.015$. A second choice of amplitudes has
+exactly $\delta(h)=3+\1_{QR}(h)$ off zero, hence zero $D_2$,
+with the same bounds and phases. Neither model is an indicator.
+\end{proposition}
+\begin{proof}
+Let $m=1153$, $g=5$ a primitive root, and set
+$\psi(g^j)=(1,1,-1,-1)_{j\bmod4}$, $\psi(0)=0$.
+Use $\omega_\xi^2=\psi(\xi)$ and
+$\widehat F(\xi)=\sqrt{L(1+\tau\chi(\xi))}\,\omega_\xi$ off zero,
+with $\chi$ quadratic, $\widehat F(0)=k$ and
+$\tau\in\{1/\sqrt{14},\sqrt m/(2L)\}$.
+On each class $j\bmod4$ choose square roots in conjugate pairs,
+with zero sum within the class. This is possible since each class
+contains $144$ pairs. In the folding sum the weights multiplying
+$\overline{\omega_{2\xi}}$ are constant on each class. Multiplication
+by $2$ permutes the classes, so only the zero frequency survives.
+For $h=\mathcal F^{-1}(\sqrt m\,\psi)$
+one has $\chi(\xi)\psi(\xi)=\psi(g\xi)$, hence
+\[
+ r(n)=(F*F)(n)=\mu+\frac L{\sqrt m}
+             [h(n)+\tau h(g^{-1}n)] .
+\]
+We have $h(0)=0$. At $g^j$ for $0\le j<4$, each entry has error
+below $10^{-5}$ in the following approximation:
+\[
+ (h(1),h(g),h(g^2),h(g^3))\approx(-0.87430,-1.11158,0.87430,1.11158).
+\]
+The two centers $\pm1$ give error below $0.01498$ by the interval
+certificate. For the second $\tau$, the quadratic Gauss sum gives
+$\delta(n)=(k^2-L)/m+\chi(n)/2$ off zero.
+In both models $Q_2(r)$ is nonzero everywhere and
+$\sum Q_2(r)^2>73k-48$. Thus the real pointwise range, the difference
+test and scalar folding do not enforce the quadratic residual bound.
+\end{proof}
+
+\begin{theorem}[Cutoff with three disjoint sets]\label{thm:ui_cutoff}
+Let $1\le r_A\le7$ and $\mu\to\mu_0\in(3,4)$ along odd moduli.
+Set $z=a^2$, $P_1=\langle a(a-1)^2\rangle$,
+$\tau_\Lambda=\langle z^2\1_{z>\Lambda}\rangle$ for fixed $\Lambda\ge1$.
+For the top optimizer,
+\begin{align}
+ P_1 &\le (1+\Lambda)\sqrt x+
+              8\tau_\Lambda^{1/4}+o(1), \label{eq:ui_first}\\
+ w &\le 2\sqrt{P_1}+(2+\sqrt\Lambda)P_1+\tau_\Lambda.
+ \label{eq:ui_second}
+\end{align}
+In particular, if $\lim_{\Lambda\to\infty}\limsup_m\tau_\Lambda=0$,
+then $\liminf\mathcal D_k>0$, even with unbounded $M$.
+This includes any uniform bound on $\langle z^{2+\epsilon}\rangle$
+for fixed $\epsilon>0$.
+\end{theorem}
+\begin{proof}
+Write $U=A\cap S$, $V=A\setminus S$, $W=S\setminus A$, $l=|V|=|W|$,
+and use $u',h,c'$ for their respective Fourier transforms multiplied by
+$\overline{\omega_A}/\sqrt L$ off zero. Thus $u'=a-h$, $c'=s-a+h$.
+Consider
+\[
+ F(s)=\operatorname{Re}\langle z[\overline{u'}(a-s)+\bar h c']\rangle .
+\]
+By Parseval $NF(s)$ equals the sum of $\delta_A(i-j)-\mu$
+over $U\times V$ and $V\times W$, minus that over $U\times W$.
+There are no diagonal terms. Clipping off-zero differences to $[3,4]$
+costs $o(k^2)$ because the squared counting norm of each cross-count
+$\1_X*\1_{-Y}$ is at most
+$\|\delta_X\|_2\|\delta_Y\|_2=O(k^{5/2})$ since one set lies in $A$
+and the other has size at most $k$. The clipping error has norm
+$O(\sqrt k)$, so each pairing error is $O(k^{7/4})$. Consequently
+\[
+ NF(s)\le (k-l)l+(4-\mu)l^2+o(k^2)
+       =kl-(\mu-3)l^2+o(k^2).
+\]
+Replace $s$ by the constant $1$ in the affine expression, including
+in $c'=s-a+h$. With $d_0=1-\langle a\rangle$ this gives exactly
+\begin{align*}
+ F(1)&=d_0+P_1+\langle z|a-1-h|^2\rangle,\\
+ F(1)-F(s)&=\operatorname{Re}\langle z(a-2\bar h)(s-1)\rangle .
+\end{align*}
+As $kl/N=d+o(1)$ and $|d-d_0|\le\sqrt x$, it remains to bound the
+last pairing. On $z\le\Lambda$ its cost is at most $\Lambda\sqrt x+o(1)$ since
+$a-2h$ comes from an indicator with signs on $A$, hence its squared
+norm is at most $k/B=1+o(1)$. On the tail use
+\[
+ |\langle\1_{z>\Lambda} z(a-2\bar h)(s-1)\rangle|
+ \le \tau_\Lambda^{1/4}\langle|a-2h|^4\rangle^{1/4}
+              \langle z|s-1|^2\rangle^{1/2}.
+\]
+The fourth moment is at most $\sum r_A^2/N\le7k^2/N$ by domination
+of signed convolutions. The last factor is at most
+$\sqrt{14d}+\sqrt w$ by the proof of Theorem~\ref{thm:mixed_stable}
+and $a^2(a-1)^2\le(a^2-1)^2$. Since $d\le k/B$ this proves
+\eqref{eq:ui_first}. For~\eqref{eq:ui_second} use
+$d_0=\langle a(a-1)\rangle\le\sqrt{P_1}$ and expand
+$(z-1)^2=(1+2a+a^2)(a-1)^2$ on the body.
+If $x\to0$ on a subsequence, let $\Lambda\to\infty$ after
+taking the limsup in~\eqref{eq:ui_first}. Then $P_1\to0$.
+Apply~\eqref{eq:ui_second} with a fixed cutoff of limiting
+tail mass below $v(\mu_0)/2$, contradicting $w\to v(\mu_0)$.
+\end{proof}
+
+\begin{lemma}[Approximate integer values and a finite frequency cover]
+\label{lem:frequency_cover}
+On $\Z/m\Z$ let $F=\alpha+\sum_{\xi\ne0}c_\xi e(\xi x/m)$ be real,
+$\sum|c_\xi|\le W$, and $\mathbb E\|F\|_{\R/\Z}^2\le\varepsilon^2$.
+Put $\eta=\|\alpha\|_{\R/\Z}>0$, $Q=\max(1,W/\eta)$,
+$R_0=\lceil64Q^2\rceil$ and
+$P_0=[200(R_0+1)Q]^{2(R_0+1)^2}$.
+If the least prime factor of $m$ exceeds $P_0$, then
+$P_0\varepsilon^2>\eta^2/64$.
+\end{lemma}
+\begin{proof}
+Suppose the reverse inequality holds. Start with no generators and
+height $B_0=1$. At stage $r$ with generators $\xi_1,\dots,\xi_r$
+let $H_r$ consist of all integer combinations with each coefficient
+bounded in absolute value by $B_r$. Put
+$n=\lceil48(r+1)B_r Q\rceil$ and let $D_r$ be the analogous box of height
+$2n$. If a translate $\xi+D_r$ carries mass more than $\eta/(64Q)$
+outside $H_r$, adjoin $\xi$ as the next generator, set $B_{r+1}=2n+1$
+and repeat. The boxes $H_r$ increase, gaining this mass at each step,
+so the procedure stops with $r\le R_0$. By induction $n^{2r}\le P_0$.
+Separate $F=G+J$ with $G$ supported on $H_r$ including the constant.
+
+Write $K_n(t)=n^{-1}|\sum_{j=0}^{n-1}e(jt)|^2$. Give a shift $y$
+probability density $K$ relative to uniform measure proportional to
+$\prod_{i=1}^r K_n(\xi_i y/m)^2$. The normalizer is at least one
+by nonnegative Fourier coefficients. Hence $\|K\|_\infty\le n^{2r}$
+and its Fourier support is in $D_r$. For each generator
+\[
+ \mathbb E_K|1-e(\xi_i y/m)|^2\le32/n^2.
+\]
+Indeed $|1-e(t)|^2 K_n(t)^2\le4K_n(t)/n$, and the Fourier coefficients
+of $K_n^2$ dominate those of $(n/8)K_n$. For the latter assertion
+convolve the triangular weights $w_j=(1-|j|/n)_+$. For $0\le j<n$
+retain indices $0\le l\le\lfloor n/2\rfloor$, with
+$w_l\ge1/2$, $w_{j-l}\ge w_j/2$, then use symmetry.
+The comparison survives multiplication by the remaining factors and averaging.
+
+For each fixed $x$, the $L^2(K)$ norm of $G(x+y)-G(x)$ is at most
+$6rB_r W/n\le\eta/8$ by telescoping. Expanding the square gives
+\[
+ \mathbb E_K|J(x+y)|^2
+ \le \sum_{\xi\notin H_r}|c_\xi|
+   \sum_{\nu\in(\xi+D_r)\setminus H_r}|c_\nu|
+ \le W\eta/(64Q)\le\eta^2/64.
+\]
+The $L^2(K)$ norm of the distance of $F(x+y)$ to the integers is
+also at most $\eta/8$. Thus $\|G(x)\|_{\R/\Z}\le3\eta/8$ everywhere.
+The shifts with all $\|\xi_i y/m\|_{\R/\Z}\le 1/n$ have density at least
+$n^{-r}$, by partitioning the phase cube into $n^r$ boxes and taking
+differences from a point in a largest box. These shifts generate the
+whole group by the least prime factor hypothesis. Each changes $G$ by
+at most $2\pi rB_r W/n<1/4$, so the nearest integer is unchanged.
+Averaging gives $\|\alpha\|_{\R/\Z}\le3\eta/8$, a contradiction.
+\end{proof}
+
+\begin{theorem}[A peak-independent improvement for prime moduli]
+\label{thm:prime_log_gain}
+For every conjugate-symmetric phase, as $m$ runs through primes
+with $k^2/m\to\mu_0\in(3,4)$,
+\[
+ \mathcal J_{\rm PD}\ge\mathcal D_k
+ \gg_{\mu_0}\frac1{\sqrt m}
+          \left(\frac{\log m}{\log\log m}\right)^{1/4}.
+\]
+For arbitrary odd moduli, $\sqrt m\,\mathcal D_k\to\infty$ whenever
+$\mu_0$ is irrational or has even reduced denominator, in particular
+at $7/2$ and $2\sqrt3$.
+\end{theorem}
+\begin{proof}
+Define $s$ using the given phase and its top set in place of $\omega_A$.
+By Fourier inversion, with $\alpha=(k^2-L)/m$,
+\[
+ \delta_S(h)=L\1_{\{0\}}(h)+F(h)+E(h),\quad
+ F(h)=\alpha+\frac Lm\sum_{\xi\ne0}(|s_\xi|-1)^2 e(\xi h/m).
+\]
+The remaining linear term $E$ has mean square at most $4fL^2x/m$.
+Off zero $\delta_S$ is integral. Allowing squared distance $1/4$ at zero,
+the lemma applies with $W=Bx$ and
+$\varepsilon^2=(4fL^2x+1/4)/m$. For primes it forces
+$m\le P_0\max(1,(256fL^2x+16)/\eta^2)$.
+Here $\eta$ stays bounded away from zero and $L\asymp k\asymp\sqrt m$.
+Taking logarithms gives
+$\log m\ll_{\mu_0}(1+kx)^4\log(2+kx)$, proving the claim via
+$\mathcal D_k=(1-\sqrt f)^2+\sqrt f\,x$.
+
+For the odd-modulus assertion suppose $kx$ bounded on a subsequence.
+The coefficient mass is bounded by some $W_0\ge1$ and $\varepsilon\to0$.
+Group conjugate frequencies in pairs by decreasing total mass and pass
+to a subsequence on which every fixed rank mass converges.
+The limiting masses sum to at most $W_0$. Fix $r$ so their tail beyond
+$r$ is below $1/100$, and let $G$ retain just the first $r$ pairs and
+the constant. The discarded terms through any fixed rank $R>r$ have
+supremum norm at most $1/50$ eventually. Beyond $R$ their squared
+$L^2$ norm is at most $W_0^2/R$ by ordering.
+Choose $n>1000W_0$ fixed. The shifts making the first $r$ phases
+within $1/n$ of integers have density at least $n^{-r}$.
+For any $x$, averaging over these shifts changes $G$ pointwise by at
+most $2\pi W_0/n$. The $L^2$ cost of the terms beyond $R$ and the
+integer approximation error on this translate is at most
+$n^{r/2}(W_0/\sqrt R+\varepsilon)$.
+Choose $R$ large, then $m$ large, to obtain $\|G(x)\|_{\R/\Z}<1/8$
+uniformly. Its nearest integer $J$ is constant on cosets of the subgroup
+generated by these shifts, of odd index at most $n^r$.
+Moreover $\|F-J\|_2\to0$ in probability norm. Through any fixed
+$R>r$ the truncation is within $1/8+1/50$ of $J$, hence its distance
+to $J$ equals its distance to the integers. The triangle inequality
+gives $\|F-J\|_2\le 2W_0/\sqrt R+\varepsilon$ eventually.
+Letting $R$ increase proves the assertion. The means of $J$ thus
+converge to $\mu_0$ with bounded odd denominators, impossible.
+\end{proof}
+
+\subsection{The quadratic budget with the doubled indicator retained}
+\label{subsec:q2_torus}
+
+Write $q=Q_2(r)=(r-2)(r-6)$ and $G=q(q+4)$ pointwise.
+All sums in the next proposition use counting measure.
+\begin{proposition}[A coupled identity for the slack]\label{prop:q2_slack}
+For odd $m$, $0<k<m$ and $1\le r_A\le7$, put
+$B_2(n)=\1_A(n/2)$, $C=S_3\cup S_5$. Then
+\begin{equation}\label{eq:q2_folded_slack}
+ \sum q^2+4e_\delta+\frac1{48}\sum(G-45B_2)^2=73k-48,
+ \qquad \sum q_+=5(k-|C|).
+\end{equation}
+In particular the last square can be charged on any subset of frequencies,
+including just the nonzero frequencies. For $w_0=0$ and
+$w_\xi=(L/k)z_\xi\omega_{A,\xi}^2$ elsewhere, the exact Parseval form is
+\begin{align*}
+ J_\xi&=\mu(w*w)_\xi+2(\mu-4)k w_\xi+
+              m(\mu-2)(\mu-6)\1_{\{\xi=0\}},\\
+ 73k-48-4e_\delta
+ &=\frac1m\sum_\xi\left(|J_\xi|^2+
+ \frac1{48}\left|m^{-1}(J*J)_\xi+4J_\xi-45\widehat{\1_A}(2\xi)\right|^2\right).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Parity gives $G=45B_2-48\1_C$ by evaluating $r=1,\ldots,7$.
+The same evaluation gives the positive part. Substitute
+$4|S_4|=12k-12-8|C|-e_\delta$ from~\eqref{eq:exact_s4_edelta_budget}
+in Theorem~\ref{thm:q2_bochner_conservation}(a).
+This leaves exactly $48|C|$ after charging $4e_\delta$.
+Expanding $q$ around $\mu$ gives $J=\widehat q$, proving the second formula.
+The identity is independent of the choice of top set $S$.
+\end{proof}
+
+\begin{computation}[Channels in Proposition~\ref{prop:quartic_torus_1153}]
+Let $T$ consist of classes $2,3$ of the generator $5$ and leave zero outside.
+The entries below are floors of energies. The two triples split $\sum q^2$
+in space and frequency, respectively, in order $0,QR,NQR$.
+The last two columns split the same total by orthogonal projection onto
+$\operatorname{span}(1,\1_T)$ and its complement.
+\[
+\begin{array}{c|r|rrr|rrr|rr}
+\tau&\text{total}&0&QR&NQR&\widehat 0&\widehat{QR}&\widehat{NQR}&
+\text{proj.}&\text{rest}\\ \hline
+1/\sqrt{14}&9663&14&4818&4830&185&5792&3685&2880&6783\\
+\sqrt m/(2L)&10086&14&4965&5107&164&6064&3857&2850&7236
+\end{array}
+\]
+Indeed, with $q_j=q(5^j)$ and $c_j$ the cosine period of class $j$,
+$\widehat q(5^l)=q(0)+\sum_j q_jc_{j+l}$ with indices modulo four.
+The projection energy is $\sum_{E=T,T^c}(\sum_E q)^2/|E|$.
+The floors of $288q_j^2$ are $(955,4818,3863,11)$ and
+$(1038,5103,3926,4)$. Classes $1,2$ thus account for most of the loss.
+In both cases the centered cross term with $F(n/2)-k/m$ is exactly zero
+for each of $r,q,G$. Their Fourier transforms are class-constant and
+the square roots sum to zero in every class. In particular this cancellation
+does not bound the energy orthogonal to the partition.
+\end{computation}
+
+\begin{proposition}[A torus obstruction with the quadratic cap imposed]
+\label{prop:q2_cap_torus}
+For each row below there exists a real $F$ with $\widehat F(0)=k$,
+$\widehat F(i)=\sqrt{L(1+\tau\chi(i))}\,\omega_i$ off zero,
+$1<F*F<7$, $S_{2\xi}(F)=\mu$ and $\sum q^2<73k-48$.
+Here $\chi$ is quadratic, variant I uses $\tau=1/\sqrt{14}$ and
+variant II uses $\tau=\sqrt p/(2L)$, giving $\delta_F=3+\1_{QR}$
+off zero and $D_2=0$. The last three columns are floors.
+Write $\mathcal B$ for the left side of~\eqref{eq:q2_folded_slack}
+with $F(n/2)$ replacing $B_2$, using the actual signed $e_\delta$ of $F$.
+\[
+\begin{array}{rrc|r|rrr}
+p&k& &73k-48&10^6\mathcal D_{\rm bin}&\sum q^2&10^6\mathcal B/(73k-48)\\ \hline
+233&29&\mathrm{I}&2069&52676&910&1120719\\
+233&29&\mathrm{II}&2069&58708&912&1167920\\
+673&49&\mathrm{I}&3529&64354&1560&1113292\\
+673&49&\mathrm{II}&3529&63473&1556&1094451\\
+881&56&\mathrm{I}&4040&46893&3899&1922364\\
+881&56&\mathrm{II}&4040&47310&3899&1927565\\
+1153&64&\mathrm{I}&4624&50063&4463&1876264\\
+1153&64&\mathrm{II}&4624&48592&4463&1945846
+\end{array}
+\]
+All eight violate~\eqref{eq:q2_folded_slack} and have $q(r-4)$
+nonzero everywhere. At $233,673$ even $\sum q_+<5k$ holds in both
+variants. At $881,1153$ one has $\sum q_+>10k$.
+\end{proposition}
+\begin{proof}
+The integer vectors in \texttt{q2\_torus.json} specify
+$\omega_i=\exp(it_i/2)$ for $1\le i\le(p-1)/2$ with conjugate extension.
+The entries specify $t_i$ in units of $10^{-12}$ radians, allowing
+$\pm32$ units at one designated coordinate.
+Put $z_i=1+\tau\chi(i)$, $2i\equiv\sigma_i j_i\bmod p$ with
+$\sigma_i=\pm1$ and $1\le j_i\le(p-1)/2$. The continuous function
+\[
+ \Phi(t)=\sum_i z_i\sqrt{z_{j_i}}\cos(t_i-\sigma_i t_{j_i}/2)
+\]
+has opposite strict signs at the two endpoints in every row.
+Since $S_{2\xi}(F)-\mu=2L^{3/2}\Phi/(pk)$, a root gives the exact equality.
+By the quadratic Gauss sum,
+$e_\delta=(p-1)(L^2\tau^2/p-1/4)$ since $(k^2-L)/p=7/2$.
+The interval test covers the entire segment, including every root.
+It encloses $F,r,h_2$ by integer trigonometric sums with outward error
+bounds. Sorting the two endpoint lists separately encloses every top sum
+$H_j$ of $h_2$. The binary loss is $f-\max_{1\le j<p}H_j^2/[j(p-j)]$.
+These checks use no optimality claim for the numerical search.
+\end{proof}
+
+The rows concern the real relaxation only. In particular $kS_{2\xi}$
+would be integral for an indicator, whereas $k^3/p$ is not integral here.
+Even ignoring this scalar issue, every row has negative entries of $F$,
+violates the doubled support of $q(r-4)$ and overspends the coupled budget.
+\begin{computation}[Restoring the scalar parity constraint]
+The ninth vector uses variant II at $1153$ with $kS_{2\xi}=228$,
+the nearest even integer to $k^3/p$. The same endpoint test is applied to
+$2L^{3/2}\Phi/p+k\mu-228$. It gives $1<r<7$, $D_2=0$ and
+\[
+ 0.081450<\mathcal D_{\rm bin}<0.081451,\qquad
+ 2360<\sum q^2<2361,\qquad \mathcal B>1.20(73k-48).
+\]
+The floors of $\sum q_+$, $\sum|q|$, and $\sum[q(r-4)]^2$ are respectively
+$292,1020,6034$. They pass even the separate bounds $5k,17k-12,225k$.
+Indeed for indicators the last two sums are
+$17k-12-10|C|-e_\delta$ and $225k-216|C|$ by the same level count.
+The ninth vector still has a cubic residual supported everywhere.
+\end{computation}
+
+The ten indicator checks give the following exact ratios $\sum q^2/(73k-48)$,
+with the last $133$ row denoting the Ramanujan witness.
+\[
+\begin{array}{rrr@{\qquad}rrr}
+m&k&\text{ratio}&m&k&\text{ratio}\\ \hline
+65&14&215/487&127&22&371/779\\
+103&18&497/633&133&22&179/779\\
+151&26&21/37&139&22&443/779\\
+171&25&929/1777&103&19&907/1339\\
+185&26&517/925&133&22&467/779
+\end{array}
+\]
+The largest observed ratio does not give a universal replacement for $73$.
+
+\begin{theorem}[Fourth moment required by a small binary loss]
+\label{thm:q2_binary_regression}
+Use probability norms in this theorem. Suppose $1\le r_A\le7$ along
+odd moduli tending to infinity, $\mu\to u\in(3,4)$.
+Put $\gamma=(u-3)(4-u)$ and
+\[
+ R=r_A-\mu-\frac L{\sqrt m}h_2
+   =\frac Lm\sum_{\xi\ne0}(z_\xi-1)\omega_{A,\xi}^2 e(\xi n/m).
+\]
+Put $P^\flat=\max(-4,\min(4,P))$. If real functions $P$ satisfy
+\begin{equation}\label{eq:q2_proxy}
+ \limsup\|R-P\|_{L^2}\le\sqrt\gamma/64,\qquad
+ \limsup\mathbb E (P^\flat)^4\le4\gamma^2,
+\end{equation}
+then $\liminf\mathcal D_{\rm bin}>\gamma/64$.
+More generally, if $\mathcal D_{\rm bin}\to0$, every $P$ with
+$\|R-P\|_{L^2}\to0$ satisfies
+$\liminf\mathbb E (P^\flat)^4\ge16\gamma-12\gamma^2\ge52\gamma^2$.
+In particular a fourth moment carried only on a vanishing fraction of
+sites cannot supply this lower bound.
+\end{theorem}
+\begin{proof}
+Take a subsequence with binary loss tending to $D\le\gamma/64$.
+Put $Y=r_A-\mu$. Since $\sum q^2\le73k-48$, $r_A$ is in $\{2,6\}$
+outside $O(k)$ positions. In the limit $Y$ has mean zero, takes values
+$2-u,6-u$, and has variance $V=(u-2)(6-u)=u+\gamma$.
+Parseval gives $\mathbb E Rh_2=0$, $\mathbb E h_2^2=f$ and
+$\mathbb E R^2\to\gamma$.
+
+Let $H$ be the centered unit vector of an optimal binary partition,
+oriented so that $\mathbb E h_2 H\to\sqrt{1-D}$.
+After extraction let $c=\lim\mathbb E YH$.
+Orthogonality to $h_2$ gives
+\[
+ |c-\sqrt{u(1-D)}|\le\sqrt{\gamma D},\qquad c>5/3 .
+\]
+In particular both cell probabilities stay positive since $Y$ is bounded
+and $\mathbb E|H|$ would otherwise vanish. We may pass to the limiting
+joint law of $(Y,H)$ for all their moments. In this law
+$\mathbb E[Y\mid H]=cH$, hence $|H|\le3/c<9/5$.
+Set $U=Y-cH$, $t=V-c^2$, $a=\mathbb E[U^2 H]$. Thus $|U|\le4$.
+For the corresponding finite functions $U_m=Y-cH$,
+\[
+ \lim\|U_m-R\|_{L^2}^2=u+c^2-2c\sqrt{u(1-D)}\le VD .
+\]
+In particular $(1-1/4)^2\gamma\le t\le(1+1/4)^2\gamma$
+by the triangle inequality and $V\le4$.
+
+Write $b=8-2u$ and $H^2=1+\lambda H$. The limiting quadratic
+equation $Y^2=V+bY$ yields
+\[
+ U^2=t+aH+(b-2cH)U,\qquad a=bc-c^2\lambda .
+\]
+The last term has conditional mean zero. Squaring and using
+$b^2+4V=16$ gives the exact fourth moment
+\[
+ M_4=\mathbb E U^4=16t-3t^2-3a^2\ge16t-13t^2>(15/2)\gamma .
+\]
+Here $|a|\le9t/5$, and the quadratic is increasing up to $25/64$.
+For $D=0$, $t=\gamma$ and $|H|\le3/\sqrt u\le\sqrt3$, giving
+$M_4\ge16\gamma-12\gamma^2$.
+
+To transfer this lower bound note that $\|U_m-U_m^\flat\|_{L^2}=o(1)$
+by boundedness and the limiting support. The clipping map is nonexpansive,
+so $\|U_m-P^\flat\|_{L^2}\le\|U_m-P\|_{L^2}+o(1)$.
+Test $U_m=P^\flat+(U_m-P^\flat)$ against $U_m^3$.
+Along a subsequence realizing $\liminf\|P^\flat\|_{L^4}=K$,
+H\"older and Cauchy--Schwarz give
+\[
+ \sqrt{M_4}-K M_4^{1/4}
+ \le 4\left(\sqrt{VD}+\limsup\|P-R\|_{L^2}\right)
+\]
+since the limiting sixth moment of $U_m$ is at most $16M_4$.
+This proves the assertion at $D=0$. Under~\eqref{eq:q2_proxy} the right
+side is at most $(17/16)\sqrt\gamma$. The left side divided by
+$\sqrt\gamma$ exceeds $\sqrt{15/2}-(15/2)^{1/4}>17/16$,
+using $\sqrt2\gamma^{1/4}\le1$ and monotonicity. This is impossible.
+\end{proof}
+
+\begin{corollary}[How many sites must carry the error?]\label{cor:q2_large_sites}
+Under the same assumptions on $A$, if
+$\limsup\Pr(|R|>2)\le\gamma/100$ then
+$\liminf\mathcal D_{\rm bin}>\gamma/64$.
+At $u=7/2$, if $\mathcal D_{\rm bin}\to0$ then for every fixed
+$0<\epsilon<1$,
+\[
+ \liminf\Pr(|R|>23/6-\epsilon)\ge1/64,\qquad
+ \liminf\mathbb E[R^2\1_{\{|R|>23/6-\epsilon\}}]\ge(23/24)\gamma .
+\]
+\end{corollary}
+\begin{proof}
+Use the limiting joint law in the preceding proof for $D\le\gamma/64$.
+Write the two values of $H$ as $s,-1/s$ with $s>0$.
+Then $c/s\le u-2$ and $cs\le6-u$. On the positive cell the conditional
+mean of $Y+u$ is at least $u+c^2/(u-2)=6-t/(u-2)$.
+On the negative cell it is at most $u-c^2/(6-u)=2+t/(6-u)$.
+Call a value $2$ on the positive cell or $6$ on the negative cell a mismatch.
+Its conditional probability $p_j$ in either cell is at most $t/[4(u-2)]$.
+The conditional variance is $16p_j(1-p_j)$, so the total mismatch
+probability is at least $t/16$. On mismatches $|U|=4(1-p_j)\ge4-25/64$.
+The finite mismatch probabilities converge to those of the limiting law
+since the other representation levels have vanishing mass.
+On mismatches with $|R|\le2$ the cost in $|U_m-R|$ is at least
+$103/64-o(1)$. Thus
+\[
+ \liminf\Pr(|R|>2)\ge
+ \gamma\left(\frac9{256}-\frac1{16}(64/103)^2\right)>\gamma/100
+\]
+on this subsequence. At $D=0$, $u=7/2$ one has $t=\gamma=1/4$ and
+$p_j\le1/24$. Mismatches carry a fraction $1-p_j$ of the conditional
+variance when it is positive. Since $\|R-U_m\|_{L^2}\to0$ and $U_m$
+is bounded, the stated probability and energy bounds follow.
+\end{proof}
+
+\begin{corollary}[Two applications of the same test]\label{cor:q2_two_tests}
+At the two-level limit $u=7/2$, let
+$z=1+\varepsilon_\xi/\sqrt{14}+o_{L^2}(1)$ off zero with even
+signs $\varepsilon_\xi$. If
+\[
+ \limsup\mathbb E\left|\frac1{\sqrt m}
+       \sum_{\xi\ne0}\varepsilon_\xi\omega_{A,\xi}^2 e(\xi n/m)\right|^4\le4,
+\]
+then $\liminf\mathcal D_{\rm bin}>1/256$.
+With $|S\triangle A|=o(k)$ for the top set this gives
+$\liminf\mathcal J_{\rm PD}>0.02217$.
+
+Alternatively let $E_m$ be any symmetric set of nonzero frequencies,
+for instance $\{z>\Lambda_m\}$ with $\Lambda_m\to\infty$.
+Suppose the part of $R$ on $E_m$ carries asymptotically at least
+$4095/4096$ of its squared norm and has fourth moment at most
+$4\gamma^2+o(1)$. Then $\liminf\mathcal J_{\rm PD}>\gamma/64$
+independently of $M$. The moment assumption holds if every zero-sum
+quadruple in $E_m$ splits into opposite pairs.
+\end{corollary}
+\begin{proof}
+In the first case take $P$ to be the displayed Fourier sum including
+its normalization, multiplied by $L/\sqrt{14m}$. Its scale tends to
+$1/2=\sqrt\gamma$ and Parseval gives the required mean-square approximation.
+Here the fourth moment condition would suffice even after clipping the
+normalized Fourier sum to $[-8,8]$, since the scale tends to $1/2$.
+The top-set formula gives $\mathcal D_k\to
+2-\sqrt{1+1/\sqrt{14}}-\sqrt{1-1/\sqrt{14}}$ since $\langle z\rangle=1$
+forces the limiting sign proportions to be equal.
+In the second case take the indicated projection itself. Under the pairing
+condition the three pairings bound its fourth moment by $3\|P\|_{L^2}^4$.
+On the indicated growing tail, replacing $(z-1)^2$ by $z^2$ changes the
+relative weight by $o(1)$ uniformly.
+\end{proof}
+
+\begin{proposition}[Restriction on the untwisted tail]\label{prop:q2_unsigned_tail}
+Under the hypotheses on $A$ of Theorem~\ref{thm:q2_binary_regression},
+take any symmetric $E_m\subseteq\{z\ge1\}$ off zero and set
+\[
+ P_0(n)=\frac Lm\sum_{\xi\in E_m}(z_\xi-1)e(\xi n/m).
+\]
+If $\mathbb E P_0^2\to\gamma$ and $\{P_0^4\}$ is uniformly integrable,
+then $u\le7/2$. For prime moduli one must also have
+$\gamma\le19/96$. In particular at $u=7/2$ full escape in primes
+requires failure of this uniform integrability.
+Even without uniform integrability, if $\mathbb E P_0^2\to\gamma$
+and $\mathcal D_{\rm bin}\to0$, then
+$\liminf\mathbb E P_0^4\ge52\gamma^2$.
+\end{proposition}
+\begin{proof}
+Put $\alpha=(k^2-L)/m$. Inverting shows that
+$\delta_A-L\1_{\{0\}}-\alpha$ is the full untwisted sum, of squared
+probability norm tending to $\gamma$. Thus $P_0$ is within $o_{L^2}(1)$
+of this function. Since $e_\delta=O(k)$, clipping off-zero differences
+to $\{3,4\}$ costs $o_{L^2}(1)$, and the remaining value at zero is bounded.
+Consequently $P_0$ converges in law to a centered Bernoulli variable
+of parameter $u-3$. Uniform integrability transfers the third and fourth
+moments. The Fourier coefficients $d_\xi$ in the displayed series are
+nonnegative, hence $0\le\lim\mathbb E P_0^3=(7-2u)\gamma$.
+For primes, Theorem~\ref{thm:fejer_dirac_fourier_ceiling} gives
+$\max d_\xi\le1/4+o(1)$. Keeping just the opposite pairings, with
+their three pairwise overlaps subtracted, gives
+\[
+ \gamma(1-3\gamma)=\lim\mathbb E P_0^4
+ \ge\liminf\big[3(\mathbb E P_0^2)^2-3\sum_\xi d_\xi^4\big]
+ \ge3\gamma^2-3\gamma/16 .
+\]
+This proves the bound. For the last assertion twist each coefficient
+$d_\xi$ by $\omega_{A,\xi}^2$ to obtain $P$. By Parseval the omitted
+part of $R$ has squared norm $o(1)$. Expanding over zero-sum quadruples
+and using the triangle inequality gives $\mathbb E P_0^4\ge\mathbb E P^4$.
+Apply Theorem~\ref{thm:q2_binary_regression}. In particular the fourth
+moment can be large despite the mean-square approximation.
+\end{proof}
+
+These tests use the indicator and representation bounds. The Paley roots
+and the Hankel models at $401$ do not supply the limiting quadratic
+equation for the same indicator. Exact binary loss alone gives no such
+equation. The Baer, twin-prime and projective families are subject to
+the same explicit hypotheses, including the interior limit for the moment
+test. No conclusion here excludes an endpoint or the Double Singer value.
+The run and progression bounds of Theorem~\ref{thm:anti_structure_delocalization}
+do not enter the moment transfer. Neither the required tail fraction nor
+the fourth moment control follows here from those bounds. The argument
+gives no unconditional floor for $\mathcal D_k$.
+
+\subsection{Simultaneous folding and equality in the quadratic budget}
+\label{subsec:locked_budget}
+
+Throughout this subsection $F$ is real, $B_2(n)=F(n/2)$,
+$r=F*F$, $\delta_F=F*\check F$ with $\check F(n)=F(-n)$,
+$q=(r-2)(r-6)$ and $G=q(q+4)$. Use counting norms and write
+\[
+ I=\sum_n G(n)B_2(n)
+ =\frac1m\sum_\xi\widehat G(\xi)\overline{\widehat F(2\xi)}.
+\]
+When $\sum B_2^2=k$, the equality in~\eqref{eq:q2_folded_slack} is
+\begin{equation}\label{eq:locked_expanded}
+ \sum q^2+4e_\delta+\frac1{48}\sum G^2-\frac{15}8 I
+ =\frac{493}{16}k-48.
+\end{equation}
+
+\begin{proposition}[Exact equality on the real torus]\label{prop:locked_budget}
+For both amplitude choices of Proposition~\ref{prop:q2_cap_torus} on
+each of its four primes, there exist phases with $1<r<7$,
+$S_{2\xi}=\mu$, \eqref{eq:locked_expanded} and
+$\mathcal D_{\rm bin}<0.063$. The doubled signal is given by
+$\widehat{B_2}(\xi)=\widehat F(2\xi)$ at every frequency.
+A ninth example at $1153$ in variant II has $kS_{2\xi}=228$
+in place of $k\mu$, with $\mathcal D_{\rm bin}<0.082$ and
+$\sum F^2(F-1)^2<0.474k$.
+\end{proposition}
+\begin{proof}
+The table gives floors. The columns after the binary loss use
+$U_-=-\min F$, $U_+=\max F$, $J=|I-\sum G|/k$ and
+$D_F=\sum F^2(F-1)^2/k$. Variant I has $\tau=1/\sqrt{14}$,
+and II has $\tau=\sqrt p/(2L)$ and $D_2=0$.
+\[
+\begin{array}{rrc|r|rrrrr}
+p&k&&10^6\mathcal D_{\rm bin}&10^3U_-&10^3U_+&
+10^3 I/k&10^3 J&10^3 D_F\\ \hline
+233&29&\mathrm{I}&57305&720&983&2379&314&623\\
+233&29&\mathrm{II}&62992&653&1364&11518&219&546\\
+673&49&\mathrm{I}&52387&699&1132&12478&791&656\\
+673&49&\mathrm{II}&55421&571&930&14274&2840&674\\
+881&56&\mathrm{I}&48385&467&1552&17410&1958&597\\
+881&56&\mathrm{II}&52889&832&1240&17912&3005&686\\
+1153&64&\mathrm{I}&60294&579&1076&16624&4209&699\\
+1153&64&\mathrm{II}&56084&577&1231&18746&2864&646\\ \hline
+1153&64&\mathrm{II}^*&81135&514&1133&10712&2248&473
+\end{array}
+\]
+For each row \path{locked_budget.json} specifies the angles $t_i$
+of $\omega_i^2$ in units of $10^{-13}$ radians, with two one-based
+pivots. Keep $\omega_i=\exp(it_i/2)$ for $1\le i\le(p-1)/2$,
+use conjugate extension and put $\widehat F(0)=k$,
+$\widehat F(i)=\sqrt{Lz_i}\omega_i$ for $z_i=1+\tau\chi(i)$.
+Thus $\sum F=\sum F^2=\sum B_2^2=k$ by Parseval.
+The actual signed value $(p-1)(L^2\tau^2/p-1/4)$ enters as $e_\delta$.
+In particular variant I has $e_\delta<0$ and variant II has $e_\delta=0$.
+
+Vary the two pivot angles by $v\in[-a,a]^2$, $a=10^{-9}$.
+Define the two residuals
+\[
+ Y(v)=\left(\sum rB_2-b,\quad
+ \sum q^2+4e_\delta+\frac1{48}\sum (G-45B_2)^2-73k+48\right)
+\]
+with $b=k\mu$ except for the starred row where $b=228$.
+The verifier encloses $Y(0)$ by the integer sums of
+Proposition~\ref{prop:q2_cap_torus}. For a pivot $i$, the derivatives are
+\begin{align*}
+ \partial_i r(n)&=-\frac{2Lz_i}{p}\sin(t_i+2\pi in/p),\\
+ \partial_i B_2(n)&=-\frac{\sqrt{Lz_i}}p
+       \sin(t_i/2+2\pi i[n/2]_p/p).
+\end{align*}
+Here $i$ is the frequency index and $[n/2]_p$ is the residue modulo $p$.
+The product rule gives an interval matrix $\mathcal M$ enclosing $Y'$
+on the square. Take $C$ to be the inverse of the matrix of its left
+endpoints, checked nonsingular. For each row index $j$ the verifier gives
+\[
+ |(CY(0))_j|+a\sum_l|(\mathrm{Id}-C\mathcal M)_{jl}|<a/2.
+\]
+Thus $v\mapsto v-CY(v)$ maps the square into itself and contracts in
+the maximum norm. Its fixed point solves both equations exactly.
+Interval bounds on the entire square give the table, including the
+loss obtained by sorting endpoints for all cardinalities. The examples
+give upper bounds on the infima. They make no claim of global optimality.
+\end{proof}
+
+\begin{remark}[Omitting the signed correction in variant I]
+Since $4e_\delta<0$ here, the equality including this term and the
+upper bound omitting it cannot hold simultaneously.
+The last four vectors in \path{locked_budget.json} address the stricter
+inequality separately, one for each prime in increasing order.
+With $b=k\mu$ and $4e_\delta$ omitted from $Y_2$, the same square test
+certifies $1<r<7$, $S_{2\xi}=\mu$, $\mathcal D_{\rm bin}<0.063$ and
+$\sum q^2+\sum(G-45B_2)^2/48=73k-48$. Thus these four vectors
+also satisfy the corrected upper bound, with strict slack.
+\end{remark}
+
+\begin{proposition}[The box test]\label{prop:locked_box}
+Adding $0\le F\le1$ makes all nine systems infeasible, even if the
+scalar folding equation and the quadratic budget are both dropped.
+\end{proposition}
+\begin{proof}
+Since $\sum F(1-F)=0$, the box forces an indicator.
+With scalar folding at the mean this already contradicts $p\nmid k^3$.
+Independently of folding, in variant I the off-zero differences
+$7/2\pm L/\sqrt{14p}$ are strictly between $3$ and $4$.
+In variant II use Theorem~\ref{thm:unified_12_spectrum_100M}.
+For $p=673,881,1153$ respectively, the norms $1902,2536,3372$
+have prime divisors $2,317,3$ of odd valuation and orders $48,220,576$.
+For $p=233$ the norm is $592=2^4\cdot37$ and both orders are $29$.
+The multiplier forces a translate of the $29$-set to be a single
+multiplicative coset of $\langle2\rangle$, whose maximum off-zero
+difference count is $5$. These are exact spectrum tests. The argument
+does not classify approximate two-level spectra.
+\end{proof}
+
+\begin{theorem}[Two local squares of total degree at most sixteen]
+\label{thm:locked_two_squares}
+For a real $F$ on any odd cyclic group, set
+\[
+ D=G-(6q+15)B_2,\qquad V=(r-4)q(1-B_2).
+\]
+For $1\le r\le7$ there is a pointwise estimate
+\begin{equation}\label{eq:locked_distance}
+ D^2+V^2\ \ge\ 3\min(B_2^2,(1-B_2)^2).
+\end{equation}
+Moreover $\sum(D^2+V^2)=0$ is equivalent to $F$ being an indicator
+with $1\le r\le7$, even without first imposing the range.
+All nine rows above have $\sum(D^2+V^2)>300k$.
+\end{theorem}
+\begin{proof}
+The identity $D-(r-4)V=B_2(q-5)(q+3)$ gives
+\[
+ D^2+V^2\ge\frac{(q-5)^2(q+3)^2}{q+5}B_2^2,\qquad
+ V^2=q^2(q+4)(1-B_2)^2.
+\]
+For $q\in[-7/2,-1]\cup[1,5]$ the second coefficient is at least
+three, by the derivative $q(3q+8)$. On $[-4,-7/2]$ the first
+coefficient is at least $(17/2)^2/(4\cdot3/2)$, and on $[-1,1]$
+it is at least $64/6$. This proves~\eqref{eq:locked_distance}.
+If $V=D=0$ and $B_2\ne1$, then $r\in\{2,4,6\}$, whence $G=0$
+and $6q+15\ne0$, forcing $B_2=0$. If $B_2=1$ then $q=5$ or $-3$,
+so $r\in\{1,3,5,7\}$. Conversely indicator parity gives both equations
+on the seven levels. Since $r$ is quadratic in $F$, the degrees of
+$D,V$ are at most eight and seven. The final numerical claim is
+checked on the same interval squares.
+\end{proof}
+
+For an indicator the inner product in~\eqref{eq:locked_expanded}
+is itself fixed by the level counts. More precisely,
+\begin{equation}\label{eq:locked_moments}
+ I=\sum G=45k-48|S_3\cup S_5|=\sum q^2-28k+48+4e_\delta,\qquad
+ \sum G^2=42\sum G+135k .
+\end{equation}
+Both tests hold on the ten witnesses with zero residual, including
+$I=-18$ on the first $133$ witness. In the real models Parseval
+still gives $\sum q=-7k+12+e_\delta$ by expanding $\sum r^2=\sum\delta_F^2$.
+Consequently \eqref{eq:locked_expanded} only forces
+$\sum G^2-42\sum G-135k=90(I-\sum G)$.
+The two defects cancel in the scalar equation and are separately
+nonzero on every row. In particular, the obstruction persists at $673$
+in variant II with $\max F<1$.
+
+The two local squares do not by themselves charge the limiting
+disagreement sites of Corollary~\ref{cor:q2_large_sites}.
+At $r=2,6$ and $B_2=0$ both vanish regardless of the cell of $H$.
+In fact, on the $O(k)$ sites where $r_A\notin\{2,6\}$ the energy
+of $R$ divided by $m$ is $o(1)$ whenever $\mathcal D_{\rm bin}\to0$
+in the interior. This follows from the bounded approximants $U_m$
+of Theorem~\ref{thm:q2_binary_regression} and $\|R-U_m\|_{L^2}=o(1)$.
+Any further exclusion from these identities must use additional coupling
+across sites. No asymptotic indicator example follows from the table.
+
+\subsection{A peak bound without uniform integrability}
+\label{subsec:peak_recursion}
+
+\begin{theorem}[Convolution of signed spectral deviations]\label{thm:peak_recursion}
+Assume $m$ odd, $1\le r_A\le7$, and $\mu\to u\in(3,4)$.
+Write $\alpha=(k^2-L)/m$, $\lambda=7-2\alpha$ and
+$\epsilon=\langle(a-1)^2\rangle$. Define Fourier series coefficients
+$d_0'=0$, $d_\xi'=(L/m)(z_\xi-1)$ for $\xi\ne0$.
+Then for $\xi\ne0$,
+\begin{equation}\label{eq:peak_recursion}
+ \sum_{\substack{\eta\\ d'_\eta,d'_{\xi-\eta}>0}} d'_\eta d'_{\xi-\eta}
+ \le \lambda d'_\xi+\frac{4fL^2}m\epsilon+
+ \frac{e_\delta+|(\alpha-3)(\alpha-4)|}{m}.
+\end{equation}
+Suppose $\mathbb E P_0^2\to\gamma$ for a growing tail
+$E_m=\{z>\Lambda_m\}$, $\Lambda_m\to\infty$, as in
+Proposition~\ref{prop:q2_unsigned_tail}. Without any fourth moment
+assumption, for frequencies $\xi_m$ of order tending to infinity,
+\[
+ \limsup\frac{|\widehat{\1_A}(\xi_m)|^2}{m}
+ \le \frac{(7-2u)_+}{4}.
+\]
+For $u\ge7/2$ the bound zero holds uniformly over all nonzero
+frequencies. In particular full escape there cannot occur on a bounded
+number of frequencies. At $u=2\sqrt3$ the high-order bound is
+$(7-4\sqrt3)/4<0.018$.
+\end{theorem}
+\begin{proof}
+The Fourier series with coefficients $d'$ is
+$g=\delta_A-L\1_{\{0\}}-\alpha$, with $g(0)=0$.
+The function $g^2-\lambda g+(\alpha-3)(\alpha-4)$ equals $D_2$ off
+zero and the constant term of this polynomial at zero. Therefore
+$|(d'*d')_\xi-\lambda d'_\xi|\le
+(e_\delta+|(\alpha-3)(\alpha-4)|)/m$ for $\xi\ne0$.
+For all real $s,t$,
+\[
+ (s^2-1)(t^2-1)+2(s-1)^2+2(t-1)^2=(s+t-2)^2+(st-1)^2 .
+\]
+Set $a_0=1$ for this calculation only. Summing over the negative
+products with $s=a_\eta,t=a_{\xi-\eta}$ bounds their total absolute
+value by $4fL^2\epsilon/m$. Discard the remaining nonnegative products
+except those displayed in~\eqref{eq:peak_recursion}.
+
+On full escape the complementary squared norm $\sum_{\xi\notin E_m}
+(d'_\xi)^2$ tends to zero. On the complement use $(a-1)^2\le(z-1)^2$,
+and on the tail use $(a-1)^2\le z^2/\Lambda_m$ eventually.
+Thus $\epsilon\to0$. The final term of~\eqref{eq:peak_recursion}
+is $O(1/k)$. Also $d'_\xi\ge-L/m$ and the coefficients are bounded.
+For $u\ge7/2$ use $\xi=2\eta\ne0$ to bound $(d'_\eta)_+^2$ by $o(1)$.
+
+For $u<7/2$ pass to a subsequence on which
+$d'_{j\xi_m}\to b_j$ for each positive integer $j$, realizing the
+limsup at $j=1$. All $b_j$ are nonnegative and bounded.
+The growing order ensures the distinct terms $i\xi_m$,
+$1\le i<j$, can be retained for each fixed $j$. Hence
+\[
+ (7-2u)b_j\ge\sum_{i=1}^{j-1}b_i b_{j-i}.
+\]
+For $0<t<1$ let $H(t)=\sum_{j\ge1}b_j t^j$.
+Then $(7-2u)(H(t)-b_1t)\ge H(t)^2$.
+Completing the square and letting $t\uparrow1$ gives the result.
+\end{proof}
+
+\begin{corollary}[Power gains with the top set fixed]\label{cor:locked_power}
+For the same bases, without assuming full escape, the following bounds
+hold for $\epsilon$ and also with $\epsilon$ replaced by
+$(\sqrt x+\sqrt{2d})^2$, where $d=(k-|A\cap S|)/B$ as in
+Section~\ref{subsec:mixed_integer}.
+\begin{align*}
+ \alpha=7/2+O(1/k)&\quad\Longrightarrow\quad
+ \liminf m^{1/3}\epsilon\ \ge\ (1/28)^{2/3},\\
+ u>7/2&\quad\Longrightarrow\quad
+ \liminf m^{1/4}\epsilon\ \ge\
+ \sqrt{\frac{(2u-7)v(u)}{4\sqrt u}} .
+\end{align*}
+For $S=A$ a top optimizer these bounds hold directly for
+$\mathcal D_k$. The first also holds if $d=o(m^{-1/3})$, and the
+second if $d=o(m^{-1/4})$, for the respective regimes.
+\end{corollary}
+\begin{proof}
+By the difference identity $w=\langle(z-1)^2\rangle\to v(u)>0$,
+and $w\le(\sqrt M+1)^2\epsilon$. It suffices to work on a subsequence
+with the scaled loss bounded, so $M\to\infty$.
+At the central density apply~\eqref{eq:peak_recursion} at twice a
+maximizer, using $|\lambda|=O(1/k)$ and $|d'_\xi|=O(1)$.
+After multiplication by $m/L^2$ this gives
+\[
+ (M-1)^2/m\le4f\epsilon+O(1/k).
+\]
+Thus $w^2\le(1+o(1))m\epsilon^2(4f\epsilon+O(1/k))$,
+and $m\epsilon^2/k=o(1)$. Use $v(7/2)=1/14$.
+For $u>7/2$, apply the same estimate at a maximizer itself,
+retaining only nonnegativity of the left side. Then
+\[
+ (2\alpha-7)(M-1)\le4fL\epsilon+O(1).
+\]
+Multiply by $\epsilon$ and use $L/\sqrt m\to\sqrt u$.
+Finally $\langle|a-s|^2\rangle=2d$ gives
+$\sqrt\epsilon\le\sqrt x+\sqrt{2d}$, and the top-set conversion
+is $\mathcal D_k=(1-\sqrt f)^2+\sqrt f\,x$.
+\end{proof}
+
+These estimates leave open escape spread over an increasing number
+of frequencies with vanishing individual weights at $u=7/2$.
+The scalar budget bounds $G$ in counting norm on the representation
+side. It does not supply a fourth moment transfer to the untwisted
+projection in this proof. The power gains concern the indicated
+densities and top-set errors. An unconditional constant bound remains open.
+No step uses primality to exclude a composite family outside its
+hypotheses. The Paley and $401$ phase models without the same indicator
+cannot be substituted for $A$ in the difference equation.
+
+\subsection{Distributed tails and a Gram matrix on the generating set}
+\label{subsec:e16_gram}
+
+Here $\epsilon=\langle(a-1)^2\rangle$ as in
+Theorem~\ref{thm:peak_recursion}, $x=\langle|s-1|^2\rangle$ and
+$d=|A\setminus S|/B$ for $B=fL$. Probability norms are used on the group.
+The next estimate charges many frequencies simultaneously.
+
+\begin{lemma}[Off-diagonal Gram estimate]\label{lem:gram_off}
+For real even weights $b_\xi\ge0$, $b_0=0$, let
+$P(n)=\sum b_\xi e(\xi n/m)$, $K=P(0)$, $b_*=\max b_\xi$,
+$g=\delta_A-L\1_{\{0\}}-\alpha$ and $T=\sum b_\xi|\widehat{\1_A}(\xi)|^2/k^2$.
+Then
+\begin{align}
+ \mu T&=\mathbb E gP+LK/m,\notag\\
+ (T-b_*)_+^2
+ &\le \frac{L}{k^2}(K^2-\mathbb E P^2)
+               +\frac1\mu\mathbb E gP^2 . \label{eq:gram_off}
+\end{align}
+\end{lemma}
+\begin{proof}
+Take columns $\sqrt{b_\xi/k}\,(e(\xi a/m))_{a\in A}$ of a matrix $X$.
+The constant unit vector on $A$ has Rayleigh quotient $T$ for $XX^*$,
+whose $(a,a')$ entry is $P(a-a')/k$. This gives the first formula.
+The diagonal of $X^*X$ is $b$. Its off-diagonal part has operator norm
+at least $(T-b_*)_+$. Its squared Frobenius norm is
+\[
+ \|XX^*\|_{\rm F}^2-\sum b_\xi^2
+ =\frac1\mu\mathbb E\delta_A P^2-\mathbb E P^2.
+\]
+Substitute $\alpha=\mu-L/m$ to obtain~\eqref{eq:gram_off}.
+\end{proof}
+
+\begin{theorem}[A quarter-power bound under distributed escape]
+\label{thm:gram_quarter}
+Let $m$ tend to infinity through odd moduli, $1\le r_A\le7$, and
+$\mu\to7/2$. For a top optimizer $S$ the following hold.
+\begin{enumerate}
+\item If $d\to0$, then
+\[
+ \liminf\sqrt{k}\,\mathcal D_k\ge1/14,\qquad
+ \liminf m^{1/4}\mathcal D_k\ge \frac{1}{14(7/2)^{1/4}} .
+\]
+The same conclusion holds under full escape
+$\langle z^2\1_{z>\Lambda_m}\rangle\to1/14$ with $\Lambda_m\to\infty$,
+without an assumption on $S$.
+\item Even if $\limsup d\le10^{-5}$, one has
+$\liminf\sqrt{k}\,\mathcal D_k>10^{-3}$.
+\item Unconditionally $\liminf\sqrt{k}\,\epsilon\ge1/14$.
+\end{enumerate}
+Neither a rate for $\mu\to7/2$ nor a higher moment hypothesis is needed.
+Corollary~\ref{cor:gram_unconditional} below removes the condition on
+$d$ in the first bound.
+\end{theorem}
+\begin{proof}
+In (i) and (ii) take a subsequence with $\sqrt k\,x\to c<\infty$.
+Select the weights
+\[
+ b_\xi=\frac Lm\min\{(a_\xi-1)^2,|s_\xi-1|^2\}\quad(\xi\ne0).
+\]
+They satisfy $K\le Bx$, $\|P\|_\infty\le K$ and
+$\|P\|_2\le\|g\|_2\to1/2$ since $(a-1)^2\le|a^2-1|$.
+For $a\le1$ the absolute difference between $a^2-1$ and the minimum
+is at most $2|a-1|$. For $a>1$ the truncation of $(a-1)^2$
+costs at most $2a|a-s|$ by the reverse triangle inequality.
+Consequently, with $H=\langle a^2|a-s|^2\rangle$,
+\begin{equation}\label{eq:gram_transfer}
+ \|g-P\|_2\le\sqrt{fL^2/m}\,(2\sqrt\epsilon+2\sqrt H),\qquad
+ \sqrt\epsilon\le\sqrt x+\sqrt{2d}.
+\end{equation}
+The proof of Theorem~\ref{thm:mixed_stable} gives $H\le14d$ eventually.
+At twice a maximizer of $d'_\xi$ in Theorem~\ref{thm:peak_recursion},
+$\lambda=o(1)$ and $d'_\xi=O(1)$ uniformly, so
+\[
+ b_*\le L/m+\sqrt{4fL^2\epsilon/m+o(1)} .
+\]
+
+Let $h$ take values $\pm1/2$ by clipping the off-zero integer
+differences to $\{3,4\}$ and subtracting $7/2$. Choose either sign at zero.
+Then $\mathbb E h=o(1)$ and
+\[
+ g=h+(7/2-\alpha)+e,\qquad
+ \|e\|_2^2\le(e_\delta+O(1))/m\le (12\mu+o(1))/k .
+\]
+The term $7/2-\alpha$ is kept separate to allow arbitrarily slow convergence.
+Since $h^2=1/4$ and $\mathbb E P=0$,
+\[
+ \mathbb E hP^2=\mathbb E h(P-h)^2-\tfrac14\mathbb E h,\qquad
+ \|P^2\|_2\le K\|P-h\|_2+\tfrac12\|P\|_2 .
+\]
+Thus if $R_0=\limsup\|P-g\|_2$, we have
+\begin{align*}
+ \liminf T&\ge (1/4-R_0/2)/(7/2),\\
+ \limsup \mathbb E gP^2&\le R_0^2/2+\sqrt{42}\,cR_0 .
+\end{align*}
+In (i) we have $R_0=0$, $b_*=o(1)$. The first term on the right of
+\eqref{eq:gram_off} has limsup at most $c^2$. Hence $c\ge1/14$.
+For full escape, the complementary mean of $(z-1)^2$ tends to zero
+by $w\to1/14$ and the growing cutoff. Hence $\epsilon\to0$,
+using $(a-1)^2\le z^2/\Lambda_m$ on the tail.
+Now $\sqrt{2d}\le\sqrt\epsilon+\sqrt x$ gives the required $d\to0$
+on the subsequence under consideration.
+
+For (ii), if $c\le10^{-3}$, \eqref{eq:gram_transfer} gives
+$R_0<0.062$ and $\limsup b_*<0.017$. Then $\liminf(T-b_*)>0.045$.
+Even the coarser bound $\|P^2\|_2\le K\|P\|_2$ makes the limsup
+of the right side of~\eqref{eq:gram_off} at most
+\[
+ 10^{-6}+\frac{0.062^2/2+\sqrt{42}/2000}{7/2}<0.0015<0.045^2 .
+\]
+This is impossible. Use $\mathcal D_k=(1-\sqrt f)^2+\sqrt f\,x$
+and $k/\sqrt m\to\sqrt{7/2}$. Finally the proof for $d=0$ works for
+the choice $S=A$ whether optimal or not, in which case $x=\epsilon$.
+This gives (iii).
+\end{proof}
+
+The theorem allows a growing number of individually small peaks.
+For partial escape with a positive body variance, $d$ need not tend
+to zero by the argument above. In particular (iii) alone does not
+bound the optimized loss from below.
+
+\subsection{Direct minimization of the local squares and the positivity test}
+\label{subsec:direct_e16}
+
+\begin{computation}[Feasible values of the local objective]
+We used $E_{16}=\sum(D^2+V^2)/k$ itself as the search objective,
+penalizing violations of the loss cutoff and range and correcting the
+scalar folding equation. Here $B_2(n)=F(n/2)$ throughout.
+Each entry is the floor of a certified feasible value, so adding one
+gives a strict upper bound on the infimum. The columns refer to variants
+I and II of Proposition~\ref{prop:locked_budget}. Both have $1<r<7$
+and $S_{2\xi}=\mu$ in this table. No separate scalar budget is imposed.
+\[
+\begin{array}{rr|rr|rr}
+ & &\multicolumn{2}{c|}{\mathcal D_{\rm bin}<0.060}&
+ \multicolumn{2}{c}{\mathcal D_{\rm bin}<0.117}\\
+ p&k&\mathrm{I}&\mathrm{II}&\mathrm{I}&\mathrm{II}\\ \hline
+233&29&204&246&68&81\\
+673&49&219&218&96&92\\
+881&56&214&209&113&106\\
+1153&64&241&260&116&124\\
+1993&84&1178&1224&195&206
+\end{array}
+\]
+The file \path{e16_angles.json} uses the one-pivot test of
+Proposition~\ref{prop:q2_cap_torus}, with units $10^{-13}$ radians
+and a radius of $5000$ units. All range, loss and energy checks hold
+on the full interval. All twenty examples have a negative entry of $F$.
+The scale of these local values supplies no lower bound on the minima,
+even for a single prime.
+
+Separately we minimized binary loss with penalties on the negative part
+of $F$ and the violations of $1\le r\le7$. We ran each variant at each
+prime with and without the corrected scalar upper budget. There was
+no upper box constraint and no scalar folding target in this positivity
+test. None of the three starts per case returned a feasible point.
+This is an exploratory outcome only. In particular no threshold for the
+positive cone follows from the optimizer.
+\end{computation}
+
+\begin{proposition}[Transfer to a rounded set]\label{prop:e16_round}
+Suppose $\sum F=\sum F^2=k$ and $1\le r\le7$.
+Let $A'=\{F\ge1/2\}$, $J=\1_{A'}$ and $t=\|F-J\|_2$ in counting norm.
+Then $t^2\le kE_{16}/3$ and
+\[
+ \max\{\|r-r_{A'}\|_\infty,\|\delta_F-\delta_{A'}\|_\infty\}
+ \le (2\sqrt k+t)t .
+\]
+For both amplitude variants at the five primes of the table,
+$E_{16}>3/(25k^2)$, irrespective of the loss or folding target.
+
+If additionally $F\ge0$ and $\delta_F(h)\le4$ off zero, then
+\begin{equation}\label{eq:e16_pos_transfer}
+ \max\{\|r-r_{A'}\|_2^2,\|\delta_F-\delta_{A'}\|_2^2\}
+ \le 435 k^2 E_{16}.
+\end{equation}
+In particular, for these spectra, $E_{16}\to0$ with positivity
+forces the integer sums and differences of the same rounded set to
+be close in mean square to the real ones.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{thm:locked_two_squares} gives the distance bound.
+Expand each convolution difference and use Cauchy--Schwarz with
+$\|J\|_2\le\sqrt k+t$.
+If $E_{16}\le3/(25k^2)$, the uniform bound is at most
+$2/5+1/(25k)<0.41$. Thus $|A'|=k$ and $1\le r_{A'}\le7$ by integrality.
+Both variants have off-zero differences
+$7/2\pm L\tau/\sqrt p$ with $0.41<L\tau/\sqrt p\le1/2$ at these primes.
+Consequently $\delta_{A'}=3+\1_{QR}$ off zero. The four exclusions in
+Proposition~\ref{prop:locked_box} apply, and for $1993$ the norm is
+$5982$ with $2$ of valuation one and order $996$.
+This last step uses the exact finite prime parameters.
+
+For the positive cone one has $J\le2F$ and $|A'|\le2k$.
+Writing $Z=F-J$, we obtain
+\[
+ \|Z\|_1\le |k-|A'||+2\sum_{A'}|Z|
+ \le (1+3\sqrt2)\sqrt k\,t\le6\sqrt k\,t .
+\]
+The first inequality uses nonnegativity off $A'$, and the next uses
+$|k-|A'||\le\|F+J\|_2t$.
+For $U=F+J$ we have $0\le\delta_U\le9\delta_F$. Hence
+$\|Z*U\|_2^2\le9kt^2+36\|Z\|_1^2$. This treats sums. For differences
+use $||\widehat F|^2-|\widehat J|^2|\le|\widehat Z|\,|\widehat U|$
+and Parseval. This proves~\eqref{eq:e16_pos_transfer}.
+\end{proof}
+
+The transfer alone permits a vanishing fraction of erroneous sites.
+It neither gives a uniform positive lower bound for $E_{16}$ nor
+excludes the two-cell disagreements in Corollary~\ref{cor:q2_large_sites}.
+Those disagreements can occur at the even representation levels.
+The Gram estimate uses the actual indicator and the interior difference
+budget. It imposes no new restriction on the Baer, twin-prime or
+projective examples merely from positivity. The Paley and $401$ phase
+models do not supply the same indicator and the Double Singer value
+is compatible with a decaying lower bound.
+
+\subsection{Removing the top-set assumption by two exchange blocks}
+\label{subsec:exchange}
+
+\begin{theorem}[Vanishing loss forces vanishing exchange]\label{thm:exchange}
+Let $m$ tend to infinity through odd moduli, $1\le r_A\le7$ and
+$\mu\to U\in[3,4]$. For any $k$-sets $S$ with $x\to0$ one has
+$d\to0$. In particular this applies to every optimizer if
+$\mathcal D_k\to0$.
+\end{theorem}
+\begin{proof}
+Pass to a subsequence on which $d$ converges to $d_0$.
+Write $V=A\setminus S$, $W=S\setminus A$, $\ell=|V|=|W|$,
+and use $a,s,B,N$ of Section~\ref{subsec:mixed_integer}. The identity
+$\langle|a-s|^2\rangle=2d$ gives $\langle(a-1)^2\rangle\to2d_0$.
+Thus
+\[
+ 2d_0\le\lim\langle(a^2-1)^2\rangle=v(U)
+ =7-U-12/U\le 7-4\sqrt3<0.072 .
+\]
+Suppose $d_0>0$. Fix $t=1/10$ and set
+\[
+ y=(a-1)/t,\quad
+ u+iv=\frac{\widehat{\1_V}\overline{\omega_A}}{t\sqrt L},\quad
+ p+iq=\frac{\widehat{\1_W}\overline{\omega_A}}{t\sqrt L},\quad
+ H=u^2+v^2,\quad J=p^2+q^2 .
+\]
+Here $u,v,p,q$ are local real coordinates. In particular
+$p-u+y+ i(q-v)=(s-1)/t\to0$ in mean square.
+With $\nu=d_0/t^2$ and $\beta=d_0\nu$, Parseval gives, componentwise,
+\[
+ \langle M\rangle\longrightarrow (1,-d_0/t,0,2\nu,\nu,\nu)=:M_0,
+ \qquad M=(1,y,u,y^2,H,yu).
+\]
+Indeed $\langle H\rangle=\ell/(t^2B)$,
+$\langle au\rangle\to d_0/t$ since $V\subset A$, and
+$\langle\operatorname{Re}(s(u-iv))\rangle=-k\ell/(mtB)\to0$
+since $S\cap V=\varnothing$.
+
+\smallskip\noindent\textit{Counting errors.}
+Here use counting norms unless a probability norm is specified.
+Clipping $\delta_A$ off zero to $[3,4]$ costs $O(\sqrt k)$
+in $\ell^2$ by $e_\delta\le12k$. Clipping $r_A$ to $[2,6]$
+also costs $O(\sqrt k)$ by parity. We may pair either error with the
+sum or difference counts of any two sets among $A,V,W$ at cost
+$o(k^2)$. To see the point for $W$, expand $|s|^2$ around $1$ to write
+\[
+ \delta_S=L\1_{\{0\}}+\alpha+P_s+E_s,\qquad
+ P_s(n)=\frac Lm\sum_{\xi\ne0}|s_\xi-1|^2 e(\xi n/m).
+\]
+The probability $L^2$ norm of $E_s$ is at most
+$2\sqrt{Nx/m}=o(1)$. Since $\delta_S\ge0$ has mean $\mu$,
+$\mathbb E|P_s|=O(1)$, while $\|P_s\|_\infty\le Bx=o(k)$.
+Thus $\mathbb E P_s^2=o(k)$ and
+$\|\delta_W\|_2\le\|\delta_S\|_2=o(k^{3/2})$.
+For $A,V$ we have $O(k)$ instead. The squared norm of any mixed
+count is the inner product of the two autocorrelations. This proves
+the assertion by Cauchy--Schwarz, with no fourth moment assumption on $s$.
+
+\smallskip\noindent\textit{The ten signed moments.}
+Define $R=up+vq$ and the vector
+\begin{align*}
+ P={}\big(&-a^2H,-a^2(u^2-v^2),-a^2J,a^2(p^2-q^2),
+ -a^2 R,a^2(up-vq),\\
+ &-a^3u,-H^2,-HJ,aHu-tH^2\big).
+\end{align*}
+Then componentwise
+\begin{equation}\label{eq:exchange_vector}
+ \liminf\langle P\rangle\ge
+ P_0=\big(-\nu-\beta,-3\beta,-\nu-\beta,-2\beta,-\beta,
+ -2\beta,-2d_0/t,-5\nu^2,-5\nu^2,-0.144\beta/t\big).
+\end{equation}
+Here are the normalizations. For $X,Y$ from $V,W$, write $h_X$ for
+the corresponding complex coordinate. Then
+\begin{align*}
+ Nt^2\langle a^2\operatorname{Re}(h_X\overline{h_Y})\rangle
+ &=\sum_{i\in X,j\in Y}(\delta_A(i-j)-\mu),\\
+ Nt^2\langle a^2\operatorname{Re}(h_X h_Y)\rangle
+ &=\sum_{i\in X,j\in Y}(r_A(i+j)-\mu).
+\end{align*}
+For differences the diagonal contributes $(k-\mu)|X\cap Y|$.
+Off zero the centered upper bound is $1+o(1)$ after clipping.
+For sums the corresponding bounds are $-2-o(1),3+o(1)$.
+Likewise $Nt\langle a^3u\rangle$ is the centered difference sum
+on $A\times V$, at most $2k\ell+o(k^2)$.
+For $X=V,W$,
+\[
+ Nt^4\langle H|h_X|^2\rangle
+ =\sum_n\delta_V(n)\delta_X(n)-\ell^4/m\le5\ell^2+o(k^2)
+\]
+by keeping the diagonal $\ell^2$ and using $\delta_V\le\delta_A$
+elsewhere. Finally $Nt^3\langle aHu-tH^2\rangle$ equals
+\[
+ \sum_n\delta_V(n)(\1_{A\cap S}*\1_{-V})(n)-(k-\ell)\ell^3/m.
+\]
+The sum is nonnegative. Since $Ud_0<0.144$ and $N\sim k^2$,
+this proves the last entry. This is where the common block enters.
+
+\smallskip\noindent\textit{Small exchanges.}
+Put $b=v-q$ so $\langle b^2\rangle=o(1)$. The same difference-minus-sum
+formulas give
+\[
+ \liminf\langle a^2vb\rangle\ge(1-5d_0)\nu/2,\qquad
+ \limsup\langle a^2b^2\rangle\le(1+5d_0)\nu .
+\]
+Indeed twice the first form uses $V\times V$ minus $V\times W$
+with kernel $\delta_A(i-j)-r_A(i+j)$ in $[-3,2]$ off the
+diagonal after clipping. Twice the second uses both square blocks
+minus twice the cross block. On $a\le C$ the first form tends to zero
+for each fixed $C>1$. On $a>C$, Cauchy--Schwarz applies with the
+second form and $\langle a^2 H\1_{a>C}\rangle$. The latter has limsup
+at most
+\[
+ (1+d_0)\nu-\nu+2t\sqrt{2\nu\cdot5\nu^2}+O(C^{-2}),
+\]
+since $a^2\ge1+2ty$ and $\langle H\1_{a>C}\rangle=O(C^{-2})$
+by the bounds for $H^2,a^4$. Letting $C\to\infty$ gives
+\[
+ (1-5d_0)^2\le4(1+5d_0)(d_0+2\sqrt{10d_0}),
+\]
+false throughout $0<d_0\le1/1000$ by comparison at the right endpoint.
+
+\smallskip\noindent\textit{Two rational certificates for the remaining exchanges.}
+The file \path{gram_exchange.json} supplies one row per interval below.
+Each row consists of its two endpoints in thousandths and a list of
+integers to be divided by $10^{15}$. Read the latter in order as
+$e\in\R^6$, $c\in\R^{10}_{\ge0}$ and four symmetric matrices
+$Q_i$ (upper triangles, column by column). Put $[X]_i=X^TQ_iX$ for
+column vectors $X$, and set
+\[
+ F=(a^2-1)^2-e\cdot M-c\cdot P,\qquad F_4=a^4-c\cdot P.
+\]
+The exact identities are
+\begin{align*}
+ F\big|_{a=1+ty,\ p=u-y,\ q=v}
+ &= [1,y,u,y^2,yu,u^2,v^2]_1+[v,yv,uv]_2,\\
+ F_4&=[a^2,au,ap,u^2,v^2,up,vq]_3+[av,aq,uv,uq,vp]_4 .
+\end{align*}
+All four matrices in each row have strictly positive leading principal
+minors. For $f_0(d_0)=e\cdot M_0+c\cdot P_0$ the two endpoint floors are
+\[
+\begin{array}{c|rr}
+1000d_0 &\multicolumn{2}{c}{\lfloor10^6 f_0\rfloor}\\ \hline
+{[1,10]}&80086&87176\\
+{[10,36]}&77843&79015
+\end{array}
+\]
+The verifier \path{verify_gram_exchange.py} checks both polynomial
+identities coefficient by coefficient over $\mathbb Q$, the minors,
+the signs of $c$, and strict concavity of each quadratic $f_0$.
+Thus $f_0>3/40$ on its entire interval.
+
+For clarity, the first identity alone cannot be averaged after
+replacing $s$ by $1$ in quartic moments. On the set
+$\max(a,|h_V|,|h_W|)\le C$ the replacement in $F$ costs $o(1)$
+in mean for fixed $C$, by the mean-square convergence and bounded
+derivatives there. On its complement use $F_4\ge0$ without any
+replacement. The remaining terms are bounded in absolute value by
+a constant times $1+a^2+H$, whose second moment stays bounded.
+The complement has probability $O(C^{-2})$ by the first moments of
+$a^2,H,J$. Consequently $\liminf\langle F\rangle\ge0$ by sending
+$C\to\infty$. By~\eqref{eq:exchange_vector} this forces
+$v(U)\ge f_0(d_0)>3/40$, a contradiction.
+\end{proof}
+
+\begin{corollary}[Quantitative transfer]\label{cor:exchange_quant}
+Under the hypotheses of Theorem~\ref{thm:exchange},
+\[
+ d\le(2+o(1))x,\qquad \epsilon\le(4+o(1))x .
+\]
+\end{corollary}
+\begin{proof}
+We have $d=o(1)$. When $\ell=0$ we have $\epsilon=x$.
+On the other indices use the preceding coordinates with $t=1$ and
+$b=v-q$. The same pair counts now have error $o(k\ell)$:
+Young's inequality bounds the counting $\ell^2$ norm of each count
+from two exchange blocks by $\ell^{3/2}$, so the clipping error is
+$O(\sqrt k\,\ell^{3/2})$. The bounded off-diagonal terms cost
+$O(\ell^2)$. Hence
+\[
+ \langle a^2H\rangle=d+o(d),\quad
+ \langle a^2v^2\rangle=\langle a^2vb\rangle+o(d)=d/2+o(d),
+ \quad\langle a^2b^2\rangle=d+o(d).
+\]
+Moreover $\langle H\rangle=d$ and $N\langle H^2\rangle
+\le\sum r_V^2\le7\ell^2$ by inclusion. Thus
+\[
+ \langle(1-a^2)_+H\rangle\le2\sqrt{\epsilon\langle H^2\rangle}=o(d),
+ \qquad \langle(a-1)^2H\rangle\le\langle|a^2-1|H\rangle=o(d).
+\]
+Here $\epsilon\to0$ follows from $\sqrt\epsilon\le\sqrt x+\sqrt{2d}$.
+As $\langle b^2\rangle\le2d$, Cauchy--Schwarz applied to
+$(a-1)v$ and $(a+1)b$ gives $\langle vb\rangle=d/2+o(d)$.
+Also $\langle v^2\rangle=d/2+o(d)$. Consequently
+$I=\langle b^2\rangle=\langle(\operatorname{Im}s)^2\rangle
+\ge(1/2-o(1))d$ and $I\le x$. Taking only real parts in
+$a-1=(a-s)+(s-1)$ gives
+\[
+ \sqrt\epsilon\le\sqrt{2d-I}+\sqrt{x-I}
+ \le\sqrt{(3+o(1))I}+\sqrt{x-I}\le\sqrt{(4+o(1))x}.
+\]
+\end{proof}
+
+\begin{corollary}[Unconditional central quarter power]\label{cor:gram_unconditional}
+For odd moduli tending to infinity, $1\le r_A\le7$ and $\mu\to7/2$,
+\[
+ \liminf\sqrt k\,\mathcal D_k\ge1/14,\qquad
+ \liminf m^{1/4}\mathcal D_k\ge\frac{1}{14(7/2)^{1/4}} .
+\]
+More generally for $\mu\to U\in(3,4)$ let $\lambda_0=7-2U$ and
+$v_0=v(U)$. Then
+\begin{equation}\label{eq:exchange_power}
+ \liminf\sqrt k\,\mathcal D_k\ge
+ \sqrt{\big[(v_0-b)_+^2-\lambda_0v_0\big]_+},
+ \qquad b=(\lambda_0)_+ .
+\end{equation}
+For prime moduli one may take $b=(\lambda_0)_+/4$.
+In particular the bound is $\sqrt{v_0(U-12/U)}$ for $U\ge7/2$.
+\end{corollary}
+\begin{proof}
+Along any subsequence with $\sqrt k\,\mathcal D_k\to c<\infty$,
+$\sqrt k\,x\to c$ for the optimizer. Theorem~\ref{thm:exchange}
+gives $d\to0$, so Theorem~\ref{thm:gram_quarter}(i) applies at the center.
+
+For the extension use the same weights in Lemma~\ref{lem:gram_off}.
+By~\eqref{eq:gram_transfer}, $\epsilon\to0$ and $P-g\to0$ in
+probability $L^2$ norm (here $P$ again denotes the Gram kernel).
+Write $\gamma=(U-3)(4-U)$. Then $\mathbb E g^2\to\gamma$,
+$K\le Bx=O(\sqrt k)$ and $T\to\gamma/U=v_0$.
+The vanishing of $\epsilon$ implies full escape along a sufficiently
+slowly growing cutoff, since
+$\langle(z-1)^2\1_{z\le\Lambda}\rangle
+ \le(1+\sqrt\Lambda)^2\epsilon$.
+Thus Theorem~\ref{thm:peak_recursion} gives the prime bound on
+$\limsup b_*$, and zero for $U\ge7/2$. Otherwise apply
+\eqref{eq:peak_recursion} at twice a maximizer of $d'_\xi$ to get
+$(\max d')^2\le\lambda_0\max d'+o(1)$, using oddness and boundedness
+of $\max d'$. Here $b_*\le L/m+\max d'$.
+
+Clip as before, with $h$ now taking values $3-U,4-U$.
+Then $g=h+U-\alpha+e$ with $\|e\|_2=O(k^{-1/2})$ in probability norm,
+and $\|P-h\|_2=o(1)$. Thus
+$\|P^2\|_2\le K\|P-h\|_2+\|h\|_\infty\|P\|_2=o(\sqrt k)$.
+It follows that
+$\mathbb E gP^2=\mathbb E h^3+o(1)\to\lambda_0\gamma$
+since $\mathbb E h\to0$. Lemma~\ref{lem:gram_off} now gives
+$(v_0-b)_+^2\le c^2+\lambda_0v_0$. This also explains why this
+extension gives no positive constant throughout the lower interior.
+\end{proof}
+
+\subsection{Cycle and cone diagnostics}\label{subsec:cycles_cone}
+
+\begin{computation}[Higher traces]
+For $G=XX^*$ in Lemma~\ref{lem:gram_off}, using the weights in
+Theorem~\ref{thm:gram_quarter}, let $D=G_{aa}=K/k$. Put
+$R_j=(\operatorname{tr}G^j-kD^j)/(kD^j)$.
+Thus only constant cycles are removed. The contribution of three
+distinct indices in the same normalization is $R_3-3R_2$.
+The following are floors in units of $10^{-3}$ for the actual top sets.
+\[
+\begin{array}{rr|rrr}
+ m&k&R_3&R_4&R_3-3R_2\\ \hline
+65&14&1522&4100&269\\
+103&18&498&1151&45\\
+151&26&476&1078&28\\
+171&25&781&1853&72\\
+185&26&1208&2844&60\\
+127&22&2703&8312&701\\
+133&22&858&1993&77\\
+139&22&1660&4413&264\\
+103&19&857&1988&62\\
+133&22\ (\mathrm{ram})&676&1550&53
+\end{array}
+\]
+The diagonal heuristic for higher powers also fails on a distributed
+synthetic profile. Take $t$ an odd prime power, $h=t^2+t+1$,
+$m=h(14t^2h+1)$, $k=7th$. Out of the $h$ residue classes modulo $h$
+give $t+1$ classes multiplicity $a=d+h$ and the rest $d=7t-(t+1)$.
+Choose the heavy classes from a Singer difference set, so the $h-1$
+nonzero quotient frequencies have $z_H=h^2t/L$.
+Give the other nonzero frequencies the common synthetic value
+$z_B=(m-1-(h-1)z_H)/(m-h)$ to normalize the mean.
+Then $z_B\to1$, $z_H\asymp k^{2/3}$ and
+$(h-1)z_H^2/(m-1)\to1/686$. With
+$b=L(\sqrt{z_H}-1)^2/m$, $c=L(\sqrt{z_B}-1)^2/m$ we have
+\[
+ kG=cmI+(b-c)h\,\operatorname{diag}(J_{a},\ldots,J_d)-bJ_k ,
+\]
+where each $J_n$ is all ones and the blocks follow the multiplicities.
+The heavy-block contrasts alone give $t$ eigenvalues
+$cm+(b-c)ha\asymp t^3$, whereas $kD\asymp t$.
+Thus $1+R_j\gg t^{2j-2}$ for $j=3,4$.
+For $t=3,7,17,31$ the respective integer floors of
+$(R_3,R_4,R_3-3R_2)$ are
+\[
+\begin{gathered}
+ (639,17880,569),\quad(4009,325348,3839),\\
+ (41754,14535877,41267),\quad(271181,291425999,270107).
+\end{gathered}
+\]
+This tests the scaling argument only. Indeed the within-class difference
+count off zero is of order $t^5$ on $O(t^4)$ sites, incompatible with
+the clipped difference budget. The synthetic body is not asserted to be
+the spectrum of an indicator. A higher-trace gain for actual bases would
+need additional control of the cycles.
+\end{computation}
+
+\begin{proposition}[Positivity without the representation range]
+At all five pairs of Section~\ref{subsec:direct_e16}, in both variants,
+the minimum of $N_-(F)=\sum_n(-F(n))_+^2/k$ without the range,
+folding target or budget is zero, even with $\mathcal D_{\rm bin}=0$.
+\end{proposition}
+\begin{proof}
+Take all nonzero phases equal to $1$. Write
+$A_\pm=\sqrt{L(1\pm\tau)}$, $a=(A_++A_-)/2$, $b=(A_+-A_-)/2$
+and $\chi$ for the quadratic character. The real quadratic Gauss sum gives
+\[
+ F(0)=\frac{k+(p-1)a}{p},\qquad
+ F(n)=\frac{k-a+\sqrt p\,b\chi(n)}p\quad(n\ne0).
+\]
+In all ten cases $k-a-\sqrt p\,b>0$, checked by interval arithmetic.
+The squared phase gives the centered singleton, so its binary loss
+vanishes. However $r=\delta_F$ by evenness, hence $r(0)=k>7$.
+The other two cells have values $7/2\pm L\tau/\sqrt p$ and
+$F(n/2)=F(n)$ since $p\equiv1\bmod8$.
+\end{proof}
+
+\begin{computation}[Separating the range constraint]
+We minimized $N_-$ alone from six starts per spectrum, then continued
+with increasing penalties for the range, without binary loss, folding
+target or coupled budget. The first run gave 17 numerical zeros out
+of 60 including the ten constant phases. The second gave none.
+Below, the first pair of columns gives $\lfloor E_{16}\rfloor$ at
+the constant phases. The remaining entries are certified floors of
+$10^6(N_-,\max(-F))$ at selected feasible points with $1<r<7$.
+\[
+\begin{array}{r|rr|rr}
+p&\mathrm I&\mathrm {II}&\mathrm I&\mathrm{II}\\\hline
+233&4835908414&4836233639&(5548,68090)&(3962,89683)\\
+673&333840107433&333840533631&(13706,115431)&(14507,111348)\\
+881&935156476668&935154651223&(15366,101191)&(16329,117441)\\
+1153&2584463710223&2584454739352&(19255,100511)&(18989,114756)\\
+1993&19811161277278&19811082327206&(23685,101249)&(23260,107953)
+\end{array}
+\]
+The other seven strictly positive examples have
+$(p,\text{variant},\lfloor10^6\mathcal D_{\rm bin}\rfloor,\lfloor E_{16}\rfloor)$
+as follows, all with $\max r>7$.
+\[
+\begin{array}{rrrr}
+233&\mathrm I&299287&1101931096\\
+673&\mathrm I&168536&167413571846\\
+673&\mathrm {II}&167944&167695545240\\
+881&\mathrm {II}&154230&478099544484\\
+1153&\mathrm I&127894&1478024073364\\
+1993&\mathrm I&102388&12985808970138\\
+1993&\mathrm {II}&103110&12942327899457
+\end{array}
+\]
+These are point evaluations, not lower bounds with the range imposed.
+The exchange theorem uses both the actual indicator and the range.
+It gives no exclusion of Baer (including two cosets), twin-prime or
+projective constructions from positivity alone. The Paley and $401$
+phase tests lack those indicator hypotheses, and the positive Double
+Singer value is compatible with the decaying bound.
+\end{computation}
+
+\subsection{Symmetrizing the diffuse part of the Gram bound}\label{subsec:diffuse}
+
+\begin{theorem}[A quarter power below the central density]\label{thm:diffuse}
+Suppose $m$ tends to infinity through odd moduli, $1\le r_A\le7$ and
+$\mu\to U\in(3,7/2]$. Put
+\[
+ \lambda=7-2U,\quad \gamma=(U-3)(4-U),\quad
+ T_0=(\gamma-D\lambda^2)/U,\qquad
+ D=\begin{cases}19/32&\text{for primes},\\2&\text{for general odd moduli}.\end{cases}
+\]
+If $T_0>\lambda/3$, then
+\[
+ \liminf\sqrt{k}\,\mathcal D_k\ \ge\
+ \frac{T_0-\sqrt{\lambda T_0/3}}{8+2/\sqrt3}.
+\]
+Together with Corollary~\ref{cor:gram_unconditional}, this gives a
+strictly positive lower bound for $\liminf m^{1/4}\mathcal D_k$
+throughout
+\[
+ \frac{91-\sqrt{31}}{25}<U<4,\qquad
+ \text{or for primes}\qquad \frac{511-2\sqrt{1174}}{130}<U<4.
+\]
+At $U=2\sqrt3$ the two lower bounds in the $\sqrt{k}$ and $m^{1/4}$
+normalizations exceed $0.003084$ and $0.00226$, respectively, even
+for general odd moduli. At $7/2$ retain the stronger $1/14$ in the
+first normalization.
+\end{theorem}
+
+\begin{proof}
+Take a subsequence along which $\sqrt{k}\mathcal D_k\to c<\infty$.
+For the optimizer, $\sqrt{k}x\to c$ and $\epsilon=O(x)$ by
+Corollary~\ref{cor:exchange_quant}. Write
+$\phi_\xi=\widehat{\1_A}(\xi)/k$, so $\phi_0=1$. Use the hard cutoff
+\[
+ H=\{\xi\ne0:a_\xi\ge4\},\qquad b_\xi=\mu|\phi_\xi|^2\1_H(\xi),
+ \quad P(n)=\sum_\xi b_\xi e(\xi n/m),\quad K=\sum b_\xi.
+\]
+First, $K\le(2+o(1))kx$. Indeed, set
+$I=\langle(\operatorname{Im}s)^2\rangle$. The pair counts in the proof
+of Corollary~\ref{cor:exchange_quant} yield
+\[
+ \langle a^2(a-\operatorname{Re}s)^2\rangle=d+o(d),
+ \qquad d\le(2+o(1))I .
+\]
+For the first equality subtract the imaginary form from
+$\langle a^2|a-s|^2\rangle=2d+o(d)$, using the difference kernel on
+the signed exchange. Both forms vanish for zero exchanges. On $H$,
+$3a/4\le a-1$, so
+\[
+ \frac34\sqrt{K/B}\le\sqrt{x-I}+\frac14\sqrt{(2+o(1))I}
+ \le\sqrt{(9/8+o(1))x}.
+\]
+For $d'$ of Theorem~\ref{thm:peak_recursion},
+$\sum(b_\xi-d'_\xi)^2=O(\epsilon)$, using
+$|a^2-1|\le5|a-1|$ off $H$ and $1\le(a-1)^2$ on $H$.
+Consequently $\sum b_\xi^2\to\gamma$ and $P-g\to0$ in probability
+$L^2$ norm. The same clipping estimate as in
+Corollary~\ref{cor:gram_unconditional} gives
+$\mathbb E gP^2\to\lambda\gamma$, since $K=O(\sqrt k)$.
+
+\smallskip\noindent\textit{Frequencies of nonvanishing weight.}
+Convolutions here are unnormalized on the frequency group.
+By Cauchy--Schwarz the replacement of $d'$ by $b$ in $d'*d'$
+costs $o(1)$ uniformly. The identity for $g^2$ in
+Theorem~\ref{thm:peak_recursion} gives
+\begin{equation}\label{eq:diffuse_convolution}
+ (b*b)_i=\lambda b_i+o(1)\qquad(i\ne0).
+\end{equation}
+Thus $\limsup\max b\le\lambda$ by doubling a maximizer.
+For primes use $\lambda/4$ by Theorem~\ref{thm:peak_recursion}
+and full escape as in Corollary~\ref{cor:gram_unconditional}.
+
+Order the nonzero pairs $\{\xi,-\xi\}$ by decreasing $b_\xi$.
+Pass to a further subsequence on which all fixed ranks converge.
+Let $E_n$ denote the first $n$ pairs, $S_n=\lim_m\sum_{E_n} b_i^2$,
+$S=\lim_n S_n$, and $B_n=\lim_m\max_{i\notin E_n} b_i$.
+Summability gives $nB_n^2\to0$. For $w=b\1_{E_n}$, keeping equal and
+reversed ordered pairs gives
+\[
+ 2\Big(\sum w_i^2\Big)^2-3\sum w_i^4
+ \le\sum_{h\ne0}(w*w)_h^2
+ \le\sum_{h\in(E_n+E_n)\setminus\{0\}}(b*b)_h^2.
+\]
+The first subtraction accounts for opposite pairs and equal indices.
+The last support has at most $4n^2$ elements. First let $m\to\infty$
+using~\eqref{eq:diffuse_convolution}, then $n\to\infty$. With
+$M_*=\lim_m\max b$ this gives $2S^2-3M_*^2 S\le\lambda^2 S$,
+so $S\le D\lambda^2$.
+
+\smallskip\noindent\textit{The three permutations.}
+Below all limiting estimates use the same order of limits, first
+$m$ then $n$, with upper limits for errors. Put $J=H\setminus E_n$,
+$T_m=\sum_J b_i|\phi_i|^2$, so $T_m\to T=(\gamma-S)/U\ge T_0$.
+For any $Y\subset H$ put
+\[
+ C(Y)=\sum_{i,j\in Y,\ i+j\ne0}b_i b_j|\phi_{i+j}|^2 .
+\]
+Expanding $\delta_A=L\1_{\{0\}}+\alpha+g$ as in
+Lemma~\ref{lem:gram_off} gives
+\[
+ C(H)=\frac{L}{k^2}(K^2-\mathbb E P^2)+\frac{\mathbb E gP^2}{\mu}.
+\]
+Removing just the rows $i\in E_n$ saves at least
+$\sum_{i\in E_n} b_i(b*b)_{-i}/\mu$, by keeping $i+j\in H$ in
+those rows. Thus $\limsup C(J)\le4c^2+\lambda T$.
+
+The squared absolute mean under the uniform measure on $A$ of
+$\sum_{i\in J} b_i\overline{\phi_i}e(-i\,\cdot\,/m)$ is $T_m^2$.
+Its mean square, after taking absolute values termwise and using
+symmetry, gives
+\[
+ T_m^2\le\sum_{i,j\in J} b_i b_j|\phi_i\phi_j\phi_{-i-j}|.
+\]
+Write $h=-i-j$. The terms with $h=0$ contribute at most
+$(\max_J b)T_m$, which vanishes in the iterated limit.
+Those with $h\in E_n\cap H$ also vanish: by Cauchy--Schwarz their
+square is at most
+$C(J)\,2n(\max_J b)^2\sum b_i^2/\mu^2$.
+For $h\notin H$, $h\ne0$, we have $|\phi_h|^2\le16L/k^2$.
+Their total is at most $(4\sqrt L/k)K T_m$ by Cauchy--Schwarz,
+with limsup at most $8cT$.
+
+On the remaining triples $i+j+h=0$ all three indices belong to $J$.
+Average $b_i b_j$ over the three positions before applying
+Cauchy--Schwarz. The square of this last contribution is at most
+\[
+ C(J)\sum_{\substack{i+j+h=0\\i,j,h\in J}}
+ \frac{(b_i b_j+b_j b_h+b_h b_i)^2}{9\mu^2}
+ \le C(J)\left(\frac{T_m^2}{3}+
+                \frac{2\max_J b}{3\mu}C(J)\right).
+\]
+Indeed each cross term contains $b_i b_j b_h$ times a single weight.
+This uses only a second moment of the Gram entries.
+Taking limits and dividing by $T>0$ yields
+\[
+ T\le8c+\sqrt{(4c^2+\lambda T)/3}
+ \le (8+2/\sqrt3)c+\sqrt{\lambda T/3}.
+\]
+The difference $T-\sqrt{\lambda T/3}$ increases for $T>\lambda/3$.
+Solving $\gamma-D\lambda^2>U\lambda/3$ gives the stated lower
+endpoints. Finally $k^2/m\to U$ gives the factor $U^{-1/4}$.
+\end{proof}
+
+The obstruction remaining below these endpoints is quantitative.
+The argument permits loss of squared mass $S$ to persistent frequencies
+and pays $\lambda T$ for the other pairs. Even $S=0$ leaves the
+condition $v(U)>\lambda/3$ for a gain by this estimate.
+
+\subsection{Reversing the positive-cone search}\label{subsec:cone_range}
+
+\begin{computation}[Range tests at positive profiles]
+Use the same quadratic-character assignment as in
+Section~\ref{subsec:direct_e16}. Off zero let $z=|\widehat F|^2/L$,
+$z^*=1+\tau\chi$, where $\tau=1/\sqrt{14}$ in I and
+$\tau=\sqrt p/(2L)$ in II. We fix $\widehat F(0)=k$,
+$\langle z\rangle=1$ and allow $\langle(z-z^*)^2\rangle^{1/2}
+\le\eta$. Thus the perturbed II column measures distance from its own
+finite reference spectrum. Only the unperturbed II column imposes
+$D_2=0$. Its distance from the I reference is
+$|\sqrt p/(2L)-1/\sqrt{14}|$.
+
+We ran separate log-sum-exp searches for $\max r$ and
+$\max(\max r-7,1-\min r)$ with positivity penalties and retained
+strictly positive feasible outputs. No upper box, binary loss,
+folding target or coupled budget was imposed. The table pools both
+searches. Each row gives floors after multiplying by $1000$, with
+$R=\max r$, $V$ the bilateral violation, $l=\min r$, $M=\max F$,
+$M_j=\sum F^j$ and $C=\sum F r$. The first three columns are labels.
+Adding one to either objective entry and dividing by $1000$ gives a
+certified upper bound on its infimum. There is no claim of global
+optimality or of a search over all balanced assignments of the two levels.
+\begingroup\small
+\[
+\begin{array}{rrr|rrrrrrr}
+ p& &100\eta&R&V&l&M&M_3&M_4&C\\\hline
+233&\mathrm{I}&0&21292&14292&1420&4560&98180&434095&222725\\
+233&\mathrm{I}&1&20430&13430&929&4492&94396&409176&221277\\
+233&\mathrm{I}&5&19215&12215&1089&4377&88459&369561&219358\\
+233&\mathrm{II}&0&20196&13196&1168&4462&93013&398615&221804\\
+233&\mathrm{II}&1&19405&12405&1008&4386&89110&372669&220279\\
+233&\mathrm{II}&5&17775&10775&970&4207&80673&317081&216510\\
+673&\mathrm{I}&0&40697&33697&1133&6360&259445&1637736&472857\\
+673&\mathrm{I}&1&39907&32907&1072&6311&253775&1587455&470864\\
+673&\mathrm{I}&5&37988&30988&937&6159&237156&1440886&465654\\
+673&\mathrm{II}&0&40302&33302&1776&6339&256950&1615865&473573\\
+673&\mathrm{II}&1&39798&32798&1647&6304&252926&1580189&472310\\
+673&\mathrm{II}&5&38234&31234&1405&6182&239551&1462136&468566\\
+881&\mathrm{I}&0&47561&40561&1685&6892&329107&2256868&572342\\
+881&\mathrm{I}&1&47152&40152&1769&6865&325421&2221758&571349\\
+881&\mathrm{I}&5&45812&38812&1434&6767&312415&2098302&568549\\
+881&\mathrm{II}&0&47344&40344&1921&6874&326722&2233995&573129\\
+881&\mathrm{II}&1&46884&39884&1815&6844&322655&2195273&572128\\
+881&\mathrm{II}&5&45253&38253&1602&6726&307082&2047459&567769\\
+1153&\mathrm{I}&0&55297&48297&1831&7434&412438&3054976&691624\\
+1153&\mathrm{I}&1&54937&47937&1738&7411&408770&3017499&691009\\
+1153&\mathrm{I}&5&53562&46562&1378&7318&394182&2868770&687995\\
+1153&\mathrm{II}&0&55244&48244&1818&7426&411182&3042318&693495\\
+1153&\mathrm{II}&1&54758&47758&1747&7398&406695&2996629&692681\\
+1153&\mathrm{II}&5&53455&46455&1424&7310&393009&2857464&690699\\
+1993&\mathrm{I}&0&74782&67782&2174&8642&646866&5579773&1017153\\
+1993&\mathrm{I}&1&74305&67305&2145&8619&641733&5519543&1016585\\
+1993&\mathrm{I}&5&73092&66092&1959&8548&626547&5341558&1016626\\
+1993&\mathrm{II}&0&74734&67734&2310&8638&645916&5568715&1018744\\
+1993&\mathrm{II}&1&74229&67229&2236&8615&640808&5508891&1018413\\
+1993&\mathrm{II}&5&73086&66086&2126&8548&626471&5341149&1019726\\
+\end{array}
+\]
+\endgroup
+In every row the maxima of $F$ and $r$ are both at zero and $R>8$.
+Thus the ceiling dominates even where the lower constraint fails.
+In general translation moves these peaks to $a$ and $2a$.
+The data in \path{cone_range.json} store the angles of $\omega$ and
+mean-centered perturbations of $z$ in units of $10^{-12}$, with
+centering performed again after rounding. Every site is enclosed by
+interval synthesis. These examples do not rule out a second region
+of the positive cone with much smaller $M$.
+\end{computation}
+
+\begin{proposition}[Separation of large positive peaks]\label{prop:cone_split}
+Let $F\ge0$, $\sum F=\sum F^2=k$, $M=F(a)=\max F$ and
+$H=k-M^2$. If $\delta_F\le4+e$ off zero, with $e\ge0$, then
+\[
+ r(2a)\ge M^2,\qquad MH\le4(k-M)+\|e\|_2\sqrt H
+\]
+in counting norm. In particular for the spectra above one may take
+$\|e\|_2\le L\eta$. For $\eta=o(1)$ any subsequential limit of
+$M/\sqrt k$ lies in $\{0,1\}$. On the second branch
+$\max r/k\to1$.
+\end{proposition}
+\begin{proof}
+Translate $a$ to zero and write $F=M\1_{\{0\}}+B$.
+For $h\ne0$, $MB(h)\le\delta_F(h)$ by positivity.
+Sum against $B$ and use Cauchy--Schwarz. The reference autocorrelation
+is at most $4$ off zero by the Gauss sum formula, and Parseval bounds
+the perturbation by $\sqrt f L\eta$. Divide by $k^{3/2}$ and use
+$r(n)\le k$. More generally the same conclusion holds whenever
+$\|e\|_2=o(k)$.
+\end{proof}
+
+This accounts for the large-peak obstruction. A feasible point must
+have $M\le\sqrt7$. Even allowing a signed $F$ with $\sum F^2=k$,
+write $h=\sum(-F)_+^2$ and take a positive maximum $M>\sqrt7$.
+At twice the maximizing site the two mixed-sign terms can subtract
+at most $2\sqrt{h(H-h)}$ by Cauchy--Schwarz on the remaining sites.
+Consequently $\max r\le7$ requires
+\[
+ M^2\le(k+7)/2,\qquad
+ N_-(F)\ge\frac{H-\sqrt{H^2-(M^2-7)^2}}{2k}.
+\]
+In particular $\max(-F)\ge\sqrt{kN_-(F)/(m-1)}$ in this case.
+For all ten unperturbed rows $M^2>(k+7)/2$, so even sign changes
+away from the maximizing site could not enforce the ceiling while
+keeping its height and the norm.
+
+A single affine separator in $(F,r)$ cannot eliminate
+the entire phase orbit: simultaneous translations by $a,2a$ average to
+the feasible constant pair $(k/p,\mu)$, as $p$ is odd. This observation
+only concerns convexification before imposing the site constraints.
+
+\begin{theorem}[Positive rounding with an integral difference target]
+\label{thm:cone_rounding}
+Suppose $k\ge29$, $k^2/m\le4$, $m$ odd, $F\ge0$ and
+$\sum F=\sum F^2=k$. Let $D(0)=k$, $D(h)\in\{3,4\}$ off zero,
+$\sum D=k^2$, and assume no $k$-set has autocorrelation $D$.
+Suppose further that
+\[
+ \delta_F(h)\le D(h)+1/10\ (h\ne0),\quad
+ \|\delta_F-D\|_2\le0.17\sqrt k,\quad
+ \max_{\xi\ne0}|\widehat F(\xi)|^2\le1.4k.
+\]
+Then $\sum_n\min(F(n)^2,(F(n)-1)^2)>1/25$.
+Consequently, under $1\le r\le7$,
+\[
+ \boxed{\displaystyle E_{16}>\frac{3}{25k}} .
+\]
+This holds at all five pairs in both variants, even with
+$\eta\le 0.04/k$ in the indicated assignment.
+\end{theorem}
+\begin{proof}
+Put $J=\1_{\{F\ge1/2\}}$, $j=\sum J$, $Z=F-J$,
+and assume $t=\|Z\|_2\le1/5$. At a shift $h\ne0$ with
+$l=\delta_J(h)$, keeping only the $l$ shared sites in $\delta_F$
+gives
+\[
+ \delta_F(h)\ge l-2\sqrt l\,t.
+\]
+Indeed each retained product is at least one minus the two absolute
+errors, and all omitted products are nonnegative. For $l\ge D(h)+1$
+the right side exceeds $D(h)+1/10$ by checking $l=4,5$ and monotonicity.
+Hence $\delta_J\le D$ off zero, and $j(j-1)\le k(k-1)$ gives $j\le k$.
+
+If $j<k$, the nonnegative integer vector $Y=D-\delta_J$ has mass
+$A=k^2-j^2\ge2k-1$. Since $k-j=2\langle J,Z\rangle_{\rm count}+t^2$,
+\[
+ k-j\le2\sqrt k\,t+t^2,\qquad
+ \|Z\|_1\le k-j+2\sqrt k\,t\le0.81\sqrt k .
+\]
+It follows that $A/m\le 8(2t+t^2/\sqrt k)/\sqrt k<0.61$.
+Writing $\Pi$ for deletion of the constant mode, integrality yields
+$\|\Pi Y\|_2^2\ge A-A^2/m>0.39(2k-1)$.
+But $||\widehat F|^2-|\widehat J|^2|
+\le(2|\widehat F|+\|Z\|_1)|\widehat Z|$ and Parseval give
+\[
+ \|\Pi Y\|_2\le
+ \big[0.17+(2\sqrt{1.4}+0.81)t\big]\sqrt k<0.82\sqrt k,
+\]
+a contradiction. Thus $j=k$, and equality of the masses forces
+$\delta_J=D$, contrary to hypothesis. Apply~\eqref{eq:locked_distance}.
+
+For the five pairs take $D(h)=3+\1_{QR}(h)$ off zero. The exclusions
+are those of Proposition~\ref{prop:locked_box} and the $1993$ test in
+Proposition~\ref{prop:e16_round}. In I the pointwise discrepancy is
+$1/2-L/\sqrt{14p}<0.06$ and its counting norm is below $0.16\sqrt k$.
+In II it vanishes. The additional discrepancy has norm at most
+$L\eta\le0.04$, and the largest nonzero squared amplitude is bounded
+by $L(1+\tau+\sqrt{p-1}\,\eta)<1.4k$ at all five pairs.
+\end{proof}
+
+The last radius is smaller than a general $o(1)$ perturbation and
+does not justify a uniform exclusion in corner B. In particular the
+larger numerical radii in the table are separate tests. The rounding
+argument cannot exclude a genuine indicator, which would itself
+realize the integral target by the proof. Neither this argument nor
+the peak split excludes Baer, twin-prime or projective constructions
+from positivity alone. The diffuse estimate requires the representation
+bounds on an actual indicator, missing from the Paley and $401$ models.
+Its decaying conclusion is consistent with the Double Singer value
+and the finite witnesses.
+
+\subsection{Physical optimization in the lower box}\label{subsec:physical_island}
+
+\begin{computation}[Two box caps and three assignments]
+We used physical coordinates $F$ with $\sum F=\sum F^2=k$,
+$0\le F\le M_{\rm cap}$. The objective was the root mean square
+distance $\eta$ of $z=|\widehat F|^2/L$ off zero to the assigned levels.
+I and II retain the quadratic-character assignments of
+Section~\ref{subsec:cone_range}. In column N each frequency independently
+takes the nearer of $1\pm1/\sqrt{14}$. This last test removes the sign
+assignment entirely. No range penalty on $r$, folding condition, or
+phase loss was used.
+
+The six starts were two smoothed random indicators, two lifts of
+the $151$ and $185$ witnesses (rounded dilation with translated copies),
+a set obtained by difference-improving swaps, and a random positive
+vector. All were projected before evaluation. The face projection
+clips an affine rescaling to the box and solves both moment equations
+on the free coordinates. The numerical search used a margin of
+$10^{-6}$ at the upper face, followed by a second projected descent
+from the best starts. The smaller box also supplied a candidate for
+the larger one.
+The entries below are $\lfloor10^6\eta\rfloor$ for certified points.
+They give upper bounds after adding one and rescaling. They give no
+lower bound on the global minima.
+\[
+\begin{array}{rr|rrr|rrr}
+ &&\multicolumn{3}{c|}{M_{\rm cap}=\sqrt7}
+ &\multicolumn{3}{c}{M_{\rm cap}=4}\\
+ p&k&\mathrm I&\mathrm{II}&\mathrm N&\mathrm I&\mathrm{II}&\mathrm N\\\hline
+233&29&137104&135307&104112&99991&110988&64805\\
+673&49&287659&290393&182203&287521&290393&179090\\
+881&56&336042&323142&198393&320613&323130&198393\\
+1153&64&336587&351933&220532&336587&349653&209843\\
+1993&84&402182&396039&250511&402182&396039&250511\\
+3121&105&448799&451570&289211&448799&446937&289211\\
+\end{array}
+\]
+Each point violates both walls, with $\min r<1$ and $\max r>7$.
+For $3121$ in the smaller box, column N has
+$2.453630<\max F<2.453632$, $0.207142<\min r<0.207145$ and
+$12.820429<\max r<12.820432$.
+For the certification, if the stored nonzero entries are $a_i$
+and their number is $n$, put $u_i=na_i-\sum_j a_j$ and
+\[
+ F_i=k/n+u_i\sqrt{\frac{k(n-k)}{n\sum_j u_j^2}}
+\]
+on this support and zero elsewhere. This enforces both equalities
+algebraically. The verifier encloses all Fourier coordinates and cyclic
+sums using integer dot products with interval error bounds.
+\end{computation}
+
+\begin{proposition}[Positive level sets and rounding]\label{prop:island_levels}
+Suppose $0\le F\le M$, $\sum F=\sum F^2=k>0$.
+Write $U_t=\{x:F(x)>t\}$, and $d_F^2=\sum\min(F^2,(F-1)^2)$.
+If $\delta_F(h)\le4+e(h)$ for $h\ne0$ with $e\ge0$, then
+\[
+ |U_t|(|U_t|-1)\le\frac{\|e\|_2^2}{(t^2-4)^2}\quad(t>2),
+ \qquad d_F^2\le (1-1/M)k .
+\]
+With $r_F\le7$ and $k\ge29$ one has, independently of the spectrum,
+\[
+ d_F^2\le(1-\sqrt{2/7})k.
+\]
+\end{proposition}
+\begin{proof}
+At each nonzero difference represented $l\ge1$ times by $U_t$,
+$e(h)\ge lt^2-4\ge l(t^2-4)$. Square and sum.
+For $C\ge1$ and $0\le x\le C$,
+\[
+ \min(x^2,(x-1)^2)\le x/C+(1-2/C)x^2.
+\]
+The slack is $x(1-2x)/C$ below $1/2$ and
+$(2x-1)(C-x)/C$ above. Take $C=M$ and sum.
+For the last bound let $M=\max F$ and $C_0=\sqrt{7/2}$.
+The case $M\le C_0$ follows at once. Otherwise $M\le\sqrt7$
+by the doubled site, and every other site is at most $C=C_0^2/M$
+by the two ordered contributions at its sum with a maximizer.
+Taking this $C$ leaves one negative slack of magnitude
+$(2M-1)(M-C)/C$. This equals
+$(2M-1)(M+C_0)(1/C-1/C_0)$ and is absorbed by
+$k(1/C-1/C_0)$ since $(2M-1)(M+C_0)<29$.
+\end{proof}
+
+For the prescribed QR assignments one can use $\|e\|_2\le L\eta$.
+Thus $\eta=o(1)$ gives $|U_t|=o(k)$ for each fixed $t>2$.
+The gap from Proposition~\ref{prop:cone_split} at $k=105$ with
+$e=0$ is precisely $5<M<7$, since
+$M^3-109M+420=(M-5)(M-7)(M+12)$. It does not extend down to $4$.
+Neither level estimate forces $M\to1$.
+
+\begin{lemma}[A stronger local square bound]\label{lem:local_fifteen}
+For $B_2\ge0$ and $1\le r\le7$ one has
+$D^2+V^2\ge(15/2)\min(B_2^2,(1-B_2)^2)$.
+\end{lemma}
+\begin{proof}
+Write $X=q(q+4)$, $Y=6q+15$, $W=q^2(q+4)$ and $b=B_2$.
+Then $D^2+V^2=(X-Yb)^2+W(1-b)^2$.
+On $[-4,5]$ we have $(2X-Y)^2+W>15/2$.
+Outside $I=[-4,-3.31]\cup[-1.9,1.21]$ also $W>15/2$.
+On $I$, $(X-Y)^2>X^2$ and $Y^2+W>15/2$.
+All the univariate signs here and below follow by the rational
+root counts and endpoint tests in \path{verify_island_bounds.py}.
+Thus for $b\ge1/2$, $b\ne1$, divide by $(1-b)^2$.
+The square $(X+(X-Y)b/(1-b))^2$ on $I$ is bounded below by
+its smaller value at ratios $1,-1$, since the ratio has modulus at
+least one. For $0<b\le1/2$, divide instead by $b^2$ and set
+$w=(1-b)/b\ge1$. The quadratic $(X-Y+Xw)^2+Ww^2$
+has half derivative $X(2q^2+3q-15)$ at $1$.
+This is nonnegative on $[-7/2,0]$. On the rest of $I$ use
+the unrestricted lower bound $(X-Y)^2/(q+5)>15/2$ from
+Theorem~\ref{thm:locked_two_squares}. The endpoints $b=0,1$ are trivial.
+\end{proof}
+
+\begin{theorem}[A wider positive rounding window]\label{thm:island_transfer}
+For all six pairs of Section~\ref{subsec:physical_island}, under
+$F\ge0$, $\sum F=\sum F^2=k$, $1\le r_F\le7$ and either prescribed
+assignment I or II,
+\[
+ \eta\le\frac{1}{2k}\quad\Longrightarrow\quad E_{16}>\frac{27}{160k}.
+\]
+For $\eta\le0.04/k$ the stronger bound $E_{16}>3/(10k)$ holds.
+\end{theorem}
+\begin{proof}
+Use the integral target $D$ of Theorem~\ref{thm:cone_rounding}.
+The same exclusions apply. At $3121$ the norm is $9522$, of
+$2$-adic valuation one, with $\operatorname{ord}_{3121}(2)=156$.
+For all six pairs the variant I reference differs from $D$ by
+less than $0.06$ pointwise and $0.16\sqrt k$ in counting norm.
+At $D(h)=4$ this discrepancy is nonpositive.
+The perturbation costs at most $L\eta\le1/2$ in counting norm
+and $1/(2\sqrt2)<0.36$ pointwise off zero by evenness.
+Thus $\|\delta_F-D\|_2<0.26\sqrt k$ and the upper errors are
+$0.42$ at level three and $0.36$ at level four.
+Also $\max_{\xi\ne0}|\widehat F(\xi)|<1.3\sqrt k$ by
+$1+\sqrt p/(2L)+\sqrt{p-1}/(2k)<1.3^2$.
+
+Put $J=\1_{\{F\ge1/2\}}$, $j=\sum J$, $t=\|F-J\|_2$.
+Suppose $t\le3/20$. For $h\ne0$ the $l=\delta_J(h)>0$ directed
+edges of step $h$ on this support form paths, since the full orbit
+has length $p$ and $j\le2k<p$. Their undirected degrees have squared
+sum at most $4l-2$. The shared-site estimate therefore improves to
+$\delta_F(h)\ge l-\sqrt{4l-2}\,t$, by weighting each absolute
+error by its degree. Checking $l=4,5$ and monotonicity forces
+$\delta_J\le D$ off zero, hence $j\le k$.
+
+If $j<k$, use $A=k^2-j^2$ and $\Pi$ as in
+Theorem~\ref{thm:cone_rounding}. Now $A/p<0.46$ and
+$\|F-J\|_1<0.61\sqrt k$. The same integer and Fourier estimates give
+\[
+ 0.54(2k-1)<\|\Pi(D-\delta_J)\|_2^2
+ \le k[0.26+(2.6+0.61)t]^2<0.75^2 k,
+\]
+impossible. Thus $j=k$ and $\delta_J=D$, also impossible.
+It follows that $t>3/20$ and Lemma~\ref{lem:local_fifteen} applies.
+For the smaller radius, the estimates of
+Theorem~\ref{thm:cone_rounding} also hold at $3121$, giving $t>1/5$.
+\end{proof}
+
+The bounds concern the fixed assignments, not column N. They retain
+the $1/k$ scale for the radius. In particular a small normalized
+rounding error alone would not permit an exact cyclotomic exclusion.
+
+\subsection{Rank weights on the three positions}\label{subsec:rank_weights}
+
+\begin{theorem}[Weighted diffuse bound]\label{thm:rank_weights}
+Under the hypotheses of Theorem~\ref{thm:diffuse}, set
+$T_0=(\gamma-D\lambda^2)/U$. The following choices give
+$\liminf\sqrt k\,\mathcal D_k\ge(T_0-\sqrt{0.304\lambda T_0})/44$
+whenever $T_0>0.304\lambda$.
+In each row this is equivalent to $U$ exceeding the smaller root of
+the displayed polynomial, within $(3,7/2]$.
+\[
+\begin{array}{lrl}
+ &D&\text{polynomial}\\ \hline
+ \text{odd}&2&1049U^2-7609U+13750\\
+ \text{odd},\ 3\nmid m&3/4&1696U^2-12936U+24375\\
+ \text{prime}&17/200&732U^2-7252U+16165
+\end{array}
+\]
+Thus the quarter-power conclusion applies, respectively, for
+$U\ge3.413,3.399,3.387$ up to $U<4$, retaining the previous bounds
+where stronger.
+\end{theorem}
+\begin{proof}
+We use the notation and iterated limits of Theorem~\ref{thm:diffuse}.
+
+\smallskip\noindent\textit{Persistent frequencies.}
+For $\lambda=0$ we already have $S=0$. Otherwise take the group
+generated by the ranked frequencies along the subsequence. More
+precisely, pass diagonally so every finite integer relation among
+the chosen representatives has eventually constant truth value,
+and the weights at all such combinations converge. Quotient the free
+abelian group on the representatives by the eventually true relations.
+On this countable group define $a(x)=\lim b_x/\lambda$.
+Any finite set of distinct elements is represented by distinct residues
+eventually. In particular $a$ is even, $a(0)=0$, $\sum a^2=S/\lambda^2$
+and
+\[
+ (a*a)(x)\le a(x)\qquad(x\ne0).
+\]
+Indeed the mass identity follows by comparing every finite set with
+the same number of highest ranks and conversely taking the first
+$n$ pairs. The inequality follows by taking finite subsums in
+\eqref{eq:diffuse_convolution}. The positive support together with zero
+is a subgroup $G$; restrict to it. Write $A=\max a\le1$.
+
+To see that $B=\sum a$ is finite, take any finite symmetric
+$F\subset G$ and the operator of convolution by $a\1_F$.
+Its quadratic form on finitely supported vectors vanishing at zero
+is bounded above by their squared norm: use
+$2|v_xv_y|\le v_x^2 a(y)/a(x)+v_y^2 a(x)/a(y)$ and the convolution
+inequality. If $G$ is infinite, test on indicators of translates of
+large boxes in the subgroup generated by $F$, avoiding zero.
+These boxes have relative overlap tending to one under each shift
+in $F$, by taking full finite factors and growing integer intervals
+in the free factors. Thus $\sum_F a\le1$. The finite group case
+already has finite mass. Summation now gives
+$B^2\le B+\sum a^2\le B+AB$, hence $B\le1+A$.
+
+When $3\nmid m$, any maximizer $x$ with $A>0$ has order at least
+five or infinite. Set $b=a(2x)>0$. If the order is five then
+$b\ge A^2+2Ab$. Otherwise the order is at least seven or infinite,
+and $a(3x)\ge2Ab$, $b\ge A^2+2A a(3x)$. Either way $A<1/2$,
+giving $\sum a^2\le3/4$.
+
+For primes $G$ is torsion free. If nontrivial, it is infinite.
+Outside $F+F$ the two disjoint portions of the convolution with
+one argument in $F$ give $2((a\1_F)*a)(x)\le a(x)$ for $x\ne0$.
+Repeat the box argument avoiding $\{0\}\cup(F+F)$ to obtain
+$B\le1/2$. Also $A<17/100$. Indeed if $A\ge17/100$, on the distinct
+multiples $ix$ of a maximizing element start with $u_{\pm1}=170000000$
+and all other entries zero. On $0<|i|\le12$ iterate simultaneously
+\[
+ u_i\gets\max\left(u_i,\left\lfloor10^{-9}\sum_j u_j u_{i-j}\right\rfloor\right)
+\]
+keeping zero and exterior entries zero. By induction $10^{-9}u_i\le
+a(ix)$. After $28$ iterations the sum is $500324698$, impossible.
+This proves $\sum a^2\le17/200$. For unrestricted odd moduli keep
+$D=2$ as before.
+
+\smallskip\noindent\textit{Diffuse weights.}
+Use $J,T_m,T,c,K$ as in Theorem~\ref{thm:diffuse}.
+Order the pairs in $J$ by decreasing $b_i$ and cut their cumulative
+$b_i^2$ mass into 16 consecutive equal parts, moving cuts to pair
+boundaries. The errors vanish in the iterated limit since
+$\max_J b\to0$ and $T\ge T_0>0$. Use the following weights
+$f_i,w_i$ on these parts, in thousandths:
+\[
+\begin{aligned}
+1000 f={}&(254,274,290,305,320,335,352,370,\\
+          &390,413,440,474,518,580,686,1000),\\
+1000 w={}&(45,70,90,109,128,148,169,191,\\
+          &217,246,281,324,380,460,595,1000).
+\end{aligned}
+\]
+Write $\bar f,\bar w$ for the two arithmetic means.
+For the weighted row budget we have
+\[
+ \limsup\sum_{i,j,h\in J,\ i+j+h=0}w_i b_i b_j b_h/\mu
+ \le4c^2+\lambda\bar w T .
+\]
+In fact extend the second index to $H$ and replace $b_h/\mu$ by
+$|\phi_h|^2$ for $h\ne0$. The expansion of $C(H)$ with the first
+kernel replaced by $P_w$ (coefficients $w_i b_i\1_J$) bounds the
+result by $LK^2/k^2+\mathbb E gP_wP/\mu$.
+Here $\mathbb E gP_wP=\lambda\mathbb E gP_w+o(1)$.
+To verify this, first replace $g$ by its bounded centered clipping
+as in Corollary~\ref{cor:gram_unconditional}; the exceptional error
+costs $O(k^{-1/2})\|P_wP\|_2=o(1)$ since $\|P_w\|_\infty\le K$,
+$\|P_w\|_2=O(1)$ and $P$ is within $o(1)$ in $L^2$ of the clipping.
+Then replace $P$ by the clipping as well. Its square is $\lambda$
+times itself plus a constant up to $o(1)$ uniformly, and
+$\mathbb E P_w=0$. Parseval gives $\mathbb E gP_w\to U\bar w T$.
+
+Use $f_i b_i$ in place of $b_i$ in the mean-square test. The left
+side tends to $\bar f^2 T^2$, and the exterior terms are still at most
+$8cT+o(1)$ since $f_i\le1$. For the interior triples discard, at cost
+$o(1)$, terms with $b_h\ge\min(b_i,b_j)$. Indeed their ratio to
+$b_i b_j b_h/\mu$ is at most $\sqrt{\max_J b/\mu}$.
+For every remaining triple $h$ is the unique smallest weight index
+in the sense $b_h<\min(b_i,b_j)$, so $w_h\ge\max(w_i,w_j)$.
+The sum of $(w_i+w_j+w_h)b_i b_j b_h/\mu$ over these ordered triples
+is exactly the weighted row sum restricted to triples with a unique
+minimum, by cyclic permutation.
+Cauchy--Schwarz with this weight bounds the square of the retained
+contribution in the limit by
+\[
+ (4c^2+\lambda\bar w T)T^2 P_*,
+ \qquad P_*=\frac1{16^2}\sum_{r,s=1}^{16}
+ \frac{f_r^2 f_s^2}{w_r+w_s+\max(w_r,w_s)}.
+\]
+Indeed the second factor before bounding is a sum of
+$f_i^2 f_j^2 b_i^2 b_j^2/(\mu^2(w_i+w_j+w_h))$;
+after lowering the denominator we include all ordered pairs.
+The rational tests give
+$\bar w P_*/\bar f^4<0.304$ and
+$(8+2\sqrt{P_*})/\bar f^2<44$.
+Divide by $T\bar f^2$ and use increasing monotonicity of
+$T-\sqrt{0.304\lambda T}$ for $T>0.304\lambda$.
+\end{proof}
+
+The coefficient $1/3$ in Theorem~\ref{thm:diffuse} came from treating
+all three positions equally. The rank weights improve it, but even
+with no persistent frequencies this argument still needs
+$v(U)>0.304(7-2U)$ below the central density.
+All Gram conclusions use an actual indicator satisfying the range.
+The level estimates do not exclude the Baer, twin-prime or projective
+examples at $M=1$. The stronger rounding bound uses the specified
+QR assignment and the nonexistence of its integral target.
+The Paley and $401$ phase models alone do not supply the indicator
+hypothesis. A positive Double Singer value is compatible with the
+decaying lower bound.
+
+\subsection{Calibration and a finite separation of positivity from integrality}
+\label{subsec:controls}
+
+\begin{computation}[Controls with known optimum]
+For $p=q^2+q+1$, $k=q+1$, the off-zero normalization is
+$L=k(p-k)/(p-1)=q$. We repeated the six physical starts of
+Section~\ref{subsec:physical_island} at cap $\sqrt7$ with target $z=1$,
+refining the two best starts. Independently, each of the four stored
+$k$-sets has $\delta(h)=1$ for every $h\ne0$, so its nonzero squared
+Fourier moduli are all $q$. Thus the true minima are exactly zero.
+The last row gives $\lfloor10^6\eta_{\rm flat}\rfloor$ for the returned
+profiles after exact normalization.
+\[
+\begin{array}{c|rrrr}
+q&17&27&41&59\\
+p&307&757&1723&3541\\ \hline
+\text{six starts}&486185&537994&587852&618352
+\end{array}
+\]
+The increasing residual therefore occurs even with a known zero.
+It cannot by itself diagnose a growing lower bound in the previous table.
+No claim of local optimality is required.
+
+For the three smaller QR cases we used 128 starts per cell, including
+the same six, and refined twelve. With the same units and column order
+as in Section~\ref{subsec:physical_island} we obtained
+\[
+\begin{array}{rr|rrr|rrr}
+ &&\multicolumn{3}{c|}{\sqrt7}&\multicolumn{3}{c}{4}\\
+p&k&\mathrm I&\mathrm{II}&\mathrm N&\mathrm I&\mathrm{II}&\mathrm N\\\hline
+53&14&0&0&0&0&0&0\\
+61&15&0&0&0&0&0&0\\
+233&29&137104&124519&86226&85176&76784&50390\\
+\end{array}
+\]
+All twelve zeros in this search have $\eta<10^{-7}$. The next result
+certifies actual zeros by different profiles.
+\end{computation}
+
+\begin{proposition}[The positive relaxation at $53$ and $61$]\label{prop:positive_controls}
+For both small primes and each of I, II and N the minimum is zero
+even under $0<F<\sqrt7$ and $1<r_F<7$. At $61$ there is no indicator
+with the II target and $1\le r_A\le7$.
+\end{proposition}
+\begin{proof}
+Use the integer angle numerators and signs from \path{control_profiles.json}.
+With $n=(p-1)/2$, $L=k-7/2$, prescribe
+\[
+ \widehat F(0)=k,\qquad
+ \widehat F(h)=\sqrt{L(1+\tau s_h)}\exp(i a_h/10^{13})
+ \quad(1\le h\le n),
+\]
+and extend by conjugation. Here $\tau=1/\sqrt{14}$ for I and N,
+$\tau=\sqrt p/(2L)$ for II, and $s_h$ is the quadratic character
+except for N. The signs sum to zero, so both moment constraints hold
+exactly. The I profile at $53$ also supplies N. The entries through
+$\mathcal D_{\rm bin}(\omega^2)$ are floors in millionths.
+The last column is the unscaled floor of $E_{16}$.
+\[
+\begin{array}{rc|rrrr|rr}
+p&&\min F&\max F&\min r&\max r&\mathcal D_{\rm bin}& E_{16}\\ \hline
+53&\mathrm I&1&1689608&1496996&6635822&150717&227\\
+53&\mathrm{II}&1&1897736&1487395&6999899&175121&296\\
+61&\mathrm I&1&2531903&1458828&6932771&216068&574\\
+61&\mathrm{II}&1&1862679&1000100&6973531&190770&535\\
+61&\mathrm N&1&1783561&1110171&6314328&189152&273
+\end{array}
+\]
+The verifier encloses the conjugate sums, recomputes the convolution,
+uses order-statistic bounds for every partition size and takes
+$B_2(x)=F(x/2)$. The displayed phase losses all exceed $0.117$.
+
+At $61$ the norm in Theorem~\ref{thm:d2_dual_and_qr_ads}(b) is
+$117=3^2\cdot13$, with orders $10$ and $3$ respectively. After
+translation an exact II indicator is a union of five nonzero cosets of
+$\langle13\rangle$ of order three. Scaling to include the unit coset
+preserves the range but a nonsquare multiplier interchanges the two
+orientations of the target. We test both orientations.
+The $\binom{19}{4}=3876$ unions containing the unit coset exhaust the
+possibilities up to this switch. The sole hit has a missing sum.
+\end{proof}
+
+\begin{computation}[Discrete search]
+For a $k$-set put $D_*(0)=k$, $D_*(h)=3+\1_{QR_p}(h)$ off zero.
+We report $C_j=L^2(p-1)\eta_j^2/p$,
+so $C_{\rm II}=\|\delta_A-D_*\|_2^2$. We used 70 swap annealings
+per cell, with and without a range penalty. Each run attempted
+$18{,}000$ swaps at $53,61$ or $35{,}000$ at $233$. Penalized runs rank
+candidates first by $v_r=\sum_x\operatorname{dist}(r_A(x),[1,7])^2$.
+Each column can use a different set. Scores are truncated to three
+decimals and the final column gives $v_r$ in the same order.
+\[
+\begin{array}{rl|rrr|c}
+p&\text{penalty}&C_{\rm I}&C_{\rm II}&C_{\rm N}&v_r\\\hline
+53&\text{off/on}&0.682&0&0.682&(0,0,0)\\
+61&\text{off}&0.680&0&0.680&(1,1,1)\\
+61&\text{on}&21.272&20&5.098&(0,0,0)\\
+233&\text{off}&89.802&84&57.524&(31,31,23)\\
+233&\text{on}&190.816&224&73.218&(14,14,14)
+\end{array}
+\]
+The last row is infeasible and gives no bound on a constrained minimum.
+For $53$ and unrestricted $61$ the displayed scores attain the
+respective global minima before truncation. Indeed, integrality forces
+$\sum_{h\ne0}(\delta_A(h)-7/2)^2\ge(p-1)/4$. By Parseval the RMS of
+$z-1$ is at least $\sqrt p/(2L)$, so even N has
+$\eta_{\rm N}\ge\sqrt p/(2L)-1/\sqrt{14}$ by the reverse triangle
+inequality. Equality holds at any exact II indicator. With the range
+at $61$ this search gives $4\le\min C_{\rm II}\le20$, since off-zero
+differences from $D_*$ occur in equal pairs with total zero.
+Proposition~\ref{prop:gk61} below determines the minimum. These examples
+require the range or a size threshold in any stronger discrete obstruction.
+\end{computation}
+
+\subsection{Parity transfer on a square-root window}\label{subsec:parity_window}
+
+\begin{theorem}[Transfer to a range-constrained discrete gap]\label{thm:parity_window}
+Let $p$ be prime, $7(p-1)=2k(k-1)$, $k\ge29$.
+Assume $F\ge0$, $\sum F=\sum F^2=k$, $1\le r_F\le7$.
+For either I or II, write $\eta=\eta(F)$ and $E=E_{16}(F)$.
+If $\eta\le1/(5\sqrt k)$ and $kE\le1/100$, the indicator
+$J=\1_{\{F\ge1/2\}}$ satisfies
+\[
+ \sum J=k,\qquad 1\le r_J\le7,\qquad
+ \|F-J\|_2\le4\sqrt E,\qquad
+ |\eta(J)-\eta(F)|\le5\sqrt{E/k}.
+\]
+Consequently, if $d$ is the least distance in the same assignment
+over $k$-sets satisfying the range (infinity for an empty class), then
+throughout $\eta\le1/(5\sqrt k)$,
+\[
+ E\ \ge\ \min\left\{\frac1{100k},\ \frac{k}{25}(d-\eta)_+^2\right\}.
+\]
+\end{theorem}
+
+\begin{proof}
+All spatial norms use counting measure. Write $Z=F-J$, $j=\sum J$,
+$t=\|Z\|_2$, $u=\sqrt k\,t$, $w=\sqrt{kE}$. Under the two smallness
+conditions, Lemma~\ref{lem:local_fifteen} gives
+$t^2\le2w^2/15$, hence $t<0.037$.
+Let $P$ be the reference autocorrelation with transform $k^2$ at zero
+and $L(1+\tau\chi)$ elsewhere, with $L=k-7/2$ and the prescribed
+$\tau$ of Section~\ref{subsec:controls}. Thus $P(0)=k$ and off zero
+$P=7/2+(L\tau/\sqrt p)\chi\in[3,4]$. We have
+\[
+ \|\delta_F-P\|_2=\sqrt{(p-1)/p}\,L\eta\le\sqrt k/5,\quad
+ \|P-D_*\|_2\le1,\quad L\ge7k/8,\quad \tau\le0.31.
+\]
+Indeed $P=D_*$ in II. In I the second norm is at most
+$(p/4-L^2/14)/(\sqrt p/2+L/\sqrt{14})<1$ since the numerator
+is $(6k-35/4)/14$ and the denominator exceeds $3k/7$.
+
+First we force the cardinality. Since $j\le2k$ and $Z$ is nonnegative
+off the support of $J$,
+\[
+ |k-j|\le2\sqrt j\,t+t^2,\qquad
+ \|Z\|_1\le |k-j|+2\sqrt j\,t\le6u.
+\]
+For $\delta_Z=Z*\check Z$, $\check Z(x)=Z(-x)$, Young's inequality gives
+$\|\delta_Z\|_2\le\|Z\|_1t$. Hence
+\[
+ \big|\|F*Z\|_2^2-\langle P,\delta_Z\rangle\big|
+ \le(\sqrt k/5)\|Z\|_1t,\qquad
+ \langle P,\delta_Z\rangle\le kt^2+4\|Z\|_1^2.
+\]
+In particular $\|F*Z\|_2\le13u$, whence
+$\|\delta_J-\delta_F\|_2\le2\|F*Z\|_2+\|Z\|_1t\le27u$
+by expansion and Parseval. The integer vector $\delta_J-D_*$
+has sum $j^2-k^2$. If $j\ne k$, this gives
+\[
+ 2k-1\le |j^2-k^2|\le\|\delta_J-D_*\|_2^2
+ \le k(27t+1/5+1/\sqrt k)^2<2k-1.
+\]
+This step uses the integral reference only to recover cardinality.
+
+Now $j=k$. The two moments imply
+\[
+ \sum_{J=0}Z=-\langle J,Z\rangle=t^2/2,\qquad
+ \|Z\|_1\le 2u.
+\]
+The transform of $P$ is bounded below by $L(1-\tau)$, so the same
+correlation estimate yields
+$\|F*Z\|_2^2\ge[(7/8)(1-0.31)-2/5]u^2\ge(0.45u)^2$.
+Also $r_J(x)\le7$ already. Indeed if $l=r_J(x)\ge8$, the shared pairs
+give $r_F(x)\ge l-2\sqrt l\,t>7$ by positivity and Cauchy--Schwarz.
+
+Round $r_F(x)$ to the nearest member $R(x)$ of $\{1,\ldots,7\}$
+of parity $J(x/2)$. We claim $\|R-r_F\|_2\le3w$.
+For even parity $1-B_2\ge1/2$ and
+$|V|=|1-B_2|\prod_{i=2,4,6}|r_F-i|$.
+After the nearest distance is removed the other two are at least
+$1,2$ in order. For odd parity $B_2\ge1/2$ and
+\[
+ \sqrt{10}\sqrt{D^2+V^2}\ge|D-(r_F-4)V|
+ = B_2\prod_{i=1,3,5,7}|r_F-i|.
+\]
+The remaining distances are at least $1,2,3$ in order, proving the claim.
+
+By parity $Y=(R-r_J)/2$ is integral. Put $b=\|Y\|_2$.
+Expansion around either $J$ or $F$ gives
+\[
+ \max\{\|Y-J*Z\|_2,\|Y-F*Z\|_2\}\le 3w/2+tu.
+\]
+If $b>0$ then $b\ge1$, so $0.45u\le1.15b+tu$ and $b\ge0.35u$.
+On the support of $J$ there are at most seven summands per convolution
+cell, so $\|J*(JZ)\|_\infty\le\sqrt7\,t$.
+Off it, positivity gives $\|J*((1-J)Z)\|_2\le\sqrt k\,t^2/2$.
+Taking the inner product with $Y$ and using $\|Y\|_1\le b^2$ gives
+\[
+ b\le 3tb+tu/2+3w/2+tu
+ \le(3t+0.15)b+1.5tu,
+\]
+contradicting $b\ge0.35u$ and $t<0.037$. Thus $r_J=R$, including
+the lower wall. Moreover $(0.45-t)u\le3w/2$, so $u\le4w$.
+Finally $\|\delta_J-\delta_F\|_2\le3w+4tu$.
+Divide by $L\sqrt{(p-1)/p}$ and apply the reverse triangle inequality.
+The gap estimate follows by splitting at $kE=1/100$.
+\end{proof}
+
+\begin{corollary}[Equivalent discrete threshold]\label{cor:discrete_threshold}
+Along any sequence of the above prime pairs with $k\to\infty$, fix
+$1/2\le\alpha<1$. Let $g_k$ be the minimum of
+$\|\delta_A-D_*\|_2^2$ over the range-constrained $k$-sets, with the
+same empty-class convention. The following are equivalent for either
+prescribed assignment.
+\begin{enumerate}
+\item $\liminf g_k/k^{2-2\alpha}>0$.
+\item There is a fixed $c>0$ such that for all sufficiently large $k$,
+every $F$ as above with $\eta\le c k^{-\alpha}$ has $E_{16}\ge1/(100k)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+On nonempty classes $|L\sqrt{(p-1)/p}\,d-\sqrt{g_k}|\le1$ by
+$\|P-D_*\|_2\le1$. Since $k^{1-\alpha}\to\infty$, the first condition
+is equivalent to $\liminf k^\alpha d>0$. Choose $c\le1/5$ so small
+that $d\ge2c k^{-\alpha}$ eventually. Then $d-\eta\ge1/(2k)$
+eventually and Theorem~\ref{thm:parity_window} applies.
+Conversely every admissible indicator has zero energy, so the second
+condition forces $d>c k^{-\alpha}$.
+\end{proof}
+
+The transfer loses only $O(1/k)$ in spectral distance at energy
+$O(1/k)$, even when the input radius is of order $k^{-1/2}$.
+For example, $d\ge\eta+1/(2k)$ suffices for $E\ge1/(100k)$.
+An exact cyclotomic exclusion alone supplies no such separation
+throughout this window. In particular this does not extend the
+unconditional energy floor of Theorem~\ref{thm:island_transfer}
+to that radius. Column N has no prescribed spatial reference $P$.
+
+For every true indicator in range the conclusion holds with $Z=0$,
+as checked also on the ten witnesses. The composite Baer constructions
+(including two cosets), twin-prime and projective families are outside
+the prime hypothesis. The parameter equation has no integral $k$ at
+$401$. The result gives no lower bound on the Double Singer phase loss.
+
+\subsection{Discrete Paley gaps and affine images}\label{subsec:gk}
+
+Throughout this subsection $p$ is prime, $7(p-1)=2k(k-1)$ and
+$G(A)=\|\delta_A-D_*\|_2^2$ with the orientation fixed as in II.
+Write $u=\delta_A-D_*$, including $u(0)=0$. Then $u$ is even,
+$\sum u=0$ and $\|u\|_1\le G(A)$ by integrality. In particular
+$G(A)\in4\Z$ since the sum of $u$ over one representative per pair
+$\{\pm h\}$ is zero and $u^2\equiv u\bmod 2$.
+We use $g_k^{\rm free}$ for the unrestricted minimum and $g_k$ for
+the minimum under $1\le r_A\le7$, with empty minimum $+\infty$.
+
+\begin{proposition}[Three exact pairs of minima]\label{prop:gk61}
+For $p=17,53,61$ the pairs $(g_k^{\rm free},g_k)$ are respectively
+$(0,4),(0,0),(0,16)$. At $61$ all minimizers in range are equivalent
+under translations and square dilations, with representative
+\[
+ \{0,1,2,3,5,13,16,22,34,38,42,47,50,56,57\}.
+\]
+\end{proposition}
+\begin{proof}
+The sets in \path{gk.json} give all six upper bounds by direct counts.
+At $17$ all $\binom{17}{8}=24310$ sets were enumerated.
+At $61$ we give the exhaustion details, since a multiplier test for
+$G=0$ does not suffice for this claim.
+
+Order the indicator bits starting at residue zero and take a
+lexicographically greatest affine image with square multiplier.
+If $G\le16$, then $\delta_A(1)>0$ by the two terms at $\pm1$.
+Thus the first two bits are ones. Loop over all such eleven-bit
+prefixes and complete the set by increasing insertions. For each
+prefix zero at $i$ and map $j\mapsto a+bj$ with $b$ a nonzero square,
+forbid simultaneous occupancy of $a+bi$ and the images of all
+earlier prefix ones. This would give a lexicographically greater
+image, possibly already at an earlier zero. We may ignore any of
+these tests. The code uses those requiring at most four suffix
+elements, omitting some near the leaves.
+
+Each sum can have at most three unordered pairs of distinct elements.
+We keep the three threshold masks of these counts and a separate
+diagonal mask. For differences keep thresholds one through five
+of the partial counts plus $\1_{NQR_p}$ off zero. As each count
+passes four, charge successive excess units $1,2,2,\ldots$.
+At completion this costs at most
+\[
+ \sum_h u_+(h)(u_+(h)+1)/2\le G/2,
+ \qquad u_+=\max(u,0),
+\]
+since $\sum u_+=\sum u_-\le\sum u_-^2$, where $u_-=\max(-u,0)$.
+The cost is monotone, so prune above eight. At each surviving leaf
+require coverage and recompute $G$ directly. The integer enumeration
+in \path{enumerate_gk61.cpp} attempts $3\,894\,241\,768$ suffix
+insertions. Its only accepted leaf is the displayed set with $G=16$.
+Every feasible orbit below or at the cutoff retains a greatest image.
+\end{proof}
+
+\begin{computation}[Witness costs and the range penalty]\label{comp:gkmap}
+Let $S$ be the part of $G$ on differences for which
+$\delta_A\in\{3,4\}$, so $S/G$ is the fraction from pure exchanges
+when $G>0$. The complementary contribution is $G-S$, which need
+not equal $e_\delta$. The columns F and R indicate selection by
+$G$ and by $(v_r,G)$ in lexicographic order. Ratios are rounded.
+\[
+\begin{array}{rrc|rr|rr|rr|c}
+p&k&&G&v_r&G/k&G/p&S&e_\delta&[\min r,\max r]\\\hline
+17&8&\mathrm F&0&1&0&0&0&0&[3,8]\\
+ &&\mathrm R&4&0&0.500&0.235&4&0&[2,7]\\
+53&14&\mathrm{F,R}&0&0&0&0&0&0&[1,6]\\
+61&15&\mathrm F&0&1&0&0&0&0&[0,6]\\
+ &&\mathrm R&16&0&1.067&0.262&10&12&[1,7]\\\hline
+233&29&\mathrm F&84&31&2.897&0.361&12&132&[0,6]\\
+ &&\mathrm R&268&12&9.241&1.150&74&176&[0,8]\\
+673&49&\mathrm F&476&71&9.714&0.707&154&448&[0,8]\\
+ &&\mathrm R&924&57&18.857&1.373&224&728&[0,8]\\
+701&50&\mathrm F&460&94&9.200&0.656&120&460&[0,10]\\
+ &&\mathrm R&640&61&12.800&0.913&260&380&[0,8]
+\end{array}
+\]
+CP-SAT supplied small candidates. Larger searches used swap
+annealing with increasing range penalties, also on unions of
+multiplicative cosets, and retained previous witnesses when better.
+All entries below the second rule are witness statistics only.
+None gives an upper bound on $g_k$. In each of these three cases
+$4\le g_k^{\rm free}\le G_{\rm F}$.
+Indeed at $233$ the norm is $2^4\cdot37$ and both orders are $29$,
+forcing a translated coset whose maximum difference count is five.
+At $673$ the norm is $2\cdot3\cdot317$ with $\operatorname{ord}_p(2)=48$.
+At $701$ the norm is the prime $1987$ of order $175$ and
+$50\not\equiv0,1\bmod 175$.
+Apply Theorem~\ref{thm:d2_dual_and_qr_ads}(b) and divisibility by four.
+The signs of $\chi(2)$ here are $+,+,-$. The small exceptions prove
+a finite distinction between the minima and do not decide whether
+the range is needed asymptotically.
+\end{computation}
+
+\begin{proposition}[A positive II profile below the phase ceiling]
+\label{prop:gkphase}
+At $53$ one can impose $\eta_{\rm II}=0$, $0<F<\sqrt7$,
+$1<r_F<7$ and $\mathcal D_{\rm bin}(\omega^2)<0.117$ simultaneously.
+\end{proposition}
+\begin{proof}
+Use the parametrization of Proposition~\ref{prop:positive_controls}
+with the two new angle lists in \path{gk.json}. The same interval
+test gives the following floors in millionths except for the unscaled
+last column. Both lower bounds on $F$ are strictly positive.
+\[
+\begin{array}{r|rrrr|rr}
+ p&\min F&\max F&\min r&\max r&\mathcal D_{\rm bin}&E_{16}\\\hline
+53&0&1747118&1000001&6426183&116747&296\\
+61&0&1827003&1000001&6493416&150327&330
+\end{array}
+\]
+The first loss is below $C_{\rm PD}$ even with these simultaneous
+constraints. This tests only the binary term of $\mathcal J_{\rm PD}$.
+The second row is an upper bound on the minimum at $61$ and gives
+no exclusion there.
+\end{proof}
+
+\begin{theorem}[Separation from a nearby affine image]\label{thm:gkaffine}
+Let $k\ge29$, $T(x)=ax+b$ with $a\ne0$, $B=T(A)$ and
+$m=|A\setminus B|$. For any even choice of signs write
+\[
+ C_\sigma(A)=\frac1p\sum_{\xi\ne0}
+ \left(|\widehat{\1_A}(\xi)|^2-L(1+\sigma_\xi/\sqrt{14})\right)^2,
+ \qquad L=k-7/2 .
+\]
+The following bounds hold.
+\begin{enumerate}
+\item If $\chi(a)=-1$ then $2G(A)\ge p-1-4km$, without the range.
+\item Under $1\le r_A\le7$, if $1\le m\le k/100$ then $G(A)\ge km$.
+If $1\le m\le k/50000$ then $C_\sigma(A)\ge km/400$ for every
+assignment, including the minimizing choice in N.
+\item Without the range, if $k\ge4096$ and $1\le m\le k^{1/6}/2$
+then $G(A)\ge k/4096$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Put $C=A\cap B$, $X=A\setminus C$, $Y=B\setminus C$ and
+$D=\|\delta_A-\delta_B\|_1$. Removing and adding the pairs
+outside $C^2$ gives $D\le 2(k^2-(k-m)^2)\le4km$.
+By integrality each profile has distance at most $G(A)$ in
+$\ell^1$ from its own oriented target. Thus $D\le2G(A)$ for
+square $a$, while $p-1\le D+2G(A)$ for nonsquare $a$.
+In the latter case $m\le k/100$ gives $G(A)\ge 2(p-1)/5>km$.
+
+We first derive a lower bound on $D$. Put
+\[
+ U=\sum_{x\in X,y\in Y}\delta_C(x-y),\qquad
+ V=\sum_{x\in X,y\in Y}r_C(x+y).
+\]
+Write $P_X$ for the multiset of $x-c$ and $c-x$ with
+$x\in X,c\in C$, and define $P_Y$ likewise.
+Equal orientations contribute $2U$ to $\langle P_X,P_Y\rangle$
+and opposite ones contribute $2V$. Pointwise the minimum of two
+nonnegative integers is at most their product. Subtracting the
+possible contribution of the two internal difference multisets gives
+\begin{equation}\label{eq:gkoverlap}
+ D\ge4m(k-m)-4(U+V)-2m(m-1).
+\end{equation}
+
+In range, $V\le7m^2$. Since $X,Y$ are disjoint, $U$ uses only
+nonzero differences. Their multiplicities are at most $m$ and
+sum to $m^2$. By Theorem~\ref{thm:identity},
+$\sum_{h\ne0}(\delta_A(h)-4)_+^2\le e_\delta\le12k$, hence
+$U\le4m^2+\sqrt{12k}\,m^{3/2}$. Consequently
+\[
+ D\ge4km-50m^2-4\sqrt{12k}\,m^{3/2}\ge2km
+ \qquad(1\le m\le k/100).
+\]
+This proves the II assertion.
+
+For N, compare the spectra of $A,B$ with the assignments
+$\sigma_\xi,\sigma_{a\xi}$, respectively. At each nonzero frequency
+let $s,t$ denote the two complex coefficients, $e,f$ their errors
+in squared modulus from the respective levels, and
+$d=\big||s|^2-|t|^2\big|$. We claim
+\[
+ d^2\le200(e^2+f^2)+400|s-t|^4 .
+\]
+For matching levels use $d\le|e|+|f|$. For opposite levels with
+$\max(|e|,|f|)>k/16$, the level separation $2L/\sqrt{14}$
+gives $d\le10(|e|+|f|)$. Otherwise $d\ge k/3$ since $k\ge29$,
+and $|s|+|t|\le5\sqrt k/2$. Squaring
+$d^2\le(25k/4)|s-t|^2$ and using $k\le3d$ proves the claim.
+
+Each error has normalized squared sum $C_\sigma(A)$. By Parseval,
+the normalized fourth moment of $s-t$ is at most
+$8(\|r_X\|_2^2+\|r_Y\|_2^2)\le112m^2$, using the range for both
+$A$ and $B$. Thus integrality gives
+\[
+ 2km\le D\le\|\delta_A-\delta_B\|_2^2
+ \le400 C_\sigma(A)+44800m^2 .
+\]
+This proves the bound in N. The argument uses no character alignment.
+
+Finally drop the range and assume $G(A)<k/4096$. For each $z$ put
+$S=C\cap(z-C)$ and $s=|S|=r_C(z)$. Reflection gives
+$\delta_S(h)=r_S(z+h)$, which is even outside at most $s$ cells.
+At a nonsquare with even count, the bound $\delta_S\le3+u$
+improves to $\delta_S\le2+2|u|$. At a square use $4+2|u|$.
+It follows that
+\[
+ s(s-1)\le3(p-1)+s+2G(A),\qquad s<15k/16.
+\]
+Let $Z=X+Y$ and $w(z)$ count representations $z=x+y$.
+Every weight is at most $m$, and at most one attains $m$,
+since two such centers would give a nonzero period of $X$.
+For each $c\in C$ keep just the largest weight among $z$ with
+$z-c\in C$, taking zero if there is none. Their sum is at most
+$(m-1)k+15k/16$.
+For each discarded weight charge its pair with the retained one
+the smaller of the two weights. For $Z_j=\{z:w(z)\ge j\}$,
+$n_j=|Z_j|$, the total charge is at most
+\[
+ \frac12\sum_{j=1}^m\sum_{h\ne0}\delta_{Z_j}(h)\delta_C(h)
+ \le\frac12\sum_j(4n_j^2+\sqrt{G(A)}\,n_j^{3/2})
+ \le2m^4+\tfrac12\sqrt{G(A)}\,m^3<k/64 .
+\]
+Indeed centers $z,z'$ are both available at exactly
+$\delta_C(z-z')$ points, $\|\delta_{Z_j}\|_2^2\le n_j^3$ and
+$\sum n_j=m^2$. Hence $V\le mk-k/16+k/64$, while
+$U\le m^2(4+\sqrt{G(A)})<k/128$.
+Substitution in~\eqref{eq:gkoverlap} gives $D>2k/4096$,
+a contradiction for square $a$. Part (1) handles nonsquares.
+\end{proof}
+
+\begin{corollary}[Amplification by iterating an affine map]\label{cor:gkpowers}
+In range, let $\rho=1/100$ for II or $1/50000$ for N.
+If $|A\setminus T(A)|\le\rho k/2$ and the order of $a$ is even
+or at least $2k$, the corresponding cost is at least
+$\rho k^2/2$ in II or $\rho k^2/800$ in N.
+\end{corollary}
+\begin{proof}
+Successive values of $|A\setminus T^j(A)|$ differ by at most
+$|A\setminus T(A)|$ by the triangle inequality for symmetric difference.
+For even order some power is a reflection, with overlap at most
+seven. For order $h\ge2k$, the affine map has one fixed point and
+all other orbits have size $h$. The mean overlap over the powers
+is at most $1+k^2/h$. In either case the first crossing of
+$\rho k/2$ has deficit at most $\rho k$. Apply
+Theorem~\ref{thm:gkaffine} at that power.
+\end{proof}
+
+These are conditional separation results. In particular, if every
+range-constrained minimizer admits a map as in part (2) for II,
+Corollary~\ref{cor:discrete_threshold} applies with $\alpha=1/2$.
+No such map has been proved to exist. A sequence with $G=o(k)$
+in range must have every affine image either identical or missing
+more than $k/100$ elements. This dichotomy leaves both exact
+stabilizers and sets with all distinct images far apart.
+For a nontrivial stabilizer of odd order $h$ consisting of square
+dilations about a common center, $G>0$ implies $G\ge4h$ by grouping
+$u$ into orbits of size $2h$ under the subgroup and negation.
+This observation alone does not rule out $G=0$.
+
+\begin{proposition}[Exact obstruction for near invariance under doubling]
+\label{prop:gkdouble}
+For each of $p=233,673,701$, every set in range of the prescribed
+size satisfies $|A\setminus(2A+b)|\ge3$ for all $b$.
+For fixed $b$ and deficit $m$ the following entries are the two
+separate minima $(\min G,\min v_r)$ without the range.
+\[
+\begin{array}{r|rrr}
+p&m=0&m=1&m=2\\\hline
+233&(116,30)&(84,31)&(128,24)\\
+673&(3072,1860)&(2620,1770)&(1100,119)\\
+701&\varnothing&(2684,579)&(1172,111)
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+Translate the fixed point to zero. On the nonzero cycles of doubling,
+of lengths $29,48,700$ respectively, $m$ counts starts of occupied
+runs on partially occupied cycles. Choose independently whether
+zero is occupied. At most one full cycle fits, leaving at most one
+nonzero point outside it. With just a full cycle we can normalize
+it to $\langle2\rangle$. With a remaining singleton normalize that
+singleton to one and try every full cycle avoiding it.
+In the absence of a full cycle normalize the start of a shortest
+run to one. For two runs try every split of the remaining nonzero
+cardinality into two positive lengths below the order and every
+other starting point. Reject overlaps and merged runs.
+Scaling preserves $v_r$ and both orientations of the target are
+tested for $G$. For $m=0,1,2$ the numbers of retained descriptions
+before orientation, allowing repetitions, are respectively
+$(1,1,5684)$, $(1,13,29328)$ and $(0,2,31825)$ in the three rows.
+Direct counts give the table. In particular the cost $84$ at $233$
+is optimal throughout the class $m\le2$ and all its realizations
+there leave sums uncovered.
+\end{proof}
+
+The two witnesses at $133$ meet the parameter equation but are
+composite. The other eight at $65,103,127,139,151,171,185$ fail
+the equation, as does every integral size at $401$.
+Baer moduli factor as $(s^2+s+1)(s^2-s+1)$, including the two-coset
+case as $\mu\to4^+$. Twin-prime products and the projective moduli
+$(4^{2r+2}-1)/3$ for $r\ge1$ are composite. Double Singer as a
+multiset fails the indicator hypothesis, and its deduplicated size
+$2q+1$ at $q^2+q+1$ fails the parameter equation for $q>3$.
+No lower bound on its phase loss is inferred.
+
 \section{Reproducibility}\label{sec:repro}
 
 The verification suite (zero \texttt{float64} in all certified bounds) comprises:
 \begin{itemize}
-\item \texttt{Erdos28/certificates/barriers/verify\_barriers.py}: Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5{,}285$ sets ($1\le r_A\le7$, odd $m\le13$), all witnesses of Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, $R_{127}=R_{133}=6$), finite Table~\ref{tab:barriers} configurations, exact \texttt{[scale]} arithmetic (Remark~\ref{rem:scale}), and $40$-dps \texttt{mpmath.iv} \texttt{[entropic]} bounds (Remark~\ref{rem:entropic});
-\item \texttt{Erdos28/certificates/barriers/verify\_phase\_doubling\_pd.py}: exact rational identities and $30$-dps \texttt{mpmath.iv} enclosures for Theorems~PD1--PD3;
-\item \texttt{Erdos28/certificates/barriers/verify\_clipped\_kurtosis\_iv.py} and \texttt{verify\_clipped\_kurtosis\_2d\_iv.py}: $40$-dps \texttt{mpmath.iv} certification of Theorem~\ref{thm:pd5_universal}{\rm(iii)}, Proposition~\ref{prop:pd6_sharp}{\rm(i)}, Proposition~\ref{prop:hankel_duality_clip}{\rm(ii)}, and Theorem~\ref{thm:l4_phase_dichotomy};
-\item \texttt{Erdos28/certificates/barriers/verify\_barriers\_pd\_extra.py}: $65$-dps Bluestein FFT certification of Barrier~\#15-$\varepsilon$ (Proposition~\ref{prop:barrier15_eps}), Theorems~\ref{thm:pd5_quant_swamp} and~\ref{thm:paley_mellin_jacobi}, Proposition~\ref{prop:bilateral_pinch}, and CP-SAT even-moduli exclusions (\texttt{--cpsat});
-\item \texttt{Erdos28/certificates/barriers/verify\_barriers\_parity\_paley.py}, \texttt{verify\_barriers\_r1\_r10.py}, \texttt{verify\_barriers\_r11\_r18.py}, \texttt{verify\_barriers\_closure.py}, and \texttt{verify\_barriers\_conservation.py}: $30$--$60$-dps \texttt{mpmath.iv}, SymPy \texttt{QQ}, and exact integer/\texttt{Fraction} certifications for Sections~\ref{sec:parity_paley}--\ref{sec:structural_obstruction_closure} (including Theorem~\ref{thm:p2q2_conservation} and Remark~\ref{rem:paley_folding_orbital}) and the $6/6$ CRT C-solver positive audits.
+\item \path{verify_gk.py} and \path{gk.json} certify Section~\ref{subsec:gk} with integer counts, rational inequalities and 50-digit intervals. Run \texttt{python -B verify\_gk.py} with \texttt{g++} on the path. The script builds \path{enumerate_gk61.cpp} in a temporary directory.
+\item \path{verify_controls.py} and \path{control_profiles.json} certify Sections~\ref{subsec:controls} and~\ref{subsec:parity_window} with integer counts, exact algebra and 50-digit intervals.
+\item \path{verify_island_bounds.py} checks the rational inequalities of Sections~\ref{subsec:physical_island} and~\ref{subsec:rank_weights}, the finite atom iteration and the witness tests.
+\item \path{verify_physical_island.py} certifies the profiles of \path{physical_island.json} at 50 digits. The search in \path{explore_physical_island.py} is separate.
+\item \path{verify_diffuse_gram.py} checks the algebra of Sections~\ref{subsec:diffuse} and~\ref{subsec:cone_range}, the finite exclusions and the ten witnesses.
+\item \path{verify_cone_range.py} certifies the extrema and moments in \path{cone_range.json} at 50 digits. The separate \path{explore_cone_range.py} uses floating point for exploration only.
+\item \path{verify_gram_exchange.py} checks the two rational certificates in \path{gram_exchange.json} for Section~\ref{subsec:exchange}.
+\item \path{verify_schatten_cone.py} checks the ten signed moments after three exchanges on each witness, the traces, and the cone examples in Section~\ref{subsec:cycles_cone}. The files \path{positive_angles.json} and \path{negative_angles.json} use phase angles in units of $10^{-12}$ radians. The exploratory command is \path{python explore_negative_cone.py 6 --save}.
+\item \path{verify_e16_gram.py} with \path{e16_angles.json} checks the Gram estimates and feasible local energies of Sections~\ref{subsec:e16_gram} and~\ref{subsec:direct_e16}. The separate \path{explore_e16.py} is for numerical search only.
+\item \path{verify_locked_budget.py} with \path{locked_budget.json} checks the two simultaneous equations, the local squares, the ten witnesses and the algebra in Sections~\ref{subsec:locked_budget} and~\ref{subsec:peak_recursion}.
+\item \path{verify_q2_torus.py} with \texttt{q2\_torus.json} certifies Section~\ref{subsec:q2_torus} using integer sums, exact identities and 50-digit intervals.
+\item \path{verify_incidence_tail.py} checks the identities, bounds and torus example in Section~\ref{subsec:incidence_tail} using integers, rationals, symbolic algebra and interval arithmetic.
+\item \path{verify_mixed_phase.py} in \texttt{Erdos28/certificates/barriers/} checks Section~\ref{subsec:mixed_integer} by symbolic identities, exact mixed counts and interval tests on the actual two optimizers.
+\item \path{Erdos28/certificates/barriers/verify_barriers.py}: Theorem~\ref{thm:identity} and Corollary~\ref{cor:norm} exhaustively for all $5{,}285$ sets ($1\le r_A\le7$, odd $m\le13$), all witnesses of Table~\ref{tab:witnesses} (through $m=185$, prime $m=151$, $R_{127}=R_{133}=6$), finite Table~\ref{tab:barriers} configurations, exact \texttt{[scale]} arithmetic (Remark~\ref{rem:scale}), and $40$-dps \texttt{mpmath.iv} \texttt{[entropic]} bounds (Remark~\ref{rem:entropic});
+\item \path{Erdos28/certificates/barriers/verify_phase_doubling_pd.py}: exact rational identities and $30$-dps \texttt{mpmath.iv} enclosures for Theorems~PD1--PD3;
+\item \path{Erdos28/certificates/barriers/verify_clipped_kurtosis_iv.py} and \path{verify_clipped_kurtosis_2d_iv.py}: $40$-dps \texttt{mpmath.iv} certification of Theorem~\ref{thm:pd5_universal}{\rm(iii)}, Proposition~\ref{prop:pd6_sharp}{\rm(i)}, Proposition~\ref{prop:hankel_duality_clip}{\rm(ii)}, and Theorem~\ref{thm:l4_phase_dichotomy};
+\item \path{Erdos28/certificates/barriers/verify_barriers_pd_extra.py}: $65$-dps Bluestein FFT certification of Barrier~\#15-$\varepsilon$ (Proposition~\ref{prop:barrier15_eps}), Theorems~\ref{thm:pd5_quant_swamp} and~\ref{thm:paley_mellin_jacobi}, Proposition~\ref{prop:bilateral_pinch}, and CP-SAT even-moduli exclusions (\texttt{--cpsat});
+\item \path{Erdos28/certificates/barriers/verify_barriers_parity_paley.py}, \path{verify_barriers_r1_r10.py}, \path{verify_barriers_r11_r18.py}, \path{verify_barriers_closure.py}, and \path{verify_barriers_conservation.py}: $30$--$60$-dps \texttt{mpmath.iv}, SymPy \texttt{QQ}, and exact integer/\texttt{Fraction} certifications for Sections~\ref{sec:parity_paley}--\ref{sec:structural_obstruction_closure} (including Theorem~\ref{thm:p2q2_conservation} and Remark~\ref{rem:paley_folding_orbital}) and the $6/6$ CRT C-solver positive audits.
 \end{itemize}
 
 \section*{AI Declaration}

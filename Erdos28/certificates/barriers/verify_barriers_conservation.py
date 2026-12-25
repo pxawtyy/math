@@ -5,7 +5,7 @@ verify_barriers_conservation.py -- Zero-float64 Certification for Barriers Round
        4 N_4^off + m Delta_V = m(4-mu)(mu-3) + (2mu-3)k - mu^2 - Var_flat + 8 N_{1,7}^{2A}
   [C2] SymPy QQ proof of Pearson identity on {2,4,6}:
        Delta_bin = M_4/V^2 - 1 - M_3^2/V^3 = 256 p_2 p_4 p_6 / V^3, V = (6-mu)(mu-2) - 4 p_4
-  [C3] Rigorous mpmath.iv (30 dps) branch-and-bound ceiling over [3,4] x [0,1]:
+  [C3] Rigorous mpmath.iv (50 dps) branch-and-bound ceiling over [3,4] x [0,1]:
        sup_{mu in [3,4], t in [0,1]} (Delta_bin + delta_V) < 0.078 < C_PD
   [C4] Exact Fraction verification of P_2 + Q^2, support of Q^2, S_{2xi}, and
        projection sum Q_hat^2 conj(1_2A_hat) on all 5 witnesses m in {65, 103, 151, 171, 185}
@@ -25,8 +25,8 @@ os.environ.setdefault("SYMPY_GROUND_TYPES", "python")
 import sympy as sp
 from mpmath import mp, iv
 
-mp.dps = 30
-iv.dps = 30
+mp.dps = 50
+iv.dps = 50
 
 # Reuse witness lists cleanly (without importing side-effect prints)
 WIT_5 = {
@@ -119,7 +119,7 @@ def test_c3_coupled_ceiling_iv():
             (mum, mu1, tm, t1, dep + 1),
         ])
     assert max_ub < cap.a < c_pd.a
-    print(f"[C3] PASS: 2D mpmath.iv (30 dps) certified sup(Delta_bin + delta_V) <= {mp.nstr(max_ub, 8)} < 0.078 < C_PD={mp.nstr(c_pd.a, 8)} ({boxes} boxes).")
+    print(f"[C3] PASS: 2D mpmath.iv (50 dps) certified sup(Delta_bin + delta_V) <= {mp.nstr(max_ub, 8)} < 0.078 < C_PD={mp.nstr(c_pd.a, 8)} ({boxes} boxes).")
 
 
 def test_c4_witnesses():
@@ -178,17 +178,14 @@ def test_c5_paley_root_s2xi():
     # Summing over xi = 1..p-1 (sum chi(xi) = 0) gives (p-1)*(sqrt(2)/2)*chi(2)!
     # With flat amplitude |1_A_hat(xi)| = sqrt(k(p-k)/(p-1)) for xi != 0 and k = floor(sqrt(3.5 * p)):
     #   S_{2xi} = (1/(p*k)) * [ k^3 + (p-1) * (k(p-k)/(p-1))^(3/2) * (sqrt(2)/2) * chi(2) ]
-    #           = mu + (1 - k/p)^(3/2) * sqrt(k) * (sqrt(2)/2) * chi(2).
+    #           = mu + (1 - k/p)^(3/2) * sqrt(k*p/(2*(p-1))) * chi(2).
     # Check p = 307 (307 mod 8 = 3 => chi(2) = -1) and p = 1019 (1019 mod 8 = 3 => chi(2) = -1):
-    for p, expect_neg in ((307, False), (1019, True)):
+    for p, low, high in ((307, "-0.06122", "-0.06121"), (1019, "-1.55292", "-1.55291")):
         assert p % 4 == 3 and legendre(2, p) == -1
         k = math.isqrt(7 * p // 2)
         mu_iv = iv.mpf(k * k) / iv.mpf(p)
-        s2_iv = mu_iv - ((iv.mpf(p - k) / iv.mpf(p)) ** (iv.mpf(3) / 2)) * iv.sqrt(k) * iv.sqrt(2) / iv.mpf(2)
-        if expect_neg:
-            assert s2_iv.b < 0, f"p={p}: expected S_2xi < 0, got {s2_iv}"
-        else:
-            assert s2_iv.b < 1, f"p={p}: expected S_2xi < 1, got {s2_iv}"
+        s2_iv = mu_iv - iv.sqrt(iv.mpf(k*(p-k)**3)/(2*p*p*(p-1)))
+        assert iv.mpf(low) < s2_iv < iv.mpf(high) < 0, (p, s2_iv)
         print(f"  [C5] p={p:4d} (k={k}, chi(2)=-1): S_2xi in [{mp.nstr(s2_iv.a, 6)}, {mp.nstr(s2_iv.b, 6)}]")
     print("[C5] PASS: Unshuffled Paley-root phase-folding S_2xi violates [1,7] at p=307 and <0 at p=1019.")
 
