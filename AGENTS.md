@@ -37,3 +37,29 @@ needs `rm -rf ~/math/.lake/build` on the VM.
   rather than leaving clutter in the tree.
 - Do not move Lean source files casually: module paths are coupled to the
   `lean_lib` roots in `lakefile.toml`.
+
+## Mathematical certification & zero-`float64` invariant
+
+- Keep numerical exploration/optimization (`numpy`, `scipy`, CP-SAT, simulated
+  annealing, heuristics) strictly separate from final certification scripts, and
+  do not leave temporary search scripts in the tree.
+- Every final verifier (`verify_*.py`) must pass an AST zero-`float64` audit:
+  zero `float` literals (`ast.Constant` of type `float`), zero imports or
+  references to `float`, `float64`, `numpy`, or `scipy`.
+- Use only exact or certified interval arithmetic (`int`, `fractions.Fraction`,
+  exact `sympy` `ZZ`/`QQ`, or `mpmath.iv` at 50–65 dps constructed from strings,
+  integers, or rationals). When bisecting or bounding with `mpmath.iv`, assert
+  endpoint signs directly in `mp.iv`.
+- Never present heuristics as proofs. Every mathematical attack must close in
+  either: (A) a proved, zero-`float64`-certified theorem/record with clean LaTeX,
+  or (B) an explicit, certified counterexample/barrier identifying the missing
+  hypothesis.
+
+## LaTeX & local resource discipline
+
+- Compile modified `.tex` files with `tectonic` and confirm exit code `0`, zero
+  undefined references/citations, and zero `??` or `[?]` in extracted PDF text.
+- Remove generated `.log`, `.aux`, `.out`, and `__pycache__/` clutter (or use
+  `PYTHONDONTWRITEBYTECODE=1` during verification).
+- Because this machine has ~8 GB RAM, avoid heavy Python multiprocessing pools,
+  especially when multiple agents run in parallel.
