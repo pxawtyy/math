@@ -144,7 +144,12 @@ generalized $\mathbb{F}_3$-cyclotomic rigidity theorem for $h = 2$ extending
 mod-$3$ exclusion from primitive-root primes to all Index-$1$ and Index-$2$
 subgroups $\langle 2, 3\rangle \le (\Z/p\Z)^\times$ via quadratic Gauss sums
 and Jacobsthal--Paley coset intersections ($58$ certified primes in $[5, 500]$,
-$+75.8\%$; $92$ primes in $[5, 1000]$).
+$+75.8\%$; $92$ primes in $[5, 1000]$), together with an exact
+$\mathbb{F}_3$ complement calculus for $h = 3$ that produces co-one/co-two
+complement families, cubic-subgroup witnesses at $p = 61, 271$, an
+exhaustive small-prime classification ($p \le 19$), a universal mod-$9$
+size obstruction, and exclusion of all solutions with $|A| \le 9$ for every
+prime $p \ge 7$, showing that the $h = 2$ rigidity does not extend to $h = 3$.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A05, 43A25}
@@ -4430,7 +4435,11 @@ interval enclosures, and $\mathbb{F}_3$ prime verifications in
 Propositions~\ref{prop:corner2plus_bose_chowla}--\ref{prop:f3_h2_rigid} are
 audited without \texttt{float64} arithmetic (with embedded AST verification) in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_triangle\_refinement.py}
-(\texttt{[AST]}, \texttt{[T1]}--\texttt{[T7]}), the multivariate
+(\texttt{[AST]}, \texttt{[T1]}--\texttt{[T7]}), the exact $h=3$ complement
+calculus and non-rigidity witnesses of
+Proposition~\ref{prop:f3_h3_nonrigidity} are certified in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_f3\_h3.py}
+(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-6]}), the multivariate
 degree-$3h$/$(3h+2)$ collapse of Theorem~\ref{thm:lasserre_3h_corner2plus}
 is independently certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_lasserre\_3h.py}
@@ -8121,6 +8130,95 @@ Two new cases remain:
     $\{2,\, 2+\tau,\, 2-\tau\} = \mathbb{F}_3$, contradicting
     $\mathbf{1}_A(n) \in \{0, 1\}$. \qedhere
 \end{enumerate}
+\end{proof}
+
+\begin{proposition}[Exact $\mathbb{F}_3$ complement calculus and non-rigidity for $h = 3$]
+\label{prop:f3_h3_nonrigidity}
+Let $p \ge 5$ be prime, $G := \Z/p\Z$, $A = G \setminus B$ with $b := |B|$,
+and let $N_{3,B}(n)$ count the $3$-element subsets of $B$ summing to $n$.
+Then for every $n \in G$,
+\[
+  R_{3,A}(n)
+  \;=\; \Lambda_p(b) - N_{3,B}(n),
+  \qquad
+  \Lambda_p(b) := \frac{(p+1)(p+2)}6 - \frac{b(p+1)}2 + \binom b2.
+\]
+Consequently, $R_{3,A}(n) \equiv 1 \pmod 3$ for all $n \in G$ if and only if
+$N_{3,B}(n)$ is constant modulo $3$ as a function of $n$. In particular, for
+prime $p \ge 5$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em]
+  \item $B = \emptyset$ (i.e.\ $A = G$) works iff $p \equiv 1, 5 \pmod{18}$;
+  \item $|B| = 1$ works iff $p \equiv 5, 13 \pmod{18}$;
+  \item $|B| = 2$ works iff $p \equiv 13, 17 \pmod{18}$;
+  \item $|B| = 3$ never works;
+  \item at $p = 61$ and $p = 271$, the set
+    $A = \{0\} \cup (\mathbb{F}_p^\times)^3$ of size $(p+2)/3$
+    ($21$ and $91$, respectively) satisfies $R_{3,A}(n) \equiv 1 \pmod 3$
+    for every $n$, while $|G \setminus A| > 2$;
+  \item exhaustive Gray-code enumeration for
+    $p \in \{5,7,11,13,17,19\}$ yields exactly the families in
+    \textup{(i)}--\textup{(iii)}, with $6,0,0,91,136,1$ solutions,
+    respectively;
+  \item for every prime $p \ge 5$ and every $A$ satisfying the congruence,
+    with $K := |A|$, one has $\binom{K+2}3 \equiv p \pmod 3$; equivalently,
+    $K \bmod 9 \in \{1,2,3\}$ when $p \equiv 1 \pmod 3$,
+    $K \bmod 9 \in \{4,5,6\}$ when $p \equiv 2 \pmod 3$, and
+    $K \equiv 0,7,8 \pmod 9$ is impossible;
+  \item for every prime $p \ge 7$, no subset $A \subseteq \Z/p\Z$ with
+    $1 \le |A| \le 9$ satisfies $R_{3,A} \equiv 1 \pmod 3$.
+\end{enumerate}
+Thus the $h = 2$ rigidity of Proposition~\ref{prop:f3_h2_rigid} does not
+extend to $h = 3$: every prime $p \equiv 5,13,17 \pmod{18}$ admits non-full
+co-one or co-two complement solutions, $p = 61$ gives a solution that is
+neither full nor co-small, and the $p = 5$ co-one solution $A = G \setminus \{0\}$
+has $R_{3,A}\equiv4$ identically; it realizes the value set $\{1,4\}$
+only degenerately (constant mean $4$, zero variance), and therefore does
+not enter the mean-$2$ bimodal regime of
+Theorem~\ref{thm:renyi_swap_conservation_coupling}.
+\end{proposition}
+
+\begin{proof}
+In the integral group ring of $G$, set
+$H_X(t) := \sum_{h \ge 0} t^h R_{h,X}$ and
+$E_B(t) := \prod_{b \in B}(1 - t\,x^b)
+= \sum_{k=0}^b (-t)^k e_k(B)$, where $e_k(B)$ is the sum of $x^{\sum S}$
+over $k$-element subsets $S \subseteq B$. Since $H_G = H_A H_B$ and
+$E_B = H_B^{-1}$, we have $H_A = H_G E_B$. Comparing coefficients of $t^3$
+gives, in the group ring,
+\[
+  R_{3,A}
+  \;=\; R_{3,G} - e_1(B)R_{2,G} + e_2(B)R_{1,G} - e_3(B).
+\]
+Translation shows that $R_{1,G} = J$, $R_{2,G} = \frac{p+1}{2}J$, and
+$R_{3,G} = \frac{(p+1)(p+2)}6 J$, where $J := \sum_{g \in G} g$. Since
+$gJ = J$ for every $g \in G$, we have
+$e_1(B)J = bJ$ and $e_2(B)J = \binom b2 J$, while the coefficient of $x^n$
+in $e_3(B)$ is $N_{3,B}(n)$. This proves the displayed identity.
+
+For $b \le 2$ one has $N_{3,B} \equiv 0$, so the condition reduces to
+$\Lambda_p(b) \equiv 1 \pmod 3$; checking the six residue classes of
+$p \bmod 18$ coprime to $6$ gives \textup{(i)}--\textup{(iii)}. For $b = 3$,
+$e_3(B) = x^{\sum B}$ vanishes outside the single sum and equals $1$ there,
+so the values of $R_{3,A}$ at $n = \sum B$ and at any other $n \in G$ differ
+by $1$ modulo $3$; they cannot both be $1$. For \textup{(v)}, evaluating the
+cycle-index identity
+$6R_{3,A} = f_A^3 + 3 f_A f_A(x^2) + 2 f_A(x^3)$ exactly over
+$\Z/p\Z$ for the indicated cubic subgroups yields the congruence at every
+$n$ (certified in \texttt{[H3-3]}); at $p = 5$, $A = G \setminus \{0\}$
+gives $\Lambda_5(1) = (25-1)/6 = 4$. Finally, \textup{(vi)} is the exact
+Gray-code enumeration certified in \texttt{[H3-4]}. For \textup{(vii)},
+summing $R_{3,A}(n) \equiv 1 \pmod 3$ over all $n \in G$ gives
+$\binom{K+2}3 = \sum_n R_{3,A}(n) \equiv p \pmod 3$; the binomial
+$\binom{K+2}3$ modulo $3$ is periodic in $K$ with period $9$ and equals
+$1,2,0$ according as $K \bmod 9$ lies in $\{1,2,3\}$, $\{4,5,6\}$, or
+$\{0,7,8\}$. For \textup{(viii)}, the cases $K \le 2$ fail the volume bound
+$\binom{K+2}3 < p$; for $3 \le K \le 6$, \textup{(vii)} and
+$\binom{K+2}3 \ge p$ leave only the $14$ pairs $(K,p)$ in
+$(3,7),(4,11),(4,17),(5,11),(5,17),(5,23),(5,29)$ and
+$(6,11),(6,17),(6,23),(6,29),(6,41),(6,47),(6,53)$, all excluded in
+\texttt{[H3-6]} (translation and dilation preserve the congruence, so it
+suffices to test subsets containing $0$ and $1$); and $K \in \{7,8,9\}$ is
+impossible directly by \textup{(vii)}.
 \end{proof}
 
 \section*{AI Declaration}
