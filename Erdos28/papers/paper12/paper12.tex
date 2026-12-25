@@ -95,7 +95,33 @@ chasm in Regime~II and phase-map codimension barrier), a degree-$h$
 linear-phase convolution fixed-point equation for $f_A(\zeta)$ itself, a
 cubic $3$-star detector conservation law with Abel negative-half-line split,
 and an unconditional deterministic Glauber drift ($+32\varepsilon$) with
-strict Hamming-distance-$1$ isolation of $\{1, 4\}$ sumsets, together with a
+strict Hamming-distance-$1$ isolation of $\{1, 4\}$ sumsets, extended via an
+exact cardinal-B-spline Peano kernel and an exact Bernoulli-resampling /
+Poisson--Charlier Ornstein--Uhlenbeck semigroup
+$\partial_q G_q(z) = -\frac{4}{3}q^3(z-1)^4\E[z^{B_q+W_q}]$ to all R\'enyi
+orders $\alpha > 0$ (closed-form drifts for $H_1$, $H_{5/2}$, $H_4$, and
+$J_{\mathrm{4W}}$, global monotonicity across $q \in [0, 1]$, and an
+$M$-free discrete $\{1, 2, 3, 4\}$ KL stability bound recovering $>90.187\%$
+of the $\mathrm{Pois}(2)$ gap), alongside a structured phase-map
+$K$-dimensional McDiarmid tail vs.\ sharp $3^{-K}$ subgroup-cluster barrier
+for $F_h(A) \le 3p_0 + \frac{3}{2}p_1$ and a harmonic-tower $4$-wave
+dichotomy with pair-sum cancellation and Chebyshev phase-locking obstruction
+on $\mathcal{S}_h(A)$, sharpened on the post-barrier slits via a
+full-coverage ($p_0 = 0$) collapse $F_h(A) \le \min(1, \frac{3}{2}p_1, \frac{3V}{2(V+1)})$,
+the exact Kantorovich--Rubinstein $1$-Lipschitz witness
+$\psi_\star(r) = \mathbf{1}_{r\ge 2} + (r-4)_+$ (globally minimized uniquely
+at $\{1, 4\}$, eliminating every proper subgroup $d\Z/N\Z$ and cluster of
+density $< \frac{5}{9}$, with $7.18\times$ sharper McDiarmid rate
+$c_{W_1} = \frac{1}{8}W_1^2 \approx 0.056381$, contrasted against an explicit
+$9$-block $2$-basis of $\Z/(21m^2)\Z$ of size $9m + 1$ and an exact Parseval
+conditional-variance dichotomy), and the direct shell convolution
+$g_h = \frac{1}{h}(g_{h-1} * \mathbf{1}_A)$ yielding an exact odd-$N$
+$3$-wave/$4$-wave/off-shell Pythagorean lock, a convolution--squaring
+commutator threshold $J_{\mathrm{4W}}^{\mathrm{cum}}(Y) < 0 \iff \mathcal{C}_2(A) < 6 \iff \cos\Theta_{2,2}(A) > \frac{1}{2}$
+($1$ on $\{1, 4\}$ vs.\ $1/\sqrt{5}$ on Corner~2+), and a $5$-class
+coincidence decomposition isolating the entire $4$-wave chasm in the
+all-distinct shift correlation $C_{(1,1,1,1)}$ (strictly negative at
+$h = 3, 4$ on $\{1, 4\}$), together with a
 generalized $\mathbb{F}_3$-cyclotomic rigidity theorem for $h = 2$ extending
 mod-$3$ exclusion from primitive-root primes to all Index-$1$ and Index-$2$
 subgroups $\langle 2, 3\rangle \le (\Z/p\Z)^\times$ via quadratic Gauss sums
@@ -6518,6 +6544,819 @@ $\#\{n : D_a(n) \neq I_{a,x}(n)\} = \sum_n (R_a^-(n-a) - R_a^-(n-x))^2 = \frac{1
 which is strictly positive because $p$ is prime, $x - a \not\equiv 0 \pmod p$,
 and $1 \le \sum_u R_a^-(u) = \binom{K-1}{h-1} < p$ forces $R_a^-$ to be
 nonconstant (\texttt{[RG5]}).
+\end{proof}
+
+\begin{theorem}[All-$\alpha$ Peano-Kernel Deterministic Glauber Entropy Flow, Exact Bernoulli-Resampling Semigroup $R_q$, and $M$-Free Discrete $\{1, 2, 3, 4\}$ Stability]
+\label{thm:glauber_peano_semigroup_mfree}
+All identities, Bernstein positivity certificates, and $65$-dps interval
+enclosures in this theorem and in Theorem~\ref{thm:structured_phase_mcdiarmid_4wave}
+are certified with zero \texttt{float64} arithmetic in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_phase\_glauber\_peano.py}
+(\texttt{[AST]}, \texttt{[PG1]}--\texttt{[PG4]}).
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(All-$\alpha$ deterministic $1$-swap Glauber Peano-kernel flow on $\{1, 4\}$ sumsets.)}
+  Under the hypotheses and notation of
+  Theorem~\ref{thm:degree_h_fA_fixedpoint_glauber}{\rm(c)(i)} (deterministic
+  $A \subset \Z/N\Z$ with $R(n) := R_{h,A}^{\mathrm{dist}}(n) \in \{1, 4\}$,
+  $\E_n[R] = 2$, $h \ge 4$, $\varepsilon := h/K$), for every observable
+  $\psi \colon \Z_{\ge 0} \to \R$ the deterministic $1$-swap average satisfies
+  \[
+    \E_{a, x}\E_n\bigl[\psi(R_{a \to x}) - \psi(R)\bigr]
+    \;=\; \varepsilon\,\mathcal{L}[\psi] + O_\psi(\varepsilon\Delta_{h-1} + \varepsilon^2),
+  \]
+  where the generator functional
+  \[
+    \mathcal{L}[\psi]
+    \;:=\; \frac{2}{3}\psi(0) - 2\psi(1) + \frac{4}{3}\psi(2)
+           + \frac{4}{3}\psi(3) - 2\psi(4) + \frac{2}{3}\psi(5)
+    \;=\; \frac{2}{3}\bigl(\Delta^4\psi(0) + \Delta^4\psi(1)\bigr)
+  \]
+  annihilates all cubics $\psi \in \operatorname{span}\{1, r, r^2, r^3\}$ and
+  admits, for every $\psi \in C^4([0, 5])$, the exact symmetric positive
+  Peano-kernel representation
+  \[
+    \mathcal{L}[\psi]
+    \;=\; \frac{1}{6}\int_0^5 K_{\mathcal{L}}(t)\,\psi^{(4)}(t)\,dt,
+    \qquad
+    K_{\mathcal{L}}(t) \;:=\; 4\bigl(M_4(t) + M_4(t - 1)\bigr)
+    \;=\; K_{\mathcal{L}}(5 - t) \;>\; 0 \quad \forall t \in (0, 5),
+  \]
+  where $M_4$ is the cardinal cubic B-spline supported on $(0, 4)$
+  ($\int_0^4 M_4 = 1$, $\frac{1}{6}\int_0^5 K_{\mathcal{L}}(t)\,dt = \frac{4}{3}$;
+  explicitly $K_{\mathcal{L}}(t) = \frac{2}{3}t^3$ on $[0, 1]$,
+  $-\frac{4}{3}t^3 + 6t^2 - 6t + 2$ on $[1, 2]$, and the exact concave
+  quadratic $-2t^2 + 10t - \frac{26}{3}$ on $[2, 3]$, certified positive via
+  exact Bernstein coefficients in \texttt{[PG1]}). Consequently, every
+  deterministic $\{1, 4\}$ sumset $A \subset \Z/N\Z$ has strictly signed
+  $1$-swap Hamming-Laplacian (mean-neighbor) drift in $\binom{\Z/N\Z}{K}$:
+  \begin{itemize}[leftmargin=1.6em]
+  \item \emph{strictly negative $1$-swap drift}
+    $\E_{a, x}[H_\alpha(S_{h, a\to x}) - H_\alpha(S_h)] < 0$ for every
+    $\alpha \in (0, 2) \cup (3, \infty)$ (as soon as $\Delta_{h-1}, \varepsilon$
+    are sufficiently small; with exact first-order Shannon drift
+    $\Delta H_1 = -\frac{1}{3}\ln\!\bigl(\frac{3^6\cdot 5^5}{2^{20}}\bigr)\varepsilon + O(\varepsilon\Delta_{h-1}+\varepsilon^2)$,
+    $\frac{\Delta H_1}{\varepsilon} \in [-0.258639894327,\, -0.258639894326]$,
+    and $\Delta H_4 = -\frac{16}{129}\varepsilon + O(\varepsilon\Delta_{h-1}+\varepsilon^2)$);
+  \item \emph{strictly positive $1$-swap drift}
+    $\E_{a, x}[H_\alpha(S_{h, a\to x}) - H_\alpha(S_h)] > 0$ for every
+    $\alpha \in (2, 3)$ (with exact first-order $H_{5/2}$ drift
+    $\Delta H_{5/2} = +\frac{2}{51}(99 - 8\sqrt{2} - 18\sqrt{3} - 25\sqrt{5})\varepsilon + O(\varepsilon\Delta_{h-1}+\varepsilon^2)$,
+    $\frac{\Delta H_{5/2}}{\varepsilon} \in [0.023830491265,\, 0.023830491266]$); and
+  \item \emph{strictly positive $1$-swap four-wave drift}
+    $\E_{a, x}[J_{\mathrm{4W}}(R_{a\to x}) - J_{\mathrm{4W}}(R)] = +32\varepsilon + O(\varepsilon\Delta_{h-1}+\varepsilon^2) > 0$
+    (\texttt{[PG2]}).
+  \end{itemize}
+\item[\textup{(b)}] \emph{(Exact Bernoulli-resampling / Poisson--Charlier Ornstein--Uhlenbeck semigroup $R_q$ and pure thinning $Z_q$.)}
+  For $q \in [0, 1]$, let $R_q := \mathrm{Bin}(R_{\{1,4\}}, q) + W_q$ with
+  independent $W_q \sim \mathrm{Pois}(2(1 - q))$ be the site-resampling
+  semigroup interpolating from $\mathrm{Pois}(2)$ ($q = 0$) to $\{1, 4\}$
+  ($q = 1$), with generating function
+  $G_q(z) := \E[z^{R_q}] = \bigl(\frac{2}{3}(1-q+qz) + \frac{1}{3}(1-q+qz)^4\bigr)e^{2(1-q)(z-1)}$.
+  Then $G_q$ satisfies the exact fourth-difference differential equation
+  \[
+    \frac{\partial}{\partial q}\,G_q(z)
+    \;=\; -\frac{4}{3}\,q^3\,(z - 1)^4\,\E\bigl[z^{B_q + W_q}\bigr],
+    \qquad B_q \sim \mathrm{Ber}\!\left(\frac{q}{2}\right) \perp W_q \sim \mathrm{Pois}\bigl(2(1 - q)\bigr),
+  \]
+  whence for every $\psi \colon \Z_{\ge 0} \to \R$ of polynomial growth and
+  every $q \in (0, 1]$,
+  \[
+    \frac{d}{dq}\,\E\bigl[\psi(R_q)\bigr]
+    \;=\; -\frac{4}{3}\,q^3\,\E\bigl[\Delta^4\psi(B_q + W_q)\bigr]
+    \qquad \Bigl(\text{reducing to } -\mathcal{L}[\psi] \text{ at } q = 1\Bigr)
+  \]
+  (\texttt{[PG1]}). In particular:
+  \begin{enumerate}
+  \item[\rm(i)] $(M_1, M_2, M_3) \equiv (2, 6, 22)$ and
+    $(H_2, H_3)$ are constant along all of $q \in [0, 1]$, while
+    $\kappa_4(R_q) = 2 - 8q^4$, $\E[R_q^4] = 94 - 8q^4$, and
+    $J_{\mathrm{4W}}(R_q) = \E[(R_q - 2)^4] - 12 = 2 - 8q^4$ crosses zero
+    at the sharp critical retention scale $q_* = 2^{-1/2} \in [0.707106781186,\, 0.707106781187]$
+    (corresponding to resampling a vanishing fraction
+    $\delta_* = 1 - 2^{-1/(2h)} \sim \frac{\ln 2}{2h}$ of the elements of $A$).
+  \item[\rm(ii)] For every $\alpha \in (0, 2) \cup (3, \infty)$,
+    $q \mapsto H_\alpha(R_q/2)$ is \emph{strictly increasing} on $[0, 1]$;
+    for every $\alpha \in (2, 3)$, $q \mapsto H_\alpha(R_q/2)$ is
+    \emph{strictly decreasing} on $[0, 1]$.
+  \item[\rm(iii)] Even under \emph{pure} Bernoulli thinning $A_p \subseteq A$
+    (retaining each $a \in A$ independently with probability $p = q^{1/h}$,
+    with no random additions), on any deterministic $\{1, 4\}$ sumset with
+    $B_{h-1}[1]$ (pairwise vertex-disjoint representations of every $n$),
+    the marginal law $Z_q := \mathrm{Bin}(R_{\{1,4\}}, q)$ has exact
+    Poisson$(2q)$ first three cumulants $(\kappa_1, \kappa_2, \kappa_3) = (2q, 2q, 2q)$
+    and exact fourth cumulant $\kappa_4(Z_q) = 2q - 8q^4$, giving the exact
+    four-wave ratio $\kappa_4(Z_q)/\kappa_2(Z_q) = 1 - 4p^{3h}$ (\texttt{[PG1]}).
+  \end{enumerate}
+\item[\textup{(c)}] \emph{($M$-free discrete $\{1, 2, 3, 4\}$ stability over all $\Z_{\ge 0}$-valued laws and dual single-site barrier.)}
+  Let $R$ be any $\Z_{\ge 0}$-valued random variable with $\E[R] = 2$,
+  $\E[R^2] = 6$, and probabilities $p_r := \Pr(R = r)$, and let $P_3(r) = \sum_{j=0}^3 c_j r^j$
+  be the unique cubic interpolating $\psi \colon \Z_{\ge 0} \to \R$ at
+  $r \in \{1, 2, 3, 4\}$ ($c_3 = \frac{1}{6}\Delta^3\psi(1)$). Then, with
+  \emph{no} upper ceiling $M \ge \max R$,
+  \[
+    \E\bigl[\psi(R)\bigr] - \E_{\{1, 4\}}\bigl[\psi(R)\bigr]
+    \;=\; c_3\bigl(\E[R^3] - 22\bigr)
+          + p_0\,\Delta^4\psi(0)
+          + \sum_{r \ge 5} p_r \sum_{j=1}^{r-4} \binom{r - j - 1}{3}\,\Delta^4\psi(j).
+  \]
+  For Shannon divergence $D_1 := D_{\mathrm{KL}}(R/2 \,\|\, \mathrm{Unif})$
+  ($\psi(r) = \frac{r}{2}\ln\frac{r}{2}$, where $\Delta^4\psi(j) > 0$ for all
+  $j \ge 0$ and $c_3 = \frac{7}{6}\ln 2 - \frac{3}{4}\ln 3 < 0$), this sharpens
+  Theorem~\ref{thm:bimodal_14_separation}{\rm(a)} on integer-valued laws by
+  removing any ceiling $M$ and yields the exact unconditional stability floor
+  \[
+    D_1 - \frac{1}{3}\ln 2
+    \;\ge\; \frac{1}{2}\ln\!\left(\frac{2^{20}}{3^{12}}\right) p_0
+            + \frac{1}{2}\ln\!\left(\frac{3^{18}\cdot 5^5}{2^{40}}\right) p_{\ge 5}
+            + \left(\frac{3}{4}\ln 3 - \frac{7}{6}\ln 2\right)\bigl(22 - \E[R^3]\bigr)
+  \]
+  (with certified $65$-dps coefficients
+  $[0.339798073590,\, 0.339798073591]$,
+  $[0.048161767899,\, 0.048161767900]$, and
+  $[0.015287505847,\, 0.015287505848]$; on $\mathrm{Pois}(2)$, this single
+  $(p_0, p_{\ge 5})$ bound recovers
+  $[90.18739249\%, 90.18739250\%]$ of the exact KL gap
+  $\Delta H_1 \in [0.053801900235,\, 0.053801900236]$, \texttt{[PG2]}).
+  Dually, this provides the exact converse to
+  Proposition~\ref{prop:entropy_phase_family}{\rm(b)} (under $\kappa_3 \le 2$,
+  $D_1 \ge \frac{1}{3}\ln 2$ holds universally on $\Z_{\ge 0}$ with equality
+  iff $R \in \{1, 4\}$ a.s.) and establishes a sharp single-site barrier:
+  no pure $(M_1, M_2, M_3) = (2, 6, 22)$ integer-law argument can establish an
+  upper bound on $H_1$ or $H_4$ strictly below $\{1, 4\}$, nor a lower bound on
+  $H_{5/2}$ strictly above $\{1, 4\}$, without exploiting genuine additive
+  structure of $A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), as shown in the proof of
+Theorem~\ref{thm:degree_h_fA_fixedpoint_glauber}{\rm(c)(i)}, averaging over
+all deterministic replacements $(a, x) \in A \times ((\Z/N\Z)\setminus A)$
+gives the exact first-order transition weights
+$(\frac{2}{3}\varepsilon, \frac{4}{3}\varepsilon, \frac{4}{3}\varepsilon, \frac{2}{3}\varepsilon)$
+for the four unit steps $(1\to 0,\, 1\to 2,\, 4\to 3,\, 4\to 5)$ up to
+$O_\psi(\varepsilon\Delta_{h-1} + \varepsilon^2)$, yielding
+$\E_{a,x}\E_n[\psi(R_{a\to x}) - \psi(R)] = \varepsilon\mathcal{L}[\psi] + O_\psi(\varepsilon\Delta_{h-1} + \varepsilon^2)$
+with $\mathcal{L}[\psi] = \frac{2}{3}(\Delta^4\psi(0) + \Delta^4\psi(1))$.
+For every $\psi \in C^4([0, 5])$, the cardinal cubic B-spline representation
+$\Delta^4\psi(m) = \int_0^4 M_4(u)\psi^{(4)}(m + u)\,du$ ($m \in \{0, 1\}$)
+immediately gives $\mathcal{L}[\psi] = \frac{2}{3}\int_0^5 (M_4(t) + M_4(t - 1))\psi^{(4)}(t)\,dt = \frac{1}{6}\int_0^5 K_{\mathcal{L}}(t)\psi^{(4)}(t)\,dt$,
+where $M_4(u) > 0$ on $(0, 4)$ and $M_4(4 - u) = M_4(u)$ yield strict
+positivity on $(0, 5)$ and symmetry $K_{\mathcal{L}}(5 - t) = K_{\mathcal{L}}(t)$
+(certified algebraically via exact Bernstein coefficients on all five unit
+intervals in \texttt{[PG1]}). Since $\psi_1(r) := r\ln r$ satisfies
+$\psi_1^{(4)}(t) = 2t^{-3} > 0$ on $(0, 5)$ and $\Delta^4\psi_1(0) = \ln(2^{20}/3^{12}) > 0$,
+and $\psi_\alpha(r) := r^\alpha$ ($\alpha > 0$) has
+$\operatorname{sgn}(\psi_\alpha^{(4)}(t)) = \operatorname{sgn}((\alpha-1)(\alpha-2)(\alpha-3))$
+on $(0, 5)$ (extending to $r = 0$ by continuity and Rolle's theorem on
+$[0, 4]$), $\mathcal{L}[\psi_\alpha]$ shares this exact sign for all
+$\alpha \notin \{1, 2, 3\}$. For every individual swap $(a, x)$, at most
+$2\binom{K-1}{h-1} = 4\varepsilon N$ residues $n$ change and
+$R_{a\to x}(n) \in \{0, \dots, 8\}$ (since $R_a^- \le 4$ by
+Lemma~\ref{lem:hereditary_bp4}), so
+$\delta_{a, x} := \E_n[R_{a\to x}^\alpha - R^\alpha]/\E_n[R^\alpha] = O_\alpha(\varepsilon)$
+and $v_{a, x} := \operatorname{Var}_n(R_{a\to x}) - 2 = O(\varepsilon)$
+uniformly in $(a, x)$. Expanding $\ln(1 + \delta_{a,x}) = \delta_{a,x} + O_\alpha(\varepsilon^2)$
+and $3(2 + v_{a,x})^2 - 12 = 12 v_{a,x} + O(\varepsilon^2)$ before averaging
+over $(a, x)$ (and using $\E_{a,x}[v_{a,x}] = O(\varepsilon\Delta_{h-1}+\varepsilon^2)$)
+yields all three signed $1$-swap drifts and the exact closed-form constants
+at $\alpha \in \{1, \frac{5}{2}, 4\}$ (\texttt{[PG2]}).
+
+For~(b), putting $w := 1 - q + qz$ ($\partial_q w = z - 1$ and
+$w - 1 = q(z - 1)$), direct differentiation gives
+\[
+  \frac{\partial}{\partial q}\,G_q(z)
+  \;=\; (z - 1)\left(\frac{2}{3} + \frac{4}{3}w^3 - \frac{4}{3}w - \frac{2}{3}w^4\right)e^{2(1-q)(z-1)}
+  \;=\; -\frac{2}{3}(z - 1)(w - 1)^3(w + 1)\,e^{2(1-q)(z-1)},
+\]
+and substituting $(z-1)(w-1)^3 = q^3(z-1)^4$ and
+$w + 1 = (2 - q) + qz = 2\E[z^{B_q}]$ yields the exact differential equation
+(\texttt{[PG1]}). Extracting $[z^r]$ and summing against $\psi(r)$ gives
+$\frac{d}{dq}\E[\psi(R_q)] = -\frac{4}{3}q^3\E[\Delta^4\psi(B_q + W_q)]$.
+Since $\Delta^4\psi(n) = 0$ for all cubics, $(M_1, M_2, M_3)$ are constant,
+while $\Delta^4(r^4) \equiv 24$ yields $\frac{d}{dq}\E[R_q^4] = -32q^3$,
+$\E[R_q^4] = 94 - 8q^4$, and $J_{\mathrm{4W}}(R_q) = 2 - 8q^4$. For every
+$\alpha > 0$, $\Delta^4(r^\alpha)(n)$ has constant strict sign
+$\operatorname{sgn}((\alpha-1)(\alpha-2)(\alpha-3))$ for every $n \ge 0$
+(and $\Delta^4(r\ln r)(n) > 0$ for every $n \ge 0$), proving strict global
+monotonicity on $[0, 1]$ in~(ii). Under pure thinning $A_p \subseteq A$ with
+$B_{h-1}[1]$, the $R_{h,A}(n)$ representations of each $n$ are pairwise
+vertex-disjoint (any shared element $a_1$ would force a collision in
+$(h-1)A$ at $n - a_1$), so $R_{h, A_p}(n) \sim \mathrm{Bin}(R_{h,A}(n), p^h)$
+exactly; expanding $\ln G_{\mathrm{thin}}(e^u)$ through $O(u^4)$ yields
+$(\kappa_1, \kappa_2, \kappa_3, \kappa_4) = (2q, 2q, 2q, 2q - 8q^4)$
+(\texttt{[PG1]}).
+
+For~(c), Newton's forward-difference formula for the cubic $P_3$ interpolating
+$\psi$ at $\{1, 2, 3, 4\}$ gives $c_3 = \frac{1}{6}\Delta^3\psi(1)$,
+$\psi(0) - P_3(0) = \Delta^4\psi(0)$, and by induction on $r \ge 5$ the exact
+discrete Taylor remainder
+$\psi(r) - P_3(r) = \sum_{j=1}^{r-4}\binom{r - j - 1}{3}\Delta^4\psi(j)$
+(verified identically in \texttt{[PG2]}). Taking expectations against $R$ and
+using $\E[P_3(R)] = \E_{\{1,4\}}[\psi(R)] + c_3(\E[R^3] - 22)$ proves the
+exact representation. For $\psi(r) = \frac{r}{2}\ln\frac{r}{2}$,
+$\Delta^4\psi(j) > 0$ for all $j \ge 0$, so dropping all $j \ge 2$ terms and
+using $\binom{r - 2}{3} \ge 1$ for $r \ge 5$ yields the $M$-free lower bound
+(\texttt{[PG2]}).
+\end{proof}
+
+\begin{theorem}[Structured Phase-Map $K$-Dimensional Concentration vs.\ Subgroup-Cluster Tail Barrier, Harmonic-Tower $4$-Wave Dichotomy, and Pair-Sum Cancellation on $\mathcal{S}_h(A)$]
+\label{thm:structured_phase_mcdiarmid_4wave}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact Boolean-correlation ceiling, unconditional $K$-dimensional McDiarmid tail, and matching $3^{-K}$ subgroup-cluster barrier.)}
+  Let $h \ge 3$ and $\binom{K}{h} = 2N$ ($3 \mid N$), let
+  $\mathcal{B}_N := \{Y \in \{-1, +2\}^N : \sum_{n \in \Z/N\Z} Y(n) = 0\}$,
+  and for $X = (X_1, \dots, X_K) \in (\Z/N\Z)^K$ define the indexed
+  representation count
+  $R_X^{\mathrm{idx}}(n) := \#\{I \in \binom{[K]}{h} : \sum_{i \in I} X_i = n\}$
+  ($\E_n[R_X^{\mathrm{idx}}] = 2$ identically) and the exact Boolean
+  correlation functional
+  \[
+    F_h(X) \;:=\; \max_{Y \in \mathcal{B}_N}\,\frac{\langle Y,\, R_X^{\mathrm{idx}} - 2\rangle}{2N}
+    \qquad \bigl(F_h(A) = 1 \text{ whenever } R_{h,A}^{\mathrm{dist}} \in \{1, 4\}\bigr).
+  \]
+  Then:
+  \begin{enumerate}
+  \item[\rm(i)] \emph{(Exact deterministic ceiling and Chen--Stein mean bound):}
+    Every $X \in (\Z/N\Z)^K$ obeys the pointwise inequality
+    $F_h(X) \le 3 p_0(X) + \frac{3}{2} p_1(X)$ (sharp on $\{1, 4\}$ with value
+    $1$, and on $\mathrm{Pois}(2)$ with value
+    $6e^{-2} \in [0.812011699419,\, 0.812011699420]$, strictly below $1$ by
+    $1 - 6e^{-2} \in [0.187988300580,\, 0.187988300581]$). For
+    $X_1, \dots, X_K \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Unif}(\Z/N\Z)$,
+    the local Chen--Stein method \cite{ChenGoldsteinShao2011} yields
+    $d_{\mathrm{TV}}(R_X^{\mathrm{idx}}(0),\, \mathrm{Pois}(2)) \le \frac{8h^2}{K} + \frac{2}{N}$
+    and hence $\E_X[F_h(X)] \le 6e^{-2} + \frac{24h^2}{K} + \frac{6}{N}$.
+  \item[\rm(ii)] \emph{(Unconditional $K$-dimensional McDiarmid upper tail):}
+    Modifying a single coordinate $X_i \mapsto X_i'$ alters $F_h(X)$ by at most
+    $\frac{3h}{K}$, yielding simultaneously over all $\binom{N}{N/3}$ Boolean
+    vectors $Y \in \mathcal{B}_N$ the unconditional tail bound
+    \[
+      \Pr_X\!\left(F_h(X) \ge 6e^{-2} + \frac{24h^2}{K} + \frac{6}{N} + t\right)
+      \;\le\; \exp\!\left(-\frac{2 t^2}{9 h^2}\,K\right)
+      \qquad (\forall t > 0),
+    \]
+    and for uniform $K$-subsets $A \sim \mathrm{Unif}\binom{\Z/N\Z}{K}$
+    whenever $K^2 < 2N$ (automatic for all $h \ge 3$, $K \ge 7$; conditioning
+    on distinctness of probability $\ge 1 - \frac{K^2}{2N}$),
+    \[
+      \Pr_{A \sim \mathrm{Unif}\binom{\Z/N\Z}{K}}\bigl(F_h(A) \ge 1\bigr)
+      \;\le\; \frac{1}{1 - K^2/(2N)}\,\exp\!\left(-\bigl(c_{\mathrm{McD}} - O(h^2/K)\bigr)\frac{K}{h^2}\right)
+    \]
+    with $c_{\mathrm{McD}} := \frac{2}{9}(1 - 6e^{-2})^2 \in [0.007853244701,\, 0.007853244702]$
+    (\texttt{[PG3]}).
+  \item[\rm(iii)] \emph{(Matching sharp $3^{-K}$ subgroup-cluster lower-tail barrier):}
+    Whenever $3 \mid N$ and $K \le N/3$, every tuple $X \in (3\Z/N\Z)^K$
+    (respectively every subset $A \subseteq 3\Z/N\Z$ of size $K$) satisfies
+    $hA \subseteq 3\Z/N\Z$ and achieves $F_h(A) = 2 > 1$ (tested against
+    $Y = 3\mathbf{1}_{3\Z/N\Z} - 1 \in \mathcal{B}_N$), yielding
+    \[
+      \Pr_X\bigl(F_h(X) \ge 2\bigr) \;\ge\; 3^{-K},
+      \qquad
+      \Pr_{A \sim \mathrm{Unif}\binom{\Z/N\Z}{K}}\bigl(F_h(A) \ge 2\bigr)
+      \;\ge\; \frac{\binom{N/3}{K}}{\binom{N}{K}}
+      \;=\; \bigl(1 - O(K^2/N)\bigr)\,3^{-K}
+    \]
+    (\texttt{[PG3]}). Thus the exponential collapse from
+    $\exp(-\Omega_h(N))$ on the unconstrained phase torus $\mathbb{T}^m$
+    (Theorem~\ref{thm:corner3_phase_torus_closure}) to
+    $\exp(-\Theta_h(N^{1/h}))$ on the structured $K$-subset domain
+    $\binom{\Z/N\Z}{K}$ is an intrinsic barrier: no concentration tail on
+    $F_h(A)$ alone can beat $\binom{N}{K}^{-1} = \exp(-\Theta(K\ln N))$
+    without jointly enforcing coverage ($p_0 = 0$) or bounded variance.
+  \end{enumerate}
+\item[\textup{(b)}] \emph{(Harmonic-tower $4$-wave dichotomy, odd-$N$ pair-sum Parseval cancellation, and Chebyshev phase-locking obstruction on $\mathcal{S}_h(A)$.)}
+  Let $A \subset \Z/N\Z$ ($|A| = K$, $\binom{K}{h} = 2N$, $h \ge 4$) satisfy
+  $R_{h,A}(n) \le 4$ for unordered $h$-multisets and
+  $R_{h,A}^{\mathrm{dist}}(n) \in \{1, 4\}$ everywhere. For each
+  $1 \le p \le h$, set $R_p := r_{p,A}/p!$, $\mathring{R}_p := R_p - \E_n[R_p]$,
+  and let $\mathcal{S} = -\mathcal{S} \subseteq (\Z/N\Z)\setminus\{0\}$ be any
+  symmetric shell on which $Z_A(\xi) \le Z_{\max}$ and
+  $g_h := P_{\mathcal{S}}\mathring{R}_h$ carries energy fraction
+  $\rho := \|g_h\|_2^2 / \|\mathring{R}_h\|_2^2 = 1 - \eta \in [\frac{1}{2}, 1]$
+  ($b_h := \mathring{R}_h - g_h$, $\|b_h\|_2^2 = (2 + O_h(K^{-1}))\eta$,
+  $\kappa(b_h) := \|b_h\|_4^4 / \|b_h\|_2^4$). For each $1 \le k \le h - 1$,
+  put $p := h - k$, $g_p := P_{\mathcal{S}}\mathring{R}_p$,
+  $\rho_p(\mathcal{S}) := \|g_p\|_2^2 / \|\mathring{R}_p\|_2^2$, and
+  $\Delta_p^{\mathrm{coll}} := \binom{K}{p}^{-1}\sum_n R_{p,A}^{\mathrm{dist}}(n)(R_{p,A}^{\mathrm{dist}}(n) - 1) \in [0, 3]$.
+  Then:
+  \begin{enumerate}
+  \item[\rm(i)] \emph{(Shared-shell energy transfer and polynomial-in-$N$ $4$-wave explosion at every lower harmonic $(h - k)\phi_A$):}
+    Every $1 \le k \le h - 1$ satisfies
+    \[
+      \rho_{h-k}(\mathcal{S})
+      \;\ge\; \frac{h^{\underline{k}}}{Z_{\max}^k}\,\frac{\rho}{1 + \Delta_{h-k}^{\mathrm{coll}}}
+              - O_h(K^{-1}),
+    \]
+    and unconditionally (with the hereditary collision factor
+    $\frac{(1+\Delta_p^{\mathrm{coll}})^2}{(1+\Delta_p^{\mathrm{coll}}/3)^3} \ge 1$
+    acting in the safe direction for all $\Delta_p^{\mathrm{coll}} \in [0, 3]$,
+    \texttt{[PG4]}),
+    \[
+      \kappa(g_{h-k})
+      \;\ge\; \bigl(1 - O_h(K^{-1})\bigr)\,\rho_{h-k}(\mathcal{S})^2\,\frac{(h - k)!}{2 h!}\,K^k,
+      \qquad
+      J_{\mathrm{4W}}^{\mathrm{norm}}(g_{h-k})
+      \;\ge\; \kappa(g_{h-k}) - 3
+      \;\asymp_h\; \rho_{h-k}(\mathcal{S})^2\,N^{k/h},
+    \]
+    whereas at the target harmonic $h\phi_A$,
+    $J_{\mathrm{4W}}^{\mathrm{norm}}(g_h) \le -\frac{3}{2} + O(\eta^{1/2}\kappa(b_h)^{1/4} + \eta^2\kappa(b_h) + \eta) + O_h(Z_{\max}^h/N + K^{-1})$.
+  \item[\rm(ii)] \emph{(Exact odd-$N$ pair-sum Parseval cancellation and linear-in-$N$ modulus barrier):}
+    For odd $N$, with $D(g_h) := N^{-4}\sum_{\xi \in \mathcal{S}} |\widehat{g_h}(\xi)|^4 = O_h(Z_{\max}^h/N)$,
+    \[
+      \bigl\|P_{\mathcal{S}}(g_h^2)\bigr\|_2^2 + \bigl\|P_{\mathcal{S}^c\setminus\{0\}}(g_h^2)\bigr\|_2^2
+      \;=\; 2\|g_h\|_2^4 - 3 D(g_h) + J_{\mathrm{4W}}(g_h)
+      \;\le\; 2 + O\bigl(\eta^{1/2}\kappa(b_h)^{1/4} + \eta^2\kappa(b_h) + \eta\bigr) + O_h(K^{-1})
+    \]
+    (\texttt{[PG4]}), forcing a linear-in-$N$ phase-cancellation factor
+    $\Omega_h(\rho^4 N)$ relative to the zero-phase modulus convolution
+    $\widetilde{g}_h(n) := N^{-1}\sum_{\xi \in \mathcal{S}} |\widehat{g_h}(\xi)| e(n\xi/N)$,
+    which obeys $\|\widetilde{g}_h\|_4^4 \ge (1 - O_h(K^{-1}))\,4\rho^4\frac{(h!)^2}{Z_{\max}^{2h}} N$.
+  \item[\rm(iii)] \emph{(Chebyshev $4$-wave phase-locking obstruction):}
+    Writing $J_{\mathrm{4W}}(g_h) = \sum_{Q \in \mathcal{Q}_{\mathrm{4W}}(\mathcal{S})} w_h(Q)\cos(h\Phi_4(Q))$
+    ($w_h(Q) := N^{-4}\prod_{j=1}^4 |\widehat{g_h}(\xi_j)| \ge 0$,
+    $\Phi_4(Q) := \sum_{j=1}^4 \phi_A(\xi_j)$), small-angle phase locking
+    ($|\Phi_4(Q)| \le \frac{\pi}{2h} \pmod{2\pi}$, or merely
+    $\cos(h\Phi_4(Q)) \ge 0$, on $\mathcal{Q}_{\mathrm{4W}}(\mathcal{S})$) is
+    impossible for small $\eta^{1/2}\kappa(b_h)^{1/4} + \eta$; the
+    negative-cosine quadruples must carry mass
+    $\sum_{\cos(h\Phi_4) < 0} w_h(Q)|\cos(h\Phi_4(Q))| \ge 6 - O(\eta^{1/2}\kappa(b_h)^{1/4} + \eta^2\kappa(b_h) + \eta) - O_h(Z_{\max}^h/N + K^{-1})$,
+    and via the exact Chebyshev relation
+    $\cos(h\Phi_4) + \cos((h-2)\Phi_4) = 2\cos(\Phi_4)\cos((h-1)\Phi_4)$
+    (\texttt{[PG4]}), on any uniform-amplitude subshell the $(h-2)$-th
+    harmonic ($\ge \Omega_h(\rho_{h-2}^2 N^{2/h})$) and the $(h-1)$-th
+    cross-term must cancel to relative precision $O_h(N^{-2/h})$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Honest Separation Boundary for the Harmonic-Tower Drop]
+\label{rem:harmonic_tower_honest}
+We emphasize that the polynomial-to-$O(1)$ drop from
+$J_{\mathrm{4W}}^{\mathrm{norm}}(\mathcal{S}, (h-k)\phi_A) \asymp_h N^{k/h}$
+to $O(1)$ at $p = h$ in
+Theorem~\ref{thm:structured_phase_mcdiarmid_4wave}{\rm(b)(i)} also occurs for
+the random Corner~2 benchmark $A \sim \mathrm{Ber}(p)^N$ (where
+$J_{\mathrm{4W}}^{\mathrm{norm}}$ lands at $+\frac{1}{2}$ rather than
+$-\frac{3}{2}$). Accordingly, Part~(b) rules out small-angle phase locking and
+quantifies the phase-rotation rigidity of $\theta_A = h\phi_A$ on
+$\mathcal{S}_h(A)$, while the sharp separation between $\{1, 4\}$ and
+Corner~2 resides exclusively in the sign reversal of the $O(1)$ four-wave
+residual ($-6$ vs.\ $+2$ unnormalized).
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:structured_phase_mcdiarmid_4wave}]
+For~(a)(i), let $Y = 3\mathbf{1}_S - 1 \in \mathcal{B}_N$ ($|S| = N/3$).
+Since $\E_n[R_X^{\mathrm{idx}}] = 2$,
+$\frac{1}{2N}\langle Y, R_X^{\mathrm{idx}} - 2\rangle = \frac{3}{2N}\sum_{n \in S}(R_X^{\mathrm{idx}}(n) - 2) \le \frac{3}{2N}\sum_n (R_X^{\mathrm{idx}}(n) - 2)_+$.
+The exact integer identity $(r - 2)_+ = (r - 2) + 2\mathbf{1}_{r=0} + \mathbf{1}_{r=1}$
+for all $r \in \Z_{\ge 0}$ (\texttt{[PG3]}) immediately gives
+$F_h(X) \le 3p_0(X) + \frac{3}{2}p_1(X)$. Under
+$X_1, \dots, X_K \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Unif}(\Z/N\Z)$,
+the indicators $E_I := \{\sum_{i \in I} X_i = 0\}$ ($I \in \binom{[K]}{h}$)
+have $\Pr(E_I) = 1/N$, are pairwise independent for all $I \neq J$, and $E_I$
+is independent of $\{E_J : J \cap I = \emptyset\}$; the local neighborhood
+$N_I := \{J \neq I : J \cap I \neq \emptyset\}$ has size
+$|N_I| \le h\binom{K-1}{h-1} = \frac{2h^2 N}{K}$. By the local Chen--Stein
+theorem (\cite[Theorem~4.7]{ChenGoldsteinShao2011}, with $b_3 = 0$),
+$d_{\mathrm{TV}}(R_X^{\mathrm{idx}}(0), \mathrm{Pois}(2)) \le b_1 + b_2 \le \frac{8h^2}{K} + \frac{2}{N}$.
+Since $3\mathbf{1}_{r=0} + \frac{3}{2}\mathbf{1}_{r=1} \in [0, 3]$,
+$\E_X[F_h(X)] \le 3e^{-2} + \frac{3}{2}(2e^{-2}) + 3\,d_{\mathrm{TV}} \le 6e^{-2} + \frac{24h^2}{K} + \frac{6}{N}$.
+
+For~(a)(ii), replacing $X_i \mapsto X_i'$ alters $R_X^{\mathrm{idx}}$ by
+$I_i - D_i$ with $I_i, D_i \ge 0$ and
+$\sum_n I_i(n) = \sum_n D_i(n) = \binom{K-1}{h-1} = \frac{2hN}{K}$. For every
+$Y = 3\mathbf{1}_S - 1 \in \mathcal{B}_N$,
+$\frac{1}{2N}|\langle Y, I_i - D_i\rangle| = \frac{3}{2N}|\sum_{n \in S} I_i(n) - \sum_{n \in S} D_i(n)| \le \frac{3}{2N}\cdot\frac{2hN}{K} = \frac{3h}{K}$
+(since both sums lie in $[0, \frac{2hN}{K}]$). Hence $|F_h(X') - F_h(X)| \le \frac{3h}{K}$,
+and McDiarmid's bounded-differences inequality with
+$\sum_{i=1}^K (3h/K)^2 = 9h^2/K$ yields the stated exponential tail; the
+event $\{X_1, \dots, X_K \text{ distinct}\}$ has probability
+$\prod_{j=0}^{K-1}(1 - j/N) \ge 1 - \frac{K^2}{2N}$ and yields
+$R_X^{\mathrm{idx}} = R_{h,A}^{\mathrm{dist}}$. For~(a)(iii), if
+$A \subseteq 3\Z/N\Z$ then $R_{h,A}^{\mathrm{dist}}$ is supported on
+$3\Z/N\Z$ with sum $2N$, so $Y = 3\mathbf{1}_{3\Z/N\Z} - 1 \in \mathcal{B}_N$
+gives $\frac{1}{2N}\langle Y, R_{h,A}^{\mathrm{dist}} - 2\rangle = \frac{1}{2N}\cdot 2(2N) = 2$,
+with exact probability $3^{-K}$ (i.i.d.) or $\binom{N/3}{K}/\binom{N}{K} = (1 - O(K^2/N))3^{-K}$
+(uniform $K$-subset, \texttt{[PG3]}).
+
+For~(b)(i), $R_{h,A} \le 4$ implies $R_{p,A} \le 4$ for all $1 \le p \le h-1$
+(Lemma~\ref{lem:hereditary_bp4}), so $0 \le R_p(n) \le 4$ pointwise,
+$0 \le R_{p,A}^{\mathrm{rep}}(n) \le 4$, and
+$\sum_n R_{p,A}^{\mathrm{rep}}(n)^2 \le 4\sum_n R_{p,A}^{\mathrm{rep}}(n) = O_h(K^{p-1})$.
+Hence $\frac{1}{N}\sum_{\xi \in \mathcal{S}} \frac{Z_A(\xi)^h}{h!} = \rho + O_h(K^{-1})$
+and $\|\mathring{R}_p\|_2^2 = \frac{K^p}{p! N}(1 + \Delta_p^{\mathrm{coll}} + O_h(K^{-1}))$.
+Since $Z_A(\xi)^{h-k} \ge Z_{\max}^{-k} Z_A(\xi)^h$ on $\mathcal{S}$, Parseval
+gives
+$\|g_p\|_2^2 = \frac{K^p}{N^2 (p!)^2}\sum_{\xi \in \mathcal{S}} Z_A(\xi)^p \ge \frac{K^p}{N (p!)^2}\frac{h!}{Z_{\max}^k}(\rho + O_h(K^{-1}))$,
+and dividing by $\|\mathring{R}_p\|_2^2$ yields the lower bound on
+$\rho_{h-k}(\mathcal{S})$. Next, by $(4, \frac{4}{3})$ H\"older with
+$\E_n[g_p] = 0$, $\|g_p\|_2^2 = \langle g_p, R_p\rangle \le \|g_p\|_4 \|R_p\|_{4/3}$,
+so $\kappa(g_p) = \|g_p\|_4^4 / \|g_p\|_2^4 \ge \rho_p(\mathcal{S})^2 \|\mathring{R}_p\|_2^4 / (\E_n[R_p^{4/3}])^3$.
+For all $r \in \{0, 1, 2, 3, 4\}$ we have $r^{4/3} \le r + \frac{1}{3}r(r-1)$
+(\texttt{[PG4]}), so $\E_n[R_p^{4/3}] \le \frac{K^p}{p! N}(1 + \frac{1}{3}\Delta_p^{\mathrm{coll}} + O_h(K^{-1}))$.
+Since $x \mapsto \frac{(1+x)^2}{(1+x/3)^3}$ is strictly increasing on $[0, 3]$
+from $1$ to $2$ (\texttt{[PG4]}), substituting $N = \frac{K^h}{2h!}(1 + O_h(K^{-1}))$
+gives $\kappa(g_{h-k}) \ge (1 - O_h(K^{-1}))\rho_{h-k}(\mathcal{S})^2 \frac{(h-k)!}{2h!} K^k$,
+and $J_{\mathrm{4W}}^{\mathrm{norm}}(g_p) = \kappa(g_p) - 3 + \frac{3D(g_p) - D_2(g_p)}{\|g_p\|_2^4} \ge \kappa(g_p) - 3$
+(where $D_2(g_p) \le D(g_p)$ is the optional $2$-torsion term when $2 \mid N$).
+At $p = h$, $0 \le R_{h,A}^{\mathrm{rep}}(n) \le 4$ pointwise and
+$\E_n[R_{h,A}^{\mathrm{rep}}] = O_h(K^{-1})$ imply
+$\|\mathring{R}_h\|_2^2 = 2 + O_h(K^{-1})$ and
+$\|\mathring{R}_h\|_4^4 = 6 + O_h(K^{-1})$; hence $L^4$-Minkowski gives
+$\|g_h\|_4 \le (6 + O_h(K^{-1}))^{1/4} + ((4 + O_h(K^{-1}))\eta^2\kappa(b_h))^{1/4}$,
+while $|\widehat{g_h}(\xi)|^2 = \frac{K^h}{(h!)^2} Z_A(\xi)^h \le \frac{2N}{h!}(1 + O_h(K^{-1}))Z_{\max}^h$
+gives $D(g_h) \le \frac{\max_{\xi \in \mathcal{S}}|\widehat{g_h}(\xi)|^2}{N^2}\|g_h\|_2^2 = O_h(Z_{\max}^h/N)$,
+yielding the stated upper bound on $J_{\mathrm{4W}}^{\mathrm{norm}}(g_h)$
+for $\rho = 1 - \eta \ge \frac{1}{2}$.
+
+For~(b)(ii), when $N$ is odd ($2\xi \neq 0$ for $\xi \in \mathcal{S}$),
+inclusion--exclusion over the three diagonal pairings of
+$\xi_1 + \xi_2 + \xi_3 + \xi_4 = 0$ gives
+$\E_n[g_h^4] = 3\|g_h\|_2^4 - 3D(g_h) + J_{\mathrm{4W}}(g_h)$, while Parseval for
+$g_h^2 - \|g_h\|_2^2$ gives
+$\|P_{\mathcal{S}}(g_h^2)\|_2^2 + \|P_{\mathcal{S}^c\setminus\{0\}}(g_h^2)\|_2^2 = \E_n[g_h^4] - \|g_h\|_2^4 = 2\|g_h\|_2^4 - 3D(g_h) + J_{\mathrm{4W}}(g_h) \le 6 - 4\rho^2 + O(\eta^{1/2}\kappa(b_h)^{1/4} + \eta^2\kappa(b_h)) + O_h(K^{-1})$
+(\texttt{[PG4]}). For $\widetilde{g}_h$, $|\widehat{g_h}(\xi)| \le (1 + O_h(K^{-1}))\sqrt{2N/h!}\,Z_{\max}^{h/2}$
+on $\mathcal{S}$ implies
+$\widetilde{g}_h(0) = N^{-1}\sum_{\xi \in \mathcal{S}} |\widehat{g_h}(\xi)| \ge (1 - O_h(K^{-1}))\frac{2\rho N}{\sqrt{2N/h!}\,Z_{\max}^{h/2}}$,
+whence $\|\widetilde{g}_h\|_4^4 \ge \widetilde{g}_h(0)^4/N \ge (1 - O_h(K^{-1}))\,4\rho^4\frac{(h!)^2}{Z_{\max}^{2h}} N$.
+Part~(b)(iii) follows directly from
+$J_{\mathrm{4W}}(g_h) \le -6 + O(\eta^{1/2}\kappa(b_h)^{1/4} + \eta^2\kappa(b_h) + \eta) + O_h(Z_{\max}^h/N + K^{-1})$,
+the bound $\cos(h\Phi_4) \ge -1$, and the exact Chebyshev identity
+$\cos(h\Phi_4) + \cos((h-2)\Phi_4) = 2\cos(\Phi_4)\cos((h-1)\Phi_4)$
+(\texttt{[PG4]}).
+\end{proof}
+
+\begin{theorem}[Full-Coverage ($p_0 = 0$) Collapse, Optimal Kantorovich--Rubinstein Witness $\psi_\star$, Universal Proper-Subgroup Elimination, and Post-Subgroup Concentration Barriers]
+\label{thm:full_coverage_wasserstein_subgroups}
+All exact identities, $65$-dps interval enclosures, subgroup eliminations,
+and finite-group witnesses in this theorem and in
+Theorem~\ref{thm:direct_coupling_gh_gh1_commutator} are certified with zero
+\texttt{float64} arithmetic in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_post\_barrier\_slits.py}
+(\texttt{[AST]}, \texttt{[PB1]}--\texttt{[PB4]}).
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact piecewise-linear master ceiling and full-coverage collapse of $F_h(A)$.)}
+  Under the hypotheses and notation of
+  Theorem~\ref{thm:structured_phase_mcdiarmid_4wave}{\rm(a)} ($3 \mid N$,
+  $\E_n[R] = 2$, $V := \operatorname{Var}_n(R)$), every
+  $R \colon \Z/N\Z \to \Z_{\ge 0}$ obeys the exact piecewise-linear master
+  ceiling and Cauchy--Schwarz variance bound
+  \[
+    F_h(A) \;\le\; \min\!\left(2,\;\; 1 + \frac{3}{2}\,p_0(A),\;\; 3\,p_0(A) + \frac{3}{2}\,p_1(A)\right),
+    \qquad
+    p_1(A) \;\le\; 1 - p_0(A) - \frac{\bigl(1 + p_0(A)\bigr)^2}{V + 1 - p_0(A)}
+  \]
+  (\texttt{[PB1]}). In particular, under \emph{full coverage} $p_0(A) = 0$
+  ($R(n) \ge 1$ everywhere):
+  \begin{enumerate}
+  \item[\rm(i)] $F_h(A)$ collapses strictly to
+    \[
+      F_h(A) \;\le\; \min\!\left(1,\;\; \frac{3}{2}\,p_1(A),\;\; \frac{3V}{2(V + 1)}\right) \;\le\; 1,
+    \]
+    making $F_h(A) > 1$ deterministically impossible, characterizing equality
+    by $F_h(A) = 1 \iff p_1(A) \ge \frac{2}{3}$ (and under $V \le 2$,
+    uniquely $R \in \{1, 4\}$ everywhere).
+  \item[\rm(ii)] Every proper subgroup coset $a_0 + d\Z/N\Z$ ($d \ge 2$,
+    $d \mid N$) obeys the universal density cap
+    $|A \cap (a_0 + d\Z/N\Z)| / K \le (\frac{d + 1}{2d})^{1/h} + O_h(K^{-1})$,
+    and \emph{no} subset $A \subseteq a_0 + d\Z/N\Z$ ($d \ge 2$) satisfies
+    $p_1(A) \ge \frac{2}{3}$ (since $p_1(A) \le \frac{1}{d} \le \frac{1}{2}$).
+  \end{enumerate}
+\item[\textup{(b)}] \emph{(Optimal $1$-Lipschitz Kantorovich--Rubinstein witness $\psi_\star$ eliminating all proper subgroups and sparse clusters with $7.18\times$ sharper McDiarmid exponent.)}
+  Define the monotone $1$-Lipschitz observable
+  \[
+    \psi_\star(r) \;:=\; \mathbf{1}_{r \ge 2} + (r - 4)_+
+    \;=\; \begin{cases} 0 & r \in \{0, 1\},\\ 1 & r \in \{2, 3, 4\},\\ r - 3 & r \ge 5. \end{cases}
+  \]
+  Then:
+  \begin{enumerate}
+  \item[\rm(i)] \emph{(Unconditional global minimum and exact linear defect):}
+    For every $\Z_{\ge 0}$-valued random variable $R$ with $\E[R] = 2$ (with
+    no coverage, ceiling, or variance hypothesis),
+    \[
+      \E\bigl[\psi_\star(R)\bigr] - \frac{1}{3}
+      \;=\; \frac{1}{3} p_0 + \frac{2}{3} p_2 + \frac{1}{3} p_3
+            + \frac{2}{3}\sum_{r \ge 5}(r - 4)\,p_r
+      \;\ge\; \frac{1}{3}\,\Pr\bigl(R \notin \{1, 4\}\bigr),
+    \]
+    attaining $\frac{1}{3}$ if and only if $R \in \{1, 4\}$ a.s.\
+    (\texttt{[PB2]}).
+  \item[\rm(ii)] \emph{(Universal proper-subgroup and sparse-cluster elimination):}
+    Because $\psi_\star(r) \ge r - 3$ for every $r \in \Z_{\ge 0}$, every
+    subset $A \subset \Z/N\Z$ whose $h$-sumset lies in a set $H_0$ of
+    density $\delta := |H_0|/N < \frac{5}{9}$---in particular every proper
+    coset $a_0 + d\Z/N\Z$ ($d \ge 2$)---obeys
+    $\E_n[\psi_\star(R)] \ge 2 - 3\delta > \frac{1}{3}$ (at least
+    $\frac{1}{2}$ for $d = 2$ and $1$ for $d = 3$, \texttt{[PB2]}).
+    Moreover, any Poisson-bulk cluster covering fraction $1 - \delta$ of
+    residues satisfies $p_1 \le \delta + (1 - \delta)e^{-1} < \frac{2}{3}$
+    whenever $\delta < \frac{2 - 3e^{-1}}{3(1 - e^{-1})} \in [0.472674431043,\, 0.472674431044]$.
+  \item[\rm(iii)] \emph{(Exact bounded-reduction Chen--Stein and optimal $1$-Lipschitz McDiarmid tail):}
+    Normalized by total step variation
+    $u_+ + u_- := \sup_r(\phi(r+1)-\phi(r))_+ + \sup_r(\phi(r)-\phi(r+1))_+ = 1$,
+    the Kantorovich--Rubinstein maximum of
+    $|\E_{\{1,4\}}[\phi] - \E_{\mathrm{Pois}(2)}[\phi]|$ over all
+    $\phi \colon \Z_{\ge 0} \to \R$ is
+    $\frac{1}{2}W_1(\{1, 4\}, \mathrm{Pois}(2)) = \frac{37}{3}e^{-2} - \frac{4}{3} \in [0.335801826584,\, 0.335801826585]$,
+    uniquely attained (up to affine shifts) by $\psi_\star$ ($u_+ = 1, u_- = 0$).
+    Via the exact identity
+    $\psi_\star(r) = (r - 3) + g_\star(r)$ with bounded
+    $g_\star(r) := 3\mathbf{1}_{r=0} + 2\mathbf{1}_{r=1} + 2\mathbf{1}_{r=2} + \mathbf{1}_{r=3} \in [0, 3]$,
+    the unbounded linear term cancels between $R_X^{\mathrm{idx}}$ and
+    $\mathrm{Pois}(2)$, giving
+    $|\E_X[\psi_\star(R_X^{\mathrm{idx}})] - \E_{\mathrm{Pois}(2)}[\psi_\star]| \le 3\,d_{\mathrm{TV}} \le \frac{24h^2}{K} + \frac{6}{N}$,
+    exact $1$-coordinate bounded difference $c_i \le \frac{2h}{K}$, and
+    \[
+      \Pr_X\!\left(\E_n\bigl[\psi_\star(R_X^{\mathrm{idx}})\bigr] \le \frac{1}{3}\right)
+      \;\le\; \exp\!\left(-\bigl(c_{W_1} - O(h^2/K)\bigr)\frac{K}{h^2}\right),
+    \]
+    with $c_{W_1} := \frac{1}{8}W_1(\{1, 4\}, \mathrm{Pois}(2))^2 \in [0.056381433368,\, 0.056381433369]$
+    (a $7.179\times$ gain over $c_{\mathrm{McD}}$ in
+    Theorem~\ref{thm:structured_phase_mcdiarmid_4wave}{\rm(a)(ii)}, alongside
+    the monotone tail $\Pr_X(p_{\ge 2} \le \frac{1}{3}) \le \exp(-(c_{\ge 2} - O(h^2/K))K/h^2)$
+    with $c_{\ge 2} = \frac{1}{2}(\frac{2}{3} - 3e^{-2})^2 \in [0.033972030748,\, 0.033972030749]$
+    and the subgroup-free tail $\Pr_X(p_1 \ge \frac{2}{3}) \le \exp(-(c_{p_1} - O(h^2/K))K/h^2)$
+    with $c_{p_1} = \frac{1}{8}(\frac{2}{3} - 2e^{-2})^2 \in [0.019601613921,\, 0.019601613922]$,
+    \texttt{[PB2]}).
+  \end{enumerate}
+\item[\textup{(c)}] \emph{(Post-subgroup concentration barriers: explicit $9$-block minimal $2$-basis of $\Z/(21m^2)\Z$ and Parseval conditional-variance dichotomy.)}
+  \begin{enumerate}
+  \item[\rm(i)] For every $m \ge 2$ and $N := 21m^2$ ($3 \mid N$), the
+    explicit $9$-block subset
+    \[
+      B_0 \;:=\; \bigcup_{a \in \{12, 17\}}\{a m^2 + x : 0 \le x \le m\}
+      \;\cup\; \bigcup_{b \in \{0, 4, 8\}}\{b m^2 + y m : 0 \le y < m\}
+      \;\cup\; \bigcup_{c \in \{0, 1, 2, 3\}}\{c m^2 + z(m + 1) : 0 \le z < m\}
+    \]
+    has exact cardinality $K_0 := |B_0| = 9m + 1$ and satisfies
+    $R_{2, B_0}^{\mathrm{dist}}(n) \ge 1$ for every $n \in \Z/(21m^2)\Z$
+    ($p_0(B_0) = 0$; verified directly for $m = 4, 6, 8, 10$ in
+    \texttt{[PB1]}). For $h = 2$, $K := \lfloor\frac{1 + \sqrt{1 + 16N}}{2}\rfloor \sim 2\sqrt{21}\,m$,
+    and every $m \ge 10$ ($K > K_0$), extending $B_0$ by any $K - K_0$
+    elements gives
+    \[
+      \Pr_{A \sim \mathrm{Unif}\binom{\Z/N\Z}{K}}\bigl(p_0(A) = 0\bigr)
+      \;\ge\; \frac{\binom{N - K_0}{K - K_0}}{\binom{N}{K}}
+      \;=\; \exp\!\left(-\left(\frac{9}{4\sqrt{21}} + o(1)\right) K\ln N\right),
+    \]
+    with $\frac{9}{4\sqrt{21}} \in [0.4909902530,\, 0.4909902531] < \frac{1}{2}$
+    (producing $\exp((\frac{1}{2} - \frac{9}{4\sqrt{21}} - o(1))K\ln N)$
+    distinct covering sets and showing that conditioning on $p_0 = 0$ moves
+    probabilities into the super-exponential $\exp(-\Theta(K\ln N))$ regime
+    beyond any $\exp(-c K/h^2)$ product-space bounded-difference tail).
+  \item[\rm(ii)] For any prefix $X_{-i} \in (\Z/N\Z)^{K-1}$ satisfying
+    $S_0(u) := R_{h-1, X_{-i}}^{\mathrm{idx}}(u) \in \{0, 1\}$, setting
+    $R_0 := R_{h, X_{-i}}^{\mathrm{idx}}$,
+    $\Delta_1(n) := \psi_\star(R_0(n) + 1) - \psi_\star(R_0(n)) \in \{0, 1\}$,
+    and $\Psi_\star(X) := \E_n[\psi_\star(R_X^{\mathrm{idx}})]$, the
+    single-coordinate conditional variance obeys the exact Parseval identity
+    \[
+      \operatorname{Var}_{X_i \sim \mathrm{Unif}(\Z/N\Z)}\bigl(\Psi_\star(X) \mid X_{-i}\bigr)
+      \;=\; \frac{1}{N^4}\sum_{\xi \neq 0} \bigl|\widehat{\Delta_1}(\xi)\bigr|^2\,\bigl|\widehat{S_0}(\xi)\bigr|^2
+    \]
+    (\texttt{[PB2]}), which is $O_h((KN)^{-1})$ on flat-spectrum prefixes
+    $X_{-i}$ yet attains $\Theta(h^2/K^2)$ on subgroup-clustered prefixes
+    $X_{-i} \subseteq 3\Z/N\Z$, showing that worst-case martingale/bounded-difference
+    inequalities on $(\Z/N\Z)^K$ cannot surpass $\exp(-O(K/h))$ without
+    restricting the conditioning domain.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), let $Y = 3\mathbf{1}_S - 1 \in \mathcal{B}_N$ ($|S| = N/3$). Since
+$\sum_n R(n) = 2N$,
+$\frac{1}{2N}\langle Y, R - 2\rangle = \frac{3}{2N}\sum_{n \in S} R(n) - 1 = 2 - \frac{3}{2N}\sum_{n \notin S} R(n)$.
+The $\frac{2}{3}N$ smallest values of $R$ contain at most $p_0 N$ zeros and
+$p_1 N$ ones, so $\frac{1}{N}\sum_{n \notin S} R(n) \ge (\frac{2}{3} - p_0)_+$
+and also $\ge p_1 + 2(\frac{2}{3} - p_0 - p_1) = \frac{4}{3} - 2p_0 - p_1$
+(when $p_0 + p_1 < \frac{2}{3}$); substituting into
+$2 - \frac{3}{2N}\sum_{n \notin S} R(n)$ yields
+$F_h(A) \le \min(2,\, 1 + \frac{3}{2}p_0,\, 3p_0 + \frac{3}{2}p_1)$. For the
+variance bound, $\E[(R - 1)\mathbf{1}_{R \ge 2}] = \E[R - 1] + p_0 = 1 + p_0$
+and $\E[(R - 1)^2\mathbf{1}_{R \ge 2}] = \E[(R - 1)^2] - p_0 = V + 1 - p_0$,
+so Cauchy--Schwarz gives
+$(1 + p_0)^2 \le \Pr(R \ge 2)(V + 1 - p_0) = (1 - p_0 - p_1)(V + 1 - p_0)$,
+yielding~(a)(i) upon setting $p_0 = 0$ (\texttt{[PB1]}). For~(a)(ii), if
+$p_0(A) = 0$ and $H := a_0 + d\Z/N\Z$ ($d \ge 2$), then the
+$(1 - \frac{1}{d})N$ residues outside $h a_0 + d\Z/N\Z$ each have $R \ge 1$,
+while the $\binom{|A \cap H|}{h}$ distinct $h$-sums from $A \cap H$ all land
+in $h a_0 + d\Z/N\Z$, forcing
+$\binom{|A \cap H|}{h} + (1 - \frac{1}{d})N \le 2N$, i.e.\
+$|A \cap H|/K \le (\frac{d+1}{2d})^{1/h} + O_h(K^{-1})$. If
+$A \subseteq a_0 + d\Z/N\Z$, then $|\operatorname{supp}(R)| \le N/d$, so
+$p_1(A) \le 1/d \le 1/2 < 2/3$.
+
+For~(b)(i), checking $r \in \{0, 1, 2, 3, 4\}$ and $r \ge 5$ verifies
+$3\psi_\star(r) - (r - 1) = \mathbf{1}_{r=0} + 2\mathbf{1}_{r=2} + \mathbf{1}_{r=3} + 2(r - 4)_+$
+identically (\texttt{[PB2]}); taking expectations and using $\E[R - 1] = 1$
+gives~(i). For~(b)(ii), $\psi_\star(r) \ge r - 3$ for all $r \in \Z_{\ge 0}$
+gives $\E_n[\psi_\star(R)] \ge \frac{1}{N}\sum_{n \in H_0}(R(n) - 3) = 2 - 3\delta$,
+and $\max_{\lambda > 0}\lambda e^{-\lambda} = e^{-1}$ yields the Poisson-bulk
+bound $p_1 \le \delta + (1 - \delta)e^{-1}$. For~(b)(iii), summation by parts
+writes $\E_{\{1,4\}}[\phi] - \E_{\mathrm{Pois}(2)}[\phi] = \sum_{k=0}^\infty (\phi(k+1)-\phi(k))\Delta F_k$
+with $\Delta F_k := \Pr_{\{1,4\}}(R > k) - \Pr_{\mathrm{Pois}(2)}(R > k)$
+positive for $k \in \{0, 2, 3\}$ and negative for $k \in \{1\} \cup \Z_{\ge 4}$,
+and $\sum_{k=0}^\infty \Delta F_k = 0$, so under $u_+ + u_- = 1$ the supremum
+equals $\sum_{\Delta F_k > 0}\Delta F_k = \frac{1}{2}W_1(\{1, 4\}, \mathrm{Pois}(2)) = \frac{37}{3}e^{-2} - \frac{4}{3}$,
+uniquely attained by $\psi_\star$. The exact identity
+$\psi_\star(r) = (r - 3) + g_\star(r)$ with $g_\star \in [0, 3]$ cancels
+$\E[R - 3] = -1$ and yields the Chen--Stein mean bound
+$|\E_X[\psi_\star(R_X^{\mathrm{idx}})] - \E_{\mathrm{Pois}(2)}[\psi_\star]| \le 3\,d_{\mathrm{TV}} \le \frac{24h^2}{K} + \frac{6}{N}$;
+since $\psi_\star$ is monotone $1$-Lipschitz, replacing $X_i \mapsto X_i'$
+alters $\E_n[\psi_\star(R_X^{\mathrm{idx}})]$ by at most
+$\frac{1}{N}\max(\sum_n I_i(n), \sum_n D_i(n)) = \frac{2h}{K}$, giving the
+McDiarmid tail (and identically $c_i \le \frac{2h}{K}$ for monotone
+$p_{\ge 2}$ and $c_i \le \frac{4h}{K}$ for $p_1$, \texttt{[PB2]}).
+
+For~(c)(i), write any $n \in \Z/(21m^2)\Z$ uniquely as $n = k m^2 + q m + r$
+($k \in \{0, \dots, 20\}$, $0 \le q, r < m$). For $m \ge 2$, the blocks
+$A_{\mathrm{blk}} = \{12, 17\}$, $B_{\mathrm{blk}} = \{0, 4, 8\}$, and
+$C_{\mathrm{blk}} = \{0, 1, 2, 3\}$ meet only at $0 \in B_0$, giving
+$|B_0| = 2(m+1) + 3m + 4m - 1 = 9m + 1$. Distinct-pair sums cover all $21$
+blocks: (1) for $k \in \{1, \dots, 11\}$, if $q \ge r$ take
+$k = b + c$, $z = r$, $y = q - r$ ($b \in B_{\mathrm{blk}}, c \in C_{\mathrm{blk}}$),
+and if $q < r$ take $k - 1 = b + c$, $z = r \ge 1$, $y = m + q - r$
+(distinct since $y m = z(m+1)$ forces $m \mid z$, impossible for
+$1 \le z < m$); (2) for $k \in \{12, 13, 14, 15, 17, 18, 19, 20\} = A_{\mathrm{blk}} + C_{\mathrm{blk}}$,
+take $k = a + c$ with $(z, x) = (q, r - q)$ if $r \ge q$ and
+$(z, x) = (q - 1, m + r - q + 1)$ (so $x \le m$) if $r < q$; (3) for the
+remaining blocks $k \in \{16, 0\} \subseteq (A_{\mathrm{blk}} + B_{\mathrm{blk}}) \bmod 21$
+($12 + 4 = 16$, $17 + 4 \equiv 0$), take $x = r, y = q$. For $m \ge 10$,
+$K > K_0$ and Stirling's formula gives
+$\ln(\binom{N - K_0}{K - K_0}/\binom{N}{K}) = -\frac{1}{2}K_0\ln N + O(K) = -(\frac{9}{4\sqrt{21}} + o(1))K\ln N$
+(\texttt{[PB1]}). For~(c)(ii), $S_0 \in \{0, 1\}$ gives
+$\Psi_\star(X_{-i}, x) - \Psi_\star(R_0) = \frac{1}{N}\sum_n \Delta_1(n) S_0(n - x) = \frac{1}{N}(\Delta_1 * \widetilde{S_0})(x)$,
+whose variance over $x \sim \mathrm{Unif}(\Z/N\Z)$ equals
+$\frac{1}{N^4}\sum_{\xi \neq 0}|\widehat{\Delta_1}(\xi)|^2 |\widehat{S_0}(\xi)|^2$
+by Parseval (\texttt{[PB2]}).
+\end{proof}
+
+\begin{theorem}[Direct Shell Coupling $g_h = \frac{1}{h}(g_{h-1} * \mathbf{1}_A)$, Exact $3$-Wave/$4$-Wave/Off-Shell Pythagorean Lock, Convolution--Squaring Commutator Threshold, and $5$-Class Shift-Correlation Sign Reversal]
+\label{thm:direct_coupling_gh_gh1_commutator}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact physical-space shell convolution and odd-$N$ $3$-wave/$4$-wave/off-shell Pythagorean lock.)}
+  Under the hypotheses and notation of
+  Theorem~\ref{thm:structured_phase_mcdiarmid_4wave}{\rm(b)}, for every
+  symmetric shell $\mathcal{S} = -\mathcal{S} \subseteq (\Z/N\Z)\setminus\{0\}$
+  and every $1 \le k \le h - 1$, the shell projections satisfy the exact
+  zero-error physical-space convolution identities
+  \[
+    g_h(n) \;=\; \frac{1}{h}\bigl(g_{h-1} * \mathbf{1}_A\bigr)(n)
+           \;=\; \frac{1}{\binom{h}{k}}\bigl(g_{h-k} * R_k\bigr)(n)
+    \qquad (\forall n \in \Z/N\Z)
+  \]
+  (\texttt{[PB3]}). For odd $N$, every real-valued function $g$ supported on
+  $\mathcal{S}$ obeys the exact nonnegative decomposition
+  \[
+    J_{\mathrm{4W}}(g)
+    \;=\; -2\|g\|_2^4 + 3 D(g)
+          + \frac{\bigl(\E_n[g^3]\bigr)^2}{\|g\|_2^2}
+          + \left\|P_{\mathcal{S}}(g^2) - \frac{\E_n[g^3]}{\|g\|_2^2}\,g\right\|_2^2
+          + \bigl\|P_{\mathcal{S}^c\setminus\{0\}}(g^2)\bigr\|_2^2
+  \]
+  (\texttt{[PB3]}). On every $\{1, 4\}$ sumset ($R_{h,A} \le 4$,
+  $\rho = 1 - \eta \in [\frac{1}{2}, 1]$), this forces simultaneous collapse
+  of both in-shell orthogonal and off-shell quadratic residuals:
+  \[
+    \bigl\|P_{\mathcal{S}}(g_h^2) - g_h\bigr\|_2^2
+    + \bigl\|P_{\mathcal{S}^c\setminus\{0\}}(g_h^2)\bigr\|_2^2
+    \;=\; O\bigl(\eta(1 + \kappa(b_h)^{1/2}) + \eta^2\kappa(b_h)\bigr) + O_h(K^{-1})
+  \]
+  (forcing $100\%$ of nonzero pair-sum energy of $\widehat{g_h} * \widehat{g_h}$
+  back onto $\mathcal{S}$ aligned with $\widehat{g_h}$ and $0\%$ off-shell,
+  in sharp contrast with Corner~2+ where
+  $\|P_{\mathcal{S}^c\setminus\{0\}}(g_h^2)\|_2^2 \approx 8$, i.e.\ $80\%$
+  of pair-sum energy spills onto the second Laguerre shell $Z_A \approx 2h$).
+\item[\textup{(b)}] \emph{(Exact convolution--squaring commutator $\mathcal{C}_2(A)$ and Cauchy--Schwarz alignment threshold for $J_{\mathrm{4W}}^{\mathrm{cum}}(Y) < 0$.)}
+  Let $A \subset \Z/N\Z$ be any $B_{h-1}[1]$ subset ($|A| = K$,
+  $\binom{K}{h} = 2N$, $h \ge 3$) with $R_{h,A} \le M$ for a constant
+  $M \ge 4$ (for unordered $h$-multisets) and first three moments
+  $(M_1, M_2, M_3) = (2, 6, 22)$ for $R := R_{h,A}^{\mathrm{dist}}$. Set
+  $Y := R - 2$, $J_{\mathrm{4W}}^{\mathrm{cum}}(Y) := \E_n[Y^4] - 3(\E_n[Y^2])^2 = \E_n[Y^4] - 12 \ge -6$,
+  and
+  $S_{h-1} := \frac{1}{h}\bigl((\mathring{R}_{h-1,A}^{\mathrm{dist}})^2 - \|\mathring{R}_{h-1,A}^{\mathrm{dist}}\|_2^2\bigr) * \mathbf{1}_A$.
+  Then the convolution--squaring commutator $\mathcal{C}_2(A)$ and the
+  Fourier alignment cosine $\cos\Theta_{2,2}(A)$ obey
+  \[
+    \mathcal{C}_2(A) \;:=\; \bigl\|(Y^2 - 2) - S_{h-1}\bigr\|_2^2
+    \;=\; \E_n\bigl[(R - 1)^2(R - 4)^2\bigr] + O_{h,M}(K^{-1/2})
+    \;=\; J_{\mathrm{4W}}^{\mathrm{cum}}(Y) + 6 + O_{h,M}(K^{-1/2}),
+  \]
+  \[
+    \cos\Theta_{2,2}(A) \;:=\; \frac{\langle Y^2 - 2,\, S_{h-1}\rangle}{\|Y^2 - 2\|_2\,\|S_{h-1}\|_2}
+    \;=\; \sqrt{\frac{2}{8 + J_{\mathrm{4W}}^{\mathrm{cum}}(Y)}} + O_{h,M}(K^{-1/2})
+  \]
+  (\texttt{[PB4]}). In particular, negative four-wave excess
+  $J_{\mathrm{4W}}^{\mathrm{cum}}(Y) < 0$ is equivalent (up to
+  $O_{h,M}(K^{-1/2})$) to the exact commutator and alignment thresholds
+  $\mathcal{C}_2(A) < 6 \iff \cos\Theta_{2,2}(A) > \frac{1}{2}$, saturating
+  at $\mathcal{C}_2(A) = O_h(K^{-1/2})$ and $\cos\Theta_{2,2}(A) = 1 - O_h(K^{-1/2})$
+  on $\{1, 4\}$, versus $\mathcal{C}_2 = 8$ and
+  $\cos\Theta_{2,2} = \frac{1}{\sqrt{5}} \in [0.447213595499,\, 0.447213595500]$
+  in the Corner~2+ ($\mathrm{Pois}(2)$) benchmark.
+\item[\textup{(c)}] \emph{(Exact $5$-class shift-correlation decomposition with $h = 3, 4$ sign reversal, inverse-multiplier shell-size floor, and modulus-only barrier.)}
+  \begin{enumerate}
+  \item[\rm(i)] Under the hypotheses of Part~(b), write
+    $X_a(n) := R_{h-1, A\setminus\{a\}}^{\mathrm{dist}}(n - a) \in \{0, 1\}$,
+    $\mathring{X}_a := X_a - \frac{2h}{K}$ (so
+    $Y(n) = \frac{1}{h}\sum_{a \in A}\mathring{X}_a(n)$ identically), and
+    decompose $\E_n[Y^4] = C_{(4)} + C_{(3,1)} + C_{(2,2)} + C_{(2,1,1)} + C_{(1,1,1,1)}$
+    across the five coincidence classes of $A^4$. Then all four lower
+    coincidence classes depend solely on $(M_1, M_2, M_3) = (2, 6, 22)$ and
+    sum identically to
+    \[
+      C_{(4)} + C_{(3,1)} + C_{(2,2)} + C_{(2,1,1)}
+      \;=\; \frac{2(18h^2 - 17h + 6)}{h^3} + O_{h,M}(K^{-1})
+    \]
+    (\texttt{[PB4]}), isolating the entire four-wave chasm ($8$) in the
+    all-distinct $4$-tuple shift correlation
+    $C_{(1,1,1,1)}(A) = \E_n[Y^4] - \frac{2(18h^2 - 17h + 6)}{h^3} + O_{h,M}(K^{-1})$.
+    In particular, at $h = 3$ and $h = 4$, $C_{(1,1,1,1)}(A)$ undergoes a
+    strict sign reversal between $\{1, 4\}$ ($-\frac{8}{3}$ at $h = 3$,
+    $-\frac{17}{16}$ at $h = 4$) and Corner~2+ ($+\frac{16}{3}$ at $h = 3$,
+    $+\frac{111}{16}$ at $h = 4$; \texttt{[PB4]}).
+  \item[\rm(ii)] On any shell $\mathcal{S}$ with
+    $Z_A(\xi) \ge Z_{\min} > 0$, the exact inverse multiplier
+    $g_{h-k} = g_h * M_A^{(k)}$
+    ($\widehat{M_A^{(k)}}(\xi) := \mathbf{1}_{\xi \in \mathcal{S}}\,h^{\underline{k}}/f_A(\xi)^k$)
+    and Young's inequality $\|g_{h-k}\|_4 \le \|g_h\|_4 \cdot N\|M_A^{(k)}\|_2$
+    yield the unconditional shell-size floor
+    \[
+      |\mathcal{S}|
+      \;\ge\; \bigl(1 - O_h(K^{-1})\bigr)\,\frac{\sqrt{2}\,\rho_{h-k}(\mathcal{S})^2}{\|g_h\|_4^2}\,\frac{Z_{\min}^k}{(h^{\underline{k}})^{3/2}}\,K^{k/2}
+      \qquad (1 \le k \le h - 1).
+    \]
+    Dually, because Corner~2+ obeys the identical shell convolution
+    $g_h = \frac{1}{h}(g_{h-1} * \mathbf{1}_A)$ and identical polynomial
+    drop $J_{\mathrm{4W}}^{\mathrm{norm}}(g_{h-k}) \asymp_h +N^{k/h} \to O(1)$,
+    no order-of-magnitude Young or Hausdorff--Young inequality on
+    $g_{h-k} \leftrightarrow g_h$ can separate $\{1, 4\}$ from Corner~2+;
+    any refutation through this coupling must cross the exact constant
+    thresholds of Parts~(a)--(b) ($\|P_{\mathcal{S}^c\setminus\{0\}}(g_h^2)\|_2^2 = o(1)$,
+    $\mathcal{C}_2 < 6$, $\cos\Theta_{2,2} > \frac{1}{2}$).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), for every $\xi \in \Z/N\Z$ we have
+$\widehat{g_h}(\xi) = \mathbf{1}_{\xi \in \mathcal{S}}\frac{f_A(\xi)^h}{h!} = \frac{1}{h}\widehat{g_{h-1}}(\xi)f_A(\xi) = \binom{h}{k}^{-1}\widehat{g_{h-k}}(\xi)\widehat{R_k}(\xi)$,
+so Fourier inversion yields both exact physical-space convolutions
+(\texttt{[PB3]}). For odd $N$, combining the pair-sum Parseval identity
+$\|P_{\mathcal{S}}(g^2)\|_2^2 + \|P_{\mathcal{S}^c\setminus\{0\}}(g^2)\|_2^2 = 2\|g\|_2^4 - 3D(g) + J_{\mathrm{4W}}(g)$
+(Theorem~\ref{thm:structured_phase_mcdiarmid_4wave}{\rm(b)(ii)}) with the
+orthogonal Pythagorean projection of $P_{\mathcal{S}}(g^2)$ onto
+$\operatorname{span}\{g\}$ gives the exact five-term identity
+(\texttt{[PB3]}). On a $\{1, 4\}$ sumset with $R_{h,A} \le 4$, writing
+$g_h = \mathring{R}_h - b_h$ and using
+$\|\mathring{R}_h^2 - \mathring{R}_h - 2\|_2 = O_h(K^{-1/2})$ together with
+$|2 - \|g_h\|_2^2| = 2\eta + O_h(K^{-1})$,
+$\|\mathring{R}_h b_h\|_2 \le \|\mathring{R}_h\|_4\|b_h\|_4 = O(\eta^{1/2}\kappa(b_h)^{1/4})$,
+$\|b_h^2\|_2 = \|b_h\|_4^2 = O(\eta\kappa(b_h)^{1/2})$, and
+$\|b_h\|_2 = O(\eta^{1/2})$ gives
+$\|P_{\mathcal{S}}(g_h^2) - g_h\|_2^2 + \|P_{\mathcal{S}^c\setminus\{0\}}(g_h^2)\|_2^2 = \|(g_h^2 - \|g_h\|_2^2) - g_h\|_2^2 = O(\eta(1 + \kappa(b_h)^{1/2}) + \eta^2\kappa(b_h)) + O_h(K^{-1})$.
+
+For~(b), since $R_{h-1,A}^{\mathrm{dist}} \in \{0, 1\}$, setting
+$\mu_{h-1} := \binom{K}{h-1}/N = \frac{2h}{K - h + 1}$ gives the exact
+identity
+$(\mathring{R}_{h-1,A}^{\mathrm{dist}})^2 - \|\mathring{R}_{h-1,A}^{\mathrm{dist}}\|_2^2 = (1 - 2\mu_{h-1})\mathring{R}_{h-1,A}^{\mathrm{dist}}$
+(\texttt{[PB4]}). Convolving with $\frac{1}{h}\mathbf{1}_A$ yields
+$S_{h-1} = (1 - 2\mu_{h-1})(Y + \frac{1}{h}\mathring{E}_{\mathrm{self}})$,
+where $E_{\mathrm{self}}(n) := \#\{(a, M_0) : a \in M_0 \in \binom{A}{h-1},\, \Sigma(M_0) + a = n\}$
+maps injectively into unordered $h$-multisets summing to $n$ (as $a$ is the
+unique repeated element), so $0 \le E_{\mathrm{self}}(n) \le M$ pointwise
+and $\E_n[E_{\mathrm{self}}] = (h-1)\mu_{h-1} = O_h(K^{-1})$, whence
+$\|\mathring{E}_{\mathrm{self}}\|_2 \le \sqrt{M(h-1)\mu_{h-1}} = O_{h,M}(K^{-1/2})$
+and $S_{h-1} = Y + e_K$ with $\|e_K\|_2 = O_{h,M}(K^{-1/2})$. Since
+$\|Y^2 - Y - 2\|_2^2 = \E_n[(R-1)^2(R-4)^2] = \E_n[R^4] - 86 = J_{\mathrm{4W}}^{\mathrm{cum}}(Y) + 6 \le M^4$,
+$\langle Y^2 - 2, Y\rangle = \E_n[Y^3] = 2$, $\|Y\|_2 = \sqrt{2}$, and
+$\|Y^2 - 2\|_2^2 = \E_n[Y^4] - 4 = 8 + J_{\mathrm{4W}}^{\mathrm{cum}}(Y) \ge 2$,
+both formulas for $\mathcal{C}_2(A)$ and $\cos\Theta_{2,2}(A)$ follow
+immediately (\texttt{[PB4]}).
+
+For~(c)(i), under $B_{h-1}[1]$ each $X_a(n) \in \{0, 1\}$ and
+$\sum_{a \in A} X_a(n) = h R(n)$ identically, with
+$\mu := \E_n[X_a] = \binom{K-1}{h-1}/N = \frac{2h}{K}$. Hence the power sums
+$S_m(n) := \sum_{a \in A}\mathring{X}_a(n)^m$ satisfy $S_1 = h Y$ identically
+and $S_m = h R(1 - \mu)^m + (K - h R)(-\mu)^m = h R + O_{h,M}(K^{-1})$ for
+$m \in \{2, 3, 4\}$. Evaluating the four inclusion--exclusion classes
+$S_4/h^4$, $4(S_3 S_1 - S_4)/h^4$, $3(S_2^2 - S_4)/h^4$, and
+$6(S_2 S_1^2 - 2S_3 S_1 - S_2^2 + 2S_4)/h^4$ against $(M_1, M_2, M_3) = (2, 6, 22)$
+yields $\frac{2}{h^3}$, $\frac{8(h-1)}{h^3}$, $\frac{6(3h-1)}{h^3}$, and
+$\frac{12(3h^2 - 5h + 2)}{h^3}$, summing to
+$\frac{2(18h^2 - 17h + 6)}{h^3}$ (\texttt{[PB4]}). For~(c)(ii), Parseval
+gives
+$N^2\|M_A^{(k)}\|_2^2 = \sum_{\xi \in \mathcal{S}}\frac{(h^{\underline{k}})^2}{K^k Z_A(\xi)^k} \le \frac{(h^{\underline{k}})^2}{K^k Z_{\min}^k}|\mathcal{S}|$;
+combining Young's inequality $\|g_{h-k}\|_4^2 \le \|g_h\|_4^2 \cdot N^2\|M_A^{(k)}\|_2^2$
+with the lower bound
+$\|g_{h-k}\|_4^2 \ge (1 - O_h(K^{-1}))\rho_{h-k}(\mathcal{S})^2\sqrt{2 h^{\underline{k}}/K^k}$
+from Theorem~\ref{thm:structured_phase_mcdiarmid_4wave}{\rm(b)(i)} gives the
+stated lower bound on $|\mathcal{S}|$.
 \end{proof}
 
 \begin{proposition}[Sign-Modulation Bases, Exact Dyadic Dirichlet Profile, Multi-Radius Gram Permanent, and $1$-Swap Glauber Drift]
