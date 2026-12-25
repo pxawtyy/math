@@ -95,7 +95,12 @@ chasm in Regime~II and phase-map codimension barrier), a degree-$h$
 linear-phase convolution fixed-point equation for $f_A(\zeta)$ itself, a
 cubic $3$-star detector conservation law with Abel negative-half-line split,
 and an unconditional deterministic Glauber drift ($+32\varepsilon$) with
-strict Hamming-distance-$1$ isolation of $\{1, 4\}$ sumsets.
+strict Hamming-distance-$1$ isolation of $\{1, 4\}$ sumsets, together with a
+generalized $\mathbb{F}_3$-cyclotomic rigidity theorem for $h = 2$ extending
+mod-$3$ exclusion from primitive-root primes to all Index-$1$ and Index-$2$
+subgroups $\langle 2, 3\rangle \le (\Z/p\Z)^\times$ via quadratic Gauss sums
+and Jacobsthal--Paley coset intersections ($58$ certified primes in $[5, 500]$,
+$+75.8\%$; $92$ primes in $[5, 1000]$).
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A05, 43A25}
@@ -6632,6 +6637,103 @@ $\alpha = 1$ and $A = (\Z/p\Z)\setminus\{c\}$, which has constant
 $R_{2,A}(n) = \frac{p-1}{2} \not\equiv 1 \pmod 3$ for every prime $p \ge 5$;
 likewise $A = \emptyset$ fails $R_{2,A} \equiv 1$, and $A = \Z/p\Z$ has
 $R_{2,A}(n) = \frac{p+1}{2} \equiv 1 \pmod 3$ iff $p \equiv 1 \pmod 6$.
+\end{proof}
+
+\begin{theorem}[Generalized $\mathbb{F}_3$-Cyclotomic Rigidity for Index-$1$ and Index-$2$ Subgroups $\langle 2, 3\rangle$]
+\label{thm:f3_h2_index2_rigid}
+Let $p \ge 5$ be a prime, put $d := \operatorname{ord}_p(2)$,
+$e := \operatorname{ord}_p(3)$, and $H := \langle 2, 3\rangle \le (\Z/p\Z)^\times$,
+and define
+\[
+  g(p) \;:=\;
+  \begin{cases}
+    \gcd(2^d - 1,\; 3^e - 1,\; 2^r - 3) & \text{if } 3 \equiv 2^r \pmod p \text{ for some } 2 \le r < d,\\
+    \gcd(2^d - 1,\; 3^e - 1) & \text{otherwise.}
+  \end{cases}
+\]
+Suppose $g(p) = p$ and $[(\Z/p\Z)^\times : H] \in \{1, 2\}$ (certified in
+\texttt{verify\_paper12\_f3\_index2.py} in
+\texttt{Erdos28/certificates/paper12/} for
+$58$ primes in $[5, 500]$---$45$ of index~$1$ and $13$ of index~$2$, a
+$+75.8\%$ expansion over Proposition~\ref{prop:f3_h2_rigid}---and $92$ of the
+$166$ primes in $[5, 1000]$, i.e.\ $55.4\%$). Then the congruence
+$R_{2,A}(n) \equiv 1 \pmod 3$ for all $n \in \Z/p\Z$ admits:
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{no} subset $A \subseteq \Z/p\Z$ when $p \equiv 5 \pmod 6$, and
+\item \emph{only} the trivial full set $A = \Z/p\Z$ when $p \equiv 1 \pmod 6$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+As in Proposition~\ref{prop:f3_h2_rigid}, $R_{2,A}(n) \equiv 1 \pmod 3$ forces
+$f_A(\zeta^{2^m}) = -f_A(\zeta)^{2^m}$ for all $m \ge 1$ and, by Frobenius in
+$\mathbb{F}_3$, $f_A(\zeta^{3^m}) = f_A(\zeta)^{3^m}$ at every primitive
+$p$-th root of unity $\zeta \in \overline{\mathbb{F}_3}$. Hence any nonzero
+value $u := f_A(\zeta) \neq 0$ satisfies $u^{2^d - 1} = -1$, $u^{3^e - 1} = 1$,
+and (when $3 \equiv 2^r \pmod p$, $r \ge 2$) $u^{2^r - 3} = -1$. Since
+$2^d - 1$ and $2^r - 3$ are odd while $3^e - 1$ is even,
+$\gcd(2(2^d-1),\, 3^e-1) = 2\gcd(2^d-1,\, 3^e-1)$, so $u^{2g(p)} = u^{2p} = 1$.
+Because $(2^d - 1)/p$ is odd and $u^{2^d - 1} = -1$, we must have $u^p = -1$,
+so $f_A(\zeta) \in \{0, -\zeta^c\}$ for some $c \in \Z/p\Z$. Both actions
+$\zeta \mapsto \zeta^2$ and $\zeta \mapsto \zeta^3$ preserve vanishing as well
+as the exponent $c$ (since $-(- \zeta^c)^2 = -(\zeta^2)^c$ and
+$(-\zeta^c)^3 = -(\zeta^3)^c$ in $\mathbb{F}_3$), so $f_A$ has constant type
+($0$ or $-\zeta^c$) on every coset of $H$ in $(\Z/p\Z)^\times$.
+
+If $[(\Z/p\Z)^\times : H] = 1$, the proof finishes identically to
+Proposition~\ref{prop:f3_h2_rigid}. Assume now $[(\Z/p\Z)^\times : H] = 2$.
+Then $H = \mathrm{QR}_p$ (the unique index-$2$ subgroup of $(\Z/p\Z)^\times$),
+forcing $\bigl(\frac{2}{p}\bigr) = \bigl(\frac{3}{p}\bigr) = +1$, i.e.\
+$p \equiv \pm 1 \pmod{24}$ and in particular $p \ge 23$. Let
+$\tau := \sum_{x=1}^{p-1}\bigl(\frac{x}{p}\bigr)\zeta^x \in \overline{\mathbb{F}_3}$
+be the quadratic Gauss sum. In both congruence classes $p \equiv 1, 23 \pmod{24}$,
+$p^* := (-1)^{(p-1)/2}p \equiv 1 \pmod 3$, so $\tau^2 = p^* = 1$ in
+$\overline{\mathbb{F}_3}$ and therefore $\tau \in \{+1, -1\} \subseteq \mathbb{F}_3$.
+Writing $S_{\mathrm{QR}}(t) := \sum_{\xi\in\mathrm{QR}_p}\zeta^{\xi t}$ and
+$S_{\mathrm{NQR}}(t) := \sum_{\xi\in\mathrm{NQR}_p}\zeta^{\xi t}$, for every
+$t \neq 0$ we have $S_{\mathrm{QR}}(t) + S_{\mathrm{NQR}}(t) = -1$ and
+$S_{\mathrm{QR}}(t) - S_{\mathrm{NQR}}(t) = \bigl(\frac{t}{p}\bigr)\tau$, whence
+in $\mathbb{F}_3$ ($2^{-1} = -1$)
+\[
+  S_{\mathrm{QR}}(t) \;=\; 1 - \left(\frac{t}{p}\right)\tau \;\in\; \{0, 2\},
+  \qquad
+  S_{\mathrm{NQR}}(t) \;=\; 1 + \left(\frac{t}{p}\right)\tau \;\in\; \{0, 2\},
+\]
+while $S_{\mathrm{QR}}(0) = S_{\mathrm{NQR}}(0) = \frac{p-1}{2} \pmod 3$.
+The cases $(0, 0)$ and $(-\zeta^k, -\zeta^k)$ on $(\mathrm{QR}_p, \mathrm{NQR}_p)$
+reduce to index~$1$ (yielding only $A = \Z/p\Z$ for $p \equiv 1 \pmod{24}$).
+Two new cases remain:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+  \item \emph{One nonzero orbit:} Up to replacing $\tau$ by $-\tau$, suppose
+    $f_A(\zeta^\xi) = -\zeta^{\xi k}$ on $\mathrm{QR}_p$ and $0$ on
+    $\mathrm{NQR}_p$. Fourier inversion in $\mathbb{F}_3[\Z/p\Z]$ gives
+    $\mathbf{1}_A(n) \equiv c - p^{-1}S_{\mathrm{QR}}(k - n) \pmod 3$
+    ($c := p^{-1}|A|$). For $n \neq k$, $-p^{-1}S_{\mathrm{QR}}(k-n)$ takes both
+    values $0$ and $p^{-1} \in \{1, 2\}$ (each $\frac{p-1}{2}$ times), forcing
+    $c = 0$ if $p \equiv 1 \pmod{24}$ and $c = 1$ if $p \equiv 23 \pmod{24}$;
+    in both cases $\mathbf{1}_A(k) = 0$ and $|A| = \frac{p-1}{2}$. Then
+    $\sum_{n\in\Z/p\Z} R_{2,A}(n) = \frac{|A|(|A|+1)}{2} = \frac{p^2-1}{8} \equiv 0 \pmod 3$
+    (as $24 \mid (p^2 - 1)$), contradicting $\sum_{n\in\Z/p\Z} 1 = p \not\equiv 0 \pmod 3$.
+  \item \emph{Two distinct shifts $k_1 \neq k_2$:} Here
+    $\mathbf{1}_A(n) \equiv c - p^{-1}T(n) \pmod 3$ with
+    $T(n) := S_{\mathrm{QR}}(k_1 - n) + S_{\mathrm{NQR}}(k_2 - n)$. Setting
+    $x := k_1 - n \neq 0$ and $\delta := k_2 - k_1 \neq 0$, for every
+    $n \in (\Z/p\Z)\setminus\{k_1, k_2\}$ we obtain
+    \[
+      T(n) \;\equiv\; 2 + \tau\left[\left(\frac{x+\delta}{p}\right) - \left(\frac{x}{p}\right)\right] \pmod 3.
+    \]
+    For each sign pair $(\epsilon_1, \epsilon_2) \in \{+1, -1\}^2$, Jacobsthal's
+    character sum $\sum_{x\neq 0,-\delta}\bigl(\frac{x(x+\delta)}{p}\bigr) = -1$
+    gives the exact count
+    \[
+      N(\epsilon_1, \epsilon_2)
+      \;=\; \frac{p - 2 - \epsilon_1\epsilon_2 - \epsilon_1\bigl(\frac{-\delta}{p}\bigr) - \epsilon_2\bigl(\frac{\delta}{p}\bigr)}{4}
+      \;\ge\; \frac{p - 5}{4} \;\ge\; \frac{18}{4} \;>\; 1.
+    \]
+    Thus all four sign pairs occur, so $T(n)$ takes all three values
+    $\{2,\, 2+\tau,\, 2-\tau\} = \mathbb{F}_3$, contradicting
+    $\mathbf{1}_A(n) \in \{0, 1\}$. \qedhere
+\end{enumerate}
 \end{proof}
 
 \section*{AI Declaration}
