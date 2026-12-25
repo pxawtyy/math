@@ -80,9 +80,16 @@ across all $q > 0$, exact $1$-swap Cayley Markov rigidity, and polynomial
 $H_3$/$H_4$ collapse under phase rotation $T_{h-k}$, complemented by three
 exact skewness barriers on Corner~3 / $\mathcal{S}_h(A)$ (arithmetic masks,
 all polynomial radial multipliers $P(Z_A)$, and phase-cone spikes) together
-with an unconditional bulk $L^4$/$L^\infty$ explosion law and a generalized
-$F$-detector conservation law coupling the Johnson $1$-swap spectral floor
-to the R\'enyi windows $q \in (2, 3)$ and $q > 3$.
+with an unconditional bulk $L^4$/$L^\infty$ explosion law, a quadratic
+fixed-point leakage bound, a zero-Haar exponential closure of the
+fixed-modulus phase torus $\mathcal{M}_{\mathcal{S}, a}$ on every
+deterministic frequency set $\mathcal{S}$ (yielding a $> 40.5\%$ energy
+deficit $\rho_\infty < 0.594922$ with tail $\exp(-\Omega(m_{\mathrm{eff}}(a)))$),
+a generalized $F$-detector conservation law coupling the Johnson $1$-swap
+spectral floor to the R\'enyi windows $q \in (2, 3)$ and $q > 3$, and an
+exact finite-$K$ Johnson harmonic degree-lock forcing $w_h \ge \frac{1}{2}-o(1)$,
+$d$-subset $q_4(S)$ $L^2$-rigidity, and $O(h^{-2})$ $(h-1)$-swap pinning on
+genuine $\{1, 4\}$ sumsets.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A05, 43A25}
@@ -4382,7 +4389,13 @@ unconditional bulk $L^4$ law, and generalized R\'enyi--$1$-swap conservation
 coupling (Theorems~\ref{thm:tau_barriers_bulk_l4} and~\ref{thm:renyi_swap_conservation_coupling})
 are certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_tau\_renyi\_swap.py}
-(\texttt{[AST]}, \texttt{[TR1]}--\texttt{[TR6]}).
+(\texttt{[AST]}, \texttt{[TR1]}--\texttt{[TR6]}), and the quadratic-leakage
+bulk $L^4$ law, zero-Haar phase-torus closure of Corner~3, and exact
+finite-$K$ Johnson harmonic degree-lock
+(Theorems~\ref{thm:corner3_phase_torus_closure} and~\ref{thm:johnson_harmonic_degree_lock})
+are certified in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_corner3\_johnson.py}
+(\texttt{[AST]}, \texttt{[CJ1]}--\texttt{[CJ5]}).
 
 \begin{proposition}[Corner~2+: Random Subsets of Bose--Chowla {$B_{h-1}[1]$} Sets]
 \label{prop:corner2plus_bose_chowla}
@@ -5408,6 +5421,155 @@ $L^2 := \frac{2\kappa_0 - 3}{\eta(1-\eta)}$, $\varepsilon := \frac{2\eta^2(1-\et
 is certified symbolically in \texttt{[TR3]}.
 \end{proof}
 
+\begin{theorem}[Quadratic Fixed-Point Bulk $L^4$ Explosion and Zero-Haar Exponential Closure of Corner~3 on Every Deterministic Frequency Set $\mathcal{S}$]
+\label{thm:corner3_phase_torus_closure}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact quadratic fixed-point leakage identity, strengthened bulk $L^4$ explosion, and deterministic sparsity floor.)}
+  Let $Y \in \mathcal{B}_N$ ($Y \in \{-1, +2\}$, $\E[Y] = 0$), let
+  $\mathcal{S} \subseteq (\Z/N\Z)\setminus\{0\}$ be any nonempty symmetric
+  frequency set ($M := |\mathcal{S}|$), and put $g := P_{\mathcal{S}} Y$
+  ($\E[g^2] = \E[Yg] = 2\rho$, $\rho = 1 - \eta \in (0, 1)$, $\tau := \E[g^3]/(2\rho)^{3/2}$,
+  $\kappa := \E[g^4]/(2\rho)^2$) and $b := Y - g = P_{\mathcal{S}^c} Y$
+  ($\E[b^2] = 2\eta$). Then $g^2 - g - 2 = (1 - 2Y)b + b^2$ pointwise with
+  $|1 - 2Y| \equiv 3$ everywhere, and the Fourier-split quadratic fixed-point
+  residual
+  \[
+    L_{\mathrm{quad}}(\mathcal{S}, g)
+    \;:=\; \bigl\|P_{\mathcal{S}}(g^2) - g\bigr\|_2^2
+           + \bigl\|P_{\mathcal{S}^c\setminus\{0\}}(g^2)\bigr\|_2^2
+    \;=\; \bigl\|g^2 - g - 2\rho\bigr\|_2^2
+  \]
+  satisfies identically
+  \[
+    L_{\mathrm{quad}}(\mathcal{S}, g)
+    \;=\; 4\rho^2(\kappa - 1) - 4\sqrt{2}\,\rho^{3/2}\tau + 2\rho
+    \;=\; 18\eta - 4\eta^2 + 2\E\bigl[(1 - 2Y) b^3\bigr] + \E[b^4].
+  \]
+  Consequently (without any skewness hypothesis on $\tau$, and non-trivially
+  even at $\kappa = \frac{3}{2}$ whenever $g^2$ leaks outside $\mathcal{S}$
+  or $\tau < \frac{1}{\sqrt{2}}$, e.g.\ $L_{\mathrm{quad}} = 4$ at
+  $(\rho, \tau, \kappa) = (1, 0, \frac{3}{2})$ and $L_{\mathrm{quad}} = 6, 10$
+  at $(1, \frac{1}{\sqrt{2}}, 3)$ and $(1, 0, 3)$), the bulk residual obeys
+  the sharpened $L^4$ explosion bound and deterministic sparsity floor
+  \[
+    \|b\|_4^2 \;\ge\; \sqrt{L_{\mathrm{quad}}(\mathcal{S}, g) + 4\eta^2} - 3\sqrt{2\eta},
+    \qquad
+    M \;\ge\; \frac{1}{2(1 - \eta)}\left(\sqrt{\frac{\E[b^4]}{2\eta}} - 2\right)_+^2
+  \]
+  (\texttt{[CJ1]}).
+\item[\textup{(b)}] \emph{(Zero-Haar exponential closure of the fixed-modulus phase torus $\mathcal{M}_{\mathcal{S}, a}$ on every deterministic $\mathcal{S}$ and arbitrary amplitude profile $a$.)}
+  Let $N \ge 3$ be divisible by $3$, let
+  $\mathcal{S} = \{\pm\xi_1, \dots, \pm\xi_m\} \subseteq (\Z/N\Z)\setminus\{0\}$
+  be \emph{any} deterministic symmetric frequency set of even size
+  $M = 2m \ge 2$ with $N/2 \notin \mathcal{S}$ (zero Haar randomness on
+  $\mathcal{S}$, arbitrary $T_3(\mathcal{S})$, $E(\mathcal{S})$, and density
+  $\delta = M/N$), and let $a = (a_1, \dots, a_m) \in \R_{>0}^m$ be any
+  normalized amplitude profile ($\sum_{j=1}^m a_j^2 = 1$) with effective
+  participation number $m_{\mathrm{eff}}(a) := \|a\|_\infty^{-2} \in [1, m]$
+  ($m_{\mathrm{eff}} = m = M/2$ on the flat manifold $\mathcal{M}_{\mathcal{S}}^{\mathrm{flat}}$).
+  For $\theta = (\theta_1, \dots, \theta_m) \in \mathbb{T}^m$, set
+  \[
+    g_\theta(n)
+    \;:=\; 2\sum_{j=1}^m a_j \cos\!\left(\frac{2\pi\xi_j n}{N} + \theta_j\right)
+    \qquad \bigl(\E_n[g_\theta] = 0,\;\; \E_n[g_\theta^2] = 2\bigr),
+  \]
+  and $\Phi(\theta) := \max_{Y \in \mathcal{B}_N} \frac{\langle Y, g_\theta \rangle}{2N}$
+  (so every $Y \in \mathcal{B}_N$ with orthogonal projection
+  $P_{\mathcal{S}} Y = \sqrt{\rho}\,g_\theta$ obeys $\sqrt{\rho} \le \Phi(\theta)$).
+  Let $z_0 := \Phi_{\mathrm{std}}^{-1}(2/3) \in [0.430727299295,\, 0.430727299296]$
+  and $\Psi_\infty := \frac{3}{\sqrt{2}}\varphi(z_0) \in [0.7713115989,\, 0.7713115990]$
+  ($\rho_\infty := \Psi_\infty^2 \in [0.5949215826,\, 0.5949215827]$, a
+  $> 40.5078\%$ energy deficit strictly beating the $28\%$ Haar-subspace
+  bound of Proposition~\ref{prop:kashin_gordon_shell_rigidity}{\rm(a)}). Then:
+  \begin{enumerate}
+  \item[\rm(i)] \emph{(Universal expectation ceiling across all deterministic $\mathcal{S}$):}
+    With $X_a := 2\sum_{j=1}^m a_j \cos\theta_j$ ($\theta \sim \mathrm{Unif}(\mathbb{T}^m)$),
+    \[
+      \E_\theta\bigl[\Phi(\theta)\bigr]
+      \;\le\; \Psi(a)
+      \;:=\; \frac{3}{2}\inf_{t \in \R}\!\left(\frac{t}{3} + \E\bigl[(X_a - t)_+\bigr]\right)
+      \;\le\; \Psi_\infty + \frac{10}{\pi}\sum_{j=1}^m a_j^3
+      \;\le\; \Psi_\infty + \frac{10}{\pi\sqrt{m_{\mathrm{eff}}(a)}}
+    \]
+    (explicitly certified in \texttt{[CJ2]}: $\Psi(a) < 0.9964, 0.8720, 0.8032$
+    and $\Psi(a)^2 < 0.9929, 0.7604, 0.6451$ for $m_{\mathrm{eff}}(a) \ge 200, 1000, 10^4$).
+  \item[\rm(ii)] \emph{(Super-exponential phase-torus concentration):}
+    For every $t > 0$ (and hence every $\rho_0 \in (\Psi(a)^2, 1]$ with
+    $t := \sqrt{\rho_0} - \Psi(a)$),
+    \[
+      \mathbb{P}_{\theta \sim \mathrm{Unif}(\mathbb{T}^m)}\!\left(\max_{Y \in \mathcal{B}_N} \frac{\langle Y, g_\theta \rangle}{2N} \ge \Psi(a) + t\right)
+      \;\le\; \exp\!\left(-\frac{m_{\mathrm{eff}}(a)\, t^2}{2}\right)
+    \]
+    (with a factor of $2$ for two-sided $\max_{Y \in \mathcal{B}_N}\frac{|\langle Y, g_\theta \rangle|}{2N}$).
+    In particular, on any Regime~II thin shell $\mathcal{S}_h(A)$ (where
+    $m_{\mathrm{eff}}(a) = \Omega_h(e^{-h - O(\sqrt{h\ln h})} N)$), the Haar
+    volume of Boolean-compatible phase vectors on the fixed-modulus torus
+    $\mathcal{M}_{\mathcal{S}_h(A), a}$ at concentration $\rho_0 = 1 - o(1)$
+    decays as $\exp(-(0.026149 - o(1))\,m_{\mathrm{eff}}(a))$ (on
+    $\mathcal{M}_{\mathcal{S}}^{\mathrm{flat}}$, $\exp(-(0.013074 - o(1))\,M)$;
+    \texttt{[CJ2]}).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), substituting $g = Y - b$ into $g^2 - g - 2$ and reducing modulo
+$Y^2 - Y - 2 = 0$ yields $g^2 - g - 2 = (1 - 2Y)b + b^2$ pointwise with
+$(1 - 2Y)^2 \equiv 9$, whence
+$\E[(g^2 - g - 2)^2] = 9\E[b^2] + 2\E[(1 - 2Y)b^3] + \E[b^4] = 18\eta + 2\E[(1 - 2Y)b^3] + \E[b^4]$.
+Since $g^2 - g - 2 = (g^2 - g - 2\rho) - 2\eta$ and $\E[g^2 - g - 2\rho] = 0$,
+Parseval splits $\E[(g^2 - g - 2\rho)^2] = \|P_{\mathcal{S}}(g^2) - g\|_2^2 + \|P_{\mathcal{S}^c\setminus\{0\}}(g^2)\|_2^2 = L_{\mathrm{quad}}(\mathcal{S}, g)$
+and gives $\E[(g^2 - g - 2)^2] = L_{\mathrm{quad}}(\mathcal{S}, g) + 4\eta^2$.
+Direct expansion of $\E[(g^2 - g - 2\rho)^2] = \E[g^4] - 2\E[g^3] + \E[g^2] - 4\rho^2$
+yields $4\rho^2(\kappa - 1) - 4\sqrt{2}\rho^{3/2}\tau + 2\rho$. Bounding
+$2\E[(1 - 2Y)b^3] \le 6\E[|b|^3] \le 6\sqrt{2\eta}\,\|b\|_4^2$ gives
+$L_{\mathrm{quad}}(\mathcal{S}, g) + 4\eta^2 \le (\|b\|_4^2 + 3\sqrt{2\eta})^2$,
+proving the $L^4$ bound. Finally, Cauchy--Schwarz on $\widehat{g}$ gives
+$\|g\|_\infty \le \frac{1}{N}\sum_{\xi \in \mathcal{S}}|\widehat{g}(\xi)| \le \sqrt{2\rho M}$,
+while $\|g\|_\infty = \|Y - b\|_\infty \ge \|b\|_\infty - 2 \ge \sqrt{\E[b^4]/(2\eta)} - 2$,
+proving the sparsity floor (\texttt{[CJ1]}).
+
+For~(b)(i), writing $Y = 3\mathbf{1}_{A_+} - 1$ ($|A_+| = N/3$) and using
+$\sum_n g_\theta(n) = 0$, every $t \in \R$ obeys
+$\frac{1}{2N}\langle Y, g_\theta \rangle = \frac{3}{2N}\sum_{n \in A_+} g_\theta(n) \le \frac{3}{2}(\frac{t}{3} + \frac{1}{N}\sum_{n=0}^{N-1}(g_\theta(n) - t)_+)$.
+Taking $\max_{Y \in \mathcal{B}_N}$ and then $\E_\theta[\cdot]$ (noting that
+shifting $\theta_j \mapsto \theta_j - 2\pi\xi_j n/N$ leaves $\mathrm{Unif}(\mathbb{T}^m)$
+invariant, so $g_\theta(n) \stackrel{d}{=} X_a$ for every $n$ and every
+deterministic $\mathcal{S}$) yields $\E_\theta[\Phi(\theta)] \le \Psi(a)$.
+Put $W := X_a/\sqrt{2} = \sum_{j=1}^m \xi_j$ with independent
+$\xi_j := \sqrt{2}\,a_j\cos\theta_j$ ($\E[\xi_j] = 0$, $\sigma_j^2 := \E[\xi_j^2] = a_j^2$,
+$\sum \sigma_j^2 = 1$, $\E[|\xi_j|] = \frac{2\sqrt{2}}{\pi}a_j$,
+$\E[|\xi_j|^3] = \frac{8\sqrt{2}}{3\pi}a_j^3$), and $t_0 := \sqrt{2}\,z_0$.
+Then $\Psi_\infty = \frac{3}{2}(\frac{t_0}{3} + \E[(\sqrt{2}Z - t_0)_+])$
+($Z \sim \mathcal{N}(0, 1)$), so
+$\Psi(a) - \Psi_\infty \le \frac{3\sqrt{2}}{2}(\E[\widetilde{h}(W)] - \E[\widetilde{h}(Z)])$
+where $\widetilde{h}(w) := (w - z_0)_+ - \frac{1}{2}w$ is $\frac{1}{2}$-Lipschitz
+(using $\E[W] = \E[Z] = 0$). By \cite[Lemma~2.4 and Theorem~3.2]{ChenGoldsteinShao2011},
+the Stein solution $f$ of $f'(w) - w f(w) = \widetilde{h}(w) - \E[\widetilde{h}(Z)]$
+obeys $\|f''\|_\infty \le 2 \cdot \frac{1}{2} = 1$, yielding
+\[
+  \bigl|\E[\widetilde{h}(W)] - \E[\widetilde{h}(Z)]\bigr|
+  \;\le\; \sum_{j=1}^m \Bigl(\sigma_j^2 \E[|\xi_j|] + \frac{1}{2}\E[|\xi_j|^3]\Bigr)
+  \;=\; \frac{10\sqrt{2}}{3\pi}\sum_{j=1}^m a_j^3;
+\]
+multiplying by $\frac{3\sqrt{2}}{2}$ gives $\frac{10}{\pi}\sum_{j=1}^m a_j^3 \le \frac{10}{\pi}\|a\|_\infty$.
+For~(b)(ii), for each fixed $Y \in \mathcal{B}_N$,
+$\phi_Y(\theta) := \frac{1}{2N}\langle Y, g_\theta \rangle = \frac{1}{N}\sum_{j=1}^m a_j \operatorname{Re}(e^{-i\theta_j}\widehat{Y}(\xi_j))$
+satisfies
+$|\partial_{\theta_j}\phi_Y| \le \frac{a_j |\widehat{Y}(\xi_j)|}{N}$, whence
+$\|\nabla_\theta \phi_Y\|_2^2 \le \frac{\|a\|_\infty^2}{2 N^2}\sum_{\xi \in \mathcal{S}} |\widehat{Y}(\xi)|^2 \le \|a\|_\infty^2 = m_{\mathrm{eff}}(a)^{-1}$
+by Parseval ($\sum_{\xi \neq 0}|\widehat{Y}(\xi)|^2 = 2N^2$). Thus
+$\Phi(\theta) = \max_{Y \in \mathcal{B}_N} \phi_Y(\theta)$ is
+$L$-Lipschitz on $\mathbb{T}^m$ with $L = m_{\mathrm{eff}}(a)^{-1/2}$. By
+Weissler's optimal logarithmic Sobolev inequality on $\mathbb{S}^1$
+\cite{Weissler1980} ($\operatorname{Ent}_{\mathbb{S}^1}(f^2) \le 2\E_{\mathbb{S}^1}[(f')^2]$,
+constant $C = 1$), tensorization to $\mathbb{T}^m$, and Herbst's argument,
+$\mathbb{P}_\theta(\Phi(\theta) \ge \E_\theta[\Phi] + t) \le \exp(-t^2/(2 L^2)) = \exp(-m_{\mathrm{eff}}(a) t^2 / 2)$;
+combining with~(b)(i) and certifying $z_0, \Psi_\infty, \rho_\infty$ in $65$-dps
+\texttt{mpmath.iv} (\texttt{[CJ2]}) completes the proof.
+\end{proof}
+
 \begin{proposition}[Physical-Space Entropy Gap and Homogeneous Phase-Rotation Family $T_a$]
 \label{prop:entropy_phase_family}
 Let $A \subset \Z/N\Z$ ($|A| = K = (2 h! N)^{1/h}$, $h \ge 4$) and let
@@ -5905,6 +6067,159 @@ Part~(c) is direct rational algebra from $p_1 = \frac{2}{3} - \frac{2}{3}p_2 - \
 and $p_4 = \frac{1}{3} - \frac{1}{3}p_2 - \frac{2}{3}p_3$ (\texttt{[TR6]}).
 \end{proof}
 
+\begin{theorem}[Exact Finite-$K$ Johnson Harmonic Degree-Lock, Multi-Subset $q_4(S)$ Rigidity, and All-$k$-Swap Bounds on $\{1, 4\}$ Sumsets]
+\label{thm:johnson_harmonic_degree_lock}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact finite-$K$ Johnson eigenvalues, monotonicity operator inequality, and universal $d$-subset detector bound.)}
+  Let $A \subset \Z/N\Z$ be any subset of size $K \ge h + 1$ ($h \ge 2$) with
+  $R(n) := R_{h,A}^{\mathrm{dist}}(n)$, $m_1 := \E_n[R] = \binom{K}{h}/N > 0$,
+  and let $L^2(\binom{A}{h}) = \bigoplus_{j=0}^{J} V_j$ ($J := \min(h, K - h)$)
+  be the orthogonal Johnson harmonic decomposition of $J(K, h)$. For any
+  observable $F \colon \Z_{\ge 0} \to \R$ with $\operatorname{Var}_n(F(R)) > 0$,
+  put $f(M) := F(R(\Sigma(M))) - \mu_\pi(F) \in L^2(\binom{A}{h})$ with
+  harmonic weights $w_j := \|P_{V_j} f\|_2^2 / \|f\|_2^2$ ($\sum_{j=1}^J w_j = 1$),
+  and for each $1 \le d \le h - 1$ define the conditional-expectation operator
+  $(U_d F)(S) := \E_{M \supseteq S}[F(R(\Sigma(M)))]$ on $\binom{A}{d}$. Then:
+  \begin{enumerate}
+  \item[\rm(i)] On each eigenspace $V_j$ ($0 \le j \le J$), the disjoint
+    $k$-swap operator $P_k$ ($1 \le k \le J$) has exact normalized Eberlein
+    eigenvalue
+    \[
+      \lambda_{k, j}
+      \;=\; \frac{1}{\binom{h}{k}\binom{K-h}{k}}
+            \sum_{r=0}^j (-1)^r \binom{j}{r}\binom{h - j}{k - r}\binom{K - h - j}{k - r}
+      \qquad \Bigl(\lambda_{1, j} = \frac{h - j}{h} - \frac{j(h + 1 - j)}{h(K - h)}\Bigr),
+    \]
+    and for every $1 \le d \le h - 1$, $U_d^* U_d$ has exact eigenvalue
+    $\nu_{d, j} = \mathbf{1}_{j \le d}\frac{d^{\underline{j}}}{h^{\underline{j}}}\frac{(K - h)^{\underline{j}}}{(K - d)^{\underline{j}}}$
+    satisfying $\lambda_{1, j} = \frac{K - h + 1}{K - h}\nu_{h-1, j} - \frac{1}{K - h}$
+    and $\nu_{d, j} \le \frac{d}{h - 1}\frac{K - h + 1}{K - d}\nu_{h-1, j}$
+    for all $1 \le j \le d \le h - 1$ (\texttt{[CJ3]}).
+  \item[\rm(ii)] Consequently, every $F$ and every $1 \le d \le h - 1$ obey the
+    exact finite-$K$ operator inequality and generalized $d$-subset detector
+    bound
+    \[
+      \operatorname{Var}_{S \in \binom{A}{d}}\bigl((U_d F)(S)\bigr)
+      \;\le\; \frac{d}{h - 1}\,\frac{K - h + 1}{K - d}\,\operatorname{Var}_{M_0 \in \binom{A}{h-1}}\bigl((U_{h-1} F)(M_0)\bigr)
+    \]
+    \[
+      \;\le\; \frac{d\,K}{(h - 1)h\,m_1(K - d)}
+              \left(\operatorname{Var}_n(F)\,\overline{Z}(F)
+                    - \frac{h(K - h + 1)}{K}\frac{\operatorname{Cov}_n(R, F)^2}{m_1}
+                    + \mathcal{E}_{\mathrm{coll}}(F) - \mathcal{E}_{\mathrm{edge}}(F)\right),
+    \]
+    where $|\mathcal{E}_{\mathrm{edge}}(F)| \le \frac{2 h^2 m_1 M_F^2}{K - h + 1}$
+    (\texttt{[CJ4]}).
+  \end{enumerate}
+\item[\textup{(b)}] \emph{(Global Johnson harmonic degree-lock, $d$-subset $q_4(S)$ rigidity, and all-$k$-swap pinning on actual $\{1, 4\}$ sumsets.)}
+  Let $A \subset \Z/N\Z$ ($K \ge 2h$, $h \ge 4$) satisfy
+  $R(n) := R_{h,A}^{\mathrm{dist}}(n) \in \{1, 4\}$ everywhere with
+  $\E_n[R] = 2$, let $w_1, \dots, w_h$ be the Johnson harmonic weights of
+  $f(M) := R(\Sigma(M)) - 3 \in \{-2, +1\}$, and let
+  $q_4(S) := \Pr_{M \supseteq S}(R(\Sigma(M)) = 4)$ ($S \in \binom{A}{d}$).
+  Then:
+  \begin{enumerate}
+  \item[\rm(i)] \emph{(Harmonic conservation and top-degree lock):}
+    Theorem~\ref{thm:bimodal_14_separation}{\rm(b)(ii)} translates into
+    \[
+      2\sum_{j=1}^{h-1}(h - j)\frac{K - h + 1 - j}{K - h + 1}\,w_j
+      + \beta_{\mathrm{bulk}}
+      \;=\; \mu_{h+1} + O(\sqrt{\varepsilon_h}) + O_h(K^{-1}),
+    \]
+    forcing simultaneously (whenever $\mu_{h+1} = O(1)$, e.g.\ $\mu_{h+1} = 1 + o(1)$):
+    \[
+      w_h \;\ge\; 1 - \frac{\mu_{h+1}}{2} - O(\sqrt{\varepsilon_h}) - O_h(K^{-1}),
+      \qquad
+      \overline{j}(R) := \sum_{j=1}^h j\,w_j \;\ge\; h - \frac{\mu_{h+1}}{2} - O(\sqrt{\varepsilon_h}) - O_h(K^{-1}),
+    \]
+    and $w_j \le \frac{\mu_{h+1}}{2(h - j)} + O(\sqrt{\varepsilon_h}/(h-j)) + O_h(K^{-1})$
+    for every $1 \le j \le h - 1$ (in particular, $\ge 50\%$ of the entire
+    variance of $R(\Sigma(M))$ must lie in the top harmonic space $V_h$ when
+    $\mu_{h+1} = 1 + o(1)$).
+  \item[\rm(ii)] \emph{(Multi-subset $q_4(S)$ $L^2$-rigidity and subset uniformity):}
+    For every $1 \le d \le h - 1$,
+    \[
+      \operatorname{Var}_{S \in \binom{A}{d}}\bigl(q_4(S)\bigr)
+      \;\le\; \frac{d\,\mu_{h+1}}{9 h(h - 1)} + O\!\left(\frac{d\sqrt{\varepsilon_h}}{h^2}\right) + O_h(K^{-1}).
+    \]
+    At $d = 1$, every subset $A_1 \subseteq A$ of relative density
+    $p := |A_1|/K \in (0, 1)$ obeys
+    \[
+      \left|\frac{1}{|A_1|}\sum_{a \in A_1} q_4(a) - \frac{2}{3}\right|
+      \;\le\; \sqrt{\frac{1 - p}{p}}\,\frac{\sqrt{\mu_{h+1}}}{3\sqrt{h(h - 1)}}
+              + O_p(\sqrt{\varepsilon_h}/h) + O_{h,p}(K^{-1/2}).
+    \]
+  \item[\rm(iii)] \emph{(All-$k$-swap pinning, sharpening to $O(h^{-2})$ at $k = h - 1$):}
+    For every $1 \le k \le h - 1$, the disjoint $k$-swap transition probability
+    $p_{1\to 4}^{(k)} := \Pr(R(\Sigma(M')) = 4 \mid R(\Sigma(M)) = 1)$ obeys
+    \[
+      \frac{2}{3} - \frac{(h - k)\,\mu_{h+1}}{3 h(h - 1)} - O\!\left(\frac{(h - k)\sqrt{\varepsilon_h}}{h^2}\right) - O_h(K^{-1})
+      \;\le\; p_{1\to 4}^{(k)}
+      \;\le\; \frac{2}{3} + O_h(K^{-1}),
+    \]
+    tightening from $O(h^{-1})$ at $k = 1$ to $O(h^{-2})$ at $k = h - 1$
+    (\texttt{[CJ3]}, \texttt{[CJ5]}).
+  \end{enumerate}
+\item[\textup{(c)}] \emph{(Non-$\{1, 4\}$ $d$-subset collapse of $G_3 = (R - 1)(R - 4)$ and multi-tier Chu--Vandermonde structure.)}
+  For any subset $A$ with $\operatorname{Var}_n(G_3) > 0$
+  ($\operatorname{Cov}_n(R, G_3) = 0$, e.g.\ Corner~2+ $\mathrm{Pois}(2)$) and
+  every $1 \le d \le h - 1$, Part~(a)(ii) gives
+  \[
+    \frac{\operatorname{Var}_{S \in \binom{A}{d}}\bigl((U_d G_3)(S)\bigr)}{\operatorname{Var}_n(G_3)}
+    \;\le\; \frac{d\,K}{(h - 1)h\,m_1(K - d)}\,\overline{Z}(G_3)
+            + O_{G_3}\!\left(\frac{d}{h}\delta_{\mathrm{coll}}(A) + \frac{d}{K}\right),
+  \]
+  forcing every $d$-subset conditional expectation of $(R - 1)(R - 4)$ to
+  collapse at rate $O(d/h^2)$ whenever $\overline{Z}(G_3) = O(1)$. More
+  generally, the $k$-step detector $W^{(k)} := (R - m_1) * R_{k, -A}^{\mathrm{dist}}$
+  ($1 \le k \le h - 1$) satisfies Parseval
+  $\frac{1}{2\binom{K}{k}N}\|W^{(k)}\|_2^2 = \frac{1}{h!\,k!}\E_\xi[Z_A(\xi)^{h+k}] + O_{h,k}(K^{-1})$,
+  which under $\mathrm{Exp}(1)$ splits via the Chu--Vandermonde identity
+  $\binom{h+k}{k} = \sum_{j=0}^k \binom{h}{j}\binom{k}{k-j}$ across the
+  $k + 1$ physical layers $(h - j)A - (k - j)A$ (\texttt{[CJ5]}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a)(i), the Eberlein eigenvalues $\lambda_{k, j}$ of the Johnson
+association scheme $J(K, h)$ are classical (certified explicitly on harmonic
+basis vectors $v_j \in V_j$ in \texttt{[CJ3]}). For $U_d^* U_d$ ($1 \le d \le h - 1$),
+$U_d$ maps $V_j$ to $0$ for $j > d$ and scales $V_j$ by
+$\nu_{d, j} = \frac{\binom{d}{j}\binom{K - d - j}{h - d}}{\binom{h}{j}\binom{K - d}{h - d}} = \frac{d^{\underline{j}}}{h^{\underline{j}}}\frac{(K-h)^{\underline{j}}}{(K-d)^{\underline{j}}}$
+for $0 \le j \le d$, satisfying
+$\frac{K - h + 1}{K - h}\nu_{h-1, j} - \frac{1}{K - h} = \frac{(h-j)(K-h+1-j) - h}{h(K-h)} = \lambda_{1, j}$.
+For every $1 \le j \le d \le h - 1$,
+$\prod_{i=1}^{j-1}(d - i) \le (h - j)\prod_{i=2}^{j-1}(h - i)$ gives
+$\frac{d^{\underline{j}}}{h^{\underline{j}}} \le \frac{d}{h - 1}\frac{h - j}{h}$,
+while $K - d - 1 \ge K - h$ gives
+$\frac{(K - h)^{\underline{j}}}{(K - d)^{\underline{j}}} = \frac{K - h + 1 - j}{K - d}\prod_{i=0}^{j-2}\frac{K - h - i}{K - d - 1 - i} \le \frac{K - h + 1 - j}{K - d} = \frac{K - h + 1}{K - d}\frac{K - h + 1 - j}{K - h + 1}$;
+multiplying both inequalities yields $\nu_{d, j} \le \frac{d}{h - 1}\frac{K - h + 1}{K - d}\nu_{h-1, j}$
+(\texttt{[CJ3]}). Part~(a)(ii) follows by spectral expansion over
+$\bigoplus_{j=1}^J V_j$ combined with the exact identity
+$\frac{h(K-h+1)}{K} m_1 \operatorname{Var}_{M_0}(U_{h-1} F) + \beta_{\mathrm{bulk}}(F) = \operatorname{Var}_n(F)\overline{Z}(F) - \frac{h(K-h+1)}{K}\frac{\operatorname{Cov}_n(R, F)^2}{m_1} + \mathcal{E}_{\mathrm{coll}}(F) - \mathcal{E}_{\mathrm{edge}}(F)$
+from the proof of Theorem~\ref{thm:renyi_swap_conservation_coupling}{\rm(a)(ii)}
+(\texttt{[CJ4]}).
+
+For~(b)(i), on $\{1, 4\}$ we have $\operatorname{Var}_\pi(f) = 2$ and
+$h(2 - 3p_{1\to 4}) = 2h\sum_{j=1}^h \lambda_{1, j} w_j = 2\sum_{j=1}^{h-1}(h - j)\frac{K - h + 1 - j}{K - h + 1} w_j + O_h(K^{-1})$
+(since $\frac{K - h + 1}{K - h}\nu_{h-1, j} - \frac{1}{K-h} = \nu_{h-1, j} + O_h(K^{-1})$
+and $\nu_{h-1, h} = 0$); substituting into
+Theorem~\ref{thm:bimodal_14_separation}{\rm(b)(ii)} gives the harmonic
+conservation law, whence $1 - w_h = \sum_{j=1}^{h-1} w_j \le \sum_{j=1}^{h-1}(h-j)w_j = h - \overline{j}(R) \le \frac{\mu_{h+1}}{2} + O(\sqrt{\varepsilon_h}) + O_h(K^{-1})$.
+For~(b)(ii), $U_d R(S) = 1 + 3 q_4(S)$ gives
+$\operatorname{Var}_{S \in \binom{A}{d}}(q_4(S)) = \frac{1}{9}\operatorname{Var}_{S \in \binom{A}{d}}(U_d R) \le \frac{d\,\mu_{h+1}}{9 h(h-1)} + O(\sqrt{\varepsilon_h}/h^2) + O_h(K^{-1})$
+by~(a)(ii); for $A_1 \subseteq A$ of density $p$, Cauchy--Schwarz yields
+$|\E[q_4 \mid A_1] - \frac{2}{3}| = |\operatorname{Cov}(q_4, \mathbf{1}_{A_1})|/p \le \sqrt{\frac{1-p}{p}\operatorname{Var}_{a \in A}(q_4(a))}$.
+For~(b)(iii), $\operatorname{Cov}_{k\text{-swap}}(R, R') = 2 - 3 p_{1\to 4}^{(k)} = 2\sum_{j=1}^h \lambda_{k, j} w_j = 2\sum_{j=1}^{h-k}\frac{\binom{h-j}{k}}{\binom{h}{k}} w_j + O_h(K^{-1})$;
+the exact bound $\frac{\binom{h-j}{k}}{\binom{h}{k}} \le \frac{(h-j)(h-k)}{h(h-1)}$
+($1 \le j \le h - k$, verified in \texttt{[CJ3]}) gives
+$-O_h(K^{-1}) \le 2 - 3 p_{1\to 4}^{(k)} \le \frac{h-k}{h(h-1)}\mu_{h+1} + O(\sqrt{\varepsilon_h}/h) + O_h(K^{-1})$,
+proving~(b)(iii). Part~(c) follows immediately from~(a)(ii) with
+$\operatorname{Cov}_n(R, G_3) = 0$ and the Chu--Vandermonde identity
+(\texttt{[CJ5]}).
+\end{proof}
+
 \begin{proposition}[Sign-Modulation Bases, Exact Dyadic Dirichlet Profile, Multi-Radius Gram Permanent, and $1$-Swap Glauber Drift]
 \label{prop:sign_filter_dirichlet_glauber}
 \leavevmode
@@ -6072,6 +6387,16 @@ J. Amer. Math. Soc. \textbf{2} (1989), no.~2, 197--200.
 T.~Tao,
 \emph{An uncertainty principle for cyclic groups of prime order},
 Math. Res. Lett. \textbf{12} (2005), no.~1, 121--127.
+
+\bibitem{Weissler1980}
+F.~B.~Weissler,
+\emph{Logarithmic Sobolev inequalities and hypercontractive estimates on the circle},
+J. Funct. Anal. \textbf{37} (1980), no.~2, 218--234.
+
+\bibitem{ChenGoldsteinShao2011}
+L.~H.~Y.~Chen, L.~Goldstein, and Q.-M.~Shao,
+\emph{Normal Approximation by Stein's Method},
+Probability and Its Applications, Springer, Berlin, 2011.
 
 \end{thebibliography}
 
