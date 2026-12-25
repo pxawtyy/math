@@ -139,7 +139,18 @@ for $1 \le k \le \lfloor h/4\rfloor$), low-$Z_A$ factorial annihilation
 ($\le 2/h!$ on $Z_A \le 1$ vs.\ $8(1-e^{-1}) \approx 5.057$ on Corner~2+)
 and Laplace spectral polarization of $v*v$, and the exact $1/h$ diagonal /
 disjoint-pair Fourier representation of $c_2 = v*v - v$ coupled to the
-inclusion--exclusion breakdown of $C_{(1,1,1,1)} < 0$, together with a
+inclusion--exclusion breakdown of $C_{(1,1,1,1)} < 0$, a circulant Toeplitz
+operator framework for $T_v$ establishing CS block decomposition, exact
+interior spectral symmetry $\lambda \leftrightarrow 1-\lambda$, an exact
+$3$-cycle trace identity, peak-shell spike-eigenvector vs.\ $(2/e)^{h/2}$
+Hilbert--Schmidt bulk collapse and $\mathcal{B}_1$ quasi-kernel bounds,
+centered $(T_v, D_{Z_A})$ $3$-cycle duality with hereditary $E_{3k}(A)/K^{3k} \le 4(3k)!$
+weights, an exact Schur/Hadamard PSD matrix inequality
+$0 \preceq \frac{N^{h-1}}{h!} T_f^{\circ h} \preceq T_{R_h} \preceq 4I$, and
+a unified $\langle T_v, D_{Z_A}\rangle$ algebra and radial-weight collapse
+barrier certified by an explicit integer bimodal witness $(A, Y_{\mathrm{wit}})$
+in $\Z/279\Z$ ($K=14, h=3$, $\operatorname{Corr}(|v_{\mathrm{wit}}|^2, Z_A^3) > 0.9765$
+with zero phase locking), together with a
 generalized $\mathbb{F}_3$-cyclotomic rigidity theorem for $h = 2$ extending
 mod-$3$ exclusion from primitive-root primes to all Index-$1$ and Index-$2$
 subgroups $\langle 2, 3\rangle \le (\Z/p\Z)^\times$ via quadratic Gauss sums
@@ -4480,7 +4491,13 @@ disjoint-pair $C_{(1,1,1,1)}$ duality
 (Theorems~\ref{thm:fourier_shell_expansion_4wave_split}--\ref{thm:disjoint_pair_fourier_c1111_duality})
 are certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_fourier\_shell\_2ndshell.py}
-(\texttt{[AST]}, \texttt{[FS1]}--\texttt{[FS3]}, \texttt{[SS1]}--\texttt{[SS4]}, \texttt{[DP1]}--\texttt{[DP2]}).
+(\texttt{[AST]}, \texttt{[FS1]}--\texttt{[FS3]}, \texttt{[SS1]}--\texttt{[SS4]}, \texttt{[DP1]}--\texttt{[DP2]}),
+and the circulant Toeplitz CS/Hadamard/3-cycle theorem and
+$\langle T_v, D_{Z_A}\rangle$ algebra barrier
+(Theorem~\ref{thm:toeplitz_cs_hadamard_3cycles} and
+Proposition~\ref{prop:tv_dza_algebra_barrier}) are certified in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_toeplitz\_cs\_barrier.py}
+(\texttt{[AST]}, \texttt{[TC1]}--\texttt{[TC5]}).
 
 \begin{proposition}[Corner~2+: Random Subsets of Bose--Chowla {$B_{h-1}[1]$} Sets]
 \label{prop:corner2plus_bose_chowla}
@@ -7914,6 +7931,290 @@ covariance contribution
 $\frac{1}{K}\sum_{a\neq b}(\E[F(R)W_{a,b}] - \E[F(R)]\E[W_{a,b}]) = 2h(1 - \frac{h}{K})(\frac{1}{2}\E[R F(R)] - \E[F(R)])$,
 which vanishes for $F = C_2(R)$ because
 $\E[R C_2(R)] = M_3 - 5 M_2 + 4 M_1 = 22 - 30 + 8 = 0$ (\texttt{[DP2]}).
+\end{proof}
+
+\begin{theorem}[Circulant Toeplitz Operator $T_v$, CS Decomposition, Centered $3$-Cycle Duality, and Exact Schur--Hadamard PSD Inequality]
+\label{thm:toeplitz_cs_hadamard_3cycles}
+Let $G := \Z/N\Z$ ($N \ge 3$), let $\mathcal{F} \in \C^{\widehat{G}\times G}$
+be the unitary DFT matrix $\mathcal{F}_{\xi, n} := N^{-1/2}e(-\xi n/N)$, and
+let $Y \colon G \to [-1, 2]$ be any real function with mean
+$\delta := \frac{1}{N}\sum_{n\in G} Y(n) \in [-1, 2]$ and defect
+$\Delta(n) := 2 + Y(n) - Y(n)^2 \ge 0$ (so for $Y = R - 2$ with
+$R(n) \in \{1, 2, 3, 4\}$, $\Delta(n) = 2\cdot\mathbf{1}_{R(n)\in\{2,3\}}$ and
+$\varepsilon := \frac{1}{4N}\sum_{n\in G}\Delta(n)^2 = p_{2,3}$). Write
+$v(\xi) := \frac{1}{N}\sum_{n\in G} Y(n) e(-\xi n/N)$ and
+$\widehat{\Delta}(\xi) := \frac{1}{N}\sum_{n\in G}\Delta(n) e(-\xi n/N)$ for
+the $1/N$-normalized Fourier coefficients (so $\|\widehat{\Delta}\|_2 = 2\sqrt{\varepsilon}$),
+and let $T_v := \mathcal{F}\operatorname{diag}(Y)\mathcal{F}^*$ and
+$T_{\widehat{\Delta}} := \mathcal{F}\operatorname{diag}(\Delta)\mathcal{F}^*$
+be the Hermitian circulant operators $(T_u)_{\xi,\eta} := u(\xi - \eta)$.
+Then $2I + T_v - T_v^2 = T_{\widehat{\Delta}} \succeq 0$ and
+$J := \frac{2}{3}T_v - \frac{1}{3}I$ obeys $J^2 = I - \frac{4}{9}T_{\widehat{\Delta}}$
+(with $\|J\|_{\mathrm{op}} \le 1$). For any subset $\Omega \subset \widehat{G}$,
+decompose $T_v = \begin{pmatrix} M_\Omega & B_\Omega \\ B_\Omega^* & M_{\Omega^c}\end{pmatrix}$
+on $\ell^2(\Omega) \oplus \ell^2(\Omega^c)$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(CS block identities, exact interior spectral pairing, and $3$-cycle trace identity.)}
+  \begin{enumerate}
+  \item[\rm(i)] $B_\Omega B_\Omega^* = 2I_\Omega + M_\Omega - M_\Omega^2 - P_\Omega T_{\widehat{\Delta}} P_\Omega$
+    and
+    $B_\Omega^* B_\Omega = 2I_{\Omega^c} + M_{\Omega^c} - M_{\Omega^c}^2 - P_{\Omega^c} T_{\widehat{\Delta}} P_{\Omega^c}$,
+    with $\|B_\Omega\|_{\mathrm{op}} \le \frac{3}{2}$ and
+    $\|I_{\Omega^c} - M_{\Omega^c}\|_{\mathrm{op}} \le 2$.
+  \item[\rm(ii)] \emph{(CS anticommutation and interior spectral symmetry):}
+    \[
+      \Bigl(M_\Omega - \tfrac{1}{2}I_\Omega\Bigr) B_\Omega
+      + B_\Omega\Bigl(M_{\Omega^c} - \tfrac{1}{2}I_{\Omega^c}\Bigr)
+      \;=\; -P_\Omega T_{\widehat{\Delta}} P_{\Omega^c}.
+    \]
+    In particular, in the bimodal extreme $\varepsilon = 0$ ($T_{\widehat{\Delta}} = 0$),
+    the map $u \mapsto B_\Omega^* u$ pairs the strictly interior spectra of
+    $M_\Omega$ and $M_{\Omega^c}$ with exact multiplicity:
+    \[
+      \lambda \in \operatorname{spec}(M_\Omega) \cap (-1, 2)
+      \;\Longleftrightarrow\;
+      1 - \lambda \in \operatorname{spec}(M_{\Omega^c}) \cap (-1, 2).
+    \]
+  \item[\rm(iii)] \emph{(Exact $3$-cycle trace identity):} For every
+    $\delta \in [-1, 2]$ and $\varepsilon \ge 0$,
+    \begin{multline*}
+      2\bigl(\operatorname{Tr}(M_\Omega^3) + \operatorname{Tr}(M_{\Omega^c}^3)\bigr)
+      \;=\; 3\bigl(\operatorname{Tr}(M_\Omega^2) + \operatorname{Tr}(M_{\Omega^c}^2)\bigr)
+            + (3\delta - 2)N\\
+            + \operatorname{Tr}\!\Bigl(\bigl(I + T_v - 3(M_\Omega \oplus M_{\Omega^c})\bigr) T_{\widehat{\Delta}}\Bigr).
+    \end{multline*}
+    At $\varepsilon = 0$, this simplifies to
+    $\operatorname{Tr}(M_\Omega^3) + \operatorname{Tr}(M_{\Omega^c}^3) = (2 + 3\delta)N - 3\|B_\Omega\|_{\mathrm{HS}}^2$
+    (\texttt{[TC1]}).
+  \end{enumerate}
+\item[\textup{(b)}] \emph{(Spike-eigenvector rigidity on $\mathcal{S}_1$, Hilbert--Schmidt bulk collapse, and $\mathcal{B}_1$ quasi-kernel.)}
+  Assume $\delta = 0$ ($v(0) = 0$). For every $\Omega \subset \widehat{G}\setminus\{0\}$,
+  setting $u_\Omega := P_\Omega v$, $v_{\mathrm{out}} := P_{\Omega^c} v$, and
+  $\delta_{\mathrm{out}} := \|v_{\mathrm{out}}\|_2^2$,
+  \[
+    \|(M_\Omega - I_\Omega) u_\Omega\|_2
+    \;\le\; \frac{3}{2}\sqrt{\delta_{\mathrm{out}}} + 2\sqrt{\varepsilon},
+    \qquad
+    \|B_\Omega^* u_\Omega - 2e_0\|_2
+    \;\le\; 2\sqrt{\delta_{\mathrm{out}}} + 2\sqrt{\varepsilon}
+  \]
+  (\texttt{[TC2]}), and unconditionally
+  $\|M_\Omega\|_{\mathrm{HS}}^2 = \sum_{\zeta \in \widehat{G}} r_{\Omega - \Omega}(\zeta)|v(\zeta)|^2 \le E(\Omega)^{1/2}\|v\|_4^2$.
+  In particular, for $\Omega = \mathcal{S}_1$ (the peak shell of
+  Theorem~\ref{thm:fourier_shell_expansion_4wave_split}{\rm(a)}, with
+  $M := |\mathcal{S}_1| = N e^{-h + O(\sqrt{h\ln h})}$ and
+  $E(\mathcal{S}_1) \le 2^{-h + O(\sqrt{h\ln h})} M^3$), under the
+  second-shell $L^4$ scale $\|v\|_4^4 = O(4^h / N)$ (matching
+  Theorem~\ref{thm:second_shell_4h_hypergraph_flatness}{\rm(a)}; and
+  unconditionally for the truncated operator $P_{\mathcal{S}_1} T_{u_{\mathcal{S}_1}} P_{\mathcal{S}_1}$),
+  one has $\|M_{\mathcal{S}_1}\|_{\mathrm{HS}}^2 \le (2/e)^{h/2 + O(\sqrt{h\ln h})} M \ll M$,
+  forcing almost all $M$ eigenvalues of $M_{\mathcal{S}_1}$ to collapse
+  exponentially to $0$ while $\lambda_1(M_{\mathcal{S}_1}) \approx 1$ remains
+  an isolated spike. Symmetrically, for the bulk
+  $\mathcal{B}_1 := \{\xi \neq 0 : Z_A(\xi) \le 1\}$ and
+  $u_1 := P_{\mathcal{B}_1^c} v$,
+  \[
+    \|B_{\mathcal{B}_1} u_1\|_2
+    \;=\; \|(I_{\mathcal{B}_1} - M_{\mathcal{B}_1}) P_{\mathcal{B}_1} v - P_{\mathcal{B}_1}\widehat{\Delta}\|_2
+    \;\le\; 2\|P_{\mathcal{B}_1} v\|_2 + 2\sqrt{\varepsilon}
+  \]
+  (\texttt{[TC2]}); whenever $\|P_{\mathcal{B}_1} v\|_2^2 \le 2/h!$,
+  $\|B_{\mathcal{B}_1} u_1\|_2 \le 2\sqrt{2/h!} + 2\sqrt{\varepsilon}$ while
+  $\|u_1\|_2^2 = 2 - 2\varepsilon - \|P_{\mathcal{B}_1} v\|_2^2$.
+\item[\textup{(c)}] \emph{($(T_v, D_{Z_A})$ duality, centered $3$-cycle trace, and hereditary $E_{3k}(A)/K^{3k}$ weight bound.)}
+  Let $A \subseteq G$ ($|A| = K \ge 1$), set $Z_A(\xi) := |\widehat{\mathbf{1}_A}(\xi)|^2/K$,
+  and let $D_{Z_A^k} := \operatorname{diag}(Z_A(\xi)^k)$,
+  $\widetilde{D} := D_{Z_A - 1}$, and
+  $D_W^\circ := P_{\widehat{G}\setminus\{0\}} D_W P_{\widehat{G}\setminus\{0\}}$.
+  Conjugation by $\mathcal{F}^*$ produces the nonnegative walk kernel
+  $K_{Z_A^k}(d) := (\mathcal{F}^* D_{Z_A^k}\mathcal{F})_{n+d, n} = \frac{1}{K^k} r_{kA - kA}(d) \ge 0$
+  (so $\widetilde{L}_{n,m} := (\mathcal{F}^* \widetilde{D}\mathcal{F})_{n,m} = \frac{1}{K} r_{A-A}(n-m)\mathbf{1}_{n\neq m}$
+  has zero diagonal, and $(\mathcal{F}^* D_W^\circ \mathcal{F})_{n+d, n} = K_W(d) - W(0)/N$).
+  Then:
+  \begin{enumerate}
+  \item[\rm(i)] Whenever $\delta = 0$,
+    \begin{align*}
+      \operatorname{Tr}\!\bigl((\widetilde{D} T_v)^3\bigr)
+      &\;=\; 3(K - 1)\langle \widetilde{D} v, T_v \widetilde{D} v\rangle
+             + \sum_{\xi_1,\xi_2,\xi_3 \neq 0} v(\xi_1-\xi_2)v(\xi_2-\xi_3)v(\xi_3-\xi_1)\prod_{i=1}^3\bigl(Z_A(\xi_i) - 1\bigr)\\
+      &\;=\; \frac{1}{K^3} \sum_{\substack{d_1, d_2 \neq 0 \\ d_1 + d_2 \neq 0}}
+             r_{A-A}(d_1) r_{A-A}(d_2) r_{A-A}(d_1 + d_2)
+             \sum_{n \in G} Y(n) Y(n + d_1) Y(n - d_2).
+    \end{align*}
+  \item[\rm(ii)] For every integer $k \ge 1$,
+    \[
+      \sum_{d_1, d_2 \in G} K_{Z_A^k}(d_1) K_{Z_A^k}(d_2) K_{Z_A^k}(d_1 + d_2)
+      \;=\; \frac{1}{N}\sum_{\xi \in \widehat{G}} Z_A(\xi)^{3k}
+      \;=\; \frac{E_{3k}(A)}{K^{3k}}
+    \]
+    (\texttt{[TC3]}). Moreover, if $R_{h,A} \le 4$ on $G$, then for every
+    integer $1 \le k \le \lfloor (h - 1)/3\rfloor$ with $K \ge 15k + 1$,
+    Lemma~\ref{lem:hereditary_bp4} yields the uniform ($N,K$-independent) bound
+    $E_{3k}(A)/K^{3k} \le 4(3k)!$.
+  \end{enumerate}
+\item[\textup{(d)}] \emph{(Exact Schur--Hadamard PSD matrix inequality.)}
+  Let $T_f := U U^* = \mathcal{F}\operatorname{diag}(\mathbf{1}_A)\mathcal{F}^*$
+  ($U_{\xi, a} := N^{-1/2} e(-\xi a/N)$, $(T_f)_{\xi,\eta} = N^{-1}\widehat{\mathbf{1}_A}(\xi - \eta)$)
+  be the rank-$K$ circulant orthogonal projection attached to $A$, and put
+  $T_{R_h} := \mathcal{F}\operatorname{diag}(R_{h,A})\mathcal{F}^*$.
+  Then for all $N, K, h \ge 1$, if $R_{h,A} \le 4$ on $G$,
+  \[
+    0 \;\preceq\; \frac{N^{h-1}}{h!}\, T_f^{\circ h} \;\preceq\; T_{R_h} \;\preceq\; 4I,
+    \qquad
+    \operatorname{Tr}\!\left(T_{R_h} - \frac{N^{h-1}}{h!}\, T_f^{\circ h}\right)
+    \;=\; \binom{K + h - 1}{h} - \frac{K^h}{h!}
+  \]
+  (\texttt{[TC4]}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\mathcal{F}$ is unitary, $2 + Y - Y^2 = \Delta \ge 0$ conjugates to
+$2I + T_v - T_v^2 = T_{\widehat{\Delta}} \succeq 0$, and
+$J = \frac{2}{3}T_v - \frac{1}{3}I$ satisfies
+$J^2 = \frac{4}{9}(2I + T_v - T_{\widehat{\Delta}}) - \frac{4}{9}T_v + \frac{1}{9}I = I - \frac{4}{9}T_{\widehat{\Delta}}$,
+whence $\|J\|_{\mathrm{op}} \le 1$.
+
+\textbf{(a)} Writing $T_v = D + B$ with $D := M_\Omega \oplus M_{\Omega^c}$
+and $B := \begin{pmatrix} 0 & B_\Omega \\ B_\Omega^* & 0\end{pmatrix}$,
+equating the diagonal and off-diagonal blocks of
+$2I + T_v - T_v^2 = T_{\widehat{\Delta}}$ gives~(i) and the anticommutation
+identity of~(ii). Since $B_\Omega$ is the off-diagonal block of
+$T_v - \frac{1}{2}I = \frac{3}{2}J$, we have
+$\|B_\Omega\|_{\mathrm{op}} \le \frac{3}{2}\|J\|_{\mathrm{op}} \le \frac{3}{2}$;
+by Cauchy interlacing, $\operatorname{spec}(M_{\Omega^c}) \subseteq [-1, 2]$,
+so $\|I_{\Omega^c} - M_{\Omega^c}\|_{\mathrm{op}} \le 2$. At $\varepsilon = 0$,
+if $M_\Omega u = \lambda u$ with $u \neq 0$ and $\lambda \in (-1, 2)$, then~(i)
+gives $\|B_\Omega^* u\|_2^2 = (2 - \lambda)(1 + \lambda)\|u\|_2^2 > 0$, while
+the adjoint of~(ii) yields
+$(M_{\Omega^c} - \frac{1}{2}I_{\Omega^c})(B_\Omega^* u) = -B_\Omega^*(M_\Omega - \frac{1}{2}I_\Omega)u = ((1 - \lambda) - \frac{1}{2})(B_\Omega^* u)$,
+so $u \mapsto B_\Omega^* u$ injects $\ker(M_\Omega - \lambda I_\Omega)$ into
+$\ker(M_{\Omega^c} - (1 - \lambda)I_{\Omega^c})$ (and $w \mapsto B_\Omega w$
+injects in the reverse direction), proving exact multiplicity pairing.
+For~(iii), $\operatorname{Tr}(B) = \operatorname{Tr}(B^3) = \operatorname{Tr}(D^2 B) = 0$
+and $B^2 = 2I + D - D^2 - P_{\mathrm{diag}}(T_{\widehat{\Delta}})$ yield
+$\operatorname{Tr}(T_v^3) = \operatorname{Tr}(D^3) + 3\operatorname{Tr}(D B^2) = 6\delta N + 3\operatorname{Tr}(D^2) - 2\operatorname{Tr}(D^3) - 3\operatorname{Tr}(D T_{\widehat{\Delta}})$,
+while $T_v^3 = 2T_v + T_v^2 - T_v T_{\widehat{\Delta}} = 2I + 3T_v - (I + T_v)T_{\widehat{\Delta}}$
+gives $\operatorname{Tr}(T_v^3) = (2 + 3\delta)N - \operatorname{Tr}((I + T_v)T_{\widehat{\Delta}})$.
+Equating the two traces proves~(iii), and at $T_{\widehat{\Delta}} = 0$,
+substituting $\operatorname{Tr}(D^2) = (2 + \delta)N - 2\|B_\Omega\|_{\mathrm{HS}}^2$
+yields $\operatorname{Tr}(M_\Omega^3) + \operatorname{Tr}(M_{\Omega^c}^3) = (2 + 3\delta)N - 3\|B_\Omega\|_{\mathrm{HS}}^2$
+(\texttt{[TC1]}).
+
+\textbf{(b)} Applying $T_v^2 = 2I + T_v - T_{\widehat{\Delta}}$ to $e_0$
+(using $T_v e_0 = v$) yields $T_v v = 2e_0 + v - \widehat{\Delta}$. Projecting
+onto $\Omega \subset \widehat{G}\setminus\{0\}$ ($P_\Omega e_0 = 0$) and
+$\Omega^c$ gives $(M_\Omega - I_\Omega) u_\Omega = -B_\Omega v_{\mathrm{out}} - P_\Omega\widehat{\Delta}$
+and $B_\Omega^* u_\Omega - 2e_0 = (I_{\Omega^c} - M_{\Omega^c})v_{\mathrm{out}} - P_{\Omega^c}\widehat{\Delta}$;
+taking $\ell^2$-norms with $\|B_\Omega\|_{\mathrm{op}} \le \frac{3}{2}$,
+$\|I_{\Omega^c} - M_{\Omega^c}\|_{\mathrm{op}} \le 2$, and
+$\|\widehat{\Delta}\|_2 = 2\sqrt{\varepsilon}$ proves both spike bounds.
+Cauchy--Schwarz gives
+$\|M_\Omega\|_{\mathrm{HS}}^2 = \sum_\zeta r_{\Omega-\Omega}(\zeta)|v(\zeta)|^2 \le E(\Omega)^{1/2}\|v\|_4^2$,
+which under $E(\mathcal{S}_1) \le 2^{-h+O(\sqrt{h\ln h})}M^3$,
+$M = N e^{-h+O(\sqrt{h\ln h})}$, and $\|v\|_4^2 = O(2^h/\sqrt{N})$ yields
+$(2/e)^{h/2 + O(\sqrt{h\ln h})}M$. Applying the $\Omega$-projection to
+$\Omega = \mathcal{B}_1$ gives
+$B_{\mathcal{B}_1} u_1 = (I_{\mathcal{B}_1} - M_{\mathcal{B}_1})P_{\mathcal{B}_1}v - P_{\mathcal{B}_1}\widehat{\Delta}$,
+yielding the quasi-kernel bound, while $\|v\|_2^2 = \frac{1}{N}\sum_n (2 + Y(n) - \Delta(n)) = 2 - 2\varepsilon$
+gives $\|u_1\|_2^2 = 2 - 2\varepsilon - \|P_{\mathcal{B}_1} v\|_2^2$ (\texttt{[TC2]}).
+
+\textbf{(c)} Direct matrix multiplication gives
+$(\mathcal{F}^* D_{Z_A^k}\mathcal{F})_{n,m} = \frac{1}{N}\sum_\xi Z_A(\xi)^k e(\xi(n-m)/N) = K_{Z_A^k}(n-m)$
+with $K_{Z_A}(0) = 1$. For~(i), expanding $\operatorname{Tr}((\widetilde{D}T_v)^3)$
+in Fourier coordinates, $v(0) = 0$ forbids two consecutive indices from
+vanishing; the three cyclic placements of a single zero index contribute
+$3(K - 1)\langle \widetilde{D} v, T_v \widetilde{D} v\rangle$ (since
+$Z_A(0) - 1 = K - 1$ and $\overline{v(\xi)} = v(-\xi)$), while conjugating to
+physical space $\operatorname{Tr}((\widetilde{L}\operatorname{diag}(Y))^3)$
+with $n_1 = n$, $n_2 = n + d_1$, $n_3 = n - d_2$ ($d_1, d_2, d_1 + d_2 \neq 0$)
+yields the second equality. For~(ii), evenness of $K_{Z_A^k}$ gives
+$\sum_{d_1, d_2} K_{Z_A^k}(d_1)K_{Z_A^k}(d_2)K_{Z_A^k}(d_1+d_2) = \frac{1}{N}\operatorname{Tr}(L_{Z_A^k}^3) = \frac{1}{N}\sum_\xi Z_A(\xi)^{3k} = E_{3k}(A)/K^{3k}$
+(\texttt{[TC3]}). When $R_{h,A} \le 4$ and $K \ge 15k + 1$
+($p := 3k \le h - 1$), Lemma~\ref{lem:hereditary_bp4} yields
+$R_{3k, A}(x) \le 4$ for all $x \in G$, whence
+$r_{3k, A}^{\mathrm{ord}}(x) \le (3k)!\,R_{3k, A}(x) \le 4(3k)!$ and
+$E_{3k}(A) = \sum_x r_{3k, A}^{\mathrm{ord}}(x)^2 \le 4(3k)!\sum_x r_{3k, A}^{\mathrm{ord}}(x) = 4(3k)!\,K^{3k}$.
+
+\textbf{(d)} For the $h$-th Hadamard power,
+$(T_f^{\circ h})_{\xi,\eta} = N^{-h}\widehat{\mathbf{1}_A}(\xi - \eta)^h = N^{-h}\widehat{r_{h,A}^{\mathrm{ord}}}(\xi - \eta)$,
+so $\frac{N^{h-1}}{h!} T_f^{\circ h} = \mathcal{F}\operatorname{diag}(r_{h,A}^{\mathrm{ord}}/h!)\mathcal{F}^*$.
+Every unordered $h$-multiset of multiplicities $(m_1, \dots, m_r)$ has
+multinomial weight $h!/\prod m_i! \le h!$, so
+$0 \le r_{h,A}^{\mathrm{ord}}(n)/h! \le R_{h,A}(n) \le 4$ holds pointwise for
+all $n \in G$; conjugating by $\mathcal{F}$ yields the PSD chain and the exact
+trace identity (\texttt{[TC4]}).
+\end{proof}
+
+\begin{proposition}[Structural Barrier of the Algebra $\langle T_v, D_{Z_A}\rangle$ and Radial-Weight Collapse]
+\label{prop:tv_dza_algebra_barrier}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Analytic barrier of $T_v$ and degree-$2$ radial-weight collapse.)}
+  Every spectral, CS, interlacing, or trace consequence of
+  $2I + T_v - T_v^2 = T_{\widehat{\Delta}}$ alone is satisfied identically by
+  every sign vector $Y \colon G \to \{-1, 2\}$. Moreover, in the bimodal
+  extreme $\Delta \equiv 0$, $\delta = 0$, one has $(v * v)(\zeta) = v(\zeta)$
+  for every $\zeta \neq 0$, so every linear functional in $|(v*v)(\zeta)|^2$
+  with an arbitrary radial weight $W(Z_A(\zeta))$ collapses identically to
+  \[
+    \sum_{\zeta \neq 0} |(v * v)(\zeta)|^2 W\bigl(Z_A(\zeta)\bigr)
+    \;=\; \sum_{\zeta \neq 0} |v(\zeta)|^2 W\bigl(Z_A(\zeta)\bigr),
+  \]
+  which for $|v(\zeta)|^2 = \frac{2}{N}\frac{Z_A(\zeta)^h}{h!}$ equals
+  $\frac{2}{h!}\E_{\zeta\neq 0}[Z_A^h W(Z_A)]$ and is $100\%$ consistent with
+  $Z_A \sim \mathrm{Exp}(1)$.
+\item[\textup{(b)}] \emph{(Certified explicit witness in the full algebra $\langle T_v, D_{Z_A}\rangle$ at $N = 279$, $K = 14$, $h = 3$.)}
+  Let $A := \{10, 46, 57, 71, 75, 91, 114, 127, 135, 178, 227, 237, 240, 249\} \subset \Z/279\Z$
+  ($K = 14$, $0 \le R_{3,A} \le 4$, $\mu = 560/279$, $|\mathcal{B}_1| = 168$),
+  and let $Y_{\mathrm{wit}} \in \{-1, 2\}^{279}$ be the explicit integer
+  vector with $186$ entries $-1$ and $93$ entries $+2$ embedded in suite
+  \texttt{[TC5]} of \texttt{verify\_paper12\_toeplitz\_cs\_barrier.py}
+  (so $\delta = 0$, $\varepsilon = 0$, and $2I + T_{v_{\mathrm{wit}}} - T_{v_{\mathrm{wit}}}^2 = 0$,
+  $J^2 = I$ hold identically). Certified $50$-dps interval and exact rational
+  evaluation (\texttt{[TC5]}) compares $Y_{\mathrm{real}} := R_{3,A} - \mu$
+  against $Y_{\mathrm{wit}}$ across all seven $\langle T_v, D_{Z_A}\rangle$
+  invariants and phase alignment:
+  \begin{center}
+  {\scriptsize\setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lcc@{}}
+  \toprule
+  Invariant ($N = 279, K = 14, h = 3$) & $Y_{\mathrm{real}} = R_{3,A} - \mu$ & $Y_{\mathrm{wit}} \in \{-1, 2\}^{279}$ \\
+  \midrule
+  $\operatorname{Corr}(|v|^2, Z_A^3)$ ($\xi \neq 0$) & $[0.97240,\,0.97241]$ & $[0.97656,\,0.97657]$ \\
+  $\langle |v|^2, Z_A - 1\rangle_{\xi\neq 0}$ & $[1.74485,\,1.74486]$ & $[1.94469,\,1.94471]$ \\
+  $\operatorname{Tr}((D_{Z_A-1}^\circ T_v)^2)$ & $[18.29894,\,18.29896]$ & $[21.07044,\,21.07045]$ \\
+  $\operatorname{Tr}((D_{Z_A-1}^\circ T_v)^3)$ & $[9.94375,\,9.94376]$ & $[-3.53276,\,-3.53275]$ \\
+  $3(K-1)\langle \widetilde{D} v, T_v \widetilde{D} v\rangle$ & $[4.73715,\,4.73716]$ & $[92.66030,\,92.66031]$ \\
+  $\|[T_v, D_{Z_A-1}^\circ]\|_{\mathrm{HS}}^2 / N$ & $[1.54102,\,1.54103]$ & $[2.60969,\,2.60970]$ \\
+  $\|P_{\mathcal{B}_1}(v * v)\|_2^2$ & $[1.12101,\,1.12102]$ & $[0.49355,\,0.49356]$ \\
+  Phase alignment $\operatorname{Re}\langle v, f_A^3\rangle_{\xi\neq 0}/(\|v\|\|f_A^3\|)$ & $[0.92808,\,0.92809]$ & $[-0.22171,\,-0.22170]$ \\
+  \bottomrule
+  \end{tabular}}
+  \end{center}
+  In particular, $Y_{\mathrm{wit}}$ satisfies the exact $\{1, 4\}$ involution
+  $J^2 = I$, achieves strictly higher amplitude correlation with $Z_A^3$ and
+  strictly lower bulk leakage $\|P_{\mathcal{B}_1}(v*v)\|_2^2$ than the
+  genuine sumset $Y_{\mathrm{real}}$, while possessing negative phase
+  alignment with $f_A^3$. Because $D_{Z_A}$ discards $\arg\widehat{\mathbf{1}_A}(\xi)$,
+  no identity residing purely inside the operator algebra $\langle T_v, D_{Z_A}\rangle$
+  can refute bimodal $\{1, 4\}$ sumsets; any closure of Regime~II must
+  explicitly exploit either \textup{(i)} the rank-$1$ atomicity of $A$
+  (perturbing $A \setminus \{a\}$) or \textup{(ii)} the deterministic phase
+  lock $\arg v(\xi) = h\arg\widehat{\mathbf{1}_A}(\xi)$ coupled to
+  $\mathbf{1}_A \in \{0, 1\}^N$ (as in the commutator threshold
+  $\mathcal{C}_2(A) < 6$ of Theorem~\ref{thm:direct_coupling_gh_gh1_commutator}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(a) follows immediately from $(v*v)(\zeta) = \frac{1}{N}\widehat{Y^2}(\zeta) = \frac{1}{N}\widehat{2+Y}(\zeta) = v(\zeta)$
+for all $\zeta \neq 0$ when $\Delta \equiv 0$. Part~(b) is certified directly
+in exact rational arithmetic (for the five physical-space trace, inner-product,
+and commutator invariants) and $50$-dps interval arithmetic (for
+$\operatorname{Corr}(|v|^2, Z_A^3)$, $\|P_{\mathcal{B}_1}(v*v)\|_2^2$, and
+phase alignment) in suite~\texttt{[TC5]} of
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_toeplitz\_cs\_barrier.py}.
 \end{proof}
 
 \begin{proposition}[Sign-Modulation Bases, Exact Dyadic Dirichlet Profile, Multi-Radius Gram Permanent, and $1$-Swap Glauber Drift]
