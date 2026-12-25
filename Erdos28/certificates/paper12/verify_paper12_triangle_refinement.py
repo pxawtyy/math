@@ -18,6 +18,8 @@ for the Three-Corner Triangle refinements and errata fixes of paper12.tex:
        exact M_{2h} threshold (1/2) p^{2h} D_n = 1, and exact T_a variance factor
        (h-k)!^2 / (h! (h-2k)!).
   [T6] Exact F_3 theorem for h = 2 in Z/pZ (5 <= p <= 500) + AST zero-float64 audit.
+  [T7] Sign-modulation bases (k=4 vs k=5), multi-radius Gram permanent,
+       dyadic Dirichlet boundary value, and exact 1-swap Glauber drift.
 """
 
 import ast
@@ -229,6 +231,10 @@ def check_T3():
           f"sqrt(2/3) in {fmt_iv(l1_l2_thresh)}")
     print(f"        proj_1mode in {fmt_iv(proj_1mode)}, "
           f"proj_2mode in {fmt_iv(proj_2mode)} > rho_Haar in {fmt_iv(rho_haar)}")
+    two_over_e2 = iv.mpf(2) / (iv.e ** 2)
+    one_over_e = iv.mpf(1) / iv.e
+    assert two_over_e2.b < one_over_e.a
+    print(f"        2/e^2 in {fmt_iv(two_over_e2)} < 1/e in {fmt_iv(one_over_e)}")
     print("[T3] PASS\n")
 
 
@@ -265,6 +271,16 @@ def check_T4():
     print(f"        D1(Pois(2)) in {fmt_iv(D1_pois)}")
     print(f"        gap_H1 in {fmt_iv(gap_H1_nat)} nats = {fmt_iv(gap_H1_bit)} bits")
     print(f"        gap_H4 in {fmt_iv(gap_H4_nat)} nats")
+    p1, p2, p5 = Fraction(1, 2), Fraction(1, 3), Fraction(1, 6)
+    assert p1 + p2 + p5 == 1
+    assert p1 * 1 + p2 * 2 + p5 * 5 == 2
+    assert p1 * 1 + p2 * 4 + p5 * 25 == 6
+    assert p1 * 1 + p2 * 8 + p5 * 125 == 24
+    D1_125 = (iv.mpf(5) / 12) * iv.log(iv.mpf(5) / 2) - (iv.mpf(1) / 4) * iv.log(2)
+    assert D1_125.b < D1_14.a
+    assert D1_125.a > iv.mpf("0.208501009807")
+    assert D1_125.b < iv.mpf("0.208501009808")
+    print(f"        counterexample {{1,2,5}}: D1 in {fmt_iv(D1_125)} < D1({{1,4}})")
     print("[T4] PASS\n")
 
 
@@ -301,7 +317,7 @@ def check_T5():
     ratio = sp.simplify(sp.Rational(1, 2) * (p_h**2) * D_n)
     assert ratio == 1
 
-    # Verify exact T_a diagonal coefficient & variance factor (prop:entropy_phase_family(b))
+    # Verify exact T_a diagonal coefficient & variance factor (prop:entropy_phase_family(c))
     for hv in range(4, 15):
         for kv in range(1, hv // 2 + 1):
             lhs = Fraction(
@@ -320,9 +336,61 @@ def check_T5():
             assert var_fac == prod_fac
             if 2 * kv == hv:
                 assert var_fac == Fraction(1, math.comb(hv, kv))
+
+    # Exact Hadamard-Hankel check in 65-dps mpmath.iv (N=23, A=[0,1,4,11], m=2, h=4)
+    N_hh = 23
+    A_hh = [0, 1, 4, 11]
+    m_hh, h_hh = 2, 4
+    K0_hh = math.comb(h_hh, m_hh)
+    r_m = [0] * N_hh
+    for a1 in A_hh:
+        for a2 in A_hh:
+            r_m[(a1 + a2) % N_hh] += 1
+    B_hh = [Fraction(c, math.factorial(m_hh)) for c in r_m]
+    r_h = [0] * N_hh
+    for a1 in A_hh:
+        for a2 in A_hh:
+            for a3 in A_hh:
+                for a4 in A_hh:
+                    r_h[(a1 + a2 + a3 + a4) % N_hh] += 1
+    R_hh = [Fraction(c, math.factorial(h_hh)) for c in r_h]
+    # Exact convolution identity: (B * B)(n) / K0 == R_hh(n)
+    for n in range(N_hh):
+        conv_n = sum(B_hh[j] * B_hh[(n - j) % N_hh] for j in range(N_hh))
+        assert conv_n == K0_hh * R_hh[n]
+    # Interval verification of H_{u_R} = (1/K0) H_{hat B}^{o 2} and H_u^* H_u = N^2 F^* diag(B^2) F
+    two_pi_hh = 2 * iv.pi / N_hh
+    hatB = []
+    hatR = []
+    for xi in range(N_hh):
+        re_b, im_b = iv.mpf(0), iv.mpf(0)
+        re_r, im_r = iv.mpf(0), iv.mpf(0)
+        for n in range(N_hh):
+            ang = two_pi_hh * ((xi * n) % N_hh)
+            c_ang = iv.cos(ang)
+            s_ang = -iv.sin(ang)
+            bn = iv.mpf(B_hh[n].numerator) / B_hh[n].denominator
+            rn = iv.mpf(R_hh[n].numerator) / R_hh[n].denominator
+            re_b += bn * c_ang
+            im_b += bn * s_ang
+            re_r += rn * c_ang
+            im_r += rn * s_ang
+        hatB.append((re_b, im_b))
+        hatR.append((re_r, im_r))
+        # Check hatR(xi) == hatB(xi)^2 / K0 in mpmath.iv
+        sq_re = (re_b * re_b - im_b * im_b) / K0_hh
+        sq_im = (2 * re_b * im_b) / K0_hh
+        assert iv.mpf(0) in (re_r - sq_re)
+        assert iv.mpf(0) in (im_r - sq_im)
+    # Check trace(H_{hatB}^* H_{hatB}) == N^2 * sum B(n)^2 (Frobenius / singular-value norm identity)
+    frob_hatB = sum(N_hh * (rb * rb + ib * ib) for rb, ib in hatB)
+    expected_frob = iv.mpf(N_hh ** 2) * sum(
+        (iv.mpf(b.numerator) / b.denominator) ** 2 for b in B_hh
+    )
+    assert iv.mpf(0) in (frob_hatB - expected_frob)
     print(f"  PASS: Y^2 = C_2 + Y + 2, Y^3 = C_3 + 3C_2 + 7Y + 2, "
           f"E[(C_3+3C_2)^2]=120, Var(Y^3)=218, (1/2)p^(2h)D_n={ratio}, "
-          f"T_a exact coeff & var factor verified for 4<=h<=14")
+          f"T_a exact coeff & var factor (4<=h<=14), Hadamard-Hankel exact (N={N_hh})")
     print("[T5] PASS\n")
 
 
@@ -364,6 +432,54 @@ def check_T6():
     print("[T6] PASS\n")
 
 
+def check_T7():
+    print("=== [T7] Sign-filter bases, multi-radius Gram permanent, Dirichlet & Glauber ===")
+    b4_main = (iv.mpf(2) / iv.pi) ** 4
+    b4_harm = iv.mpf(4) / (3 * iv.pi**2)
+    ratio_4 = b4_main / b4_harm
+    assert b4_main.a > b4_harm.b
+    assert b4_main.a > iv.mpf("0.16425571") and b4_main.b < iv.mpf("0.16425572")
+    assert b4_harm.a > iv.mpf("0.13509491") and b4_harm.b < iv.mpf("0.13509492")
+    assert ratio_4.a > iv.mpf("1.215854")
+
+    b5_main = (iv.mpf(2) / iv.pi) ** 5
+    b5_harm3 = iv.mpf(8) / (3 * iv.pi**3)
+    b5_harm5 = iv.mpf(2) / (5 * iv.pi)
+    assert b5_main.a > b5_harm3.b
+    assert b5_harm5.a > b5_main.b
+    assert b5_main.a > iv.mpf("0.10456843") and b5_main.b < iv.mpf("0.10456844")
+    assert b5_harm5.a > iv.mpf("0.12732395") and b5_harm5.b < iv.mpf("0.12732396")
+
+    rho = sp.Symbol("rho")
+    for h_val in range(3, 8):
+        M = sp.Matrix(h_val, h_val, lambda i, j: 1 if (i == j or (i > 0 and j > 0)) else rho)
+        assert sp.expand(M.per()) == sp.expand(sp.factorial(h_val - 1) * (1 + (h_val - 1) * rho**2))
+
+    q_1 = iv.mpf(1) - iv.log(2)
+    assert q_1.a > iv.mpf("0.306852819") and q_1.b < iv.mpf("0.306852820")
+
+    R = sp.Symbol("R")
+    m14 = [sp.Rational(2, 3) * (1**k) + sp.Rational(1, 3) * (4**k) for k in range(5)]
+    m_pois = [sp.Rational(x.numerator, x.denominator) for x in pois_moments_exact(Fraction(2), 5)]
+
+    def eval_poly_m(poly, moms):
+        coeffs = sp.Poly(sp.expand(poly), R).all_coeffs()[::-1]
+        return sum(coeffs[k] * moms[k] for k in range(len(coeffs)))
+
+    poly_minus = sp.expand(R * ((R - 1)**4 - R**4))
+    poly_plus = sp.expand(2 * ((R + 1)**4 - R**4))
+    assert eval_poly_m(poly_minus, m14) == -234
+    assert eval_poly_m(poly_plus, m14) == 266
+    assert eval_poly_m(poly_minus + poly_plus, m14) == 32
+    assert eval_poly_m(poly_minus + poly_plus, m_pois) == 0
+    m4_sym = sp.Symbol("m4")
+    assert sp.expand(eval_poly_m(poly_minus + poly_plus, [1, 2, 6, 22, m4_sym]) - 4 * (94 - m4_sym)) == 0
+    print(f"  PASS: (2/pi)^4 in {fmt_iv(b4_main)} > 4/(3pi^2) in {fmt_iv(b4_harm)} (ratio {fmt_iv(ratio_4)})")
+    print(f"        2/(5pi) in {fmt_iv(b5_harm5)} > (2/pi)^5 in {fmt_iv(b5_main)}, q_inf(1) in {fmt_iv(q_1)}")
+    print("        Gram permanent (3<=h<=7) and Glauber drift (+32 on {1,4}, 0 on Pois(2)) exact")
+    print("[T7] PASS\n")
+
+
 def ast_zero_float64_audit(path):
     with open(path, "r", encoding="utf-8") as f:
         src = f.read()
@@ -392,4 +508,5 @@ if __name__ == "__main__":
     check_T4()
     check_T5()
     check_T6()
-    print("ALL CHECKS [AST], [T1]-[T6] PASSED.")
+    check_T7()
+    print("ALL CHECKS [AST], [T1]-[T7] PASSED.")

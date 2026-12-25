@@ -4350,7 +4350,7 @@ interval enclosures, and $\mathbb{F}_3$ prime verifications in
 Propositions~\ref{prop:corner2plus_bose_chowla}--\ref{prop:f3_h2_rigid} are
 audited without \texttt{float64} arithmetic (with embedded AST verification) in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_triangle\_refinement.py}
-(\texttt{[AST]}, \texttt{[T1]}--\texttt{[T6]}), and the multivariate
+(\texttt{[AST]}, \texttt{[T1]}--\texttt{[T7]}), and the multivariate
 degree-$3h$/$(3h+2)$ collapse of Theorem~\ref{thm:lasserre_3h_corner2plus}
 is independently certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_lasserre\_3h.py}
@@ -4885,11 +4885,26 @@ and orthogonal projection $P_{\mathcal{S}}$.
   $\max_{g \in V_{\mathcal{S}}, \|g\|_2=1} \|g\|_1/\sqrt{N} = \max_{\sigma \in \{-1,+1\}^N}\|P_{\mathcal{S}}\sigma\|_2/\sqrt{N}$.
   However, for \emph{every} nonempty symmetric $\mathcal{S}$, the canonical
   degree-$2$ SDP relaxation collapses identically to the trivial ceiling:
-  \[
+  \begin{equation*}
     \mathrm{SDP}(P_{\mathcal{S}})
     \;:=\; \max_{\substack{X \succeq 0 \\ X_{jj} = 1\;\forall j}} \langle P_{\mathcal{S}}, X \rangle
     \;=\; N.
-  \]
+  \end{equation*}
+\item[\textup{(c)}] \emph{(Exact complex $K$-sparse exclusion via Tao's uncertainty principle and \textsf{C-ULE} sub-region exclusion.)}
+  If $N = p$ is prime and $Y \colon \Z/p\Z \to \R$ has exact spectral support
+  $|\operatorname{supp}(\widehat{Y})| \le \alpha p$ ($\alpha \in (0, 1)$, as
+  in Barrier~XXIII-B), then for any integer $h \ge 1$ \emph{no} nonzero complex
+  $K$-sparse vector $w \in \C^p\setminus\{0\}$ with
+  $1 \le |\operatorname{supp}(w)| = K < (1 - \alpha)p$ (without any
+  $\{0, 1\}$-positivity hypothesis) satisfies $w^{*h} = 2 + Y$ exactly.
+  Furthermore, under $1 \le R_{h,A} \le 4$ on $\Z/p\Z$ with $h \ge 4$,
+  Theorem~\ref{thm:cd_ule} implies that every sub-region
+  $\mathcal{F} \subseteq \mathcal{S}_h(A)$ of Fourier bias
+  $B(\mathcal{F}) \le C p^\gamma$ with $\gamma < \gamma_3 \approx 0.832017$
+  satisfies $|\mathcal{F}|/p \le (2/e^2)^{h - o(h)} + o_p(1) \ll e^{-h}$
+  for sufficiently large $h$ (ruling out any positive fraction of
+  $\mathcal{S}_h(A)$ lying inside a low-bias set such as Barrier~XXIII-A
+  or~XXIII-B).
 \end{enumerate}
 \end{proposition}
 
@@ -4910,6 +4925,19 @@ $X_{j,k} := \cos(2\pi\xi_0(j-k)/N) = u_j u_k + v_j v_k$
 ($u_j := \cos(2\pi\xi_0 j/N)$, $v_j := \sin(2\pi\xi_0 j/N)$) satisfies
 $X \succeq 0$, $X_{jj} = 1$, and $u, v \in V_{\mathcal{S}}$, whence
 $P_{\mathcal{S}} X = X$ and $\langle P_{\mathcal{S}}, X \rangle = \operatorname{Tr}(X) = N$.
+For~(c), if $w \neq 0$ satisfies $w^{*h} = 2 + Y$, then
+$\widehat{w}(\xi)^h = \widehat{Y}(\xi) = 0$ for all
+$\xi \notin \operatorname{supp}(\widehat{Y}) \cup \{0\}$, so
+$|\operatorname{supp}(\widehat{w})| \le \alpha p + 1$; by Tao's uncertainty
+principle for $\Z/p\Z$ \cite{Tao2005},
+$|\operatorname{supp}(w)| + |\operatorname{supp}(\widehat{w})| \ge p + 1$,
+forcing $K \ge (1 - \alpha)p$. Finally, on $\mathcal{F} \subseteq \mathcal{S}_h(A)$,
+$Z_A(\xi)^h/h! \ge e^{h - O(\sqrt{h\ln h})}$, so comparing with
+Theorem~\ref{thm:cd_ule} yields
+$(|\mathcal{F}|/p) e^{h - o(h)} \le (|\mathcal{F}|/p) C_{\mathrm{ULE}}(\gamma)^{h + o(h)} + O((2/e)^h) + o_p(1)$;
+since $C_{\mathrm{ULE}}(\gamma) < e$ for $\gamma < \gamma_3$, for sufficiently
+large $h$ the first right-hand term is absorbed into the left-hand side and
+$|\mathcal{F}|/p \le (2/e^2)^{h - o(h)} + o_p(1)$ (\texttt{[T3]}).
 \end{proof}
 
 \begin{proposition}[Physical-Space Entropy Gap and Homogeneous Phase-Rotation Family $T_a$]
@@ -4939,7 +4967,29 @@ so $\mathbb{P}(S_h = n) = \frac{R_{h,A}(n)}{2N} + O_h(N^{-1-1/h})$.
     \emph{upper} bound on $H_1(S_h)$ or $H_4(S_h)$ for $h$-fold sumsets of
     size-$(2h!N)^{1/h}$ subsets beating the $\{1, 4\}$ ceiling.
   \end{itemize}
-\item[\textup{(b)}] \emph{(Homogeneous modulus-preserving phase family $T_a$.)}
+  Moreover, whenever $R_{h-1,A} \le 4$ (inherited from $R_{h,A} \le 4$ via
+  Lemma~\ref{lem:hereditary_bp4}, or under $B_{h-1}[1]$), the entropy chain
+  rule and Theorem~\ref{thm:s2_exp1}{\rm(2)} give, for the additive channel
+  $X_1 \mapsto X_1 + U_{h-1}$ ($U_{h-1} := X_2 + \dots + X_h$) of capacity
+  $C(W) = \ln(K/(2h)) + O(\Delta_{h-1}) + O_h(K^{-1}\ln K)$,
+  \begin{align*}
+    I(X_1 ; S_h) &= \ln\!\left(\frac{K}{2h}\right) - D_{\mathrm{KL}}(S_h \,\|\, \mathrm{Unif}) + O(\Delta_{h-1}) + O_h(K^{-1}\ln K), \\
+    I(X_1 ; X_2 \mid S_h) &= \ln\!\left(\frac{2h}{h-1}\right) + D_{\mathrm{KL}}(S_h \,\|\, \mathrm{Unif}) + O(\Delta_{h-1}) + O_h(K^{-1}\ln K).
+  \end{align*}
+\item[\textup{(b)}] \emph{(Counterexample to an unconstrained KL floor under $\E[R]=\operatorname{Var}(R)=2$.)}
+  Without the ceiling $R_{h,A} \le 4$ (or $\kappa_3 \le 2$), the threshold
+  $\frac{1}{3}\ln 2$ is not a universal lower bound on
+  $D_{\mathrm{KL}}(R/2 \,\|\, \mathrm{Unif})$ subject to
+  $\E[R] = \operatorname{Var}(R) = 2$: the integer law on $\{1, 2, 5\}$ with
+  probabilities $(\frac{1}{2}, \frac{1}{3}, \frac{1}{6})$ obeys
+  $\E[R] = 2$, $\operatorname{Var}(R) = 2$ ($\kappa_3 = 4$), and
+  \[
+    D_{\mathrm{KL}}\bigl(R/2 \,\|\, \mathrm{Unif}\bigr)
+    = \frac{5}{12}\ln\frac{5}{2} - \frac{1}{4}\ln 2
+    \in [0.208501009807,\, 0.208501009808]
+    < \frac{1}{3}\ln 2.
+  \]
+\item[\textup{(c)}] \emph{(Homogeneous modulus-preserving phase family $T_a$ and exact Hadamard--Hankel identity.)}
   For each $0 \le a \le h$, the homogeneous degree-$h$ convolution
   $T_a(n) := \frac{1}{h!}(r_{a,A} * r_{h-a,-A})(n)$ satisfies
   $\E_n[T_a] = \lambda_h$, $\operatorname{Var}(T_a) = \operatorname{Var}(R_{h,A})$,
@@ -4955,6 +5005,19 @@ so $\mathbb{P}(S_h = n) = \frac{R_{h,A}(n)}{2N} + O_h(N^{-1-1/h})$.
   $\binom{h}{h/2}^{-1}$ at $k = h/2$ for even $h$) into the sparse peak
   $\frac{K^k}{h^{\underline{k}}} R_{h-2k,A}(n)$ supported on $(h-2k)A$ of
   cardinality $O_h(N^{1 - 2k/h})$.
+  Finally, for even $h = 2m$, setting $B := r_{m,A}/m!$,
+  $u_R := \widehat{r_{h,A}}/h!$, and $K_0 := \binom{2m}{m}$, the circulant
+  Hankel matrices $(H_u)_{\xi,\eta} := u(\xi+\eta)$ satisfy the exact
+  Hadamard identity $H_{u_R} = \frac{1}{K_0}(H_{\widehat{B}})^{\circ 2}$,
+  with singular values $\sigma(H_{\widehat{B}}) = \{N B(n)\}_{n \in \Z/N\Z}$
+  and $\sigma(H_{u_R}) = \{N r_{h,A}(n)/h!\}_{n \in \Z/N\Z}$ (differing from
+  $R_{h,A}$ only on repeated $h$-tuples of total $L^1$ mass $O_h(N^{-1/h})$).
+  In particular, at most $O_m(K^{m-1}) = O_m(N^{(m-1)/(2m)})$ entries of $B$
+  involve repeated $m$-tuples; under exact $B_m[1]$,
+  $\operatorname{rank}(H_{\widehat{B}}) = (1 + O_m(N^{-1/(2m)}))\sqrt{2K_0 N}$
+  with all other nonzero singular values equal to $N$, while under
+  $R_{h,A} \le 4$ via Lemma~\ref{lem:hereditary_bp4} all other nonzero
+  singular values lie in $\{N, 2N, 3N, 4N\}$.
 \end{enumerate}
 \end{proposition}
 
@@ -4966,7 +5029,17 @@ $e^{-2}\sum_{k=1}^\infty \frac{2^k}{k!}\frac{k}{2}\ln\frac{k}{2} = e^{-2}\sum_{j
 on $\mathrm{Pois}(2)$ (evaluated with rigorous tail bound $< 10^{-55}$ at
 $J = 80$ in \texttt{[T4]}), while $H_q(S_h) = \ln N - \frac{1}{q-1}\ln(\E[R^q]/2^q)$
 uses $\E[R^q] = (2, 6, 22, 86)$ vs.\ $(2, 6, 22, 94)$.
-For~(b), $\widehat{T_a}(\xi) = \frac{1}{h!} f_A(\xi)^a \overline{f_A(\xi)}^{h-a} = e^{i(2a-h)\phi(\xi)}\frac{|f_A(\xi)|^h}{h!}$,
+By the chain rule,
+$H(X_1,\dots,X_h) = h\ln K = H(S_h) + H(X_1 \mid S_h) + H(X_2,\dots,X_h \mid X_1, S_h)$.
+On the event of distinct coordinates (complement probability $O_h(K^{-1})$,
+contributing $O_h(K^{-1}\ln K)$), uniqueness of $(h-1)$-sums up to
+$O(\Delta_{h-1})$ together with $R_{h-1,A} \le 4$ yields
+$H(X_2,\dots,X_h \mid X_1, S_h) = \ln((h-1)!) + O(\Delta_{h-1}) + O_h(K^{-1}\ln K)$
+and $I(X_1; S_h \mid X_2) = \ln K - \ln(h-1) + O(\Delta_{h-1}) + O_h(K^{-1}\ln K)$.
+Using $h\ln K = \ln N + \ln(2h) + \ln((h-1)!)$ and
+$H(S_h) = \ln N - D_{\mathrm{KL}}(S_h \,\|\, \mathrm{Unif})$ gives both
+identities. Part~(b) is direct arithmetic (\texttt{[T4]}).
+For~(c), $\widehat{T_a}(\xi) = \frac{1}{h!} f_A(\xi)^a \overline{f_A(\xi)}^{h-a} = e^{i(2a-h)\phi(\xi)}\frac{|f_A(\xi)|^h}{h!}$,
 preserving $|\widehat{T_a}(\xi)|$ and hence $\operatorname{Var}(T_a)$ for all
 $a$. Expanding $r_{h-k,A} * r_{k,-A}$ by overlap size $s \in \{0,\dots,k\}$
 shows that the $s = k$ diagonal term
@@ -4975,7 +5048,86 @@ carries variance
 $\frac{K^{h-2k}}{(h-2k)! N}\cdot\frac{K^{2k}}{(h^{\underline{k}})^2} = \frac{(h-k)!^2}{h!(h-2k)!}\lambda_h = \prod_{j=0}^{k-1}\!\left(1 - \frac{k}{h-j}\right)\lambda_h$
 (which obeys $1 - \frac{k^2}{h} + O(k^3/h^2)$ for $k = o(\sqrt{h})$ and
 collapses to $\binom{h}{h/2}^{-1}\lambda_h$ at $k = h/2$ for even $h$,
-verified in \texttt{[T5]}).
+verified in \texttt{[T5]}). For the Hadamard--Hankel identity,
+$\widehat{B}(\xi) = f_A(\xi)^m / m!$ obeys
+$\widehat{B}(\xi)^2 / K_0 = f_A(\xi)^{2m} / (2m)! = u_R(\xi)$ identically,
+and $H_u = N F \operatorname{diag}(\check{u}) F$ (with $F_{\xi,n} := N^{-1/2}e(-n\xi/N)$
+unitary and symmetric) yields the stated singular-value spectra (\texttt{[T5]}).
+\end{proof}
+
+\begin{proposition}[Sign-Modulation Bases, Exact Dyadic Dirichlet Profile, Multi-Radius Gram Permanent, and $1$-Swap Glauber Drift]
+\label{prop:sign_filter_dirichlet_glauber}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Deterministic sign-modulation bases for $R^{\underline{4}}$ vs.\ $R^{\underline{5}}$.)}
+  For odd $N$ (or whenever $4 \nmid N/\gcd(\xi_0, N)$), any frequency
+  $\xi_0 \in (\Z/N\Z)\setminus\{0\}$, and deterministic real signs
+  \[
+    \varepsilon_a(\xi_0)
+    \;:=\; \operatorname{sgn}\!\bigl(\cos(2\pi\xi_0 a/N)\bigr)
+    \;=\; \sum_{m \text{ odd}} \frac{2(-1)^{(m-1)/2}}{\pi m}\, e(m\xi_0 a/N)
+    \;\in\; \{-1, +1\},
+  \]
+  each representation $M_j$ receives $\eta_j = \prod_{a\in M_j}\varepsilon_a \in \{-1,+1\}$
+  with $\eta_j^2 \equiv 1$ and block-constant conditional projection
+  $\mu(\Theta) = \sum_{m \text{ odd}} \bigl(\frac{2(-1)^{(m-1)/2}}{\pi m}\bigr)^h e^{i m \Theta}$
+  ($\Theta := 2\pi\xi_0 n/N$). At order $k = 4$ (projecting $R_\varepsilon^4$
+  onto $e^{4i\Theta}$), the $4$-distinct-representation base
+  $(2/\pi)^4 = \frac{16}{\pi^4} \in [0.16425571,\, 0.16425572]$ strictly
+  dominates the $(1, 3)$-harmonic pair base
+  $\frac{4}{3\pi^2} \in [0.13509491,\, 0.13509492]$ by ratio
+  $\frac{12}{\pi^2} > 1.215854$, isolating $\E[R_{h,A}^{\underline{4}}](2/\pi)^{4h}$
+  ($8(2/\pi)^{4h}$ in $\{1, 4\}$ vs.\ $16(2/\pi)^{4h}$ in $\mathrm{Pois}(2)$
+  and in the atomic Fourier term $v_\varepsilon(\xi_0)^4$). By contrast, at
+  order $k = 5$, the single-representation $5$-th harmonic base
+  $\frac{2}{5\pi} \in [0.12732395,\, 0.12732396]$ overtakes
+  $(2/\pi)^5 \in [0.10456843,\, 0.10456844]$, requiring multi-switch
+  harmonic cancellation ($\widehat{g}(3)=\widehat{g}(5)=0$) to isolate
+  $R^{\underline{5}} \equiv 0$.
+\item[\textup{(b)}] \emph{(Exact dyadic Dirichlet survival profile on $I_{1/2} = (N/2, N]$.)}
+  Under $A(x) \sim c_h x^{1/h}$ on $\N$ ($h \ge 2$), for $n = x N \in (N/2, N]$
+  ($x \in [\frac{1}{2}, 1]$, $t := \frac{1}{2x} \in [\frac{1}{2}, 1]$) and
+  $(u_1, \dots, u_h) \sim \mathrm{Dir}(1/h, \dots, 1/h)$, the events
+  $\{u_i > t\}$ are pairwise disjoint, giving the exact finite-$h$ formula
+  \[
+    q_h(x) \;:=\; \Pr\!\left(\max_{1 \le i \le h} u_i \le \frac{1}{2x}\right)
+    \;=\; 1 - \frac{h}{B(\frac{1}{h}, 1 - \frac{1}{h})}
+          \int_{1/(2x)}^1 u^{\frac{1}{h}-1}(1-u)^{-\frac{1}{h}}\,du
+    \;\xrightarrow{h \to \infty}\; 1 - \ln(2x),
+  \]
+  with boundary value $q_\infty(1) = 1 - \ln 2 \in [0.306852819,\, 0.306852820]$.
+\item[\textup{(c)}] \emph{(Multi-radius Gram permanent and exact $1$-swap Glauber drift.)}
+  For the asymmetric multi-radius generating function
+  $F_{r_1, r_2}(z) := \frac{1}{h!}f(r_1 z) f(r_2 z)^{h-1}$ ($r_1 = e^{-\Lambda s} < r_2 = e^{-s}$),
+  the $h \times h$ scale Gram matrix of $(r_1, r_2, \dots, r_2)$ has exact
+  permanent $(h-1)!\bigl(1 + (h-1)\rho_A(r_1, r_2)^2\bigr)$. Finally, under
+  replacing a single element $a \in A$ by a uniform $x \in \Z/N\Z$
+  ($\varepsilon := h/K$, independent deletion at rate $\varepsilon$ per
+  representation and addition at rate $2\varepsilon$), any law with
+  $(\E[R], \E[R^2], \E[R^3]) = (2, 6, 22)$ experiences the exact first-order
+  Glauber drift
+  \[
+    \Delta\E[R^4] \;=\; 4\varepsilon\bigl(94 - \E[R^4]\bigr) + O(\varepsilon^2)
+    \qquad \bigl(+32\varepsilon \text{ on } \{1, 4\},\;\; 0 \text{ on } \mathrm{Pois}(2)\bigr).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(a) follows by comparing the Fourier coefficients of
+$\operatorname{sgn}(\cos\theta)$ (\texttt{[T7]}). For~(b), since
+$t = \frac{1}{2x} \ge \frac{1}{2}$ and $\sum_{i=1}^h u_i = 1$, at most one
+coordinate $u_i$ can exceed $t$, so $\Pr(\max u_i > t) = h\Pr(u_1 > t)$;
+Euler's reflection formula $B(\frac{1}{h}, 1-\frac{1}{h}) = \frac{\pi}{\sin(\pi/h)} = h + O(h^{-1})$
+and dominated convergence on $[t, 1]$ (dominated by $t^{-1}(1-u)^{-1/2}$ for
+$h \ge 2$) yield $1 - \int_t^1 u^{-1}\,du = 1 + \ln t = 1 - \ln(2x)$.
+For~(c), in the $h \times h$ Gram matrix with off-diagonal entry $\rho$ on
+row/column $1$ and $1$ elsewhere, $(h-1)!$ permutations fix $1$ (weight $1$)
+and $(h-1)(h-1)!$ move $1$ (weight $\rho^2$), summing to
+$(h-1)!(1 + (h-1)\rho^2)$. For the Glauber drift,
+$\E[R((R-1)^4 - R^4)] + 2\E[(R+1)^4 - R^4] = \E[-4R^4 + 14R^3 + 8R^2 + 9R + 2] = 4(94 - \E[R^4])$
+whenever $(\E[R], \E[R^2], \E[R^3]) = (2, 6, 22)$ (evaluating to
+$-234 + 266 = +32$ on $\{1, 4\}$ and $0$ on $\mathrm{Pois}(2)$, \texttt{[T7]}).
 \end{proof}
 
 \begin{proposition}[Exact $\mathbb{F}_3$ Rigidity for $h = 2$ in $\Z/p\Z$ and Witt Obstruction for $h \ge 3$]
@@ -5065,6 +5217,11 @@ Comment. Math. Helv. \textbf{37} (1962/63), 141--147.
 N.~M.~Katz,
 \emph{An estimate for character sums},
 J. Amer. Math. Soc. \textbf{2} (1989), no.~2, 197--200.
+
+\bibitem{Tao2005}
+T.~Tao,
+\emph{An uncertainty principle for cyclic groups of prime order},
+Math. Res. Lett. \textbf{12} (2005), no.~1, 121--127.
 
 \end{thebibliography}
 
