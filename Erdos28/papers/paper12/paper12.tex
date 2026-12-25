@@ -69,7 +69,15 @@ under Barrier~XVI and to $7h$ under Bose--Chowla $B_{h-1}[1]$ subsets while
 falling to exact degree $5h$ for univariate polynomial localizers $p(R)$ and
 to degree $3h$ (under $\mathrm{Bern}(p_0)$) or $3h+2$ (at fixed $|A|$) for
 multivariate cross-pair Walsh localizers),
-holographic and mod-$3$ rigidity, and the structural Three-Corner Triangle.
+holographic and mod-$3$ rigidity, and the structural Three-Corner Triangle,
+including on Corner~3 an exact Galois collapse of the spectrally flat integer
+manifold $\mathcal{M}_{\mathcal{S}}^{\mathrm{flat}} \cap \Z^N$, a universal
+degree-$2$ flat-SDP collapse barrier, and a sharp closed-form quartic SOS
+kurtosis--skewness projection law ($\rho \le \frac{3}{4}$ at kurtosis
+$\frac{3}{2}$, $\rho \le \frac{\sqrt{3}}{2}$ at kurtosis $3$), and on the
+bimodal law $\{1, 4\}$ universal Hermite-cubic R\'enyi--Shannon extremality
+across all $q > 0$, exact $1$-swap Cayley Markov rigidity, and polynomial
+$H_3$/$H_4$ collapse under phase rotation $T_{h-k}$.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A05, 43A25}
@@ -4241,8 +4249,11 @@ Surviving Corner Model & Properties Satisfied & Property Violated \\
 \midrule
 \textbf{Corner~1:} Binomial / Multinomial $\{1, 4\}$ &
   $R \in \{1,4\}$, $\kappa_4 = -6$, $S^1$-inversion, $\kappa_8(R_\varepsilon) = -838$,
-  $\operatorname{Cov}(U^2,V^2) = -8q_1^2q_2^2$, mod-$3$/parity locks, Stein--Cayley &
-  Not realized by a sparse set $A \subset \Z/N\Z$ (no $f_A^h/h!$) \\
+  $\operatorname{Cov}(U^2,V^2) = -8q_1^2q_2^2$, mod-$3$/parity locks, Stein--Cayley,
+  global Hermite R\'enyi extremality $\forall q > 0$ (Thm.~\ref{thm:bimodal_14_separation}) &
+  Not realized by a sparse set $A \subset \Z/N\Z$ (no $f_A^h/h!$, no $1$-swap
+  Cayley lock $p_{1\to 4}\in [\frac{2}{3}-O(h^{-1}), \frac{2}{3}+O(K^{-1})]$,
+  no $T_{h-k}$ $H_3$/$H_4$ collapse) \\
 \addlinespace
 \textbf{Corner~2 / 2+:} Barrier~XVI (random $B_{\lfloor(h-1)/2\rfloor}[1]$) and
   random Bose--Chowla $B_{h-1}[1]$ (Prop.~\ref{prop:corner2plus_bose_chowla}) &
@@ -4258,7 +4269,9 @@ Surviving Corner Model & Properties Satisfied & Property Violated \\
 \textbf{Corner~3:} Barriers~XXIII-A/B $+$ $U = R - V$ &
   Boolean $Y \in \{-1,+2\}$, $v*v = v$ ($\kappa_4 = -6$), thin shell ($e^{-h}$),
   \textsf{PS-2}, \textsf{MH-1}, $100\%$ concentration of $\mathbf{1}_{B_{\mathrm{all}}(U)}$ in any target shell $\mathcal{S}'$ &
-  Not realized by $f_A^h/h!$ (violates \textsf{C-ULE}, \textsf{PS-3}, $A-A$ resonance) \\
+  Not realized by $f_A^h/h!$ (violates \textsf{C-ULE}, \textsf{PS-3}, $A-A$
+  resonance; Galois-excluded on $\mathcal{M}_{\mathcal{S}}^{\mathrm{flat}}\cap\Z^p$,
+  and kurtosis--skewness obstructed at degree $3$--$4$, Thm.~\ref{thm:corner3_flat_manifold_sos}) \\
 \bottomrule
 \end{tabular}
 \caption{The Three-Corner Triangle of Regime~II: every purely marginal/partition, purely modulus/tomographic, or phase-free ceiling argument is survived by at least one corner.}
@@ -4350,11 +4363,16 @@ interval enclosures, and $\mathbb{F}_3$ prime verifications in
 Propositions~\ref{prop:corner2plus_bose_chowla}--\ref{prop:f3_h2_rigid} are
 audited without \texttt{float64} arithmetic (with embedded AST verification) in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_triangle\_refinement.py}
-(\texttt{[AST]}, \texttt{[T1]}--\texttt{[T7]}), and the multivariate
+(\texttt{[AST]}, \texttt{[T1]}--\texttt{[T7]}), the multivariate
 degree-$3h$/$(3h+2)$ collapse of Theorem~\ref{thm:lasserre_3h_corner2plus}
 is independently certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_lasserre\_3h.py}
-(\texttt{[AST]}, \texttt{[L1]}--\texttt{[L5]}).
+(\texttt{[AST]}, \texttt{[L1]}--\texttt{[L5]}), and the spectrally flat
+Corner~3 obstructions and bimodal $\{1, 4\}$ separation theorems
+(Theorems~\ref{thm:corner3_flat_manifold_sos} and~\ref{thm:bimodal_14_separation})
+are certified in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_corner3\_bimodal.py}
+(\texttt{[AST]}, \texttt{[CB1]}--\texttt{[CB6]}).
 
 \begin{proposition}[Corner~2+: Random Subsets of Bose--Chowla {$B_{h-1}[1]$} Sets]
 \label{prop:corner2plus_bose_chowla}
@@ -4940,6 +4958,248 @@ large $h$ the first right-hand term is absorbed into the left-hand side and
 $|\mathcal{F}|/p \le (2/e^2)^{h - o(h)} + o_p(1)$ (\texttt{[T3]}).
 \end{proof}
 
+\begin{theorem}[Corner~3 on the Spectrally Flat Manifold: Galois Collapse, Degree-$2$ Flat-SDP Barrier, and Sharp Universal Kurtosis--Skewness Projection Law]
+\label{thm:corner3_flat_manifold_sos}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact Galois collapse of $\mathcal{M}_{\mathcal{S}}^{\mathrm{flat}} \cap \Z^N$ and Tao support floor for pure Corner~3.)}
+  Let $N \ge 3$ and let $Y \colon \Z/N\Z \to \Z$ be any nonconstant
+  integer-valued function whose Fourier transform
+  $\widehat{Y}(\xi) = \sum_{n \in \Z/N\Z} Y(n) e(-n\xi/N)$ has exact flat
+  spectral modulus $|\widehat{Y}(\xi)|^2 = C\,\mathbf{1}_{\mathcal{S}}(\xi)$
+  for all $\xi \neq 0$ (for some $C > 0$ and nonempty
+  $\mathcal{S} \subseteq (\Z/N\Z)\setminus\{0\}$). Then $\mathcal{S}$ is
+  necessarily a union of $(\Z/N\Z)^\times$-orbits (divisor shells
+  $O_d := \{\xi \in \Z/N\Z : \gcd(\xi, N) = d\}$, $d \mid N$, $d < N$).
+  In particular:
+  \begin{itemize}[leftmargin=1.6em]
+  \item For every prime $N = p$, \emph{no} nonconstant $Y \colon \Z/p\Z \to \Z$
+    (and hence no Boolean $Y \in \{-1, +2\}^p$) has exact flat spectrum on
+    any proper subset $\mathcal{S} \subsetneq (\Z/p\Z)\setminus\{0\}$ (in
+    sharp contrast with Barrier~XXIII-A{\rm(b)} in $\mathbb{F}_3^{3k-1}$).
+  \item For general $N$, sharpness holds on divisor shells (e.g.\ $N = 9$,
+    $\mathcal{S} = O_3 = \{3, 6\}$, $Y(n) = 3\mathbf{1}_{3\mid n} - 1 \in \mathcal{B}_9$
+    has $|\widehat{Y}(3)|^2 = |\widehat{Y}(6)|^2 = 81$); however, if
+    $\mathcal{S}$ obeys \textsf{MH-1} (or merely $a\mathcal{S} \neq \mathcal{S}$
+    for a single unit $a \in (\Z/N\Z)^\times$), then
+    $\mathcal{M}_{\mathcal{S}}^{\mathrm{flat}} \cap \Z^N$ contains only
+    constants. If $d_0 := \gcd(\mathcal{S} \cup \{N\}) > 1$ (in particular
+    whenever $N$ is a prime power and $O_1 \not\subseteq \mathcal{S}$), then
+    $Y$ is periodic modulo $N/d_0$ (ruled out by
+    Theorem~\ref{thm:laguerre_excision}{\rm(c)}); more generally, if
+    $O_1 \not\subseteq \mathcal{S}$ then $Y$ decomposes as a sum of functions
+    periodic modulo proper divisors $N/p$ ($p \mid N$ prime), whereas if
+    $O_1 \subseteq \mathcal{S}$ then $|\mathcal{S}|/N \ge \varphi(N)/N$.
+  \item Without any flatness hypothesis, for prime $N = p$ and any Boolean
+    $Y = 3\mathbf{1}_D - 1 \in \{-1, +2\}^p$ with $1 \le |D| \le p - 1$,
+    Tao's uncertainty principle \cite{Tao2005} applied to $\mathbf{1}_D$
+    forces $|\operatorname{supp}(\widehat{Y})\setminus\{0\}| \ge p - |D|$
+    (hence $\ge \frac{2p-1}{3}$ for balanced
+    $|D| \in \{\lfloor p/3\rfloor, \lceil p/3\rceil\}$; \texttt{[CB1]}).
+  \end{itemize}
+\item[\textup{(b)}] \emph{(Barrier: universal collapse of the lifted degree-$2$ spectrally-flat Boolean SDP.)}
+  For every $N \ge 3$ and every nonempty symmetric
+  $\mathcal{S} \subseteq (\Z/N\Z)\setminus\{0\}$ ($M := |\mathcal{S}|$),
+  the lifted degree-$2$ Boolean SDP over
+  $\widetilde{X} = \bigl(\begin{smallmatrix} 1 & y^T \\ y & X \end{smallmatrix}\bigr) \in \R^{(N+1)\times(N+1)}$
+  enforcing simultaneously $\widetilde{X} \succeq 0$, coordinatewise
+  Booleanity $X_{jj} = y_j + 2$ ($\forall j \in \Z/N\Z$), balance
+  $\sum_j y_j = 0$, exact support $\langle f_\xi f_\xi^*, X \rangle = 0$
+  ($\forall \xi \notin \mathcal{S}$, $(f_\xi)_j := N^{-1/2} e(-j\xi/N)$),
+  and exact spectral flatness
+  $\langle f_\xi f_\xi^*, X \rangle = \frac{2N}{M}$ ($\forall \xi \in \mathcal{S}$)
+  still collapses identically to the zero-deficit ceiling
+  \[
+    \mathrm{SDP}_{\mathrm{flat}}(\mathcal{S})
+    \;:=\; \max \langle P_{\mathcal{S}}, X \rangle
+    \;=\; 2N
+  \]
+  via the exact feasible circulant optimizer
+  $\widetilde{X} = \operatorname{diag}\bigl(1,\; \frac{2N}{M} P_{\mathcal{S}}\bigr)$
+  (\texttt{[CB2]}). Thus separating Corner~3 on
+  $\mathcal{M}_{\mathcal{S}}^{\mathrm{flat}}$ strictly requires degree $\ge 3$.
+\item[\textup{(c)}] \emph{(Sharp universal degree-$3$/$4$ kurtosis--skewness projection law, zero Haar randomness.)}
+  Let $(Y, g)$ be any coupled pair of real random variables (in particular,
+  $Y \in \mathcal{B}_N$ on $\Z/N\Z$ and $g := P_{\mathcal{S}} Y$) satisfying
+  $Y \in \{-1, +2\}$, $\E[Y] = 0$, $\E[g] = 0$, and
+  $\E[g^2] = \E[Yg] = 2\rho$ with $\rho \in (0, 1)$, and set
+  $\tau := \E[g^3]/(2\rho)^{3/2}$ and $\kappa := \E[g^4]/(2\rho)^2$.
+  Whenever $\tau \le \frac{2\rho - 1}{\sqrt{2\rho}}$, one has the exact
+  quartic SOS inequality
+  \begin{equation}\label{eq:kurtosis_skewness_projection}
+    \kappa \;\ge\; \kappa_{\min}(\rho, \tau)
+    \;:=\; \frac{4\rho^2 - 4\rho + 3}{2}
+           + \frac{\bigl((2\rho - 1)\sqrt{\rho} - \sqrt{2}\,\tau\bigr)^2}{2(1 - \rho)}.
+  \end{equation}
+  In particular:
+  \begin{itemize}[leftmargin=1.6em]
+  \item \emph{(Exact sum-free ceiling, $\tau = 0$, $\forall \kappa \ge 1$):}
+    Whenever $\E[g^3] = 0$ (including every sum-free frequency subspace
+    $V_{\mathcal{S}}$ with $(\mathcal{S}+\mathcal{S})\cap\mathcal{S} = \emptyset$,
+    without spectral flatness or Haar randomness),
+    \[
+      \rho \;\le\; \rho_{\max}^{\mathrm{sf}}(\kappa)
+      \;:=\; \frac{3 - \kappa + \sqrt{(\kappa - 1)(\kappa + 3)}}{4}
+      \;<\; 1,
+    \]
+    attained sharply at every $\kappa \ge 1$ by the $3$-point law placing
+    $g = 2\rho$ on $\{Y = +2\}$ and supported on the two real roots of
+    $(2 - 2\rho)g^2 + 2\rho(2\rho - 1)g + 2\rho(4\rho - 3) = 0$ on
+    $\{Y = -1\}$. Explicitly: $\rho \le \frac{3}{4}$ at $\kappa = \frac{3}{2}$
+    ($25\%$ deterministic energy deficit),
+    $\rho \le \frac{1+\sqrt{5}}{4} \in [0.8090169943,\, 0.8090169944]$ at
+    $\kappa = 2$, and $\rho \le \frac{\sqrt{3}}{2} \in [0.8660254037,\, 0.8660254038]$
+    at $\kappa = 3$ ($> 13.397\%$ deficit), with
+    $1 - \rho_{\max}^{\mathrm{sf}}(\kappa) = \frac{1}{2\kappa} - \frac{1}{2\kappa^2} + O(\kappa^{-3})$.
+  \item \emph{(Low-skewness ceiling, $\tau \le \tau_0 \in [0, \frac{1}{\sqrt{2}})$, $\forall \kappa \ge \frac{3}{2}$):}
+    Let $\rho_1(\tau_0) \in [\frac{1}{2}, 1)$ be the unique root of
+    $(2\rho - 1)\sqrt{\rho} = \sqrt{2}\,\tau_0$. Then
+    $\kappa_{\min}(\rho, \tau_0)$ increases strictly from $< \frac{3}{2}$ to
+    $+\infty$ on $[\rho_1(\tau_0), 1)$, forcing
+    $\rho \le \rho_*(\tau_0, \kappa) < 1$ unconditionally, where
+    $\rho_*(\tau_0, \kappa) \in (\rho_1(\tau_0), 1)$ is the unique root of
+    $\kappa_{\min}(\rho, \tau_0) = \kappa$ (\texttt{[CB3]}).
+  \end{itemize}
+\item[\textup{(d)}] \emph{(Deterministic kurtosis and energy deficit on $\mathcal{M}_{\mathcal{S}}^{\mathrm{flat}}$ breaking the $1$-mode failure.)}
+  For odd $N \ge 5$ and any symmetric $\mathcal{S} \subseteq (\Z/N\Z)\setminus\{0\}$
+  of even size $M = |\mathcal{S}| \ge 4$, every spectrally flat
+  $g \in \mathcal{M}_{\mathcal{S}}^{\mathrm{flat}}$ (normalized $\E[g^2] = 2\rho$)
+  obeys
+  \[
+    \left|\frac{\E[g^4]}{\E[g^2]^2} - \left(3 - \frac{3}{M}\right)\right|
+    \;\le\; \frac{E^{\mathrm{off}}(\mathcal{S})}{M^2},
+    \qquad
+    \frac{|\E[g^3]|}{(2\rho)^{3/2}} \;\le\; \frac{T_3(\mathcal{S})}{M^{3/2}},
+  \]
+  where $E^{\mathrm{off}}(\mathcal{S}) := E(\mathcal{S}) - 3M(M - 1)$ and
+  $T_3(\mathcal{S}) := \#\{(\xi_1,\xi_2,\xi_3) \in \mathcal{S}^3 : \xi_1+\xi_2+\xi_3 \equiv 0 \pmod N\}$.
+  Hence every $\mathcal{S}$ with $E^{\mathrm{off}}(\mathcal{S}) < (\frac{3}{2} - \frac{3}{M})M^2$
+  enforces kurtosis $> \frac{3}{2}$ on all of $\mathcal{M}_{\mathcal{S}}^{\mathrm{flat}}$
+  (directly reversing Proposition~\ref{prop:fourier_subspace_sdp_collapse}{\rm(a)}).
+  Moreover, whenever $E^{\mathrm{off}}(\mathcal{S}) = 0$ (e.g.\ the base-$5$
+  family $\mathcal{S} = \pm\{1, 5, \dots, 5^{m-1}\}$ in $\Z/N\Z$ for odd
+  $N > 4\cdot 5^{m-1}$, which also satisfies $T_3(\mathcal{S}) = 0$), one
+  automatically has $T_3(\mathcal{S}) \le 2M$; thus every $g \in \mathcal{M}_{\mathcal{S}}^{\mathrm{flat}}$
+  has exact kurtosis $3 - \frac{3}{M} \ge \frac{9}{4} > \frac{3}{2}$ ($M \ge 4$),
+  and every balanced Boolean $Y \in \mathcal{B}_N$ with spectrally flat
+  projection $P_{\mathcal{S}} Y \in \mathcal{M}_{\mathcal{S}}^{\mathrm{flat}}$
+  suffers a deterministic energy deficit
+  $1 - \rho \ge 1 - \rho_*(2/\sqrt{M},\, 3 - 3/M) > 0$ for all $M \ge 10$
+  (certified in \texttt{[CB3]}: $\rho \le 0.99619, 0.97872, 0.96965, 0.91755$
+  at $M = 10, 16, 20, 100$, improving to $\rho \le \frac{\sqrt{3}}{2} < 0.86603$
+  whenever $T_3(\mathcal{S}) = 0$ for all $M \ge 4$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), Parseval gives
+$C = \frac{1}{|\mathcal{S}|}\sum_{\xi \neq 0}|\widehat{Y}(\xi)|^2 = \frac{N^2 \operatorname{Var}_n(Y)}{|\mathcal{S}|} \in \Q_{>0}$
+since $Y$ is integer-valued and nonconstant. Taking the inverse DFT of
+$|\widehat{Y}(\xi)|^2 = \widehat{Y}(0)^2 \delta_0(\xi) + C\,\mathbf{1}_{\mathcal{S}}(\xi)$
+yields, for every $t \in \Z/N\Z$,
+\[
+  \widehat{\mathbf{1}_{\mathcal{S}}}(-t)
+  \;=\; \sum_{\xi \in \mathcal{S}} \zeta_N^{\xi t}
+  \;=\; \frac{N}{C}\left(\sum_{n \in \Z/N\Z} Y(n) Y(n + t) - \frac{\widehat{Y}(0)^2}{N}\right)
+  \;\in\; \Z[\zeta_N] \cap \Q \;=\; \Z
+  \qquad (\zeta_N := e^{2\pi i/N}).
+\]
+Hence every Galois automorphism $\sigma_a \in \operatorname{Gal}(\Q(\zeta_N)/\Q)$
+($a \in (\Z/N\Z)^\times$, $\sigma_a(\zeta_N) = \zeta_N^a$) satisfies
+$\widehat{\mathbf{1}_{a\mathcal{S}}}(-t) = \sigma_a(\widehat{\mathbf{1}_{\mathcal{S}}}(-t)) = \widehat{\mathbf{1}_{\mathcal{S}}}(-t)$
+for all $t \in \Z/N\Z$, forcing $a\mathcal{S} = \mathcal{S}$ by injectivity of
+the DFT. The prime, composite, and divisor-shell corollaries follow directly
+(if $d_0 := \gcd(\mathcal{S} \cup \{N\}) > 1$, every $\xi \in \mathcal{S}$ is
+divisible by $d_0$ so $Y$ is periodic modulo $N/d_0$; if $O_1 \not\subseteq \mathcal{S}$
+with $d_0 = 1$, every $\xi \in \mathcal{S}$ has $\gcd(\xi, N) > 1$ and hence
+lies in $p\Z/N\Z$ for some prime $p \mid N$, decomposing $Y$ into
+$(N/p)$-periodic components). For the Tao bound on prime $N = p$, $\widehat{Y}(\xi) = 3\widehat{\mathbf{1}_D}(\xi)$
+for $\xi \neq 0$ and $\widehat{\mathbf{1}_D}(0) = |D| \neq 0$, so
+$|\operatorname{supp}(\widehat{Y})\setminus\{0\}| = |\operatorname{supp}(\widehat{\mathbf{1}_D})| - 1 \ge (p + 1 - |D|) - 1 = p - |D|$
+by \cite{Tao2005} (\texttt{[CB1]}).
+
+For~(b), any feasible $\widetilde{X}$ obeys
+$\langle P_{\mathcal{S}}, X \rangle \le \operatorname{Tr}(X) = \sum_j(y_j + 2) = 2N$
+since $P_{\mathcal{S}} \preceq I_N$ and $X \succeq 0$. Conversely, because
+$\mathcal{S} = -\mathcal{S}$, $P_{\mathcal{S}} = \sum_{\xi \in \mathcal{S}} f_\xi f_\xi^*$
+is real symmetric and idempotent ($P_{\mathcal{S}} \succeq 0$) with constant
+diagonal $(P_{\mathcal{S}})_{jj} = M/N$; thus $y = \mathbf{0}$ and
+$X = \frac{2N}{M} P_{\mathcal{S}}$ satisfy $\widetilde{X} \succeq 0$,
+$X_{jj} = 2 = y_j + 2$, $\sum_j y_j = 0$,
+$f_\xi^* X f_\xi = \frac{2N}{M}\mathbf{1}_{\xi \in \mathcal{S}}$, and
+$\langle P_{\mathcal{S}}, X \rangle = \frac{2N}{M}\operatorname{Tr}(P_{\mathcal{S}}^2) = 2N$
+(\texttt{[CB2]}).
+
+For~(c), put $w := 2\rho \in (0, 2)$ and $s := \E[g^3] = \tau w^{3/2}$, so the
+hypothesis $\tau \le \frac{2\rho - 1}{\sqrt{2\rho}}$ reads $s \le w(w - 1)$.
+Define the polynomial
+$F_{w, s}(y, g) := (g^2 + c_1 g + c_0)^2 + (y + 1)(d_1 g + d_0)$ with
+\[
+  c_1 := \frac{w^2(w - 1) - 2s}{w(2 - w)}, \qquad
+  c_0 := \frac{w(2w - 3) - s}{2 - w},
+\]
+\[
+  d_1 := \frac{2\bigl(w(w - 1) - s\bigr)\bigl(2s + w^2(w - 3)\bigr)}{w(2 - w)^2}, \qquad
+  d_0 := -\frac{\bigl(w(w - 1) - s\bigr)\bigl(s + w(2w^2 - 3w - 3)\bigr)}{(2 - w)^2}.
+\]
+Direct polynomial expansion (certified symbolically in \texttt{[CB3]}) gives
+$F_{w, s}(-1, g) = (g^2 + c_1 g + c_0)^2 \ge 0$ and
+\[
+  F_{w, s}(+2, g)
+  \;=\; (g - w)^2\!\left[\left(g + \frac{w^2 - 2s}{w(2 - w)}\right)^2 + \frac{6\bigl(w(w - 1) - s\bigr)}{2 - w}\right]
+  \;\ge\; 0 \qquad (\forall g \in \R),
+\]
+since $w < 2$ and $s \le w(w - 1)$. Taking expectation over $(Y, g)$ using
+$\E[Y] = \E[g] = 0$, $\E[g^2] = \E[Yg] = w$, and $\E[g^3] = s$ yields
+\[
+  \E[g^4]
+  \;\ge\; w^2\!\left(\frac{w^2 - 2w + 3}{2} + \frac{\bigl(w^2(w - 1) - 2s\bigr)^2}{2 w^3 (2 - w)}\right),
+\]
+which upon substituting $w = 2\rho$ and $s = \tau(2\rho)^{3/2}$ is
+identically~\eqref{eq:kurtosis_skewness_projection}. At $\tau = 0$,
+if $\rho \le \frac{1}{2}$ then $\rho \le \rho_{\max}^{\mathrm{sf}}(\kappa)$
+trivially ($\rho_{\max}^{\mathrm{sf}}(1) = \frac{1}{2}$); if $\rho \in (\frac{1}{2}, 1)$
+then $s = 0 < w(w - 1)$, so~\eqref{eq:kurtosis_skewness_projection} gives
+$\kappa \ge \frac{4\rho^2 - 6\rho + 3}{2(1 - \rho)}$, whose derivative
+$\frac{(2\rho - 1)(3 - 2\rho)}{2(1-\rho)^2}$ is strictly positive on
+$(\frac{1}{2}, 1)$ and whose inverse is $\rho_{\max}^{\mathrm{sf}}(\kappa)$.
+For exact attainment at every $w = 2\rho \in (1, 2)$, the monic quadratic
+$q_0(g) := g^2 + \frac{w(w-1)}{2-w}g + \frac{w(2w-3)}{2-w}$ satisfies
+$q_0(-w/2) = -\frac{3}{4}w(2-w) < 0$, so $q_0$ has two distinct real roots
+$u < -w/2 < v$, guaranteeing strictly positive weights
+$p_u + p_v = \frac{2}{3}$, $p_u u + p_v v = -\frac{1}{3}w$ on $\{Y = -1\}$
+(and at $w = 1, \kappa = 1$, $u = -1, v = 1$ gives the Rademacher law);
+by construction, $F_{w,0}(Y, g) = 0$ a.s.\ on this $3$-point law, attaining
+equality. For $\tau \le \tau_0 \in [0, \frac{1}{\sqrt{2}})$, the root
+$\rho_1(\tau_0) \in [\frac{1}{2}, 1)$ satisfies
+$\frac{2\rho_1 - 1}{\sqrt{2\rho_1}} = \frac{\tau_0}{\rho_1} \ge \tau_0$;
+hence for every $\rho \in [\rho_1(\tau_0), 1)$ we have
+$\tau \le \tau_0 \le \frac{2\rho - 1}{\sqrt{2\rho}}$ and
+$(2\rho - 1)\sqrt{\rho} - \sqrt{2}\,\tau \ge (2\rho - 1)\sqrt{\rho} - \sqrt{2}\,\tau_0 \ge 0$,
+so~\eqref{eq:kurtosis_skewness_projection} gives
+$\kappa \ge \kappa_{\min}(\rho, \tau_0)$, which increases strictly from
+$1 + \frac{1}{2}(2\rho_1 - 1)^2 < \frac{3}{2}$ to $+\infty$ on
+$[\rho_1(\tau_0), 1)$, forcing $\rho \le \rho_*(\tau_0, \kappa)$ (\texttt{[CB3]}).
+
+For~(d), writing $g(n) = \sqrt{2\rho/M}\sum_{\xi \in \mathcal{S}} e^{i\theta_\xi} e(\xi n / N)$
+($\theta_{-\xi} = -\theta_\xi$) and expanding $\E[g^4]$ separates the
+phase-independent diagonal $4$-tuples $\{\xi, -\xi, \eta, -\eta\}$ (since $N$
+is odd and $0 \notin \mathcal{S}$, $4\xi \not\equiv 0 \pmod N$): there are
+$3M(M - 2)$ ordered $4$-tuples with $\xi \neq \pm\eta$ and $3M$ with
+$\xi = \pm\eta$, totaling $3M(M - 1)$ and contributing
+$\frac{3M(M-1)}{M^2} = 3 - \frac{3}{M}$ to $\E[g^4]/(2\rho)^2$. The triangle
+inequality over the remaining $E^{\mathrm{off}}(\mathcal{S}) = E(\mathcal{S}) - 3M(M - 1)$
+off-diagonal $4$-tuples and over the $T_3(\mathcal{S})$ zero-sum triples
+yields both bounds. Finally, if $E^{\mathrm{off}}(\mathcal{S}) = 0$ and
+$\xi_1 + \xi_2 + \xi_3 \equiv 0 \equiv \xi_1' + \xi_2' + \xi_3 \pmod N$
+for the same $\xi_3 \in \mathcal{S}$, then
+$\xi_1 + \xi_2 + (-\xi_1') + (-\xi_2') \equiv 0 \pmod N$ must be a diagonal
+pairing; since $\xi_1 + \xi_2 = -\xi_3 \neq 0$, we must have
+$\{\xi_1, \xi_2\} = \{\xi_1', \xi_2'\}$, leaving at most $2$ ordered pairs
+per $\xi_3$ and hence $T_3(\mathcal{S}) \le 2M$. For $M \ge 10$,
+$2/\sqrt{M} < 1/\sqrt{2}$, so~(c) applies directly (\texttt{[CB3]}).
+\end{proof}
+
 \begin{proposition}[Physical-Space Entropy Gap and Homogeneous Phase-Rotation Family $T_a$]
 \label{prop:entropy_phase_family}
 Let $A \subset \Z/N\Z$ ($|A| = K = (2 h! N)^{1/h}$, $h \ge 4$) and let
@@ -5053,6 +5313,186 @@ $\widehat{B}(\xi) = f_A(\xi)^m / m!$ obeys
 $\widehat{B}(\xi)^2 / K_0 = f_A(\xi)^{2m} / (2m)! = u_R(\xi)$ identically,
 and $H_u = N F \operatorname{diag}(\check{u}) F$ (with $F_{\xi,n} := N^{-1/2}e(-n\xi/N)$
 unitary and symmetric) yields the stated singular-value spectra (\texttt{[T5]}).
+\end{proof}
+
+\begin{theorem}[Separation of the Bimodal Law $\{1, 4\}$: Universal Hermite R\'enyi--Shannon Extremality Across All $q > 0$, $1$-Swap Cayley Rigidity, and Phase-Rotated $T_{h-k}$ Collapse]
+\label{thm:bimodal_14_separation}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Universal Hermite-cubic extremality of $\{1, 4\}$ across all $q \in (0, \infty)$ without any upper ceiling $R \le 4$.)}
+  Let $R \ge 0$ be any nonnegative real random variable (discrete or
+  continuous) satisfying $\E[R] = 2$, $\E[R^2] = 6$, and finite $q$-th moment
+  (resp.\ $\E[R\ln(1 + R)] < \infty$ at $q = 1$). Writing
+  $D_q(R/2) := \frac{1}{q - 1}\ln\E[(R/2)^q]$ for $q \in (0, \infty)\setminus\{1\}$
+  and $D_1(R/2) := \E[\frac{R}{2}\ln\frac{R}{2}]$ (so
+  $H_q(S_h) = \ln N - D_q(R/2) + o(1)$):
+  \begin{itemize}[leftmargin=1.6em]
+  \item \emph{($q \in (0, 2)$ under $\E[R^3] \le 22$):} For every
+    $q \in (0, 2)$ (including Shannon $q = 1$), whenever $\E[R^3] \le 22$,
+    $D_q(R/2) \ge D_q^{\{1,4\}}$ (at $q = 1$: $D_1(R/2) \ge \frac{1}{3}\ln 2$),
+    with equality if and only if $R \in \{1, 4\}$ almost surely
+    ($\Pr(R=1)=\frac{2}{3}, \Pr(R=4)=\frac{1}{3}$). Moreover, for $q = 1$
+    and any $R$ supported on $[0, M]$ ($M \ge 4$),
+    \[
+      D_1(R/2) - \frac{1}{3}\ln 2
+      \;\ge\; \frac{1}{24 M^3}\,\E\bigl[(R - 1)^2(R - 4)^2\bigr]
+              + \frac{5\ln 2 - 3}{27}\bigl(22 - \E[R^3]\bigr).
+    \]
+    This identifies $\E[R^3] \le 22$ as the exact missing hypothesis in
+    Proposition~\ref{prop:entropy_phase_family}{\rm(b)} (where $\{1, 2, 5\}$
+    has $\E[R^3] = 24 > 22$).
+  \item \emph{(Sign-reversal window $q \in (2, 3)$ under $\E[R^3] \le 22$):}
+    For every $q \in (2, 3)$, whenever $\E[R^3] \le 22$, the inequality
+    reverses: $D_q(R/2) \le D_q^{\{1,4\}}$ (i.e.\ $H_q(S_h)$ is uniquely
+    \emph{minimized} at $\{1, 4\}$), with equality iff $R \in \{1, 4\}$ a.s.
+    In particular, at $q = \frac{5}{2}$ Corner~2+ ($\mathrm{Pois}(2)$) has
+    strictly \emph{higher} R\'enyi entropy than Regime~II ($\{1, 4\}$),
+    \[
+      H_{5/2}^{\mathrm{Pois}(2)}(S_h) - H_{5/2}^{\mathrm{RegII}}(S_h)
+      \;\in\; [0.005321265056,\, 0.005321265057]\text{ nats},
+    \]
+    whereas at $q = \frac{1}{2}$,
+    $H_{1/2}^{\mathrm{RegII}}(S_h) - H_{1/2}^{\mathrm{Pois}(2)}(S_h) \in [0.099129949191,\, 0.099129949192]$ nats (\texttt{[CB4]}).
+  \item \emph{($q \in (3, \infty)$ under $\E[R^3] \ge 22$):} For every
+    $q \in (3, \infty)$, whenever $\E[R^3] \ge 22$, $D_q(R/2) \ge D_q^{\{1,4\}}$
+    with equality iff $R \in \{1, 4\}$ a.s.
+  \end{itemize}
+\item[\textup{(b)}] \emph{(Exact $1$-swap Cayley Markov rigidity and detector conservation separating actual $\{1, 4\}$ sumsets from Corner~1.)}
+  Let $A \subset \Z/N\Z$ ($|A| = K \ge h + 1$, $h \ge 4$) satisfy
+  $R(n) := R_{h,A}^{\mathrm{dist}}(n) \in \{1, 4\}$ for all $n \in \Z/N\Z$
+  with $\E_n[R] = 2$ (so $\binom{K}{h} = 2N$). On the reversible $1$-swap
+  Markov transition $M \mapsto M' := (M\setminus\{b\})\cup\{a\}$ on
+  $\binom{A}{h}$ (uniform $b \in M$, $a \in A\setminus M$) with transition
+  probabilities $p_{i \to j} := \Pr(R(\Sigma(M')) = j \mid R(\Sigma(M)) = i)$
+  and core sums $T(M_0) := \sum_{a \in A\setminus M_0} R(\Sigma(M_0) + a)$
+  ($M_0 \in \binom{A}{h-1}$):
+  \begin{enumerate}
+  \item[\rm(i)] Detailed balance gives $p_{4\to 4} = 1 - \frac{1}{2}p_{1\to 4}$,
+    and exact double counting yields
+    \[
+      \operatorname{Cov}\bigl(R(\Sigma(M)),\, R(\Sigma(M'))\bigr)
+      \;=\; 2 - 3 p_{1\to 4}
+      \;=\; \frac{\operatorname{Var}_{M_0}(T(M_0))}{(K - h + 1)(K - h)} - \frac{2}{K - h}
+      \;\ge\; -\frac{2}{K - h},
+    \]
+    forcing $p_{1\to 4} \le \frac{2}{3} + \frac{2}{3(K - h)}$ and
+    $p_{4\to 4} \ge \frac{2}{3} - \frac{1}{3(K - h)}$ unconditionally
+    (\texttt{[CB5]}).
+  \item[\rm(ii)] Coupling with the physical detector
+    $W(u) := ((R - 2) * \mathbf{1}_{-A})(u)$ of
+    Theorem~\ref{thm:detector_k4_sunflower}{\rm(i)},
+    Lemma~\ref{lem:hereditary_bp4}, and Theorem~\ref{thm:s2_exp1}{\rm(2)}
+    yields, with $U := \operatorname{supp}(R_{h-1,A}^{\mathrm{dist}})$,
+    $\beta_{\mathrm{bulk}} := \frac{1}{2KN}\sum_{u \notin U} W(u)^2 \ge 0$,
+    and $\mu_{h+1} := \frac{1}{h!}\E_\xi[Z_A(\xi)^{h+1}] - h$, the exact
+    conservation law
+    \[
+      h\,(2 - 3 p_{1\to 4}) + \beta_{\mathrm{bulk}}
+      \;=\; \mu_{h+1} + O(\sqrt{\varepsilon_h}) + O_h(K^{-1}),
+    \]
+    whence
+    $p_{1\to 4} \ge \frac{2}{3} - \frac{\mu_{h+1}}{3h} - O(\sqrt{\varepsilon_h}/h) - O_h(K^{-1})$
+    (pinning $p_{1\to 4}$ and $p_{4\to 4}$ within $O(h^{-1})$ of the i.i.d.\
+    stationary rate $\frac{2}{3}$ whenever $\mu_{h+1} = O(1)$, e.g.\
+    $\mu_{h+1} = 1 + o(1)$ under $\mathrm{Exp}(1)$ $(h+1)$-st moment
+    asymptotics).
+  \end{enumerate}
+\item[\textup{(c)}] \emph{(Phase-rotated $H_3$/$H_4$ polynomial collapse of $T_{h-k}$ vs.\ flat $H_2$.)}
+  For any subset $A \subset \Z/N\Z$ with $|A| = K = (2 h! N)^{1/h}$
+  ($h \ge 2$) and every $1 \le k \le \lfloor h/2\rfloor$, the phase-rotated
+  profile $T_{h-k}(n) = \frac{1}{h!}(r_{h-k,A} * r_{k,-A})(n) \ge 0$ of
+  Proposition~\ref{prop:entropy_phase_family}{\rm(c)} preserves $\E[T_{h-k}]$
+  and $H_2(T_{h-k}/(2N)) = H_2(S_h)$ identically, yet obeys the unconditional
+  polynomial-in-$N$ third- and fourth-moment lower bounds
+  \[
+    \E_n\bigl[T_{h-k}^3\bigr]
+    \;\ge\; \bigl(1 - O_h(K^{-1})\bigr)\,\frac{2\,(h - k)!^3}{(h!)^2\,(h - 2k)!}\,K^k
+    \;\asymp_h\; N^{k/h},
+  \]
+  \[
+    \E_n\bigl[T_{h-k}^4\bigr]
+    \;\ge\; \bigl(1 - O_h(K^{-1})\bigr)\,\frac{2\,(h - k)!^4}{(h!)^3\,(h - 2k)!}\,K^{2k}
+    \;\asymp_h\; N^{2k/h},
+  \]
+  forcing $H_3(T_{h-k}/(2N)) \le (1 - \frac{k}{2h})\ln N + O_h(1)$ and
+  $H_4(T_{h-k}/(2N)) \le (1 - \frac{2k}{3h})\ln N + O_h(1)$ (\texttt{[CB6]}),
+  in sharp contrast with $H_3(S_h) = \ln N - \frac{1}{2}\ln\frac{11}{4} + o(1)$
+  and $H_4(S_h) = \ln N - \frac{1}{3}\ln\frac{43}{8} + o(1)$ in $\{1, 4\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), let $\psi(x)$ be $\phi(x) := \frac{x}{2}\ln\frac{x}{2}$ ($q = 1$,
+$\phi(0) := 0$) or $f_q(x) := x^q$ ($q \in (0, \infty)\setminus\{1, 2, 3\}$),
+and let $Q_\psi(x) = c_0 + c_1 x + c_2 x^2 + c_3 x^3$ be the unique Hermite
+interpolating cubic matching $\psi(x)$ and $\psi'(x)$ at $x = 1$ and $x = 4$.
+Since $\psi \in C^\infty(0, \infty)$, the Hermite remainder formula yields,
+for every $x > 0$, some $\xi(x) \in (\min(x, 1), \max(x, 4))$ with
+$\psi(x) - Q_\psi(x) = \frac{1}{24}\psi^{(4)}(\xi(x))(x - 1)^2(x - 4)^2$,
+where $\phi^{(4)}(\xi) = \xi^{-3} > 0$ and
+$f_q^{(4)}(\xi) = q(q - 1)(q - 2)(q - 3)\xi^{q - 4}$ has constant sign on
+$(0, \infty)$. By continuity as $x \to 0^+$, $\psi(0) - Q_\psi(0)$ shares
+this sign; moreover it is strictly nonzero, for otherwise $\psi - Q_\psi$
+would have $5$ zeros counted with multiplicity on $[0, 4]$ (at $0, 1, 1, 4, 4$),
+forcing by repeated Rolle's theorem a zero of $\psi^{(4)}$ in $(0, 4)$,
+impossible. Similarly, since $\psi - Q_\psi$ has $4$ zeros counted with
+multiplicity on $[1, 4]$, Rolle's theorem gives $\eta \in (1, 4)$ with
+$6 c_3 = \psi'''(\eta)$, determining $\operatorname{sgn}(c_3)$ in every
+regime (explicitly $c_3 = \frac{3 - 5\ln 2}{27} < 0$ at $q = 1$). Taking
+expectation of $\psi(R) - Q_\psi(R)$ and using
+$\E[Q_\psi(R)] = \E_{\{1,4\}}[\psi(R)] + c_3(\E[R^3] - 22)$ (together with
+the factor $\frac{1}{q-1}$ in $D_q$) proves all three regimes and uniqueness
+of $\{1, 4\}$. On $[0, M]$ ($M \ge 4$) at $q = 1$, $\xi(x) \le M$ gives
+$\phi(x) - Q_\phi(x) \ge \frac{1}{24 M^3}(x - 1)^2(x - 4)^2$ for all
+$x \in [0, M]$, yielding the quantitative stability bound; the $65$-dps
+gaps at $q = \frac{5}{2}, \frac{1}{2}$ are certified in \texttt{[CB4]}.
+
+For~(b), since $R(n) \in \{1, 4\}$ with $\E_n[R] = 2$, the size-biased law of
+$R(\Sigma(M))$ ($M \sim \mathrm{Unif}\binom{A}{h}$) has
+$\Pr(1) = \frac{1}{3}$, $\Pr(4) = \frac{2}{3}$, mean $3$, and variance $2$;
+reversibility of the $1$-swap gives $\frac{1}{3}p_{1\to 4} = \frac{2}{3}(1 - p_{4\to 4})$
+and $\operatorname{Cov}(R(\Sigma(M)), R(\Sigma(M'))) = (11 - 3p_{1\to 4}) - 9 = 2 - 3p_{1\to 4}$.
+Grouping the $\binom{K}{h}h(K - h) = \binom{K}{h-1}(K - h + 1)(K - h)$
+ordered swap triples $(M, b, a)$ by their core $M_0 = M\setminus\{b\} \in \binom{A}{h-1}$
+gives
+\[
+  \sum_{M, b, a} R(\Sigma(M)) R(\Sigma(M'))
+  \;=\; \sum_{M_0 \in \binom{A}{h-1}} \left[T(M_0)^2 - \sum_{a \in A\setminus M_0} R(\Sigma(M_0) + a)^2\right].
+\]
+Since $\binom{K}{h-1} = \frac{2hN}{K - h + 1}$,
+$\sum_{M_0} T(M_0) = h\sum_n R(n)^2 = 6hN$, and
+$\sum_{M_0}\sum_{a\notin M_0} R(\Sigma(M_0)+a)^2 = h\sum_n R(n)^3 = 22hN$,
+we obtain $\E_{M_0}[T(M_0)] = 3(K - h + 1)$,
+$\E_{M_0}[\sum_{a\notin M_0} R^2] = 11(K - h + 1)$, and hence
+$\E[R(\Sigma(M)) R(\Sigma(M'))] = 9 - \frac{2}{K-h} + \frac{\operatorname{Var}_{M_0}(T(M_0))}{(K-h+1)(K-h)}$,
+proving~(i) (\texttt{[CB5]}). For~(ii), $T(M_0) = 2(K - h + 1) + W(\Sigma(M_0)) + O(h)$
+gives
+$\frac{1}{2KN}\sum_{M_0}(W(\Sigma(M_0)) - K)^2 = h(2 - 3p_{1\to 4}) + O_h(K^{-1})$.
+On the other hand, writing $R_{h-1} := R_{h-1,A}^{\mathrm{dist}} \le 4$
+(Lemma~\ref{lem:hereditary_bp4}),
+$\sum_{M_0}(W(\Sigma(M_0)) - K)^2 = \sum_{u \in U}(W(u) - K)^2 + \sum_{u \in U}(R_{h-1}(u) - 1)(W(u) - K)^2$,
+where $|W(u)| \le 2K$ bounds the excess sum by
+$9K^2\sum_u R_{h-1}(u)(R_{h-1}(u) - 1) = O(K^2\binom{K}{h-1}\Delta_{h-1}) + O_h(KN)$.
+Dividing by $2KN$, substituting Theorem~\ref{thm:detector_k4_sunflower}{\rm(i)}
+($\frac{1}{2KN}\sum_{u \in U}(W(u) - K)^2 + \beta_{\mathrm{bulk}} = \mu_{h+1} + O(\sqrt{\varepsilon_h}) + O_h(K^{-1})$),
+and noting $h\,\Delta_{h-1} = O(h^{3/2}2^{-h}) \ll \sqrt{\varepsilon_h}$
+gives~(ii).
+
+For~(c), every distinct $(h - 2k)$-subset $S \in \binom{A}{h-2k}$ summing to
+$n$ and every disjoint $k$-subset $U \in \binom{A\setminus S}{k}$ contribute
+$(h - k)!\,k!$ ordered pairs of tuples to $(r_{h-k,A} * r_{k,-A})(n)$.
+Since all terms of $r_{h-k,A} * r_{k,-A}$ are nonnegative,
+\[
+  T_{h-k}(n)
+  \;\ge\; \frac{(h - k)!\,k!}{h!}\binom{K - h + 2k}{k}\,R_{h-2k,A}^{\mathrm{dist}}(n)
+  \;=\; \bigl(1 - O_h(K^{-1})\bigr)\frac{(h - k)!}{h!}\,K^k\,R_{h-2k,A}^{\mathrm{dist}}(n)
+\]
+pointwise for every $n \in \Z/N\Z$ (\texttt{[CB6]}). Raising to power
+$q \in \{3, 4\}$, using $(R_{h-2k,A}^{\mathrm{dist}}(n))^q \ge R_{h-2k,A}^{\mathrm{dist}}(n)$
+pointwise (as $R_{h-2k,A}^{\mathrm{dist}}(n) \in \Z_{\ge 0}$), summing
+$\sum_n R_{h-2k,A}^{\mathrm{dist}}(n) = \binom{K}{h-2k} = (1 - O_h(K^{-1}))\frac{K^{h-2k}}{(h-2k)!}$,
+and substituting $K^h = 2h!N$ yields both moment lower bounds and hence the
+stated upper bounds on $H_3$ and $H_4$.
 \end{proof}
 
 \begin{proposition}[Sign-Modulation Bases, Exact Dyadic Dirichlet Profile, Multi-Radius Gram Permanent, and $1$-Swap Glauber Drift]
