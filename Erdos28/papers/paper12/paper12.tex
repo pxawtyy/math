@@ -121,7 +121,25 @@ commutator threshold $J_{\mathrm{4W}}^{\mathrm{cum}}(Y) < 0 \iff \mathcal{C}_2(A
 ($1$ on $\{1, 4\}$ vs.\ $1/\sqrt{5}$ on Corner~2+), and a $5$-class
 coincidence decomposition isolating the entire $4$-wave chasm in the
 all-distinct shift correlation $C_{(1,1,1,1)}$ (strictly negative at
-$h = 3, 4$ on $\{1, 4\}$), together with a
+$h = 3, 4$ on $\{1, 4\}$), and a direct Fourier-space shell analysis
+establishing unconditional minor-arc $2^{-h}$ peak-shell additive-energy and
+exponential sumset expansion ($|\mathcal{S}' + \mathcal{S}'| \ge c^4 2^{h - O(\sqrt{h\ln h})}|\mathcal{S}|$),
+an exact in-shell/off-shell $4$-wave sign split ($I_{\mathrm{in}} \le 2^{-h+O(\sqrt{h\ln h})}$,
+$J_{\mathrm{in}} = +2$, $J_{\mathrm{off}} = -8$) with exact phase-torus
+variance $\operatorname{Var}_\theta(L_{\mathrm{off}}) \le 24\sum^{\mathrm{off}}\prod |u(\xi_i)|^2 = O_h(1/N)$,
+paired with formal Corner~2+ in-shell coherence and Chang/$B_r[1]$-Rudin
+vacuity barriers, an unconditional all-$h \ge 3$ second-shell $4^h$ floor
+$\E_{\xi\neq 0}[Z_A^{2h}]/(h!)^2 \ge \frac{10^{-10}}{h^{5/2}}\binom{2h}{h} - O_h(K^{-1})$
+(crossing base $e$ unconditionally at $h = 11$ via exact $\mathbb{Q}[z]$
+Hermite--Laguerre remainders and extending to all $h \ge 24$ via a
+positive-Laguerre Christoffel--Darboux polynomial, Hardy--Hille, Riccati,
+and Courant--Fischer min-max), hypergraph-matching Fourier flatness
+($r_{A-A}(d) \le 9$ and $\max_{d\neq 0}|\widehat{\widetilde{Z}_A^k}(d)| = O_h(K^{-1})$
+for $1 \le k \le \lfloor h/4\rfloor$), low-$Z_A$ factorial annihilation
+($\le 2/h!$ on $Z_A \le 1$ vs.\ $8(1-e^{-1}) \approx 5.057$ on Corner~2+)
+and Laplace spectral polarization of $v*v$, and the exact $1/h$ diagonal /
+disjoint-pair Fourier representation of $c_2 = v*v - v$ coupled to the
+inclusion--exclusion breakdown of $C_{(1,1,1,1)} < 0$, together with a
 generalized $\mathbb{F}_3$-cyclotomic rigidity theorem for $h = 2$ extending
 mod-$3$ exclusion from primitive-root primes to all Index-$1$ and Index-$2$
 subgroups $\langle 2, 3\rangle \le (\Z/p\Z)^\times$ via quadratic Gauss sums
@@ -4438,7 +4456,22 @@ $f_A$, cubic $3$-star conservation law, and deterministic Glauber isolation
 (Theorems~\ref{thm:radial_quartic_bulk_dichotomy} and~\ref{thm:degree_h_fA_fixedpoint_glauber})
 are certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_radial\_glauber.py}
-(\texttt{[AST]}, \texttt{[RG1]}--\texttt{[RG5]}).
+(\texttt{[AST]}, \texttt{[RG1]}--\texttt{[RG5]}), the all-$\alpha$ Peano-kernel
+Glauber semigroup, $M$-free stability, and harmonic-tower $4$-wave dichotomy
+(Theorems~\ref{thm:glauber_peano_semigroup_mfree} and~\ref{thm:structured_phase_mcdiarmid_4wave})
+are certified in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_phase\_glauber\_peano.py}
+(\texttt{[AST]}, \texttt{[PG1]}--\texttt{[PG4]}), the post-barrier slits
+(Theorems~\ref{thm:full_coverage_wasserstein_subgroups} and~\ref{thm:direct_coupling_gh_gh1_commutator})
+are certified in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_post\_barrier\_slits.py}
+(\texttt{[AST]}, \texttt{[PB1]}--\texttt{[PB4]}), and the direct Fourier-space
+shell expansion, second-shell $4^h$ floor, hypergraph-matching flatness, and
+disjoint-pair $C_{(1,1,1,1)}$ duality
+(Theorems~\ref{thm:fourier_shell_expansion_4wave_split}--\ref{thm:disjoint_pair_fourier_c1111_duality})
+are certified in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_fourier\_shell\_2ndshell.py}
+(\texttt{[AST]}, \texttt{[FS1]}--\texttt{[FS3]}, \texttt{[SS1]}--\texttt{[SS4]}, \texttt{[DP1]}--\texttt{[DP2]}).
 
 \begin{proposition}[Corner~2+: Random Subsets of Bose--Chowla {$B_{h-1}[1]$} Sets]
 \label{prop:corner2plus_bose_chowla}
@@ -7231,7 +7264,8 @@ by Parseval (\texttt{[PB2]}).
   back onto $\mathcal{S}$ aligned with $\widehat{g_h}$ and $0\%$ off-shell,
   in sharp contrast with Corner~2+ where
   $\|P_{\mathcal{S}^c\setminus\{0\}}(g_h^2)\|_2^2 \approx 8$, i.e.\ $80\%$
-  of pair-sum energy spills onto the second Laguerre shell $Z_A \approx 2h$).
+  of pair-sum energy spills onto the low-$Z_A$ bulk $\mathcal{S}^c\setminus\{0\}$
+  as spectral white noise with average $Z_A \approx 1$).
 \item[\textup{(b)}] \emph{(Exact convolution--squaring commutator $\mathcal{C}_2(A)$ and Cauchy--Schwarz alignment threshold for $J_{\mathrm{4W}}^{\mathrm{cum}}(Y) < 0$.)}
   Let $A \subset \Z/N\Z$ be any $B_{h-1}[1]$ subset ($|A| = K$,
   $\binom{K}{h} = 2N$, $h \ge 3$) with $R_{h,A} \le M$ for a constant
@@ -7357,6 +7391,520 @@ with the lower bound
 $\|g_{h-k}\|_4^2 \ge (1 - O_h(K^{-1}))\rho_{h-k}(\mathcal{S})^2\sqrt{2 h^{\underline{k}}/K^k}$
 from Theorem~\ref{thm:structured_phase_mcdiarmid_4wave}{\rm(b)(i)} gives the
 stated lower bound on $|\mathcal{S}|$.
+\end{proof}
+
+\begin{theorem}[Exponential Peak-Shell Expansion, Exact In-Shell/Off-Shell $4$-Wave Sign Split, Phase-Torus Off-Shell Variance, and Corner~2+ / Chang Barriers]
+\label{thm:fourier_shell_expansion_4wave_split}
+Let $A \subset \Z/N\Z$ ($N$ odd, $|A| = K \ge 2h$, $\binom{K}{h} = 2N$, $h \ge 4$)
+satisfy $1 \le R_{h,A} \le 4$, and let
+$\mathcal{S} = \mathcal{S}_\delta := \{\xi \in (\Z/N\Z)\setminus\{0\} : |Z_A(\xi) - h| \le \delta h\}$
+($\delta := C\sqrt{\ln h/h}$, $C \ge 4$, $M := |\mathcal{S}| = N e^{-h \pm O(\sqrt{h\ln h})}$)
+be the bilateral thin peak shell of Theorem~\ref{thm:bilateral_shell_entropy}.
+Put $g_h := P_{\mathcal{S}} \mathring{R}_h$ ($R_h := r_{h,A}/h!$,
+$u(\xi) := \widehat{g_h}(\xi)/N = \mathbf{1}_{\mathcal{S}}(\xi)\frac{f_A(\xi)^h}{N h!}$,
+$\|g_h\|_2^2 = 2\rho = 2(1 - \eta)$ with $\eta = O(h^{-2})$).
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Unconditional minor-arc property of $\mathcal{S}$, sharp $2^{-h}$ additive energy, and exponential sumset expansion.)}
+  Set $\mathcal{G}_{\mathrm{minor}} := \{\zeta \neq 0 : Z_A(\zeta) \le K^{1/2}\}$
+  and $\mathcal{G}_{\mathrm{major}} := \{\zeta \neq 0 : Z_A(\zeta) > K^{1/2}\}$.
+  Every $\zeta \in \mathcal{G}_{\mathrm{minor}}$ (which includes all of
+  $\mathcal{S}$ and all of the second shell $Z_A \approx 2h$ once
+  $K > (3h)^2$) is automatically a minor arc with
+  $|\gamma_A(\zeta)|^2 = Z_A(\zeta)/K \le K^{-1/2}$. Applying
+  Theorem~\ref{thm:ps1} with zero major-arc penalty (improving the base of
+  Proposition~\ref{prop:barrier22_jensen}{\rm(i)} from
+  $\frac{1+1/\sqrt{2}}{2} \in [0.853553,\,0.853554]$ to $\frac{1}{2}$, a
+  gain of $(1 + 1/\sqrt{2})^h > 1.7071^h$; \texttt{[FS1]}) gives
+  \[
+    \max_{\zeta \in \mathcal{G}_{\mathrm{minor}}} r_{\mathcal{S}}(\zeta)
+    \;\le\; \frac{4}{\binom{h}{\lfloor h/2\rfloor}}\frac{h!}{((1-\delta)h)^h}\,N\bigl(1 + O_h(K^{-1/2})\bigr)
+    \;=\; 2^{-h + O(\sqrt{h\ln h})}\,M,
+  \]
+  while Markov's inequality on $\E[Z_A^h] \le 2h!$ gives
+  $|\mathcal{G}_{\mathrm{major}}| \le 2h!\,N K^{-h/2} = O_h(N^{1/2})$.
+  Consequently, for all sufficiently large $N$ relative to $h$,
+  \[
+    T_3(\mathcal{S}) \;\le\; 2^{-h + O(\sqrt{h\ln h})}\,M^2,
+    \qquad
+    E(\mathcal{S}) \;\le\; 2^{-h + O(\sqrt{h\ln h})}\,M^3,
+  \]
+  and every subset $\mathcal{S}' \subseteq \mathcal{S}$ of relative density
+  $c := |\mathcal{S}'|/M > 0$ obeys exponential sumset expansion
+  \[
+    |\mathcal{S}' + \mathcal{S}'|
+    \;\ge\; \frac{|\mathcal{S}'|^4}{E(\mathcal{S}')}
+    \;\ge\; c^4\, 2^{h - O(\sqrt{h\ln h})}\,M
+  \]
+  (ruling out any bounded-doubling, Freiman, or Balog--Szemer\'edi--Gowers
+  quasi-additive closure of $\mathcal{S}$ or any positive-density subset).
+\item[\textup{(b)}] \emph{(Exact in-shell/off-shell $4$-wave sign split, Toeplitz outlier dichotomy, and phase-torus off-shell variance.)}
+  Decompose $\|P_{\mathcal{S}}(g_h^2)\|_2^2 = I_{\mathrm{in}}(g_h) + J_{\mathrm{in}}(g_h)$
+  and $\|P_{\mathcal{S}^c\setminus\{0\}}(g_h^2)\|_2^2 = I_{\mathrm{off}}(g_h) + J_{\mathrm{off}}(g_h)$,
+  where
+  $I_{\mathrm{in}}(g_h) := 2\sum_{\zeta \in \mathcal{S}}(|u|^2 * |u|^2)(\zeta) - \sum_{2\xi \in \mathcal{S}}|u(\xi)|^4$
+  and
+  $I_{\mathrm{off}}(g_h) := 2\sum_{\zeta \in \mathcal{S}^c\setminus\{0\}}(|u|^2 * |u|^2)(\zeta) - \sum_{2\xi \notin \mathcal{S}}|u(\xi)|^4$.
+  Then $I_{\mathrm{in}}(g_h) + I_{\mathrm{off}}(g_h) = 8\rho^2 - 3D(g_h)$
+  identically (\texttt{[FS2]}), and Part~(a) yields
+  \[
+    I_{\mathrm{in}}(g_h)
+    \;\le\; \frac{32\rho}{\binom{h}{\lfloor h/2\rfloor}}\!\left(\frac{1+\delta}{1-\delta}\right)^{\lceil h/2\rceil}\bigl(1 + O_h(K^{-1})\bigr)
+    \;=\; 2^{-h + O(\sqrt{h\ln h})},
+    \qquad
+    I_{\mathrm{off}}(g_h) \;=\; 8\rho^2 - 3D(g_h) - I_{\mathrm{in}}(g_h) \;=\; 8 - O(h^{-2}).
+  \]
+  Hence whenever $\|P_{\mathcal{S}}(g_h^2) - g_h\|_2^2 + \|P_{\mathcal{S}^c\setminus\{0\}}(g_h^2)\|_2^2 = o(1)$,
+  the four-wave interference splits into opposite-sign extremes:
+  \[
+    J_{\mathrm{in}}(g_h) \;=\; +2 - o(1)
+    \quad \Bigl(\text{amplification } \frac{\|P_{\mathcal{S}}(g_h^2)\|_2^2}{I_{\mathrm{in}}(g_h)} \ge 2^{h - O(\sqrt{h\ln h})}\Bigr),
+    \qquad
+    J_{\mathrm{off}}(g_h) \;=\; -8 + o(1).
+  \]
+  Equivalently, the compressed Hermitian Toeplitz operator
+  $A_{\mathcal{S}} := P_{\mathcal{S}} T_u P_{\mathcal{S}}$ on $\ell^2(\mathcal{S})$
+  obeys $\frac{1}{M}\operatorname{Tr}(A_{\mathcal{S}}^2) \le 2^{-h + O(\sqrt{h\ln h})}$
+  (so a generic orthonormal basis vector leaks $1 - O(2^{-h})$ of its
+  $T_u$-energy into $\mathcal{S}^c$), whereas $u$ is a rank-$1$ approximate
+  $+1$-eigenvector with $o(1)$ off-shell leakage. Moreover, on the
+  fixed-modulus phase torus $\mathcal{M}_{\mathcal{S}, a}$ of any
+  deterministic symmetric set $\mathcal{S} \subseteq (\Z/N\Z)\setminus\{0\}$
+  ($N$ odd) and amplitude profile $|u(\xi)| = |u(-\xi)|$, the off-shell
+  leakage $L_{\mathrm{off}}(\theta) := \|P_{\mathcal{S}^c\setminus\{0\}}(g_\theta^2)\|_2^2$
+  satisfies
+  \[
+    \E_{\theta \sim \mathrm{Unif}(\mathbb{T}^m)}\bigl[L_{\mathrm{off}}(\theta)\bigr]
+    \;=\; I_{\mathrm{off}}(\mathcal{S}, a),
+    \qquad
+    \operatorname{Var}_\theta\bigl(L_{\mathrm{off}}(\theta)\bigr)
+    \;\le\; 24 \sum_{\substack{\xi_1+\xi_2=\xi_3+\xi_4 \in \mathcal{S}^c\setminus\{0\} \\ \{\xi_1,\xi_2\}\neq\{\xi_3,\xi_4\}}} \prod_{i=1}^4 |u(\xi_i)|^2
+  \]
+  (\texttt{[FS2]}). On the thin shell $\mathcal{S}_\delta$, this variance is
+  at most $O\!\bigl((e/2)^h e^{O(\sqrt{h\ln h})} N^{-1}\bigr) + O_h(N^{-3/2})$,
+  so $\mathbb{P}_\theta(L_{\mathrm{off}}(\theta) \le \frac{1}{2} I_{\mathrm{off}}) = O_h(N^{-1}) \to 0$.
+\item[\textup{(c)}] \emph{(Formal Outcome-B barriers: Corner~2+ in-shell coherence and Chang / $B_r[1]$-Rudin vacuity.)}
+  \begin{enumerate}
+  \item[\rm(i)] \emph{(Corner~2+ in-shell coherence barrier.)}
+    For any $B_{h-1}[1]$ set with $Y^2 - 2 = Y + C_2(R)$ whose Charlier
+    residual $c_2 := \widehat{C_2}/N$ obeys the white-noise shell bound
+    $\sum_{\zeta \in \mathcal{S}} |c_2(\zeta)|^2 = O(|\mathcal{S}|/N)$
+    (as in random subsets of Bose--Chowla $B_{h-1}[1]$ sets, where
+    $\E[|c_2(\zeta)|^2] \sim 8/N$), one still has
+    $\|P_{\mathcal{S}}(v * v - v)\|_2^2 = \|P_{\mathcal{S}}(c_2)\|_2^2 = O(e^{-h + O(\sqrt{h\ln h})}) \to 0$
+    and $J_{\mathrm{in}} \to +2$ even though $E(\mathcal{S}) \approx e^{-h} M^3$
+    and $I_{\mathrm{in}} \le 2^{-h + O(\sqrt{h\ln h})}$. Hence no argument
+    contrasting in-shell closure $P_{\mathcal{S}}(v*v) \approx v$ against
+    small $E(\mathcal{S})$ or $T_3(\mathcal{S})$ can refute $\{1, 4\}$; the
+    genuine Fourier obstruction resides exclusively in the off-shell
+    cancellation $J_{\mathrm{off}} = -8$.
+  \item[\rm(ii)] \emph{(Chang / $B_r[1]$-Rudin vacuity barrier in $\Z/N\Z$.)}
+    In $\Z/N\Z$, every dissociated subset $\Lambda$ obeys
+    $2^{|\Lambda|} \le N$ (hence $|\Lambda| \le \log_2 N$). On
+    $\mathcal{S} \subseteq \operatorname{Spec}_\eta(A)$ with
+    $\eta = \sqrt{(1-\delta)h/K}$ and $\delta_A = K/N \asymp_h N^{-(h-1)/h}$,
+    Chang's lemma \cite{Chang2002} gives
+    $\dim(\mathcal{S}) \le O(\eta^{-2}\ln(1/\delta_A)) = O_h(N^{1/h}\ln N) \gg \log_2 N$
+    (and on $\mathbf{1}_{S_4}$ with $\delta_4 = \frac{1}{3}$ and
+    $\eta_4 \asymp M^{-1/2}$, gives $O(M) \gg \log_2 N$). Likewise, for every
+    fixed $r \ge 2$, Rudin's inequality on a $B_r[1]$ subset
+    $\Lambda \subseteq \mathcal{S}$ yields
+    $|\Lambda| \le O_{h,r}(K(N/K)^{1/r}) = O_{h,r}(N^{\frac{1}{r} + \frac{r-1}{rh}})$,
+    strictly looser than the trivial Sidon/$B_r[1]$ ceiling $(r!\,N)^{1/r}$
+    since $\frac{r-1}{rh} > 0$ (\texttt{[FS3]}).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), on $\mathcal{G}_{\mathrm{minor}}$ we have
+$|\gamma_A(\zeta)|^2 = Z_A(\zeta)/K \le K^{-1/2}$, so
+$\Lambda_h(|\gamma_A(\zeta)|^2) = 1 + O_h(K^{-1/2})$. Since $Z_A \ge 0$ and
+$0 \notin \mathcal{S}$, restricting the left-hand side of
+Theorem~\ref{thm:ps1} ($\vec{\alpha} = (0^a, \zeta^b)$, $a = \lfloor h/2\rfloor$,
+$b = \lceil h/2\rceil$) to $\xi \in \mathcal{S} \cap (\mathcal{S} - \zeta)$
+yields
+$((1-\delta)h)^h r_{\mathcal{S}}(\zeta)/N \le 4 a!\,b!(1 + O_h(K^{-1/2}))$,
+proving the $r_{\mathcal{S}}(\zeta)$ bound (\texttt{[FS1]}). Markov's
+inequality on $\frac{1}{N}\sum_{\zeta\neq 0} Z_A(\zeta)^h \le 2 h!$ gives
+$|\mathcal{G}_{\mathrm{major}}| \le 2h!\,N K^{-h/2} = O_h(N^{1/2})$. For
+$K > ((1+\delta)h)^2$, $\mathcal{S} \subseteq \mathcal{G}_{\mathrm{minor}}$,
+giving $T_3(\mathcal{S}) = \sum_{\zeta \in \mathcal{S}} r_{\mathcal{S}}(\zeta) \le M\max_{\mathcal{S}} r_{\mathcal{S}} \le 2^{-h + O(\sqrt{h\ln h})} M^2$.
+Splitting $E(\mathcal{S}) = M^2 + \sum_{\mathcal{G}_{\mathrm{minor}}} r_{\mathcal{S}}(\zeta)^2 + \sum_{\mathcal{G}_{\mathrm{major}}} r_{\mathcal{S}}(\zeta)^2$,
+using $\sum_{\zeta} r_{\mathcal{S}}(\zeta) = M^2$ on $\mathcal{G}_{\mathrm{minor}}$
+and $r_{\mathcal{S}}(\zeta) \le M$ on $\mathcal{G}_{\mathrm{major}}$
+(contributing $\le O_h(N^{1/2})M^2 = o_h(M^3)$) yields
+$E(\mathcal{S}) \le 2^{-h + O(\sqrt{h\ln h})} M^3$, whence Cauchy--Schwarz
+gives $|\mathcal{S}' + \mathcal{S}'| \ge |\mathcal{S}'|^4/E(\mathcal{S}') \ge c^4 M^4/E(\mathcal{S})$.
+
+For~(b), expanding $\sum_{\zeta \in \mathcal{S}}|(u*u)(\zeta)|^2$ and
+$\sum_{\zeta \in \mathcal{S}^c\setminus\{0\}}|(u*u)(\zeta)|^2$ into diagonal
+pairs $\{\xi_1,\xi_2\} = \{\xi_3,\xi_4\}$ (factor $2$ for $\xi_1 \neq \xi_2$,
+factor $1$ for $\xi_1 = \xi_2$) and off-diagonal quadruples gives
+$I_{\mathrm{in}} + I_{\mathrm{off}} = 2((2\rho)^2 - D(g_h)) - D(g_h) = 8\rho^2 - 3D(g_h)$
+(\texttt{[FS2]}). For each fixed $\xi_1 \in \mathcal{S}$
+($|\gamma_A(\xi_1)|^2 = O_h(K^{-1})$), every $\xi_2 \in \mathcal{S} \cap (\mathcal{S} - \xi_1)$
+obeys $Z_A(\xi_2)^h \le (\frac{1+\delta}{1-\delta})^b Z_A(\xi_2)^a Z_A(\xi_2+\xi_1)^b$;
+multiplying by $|u(\xi_2)|^2 = \frac{2}{N h!}(1 + O_h(K^{-1})) Z_A(\xi_2)^h$
+and applying Theorem~\ref{thm:ps1} gives
+$\sum_{\xi_2 \in \mathcal{S}\cap(\mathcal{S}-\xi_1)} |u(\xi_2)|^2 \le \frac{8}{\binom{h}{\lfloor h/2\rfloor}}(\frac{1+\delta}{1-\delta})^b(1 + O_h(K^{-1}))$,
+and weighting by $2\sum_{\xi_1 \in \mathcal{S}} |u(\xi_1)|^2 = 4\rho$ proves
+the $I_{\mathrm{in}}$ bound. For the Toeplitz operator
+$A_{\mathcal{S}} = P_{\mathcal{S}} T_u P_{\mathcal{S}}$,
+$\operatorname{Tr}(A_{\mathcal{S}}^2) = \sum_{\zeta \in \mathcal{S}}|u(\zeta)|^2 r_{\mathcal{S}}(\zeta) \le 2\rho\max_{\mathcal{S}} r_{\mathcal{S}} \le 2^{-h+O(\sqrt{h\ln h})} M$.
+On the phase torus $\mathcal{M}_{\mathcal{S},a}$ ($N$ odd, $z_{-\xi} = \overline{z_\xi}$),
+every off-diagonal quadruple $Q = (\xi_1,\xi_2,\xi_3,\xi_4)$ with
+$\xi_1+\xi_2 = \xi_3+\xi_4 = \zeta \in \mathcal{S}^c\setminus\{0\}$ and
+$\{\xi_1,\xi_2\} \neq \{\xi_3,\xi_4\}$ has signed multiset
+$M(Q) := \{\!\{\xi_1,\xi_2,-\xi_3,-\xi_4\}\!\}$ containing no opposite pair
+$\{x, -x\}$ (as $\xi_1+\xi_2 \neq 0$, $\xi_3+\xi_4 \neq 0$, and
+$\{\xi_1,\xi_2\}\neq\{\xi_3,\xi_4\}$). Hence the characters
+$z(M) := \prod_{x\in M} z_x$ are orthonormal on $\mathbb{T}^m$, giving
+$\E_\theta[L_{\mathrm{off}}(\theta)] = I_{\mathrm{off}}(\mathcal{S}, a)$ and
+$\operatorname{Var}_\theta(L_{\mathrm{off}}(\theta)) = \sum_M |\mathcal{Q}_{\mathrm{off}}(M)|^2 \prod_{x\in M}|u(x)|^2 \le 24\sum_M |\mathcal{Q}_{\mathrm{off}}(M)|\prod_{x\in M}|u(x)|^2$
+since each multiset $M$ of size $4$ has at most $4! = 24$ ordered assignments
+(\texttt{[FS2]}). Bounding the sum by
+$\sum_{\zeta \neq 0}((|u|^2 * |u|^2)(\zeta))^2$, on $\mathcal{G}_{\mathrm{minor}}$
+we have
+$(|u|^2 * |u|^2)(\zeta) \le \|u\|_\infty^2 \frac{8}{\binom{h}{\lfloor h/2\rfloor}}(\frac{1+\delta}{1-\delta})^b(1+O_h(K^{-1/2}))$
+(summed against $\sum_\zeta (|u|^2 * |u|^2)(\zeta) \le 4\rho^2$, giving
+$O((e/2)^h e^{O(\sqrt{h\ln h})} N^{-1})$), while on $\mathcal{G}_{\mathrm{major}}$
+Cauchy--Schwarz gives $(|u|^2 * |u|^2)(\zeta) \le D(g_h) = O_h(N^{-1})$,
+contributing $\le |\mathcal{G}_{\mathrm{major}}| D(g_h)^2 = O_h(N^{-3/2})$;
+Chebyshev's inequality then gives $\mathbb{P}_\theta(L_{\mathrm{off}} \le \frac{1}{2}I_{\mathrm{off}}) = O_h(N^{-1})$.
+Part~(c) follows directly from $v * v = v + c_2$ and the stated exponent
+comparisons (\texttt{[FS3]}).
+\end{proof}
+
+\begin{theorem}[Unconditional Second-Shell $4^h$ Floor via Positive Laguerre--Christoffel Polynomials, Hypergraph-Matching Fourier Flatness of $Z_A^k$, and Low-$Z_A$ Spectral Polarization of $v * v$]
+\label{thm:second_shell_4h_hypergraph_flatness}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Unconditional all-$h \ge 3$ second-shell $4^h$ floor and mandatory $U^2$-dominance of $Z_A \approx 2h$.)}
+  Let $A \subset \Z/N\Z$ ($|A| = K$, $\binom{K}{h} = 2N$, $h \ge 3$) be
+  \emph{any} subset (for the moment floor below, no upper bound on $R_{h,A}$
+  is required), and set $Y_{\mathrm{ord}} := r_{h,A}/h! - K^h/(N h!)$ and
+  $v_{\mathrm{ord}}(\xi) := \widehat{Y_{\mathrm{ord}}}(\xi)/N = \frac{f_A(\xi)^h}{N h!}$
+  ($\xi \neq 0$). Then:
+  \begin{enumerate}
+  \item[\rm(i)] For every $h \ge 3$,
+    \[
+      \frac{\E_{\xi \neq 0}\bigl[Z_A(\xi)^{2h}\bigr]}{(h!)^2}
+      \;=\; \bigl(1 + O_h(K^{-1})\bigr)\frac{N}{4}\sum_{\xi \neq 0}|v_{\mathrm{ord}}(\xi)|^4
+      \;=\; \bigl(1 + O_h(K^{-1})\bigr)\frac{1}{4}\sum_{d \in \Z/N\Z} C_{Y_{\mathrm{ord}}}(d)^2
+      \;\ge\; \frac{10^{-10}}{h^{5/2}}\binom{2h}{h} - O_h(K^{-1})
+    \]
+    (with asymptotic prefactor $\frac{\pi}{\sqrt{2}\,e^8} \in [0.000745210,\,0.000745211]$
+    in place of $10^{-10}$ as $h \to \infty$; \texttt{[SS1]}). Moreover, for
+    every $3 \le h \le 23$, the exact rational degree-$(h-1)$ Hermite--Laguerre
+    remainder $H_{h-1}(z) := z^{2h} \bmod \Pi_{h-1}(z) \in \mathbb{Q}[z]$
+    ($\Pi_{h-1} := L_{h/2}^2$ for $h$ even, $z (L_{(h-1)/2}^{(1)})^2$ for $h$
+    odd) obeys $H_{h-1}(z) \le z^{2h}$ on $[0, \infty)$ and
+    $(-1)^s \int_0^\infty H_{h-1}(z) L_s(z) e^{-z}\,dz > 0$ for all
+    $0 \le s \le h - 1$ (\texttt{[SS2]}), yielding the sharper finite-$h$
+    floor $\E_{\xi \neq 0}[Z_A^{2h}]/(h!)^2 \ge b_h^h - O_h(K^{-1})$ which
+    strictly crosses the first-shell base $e$ unconditionally at $h = 11$
+    ($b_{11} \in [2.7737620,\,2.7737622] > e$,
+    $b_{14} \in [2.9990219,\,2.9990221]$,
+    $b_{16} \in [3.1053387,\,3.1053389]$,
+    $b_{23} \in [3.3442390,\,3.3442392]$).
+  \item[\rm(ii)] Under $1 \le R_{h,A} \le 4$, for every fixed $c \in (1, 2)$,
+    Lemma~\ref{lem:full_cd_cumulant} bounds the sub-second-shell region
+    $\{Z_A \le c h\}$ by
+    $\frac{1}{N}\sum_{Z_A \le c h} \frac{Z_A^{2h}}{(h!)^2} \le O(h)(c^2 e^{2-c})^h$
+    with $c^2 e^{2-c} < 4$ strictly ($e < 4$ at $c = 1$;
+    $\frac{9}{4}e^{1/2} < 3.71 < 4$ at $c = \frac{3}{2}$, \texttt{[SS2]}).
+    Consequently, for every $\varepsilon \in (0, 1)$ and all sufficiently
+    large $h$ (and already at $h = 11$ against the first shell $c = 1$), the
+    second-shell tail $\{Z_A(\xi) > (2 - \varepsilon)h\}$ is unconditionally
+    nonempty and carries $1 - O(h^4((2-\varepsilon)^2 e^\varepsilon / 4)^h)$
+    of $N\|Y_{\mathrm{ord}}\|_{U^2}^4 = \sum_d C_{Y_{\mathrm{ord}}}(d)^2$
+    while carrying at most $O((2/e)^h)$ of $\|Y_{\mathrm{ord}}\|_2^2$.
+  \end{enumerate}
+\item[\textup{(b)}] \emph{(Unconditional hypergraph-matching Fourier flatness of $Z_A^k$ for $1 \le k \le \lfloor h/4\rfloor$.)}
+  Let $h \ge 4$ and let $A \subset \Z/N\Z$ satisfy $R_{h,A} \le 4$.
+  \begin{enumerate}
+  \item[\rm(i)] Whenever $|A| = K \ge h + 4$, every $d \in (\Z/N\Z)\setminus\{0\}$
+    (for $N$ even or odd) obeys
+    \[
+      r_{A - A}(d) \;=\; |A \cap (A - d)| \;\le\; 9,
+      \qquad
+      |A - A| \;\ge\; \frac{K(K - 1)}{9} + 1,
+      \qquad
+      \max_{d \neq 0}\bigl|\widehat{\widetilde{Z}_A}(d)\bigr| \;\le\; \frac{9}{K} + \frac{K}{N}
+    \]
+    (\texttt{[SS3]}), where $\widetilde{Z}_A(\xi) := Z_A(\xi)\mathbf{1}_{\xi \neq 0}$.
+  \item[\rm(ii)] For every integer $1 \le k \le \lfloor h/4\rfloor$ and
+    $K \ge h + 4k$, greedy matching in the $(2k)$-uniform difference
+    hypergraph $\mathcal{H}_k(d)$ combined with Lemma~\ref{lem:hereditary_bp4}
+    ($R_{r,A} \le 4$ for $1 \le r \le k$) yields
+    $\max_{d \neq 0}|\widehat{\widetilde{Z}_A^k}(d)| = O_h(K^{-1})$.
+    Consequently, for every $r \ge 3$ and every $1 \le s \le \lfloor h/4\rfloor$,
+    all $r$-fold linear patterns of $Z_A^s$ are unconditionally
+    asymptotically exact:
+    \[
+      \frac{1}{N^{r-1}}\sum_{\substack{\xi_1+\dots+\xi_r = 0 \\ \xi_i \neq 0}} \prod_{i=1}^r Z_A(\xi_i)^s
+      \;=\; (s!)^r\bigl(1 + O_r(\sqrt{h}\,2^{-h})\bigr) + O_{h,r}(K^{-(r-2)}).
+    \]
+  \end{enumerate}
+\item[\textup{(c)}] \emph{(Low-$Z_A$ factorial annihilation and Laplace spectral polarization of $v * v$.)}
+  For any $T > 0$, let $\mathcal{B}_T := \{\zeta \neq 0 : Z_A(\zeta) \le T\}$
+  (which satisfies $|\mathcal{B}_T|/N \ge 1 - \frac{1}{T} - \frac{1}{N}$ for
+  every $T > 1$ by Markov on $\E_{\xi\neq 0}[Z_A] < 1$). On any $\{1, 4\}$
+  sumset ($R_{h,A} \in \{1, 4\}$, $v * v = v$ on $\zeta \neq 0$), every
+  $T > 0$ and every $0 \le k \le h - 1$ satisfy
+  \[
+    \sum_{\zeta \in \mathcal{B}_T} \bigl|(v * v)(\zeta)\bigr|^2
+    \;\le\; \frac{2\,k!\,T^{h-k}}{h!}\bigl(1 + O(\sqrt{h}\,2^{-h})\bigr) + O_h(K^{-1})
+  \]
+  (in particular $\le \frac{2}{h!} + O_h(K^{-1})$ on $\mathcal{B}_1$, versus
+  $8(1 - e^{-1}) \in [5.056964470628,\,5.056964470629]$ on Corner~2+;
+  \texttt{[SS4]}). Dually, for every $\alpha > 0$, choosing
+  $k = \lfloor h/(1+\alpha)\rfloor$ yields exponential Laplace annihilation
+  \[
+    \sum_{\zeta \neq 0} \bigl|(v * v)(\zeta)\bigr|^2 e^{-\alpha Z_A(\zeta)}
+    \;\le\; \frac{2\,k!}{h!}\left(\frac{h - k}{\alpha e}\right)^{h-k}\bigl(1 + O(\sqrt{h}\,2^{-h})\bigr) + O_h(K^{-1})
+    \;=\; O\!\bigl((1 + \alpha)^{-h}\bigr)
+  \]
+  (versus $\frac{8}{1+\alpha} + \frac{2}{(1+\alpha)^{h+1}}$ on Corner~2+),
+  and the pair-sum $Z_A$-centroid
+  $\overline{Z}_{v*v} := \sum_{\zeta\neq 0}|(v*v)(\zeta)|^2 Z_A(\zeta) / \sum_{\zeta\neq 0}|(v*v)(\zeta)|^2$
+  equals $h + 1 + O(h\varepsilon_h)$ on $\{1, 4\}$ versus $\frac{h}{5} + 1$
+  on Corner~2+ (\texttt{[SS4]}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a)(i), the exact Parseval chain
+$\sum_{d\in\Z/N\Z} C_{Y_{\mathrm{ord}}}(d)^2 = N\sum_{\xi\neq 0}|v_{\mathrm{ord}}(\xi)|^4 = \frac{K^{2h}}{N^2 (h!)^4}\E_{\xi\neq 0}[Z_A(\xi)^{2h}] = \frac{4}{(h!)^2}(1 + O_h(K^{-1}))\E_{\xi\neq 0}[Z_A(\xi)^{2h}]$
+follows from $K^h/(h!\,N) = 2(1 + O_h(K^{-1}))$. On $\Z/N\Z$, the
+disjoint-core decomposition of Lemma~\ref{lem:disjoint_core} holds for every
+$1 \le r \le h - 1$ (the $\xi = 0$ subtraction $K^r/N$ being $O_h(K^{-1})$
+and every disjoint-core count $v_j$ being a nonnegative integer divided by
+$K^j$), so every polynomial $P(z)$ of degree $\le h - 1$ with
+$P(z) \le z^{2h}$ on $[0, \infty)$ and
+$(-1)^s \int_0^\infty P(z) L_s(z) e^{-z}\,dz \ge 0$ ($0 \le s \le h - 1$)
+obeys $\E_{\xi\neq 0}[Z_A(\xi)^{2h}] \ge \int_0^\infty P(z) e^{-z}\,dz - O_h(K^{-1})$.
+
+For $3 \le h \le 23$, let $H_{h-1}(z) := z^{2h} \bmod \Pi_{h-1}(z) \in \mathbb{Q}[z]$.
+Then $z^{2h} - H_{h-1}(z)$ vanishes to order $2$ at every positive root of
+$L_{h/2}$ (for $h$ even) or at $0$ and to order $2$ at every positive root
+of $L_{(h-1)/2}^{(1)}$ (for $h$ odd); since $\frac{d^h}{dz^h}(z^{2h}) > 0$
+on $(0, \infty)$, Rolle's theorem yields $H_{h-1}(z) \le z^{2h}$ on
+$[0, \infty)$. Exact $\mathbb{Q}$-arithmetic in \texttt{[SS2]} certifies
+$(-1)^s \int_0^\infty H_{h-1}(z) L_s(z) e^{-z}\,dz > 0$ for all
+$0 \le s \le h - 1$ and $\int_0^\infty H_{h-1}(z) e^{-z}\,dz / (2h)! > 10^{-10}/h^{5/2}$
+for all $3 \le h \le 23$ (as well as the quoted bases $b_{11}, b_{14}, b_{16}, b_{23}$).
+
+For $h \ge 24$, set $p := \lfloor h/2 \rfloor \ge 12$, let
+$0 < x_1 < \dots < x_p$ be the $p$ simple roots of $L_p(z)$, and define the
+degree-$(2p-1) \le h - 1$ polynomial
+\[
+  \Psi_p(z)
+  \;:=\; (z - x_{p-1})\left(\frac{L_p(z)}{z - x_p}\right)^2
+  \;=\; L_p(z)\frac{L_p(z)}{z - x_p} + (x_p - x_{p-1})\left(\frac{L_p(z)}{z - x_p}\right)^2.
+\]
+By Christoffel--Darboux and $L_p(x_p) = 0$,
+$\frac{L_p(z)}{z - x_p} = -\frac{1}{p L_{p-1}(x_p)} K_{p-1}(z, x_p) = (-1)^p \sum_{j=0}^{p-1} c_j (-1)^j L_j(z)$
+with $c_j := \frac{(-1)^j L_j(x_p)}{p|L_{p-1}(x_p)|} > 0$ (as root interlacing
+puts $x_p$ strictly above every root of $L_j$ for $j < p$, and the leading
+coefficient of $L_j$ has sign $(-1)^j$). Substituting $(t, u) \mapsto (-t, -u)$
+into the triple-Laguerre generating function of Lemma~\ref{lem:full_cd_cumulant}
+gives
+$\sum_{j,k,s\ge 0}((-1)^{j+k+s}\int_0^\infty L_j L_k L_s e^{-z}\,dz) t^j u^k v^s = (1 - tu(1+2v) - v(t+u))^{-1}$,
+whose power-series coefficients are all nonnegative (\texttt{[SS1]}). Since
+$x_p - x_{p-1} > 0$, both terms of $\Psi_p$ expand as positive combinations
+of $(-1)^{j+k} L_j L_k$, proving $(-1)^s\int_0^\infty \Psi_p L_s e^{-z}\,dz \ge 0$
+for all $0 \le s \le 2p - 1$. By exact $p$-point Gauss--Laguerre quadrature,
+$\int_0^\infty \Psi_p(z) e^{-z}\,dz = w_p (x_p - x_{p-1}) L_p'(x_p)^2$.
+
+Next, $\Psi_p(z) \le 0 \le z^{2h}$ on $[0, x_{p-1}]$, while on $(x_{p-1}, \infty)$
+the ratio $f(z) := \Psi_p(z)/z^{2h} > 0$ obeys $f'(z)/f(z) = g(z)/z$ with
+$g(z) := \frac{z}{z-x_{p-1}} + 2\sum_{i=1}^{p-1}\frac{z}{z-x_i} - 2h$
+strictly decreasing from $+\infty$ to $2p - 1 - 2h < 0$, so $f$ has a unique
+maximum $z_* > x_{p-1}$. Putting $y(z) := L_p'(z)/L_p(z) = \sum_{i=1}^p (z-x_i)^{-1}$
+($z > x_p$), the Laguerre ODE $z L_p'' + (1-z)L_p' + p L_p = 0$ and
+$y'(z) < 0$ give $y(z)^2 - (1 - \frac{1}{z})y(z) + \frac{p}{z} > 0$. By
+Gershgorin on the Jacobi matrix $J_p$ ($a_n = 2n+1$, $b_n = n$),
+$x_p \le 4p - 2$. For $z \ge 4p + 3$, $(z-1)^2 - 4pz \ge 4(p+1) > 0$, and
+since $y(z) = \frac{p}{z} + \frac{p^2}{z^2} + O(z^{-3}) < \frac{p}{z} + \frac{p(p+1)}{z^2} + O(z^{-3}) = u_-(z)$
+as $z \to +\infty$, continuity keeps $y(z) < u_-(z)$ for all $z \ge 4p + 3$.
+At $z = 4p + 3$, $2z y(z) < 4p + 2 - 2\sqrt{p+1}$ and
+$\frac{z}{z-x_{p-1}} < \frac{2z}{z-x_p}$, so
+$g(4p+3) < 4p + 2 - 2\sqrt{p+1} - 2h \le 2 - 2\sqrt{p+1} < 0$ (\texttt{[SS1]}),
+forcing $z_* \in (x_{p-1}, 4p+3)$. By Cauchy--Schwarz on
+$\frac{L_p(z)}{(z-x_p)L_p'(x_p)} = w_p K_{p-1}(z, x_p)$ and the Hardy--Hille
+formula \cite{Szego1975} at $t = 1 - \frac{1}{p}$ with $I_0(u) \le e^u$ and
+$\frac{2\sqrt{t}}{1+\sqrt{t}} < 1$ (\texttt{[SS1]}),
+\[
+  \left(\frac{L_p(z)}{(z-x_p)L_p'(x_p)}\right)^2
+  \;\le\; w_p K_{p-1}(z, z)
+  \;\le\; w_p \left(\frac{p}{p-1}\right)^{p-1} \sum_{j=0}^\infty L_j(z)^2 t^j
+  \;\le\; e p\, w_p\, e^z.
+\]
+Thus $f(z_*) \le e p\, w_p L_p'(x_p)^2 \max_{z \in [x_{p-1}, 4p+3]} \frac{e^z}{z^{2h-1}}$.
+Since $z \mapsto z - (2h-1)\ln z$ is convex with minimum at $2h - 1$,
+$x_{p-1} < x_p \le 4p - 2 < 2h - 1$, and $(4p+3) - (2h-1) \le 4$, Taylor's
+bound $\delta - u\ln(1+\delta/u) \le \frac{\delta^2}{2u}$ gives
+$\max_{[x_{p-1}, 4p+3]} \frac{e^z}{z^{2h-1}} \le e^{8/(2h-1)} \frac{e^{x_{p-1}}}{x_{p-1}^{2h-1}}$.
+Cancelling $w_p L_p'(x_p)^2$ between $\int \Psi_p e^{-z}$ and $f(z_*)$ yields
+$\E_{\xi\neq 0}[Z_A^{2h}] \ge \frac{x_p - x_{p-1}}{e^{1 + 8/(2h-1)}\,p}\frac{x_{p-1}^{2h-1}}{e^{x_{p-1}}} - O_h(K^{-1})$.
+For $p \ge 12$, setting $m := \lfloor \sqrt{p/3}\rfloor \ge 2$ ($2m + 1 \le p$),
+the two unit block vectors $v^{(1)}$ on $\{p-m,\dots,p-1\}$ and $v^{(2)}$ on
+$\{p-2m-1,\dots,p-m-2\}$ satisfy $v^{(1)} \perp v^{(2)}$ and
+$v^{(1)T} J_p v^{(2)} = 0$, with minimum Rayleigh quotient
+$\frac{(2m-1)(2p-3m-2)}{m} = 4p - 4\sqrt{3p} - 1 - \frac{6(m-\sqrt{p/3})^2 - 2}{m} > 4p - 4\sqrt{3p} - 3 =: x_0$
+(\texttt{[SS1]}), so Courant--Fischer gives $x_{p-1} > x_0$. Moreover,
+$x_0 > p + 1$ for $p \ge 12$, so $u(z) := z^{1/2}e^{-z/2}L_p(z)$ solves
+$u'' + q(z) u = 0$ with $q(z) = \frac{p+1/2}{z} - \frac{1}{4} + \frac{1}{4z^2} < \frac{508}{676} < 1$
+on $[x_{p-1}, x_p]$, whence Sturm comparison gives $x_p - x_{p-1} > \pi$
+(\texttt{[SS1]}). Using $\Delta := (2h-1) - x_0 \le 2\sqrt{6h} + 4$,
+$\ln(1 - t) \ge -t - \frac{t^2}{2(1-t)}$, $(1 - \frac{1}{2h})^{2h-1} > e^{-1}$,
+and $(2h)! \le e\sqrt{2h}(2h/e)^{2h}$ yields
+$\E_{\xi\neq 0}[Z_A^{2h}]/(2h)! \ge \frac{\pi}{\sqrt{2}\,e^{102/47}\,h^{5/2}}\exp(-\frac{\Delta^2}{2 x_0}) - O_h(K^{-1}) \ge \frac{10^{-10}}{h^{5/2}} - O_h(K^{-1})$
+for all $h \ge 24$, with $\Delta^2/(2x_0)$ strictly decreasing to $6$
+(\texttt{[SS1]}).
+
+For~(a)(ii), on $\{Z_A \le c h\}$ ($1 < c < 2$), $K_m(z) = e^{z + O(\ln h)}$
+($m = \lfloor h/2\rfloor$) and monotonicity of $z^{2h} e^{-z}$ on $[0, 2h]$
+give $\sup_{0 \le z \le ch} \frac{z^{2h}}{(h!)^2 K_m(z)} \le O(1)(c^2 e^{2-c})^h$,
+so Lemma~\ref{lem:full_cd_cumulant} ($\E[K_m(Z_A)] = O(h)$) bounds
+$\frac{1}{N}\sum_{Z_A \le ch}\frac{Z_A^{2h}}{(h!)^2} \le O(h)(c^2 e^{2-c})^h$.
+Comparing with~(a)(i) (and with $b_{11} > e$ at $h = 11$) proves $U^2$-dominance
+of $\{Z_A > (2-\varepsilon)h\}$, while Theorem~\ref{thm:laguerre_excision}
+caps its $L^2$-mass at $O((2/e)^h)$.
+
+For~(b)(i), the directed graph $G_d$ on vertex set $A$ with edges $b \to a$
+for $a - b = d$ has in-degree and out-degree $\le 1$, so it is a disjoint
+union of directed paths $P_m$ and cycles $C_m$ ($m \ge 2$), each with
+edge-to-matching ratio $\le 3$ (attained only at $C_3$, \texttt{[SS3]}). If
+$r_{A-A}(d) = |E(G_d)| \ge 10$, then $G_d$ has a matching of $4$
+vertex-disjoint edges $(b_i, a_i)$ ($i = 1,\dots,4$); padding with $h - 4$
+elements $C \subset A \setminus \{a_1,\dots,a_4,b_1,\dots,b_4\}$ produces
+$\binom{4}{2} = 6 > 4$ pairwise distinct $h$-subsets
+$(\{a_1,\dots,a_4\}\setminus\{a_i,a_j\}) \cup \{b_i,b_j\} \cup C$ all summing
+to $a_1+a_2+a_3+a_4+\Sigma(C) - 2d$, contradicting $R_{h,A} \le 4$. Thus
+$r_{A-A}(d) \le 9$, yielding $|A - A| \ge K(K-1)/9 + 1$ and
+$|\widehat{\widetilde{Z}_A}(d)| = |r_{A-A}(d)/K - K/N| \le 9/K + K/N$.
+For~(b)(ii), stripping shared elements from $(a_1,\dots,a_k,b_1,\dots,b_k) \in A^{2k}$
+with $\sum a_i - \sum b_i = d \neq 0$ leaves disjoint multisets $P', Q'$ of
+size $r \in \{1,\dots,k\}$ with $\Sigma(P') - \Sigma(Q') = d$. If $P'$ or
+$Q'$ has a repeated coordinate, fixing the repeated element and $r - 2$
+other coordinates leaves $\le 4 r!$ choices for the opposite side by
+Lemma~\ref{lem:hereditary_bp4}, contributing $O_h(K^{r-1})$ ($O_h(K^{k-1})$
+after multiplying by $K^{k-r}$). For distinct disjoint $r$-subsets
+$(P', Q')$ forming the $(2r)$-uniform hypergraph $\mathcal{H}_r(d)$, each
+edge intersects at most $2r \cdot 2 \cdot \binom{K}{r-1} \cdot 4 = 16r\binom{K}{r-1}$
+other edges (by Lemma~\ref{lem:hereditary_bp4}). If $|\mathcal{H}_r(d)| > 48r\binom{K}{r-1}$,
+greedy selection gives $4$ vertex-disjoint edges $(P_\ell, Q_\ell)$, which
+(since $4r \le 4k \le h$ and $K \ge h + 4k$) pad by $h - 4r$ elements to
+yield $\binom{4}{2} = 6 > 4$ distinct $h$-subsets of identical sum,
+contradicting $R_{h,A} \le 4$. Hence $\widehat{Z_A^k}(d) = O_h(K^{-1})$ and
+$|\widehat{\widetilde{Z}_A^k}(d)| \le \widehat{Z_A^k}(d) + K^k/N = O_h(K^{-1})$.
+Parseval then gives
+$\frac{1}{N^{r-1}}\sum_{\xi_1+\dots+\xi_r=0,\;\xi_i\neq 0}\prod Z_A(\xi_i)^s = \sum_{d\in\Z/N\Z} \widehat{\widetilde{Z}_A^s}(d)^r = (\E[\widetilde{Z}_A^s])^r + O_h(K^{-(r-2)})\E[\widetilde{Z}_A^{2s}]$
+(using $2s \le h/2 < h$), proving the $r$-fold pattern law.
+
+For~(c), on $\mathcal{B}_T$, $Z_A^h \le T^{h-k} Z_A^k$, so
+$\sum_{\mathcal{B}_T} |v(\zeta)|^2 \le \frac{2 T^{h-k}}{h!}\E[Z_A^k] + O_h(K^{-1})$;
+for the Laplace weight, $z^h e^{-\alpha z} \le (\frac{h-k}{\alpha e})^{h-k} z^k$
+for all $z \ge 0$ gives the stated upper bound, while Corner~2+ decomposes
+$v*v = v + c_2$ with white-noise $c_2$ of energy $8$ (\texttt{[SS4]}).
+\end{proof}
+
+\begin{theorem}[Exact Disjoint-Pair Fourier Representation of $c_2 = v * v - v$, Diagonal $1/h$ Split, Inclusion--Exclusion Breakdown of $C_{(1,1,1,1)} < 0$, and Size-Biased Difference Obstruction]
+\label{thm:disjoint_pair_fourier_c1111_duality}
+Let $A \subset \Z/N\Z$ be any $B_{h-1}[1]$ subset ($|A| = K \ge 2h$,
+$\binom{K}{h} = 2N$, $h \ge 3$) with $R_{h,A} \le M$ ($M \ge 4$) and
+$(M_1, M_2, M_3) = (2, 6, 22)$ for $R := R_{h,A}^{\mathrm{dist}}$. Set
+$Y := R - 2$, $v := \widehat{Y}/N$, $C_2(R) := R(R-1) - 4R + 4 = Y^2 - Y - 2$,
+$c_2(\zeta) := \widehat{C_2(R)}(\zeta)/N = (v*v)(\zeta) - v(\zeta)$
+($\zeta \neq 0$), and $R_h^{\mathrm{pair}}(n) := \binom{R(n)}{2}$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact $1/h$ diagonal split and nonzero-mode disjoint-pair Fourier formula for $c_2$.)}
+  Writing $Y = \frac{1}{h}\sum_{a\in A}\mathring{X}_a$
+  ($X_a(n) = R_{h-1, A\setminus\{a\}}^{\mathrm{dist}}(n - a) \in \{0, 1\}$,
+  $\mu = \frac{2h}{K}$), the diagonal ($a_1 = a_2$) and off-diagonal
+  ($a_1 \neq a_2$) parts of $Y^2$ obey
+  $P_{\mathrm{off}} := \frac{1}{h^2}\sum_{a_1 \neq a_2}\mathring{X}_{a_1}\mathring{X}_{a_2} = Y^2 - \frac{1}{h}Y - \frac{2}{h} + O_{h,M}(K^{-1})$
+  in $L^2$, with
+  $\operatorname{Var}(P_{\mathrm{off}}) = 2\bigl(\frac{h-1}{h}\bigr)^2 + \|c_2\|_2^2 + O_{h,M}(K^{-1})$
+  (splitting $(v*v)(\zeta)$ into $\frac{1}{h}v(\zeta)$ diagonal and
+  $\frac{h-1}{h}v(\zeta) + c_2(\zeta)$ off-diagonal; \texttt{[DP1]}).
+  Moreover, because $B_{h-1}[1]$ forces every pair of distinct $h$-subsets
+  $M_1, M_2 \in \binom{A}{h}$ with $\Sigma(M_1) = \Sigma(M_2)$ to be
+  strictly disjoint ($M_1 \cap M_2 = \emptyset$), for every $\zeta \neq 0$
+  one has the exact disjoint-pair Fourier representation
+  \[
+    c_2(\zeta)
+    \;=\; \frac{2}{N}\widehat{R_h^{\mathrm{pair}}}(\zeta) - 4v(\zeta)
+    \;=\; \frac{1}{N^2}\sum_{\substack{\xi_1 + \xi_2 = \zeta \\ \xi_1, \xi_2 \neq 0}}
+          \sum_{\substack{M_1, M_2 \in \binom{A}{h} \\ M_1 \cap M_2 = \emptyset}}
+          e\!\left(-\frac{\xi_1\Sigma(M_1) + \xi_2\Sigma(M_2)}{N}\right)
+          - \frac{4h^2 + O_h(K^{-1})}{K}\,v(\zeta).
+  \]
+\item[\textup{(b)}] \emph{(Inclusion--exclusion breakdown of $C_{(1,1,1,1)} < 0$ and size-biased difference-set obstruction.)}
+  Expanding the all-distinct $4$-tuple shift correlation
+  $C_{(1,1,1,1)}(A) = \frac{1}{h^4}\sum^{\neq}_{a_1,a_2,a_3,a_4 \in A}\E_n[\prod_{j=1}^4 (X_{a_j} - \mu)]$
+  in powers of $\mu = \frac{2h}{K}$ gives
+  $C_{(1,1,1,1)}(A) = \sum_{j=0}^4 T_j(A) + O_{h,M}(K^{-1})$, where
+  $T_0 = 16$, $T_1 = -64$, $T_2 = 144 - \frac{48}{h}$,
+  $T_3 = -176 + \frac{144}{h} - \frac{32}{h^2}$, and the nonnegative $4$-th
+  order term
+  \[
+    T_4(A) \;:=\; \frac{1}{h^4}\sum_{\substack{a_1,a_2,a_3,a_4 \in A \\ \text{all distinct}}} \E_n[X_{a_1}X_{a_2}X_{a_3}X_{a_4}]
+    \;=\; \E[R^4] - \frac{132}{h} + \frac{66}{h^2} - \frac{12}{h^3} + O_{h,M}(K^{-1}) \;\ge\; 0
+  \]
+  satisfies
+  \[
+    C_{(1,1,1,1)}(A) \;=\; T_4(A) - \left(80 - \frac{96}{h} + \frac{32}{h^2}\right) + O_{h,M}(K^{-1}),
+    \qquad
+    \|c_2\|_2^2 \;=\; T_4(A) - \left(86 - \frac{132}{h} + \frac{66}{h^2} - \frac{12}{h^3}\right) + O_{h,M}(K^{-1})
+  \]
+  (\texttt{[DP2]}). In particular, on $\{1, 4\}$, $T_4$ remains strictly
+  positive ($\frac{440}{9}$ at $h = 3$, $\frac{911}{16}$ at $h = 4$) and
+  $C_{(1,1,1,1)}$ returns strictly positive already at $h = 5$
+  ($+\frac{8}{125}$). Finally, for any polynomial $F(R)$, the exact $1$-swap
+  shared-representation contribution to
+  $\frac{1}{K}\sum_{a \neq b \in A}\operatorname{Cov}(F(R(n)), Y(n+a-b))$
+  equals $2h(1 - \frac{h}{K})(\frac{1}{2}\E[R F(R)] - \E[F(R)])$, which
+  vanishes identically for $F = C_2(R)$ (both on $\{1, 4\}$ and in the
+  Corner~2+ benchmark, versus $3$ vs.\ $7$ for $F = Y^3$; \texttt{[DP2]}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), since $X_a \in \{0, 1\}$ and $\sum_{a\in A} X_a = h R$, we have
+$\sum_{a\in A} \mathring{X}_a^2 = h R(1 - 2\mu) + K\mu^2 = h(Y + 2) + O_{h,M}(K^{-1})$,
+whence $P_{\mathrm{off}} = Y^2 - \frac{1}{h}Y - \frac{2}{h} + O_{h,M}(K^{-1})$,
+$P_{\mathrm{off}} - \E[P_{\mathrm{off}}] = \frac{h-1}{h}Y + C_2(R) + O_{h,M}(K^{-1})$,
+and orthogonality $\E[Y C_2(R)] = \E[Y^3 - Y^2 - 2Y] = 2 - 2 = 0$ gives
+$\operatorname{Var}(P_{\mathrm{off}}) = 2(\frac{h-1}{h})^2 + \|c_2\|_2^2 + O_{h,M}(K^{-1})$
+(\texttt{[DP1]}). If distinct $M_1, M_2 \in \binom{A}{h}$ shared a nonempty
+subset $S$ of size $j \in \{1, \dots, h-1\}$ with $\Sigma(M_1) = \Sigma(M_2)$,
+then $M_1 \setminus S$ and $M_2 \setminus S$ would be distinct $(h-j)$-subsets
+of equal sum; padding by $h - 1 - (h - j) = j - 1$ elements of
+$A \setminus (M_1 \cup M_2)$ (possible since $K \ge 2h$) contradicts
+$B_{h-1}[1]$. Hence
+$2\widehat{R_h^{\mathrm{pair}}}(\zeta) = \frac{1}{N}\sum_{\xi_1+\xi_2=\zeta}\sum_{M_1\cap M_2=\emptyset} e(-(\xi_1\Sigma(M_1)+\xi_2\Sigma(M_2))/N)$.
+The boundary terms $\xi_1 = 0$ and $\xi_2 = 0$ each equal
+$\frac{1}{N}\binom{K-h}{h}\widehat{R}(\zeta) = (2 - \frac{2h^2 + O_h(K^{-1})}{K})\widehat{R}(\zeta)$
+(using $\binom{K-h}{h}/\binom{K}{h} = 1 - \frac{h^2}{K} + O_h(K^{-2})$ and
+$\binom{K}{h} = 2N$). Dividing by $N$ and subtracting $4 v(\zeta)$ yields
+the exact formula for $c_2(\zeta)$.
+
+For~(b), since $\sum_{a\in A} X_a = h R \in [0, h M]$, for each
+$j \in \{0, 1, 2, 3, 4\}$ we have
+$\sum^{\neq}_{a_1,\dots,a_j} X_{a_1}\cdots X_{a_j} = (h R)^{\underline{j}}$
+identically, and multiplying by
+$\frac{(-1)^{4-j}}{h^4}\binom{4}{j}\mu^{4-j}(K - j)^{\underline{4-j}} = (-1)^{4-j}\binom{4}{j} 2^{4-j} h^{-j}(1 + O_h(K^{-1}))$
+against $(M_1, M_2, M_3) = (2, 6, 22)$ yields $T_0, \dots, T_4$ and both
+identities (\texttt{[DP2]}). Finally, for $a \neq b \in A$, the shared
+representation indicator $W_{a,b}(n) := \#\{M \in \binom{A}{h} : b \in M,\, a \notin M,\, \Sigma(M) = n\}$
+sums over $a \neq b \in A$ to $h(K - h) R(n)$ identically, giving shared
+covariance contribution
+$\frac{1}{K}\sum_{a\neq b}(\E[F(R)W_{a,b}] - \E[F(R)]\E[W_{a,b}]) = 2h(1 - \frac{h}{K})(\frac{1}{2}\E[R F(R)] - \E[F(R)])$,
+which vanishes for $F = C_2(R)$ because
+$\E[R C_2(R)] = M_3 - 5 M_2 + 4 M_1 = 22 - 30 + 8 = 0$ (\texttt{[DP2]}).
 \end{proof}
 
 \begin{proposition}[Sign-Modulation Bases, Exact Dyadic Dirichlet Profile, Multi-Radius Gram Permanent, and $1$-Swap Glauber Drift]
@@ -7633,6 +8181,16 @@ J. Funct. Anal. \textbf{37} (1980), no.~2, 218--234.
 L.~H.~Y.~Chen, L.~Goldstein, and Q.-M.~Shao,
 \emph{Normal Approximation by Stein's Method},
 Probability and Its Applications, Springer, Berlin, 2011.
+
+\bibitem{Chang2002}
+M.-C.~Chang,
+\emph{A polynomial bound in Freiman's theorem},
+Duke Math. J. \textbf{113} (2002), no.~3, 399--419.
+
+\bibitem{Szego1975}
+G.~Szeg\H{o},
+\emph{Orthogonal Polynomials},
+4th ed., Amer. Math. Soc. Colloq. Publ. \textbf{23}, Providence, RI, 1975.
 
 \end{thebibliography}
 
