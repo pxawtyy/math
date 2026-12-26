@@ -79,8 +79,14 @@ $c(1-r^2)^{-\alpha} \le \|G_r\|_2^2 \le \Lambda_0 c(1-r^2)^{-\alpha}$ obeys
 $\limsup_{r\to 1^-} \|G_r\|_6^6\|G_r\|_2^2/(\|G_r\|_4^4)^2 \ge 1 + \varepsilon(\alpha,\Lambda_0)$,
 yielding an unconditional break of $c_3 > 2/3$ in $h = 3$ together with
 zero-compactness effective bounds certified in $30$-digit \texttt{mpmath.iv}
-(\texttt{verify\_r624\_effective.py}). The algebraic core is formalized in
-Lean~4 (\texttt{PolarExcision.lean}).
+(\texttt{verify\_r624\_effective.py}). We also record exact symbolic
+Laguerre--Stieltjes--Hankel and Rodrigues identities for $Q_h$ ($3\le h\le12$),
+sharpen the certified effective $h = 3$ constant to
+$\varepsilon_{\mathrm{eff}}(1/3) \ge 2.90244\times10^{-5}$ in
+\texttt{verify\_paper7\_bergman\_allh.py}, and document an explicit
+singular-inner-factor obstruction showing why the compactness argument does
+not naively extend to all orders $h \ge 4$. The algebraic core of polar
+excision is formalized in Lean~4 (\texttt{PolarExcision.lean}).
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 30H10, 42A05}
@@ -201,6 +207,11 @@ $p_{2,3} \le$ & Laguerre $B_h$ ($C^h$) & Green (2001) \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\noindent For $h=3$, the barrier $c_3=2/3$ is broken unconditionally in
+Theorem~\ref{thm:XIII}(2) and quantitatively in
+Proposition~\ref{prop:qh_algebra_and_h3_sharp}(2); no analogous all-order
+break is claimed for $h\ge4$ (see Remark~\ref{rem:allh_singular_inner_barrier}).
 
 \begin{theorem}[Irrational Extension on $\R/\Z$ and Elimination of Bohr Bases]\label{thm:bohr}
 Both the unified major-arc variance bound in order $h = 2$~\cite[Theorem~2.1(2)]{Paper6}
@@ -373,6 +384,95 @@ giving $\mathrm{GAP}_2(\varepsilon_{\mathrm{long}} = 1) \ge 7.29663\times 10^{-5
 \end{itemize}
 \end{enumerate}
 \end{theorem}
+
+\begin{proposition}[Laguerre algebra and sharpened effective $h=3$ break]\label{prop:qh_algebra_and_h3_sharp}
+Let $h\ge 3$ and let $Q_h(z) = z^h+\sum_{m=0}^{h-1}a_m z^m$ be the monic
+nonnegative Laguerre polynomial of Theorem~\ref{thm:laguerre}.
+\begin{enumerate}
+\item \emph{(Exact Laguerre--Stieltjes--Hankel and Rodrigues algebra.)}
+The polynomial $Q_h$ has the exact square form
+\[
+Q_h(z)=\begin{cases}
+(m!)^2 L_m(z)^2, & h=2m,\\
+(m!)^2 z L_m^{(1)}(z)^2, & h=2m+1,
+\end{cases}
+\]
+is monic and nonnegative on $[0,\infty)$, and its finite real zero set
+consists of the simple zero $0$ (when $h$ is odd) together with the positive
+zeros of $L_m$ (even $h$) or $L_m^{(1)}$ (odd $h$), all of which are simple
+for the Laguerre factor; for $3\le h\le12$ rational isolating intervals for
+all roots of the Laguerre factor lie in $(0,\infty)$. All collision weights
+$c_{h,j}=h!\,\gamma_{h,j}$ satisfy $c_{h,j}>0$ ($0\le j\le h-1$), the
+Rodrigues identities
+\[
+c_{h,j}=h!\binom{h}{j}-(-1)^j I(h,j),
+\qquad
+I(h,j):=\int_0^\infty Q_h(z)L_j(z)e^{-z}\,dz,
+\]
+hold for $0\le j\le h-1$, and
+$\gamma_{h,0}=c_h=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$. Moreover, the
+symmetric-difference moment identity
+\begin{equation}\label{eq:Qh-identity}
+\E[Q_h(Z)]=\E[Z^h]-\sum_{j=0}^{h-1}c_{h,j}u_j
+\end{equation}
+holds identically in the collision variables $u_j$ (with $u_0=1$, $u_1=0$).
+All of these identities are certified symbolically over $\Z$ and $\Q$ in
+SymPy for $3\le h\le12$, and the moment identity for $3\le h\le8$, by
+\texttt{Erdos28/certificates/paper7/verify\_paper7\_bergman\_allh.py}.
+\item \emph{(Sharpened effective $h=3$ break of the Laguerre barrier.)}
+Re-optimizing the finite Poisson--Cauchy and quantitative Poisson--Jensen
+inequalities of Theorem~\ref{thm:XIII}(3) in the regime $\alpha=1/3$ at
+$\kappa=1.00002$ yields, in $30$-digit interval arithmetic (\texttt{mpmath.iv})
+certified by the same script,
+\[
+\varepsilon_{\mathrm{eff}}(1/3)\ge 2.90244\times10^{-5},
+\qquad
+c_3\ge \frac23+1.93496\times10^{-5},
+\]
+with self-consistency
+$\sqrt{1+\frac32\eta_3}\le 1.00001452<1.00002=\kappa$. This improves the
+certified $h=3$ constants of Theorem~\ref{thm:XIII}(3) (namely
+$\varepsilon_{\mathrm{eff}}(1/3)\ge 2.64416\times10^{-5}$ and
+$c_3\ge \frac23+1.76277\times10^{-5}$) by $+9.77\%$ in the certified margin.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Singular-inner and local-arc barrier to all-order compactness rigidity]\label{rem:allh_singular_inner_barrier}
+The compactness and inner--outer route of Theorem~\ref{thm:XIII}(1) does not
+naively extend to a multi-valued boundary condition such as
+$Q_h(Z_{G,r})\to0$ for general $Q_h$ ($h\ge4$). First, the rescaling argument
+only produces a one-sided long-interval $L^2$ upper bound: on
+$\mathbb H_-=\{\Re z<0\}$ the function
+\[
+S(z):=e^{cz}\qquad(c>0)
+\]
+is holomorphic and inner, with $|S(iy)|=1$ for every $y\in\R$, yet satisfies
+\[
+\limsup_{T\to\infty}\frac1{2T}\int_{-T}^T |S(x+iy)|^2\,dy
+=e^{2cx}\le C_\alpha(1+|x|)^{-\alpha}\qquad(x\to-\infty)
+\]
+for every $\alpha>0$ (with
+$C_\alpha:=\sup_{x\le0}e^{2cx}(1+|x|)^\alpha<\infty$). Thus one-sided
+polynomial decay cannot rule out a nontrivial singular inner factor; a
+genuine two-sided lower bound or an a priori growth/normalization control on
+the inner factor would be required. Second, the global convergence
+$\E[P(Z_{G_n,r_n})]\to0$ does not identify the boundary trace of a rescaled
+limit $\mathcal F_n(z)=M_n^{-1/2}G_n(r_ne^{i\theta_n}e^{(1-r_n)z})$ on
+$\Re z=0$: a boundary point $iy$ corresponds to an original arc of width
+$2T(1-r_n)$ around $\theta_n$, and dividing a global $L^1$ bound by this
+width loses a factor $(1-r_n)^{-1}$ that is not controlled. Third, even with
+a finite-valued boundary modulus, $|B(x)|\to1$ as $x\to-\infty$ for a
+Blaschke product $B$ fails if its zeros accumulate at $\infty$, and
+finite-window lower averages at scales $T_j\asymp|x_j|/4$ are not contradicted
+by a long-interval $\limsup_{T\to\infty}$ bound evaluated at fixed $x_j$
+(quantifier mismatch). Closing these gaps for general $Q_h$ would require
+either an explicit joint Hardy--Littlewood maximal scale selector furnishing
+uniform local arc $L^1$ bounds on compact subsets of $\mathbb H_-$ together
+with a genuine two-sided lower bound ruling out $e^{cz}$ and infinite
+Blaschke zeros, or a finite-radius effective inequality in the style of
+Theorem~\ref{thm:XIII}(3) proved directly for each $Q_h$; we do not claim such
+a result here.
+\end{remark}
 
 %======================================================================
 \section{Proofs}
@@ -680,12 +780,73 @@ three displayed effective constants $\varepsilon_{\mathrm{eff}}(1/3)$,
 $\varepsilon_{\mathrm{eff}}(1/2)$, and $\varepsilon_{\mathrm{eff}}(1)$.
 \end{proof}
 
+\subsection{Proof of Proposition~\ref{prop:qh_algebra_and_h3_sharp}}
+
+\begin{proof}
+(1) The square form is the definition of $Q_h$; its monicity and
+nonnegativity on $[0,\infty)$ follow immediately from the leading
+coefficients of $L_m$ and $L_m^{(1)}$ and the factor $z\ge0$ for odd $h$.
+The zeros of the Laguerre factors are simple and strictly positive
+(classically, and certified via rational isolating intervals for
+$3\le h\le12$ in
+\texttt{Erdos28/certificates/paper7/verify\_paper7\_bergman\_allh.py}),
+with an additional simple zero at $0$ for $Q_h$ when $h$ is odd. The
+Rodrigues identities and the positivity $c_{h,j}>0$ were proved in Step~3 of
+Theorem~\ref{thm:laguerre} via the positive Laguerre sums, together with
+$\gamma_{h,0}=c_h$. The moment identity~\eqref{eq:Qh-identity} follows by
+expanding $Q_h(z)=z^h+\sum_{m=0}^{h-1}a_m z^m$ and substituting the
+symmetric-difference identity~\eqref{eq:symdiff}. The same script verifies
+all these identities exactly in SymPy over $\Z$ and $\Q$ for $3\le h\le12$
+(and the moment identity for $3\le h\le8$).
+
+(2) Theorem~\ref{thm:XIII}(3) bounds the finite Poisson--Cauchy and
+quantitative Poisson--Jensen inequalities obtained on discs
+$D(0,\rho)\subset\mathbb H_-$ under regular growth and local kurtosis
+stability with constant $\kappa$. Using the same proved inequalities with
+the rational parameters
+\[
+\begin{gathered}
+\alpha=\frac13,\quad
+\kappa=\frac{100002}{100000},\quad
+\rho=\frac{619}{1000},\quad
+R=\frac{992}{1000},\quad
+b=\frac{276}{1000},\\
+g_{\mathrm{hi}}=\frac{809}{1000},\quad
+p_1=\frac{278}{1000},\quad
+p_3=\frac{391}{1000},\quad
+p_4=\frac{290}{1000},
+\end{gathered}
+\]
+enclosed as exact rationals in $30$-digit \texttt{mpmath.iv}, the script
+\texttt{verify\_paper7\_bergman\_allh.py} certifies
+\[
+\delta_A\ge 2.9024432\times10^{-5},\qquad
+\delta_B\ge 2.9085483\times10^{-5},\qquad
+\delta_E\ge 5.1226503\times10^{-5},
+\]
+whence
+$\varepsilon_{\mathrm{eff}}(1/3)\ge\min\{\delta_A,\delta_B,\delta_E\}
+\ge 2.90244\times10^{-5}$. With
+$\eta_3=\frac23\varepsilon_{\mathrm{eff}}(1/3)$ this gives
+$c_3\ge\frac23+1.93496\times10^{-5}$ and the certified self-consistency
+\[
+\sqrt{1+\tfrac32\eta_3}\le 1.00001452<1.00002=\kappa.
+\]
+\end{proof}
+
 \subsection{Lean~4 Formalization and Verification Artifacts}
 The algebraic core of Theorem~\ref{thm:laguerre} and its rational/real
 thresholds are formally verified with zero \texttt{sorry} and zero
 \texttt{native\_decide} in the Lean~4 module \texttt{Erdos28/PolarExcision.lean}.
 The effective bounds of Theorem~\ref{thm:XIII}(3) are independently audited in
 $30$-digit \texttt{mpmath.iv} by \texttt{Erdos28/certificates/paper7/verify\_r624\_effective.py}.
+The algebraic identities of Proposition~\ref{prop:qh_algebra_and_h3_sharp}(1)
+(exact square form, monicity and nonnegativity of $Q_h$, root location, and
+positivity of $c_{h,j}$ for $3\le h\le12$, together with the moment identity
+for $3\le h\le8$) and the sharpened $h=3$ constant of
+Proposition~\ref{prop:qh_algebra_and_h3_sharp}(2) are certified, with an AST
+zero-\texttt{float} audit, in
+\texttt{Erdos28/certificates/paper7/verify\_paper7\_bergman\_allh.py}.
 
 %======================================================================
 \section*{AI Declaration}

@@ -6,7 +6,7 @@
   - Theorem B (thm:ordered_exp_lower): First deterministic exponential lower bounds on
     m_0'(h) for cyclic groups (m_{0,cyc}'(h) > (9/16) * 2^h for all h >= 2, liminf >= 2
     via Jacobi-Anger transfer bound on Z/(8^d * 3^r)Z) and general finite abelian groups
-    (liminf >= 27^{1/4} > 2.2795 and >= 78^{1/5} > 2.3901 via modular postage-stamp
+    (liminf >= 27^{1/4} > 2.2795 and >= 80^{1/5} > 2.4022488 via modular postage-stamp
     product bases).
   - Theorem C (thm:freegroup_sharpened_base): Exact Burnside fixed-point generative model,
     alternating-series MGF lemma, universal unordered single-exponential law m_0(h) <= 25^h
@@ -20,7 +20,7 @@ Suites:
   [OB1] Exact all-multiset ordered identity & ordered-unordered SOS collapse
   [OB2] Ordered Free-Group Parseval thresholds m_0'(3) <= 138,246 & m_0'(4) <= 2,543,081
   [OB3] Cyclic group exponential lower bound m_{0,cyc}'(h) > (9/16) * 2^h (all h >= 2)
-  [OB4] Abelian product lower bounds 27^{1/4} > 2.2795 and 78^{1/5} > 2.3901
+  [OB4] Abelian product lower bounds 27^{1/4} > 2.2795 and 80^{1/5} > 2.4022488
   [OB5] Exact Burnside generative model, GF Chernoff identity, & alternating-series MGF
   [OB6] Finite-h MLR expectation certification for all 13 <= h <= 159 (all m_0(h) < 25^h)
   [OB7] Analytical tail h >= 160 at k = 8h (all m_0(h) < 23.10^h < 25^h)
@@ -426,7 +426,7 @@ def check_ob4_abelian_product_lower():
         return ratio, base
 
     r27, b27 = certify_product_G0(27, 4, [1, 5, 8], 31, 20, "0.84242", "2.279507")
-    r78, b78 = certify_product_G0(78, 5, [1, 24, 31, 59], 7, 5, "0.99280", "2.390115")
+    r80, b80 = certify_product_G0(80, 5, [20, 45, 57, 73], 7, 5, "0.962", "2.4022488")
     # Also verify exact integer coverage [0..26] for {0, 1, 5, 8} (h0 = 4)
     reach27 = {0}
     for _ in range(4):
@@ -435,7 +435,7 @@ def check_ob4_abelian_product_lower():
 
     print(
         f"[OB4] PASS (Z/27Z: base>{str(b27.a)[:12]}, ratio<{str(r27.b)[:12]}; "
-        f"Z/78Z: base>{str(b78.a)[:12]}, ratio<{str(r78.b)[:12]}, "
+        f"Z/80Z: base>{str(b80.a)[:12]}, ratio<{str(r80.b)[:12]}, "
         f"{time.perf_counter() - t0:.2f}s)"
     )
 

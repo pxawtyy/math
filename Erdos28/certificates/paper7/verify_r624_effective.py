@@ -4,9 +4,14 @@ Rigorous interval-arithmetic (mpmath.iv, 30 dps) verification of Theorem XIII-C:
 Explicit quantitative lower bounds on limsup_{r -> 1^-} (R_{624}(G_r) - 1)
 via Poisson-Cauchy + quantitative Poisson-Jensen in the hyperbolic disk D(0, rho).
 """
+import mpmath as mp
 from mpmath import iv
 
 iv.dps = 30
+
+
+def fmt_mp(val, n: int = 8) -> str:
+    return mp.nstr(val, n)
 
 
 def r_iv(num: int, den: int) -> iv.mpf:
@@ -76,13 +81,13 @@ def certify_regime(name, alpha, kappa, rho, R, b, g_hi, p1, p3, p4, target_eps):
     delta_A = (p4 / kappa) * ((r_b / rho) ** 2) * m2
 
     eps_lo = min(delta_A.a, delta_B.a, delta_E.a)
-    assert eps_lo >= target_eps.b, f"{name}: eps_lo={float(eps_lo):.9e} < target={float(target_eps.b):.9e}"
+    assert eps_lo >= target_eps.b, f"{name}: eps_lo={fmt_mp(eps_lo, 10)} < target={fmt_mp(target_eps.b, 10)}"
 
     print(
         f"[PASS] {name}\n"
-        f"       delta_A >= {float(delta_A.a):.6e}, delta_B >= {float(delta_B.a):.6e}, "
-        f"delta_E >= {float(delta_E.a):.6e}\n"
-        f"       eps_eff >= {float(eps_lo):.7e} (target {float(target_eps.b):.7e})"
+        f"       delta_A >= {fmt_mp(delta_A.a, 7)}, delta_B >= {fmt_mp(delta_B.a, 7)}, "
+        f"delta_E >= {fmt_mp(delta_E.a, 7)}\n"
+        f"       eps_eff >= {fmt_mp(eps_lo, 8)} (target {fmt_mp(target_eps.b, 8)})"
     )
     return eps_lo
 
@@ -111,8 +116,8 @@ def main():
     kappa_req = iv.sqrt(iv.mpf(1) + iv.mpf(3) / iv.mpf(2) * eta3)
     assert kappa_req.b < r_iv(10001, 10000).a, "Self-consistency failed!"
     print(
-        f"[PASS] h=3 self-consistency: eta_3 >= {float(eta3.a):.7e}, "
-        f"sqrt(1 + 3/2 * eta_3) <= {float(kappa_req.b):.8f} < 1.0001"
+        f"[PASS] h=3 self-consistency: eta_3 >= {fmt_mp(eta3.a, 8)}, "
+        f"sqrt(1 + 3/2 * eta_3) <= {fmt_mp(kappa_req.b, 9)} < 1.0001"
     )
 
     # 3. h=2 (alpha=1/2, kappa=1)
@@ -123,7 +128,7 @@ def main():
         p1=r_iv(39, 100), p3=r_iv(29, 100), p4=r_iv(28, 100),
         target_eps=r_iv(364831, 10**10),
     )
-    print(f"[PASS] h=2 GAP_2(1) >= {float(2 * eps_h2):.7e}")
+    print(f"[PASS] h=2 GAP_2(1) >= {fmt_mp(2 * eps_h2, 8)}")
 
     # 4. alpha=1 (kappa=1)
     certify_regime(

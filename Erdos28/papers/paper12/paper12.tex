@@ -161,6 +161,21 @@ complement families, cubic-subgroup witnesses at $p = 61, 271$, an
 exhaustive small-prime classification ($p \le 19$), a universal mod-$9$
 size obstruction, and exclusion of all solutions with $|A| \le 9$ for every
 prime $p \ge 7$, showing that the $h = 2$ rigidity does not extend to $h = 3$.
+Finally, we prove an exact phase-sensitive collision decomposition with a sharp
+atomic phase-locking defect floor
+$\mathcal{L}_{K,h} = \frac{h(h-1)}{2K} + O_h(K^{-2})$ and a matching
+sharpness/relaxation barrier
+(Theorem~\ref{thm:p12_phase_defect_lock},
+Proposition~\ref{prop:p12_phase_atomicity_barrier}), together with exact
+rank-$1$ deletion and dyadic half-line factorization, a mod-$3$ Frobenius
+rigidity for distinct pair-representation functions on prime cyclic groups,
+and certified prime exclusions up to $1000$
+(Proposition~\ref{prop:p12_atomic_deletion_halfline},
+Theorem~\ref{thm:p12_atomic_distinct_h2_rigidity},
+Corollary~\ref{cor:p12_atomic_primes_1000}); all are certified without
+\texttt{float64} arithmetic in
+\texttt{verify\_paper12\_phase\_closure.py} and
+\texttt{verify\_paper12\_atomicity\_closure.py}.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A05, 43A25}
@@ -4497,7 +4512,20 @@ $\langle T_v, D_{Z_A}\rangle$ algebra barrier
 (Theorem~\ref{thm:toeplitz_cs_hadamard_3cycles} and
 Proposition~\ref{prop:tv_dza_algebra_barrier}) are certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_toeplitz\_cs\_barrier.py}
-(\texttt{[AST]}, \texttt{[TC1]}--\texttt{[TC5]}).
+(\texttt{[AST]}, \texttt{[TC1]}--\texttt{[TC5]}). Finally, the exact
+phase-sensitive collision decomposition, atomic defect floor, and
+smooth-relaxation barrier
+(Theorem~\ref{thm:p12_phase_defect_lock} and
+Proposition~\ref{prop:p12_phase_atomicity_barrier}) are certified in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_phase\_closure.py}
+(\texttt{[AST]}, \texttt{[PH1]}--\texttt{[PH4]}), and the rank-$1$
+deletion/dyadic half-line factorization, mod-$3$ distinct-pair Frobenius
+rigidity, and certified prime range $p \le 1000$
+(Proposition~\ref{prop:p12_atomic_deletion_halfline},
+Theorem~\ref{thm:p12_atomic_distinct_h2_rigidity}, and
+Corollary~\ref{cor:p12_atomic_primes_1000}) are certified in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_atomicity\_closure.py}
+(\texttt{[AST]}, \texttt{[A1]}--\texttt{[A5]}).
 
 \begin{proposition}[Corner~2+: Random Subsets of Bose--Chowla {$B_{h-1}[1]$} Sets]
 \label{prop:corner2plus_bose_chowla}
@@ -8521,6 +8549,737 @@ $(6,11),(6,17),(6,23),(6,29),(6,41),(6,47),(6,53)$, all excluded in
 suffices to test subsets containing $0$ and $1$); and $K \in \{7,8,9\}$ is
 impossible directly by \textup{(vii)}.
 \end{proof}
+
+\begin{theorem}[Phase-Sensitive Collision Decomposition, Atomic Phase-Locking Defect Floor, and Exact $D_{f_A}$-Overlap Identity]
+\label{thm:p12_phase_defect_lock}
+All identities, rational coefficient evaluations, and $60$-dps interval
+enclosures in this theorem and in Proposition~\ref{prop:p12_phase_atomicity_barrier}
+are certified with zero \texttt{float64} arithmetic in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_phase\_closure.py}
+(\texttt{[AST]}, \texttt{[PH1]}--\texttt{[PH4]}).
+Let $A \subset \Z/N\Z$ ($|A| = K \ge h \ge 2$) satisfy
+$R_{h,A}^{\mathrm{dist}}(n) \in \{1, 4\}$ for every $n \in \Z/N\Z$
+(so automatically $\binom{K}{h} = 2N$), and set
+$Y := R_{h,A}^{\mathrm{dist}} - 2 \in \{-1, 2\}^{\Z/N\Z}$,
+$f_A(\xi) := \sum_{a \in A} e(-\xi a/N)$ for
+$\xi \in \widehat{\Z/N\Z}$, and
+\[
+  Q(n) \;:=\; \frac{1}{h!}\,\#\bigl\{(a_1,\dots,a_h) \in A^h : a_1 + \dots + a_h = n\bigr\},
+\]
+\[
+  D(n) \;:=\;
+  \sum_{\substack{M \text{ unordered } h\text{-multiset on } A\\
+                 \Sigma M = n,\; M \text{ not distinct}}}
+  \prod_{x \in A} \frac{1}{m_M(x)!}
+  \;\ge\; 0,
+\]
+where $m_M(x)$ is the multiplicity of $x$ in $M$. Write
+$\widehat f(\xi) := \sum_{n \in \Z/N\Z} f(n) e(-\xi n/N)$,
+\[
+  v(\xi) := \frac{\widehat Y(\xi)}{N},
+  \qquad
+  w(\xi) := \frac{f_A(\xi)^h}{N h!} = \frac{\widehat Q(\xi)}{N},
+  \qquad (\xi \in \widehat{\Z/N\Z}),
+\]
+and, for constants depending only on $K$ and $h$,
+\[
+  \Delta_{K,h} \;:=\; \frac{K^h}{h!} - \binom{K}{h}
+                 \;=\; \frac{K^h}{h!} - 2N,
+  \qquad
+  \delta_{K,h} \;:=\; \frac{\Delta_{K,h}}{N},
+\]
+\[
+  S_{K,h} \;:=\;
+  \sum_{\substack{\lambda \vdash h\\ \lambda \neq (1^h)}}
+  \binom{K}{\ell(\lambda)}
+  \frac{\ell(\lambda)!}{\prod_{j \ge 1} m_j(\lambda)!\,(j!)^{2m_j(\lambda)}}
+  \;=\;
+  [t^h]\left(\sum_{m \ge 0} \frac{t^m}{(m!)^2}\right)^{\!K} - \binom{K}{h},
+\]
+\[
+  \mathcal{L}_{K,h} \;:=\; \frac{S_{K,h}}{N} - \delta_{K,h}^2 .
+\]
+(Here $m_j(\lambda)$ is the number of parts of size $j$ in the partition
+$\lambda$, and $\ell(\lambda) = \sum_j m_j(\lambda)$.) Let
+$e_0 \in \ell^2(\widehat{\Z/N\Z})$ be the standard unit vector at $\xi = 0$,
+$\mathbf{1} = (1)_{\xi\in\widehat{\Z/N\Z}}$, and, as in
+Theorem~\ref{thm:toeplitz_cs_hadamard_3cycles},
+$T_v := \mathcal{F}\operatorname{diag}(Y)\mathcal{F}^*$
+(so $(T_v)_{\xi,\eta} = v(\xi-\eta)$ and $T_v e_0 = v$) and
+$D_{f_A} := \operatorname{diag}(f_A(\xi))$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact phase-sensitive algebra decomposition and support localization.)}
+  Pointwise on $\Z/N\Z$,
+  \[
+    Q(n) \;=\; Y(n) + 2 + D(n),
+    \qquad
+    D(n) \ge 0,
+    \qquad
+    \sum_{n \in \Z/N\Z} D(n) = \Delta_{K,h},
+  \]
+  and in Fourier space
+  \[
+    \frac{1}{h!}\,C_{\mathbf{1}_A}^h \delta_0 = Q,
+    \qquad
+    \frac{1}{h!}\,D_{f_A}^h \mathbf{1} = \widehat Q,
+    \qquad
+    P_{\widehat{G}\setminus\{0\}}
+    \left(\frac{1}{N h!} D_{f_A}^h \mathbf{1} - T_v e_0\right)
+    = \frac{1}{N} P_{\widehat{G}\setminus\{0\}} \widehat D .
+  \]
+  If in addition $R_{h,A} \le 4$ for all unordered $h$-multisets
+  (allowing repetitions), then
+  \[
+    D(n) = 0 \quad \text{whenever } Y(n) = 2,
+    \qquad
+    0 \le D(n) \le 3 \quad \text{whenever } Y(n) = -1;
+  \]
+  equivalently, with the coordinate projections
+  $E_+ := \mathbf{1}_{Y=2}$ and $E_- := \mathbf{1}_{Y=-1}$,
+  $E_+ D = 0$, $E_- D = D$, and $0 \le D \le 3 E_-$.
+  In particular, under this additional hypothesis the phase-sensitive matrix
+  element satisfies
+  \[
+    \operatorname{Re}\left\langle T_v e_0,\,
+      \frac{1}{h!} D_{f_A}^h \mathbf{1}\right\rangle
+    \;=\; 2N - \Delta_{K,h}
+    \;=\; 4N - \frac{K^h}{h!}.
+  \]
+\item[\textup{(b)}] \emph{(Atomic phase-locking defect floor and exact cosine formula.)}
+  One has $\|v\|_{\ell^2(\widehat G\setminus\{0\})}^2 = 2$ and, with
+  $b := \|v - w\|_{\ell^2(\widehat G\setminus\{0\})}^2$,
+  \[
+    b
+    \;=\; \frac{1}{N}\sum_{n \in \Z/N\Z} D(n)^2 - \delta_{K,h}^2
+    \;\ge\; \frac{S_{K,h}}{N} - \delta_{K,h}^2
+    \;=\; \mathcal{L}_{K,h}.
+  \]
+  Moreover
+  \[
+    \mathcal{L}_{K,h}
+    \;=\; \frac{h(h-1)}{2K} + O_h(K^{-2}),
+  \]
+  so $\mathcal{L}_{K,h} > 0$ for all sufficiently large $K$ relative to $h$;
+  whenever $\mathcal{L}_{K,h}>0$, exact phase locking
+  $v(\xi) = w(\xi)$ on $\widehat G\setminus\{0\}$ is impossible at finite $K$
+  (and under the additional hypothesis $R_{h,A}\le4$ one always has
+  $b\ge\delta_{K,h}^2/2>0$).
+  Under the additional hypothesis $R_{h,A} \le 4$,
+  \[
+    \operatorname{Re}\sum_{\xi \neq 0} v(\xi)\overline{w(\xi)}
+    \;=\; 2 - \delta_{K,h},
+    \qquad
+    \|w\|_{\ell^2(\widehat G\setminus\{0\})}^2
+    \;=\; 2 - 2\delta_{K,h} + b,
+  \]
+  and the global phase-alignment cosine
+  $\cos\Theta_{v,w} :=
+  \frac{\operatorname{Re}\sum_{\xi\neq0}v(\xi)\overline{w(\xi)}}
+       {\|v\|_{\xi\neq0}\,\|w\|_{\xi\neq0}}$
+  obeys the exact identity
+  \[
+    \cos^2\Theta_{v,w}
+    \;=\; \frac{(1 - \delta_{K,h}/2)^2}
+               {1 - \delta_{K,h} + b/2}.
+  \]
+  Consequently, whenever $\mathcal{L}_{K,h} > \delta_{K,h}^2/2$,
+  \begin{align*}
+    \cos^2\Theta_{v,w}
+    &\;\le\; \frac{(1 - \delta_{K,h}/2)^2}
+                  {1 - \delta_{K,h} + \mathcal{L}_{K,h}/2}
+    \;<\; 1,\\
+    1 - \cos^2\Theta_{v,w}
+    &\;\ge\; \frac{\mathcal{L}_{K,h}/2 - \delta_{K,h}^2/4}
+                  {1 - \delta_{K,h} + \mathcal{L}_{K,h}/2}
+    \;=\; \frac{h(h-1)}{4K} + O_h(K^{-2}),
+  \end{align*}
+  while under $R_{h,A}\le4$ one also has the matching upper bound
+  $b \le 3\delta_{K,h} - \delta_{K,h}^2$ and hence
+  \[
+    \frac{(1 - \delta_{K,h}/2)^2}{1 + \delta_{K,h}/2 - \delta_{K,h}^2/2}
+    \;\le\; \cos^2\Theta_{v,w}
+    \;\le\; \frac{(1 - \delta_{K,h}/2)^2}
+                  {1 - \delta_{K,h} + \mathcal{L}_{K,h}/2}.
+  \]
+  Thus on every $\{1,4\}$ sumset with $R_{h,A} \le 4$, the global
+  phase-locking defect is two-sided $\Theta_h(K^{-1})$ and the phase-alignment
+  cosine is strictly separated from $1$ by $\Theta_h(K^{-1})$ uniformly in $A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For every ordered tuple $(a_1,\dots,a_h)\in A^h$ there is a unique unordered
+$h$-multiset $M=\{a_1,\dots,a_h\}$ on $A$, and the number of ordered tuples
+with multiset $M$ is $h!/\prod_{x\in A} m_M(x)!$. Dividing by $h!$ gives
+$Q(n)=\sum_{\Sigma M=n}1/\prod_x m_M(x)!$. Splitting the sum into the distinct
+summands (which contribute $1$ each and are counted by
+$R_{h,A}^{\mathrm{dist}}(n)$) and the repeated summands (counted with weight
+$1/\prod_x m_M(x)!$ by $D(n)$) yields $Q=R_{h,A}^{\mathrm{dist}}+D$. Since
+$R_{h,A}^{\mathrm{dist}}=Y+2$ pointwise, this is $Q=Y+2+D$, with $D\ge0$.
+Summing over $n$ gives $\sum_n Q = K^h/h!$ (total ordered tuples divided by
+$h!$) and $\sum_n R_{h,A}^{\mathrm{dist}} = \binom{K}{h} = 2N$, whence
+$\sum_n D = \Delta_{K,h}$.
+
+For the Fourier identities, $\widehat{P^{*h}}(\xi)=f_A(\xi)^h$ with
+$P=\mathbf{1}_A$ and $P^{*h}(n)=\#\{(a_1,\dots,a_h)\in A^h:\sum a_i=n\}$,
+so $\widehat Q=f_A^h/h! = Nw$; also $\widehat Y=Nv$ and
+$\widehat{(Y+2)}(\xi)=Nv(\xi)$ for $\xi\neq0$. Therefore
+$P_{\widehat G\setminus\{0\}}(\widehat Q-\widehat{(Y+2)})
+=P_{\widehat G\setminus\{0\}}\widehat D$ becomes
+$N P_{\widehat G\setminus\{0\}}(w-v)
+=P_{\widehat G\setminus\{0\}}\widehat D$, and ``in Fourier space''
+the vector $\frac1{h!}D_{f_A}^h\mathbf1$ has entries $f_A(\xi)^h/h!=\widehat Q(\xi)$,
+while $T_v e_0$ has entries $v(\xi)$. In physical space
+$\frac1{h!}C_{\mathbf{1}_A}^h\delta_0=P^{*h}/h!=Q$.
+
+Assume now $R_{h,A}\le4$ for unordered $h$-multisets. If $Y(n)=2$, then
+$R_{h,A}^{\mathrm{dist}}(n)=4$, so there are four distinct $h$-subsets with
+sum $n$, i.e.\ four distinct multisets without repetitions. Since the total
+number of $h$-multisets summing to $n$ is at most $4$, these exhaust all of
+them, so $D(n)=0$ and $Q(n)=4$. If $Y(n)=-1$, then
+$R_{h,A}^{\mathrm{dist}}(n)=1$, so $Q(n)=1+D(n)$. Every multiset contributes
+weight at most $1$, and there are at most $R_{h,A}(n)\le4$ multisets summing
+to $n$, whence $Q(n)\le4$ and $0\le D(n)\le3$. This proves the support
+localization. In particular $Y(n)D(n)=-D(n)$ pointwise on all of $\Z/N\Z$.
+Using Plancherel for the unnormalized DFT,
+\[
+  \sum_{n\in\Z/N\Z} Y(n)Q(n)
+  = \sum_n Y(n)(Y(n)+2) - \sum_n D(n)
+  = \sum_n (Y(n)^2+2Y(n)) - \Delta_{K,h}.
+\]
+Since $Y\in\{-1,2\}$ and $\sum Y=0$, we have $Y^2=Y+2$ and hence
+$\sum_n Y^2=2N$, so the right-hand side equals $2N-\Delta_{K,h}$.
+On the other hand, inverse Fourier expansion gives
+$\sum_n Y(n)Q(n)=N\sum_\xi v(\xi)\overline{w(\xi)}$ (which is real; also
+$v(0)=0$), so
+$\operatorname{Re}\sum_{\xi\neq0}v(\xi)\overline{w(\xi)}=2-\delta_{K,h}$.
+Likewise,
+\[
+  \sum_\xi |v(\xi)|^2=\frac{1}{N}\sum_n Y(n)^2=2,
+  \qquad
+  \sum_\xi |w(\xi)|^2=\frac{1}{N}\sum_n Q(n)^2 .
+\]
+From $Q=Y+2+D$ and $YD=-D$ and $D\ge0$,
+\[
+  \sum_n Q(n)^2
+  = \sum_n (Y+2)^2 + 2\sum_n (Y+2)D + \sum_n D^2
+  = 6N + 2(-\Delta + 2\Delta) + \sum_n D^2
+  = 6N + 2\Delta + \sum_n D^2,
+\]
+while $w(0)=\widehat Q(0)/N=K^h/(Nh!)=2+\delta_{K,h}$. Subtracting
+$w(0)^2=(2+\delta_{K,h})^2$ from $\sum_n Q^2/N$ yields
+$\sum_{\xi\neq0}|w|^2=2-2\delta_{K,h}+b$, where
+\[
+  b=\sum_{\xi\neq0}|v-w|^2
+   =\frac1N\sum_n D^2-\delta_{K,h}^2 ;
+\]
+the second equality is Parseval applied to the zero-mean function
+$D-\bar D$ with $\bar D=\Delta_{K,h}/N=\delta_{K,h}$ and the fact that
+$w-v=\widehat D/N$ on $\xi\neq0$. Hence
+\[
+  \cos^2\Theta_{v,w}
+  =\frac{(2-\delta_{K,h})^2}{2\,(2-2\delta_{K,h}+b)}
+  =\frac{(1-\delta_{K,h}/2)^2}{1-\delta_{K,h}+b/2},
+\]
+and also
+$\operatorname{Re}\langle T_v e_0,\frac{1}{h!}D_{f_A}^h\mathbf1\rangle
+=N\sum_\xi \bar v w=N(2-\delta_{K,h})=2N-\Delta_{K,h}=4N-K^h/h!$.
+
+For the atomic lower bound, write $w_M:=1/\prod_x m_M(x)!>0$ for every
+repeated $h$-multiset $M$ of $A$. Then $D(n)=\sum_M w_M\mathbf1_{\Sigma M=n}$
+and
+\[
+  \sum_n D(n)^2
+  =\sum_{M,M'} w_M w_{M'}\mathbf1_{\Sigma M=\Sigma M'}
+  \;\ge\; \sum_M w_M^2=:S_{K,h},
+\]
+all cross terms being nonnegative. To evaluate $S_{K,h}$, group repeated
+multisets by their multiplicity partition $\lambda\vdash h$, $\lambda\neq(1^h)$,
+with $\ell(\lambda)=\sum_j m_j(\lambda)$ distinct elements used. There are
+$\binom{K}{\ell(\lambda)}\ell(\lambda)!/\prod_j m_j(\lambda)!$ such multisets,
+each with weight squared $\prod_j(j!)^{-2m_j(\lambda)}$, giving the partition
+formula for $S_{K,h}$. Equivalently, weighting each element of $A$ by
+$t^m/(m!)^2$ for multiplicity $m$ gives
+\[
+  \sum_{h\ge0}S_{K,h}^{\mathrm{all}}t^h
+  =\prod_{a\in A}\sum_{m\ge0}\frac{t^m}{(m!)^2}
+  =\left(\sum_{m\ge0}\frac{t^m}{(m!)^2}\right)^K,
+\]
+and subtracting the distinct multisets (which contribute $1$ each and are
+counted by $\binom{K}{h}$) gives the coefficient formula for $S_{K,h}$.
+The unique partition using $h-1$ distinct elements is $(2,1^{h-2})$, which
+contributes $\frac{h-1}{4}\binom{K}{h-1}=\frac{K^{h-1}}{4(h-2)!}+O_h(K^{h-2})$;
+all remaining partitions have at most $h-2$ parts, so
+$S_{K,h}=\frac{K^{h-1}}{4(h-2)!}+O_h(K^{h-2})$. Since
+$N=\binom{K}{h}/2=\frac{K^h}{2h!}(1+O_h(K^{-1}))$, it follows that
+\[
+  \frac{S_{K,h}}{N}
+  =\frac{h(h-1)}{2K}+O_h(K^{-2}),
+  \qquad
+  \delta_{K,h}
+  =2\frac{K^h}{h!\binom{K}{h}}-2
+  =\frac{h(h-1)}{K}+O_h(K^{-2}),
+\]
+whence $\mathcal{L}_{K,h}=S_{K,h}/N-\delta_{K,h}^2
+=\frac{h(h-1)}{2K}+O_h(K^{-2})$. This proves the defect floor. The cosine
+upper bound follows because $\cos^2\Theta_{v,w}$, as written above, is
+strictly decreasing in $b\ge0$: replacing $b$ by $\mathcal{L}_{K,h}$ gives
+the stated upper bound, which is strictly below $1$ exactly when
+$\mathcal{L}_{K,h}>\delta_{K,h}^2/2$. Under $R_{h,A}\le4$, we additionally
+have $0\le D\le3\mathbf1_{Y=-1}$, so $\sum_n D^2\le3\sum_n D=3\Delta_{K,h}$,
+i.e.\ $b\le3\delta_{K,h}-\delta_{K,h}^2$, and substituting this upper bound
+for $b$ (using monotonicity in $b$ again) gives the lower bound on
+$\cos^2\Theta_{v,w}$. Finally, support on the $2N/3$ points with $Y=-1$
+alone gives by Cauchy--Schwarz
+$\sum_n D^2\ge\Delta_{K,h}^2/(2N/3)=\frac32 N\delta_{K,h}^2$, hence
+$b\ge\delta_{K,h}^2/2$, which is consistent with the strict gap condition
+$\mathcal{L}_{K,h}>\delta_{K,h}^2/2$ for large $K$.
+\end{proof}
+
+\begin{proposition}[Sharpness of the Atomic Collision Floor and Smooth-Relaxation Atomicity Barrier]
+\label{prop:p12_phase_atomicity_barrier}
+Let $A \subset \Z/N\Z$ ($|A|=K\ge h\ge2$) satisfy
+$R_{h,A}^{\mathrm{dist}}\in\{1,4\}$ and $R_{h,A}\le4$, and retain the notation
+of Theorem~\ref{thm:p12_phase_defect_lock}.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Equality characterization and $h=2$ sharpness.)}
+  Equality $\sum_n D(n)^2=S_{K,h}$ in the atomic collision bound holds if and
+  only if no two distinct repeated $h$-multisets of $A$ have the same sum.
+  In particular, for $h=2$ this equality holds for every odd $N$ and every
+  $A$ (the only repeated $2$-multisets are $\{a,a\}$, with distinct sums
+  $2a \bmod N$ for $N$ odd), so the general lower bound
+  $b\ge\mathcal{L}_{K,2}$ is attained at every admissible $\{1,4\}$ sumset
+  at $h=2$.
+\item[\textup{(b)}] \emph{(Smooth-relaxation barrier.)}
+  Fix $N$ with $3\mid N$ and let $Y\in\{-1,2\}^{\Z/N\Z}$ satisfy
+  $\sum_n Y(n)=0$, so $Y^2=Y+2$ and $\#\{Y=-1\}=2N/3$. Let
+  $D:\Z/N\Z\to\mathbb R$ be \emph{any} function satisfying the pointwise and
+  mass consequences of support localization, namely
+  \[
+    D\ge0,\qquad E_+D=0,\qquad E_-D=D,\qquad 0\le D\le3,
+    \qquad \sum_n D(n)=\Delta
+  \]
+  for a prescribed $\Delta\in(0,\frac43 N)$ (so $\delta:=\Delta/N\in(0,2)$),
+  and put $Q:=Y+2+D$, $v:=\widehat Y/N$, $w:=\widehat Q/N$. Then
+  \[
+    b:=\frac1N\sum_n D(n)^2-\delta^2\ge\frac{\delta^2}{2},
+    \qquad
+    \cos^2\Theta_{v,w}
+    =\frac{(1-\delta/2)^2}{1-\delta+b/2}.
+  \]
+  The extremal choice
+  \[
+    D_*(n) \;=\;
+    \begin{cases}
+      \dfrac{3\Delta}{2N} = \dfrac{3}{2}\delta, & Y(n)=-1,\\[1ex]
+      0, & Y(n)=2,
+    \end{cases}
+  \]
+  is admissible and satisfies $b_*=\delta^2/2$, $D_*-\delta=-(\delta/2)Y$,
+  and hence
+  \[
+    Q_* - (2+\delta)\mathbf1
+    = (1-\delta/2)Y,
+    \qquad
+    P_{\widehat G\setminus\{0\}}w_*=(1-\delta/2)\,P_{\widehat G\setminus\{0\}}v,
+    \qquad
+    \cos^2\Theta_{v,w_*}=1.
+  \]
+  Thus exact phase collinearity and a zero phase-alignment defect are
+  compatible with nonnegativity, support in $\{Y=-1\}$, the pointwise ceiling
+  $D\le3$, and the exact total mass $\Delta$. Consequently no lower bound of
+  order $\Omega(1/K)$ on $b$ (nor any strict upper bound $<1$ on the global
+  phase cosine) can follow from these pointwise/mass consequences alone:
+  the atomic collision decomposition
+  $D=\sum_{M\text{ repeated}}w_M\mathbf1_{\Sigma M}$ (equivalently the
+  diagonal energy bound $\sum_n D^2\ge S_{K,h}$) is indispensable.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For \textup{(a)}, expanding the square as in the proof of
+Theorem~\ref{thm:p12_phase_defect_lock} gives
+$\sum_n D^2-S_{K,h}
+=\sum_{\{M,M'\},\,\Sigma M=\Sigma M',\,M\neq M'}w_Mw_{M'}$.
+Every weight $w_M=1/\prod_x m_M(x)!$ is strictly positive, so this sum
+vanishes if and only if no distinct pair of repeated $h$-multisets has equal
+sum. For $h=2$ the repeated $2$-multisets are exactly $\{a,a\}$ ($a\in A$),
+with sums $2a\bmod N$; for odd $N$ multiplication by $2$ is bijective, so
+these sums are pairwise distinct and equality holds.
+
+For \textup{(b)}, Cauchy--Schwarz on the support $\{Y=-1\}$ of size $2N/3$
+gives
+\[
+  \sum_n D(n)^2
+  \;\ge\; \frac{(\sum_n D(n))^2}{2N/3}
+  =\frac{3\Delta^2}{2N}
+  =\frac32 N\delta^2,
+\]
+so $b=\sum_nD^2/N-\delta^2\ge\delta^2/2$. The cosine identity is the
+algebraic identity $(2-\delta)^2/[2(2-2\delta+b)]
+=(1-\delta/2)^2/(1-\delta+b/2)$ already verified in the theorem, using
+$\operatorname{Re}\sum v\bar w=2-\delta$ and $\|w\|^2=2-2\delta+b$; both
+require only $YD=-D$, which holds because $E_+D=0$ and $E_-D=D$.
+For $D_*$, we have $\sum_n D_*=(2N/3)(3\delta/2)=N\delta=\Delta$,
+$0\le D_*\le3$ for $0<\delta<2$, and
+$\sum_n D_*^2=(2N/3)(9\delta^2/4)=\frac32 N\delta^2$, giving
+$b_*=\delta^2/2$. Pointwise, on $\{Y=-1\}$ we have
+$D_*-\delta=\delta/2=-(\delta/2)Y$, and on $\{Y=2\}$ we have
+$D_*-\delta=-\delta=-(\delta/2)Y$; hence $D_*-\delta=-(\delta/2)Y$
+everywhere. Therefore
+$Q_*-\mathbb E[Q_*]=Y+D_*-\delta=(1-\delta/2)Y$ (since
+$\mathbb E[Q_*]=2+\delta$), and passing to Fourier coefficients on
+$\xi\neq0$ gives $w_*=(1-\delta/2)v$. Consequently $w_*$ is a positive
+real scalar multiple of $v$ at every nonzero frequency, so
+$\cos^2\Theta_{v,w_*}=1$ and $b_*=\delta^2/2$; substituting
+$b_*=\delta^2/2$ into the cosine formula indeed gives
+$(1-\delta/2)^2/(1-\delta+\delta^2/4)=1$. This proves the claimed barrier.
+\end{proof}
+
+\begin{proposition}[Rank-1 deletion factorization and dyadic half-line splitting on $\N$]
+\label{prop:p12_atomic_deletion_halfline}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact finite-group rank-1 deletion and $d$-subset incidence hierarchy.)}
+  Let $G$ be a finite abelian group, $A \subseteq G$ finite, $h \ge 2$, and
+  $R_{h,A}^{\mathrm{dist}}(n) := \#\{M \in \binom{A}{h} : \sum_{a \in M} a = n\}$
+  for $n \in G$. For every $a \in A$ and every $n \in G$,
+  \begin{equation}\label{eq:p12_atomic_deletion}
+    R_{h,A}^{\mathrm{dist}}(n)
+    \;=\; R_{h,A\setminus\{a\}}^{\mathrm{dist}}(n)
+        + R_{h-1,A\setminus\{a\}}^{\mathrm{dist}}(n-a),
+  \end{equation}
+  and consequently
+  \begin{equation}\label{eq:p12_atomic_sumdel}
+    \sum_{a \in A} R_{h-1,A\setminus\{a\}}^{\mathrm{dist}}(n-a)
+    \;=\; h\,R_{h,A}^{\mathrm{dist}}(n).
+  \end{equation}
+  More generally, for every $1 \le d \le h-1$ and $S \in \binom{A}{d}$, put
+  $D_S(n) := R_{h-d,A\setminus S}^{\mathrm{dist}}(n-\sum_{a \in S}a)$. Then
+  \begin{equation}\label{eq:p12_atomic_incidence}
+    \sum_{S \in \binom{A}{d}} D_S(n)
+    \;=\; \binom{h}{d}\,R_{h,A}^{\mathrm{dist}}(n)
+    \qquad (\forall n \in G),
+  \end{equation}
+  and always $0 \le D_S(n) \le R_{h,A}^{\mathrm{dist}}(n)$. In particular, if
+  $R_{h,A}^{\mathrm{dist}}(n) \in \{1,4\}$ for all $n \in G$, then
+  $0 \le D_S(n) \le 4$; if moreover $R_{k,A}^{\mathrm{dist}}(n) \le 1$ for all
+  $1 \le k \le h-1$ (e.g.\ $A$ is contained in a $B_{h-1}[1]$ set), then
+  $D_S(n) \in \{0,1\}$ for every $S,n$.
+\item[\textup{(b)}] \emph{(Exact dyadic half-line factorization on $\N$.)}
+  Let $N \ge 1$, let $A \subseteq \{0,1,\dots,N\}$ and $h \ge 2$. Put
+  \[
+    A_{-} := A \cap \{0,1,\dots,\lfloor N/2\rfloor\},
+    \qquad
+    A_{+} := A \cap \{\lfloor N/2\rfloor+1,\dots,N\}.
+  \]
+  Then for every integer $0 \le n \le N$ (with the convention
+  $R_{h-1,A_-}^{\mathrm{dist}}(u)=0$ for $u<0$),
+  \begin{equation}\label{eq:p12_atomic_halfline}
+    R_{h,A}^{\mathrm{dist}}(n)
+    \;=\; R_{h,A_-}^{\mathrm{dist}}(n)
+        + \sum_{a \in A_+} R_{h-1,A_-}^{\mathrm{dist}}(n-a),
+  \end{equation}
+  and the second term is empty for $0 \le n \le \lfloor N/2\rfloor$.
+\item[\textup{(c)}] \emph{(Giant-summand pointwise allowed-pair law.)}
+  Assume in addition that $R_{h,A}^{\mathrm{dist}}(n) \in \{1,4\}$ for every
+  $0 \le n \le N$, and write
+  \[
+    U(n) := R_{h,A_-}^{\mathrm{dist}}(n),
+    \qquad
+    V(n) := \sum_{a \in A_+} R_{h-1,A_-}^{\mathrm{dist}}(n-a).
+  \]
+  Then $U(n) \in \{1,4\}$ for all $0 \le n \le \lfloor N/2\rfloor$ (so the
+  half-line truncation is itself a $\{1,4\}$-valued distinct representation
+  function on the initial half-line), and for every $0 \le n \le N$ the pair
+  $(U(n),V(n))$ belongs to the exact seven-element set
+  \[
+    \mathcal{A}_4
+    \;=\; \{(u,v) \in \Z_{\ge0}^2 : u+v \in \{1,4\}\}
+    \;=\; \{(0,1),(0,4),(1,0),(1,3),(2,2),(3,1),(4,0)\}.
+  \]
+  In particular $0 \le U(n),V(n) \le 4$ everywhere on $\{0,\dots,N\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(a), partition the $h$-element subsets $M \subseteq A$ with
+$\sum(M)=n$ according to whether $a \notin M$ (count
+$R_{h,A\setminus\{a\}}^{\mathrm{dist}}(n)$) or $a \in M$ (and then
+$M\setminus\{a\} \subseteq A\setminus\{a\}$ is an $(h-1)$-subset summing to
+$n-a$, giving $R_{h-1,A\setminus\{a\}}^{\mathrm{dist}}(n-a)$). This proves
+\eqref{eq:p12_atomic_deletion}; summing over $a \in A$ counts every $M$ exactly
+$h$ times and gives \eqref{eq:p12_atomic_sumdel}. For \eqref{eq:p12_atomic_incidence},
+count pairs $(M,S)$ with $M \in \binom{A}{h}$, $\sum(M)=n$, $S \in \binom{M}{d}$:
+each $M$ contributes $\binom{h}{d}$, while fixing $S$ gives a bijection with
+$(h-d)$-subsets of $A\setminus S$ summing to $n-\sum S$. The inequality
+$D_S(n) \le R_{h,A}^{\mathrm{dist}}(n)$ follows from the injective map
+$T \mapsto T \cup S$ on $(h-d)$-subsets $T \subseteq A\setminus S$; the
+subsequent assertions are immediate.
+
+For~(b), every $h$-element subset $M \subseteq A$ with $\sum(M)=n \le N$ has at
+most one element strictly larger than $N/2$ (two such elements would sum to
+more than $N$). Splitting according to whether $M$ has zero or one element in
+$A_+$ gives \eqref{eq:p12_atomic_halfline}; for $n \le \lfloor N/2\rfloor$ no
+$a \in A_+$ can satisfy $a \le n$. Part~(c) is the immediate combination of
+\eqref{eq:p12_atomic_halfline} with the assertion $U(n)=R_{h,A}^{\mathrm{dist}}(n)$
+for $n \le \lfloor N/2\rfloor$; the displayed set $\mathcal{A}_4$ is obtained by
+listing all pairs $(u,v) \in \Z_{\ge0}^2$ with $u+v=1$ or $u+v=4$.
+\end{proof}
+
+\begin{theorem}[Mod-$3$ Frobenius rigidity for distinct pair-representation functions on prime cyclic groups]
+\label{thm:p12_atomic_distinct_h2_rigidity}
+Let $p \ge 5$ be prime, let $A \subseteq \mathbb{F}_p$, and let
+\[
+  R_{2,A}^{\mathrm{dist}}(n)
+  \;:=\; \#\bigl\{\{a,b\} \subseteq A : a \neq b,\; a+b=n\bigr\}
+  \qquad (n \in \mathbb{F}_p).
+\]
+Let $H_p := \langle 2,3 \rangle \le \mathbb{F}_p^\times$ and define the
+integer gcd
+\[
+  g_p \;:=\; \gcd\Bigl\{\frac{2^a3^b-1}{p} \;:\; a,b \ge 0,\;
+       2^a3^b \equiv 1 \pmod p\Bigr\} \;\ge\; 1 .
+\]
+If either
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+  \item $p \equiv 2 \pmod 3$, or
+  \item $[\mathbb{F}_p^\times : H_p] \le 2$ and $g_p = 1$,
+\end{enumerate}
+then there is no subset $A \subseteq \mathbb{F}_p$ satisfying
+$R_{2,A}^{\mathrm{dist}}(n) \equiv 1 \pmod 3$ for every $n \in \mathbb{F}_p$.
+In particular, no such $A$ satisfies $R_{2,A}^{\mathrm{dist}}(n) \in \{1,4\}$
+for all $n$ (even without any mean normalization), and hence no $\{1,4\}$
+distinct pair-sumset exists in $\mathbb{F}_p$ under either condition
+\textup{(i)} or \textup{(ii)}.
+\end{theorem}
+
+\begin{proof}
+Assume for contradiction that $R(n):=R_{2,A}^{\mathrm{dist}}(n) \equiv 1
+\pmod 3$ for every $n \in \mathbb{F}_p$, and put $K:=|A|$. Let
+$r_2(n):=\#\{(a,b) \in A^2 : a+b=n\}$ and let
+$D(n):=\mathbf{1}_A(n/2)$ (where $2^{-1}$ is taken in $\mathbb{F}_p$). Then
+in integers
+\[
+  r_2(n) \;=\; 2R(n) + D(n)
+\]
+(each unordered distinct pair contributes two ordered pairs, and the diagonal
+contributes $D(n)$). Reducing modulo $3$ and identifying the group algebra of
+$\mathbb{F}_p$ with $\mathbb{F}_3[x]/(x^p-1)$ gives, for
+$X := \sum_{a \in A} x^a$, $J := \sum_{q \in \mathbb{F}_p} x^q$, and
+$X^{(2)} := \sum_{a \in A} x^{2a}$,
+\begin{equation}\label{eq:p12_atomic_frobenius}
+  X^2 \;=\; 2J + X^{(2)}
+  \qquad\text{in }\mathbb{F}_3[\mathbb{F}_p].
+\end{equation}
+Evaluating the augmentation $x^q \mapsto 1$ in~\eqref{eq:p12_atomic_frobenius}
+gives
+\begin{equation}\label{eq:p12_atomic_aug}
+  K^2 \;\equiv\; 2p + K \pmod 3,
+  \qquad\text{equivalently}\qquad
+  K(K-1) \;\equiv\; 2p \pmod 3.
+\end{equation}
+
+\emph{Case~(i): $p \equiv 2 \pmod 3$.} As $K$ runs through $\mathbb{Z}$,
+$K(K-1) \bmod 3$ takes only the values $0$ and $2$, never $2p \equiv 4 \equiv
+1 \pmod 3$. This contradicts~\eqref{eq:p12_atomic_aug}.
+
+\emph{Case~(ii): $p \equiv 1 \pmod 3$, $[\mathbb{F}_p^\times:H_p] \le 2$, and
+$g_p=1$.} Let $\zeta \in \overline{\mathbb{F}}_3$ be a primitive $p$-th root of
+unity (as $p \neq 3$, $x^p-1$ is separable in characteristic $3$), and write
+$u_t := X(\zeta^t)$ for $t \in \mathbb{F}_p$. Evaluating
+\eqref{eq:p12_atomic_frobenius} at $\zeta^t$ with $t \neq 0$ kills $J$ and
+gives
+\begin{equation}\label{eq:p12_atomic_sq}
+  u_t^2 \;=\; u_{2t} \qquad (t \neq 0).
+\end{equation}
+Since all coefficients of $X$ lie in $\mathbb{F}_3$, Frobenius gives
+$X(\zeta^t)^3 = X(\zeta^{3t})$. Iterating this identity together
+with~\eqref{eq:p12_atomic_sq} yields
+\begin{equation}\label{eq:p12_atomic_semigroup}
+  u_t^{\,2^a3^b} \;=\; u_{(2^a3^b\bmod p)\,t}
+  \qquad (a,b \ge 0,\; t \in \mathbb{F}_p^\times).
+\end{equation}
+Let $h=2^a3^b$ satisfy $h \equiv 1 \pmod p$, and write
+$h-1=p\,q_h$ with $q_h := (h-1)/p \in \mathbb{Z}_{>0}$. If $u_t \neq 0$, then
+\eqref{eq:p12_atomic_semigroup} gives $u_t^{p\,q_h}=u_t$, hence
+$(u_t^p)^{q_h}=1$. Since $g_p = \gcd\{q_h : h \equiv 1 \pmod p\}=1$, choose
+integers $c_i$ with $\sum_i c_i q_{h_i}=1$; then $u_t^p = \prod_i
+(u_t^p)^{c_i q_{h_i}}=1$. Therefore, for every $t \in \mathbb{F}_p^\times$,
+\begin{equation}\label{eq:p12_atomic_roots}
+  u_t \in \{0\} \cup \mu_p
+  \;=\; \{0\} \cup \{\zeta^c : c \in \mathbb{F}_p\}.
+\end{equation}
+Moreover, by~\eqref{eq:p12_atomic_semigroup}, vanishing propagates along
+$H_p$-orbits: if $u_t=0$, then $u_{ht}=0$ for every $h \in H_p$. Likewise, if
+$u_t \neq 0$, then $u_{ht}=u_t^h=(\zeta^t)^{ch}$ on the whole orbit, so a
+nonvanishing $H_p$-orbit has the form $u_{(\zeta^t)^h} = (\zeta^t)^{ch}$ for
+one fixed $c \in \mathbb{F}_p$. We now split according to
+$[\mathbb{F}_p^\times:H_p]$.
+
+\medskip\noindent\emph{Subcase~A: $H_p=\mathbb{F}_p^\times$ (one orbit).}
+For every $n \in \mathbb{F}_p$, Fourier inversion in $\mathbb{F}_3[\mathbb{F}_p]$
+(using $u_0=K$ and $p^{-1}\equiv 1 \pmod 3$ since $p\equiv1\pmod3$) gives
+\begin{equation}\label{eq:p12_atomic_inv}
+  \mathbf{1}_A(n) \;=\; p^{-1}\sum_{t \in \mathbb{F}_p} u_t\,\zeta^{-tn}
+  \;=\; K + \sum_{t \neq 0} u_t\,\zeta^{-tn}.
+\end{equation}
+By~\eqref{eq:p12_atomic_roots} and the one-orbit structure there are two
+possibilities.
+\begin{itemize}[leftmargin=1.5em]
+  \item $u_t=0$ for all $t\neq0$. Then $\mathbf{1}_A(n)\equiv K$ for all $n$,
+    so as $A$ is an actual subset either $K\equiv0$ and $A=\emptyset$ or
+    $K\equiv1$ and $A=\mathbb{F}_p$. In both cases $K(K-1)\equiv0\pmod3$, so
+    \eqref{eq:p12_atomic_aug} becomes $0\equiv 2p\equiv2$, a contradiction.
+  \item $u_t=\zeta^{ct}$ for all $t\neq0$ and some $c\in\mathbb{F}_p$. Then for
+    $n=c$, $\sum_{t\neq0}\zeta^{t(c-n)}=p-1\equiv0\pmod3$ (as $p\equiv1$),
+    so $\mathbf{1}_A(c)\equiv K$; for $n\neq c$,
+    $\sum_{t\neq0}\zeta^{t(c-n)}=-1\equiv2$, so
+    $\mathbf{1}_A(n)\equiv K-1\pmod3$. Since indicator values lie in
+    $\{0,1\}$, this forces $K\equiv1$ and $A=\{c\}$. Then $K(K-1)\equiv0$
+    contradicts \eqref{eq:p12_atomic_aug} ($0\equiv2p\equiv2$).
+\end{itemize}
+
+\medskip\noindent\emph{Subcase~B: $[\mathbb{F}_p^\times:H_p]=2$.} Then
+$H_p=\mathrm{QR}_p$ is the subgroup of quadratic residues, so $2,3$ are
+quadratic residues and $p\equiv \pm1\pmod{24}$; combined with $p\equiv1\pmod3$
+this gives $p\equiv1\pmod{24}$. In particular $p\equiv1\pmod4$ and
+$\frac{p-1}{2}\equiv0\pmod3$. Let
+$\tau := \sum_{q=1}^{p-1}\bigl(\frac{q}{p}\bigr)\zeta^q$ be the quadratic Gauss
+sum, so $\tau^2=p^*=(-1)^{(p-1)/2}p=p\equiv1\pmod3$ and hence
+$\tau\in\{+1,-1\}\subseteq\mathbb{F}_3$. Put
+\[
+  S_{\mathrm{QR}}(t) := \sum_{x\in\mathrm{QR}_p}\zeta^{tx},
+  \qquad
+  S_{\mathrm{NQR}}(t) := \sum_{x\in\mathrm{NQR}_p}\zeta^{tx}.
+\]
+Then $S_{\mathrm{QR}}(0)=S_{\mathrm{NQR}}(0)=\frac{p-1}{2}\equiv0\pmod3$, while
+for $t\neq0$ the identities $S_{\mathrm{QR}}(t)+S_{\mathrm{NQR}}(t)=-1$ and
+$S_{\mathrm{QR}}(t)-S_{\mathrm{NQR}}(t)=\bigl(\frac{t}{p}\bigr)\tau$ give
+\begin{equation}\label{eq:p12_atomic_gauss}
+  S_{\mathrm{QR}}(t)=1-\tau\Bigl(\frac{t}{p}\Bigr),
+  \qquad
+  S_{\mathrm{NQR}}(t)=1+\tau\Bigl(\frac{t}{p}\Bigr)
+  \qquad (t\neq0).
+\end{equation}
+There are two $H_p$-orbits of nontrivial $p$-th roots, indexed by
+$t\in\mathrm{QR}_p$ and $t\in\mathrm{NQR}_p$; on each orbit $u_t$ either
+vanishes identically or equals $\zeta^{ct}$ for a fixed $c$. We check the four
+combinations.
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Both orbits vanish.} Then $\mathbf{1}_A(n)\equiv K$ for all $n$,
+    giving the same contradiction as in Subcase~A.
+  \item \emph{Only the $\mathrm{QR}_p$-orbit is nonzero}, with shift $c$. Then
+    \eqref{eq:p12_atomic_inv} and~\eqref{eq:p12_atomic_gauss} give
+    $\mathbf{1}_A(n)=K+\sum_{t\in\mathrm{QR}_p}\zeta^{t(c-n)}$, which equals
+    $K$ at $n=c$ and $K+S_{\mathrm{QR}}(c-n)\in\{K,K+2\}$ for $n\neq c$, with
+    both values $0$ and $2$ of $S_{\mathrm{QR}}$ occurring (as $c-n$ ranges
+    over both Legendre classes). For all these to lie in $\{0,1\}$ we need
+    $K\equiv1\pmod3$. Then $A$ has actual size $1+|\mathrm{QR}_p|=(p+1)/2\equiv1
+    \pmod3$, so $K(K-1)\equiv0\pmod3$, contradicting
+    \eqref{eq:p12_atomic_aug} ($2p\equiv2$). The case where only the
+    $\mathrm{NQR}_p$-orbit is nonzero is identical, using
+    $S_{\mathrm{NQR}}$.
+  \item \emph{Both orbits nonzero with the same shift $c$.} Then
+    $\mathbf{1}_A(c)=K$ and, for $n\neq c$,
+    $\mathbf{1}_A(n)=K+S_{\mathrm{QR}}(c-n)+S_{\mathrm{NQR}}(c-n)\equiv K-1$.
+    As in Subcase~A this forces $K\equiv1$ and $A=\{c\}$, contradicting
+    \eqref{eq:p12_atomic_aug}.
+  \item \emph{Both orbits nonzero with distinct shifts $c_+\neq c_-$.} Put
+    $\delta:=c_--c_+\neq0$. For $n\notin\{c_+,c_-\}$ let $x:=c_+-n\neq0$; then
+    $c_--n=x+\delta\neq0$ and, by~\eqref{eq:p12_atomic_gauss},
+    \[
+      \mathbf{1}_A(n)
+      \;=\; K + 2 + \tau\Bigl(\Bigl(\frac{x+\delta}{p}\Bigr)
+                              -\Bigl(\frac{x}{p}\Bigr)\Bigr) \pmod3 .
+    \]
+    For each sign pair $(\epsilon_1,\epsilon_2)\in\{+1,-1\}^2$, the number of
+    $x\in\mathbb{F}_p\setminus\{0,-\delta\}$ with
+    $\bigl(\frac{x+\delta}{p}\bigr)=\epsilon_1$ and
+    $\bigl(\frac{x}{p}\bigr)=\epsilon_2$ is
+    \[
+      N(\epsilon_1,\epsilon_2)
+      \;=\; \frac{p-2-\epsilon_2\bigl(\frac{-\delta}{p}\bigr)
+                        -\epsilon_1\bigl(\frac{\delta}{p}\bigr)
+                        -\epsilon_1\epsilon_2}{4}
+      \;\ge\; \frac{p-5}{4} \;>\;0
+    \]
+    (using the Jacobsthal character-sum identity
+    $\sum_{x\neq0,-\delta}\bigl(\frac{x(x+\delta)}{p}\bigr)=-1$ and $p\ge73$
+    since $p\equiv1\pmod{24}$). Hence all four sign pairs occur, so
+    $\bigl(\frac{x+\delta}{p}\bigr)-\bigl(\frac{x}{p}\bigr)$ takes all three
+    values $-2,0,2$ (i.e.\ $1,0,2$ in $\mathbb{F}_3$) and $\mathbf{1}_A(n)$
+    attains all three residues in $\mathbb{F}_3$, impossible for an indicator
+    function.
+\end{itemize}
+All cases lead to contradiction, completing the proof.
+\end{proof}
+
+\begin{corollary}[Certified prime range]
+\label{cor:p12_atomic_primes_1000}
+For every prime $p$ with $5 \le p \le 1000$ such that either
+$p \equiv 2 \pmod3$, or $[\mathbb{F}_p^\times:\langle2,3\rangle]\le2$ and
+$g_p=1$, there is no $A \subseteq \mathbb{F}_p$ with
+$R_{2,A}^{\mathrm{dist}}(n) \equiv 1 \pmod3$ for all $n$, and in particular no
+$A$ with $R_{2,A}^{\mathrm{dist}} \in \{1,4\}$ everywhere. Among the $93$ primes
+$5 \le p \le 499$, this excludes all but the seven primes
+\[
+  97,\;199,\;307,\;337,\;409,\;439,\;499;
+\]
+among the $166$ primes $5 \le p \le 1000$, it excludes $145$ primes (leaving
+$21$ exceptional primes). Every occurrence of $g_p=1$, of
+$[\mathbb{F}_p^\times:\langle2,3\rangle]\le2$, and every exclusion is
+certified by exact integer arithmetic in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_atomicity\_closure.py}
+(\texttt{[AST]}, \texttt{[A1]}--\texttt{[A5]}).
+\end{corollary}
+
+\begin{proof}
+The first assertion is Theorem~\ref{thm:p12_atomic_distinct_h2_rigidity}. The
+prime counts and the exact exception list follow by direct finite integer
+computation: for each prime $p\le1000$ one computes the subgroup
+$\langle2,3\rangle$ of $\mathbb{F}_p^\times$ and, whenever its index is $\le2$,
+the complete relation lattice $\{(a,b)\bmod m : 2^a3^b\equiv1\pmod p\}$ (where
+$m=|\langle2,3\rangle|$), from which $g_p$ is computed as a gcd of exact
+integers $((2^a3^b)-1)/p$. The seven exceptions $5\le p\le499$ consist of
+$p=307,439,499$ (index $3>2$) and $p=97,199,337,409$ (where $g_p>1$, with
+explicit congruence obstructions $g_{97}\equiv0\pmod5$,
+$g_{199}\equiv0\pmod{23}$, $g_{337}\equiv0\pmod7$,
+$g_{409}\equiv0\pmod5$).
+\end{proof}
+
+\begin{remark}[Sharpness of the $h=2$ mod-$3$ slit and comparison with the multiset rigidity]
+\label{rem:p12_atomic_sharpness}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item The sign of the diagonal in~\eqref{eq:p12_atomic_frobenius} is opposite
+  to that in Proposition~\ref{prop:f3_h2_rigid} and
+  Theorem~\ref{thm:f3_h2_index2_rigid}: for the multiset count one has
+  $r_2=2R^{\mathrm{mult}}-D$, i.e.\ $X^2=2J-X^{(2)}$ modulo $3$, whereas for
+  the distinct count $r_2=2R^{\mathrm{dist}}+D$, giving
+  $X^2=2J+X^{(2)}$. Consequently the Frobenius orbit in
+  Theorem~\ref{thm:p12_atomic_distinct_h2_rigidity} carries no sign twist,
+  and the resulting rigidity applies directly to the distinct representation
+  function $R_{2,A}^{\mathrm{dist}}$ used in Regime~II.
+\item The arithmetic condition $g_p=1$ in
+  Theorem~\ref{thm:p12_atomic_distinct_h2_rigidity} is sharp for this method.
+  For example $p=97$ has $g_{97}=5$ exactly because every relation
+  $2^a3^b\equiv1\pmod{97}$ also obeys $2^a3^b\equiv1\pmod5$; thus
+  \eqref{eq:p12_atomic_semigroup} only yields $(u_t^{p})^{q_h}=1$ with all
+  $q_h$ divisible by $5$, allowing nonzero $u_t$ in $\mu_{5p}$, and the step
+  $u_t^p=1$ in~\eqref{eq:p12_atomic_roots} fails. Similarly $p=199$ has
+  $g_{199}\equiv0\pmod{23}$, and the first index-$>2$ primes
+  $p=307,439,499$ leave three orbits. Our theorem makes no assertion at those
+  exceptional primes; treating them requires a higher cyclotomic/orbit analysis.
+\item For $h\ge3$, the ordered-convolution coefficient carries the factor
+  $h!$, which vanishes identically in $\mathbb{F}_3$; hence the mod-$3$
+  Frobenius mechanism is intrinsically an $h=2$ slit. The exact identities of
+  Proposition~\ref{prop:p12_atomic_deletion_halfline} remain valid in all
+  orders and provide the deterministic rank-$1$ deletion and dyadic
+  half-line constraints, but their pointwise allowed-pair table
+  $\mathcal{A}_4$ is compatible with abstract giant-free/giant counts and
+  therefore does not by itself close general Regime~II.
+\end{enumerate}
+\end{remark}
 
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant

@@ -30,7 +30,7 @@
 \newcommand{\ind}{\mathbf{1}}
 \newcommand{\dist}{\mathrm{dist}}
 
-\title[Cross-Difference Uniqueness and $K=9$ Closure]{Cross-Difference Uniqueness and Unconditional Closure of $K=9$ for Asymptotic $1$-Tilings}
+\title[Cross-Difference Uniqueness, $K=9$ Closure, and a $K=11$ Barrier]{Cross-Difference Uniqueness, Unconditional Closure of $K=9$, and a Sharp Spectral Barrier at $K=11$ for Asymptotic $1$-Tilings}
 
 \author{Michael Kuwahara}
 \email{michaelkuwahara5@gmail.com}
@@ -59,7 +59,14 @@ the even-hole set is at least \(C_{\mathrm{gap}}/16>0.013031>1/77\), where
 \(1\)-tiling with even-hole density below \(1/77\) satisfies
 \(\limsup_{n\to\infty}r_A(n)\ge10\).  The proof is included in full; the four
 certificate pillars are verified in exact rational and \(40\)-digit interval
-arithmetic.
+arithmetic.  Finally, we give an explicit sharp spectral barrier for the
+next regime \(K=11\): an atomic positive-semidefinite spectral witness
+satisfies every \(2\times2\) positivity condition and every hyperbolic
+moment bound used in the \(K=9\) proof, including all \(K_N\)-constraints
+for \(N\ge1\), while its \(c=8\) master functional is
+\(-4.6032058\ldots<0\).  Thus the hyperbolic spectral relaxation alone
+cannot close \(K=11\); a genuinely higher-order consequence of the additive
+tiling equation is required.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A38}
@@ -209,6 +216,49 @@ satisfies
   \limsup_{n\to\infty}r_A(n)\ge10.
 \]
 \end{theorem}
+
+\begin{theorem}[Sharp spectral barrier at \(K=11\)]\label{thm:T11barrier}
+Let \(\mathcal F\) be the hyperbolic spectral relaxation used in the proof of
+Theorem~\ref{thm:T9}: triples \((s_{\mathrm{ex}},r_+,r_-)\) of nonnegative
+finite atomic spectral measures on \(\R\), with \(r:=r_+-r_-\) and
+\(\sigma:=s_{\mathrm{ex}}+4r_-\), satisfying
+\begin{equation}\label{eq:barrier-feas}
+  \frac1{2\pi}\int_\R k_c\,d\rho=1,
+  \qquad
+  \frac1{2\pi}\int_\R K_N\,d\rho\le2\quad(N\ge1),
+\end{equation}
+where \(\rho\) is the actual signed spectral measure corresponding to \(r\)
+and \(k_c(\omega)=\pi/\cosh(\pi\omega)\),
+\(K_N(\omega)=\sum_{k=0}^{N-1}(2k+1)/((k+\frac12)^2+\omega^2)\).
+Then there exists an atomic feasible triple in \(\mathcal F\) whose
+\(c=8\) objective satisfies
+\[
+  \Phi_8(\sigma):=\langle\sigma,G\sigma\rangle
+  +4-7\,\frac1{2\pi}\int_\R k_c\,d\sigma
+  \in(-4.603205812,\,-4.603205811)<-4.6,
+\]
+and for which \(J(\sigma):=\frac1{2\pi}\int_\R k_c\,d\sigma\in(3.1416277121,\,3.1416277123)<4\)
+(hence \(\mu_{\mathrm{even}}=J+2<6<10\)).  In particular,
+\(\inf_{\mathcal F}\Phi_8<-4.6\), so no estimate
+\(20\bar p_0\ge\inf_{\mathcal F}\Phi_8+o(1)\), and hence no dual certificate
+using only the \(2\times2\) positivity, the constraints
+\eqref{eq:barrier-feas}, and the \(K_A\) Gram form, can imply a positive
+even-hole density or close the \(K=11\) regime
+\(\limsup_{n\to\infty}r_A(n)\ge12\).
+\end{theorem}
+
+\begin{remark}
+The witness in Theorem~\ref{thm:T11barrier} satisfies the simple additional
+bounds \(J<4\) and \(\mu_{\mathrm{even}}<6<10\) as well.  It places positive
+difference-spectral mass at \(\omega=0\) and \(\omega=10\), negative mass at
+\(\omega=4\), and \(\sigma\)-mass at \(0,4\).  Excluding it therefore requires
+a higher-order consequence of \(r_{A_0,A_1}(m)=1\) that is not captured by
+any one-frequency \(2\times2\) positivity or any hyperbolic moment: for
+example, the pointwise product relation
+\(f_0(z)f_1(z)=(1-z)^{-1}+P(z)\) (equivalently the log-window coherence
+\(h_0h_1=\tfrac12+o(1)\)), root-of-unity evaluations, or triple and shifted
+additive correlations.
+\end{remark}
 
 \begin{remark}
 Theorem~\ref{thm:T9} supersedes the earlier unconditional \(K=7\) closure and
@@ -492,6 +542,111 @@ All four pillars (\(C_{\mathrm{gap}}>0.2084\), \(F_p\ge0\),
 \(16\bar p_0\ge C_{\mathrm{gap}}-o(1)\) and proving \eqref{eq:T9-holes}.
 \end{proof}
 
+\section{Proof of the \(K=11\) spectral barrier}
+
+In this proof all atomic spectral measures are normalized with respect to
+\(d\omega/(2\pi)\): an atom of weight \(w\) at \(\omega\) contributes \(w\)
+to \(\frac1{2\pi}\int f(\omega)\,d\rho_{\mathrm{phys}}(\omega)\).
+Equivalently, all displayed weights below are physical spectral masses
+divided by \(2\pi\).  Put
+\[
+  x:=\frac25,\qquad
+  \kappa(\omega):=\frac{\pi}{\cosh(\pi\omega)},\qquad
+  \rho_0:=\frac{1+x\bigl(\kappa(4)-\kappa(10)\bigr)}
+                 {\pi-\kappa(10)},\qquad
+  \rho_{10}:=x-\rho_0.
+\]
+Interval evaluation at \(60\) decimal digits gives
+\[
+  \rho_0\in(0.3183126760,\,0.3183126761),\qquad
+  \rho_{10}\in(0.0816873239,\,0.0816873240),
+\]
+so \(\rho_0,\rho_{10}>0\).  Define
+\[
+  r_+=\rho_0\delta_0+\rho_{10}\delta_{10},\qquad
+  r_-=x\delta_4,\qquad
+  r=r_+-r_-,\qquad
+  s_{\mathrm{ex}}=\delta_0,
+  \qquad
+  \sigma=s_{\mathrm{ex}}+4r_-=\delta_0+\frac85\delta_4.
+\]
+Then
+\[
+  \langle\kappa,r\rangle
+  =\pi\rho_0-x\kappa(4)+\rho_{10}\kappa(10)=1,
+  \qquad
+  \rho_0-x+\rho_{10}=0,
+\]
+the first identity being immediate from the definition of \(\rho_0\).
+Moreover, for
+\[
+  L_N:=\rho_0K_N(0)-xK_N(4)+\rho_{10}K_N(10)
+\]
+one has \(L_N<1.99<2\) for all \(N\ge1\).  Indeed, direct interval
+evaluation on \(1\le N\le17\) gives \(\max_{1\le N\le17}L_N
+\in[1.9835550071,1.9835550072]\), while for \(A=(N+\tfrac12)^2\),
+\[
+  \frac{L_{N+1}-L_N}{2N+1}
+  \cdot A(A+16)(A+100)
+ =(100\rho_0-84x)A+1600\rho_0.
+\]
+For \(N\ge17\), \(A\ge306.25\), and interval bounds give
+\(100\rho_0-84x\in(-1.769,-1.768)\) and
+\((100\rho_0-84x)A+1600\rho_0<-30<0\); hence \(L_N\) is strictly decreasing
+for \(N\ge17\) and is bounded by \(L_{17}<1.99\).  Thus
+\eqref{eq:barrier-feas} holds for every \(N\ge1\).
+
+The positive-semidefinite \(2\times2\) matrix masses
+\[
+  M_0=\begin{pmatrix}\frac12+\rho_0&\rho_0\\[2pt]\rho_0&\frac12+\rho_0\end{pmatrix},\qquad
+  M_4=x\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\qquad
+  M_{10}=\rho_{10}\begin{pmatrix}1&1\\1&1\end{pmatrix}
+\]
+have determinants \(\frac14+\rho_0>0\), \(0\), and \(0\), respectively.
+Their real off-diagonal masses are precisely \(r\), while
+\[
+  \operatorname{tr}M_0-2\rho_0=1,\qquad
+  \operatorname{tr}M_4-2x=0,\qquad
+  \operatorname{tr}M_{10}-2\rho_{10}=0.
+\]
+Hence they realize \(s_{\mathrm{ex}}=\delta_0\), \(r_-=x\delta_4\), and
+\(\sigma=\delta_0+\frac85\delta_4\) as a positive-semidefinite spectral
+matrix measure.
+
+Finally, using \(G(0,0)=\pi^2\),
+\(G(0,4)=\frac\pi4\tanh(4\pi)\), and
+\(G(4,4)=\frac\pi8\tanh(4\pi)+\frac{\pi^2}{2}\operatorname{sech}^2(4\pi)\), we obtain
+\[
+  \langle\sigma,G\sigma\rangle
+  =G(0,0)+2\cdot\frac85G(0,4)+\left(\frac85\right)^2G(4,4),
+  \qquad
+  J(\sigma)=\pi+\frac85\kappa(4).
+\]
+Interval evaluation gives
+\[
+  J(\sigma)\in(3.1416277121,\,3.1416277123)<4,
+\]
+\[
+  \Phi_8(\sigma)
+  =\langle\sigma,G\sigma\rangle+4-7J(\sigma)
+  \in(-4.603205812,\,-4.603205811)<-4.6.
+\]
+All signs and inequalities above are certified without IEEE-754 arithmetic in
+\texttt{verify\_paper11\_\allowbreak k11\_\allowbreak barrier.py}.  This proves
+Theorem~\ref{thm:T11barrier}.
+
+\begin{remark}
+The mechanism of the barrier is the separation between
+\(\sigma\) and the signed cross-spectrum \(r\): the negative atom of \(r\)
+at \(\omega=4\) is absorbed entirely by \(4r_-\), so \(s_{\mathrm{ex}}\) has
+no mass away from \(0\).  All linear hyperbolic moments and all pointwise
+\(2\times2\) positivity conditions remain feasible, while the quadratic
+Gram energy is too small compared with \(7J\).  The missing information is
+therefore genuinely nonlinear/multiscale (such as the product identity for
+\(f_0f_1\), phase coherence, or higher-order additive correlations), and is
+not recoverable from the \(K_A\) spectral Gram inequality alone.
+\end{remark}
+
 \section{Certification}
 
 The two numerical inputs are certified without IEEE-754 arithmetic.  The
@@ -501,9 +656,16 @@ kernel identity of Lemma~\ref{lem:KA} are checked in
 \texttt{Fraction}/\texttt{SymPy} \texttt{QQ} with \texttt{mpmath.iv} at
 \(40\) dps).  The four pillars of Theorem~\ref{thm:T9} are checked in
 \texttt{verify\_tiling\_k9\_uncond.py} (\texttt{[T9-1]}--\texttt{[T9-4]},
-\texttt{Fraction} with \texttt{mpmath.iv} at \(40\) dps).  Both scripts exit
-successfully and print explicit rational or interval witnesses for every
-constant appearing in \eqref{eq:T9-holes} and in the proof of
+\texttt{Fraction} with \texttt{mpmath.iv} at \(40\) dps).  The
+\(K=11\) spectral barrier of Theorem~\ref{thm:T11barrier} is checked in
+\texttt{verify\_paper11\_k11\_barrier.py}
+(\texttt{[B1]}--\texttt{[B4]} plus a self-contained AST audit
+\texttt{[AST]} certifying zero IEEE-754 literals, zero
+\texttt{float}/\texttt{float64} references, and zero
+\texttt{numpy}/\texttt{scipy} imports; \texttt{Fraction} with
+\texttt{mpmath.iv} at \(60\) dps).  All scripts exit successfully and print
+explicit rational or interval witnesses for every constant appearing in
+\eqref{eq:T9-holes}, Theorem~\ref{thm:T11barrier}, and the proof of
 Theorem~\ref{thm:T9}.
 
 \section*{AI Declaration}

@@ -77,7 +77,9 @@ $\bar{D}_{\mathrm{Abel}}(E) < 1/220$;
 (iii)~conversely, dual certificates show that no purely spherical PSD kernel
 of any degree crosses $8 - 4\sqrt{3}$ ($c_{\mathrm{sph}}^{(\infty)} \le 1.07177416$),
 while an elementary Hilbert--Schmidt bound proves the universal non-spherical PSD
-ceiling $f_K(0) \le 2 - \frac{3}{\pi\sqrt{2}} < 1.3248 < 2$, ruling out $\limsup r_A \ge 10$
+ceiling $f_K(0) \le 2 - \frac{3}{\pi\sqrt{2}} < 1.3248 < 2$; a Schur-test
+certificate with an explicit positive weight sharpens this to
+$f_K(0) \le 2 - \frac{200}{27\pi^2} < 1.25$, ruling out $\limsup r_A \ge 10$
 by linear variance alone;
 (iv)~extending the Laplace--SOS method to $\beta=0$ yields a universal
 $H^4(\mathbb{D})$ flatness obstruction for all real power series with regular
@@ -87,8 +89,9 @@ $L^2$ growth, $\|G_r\|_{H^4}^4 / \|G_r\|_{H^2}^4 \ge \frac{116731}{105000}$
 even-order additive bases $h=2k$, proving unconditionally that
 $\limsup R_{4,A}(n) \ge 3$ up to $\bar{D}_{\mathrm{Abel}}(E_4) < 1/147$.
 All rational certificates are verified with zero symbolic error in
-\texttt{verify\_laplace\_sos.py} and \texttt{verify\_spherical\_ceiling.py},
-and the algebraic core is formalized in Lean~4.
+\texttt{verify\_laplace\_sos.py}, \texttt{verify\_spherical\_ceiling.py},
+and \texttt{verify\_paper6\_universal\_schur.py}, and the algebraic core is
+formalized in Lean~4.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A38, 44A15}
@@ -250,7 +253,10 @@ non-polynomial spherical cone $M = \infty$, proving
 $c_{\mathrm{sph}}^{(\infty)} \le 1.07177416 < 8 - 4\sqrt{3}$ via an Arb
 ball-arithmetic certificate (Theorem~\ref{thm:spherical-ceiling-inf}), and also
 establishes the universal non-spherical PSD ceiling
-$f_K(0) \le 2 - \frac{3}{\pi\sqrt{2}} < 1.3248 < 2$ (Theorem~\ref{thm:nonspherical_psd_ceiling}).
+$f_K(0) \le 2 - \frac{3}{\pi\sqrt{2}} < 1.3248 < 2$ (Theorem~\ref{thm:nonspherical_psd_ceiling}),
+which is further sharpened to
+$f_K(0) \le 2 - \frac{200}{27\pi^2} < 1.25$ by a Schur-test certificate
+(Theorem~\ref{thm:nonspherical_psd_schur}).
 \end{proposition}
 
 \begin{corollary}[S\'andor's Constant, All Critical Intervals, and Purely PSD $\limsup r_A \ge 8$]\label{cor:sandor}
@@ -827,7 +833,10 @@ All exact rational Laplace--SOS identities ($\beta=1/2$, $\beta=0$, $\alpha=4$),
 Sylvester minors over $\Z/\Q$, cross-symbol positivity $R_K(\omega) \ge 1$,
 diagonal symbol minima, and $40$-digit \texttt{mpmath.iv} absorption floors are
 verified by \texttt{verify\_laplace\_sos.py}. The spherical ceiling bounds for
-$M \le 15$ are verified over $\Q$ by \texttt{verify\_spherical\_ceiling.py}.
+$M \le 15$ are verified over $\Q$ by \texttt{verify\_spherical\_ceiling.py},
+and the Schur-test ceiling of Theorem~\ref{thm:nonspherical_psd_schur} is
+certified with exact rational Bernstein data and $60$-digit
+\texttt{mpmath.iv} arithmetic by \texttt{verify\_paper6\_universal\_schur.py}.
 These scripts, together with the companion appendix artifacts
 (\texttt{verify\_deg6\_copositive.py}, \texttt{cert\_deg6\_N120.json},
 \texttt{verify\_spherical\_inf\_iv.py}, \texttt{cert\_spherical\_inf.json}),
@@ -1080,6 +1089,113 @@ so $T_W = \frac{3\pi}{\sqrt{2}}\,T_{W_0} \preceq I$ (and $T_{|W|}$ is bounded).
 The same change of variables evaluates
 $\iint W_0 K_0\,d\sigma_0\,d\sigma_0 = \frac{4}{\pi^2}\bigl(\int_0^\infty \frac{\sinh x}{\cosh^3 x}\,dx\bigr)^2 = \frac{1}{\pi^2}$,
 giving $f_K(0) \le 2 - \frac{3}{\pi\sqrt{2}} < 1.3248 < 2$.
+\end{proof}
+
+\begin{theorem}[Schur-Test Sharpening of the Universal Non-Spherical PSD Ceiling $f_K(0) \le 2 - \frac{200}{27\pi^2} < 1.25$]
+\label{thm:nonspherical_psd_schur}
+Let $K \colon [1,\infty)^2 \to \R$ be any continuous symmetric positive
+semidefinite kernel satisfying $K + \J K = 2 K_0$ and
+$\int_1^\infty K(u,u)\,d\sigma_0(u) < \infty$, as in
+Theorem~\ref{thm:nonspherical_psd_ceiling}. Then
+\[
+  f_K(0) \;\le\; 2 - \frac{200}{27\pi^2} \;<\; 1.25 \;<\; 1.3248,
+\]
+sharpening the Hilbert--Schmidt bound of
+Theorem~\ref{thm:nonspherical_psd_ceiling} while retaining the same
+conclusion $f_K(0) < 2$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:nonspherical_psd_ceiling}\,(i), it suffices to find a
+positive weight $Q$ certifying $T_{W_0} \preceq C I$ with
+$C := \frac{27}{200}$, since then $W := C^{-1} W_0$ satisfies $T_W \preceq I$
+and
+\[
+  f_K(0) \le 2 - C^{-1}\iint W_0 K_0\,d\sigma_0\,d\sigma_0
+  = 2 - \frac{200}{27\pi^2}.
+\]
+Set
+\[
+  Q(t) := \frac{(1-t)N(t)}{\bigl(1-\frac{23}{25}t\bigr)^4},
+\]
+where
+\[
+  N(t) := \frac{1}{10^6}\Bigl(
+  1000000 - 2672471\,t - 1378094\,t^2 + 17175814\,t^3
+  - 34046468\,t^4
+  \]
+\[
+  \hspace{32mm}
+  + 31827470\,t^5 - 13802102\,t^6 + 1422645\,t^7 + 473817\,t^8
+  \Bigr).
+\]
+In the Bernstein basis of degree $8$ on $[0,1]$, the coefficients of $N$ are
+\[
+  1,\quad \frac{5327529}{8000000},\quad \frac{7914609}{28000000},\quad
+  \frac{8785359}{56000000},\quad \frac{7624707}{70000000},
+\]
+\[
+  \frac{2301373}{56000000},\quad \frac{366339}{28000000},\quad
+  \frac{4547}{2000000},\quad \frac{611}{1000000},
+\]
+all strictly positive; hence $0 < Q(t)$ on $[0,1)$.
+
+Write $u=\cosh\alpha$, $v=\cosh\beta$ and
+$t=\tanh(\beta/2)$, $t_0=\tanh(\alpha/2)$. Then
+$W_0(\cosh\alpha,\cosh\beta)\,d\beta
+= 2(1-t_0^2)|t_0^2-t^2|(1-t_0^2t^2)^{-2}\,dt$, so the Schur condition
+$\pi^{-1}\int_0^\infty W_0(\cosh\alpha,\cosh\beta)Q(\tanh(\beta/2))\,d\beta
+\le C Q(t_0)$ is equivalent to
+\[
+  I(t_0) := \frac{2(1-t_0^2)}{\pi}\int_0^1
+  \frac{|t_0^2-t^2|\,Q(t)}{(1-t_0^2t^2)^2}\,dt
+  \;\le\; C\,Q(t_0)
+  \qquad (0\le t_0<1).
+\]
+We certify $I(t_0)\ge 0$ (immediate from $Q>0$) and
+$H(t_0) := C Q(t_0) - I(t_0) > 0$ on $[0,1)$. Define the antiderivative
+\[
+  F(x;c) := \int^x\frac{(c-t^2)Q(t)}{(1-ct^2)^2}\,dt,
+  \qquad c=t_0^2,
+\]
+so that $I(t_0)=\frac{2(1-c)}{\pi}\bigl(2F(t_0;c)-F(0;c)-F(1;c)\bigr)$.
+The certifying script \texttt{verify\_paper6\_universal\_schur.py} performs
+exact symbolic checks in $\mathbb{Q}$: it verifies the Bernstein identity for
+\[
+  P(t) := \Bigl(1-\frac{23}{25}t\Bigr)^5 Q'(t)
+  = \sum_{k=0}^9 B_k \binom{9}{k} t^k(1-t)^{9-k}
+\]
+with
+\[
+  (B_0,\dots,B_9) =
+  \Bigl(\frac{7529}{1000000},-\frac{7791151}{9375000},
+  -\frac{343951}{6000000},\frac{32471251}{350000000},
+  -\frac{4185179}{1575000000},
+  \]
+\[
+  \hspace{18mm}
+  -\frac{1192391}{225000000},-\frac{1534751}{700000000},
+  -\frac{528653}{450000000},-\frac{22039}{225000000},
+  -\frac{611}{12500000}\Bigr),
+\]
+and verifies exact closed formulas for
+$J=\int_0^1 Q(t)\,dt$ and $J_0=\int_0^1 t^2Q(t)\,dt$ in
+$\mathbb{Q}+\mathbb{Q}\log 2+\mathbb{Q}\log 5$. Using these Bernstein
+control points to bound $Q'$ and the interval enclosure of $F$ in
+$60$-digit \texttt{mpmath.iv} arithmetic, a Lipschitz subdivision certifies
+$H(t_0)>0$ on $[0,99/100]$ in $2370$ interval steps; on $[99/100,1)$ the
+same framework certifies $H'(t_0)<0$ and $H(1)=0$, whence $H(t_0)>0$ on
+$[99/100,1)$ as well. Thus $I(t_0)\le C Q(t_0)$ for every $t_0\in[0,1)$.
+Since $Q>0$ and $W_0\ge 0$ is symmetric, the Schur test gives
+$\|T_{W_0}\|_{op}\le C$, so $C^{-1}T_{W_0}\preceq I$. Finally
+$\iint W_0 K_0\,d\sigma_0\,d\sigma_0=\pi^{-2}$ (as in the proof of
+Theorem~\ref{thm:nonspherical_psd_ceiling}), and therefore
+\[
+  f_K(0)\le 2 - \frac{1}{C\pi^2}
+  = 2 - \frac{200}{27\pi^2}.
+\]
+Using the exact rational bound $\pi<31416/10000$ and
+$81(31416/10000)^2<800$ gives $2-\frac{200}{27\pi^2}<\frac54=1.25<1.3248$.
 \end{proof}
 
 \begin{proposition}[Unconditional {$B_k[1]$} Reduction, Threshold-Free Linear Variance, and Spherical Rigidity]
