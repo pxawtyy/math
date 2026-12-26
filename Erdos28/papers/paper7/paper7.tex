@@ -83,10 +83,22 @@ zero-compactness effective bounds certified in $30$-digit \texttt{mpmath.iv}
 Laguerre--Stieltjes--Hankel and Rodrigues identities for $Q_h$ ($3\le h\le12$),
 sharpen the certified effective $h = 3$ constant to
 $\varepsilon_{\mathrm{eff}}(1/3) \ge 2.90244\times10^{-5}$ in
-\texttt{verify\_paper7\_bergman\_allh.py}, and document an explicit
-singular-inner-factor obstruction showing why the compactness argument does
-not naively extend to all orders $h \ge 4$. The algebraic core of polar
-excision is formalized in Lean~4 (\texttt{PolarExcision.lean}).
+\texttt{verify\_paper7\_bergman\_allh.py}, and introduce the dual Laguerre
+square $K_{2m}(z) := L_m^{(1)}(z)^2/(m+1)^2$ to extend the finite-radius
+break to \emph{every odd order} $h = 2m+1 \ge 3$: we prove an unconditional,
+zero-regularity break $\limsup \mathrm{Var}_r(R_{2m+1,A})/\lambda_{2m+1}(r) > c_{2m+1}$
+for all odd $h = 2m+1 \ge 3$ (via $2$D Bessel polar-excision growth locking)
+together with the first certified $40$-digit effective breaks
+$c_5 \ge \frac{9}{10} + 1.1\times10^{-11}$,
+$c_7 \ge \frac{34}{35} + 8.5\times10^{-13}$, and
+$c_9 \ge \frac{125}{126} + 8.0\times10^{-14}$ under regular growth
+(\texttt{verify\_paper7\_odd\_effective.py}). Finally, we document the exact
+odd/even dichotomy: the finite-radius $K_{2m}$ mechanism closes every odd
+$h = 2m+1$ (where $0 \in Z(Q_h)$ carries mass $p_0 = 1/(m+1)$), whereas for
+even $h = 2m$ all roots of $Q_{2m}$ are strictly positive ($p_0 = 0$) and
+admit bounded zero-free outer-function realizations on $\partial\D$,
+complementing the singular-inner obstruction $S(z) = e^{cz}$. The algebraic
+core of polar excision is formalized in Lean~4 (\texttt{PolarExcision.lean}).
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 30H10, 42A05}
@@ -208,10 +220,14 @@ $p_{2,3} \le$ & Laguerre $B_h$ ($C^h$) & Green (2001) \\
 \end{tabular}
 \end{table}
 
-\noindent For $h=3$, the barrier $c_3=2/3$ is broken unconditionally in
-Theorem~\ref{thm:XIII}(2) and quantitatively in
-Proposition~\ref{prop:qh_algebra_and_h3_sharp}(2); no analogous all-order
-break is claimed for $h\ge4$ (see Remark~\ref{rem:allh_singular_inner_barrier}).
+\noindent For every odd order $h = 2m+1 \ge 3$, the Laguerre barrier
+$c_{2m+1} = 1 - \binom{2m+1}{m}^{-1}$ is broken both unconditionally and
+effectively: at $h = 3$ in Theorem~\ref{thm:XIII}(2) and
+Proposition~\ref{prop:qh_algebra_and_h3_sharp}(2), and for all odd
+$h = 2m+1 \ge 3$ in Theorem~\ref{thm:odd_allh_effective_break} via
+Lemma~\ref{lem:dual_laguerre_K2m}; for even orders $h = 2m \ge 4$, no break
+is claimed (see the outer-function and singular-inner barriers in
+Remark~\ref{rem:allh_singular_inner_barrier}).
 
 \begin{theorem}[Irrational Extension on $\R/\Z$ and Elimination of Bohr Bases]\label{thm:bohr}
 Both the unified major-arc variance bound in order $h = 2$~\cite[Theorem~2.1(2)]{Paper6}
@@ -437,41 +453,127 @@ $c_3\ge \frac23+1.76277\times10^{-5}$) by $+9.77\%$ in the certified margin.
 \end{enumerate}
 \end{proposition}
 
-\begin{remark}[Singular-inner and local-arc barrier to all-order compactness rigidity]\label{rem:allh_singular_inner_barrier}
-The compactness and inner--outer route of Theorem~\ref{thm:XIII}(1) does not
-naively extend to a multi-valued boundary condition such as
-$Q_h(Z_{G,r})\to0$ for general $Q_h$ ($h\ge4$). First, the rescaling argument
-only produces a one-sided long-interval $L^2$ upper bound: on
-$\mathbb H_-=\{\Re z<0\}$ the function
+\begin{lemma}[Dual Laguerre Polynomial $K_{2m}$, Bernoulli--Laguerre Bounds, and Bilateral Transfer]\label{lem:dual_laguerre_K2m}
+For every integer $m \ge 1$ ($h = 2m + 1 \ge 3$ odd), define the nonnegative
+degree-$2m$ polynomial
 \[
-S(z):=e^{cz}\qquad(c>0)
+K_{2m}(z) := \frac{L_m^{(1)}(z)^2}{(m+1)^2}
+= \frac{Q_{2m+1}(z)}{\bigl((m+1)!\bigr)^2\, z} \ge 0
+\qquad (z \ge 0),
 \]
-is holomorphic and inner, with $|S(iy)|=1$ for every $y\in\R$, yet satisfies
+and let $0 < r_1 < \dots < r_m$ denote the simple positive roots of $L_m^{(1)}(z)$.
+Put $\mathcal{D}_{2m+1}^{\Omega_L}(Z_r) := \E_{\Omega_L}[Z_r^{2m+1}] - (2m+1)!\,c_{2m+1}
+= \E_{\Omega_L}[Q_{2m+1}(Z_r)] + \sum_{j=2}^{2m} c_{2m+1, j}\,u_j(r) + o(1)$.
+Then:
+\begin{enumerate}
+\item \emph{(Exact positive expansion.)} Under~\eqref{eq:symdiff},
 \[
-\limsup_{T\to\infty}\frac1{2T}\int_{-T}^T |S(x+iy)|^2\,dy
-=e^{2cx}\le C_\alpha(1+|x|)^{-\alpha}\qquad(x\to-\infty)
+\E_{\Omega_L}[K_{2m}(Z_r)]
+= \frac{1}{m+1} + \sum_{j=2}^{2m} \beta_{m,j}\,u_j(r) + o(1),
 \]
-for every $\alpha>0$ (with
-$C_\alpha:=\sup_{x\le0}e^{2cx}(1+|x|)^\alpha<\infty$). Thus one-sided
-polynomial decay cannot rule out a nontrivial singular inner factor; a
-genuine two-sided lower bound or an a priori growth/normalization control on
-the inner factor would be required. Second, the global convergence
-$\E[P(Z_{G_n,r_n})]\to0$ does not identify the boundary trace of a rescaled
-limit $\mathcal F_n(z)=M_n^{-1/2}G_n(r_ne^{i\theta_n}e^{(1-r_n)z})$ on
-$\Re z=0$: a boundary point $iy$ corresponds to an original arc of width
-$2T(1-r_n)$ around $\theta_n$, and dividing a global $L^1$ bound by this
-width loses a factor $(1-r_n)^{-1}$ that is not controlled. Third, even with
-a finite-valued boundary modulus, $|B(x)|\to1$ as $x\to-\infty$ for a
-Blaschke product $B$ fails if its zeros accumulate at $\infty$, and
-finite-window lower averages at scales $T_j\asymp|x_j|/4$ are not contradicted
-by a long-interval $\limsup_{T\to\infty}$ bound evaluated at fixed $x_j$
-(quantifier mismatch). Closing these gaps for general $Q_h$ would require
-either an explicit joint Hardy--Littlewood maximal scale selector furnishing
-uniform local arc $L^1$ bounds on compact subsets of $\mathbb H_-$ together
-with a genuine two-sided lower bound ruling out $e^{cz}$ and infinite
-Blaschke zeros, or a finite-radius effective inequality in the style of
-Theorem~\ref{thm:XIII}(3) proved directly for each $Q_h$; we do not claim such
-a result here.
+where $\beta_{m,0} = \frac{1}{m+1}$, $\beta_{m,1} = 0$, and for every
+$0 \le j \le 2m$,
+\begin{equation}\label{eq:beta_closed}
+(m+1)^2\beta_{m,j}
+= (-1)^j\int_0^\infty L_m^{(1)}(z)^2 L_j(z)e^{-z}\,dz
+= \sum_{s=\lceil j/2\rceil}^{m}\left[(-1)^j + \sum_{k=1}^{s}\binom{s}{k}^2\binom{2k-1}{2s-j}\right] > 0
+\quad (2 \le j \le 2m).
+\end{equation}
+\item \emph{(Pointwise Bernoulli--Laguerre inequalities.)} For every $z \ge 0$
+and every $\tau \in (0, r_1]$,
+\begin{equation}\label{eq:bernoulli_laguerre}
+K_{2m}(z) \ge 1 - m z,
+\qquad
+K_{2m}(z) \le \mathbf{1}_{z \le \tau} + \frac{Q_{2m+1}(z)}{\bigl((m+1)!\bigr)^2\,\tau}.
+\end{equation}
+\item \emph{(Bilateral transfer \textup{(SIDE-A)} and \textup{(SIDE-B)}.)}
+Set $M_m := \max_{2 \le j \le 2m} \frac{\beta_{m,j}}{c_{2m+1, j}}$. Then
+$0 < M_m \le \frac{1}{2((m+1)!)^2}$ for all $m \ge 1$, and for $1 \le m \le 5$
+SymPy certifies the exact formula
+$M_m = \frac{1}{2m(m+1)((m+1)!)^2}$ ($M_1 = \frac{1}{16}$,
+$M_2 = \frac{1}{432}$, $M_3 = \frac{1}{13824}$, $M_4 = \frac{1}{576000}$,
+$M_5 = \frac{1}{31104000}$). For every $\tau \in (0, r_1]$ and every
+measurable event $B \subset \T$ of normalized Haar measure $|B| = \theta_B$:
+\begin{align}
+\mathbb{P}_{\T}(Z_r \le \tau)
+&\ge \frac{1}{m+1} - \frac{\mathcal{D}_{2m+1}^{\Omega_L}(Z_r)}{\bigl((m+1)!\bigr)^2\,\tau} - o(1),
+\tag{SIDE-A}\label{eq:side_a}\\
+\mathcal{D}_{2m+1}^{\Omega_L}(Z_r)
+&\ge \frac{1}{M_m}\!\left[\left(\frac{m}{m+1} - \theta_B\right)
+- m\,\E_{\T}\bigl[Z_r\mathbf{1}_{B^c}\bigr]\right] - o(1).
+\tag{SIDE-B}\label{eq:side_b}
+\end{align}
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[Finite-Radius Effective and Unconditional Break for All Odd Orders $h = 2m+1 \ge 3$]\label{thm:odd_allh_effective_break}
+Let $h = 2m + 1 \ge 3$ ($m \ge 1$) be any odd integer and let $A \subseteq \N$
+be an asymptotic additive basis of order $h$ with
+$\limsup_{r\to 1^-} M_2(R_{h,A}; r) < \infty$.
+\begin{enumerate}
+\item \emph{(Certified effective breaks under regular $L^2$ growth.)}
+If $f(r^2) \sim c\,(1 - r^2)^{-1/h}$ as $r \to 1^-$ (with no kurtosis-stability
+or major-arc hypothesis), then there exists an explicit constant
+$\eta_{2m+1}^{\mathrm{reg}} > 0$ depending only on $m$ such that
+\[
+\limsup_{r\to 1^-} \frac{\mathrm{Var}_r(R_{h,A})}{\lambda_h(r)}
+\ge c_h + \eta_{2m+1}^{\mathrm{reg}}
+= 1 - \binom{2m+1}{m}^{-1} + \eta_{2m+1}^{\mathrm{reg}}.
+\]
+Certified $40$-digit interval enclosures (\texttt{verify\_paper7\_odd\_effective.py},
+suites \texttt{[K2]}--\texttt{[K3]}) establish the first explicit breaks beyond $h = 3$:
+\[
+c_5 \ge \frac{9}{10} + 1.1\times 10^{-11},
+\qquad
+c_7 \ge \frac{34}{35} + 8.5\times 10^{-13},
+\qquad
+c_9 \ge \frac{125}{126} + 8.0\times 10^{-14}
+\]
+(with certified margins $1.10185\times 10^{-11}$, $8.57778\times 10^{-13}$,
+and $9.9547\times 10^{-14}$, respectively).
+\item \emph{(Unconditional zero-regularity break for all odd $h = 2m+1 \ge 3$.)}
+Without any regular-growth or major-arc hypothesis, projecting $f_r^h|_{\Pi_L(0)}$
+onto the $2$-dimensional subspace $\operatorname{span}(K_1, K_\beta)$
+($K_\beta(\theta) := (1 - r^\beta e^{i\theta})^{-1}$) locks the local $L^2$
+growth ratio $\kappa_2(\eta_h) \to 1$ as $\eta_h \to 0$ on every disc
+$|\zeta| \le R < \frac12$, yielding an unconditional, zero-compactness break
+\[
+\limsup_{r\to 1^-} \frac{\mathrm{Var}_r(R_{2m+1,A})}{\lambda_{2m+1}(r)}
+\ge 1 - \binom{2m+1}{m}^{-1} + \eta_{2m+1}^{\mathrm{uncond}}
+> c_{2m+1}
+\]
+for every odd integer $h = 2m + 1 \ge 3$ (extending Theorem~\ref{thm:XIII}(2)
+to all odd orders).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Odd/even dichotomy: outer-function barrier for even $h = 2m$ and singular-inner barrier]\label{rem:allh_singular_inner_barrier}
+Theorem~\ref{thm:odd_allh_effective_break} shows that the finite-radius route
+via $K_{2m}$ and the Hermite--logarithm interpolant closes \emph{every odd
+order} $h = 2m + 1 \ge 3$ without compactness, crucially exploiting the fact
+that $0 \in Z(Q_{2m+1})$ is a root carrying Gauss--Radau--Laguerre mass
+$p_0 = \frac{1}{m+1} > 0$ separated by $(0, r_1)$ from all positive roots.
+By contrast, for \emph{even orders} $h = 2m \ge 4$, all $m$ roots
+$0 < x_1 < \dots < x_m$ of $Q_{2m}(z) = (m!\,L_m(z))^2$ are strictly positive
+($Q_{2m}(0) = (m!)^2 > 0$, certified for $4 \le h \le 12$ in suite~\texttt{[K4]}),
+so the extremal Gauss--Laguerre measure $\nu_{2m}$ has \emph{zero} mass at $0$
+($p_0 = 0$). Consequently, there exist bounded, zero-free \emph{outer
+functions} $f_{\mathrm{out}} \in H^\infty(\D)$ whose boundary modulus
+$|f_{\mathrm{out}}(e^{i\theta})|^2 \in \{x_1, \dots, x_m\}$ realizes $\nu_{2m}$
+exactly on $\partial\D$ with $\inf_{\D}|f_{\mathrm{out}}| = \sqrt{x_1} > 0$;
+this is a genuine outer-function barrier preventing any zero-cluster /
+harmonicity contradiction in even orders $h = 2m$.
+
+This complements the compactness barrier noted earlier for general
+multi-valued boundary conditions $Q_h(Z_{G,r}) \to 0$: on
+$\mathbb H_- = \{\Re z < 0\}$, the singular inner function $S(z) := e^{cz}$
+($c > 0$) has $|S(iy)| = 1$ on $\Re z = 0$ yet obeys
+$\limsup_{T\to\infty}\frac{1}{2T}\int_{-T}^T |S(x+iy)|^2\,dy = e^{2cx} \le C_\alpha(1+|x|)^{-\alpha}$
+for every $\alpha > 0$, so one-sided long-interval $L^2$ decay cannot rule
+out singular inner factors or infinite Blaschke zero accumulation. Breaking
+$c_{2m}$ for even $h = 2m \ge 4$ therefore requires exploiting the additive
+structure of $f(z) = \sum_{a\in A} z^a$ beyond $Q_{2m}(Z) \to 0$ and
+$L^2$ growth alone.
 \end{remark}
 
 %======================================================================
@@ -834,6 +936,188 @@ $c_3\ge\frac23+1.93496\times10^{-5}$ and the certified self-consistency
 \]
 \end{proof}
 
+\subsection{Proof of Lemma~\ref{lem:dual_laguerre_K2m} and Theorem~\ref{thm:odd_allh_effective_break}}
+
+\begin{proof}[Proof of Lemma~\ref{lem:dual_laguerre_K2m}]
+(1) Writing $K_{2m}(z) = \sum_{k=0}^{2m} b_k z^k$, substituting~\eqref{eq:symdiff}
+and applying Rodrigues' formula gives
+$\beta_{m,j} = \sum_{k=j}^{2m} b_k k!\binom{k}{j} = (-1)^j\int_0^\infty K_{2m}(z)L_j(z)e^{-z}\,dz$.
+Put $B(m,j) := (m+1)^2\beta_{m,j} = (-1)^j\int_0^\infty L_m^{(1)}(z)^2 L_j(z)e^{-z}\,dz$.
+Using $\sum_{a\ge 0} L_a^{(1)}(z)x^a = (1-x)^{-2}e^{-zx/(1-x)}$ and
+$\sum_{j\ge 0} L_j(z)(-t)^j = (1+t)^{-1}e^{zt/(1+t)}$, integrating against
+$e^{-z}\,dz$ yields
+\[
+\sum_{a,b,j\ge 0} x^a y^b t^j (-1)^j\int_0^\infty L_a^{(1)}L_b^{(1)}L_j e^{-z}\,dz
+= \frac{1}{(1-x)(1-y)\bigl[1 - xy + t(x + y - 2xy)\bigr]}.
+\]
+Extracting the diagonal $a = b = m$ via $x = \sqrt{u}\,w$, $y = \sqrt{u}\,w^{-1}$
+($|w| = 1$) and writing $W := \sqrt{u}(w + w^{-1})$, the partial-fraction
+identity
+\[
+\frac{(1+t)(1-u)}{(1+u-W)\bigl(1-(1+2t)u+tW\bigr)}
+= \frac{1}{1+u-W} + \frac{t}{1-(1+2t)u+tW}
+\]
+integrates over $|w| = 1$ (using $\frac{1}{2\pi i}\oint_{|w|=1}\frac{dw}{w(1+u-W)} = (1-u)^{-1}$
+and $\frac{1}{2\pi i}\oint_{|w|=1}\frac{dw}{w(1-(1+2t)u+tW)} = \sum_{s,r\ge 0} I_{s,r} u^s t^r$,
+where $I_{s,r} = (-1)^r\int_0^\infty L_s^2 L_r e^{-z}\,dz = \sum_{k=0}^s \binom{s}{k}^2\binom{2k}{2s-r}$
+from Step~3 of Theorem~\ref{thm:laguerre}) to give
+\[
+\sum_{m,j\ge 0} \bigl(B(m,j) - B(m-1,j)\bigr) u^m t^j
+= \sum_{s\ge 0} u^s \frac{1 + t\sum_{r=0}^{2s} I_{s,r} t^r}{1 + t}.
+\]
+Since $\sum_{r=0}^{2s}\binom{2k}{2s-r}t^{r+1} = t^{2s-2k+1}(1+t)^{2k}$ and
+$1 + t^{2s+1} = (1+t)\sum_{j=0}^{2s}(-1)^j t^j$, dividing by $1+t$ yields
+$B(s,j) - B(s-1,j) = (-1)^j + \sum_{k=1}^s \binom{s}{k}^2\binom{2k-1}{2s-j}$.
+Telescoping over $s$ proves~\eqref{eq:beta_closed}. At $j = 0$ each term is
+$1$, giving $B(m,0) = m+1$ and $\beta_{m,0} = \frac{1}{m+1}$; at $j = 1$
+each term is $-1 + \binom{2s-1}{2s-1} = 0$, giving $\beta_{m,1} = 0$. For
+every $2 \le j \le 2m$, the $k = s$ term $\binom{2s-1}{2s-j}$ is $\ge 1$ when
+$j$ is even and $\ge 2s-1 \ge 3$ when $j \ge 3$ is odd (since $s \ge \lceil j/2\rceil \ge 2$),
+so every summand is $\ge 2 > 0$, proving $\beta_{m,j} > 0$ for all $m \ge 1$
+and $2 \le j \le 2m$.
+
+(2) For $L_m^{(1)}(z) = (m+1)\prod_{i=1}^m (1 - z/r_i)$, comparing the linear
+coefficient gives $\sum_{i=1}^m 1/r_i = m/2$. If $z > 1/m$, $K_{2m}(z) \ge 0 > 1 - mz$
+is trivial; if $z \in [0, 1/m]$, then $0 \le z/r_i \le 1/2 < 1$ for every $i$,
+so Bernoulli's inequality yields
+$L_m^{(1)}(z)/(m+1) = \prod_{i=1}^m (1 - z/r_i) \ge 1 - \frac{m}{2}z \ge 0$,
+and squaring gives $K_{2m}(z) \ge (1 - \frac{m}{2}z)^2 \ge 1 - mz$. For the
+upper bound in~\eqref{eq:bernoulli_laguerre}, if $z \le \tau \le r_1$, then
+$0 \le 1 - z/r_i \le 1$ for all $i$, so $K_{2m}(z) \le 1$; if $z > \tau$,
+then $K_{2m}(z) = \frac{Q_{2m+1}(z)}{((m+1)!)^2 z} < \frac{Q_{2m+1}(z)}{((m+1)!)^2\tau}$.
+
+(3) In~\eqref{eq:beta_closed}, every term satisfies
+$\binom{2k-1}{2s-j} \le \binom{2m-1}{j-1}$ (as both $2s-j \le 2m-j$ and
+$(2k-1)-(2s-j) \le j-1$), so
+$B(m,j) \le \binom{2m-1}{j-1}\sum_{s=1}^m\binom{2s}{s} \le \frac32\binom{2m-1}{j-1}\binom{2m}{m}$.
+Meanwhile, in Step~3 of Theorem~\ref{thm:laguerre}, every $k \le m-1$ obeys
+$\binom{2k+1}{2m+1-j}/\binom{2m+1}{j} \le \frac{j(j-1)}{(2m+1)(2m)} \le 1 - \frac{2}{2m+1}$
+and $\sum_{k=0}^{m-1}(k+1)\binom{m+1}{k+1}^2 \ge \frac23(m+1)\binom{2m+1}{m}$,
+yielding $c_{2m+1,j} \ge \frac43(2m)!\binom{2m+1}{j}$ and hence
+$\beta_{m,j}/c_{2m+1,j} \le \frac{9}{32}\frac{2m+1}{2m((m+1)!)^2} < \frac{1}{2((m+1)!)^2}$.
+Exact equality $M_m = \frac{1}{2m(m+1)((m+1)!)^2}$ for $1 \le m \le 5$ is
+certified in suite~\texttt{[K1]}. Taking $\E_{\Omega_L}$ of the upper bound
+in~\eqref{eq:bernoulli_laguerre} and dropping $\sum_{j=2}^{2m}\beta_{m,j}u_j \ge 0$
+and $\sum_{j=2}^{2m}c_{2m+1,j}u_j \ge 0$ gives~\eqref{eq:side_a} (using
+$\mathbb{P}_{\T}(Z_r \le \tau) \ge \E_{\Omega_L}[\mathbf{1}_{Z_r\le\tau}]$).
+For~\eqref{eq:side_b}, applying $K_{2m}(Z_r) \ge (1 - m Z_r)\mathbf{1}_{B^c}$
+on $\Omega_L$, using $|B^c\cap\Omega_L| = 1 - \theta_B - o(1)$ and
+$\E_{\Omega_L}[Z_r\mathbf{1}_{B^c}] \le \E_{\T}[Z_r\mathbf{1}_{B^c}]$, gives
+$\sum_{j=2}^{2m}\beta_{m,j}u_j \ge (\frac{m}{m+1} - \theta_B) - m\,\E_{\T}[Z_r\mathbf{1}_{B^c}] - o(1)$,
+and dividing by $M_m$ yields~\eqref{eq:side_b}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd_allh_effective_break}]
+(1) Fix $m \ge 1$, $h = 2m+1$, $\alpha = 1/h$, and suppose
+$\mathcal{D}_{2m+1}^{\Omega_L(r)}(Z_r) \le \mathcal{D} = h!\,\eta$ for all $r$
+near $1$. For $r_0 \to 1^-$ ($\varepsilon_0 := 1 - r_0$) and $|\zeta| \le R < 1$,
+set $F_\theta(\zeta) := f(e^{i\theta}(r_0 - \varepsilon_0\zeta))/\sqrt{f(r_0^2)}$
+and $g_\theta(\zeta) := (1 + \operatorname{Re}\zeta)^{\alpha/2}|F_\theta(\zeta)|$.
+Under regular $L^2$ growth $f(r^2) \sim c(1-r^2)^{-\alpha}$, we have
+$g_\theta(\zeta)^2 = (1 + o(1))Z_{r(\zeta)}(\theta + \phi(\zeta))$ uniformly
+for $|\zeta| \le R$, where $\theta \mapsto \theta + \phi(\zeta)$ is a
+measure-preserving rotation of $\T$.
+
+Choose $0 < \rho < R < 1$, $0 < \tau_0 < b < g_{\mathrm{hi}}^2 < r_1$ (with
+$m\tau_0 < 1$), $q_0 > 0$, and $p_1 > 0$, and define
+$\mathcal{G} := \{\theta \in \T : g_\theta(\zeta) \ge \sqrt{b}\ \forall\,|\zeta|\le\rho\}$
+and $q := |\mathcal{G}^c| - \frac{1}{m+1} = \frac{m}{m+1} - |\mathcal{G}|$.
+Let $H_{\ln}(z)$ be the Hermite interpolant of $\ln z$ of degree $2m-1$ at the
+$m$ double roots $r_1,\dots,r_m$ of $L_m^{(1)}(z)$, and put
+$\widetilde{H}_m(z) := H_{\ln}(z) - H_{\ln}(0)$ ($\widetilde{H}_m(0) = 0$).
+Since $(\ln z)^{(2m)} = -(2m-1)!z^{-2m} < 0$ on $(0,\infty)$, the Hermite
+remainder formula gives
+\[
+0 \le H_{\ln}(z) - \ln z = \frac{Q_{2m+1}(z)}{2m\,z\,\xi_z^{2m}} \qquad (\forall\,z > 0),
+\]
+whence $\ln z \le H_{\ln}(z)$ everywhere and
+$H_{\ln}(z) - \ln z \le C_{\ln}(m, b)\,Q_{2m+1}(z)$ for all $z \ge b$, where
+$C_{\ln}(m,b) := \max\bigl(\sup_{z\in[b, r_1/2]}\frac{H_{\ln}(z)-\ln z}{Q_{2m+1}(z)},\, \frac{1}{2m(r_1/2)^{2m+1}}\bigr) < \infty$.
+Likewise, fixing $M_0 > \max_{1\le i\le m}|\widetilde{H}_m(r_i)|$, we have
+$|\widetilde{H}_m(z)| \le M_0 + \Gamma_m(M_0)\,Q_{2m+1}(z)$ for all $z \ge 0$
+with $\Gamma_m(M_0) < \infty$. Put
+$M_{\widetilde{H}}(t) := \max_{0\le z\le t}|\widetilde{H}_m(z)|$,
+$m_Q(u, v) := \min_{z\in[u,v]} Q_{2m+1}(z) > 0$, and
+$A_m := \max_{2\le j\le 2m-1}|\widetilde{h}_{m,j}|/c_{2m+1,j}$, where
+$\E_{\Omega_L}[\widetilde{H}_m(Z_r)] = C_m + \sum_{j=2}^{2m-1}\widetilde{h}_{m,j}u_j(r) + o(1)$.
+
+\emph{Case 1 ($q \le q_0$, so $|\mathcal{G}| \ge \frac{m}{m+1} - q_0$).}
+For every $\theta \in \mathcal{G}$, $F_\theta$ is zero-free on
+$\overline{\D}_\rho$, so harmonicity of $\ln|F_\theta|^2$ gives
+$\ln(g_\theta(0)^2) - \frac{1}{2\pi}\int_0^{2\pi}\ln(g_\theta(\rho e^{i\psi})^2)\,d\psi = 2\Delta$,
+where $\Delta := \frac{\alpha}{2}\ln\frac{2}{1+\sqrt{1-\rho^2}} > 0$.
+Integrating over $\mathcal{G}$, applying $\ln(g_\theta(0)^2) \le H_{\ln}(g_\theta(0)^2)$
+and $\ln(g_\theta(\rho e^{i\psi})^2) \ge H_{\ln}(g_\theta(\rho e^{i\psi})^2) - C_{\ln}Q_{2m+1}(g_\theta(\rho e^{i\psi})^2)$
+(so $H_{\ln}(0)$ cancels), rewriting $\int_{\mathcal{G}}\widetilde{H}_m = \E_{\Omega_L}[\widetilde{H}_m] - \int_{\mathcal{G}^c\cap\Omega_L}\widetilde{H}_m + o(1)$
+(so $C_m$ cancels), and splitting $\mathcal{G}^c$ into $\{Z \le \tau_0\}$,
+$\{\tau_0 < Z \le b\}$, and $\mathcal{G}^c \cap \{Z > b\}$ via~\eqref{eq:side_a}
+and~\eqref{eq:side_b} (with $B^c = \{Z \le \tau_0\}$, giving
+$\mathbb{P}(Z \le \tau_0) \le (\frac{1}{m+1} + M_m\mathcal{D})/(1-m\tau_0) + o(1)$)
+yields
+\[
+2\Delta\left(\frac{m}{m+1} - q_0\right)
+\le \frac{2M_{\widetilde{H}}(\tau_0)}{(m+1)(1-m\tau_0)} + 2M_0 q_0
++ \left(2A_m + 2\Gamma_m + C_{\ln} + \frac{2M_0}{((m+1)!)^2 b}
++ \frac{2M_{\widetilde{H}}(\tau_0)M_m}{1-m\tau_0} + \frac{2M_{\widetilde{H}}(b)}{m_Q(\tau_0,b)}\right)\mathcal{D} + o(1).
+\]
+Choosing $q_0$ and $\tau_0$ small enough makes the constant margin positive,
+forcing $\mathcal{D} \ge \mathcal{D}_B > 0$.
+
+\emph{Case 2 ($q > q_0$, so $|\mathcal{G}^c| > \frac{1}{m+1} + q_0$).}
+By~\eqref{eq:side_b} at $\tau_0$ and Markov on $Q_{2m+1}$ over
+$(\tau_0, b]$ and $(b, g_{\mathrm{hi}}^2]$, the crossing set
+$E_{\mathrm{cross}} := \{\theta \in \mathcal{G}^c : g_\theta(0) > g_{\mathrm{hi}}\}$
+has measure at least
+$\bigl(q_0 - \frac{m\tau_0}{(m+1)(1-m\tau_0)}\bigr) - \bigl(\frac{M_m}{1-m\tau_0} + \frac{1}{m_Q(\tau_0,b)} + \frac{1}{m_Q(b,g_{\mathrm{hi}}^2)}\bigr)\mathcal{D} - o(1)$.
+By Poisson--Cauchy on $|\xi| = R$,
+$\E_\theta[\sup_{|\zeta|\le\rho}|F_\theta'(\zeta)|^2] \le C_1 := \frac{R^2(R^2+\rho^2)}{(R^2-\rho^2)^3}I(\alpha,R) + o(1)$,
+so the gradient bad set $E_1 := \{\sup_{|\zeta|\le\rho}|F_\theta'| > L\}$
+($L := \sqrt{C_1/p_1}$) has measure $\le p_1$. For every
+$\theta \in E_{\mathrm{cross}}\setminus E_1$, along the radial segment from
+$0$ to a point with $g_\theta(\zeta_1) < \sqrt{b}$ there is a midpoint
+$\zeta_* \in \overline{\D}_\rho$ with $g_\theta(\zeta_*) = \frac{\sqrt{b}+g_{\mathrm{hi}}}{2}$,
+and the Lipschitz bound $|\nabla g_\theta| \le L_g := (1+\rho)^{\alpha/2}L + \frac{\alpha g_{\mathrm{hi}}}{2(1-\rho)}$
+forces $g_\theta(\zeta) \in [\sqrt{b}, g_{\mathrm{hi}}]$ on
+$D(\zeta_*, r_b) \cap \D_\rho$ for $r_b := \min\bigl(\rho,\, \frac{g_{\mathrm{hi}}-\sqrt{b}}{2L_g}\bigr)$.
+Since $r_b \le \rho$, $D(\zeta_*, r_b) \cap \D_\rho$ contains a circular
+sector of radius $r_b$ and angle $\frac{2\pi}{3}$ (area $\ge \frac13\pi r_b^2$).
+Integrating $Q_{2m+1}(g_\theta(\zeta)^2)$ over $\T \times \D_\rho$ gives
+$\mathcal{D} \ge |E_{\mathrm{cross}}\setminus E_1|\cdot\frac13(r_b/\rho)^2 m_Q(b, g_{\mathrm{hi}}^2) - o(1)$,
+forcing $\mathcal{D} \ge \mathcal{D}_A > 0$. Setting
+$\eta_{2m+1}^{\mathrm{reg}} := \min(\mathcal{D}_A, \mathcal{D}_B)/h! > 0$
+proves part~(1); the explicit $h = 5, 7, 9$ enclosures are certified in
+$40$-dps \texttt{mpmath.iv} in suites~\texttt{[K2]}--\texttt{[K3]} of
+\texttt{verify\_paper7\_odd\_effective.py}.
+
+(2) Without regular $L^2$ growth, fix $0 < R < \frac12$ and let
+$K_\beta(\theta) := (1 - r^\beta e^{i\theta})^{-1}$ ($\beta > 0$, $\beta \neq 1$).
+On $\Pi_L(0)$, Parseval gives
+$\langle f_r^h, K_\beta\rangle_{\Pi_L(0)} = f(r^{1+\beta})^h + o((1-r^2)^{-1})$,
+$\|K_\beta\|_{\Pi_L(0)}^2 = (1-r^{2\beta})^{-1}(1 - o(1))$, and
+$\langle K_1, K_\beta\rangle_{\Pi_L(0)} = (1-r^{1+\beta})^{-1}(1 - o(1))$.
+Projecting $f_r^h|_{\Pi_L(0)}$ onto $\operatorname{span}(K_1, K_\beta)$
+(orthogonalizing $w_2 := K_\beta - \frac{\langle K_\beta, K_1\rangle}{\|K_1\|^2}K_1$,
+whose squared norm is $\frac{(1-\beta)^2}{\beta(1+\beta)^2}(1-r^2)^{-1}(1+o(1))$,
+suite~\texttt{[K4]}) and inserting Bessel's inequality into~\eqref{eq:excision-split}
+yields
+\[
+\frac{\mathrm{Var}_r(R_{h,A})}{\lambda_h(r)}
+\ge c_h + \lambda_h(r)\,\frac{\beta(1+\beta)^2}{(1-\beta)^2}
+\left(\left(\frac{f(r^{1+\beta})}{f(r^2)}\right)^h - \frac{2}{1+\beta}\right)^2 - o(1).
+\]
+Since $A$ is an asymptotic basis of order $h$, $\lambda_h(r) \ge 1 - o(1)$.
+Hence if $\limsup \mathrm{Var}_r(R_{h,A})/\lambda_h(r) \le c_h + \eta$,
+evaluating at a finite grid in $[1-2R, 1+2R]\setminus\{1\}$ and sandwiching
+intermediate points by monotonicity of $s \mapsto f(s)$ yields a uniform
+growth ratio $\kappa_2(\eta) \to 1$ as $\eta \to 0$ on $|\zeta| \le R$
+($\kappa_2^{-1}(1+\operatorname{Re}\zeta)^{-\alpha} \le f(r(\zeta)^2)/f(r_0^2) \le \kappa_2(1+\operatorname{Re}\zeta)^{-\alpha}$).
+Replacing $2\Delta$ in Case~1 by $2\Delta - 2\ln\kappa_2(\eta) > 0$ (and
+scaling $C_1$ by $\kappa_2(\eta)$ and $b, g_{\mathrm{hi}}^2$ by
+$\kappa_2(\eta)^{\pm 1}$) preserves both $\mathcal{D}_A > 0$ and
+$\mathcal{D}_B > 0$ for all sufficiently small $\eta > 0$, yielding
+$\eta_{2m+1}^{\mathrm{uncond}} > 0$ for every odd $h = 2m+1 \ge 3$.
+\end{proof}
+
 \subsection{Lean~4 Formalization and Verification Artifacts}
 The algebraic core of Theorem~\ref{thm:laguerre} and its rational/real
 thresholds are formally verified with zero \texttt{sorry} and zero
@@ -847,6 +1131,13 @@ for $3\le h\le8$) and the sharpened $h=3$ constant of
 Proposition~\ref{prop:qh_algebra_and_h3_sharp}(2) are certified, with an AST
 zero-\texttt{float} audit, in
 \texttt{Erdos28/certificates/paper7/verify\_paper7\_bergman\_allh.py}.
+Finally, Lemma~\ref{lem:dual_laguerre_K2m}, the certified $40$-digit effective
+breaks $c_5, c_7, c_9$ of Theorem~\ref{thm:odd_allh_effective_break}, the
+$2$D Bessel identity, and the even-$h$ outer-function barrier of
+Remark~\ref{rem:allh_singular_inner_barrier} are certified with zero
+\texttt{float64} in
+\texttt{Erdos28/certificates/paper7/verify\_paper7\_odd\_effective.py}
+(\texttt{[AST]}, \texttt{[K1]}--\texttt{[K4]}).
 
 %======================================================================
 \section*{AI Declaration}
