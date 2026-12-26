@@ -66,7 +66,15 @@ moment bound used in the \(K=9\) proof, including all \(K_N\)-constraints
 for \(N\ge1\), while its \(c=8\) master functional is
 \(-4.6032058\ldots<0\).  Thus the hyperbolic spectral relaxation alone
 cannot close \(K=11\); a genuinely higher-order consequence of the additive
-tiling equation is required.
+tiling equation is required.  Finally, in Section~\ref{sec:tiling_rigidity}
+we establish combinatorial rigidity results pointing beyond this barrier:
+absolute rigidity under finite symmetric differences (via P\'olya--Carlson),
+a sharp \(2\)-coloring lemma for disjoint difference sets, universal rigidity
+of step-\(d\) domino seeds for all \(d\ge1\) (together with global absence of
+collisions in mod-\(M\) de Bruijn factorizations and exhaustive DFS
+elimination of all \(949\) colliding seed pairs for \(m_0\le7\)), an exact
+same-radius Abel shift inequality, and a quantitative \(K=9\) vs.\ \(K=11\)
+Poisson diagnosis explaining why second moments stall at \(K=11\).
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A38}
@@ -268,7 +276,12 @@ stronger conclusions \(\overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}})\ge1/77\)
 and \(\limsup r_A(n)\ge10\).  The earlier \(K=7\) proof used the degree-\(6\)
 Laplace--SOS kernel of \cite{paper6}.  The supplementary results of the full
 version (T1--T5, T7, and T8(1)--(2)) are preserved in the git history prior
-to commit $5850f91$.
+to commit $5850f91$.  Section~\ref{sec:tiling_rigidity} develops
+combinatorial rigidity, collision-freeness, and the post-\(K=11\) diagnosis
+(Theorems~\ref{thm:tiling_polya_carlson_rigidity}
+and~\ref{thm:tiling_domino_rigidity_all_d},
+Lemma~\ref{lem:disjoint_diff_2coloring}, and
+Proposition~\ref{prop:tiling_disjoint_abel_and_k11_diagnosis}).
 \end{remark}
 
 \section{Proof of Theorem~\ref{thm:T6}}
@@ -647,6 +660,348 @@ therefore genuinely nonlinear/multiscale (such as the product identity for
 not recoverable from the \(K_A\) spectral Gram inequality alone.
 \end{remark}
 
+\section{Combinatorial Rigidity, Absence of Collisions, and Post-\(K=11\) Diagnosis}
+\label{sec:tiling_rigidity}
+
+In this section we study asymptotic \(1\)-tilings \(A=(2A_0)\cup(2A_1+1)\)
+directly through their power-series equation
+\[
+  h(w):=f_0(w)f_1(w)=\frac{1}{1-w}+P(w),
+  \qquad P(w)\in\Z[w],\quad \deg P<m_0,
+\]
+with \(g(w):=\sum_{m\ge0}r_A(2m)w^m=f_0(w)^2+wf_1(w)^2\), where
+\(r_A(2m)=c_m+d_m\) (\(c_m:=r_{A_0}(m)\), \(d_m:=r_{A_1}(m-1)\)).  All
+combinatorial and numerical certificates in this section are verified without
+IEEE-754 arithmetic in
+\texttt{Erdos28/certificates/paper11/verify\_paper11\_tiling\_rigidity.py}
+(suites \texttt{[AST]} and \texttt{[TR1]}--\texttt{[TR5]}).
+
+\begin{theorem}[Absolute rigidity under finite perturbations]
+\label{thm:tiling_polya_carlson_rigidity}
+Let \((B_0,B_1)\) and \((A_0,A_1)\) be two asymptotic \(1\)-tilings of \(\N\)
+with both \(B_0\) and \(B_1\) infinite.  If the symmetric differences
+\(A_0\triangle B_0\) and \(A_1\triangle B_1\) are finite, then
+\(A_0=B_0\) and \(A_1=B_1\).
+\end{theorem}
+
+\begin{proof}
+Write \(f_0=b_0+\delta_0\) and \(f_1=b_1+\delta_1\) with
+\(\delta_0,\delta_1\in\Z[w]\).  Since
+\(f_0f_1=(1-w)^{-1}+P_A\) and \(b_0b_1=(1-w)^{-1}+P_B=:Q_B(w)/(1-w)\)
+(\(P_A,P_B,Q_B\in\Z[w]\)), subtracting yields
+\[
+  \delta_0(w)b_1(w)+\delta_1(w)b_0(w)=R(w),
+  \qquad R(w):=P_A(w)-P_B(w)-\delta_0(w)\delta_1(w)\in\Z[w].
+\]
+Assume for contradiction that \((\delta_0,\delta_1)\ne(0,0)\).
+If \(\delta_0=0\) and \(\delta_1\ne0\), then \(b_0(w)=R(w)/\delta_1(w)\in\Q(w)\)
+is rational.  If \(\delta_0\ne0\), multiplying by \(b_1(w)\) gives the
+nontrivial algebraic relation
+\[
+  \delta_0(w)b_1(w)^2-R(w)b_1(w)+\delta_1(w)\frac{Q_B(w)}{1-w}=0
+\]
+over \(\Q(w)\) (reducing to \(b_1=R/\delta_0\in\Q(w)\) when \(\delta_1=0\)).
+Thus \(b_1\) is algebraic over \(\Q(w)\) and therefore has only finitely many
+singularities in \(\C\); in particular, the unit circle \(\partial\mathbb D\)
+is not a natural boundary for \(b_1\).  Because \(b_1\in\{0,1\}[[w]]\) has
+infinitely many nonzero coefficients, its radius of convergence is exactly
+\(1\); by the P\'olya--Carlson theorem \cite{Polya1921,Carlson1921}, \(b_1\)
+(or \(b_0\) in the first case) is rational.
+
+A rational power series with coefficients in the finite set \(\{0,1\}\)
+satisfies a finite linear recurrence over \(\{0,1\}\) and is therefore
+eventually periodic of some period \(d\ge1\).  Thus the corresponding set
+\(B_j\) contains an infinite arithmetic progression \(\{r+kd:k\ge k_0\}\).
+Since the complementary set \(B_{1-j}\) is also infinite, by the pigeonhole
+principle it contains two distinct elements \(a_1<a_2\) with
+\(a_2-a_1=td\) for some \(t\ge1\).  Then
+\(a_1+(r+kd)=a_2+(r+(k-t)d)\) yields two distinct representations in
+\(B_0+B_1\) for every \(k\ge k_0+t\), contradicting \(r_{B_0,B_1}(n)=1\) for
+all \(n\ge m_B\).  Hence \(\delta_0=\delta_1=0\), i.e.\ \(A_0=B_0\) and
+\(A_1=B_1\).
+\end{proof}
+
+\begin{lemma}[Rigidity of \(2\)-colorings with disjoint differences]
+\label{lem:disjoint_diff_2coloring}
+For every integer \(L\ge5\), if \(\{0,1,\dots,L-1\}=C_0\sqcup C_1\) satisfies
+\((C_0-C_0)\cap(C_1-C_1)=\{0\}\), then one of the two colors has cardinality
+at most \(1\) or equals \(\{0,L-1\}\).
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on \(L\ge5\).  The base case \(L=5\) is verified
+exhaustively in suite~\texttt{[TR1]} of
+\texttt{verify\_paper11\_tiling\_rigidity.py}: up to swapping colors, the
+unique partition with \(\min(|C_0|,|C_1|)\ge2\) is
+\(\{0,4\}\sqcup\{1,2,3\}\).
+
+For \(L\ge6\), apply the induction hypothesis to the prefix \(I_0:=[0,L-2]\)
+and the suffix \(I_1:=[1,L-1]\), both of length \(L-1\ge5\).  We first check
+that both intervals have the same minority color.  Otherwise, say
+\(|C_1\cap I_0|\le2\) and \(|C_0\cap I_1|\le2\); then
+\(L-2=|I_0\cap I_1|=|C_0\cap I_0\cap I_1|+|C_1\cap I_0\cap I_1|\le4\).
+This is impossible for \(L\ge7\), and for \(L=6\) it forces
+\(|C_0\cap[1,4]|=|C_1\cap[1,4]|=2\), hence \(C_0\cap I_1\subseteq[1,4]\) has
+size \(2\), contradicting the induction hypothesis on \(I_1=[1,5]\) (since
+\(5\notin C_0\cap I_1\)).
+
+Thus the same color, say \(C_1\), satisfies \(|C_1\cap I_0|\le2\) and
+\(|C_1\cap I_1|\le2\).  If \(C_1\cap I_0=\{0,L-2\}\), then
+\(L-2\in C_1\cap I_1\) (as \(1<L-2<L-1\)), which excludes
+\(C_1\cap I_1=\{1,L-1\}\); by the induction hypothesis on \(I_1\),
+\(|C_1\cap I_1|=1\), so \(C_1=\{0,L-2\}\).  Then \(1,L-1\in C_0\), giving
+\((L-1)-1=L-2\in(C_0-C_0)\cap(C_1-C_1)\), a contradiction.  Symmetrically,
+\(C_1\cap I_1\ne\{1,L-1\}\).  Hence \(|C_1\cap I_0|\le1\) and
+\(|C_1\cap I_1|\le1\), so either \(|C_1|\le1\) or \(|C_1|=2\) with
+\(C_1\cap(I_0\cap I_1)=\emptyset\), forcing \(C_1=\{0,L-1\}\).
+\end{proof}
+
+\begin{theorem}[Universal domino rigidity and collision-freeness]
+\label{thm:tiling_domino_rigidity_all_d}
+Let \(A_0,A_1\subseteq\N\) satisfy \(r_{A_0,A_1}(n)=1\) for all \(n\ge m_0\),
+and set \(A_0':=A_0\cap[m_0,\infty)\) and \(A_1':=A_1\cap[m_0,\infty)\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \emph{(Asymptotic difference disjointness.)}
+    One has \((A_0'-A_0')\cap(A_1'-A_1')=\{0\}\), and more generally no
+    integer \(\Delta\ge m_0\) belongs to \((A_0-A_0)\cap(A_1-A_1)\).
+
+  \item \emph{(Universal rigidity of step-\(d\) domino seeds.)}
+    Let \(d\ge1\), and assume \(m_0\ge 15d\) (or \(m_0\ge2\) when \(d=1\)).
+    If \(A_0\cap[0,m_0)=A_1\cap[0,m_0)=\{0,d\}\), then exactly one of
+    \(A_0,A_1\) is finite (equal to \(\{0,d\}\)) and the other equals
+    \(\{0,d\}\cup\bigcup_{r=0}^{d-1}\{m_r+2jd:j\ge0\}\), where \(m_r\) is the
+    unique integer in \([m_0,m_0+d-1]\) congruent to \(r\pmod d\).
+
+  \item \emph{(Global collision-freeness for mod-\(M\) and de Bruijn factorizations.)}
+    \begin{enumerate}[label=\textup{(\roman*)}]
+      \item If \(f_0=Q_0\widetilde f_0\) and \(f_1=Q_1\widetilde f_1\) with
+        \(Q_0,Q_1\in\{0,1\}[w]\) and \(\widetilde f_0\widetilde f_1=(1-w^M)^{-1}\)
+        for some \(M\ge1\), then \(Q_0Q_1\equiv(1-w^M)/(1-w)\pmod{1-w^M}\) and
+        \(r_{A_0,A_1}(n)\in\{0,1\}\) for \emph{all} \(n\in\N\) (i.e.\ all
+        coefficients of \(P(w)\) lie in \(\{-1,0\}\)).  For example,
+        \(Q_0(w)=1+w^5\), \(Q_1(w)=1+w^2\), \(M=4\) yields the non-de~Bruijn
+        asymptotic \(1\)-tiling with \(P(w)=-w-w^3\) (\texttt{[TR3]}).
+      \item Let \(b_0b_1=(1-w)^{-1}\) be any infinite exact de Bruijn tiling
+        with factorizations \(b_0=T_0\widetilde b_0\),
+        \(T_0T_1=(1-w^M)/(1-w)\) for arbitrarily large periods \(M=M_k\).
+        If \(U(w)=1+(1-w)P(w)\in\Z[w]\) satisfies \(U(w)b_0(w)\in\{0,1\}[[w]]\),
+        then \(r_{A_0,B_1}(n)\in\{0,1\}\) for all \(n\in\N\) (i.e.\ all
+        coefficients of \(P(w)\) are \(\le0\)).
+    \end{enumerate}
+
+  \item \emph{(Certified exhaustive DFS elimination for \(m_0\le7\).)}
+    For every \(m_0\in\{3,4,5,6,7\}\), none of the
+    \(4+17+60+208+660=949\) unordered seed pairs
+    \(\{A_0\cap[0,m_0),\,A_1\cap[0,m_0)\}\) with \(0\in A_0\cap A_1\), at
+    least one collision strictly below \(m_0\), and no collision \(\ge m_0\)
+    extends to a \(1\)-tiling on \([m_0,100]\) containing at least \(2\)
+    elements from each set in \([m_0,50]\) (suite~\texttt{[TR2]}).  In
+    addition, \((\{0,2\},\{0,2\})\) is \texttt{UNSAT} for all
+    \(m_0\in\{5,6,7,8,9,10,12\}\), whereas the collision-free control
+    \((\{0,5\},\{0,2\})\) at \(m_0=4\) extends (\texttt{SOL}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} If \(a_1,a_2\in A_0\) and \(b_1,b_2\in A_1\) satisfy
+\(a_2-a_1=b_2-b_1=\Delta\ge1\), then \(a_2+b_1=a_1+b_2\) gives two distinct
+representations in \(A_0+A_1\), so \(a_2+b_1<m_0\).  This is impossible both
+when \(a_1,a_2,b_1,b_2\ge m_0\) (giving \(a_2+b_1\ge2m_0\ge m_0\)) and when
+\(\Delta\ge m_0\) (giving \(a_2+b_1\ge a_1+\Delta\ge m_0\)).
+
+\smallskip\noindent\textbf{(b)} If one of \(A_0',A_1'\) is empty, say
+\(A_1'=\emptyset\), then \(A_1=\{0,d\}\) and \(r_{A_0,A_1}(n)=1\) on
+\([m_0,\infty)\) states that each residue class \(r\pmod d\) in
+\([m_0,\infty)\) is partitioned uniquely into dominoes \(\{x,x+d\}\) with
+\(x\in A_0'\), forcing \(A_0'=\bigcup_{r=0}^{d-1}\{m_r+2jd:j\ge0\}\).
+
+Assume now for contradiction that both \(A_0'\) and \(A_1'\) are nonempty,
+and set \(x_0:=\min A_0'\), \(y_0:=\min A_1'\), and
+\(z_1:=x_0+y_0=\min(A_0'+A_1')\ge2m_0\).  Note that \(A_0'\cap A_1'=\emptyset\)
+(else \(a+0\) collides at \(a\ge m_0\)), so \(x_0\ne y_0\) and
+\(z_1\ge2m_0+1\).
+
+\emph{Case \(d=1\), \(m_0\ge2\).}  If \(m_0=2\), then \(1+1=2\) already covers
+\(2\), forbidding \(2\in A_0\cup A_1\) and reducing to \(m_0=3\); assume
+\(m_0\ge3\).  By symmetry assume \(x_0<y_0\).  Since no sum of \(A_0'+A_1'\)
+lies in \([m_0,z_1-1]\) and \(\{0,1\}+\{0,1\}=\{0,1,2\}\), the interval
+\([m_0,z_1-1]\) is tiled uniquely by dominoes \(\{z,z+1\}\) with
+\(z\in A_0'\sqcup A_1'\).  Hence the domino starts in \([m_0,z_1-1]\) are
+\(\{m_0+2j:0\le j<L\}\) with \(m_0+2L=z_1\).  In particular \(x_0=m_0\) and
+\(y_0\equiv m_0\equiv z_1\pmod2\); since \(z_1=x_0+y_0\equiv2m_0\equiv0\pmod2\),
+\(m_0\) must be even, so \(m_0\ge4\) and \(z_1\ge2m_0+2\ge m_0+6\).  Thus
+\(m_0,m_0+2,m_0+4\in A_0'\sqcup A_1'\).  Observe that every pair
+\((x',y')\in A_0'\times A_1'\) has either \(x',y'<z_1\) (both
+\(\equiv m_0\pmod2\), so \(x'+y'\) is even) or \(\max(x',y')>z_1\) (so
+\(x'+y'\ge m_0+z_1+1\ge z_1+5\)).  Hence \(z_1+1\notin A_0'+A_1'\).
+\begin{itemize}[leftmargin=1.6em]
+  \item If \(m_0+2\in A_0'\), then \(z_1+2=(m_0+2)+y_0\in A_0'+A_1'\),
+    trapping the single integer \(z_1+1\) between \(z_1\) and \(z_1+2\).
+  \item If \(m_0+2\in A_1'\) (so \(y_0=m_0+2\)) and \(m_0+4\in A_1'\), then
+    \(z_1+2=x_0+(m_0+4)\in A_0'+A_1'\), again trapping \(z_1+1\).
+  \item If \(m_0+2\in A_1'\) and \(m_0+4\in A_0'\), then
+    \(z_1+4=(m_0+4)+y_0\in A_0'+A_1'\), while none of
+    \(\{z_1+1,z_1+2,z_1+3\}\) lies in \(A_0'+A_1'\) (for \(y'=y_0\) this would
+    require \(x'\in\{m_0+1,m_0+2,m_0+3\}\cap A_0'=\emptyset\); for
+    \(y'\in A_1'\setminus\{y_0\}\) with \(y'<z_1\) we have
+    \(y'\ge m_0+6\), so \(x'+y'\ge2m_0+6=z_1+4\); and for \(y'>z_1\),
+    \(x'+y'\ge z_1+5\)).
+\end{itemize}
+In every case an odd run (\(1\) or \(3\)) of consecutive integers is trapped
+between points of \(A_0'+A_1'\), impossible to tile with dominoes
+\(\{z,z+1\}\).  Contradiction.
+
+\emph{Case \(d\ge2\), \(m_0\ge15d\).}  Since \(\{0,d\}+\{0,d\}\subseteq[0,2d]\)
+and \(2d<m_0\), in each residue class \(r\pmod d\) the interval
+\([m_0,z_1-1]\) is tiled uniquely by dominoes \(\{z,z+d\}\) with
+\(z\in A_0'\sqcup A_1'\).  Thus the starts form
+\(P_r:=\{m_r+2jd:0\le j<L_r\}\subseteq A_0'\sqcup A_1'\) with
+\(m_r+2L_rd>z_1-1\), giving
+\(L_r\ge\lceil(z_1-m_r)/(2d)\rceil\ge\lceil(m_0-d+1)/(2d)\rceil\ge8\).
+Put \(L:=\min_r L_r\ge8\); then \(L_r\in\{L,L+1\}\) and
+\(2Ld\ge z_1-m_0-d+1\).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item By part~\textup{(a)} and Lemma~\ref{lem:disjoint_diff_2coloring}
+    applied to each prefix \(P_r^{(L)}:=\{m_r+2jd:0\le j\le L-1\}\), the
+    minority color has size \(\le2\) in \(P_r^{(L)}\), while the majority
+    color has size \(\ge L-2\ge6>\lceil L/2\rceil\) and therefore contains two
+    consecutive terms (difference \(2d\)).  Since
+    \(2d\notin(A_0'-A_0')\cap(A_1'-A_1')\), the minority color---say
+    \(A_1'\)---is the \emph{same} in all \(d\) classes.
+  \item For any \(r_1,r_2\in\{0,\dots,d-1\}\) and any \(|\ell|\le L-5\),
+    there are \(L-|\ell|\ge5\) pairs \((j_1,j_2)\in[0,L-1]^2\) with
+    \(j_2-j_1=\ell\).  Removing the \(\le2\) elements of \(A_1'\) in
+    \(P_{r_1}^{(L)}\) and the \(\le2\) in \(P_{r_2}^{(L)}\) leaves at least
+    one pair in \(A_0'\times A_0'\), so
+    \((m_{r_2}-m_{r_1})+2\ell d\in A_0'-A_0'\).
+  \item Hence any two distinct elements \(y_1=m_{r_1}+2j_1d\) and
+    \(y_2=m_{r_2}+2j_2d\) of \(A_1'\cap\bigcup_r P_r^{(L)}\) must satisfy
+    \(|j_2-j_1|\ge L-4\).  Therefore, for \(y_0=\min A_1'\) and \emph{every}
+    \(y'\in A_1'\setminus\{y_0\}\), either \(y'\ge z_1\), or
+    \(y'=m_{r_2}+2Ld\ge z_1-d+1\), or \(y'=m_{r_2}+2j'd\) with
+    \(j'\ge L-4\) so \(y'\ge m_0+2(L-4)d\ge z_1-9d+1\).  In all cases, for
+    every \(x'\in A_0'\) and every \(y'\in A_1'\setminus\{y_0\}\),
+    \[
+      x'+y'\ge m_0+(z_1-9d+1)=z_1+(m_0-9d+1)\ge z_1+6d+1>z_1+4d.
+    \]
+  \item Because \(d\ge2\) and \(L-4\ge4>0\), at most one class \(r\) can have
+    \(m_r\in A_1'\), so \(x_0=\min A_0'=m_{r_0}\) for some \(r_0\).  Set
+    \(r_{01}\equiv x_0+y_0\pmod d\); note \(x_0+2d,x_0+4d\in P_{r_0}^{(L)}\).
+    If \(x_0+2d\in A_0'\), then \(z_1=x_0+y_0\) and \(z_1+2d=(x_0+2d)+y_0\)
+    lie in \(A_0'+A_1'\), while \(z_1+d\notin A_0'+A_1'\) (for \(y'\ne y_0\),
+    \(x'+y'>z_1+4d\); for \(y'=y_0\), \(x_0+d\notin A_0'\) because
+    \((x_0+d)+0=x_0+d\) collides), trapping a single position in class
+    \(r_{01}\pmod d\).  If instead \(x_0+2d\in A_1'\), then
+    \(x_0+2d\) is an interior element (\(j=1\)) of \(P_{r_0}^{(L)}\), so
+    Lemma~\ref{lem:disjoint_diff_2coloring} forces it to be the unique
+    element of \(A_1'\) in \(P_{r_0}^{(L)}\), giving \(x_0+4d\in A_0'\).
+    Then \(z_1\) and \(z_1+4d=(x_0+4d)+y_0\) lie in \(A_0'+A_1'\), while
+    none of \(\{z_1+d,z_1+2d,z_1+3d\}\) lies in \(A_0'+A_1'\) (for
+    \(y'\ne y_0\), \(x'+y'>z_1+4d\); for \(y'=y_0\), \(x_0+d\notin A_0'\),
+    \(x_0+2d\in A_1'\) so \(\notin A_0'\), and \(x_0+3d\notin A_0'\) since
+    \((x_0+3d)+0=(x_0+2d)+d\) collides).  In both cases an odd run (\(1\)
+    or \(3\)) of consecutive terms in class \(r_{01}\pmod d\) cannot be
+    tiled by dominoes \(\{z,z+d\}\), a contradiction.
+\end{enumerate}
+
+\smallskip\noindent\textbf{(c)} For~\textup{(i)}, writing
+\(Q_0Q_1=\sum_{k\ge0}c_kw^k\) (\(c_k\in\Z_{\ge0}\)), we have
+\(r_{A_0,A_1}(n)=\sum_{k\le n,\,k\equiv n\,(M)}c_k\).  Eventual equality to
+\(1\) implies \(\sum_{k\equiv n\,(M)}c_k=1\) for every residue class
+\(n\pmod M\), so every partial sum lies in \(\{0,1\}\) for all \(n\in\N\).
+For~\textup{(ii)}, choose a period \(M=M_k>\deg U+\deg T_0\).  Because the
+gaps between exponents of \(\widetilde b_0\) are multiples of \(M\) and
+\(\widetilde b_0(0)=1\), the translates of \(V:=UT_0\) in
+\(Ub_0=V\widetilde b_0\in\{0,1\}[[w]]\) do not overlap, so
+\(V\in\{0,1\}[w]\).  Then \(VT_1=U\cdot(1-w^M)/(1-w)\) has nonnegative
+coefficients and satisfies \(VT_1\equiv(1-w^M)/(1-w)\pmod{1-w^M}\), forcing
+\(r_{A_0,B_1}(n)=[w^n](VT_1/(1-w^M))\in\{0,1\}\) for all \(n\in\N\).
+Part~\textup{(d)} is certified exhaustively in suite~\texttt{[TR2]}.
+\end{proof}
+
+\begin{remark}[Global collision-freeness conjecture]
+Theorem~\ref{thm:tiling_domino_rigidity_all_d} motivates the conjecture that
+every asymptotic \(1\)-tiling \((A_0,A_1)\) of \(\N\) with both \(A_0\) and
+\(A_1\) infinite is globally collision-free: \(r_{A_0,A_1}(n)\le1\) for
+\emph{all} \(n\in\N\) (equivalently, all coefficients of \(P(w)\) lie in
+\(\{-1,0\}\)).
+\end{remark}
+
+\begin{proposition}[Same-radius shift inequality, quasi-basis lemma, and \(K=11\) diagnosis]
+\label{prop:tiling_disjoint_abel_and_k11_diagnosis}
+Let \(A=(2A_0)\cup(2A_1+1)\) be an asymptotic \(1\)-tiling with
+\(A_j':=A_j\cap[m_0,\infty)\), \(S_j:=(A_j'-A_j')\cap\N_{\ge1}\),
+\(f_j'(r):=\sum_{a\in A_j'}r^a\),
+\(\theta_j(r):=(1-r)\sum_{d\in S_j}r^d\),
+\(\mu_j(r):=(1-r)f_j'(r)^2\), and
+\(M_j^{\mathrm{Abel}}(r):=(1-r)\sum_{m\ge0}r_{A_j'}(m)^2r^m\) (\(j=0,1\)).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \emph{(Same-radius Abel shift inequality.)}
+    For every \(r\in(0,1)\) and \(j\in\{0,1\}\) (whenever \(\theta_j(r)>0\)),
+    \begin{equation}\label{eq:same_radius_shift}
+      M_j^{\mathrm{Abel}}(r)
+      \;\ge\; \mu_j(r)
+            + \frac{\bigl(\mu_j(r)-(1-r)f_j'(r^2)\bigr)^2}{2\,\theta_j(r)},
+    \end{equation}
+    and since \(\theta_0(r)+\theta_1(r)\le r<1\) by
+    Theorem~\ref{thm:tiling_domino_rigidity_all_d}\textup{(a)},
+    \[
+      M_0^{\mathrm{Abel}}(r)+M_1^{\mathrm{Abel}}(r)
+      \;\ge\; \mu(r)+\frac12\mu(r)^2-O(\sqrt{1-r}),
+      \qquad \mu(r):=\mu_0(r)+\mu_1(r),
+    \]
+    whenever \(\mu(r)=O(1)\) (in particular when \(r_A(2m)\) is bounded).
+  \item \emph{(Exact algebraic identity on \(\mathbb D\).)}
+    Setting \(q(w):=f_0(w)^2-wf_1(w)^2\), one has
+    \(g(w)^2-4wh(w)^2=q(w)^2\) for all \(w\in\mathbb D\).
+  \item \emph{(Quasi-basis lemma for \(A_0\) and \(K=11\) Poisson diagnosis.)}
+    Outside \(2A\) (which has zero Abel density whenever
+    \(|A\cap[0,x]|=O(\sqrt{x})\)), one has \(c_m,d_m\in2\Z_{\ge0}\); hence
+    Markov's inequality gives
+    \[
+      \overline{D}_{\mathrm{Abel}}\bigl(\{m:c_m=0\}\bigr)
+      \;\le\; \overline{D}_{\mathrm{Abel}}(E_{\mathrm{even}}) + \frac{1}{2\alpha}
+    \]
+    along any sequence with \(\mu_0\to\alpha\ge1\) and \(\mu_1\to\alpha^{-1}\).
+    In the independent Poisson model \(c_m\sim2\,\mathrm{Pois}(\alpha/2)\),
+    \(d_m\sim2\,\mathrm{Pois}(\alpha^{-1}/2)\), where
+    \(r_A(2m)\sim2\,\mathrm{Pois}(\mu/2)\) (\(\mu=\alpha+\alpha^{-1}\ge2\))
+    has second moment \(M=\mu^2+2\mu\), the no-hole upper bound
+    \(M\le(2L+2)\mu-4L\) yields \(M-(10\mu-16)=(\mu-4)^2\ge0\) at \(K=9\)
+    (\(2L=8\), tangent at \(\mu=4\)), but
+    \(M-(12\mu-20)=\mu^2-10\mu+20=-5<0\) at \(K=11\) (\(2L=10\), \(\mu=5\),
+    \(\alpha=(5+\sqrt{21})/2\approx4.7913\), where
+    \(1/(2\alpha)\approx10.44\%\)).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~\textup{(i)}, set \(D_j(d;r):=\sum_{a\in A_j',\,a+d\in A_j'}r^a\).  Since
+\(r^{2a}\le r^a\) for \(r\in(0,1)\), we have
+\[
+  f_j'(r)^2-f_j'(r^2)
+  =2\sum_{d\in S_j}r^d D_j(d;r^2)
+  \le2\sum_{d\in S_j}r^d D_j(d;r).
+\]
+By Cauchy--Schwarz over \(d\in S_j\) with weight \(r^d\),
+\[
+  \bigl(f_j'(r)^2-f_j'(r^2)\bigr)^2
+  \le4\left(\sum_{d\in S_j}r^d\right)\left(\sum_{d\in S_j}r^d D_j(d;r)^2\right).
+\]
+Multiplying by \((1-r)^2\) and applying the quadruple identity
+\((1-r)\sum_{m\ge0}r_{A_j'}(m)^2r^m=\mu_j(r)+2(1-r)\sum_{d\in S_j}r^d D_j(d;r)^2\)
+yields~\eqref{eq:same_radius_shift}.  Since \(S_0\cap S_1=\emptyset\),
+\(\theta_0(r)+\theta_1(r)\le(1-r)\sum_{d\ge1}r^d=r<1\); applying
+\(a_0^2/\theta_0+a_1^2/\theta_1\ge(a_0+a_1)^2/(\theta_0+\theta_1)\) gives the
+summed inequality, as \((1-r)f_j'(r^2)\le(1-r)f_j'(r)=\sqrt{(1-r)\mu_j(r)}\)
+(verified in exact \texttt{Fraction} arithmetic on de Bruijn tilings in
+suite~\texttt{[TR4]}).  Part~\textup{(ii)} is immediate from
+\(g^2-q^2=(g-q)(g+q)=(2wf_1^2)(2f_0^2)=4wh^2\).  For~\textup{(iii)}, if
+\(c_m=0\) and \(m\notin E_{\mathrm{even}}\cup 2A\), then
+\(r_A(2m)=d_m\in2\Z_{\ge1}\) forces \(d_m\ge2\), giving the Markov bound;
+the exact Poisson arithmetic is verified in suite~\texttt{[TR5]}.
+\end{proof}
+
 \section{Certification}
 
 The two numerical inputs are certified without IEEE-754 arithmetic.  The
@@ -663,10 +1018,15 @@ kernel identity of Lemma~\ref{lem:KA} are checked in
 \texttt{[AST]} certifying zero IEEE-754 literals, zero
 \texttt{float}/\texttt{float64} references, and zero
 \texttt{numpy}/\texttt{scipy} imports; \texttt{Fraction} with
-\texttt{mpmath.iv} at \(60\) dps).  All scripts exit successfully and print
-explicit rational or interval witnesses for every constant appearing in
-\eqref{eq:T9-holes}, Theorem~\ref{thm:T11barrier}, and the proof of
-Theorem~\ref{thm:T9}.
+\texttt{mpmath.iv} at \(60\) dps).  The combinatorial rigidity, collision-free
+factorization, DFS elimination, same-radius shift, and Poisson diagnosis
+results of Section~\ref{sec:tiling_rigidity} are certified in
+\texttt{verify\_paper11\_tiling\_rigidity.py}
+(\texttt{[AST]} and \texttt{[TR1]}--\texttt{[TR5]}; pure \texttt{int},
+\texttt{Fraction}, and \texttt{mpmath.iv} at \(50\) dps).  All scripts exit
+successfully and print explicit rational or interval witnesses for every
+constant appearing in \eqref{eq:T9-holes}, Theorem~\ref{thm:T11barrier},
+Section~\ref{sec:tiling_rigidity}, and the proof of Theorem~\ref{thm:T9}.
 
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
@@ -679,6 +1039,12 @@ reviewed by the author, who takes full responsibility for the entire
 manuscript.
 
 \begin{thebibliography}{9}
+\bibitem{Carlson1921}
+F.~Carlson,
+\emph{\"Uber Potenzreihen mit endlich vielen verschiedenen Koeffizienten},
+Math.\ Ann.\ \textbf{79} (1918), 237--245; and \emph{\"Uber ganzwertige
+Funktionen}, Math.\ Z.\ \textbf{11} (1921), 1--23.
+
 \bibitem{paper1}
 M.~Kuwahara,
 \emph{An unconditional lower bound \(\limsup r_A(n)\ge8\) for asymptotic
@@ -692,6 +1058,12 @@ M.~Kuwahara,
 bounds for additive bases, and a universal \(H^4(\mathbb{D})\) obstruction},
 repository \texttt{Erdos28/papers/paper6/paper6.tex} (2026),
 \url{https://github.com/pxawtyy/math}.
+
+\bibitem{Polya1921}
+G.~P\'olya,
+\emph{\"Uber gewisse notwendige Determinantenkriterien f\"ur die
+Fortsetzbarkeit einer Potenzreihe},
+Math.\ Ann.\ \textbf{84} (1921), 249--258.
 \end{thebibliography}
 
 \end{document}
