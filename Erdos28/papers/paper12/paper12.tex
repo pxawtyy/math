@@ -176,6 +176,49 @@ Corollary~\ref{cor:p12_atomic_primes_1000}); all are certified without
 \texttt{float64} arithmetic in
 \texttt{verify\_paper12\_phase\_closure.py} and
 \texttt{verify\_paper12\_atomicity\_closure.py}.
+Pushing directly into the phase-locked operator algebra $\langle T_v, D_{f_A}\rangle$
+and higher-order mod-$3$ structure
+(Theorems~\ref{thm:p12_phase_newton_eigenspace}--\ref{thm:p12_f3_parseval_cubic_dichotomy},
+certified without \texttt{float64} in
+\texttt{verify\_paper12\_phase\_newton\_parseval.py}), we further establish:
+\textup{(i)}~the sharp unconditional collision ceiling
+$0 \le D \le (4 - R_{h,A}^{\mathrm{dist}})/2$ forbidding $(7/2, 4)$
+(and $(5/2, 4)$ on $\{1, 4\}$) for $Q = r_{h,A}^{\mathrm{ord}}/h!$, halving
+the phase-defect ceiling to $b \le \frac{3}{2}\delta_{K,h} - \delta_{K,h}^2$,
+and proving a pure-$f_A$ quadratic fixed-point defect floor
+$\mathcal{Q}_{\mathrm{fp}}(A) = \operatorname{Var}_n(D(3-D)) = \Theta_h(K^{-1})$
+that separates genuine $\{1, 4\}$ sumsets from the smooth barrier $D_*$ by a
+factor $\Theta(K)$;
+\textup{(ii)}~an exact Newton-partition multi-harmonic nullspace
+$T_4 u_\lambda = 0$ (and $(-1)$-eigenspace $T_v u_\lambda = -u_\lambda$ on
+$\{1, 4\}$) across all $p(h) - 1$ nontrivial partitions $\lambda \vdash h$
+(simultaneously refuting Corner~2+ and the $\langle T_v, D_{Z_A}\rangle$
+witness $Y_{\mathrm{wit}}$ on $\Z/279\Z$), together with an exact atomic
+$(-1)$-eigenspace hierarchy $\{\psi_{a,S}\}$ whose PSD frame bound
+$0 \preceq W_r \preceq 3\binom{h-2}{r-1}I$ and Chebyshev peak-shell
+localization force $\|M_{\mathcal{S}_\delta}\|_{\mathrm{HS}}^2 \ge \Omega_h(N^{r/h})$
+and $\operatorname{Tr}(M_{\mathcal{S}_\delta}^\pm) \ge \Omega_h(N^{r/h})$
+(refuting any low-rank spike model of $M_{\mathcal{S}_\delta}$), paired with
+the exact collision-support dimension barrier
+$|\operatorname{supp}(D)| \le \binom{K+h-1}{h} - \binom{K}{h} = O_h(N^{1-1/h}) \ll |\mathcal{S}_\delta|$;
+\textup{(iii)}~an exact all-order $r$-step telescoping identity bypassing the
+$3 \mid h!$ obstruction to yield a mod-$3$ dilation-shift conservation law
+for every $h \ge 2$ (in particular $D_2^{(h+1)} \equiv K \pmod 3$ for all
+$h \equiv 2 \pmod 3$, forcing $d_{\mathrm{TV}}(D_2^{(h+1)}, \mathrm{Pois}(2h)) \ge \frac{2}{3}(1-e^{-3h})$
+and $D_{\mathrm{KL}} \ge \ln 3 - O(e^{-3h})$), complemented by distinct-$h=3$
+complement calculus and the bimodal $\{22, 25\}$ cubic-subgroup witness
+$(\mathbb{F}_{67}^\times)^3$; and
+\textup{(iv)}~a four-line $\mathbb{F}_3$-Parseval rigidity theorem for
+$R_{2,A}^{\mathrm{dist}} \equiv 1 \pmod 3$ valid for \emph{arbitrary}
+subgroup index $[\mathbb{F}_p^\times : \langle 2,3\rangle]$ and $g_p \ge 1$
+(strictly subsuming Theorem~\ref{thm:p12_atomic_distinct_h2_rigidity} and
+together with deterministic $\mathbb{F}_3$-Fourier elimination of $p = 337, 769$
+closing $160/166$ primes in $[5, 1000]$ and $100\%$ of all index-$\le 2$
+primes $\le 1000$), paired with an explicit infinite cubic-coset
+counterexample family for every prime $p \equiv 4, 7 \pmod 9$ with
+$2, 3 \in (\mathbb{F}_p^\times)^3$ (certifying all five primes
+$439, 499, 643, 727, 997 \le 1000$ and deciding $107/107 = 100\%$ of primes
+in $[5, 600]$ and $165/166 = 99.4\%$ of primes in $[5, 1000]$).
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A05, 43A25}
@@ -9279,6 +9322,587 @@ $g_{409}\equiv0\pmod5$).
   $\mathcal{A}_4$ is compatible with abstract giant-free/giant counts and
   therefore does not by itself close general Regime~II.
 \end{enumerate}
+\end{remark}
+
+\begin{theorem}[Sharp Collision Ceiling, Pure-$f_A$ Quadratic Fixed-Point Floor, Newton-Partition $(-1)$-Eigenspace, Peak-Shell $\Omega_h(N^{r/h})$ Rank Floor, and Collision-Support Dimension Barrier]
+\label{thm:p12_phase_newton_eigenspace}
+Let $G := \Z/N\Z$ ($N \ge 3$), let $A \subseteq G$ ($|A| = K \ge h \ge 2$),
+and retain the notation of
+Theorems~\ref{thm:toeplitz_cs_hadamard_3cycles}
+and~\ref{thm:p12_phase_defect_lock}:
+$Q := r_{h,A}^{\mathrm{ord}}/h! = R_{h,A}^{\mathrm{dist}} + D$,
+$w := \widehat{Q}/N$ ($w(\xi) = f_A(\xi)^h/(N h!)$),
+$S_4 := \{n \in G : R_{h,A}^{\mathrm{dist}}(n) = 4\}$, and
+$T_4 := \mathcal{F}\operatorname{diag}(\mathbf{1}_{S_4})\mathcal{F}^*$.
+All finite identities, rational $\mathbb{Q}$-matrix PSD checks, and $60$-dps
+interval bounds below are certified without \texttt{float64} arithmetic in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_phase\_newton\_parseval.py}
+(\texttt{[AST]}, \texttt{[NP1]}--\texttt{[NP3]}).
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Unconditional sharp collision ceiling, forbidden gaps in $Q$, and pure-$f_A$ quadratic fixed-point floor.)}
+  \begin{enumerate}
+  \item[\rm(i)] Whenever $R_{h,A}(n) \le 4$ for all unordered $h$-multisets
+    (without assuming $R_{h,A}^{\mathrm{dist}} \in \{1, 4\}$), every repeated
+    $h$-multiset carries weight $w_M = 1/\prod_x m_M(x)! \le \frac{1}{2}$,
+    forcing pointwise on all of $G$:
+    \[
+      0 \;\le\; D(n) \;\le\; \frac{4 - R_{h,A}^{\mathrm{dist}}(n)}{2},
+      \qquad
+      Q(n) \;\notin\; \left(\frac{7}{2},\; 4\right)
+    \]
+    (\texttt{[NP1]}). In particular, on every exact $\{1, 4\}$ sumset
+    ($R_{h,A}^{\mathrm{dist}}(n) \in \{1, 4\}$ with $\binom{K}{h} = 2N$,
+    $3 \mid N$, and $R_{h,A} \le 4$), one has
+    $0 \le D(n) \le \frac{3}{2}\mathbf{1}_{Y(n)=-1}$ and
+    $Q(n) \in [1, \frac{5}{2}] \cup \{4\}$ everywhere, halving the upper
+    bound of Theorem~\ref{thm:p12_phase_defect_lock}{\rm(b)} to
+    \[
+      b \;=\; \|v - w\|_{\ell^2(\widehat{G}\setminus\{0\})}^2
+      \;\le\; \frac{3}{2}\delta_{K,h} - \delta_{K,h}^2,
+      \qquad
+      \cos^2\Theta_{v,w}
+      \;\ge\; \frac{(1 - \delta_{K,h}/2)^2}{1 - \frac{1}{4}\delta_{K,h} - \frac{1}{2}\delta_{K,h}^2}.
+    \]
+  \item[\rm(ii)] On every exact $\{1, 4\}$ sumset with $R_{h,A} \le 4$, $Q$
+    satisfies $(Q(n)-1)(Q(n)-4) = -D(n)(3-D(n)) \in [-\frac{9}{4}, 0]$
+    everywhere, and the pure-$f_A$ quadratic fixed-point defect
+    \[
+      \mathcal{Q}_{\mathrm{fp}}(A)
+      \;:=\; \sum_{\zeta \neq 0}
+             \left|\sum_{\substack{\xi_1 + \xi_2 = \zeta \\ \xi_1, \xi_2 \neq 0}}
+                   w(\xi_1) w(\xi_2)
+                   - (1 - 2\delta_{K,h}) w(\zeta)\right|^2
+      \;=\; \operatorname{Var}_n\bigl(D(3 - D)\bigr)
+    \]
+    obeys the exact two-sided atomic bounds
+    \[
+      \frac{9}{4}\frac{S_{K,h}}{N} - \left(3\delta_{K,h} - \frac{S_{K,h}}{N}\right)^2
+      \;\le\; \mathcal{Q}_{\mathrm{fp}}(A)
+      \;\le\; \frac{27}{4}\delta_{K,h} - \frac{9}{4}\delta_{K,h}^2,
+    \]
+    so $\mathcal{Q}_{\mathrm{fp}}(A) = \Theta_h(K^{-1})$ (specifically
+    $\ge \frac{9 h(h-1)}{8K} + O_h(K^{-2})$). By contrast, on the
+    smooth-relaxation barrier $D_* = \frac{3}{2}\delta_{K,h}\mathbf{1}_{Y=-1}$
+    of Proposition~\ref{prop:p12_phase_atomicity_barrier}{\rm(b)},
+    $\operatorname{Var}_n(D_*(3-D_*)) = \frac{9}{2}\delta_{K,h}^2(1 - \frac{1}{2}\delta_{K,h})^2 = \Theta_h(K^{-2})$,
+    strictly separated from the atomic floor by a factor $\Theta(K)$
+    (already $> 2.14\times, 1.64\times, 1.47\times, 1.45\times$ on the
+    certified admissible rows $(h, K) = (2, 28), (3, 72), (4, 136), (5, 225)$
+    in \texttt{[NP1]}).
+  \end{enumerate}
+\item[\textup{(b)}] \emph{(Exact Newton-partition multi-harmonic nullspace $T_4 u_\lambda = 0$ and $(-1)$-eigenspace $T_v u_\lambda = -u_\lambda$.)}
+  For each partition $\lambda = (\lambda_1, \dots, \lambda_\ell) \vdash h$,
+  let $p_\lambda := \mathbf{1}_{\lambda_1 A} * \dots * \mathbf{1}_{\lambda_\ell A}$
+  on $G$ (so $\sum_n p_\lambda(n) = K^\ell$) and define its multi-harmonic
+  Fourier vector $u_\lambda(\xi) := \frac{1}{N}\widehat{p_\lambda}(\xi) = \frac{1}{N}\prod_{j=1}^\ell f_A(\lambda_j \xi)$.
+  Then Newton's identity holds identically as
+  $h!\,R_{h,A}^{\mathrm{dist}} = \sum_{\lambda \vdash h} (-1)^{h-\ell(\lambda)} c_\lambda\, p_\lambda$
+  ($c_\lambda := h!/\prod_j j^{m_j(\lambda)} m_j(\lambda)!$). Whenever
+  $R_{h,A} \le 4$ (even with arbitrary $p_{2,3} \ge 0$), every nontrivial
+  partition $\lambda \vdash h$, $\lambda \neq (1^h)$, obeys
+  $S_4 \cap \operatorname{supp}(p_\lambda) = \emptyset$ and hence
+  \[
+    T_4\, u_\lambda \;=\; 0 \qquad \bigl(\forall \lambda \vdash h,\;\; \lambda \neq (1^h)\bigr).
+  \]
+  In particular, on every exact $\{1, 4\}$ sumset ($p_{2,3} = 0$,
+  $T_v = 3T_4 - I$), all $p(h) - 1$ vectors $u_\lambda$ ($\lambda \neq (1^h)$)
+  are exact $(-1)$-eigenvectors of $T_v$ with exact negative multi-harmonic
+  overlaps:
+  \[
+    T_v\, u_\lambda \;=\; -u_\lambda,
+    \qquad
+    \frac{1}{N}\sum_{\xi \neq 0} v(\xi)\prod_{j=1}^{\ell(\lambda)} \overline{f_A(\lambda_j \xi)}
+    \;=\; -\frac{K^{\ell(\lambda)}}{N} \;<\; 0.
+  \]
+  This simultaneously separates genuine $\{1, 4\}$ sumsets from Corner~2+
+  (normalized overlap $o(1)$) and refutes the $\langle T_v, D_{Z_A}\rangle$
+  bimodal sign witness $(A, Y_{\mathrm{wit}})$ of
+  Proposition~\ref{prop:tv_dza_algebra_barrier}{\rm(b)} ($N = 279, K = 14, h = 3$),
+  which attains exact normalized overlaps $-\frac{1}{4}$ (for $\lambda=(2,1)$,
+  Rayleigh $-\frac{13}{34}$, eigenvector defect $\frac{63}{34}$) and
+  $+\frac{1}{2}$ (opposite sign for $\lambda=(3)$, Rayleigh $+\frac{1}{2}$,
+  eigenvector defect $\frac{9}{2}$) in place of $(-1, -1, 0)$ (\texttt{[NP2]}).
+\item[\textup{(c)}] \emph{(Atomic $(-1)$-eigenspace hierarchy, peak-shell $\Omega_h(N^{r/h})$ rank floor, and exact collision-support dimension barrier.)}
+  Let $h \ge 3$, $1 \le r \le h - 2$, and
+  $\mathcal{I}_r := \{(a, S) : a \in A,\; S \in \binom{A\setminus\{a\}}{r-1}\}$
+  ($|\mathcal{I}_r| = K\binom{K-1}{r-1}$). For each $u = (a, S) \in \mathcal{I}_r$,
+  set $D_u(n) := R_{h-1-r,\, A\setminus(\{a\}\cup S)}^{\mathrm{dist}}(n - 2a - \Sigma(S))$
+  and $\psi_u := \frac{1}{N}\widehat{D_u}$.
+  \begin{enumerate}
+  \item[\rm(i)] \emph{(Exact finite-group frame and trace inequalities):}
+    Whenever $1 \le R_{h,A}^{\mathrm{dist}} \le R_{h,A} \le 4$ on $G$, every
+    $u \in \mathcal{I}_r$ satisfies $T_4 \psi_u = 0$, the overlap multiplicity
+    satisfies $\sum_{u \in \mathcal{I}_r} D_u(n) \le 3\binom{h-2}{r-1}$ for
+    all $n \in G$, and the PSD frame operator
+    $W_r := \sum_{u \in \mathcal{I}_r} \frac{\psi_u \psi_u^*}{\|\psi_u\|_2^2}$
+    obeys the exact operator-norm and trace bounds
+    \[
+      0 \;\preceq\; W_r \;\preceq\; 3\binom{h - 2}{r - 1}\, I,
+      \qquad
+      \operatorname{Tr}(W_r) \;=\; K\binom{K - 1}{r - 1}
+    \]
+    (\texttt{[NP3]}). On an exact $\{1, 4\}$ sumset ($T_v \psi_u = -\psi_u$,
+    $\delta = 0$), for \emph{every} frequency subset $\Omega \subset \widehat{G}$
+    with average off-shell leakage
+    $\eta_r(\Omega) := |\mathcal{I}_r|^{-1}\sum_{u \in \mathcal{I}_r} \|P_{\Omega^c}\psi_u\|_2^2 / \|\psi_u\|_2^2$,
+    writing $M_\Omega = M_\Omega^+ - M_\Omega^-$ ($M_\Omega^\pm \succeq 0$),
+    \[
+      \operatorname{Tr}(M_\Omega^+) \;=\; \operatorname{Tr}(M_\Omega^-)
+      \;\ge\; \frac{K\binom{K-1}{r-1}}{3\binom{h-2}{r-1}}
+              \left(1 - \frac{3}{2}\sqrt{\eta_r(\Omega)} - \eta_r(\Omega)\right),
+    \]
+    \[
+      \|M_\Omega\|_{\mathrm{HS}}^2
+      \;\ge\; \frac{K\binom{K-1}{r-1}}{3\binom{h-2}{r-1}}
+              \Bigl(1 - 3\sqrt{\eta_r(\Omega)} - \eta_r(\Omega)\Bigr).
+    \]
+  \item[\rm(ii)] \emph{(Chebyshev peak-shell $\Omega_h(N^{r/h})$ super-rank floor):}
+    On the bilateral peak shell
+    $\mathcal{S}_\delta := \{\xi \neq 0 : |Z_A(\xi) - h| \le \delta h\}$
+    ($\delta := C\sqrt{\ln h / h}$, $C = 10$), for every $h \ge 4$ and
+    $1 \le r \le \min(h - 2, \frac{C}{2}\sqrt{h\ln h})$ ($k := h - 1 - r$),
+    Theorem~\ref{thm:s2_exp1}{\rm(2)} and Lemma~\ref{lem:hereditary_bp4} yield
+    the exact Chebyshev localization bound
+    $\eta_r(\mathcal{S}_\delta) \le \frac{4}{C^2 \ln h} + O(h^{1/2} 2^{-h}) + O_h(K^{-1/2})$
+    (\texttt{[NP3]}). Thus for all sufficiently large $h$ and $K \ge K_0(h)$,
+    $1 - 3\sqrt{\eta_r(\mathcal{S}_\delta)} - \eta_r(\mathcal{S}_\delta) > \frac{1}{3}$,
+    forcing
+    \[
+      \|M_{\mathcal{S}_\delta}\|_{\mathrm{HS}}^2 \;\ge\; \frac{K\binom{K-1}{r-1}}{9\binom{h-2}{r-1}}
+      \;=\; \Omega_h\bigl(N^{r/h}\bigr),
+      \qquad
+      \operatorname{rank}(M_{\mathcal{S}_\delta}^-) \;\ge\; \Omega_h\bigl(N^{r/h}\bigr),
+      \qquad
+      \operatorname{rank}(M_{\mathcal{S}_\delta}^+) \;\ge\; \Omega_h\bigl(N^{r/h}\bigr),
+    \]
+    ruling out any rank-$1$ or $o(N^{r/h})$-rank spike approximation to
+    $M_{\mathcal{S}_\delta}$.
+  \item[\rm(iii)] \emph{(Outcome~B --- Exact collision-support dimension barrier):}
+    Conversely, every vector $u \in \ell^2(\widehat{G})$ whose physical-space
+    inverse transform $\mathcal{F}^* u$ is supported inside
+    $\operatorname{supp}(D)$ lies in a subspace of dimension at most
+    \begin{align*}
+      |\operatorname{supp}(D)|
+      &\;\le\; \binom{K + h - 1}{h} - \binom{K}{h}\\
+      &\;=\; \frac{2 h(h - 1)}{K}\,N\bigl(1 + O_h(K^{-1})\bigr)
+      \;=\; O_h\bigl(N^{1 - 1/h}\bigr)
+      \;\ll\; (2/e)^{h/2}|\mathcal{S}_\delta|.
+    \end{align*}
+    Hence no spectral rank or Hilbert--Schmidt lower bound built purely from
+    repeated-multiset $(-1)$-eigenvectors supported on $\operatorname{supp}(D)$
+    can contradict the $(2/e)^{h/2}|\mathcal{S}_\delta|$ upper bound of
+    Theorem~\ref{thm:toeplitz_cs_hadamard_3cycles}{\rm(b)} for fixed $h$ as
+    $N \to \infty$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} Every repeated $h$-multiset $M$ has some element of multiplicity
+$m \ge 2$, hence weight $w_M = 1/\prod_x m_M(x)! \le 1/2! = 1/2$. Since
+$R_{h,A}(n) \le 4$, at most $4 - R_{h,A}^{\mathrm{dist}}(n)$ repeated
+$h$-multisets sum to $n$, giving $0 \le D(n) \le (4 - R_{h,A}^{\mathrm{dist}}(n))/2$.
+Checking $R_{h,A}^{\mathrm{dist}}(n) \in \{0,1,2,3,4\}$ gives
+$Q(n) = R^{\mathrm{dist}}(n) + D(n) \notin (\frac{7}{2}, 4)$ unconditionally
+(and $Q(n) \in [1, \frac{5}{2}] \cup \{4\}$ when $R^{\mathrm{dist}} \in \{1, 4\}$).
+On $\{1, 4\}$, $0 \le D \le \frac{3}{2}\mathbf{1}_{Y=-1}$ gives
+$\delta_{K,h} = \frac{1}{N}\sum_n D \le \frac{2}{3}\cdot\frac{3}{2} = 1$
+(so $1 - \frac{1}{4}\delta_{K,h} - \frac{1}{2}\delta_{K,h}^2 \ge \frac{1}{4} > 0$) and
+$\sum_n D^2 \le \frac{3}{2}\sum_n D = \frac{3}{2}\Delta_{K,h}$, hence
+$b = \frac{1}{N}\sum_n D^2 - \delta_{K,h}^2 \le \frac{3}{2}\delta_{K,h} - \delta_{K,h}^2$,
+tightening the cosine lower bound of Theorem~\ref{thm:p12_phase_defect_lock}{\rm(b)}
+by monotonicity in $b$. For~(ii), $Y \in \{-1, 2\}$ and $YD = -D$ give
+$(Q-1)(Q-4) = (Y+1+D)(Y-2+D) = (Y+1)(Y-2) + (2Y-1)D + D^2 = -3D + D^2 = -D(3-D)$.
+Since $\widehat{Q^2}(\zeta)/N = (w * w)(\zeta)$ and $w(0) = 2 + \delta_{K,h}$,
+for every $\zeta \neq 0$ we have
+$\sum_{\xi_1+\xi_2=\zeta,\, \xi_i\neq 0} w(\xi_1)w(\xi_2) - (1-2\delta_{K,h})w(\zeta) = \frac{1}{N}\widehat{(Q-1)(Q-4)}(\zeta) = -\frac{1}{N}\widehat{D(3-D)}(\zeta)$,
+so Parseval gives $\mathcal{Q}_{\mathrm{fp}}(A) = \operatorname{Var}_n(D(3-D))$.
+Putting $B := \frac{1}{N}\sum_n D(n)^2 \in [S_{K,h}/N, \frac{3}{2}\delta_{K,h}]$,
+pointwise $0 \le D \le \frac{3}{2}$ gives $(3 - D)^2 \ge \frac{9}{4}$ and
+$\frac{3}{2}D \le D(3-D) \le \frac{9}{4}$, whence
+$\mathcal{Q}_{\mathrm{fp}}(A) \ge \frac{9}{4}B - (3\delta_{K,h} - B)^2 =: \phi(B)$.
+Because $\phi'(B) = \frac{9}{4} + 6\delta_{K,h} - 2B \ge \frac{9}{4} + 3\delta_{K,h} > 0$
+on $[0, \frac{3}{2}\delta_{K,h}]$, $\phi$ is strictly increasing and
+$\mathcal{Q}_{\mathrm{fp}}(A) \ge \phi(S_{K,h}/N)$. Similarly,
+$\frac{1}{N}\sum_n (D(3-D))^2 \le \frac{9}{4}\frac{1}{N}\sum_n D(3-D) \le \frac{27}{4}\delta_{K,h}$
+and $\E_n[D(3-D)] \ge \frac{3}{2}\delta_{K,h}$ give the upper bound. On
+$D_* = \frac{3}{2}\delta_{K,h}\mathbf{1}_{Y=-1}$, $D_*(3-D_*)$ equals
+$\frac{9}{2}\delta_{K,h}(1-\frac{1}{2}\delta_{K,h})$ on $\{Y=-1\}$ (density $\frac{2}{3}$)
+and $0$ on $\{Y=2\}$ (density $\frac{1}{3}$), whose variance is
+$\frac{2}{9}\cdot(\frac{9}{2}\delta_{K,h}(1-\frac{1}{2}\delta_{K,h}))^2 = \frac{9}{2}\delta_{K,h}^2(1-\frac{1}{2}\delta_{K,h})^2$
+(\texttt{[NP1]}).
+
+\textbf{(b)} Newton's identity in the group algebra $\mathbb{Q}[G]$ expresses
+$h!\,e_h = \sum_{\lambda\vdash h}(-1)^{h-\ell(\lambda)}c_\lambda p_\lambda$,
+where $p_\lambda(n)$ counts tuples $(a_1,\dots,a_\ell) \in A^\ell$ with
+$\sum_j \lambda_j a_j = n$. Whenever $\lambda \neq (1^h)$, some part obeys
+$\lambda_1 \ge 2$, so every such tuple induces a repeated $h$-multiset
+summing to $n$. Under $R_{h,A} \le 4$, any $n \in S_4$ already has four
+distinct $h$-subsets summing to $n$ and therefore zero repeated $h$-multisets,
+so $\mathbf{1}_{S_4}(n) p_\lambda(n) = 0$ identically; conjugating by
+$\mathcal{F}$ yields $T_4 u_\lambda = 0$. On $\{1, 4\}$, $T_v = 3T_4 - I$ gives
+$T_v u_\lambda = -u_\lambda$, and evaluating at $\xi = 0$ (where $v(0) = 0$)
+yields $\sum_{\xi\neq 0} v(\xi)\overline{u_\lambda(\xi)} = -u_\lambda(0) = -K^{\ell(\lambda)}/N$.
+The $\Z/279\Z$ witness comparison is certified in exact rational arithmetic
+in \texttt{[NP2]}.
+
+\textbf{(c)} Every $(a, S) \in \mathcal{I}_r$ and $(h-1-r)$-subset
+$M'' \subseteq A\setminus(\{a\}\cup S)$ with $2a + \Sigma(S) + \Sigma(M'') = n$
+forms a repeated $h$-multiset $\{a, a\} \cup S \cup M''$ of type $(2, 1^{h-2})$
+summing to $n$, so $S_4 \cap \operatorname{supp}(D_u) = \emptyset$ and
+$T_4 \psi_u = 0$. Each repeated $h$-multiset of type $(2, 1^{h-2})$ has a
+unique doubled element $a$ and $\binom{h-2}{r-1}$ choices of $S$, while
+$1 \le R_{h,A}^{\mathrm{dist}}(n) \le R_{h,A}(n) \le 4$ allows at most $3$
+repeated $h$-multisets per $n$, giving
+$\sum_{u\in\mathcal{I}_r} D_u(n) \le 3\binom{h-2}{r-1}$.
+For any $c \in \C^{\mathcal{I}_r}$, Cauchy--Schwarz in $n$ and the integer
+inequality $D_u(n) \le D_u(n)^2$ give
+\begin{align*}
+  \sum_{u,v\in\mathcal{I}_r} c_u \overline{c_v}\frac{\langle\psi_u,\psi_v\rangle}{\|\psi_u\|_2\|\psi_v\|_2}
+  &\;=\; \frac{1}{N}\sum_{n\in G}\left|\sum_{u\in\mathcal{I}_r}\frac{c_u}{\|\psi_u\|_2}D_u(n)\right|^2\\
+  &\;\le\; 3\binom{h-2}{r-1}\sum_{u\in\mathcal{I}_r}|c_u|^2\frac{\frac{1}{N}\sum_n D_u(n)}{\frac{1}{N}\sum_n D_u(n)^2}
+  \;\le\; 3\binom{h-2}{r-1}\|c\|_2^2,
+\end{align*}
+proving $\|W_r\|_{\mathrm{op}} \le 3\binom{h-2}{r-1}$ (\texttt{[NP3]}).
+On $\{1, 4\}$, decomposing $\psi_u/\|\psi_u\|_2 = x_u + y_u$ on
+$\Omega \oplus \Omega^c$, $T_v \psi_u = -\psi_u$ gives
+$M_\Omega x_u = -x_u - B_\Omega y_u$. Using $\|B_\Omega\|_{\mathrm{op}} \le \frac{3}{2}$,
+$\|x_u\|_2^2 = 1 - \|y_u\|_2^2 \le 1$, we get
+$\langle x_u, M_\Omega x_u\rangle \le -1 + \|y_u\|_2^2 + \frac{3}{2}\|y_u\|_2$
+and
+$\|M_\Omega x_u\|_2^2 = \|x_u\|_2^2 + 2\operatorname{Re}\langle x_u, B_\Omega y_u\rangle + \|B_\Omega y_u\|_2^2 \ge 1 - \|y_u\|_2^2 - 3\|y_u\|_2$.
+Summing over $u \in \mathcal{I}_r$, applying Cauchy--Schwarz
+$|\mathcal{I}_r|^{-1}\sum_u \|y_u\|_2 \le \sqrt{\eta_r(\Omega)}$, and using
+$0 \preceq \frac{P_\Omega W_r P_\Omega}{3\binom{h-2}{r-1}} \preceq P_\Omega$,
+$-M_\Omega^- \preceq M_\Omega$, and $\operatorname{Tr}(M_\Omega) = 0$ yields
+both trace and Hilbert--Schmidt lower bounds of~(i).
+
+For~(ii), put $k := h - 1 - r \in \{1, \dots, h - 2\}$ and
+$Q_u(n) := \frac{1}{k!}r_{k,A}^{\mathrm{ord}}(n - 2a - \Sigma(S))$. By
+Lemma~\ref{lem:hereditary_bp4} (for $K \ge 5k + 1$), $0 \le Q_u - D_u \le Q_u \le 4$
+pointwise and $\sum_n (Q_u - D_u) = K^k/k! - \binom{K-r}{k} = O_h(K^{k-1})$,
+so $\|Q_u - D_u\|_2^2 \le 4\sum_n (Q_u - D_u) = O_h(K^{k-1})$ while
+$\|D_u\|_2^2 \ge \binom{K-r}{k} = \Omega_h(K^k)$; thus
+$\|\psi_u - \widehat{Q_u}/N\|_2 / \|\psi_u\|_2 = O_h(K^{-1/2})$ (and the
+$\xi = 0$ mode of $\widehat{Q_u}/N$ carries relative $L^2$ weight
+$O_h(K^{-(r+1)})$). Since $|\widehat{Q_u}(\xi)|^2 = \frac{K^k}{(k!)^2}Z_A(\xi)^k$
+is independent of $u$, Lemma~\ref{lem:disjoint_core} and
+Theorem~\ref{thm:s2_exp1}{\rm(2)} give
+$\E_{\xi\neq 0}[Z_A^j] = j!(1 + O(\sqrt{h}\,2^{-h})) + O_h(K^{-1})$ for all
+$1 \le j \le h - 1$, while for $j = h$ the exact identity
+$\|w\|_{\xi\neq 0}^2 = \frac{2 + \delta_{K,h}}{h!}\E_{\xi\neq 0}[Z_A^h] = 2 - 2\delta_{K,h} + b$
+gives $\E_{\xi\neq 0}[Z_A^h] = h!(1 + O_h(K^{-1}))$; thus all three indices
+$j \in \{k, k+1, k+2\} \subseteq \{1, \dots, h\}$ obey this estimate, and the
+exact identity
+$((k+2)! - 2(k+1)(k+1)! + (k+1)^2 k!)/k! = k + 1$ gives
+\[
+  \frac{\E_{\xi\neq 0}\bigl[Z_A^k (Z_A - (k+1))^2\bigr]}{\E_{\xi\neq 0}[Z_A^k]}
+  \;=\; k + 1 + O(h^{5/2} 2^{-h}) + O_h(K^{-1}).
+\]
+On $\mathcal{S}_\delta^c$, $r \le \frac{1}{2}\delta h$ implies
+$|Z_A - (k+1)| \ge |Z_A - h| - r > \frac{1}{2}\delta h$, so Markov's
+inequality yields
+$\eta_r(\mathcal{S}_\delta) \le \frac{4(k+1)}{\delta^2 h^2} + O(h^{1/2} 2^{-h}) + O_h(K^{-1/2}) \le \frac{4}{C^2\ln h} + O(h^{1/2} 2^{-h}) + O_h(K^{-1/2})$.
+At $C = 10$, $1 - 3\sqrt{\frac{4}{100\ln 4}} - \frac{4}{100\ln 4} > 0.461 > \frac{1}{3}$
+(\texttt{[NP3]}), and since $\operatorname{spec}(M_{\mathcal{S}_\delta}) \subseteq [-1, 2]$,
+$\operatorname{rank}(M_{\mathcal{S}_\delta}^-) \ge \operatorname{Tr}(M_{\mathcal{S}_\delta}^-)$
+and $\operatorname{rank}(M_{\mathcal{S}_\delta}^+) \ge \frac{1}{2}\operatorname{Tr}(M_{\mathcal{S}_\delta}^+)$.
+Finally, every $n \in \operatorname{supp}(D)$ is the sum of at least one
+repeated $h$-multiset of $A$, proving~(iii).
+\end{proof}
+
+\begin{theorem}[All-Order $r$-Step Telescoping Mod-$3$ Conservation Law and Distinct $h = 3$ Non-Rigidity]
+\label{thm:p12_telescoping_mod3_allh}
+Let $G$ be any finite abelian group ($|G| = N$), let $A \subseteq G$
+($|A| = K \ge h \ge 2$), and for each $m \ge 2$ define the $2$-dilate shift
+count
+\[
+  D_2^{(m)}(n) \;:=\; \sum_{a \in A} R_{m - 2,\, A \setminus \{a\}}^{\mathrm{dist}}(n - 2a)
+  \qquad (n \in G).
+\]
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact $r$-step telescoping identity in $\Z[G]$.)}
+  For every integer $r \ge 1$ and every $n \in G$,
+  \begin{equation}\label{eq:p12_rstep_telescoping}
+    (h + r)^{\underline{r}}\, R_{h+r, A}^{\mathrm{dist}}(n)
+    \;+\; \sum_{j=1}^r (h + j - 1)^{\underline{j - 1}}
+          \bigl(\mathbf{1}_A^{*(r - j)} * D_2^{(h + j)}\bigr)(n)
+    \;=\; \bigl(\mathbf{1}_A^{*r} * R_{h, A}^{\mathrm{dist}}\bigr)(n)
+  \end{equation}
+  (\texttt{[NP4]}).
+\item[\textup{(b)}] \emph{(All-order mod-$3$ dilation-shift conservation law bypassing $3 \mid h!$.)}
+  Whenever $R_{h, A}^{\mathrm{dist}}(n) \equiv 1 \pmod 3$ for every $n \in G$,
+  taking $r := 3 - (h \bmod 3) \in \{1, 2, 3\}$ annihilates
+  $(h + r)^{\underline{r}} \equiv 0 \pmod 3$ and forces identically on $G$:
+  \begin{align*}
+    h \equiv 2 \pmod 3:\qquad & D_2^{(h+1)}(n) \;\equiv\; K \pmod 3,\\
+    h \equiv 1 \pmod 3:\qquad & \bigl(\mathbf{1}_A * D_2^{(h+1)}\bigr)(n) - D_2^{(h+2)}(n) \;\equiv\; K^2 \pmod 3,\\
+    h \equiv 0 \pmod 3:\qquad & 2 D_2^{(h+3)}(n) + \bigl(\mathbf{1}_A * D_2^{(h+2)}\bigr)(n)
+                                + \bigl(\mathbf{1}_A^{*2} * D_2^{(h+1)}\bigr)(n) \;\equiv\; K^3 \pmod 3.
+  \end{align*}
+  In particular, on any exact $\{1, 4\}$ sumset with $h \equiv 2 \pmod 3$
+  ($h = 2, 5, 8, \dots$) and $\binom{K}{h} = 2N$, even though
+  $\E_n[D_2^{(h+1)}] = 2h$ (and $\operatorname{Var}_n(D_2^{(h+1)}) = 2h + O_h(K^{-1/2})$
+  under multi-harmonic $\mathrm{Exp}(1)$ decoupling), $D_2^{(h+1)}$ is
+  trapped inside a single residue class mod~$3$, forcing:
+  \textup{(i)}~zero-hole coverage $D_2^{(h+1)}(n) \ge 1$ everywhere whenever
+  $3 \nmid K$;
+  \textup{(ii)}~exact cyclotomic divisibility
+  $\widehat{D_2^{(h+1)}}(\xi) \in 3\Z[\zeta_N]$ for every $\xi \neq 0$
+  (for $G = \Z/N\Z$); and
+  \textup{(iii)}~macroscopic $O(1)$ separation from the Corner~2+
+  $\mathrm{Pois}(2h)$ benchmark ($\omega := e^{2\pi i/3}$):
+  \[
+    \bigl|\E_n\bigl[\omega^{D_2^{(h+1)}(n)}\bigr]\bigr| \;=\; 1
+    \quad \bigl(\text{vs.\ } e^{-3h} < 3.06\times 10^{-7}\text{ at } h = 5\bigr),
+  \]
+  \begin{align*}
+    d_{\mathrm{TV}}\bigl(D_2^{(h+1)},\, \mathrm{Pois}(2h)\bigr)
+    &\;\ge\; \frac{2}{3}\bigl(1 - e^{-3h}\bigr) \;>\; 0.666666,\\
+    D_{\mathrm{KL}}\bigl(D_2^{(h+1)} \,\|\, \mathrm{Pois}(2h)\bigr)
+    &\;\ge\; -\ln\!\left(\frac{1 + 2e^{-3h}}{3}\right) \;>\; 1.098611\text{ nats}
+  \end{align*}
+  for all $h \equiv 2 \pmod 3$, $h \ge 5$ (\texttt{[NP4]}).
+\item[\textup{(c)}] \emph{(Distinct $h = 3$ complement calculus and bimodal $\{22, 25\}$ cubic witness at $p = 67$.)}
+  For any prime $p \ge 5$ and $A = \mathbb{F}_p \setminus B$ ($b := |B|$),
+  the distinct-subset analogue of Proposition~\ref{prop:f3_h3_nonrigidity}
+  holds identically:
+  \[
+    R_{3, A}^{\mathrm{dist}}(n)
+    \;=\; \frac{(p - 1)(p - 2)}{6} - \frac{b(p - 1)}{2} + \binom{b + 1}{2}
+          - R_{3, B}^{\mathrm{mult}}(n)
+    \qquad (\forall n \in \mathbb{F}_p).
+  \]
+  Exhaustive enumeration for $p \in \{5, 7, 11, 13\}$ yields $0, 0, 0, 1$
+  solutions to $R_{3, A}^{\mathrm{dist}} \equiv 1 \pmod 3$ (only the full
+  set at $p = 13$), whereas at $p = 67$ the cubic-residue subgroup
+  $A := (\mathbb{F}_{67}^\times)^3$ ($|A| = 22$) satisfies
+  $R_{3, A}^{\mathrm{dist}}(n) \in \{22, 25\} \equiv 1 \pmod 3$ for every
+  $n \in \mathbb{F}_{67}$ (and obeys the $h \equiv 0 \pmod 3$ conservation
+  law of Part~(b) identically; \texttt{[NP4]}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), at $r = 1$, partitioning pairs $(a, M) \in A \times \binom{A}{h}$
+summing to $n$ by $a \notin M$ (giving $(h+1)R_{h+1,A}^{\mathrm{dist}}(n)$)
+and $a \in M$ (giving $D_2^{(h+1)}(n)$) yields
+$(h+1)R_{h+1,A}^{\mathrm{dist}} + D_2^{(h+1)} = \mathbf{1}_A * R_{h,A}^{\mathrm{dist}}$.
+Inductively, convolving \eqref{eq:p12_rstep_telescoping} with $\mathbf{1}_A$
+and substituting
+$\mathbf{1}_A * R_{h+r, A}^{\mathrm{dist}} = (h+r+1)R_{h+r+1, A}^{\mathrm{dist}} + D_2^{(h+r+1)}$
+gives~\eqref{eq:p12_rstep_telescoping} for $r + 1$.
+
+For~(b), since $R_{h,A}^{\mathrm{dist}} \equiv 1 \pmod 3$,
+$\mathbf{1}_A^{*r} * R_{h,A}^{\mathrm{dist}} \equiv K^r \pmod 3$ identically
+on $G$, while $3 \mid (h + r)^{\underline{r}}$ for $r = 3 - (h\bmod 3)$
+annihilates the leading term mod~$3$; reading off the falling factorials
+mod~$3$ for $r = 1, 2, 3$ gives the three congruences. For $h \equiv 2 \pmod 3$,
+$\E_n[D_2^{(h+1)}] = K\binom{K-1}{h-1}/N = h\binom{K}{h}/N = 2h$,
+and writing $D_2^{(h+1)}(n) = K + 3 W(n)$ gives
+$\widehat{D_2^{(h+1)}}(\xi) = 3\widehat{W}(\xi) \in 3\Z[\zeta_N]$ for
+$\xi \neq 0$. For $Z \sim \mathrm{Pois}(2h)$,
+$\E[\omega^Z] = \exp(2h(\omega - 1))$ has modulus $e^{-3h}$, whence
+$\Pr(Z \equiv K \pmod 3) = \frac{1}{3}(1 + 2\operatorname{Re}(\omega^{-K} e^{2h(\omega-1)})) \le \frac{1 + 2e^{-3h}}{3}$;
+since $D_2^{(h+1)}$ puts mass $1$ on $\{z \equiv K \pmod 3\}$,
+$d_{\mathrm{TV}} \ge 1 - \frac{1 + 2e^{-3h}}{3} = \frac{2}{3}(1 - e^{-3h})$
+and by data processing (grouping into $\{z \equiv K \pmod 3\}$ vs.\ its
+complement) $D_{\mathrm{KL}} \ge -\ln((1 + 2e^{-3h})/3)$ (\texttt{[NP4]}).
+
+For~(c), in $\Z[\mathbb{F}_p][t]$,
+$E_A(t) = E_{\mathbb{F}_p}(t) E_B(t)^{-1} = E_{\mathbb{F}_p}(t) H_B(-t)$
+with $E_{\mathbb{F}_p}(t) = 1 + J(t + \frac{p-1}{2}t^2 + \frac{(p-1)(p-2)}{6}t^3 + \dots)$
+and $H_B(-t) = 1 - e_1(B)t + h_2(B)t^2 - h_3(B)t^3 + \dots$; extracting
+$[t^3]$ and using $h_2(B)J = \binom{b+1}{2}J$, $h_3(B) = R_{3,B}^{\mathrm{mult}}$
+yields the complement formula. The exhaustive counts for $p \le 13$ and the
+exact verification $R_{3, A}^{\mathrm{dist}}(\mathbb{F}_{67}) = \{22, 25\}$
+are certified in \texttt{[NP4]}.
+\end{proof}
+
+\begin{theorem}[{$\mathbb{F}_3$-Parseval Rigidity for Arbitrary Subgroup Index, Infinite Cubic-Coset Counterexample Family, and Prime Classification in $[5, 1000]$}]
+\label{thm:p12_f3_parseval_cubic_dichotomy}
+Let $p \ge 5$ be prime, let $H_p := \langle 2, 3\rangle \le \mathbb{F}_p^\times$,
+and let $g_p := \gcd\{(2^a 3^b - 1)/p : a, b \ge 0,\; 2^a 3^b \equiv 1 \pmod p\}$
+as in Theorem~\ref{thm:p12_atomic_distinct_h2_rigidity}.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Four-line $\mathbb{F}_3$-Parseval exclusion for arbitrary index $[\mathbb{F}_p^\times : H_p]$ and $g_p \ge 1$.)}
+  Suppose $p \equiv 1 \pmod 3$, $2 \mid |H_p|$ (so $-1 \equiv h_0 = 2^{a_0}3^{b_0} \pmod p$
+  lies in $H_p$), and $\gcd(p, g_p) = 1$. For each divisor $r \mid g_p$, set
+  $r' := r/\gcd(r, h_0 + 1)$ and $d(r') := |\langle 2, 3\rangle \bmod r'|$
+  (with $d(1) := 1$). If
+  \[
+    3 \;\Bigm|\; \frac{|H_p|}{d(r')} \qquad (\forall\, r \mid g_p)
+  \]
+  (in particular, for \emph{every} prime $p \equiv 1 \pmod 3$ with
+  $6 \mid |H_p|$ and $g_p = 1$, of \emph{arbitrary} index
+  $[\mathbb{F}_p^\times : H_p]$), then there is \emph{no} subset
+  $A \subseteq \mathbb{F}_p$ satisfying $R_{2, A}^{\mathrm{dist}}(n) \equiv 1 \pmod 3$
+  for all $n \in \mathbb{F}_p$. This strictly subsumes Case~\textup{(ii)} of
+  Theorem~\ref{thm:p12_atomic_distinct_h2_rigidity} (since every index-$1$ or
+  index-$2$ prime $p \equiv 1 \pmod 3$ automatically satisfies $6 \mid |H_p|$).
+\item[\textup{(b)}] \emph{(Sharp infinite cubic-coset counterexample family at index divisible by $3$.)}
+  Let $p$ be \emph{any} prime satisfying $p \equiv 4 \text{ or } 7 \pmod 9$
+  and $2, 3 \in (\mathbb{F}_p^\times)^3$ (so $3 \mid [\mathbb{F}_p^\times : H_p]$
+  and $3 \nmid |H_p|$). Put $C_0 := (\mathbb{F}_p^\times)^3$ ($|C_0| = (p-1)/3$).
+  Then:
+  \begin{itemize}[leftmargin=1.6em]
+  \item if $p \equiv 7 \pmod 9$, then $A := C_0$ (of size $(p-1)/3$) satisfies
+    $R_{2, A}^{\mathrm{dist}}(n) \equiv 1 \pmod 3$ for every $n \in \mathbb{F}_p$;
+  \item if $p \equiv 4 \pmod 9$, then $A := \mathbb{F}_p^\times \setminus C_0$
+    (of size $2(p-1)/3$) satisfies
+    $R_{2, A}^{\mathrm{dist}}(n) \equiv 1 \pmod 3$ for every $n \in \mathbb{F}_p$.
+  \end{itemize}
+  (Every such prime satisfies $p \ge 439$, and the cubic Jacobi-sum lower bound
+  in the proof gives $\min_n R_{2,A}^{\mathrm{dist}}(n) \ge \frac{p - 17 - 2\sqrt{p}}{18} > 20 > 4$
+  for every $p \ge 439$, so none enters the $\{1, 4\}$ Regime~II ceiling;
+  nevertheless this infinite family proves that the index bound
+  $[\mathbb{F}_p^\times : H_p] \le 2$ of
+  Theorem~\ref{thm:p12_atomic_distinct_h2_rigidity} is exact for mod-$3$
+  rigidity.)
+\item[\textup{(c)}] \emph{(Complete prime classification in $[5, 600]$ and $99.4\%$ classification in $[5, 1000]$.)}
+  Among the $166$ primes $5 \le p \le 1000$:
+  \begin{itemize}[leftmargin=1.6em]
+  \item $160$ primes admit \emph{no} subset $A \subseteq \mathbb{F}_p$ with
+    $R_{2, A}^{\mathrm{dist}} \equiv 1 \pmod 3$: $86$ with $p \equiv 2 \pmod 3$,
+    $72$ by Part~(a) (strictly subsuming all $59$ primes of
+    Corollary~\ref{cor:p12_atomic_primes_1000} together with the $13$
+    previously excluded primes
+    $97$, $199$, $307$, $409$, $577$, $607$, $631$, $709$, $751$, $829$, $883$,
+    $919$, $937$), and the
+    remaining two index-$2$ primes $p = 337$ ($g_{337} = 7$) and $p = 769$
+    ($g_{769} = 13$) by deterministic Rabin-certified $\mathbb{F}_3$-Fourier
+    inversion (\texttt{[NP5]}); this eliminates $100\%$ of all index-$\le 2$
+    primes $\le 1000$ and $100\%$ of all primes $5 \le p \le 438$;
+  \item $5$ primes ($439, 499, 643, 727, 997$) admit exact cubic-coset
+    solutions by Part~(b) (certified for all $n \in \mathbb{F}_p$, together
+    with all $10$ such primes $\le 2000$:
+    $439$, $499$, $643$, $727$, $997$, $1021$, $1093$, $1399$, $1597$, $1933$,
+    in \texttt{[NP6]});
+  \item only a single prime $p = 601$ (index~$8$, $|H_{601}| = 75$ odd)
+    remains undecided in $[5, 1000]$.
+  \end{itemize}
+  In particular, all $107$ primes in $[5, 600]$ ($105$ impossible, $2$ cubic
+  counterexamples) and $165/166$ ($99.4\%$) of all primes in $[5, 1000]$ are
+  completely classified.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} Assume for contradiction that $R_{2,A}^{\mathrm{dist}}(n) \equiv 1 \pmod 3$
+for all $n \in \mathbb{F}_p$, and set $K := |A|$, $u_t := \sum_{a\in A}\zeta^{at}$
+($t \in \mathbb{F}_p$, $\zeta \in \overline{\mathbb{F}}_3$ primitive $p$-th
+root of unity). As in Theorem~\ref{thm:p12_atomic_distinct_h2_rigidity},
+augmentation gives $K(K - 1) \equiv 2p \equiv 2 \pmod 3$, and
+$u_{2^a 3^b t} = u_t^{2^a 3^b}$ for all $t \neq 0$ forces $u_t^{p g_p} = 1$
+whenever $u_t \neq 0$. By Parseval in $\mathbb{F}_3[\mathbb{F}_p]$ (using
+$p \equiv 1 \pmod 3$),
+\[
+  \sum_{t \in \mathbb{F}_p^\times} u_t u_{-t}
+  \;=\; \sum_{t \in \mathbb{F}_p} u_t u_{-t} - u_0^2
+  \;=\; p K - K^2 \;\equiv\; -K(K - 1) \;\equiv\; -2 \;\equiv\; 1 \pmod 3.
+\]
+On the other hand, since $g_p \mid (2^{\operatorname{ord}_p(2)} - 1)$ and
+$g_p \mid (3^{\operatorname{ord}_p(3)} - 1)$, we have $\gcd(6, g_p) = 1$,
+and the definition of $g_p$ guarantees that
+$\phi \colon H_p \to (\Z/g_p\Z)^\times$, $(2^a 3^b \bmod p) \mapsto (2^a 3^b \bmod g_p)$,
+is a well-defined group homomorphism. Because $\gcd(p, g_p) = 1$,
+$\mu_{p g_p} = \mu_{g_p} \times \mu_p$, so on each $H_p$-orbit
+$\mathcal{O} = H_p t_0 \subset \mathbb{F}_p^\times$ either $u_t \equiv 0$, or
+$u_{t_0} = \omega_0 \zeta^{c t_0}$ for some $\omega_0 \in \mu_{g_p}$ of exact
+order $r \mid g_p$ and $c \in \mathbb{F}_p$, whence
+$u_{h t_0} = \omega_0^{\phi(h)}\zeta^{c h t_0}$ for all $h \in H_p$. Since
+$-1 \equiv h_0 \in H_p$, putting $\alpha := \omega_0^{1 + \phi(h_0)}$ (of
+exact order $r' = r/\gcd(r, h_0 + 1)$) yields
+$u_{h t_0} u_{-h t_0} = u_{h t_0} u_{h_0 h t_0} = \alpha^{\phi(h)}$
+(the $\zeta$-factors cancel identically!). The reduced homomorphism
+$\phi_{r'} \colon H_p \to (\Z/r'\Z)^\times$ has image
+$I_{r'} := \langle 2, 3\rangle \bmod r'$ of size $d(r')$ and uniform fiber
+size $|H_p|/d(r')$, so
+\[
+  \sum_{t \in \mathcal{O}} u_t u_{-t}
+  \;=\; \frac{|H_p|}{d(r')}\sum_{s \in I_{r'}} \alpha^s \;=\; 0
+  \qquad\text{in }\overline{\mathbb{F}}_3
+\]
+because $3 \mid (|H_p|/d(r'))$. Summing over all $H_p$-orbits gives
+$\sum_{t \in \mathbb{F}_p^\times} u_t u_{-t} = 0$, contradicting $1 \pmod 3$.
+Finally, for $p \equiv 1 \pmod 3$, if $[\mathbb{F}_p^\times : H_p] = 1$ then
+$6 \mid (p - 1) = |H_p|$; if $[\mathbb{F}_p^\times : H_p] = 2$ then
+$2, 3 \in \mathrm{QR}_p$ forces $p \equiv 1 \pmod{24}$ and
+$12 \mid \frac{p-1}{2} = |H_p|$, so $6 \mid |H_p|$ holds automatically.
+
+\textbf{(b)} Let $C_0 = (\mathbb{F}_p^\times)^3$, $C_1, C_2$ be the three
+cubic cosets of size $m := (p-1)/3$, and define the cubic Gauss periods
+$\eta_j := \sum_{x \in C_j} \zeta^x \in \overline{\mathbb{F}}_3$
+($j = 0, 1, 2$). Since $3 \in C_0$, Frobenius fixes each period
+($\eta_j^3 = \sum_{x\in C_j}\zeta^{3x} = \eta_j$), so
+$\eta_0, \eta_1, \eta_2 \in \mathbb{F}_3$. Moreover,
+$\eta_0 + \eta_1 + \eta_2 = \sum_{x\in\mathbb{F}_p^\times}\zeta^x = -1 \equiv 2 \pmod 3$,
+and since $-1 = (-1)^3 \in C_0$, Parseval on $\mathbf{1}_{C_0}$ in
+$\mathbb{Z}[\zeta]$ gives
+$m(\eta_0^2 + \eta_1^2 + \eta_2^2) = \sum_{t\neq 0}(\sum_{x\in C_0}\zeta^{tx})^2 = p m - m^2$,
+hence $\eta_0^2 + \eta_1^2 + \eta_2^2 = p - m = 2m + 1$. Checking all $10$
+unordered triples in $\mathbb{F}_3^3$ (\texttt{[NP6]}) determines the
+multiset $\{\eta_0, \eta_1, \eta_2\}$ uniquely:
+$\{0, 1, 1\}$ when $m \equiv 2 \pmod 3$ ($p \equiv 7 \pmod 9$) and
+$\{1, 2, 2\}$ when $m \equiv 1 \pmod 3$ ($p \equiv 4 \pmod 9$).
+Because $2 \in C_0$, any union $A$ of cubic cosets satisfies $X^{(2)} = X$,
+so $X^2 = 2J + X^{(2)}$ in $\mathbb{F}_3[\mathbb{F}_p]$ is equivalent to
+$|A| \equiv 2 \pmod 3$ and $X(\zeta^t) \in \{0, 1\}$ for all $t \neq 0$.
+When $p \equiv 7 \pmod 9$, $A = C_0$ has $|A| = m \equiv 2 \pmod 3$ and
+$X(\zeta^t) \in \{0, 1, 1\} \subseteq \{0, 1\}$; when $p \equiv 4 \pmod 9$,
+$A = C_1 \cup C_2$ has $|A| = 2m \equiv 2 \pmod 3$ and
+$X(\zeta^t) = -1 - \eta_{j(t)} \in 2 - \{1, 2, 2\} = \{0, 1\}$ for all
+$t \neq 0$. For the universal lower bound on $R_{2,A}^{\mathrm{dist}}(n)$,
+let $\chi \colon \mathbb{F}_p^\times \to \C^\times$ be a cubic multiplicative
+character, so $\mathbf{1}_{C_0}(x) = \frac{1}{3}(1 + \chi(x) + \bar\chi(x))$
+and $\mathbf{1}_{C_1\cup C_2}(x) = \frac{1}{3}(2 - \chi(x) - \bar\chi(x))$
+for $x \neq 0$. Expanding
+$r_{2, C_0}(n) = \sum_{x \neq 0, n}\mathbf{1}_{C_0}(x)\mathbf{1}_{C_0}(n - x)$
+for $n \neq 0$ using $\sum_{x\neq 0, n}\chi(x) = -\chi(n)$,
+$J(\chi, \bar\chi) = -\chi(-1) = -1$, and $|J(\chi, \chi)| = \sqrt{p}$
+gives $9\,r_{2, C_0}(n) \ge p - 2 - 4 - 2 - 2\sqrt{p} = p - 8 - 2\sqrt{p}$
+(and $r_{2, C_0}(0) = m = (p-1)/3$ since $-1 \in C_0$), while similarly
+$9\,r_{2, C_1\cup C_2}(n) \ge 4p - 14 - 2\sqrt{p}$ (and $r_{2, C_1\cup C_2}(0) = 2m$).
+Since $2R_{2,A}^{\mathrm{dist}}(n) \ge r_{2,A}(n) - 1$, every such prime
+$p \ge 439$ obeys
+$R_{2,A}^{\mathrm{dist}}(n) \ge \frac{p - 17 - 2\sqrt{p}}{18} > 20 > 4$
+for all $n \in \mathbb{F}_p$.
+
+\textbf{(c)} Certified completely in exact integer and $\mathbb{F}_3[x]$
+arithmetic in suites~\texttt{[NP5]}--\texttt{[NP6]} of
+\texttt{verify\_paper12\_phase\_newton\_parseval.py}. For $p = 337$
+($\operatorname{ord}_{337}(3) = 168$, $g_{337} = 7$) and $p = 769$
+($\operatorname{ord}_{769}(3) = 48$, $g_{769} = 13$), Parseval restricts the
+order-$g_p$ orbits to both orbits ($p = 337$) or exactly one orbit ($p = 769$);
+constructing $\mathbb{F}_{3^e} = \mathbb{F}_3[x]/(f_0)$ with deterministic
+Rabin-certified irreducible factors $f_0 \mid \Phi_p$ and primitive $g_p$-th
+roots $\omega \in \mathbb{F}_{3^e}$, Fourier inversion confirms that every
+candidate shift/character combination attains the forbidden residue
+$2 \in \mathbb{F}_3$ at some $n \in \mathbb{F}_p$.
+\end{proof}
+
+\begin{remark}[Structural synthesis of the post-collision Regime~II wall]
+\label{rem:p12_phase_newton_synthesis}
+Theorems~\ref{thm:p12_phase_newton_eigenspace}--\ref{thm:p12_f3_parseval_cubic_dichotomy}
+sharpen the Regime~II map in three complementary directions:
+\textup{(i)}~In the phase-locked operator algebra $\langle T_v, D_{f_A}\rangle$,
+the pure-$f_A$ quadratic fixed-point defect $\mathcal{Q}_{\mathrm{fp}}(A) = \Theta_h(K^{-1})$,
+the $p(h)-1$ exact Newton-partition $(-1)$-eigenvectors $u_\lambda$, and the
+$\Omega_h(N^{r/h})$ peak-shell rank floor on $M_{\mathcal{S}_\delta}$ cleanly
+penetrate both Corner~2+ and the $\langle T_v, D_{Z_A}\rangle$ barrier
+(Proposition~\ref{prop:tv_dza_algebra_barrier}), while Part~(c)(iii) of
+Theorem~\ref{thm:p12_phase_newton_eigenspace} proves the exact dimension
+barrier $|\operatorname{supp}(D)| = O_h(N^{1-1/h}) \ll |\mathcal{S}_\delta|$:
+closing Regime~II for fixed $h \ge 3$ as $N \to \infty$ requires a
+$\Theta(N)$-mass phase-locked obstruction supported on \emph{distinct}
+$h$-subsets rather than repeated multisets alone.
+\textup{(ii)}~In mod-$3$ arithmetic, the $r$-step telescoping identity
+bypasses $3 \mid h!$ for exact $\{1, 4\}$ sumsets ($p_{2,3} = 0$) at every
+order $h \ge 2$, but averages $K p_{2,3}$ defect terms when $p_{2,3} > 0$ is
+fixed as $K \to \infty$, clarifying its exact stability boundary.
+\textup{(iii)}~At $h = 2$, $\mathbb{F}_3$-Parseval and the cubic-coset
+dichotomy resolve the mod-$3$ prime rigidity question up to index~$3$
+($165/166$ primes $\le 1000$, $107/107$ primes $\le 600$).
 \end{remark}
 
 \section*{AI Declaration}
