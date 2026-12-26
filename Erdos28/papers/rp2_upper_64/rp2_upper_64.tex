@@ -22,7 +22,7 @@
 \newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
 \newcommand{\ind}{\mathbf{1}}
 
-\title[An Elementary Bound $R_{p^2} \le 64$]{An Elementary Bound $R_{p^2} \le 64$ via Complementary Jacobsthal Parabolas in $\Z/p^2\Z$}
+\title[An Elementary Bound $R_{p^2} \le 58$]{An Elementary Bound $R_{p^2} \le 58$ via Complementary Jacobsthal Parabolas and Vieta Quadrant Exclusion in $\Z/p^2\Z$}
 
 \author{Michael Kuwahara}
 \email{michaelkuwahara5@gmail.com}
@@ -51,11 +51,18 @@ yields a completely elementary, self-contained proof that
 strictly beating the global floor $80$ of the three-parabola family in $\Z$
 and the resonance bound $76$ at $m = 16p^2$. We also construct an asymmetric
 five-piece variant achieving $r_A(s + pt) \le 52$ on the entire lower half
-$0 \le s \le (p-1)/2$ and $\le 64$ globally, and we establish two structural
-sharpness results explaining why $64$ is the exact blockwise ceiling of this
-three-parabola architecture in $\Z/p^2\Z$. All finite checks, small-prime
-witnesses, and exhaustive design-space certifications are verified in pure
-integer and rational arithmetic (zero \texttt{float64}).
+$0 \le s \le (p-1)/2$ and $\le 64$ globally from pure blockwise bounds;
+introducing a \emph{Vieta quadrant exclusion lemma} on the upper half
+$H_+ = [(p+1)/2, p-1]$ then sharpens the cross-block ceilings
+$(12 \to 10$ and $24 \to 20)$ uniformly in the upper digit and proves
+\[
+  R_{p^2} \;\le\; 58 \qquad \text{for every prime } p \ge 2.
+\]
+Finally, we establish two structural sharpness results explaining why $64$ is
+the exact \emph{purely blockwise} ceiling of this three-parabola architecture
+in $\Z/p^2\Z$. All finite checks, small-prime witnesses, and exhaustive
+design-space certifications are verified in pure integer and rational
+arithmetic (zero \texttt{float64}).
 \end{abstract}
 
 \maketitle
@@ -112,7 +119,7 @@ Replacing two half-interval carry arcs on $Q_2, Q_3$ by a single full shifted
 parabola on $Q_2$ preserves the global bound $64$ while tightening the upper
 bound to $52$ on half of $\Z/p^2\Z$.
 
-\begin{theorem}[Asymmetric five-piece variant]
+\begin{theorem}[Asymmetric five-piece variant and Vieta refinement $R_{p^2} \le 58$]
 \label{thm:asymmetric_52_64}
 For every prime $p \ge 7$, there is an explicit five-piece basis
 $A_{\mathrm{asym}} \subset \Z/p^2\Z$ with $|A_{\mathrm{asym}}| \le (9p - 5)/2$
@@ -121,8 +128,14 @@ such that for every $n = s + pt \in \Z/p^2\Z$ ($0 \le s, t \le p - 1$),
   1 \;\le\; r_{A_{\mathrm{asym}}}(s + pt) \;\le\;
   \begin{cases}
     52, & \text{if } 0 \le s \le (p-1)/2, \\
-    64, & \text{if } (p+1)/2 \le s \le p-1.
+    58, & \text{if } (p+1)/2 \le s \le p-1
   \end{cases}
+\]
+(improving the purely blockwise upper-half ceiling $64$ by $6$ via
+Lemma~\ref{lem:vieta_quadrant_exclusion}). Combined with the small-prime
+bases for $p \in \{2, 3, 5\}$, this establishes
+\[
+  R_{p^2} \;\le\; 58 \qquad \text{for every prime } p \ge 2.
 \]
 \end{theorem}
 
@@ -570,6 +583,157 @@ $\widetilde{B}_{i,j}(n)$ of $A_{\mathrm{asym}}$:
   Summing on $0 \le s \le (p-1)/2$ gives
   $12 + 4 + 12 + 2\cdot 4 + 2\cdot 8 = 52$.
 \end{itemize}
+The sharper upper-half bound $58$ on $(p+1)/2 \le s \le p-1$ follows
+immediately from Lemma~\ref{lem:vieta_quadrant_exclusion} and
+Theorem~\ref{thm:rp2_58} below.
+\end{proof}
+
+\subsection{Vieta Quadrant Exclusion and the Sharpened Bound $R_{p^2} \le 58$}
+
+To sharpen the five-piece upper-half bound from $64$ to $58$, it is convenient
+to reparametrize Corollary~\ref{cor:lambda_exists} by $g := (1 - \lambda^2)^{-1}$
+and set $(a_1, a_2, a_3) = (1, b, a)$ (swapping the labels of $a_2, a_3$ so
+that $a$ carries the single parabola and $b$ the doubled parabola):
+\[
+  A_{\mathrm{asym}} \;=\; P_1 \cup P_1'|_{H_+} \cup P_a \cup P_b \cup P_b',
+\]
+where $H_- := L = [0, (p-1)/2]$, $H_+ := H = [(p+1)/2, p-1]$,
+$P_c := P(c, 0; F)$, $P_c' := P(c, -1; F)$, and $P_1'|_{H_+} := P(1, -1; H_+)$.
+Here $g \in \F_p^\times$ satisfies $g \in \NQR_p$, $g - 1 \in \NQR_p$, and
+$3g + 1 \not\equiv 0 \pmod{p}$, while $a, b \in \F_p^\times$ are the distinct
+roots of $X^2 - 2gX + g \equiv 0 \pmod{p}$ ($a + b \equiv 2g$, $ab \equiv g$;
+the discriminant $4g(g-1)$ lies in $\QR_p$ since both $g, g-1 \in \NQR_p$, and
+$3g+1 \not\equiv 0$ is equivalent to $1+a, 1+b \not\equiv 0$). By the exact
+Jacobsthal count
+\[
+  N_{\mathrm{NN}}(p)
+  \;:=\; \bigl|\{g \in \F_p : \leg{g}{p} = \leg{g-1}{p} = -1\}\bigr|
+  \;=\; \frac{p - 2 + \leg{-1}{p}}{4},
+\]
+we have $N_{\mathrm{NN}}(p) \ge 2$ for every prime $p \ge 11$ (so at least one
+$g$ avoids $3g+1 \equiv 0$), while at $p = 7$ the value $g = 6$ satisfies
+$6, 5 \in \NQR_7$ and $3\cdot 6 + 1 \equiv 5 \not\equiv 0 \pmod{7}$
+(certified for all $165$ primes $7 \le p \le 1000$ in suite~\texttt{[V1]}).
+
+For fixed $u \in H_+ = [(p+1)/2, p-1]$, a solution $(x, y) \in \{0,\dots,p-1\}^2$
+to $x + y \equiv u \pmod{p}$ satisfies $\delta(x, y) = 1$ iff
+$x \in [u+1, p-1]$ (which forces $y = u + p - x \in [u+1, p-1] \subseteq H_+$),
+and $\delta(x, y) = 0$ iff $x \in [0, u]$ (which splits into $x \in H_-$, type
+$\mathrm{mp}$, and $x \in [(p+1)/2, u]$, type $\mathrm{pm}$, forcing
+$y = u - x \in H_-$). For a quadratic congruence~\eqref{eq:completed_sq} with
+coefficients $(c_1, c_2)$, target $(u, w)$, and effective shift $S_{\mathrm{eff}}$,
+denote by $n_{\mathrm{mp}}, n_{\mathrm{pm}}, n_{\mathrm{pp}}$ the counts of
+roots $x \in \{0,\dots,p-1\}$ of types $\mathrm{mp}, \mathrm{pm}, \mathrm{pp}$
+respectively, so that
+$n_{\mathrm{mp}} + n_{\mathrm{pm}} + n_{\mathrm{pp}} = \nu_{c_1,c_2}^{(S_{\mathrm{eff}})}(u + pw) \le 2$.
+
+\begin{lemma}[Vieta quadrant exclusion]
+\label{lem:vieta_quadrant_exclusion}
+Let $p$ be an odd prime, let $c_1, c_2 \in \F_p^\times$ satisfy
+$c_1 + c_2 \not\equiv 0 \pmod{p}$, and fix $u \in H_+ = [(p+1)/2, p-1]$.
+Set
+\[
+  S(u) \;:=\; \bigl(2c_2(c_1 + c_2)^{-1}u\bigr) \bmod p \in \{0, 1, \dots, p-1\}.
+\]
+Then for every $w \in \F_p$ and every effective shift $S_{\mathrm{eff}} \in \F_p$:
+\begin{enumerate}
+\item[\rm(i)] If $n_{\mathrm{pm}} = 2$, then $S(u) \in [1, 2u - p]$.
+\item[\rm(ii)] If $n_{\mathrm{pp}} = 2$, then $S(u) \in [2u - p + 2, p - 2]$.
+\end{enumerate}
+Because the intervals $[1, 2u - p]$ and $[2u - p + 2, p - 2]$ are strictly
+disjoint (separated by the integer gap $2u - p + 1$; the second interval is
+empty at $u = p - 1$), uniformly in all $w \in \F_p$ and all
+$S_{\mathrm{eff}} \in \F_p$ at least one of the following holds:
+\begin{itemize}
+\item \emph{Mode~A:} $n_{\mathrm{pp}} \le 1$ (whenever $S(u) \notin [2u - p + 2, p - 2]$);
+\item \emph{Mode~B:} $n_{\mathrm{pm}} \le 1$ (whenever $S(u) \notin [1, 2u - p]$).
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+If the congruence~\eqref{eq:completed_sq} has two distinct roots
+$x_1, x_2 \in \{0, \dots, p-1\}$, Vieta's formula gives
+$x_1 + x_2 \equiv 2c_2(c_1 + c_2)^{-1}u \equiv S(u) \pmod{p}$.
+\begin{enumerate}
+\item[\rm(i)] If $n_{\mathrm{pm}} = 2$, then $x_1, x_2$ are two distinct
+  integers in $[(p+1)/2, u]$ (impossible if $u = (p+1)/2$). Hence
+  $p + 2 \le x_1 + x_2 \le 2u - 1$. Since $p < p + 2$ and
+  $2u - 1 \le 2p - 3 < 2p$, reducing modulo $p$ subtracts $p$ and gives
+  $S(u) = x_1 + x_2 - p \in [2, 2u - p - 1] \subseteq [1, 2u - p]$.
+\item[\rm(ii)] If $n_{\mathrm{pp}} = 2$, then $x_1, x_2$ are two distinct
+  integers in $[u+1, p-1]$. Hence $2u + 3 \le x_1 + x_2 \le 2p - 3$. Since
+  $u \ge (p+1)/2$ implies $p < 2u + 3$ and $2p - 3 < 2p$, reducing modulo $p$
+  subtracts $p$ and gives
+  $S(u) = x_1 + x_2 - p \in [2u - p + 3, p - 3] \subseteq [2u - p + 2, p - 2]$.
+\end{enumerate}
+Notice that $S(u)$ depends only on $(c_1, c_2, u)$, not on $w$ or
+$S_{\mathrm{eff}}$, so the two intervals being disjoint forces either Mode~A
+or Mode~B uniformly across all $w, S_{\mathrm{eff}} \in \F_p$.
+\end{proof}
+
+\begin{theorem}[Sharpened elementary bound $R_{p^2} \le 58$]
+\label{thm:rp2_58}
+For every prime $p \ge 2$, one has $R_{p^2} \le 58$. More precisely, for every
+prime $p \ge 7$ the five-piece basis
+$A_{\mathrm{asym}} = P_1 \cup P_1'|_{H_+} \cup P_a \cup P_b \cup P_b'$
+satisfies $1 \le r_{A_{\mathrm{asym}}}(u + pw) \le 52$ for all $u \in H_-$
+and $1 \le r_{A_{\mathrm{asym}}}(u + pw) \le 58$ for all $u \in H_+$.
+\end{theorem}
+
+\begin{proof}
+For $p \in \{2, 3, 5\}$, the trivial basis
+$\{0, 1, \dots, p-1\} \cup \{p, 2p, \dots, (p-1)p\}$ of size $2p - 1$ (and
+likewise the witnesses of Theorem~\ref{thm:rp2_64}(ii)) satisfies
+$1 \le r_A \le 58$ (suite~\texttt{[V4]}).
+
+Fix now a prime $p \ge 7$, a valid triple $(g, a, b)$ as above, and a target
+$n = u + pw \in \Z/p^2\Z$ with $u \in H_+$. As in the proof of
+Theorem~\ref{thm:asymmetric_52_64}, the complementary triple satisfies
+$\widetilde{B}_{1,1} + \widetilde{B}_{a,b} + \widetilde{B}_{b,a} \le 12$,
+while $\widetilde{B}_{a,a} \le 4$ and $\widetilde{B}_{b,b} \le 12$. We bound
+the remaining two symmetric cross-block pairs using
+Lemma~\ref{lem:vieta_quadrant_exclusion}:
+\begin{itemize}
+\item \emph{Pair $\widetilde{B}_{1,a} + \widetilde{B}_{a,1} \le 10$ (cutting $12 \to 10$):}
+  In $\widetilde{B}_{1,a}$, the sub-products are $P_1 \times P_a$ ($c = 0$)
+  and $P_1'|_{H_+} \times P_a$ ($c = -1$, requiring $x \in H_+$). Separating
+  by effective shift $S_{\mathrm{eff}} \in \{-1, 0, 1\}$ gives
+  \begin{align*}
+    \widetilde{B}_{1,a}^{(-1)} &= n_{\mathrm{pm}}(-1), &
+    \widetilde{B}_{1,a}^{(0)} &= n_{\mathrm{mp}}(0) + n_{\mathrm{pm}}(0) + n_{\mathrm{pp}}(0) \le 2, &
+    \widetilde{B}_{1,a}^{(1)} &= n_{\mathrm{pp}}(1).
+  \end{align*}
+  Applying Lemma~\ref{lem:vieta_quadrant_exclusion} to $(c_1, c_2) = (1, a)$
+  at $u \in H_+$: in Mode~A ($n_{\mathrm{pp}} \le 1$) we obtain
+  $\widetilde{B}_{1,a} \le 2 + 2 + 1 = 5$; in Mode~B ($n_{\mathrm{pm}} \le 1$)
+  we obtain $\widetilde{B}_{1,a} \le 1 + 2 + 2 = 5$. By symmetry
+  $\widetilde{B}_{a,1} = \widetilde{B}_{1,a} \le 5$, so
+  $\widetilde{B}_{1,a} + \widetilde{B}_{a,1} \le 10$.
+\item \emph{Pair $\widetilde{B}_{1,b} + \widetilde{B}_{b,1} \le 20$ (cutting $24 \to 20$):}
+  In $\widetilde{B}_{1,b}$, the four sub-products are $P_1 \times P_b$
+  ($c = 0$), $P_1 \times P_b'$ ($c = -1$), $P_1'|_{H_+} \times P_b$ ($c = -1$,
+  $x \in H_+$), and $P_1'|_{H_+} \times P_b'$ ($c = -2$, $x \in H_+$).
+  Separating by $S_{\mathrm{eff}} \in \{-2, -1, 0, 1\}$ gives
+  \begin{align*}
+    \widetilde{B}_{1,b}^{(-2)} &= n_{\mathrm{pm}}(-2), &
+    \widetilde{B}_{1,b}^{(-1)} &= n_{\mathrm{mp}}(-1) + 2n_{\mathrm{pm}}(-1) + n_{\mathrm{pp}}(-1), \\
+    \widetilde{B}_{1,b}^{(0)} &= n_{\mathrm{mp}}(0) + n_{\mathrm{pm}}(0) + 2n_{\mathrm{pp}}(0), &
+    \widetilde{B}_{1,b}^{(1)} &= n_{\mathrm{pp}}(1).
+  \end{align*}
+  Applying Lemma~\ref{lem:vieta_quadrant_exclusion} to $(c_1, c_2) = (1, b)$
+  at $u \in H_+$: in Mode~A ($n_{\mathrm{pp}} \le 1$) we get
+  $\widetilde{B}_{1,b} \le 2 + 4 + 3 + 1 = 10$; in Mode~B
+  ($n_{\mathrm{pm}} \le 1$) we get
+  $\widetilde{B}_{1,b} \le 1 + 3 + 4 + 2 = 10$. (All mode maxima are also
+  checked exhaustively in suite~\texttt{[V3]}.) By symmetry
+  $\widetilde{B}_{b,1} = \widetilde{B}_{1,b} \le 10$, so
+  $\widetilde{B}_{1,b} + \widetilde{B}_{b,1} \le 20$.
+\end{itemize}
+Summing on $u \in H_+$ yields
+\[
+  r_{A_{\mathrm{asym}}}(u + pw) \;\le\; 12 + 4 + 12 + 10 + 20 \;=\; 58,
+\]
+completing the proof.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:floor_64}}
@@ -628,9 +792,10 @@ architecture altogether.
 
 The standalone script \texttt{Erdos28/certificates/rp2\_upper\_64/verify\_rp2\_upper\_64.py} runs in
 pure Python integer and \texttt{fractions.Fraction} arithmetic (zero
-\texttt{float64}, zero external libraries) and passes all five certification
-modules \texttt{[R1]}--\texttt{[R5]} in $\approx 3.3\text{ s}$ with
-\texttt{EXIT CODE: 0}:
+\texttt{float64}, zero external libraries, with an embedded \texttt{[AST]}
+audit) and passes all certification modules \texttt{[AST]},
+\texttt{[R1]}--\texttt{[R5]}, and \texttt{[V1]}--\texttt{[V4]} in
+$\approx 1.7\text{ s}$ with \texttt{EXIT CODE: 0}:
 
 \begin{table}[h]
 \centering
@@ -640,12 +805,17 @@ modules \texttt{[R1]}--\texttt{[R5]} in $\approx 3.3\text{ s}$ with
 \toprule
 Module & Property Certified (Pure \texttt{int} / \texttt{Fraction}) & Outcome \\
 \midrule
+\texttt{[AST]} & Self-audit: zero \texttt{float} literals, zero \texttt{float}/\texttt{float64}/\texttt{numpy}/\texttt{scipy} refs & \texttt{PASS} \\
 \texttt{[R1]} & Jacobsthal identity and valid $\lambda$ for all $166$ primes $7 \le p \le 1009$ (plus $p=5$ check) & \texttt{PASS} \\
 \texttt{[R2]} & Small-prime bases: $R_4 \le 3$, $R_9 \le 4$, $R_{25} \le 5$ & \texttt{PASS} \\
 \texttt{[R3]} & Full convolution for all $23$ primes $7 \le p \le 101$: 6-pc ($\max = 44$, $\text{ms} \le 64$), & \texttt{PASS} \\
               & 5-pc ($\max_{\text{low}} = 42$, $\text{ms}_{\text{low}} \le 52$; $\max_{\text{all}} = 42$, $\text{ms} \le 64$) & \\
 \texttt{[R4]} & Formal ceilings ($[64, 64]$, $[52, 64]$), exhaustive floors ($K=2$: $64$; $K=3$: $96$), 4-AP check & \texttt{PASS} \\
 \texttt{[R5]} & Sharpness: $p=101$ (all $9$ blocks hit $8$, triple hits $16$); $p=151$ ($r_A(5538) = 52$) & \texttt{PASS} \\
+\texttt{[V1]} & Exact $N_{\mathrm{NN}}(p) = (p-2+\chi(-1))/4 \ge 2$ ($p\ge 11$) and $(g,a,b)$ for $7 \le p \le 1000$ ($g=6$ at $p=7$) & \texttt{PASS} \\
+\texttt{[V2]} & Exhaustive \texttt{lem:vieta\_quadrant\_exclusion} over all $(c_1,c_2,u,w)$ at $p\in\{5,7,11,13,17,19\}$ & \texttt{PASS} \\
+\texttt{[V3]} & Exact Mode~A/B combinatorial ceilings: $\widetilde{B}_{1,a}\le 5$, $\widetilde{B}_{1,b}\le 10$ ($52$ on $H_-$, $58$ on $H_+$) & \texttt{PASS} \\
+\texttt{[V4]} & Direct $100\%$ coverage and $r_A \le 58$ ($\le 52$ on $H_-$) for all primes $2 \le p \le 100$ & \texttt{PASS} \\
 \bottomrule
 \end{tabular}
 \end{table}
