@@ -219,6 +219,27 @@ counterexample family for every prime $p \equiv 4, 7 \pmod 9$ with
 $2, 3 \in (\mathbb{F}_p^\times)^3$ (certifying all five primes
 $439, 499, 643, 727, 997 \le 1000$ and deciding $107/107 = 100\%$ of primes
 in $[5, 600]$ and $165/166 = 99.4\%$ of primes in $[5, 1000]$).
+Finally, we establish a consolidated atomic-difference, M\"obius, colored-kernel,
+and $k$-swap pinning stack
+(Theorem~\ref{thm:atomic_mobius_colored_kernel} and
+Proposition~\ref{prop:kswap_pinning_and_moment_barrier}, certified without
+\texttt{float64} in \texttt{verify\_paper12\_mobius\_colored\_kswap.py}):
+order-$r$ multiset finite differences over atoms $S \subseteq A$ with
+$U_2 + A \subseteq S_1^c$; the exact M\"obius inversion identity
+$\Psi_m(a_1,\dots,a_m; n)$ on $\Pi_m$ (giving $\Psi_5 \equiv 0$ under
+$R_{h,A} \le 4$ and $\Psi_2 = 0$ on $S_1$); the colored Hermitian kernel
+$H_\xi(n)$ with explicit phase shift
+$\widehat{P_1(\cdot;\xi)}(\zeta) = N\widehat{\mathbf{1}_A}(\xi+\zeta)\widehat{R_{h-1,A}}(\zeta)$
+(escaping $\langle T_v, D_{Z_A}\rangle$), $+2$-eigenspace membership
+$T_v\widehat{H_\xi} = 2\widehat{H_\xi}$ on $\{1,4\}$, exact zero mode
+$\widehat{H_\xi}(0)$, and non-eigenvector energy floor
+$\frac{1}{N}\sum_\xi\|(2I-T_v)\widehat{H_\xi}\|_2^2 \ge (8p_2 + 6p_3)h^2 - O_h(K^{-1})$;
+and exact $1$-/$2$-swap pinning identities for $L_1, L_2$ (with $2K$ residual
+budget, $S_4$-graph edge floor $E(S_4, S_4)/E(S_4, G) \ge \frac{2}{3} - O_h(K^{-1})$
+under $r_{A-A} \le 9$, three-level $2$-swap decomposition
+$2h(h-1) + 8h + 4 = 2(h+1)(h+2)$, and the formal $S_{h-1}$ moment barrier
+showing that the first divergence between $\{1,4\}$ and size-biased
+$\mathrm{Pois}(2)$ occurs at $\mathbb{E}_{S_{h-1}}[Y^3] = 5$ vs.\ $9$).
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A05, 43A25}
@@ -9904,6 +9925,227 @@ fixed as $K \to \infty$, clarifying its exact stability boundary.
 dichotomy resolve the mod-$3$ prime rigidity question up to index~$3$
 ($165/166$ primes $\le 1000$, $107/107$ primes $\le 600$).
 \end{remark}
+
+\subsection{Atomic Finite Differences, M\"obius Inversion $\Psi_m$, Colored Kernel $H_\xi$, and $k$-Swap Pinning}
+\label{subsec:mobius_colored_kswap}
+
+Let $G = \Z/N\Z$, $A \subset G$ with $|A| = K$, $h \ge 3$, and let $R_{h,A}(n)$
+denote the unordered $h$-multiset representation count (with
+$R_{0,A}(x) := \mathbf{1}_{x=0}$ and $R_{r,A} \equiv 0$ for $r < 0$). Put
+$Y(n) := R_{h,A}(n) - 2$, $v(\xi) := \widehat{Y}(\xi)$,
+$Z_A(\xi) := \frac{1}{K}|\sum_{a\in A} e(-\xi a/N)|^2$, $T_v$ the circulant
+operator of Theorem~\ref{thm:toeplitz_cs_hadamard_3cycles},
+$S_j := \{n \in G : R_{h,A}(n) = j\}$ ($p_j := |S_j|/N$),
+$S_{h-1} := \operatorname{supp}(R_{h-1,A})$, and
+$U_2 := \{m \in G : R_{h-1,A}(m) \ge 2\}$. All identities below are certified
+without \texttt{float64} in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_mobius\_colored\_kswap.py}
+(suites \texttt{[AST]} and \texttt{[MC1]}--\texttt{[MC5]}).
+
+\begin{theorem}[Atomic Finite Differences, M\"obius Inversion $\Psi_m$, and Colored Hermitian Kernel $H_\xi$]
+\label{thm:atomic_mobius_colored_kernel}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Order-$r$ multiset finite differences and inclusion $U_2 + A \subseteq S_1^c$.)}
+  Extending the rank-$1$ deletion of
+  Proposition~\ref{prop:p12_atomic_deletion_halfline} to unordered multisets,
+  for every $a \in A$ one has
+  $R_{h,A}(n) - R_{h,A\setminus\{a\}}(n) = R_{h-1,A}(n - a)$, and by induction
+  for every $r \ge 1$ and every $r$-subset $S = \{a_1,\dots,a_r\} \subseteq A$,
+  \[
+    \sum_{T \subseteq S} (-1)^{|T|}\, R_{h, A\setminus T}(n)
+    \;=\; R_{h-r, A}\!\left(n - \sum_{a \in S} a\right)
+    \qquad (\forall\, n \in G).
+  \]
+  Moreover, $R_{h,A}(m + a) \ge R_{h-1,A}(m)$ for all $m \in G$ and $a \in A$,
+  so $U_2 + A \subseteq S_1^c$ and $|U_2 + A| \le N - |S_1|$ (\texttt{[MC1]}).
+
+\item[\textup{(b)}] \emph{(Exact M\"obius inversion $\Psi_m$ on the partition lattice $\Pi_m$.)}
+  For $m \ge 1$, distinct atoms $a_1,\dots,a_m \in A$, and $n \in G$, let
+  $\Psi_m(a_1,\dots,a_m; n)$ be the number of ordered $m$-tuples of
+  \emph{pairwise distinct} multisets
+  $(M_1,\dots,M_m) \in \mathcal{M}_h(A; n)^m$ with $a_j \in M_j$ for all
+  $1 \le j \le m$. By M\"obius inversion on the set-partition lattice $\Pi_m$,
+  \[
+    \Psi_m(a_1,\dots,a_m; n)
+    \;=\; \sum_{\pi \in \Pi_m}
+          \left(\prod_{B \in \pi} (-1)^{|B|-1}(|B|-1)!\right)
+          \prod_{B \in \pi} R_{h - |B|,\, A}\!\left(n - \sum_{j \in B} a_j\right).
+  \]
+  In particular, under $R_{h,A}(n) \le 4$ one has
+  $\Psi_5(a_1,\dots,a_5; n) \equiv 0$ identically for all $n \in G$ and all
+  $\binom{K}{5}$ quintuples in $A$; and on $S_1$ ($R_{h,A}(n) = 1$) one has
+  $\Psi_2(a, b; n) = R_{h-1,A}(n-a)R_{h-1,A}(n-b) - R_{h-2,A}(n-a-b) = 0$ for
+  all $a \neq b \in A$ (\texttt{[MC2]}).
+
+\item[\textup{(c)}] \emph{(Colored Hermitian kernel $H_\xi$, phase shift, $+2$-eigenspace of $T_v$, and $(8p_2 + 6p_3)h^2$ floor.)}
+  For each $\xi \in \widehat{G}$, set
+  $w_\xi(M) := \sum_{a \in \operatorname{supp}(M)} e(-\xi a/N)$,
+  \[
+    P_1(n; \xi) := \sum_{a \in A} e(-\xi a/N) R_{h-1,A}(n - a)
+    = \sum_{M \in \mathcal{M}_h(A; n)} w_\xi(M),
+  \]
+  \[
+    P_{1,-1}(n; \xi) := \sum_{a \neq b \in A} e(-\xi(a-b)/N) R_{h-2,A}(n - a - b),
+    \qquad
+    H_\xi(n) := |P_1(n; \xi)|^2 - P_1(n; 0) - P_{1,-1}(n; \xi).
+  \]
+  Then for every $\xi, \zeta \in \widehat{G}$ and every $n \in G$ (\texttt{[MC3]}):
+  \begin{enumerate}
+  \item[\textup{(i)}] \emph{Explicit phase shift:}
+    $\widehat{P_1(\cdot; \xi)}(\zeta) = N\,\widehat{\mathbf{1}_A}(\xi+\zeta)\,\widehat{R_{h-1,A}}(\zeta)$
+    (strictly outside the phase-blind algebra $\langle T_v, D_{Z_A}\rangle$ of
+    Proposition~\ref{prop:tv_dza_algebra_barrier}).
+  \item[\textup{(ii)}] \emph{Distinct-pair representation and $+2$-eigenspace:}
+    \[
+      H_\xi(n) \;=\; \sum_{\substack{M_1, M_2 \in \mathcal{M}_h(A; n)\\ M_1 \neq M_2}}
+                     w_\xi(M_1)\,\overline{w_\xi(M_2)} \;\in\; \R,
+    \]
+    so $H_\xi(n) = 0$ whenever $R_{h,A}(n) \le 1$. In particular, on exact
+    $\{1, 4\}$ sumsets ($p_2 = p_3 = 0$), every $\widehat{H_\xi}$ lies in the
+    $+2$-eigenspace of $T_v$: $T_v\widehat{H_\xi} = 2\widehat{H_\xi}$ for all
+    $\xi \in \widehat{G}$.
+  \item[\textup{(iii)}] \emph{Exact zero mode:}
+    \begin{multline*}
+      \widehat{H_\xi}(0)
+      \;=\; K\sum_{\zeta \neq 0}\bigl(Z_A(\xi + \zeta) - 1\bigr)|\widehat{R_{h-1,A}}(\zeta)|^2
+          + \frac{2K}{N}\sum_{m \in G}\binom{R_{h-1,A}(m)}{2} \\
+          + \left[\frac{K}{N^2}\binom{K+h-2}{h-1}^2 - \frac{K}{N}\binom{K+h-3}{h-2}\right]\bigl(Z_A(\xi) - 1\bigr).
+    \end{multline*}
+  \item[\textup{(iv)}] \emph{Exact $\xi$-sums and non-eigenvector energy floor:}
+    \[
+      \frac{1}{N}\sum_{\xi \in \widehat{G}} H_\xi(n)
+      \;=\; \sum_{M_1 \neq M_2 \in \mathcal{M}_h(A; n)} |\operatorname{supp}(M_1) \cap \operatorname{supp}(M_2)|,
+    \]
+    \[
+      \frac{1}{N}\sum_{\xi \in \widehat{G}} H_\xi(n)^2
+      \;=\; \sum_{\substack{M_1 \neq M_2,\, M_3 \neq M_4}}
+            \#\bigl\{(a_1,a_2,a_3,a_4) \in \prod_{i=1}^4 \operatorname{supp}(M_i) : a_1+a_3 = a_2+a_4\bigr\}
+      \;\ge\; \sum_{M_1 \neq M_2} |\operatorname{supp}(M_1)|\cdot|\operatorname{supp}(M_2)|.
+    \]
+    Under $R_{h,A}(n) \in \{1, 2, 3, 4\}$, integrating
+    $\|(2I - T_v)\widehat{H_\xi}\|_2^2 = \frac{1}{N}\sum_n (4 - R_{h,A}(n))^2 H_\xi(n)^2$
+    over $\xi \in \widehat{G}$ (and noting that at most
+    $\binom{K+h-1}{h} - \binom{K}{h} = O_h(N/K)$ elements $n \in G$ admit a
+    repeated representation) gives
+    \[
+      \frac{1}{N}\sum_{\xi \in \widehat{G}} \|(2I - T_v)\widehat{H_\xi}\|_2^2
+      \;\ge\; (8p_2 + 6p_3)\,h^2 - O_h(K^{-1}).
+    \]
+    \emph{(Audit note: in the second moment of $P_1(n; \xi)$, the split
+    between $S_1$ ($\frac{2}{3}h$) and $S_4$ ($\frac{4}{3}h$) sums to $2h$,
+    compatible with abstract $\{1,4\}$-degree hypergraphs, so $H_\xi$ at
+    degree~$2$ alone does not refute $\{1, 4\}$.)}
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~\textup{(a)}, deleting $a \in A$ removes precisely the $h$-multisets
+containing $a$ at least once, which biject with $(h-1)$-multisets from $A$
+summing to $n - a$; induction on $r$ gives the order-$r$ inclusion--exclusion
+identity, and $R_{h,A}(m+a) \ge R_{h-1,A}(m)$ yields $U_2 + A \subseteq S_1^c$.
+For~\textup{(b)}, for any partition $\pi \in \Pi_m$, the number of $m$-tuples
+$(M_1,\dots,M_m) \in \mathcal{M}_h(A; n)^m$ with $a_j \in M_j$ and $M_i = M_j$
+whenever $i, j$ lie in the same block $B \in \pi$ is
+$\prod_{B \in \pi} R_{h-|B|, A}(n - \sum_{j \in B} a_j)$ (since a multiset
+containing all distinct atoms $\{a_j : j \in B\}$ bijects with an
+$(h-|B|)$-multiset summing to $n - \sum_{j\in B} a_j$). M\"obius inversion on
+$\Pi_m$ with $\mu_{\Pi_m}(\hat{0}, \pi) = \prod_{B \in \pi} (-1)^{|B|-1}(|B|-1)!$
+yields $\Psi_m$. Under $R_{h,A} \le 4$, no $5$ distinct multisets exist in
+$\mathcal{M}_h(A; n)$, so $\Psi_5 \equiv 0$; on $S_1$, $\Psi_2 = 0$.
+
+For~\textup{(c)}, expanding $|P_1(n;\xi)|^2$ and subtracting the diagonal
+$M_1 = M_2 = M$ term
+$\sum_M |w_\xi(M)|^2 = \sum_M |\operatorname{supp}(M)| + \sum_M \sum_{a\neq b \in \operatorname{supp}(M)} e(-\xi(a-b)/N) = P_1(n; 0) + P_{1,-1}(n; \xi)$
+gives~\textup{(ii)}; hence $(2 - Y(n))H_\xi(n) = (4 - R_{h,A}(n))H_\xi(n) = 0$
+whenever $R_{h,A} \in \{1, 4\}$, giving $T_v\widehat{H_\xi} = 2\widehat{H_\xi}$.
+Part~\textup{(i)} is immediate from the convolution theorem; Parseval on
+$\widehat{H_\xi}(0) = \sum_\zeta |\widehat{P_1(\cdot;\xi)}(\zeta)|^2 - \widehat{P_1(\cdot;0)}(0) - \widehat{P_{1,-1}(\cdot;\xi)}(0)$
+separating $\zeta = 0$ and $\zeta \neq 0$ yields~\textup{(iii)}. Averaging
+$H_\xi(n)$ and $H_\xi(n)^2$ over $\xi \in \widehat{G}$ by character
+orthogonality yields~\textup{(iv)}, where keeping the diagonal solutions
+$a_1 = a_2 \in \operatorname{supp}(M_1)$, $a_3 = a_4 \in \operatorname{supp}(M_2)$
+with $(M_3, M_4) = (M_2, M_1)$ gives the lower bound
+$\sum_{M_1 \neq M_2} |\operatorname{supp}(M_1)||\operatorname{supp}(M_2)|$;
+for repetition-free $n \in S_j$, $(4 - j)^2 j(j-1) h^2$ equals $8h^2$ ($j=2$)
+and $6h^2$ ($j=3$), yielding $(8p_2 + 6p_3)h^2 - O_h(K^{-1})$.
+\end{proof}
+
+\begin{proposition}[Exact $1$-/$2$-Swap Pinning $L_1, L_2$, $S_4$-Transition Graph, and $S_{h-1}$ Moment Barrier]
+\label{prop:kswap_pinning_and_moment_barrier}
+Assume $\E[Y] = 0$ ($v(0) = 0$) and define
+$L_1(m) := (Y * \widetilde{\mathbf{1}_A})(m) = \sum_{a \in A} Y(m+a)$ and
+$L_2(m) := (Y * \widetilde{r}_{2,A}^{\mathrm{ord}})(m) = \sum_{a_1,a_2 \in A} Y(m+a_1+a_2)$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact $1$-swap pinning identity and $2K$ residual budget.)}
+  With $\theta := |S_{h-1}|/N$ and $M_1 := \frac{1}{|S_{h-1}|}\sum_{m \in S_{h-1}} L_1(m)$,
+  \[
+    K\sum_{\xi \neq 0} Z_A(\xi)|v(\xi)|^2
+    \;=\; \frac{1}{N}\sum_{m \in G} L_1(m)^2
+    \;=\; \frac{1}{N}\sum_{m \in S_{h-1}}\bigl(L_1(m) - M_1\bigr)^2
+        + \frac{1}{N}\sum_{m \notin S_{h-1}}\!\left(L_1(m) + \frac{\theta}{1-\theta}M_1\right)^2
+        + \frac{\theta}{1-\theta}M_1^2.
+  \]
+  In the $\{1, 4\}$ regime ($\theta = \frac{2h}{K}(1 + O_h(K^{-1}))$,
+  $M_1 = K(1 + O_h(K^{-1}))$), $\frac{\theta}{1-\theta}M_1^2 = 2hK + O_h(1)$,
+  leaving a total residual budget
+  $K\sum_{\xi\neq 0}Z_A(\xi)|v(\xi)|^2 - 2hK \approx 2K$ (independent of $h$),
+  corresponding for $k_4(m) := |(m + A) \cap S_4| = (L_1(m) + K)/3$ to a
+  $\frac{2}{9}K$ variance budget around $\frac{2}{3}K$ on $S_{h-1}$ and
+  $\frac{K - 4h}{3(1 - 2h/K)}$ on $G \setminus S_{h-1}$ (\texttt{[MC4]}).
+
+\item[\textup{(b)}] \emph{($1$-swap transition graph on $\{S_1, S_4\}$ under $r_{A-A} \le 9$.)}
+  Setting $W(n, n') := \sum_{b-a = n'-n,\, a\neq b} R_{h-1,A}(n - a)$,
+  hereditary $B_{h-1}[4]$ (Lemma~\ref{lem:hereditary_bp4}) and hypergraph
+  flatness $r_{A-A}(d) \le 9$ (Theorem~\ref{thm:second_shell_4h_hypergraph_flatness})
+  yield $W(n, n') \le \min(4 r_{A-A}(n'-n), 4h) \le 36$ for all $n \neq n'$
+  (and $\le 9$ under $B_{h-1}[1]$). Moreover,
+  \[
+    E(S_4, S_4) := \sum_{n, n' \in S_4} W(n, n')
+    \;=\; \sum_{m \in G} R_{h-1,A}(m)\, k_4(m)\bigl(k_4(m) - 1\bigr)
+    \;\ge\; \frac{8}{9}h K N\bigl(1 - O_h(K^{-1})\bigr),
+  \]
+  whence $E(S_4, S_4)/E(S_4, G) \ge \frac{2}{3} - O_h(K^{-1})$ (collapsing
+  the $2\times 2$ transition matrix on $\{S_1, S_4\}$ to rank~$1$ whenever
+  $\operatorname{Var}_{R_{h-1,A}}(k_4) = o(K^2)$; \texttt{[MC4]}).
+
+\item[\textup{(c)}] \emph{(Three-level $2$-swap decomposition and $S_{h-1}$ moment barrier.)}
+  By Parseval,
+  $\frac{1}{N}\sum_{m\in G} L_2(m)^2 = K^2\sum_{\xi\neq 0} Z_A(\xi)^2|v(\xi)|^2$,
+  whose asymptotic value $2(h+1)(h+2)K^2$ decomposes identically across three
+  levels: $2h(h-1)K^2$ ($S_{h-2}$) $+$ $8hK^2$ ($1$-step in $S_{h-1} - A$)
+  $+$ $4K^2$ (diagonal $E_2(A)$). However, all leading $k$-swap moments
+  ($\frac{1}{N}\sum L_1^2 \approx 2(h+1)K$, $\frac{1}{N}\sum L_1^3 \approx 2hK^2$,
+  $\frac{1}{N}\sum L_1^4 \approx 2hK^3$, $\frac{1}{N}\sum L_2^2 \approx 2(h+1)(h+2)K^2$),
+  as well as $\E[Y \mid S_{h-1}] = 1$ and $\operatorname{Var}(Y \mid S_{h-1}) = 2$,
+  coincide identically between $\{1, 4\}$ and the size-biased $\mathrm{Pois}(2)$
+  law ($Y^* = -1 + \mathrm{Pois}(2)$). The first divergence inside $S_{h-1}$
+  occurs at the third size-biased moment:
+  \[
+    \E_{m \in S_{h-1},\, a \in A}\bigl[Y(m + a)^3\bigr]
+    \;=\; 5 \quad (\{1, 4\})
+    \qquad\text{vs.}\qquad
+    9 \quad (\mathrm{Pois}(2)),
+  \]
+  which upon summing over $S_{h-1}$ via $\mathbf{1}_A * R_{h-1,A} \approx h R_{h,A}$
+  recovers the four-wave deficit $\E[Y^4] = 6$ vs.\ $14$ (\texttt{[MC5]}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~\textup{(a)} follows from Parseval ($\widehat{L_1}(\xi) = N v(\xi)\overline{\widehat{\mathbf{1}_A}(\xi)}$)
+and $\sum_{m\in G} L_1(m) = K\sum_n Y(n) = 0$, which forces the mean of $L_1$
+on $S_{h-1}^c$ to be $-\frac{\theta}{1-\theta}M_1$. For~\textup{(b)},
+substituting $m = n - a$ in $W(n, n')$ gives
+$E(S_4, S_4) = \sum_m R_{h-1,A}(m)k_4(m)(k_4(m)-1)$, and Cauchy--Schwarz over
+the $R_{h-1,A}$-weighted distribution (total mass $\binom{K+h-2}{h-1} = \frac{2h}{K}N(1+O_h(K^{-1}))$,
+mean $\E_{R_{h-1,A}}[k_4] = \frac{2}{3}K(1+O_h(K^{-1}))$) yields
+$E(S_4, S_4) \ge \frac{8}{9}hKN(1 - O_h(K^{-1}))$. Part~\textup{(c)} follows
+from Parseval for $L_2$ ($\widehat{L_2}(\xi) = N v(\xi)\overline{\widehat{\mathbf{1}_A}(\xi)}^2$),
+the algebraic identity $2h(h-1) + 8h + 4 = 2(h+1)(h+2)$, and exact moment
+evaluation of $\{1, 4\}$ versus $\mathrm{Pois}(2)$ (\texttt{[MC5]}).
+\end{proof}
 
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
