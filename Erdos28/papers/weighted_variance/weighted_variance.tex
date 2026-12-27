@@ -1,0 +1,754 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,75,94}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title[Weighted variance and large representation counts]{Weighted variance, large representation counts and a criterion for sixteen representations}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+For an asymptotic basis of order two, if the indicator of at least
+eight ordered representations changes at only $o(T)$ places under
+some positive shift $o(T)$ along a sequence of prefixes, then the
+limsup of the representation function is at least sixteen.
+The proof gives linear Fourier spread of this binary indicator
+under an eventual ceiling of fifteen. Unconditionally we obtain at least
+$(1201031/96000000-o(1))\log N$ integers below $N$ with eight
+or more ordered representations, without any bound on the representation
+function. The sum of $(r-2)(r-6)$ over these indices has a uniform
+linear lower bound. We prove a finite weighted variance inequality with
+coefficient $2187/2000$ using positive forms on both differences
+and sums. The proof allows the set and the lower cutoff to vary with
+the prefix. It gives a hole threshold above $1/160$ at ceiling seven
+and a leading constant above $2.0914$ in the oscillation inequality.
+\end{abstract}
+\maketitle
+
+\section{Main results}
+
+For $A\subseteq\N$ write $r(n)=\#\{(a,b)\in A^2:a+b=n\}$.
+All counts are ordered. All logarithms are natural. For a binary
+sequence $s$ put
+\[
+ S_T(x)=\sum_{0\le n<T}s_n\e(nx),\qquad
+ \mathcal F_T(s)=\frac1{\sqrt T}
+ \min\left(\int_\T |S_T(x)|\,dx,\ 
+            \frac1T\sum_{j=0}^{T-1}|S_T(j/T)|\right),
+\]
+where $\e(x)=\exp(2\pi\mathrm i x)$ and $\T=\mathbb R/\Z$ has
+probability Haar measure.
+
+\begin{theorem}\label{sixteen}
+For every asymptotic basis of order two let $s_n=\mathbf1_{\{r(n)\ge8\}}$.
+Then
+\begin{equation}\label{alternative}
+ \boxed{\displaystyle
+ \liminf_{T\to\infty}\left(\mathcal F_T(s)+
+       \frac1T\sum_{\substack{0\le n<T\\r(n)\ge16}}r(n)^2\right)>0.}
+\end{equation}
+Consequently, if along any sequence $T\to\infty$ there are positive
+integers $h=o(T)$ such that
+\begin{equation}\label{few}
+     \#\{0\le n<T-h:s_{n+h}\ne s_n\}=o(T),
+\end{equation}
+then $\limsup r(n)\ge16$. If $r$ is bounded, then along the same
+sequence $\liminf T^{-1}\#\{n<T:r(n)\ge16\}>0$.
+\end{theorem}
+
+Under the eventual ceiling fifteen, the theorem forces both Fourier
+norms of the threshold indicator to be $\gg_A\sqrt T$. It also
+forces $\gg_A T$ threshold changes for every $1\le h\le c_A T$
+with $c_A>0$ sufficiently small. The indicator loses all information
+about variation within either of the two ranges. In Section~\ref{binary}
+we also treat arbitrary binary labels separating two and eight under
+the eventual ceiling nine.
+
+For the unconditional results put
+\[
+ c=\frac{2187}{2000},\quad
+ \gamma=12-\frac{(8-c)^2}{4}=\frac{1201031}{16000000},
+ \qquad L=L(N,H)=\sum_{0\le n<N}\frac1{n+2H}.
+\]
+Here $N,H$ are positive integers and
+$L=\log(1+N/(2H))+O(1)$. The notation $o(1)$ in the finite
+inequality is uniform in $A$ and tends to zero as $N/H\to\infty$.
+
+\begin{theorem}\label{weighted}
+For every fixed real $\lambda\ge1$ and arbitrary sets $A$, even
+sets depending on $N,H$,
+\begin{equation}\label{primary}
+ \boxed{\displaystyle
+ \frac1L\sum_{0\le n<N}
+   \frac{(r(n)-\lambda)^2-c\,r(n)}{n+2H}\ \ge\ -o(1).}
+\end{equation}
+No density or representation bound is assumed.
+In particular, taking $\lambda=(8-c)/2$ gives
+\begin{equation}\label{gap}
+ \frac1L\sum_{0\le n<N}
+        \frac{(r(n)-2)(r(n)-6)}{n+2H}
+   \ \ge\ \gamma-o(1).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{many}
+If $A$ is an asymptotic basis of order two, and
+$J_A(N)=\#\{0\le n<N:r(n)\ge8\}$, then
+\begin{equation}\label{logcount}
+ \boxed{\displaystyle
+ \liminf_{N\to\infty}\frac{J_A(N)}{\log N}
+    \ge\frac{\gamma}{6}=\frac{1201031}{96000000}>\frac1{80}.}
+\end{equation}
+There is also an absolute $\kappa>0$ such that for all sufficiently
+large $N$ depending on $A$,
+\begin{equation}\label{linear}
+   \sum_{\substack{n<N\\r(n)\ge8}}(r(n)-2)(r(n)-6)\ \ge\ \kappa N.
+\end{equation}
+Neither assertion requires $r$ bounded. If $r\le K$ eventually,
+then the indices with at least eight representations have lower
+natural density at least $\kappa/((K-2)(K-6))$ for $K\ge8$.
+\end{theorem}
+
+\begin{corollary}\label{holes}
+Suppose $r(n)\le7$ eventually and let $E=\{n:r(n)=0\}$.
+Then
+\[
+ \liminf_{N/H\to\infty}\frac1L\sum_{\substack{n<N\\ n\in E}}
+       \frac1{n+2H}\ge
+       \frac{\gamma}{12}=\frac{1201031}{192000000}>\frac1{160}.
+\]
+In particular an upper Abel density of holes strictly less than this
+threshold forces $\limsup r(n)\ge8$.
+\end{corollary}
+
+\begin{corollary}\label{osc}
+If $1\le\liminf r(n)\le\limsup r(n)<\infty$, put
+$u=2\lceil\liminf r(n)/2\rceil$ and $v=2\lfloor\limsup r(n)/2\rfloor$.
+Then
+\[
+  v-u\ge2\sqrt c\,\sqrt u+c>2.0914\sqrt u+1.0935.
+\]
+\end{corollary}
+
+The degree-six certificate in \cite{K6} gave $17401/16000$ and a
+hole threshold above $1/220$. The certificate here has degree fourteen.
+It retains a positive term indexed by sums as well as the two Laplace
+matrices indexed by differences. The harmonic prefix formulation also
+permits unbounded counts. We first give the combinatorial deductions,
+then prove \eqref{primary}.
+
+\section{Counting large values without bounding their height}
+
+Define
+\[
+  D(n)=12\mathbf1_{\{r(n)=0\}}+
+      (r(n)-2)(r(n)-6)\mathbf1_{\{r(n)\ge8\}} .
+\]
+\begin{lemma}\label{positive}
+Uniformly over all sets, as $N/H\to\infty$,
+\begin{equation}\label{pay}
+ \sum_{n<N}\frac{D(n)}{n+2H}
+  \ge (\gamma-o(1))L+4\sum_{\substack{n<N\\r(n)=4}}\frac1{n+2H}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to argue on sequences with
+$\sum D(n)/(n+2H)=O(L)$, since the other sum is at most $L$.
+The elementary bound $r(n)^2\le64+4D(n)$ gives
+$\sum_{n<N}r(n)^2/(n+2H)=O(L)$.
+If $2x<N$, counting pairs and applying Cauchy--Schwarz gives
+\[
+ |A\cap[0,x]|^2\le\sum_{n\le2x}r(n)
+       \ll \sqrt L\,(x+H).
+\]
+Consequently
+$\sum_{a\in A,\,2a<N}(2a+2H)^{-1}\ll L^{1/4}/\sqrt H=o(L)$,
+by grouping $a<H$ and the successive dyadic intervals starting at $H$,
+cutting the last one at $\lfloor(N-1)/2\rfloor$.
+An odd count can occur only at $n=2a$ with $a\in A$. Now use
+\[
+ (r-2)(r-6)\le D-4\mathbf1_{\{r=4\}}+5\mathbf1_{\{r\ {\rm odd}\}}
+\]
+and \eqref{gap}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{linear}]
+In fact $\sum_{n<N}D(n)\gg N$ uniformly for all large $N$ and all
+sets. Otherwise along a sequence put $S=\sum_{n<N}D(n)=o(N)$ and
+$H=\lceil\sqrt{N(1+S)}\rceil$. Then $N/H\to\infty$ but the left
+side of \eqref{pay} is at most $S/(2H)=o(1)$, a contradiction.
+For a basis the finitely many holes cost $O_A(1)$. Decreasing the
+absolute constant proves the claim, and the density assertion follows
+by bounding the contribution of each large value.
+\end{proof}
+
+\begin{lemma}[Reflection at a large value]\label{reflection}
+Write $B=A\cap(n-A)$ and $k=|B|=r(n)$. If $n<N$ and $1\le q\le\min(n,N-n)$,
+then
+\begin{equation}\label{reflected}
+  \frac{k^2}{n+q}\le 6+\frac{k(J_A(N)+1)}q.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The set $B$ is invariant under $b\mapsto n-b$. Hence its ordered
+difference count at $d$ equals $r_B(n+d)$.
+Count the $kq$ sums of $B$ and $\{0,\ldots,q-1\}$ with multiplicity
+on at most $n+q$ sites. Cauchy--Schwarz gives
+\[
+  \frac{k^2 q^2}{n+q}\le
+        \sum_{|d|<q}(q-|d|)r_B(n+d).
+\]
+At most $J_A(N)$ sites have count at least eight. A count of seven
+requires $n+d=2b$ with $b\in B$, giving at most $k$ sites.
+Every count is at most $k$. The right side is thus at most
+$6q^2+qk(J_A(N)+1)$, as required.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{logcount}]
+We need only consider subsequences on which $J_A(N)=O(\log N)$.
+Put $n_0=\lceil(\log N)^8\rceil$. For $n_0\le n<N/2$
+take $q=\lfloor n^{3/4}\rfloor$ in \eqref{reflected}.
+Writing $z=k/\sqrt n$ gives $z^2\le6+o(1)+o(1)z$
+uniformly on this range. Hence
+\[
+       r(n)^2\le(6+o(1))n .
+\]
+Apply \eqref{pay} to length $\lfloor N/2\rfloor$ with
+$H=\lceil(\log N)^{30}\rceil$, so $L\sim\log N$.
+The initial segment below $n_0$ costs $O(n_0^3/H)=o(1)$ by
+$r(n)\le n+1$, and all holes lie there eventually.
+Each remaining large value costs at most $6+o(1)$ in the weighted
+sum. This proves \eqref{logcount}.
+\end{proof}
+
+\begin{proof}[Proofs of Corollaries~\ref{holes} and~\ref{osc}]
+The first conclusion follows from \eqref{pay}, since the finitely
+many large terms cost $O_A(1)$. For the Abel statement take $H=1$.
+Integrating $2t\sum_{n\in E}e^{-2tn}$ against $dt/t$ on
+$[1/N,1]$ gives $\sum_{1\le n<N,\,n\in E}1/n+O(1)$ by geometric
+tail estimation. Thus its upper Abel limit dominates the lower
+logarithmic density.
+
+For the oscillation result $|A\cap[0,x]|=O_A(\sqrt{x+1})$ by
+counting pairs. Away from a set of bounded harmonic weight the
+counts are even and eventually in $[u,v]$. Put
+$\lambda=(u+v-c)/2>1$ in \eqref{primary} with $H=1$ and use
+$(r-u)(r-v)\le0$ off the exceptions. This gives
+$(u+v-c)^2\ge4uv$, whence $(v-u-c)^2\ge4cu$.
+Since $c<2\le u$ the negative branch is impossible.
+\end{proof}
+
+\section{A certificate using sums and differences}
+
+Write $\dot f=t\,df/dt$. Let $G(z)=\sum_{a\ge1}g_a z^a$
+with complex coefficients of exponential decay, and
+$G_t(x)=G(e^{-t}\e(x))$. Put $m_G(t)=\sqrt{2t}\int_\T |G_t|^2\,dx$.
+All circle integrals use probability Haar measure.
+
+\begin{lemma}\label{analytic}
+With $b=3/5$,
+\begin{equation}\label{analyticineq}
+  2\int_0^\infty\int_\T |G_t|^4\,dx\,dt
+  \ge\int_0^\infty\left(c m_G^2-b\dot m_G^2\right)\frac{dt}{t}.
+\end{equation}
+\end{lemma}
+
+\subsection*{Rational data}
+The self-contained file \texttt{verify\_weighted\_variance.py}
+contains the lower triangles of three symmetric rational matrices
+$M_0,M_1,H_*$ of orders $36,28,4$ respectively. We give the complete
+identities checked by that file. For $e=0,1$ define the vector indexed
+by $0\le q\le p\le7-e$, ordered first by $p$, by
+\[
+ \Phi^{(e)}_{p,q}(s,u)=(2s)^{p-q}
+        L_q^{(2(p-q)+e)}(2su),\quad
+ L_q^{(a)}(x)=\sum_{j=0}^q(-1)^j\binom{q+a}{q-j}\frac{x^j}{j!}.
+\]
+Let $S=u+v$, $x=(u-v)/S$, $y=2/S$. Define $P$ by
+\begin{equation}\label{kernel}
+ \frac4S P(x,y)=
+ 4\int_0^\infty e^{-sS}\sum_{e=0}^1 s^e
+      \Phi^{(e)}(s,u)^T M_e\Phi^{(e)}(s,v)\,ds .
+\end{equation}
+With $z=sS$, the factors $2s,2su,2sv$ become
+$zy,z(1+x),z(1-x)$ respectively. Thus $P$ is a polynomial of
+total degree at most fourteen, computed by replacing $z^l$ by $l!$
+after expansion with $s^e=(zy/2)^e$.
+Let $v_0(w)=(1,w^2,w^4,w^6)^T$. Exact calculations give
+\begin{align}
+ &M_0\succ0,\quad M_1\succ0,\quad H_*\succ0,\qquad
+        P(x,y)=P(\pm x,\pm y),\label{matrices}\\
+ &\frac{P(x,y)+P(y,x)}2+
+       v_0(x+y)^T H_*v_0(x-y)=1.\label{swap}
+\end{align}
+The second term in \eqref{swap} is a genuine positive quadratic
+form after summing over representations of each fixed integer.
+Thus the certificate is outside the restricted identity in which
+the symmetrized difference kernel alone is identically one.
+
+Write $P(x,0)=\sum_{j=0}^7 d_j x^{2j}$ and put
+\[
+  f(z)=\sum_{j=0}^7 d_j\sum_{k=0}^j(-1)^k\binom jk
+             \prod_{l=1}^k\frac{(2l-1)^2+4z}{(2l)(2l-1)} .
+\]
+The last certificate condition is
+\begin{equation}\label{poly}
+ f(z)\ge c-bz\qquad(z\ge0).
+\end{equation}
+The verifier checks all $68$ leading minors by fraction-free
+elimination and all coefficients of \eqref{swap} by integer arithmetic
+after clearing denominators. For $f(z)-c+bz$, its constant is
+positive and the Sturm variations at zero and positive infinity
+are both three. The matrices were found by numerical optimization
+and rational projection. Only the exact data and checks enter the proof.
+
+\begin{proof}[Proof of Lemma~\ref{analytic}]
+The left side of \eqref{analyticineq} equals the sum of
+$g_a g_b\overline{g_c g_d}/n$ over $a+b=c+d=n$,
+where $b,c$ in subscripts and index relations are summation indices.
+Set $x=(a-d)/n$, $y=(a-c)/n$. Then $x+y=(a-b)/n$ and
+$x-y=(c-d)/n$. Inserting \eqref{swap}, the part with $H_*$
+is nonnegative for each $n$ by taking the quadratic form on
+$\sum_{a+b=n}g_a g_b v_0((a-b)/n)$.
+The two remaining terms agree after summation by exchanging $c,d$.
+We therefore have a lower bound with coefficient $P(x,y)/n$.
+
+For a positive difference $l=a-c=d-b$ set
+$u=(a+c)/l$, $v=(d+b)/l$. These give the variables in
+\eqref{kernel}, with $S=2n/l$. The contributions of the two signs
+of $l$ are equal by conjugation and symmetry. Combining them gives
+the kernel $4P(x,y)/(lS)$ on the vector
+$(g_{a+l}\overline{g_a})_{a\ge1}$. It is positive semidefinite by
+\eqref{kernel}, so only $a=c$ needs to be retained. The lower bound
+is now
+\begin{equation}\label{diag}
+  \sum_{a,b\ge1}\frac{|g_a|^2|g_b|^2}{a+b}
+                    P\left(\frac{a-b}{a+b},0\right).
+\end{equation}
+
+Use the Fourier transform in $\log t$ with phase
+$e^{-\mathrm i\omega\log t}$. After extracting $(ab)^{-1/2}$ and
+writing $w=\log a-\log b$, the kernel for $x^{2j}$ in
+\eqref{diag} becomes $U(1-U^2)^j/2$, where
+$U(w)=1/\cosh(w/2)$. The base kernel $U/2$ is the autocorrelation of
+$\sqrt{2t}e^{-2t}$ in $\log t$. Indeed, its inner product with
+its translate through $w$ is $e^{w/2}/(1+e^w)=U(w)/2$. Applying
+$4(U^l)''=l^2 U^l-l(l+1)U^{l+2}$ term by term gives precisely
+$f(\omega^2)$ as multiplier of the Plancherel integral for $m_G$.
+Use \eqref{poly} and Plancherel for $\dot m_G$ to finish.
+\end{proof}
+
+\section{Uniform localization for finite sets}
+
+\begin{proof}[Proof of Theorem~\ref{weighted}]
+Suppose \eqref{primary} fails along a sequence with $L\to\infty$.
+As $(r-\lambda)^2-cr\ge r^2/2-O_\lambda(1)$, necessarily
+\begin{equation}\label{total}
+ \sum_{n<N}\frac{r(n)^2}{n+2H}=O_\lambda(L).
+\end{equation}
+We adapt the angular cutoff from \cite{LS} to the energy bound
+\eqref{total}, which allows individual counts to grow.
+
+Use $A'=A\cap[0,N/2)$ and the shifted polynomial
+$F(z)=\sum_{a\in A'}z^{a+H}$. Let $r'$ count ordered pairs of $A'$
+before translation. It agrees with $r$ for $n<N/2$, is bounded by
+$r$ elsewhere, and vanishes for $n\ge N$. Put
+\[
+ m(t)=\sqrt{2t}\int_\T |F_t|^2,\qquad
+ \mu(t)=m(t)^2=2t\sum_n r'(n)e^{-2t(n+2H)},\qquad
+ M(t)=2t\int_\T|F_t|^4 .
+\]
+Then
+\[
+ \int_0^\infty M(t)\frac{dt}{t}
+   =\sum_{n<N}\frac{r'(n)^2}{n+2H}= O_\lambda(L),\qquad
+ \sup_t M(t)\ll_\lambda L
+\]
+by $xe^{-x}\le1$. Consequently
+$t^{1/4}(\|F_t\|_4+\|\dot F_t\|_4)\ll_\lambda L^{1/4}$,
+by Cauchy's formula in the complex disk of radius $t/2$ for the
+derivative, using angular translation for imaginary increments.
+The same bounds hold for $G=BF$ below because $|B|\le1$ in the
+disk. In particular $m,m_G,\dot m,\dot m_G=O_\lambda(L^{1/4})$.
+
+\subsection*{The two angular terms}
+Choose
+\[
+ a_0=N^{-1},\qquad a_1=e^{-2\sqrt L}/H,\qquad
+ \delta=e^{-\sqrt L}/H,\qquad B(z)=\frac{1-z}{1-z+\delta}.
+\]
+For large $L$ we have $a_0<a_1$ and
+$\log(a_1/a_0)=L+O(\sqrt L)$. Set $G=BF$ and
+$M_G=2t\int|G_t|^4$. On $a_0\le t\le a_1$,
+\begin{equation}\label{replace}
+ |m_G-m|+|\dot m_G-\dot m|=o(L^{-2}).
+\end{equation}
+In fact $\|1-B_t\|_2\ll\sqrt\delta$ by geometric summation,
+and $\|\dot B_t\|_\infty\le t/\delta\le e^{-\sqrt L}$.
+Cauchy--Schwarz with the fourth moment bounds proves \eqref{replace}.
+
+On the same interval we have
+\begin{equation}\label{principal}
+    M-M_G\ \ge\ \mu^2+\dot\mu^2-o(1).
+\end{equation}
+To verify this, test $\sqrt{2t}F_t^2$ against the functions with
+Fourier coefficients $\sqrt{2t} e^{-tn}$ and
+$\sqrt{2t}(1-2tn)e^{-tn}$ for $n\ge0$. Their inner products with
+the target are $\mu,\dot\mu$, respectively. Their Gram matrix is
+$I+O(t)$ by geometric summation. Each has squared norm
+$O(R^{-1})$ outside $\operatorname{dist}(x,\Z)\le Rt$,
+where $R=e^{\sqrt L/3}$, by the geometric series and its derivative.
+Testing after restricting the target to this arc changes each
+inner product by $O_\lambda(\sqrt{L/R})$. Bessel's inequality
+therefore gives mass at least $\mu^2+\dot\mu^2-o(1)$ on the arc.
+There $|B_t|\ll Rt/\delta$ is exponentially small in $\sqrt L$.
+Off the arc $M-M_G$ has a nonnegative integrand.
+This proves \eqref{principal} uniformly.
+
+\subsection*{Derivative control, including small means}
+For any $h=m_G$ or $m$, positivity of the coefficient squares gives
+\begin{equation}\label{ode}
+ \ddot h-2\dot h+\tfrac34 h\ge0.
+\end{equation}
+Indeed on $\sqrt{2t}e^{-2kt}$ the operator multiplies by $(2kt)^2$.
+Below all time integrals are with respect to $dt/t$.
+Integrating \eqref{ode} against $h$ on any interval gives
+\[
+ \int\dot h^2\le\tfrac34\int h^2+[h\dot h-h^2]_{\rm endpoints}.
+\]
+The boundary terms are $O_\lambda(\sqrt L)$, with zero limits at
+zero and infinity. As $c>3b/4$, the part of the right side of
+\eqref{analyticineq} outside $I=[a_0,a_1]$ is bounded below by
+$-O_\lambda(\sqrt L)$. Using $M-M_G\ge0$ outside this interval,
+then \eqref{replace} and \eqref{principal} inside, gives
+\begin{equation}\label{core}
+  \int_0^\infty M \ \ge\
+   \int_I\left(\mu^2+c\mu+(4m^2-b)\dot m^2\right)-o(L).
+\end{equation}
+
+There is no lower bound on $\mu$ in the finite problem.
+Put $w(x)=(bx-4x^3/3)_+$ for $x\ge0$, and
+$W(x)=\int_0^x w(y)\,dy$. We have $w'(x)\ge b-4x^2$ almost
+everywhere. Integrating \eqref{ode} for $m$ against $w(m)$ gives
+\[
+ \int_I (b-4m^2)\dot m^2
+ \le \int_I w'(m)\dot m^2
+ \le \tfrac34\int_I w(m)m+
+       [w(m)\dot m-2W(m)]_{a_0}^{a_1}.
+\]
+The Lipschitz chain rule justifies this also at the cutoff of $w$.
+The boundary cost is $o(L)$. On the support of $w(m)$ we have
+$\mu=m^2\le3b/4$, and for $\lambda\ge1$,
+\[
+   \tfrac34 w(m)m\le9b^2/16<
+              (1-3b/4)^2\le(\mu-\lambda)^2 .
+\]
+Outside the support the left side vanishes. Thus \eqref{core} implies
+\begin{equation}\label{finalintegrated}
+  \int_0^\infty M \ \ge\
+             (2\lambda+c)\int_I\mu-\lambda^2 L-o(L).
+\end{equation}
+
+\subsection*{Return to the prefix}
+Writing $q_n=n+2H$ and
+$\theta_n=e^{-2a_0 q_n}-e^{-2a_1q_n}$, we have
+$\int_I\mu=\sum r'(n)\theta_n/q_n$. Moreover
+\[
+ \sum_{n<N}\frac{1-\theta_n}{q_n}=O(1+\sqrt L).
+\]
+The first loss follows from $1-e^{-2a_0q_n}\le2a_0q_n$.
+For the second, sum $1/q_n$ up to $1/a_1$, then use the exponential
+tail. As $r'$ may differ from $r$ only on the upper half, whose
+harmonic weight is bounded, Cauchy--Schwarz and \eqref{total} give
+\[
+     \int_I\mu=\sum_{n<N}r(n)/q_n+o(L).
+\]
+Finally $\int_0^\infty M\le\sum_{n<N}r(n)^2/q_n$.
+Substitution into \eqref{finalintegrated} proves \eqref{primary}.
+\end{proof}
+
+\section{Predicting representations with a binary label}\label{binary}
+
+We prove Theorem~\ref{sixteen} by estimating the error of a predictor
+that takes only two values. Its spectrum may be concentrated on a set
+of small measure. The crucial point is to retain the derivative of
+the prediction error on this set.
+
+\begin{lemma}\label{predict}
+Let $I_j=[l_j,u_j]\subset[2,\infty)$ for $j=0,1$, and put
+\[
+ \lambda_j=(l_j+u_j-c)/2,\qquad
+ \gamma_j=l_ju_j-\lambda_j^2,\qquad \Delta=\lambda_1-\lambda_0.
+\]
+Assume $Q(p)>0$ on $[0,1]$, where
+\begin{equation}\label{test}
+ Q(p)=\big(4((1-p)l_0+pl_1)-b\big)
+           \big((1-p)\gamma_0+p\gamma_1\big)-b\Delta^2p(1-p).
+\end{equation}
+For any binary labels $s_n$ and any $A$, even varying with $T$,
+\[
+ \liminf_{T\to\infty}\left(\mathcal F_T(s)+
+    \frac1T\sum_{\substack{n<T\\r(n)\notin I_{s_n}}}(1+r(n)^2)\right)>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose both terms tend to zero along a sequence. Denote the
+unnormalized exceptional sum by $E_T=o(T)$, and put
+$g_n=\lambda_0+\Delta s_n$, extending the labels arbitrarily past
+the prefix. We first construct a small set of angles carrying the
+predicted values, in either model for $\mathcal F_T$.
+
+\subsection*{Passing from the prefix to a common set of angles}
+Choose $\rho\to\infty$ so slowly that $N=\lfloor T/\rho\rfloor$
+satisfies $E_T=o(N)$ and $\sqrt\rho\,\mathcal F_T(s)\to0$.
+With $\sigma=1/(2N)$ put
+\[
+  Z_t(x)=\sqrt{2t}\sum_{n\ge0}g_n e^{-tn}\e(nx).
+\]
+Then $\|Z_\sigma\|_1=o(1)$. The constant sequence contributes
+$O(N^{-1/2}\log(2N))$ by the geometric formula. For the labels,
+fix $R>2$ and take a smooth cutoff between zero and one, equal to
+one on $[1/R,R]$ and supported in $[1/(2R),2R]$. Apply this cutoff
+to $n/N$. The removed part has squared $L^2$ norm
+$O(1/R+e^{-R}+1/N)$ by Parseval. For the retained part convolve
+$S_T$ with the kernel having coefficients
+$e^{-n/(2N)}$ times this cutoff, and multiply by $N^{-1/2}$.
+The convolution can use the uniform grid measure or Haar measure,
+since $2RN<T$ eventually and the kernel has only positive frequencies
+less than $T$. Its $L^1$ norm is $O_R(1)$ by two summations by parts,
+which give the pointwise bound $O_R(N/(1+N\|x\|)^2)$ with
+$\|x\|=\operatorname{dist}(x,\Z)$. Thus the retained norm is
+$O_R(\sqrt{T/N}\,\mathcal F_T(s))$. Let $R\to\infty$ after $T$.
+
+Take an integer $K\to\infty$ sufficiently slowly, $K^4=o(N)$,
+$E_T=o(N/K)$. There is a set $\mathcal H\subset\T$ containing
+$\{\|x\|\le K/N\}$, whose $K^3/N$-neighborhood has measure $o(1)$,
+such that
+\begin{equation}\label{hst}
+  \sup_{1/N\le t\le K/N,\ x\notin\mathcal H}|Z_t(x)|\le1/K .
+\end{equation}
+Indeed for fixed $K$ take the indicated arc and the set where the
+supremum in $t$ exceeds $1/K$. At distance at most $K^3/N$ from a
+point $x$, every such value is bounded by
+$C_K(P_\sigma*|Z_\sigma|)(x)$, where $P_v$ is the Poisson kernel
+of radius $e^{-v}$. This follows by convolution with $P_{t-\sigma}$
+and the bound $P_v(y)\asymp v/(v^2+\|y\|^2)$ for $0<v\le1$.
+The neighborhood therefore has measure $o(1)$ for each fixed $K$.
+Choosing $K$ by a diagonal argument proves the assertion.
+
+\subsection*{The fourth moment off the set}
+Use $H=\lfloor N/K\rfloor$, $L=L(N,H)$, and the shifted polynomial
+$F$ and moments $m,\mu,M$ of Section~4. Here take
+\[
+  I=[e^{\sqrt L}/N,e^{-2\sqrt L}/H]\subset [1/N,K/N].
+\]
+Its logarithmic length is $L+O(\sqrt L)$. On all scales $M=O(1)$.
+Indeed the bounded terms contribute
+$O(\min(tN,1+t)e^{-4tH})$ and the exceptions contribute at most
+$2tE_T e^{-4tH}$. These bounds also give
+$\int_{(0,\infty)\setminus I} M\,dt/t=O(1+\sqrt L)$.
+Consequently $m,\dot m$ and the normalized fourth norms of $F_t$
+and $\dot F_t$ are bounded, as in Section~4.
+
+Take $D=\lfloor N/K^2\rfloor$. Convolve the indicator of the
+complement of the $K^3/N$-neighborhood of $\mathcal H$ with the
+Fej\'er kernel $D^{-1}|\sum_{j=0}^{D-1}\e(jx)|^2$. The result $w$
+lies in $[0,1]$, converges to one in $L^2$, and is $O(1/K)$ on
+$\mathcal H$ by the kernel tail integral. The polynomial $B$ with
+boundary values $\e(Dx)w(x)$ has degree at most $2D$ and modulus
+at most one in the disk. Bernstein's inequality gives
+$\big||B_t|-w\big|+|\dot B_t|=O(tD)=O(1/K)$ on $I$.
+For $G=BF$, Cauchy--Schwarz now gives
+$|m_G-m|+|\dot m_G-\dot m|=o(1)$ there, using the fourth norm
+bounds. By \eqref{ode} the integral of $cm_G^2-b\dot m_G^2$
+outside $I$ is at least $-O(1)$. Use Lemma~\ref{analytic} and
+the preceding bound for the exterior integral of $M$ to get
+\begin{equation}\label{cold}
+ \int_I\|\mathbf1_{\mathcal H^c} U_t\|_2^2\,\frac{dt}{t}
+  \ \ge\ \int_I(c\mu-b\dot m^2)\,\frac{dt}{t}-o(L),
+ \qquad U_t=\sqrt{2t}\,F_t^2 .
+\end{equation}
+Here $|B_t|=O(1/K)$ on $\mathcal H$ and $|B_t|\le1$ elsewhere.
+
+\subsection*{The derivative of the prediction error}
+Write $\mathbb E_t$ for expectation on $n\ge0$ with weights
+$(1-e^{-2t})e^{-2tn}$, and define $p=\mathbb E_t s_n$,
+$V_t=e^{-2tH}\e(2Hx)Z_t$. Throughout $I$, $tH=o(1)$ and
+$tN\to\infty$ uniformly. With $r'$ as in Section~4, the weighted
+expectation of $(1+r'(n)^2)\mathbf1_{\{r'(n)\notin I_{s_n}\}}$
+is $o(1)$, since it is $O(t E_T+e^{-tN})$.
+In particular
+\begin{align}
+ \mu&=\mathbb E_t r'(n)+o(1)\ge (1-p)l_0+pl_1-o(1),\label{mulower}\\
+ \|U_t-V_t\|_2^2
+    &\le c\mu-(1-p)\gamma_0-p\gamma_1+o(1).\label{predictbound}
+\end{align}
+For the latter use Parseval and
+$(r-\lambda_j)^2-cr=(r-l_j)(r-u_j)-\gamma_j$.
+
+Test the residual $U_t-V_t$ against
+\[
+ Y_t(x)=\e(2Hx)\sqrt{2t}
+           \sum_{n\ge0}(1-2tn)e^{-tn}\e(nx).
+\]
+Its norm is $1+o(1)$ and its squared norm off $\mathcal H$ is
+$O(1/K)$, as in \eqref{principal}. The inner product equals
+$\dot\mu-\Delta\dot p+o(1)$. Indeed for
+$a_n=r'(n)-g_n$ it equals
+$2te^{-2tH}\sum a_n(1-2tn)e^{-2tn}$, whereas
+$\mu=2te^{-4tH}\sum r'(n)e^{-2tn}$. The factors $e^{-2tH}$
+and $e^{-4tH}$ differ from one by $o(1)$ in value and logarithmic
+derivative. The normalization $2t/(1-e^{-2t})$ has the same
+property, and all differentiated means are bounded by
+Cauchy--Schwarz. By \eqref{hst} the predictor has norm $o(1)$
+off $\mathcal H$. Thus
+\[
+ \|U_t-V_t\|_2^2\ge\|\mathbf1_{\mathcal H^c}U_t\|_2^2+
+                (\dot\mu-\Delta\dot p)^2-o(1).
+\]
+Finally $\dot p=-\operatorname{Cov}_t(s_n,2tn)$, so
+$\dot p^2\le p(1-p)$ because
+$\operatorname{Var}_t(2tn)=t^2/\sinh^2 t\le1$.
+As $\mu=m^2$ and $4\mu>b$, completing the square gives
+\[
+ b\dot m^2-(\dot\mu-\Delta\dot p)^2
+ \le \frac{b\Delta^2\dot p^2}{4\mu-b}
+ \le \frac{b\Delta^2 p(1-p)}{4((1-p)l_0+pl_1)-b}+o(1).
+\]
+Combining \eqref{cold} and \eqref{predictbound} now yields
+\[
+ \int_I \frac{Q(p)}{4((1-p)l_0+pl_1)-b}\,\frac{dt}{t}\le o(L).
+\]
+The integrand has a strictly positive minimum, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sixteen}]
+Take $I_0=[2,6]$, $I_1=[8,14]$. Here $\Delta=7$ and
+\[
+ Q(p)=\frac{44438147}{80000000}
+       -\frac{15910307}{2000000}p+\frac{23277}{250}p^2
+       >\frac38
+\]
+by completing the square. If the expression in \eqref{alternative}
+tended to zero on a subsequence, then $\sum_{n<T}r(n)=O(T)$
+there. Counting pairs gives $|A\cap[0,T/2)|=O(\sqrt T)$.
+Thus only $O(\sqrt T)$ counts are odd. All counts below sixteen
+outside their assigned intervals come from these odd counts or
+the finitely many holes. The exceptional sum in Lemma~\ref{predict}
+would be $o(T)$, a contradiction.
+
+Under \eqref{few}, the cyclic shift changes $o(T)$ labels as well.
+On the grid let $Z_j=S_T(j/T)/\sqrt T$. Then
+$T^{-1}\sum |Z_j|^2\le1$ and
+$T^{-1}\sum |1-\e(jh/T)|^2|Z_j|^2=o(1)$ by Parseval.
+For any $0<\delta<1/2$ at most $2\delta T+\gcd(h,T)$ indices
+have $\|jh/T\|<\delta$. By Cauchy--Schwarz the grid average of
+$|Z_j|$ is at most $\sqrt{2\delta+h/T}+o_\delta(1)$.
+Let $\delta\downarrow0$. This proves $\mathcal F_T(s)=o(1)$,
+so \eqref{alternative} proves both conclusions. If $r\le15$
+eventually and no uniform positive constants for the short shifts
+existed, diagonal selection would give \eqref{few}.
+\end{proof}
+
+\begin{corollary}\label{log16}
+If $\mathcal F_T(\mathbf1_{\{r\ge8\}})\to0$ along all prefixes of an
+asymptotic basis, then $\#\{n<T:r(n)\ge16\}\gg_A\log T$.
+This includes the case where \eqref{few} holds for all large $T$
+with $1\le h(T)=o(T)$.
+\end{corollary}
+\begin{proof}
+By \eqref{alternative}, $\sum_{n<X,\,r(n)\ge16}r(n)^2\gg_A X$
+for every sufficiently large $X$. Put $H=\lceil(\log T)^{30}\rceil$.
+Partial summation from $H$ to $T/2$ gives
+\[
+  \sum_{n<T/2,\,r(n)\ge16}r(n)^2/(n+H)\gg_A\log T .
+\]
+If the number of such indices below $T$ were $o(\log T)$ along
+a subsequence, repeat Lemma~\ref{reflection} with baseline fourteen
+and threshold sixteen. The only intermediate count is fifteen,
+again confined to the diagonal. As in the proof of \eqref{logcount},
+terms below $(\log T)^8$ cost $o(1)$ in total and each remaining
+term costs at most $14+o(1)$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{binarynine}
+Under the eventual ceiling nine for an asymptotic basis, assign
+label zero to $r=2$ and one to $r=8$. All other labels may be
+chosen arbitrarily, even separately at each index. Then
+$\liminf \mathcal F_T(s)>0$ uniformly over these choices.
+In particular both level indicators $\mathbf1_{\{r=2\}}$ and
+$\mathbf1_{\{r=8\}}$ have linearly many changes under every
+sufficiently short positive shift.
+\end{corollary}
+\begin{proof}
+Use $I_0=[2,6]$, $I_1=[4,8]$. The only exceptions are holes,
+odd counts and finitely many initial terms. Here
+\[
+ Q(p)=\frac{44438147}{80000000}+
+       \frac{28768631}{2000000}p+\frac{2487}{125}p^2>0.
+\]
+The shift argument applies to the label and its complement.
+\end{proof}
+
+\begin{corollary}[Pairs with counts two and eight]\label{pairs}
+For an asymptotic basis under the eventual ceiling nine, there are
+$C\in\mathbb N$, $\eta>0$ such that for all sufficiently large $T$
+and every integer $1\le h\le\eta T$, some $1\le j\le C$ satisfies
+\[
+ \#\{0\le n<T-jh:\{r(n),r(n+jh)\}=\{2,8\}\}\ge\eta T.
+\]
+\end{corollary}
+\begin{proof}
+Corollary~\ref{binarynine} and the grid argument give $\delta T$
+changes for every admissible labeling if $h\le\delta T$, for
+some $\delta>0$. Split each progression of step $h$ in the prefix
+into consecutive blocks of length $B>2/\delta$, allowing a shorter
+last block. Label each block constantly whenever it does not contain
+both levels, and use admissible labels elsewhere. There are at most
+$T/B$ edges between blocks. Since each mixed block accounts for at
+most $B$ internal changes, there must be at least $\delta T/(2B)$
+mixed blocks. Choose a pair from each and pigeonhole its distance
+$jh$, $1\le j<B$. Take $C=B$ and $\eta=\delta/(2B^2)$.
+\end{proof}
+
+\section{Scope and reproducibility}
+The coefficient improvement concerns harmonic prefixes and the
+consequences proved here. The estimate for arbitrary bases guarantees
+logarithmically many large values. Without an upper bound on their
+height, the linear lower bound on the weighted contribution in
+\eqref{linear} does not assert positive natural density of those values.
+The criterion for sixteen requires a hypothesis on the threshold
+sequence. An unconditional exclusion of an eventual ceiling of nine
+remains open in this argument.
+
+Run \texttt{python -B verify\_weighted\_variance.py} with Python 3.10
+or later. The script includes the certificate and uses only the standard
+library. The Fourier analysis and the limiting arguments are mathematical
+proofs outside the scope of this algebraic verifier.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{K6}
+M. Kuwahara, \emph{A Hyperbolic Involution, Purely Positive
+Semidefinite Linear Variance Bounds for Additive Bases, and a
+Universal $H^4(\mathbb D)$ Obstruction}, local Paper 6, Theorem 2B,
+\texttt{Erdos28/papers/paper6/paper6.tex}.
+\bibitem{LS}
+\emph{Linear Fourier spread of odd representation counts at the
+first open ceiling}, local companion manuscript, especially the
+complex fourth moment and angular localization in Sections 4--5,
+\texttt{Erdos28/papers/linear\_spread/linear\_spread.tex}.
+\end{thebibliography}
+\end{document}
+
