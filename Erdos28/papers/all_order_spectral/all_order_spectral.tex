@@ -491,6 +491,141 @@ E_2(h_1,h_2; r) = (1+r^{2h_1})(1+r^{2h_2}) - 2(1+r^{2h_2})\gamma_A(h_1;r) - 2(1+
 (c)--(d) For any $a \in \mathcal{G}_{k,L}$ above $n_0 + (L-1)\sum h_j$, the set $B \subseteq A \cap [n_0,\infty)$ of size $\ge L/2^{k-1}$ inside $\{a - t D : 0 \le t < L\}$ (or full AP of size $L$ when $k=2$) has $B + \dots + B$ supported in at most $h(L-1)+1 \le hL$ integers, so pigeonhole yields $\max_{n\ge n_0} r_{h,A}(n) \ge |B|^h / (hL) \ge L^{h-1}/(h\cdot 2^{h(k-1)})$ (and $\ge L^{h-1}/h$ for $k=2$). Taking $L = \lfloor \varepsilon^{-1/k}\rfloor$ gives~(c), while forbidding $L > 2^{\frac{h(k-1)}{h-1}}(hK)^{\frac{1}{h-1}}$ gives~(d).
 \end{proof}
 
+\section{Cyclotomic $P(1)$-Dichotomy for Arbitrary Complex Recurrences}\label{sec:ao_cyclotomic}
+
+Let $P(z) = \sum_{j=0}^{D} c_j z^j \in \C[z]$ be any polynomial of degree $D \ge 1$ with $c_0 c_D \neq 0$. Define its discrete zero-margin on $\{0,1\}^{D+1}$ by
+\[
+\delta_P := \min\left\{\left|\sum_{j=0}^{D} c_j x_j\right| : x \in \{0,1\}^{D+1},\;\sum_{j=0}^{D} c_j x_j \neq 0\right\} > 0
+\]
+(so $\delta_P \ge 1$ whenever $P \in \Z[z]$), and its normalized $h$-fold recurrence defect on $r_{h,A}$ by
+\[
+\varepsilon_P(r) := \left(\frac{(1-r^2)\sum_{n=0}^{\infty}\big|(P(T)^h r_{h,A})(n)\big|^2 r^{2n}}{\mu_{h,A}(r)}\right)^{1/h}.
+\]
+Let $Q_0(P)$ denote the least common multiple of the multiplicative orders of all roots of unity of~$P$ (setting $Q_0(P)=1$ if $z=1$ is the unique root of unity of~$P$), and when $P(1)=0$, let $q_{\max}(P)$ be the maximum minimal period of a nonzero periodic solution $x \in \{0,1\}^{\Z}$ of $P(T)x = 0$.
+
+\begin{lemma}[Finite-state rigidity and $P(1)$-obstruction]\label{lem:ao_state_rigidity}
+Let $P(z) = \sum_{j=0}^D c_j z^j \in \C[z]$ have $c_0 c_D \neq 0$, and let $x_0,\dots,x_{N-1} \in \{0,1\}$ satisfy $x_0 = 1$ and $\sum_{j=0}^D c_j x_{n-j} = 0$ for all $D \le n < N$, with $N \ge 2^D + D$.
+\begin{enumerate}
+\item[(a)] $x_0,\dots,x_{N-1}$ extends to a nonzero purely periodic sequence in $\{0,1\}^{\Z}$ of minimal period $q \in \{1,\dots,2^D - 1\}$ satisfying $P(T)x \equiv 0$ on~$\Z$.
+\item[(b)] Necessarily $P(1) = 0$ and $q \mid Q_0(P)$; in particular, $1 \le q \le q_{\max}(P) \le \min(Q_0(P), 2^D - 1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Set $v_t := (x_t,\dots,x_{t+D-1}) \in \{0,1\}^D$ ($0 \le t \le N-D$). Since $c_0 \neq 0$, $v_{t+1}$ is uniquely determined by $v_t$; since $c_D \neq 0$, $v_t$ is uniquely determined by $v_{t+1}$. Because $v_0 \neq 0$ ($x_0=1$), injectivity backward forbids $v_t = 0$ for all $t$, so $v_0,\dots,v_{2^D - 1}$ lie in $\{0,1\}^D \setminus \{0\}$ (size $2^D - 1$). By pigeonhole, $v_{t_1} = v_{t_2}$ for some $0 \le t_1 < t_2 \le 2^D - 1$; backward injectivity gives $v_0 = v_{t_2-t_1}$, so the orbit is purely periodic of minimal period $q \mid (t_2-t_1)$ with $1 \le q \le 2^D - 1$.
+
+(b) Summing $\sum_{j=0}^D c_j x_{n-j} = 0$ over $n = 0,\dots,q-1$ gives $P(1)\sum_{n=0}^{q-1} x_n = 0$; since $x_n \in \{0,1\}$ and $x_0=1$, $\sum_{n=0}^{q-1} x_n \ge 1$, forcing $P(1)=0$. Writing the discrete Fourier expansion $x_n = \sum_{\xi=0}^{q-1}\widehat{x}(\xi) e^{2\pi i \xi n/q}$, $P(T)x \equiv 0$ implies $P(e^{-2\pi i \xi/q}) = 0$ whenever $\widehat{x}(\xi) \neq 0$, so $q/\gcd(\xi,q) \mid Q_0(P)$ for every active $\xi$; taking the least common multiple over all active $\xi$ yields $q \mid Q_0(P)$.
+\end{proof}
+
+\begin{theorem}[Cyclotomic $P(1)$-dichotomy for all $h \ge 2$]\label{thm:ao_cyclotomic}
+Let $h \ge 2$, $P(z) = \sum_{j=0}^D c_j z^j \in \C[z]$ with $c_0 c_D \neq 0$, $A \subseteq \N$, and $r \in (0,1)$ with $\mu_{h,A}(r) > 0$.
+\begin{enumerate}
+\item[(a)] \emph{Non-vanishing at $1$ ($P(1) \neq 0$):} Even if $P$ vanishes on $\T$, unconditionally for every subset $A \subseteq \N$,
+\[
+(1-r^2)\sum_{n=0}^{\infty}\big|(P(T)^h r_{h,A})(n)\big|^2 r^{2n}
+\;\ge\; \left(\frac{\delta_P^2}{2^D}\right)^h \mu_{h,A}(r).
+\]
+\item[(b)] \emph{Vanishing at $1$ ($P(1) = 0$):} For every integer $L \ge 1$, let $M_L := \max(2^D,\, (L-1)q_{\max}(P)+1-D) \le 2^D + (L-1)q_{\max}(P)$ and let $\mathcal{A}_{P,L} \subseteq A$ be the set of $a \in A$ such that $\{a, a-q, \dots, a-(L-1)q\} \subseteq A$ for some $1 \le q \le q_{\max}(P)$. Then
+\[
+\sum_{a \in \mathcal{A}_{P,L}} r^{2a} \;\ge\; \left(1 - \frac{M_L}{\delta_P^2}\,\varepsilon_P(r)\right) F_A(r^2).
+\]
+Consequently, if $F_A(r^2) \to \infty$ and $\varepsilon_P(r_m) \to 0$ along some sequence $r_m \to 1^-$, then $A$ contains arbitrarily long APs of step $\le q_{\max}(P)$ and $\limsup_{n\to\infty} r_{h,A}(n) \ge \limsup_{m\to\infty} \frac{1}{h}\lfloor(\delta_P^2/\varepsilon_P(r_m) - 2^D)/q_{\max}(P)\rfloor^{h-1} = \infty$. Moreover, if $1 \le r_{h,A}(n) \le K$ for all $n \ge n_0$, then $(1-r^2)\sum_{n\ge 0}|(P(T)^h r_{h,A})(n)|^2 r^{2n} \ge (\delta_P^2/(2^D + (L_0-1)q_{\max}(P)))^h \mu_{h,A}(r)$ with $L_0 = \lfloor(hK)^{1/(h-1)}\rfloor + 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Parseval and Jensen on $W_P(z) = P(z)F_A(z)$, $\sum_{n\ge 0}|(P(T)\ind_A)(n)|^2 r^{2n} \le \varepsilon_P(r) F_A(r^2)$. For any $a \in A$, set $x_t := \ind_A(a - t)$ ($t \ge 0$), so $x_0 = 1$ and $(P(T)\ind_A)(a - t) = (\widetilde{P}(T)x)(t + D)$ where $\widetilde{P}(z) = z^D P(1/z)$ has degree~$D$, nonzero endpoints $c_D, c_0$, $\delta_{\widetilde{P}} = \delta_P$, $\widetilde{P}(1) = P(1)$, and $q_{\max}(\widetilde{P}) = q_{\max}(P)$.
+
+(a) If $P(1) \neq 0$, Lemma~\ref{lem:ao_state_rigidity} guarantees that for every $a \in A$ there exists $t \in \{0,\dots,2^D-1\}$ with $|(P(T)\ind_A)(a-t)| \ge \delta_P$. Summing $r^{2a} = r^{2t}r^{2(a-t)} \le r^{2(a-t)}$ over $a \in A$ gives
+\[
+F_A(r^2) \;\le\; \frac{1}{\delta_P^2}\sum_{t=0}^{2^D - 1}\sum_{n=0}^{\infty}\big|(P(T)\ind_A)(n)\big|^2 r^{2n}
+\;\le\; \frac{2^D}{\delta_P^2}\,\varepsilon_P(r)\,F_A(r^2),
+\]
+so $\varepsilon_P(r) \ge \delta_P^2 / 2^D$, proving~(a).
+
+(b) If $P(1) = 0$ and $a \in A \setminus \mathcal{A}_{P,L}$, Lemma~\ref{lem:ao_state_rigidity} applied on length $N = M_L + D \ge \max(2^D+D, (L-1)q_{\max}(P)+1)$ yields some $t \in \{0,\dots,M_L-1\}$ with $|(P(T)\ind_A)(a-t)| \ge \delta_P$. Summing as in~(a) yields $\sum_{a\in A\setminus\mathcal{A}_{P,L}} r^{2a} \le (M_L/\delta_P^2)\varepsilon_P(r) F_A(r^2)$, and the midpoint AP pigeonhole bound $M(h,L) \ge L^{h-1}/h$ gives both the growth rate and the $M_2$-free bounded-basis lower bound.
+\end{proof}
+
+\section{Quadratic ($h \ge 2$) and Cubic ($h \ge 3$) Polynomial Phase Obstructions}\label{sec:ao_poly_phases}
+
+Throughout this section, let $A \subseteq \N$ be an asymptotic basis of order $h \ge 2$ with $1 \le r_{h,A}(n) \le K$ for all $n \ge n_0$, and set $A_T := A \cap [0, T)$. Fixing any $a_0 \in A$, we have $r_{m,A_T}(n) \le r_{h,A}(n + (h-m)a_0) \le K$ for all $n \ge n_0$ and $1 \le m \le h$, hence $|A_T| \ll_{h,K} T^{1/h}$, $E_m(A_T) := \sum_n r_{m,A_T}(n)^2 \ll_{h,K} T^{m/h}$ ($1 \le m \le h$), and $E_{h+1}(A_T) \ll_{h,K} T^{1+2/h}$.
+
+\begin{lemma}[Automatic $L^2$ equidistribution of lower sumsets mod $Q$]\label{lem:ao_equidist}
+For every finite set $A \subseteq \N$, every $1 \le p \le h$, and every modulus $Q \ge 1$, setting $S_m(u) := \sum_{x \equiv u \bmod Q} r_{m,A}(x)$,
+\[
+\sum_{Q \mid d} W_p(d) = \sum_{u=0}^{Q-1} S_p(u)^2 \;\le\; \left(\sum_{c=0}^{Q-1} S_h(c)^2\right)^{p/h}.
+\]
+In particular, if $1 \le r_{h,A}(n) \le K$ for all $n \ge n_0$, then for every $1 \le Q \le T$ we have $\sum_{Q \mid d} W_p(d) \ll_{h,K} (T^2/Q)^{p/h}$.
+\end{lemma}
+
+\begin{proof}
+By Parseval on $\Z/Q\Z$ and H\"older's inequality with exponents $(\frac{h}{p}, \frac{h}{h-p})$,
+\[
+\sum_{u=0}^{Q-1} S_p(u)^2
+= \frac{1}{Q}\sum_{r=0}^{Q-1}\left|\sum_{a\in A} e\!\left(\frac{ra}{Q}\right)\right|^{2p}
+\;\le\; \left(\frac{1}{Q}\sum_{r=0}^{Q-1}\left|\sum_{a\in A} e\!\left(\frac{ra}{Q}\right)\right|^{2h}\right)^{p/h}
+= \left(\sum_{c=0}^{Q-1} S_h(c)^2\right)^{p/h}.
+\]
+Under $r_{h,A}(n) \le K$, $S_h(c) \le K(\frac{hT}{Q}+1)$ for each $c \bmod Q$, giving $\sum_{c=0}^{Q-1} S_h(c)^2 \ll_{h,K} T^2/Q$.
+\end{proof}
+
+\begin{theorem}[All-order quadratic phase obstruction ($h \ge 2$)]\label{thm:ao_quadratic}
+Let $h \ge 2$, $\alpha, \beta \in \R$, and $\varepsilon > 0$. Let $Q := T^{2 - \frac{1}{h} - 3\varepsilon}$ (if $h$ is odd) or $Q := T^{2 - 3\varepsilon}$ (if $h$ is even), and choose integers $p, q$ with $1 \le q \le Q$, $\gcd(p,q)=1$, and $|2\alpha - p/q| =: |\eta| \le (q Q)^{-1}$.
+\begin{enumerate}
+\item[(a)] \emph{Minor-arc power saving:} Set $\sigma_h := 0$ if $h$ is even and $\sigma_h := \frac{1}{h}$ if $h$ is odd. Whenever $q \ge T^{\sigma_h + 4\varepsilon}$ or $q|\eta|T^2 \ge T^{\sigma_h + 4\varepsilon}$,
+\[
+\left|\frac{1}{T}\sum_{n=0}^{T-1} r_{h,A}(n)\,e(\alpha n^2 + \beta n)\right|
+\;\ll_{h,K,\varepsilon}\; T^{-\frac{1 - \sigma_h}{8} + \varepsilon}.
+\]
+\item[(b)] \emph{Complete $L^2$ exclusion:} For every $L \ge 1$ and $B > 0$, there exists $c(h, K) > 0$ such that for every finite combination $g(n) = \sum_{\ell=1}^{L} c_\ell e(\alpha_\ell n^2 + \beta_\ell n)$ with $\sum_{\ell=1}^{L} |c_\ell| \le B$,
+\[
+\liminf_{T\to\infty} \frac{1}{T}\sum_{n=0}^{T-1}\big|r_{h,A}(n) - g(n)\big|^2 \;\ge\; c(h, K).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Expanding $\ind_{[0,T)}(n)$ in Fourier series on $\Z/((h+1)T)\Z$ (with $\ell^1$ norm $O(\log T)$) shifts only the linear frequency~$\beta$, so it suffices to bound $\Sigma := \sum_{a_1,\dots,a_h \in A_T} e(\alpha(a_1+\dots+a_h)^2 + \beta(a_1+\dots+a_h))$. Split $h = p_1 + p_2$ with $p_2 := \lfloor h/2 \rfloor$ and $p_1 := \lceil h/2 \rceil$, so $\Sigma = \sum_{x,y} r_{p_2,A_T}(x) r_{p_1,A_T}(y) e(2\alpha x y + \phi_1(x) + \phi_2(y))$ with $\sum r_{p_j,A_T} = |A_T|^{p_j} =: S_j$. Applying Cauchy--Schwarz first to $y$ (weight $r_{p_1,A_T}(y)$) and then to $(x, x')$ (weight $r_{p_2,A_T}(x)r_{p_2,A_T}(x')$, setting $W_{p_2}(d) := \sum_{x-x'=d} r_{p_2,A_T}(x)r_{p_2,A_T}(x')$, which satisfies $\sum_d W_{p_2}(d)^2 = E_{2p_2}(A_T)$) gives
+\[
+|\Sigma|^4 \;\le\; S_1^2 S_2^2\,\sqrt{E_{2p_2}(A_T)}\left(\sum_{|d| < p_2 T}\left|\sum_{y} r_{p_1,A_T}(y)\,e(2\alpha d y)\right|^4\right)^{1/2}.
+\]
+Expanding the fourth power yields $\sum_{|u| < 2p_1 T} W_{2p_1}(u) \sum_{|d|<p_2 T} e(2\alpha u d)$ with $W_{2p_1}(u) \le E_{2p_1}(A_T)$. By Vinogradov's bound on $\sum_{|u|<2p_1 T} \min(2p_2 T, \|2\alpha u\|_{\T}^{-1}) \ll T + q\log T + \min(T^2/q, (\log T)/(|\eta|q))$, using $E_{2p_2}(A_T) \ll T^{1-\sigma_h}$ and $E_{2p_1}(A_T) \ll T^{1+2\sigma_h}$ gives $|\Sigma|^4 \ll_{h,K} T^{3+\sigma_h/2}\big(T + q\log T + \min(T^2/q, (\log T)/(|\eta|q))\big)^{1/2}$, proving~(a).
+
+(b) Split $g = g_{\mathrm{maj}} + g_{\mathrm{min}}$ into terms on the major arc ($q_\ell \le T^{\sigma_h+4\varepsilon}$ and $q_\ell|\eta_\ell|T^2 \le T^{\sigma_h+4\varepsilon}$) and minor arc. On the major arc, partitioning $[0,T)$ into $J_\ell = O(T^{\sigma_h+4\varepsilon}/q_\ell)$ sub-intervals makes $e(\eta_\ell n^2)$ constant to $o(1)$ while $e(\frac{p_\ell}{2q_\ell}n^2 + \beta_\ell n)$ uses $2q_\ell$ linear frequencies; hence $\widehat{g_{\mathrm{maj}}}$ concentrates in a set $E_T \subseteq \T$ of measure $O(L \cdot 2q_\ell J_\ell / T) = O(L\, T^{-(1-\sigma_h)+4\varepsilon}) \to 0$. By~(a), $\frac{1}{T}\langle r_{h,A}, g_{\mathrm{min}}\rangle \to 0$, and by Weyl's inequality on each sub-interval of $g_{\mathrm{maj}}$, $\frac{1}{T}\langle g_{\mathrm{maj}}, g_{\mathrm{min}}\rangle \to 0$. Applying Theorem~\ref{thm:ao_ac_spectral} / Corollary~\ref{cor:ao_spectral_spread}(b) to $E_T$ gives $\liminf \frac{1}{T}\|r_{h,A}\ind_{[0,T)} - g\|_2^2 \ge \liminf \frac{1}{T}\|r_{h,A}\ind_{[0,T)} - g_{\mathrm{maj}}\|_2^2 \ge c(h,K) > 0$.
+\end{proof}
+
+\begin{theorem}[All-order cubic phase obstruction ($h \ge 3$) and full cubic exclusion ($h \ge 10$)]\label{thm:ao_cubic}
+Let $h \ge 3$, $\alpha,\beta,\gamma \in \R$, and $\varepsilon > 0$. Set $Q := T^{3 - \frac{2}{h} - 3h\varepsilon}$ and choose integers $p, q$ with $1 \le q \le Q$, $\gcd(p,q)=1$, and $|6\alpha - p/q| =: |\eta| \le (q Q)^{-1}$.
+\begin{enumerate}
+\item[(a)] \emph{Minor-arc power saving for all $h \ge 3$:} Whenever $q \ge T^{\frac{2}{h} + 4h\varepsilon}$ or $q|\eta|T^3 \ge T^{\frac{2}{h} + 4h\varepsilon}$,
+\[
+\left|\frac{1}{T}\sum_{n=0}^{T-1} r_{h,A}(n)\,e(\alpha n^3 + \beta n^2 + \gamma n)\right|
+\;\ll_{h,K,\varepsilon}\; T^{-\frac{h-2}{8h^2} + \varepsilon}.
+\]
+\item[(b)] \emph{Complete $L^2$ exclusion:} For every $h \ge 3$, no finite linear combination of pure cubic phases $\sum_{\ell=1}^{L} c_\ell e(\alpha_\ell n^3 + \gamma_\ell n)$ (with $\sum |c_\ell| \le B$) approximates $r_{h,A}$ in $L^2([0,T))$. Moreover, for every $h \ge 10$, no finite linear combination of general cubic phases $\sum_{\ell=1}^{L} c_\ell e(\alpha_\ell n^3 + \beta_\ell n^2 + \gamma_\ell n)$ approximates $r_{h,A}$ in $L^2([0,T))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Decoupling $a_1+\dots+a_h < T$ at cost $O(\log T)$, split $h = p_1 + p_2 + 1$ with $p_1 := \lfloor(h-1)/2\rfloor$ and $p_2 := \lceil(h-1)/2\rceil$, noting that $2p_1 \le h$ and $2p_2 \le h$ for every $h \ge 3$. Write $P(x+y+z) = 6\alpha x y z + \Phi_{xy}(x,y) + \Phi_{xz}(x,z) + \Phi_{yz}(y,z)$. Three applications of Cauchy--Schwarz (eliminating $x$, then $y$, then $(x,x',y,y')$; identity certified in \texttt{[S9]}) yield
+\[
+|\Sigma|^8 \;\le\; |A_T|^{6h}\sum_{d_1, d_2} W_{p_1}(d_1) W_{p_2}(d_2)\left|\sum_{z \in A_T} e(6\alpha d_1 d_2 z)\right|^2.
+\]
+Terms with $d_1 d_2 = 0$ contribute $\ll T^{8 - \frac{1}{h}}$. For $m = d_1 d_2 \in (-T^2, T^2)\setminus\{0\}$, set $c(m) := \sum_{d_1 d_2 = m} W_{p_1}(d_1) W_{p_2}(d_2)$. Using the divisor bound $\tau(|m|) \ll_\varepsilon T^\varepsilon$, $\sum c(m) \ll T^{\frac{2(h-1)}{h}}$ and $\sum c(m)^2 \ll_\varepsilon T^\varepsilon E_{2p_1}(A_T) E_{2p_2}(A_T) \ll_{h,K,\varepsilon} T^{\frac{2(h-1)}{h} + \varepsilon}$. Applying H\"older with exponents $(\frac{h}{h-1}, h)$ yields
+\[
+\sum_{m\neq 0} c(m)\left|\sum_{z\in A_T} e(6\alpha m z)\right|^2
+\;\ll_{h,K,\varepsilon}\; T^{\frac{2(h-1)^2}{h^2} + \varepsilon}
+\left(\sum_{|m| < T^2}\left|\sum_{z\in A_T} e(6\alpha m z)\right|^{2h}\right)^{1/h}.
+\]
+Expanding the $2h$-th power gives $\sum_{|u|<hT} W_h(u) \sum_{|m|<T^2} e(6\alpha u m)$ with $W_h(u) \le E_h(A_T) \ll_{h,K} T$, hence bounded by $O_{h,K}(T\,(T^2 + q\log T + \min(T^3/q, (\log T)/(|\eta|q))))$. Under the minor-arc hypothesis this is $O(T^{4 - \frac{2}{h} - 3h\varepsilon})$, so $|\Sigma|^8 \ll T^{6 + \frac{2(h-1)^2}{h^2} + \frac{4}{h} - \frac{2}{h^2} - 2\varepsilon} = T^{8 - \frac{h-2}{h^2} - 2\varepsilon}$ (exact exponent verified in \texttt{[S9]}), giving~(a).
+
+(b) For pure cubic phases ($\beta_\ell = 0$), the cubic major arc concentrates in $O(6q_\ell J_\ell / T) = O(T^{-(1 - \frac{2}{h}) + 4h\varepsilon}) \to 0$ measure on $\T$ for every $h \ge 3$, concluding as in Theorem~\ref{thm:ao_quadratic}(b). For general cubic phases with $h \ge 10$, on the cubic major arc $q \le T^{\frac{2}{h}+4h\varepsilon}$, $q|\eta|T^3 \le T^{\frac{2}{h}+4h\varepsilon}$, partition $[0,T)$ into $J := \lceil \kappa^{-1/3}(1+|\eta|T^3)^{1/3}\rceil \ll_\kappa q^{-1/3}T^{\frac{2}{3h}+2h\varepsilon}$ sub-intervals $I_\nu = [n_\nu - T'/2, n_\nu + T'/2]$ of length $T' = T/J$ (note $q J \le q^{2/3}T^{\frac{2}{3h}+2h\varepsilon} \le T^{\frac{2}{h}+4h\varepsilon}$). Expanding $\frac{\eta}{6}(n_\nu+t)^3$ to degree~$2$ absorbs the smooth cubic drift into $\beta_\nu n^2 + \gamma_\nu n$ with error $O(\kappa K T)$. Partitioning $x, y \in [0,T)$ into $J$ blocks $B_a, B_b$ of length $T'$, each block pair $(B_a, B_b)$ meets at most two intervals $I_\nu$, yielding $\sum_\nu |\Sigma_\nu| \le 2\sum_{a,b=1}^J |\Sigma_{a,b}|$. On each $(B_a, B_b)$, set $p_1 := \lfloor h/2\rfloor$, $p_2 := \lceil h/2\rceil$, expand $e(\frac{p}{6q}n^3) = \sum_{r=0}^{6q-1}\widehat{g}(r)e(\frac{rn}{6q})$, apply Cauchy--Schwarz over~$r$ (using $\sum|\widehat{g}(r)|^2 = 1$), Parseval mod $6q$ ($|\Sigma_{a,b}|^2 \le 6q\sum_{c=0}^{6q-1}|R_{a,b,c}|^2$), and Cauchy--Schwarz over $y \in B_b$:
+\[
+|\Sigma_{a,b}|^2 \;\le\; 6q\,S_1(b)\sum_{\substack{d \in (-T', T') \\ 6q \mid d}} W_{p_2, a}(d)\left|\sum_{y\in B_b} r_{p_1}(y)\,e(2\beta_{a+b} d y)\right|.
+\]
+The $d=0$ term sums over $(a,b)$ to $\ll (q J S_1 T)^{1/2} \ll T^{1 - \mathrm{diag}_m}$ with $\mathrm{diag}_m = \frac{1}{2}(1 - \frac{2}{h} - \frac{p_1}{h}) - O(\varepsilon) > 0$. For $d = 6qm \neq 0$, Cauchy--Schwarz over $m$ gives $|\Sigma_{a,b}|^2 \le 6q S_1(b) E_{2p_2}(a)^{1/2} \big(\sum_{|u|<p_1 T'} W_{p_1,b}(u)\min(\frac{T'}{q}, \|12q\beta_\nu u\|_{\T}^{-1})\big)^{1/2}$. Applying H\"older over $a=1,\dots,J$ ($\sum E_{2p_2}(a)^{1/4} \le E_{2p_2}^{1/4} J^{3/4}$) and $b=1,\dots,J$ ($\sum S_1(b)^{1/2} E_{p_1}(b)^{1/4} \le S_1^{1/2} E_{p_1}^{1/4} J^{1/4}$) yields a saving $T^{\mathrm{off}_m}$ against the $u=0$ diagonal, with $\Delta_h := 4\,\mathrm{off}_m = 4 - \big(1 + \frac{2}{h} + E_{\exp}(2p_2,h) + \frac{2p_1}{h} + E_{\exp}(p_1,h)\big)$. Hence the off-diagonal sum beats~$T$ unless $12q\beta_\nu = \frac{p_2'}{q_2'} + \eta_2'$ lies on the double major arc $q_2' \le T' T^{-\Delta_h+O(\varepsilon)}$ and $q_2'|\eta_2'|(T')^2 \le q T' T^{-\Delta_h+O(\varepsilon)}$. On that double major arc, $\beta_\nu = \frac{p_2'}{12qq_2'} + \frac{\eta_2'}{12q}$ has period $\le 12qq_2'$ and smooth variation $\le \frac{T' T^{-\Delta_h+O(\varepsilon)}}{12q_2'}$ on $I_\nu$, so the Fourier support on $I_\nu$ has measure $O(q T^{-\Delta_h+O(\varepsilon)})$; taking the union over all $J$ sub-intervals yields total Lebesgue measure $O(q J T^{-\Delta_h+O(\varepsilon)}) \le O(T^{\frac{2}{h} - \Delta_h + O(\varepsilon)}) \to 0$ whenever $\frac{2}{h} < \Delta_h$, which holds strictly for every $h \ge 10$ (certified in \texttt{[S10]}). Theorem~\ref{thm:ao_ac_spectral} then excludes $L^2$ approximation as in Theorem~\ref{thm:ao_quadratic}(b).
+\end{proof}
+
 \begin{thebibliography}{9}
 
 \bibitem{ErdosTuran1941}

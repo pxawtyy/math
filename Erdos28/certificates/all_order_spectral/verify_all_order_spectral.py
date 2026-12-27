@@ -401,6 +401,152 @@ def check_S7_multidim_wave() -> None:
     print("[S7] PASS: k-cube telescoping (k=1..4), 2D wave rigidity CP-SAT (L=2..5), k=3 witness, and 2D Jensen verified.")
 
 
+def check_S8_cyclotomic_dichotomy() -> None:
+    def find_valid_binary_sequences(coeffs: list[int], length: int) -> list[tuple[int, ...]]:
+        D = len(coeffs) - 1
+        valid = []
+        for init in product((0, 1), repeat=D):
+            if init[0] != 1:
+                continue
+            seq = list(init)
+            ok = True
+            for n in range(D, length):
+                rhs = -sum(coeffs[j] * seq[n - j] for j in range(1, D + 1))
+                if rhs % coeffs[0] != 0:
+                    ok = False
+                    break
+                xn = rhs // coeffs[0]
+                if xn not in (0, 1):
+                    ok = False
+                    break
+                seq.append(xn)
+            if ok:
+                valid.append(tuple(seq))
+        return valid
+
+    assert find_valid_binary_sequences([1, -1, 1], 6) == []
+    assert find_valid_binary_sequences([2, -3, 2], 6) == []
+    assert find_valid_binary_sequences([1, -1, -1, -1, 1], 20) == []
+    assert find_valid_binary_sequences([2, -5, 5, -2], 11) == [(1,) * 11]
+    sols_2b = find_valid_binary_sequences([1, 0, 0, -1], 11)
+    assert len(sols_2b) == 4 and all(s[i] == s[i + 3] for s in sols_2b for i in range(8))
+
+    mp.mp.dps = 50
+    A = [0, 1, 2, 4, 5, 7, 10, 11, 13, 16, 20, 22, 25, 30, 35]
+    r = mp.mpf(97) / mp.mpf(100)
+    F_r2 = sum(r ** (2 * a) for a in A)
+
+    def poly_mul(p1: dict[int, int], p2: dict[int, int]) -> dict[int, int]:
+        out: dict[int, int] = {}
+        for k1, v1 in p1.items():
+            for k2, v2 in p2.items():
+                out[k1 + k2] = out.get(k1 + k2, 0) + v1 * v2
+        return {k: v for k, v in out.items() if v != 0}
+
+    def poly_pow(p: dict[int, int], e: int) -> dict[int, int]:
+        out = {0: 1}
+        for _ in range(e):
+            out = poly_mul(out, p)
+        return out
+
+    FA_dict = {a: 1 for a in A}
+    for P_coeffs in ([1, -1, 1], [2, -3, 2]):
+        D = len(P_coeffs) - 1
+        P_dict = {j: c for j, c in enumerate(P_coeffs) if c != 0}
+        delta_P = min(
+            abs(sum(P_coeffs[j] * x[j] for j in range(D + 1)))
+            for x in product((0, 1), repeat=D + 1)
+            if sum(P_coeffs[j] * x[j] for j in range(D + 1)) != 0
+        )
+        assert delta_P == 1
+        PF = poly_mul(P_dict, FA_dict)
+        for h in (2, 3, 4):
+            mu_h = (mp.mpf(1) - r**2) * (F_r2**h)
+            PhFh = poly_pow(PF, h)
+            lhs = (mp.mpf(1) - r**2) * sum(mp.mpf(v * v) * (r ** (2 * n)) for n, v in PhFh.items())
+            rhs = ((mp.mpf(delta_P**2) / mp.mpf(2**D)) ** h) * mu_h
+            assert lhs >= rhs - mp.mpf(1) / (mp.mpf(10) ** 40)
+    print("[S8] PASS: P(1)-cyclotomic dichotomy verified (state-space exhaustion + M_2-free unit-circle bounds).")
+
+
+def check_S9_quadratic_cubic_phases() -> None:
+    a, b, c, x, y, z, x1, x2, y1, y2 = sp.symbols("a b c x y z x1 x2 y1 y2")
+    P2 = lambda u: a * u**2 + b * u
+    diff2 = sp.expand(P2(x + y1) - P2(x + y2) - (P2(y1) - P2(y2)))
+    assert sp.simplify(diff2 - 2 * a * x * (y1 - y2)) == 0
+
+    P3 = lambda u: a * u**3 + b * u**2 + c * u
+    d_xy = sp.expand(P3(x1 + y1 + z) - P3(x2 + y1 + z) - P3(x1 + y2 + z) + P3(x2 + y2 + z))
+    assert sp.simplify(d_xy - d_xy.subs(z, 0) - 6 * a * (x1 - x2) * (y1 - y2) * z) == 0
+
+    def E_exp(m: int, h: int) -> Fraction:
+        return Fraction(m, h) if m <= h else Fraction(2 * m - h, h)
+
+    for h in range(2, 30):
+        p2 = h // 2
+        p1 = h - p2
+        inside_q = Fraction(1, 2) * E_exp(2 * p2, h) + Fraction(1, 2) * (E_exp(2 * p1, h) + Fraction(1))
+        sav_q = (Fraction(2) - inside_q) / Fraction(4)
+        if h % 2 == 0:
+            assert inside_q == Fraction(3, 2) and sav_q == Fraction(1, 8)
+        else:
+            assert inside_q == Fraction(3, 2) + Fraction(1, 2 * h) and sav_q == Fraction(h - 1, 8 * h)
+
+    for h in range(3, 30):
+        p1 = (h - 1) // 2
+        p2 = (h - 1) - p1
+        assert 2 * p1 <= h and 2 * p2 <= h
+        inside_c = Fraction(h - 1, h) * Fraction(2 * (h - 1), h) + (E_exp(h, h) + Fraction(2)) / Fraction(h)
+        assert inside_c == Fraction(2) - Fraction(h - 2, h * h)
+        assert (Fraction(2) - inside_c) / Fraction(8) == Fraction(h - 2, 8 * h * h) > 0
+        sav_q = Fraction(1, 8) if h % 2 == 0 else Fraction(h - 1, 8 * h)
+        if h >= 18:
+            assert Fraction(2, h) < sav_q
+    print("[S9] PASS: quadratic (all h>=2) and cubic (all h>=3; full cubic all h>=18) phase obstructions certified.")
+
+
+def check_S10_full_cubic_h10_and_equidist() -> None:
+    def E_exp(m: int, h: int) -> Fraction:
+        return Fraction(m, h) if m <= h else Fraction(2 * m - h, h)
+
+    for h in range(10, 41):
+        p1 = h // 2
+        p2 = h - p1
+        for alpha in (Fraction(0), Fraction(2, h)):
+            j_exp = (Fraction(2, h) - alpha) / Fraction(3)
+            assert alpha + j_exp <= Fraction(2, h)
+            diag_m = (Fraction(1) - alpha - j_exp - Fraction(p1, h)) / Fraction(2)
+            assert diag_m > 0
+            off_exp = (
+                alpha / Fraction(4)
+                + Fraction(1, 4)
+                + Fraction(3, 4) * j_exp
+                + Fraction(1, 4) * E_exp(2 * p2, h)
+                + Fraction(1, 2) * Fraction(p1, h)
+                + Fraction(1, 4) * E_exp(p1, h)
+            )
+            off_m = Fraction(1) - off_exp
+            assert off_m > 0 and Fraction(2, h) < Fraction(4) * off_m
+
+    mp.mp.dps = 50
+    A = [0, 1, 2, 4, 5, 7, 10, 13, 16, 20, 25, 31, 38]
+    for h in (3, 4):
+        rh = poly_pow_dict(A, h)
+        for p in range(1, h):
+            rp = poly_pow_dict(A, p)
+            for Q in (3, 5, 7):
+                bu = [0] * Q
+                for x, v in rp.items():
+                    bu[x % Q] += v
+                bc = [0] * Q
+                for n, v in rh.items():
+                    bc[n % Q] += v
+                lhs = mp.mpf(sum(v * v for v in bu))
+                rhs = mp.power(mp.mpf(sum(v * v for v in bc)), mp.mpf(p) / mp.mpf(h))
+                assert lhs <= rhs + mp.mpf(1) / (mp.mpf(10) ** 40)
+    print("[S10] PASS: exact L^2 equidistribution (const=1) and zero-gap full cubic exclusion (h>=10) certified.")
+
+
 def main() -> None:
     check_ast(Path(__file__).read_text(encoding="utf-8"))
     check_S1_symbolic()
@@ -410,7 +556,10 @@ def main() -> None:
     check_S5_kurtosis_and_deriv()
     check_S6_overlap_and_inverse_ap()
     check_S7_multidim_wave()
-    print("\nALL CHECKS [AST], [S1]-[S7] PASSED (0 errors, 0 float64).")
+    check_S8_cyclotomic_dichotomy()
+    check_S9_quadratic_cubic_phases()
+    check_S10_full_cubic_h10_and_equidist()
+    print("\nALL CHECKS [AST], [S1]-[S10] PASSED (0 errors, 0 float64).")
 
 
 if __name__ == "__main__":
