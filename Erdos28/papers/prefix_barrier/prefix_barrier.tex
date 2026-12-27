@@ -1,0 +1,748 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,75,94}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ex}{\operatorname{exp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pair}[2]{\langle #1,#2\rangle_X}
+\newcommand{\cE}{\mathcal E}
+\title[Sub-Poisson variance on ordinary prefixes]{Sub-Poisson variance on ordinary prefixes of complete additive bases}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+We construct asymptotic bases with a prescribed sufficiently large
+mean and ordered representation variance strictly below twice the
+mean on every sufficiently long prefix. The same bases have
+$r_A(n)=O_c(n^{1/4})$. We give a separate example
+at mean four without the covering requirement. The proof uses random
+quadratic graphs, two digit carries, a replacement estimate for all
+mixed fourth moments, and a deterministic covering set with controlled
+local counts. For the smooth example at mean $\pi/3$ the Abel
+variance divided by the mean has upper limit below $1.959$.
+\end{abstract}
+\maketitle
+
+\section{Results and limitations}
+For $A\subset\N=\{1,2,\ldots\}$ put $r_A=\ind_A*\ind_A$, counting
+ordered pairs. Write $P_X f=X^{-1}\sum_{0\le n<X} f(n)$ and
+$L_t f=(1-e^{-t})\sum_{n\ge0} f(n)e^{-tn}$. Limits for $P_X$ and $L_t$
+are taken as $X\to\infty$ and $t\downarrow0$, respectively.
+For either average $M$ write $V_M=M(r_A^2)-(Mr_A)^2$.
+Throughout, regularity of parameter $c>0$ means
+\begin{equation}\label{reg}
+ A(x)=2c\sqrt{x}+O_c(x^{1/4}\log(2x)),\qquad
+ P_X r_A,\ L_t r_A\ \longrightarrow\ \mu=\pi c^2 .
+\end{equation}
+
+\begin{theorem}\label{main}
+For every sufficiently large real $c$ there is an asymptotic basis
+of order two satisfying \eqref{reg} and
+\[
+ \boxed{\displaystyle
+ \limsup V_{P_X}\le 2\mu-c/20,\qquad
+ \limsup V_{L_t}\le 2\mu-c/20.}
+\]
+For example, $c\ge 10^{28}$ suffices. Simultaneously one can require
+$r_A(n)=O_c(n^{1/4})$ for every $n\ge1$ and $A+A$ to contain
+every integer at least two.
+\end{theorem}
+
+\begin{theorem}\label{all}
+Without requiring coverage there are regular sets with the
+following bounds for the upper limits.
+\[
+\begin{array}{c|cc}
+ \mu & V_{P_X}/\mu & V_{L_t}/\mu\\ \hline
+ 4 & <1.966 & <1.955\\
+ \pi/3 & <2 & <1.959
+\end{array}
+\]
+Both examples also satisfy $r_A(n)=O_c(n^{1/4})$.
+In particular the example at four has the mean at which
+$10\mu-16-\mu^2=2\mu$.
+\end{theorem}
+
+The construction follows the proposed multiscale parabola method
+from the accompanying research notes. We give an independent proof.
+In particular we estimate terms with three factors from a single
+graph, distinguish pointwise carry weights from their average, and
+construct the regular covering component directly. The theorems
+rule out a uniform coefficient two over all regular bases. They
+leave open a different question, whether a second moment bound
+can exploit \emph{both} coverage and a small upper bound on the
+representation counts. The example at four is not asserted to be a
+basis. Neither construction gives a bounded representation function.
+
+\section{A local replacement estimate}
+
+Sequences are real and restricted to $[0,X)$ unless otherwise stated.
+Put
+\[
+ \begin{aligned}
+ \pair{f}{g}&=\sum_{n<X} f(n)g(n),&
+ \cE_X(f)&=\pair{f*f}{f*f},\\
+ \cE(f)&=\sum_n (f*f)(n)^2,&
+ D_X(f,g)&=\sum_{i+j<X}f(i)g(j).
+ \end{aligned}
+\]
+The norm $\cE(f)^{1/4}=\|\widehat f\|_{L^4(\T)}$ uses
+$\widehat f(\theta)=\sum f(n)\e(n\theta)$, $\e(x)=\exp(2\pi\mathrm i x)$.
+Products of sequences without a star are pointwise.
+
+Take an odd prime $p$ and a block $[N,N+p^2)$, encoding a point by
+$N+px+y$ with $0\le x,y<p$. Choose $a$ uniformly from $\F_p^\times$
+and translate the graph $y=ax^2$ by a uniform $\tau\in\F_p^2$,
+independently. Denote the resulting indicator by $P$.
+Let $0\le q\le1$ be a deterministic weight on the block with
+bounded total variation, including the cutoff at $X$. Set
+\[
+ W=qP,\qquad w=q/p,\qquad h=W-w,\qquad v=q^2/p,
+\]
+extended by zero. For the self-sum of $w$, separate its two
+convolutions $R_0,R_1$ according to the low digit carry
+$\epsilon=\lfloor(y_1+y_2)/p\rfloor$, so $w*w=R_0+R_1$. Put
+\[
+ G_X(q)=\sum_{n<X}\big(R_0(n)^2+R_1(n)^2\big).
+\]
+
+\begin{lemma}\label{replace}
+Suppose $X=O(p^2)$, $C\ge0$, $\|C\|_1=O(p)$ and
+$\cE(C)=O(p^2)$. Then
+\begin{equation}\label{replaceeq}
+ \cE_X(C+W)=\cE_X(C+w)+4D_X(C^2,v)
+                   +2D_X(v,v)-G_X(q)+o(p^2).
+\end{equation}
+The deterministic errors are uniform for fixed implicit bounds.
+The random errors are $o(p^2)$ outside sets of probability $O(p^{-1/2})$.
+One may condition on any independent $C$ meeting the bounds.
+\end{lemma}
+
+\subsection*{Mixed products}
+Expand the fourth moment into quadruples with $z_1+z_2=z_3+z_4<X$.
+For terms containing both $C$ and $W$, expand $W=w+h$. All terms
+without $h$ agree with the deterministic replacement.
+We first show that each term in the following list has second moment
+$O(p^3\log^{16}(2p))$.
+\begin{enumerate}
+\item one or three factors $h$,
+\item two factors $h$ on the same side,
+\item two factors $h$ on opposite sides, after subtracting their
+ expectation.
+\end{enumerate}
+The other factors may be $C$ or $w$, each with mass $O(p)$ and
+energy $O(p^2)$. We include the details because a variance bound
+for the opposite-side term alone does not address the other two.
+
+Expand the condition $z_1+z_2<X$ on a cyclic group of order
+$2X+1$. The sum of the absolute Fourier coefficients of this interval
+is $O(\log(2X))$ by the geometric formula. It therefore suffices
+to bound the integrals of the four transforms enforcing equality,
+with fixed frequency offsets for the first two. There are two
+positive and two negative signs in each product.
+
+Let $H_{a,\tau}$ be the graph minus $1/p$ on $\F_p^2$ before
+weighting. With unnormalized positive-phase Fourier transform,
+\begin{equation}\label{gauss}
+ \widehat H_{a,\tau}(u,v')=
+ \begin{cases}
+  \e_p((u,v')\cdot\tau-u^2/(4av'))\displaystyle\sum_x\e_p(av'x^2),
+       &v'\ne0,\\
+  0,&v'=0,
+ \end{cases}
+\end{equation}
+where $\e_p(j)=\e(j/p)$. Completing the square gives this identity.
+The sum is the quadratic character of $av'$ times the sum for
+coefficient one, of modulus $\sqrt p$, by counting squares and
+taking a squared modulus.
+
+Write $\theta=(u+pj+\omega)/p^2$ with $0\le u,j<p$ integers
+and $0\le\omega<1$. For fixed $\beta$, the transform
+$\widehat h(\theta+\beta)$ is a linear combination of
+$\widehat H_{a,\tau}((u,j)+d_\beta+d)$, $d\in\F_p^2$.
+Here $d_\beta$ is fixed and the deterministic coefficients admit
+the common envelope
+\begin{equation}\label{env}
+ \frac{O(1)}{(1+|d_1|_p)(1+|d_2|_p)},
+\end{equation}
+using least absolute residues. Indeed, remove the integer parts
+of $p^2\beta,p\beta$ in the two digit frequencies. The remaining
+phases in $x/p,y/p$ have bounded real frequencies since
+$0\le(u+\omega)/p\le1$. A prefix of the digit order is a union of
+at most two rectangles. Apply geometric summation in each coordinate
+and then partial summation in the weight $q$. The initial shift
+$N$ only gives a phase. Conjugation gives the negative signs.
+
+Fix a choice of shifts in \eqref{env}, leaving its envelope
+outside the estimate. Suppose there are $k$ factors $h$ and the
+sum of their signs is nonzero. As $(u,j)$ varies, the frequencies
+of $\tau$ are distinct, since that sum is $\pm1$ or $\pm2$.
+Orthogonality and Cauchy--Schwarz in $\omega$ bound the second
+moment of the integral for these shifts by
+\[
+ O(p^{k-2})\int_{\T}\prod_{\nu=1}^{4-k}
+     |\widehat C_\nu(\theta+\beta_\nu)|^2\,d\theta ,
+ \qquad C_\nu\in\{C,w\}.
+\]
+In fact the cell weights are $p^{-2}$ and the $k$ graph factors
+have product bounded by $p^{k/2}$. The last integral is $O(p^4)$,
+$O(p^2)$ or $O(p)$ for $k=1,2,3$, by the mass and energy bounds
+and $\|C_\nu\|_2^4\le\cE(C_\nu)$.
+
+For opposite signs the two graph frequencies can be written
+$(u,j)$ and $(u+d,j+e)$ after a fixed reindexing. If $(d,e)=0$
+their product with conjugation is deterministic. Otherwise, on
+$j(j+e)\ne0$, the translation phase is common to all cells and
+has mean zero. The two quadratic character factors in \eqref{gauss}
+cancel their dependence on $a$. The phase in $1/(4a)$ is indexed,
+up to sign, by
+\[
+                 \frac{u^2}{j}-\frac{(u+d)^2}{j+e}.
+\]
+Every fiber has at most $2p$ elements. For each $j$ the polynomial
+in $u$ has nonzero quadratic coefficient if $e\ne0$, and nonzero
+linear coefficient otherwise. Average the squared modulus over
+$1/(4a)\in\F_p^\times$, enlarging to the full field at a cost
+$p/(p-1)$. Orthogonality and Cauchy--Schwarz on fibers cost at
+most $2p$ times the preceding diagonal estimate with $k=2$.
+Thus this variance is $O(p^3)$ before summing envelopes.
+Minkowski's inequality, \eqref{env} and the interval expansion
+give the claimed logarithmic loss. Chebyshev's inequality with
+threshold $p^{15/8}$ gives the stated exceptional probability.
+
+For the mean of the opposite-side term use the exact covariance
+\[
+ \E h(z)h(z')=\ind_{\{z=z'\}}v(z)
+       -p^{-2}q(z)q(z')\ind_{\{x=x'\}}
+\]
+on the block. Indeed two distinct high digits have independent
+uniform low digits under the random translation at fixed $a$.
+For the four placements of a pair of opposite $h$'s in a mixed
+term, the diagonal contributes $4D_X(C^2,v)$ and terms with at
+least one additional $w$ cost $O(p)$ in total. To bound the negative
+part, for each difference $|d|<p$ there are at most $p^2$ same-row
+pairs. Its absolute contribution is bounded by a constant times
+\[
+ \sum_{|d|<p}|(C_1*\widetilde C_2)(d)|=O(p^{3/2}),\qquad
+ \widetilde C_2(x)=C_2(-x),
+\]
+by nonnegativity, Cauchy--Schwarz and the energy bounds.
+
+\subsection*{Four factors from a single graph}
+For equal carries the high and low digit sums agree in $\F_p$.
+The nonzero quadratic coefficient implies that the two pairs of
+high digits coincide as unordered pairs. This part contributes
+\[
+ 2D_X(W^2,W^2)+O(p)=2D_X(v,v)+O(p).
+\]
+The second equality follows because each row contains one graph
+point. The prefix discrepancy of $P-1/p$ is at most one on its
+block, hence that of $W^2-v$ is bounded by partial summation.
+
+For distinct carries we prove that the weighted count differs from
+that obtained with $w$ in place of $W$ by $o(p^2)$ uniformly in
+$a,\tau$. Pair the terms as $z_1-z_3=z_4-z_2$. If the first carry
+minus the second is $e=\pm1$, the two digit differences in the
+field are $(u,j)$ and $(u+e,j)$. For $u(u+e)\ne0$, the unique
+starting point for the first difference is
+\[
+ B(u,j)=\tau+\left(\frac{j}{2au}-\frac u2,\
+          \frac{j^2}{4au^2}-\frac j2+\frac{au^2}{4}\right).
+\]
+The other start is $B(u+e,j)$. When $u=0$ or $u+e=0$, a realizable
+zero horizontal difference forces $j=0$ and gives only $O(p)$
+quadruples.
+
+The six residues
+\[
+             (u,j,B(u,j),B(u+e,j))
+\]
+divided by $p$ are uniformly distributed in the unit cube with
+box discrepancy $O(p^{-1/2}\log^6(2p))$, uniformly in the graph.
+To see this, expand the box indicators by finite Fourier series.
+For any nonconstant mode with vertical endpoint coefficients
+$b,b'$ not both zero, the quadratic coefficient in $j$ is
+$(b/u^2+b'/(u+e)^2)/(4a)$, nonzero except at most two $u$.
+Use the quadratic sum bound. If both vanish, the linear coefficient
+has the form $d+f/u+g/(u+e)$ and has at most two zeros unless
+identically zero. In that case only a nonconstant mode in $u$
+remains. This proves the bound by geometric summation.
+
+For clarity, in the unrestricted digit count with $w$ the six
+residues are free, subject to the same integer lift tests. If
+$B=(x,y)$ and $B'=(x',y')$ are the starts, these tests are
+\[
+ \left\lfloor\frac{x+u}{p}\right\rfloor=
+ \left\lfloor\frac{x'+u+e}{p}\right\rfloor,\qquad
+ \left\lfloor\frac{y'+j}{p}\right\rfloor-
+ \left\lfloor\frac{y+j}{p}\right\rfloor=e .
+\]
+Use the unreduced $u+e$ in the floor. The tests ensure the
+integer sum equality and the prescribed carry difference.
+The additional restrictions on the four encoded integers and
+their sum are piecewise linear. All these sets have boundaries
+in a bounded number of hyperplanes in the normalized cube.
+A fixed fine grid of boxes, followed by mesh tending to zero,
+extends the discrepancy estimate uniformly to these sets. Indeed
+the proportion of mesh boxes meeting any hyperplane is bounded by
+a constant times the mesh. A bounded variation weight on each
+encoded integer is a linear combination of prefix indicators with
+bounded total absolute coefficients, so the same conclusion holds
+for the weighted counts. The unrestricted count has $p^6$ choices
+weighted by $p^{-4}$, giving precisely the same normalization
+$p^2$ as the graph count. The two excluded values of $u$ cost
+$O(p)$ also in this model.
+
+The distinct-carry part for $w$ is $\cE_X(w)-G_X(q)$.
+Combining both carry cases with the mixed terms proves
+Lemma~\ref{replace}. \hfill$\square$
+
+\section{Independent rounding and a covering set}
+
+\begin{lemma}\label{round}
+Let $B$ be a fixed indicator and let $Y$ be $B$ plus independent
+Bernoulli variables attached to individual integers, with a bounded
+number per site. Write $Z=\E Y$, $s(i)=\Var Y(i)$. Suppose
+$\|Z\|_1=O(\sqrt X)$ and $\cE(Z)=O(X)$. Then
+\[
+ \cE_X(Y)=\cE_X(Z)+2D_X(Z^2+s,Z^2+s)-2D_X(Z^2,Z^2)+o(X)
+\]
+outside sets of probability $O(X^{-1/8})$.
+\end{lemma}
+\begin{proof}
+In a quadruple with an equality across sides, the two pairs
+agree up to order. Their change of expectation gives precisely
+the two $D_X$ terms, with an error $O(\sqrt X)$ for the all-equal
+case since the variables are bounded. With no cross equality,
+only a repeated index on one side can matter. This costs at most
+$2\sum_i s(i)(Z*Z)(2i)=O(X^{3/4})$ by Cauchy--Schwarz, since
+$s\le Z$. Thus $\E F=O(X)$ for $F=\cE_X(Y)$.
+
+For concentration, deleting one successful trial at $i$ decreases
+$F$ by at most $4\|Y\|_2 F^{1/2}$ by Cauchy--Schwarz on the
+other index. The sum of these decreases over successful trials
+is at most $4F$, by counting each labelled quadruple at most four
+times. The product variance inequality (successively condition
+on independent trials and use Jensen's inequality) gives
+\[
+ \Var F\le16\E(\|Y\|_2 F^{3/2})
+          \ll X^{1/4}(\E F^2)^{3/4}.
+\]
+Indeed the conditional variance of a trial is bounded by the
+expected squared deletion cost counting only successes, and
+$\E\|Y\|_2^4=O(X)$ by bounded site counts and independence.
+Since $\E F=O(X)$, this implies $\E F^2=O(X^2)$ and
+$\Var F=O(X^{7/4})$. Use threshold $X^{15/16}$.
+\end{proof}
+
+\begin{lemma}\label{base}
+With $D=10^6$ there is a family of asymptotic bases such that
+each member $B$, identified with its indicator, has an associated
+sequence $0\le b(n)\le D/\sqrt n$ on positive integers with
+\[
+ \sup_{x\le X}\left|\sum_{n\le x}(B(n)-b(n))\right|
+   =O(\log(2X)),\qquad \cE(B)^{1/4}\le D X^{1/4}.
+\]
+\end{lemma}
+\begin{proof}
+For each sufficiently large $M=4^k$ take a prime
+$\sqrt M/8<p<\sqrt M/4$ by Bertrand's postulate. Put $b_0=M/4$.
+Choose $d\ne 0,\pm1,\pm2$ in $\F_p$ with $1-d^2$ a nonsquare.
+Such a choice exists for $p\ge11$, since
+$\sum_d\chi(1-d^2)=-\chi(-1)$ for the quadratic character $\chi$
+(count $(d-y)(d+y)=1$). For a parameter $L\in\F_p^\times$
+use three graphs with
+\[
+ y=L a x^2,\qquad a\in\{1,(1+d)^{-1},(1-d)^{-1}\}.
+\]
+Place all three at every start $b_0+jp^2+\ell p$ for
+$0\le j\le256$ and $\ell=-1,0$. No two coefficients are opposite.
+For $M\le n<4M$ write $n-2b_0=pU+V$, $0\le V<p$.
+At fixed horizontal sum $U$ the possible vertical sums are
+\[
+ L\left(\frac{aa'}{a+a'} U^2+(a+a')\left(x-\frac{a'U}{a+a'}\right)^2\right).
+\]
+For the pairs $(1,1)$ and $((1+d)^{-1},(1-d)^{-1})$ the first
+coefficient is $1/2$ in both cases. The square coefficients have
+nonsquare ratio $1-d^2$. Thus their union attains every $V$.
+In integer representatives $x+x'=U-jp$ with $0\le j\le256$
+since $U>2p+1$ and $U<256p$. For the chosen graph values,
+$y+y'=V+\epsilon p$
+in integers with $\epsilon=0,1$. Take the first graph at $b_0$,
+the second at $b_0+jp^2-\epsilon p$. Their sum is $n$.
+
+Each graph lies in $[M/8,18M]$. Each of the two carries has at
+most two representations of a given sum within a single graph,
+by the quadratic equation. Thus its energy is at most $4p^2$.
+Minkowski and geometric summation over $M\le8X$ give the stated
+energy bound, using at most $1542$ graphs per scale. Assign every
+point of the union to one graph containing it. Spread its unit
+mass uniformly over its row of length $p$ in that graph to define
+$b$. Each graph contributes prefix discrepancy at most one.
+At each $n$ there are at most five contributing scales and each
+graph contributes at most $1/p\le8\sqrt{18/n}$. This proves the
+claims.
+\end{proof}
+
+\subsection*{Why a local hypothesis matters}
+The bound $\cE(B)=O(X)$ alone does not imply that a superset with
+the proposed smooth count exists. To see this, augment the preceding
+basis, for primes $p$ growing at least geometrically, by clusters in
+$[p^3,p^3+p^2)$. In each cluster use $\lfloor p^{1/4}\rfloor$
+disjoint digit graphs $y=x^2+j$ with different constants $j$.
+Minkowski bounds a cluster's energy by $4p^3$, so the augmented
+basis still has prefix energy $O(X)$. Yet the interval contains
+$\asymp p^{5/4}$ points. A superset with counting function
+$C\sqrt x+O(x^{3/8}\log x)$ would have at most
+$O_C(p^{1/2}+p^{9/8}\log p)$ there. This also rules out such
+a regularization based only on an energy hypothesis.
+
+\section{Assembling the independent components}
+
+Use either $B,b,D$ from Lemma~\ref{base} or $B=b=D=0$.
+Choose the covering parameters $L$ independently and uniformly
+at each scale, and condition on the covering set for the energy
+calculation. The estimates of Lemma~\ref{base} hold for every choice.
+Choose odd primes $p_k$ with $p_k/2^k\to1$ by the prime number
+theorem, omitting finitely many initial indices. Put
+$Q_k=p_k^2$, $N_{k+1}=N_k+Q_k$, starting at any fixed positive
+integer. Then $N_k/Q_k\to1/3$. In each block use $m$ independent
+graphs, independently across blocks, with $m\ge1$ fixed.
+For $c>D$ set $d=(c-D)/m$ and on the block put
+\[
+ q_k(n)=\min(1,d p_k/\sqrt n),\qquad
+ f(n)=c/\sqrt n,\qquad
+ w_0(n)=f(n)-b(n)-m q_k(n)/p_k .
+\]
+Start sufficiently far out that $0\le w_0\le1$.
+Take $f(0)=0$, and set missing random components to zero on the
+finite initial segment. Conditional on the graphs, retain each
+point independently with probability $q_k(n)$, add independent
+Bernoulli variables with means $w_0(n)$, and include $B$.
+Let $Y$ be the resulting multiplicities and $A$ their support.
+For each copy in each block write $W_i=q_kP_i$, $w_i=q_k/p_k$,
+$v_i=q_k^2/p_k$ on its block. The conditional mean and full mean are
+\[
+ Z=B+w_0+\sum_i W_i,\qquad
+ T=B+w_0+\sum_i w_i=f+(B-b)+O_{\rm fin}(1),
+\]
+where $O_{\rm fin}(1)$ denotes a sequence supported on a fixed
+finite set. These sequences have mass $O_c(\sqrt X)$ and energy
+$O_c(X)$ on every prefix, uniformly in the graphs, with $m$ fixed
+as specified below. Indeed each graph has energy at most $4p_k^2$,
+and $\cE(f)=O_c(X)$ since $f*f$ is bounded. Apply Minkowski
+and geometric summation. The same argument applies to intermediate
+replacements.
+
+The prefix discrepancy of $Z-T$ is $O_c(\log(2X))$ by the one-point
+row property and bounded variation. Conditional exponential
+concentration for independent trials gives
+$\sum_{n\le X}(Y-Z)(n)=O_c(X^{1/4}\log(2X))$ almost surely.
+Indeed the exponential moment of the centered sum at $|s|\le1$
+is at most $\exp(O_c(s^2\sqrt X))$, which gives summable tails
+at this threshold. The expected number of pairwise coincidences
+between distinct components is $O_c(\log(2X))$, by independence,
+the bound $O_c(1/\sqrt n)$ on random marginals and partial summation
+against $B$. The same holds for the unthinned graphs, including
+their coincidences with $B$. By Markov's inequality on dyadic
+prefixes these counts are almost surely $O_c(\log^3(2X))$.
+This proves the counting estimate in \eqref{reg} for the support.
+Rescaling the counting measure by $X^{-1/2}$ on $[0,1]$ gives
+the weak limit $c\,dx/\sqrt{x}$. Integrating its square product over
+$x+y<1$ gives $\pi c^2$ since the boundary has measure zero.
+Partial summation gives the Abel mean.
+
+\subsection*{The energy identity}
+We claim, almost surely along $X=\lfloor\lambda^j\rfloor$ for
+each fixed $\lambda>1$, that
+\begin{equation}\label{master}
+ \cE_X(Y)=\cE_X(T)+2D_X(T,T)-2D_X(B,B)
+                -m\sum_k G_X(q_k)+o_c(X).
+\end{equation}
+First apply Lemma~\ref{round} conditional on the graphs, and
+use Borel--Cantelli. With $U=B+\sum_i W_i^2$ one has
+\[
+ \|Z^2-U\|_1=O_c(\log^3(2X)),\qquad
+ \|Z^2+s-Z\|_1=O_c(\log^3(2X))
+\]
+almost surely, by the coincidence estimates and the bounds
+$\sum w_0^2+\sum w_0(B+\sum_i P_i)=O_c(\log(2X))$.
+Consequently the rounding correction is
+$2D_X(Z,Z)-2D_X(U,U)+o_c(X)$.
+By prefix discrepancy $D_X(Z,Z)=D_X(T,T)+o_c(X)$.
+
+Replace the $W_i$ in $Z$ by $w_i$ successively. At an individual
+step write $C$ for the remaining sequence excluding the current
+term, and $U_-$ for $B$ plus the squared $W_j$ still random,
+excluding $i$. Then $\|C^2-U_-\|_1=O_c(\log^3(2X))$, since the
+already replaced means have size $O_c(1/\sqrt n)$ in total.
+The discrepancy of $W_i^2-v_i$ on prefixes is bounded.
+Thus the two positive terms in \eqref{replaceeq} equal
+\[
+ 2D_X(U_-+W_i^2,U_-+W_i^2)-2D_X(U_-,U_-)+o_c(X).
+\]
+For a fixed $\epsilon>0$ carry out these steps first for
+$p_k\ge\epsilon\sqrt X$. There are only $O_{\epsilon,c}(1)$
+such terms meeting the prefix. Their exceptional probabilities
+are summable on the geometric sequence, by conditioning separately
+at each step. The corrections telescope. All smaller terms together
+have mass $O_c(\epsilon\sqrt X)$ and fourth norm
+$O_c(\sqrt\epsilon\,X^{1/4})$, for the actual graphs and their means.
+By Hölder's inequality on mixed convolutions their replacement costs
+$O_c(\sqrt\epsilon\,X)$ in energy. In detail,
+$\|f_1*f_2\|_2\le\|\widehat f_1\|_4\|\widehat f_2\|_4$,
+and each term of the difference contains a small factor.
+Their omitted $D_X$ corrections cost $O_c(\epsilon X)$ and their
+savings are $O_c(\epsilon^2 X)$ since $G_X(q_k)\le O(Q_k)$.
+Letting $\epsilon\downarrow0$ through a countable sequence gives
+\eqref{master}.
+
+\subsection*{Cost of coverage}
+Put $R=T-f$. Then $\cE(R)^{1/4}\le 3D X^{1/4}+O_c(1)$ by
+Lemma~\ref{base}. Here $\cE(b)\le16D^4 X$ follows by bounding
+$b*b$ by $4D^2$ (split the convolution at its midpoint) and
+$\|b\|_1$ by $2D\sqrt X$. The prefix discrepancy of $R$ is
+$O_c(\log(2X))$, so $D_X(T,T)=\mu X+o_c(X)$ and
+$D_X(R,R)=o_c(X)$. Also $\|f*R\|_2=o_c(\sqrt X)$.
+Indeed the part $n<\epsilon X$ of $f$ contributes
+$O_c(\epsilon^{1/4}\sqrt X)$ by the fourth norm bound, while
+the other part gives pointwise $O_{\epsilon,c}(X^{-1/2}\log(2X))$
+by partial summation. As $(f*f)(n)\to\pi c^2$ before truncation,
+by the integrable Riemann sum for $1/\sqrt{x(1-x)}$, we obtain
+\[
+ \cE_X(T)=\mu^2 X+\cE_X(R)+o_c(X).
+\]
+In particular, since $r_A\le Y*Y$, almost surely
+\begin{equation}\label{cost}
+ \sum_{n<X}r_A(n)^2\le
+ (\mu^2+2\mu+(3D)^4)X-m\sum_k G_X(q_k)+o_c(X).
+\end{equation}
+This holds for all $X$. First intersect the probability-one events
+for $\lambda=1+1/l$, $l=1,2,\ldots$. Round $X$ up to the next grid
+point, using monotonicity of both the left side and the savings,
+then let $l\to\infty$.
+
+\section{Simultaneous control of individual peaks}
+
+The covering graphs were chosen with no opposite coefficients to
+avoid a large exceptional sum within each scale. We next bound
+all interactions between different scales or independent copies.
+
+\begin{lemma}\label{rich}
+Let $\mathcal C\subset\F_p^2$ have at most $Kp$ points and
+$R=\lceil2\sqrt{Kp}\rceil$. The number of leading coefficients
+$a$ for which some graph $y=ax^2+bx+c'$ contains at least $R$
+points of $\mathcal C$ is at most $2Kp/R$.
+\end{lemma}
+\begin{proof}
+Choose one graph for each such coefficient and $R$ incidences on
+each. Distinct graphs intersect in at most two points. If there
+are $s$ graphs, Cauchy--Schwarz on the point multiplicities gives
+$(sR)^2\le Kp(sR+2s(s-1))$. Use $R^2\ge4Kp$.
+\end{proof}
+
+First include all unthinned graph points and the covering set,
+calling their union $C_*$. Order the independent components by
+nondecreasing prime, breaking ties deterministically. One component
+is either an entire covering scale or one independent graph in a
+random block. Each component contains $O_c(1)$ graphs. Its points
+lie in $[\alpha p^2,\beta p^2]$ for absolute positive constants
+$\alpha,\beta$, after omitting finitely many initial components.
+The union of all earlier components has at most $Kp$ points for
+some fixed $K=K(c)$ by geometric summation, and lies in $[0,\beta p^2]$.
+
+Condition on the earlier components. Reduce their points modulo
+$p^2$ and take their two digits $(u,v)$ in $\F_p^2$ to obtain
+$\mathcal C$. Each digit pair has at most $1+\lfloor\beta\rfloor$
+preimages. For a new graph with start $N'$ and polynomial $f_*$,
+write $n-N'\equiv pU+V\bmod p^2$ in digits. If the old point
+and a new point sum to $n$, then for one of two carries
+\[
+                   v=V-f_*(U-u-\epsilon)\quad\text{in }\F_p .
+\]
+The leading coefficient on the right is the negative of the
+new leading coefficient. It is uniform on $\F_p^\times$ even
+conditional on all earlier components. Crucially, it is independent
+of the sum $n$ and the carry. Lemma~\ref{rich} therefore bounds
+the probability of a rich graph for \emph{any} sum or carry by
+$O_c(p^{-1/2})$ per new graph. A union bound suffices within
+one component, with no internal independence assumption.
+The probabilities are summable. Almost surely every sufficiently
+late component contributes $O_c(\sqrt p)$ cross representations
+at every sum, counting both orders.
+
+Within one component each pair of graphs has at most four
+representations per integer, by the two carries and the nonzero
+sum of their quadratic coefficients. Only $O_c(1)$ choices of
+the later component are possible for a fixed large $n$, since
+$\alpha p^2\le n\le2\beta p^2$. Thus $r_{C_*}(n)=O_c(n^{1/4})$.
+
+It remains to add the independent trials of means $w_0$.
+Conditional on all graphs, the cross count with $C_*$ in one
+order is a sum of independent indicators of mean in total at
+most $O_c(n^{1/4})$. Indeed $|C_*\cap[0,n]|\ll_c\sqrt n$ and
+the largest possible sum of that many distinct $c/\sqrt j$ is
+$O_c(n^{1/4})$. For the trials' self-sum, distinct unordered
+pairs off the diagonal are independent at a fixed sum and have
+total mean at most $(f*f)(n)=O_c(1)$. The elementary exponential
+moment bound gives a summable upper tail at a sufficiently large
+constant times $n^{1/4}$ in both cases. The diagonal costs at most
+one and thinning can only decrease counts. Borel--Cantelli proves
+the asserted bound simultaneously with \eqref{cost}.
+
+\section{Evaluating the savings}
+
+\subsection*{The unthinned profile}
+For $q_k=1$ on the block, write
+$T_0(x)=(1-|1-x|)_+$ and
+\[
+ H(y)=\frac23\int_0^y T_0(x)^2\,dx\quad(y>0),\qquad H(y)=0\quad(y\le0).
+\]
+Uniformly in $X$,
+\begin{equation}\label{tri}
+ G_X(1\text{ on block }k)=Q_k H((X-2N_k)/Q_k)+o(Q_k).
+\end{equation}
+Indeed put $n-2N_k=p_k U+V$, $0\le V<p_k$. In the convolution
+of the mean profile the low digit has $V+1$ choices for carry
+zero and $p_k-1-V$ for carry one. The high digit has
+$p_k T_0((n-2N_k)/Q_k)+O(1)$ choices for either carry.
+Thus the two carry fractions have sum of squares averaging to
+$2/3+O(1/p_k)$ over a full row. The last partial row costs $O(p_k)$.
+The factor $2/3$ is an average over rows, not a pointwise identity.
+
+Let $G^0_X$ be the sum on the left of \eqref{tri} over all blocks.
+Then
+\begin{equation}\label{prefix}
+                    \liminf G^0_X/X>3/20.
+\end{equation}
+Choose $k$ such that $2N_{k+1}\le X<2N_{k+2}$. The completed
+blocks contribute $(16/27+o(1))Q_k$ since $H(2)=4/9$ and
+$\sum_{i\le k}Q_i/Q_k\to4/3$. Put $y=(X-2N_{k+1})/Q_k$.
+The limiting ratio along any subsequence with $y\to z\in[0,8]$
+is
+\[
+ \frac{16/27+4H(z/4)}{8/3+z}.
+\]
+On $[0,4]$ the numerator is $16/27+z^3/72$. After subtracting
+$3/20$ times the denominator the minimum occurs at $z=\sqrt{18/5}$
+and is strictly positive. On $[4,8]$ the difference is concave,
+so its positive endpoint values suffice.
+
+\subsection*{Logarithmic periodization for Abel averages}
+For a continuous profile $g$ supported in $[2,8]$ and zero at
+its endpoints, consider the bounded sequence
+$\sum_k g(n/N_k)$. Its limiting Abel averages along subsequences
+are values of
+\[
+ \int_0^\infty e^{-x}\sum_{j\in\mathbb Z}
+              g(x/(\eta4^j))\,dx,\qquad 1\le\eta\le4.
+\]
+Indeed choose the first $k$ with $tN_k\ge1$ and pass to a
+subsequence where $tN_k\to\eta$. On each compact interval of
+$x=tn$ away from zero only finitely many relative indices appear.
+The endpoint tails are uniformly small by bounded overlap and
+exponential decay. This argument also applies to sequences with
+cumulative error $o(X)$, by partial summation.
+
+For $g\ge0$ the displayed integral is at least
+\begin{equation}\label{abel}
+ (1-\varepsilon_*)\frac1{\log4}\int_2^8 g(z)\,\frac{dz}{z},
+ \qquad
+ \varepsilon_*=\sum_{j\ne0}
+     \left|\Gamma(1+2\pi\mathrm i j/\log4)\right|<\frac{88}{10000}.
+\end{equation}
+To see this, periodize the density $e^u\exp(-e^u)$ of $\log x$
+with period $\log4$. Its Fourier coefficients are the displayed
+Gamma factors divided by $\log4$, up to conjugation. Absolute
+convergence and the bound follow from Euler's reflection formula
+$|\Gamma(1+\mathrm i v)|^2=\pi v/\sinh(\pi v)$.
+With $a=2\pi^2/\log4$, the ratio of successive positive-frequency
+moduli is at most $\sqrt{2e^{-a}}$. The verifier uses rational
+bounds for $a$ and a lower Taylor sum for $e^a$.
+
+For \eqref{tri} the profile is $g(z)=\frac23 T_0((z-2)/3)^2$
+on $[2,8]$. Its logarithmic mean is
+\[
+ \frac2{3\log4}\int_0^1(1-u)^2
+ \left(\frac1{5/3-u}+\frac1{5/3+u}\right)\,du .
+\]
+Expanding the denominators and keeping ten nonnegative even
+terms gives, after the loss in \eqref{abel},
+\begin{equation}\label{abeltri}
+ \liminf_{t\downarrow0}(1-e^{-t})\sum_{n\ge0}
+      (G^0_{n+1}-G^0_n)e^{-tn}>99/500 .
+\end{equation}
+
+\subsection*{The smooth profile at mean $\pi/3$}
+Take $D=0$, $m=1$, $c=1/\sqrt3$. The weight $q_k(n)$ differs
+uniformly by $o(1)$ from $cp_k/\sqrt n$ on its block, since
+$N_k/Q_k\to1/3$. The corresponding mean self-convolution at
+$n=zN_k$ has limiting profile $\mu F(z)$, where
+\[
+ F(z)=\frac1\pi\int_{\substack{1/z\le u\le4/z\\
+                  1/z\le1-u\le4/z}}\frac{du}{\sqrt{u(1-u)}}
+ =\frac2\pi\arcsin\!\left(\min(1-2/z,8/z-1)\right)
+ \qquad (2\le z\le8).
+\]
+Extend $F$ by zero. The carry split again gives the savings
+profile $g=\frac23\mu^2 F^2$ up to cumulative error $o(X)$.
+More explicitly, for each possible high digit of the first summand,
+changing its low digit changes the rescaled weight $q_k$ by
+$O(1/p_k)$, and switching carry changes the second high digit by
+at most one, losing at most two boundary rows. Thus both carries
+use the same Riemann sum up to $o(1)$, multiplied respectively by
+$(V+1)/p_k$ and $(p_k-1-V)/p_k$. Squaring and summing over complete
+rows proves the assertion, with uniform continuity handling endpoints.
+In particular $q_k\ge1/2-o(1)$, so \eqref{prefix} gives a strictly
+positive prefix saving as well.
+
+Splitting at $z=5$ gives
+\[
+ \frac1{\log4}\int_2^8 F(z)^2\,\frac{dz}{z}
+    =\frac8{\pi^2\log4}\int_0^{3/5}
+                        \frac{(\arcsin u)^2}{1-u^2}\,du .
+\]
+The first ten terms of the positive series for $\arcsin u$ and
+$1/(1-u^2)$ give a lower bound. The verifier checks that this
+bound multiplied by $(1-88/10000)\cdot 2\pi/9$ exceeds $41/1000$.
+
+\begin{proof}[Conclusion of Theorems~\ref{main} and~\ref{all}]
+Apply partial summation to \eqref{cost} for the Abel statements.
+At mean $\pi/3$ the preceding estimate proves the claim.
+For $D=0$, $m=1$, $c=2/\sqrt\pi$ we have $q_k\ge\sqrt{3/\pi}-o(1)$
+uniformly. Savings are homogeneous of degree four and monotone in
+nonnegative weights. Thus \eqref{prefix} and \eqref{abeltri} give
+deficits in the variance divided by four greater than
+$9(3/20)/(4\pi^2)>0.034$ and $9(99/500)/(4\pi^2)>0.045$,
+respectively. This proves Theorem~\ref{all}.
+
+For the basis take $m=\lfloor(c-D)/2\rfloor$. Eventually all the
+$q_k$ are one. Each copy saves at least $3/20$ on prefixes and
+at least $99/500$ in the Abel limit. For $c\ge10^{28}$,
+$3m/20-(3D)^4\ge c/20$. The support contains $B$. Adjoining a
+fixed initial segment ensures coverage from two onwards and adds
+only $O_c(1)$ representations at each of $O_c(\sqrt X)$ sites
+up to $X$. The peak bound makes the second moment change
+$O_c(X^{3/4})$ before normalization. This proves Theorem~\ref{main}.
+\end{proof}
+
+\section*{Verification}
+Run \texttt{python -B verify\_prefix\_barrier.py} with Python 3.10
+or later. It uses integer and rational arithmetic for the constants
+and exhausts small graph and carry identities. The asymptotic
+estimates, standard prime number theorem and Fourier arguments
+are outside the scope of these finite checks.
+\end{document}
+

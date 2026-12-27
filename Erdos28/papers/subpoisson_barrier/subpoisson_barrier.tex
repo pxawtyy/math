@@ -1,0 +1,540 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title[Sub-Poissonian Complete Bases and the Second-Moment Barrier]{%
+Sub-Poissonian Complete Asymptotic Bases in $\N$\\
+and the Universal Second-Moment Barrier for Erd\H{o}s--Tur\'an}
+
+\date{December 27, 2026}
+
+\begin{document}
+
+\begin{abstract}
+For a subset $A \subseteq \N = \{0,1,2,\dots\}$, let $r_A(n) := \#\{(a,b) \in A^2 : a+b = n\}$ be its ordered representation function, $F_A(z) := \sum_{a \in A} z^a$, and for $r \in (0,1)$ let
+\[
+\mu_A(r) := (1-r^2)\sum_{n=0}^{\infty} r_A(n)\,r^{2n} = (1-r^2)F_A(r^2)^2,
+\qquad
+M_{2,A}(r) := (1-r^2)\sum_{n=0}^{\infty} r_A(n)^2\,r^{2n}.
+\]
+Recent positive-semidefinite variance lower bounds show that every asymptotic basis $A$ of order~$2$ satisfies $\limsup_{r\to 1^-} (M_{2,A}(r)-\mu_A(r)^2)/\mu_A(r) \ge c$ with $c > 8 - 4\sqrt{3} \approx 1.0718$, yielding $\limsup r_A(n) \ge 8$; excluding the next ceiling $r_A(n) \le 9$ (i.e.\ proving $\limsup r_A(n) \ge 10$) via global second-moment bounds alone would require pushing $c$ to~$2$.
+
+We prove that this threshold is unattainable even on the class of complete asymptotic bases of~$\N$. First, using thinned multiscale random parabolas in $\F_{p_k}^2$ embedded in disjoint dyadic-type prime-square blocks, we construct a subset $S \subseteq \N$ with regular counting function $|S \cap [0,x]| = \frac{2}{\sqrt{3}}\sqrt{x} + O(x^{1/4}\log x)$, constant limiting Abel mean $\lim_{r\to 1^-}\mu_S(r) = \pi/3$, and certified variance-to-mean ratio
+\[
+\limsup_{r\to 1^-} \frac{M_{2,S}(r) - \mu_S(r)^2}{\mu_S(r)} \le 1.9595 < 2.
+\]
+Concentration across all radii $r \to 1^-$ is established unconditionally via Weil's Kloosterman bound, a degree-$4$ Schwarz--Zippel bound on carry-split products, and the full $2$-dimensional translation invariance of the parabola ensemble. Second, by combining $m$ independent copies of~$S$ with a density-smoothed bounded-mean-square basis of Ruzsa, we obtain a \emph{complete asymptotic basis} $A \subseteq \N$ ($r_A(n) \ge 1$ for all $n \ge n_0$) with regular counting function $|A \cap [0,x]| = c_A\sqrt{x} + O(x^{3/8}\log x)$ satisfying
+\[
+\limsup_{r\to 1^-} \frac{M_{2,A}(r) - \mu_A(r)^2}{\mu_A(r)} < 2.
+\]
+Hence no global inequality relating $M_{2,A}(r)$ and $\mu_A(r)$---whether positive-semidefinite or not, and even incorporating sum-difference coupling and the full basis hypothesis $r_A(n) \ge 1$---can exclude $r_A \le 9$. Finally, we record the sharp rational moment-polytope consequences of $\mathrm{Var}(r_A)/\mu_A \ge c$ under $r_A \le 9$, showing in particular that $r_A(n)=2$ must occupy at least $18.58\%$ of $\N$ (and $18.85\%$ under $c=1.0935$), while bimodal $\{2,8\}$ matches the first three moments of $2\,\mathrm{Pois}(2)$ and separates only at the fourth moment ($86$ vs.\ $94$). All symbolic identities, finite-field checks, and $65$-digit interval bounds are certified without floating-point arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:sb_intro}
+
+Let $\N = \{0,1,2,\dots\}$. A set $A \subseteq \N$ is an \emph{asymptotic basis of order~$2$} if its ordered representation function
+\[
+r_A(n) := \#\{(a,b) \in A^2 : a+b = n\}
+\]
+satisfies $r_A(n) \ge 1$ for all sufficiently large $n \ge n_0$. The celebrated conjecture of Erd\H{o}s and Tur\'an~\cite{ErdosTuran1941} asserts that $\limsup_{n\to\infty} r_A(n) = \infty$ for every such basis.
+
+The strongest unconditional lower bounds on $\limsup r_A(n)$ proceed through Abel-weighted second moments of $F_A(z) := \sum_{a\in A} z^a$ on the unit disk. For $r \in (0,1)$, define the Abel mean and second moment
+\begin{equation}\label{eq:sb_abel_defs}
+\mu_A(r) := (1-r^2)\sum_{n=0}^{\infty} r_A(n)\,r^{2n} = (1-r^2)F_A(r^2)^2,
+\qquad
+M_{2,A}(r) := (1-r^2)\sum_{n=0}^{\infty} r_A(n)^2\,r^{2n},
+\end{equation}
+so that the Abel variance equals $(1-r^2)\sum_{n=0}^{\infty}(r_A(n)-\mu_A(r))^2 r^{2n} = M_{2,A}(r)-\mu_A(r)^2$. (Some authors use $\widetilde{\mu}_A(r) := (1-r)F_A(r)^2$; whenever $|A\cap[0,x]| = c_A\sqrt{x} + O(x^{1/2-\eta})$ for some $\eta > 0$, Abelian summation yields $\lim_{r\to 1^-}\mu_A(r) = \lim_{r\to 1^-}\widetilde{\mu}_A(r) = \frac{\pi}{4}c_A^2$, so all our results apply identically under both conventions.)
+
+Observe that $r_A(n)$ is even whenever $n \notin 2A = \{2a : a \in A\}$, and $2A$ has zero Abel density whenever $\limsup \mu_A(r) < \infty$. If $1 \le r_A(n) \le 2K+1$ for all $n \ge n_0$, then outside $2A$ we have $r_A(n) \in \{2,4,\dots,2K\}$, whence $(r_A-2)(r_A-2K) \le 0$ implies
+\[
+\frac{M_{2,A}(r)-\mu_A(r)^2}{\mu_A(r)} \le 2K + 2 - \mu_A(r) - \frac{4K}{\mu_A(r)} + o(1) \le 2(\sqrt{K}-1)^2 + o(1).
+\]
+For $K=3$ ($r_A \le 7$), the threshold is $2(\sqrt{3}-1)^2 = 8 - 4\sqrt{3} \approx 1.071797$; proving $\limsup (M_{2,A}-\mu_A^2)/\mu_A \ge c$ with $c > 8 - 4\sqrt{3}$ (such as $c = 17401/16000 = 1.0875625$ via hyperbolic involution PSD kernels, or $c = 1.0935$ via degree-$14$ sum-difference certificates) immediately implies $\limsup r_A(n) \ge 8$, sharpening earlier bounds of Grekos--Haddad--Helou--Pihko~\cite{Grekos2003} and Borwein--Choi--Chu~\cite{BorweinChoiChu2006}. For the next ceiling $K=4$ ($r_A \le 9$, i.e.\ proving $\limsup r_A(n) \ge 10$), the variance threshold rises to
+\[
+2(\sqrt{4}-1)^2 = 2.
+\]
+For an independent Bernoulli random subset $R \subseteq \N$ with $\Prob(n \in R) = c/\sqrt{n}$, one has $r_R(n) \approx 2\,\mathrm{Pois}(\mu/2)$ and hence $\lim_{r\to 1^-}(M_{2,R}(r)-\mu_R(r)^2)/\mu_R(r) = 2$ almost surely; however, $R$ has a positive density $e^{-\mu/2}$ of uncovered integers ($r_R(n) = 0$) and does not settle whether complete asymptotic bases---or even regular $\{0,1\}$ sets---can lie strictly below~$2$.
+
+The purpose of this paper is to prove that the threshold~$2$ is strictly unattainable, even for complete asymptotic bases of~$\N$ with exact regular $\sqrt{x}$-density.
+
+\begin{theorem}[Smooth sub-Poissonian multiscale parabola set]\label{thm:sb_smooth_parabola}
+There exists a subset $S \subseteq \N$ with regular counting function
+\[
+|S \cap [0,x]| = \frac{2}{\sqrt{3}}\sqrt{x} + O\big(x^{1/4}\log x\big) \qquad (x \to \infty)
+\]
+and constant limiting Abel mean $\lim_{r\to 1^-}\mu_S(r) = \lim_{r\to 1^-}\widetilde{\mu}_S(r) = \frac{\pi}{3}$, such that
+\begin{equation}\label{eq:sb_parabola_bound}
+\limsup_{r\to 1^-} \frac{M_{2,S}(r) - \mu_S(r)^2}{\mu_S(r)} \le 1.9595 < 2.
+\end{equation}
+Moreover, the absolute per-copy variance deficit satisfies
+\begin{equation}\label{eq:sb_delta_copy}
+\Delta_{\mathrm{copy}} := 2\frac{\pi}{3} - \limsup_{r\to 1^-}\big(M_{2,S}(r) - \mu_S(r)^2\big) \ge 0.04244 > 0.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Sub-Poissonian complete asymptotic basis of $\N$]\label{thm:sb_complete_basis}
+There exists a complete asymptotic basis $A \subseteq \N$ of order~$2$ (i.e.\ $r_A(n) \ge 1$ for all $n \ge n_0$) with regular counting function $|A \cap [0,x]| = c_A\sqrt{x} + O(x^{3/8}\log x)$ and finite positive limiting Abel mean $\lim_{r\to 1^-}\mu_A(r) = \lim_{r\to 1^-}\widetilde{\mu}_A(r) = \mu_A \in (0,\infty)$, such that
+\begin{equation}\label{eq:sb_basis_bound}
+\limsup_{r\to 1^-} \frac{M_{2,A}(r) - \mu_A(r)^2}{\mu_A(r)} < 2.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Universal second-moment barrier for ceiling~$9$]\label{cor:sb_variance_barrier}
+No inequality of the form $\limsup_{r\to 1^-}(M_{2,A}(r)-\mu_A(r)^2)/\mu_A(r) \ge c$ valid for all complete asymptotic bases $A \subseteq \N$ of order~$2$ can hold with $c = 2$. In particular, no global second-moment method---regardless of polynomial degree, non-PSD structure, or sum-difference coupling---can unconditionally exclude $r_A(n) \le 9$.
+\end{corollary}
+
+In contrast, any global variance bound $c \in (8-4\sqrt{3}, 2)$ forces sharp rational lower bounds on the level-set densities of a hypothetical $r_A \le 9$ basis, pinpointing exact structural targets outside $L^2$.
+
+\begin{proposition}[Exact rational ceiling-$9$ moment polytope]\label{prop:sb_ceiling9_polytope}
+Let $A \subseteq \N$ be an asymptotic basis with $r_A(n) \le 9$ for all $n \ge n_0$, and let $p_j(r) := (1-r^2)\sum_{r_A(n)=j} r^{2n}$ for $j \in \{2,4,6,8\}$. Suppose that along a sequence $r_m \to 1^-$ we have $(M_{2,A}(r_m)-\mu_A(r_m)^2)/\mu_A(r_m) \ge c - o(1)$ with $c \in (8-4\sqrt{3}, 2)$. Then every limit point $(p_2,p_4,p_6,p_8)$ of $(p_2(r_m),p_4(r_m),p_6(r_m),p_8(r_m))$ satisfies the exact identity
+\begin{equation}\label{eq:sb_polytope_id}
+\frac{\Var(r)}{\mu} = 2 - \frac{(\mu - 4)^2}{\mu} - \frac{8(p_4 + p_6)}{\mu},
+\end{equation}
+together with the sharp optimal bounds
+\begin{equation}\label{eq:sb_polytope_bounds}
+p_2 \ge \frac{128 - (12-c)^2}{48}, \qquad
+p_8 \ge 1 - \frac{(8-c)^2}{48}, \qquad
+p_2 + p_8 \ge \frac{96 - (10-c)^2}{32}.
+\end{equation}
+Specifically:
+\begin{enumerate}
+\item For $c = \frac{17401}{16000} = 1.0875625$: $p_2 \ge \frac{2283189199}{12288000000} > 0.185806$, $p_8 \ge \frac{55861199}{12288000000} > \frac{1}{220}$, and $p_2+p_8 \ge \frac{4241525199}{8192000000} > 0.517764$.
+\item For $c = \frac{2187}{2000} = 1.0935$: $p_2 \ge \frac{36193031}{192000000} > 0.188505$, $p_8 \ge \frac{1201031}{192000000} > \frac{1}{160}$, and $p_2+p_8 \ge \frac{66697031}{128000000} > 0.521070$.
+\end{enumerate}
+Furthermore, the unique extremizer of $\Var(r)/\mu = 2$ on $\{2,4,6,8\}$, namely the bimodal law $p_2 = 2/3, p_8 = 1/3$ ($u = r/2 \in \{1,4\}$), matches the first three raw moments of $\mathrm{Pois}(2)$ identically, $(m_1,m_2,m_3) = (2,6,22)$, and separates only at the fourth moment ($86$ versus $94$).
+\end{proposition}
+
+\section{The Multiscale Random-Parabola Ensemble}\label{sec:sb_ensemble}
+
+We define an explicit prime-square block partition of $\N_{\ge 3}$. Set $N_1 := 3$. Inductively for $k \ge 1$, let
+\[
+p_k := \max\big\{p \text{ prime} : p \le \lfloor\sqrt{3 N_k}\rfloor\big\},
+\qquad M_k := p_k^2,
+\qquad N_{k+1} := N_k + M_k,
+\qquad I_k := [N_k, N_{k+1}) \cap \N.
+\]
+Since $N_1 = 3$ gives $p_1 = 3$, every $p_k$ is an odd prime satisfying $p_k^2 \le 3N_k$ strictly. By the Prime Number Theorem, $p_k = \sqrt{3N_k}(1+o(1))$, hence $M_k/N_k \to 3$ and $N_{k+1}/N_k \to 4$ as $k \to \infty$. Moreover, the self-sum intervals $I_k + I_k \subseteq [2N_k, 2N_{k+1})$ are \emph{pairwise disjoint} and partition $\N_{\ge 6}$.
+
+For each $k \ge 1$, draw $(a_k, b_k, c_k) \in \F_{p_k}^\times \times \F_{p_k}^2$ uniformly at random, independently across~$k$, and embed the finite-field parabola into $I_k$ via base-$p_k$ expansion:
+\[
+P_k := \Big\{N_k + p_k x + \big((a_k x^2 + b_k x + c_k) \bmod p_k\big) : 0 \le x < p_k\Big\} \subseteq I_k,
+\]
+where $u \bmod p_k$ denotes the unique representative in $\{0,1,\dots,p_k-1\}$. Because $p_k \le \sqrt{3N_k}$, for every $z \in I_k$ the thinning probability
+\[
+q_k(z) := \frac{p_k}{\sqrt{3z}} \in (0, 1]
+\]
+is strictly valid without truncation. Independently for each $z \in I_k$, draw $\xi_z \sim \mathrm{Bernoulli}(q_k(z))$ (independent of $(a_k,b_k,c_k)$ and across all $k, z$), set $S_k := \{z \in P_k : \xi_z = 1\}$, and define $S := \bigcup_{k=1}^{\infty} S_k$.
+
+For any $z \in I_k$, write $z - N_k = p_k x(z) + y(z)$ with $x(z), y(z) \in \{0,\dots,p_k-1\}$.
+
+\begin{lemma}[Exact combinatorial and spectral properties of $P_k$ and $S_k$]\label{lem:sb_parabola_props}
+Let $p = p_k$ be an odd prime, $M_k = p^2$, and $P_k, S_k \subseteq I_k$ as above.
+\begin{enumerate}
+\item[(a)] \emph{Exact smooth marginal:} For every $z \in I_k$, $\Prob(z \in P_k) = 1/p$ and $\Prob(z \in S_k) = (3z)^{-1/2}$.
+\item[(b)] \emph{Non-positive pairwise covariance:} For distinct $z_1, z_2 \in I_k$, $\Prob(z_1,z_2 \in P_k) = 0$ if $x(z_1) = x(z_2)$ and $1/p^2$ if $x(z_1) \neq x(z_2)$. Hence $\Cov(\ind_{z_1\in S}, \ind_{z_2\in S}) \le 0$ for all distinct $z_1, z_2 \in \N$.
+\item[(c)] \emph{Three-point excess:} For distinct $z_1,z_2,z_3 \in I_k$, $\Prob(z_1,z_2,z_3 \in P_k) = 0$ if two $x(z_i)$ coincide or the three points $(x(z_i),y(z_i)) \in \F_p^2$ are collinear, and equals $\frac{1}{p^2(p-1)}$ otherwise. Consequently,
+\[
+\Cov\big(\ind_{z_1,z_2 \in S_k},\,\ind_{z_3\in S_k}\big) \le \frac{1}{p^3(p-1)}.
+\]
+\item[(d)] \emph{Full $2$-dimensional translation invariance:} For any fixed $(s,t) \in \F_p^2$, the shift $(x,y) \mapsto (x+s, y+t)$ on $\F_p^2$ preserves the uniform distribution of $P_k$ via the bijection $(a,b,c) \mapsto (a, b-2as, as^2-bs+c+t)$ of Jacobian~$1$.
+\item[(e)] \emph{Exact $B_2[2]$ carry-split structure:} For every $n = 2N_k + pU + V \in [2N_k, 2N_{k+1})$ ($0 \le V < p$), write $r_{S_k,S_k}(n) = X_0(n) + X_1(n) + D(n)$, where $D(n) = \ind_{n \in 2S_k}$, $X_0(n)$ counts ordered off-diagonal pairs $(z_1,z_2) \in S_k^2$ with $z_1+z_2=n$ and $y(z_1)+y(z_2)=V$ (carry~$0$, $x(z_1)+x(z_2)=U$), and $X_1(n)$ counts those with $y(z_1)+y(z_2)=p+V$ (carry~$1$, $x(z_1)+x(z_2)=U-1$). Then $X_0(n), X_1(n) \in \{0,2\}$ always, the pairs contributing to $X_0(n)$ and $X_1(n)$ are vertex-disjoint, $r_{P_k,P_k}(n) \le 4$ for all $n \in \Z$, and $r_{P_k,P_k}(n) \le 3$ for all $n \in 2P_k$.
+\item[(f)] \emph{Flat $2$-dimensional Fourier spectrum:} Viewing $P_k \subseteq \F_p^2$, for every $(\xi,\eta) \in \F_p^2 \setminus \{(0,0)\}$ one has $\widehat{\ind_{P_k}}(\xi,0) = 0$ and $|\widehat{\ind_{P_k}}(\xi,\eta)| = \sqrt{p}$ whenever $\eta \neq 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a)--(c) follow immediately from Lagrange interpolation of degree~$\le 2$ over $\F_p$: fixing $1$, $2$, or $3$ points with distinct $x$-coordinates leaves $p(p-1)$, $p-1$, or $1$ (if non-collinear) quadratic polynomials $ax^2+bx+c$ with $a \in \F_p^\times$, out of $p^2(p-1)$ total; independent thinning multiplies joint probabilities by $\prod q_k(z_i)$. For~(d), $y' = a(x'-s)^2 + b(x'-s) + c + t = ax'^2 + (b-2as)x' + (as^2-bs+c+t)$ fixes $a$ and acts on $(b,c)$ with unit Jacobian.
+
+For~(e), in carry~$0$ the condition $x_1+x_2 = U$ and $y_1+y_2 \equiv V \pmod p$ reduces to $2ax_1^2 - 2aUx_1 + (aU^2+bU+2c-V) \equiv 0 \pmod p$. Since $2a \not\equiv 0 \pmod p$, this quadratic has at most two solutions in $\F_p$, which form a single unordered pair $\{x_1, U-x_1\}$ when distinct (giving $X_0(n) \in \{0,2\}$), or a double root $x_1 = x_2 = U/2$ (leaving zero off-diagonal carry-$0$ pairs, so $D(n)=1 \implies X_0(n)=0$ when $2y_0 < p$). The identical argument applies to carry~$1$ with $U-1$ in place of $U$ (so $D(n)=1 \implies X_1(n)=0$ when $2y_0 \ge p$). Hence $r_{P_k,P_k}(n) \le 4$ everywhere and $\le 3$ on $2P_k$. If a pair $\{z_1,z_2\}$ from carry~$0$ shared an element $z_1 = z_3$ with a pair $\{z_3,z_4\}$ from carry~$1$, then $z_2 = n - z_1 = n - z_3 = z_4$, contradicting $x(z_1)+x(z_2)=U \neq U-1 = x(z_3)+x(z_4)$.
+
+For~(f), $\widehat{\ind_{P_k}}(\xi,0) = \sum_{x\in\F_p} e_p(\xi x) = 0$ for $\xi \neq 0$, while for $\eta \neq 0$ the sum $\sum_{x\in\F_p} e_p(\eta a x^2 + (\xi+\eta b)x + \eta c)$ is a complete quadratic Gauss sum of modulus~$\sqrt{p}$.
+\end{proof}
+
+\section{Carry-Split Covariance and Certified Second-Moment Expectation}\label{sec:sb_expectation}
+
+Write $\mu_{k,k}(n) := \E[r_{S_k,S_k}(n)]$ and $\mu_{k,k'}(n) := \E[r_{S_k,S_{k'}}(n)]$. By Lemma~\ref{lem:sb_parabola_props}(e), outside $2S_k$ we have $X_0(n)^2 = 2X_0(n)$ and $X_1(n)^2 = 2X_1(n)$, so
+\begin{equation}\label{eq:sb_var_carry_split}
+\E\big[(X_0(n)+X_1(n))^2\big] = 2\,\E[X_0(n)+X_1(n)] + 2\,\E[X_0(n)X_1(n)].
+\end{equation}
+The following lemma shows that the two carry channels are asymptotically uncorrelated, locking in an exact saving factor of $\int_0^1 (u^2 + (1-u)^2)\,du = 2/3$.
+
+\begin{lemma}[Cubic carry-split independence]\label{lem:sb_carry_independence}
+For every $k \ge 1$ and every $n = 2N_k + p_k U + V \in [2N_k, 2N_{k+1})$ ($0 \le V < p_k$),
+\begin{equation}\label{eq:sb_x0x1_asymp}
+\E[X_0(n)X_1(n)] = \E[X_0(n)]\,\E[X_1(n)] + O\!\left(\frac{\log^2 p_k}{p_k}\right),
+\end{equation}
+with an absolute implied constant. Consequently, writing $\mu_{k,k}(n) = \E[r_{S_k,S_k}(n)]$,
+\begin{equation}\label{eq:sb_block_var_saving}
+\Var\big(r_{S_k,S_k}(n)\big) = 2\mu_{k,k}(n) - \left(\left(\frac{V}{p_k}\right)^2 + \left(1 - \frac{V}{p_k}\right)^2\right)\mu_{k,k}(n)^2 + O\!\left(\frac{\log^2 p_k}{p_k}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $p = p_k$. By Lemma~\ref{lem:sb_parabola_props}(e), any pair $\{z_1,z_2\}$ contributing to $X_0(n)$ ($x_1 < x_2$, $x_1+x_2=U$) and any pair $\{z_3,z_4\}$ contributing to $X_1(n)$ ($x_3 < x_4$, $x_3+x_4=U-1$) are vertex-disjoint. Hence, setting $\widetilde{q}(x) := q_k(N_k+px) = q_k(N_k+px+y) + O(p^{-1})$ and $w(x_1,x_3) := \widetilde{q}(x_1)\widetilde{q}(U-x_1)\widetilde{q}(x_3)\widetilde{q}(U-1-x_3) \in [0,1]$,
+\[
+\E[X_0(n)X_1(n)] = 4 \sum_{\substack{0 \le x_1 < U-x_1 < p \\ 0 \le x_3 < U-1-x_3 < p}} w(x_1,x_3)\,\Prob_{a,b,c}\big(y_1+y_2 = V,\; y_3+y_4 = p+V\big) + O(p^{-1}).
+\]
+Fix admissible $(x_1, x_3)$ and write $x_2 = U-x_1$, $x_4 = U-1-x_3$. The modular system
+\[
+a(x_1^2 + x_2^2) + bU + 2c \equiv V \pmod p,
+\qquad
+a(x_3^2 + x_4^2) + b(U-1) + 2c \equiv V \pmod p
+\]
+has determinant $2 \not\equiv 0 \pmod p$ in $(b,c)$, so for each $a \in \F_p^\times$ it uniquely determines $(b,c) = (b(a), c(a))$. Introducing centered coordinates $s := 2x_1 - U$ and $t := 2x_3 - (U-1)$ (both nonzero in $\F_p$ since $x_1 < x_2$ and $x_3 < x_4$), direct algebra over $\Q$ (certified in \texttt{[B1]}) gives
+\[
+y_1(a) \equiv \alpha_1(s,t)\,a + \frac{V}{2} \pmod p, \qquad
+y_3(a) \equiv \alpha_3(s,t)\,a + \frac{V}{2} \pmod p,
+\]
+where
+\[
+\alpha_1(s,t) = -\frac{s(s^2 - t^2 - 1)}{4}, \qquad
+\alpha_3(s,t) = -\frac{t(s^2 - t^2 + 1)}{4}.
+\]
+Under the modular congruences, $y_1+y_2 = V$ holds iff $y_1(a) \in [0,V]$ and $y_3+y_4 = p+V$ holds iff $y_3(a) \in (V, p-1]$. Expanding $\ind_{[0,V]}(y) = \frac{V+1}{p} + \sum_{\xi=1}^{p-1} c_0(\xi)e_p(\xi y)$ and $\ind_{(V,p-1]}(y) = \frac{p-1-V}{p} + \sum_{\eta=1}^{p-1} c_1(\eta)e_p(\eta y)$ with $\sum |c_0(\xi)|, \sum |c_1(\eta)| = O(\log p)$, we average over $a \in \F_p^\times$:
+\[
+\frac{1}{p-1}\sum_{a\in\F_p^\times} e_p\big((\xi\alpha_1 + \eta\alpha_3)a\big) = \begin{cases} 1, & \xi\alpha_1(s,t) + \eta\alpha_3(s,t) \equiv 0 \pmod p, \\ -\frac{1}{p-1}, & \text{otherwise.} \end{cases}
+\]
+For every fixed $(\xi,\eta) \in \F_p^2 \setminus \{(0,0)\}$ and every fixed $t \in \F_p^\times$, the polynomial
+\[
+4(\xi\alpha_1 + \eta\alpha_3) = -\xi s^3 - \eta t s^2 + \xi(t^2+1)s + \eta t(t^2-1) \in \F_p[s]
+\]
+is non-identically-zero of degree~$3$ if $\xi \neq 0$ (leading term $-\xi s^3$) and of degree~$2$ if $\xi = 0, \eta \neq 0$ (leading term $-\eta t s^2$). By Lagrange's theorem, it has at most $3$ roots $s \in \F_p$ for each $t$, hence at most $3p$ solutions $(x_1, x_3)$ altogether. Summing over $(\xi,\eta) \neq (0,0)$ against $|w(x_1,x_3)| \le 1$ and dividing by $p^2$ yields an error bounded by $O(p^{-1}\log^2 p)$, proving~\eqref{eq:sb_x0x1_asymp}.
+
+Finally, $\E[X_0(n)] = \frac{V+1}{p}\mu_{k,k}(n) + O(p^{-1})$ and $\E[X_1(n)] = \frac{p-1-V}{p}\mu_{k,k}(n) + O(p^{-1})$. Substituting~\eqref{eq:sb_x0x1_asymp} into~\eqref{eq:sb_var_carry_split} and subtracting $\mu_{k,k}(n)^2 = (\E[X_0]+\E[X_1])^2 + O(p^{-1})$ yields~\eqref{eq:sb_block_var_saving}.
+\end{proof}
+
+\begin{proposition}[Certified Abel second-moment expectation]\label{prop:sb_abel_saving}
+For the multiscale random-parabola set $S = \bigcup_{k\ge 1} S_k$, we have $\lim_{r\to 1^-}\E[\mu_S(r)] = \mu_S := \pi/3$ and
+\begin{equation}\label{eq:sb_exp_ub}
+\limsup_{r\to 1^-} \frac{\E[M_{2,S}(r)] - \mu_S^2}{\mu_S} \le 1.9595 < 2,
+\qquad
+\liminf_{r\to 1^-}\Big(2\mu_S - \big(\E[M_{2,S}(r)] - \mu_S^2\big)\Big) \ge 0.04244.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Because $\Prob(z \in S) = (3z)^{-1/2}$ for every $z \ge 3$ and pairs in distinct blocks are independent (while pairs in the same block satisfy Lemma~\ref{lem:sb_parabola_props}(b)), we have for every $n \ge 6$:
+\[
+\E[r_S(n)] = \sum_{a=3}^{n-3} \frac{1}{3\sqrt{a(n-a)}} + O(n^{-1/2}) = \frac{\pi}{3} + O(n^{-1/2}).
+\]
+Decompose $r_S(n) = \sum_k r_{S_k,S_k}(n) + 2\sum_{k<k'} r_{S_k,S_{k'}}(n)$. By independence of distinct blocks and Lemma~\ref{lem:sb_parabola_props}(b):
+\begin{itemize}
+\item For $k < k'$, conditioning on $S_k$ gives $\Var(r_{S_k,S_{k'}}(n) \mid S_k) \le \E[r_{S_k,S_{k'}}(n) \mid S_k]$ and $\Var(\E[r_{S_k,S_{k'}}(n) \mid S_k]) \le \sum_{a\in I_k} (3a)^{-1/2}(3(n-a))^{-1} = O(n^{-1/2})$, so $\Var(2r_{S_k,S_{k'}}(n)) \le 2\cdot 2\mu_{k,k'}(n) + O(n^{-1/2})$.
+\item For distinct pairs $\{k,k'\} \neq \{k,k''\}$ sharing $k$, conditioning on $S_k$ yields covariance $O(\sum_{a\in I_k} a^{-1/2}(n-a)^{-1}) = O(n^{-1/2})$.
+\item For the three-point covariance $\Cov(r_{S_k,S_k}(n), 2r_{S_k,S_{k'}}(n))$ ($k' \neq k$), conditioning on $S_{k'}$ and applying Lemma~\ref{lem:sb_parabola_props}(c) gives
+\[
+\sum_{b\in I_{k'}} \frac{1}{\sqrt{3b}}\,\Cov\big(r_{S_k,S_k}(n),\,\ind_{n-b\in S_k}\big)
+\le O(p_k)\cdot\left(\frac{2}{p_k^2} + p_k^2\cdot \frac{1}{p_k^3(p_k-1)}\right) = O(p_k^{-1}) = O(n^{-1/2}).
+\]
+\end{itemize}
+Combining these bounds with Lemma~\ref{lem:sb_carry_independence} and summing over $n$ with Abel weight $(1-r^2)r^{2n}$ (noting that as $n$ traverses each block $I_k+I_k = [2N_k, 2N_{k+1})$, the residue $V = (n-2N_k) \bmod p_k$ cycles uniformly over $\{0,\dots,p_k-1\}$ on scale $p_k = O(N_k^{1/2})$, averaging $(V/p_k)^2 + (1-V/p_k)^2$ to $\frac{2}{3} + O(p_k^{-1})$ while $r^{2n}$ varies by $O(p_k(1-r^2))$), we obtain
+\[
+\E[M_{2,S}(r)] - \mu_S^2 \le 2\mu_S - \frac{2}{3}(1-r^2)\sum_{k=1}^{\infty}\sum_{n\in I_k+I_k} \mu_{k,k}(n)^2 r^{2n} + o(1).
+\]
+Since $N_{k+1}/N_k \to 4$, for $n = u N_k$ with $u \in [2,8)$ we have $\mu_{k,k}(n)/\mu_S = \operatorname{frac}(u) + o(1)$, where
+\[
+\operatorname{frac}(u) := \frac{1}{\pi}\int_{\max(1/u, 1-4/u)}^{\min(4/u, 1-1/u)} \frac{dt}{\sqrt{t(1-t)}}
+= \begin{cases}
+1 - \frac{4}{\pi}\arcsin(u^{-1/2}), & 2 \le u \le 5, \\
+\frac{4}{\pi}\arcsin(2u^{-1/2}) - 1, & 5 \le u \le 8.
+\end{cases}
+\]
+Setting $2\log(1/r) = t_0^{-1} 4^{-m}$ with $t_0 \in [1,4)$ and passing to the Riemann integral gives
+\[
+\liminf_{r\to 1^-} (1-r^2)\sum_{k=1}^{\infty}\sum_{n\in I_k+I_k} \left(\frac{\mu_{k,k}(n)}{\mu_S}\right)^2 r^{2n}
+= \inf_{t_0 \in [1,4)} \int_2^8 \frac{\operatorname{frac}(u)^2}{u}\,K(t_0 u)\,du =: S_{\min},
+\]
+where $K(y) := \sum_{j\in\Z} y 4^j e^{-y 4^j}$ is log-$4$-periodic. Rigorous two-sided $65$-digit interval evaluation in \texttt{[B4]} ($N_\phi = 64$, $N_u = 240$, $M_{\mathrm{tab}} = 512$, explicit tail bounds for $j \notin [-25,8]$) certifies
+\[
+0.05805281 < S_{\min} \le S_{\max} < 0.06057834.
+\]
+Hence $2 - \frac{2}{3}\mu_S S_{\min} < 1.959472 < 1.9595$ and $\frac{2}{3}\mu_S^2 S_{\min} > 0.0424413 > 0.04244$.
+\end{proof}
+
+\begin{remark}[Singer--Sidon comparison]\label{rem:sb_singer_comparison}
+If one replaces the $B_2[2]$ parabola block $P_k$ by a randomly shifted Singer difference set in $\Z/(q_k^2+q_k+1)\Z$ (which is $B_2[1]$ in~$\Z$), the carry factor $2/3$ rises to~$1$, improving the smooth expectation bound from $1.9595$ to $2 - \mu_S S_{\min} < 1.9393$ (certified in \texttt{[B4]}). However, the random-parabola ensemble enjoys $3$-parameter affine randomness $(a_k,b_k,c_k)$, which yields unconditional Kloosterman concentration against \emph{every} fixed bounded-mean-square set $B_0$ in Section~\ref{sec:sb_concentration} without requiring any extra Fourier hypothesis on~$B_0$.
+\end{remark}
+
+\section{Unconditional Concentration via Kloosterman Sums, Schwarz--Zippel, and 2D Translation Invariance}\label{sec:sb_concentration}
+
+To pass from expectation bounds at fixed~$r$ to an almost-sure $\limsup_{r\to 1^-}$ bound valid for \emph{all} $r \to 1^-$ simultaneously, we prove summable variance decay for every quadratic component of $M_{2,\widetilde{r}}(r)$.
+
+\begin{lemma}[Kloosterman cross-energy concentration]\label{lem:sb_kloosterman_conc}
+Let $p = p_k$, $M_k = p^2$, $S_k \subseteq P_k \subseteq I_k$, and let $B_0 \subseteq \N$ be any deterministic set satisfying $|B_0 \cap [0, x]| = O(\sqrt{x})$ and $E_2(B_0 \cap [0, N]) := \sum_n r_{B_0 \cap [0,N]}(n)^2 = O(N)$ for all $N \ge 1$. For any $r \in (0,1)$, set
+\[
+Q_k := \sum_{n=0}^{\infty} r_{S_k, B_0}(n)^2\,r^{2n}.
+\]
+Then
+\begin{equation}\label{eq:sb_kloosterman_var}
+\Var(Q_k) = O\Big(r^{4N_k}\,p^{7/2}\log^4 p\Big) = O\Big(r^{4N_k}\,M_k^{7/4}\log^4 M_k\Big),
+\end{equation}
+with implied constant depending only on the $O(\cdot)$ constants of $B_0$.
+\end{lemma}
+
+\begin{proof}
+By the law of total variance, $\Var(Q_k) = \E_{a,b,c}[\Var_\xi(Q_k \mid P_k)] + \Var_{a,b,c}(\E_\xi[Q_k \mid P_k])$. For the first term, conditioned on $P_k$, $Q_k = \sum_{z_1,z_2\in P_k}\sum_{b_1,b_2\in B_0} \ind_{z_1+b_1=z_2+b_2}\,r^{2(z_1+b_1)}\xi_{z_1}\xi_{z_2}$ is a quadratic polynomial in the $p$ independent Bernoulli variables $\{\xi_z : z \in P_k\}$. Two pairs $(z_1,z_2)$ and $(z_3,z_4)$ have nonzero covariance only if they share a vertex $z \in P_k$, which fixes $z_1$ ($p$ choices), $b_1 \in B_0$ ($O(p)$ choices), and $b_2, b_3, b_4 \in B_0$ with $z_2 = z_1+b_1-b_2 \in P_k$; since $P_k$ has $O(1)$ points per residue and $E_2(B_0 \cap [0, 3N_k]) = O(p^2)$, the conditional variance contributes at most $O(r^{4N_k} p^3)$.
+
+For the main term $\widetilde{Q}_k := \E_\xi[Q_k \mid P_k]$, we have
+\[
+\widetilde{Q}_k = \sum_{b_1, b_2 \in B_0} \sum_{\substack{z_1, z_2 \in I_k \\ z_1 - z_2 = b_2 - b_1}} w_{b_1,b_2}(z_1)\,\ind_{z_1,z_2 \in P_k},
+\]
+where $w_{b_1,b_2}(z_1) := q_k(z_1) q_k(z_1+b_1-b_2) r^{2(z_1+b_1)}$ for $b_1 \neq b_2$ (the diagonal $b_1 = b_2$ is a linear sum over $P_k$, whose variance is $O(r^{4N_k} p^3)$ by Lemma~\ref{lem:sb_parabola_props}(b)). Restricting $b_1, b_2 \in B_0 \cap [0, 3N_k]$ (tail $b_i > 3N_k$ is exponentially damped by $r^{2b_i}$ and handled identically on dyadic shells), each nonzero integer difference $d = b_2 - b_1$ decomposes into at most two vector steps $(\Delta x, \Delta y) \in \F_p^2$ corresponding to the two possible carries in $z_1 - z_2 = d$. Terms with $\Delta x \equiv 0 \pmod p$ vanish identically since $P_k$ is a graph over $x \in \F_p$.
+
+Fix two pairs $(b_1,b_2)$ and $(b_3,b_4)$ with vector steps $d_1 = (\Delta x_1, \Delta y_1)$ and $d_2 = (\Delta x_2, \Delta y_2)$ satisfying $\Delta x_1, \Delta x_2 \not\equiv 0 \pmod p$, and set slopes $m_i := \Delta y_i / \Delta x_i \in \F_p$. For each $(a,b,c) \in \F_p^\times \times \F_p^2$, there is a \emph{unique} pair $(x_1, y_1) \in P_k$ with $(x_1+\Delta x_1, y_1+\Delta y_1) \in P_k$ mod~$p$, and a \emph{unique} $(x_3, y_3) \in P_k$ with $(x_3+\Delta x_2, y_3+\Delta y_2) \in P_k$ mod~$p$, given by
+\[
+x_1 \equiv \frac{m_1 - b}{2a} - \frac{\Delta x_1}{2}, \qquad
+x_3 \equiv \frac{m_2 - b}{2a} - \frac{\Delta x_2}{2}, \qquad
+y_j \equiv a x_j^2 + b x_j + c \pmod p.
+\]
+Direct symbolic computation (certified in \texttt{[B1]}) shows that $(b, c)$ cancels identically from the differences $\delta_x := x_1 - x_3$ and $\delta_y := y_1 - y_3$:
+\begin{equation}\label{eq:sb_kloosterman_diff}
+\delta_x(a) \equiv \frac{m_1 - m_2}{2a} - \frac{\Delta x_1 - \Delta x_2}{2},
+\qquad
+\delta_y(a) \equiv \frac{m_1^2 - m_2^2}{4a} + \frac{\Delta y_2 - \Delta y_1}{2} + \frac{\Delta x_1^2 - \Delta x_2^2}{4}\,a \pmod p.
+\end{equation}
+For any $(\xi_1,\eta_1,\xi_3,\eta_3) \in \F_p^4 \setminus \{0\}$, averaging $e_p(\xi_1 x_1 + \eta_1 y_1 + \xi_3 x_3 + \eta_3 y_3)$ over uniform $(b,c) \in \F_p^2$ vanishes unless $\xi_1+\xi_3 \equiv 0$ and $\eta_1+\eta_3 \equiv 0$, in which case averaging over $a \in \F_p^\times$ yields (up to a unit-modulus phase) the Kloosterman sum
+\[
+\frac{1}{p-1}\sum_{a\in\F_p^\times} e_p\big(-\xi_3 \delta_x(a) - \eta_3 \delta_y(a)\big)
+= \frac{1}{p-1}\sum_{a\in\F_p^\times} e_p\big(\alpha a + \beta a^{-1}\big),
+\]
+where $\alpha = -\eta_3(\Delta x_1^2 - \Delta x_2^2)/4$ and $\beta = -\xi_3(m_1-m_2)/2 - \eta_3(m_1^2-m_2^2)/4$.
+
+\emph{Case 1 (Non-degenerate quadruples: $\Delta x_1^2 \not\equiv \Delta x_2^2$ and $m_1 \not\equiv m_2$).}
+Here $(\xi_3,\eta_3) \neq (0,0)$ implies $(\alpha,\beta) \neq (0,0)$, so Weil's Kloosterman bound~\cite{Weil1948} gives $|\frac{1}{p-1}\sum_{a\in\F_p^\times} e_p(\alpha a + \beta a^{-1})| \le \frac{2\sqrt{p}}{p-1}$. Since the carry indicators and smooth weights $w_{b_1,b_2}(z_1)$ have $2$-dimensional Fourier $\ell^1$ norm $O(r^{2N_k}\log^2 p)$ on $\F_p^2$, every non-degenerate quadruple has covariance $O(r^{4N_k} p^{-1/2}\log^4 p)$. Summing over $|B_0 \cap [0,3N_k]|^4 = O(p^4)$ quadruples gives $O(r^{4N_k} p^{7/2}\log^4 p)$.
+
+\emph{Case 2 (Degenerate quadruples: $\Delta x_1 \equiv \pm\Delta x_2$ or $m_1 \equiv m_2$).}
+First, $x(b_1) - x(b_2) = \pm(x(b_3) - x(b_4))$ implies $|(b_1 + b_4) - (b_2 + b_3)| < 2p$ (or $|(b_1 + b_3) - (b_2 + b_4)| < 2p$). By Cauchy--Schwarz, the number of such quadruples is at most
+\[
+2\sum_{|n_1-n_2| < 2p} r_{B_0 \cap [0,3N_k]}(n_1)\,r_{B_0 \cap [0,3N_k]}(n_2) \le 8p\,E_2(B_0 \cap [0,3N_k]) = O(p^3).
+\]
+Second, for $m_1 \equiv m_2 \equiv m \pmod p$, both differences $b_2-b_1$ and $b_4-b_3$ lie in the cyclic line $H_m \setminus \{0\} := \{(x, mx) \in \F_p^2 : x \neq 0\}$ of cardinality $p-1$. Because the $p$ subsets $H_m \setminus \{0\}$ ($m \in \F_p$) are \emph{pairwise disjoint}, Cauchy--Schwarz yields
+\[
+\sum_{m\in\F_p} \Bigg(\sum_{d \in H_m \setminus \{0\}} r_{B_0 - B_0}(d)\Bigg)^2
+\le p \sum_{m\in\F_p} \sum_{d \in H_m \setminus \{0\}} r_{B_0 - B_0}(d)^2
+\le p\,E_2(B_0 \cap [0, 3N_k]) = O(p^3).
+\]
+Each degenerate quadruple contributes $O(r^{4N_k})$, giving $O(r^{4N_k} p^3)$ total. Combining Cases~1 and~2 proves~\eqref{eq:sb_kloosterman_var}.
+\end{proof}
+
+\begin{lemma}[Carry-product concentration]\label{lem:sb_carry_prod_conc}
+For $k \ge 1$ and $r \in (0,1)$, let $Z_k := \sum_{n \in I_k + I_k} X_0(n) X_1(n)\,r^{2n}$. Then
+\begin{equation}\label{eq:sb_z_var}
+\Var(Z_k) = O\Big(r^{4N_k}\,p_k^3 \log^6 p_k\Big) = O\Big(r^{4N_k}\,M_k^{3/2}\log^6 M_k\Big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $p = p_k$. As in Lemma~\ref{lem:sb_kloosterman_conc}, the conditional variance over the independent thinning variables $\xi_z$ is $O(r^{4N_k} p^3)$, so it suffices to bound $\Var_{a,b,c}(\widetilde{Z}_k)$ where $\widetilde{Z}_k = \E_\xi[Z_k \mid P_k]$. Re-parameterize $(a,b,c) \in \F_p^\times \times \F_p^2$ by $(a, \beta, c)$ with $\beta := ba^{-1} \in \F_p$ (a bijection). Writing $y(x) \equiv a(x^2+\beta x)+c \pmod p$, the modular condition $y_1+y_2 \equiv y_3+y_4 \pmod p$ for $x_1+x_2=U$ and $x_3+x_4=U-1$ is independent of $(a,c)$ and reads
+\[
+2U - 1 + s^2 - t^2 \equiv -2\beta \pmod p \iff U \equiv \frac{1 - 2\beta - s^2 + t^2}{2} \pmod p,
+\]
+where $s = 2x_1-U$ and $t = 2x_3-(U-1)$. For every fixed $\beta \in \F_p$ and every $U$ with $2U \not\equiv 1-2\beta \pmod p$, the equation $s^2 - t^2 \equiv 1-2\beta-2U \pmod p$ has exactly $p-1$ solutions $(s,t) \in \F_p^2$, independent of~$\beta$; thus $\Var_\beta(\E_{a,c}[\widetilde{Z}_k \mid \beta]) = O(r^{4N_k} p^2)$.
+
+Fix $\beta \in \F_p$ and index each admissible quadruple $q = (U, x_1, x_3)$ by $(s,t)$. Setting $u_i := x_i^2 + \beta x_i$, we have $u_1+u_2 \equiv u_3+u_4 =: v(q) \pmod p$, $\Delta_1(q) := u_1-u_2$, $\Delta_3(q) := u_3-u_4$. The indicator $I_q(a,c) := \ind[y_1+y_2 < p,\; y_3+y_4 \ge p]$ depends only on $(a v(q) + 2c, a\Delta_1(q), a\Delta_3(q)) \in \F_p^3$, with $3$-dimensional Fourier $\ell^1$ norm $O(\log^3 p)$. Expanding $I_q(a,c) I_{q'}(a,c)$ and averaging over $(a,c) \in \F_p^\times \times \F_p$: averaging over $c$ forces $\xi_1+\xi_1' \equiv 0$, and averaging over $a$ forces
+\[
+\xi_1 v(q') + \xi_2' \Delta_1(q') + \xi_3' \Delta_3(q') \equiv \text{const}(q) \pmod p.
+\]
+As verified symbolically over $\Q$ in \texttt{[B1]}, as polynomials in $(s',t')$, $v(q')$ has top homogeneous part $\frac{1}{8}(s'^2-t'^2)^2$ (degree~$4$), $\Delta_1(q')$ has top part $-\frac{1}{2}s'(s'^2-t'^2)$ (degree~$3$, coefficient $-\frac{1}{2}$ on $s'^3$), and $\Delta_3(q')$ has top part $-\frac{1}{2}t'(s'^2-t'^2)$ (degree~$3$, coefficient $+\frac{1}{2}$ on $t'^3$). Hence for every $(\xi_1,\xi_2',\xi_3') \neq (0,0,0)$, the polynomial $\xi_1 v(q') + \xi_2'\Delta_1(q') + \xi_3'\Delta_3(q') - \text{const}(q)$ is non-constant of degree $3$ or~$4$. By the Schwarz--Zippel lemma, it has at most $4p$ roots $(s',t') \in \F_p^2$ out of $p^2$. Summing against the Fourier $\ell^1$ norm $O(\log^6 p)$ yields $\Var_{a,c}(\widetilde{Z}_k \mid \beta) = O(r^{4N_k} p^3 \log^6 p)$, proving~\eqref{eq:sb_z_var}.
+\end{proof}
+
+\begin{lemma}[Mixed and linear cross-term concentration]\label{lem:sb_mixed_conc}
+Under the hypotheses of Lemma~\ref{lem:sb_kloosterman_conc}, for every $k \ge 1$ and $r \in (0,1)$:
+\begin{enumerate}
+\item[(a)] $\Var\big(\sum_{n\ge 0} r_{S_k,B_0}(n)\,r_{B_0}(n)\,r^{2n}\big) = O(r^{4N_k} N^{3/2})$, where $N = (1-r^2)^{-1}$.
+\item[(b)] $\Var\big(\sum_{n\ge 0} r_{S_k,S_k}(n)\,r_{B_0}(n)\,r^{2n}\big) = O(r^{4N_k} M_k^{3/2}\log^2 M_k)$.
+\item[(c)] $\Var\big(\sum_{n\ge 0} r_{S_k,S_k}(n)\,r_{S_k,B_0}(n)\,r^{2n}\big) = O(r^{4N_k} M_k^{3/2}\log^4 M_k)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $\sum_n r_{S_k,B_0}(n)r_{B_0}(n)r^{2n} = \sum_{z \in S_k} \Phi(z)$ with $\Phi(z) := \sum_{b\in B_0} r_{B_0}(z+b)r^{2(z+b)}$. By Lemma~\ref{lem:sb_parabola_props}(b), $\Var(\sum_{z\in S_k}\Phi(z)) \le \sum_{z\in I_k} (3z)^{-1/2}\Phi(z)^2$. Splitting $B_0$ at $N$ (with exponential damping beyond $N$) and applying Parseval on $\T$ gives
+\[
+\sum_{z \in I_k} \Phi(z)^2 \le \frac{1}{2\pi}\int_0^{2\pi} |F_{B_0}(r^2 e^{i\theta})|^4\,|F_{B_0\cap [0, 3N]}(e^{i\theta})|^2\,d\theta
+\le O(N)\cdot E_2(B_0 \cap [0,3N]) = O(N^2).
+\]
+Multiplying by $\max_{z\in I_k} (3z)^{-1/2} = O(N_k^{-1/2})$ (and summing dyadically for $N_k \asymp N$) gives $O(r^{4N_k} N^{3/2})$.
+
+(b) Set $h(n) := r_{B_0}(n)r^{2n}$, so $\sum_{n\in I_k+I_k} h(n)^2 = O(r^{4N_k} p_k^2)$ and $\sum_{n\in I_k+I_k} h(n) = O(r^{2N_k} p_k^2)$. For $n_1 = 2N_k + p_k U_1 + V_1$ and $n_2 = 2N_k + p_k U_2 + V_2$ with $U_1 \not\equiv U_2 \pmod{p_k}$, the exact same degree-$3$ Lagrange root argument as Lemma~\ref{lem:sb_carry_independence} yields $|\Cov(X_{\varepsilon_1}(n_1), X_{\varepsilon_2}(n_2))| = O(p_k^{-1}\log^2 p_k)$. The remaining pairs with $U_1 \equiv U_2 \pmod{p_k}$ number at most $2p_k$ per $n_1$, contributing at most $2p_k\sum h(n)^2 = O(r^{4N_k} p_k^3)$ by Cauchy--Schwarz. Total variance is $O(r^{4N_k} p_k^3 \log^2 p_k)$.
+
+(c) Write $W_3 := \sum_{n} r_{S_k,S_k}(n) r_{S_k,B_0}(n) r^{2n} = \sum_{b \in B_0} G_k(b)$, where $G_k(b) := \sum_{z_1+z_2-z_3=b} \ind_{z_1,z_2,z_3\in S_k} r^{2(z_1+z_2)}$. By Cauchy--Schwarz over $b \in B_0 \cap [0, 3N_k]$ (at most $O(p_k)$ elements; tail $b > 3N_k$ is empty for $z_1,z_2,z_3 \in I_k$),
+\[
+\Var(W_3) \le |B_0 \cap [0,3N_k]| \sum_{b \in B_0 \cap [0,3N_k]} \Var(G_k(b)).
+\]
+Centering $\widetilde{\ind}_{S_k}(z) := \ind_{z\in S_k} - q_k(z)/p_k$, the terms with at least one deterministic factor $q_k(z)/p_k$ reduce to parts~(a)--(b) and Lemma~\ref{lem:sb_parabola_props}(b), while the pure fluctuation term $\widetilde{G}_k(b) = \sum_{z_1+z_2-z_3=b} \widetilde{\ind}_{S_k}(z_1)\widetilde{\ind}_{S_k}(z_2)\widetilde{\ind}_{S_k}(z_3) r^{2(z_1+z_2)}$ is controlled by Lemma~\ref{lem:sb_parabola_props}(d),(f): lifting the modular convolution on $\F_{p_k}^2$ to $\Z$ via carry decomposition and smooth-weight Wiener norm $O(\log^2 p_k)$, full $2$-dimensional translation invariance of $P_k$ makes $\E[\widetilde{G}_k^{\mathrm{mod}}(b)^2]$ independent of $b \in \F_{p_k}^2$, and Parseval with Lemma~\ref{lem:sb_parabola_props}(f) gives
+\[
+\E\big[\widetilde{G}_k^{\mathrm{mod}}(b)^2\big]
+= \frac{1}{p_k^2}\cdot \frac{1}{p_k^2}\sum_{(\xi,\eta)\neq(0,0)} \big|\widehat{\ind_{P_k}}(\xi,\eta)\big|^6
+\le \frac{1}{p_k^4}\cdot p_k^2 \cdot p_k^3 = p_k.
+\]
+Incorporating the smooth thinning/radial Wiener factor $O(r^{4N_k}\log^4 p_k)$ gives $\Var(G_k(b)) = O(r^{4N_k} p_k \log^4 p_k)$ uniformly in~$b$, whence $\Var(W_3) \le O(p_k)\cdot O(p_k)\cdot O(r^{4N_k} p_k \log^4 p_k) = O(r^{4N_k} p_k^3 \log^4 p_k)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sb_smooth_parabola}]
+Fix $\delta \in (0, 10^{-5})$ and set $t_j := (1+\delta)^{-j}$, $r_j := e^{-t_j}$ ($j \ge 1$). For every $r \in (1/2, 1)$ with $N = (1-r^2)^{-1}$, the blocks $S_k$ are independent across~$k$, and for any $k \neq k'$ conditioning on $S_{k'}$ (which satisfies $E_2(S_{k'}) \le 4|S_{k'}|^2 = O(M_{k'})$ deterministically by Lemma~\ref{lem:sb_parabola_props}(e)) allows us to apply Lemmas~\ref{lem:sb_kloosterman_conc}--\ref{lem:sb_mixed_conc} to every term of $M_{2,S}(r) = (1-r^2)\sum_n r_S(n)^2 r^{2n}$. Summing over the $O(\log N)$ active blocks $k$ with $N_k \le N\log N$ (blocks $N_k > N\log N$ are damped by $e^{-2\log N}$) yields
+\[
+\Var\big(M_{2,S}(r)\big) = O\Big((1-r^2)^{1/4}\log^6 \frac{1}{1-r^2}\Big),
+\qquad
+\Var\big(\mu_S(r)\big) = O\Big((1-r^2)^{1/2}\Big).
+\]
+Along the geometric grid $r_j = e^{-(1+\delta)^{-j}}$, both variances are summable in~$j$. By Chebyshev's inequality and the Borel--Cantelli lemma, almost surely as $j \to \infty$:
+\[
+\mu_S(r_j) \to \frac{\pi}{3}, \qquad M_{2,S}(r_j) - \E[M_{2,S}(r_j)] \to 0.
+\]
+By monotonicity of $\sum_{n\ge 0} r_S(n)^2 r^{2n}$ and $F_S(r^2)$ in~$r$, for every $r \in [r_j, r_{j+1}]$ we have
+\[
+M_{2,S}(r) \le \frac{1-r_j^2}{1-r_{j+1}^2} M_{2,S}(r_{j+1}) \le (1+2\delta)M_{2,S}(r_{j+1}),
+\qquad
+\mu_S(r) \ge (1-2\delta)\mu_S(r_j).
+\]
+Taking $\delta = 10^{-6}$ and combining with Proposition~\ref{prop:sb_abel_saving} ($1.959472 < 1.9595$ and $0.0424413 > 0.04244$) gives~\eqref{eq:sb_parabola_bound} and~\eqref{eq:sb_delta_copy} almost surely. Finally, by Lemma~\ref{lem:sb_parabola_props}(b), $\Var(|S \cap [0, x]|) \le \sum_{z=3}^x (3z)^{-1/2} = O(\sqrt{x})$, so Chebyshev and Borel--Cantelli along $x_\ell = \lfloor \ell^4 \rfloor$ yield $|S \cap [0,x]| = \frac{2}{\sqrt{3}}\sqrt{x} + O(x^{1/4}\log x)$ almost surely. Selecting any realization in the full-measure intersection completes the proof.
+\end{proof}
+
+\section{Smoothing a Bounded-Mean-Square Basis and Proof of Theorem~\ref{thm:sb_complete_basis}}\label{sec:sb_complete}
+
+\begin{lemma}[Regular-density bounded-mean-square basis]\label{lem:sb_smooth_basis}
+There exists a deterministic complete asymptotic basis $B_0 \subseteq \N$ of order~$2$ ($r_{B_0}(n) \ge 1$ for all $n \ge n_0$) together with constants $c_0 > 0$ and $V_{B_0} < \infty$ such that:
+\begin{enumerate}
+\item[(a)] $|B_0 \cap [0, x]| = 2c_0\sqrt{x} + O(x^{3/8}\log x)$ as $x \to \infty$ (hence $\lim_{r\to 1^-}\mu_{B_0}(r) = \pi c_0^2 =: \mu_{B_0}$ and $\sum_{b\in B_0,\, b < n} (n-b)^{-1/2} = \pi c_0 + O(n^{-1/8}\log n)$ uniformly as $n \to \infty$);
+\item[(b)] $\sum_{n=0}^{N-1} r_{B_0}(n)^2 = O(N)$ for all $N \ge 1$, and $\limsup_{r\to 1^-} (M_{2,B_0}(r) - \mu_{B_0}^2) \le V_{B_0}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Ruzsa's theorem~\cite{Ruzsa1990} (and its effective refinement $C \le 16\,473$), there exists a complete asymptotic basis $B_1 \subseteq \N$ satisfying $r_{B_1}(n) \ge 1$ for all $n \ge n_0$ and $\sum_{n=0}^{N-1} r_{B_1}(n)^2 \le C_2 N$ for all $N \ge 1$. Partition $\N_{\ge 1}$ into consecutive blocks $J_\ell = [x_\ell, x_\ell + L_\ell)$ of length $L_\ell := \lfloor x_\ell^{3/4}\rfloor$. In Ruzsa's construction~\cite{Ruzsa1990} (and its effective refinement $C \le 16\,473$), $B_1$ is a union of bounded-density modular pieces across geometric scales and satisfies the local upper bound $|B_1 \cap J_\ell| \le C_1 L_\ell / \sqrt{x_\ell}$ uniformly for all $\ell \ge 1$. Fix $c_0 \ge 2 C_1$ and, independently for each $\ell \ge 1$ and each $x \in J_\ell \setminus B_1$, include $x$ in $R_{\mathrm{sm}}$ with probability
+\[
+\rho_\ell := \frac{c_0 L_\ell / \sqrt{x_\ell} - |B_1 \cap J_\ell|}{L_\ell - |B_1 \cap J_\ell|} \in [0, 1].
+\]
+Set $B_0 := B_1 \cup R_{\mathrm{sm}}$. Then $r_{B_0}(n) \ge r_{B_1}(n) \ge 1$ for all $n \ge n_0$. For each $\ell$, $\E[|B_0 \cap J_\ell|] = c_0 L_\ell / \sqrt{x_\ell} = \int_{x_\ell}^{x_\ell+L_\ell} c_0 t^{-1/2}\,dt + O(x_\ell^{-1/2})$ and $\Var(|B_0 \cap J_\ell|) \le c_0 x_\ell^{1/4}$; by Hoeffding's inequality and Borel--Cantelli, $|B_0 \cap J_\ell| = c_0 L_\ell/\sqrt{x_\ell} + O(x_\ell^{1/8}\log x_\ell)$ for all $\ell$ almost surely. Summing over $\ell$ with $x_\ell \le x$ (at most $O(x^{1/4})$ blocks) gives $|B_0 \cap [0,x]| = 2c_0\sqrt{x} + O(x^{3/8}\log x)$, and summation by parts yields $\sum_{b\in B_0,\, b < n} (n-b)^{-1/2} = \pi c_0 + O(n^{-1/8}\log n)$. Finally, since $r_{B_0}(n) \le r_{B_1}(n) + 2r_{B_1, R_{\mathrm{sm}}}(n) + r_{R_{\mathrm{sm}}}(n)$ and $R_{\mathrm{sm}}$ is an independent Bernoulli set with marginal $O(x^{-1/2})$, standard second-moment bounds give $\sum_{n < N} r_{B_0}(n)^2 = O(N)$ almost surely. Fixing one such realization yields~$B_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sb_complete_basis}]
+Fix $B_0$ from Lemma~\ref{lem:sb_smooth_basis} with limiting mean $\mu_{B_0} = \pi c_0^2$ and variance ceiling $V_{B_0} < \infty$. Choose a positive integer $m$ large enough that
+\begin{equation}\label{eq:sb_m_choice}
+m\,\Delta_{\mathrm{copy}} > V_{B_0} - 2\mu_{B_0},
+\end{equation}
+where $\Delta_{\mathrm{copy}} \ge 0.04244$ is the certified per-copy variance deficit from~\eqref{eq:sb_delta_copy}. Let $S^{(1)}, \dots, S^{(m)}$ be $m$ independent copies of the multiscale random-parabola set $S$ of Section~\ref{sec:sb_ensemble}, and define
+\[
+A := B_0 \cup \bigcup_{l=1}^{m} S^{(l)}.
+\]
+Since $B_0 \subseteq A$, we have $r_A(n) \ge r_{B_0}(n) \ge 1$ for all $n \ge n_0$, so $A$ is deterministically a complete asymptotic basis of order~$2$.
+
+To control the overlap, define the multiset representation count
+\[
+\widetilde{r}_A(n) := \sum_{l=1}^{m} r_{S^{(l)}}(n) + 2\sum_{1\le l < l' \le m} r_{S^{(l)}, S^{(l')}}(n) + 2\sum_{l=1}^{m} r_{S^{(l)}, B_0}(n) + r_{B_0}(n).
+\]
+Because $\ind_A(x) \le \ind_{B_0}(x) + \sum_{l=1}^{m} \ind_{S^{(l)}}(x)$ pointwise, we have $0 \le r_A(n) \le \widetilde{r}_A(n)$ for every $n \in \N$, and hence $M_{2,A}(r) \le M_{2,\widetilde{r}}(r)$ for every $r \in (0,1)$. On the other hand, the pairwise overlap set $E_{\mathrm{ov}} := \bigcup_{l\neq l'}(S^{(l)} \cap S^{(l')}) \cup \bigcup_l (S^{(l)} \cap B_0)$ satisfies $\E[|E_{\mathrm{ov}} \cap [0,x]|] = O(\sum_{z\le x} z^{-1}) = O(\log x)$, so almost surely $|E_{\mathrm{ov}} \cap [0,x]| = O(\log^2 x)$. Thus $|A \cap [0,x]| = (2c_0 + \frac{2m}{\sqrt{3}})\sqrt{x} + O(x^{3/8}\log x)$, and $\lim_{r\to 1^-} \mu_A(r) = \lim_{r\to 1^-} \mu_{\widetilde{r}}(r) = \mu_A := (\sqrt{\mu_{B_0}} + m\sqrt{\mu_S})^2$.
+
+Now compute $\E[M_{2,\widetilde{r}}(r)] - \mu_A^2$. By Lemma~\ref{lem:sb_smooth_basis}(a), for every $l \in \{1,\dots,m\}$ the conditional mean of $2r_{S^{(l)}, B_0}(n)$ is
+\[
+\E\big[2r_{S^{(l)}, B_0}(n)\big] = \frac{2}{\sqrt{3}}\sum_{\substack{b\in B_0 \\ b < n}} \frac{1}{\sqrt{n-b}} + O(n^{-1/2}) = 2\sqrt{\mu_S \mu_{B_0}} + O(n^{-1/8}\log n),
+\]
+contributing \emph{zero} macroscopic oscillation as $r \to 1^-$. We bound every variance and covariance term in $\Var(\widetilde{r}_A(n))$:
+\begin{itemize}
+\item Each $\Var(r_{S^{(l)}}(n))$ contributes at most $2\mu_S - \Delta_{\mathrm{copy}}$ in Abel average (Proposition~\ref{prop:sb_abel_saving}).
+\item Each $\Var(2r_{S^{(l)}, S^{(l')}}(n))$ ($l < l'$) is at most $2\cdot 2\mu_S + O(n^{-1/2})$ by independence and Lemma~\ref{lem:sb_parabola_props}(b).
+\item Each $\Var(2r_{S^{(l)}, B_0}(n))$ is at most $2\,\E[2r_{S^{(l)}, B_0}(n)] = 4\sqrt{\mu_S\mu_{B_0}} + o(1)$ by Lemma~\ref{lem:sb_parabola_props}(b).
+\item All three-point covariances $\Cov(r_{S^{(l)}}, 2r_{S^{(l)}, B_0})$ and $\Cov(r_{S^{(l)}}, 2r_{S^{(l)}, S^{(l')}})$ are $O(n^{-1/2})$ pointwise by Lemma~\ref{lem:sb_parabola_props}(c).
+\item All remaining shared-copy covariances $\Cov(2r_{S^{(l)}, S^{(l')}}, 2r_{S^{(l)}, B_0})$ and $\Cov(2r_{S^{(l)}, S^{(l')}}, 2r_{S^{(l)}, S^{(l'')}})$ are $O(n^{-1/2}\log n)$ pointwise by conditioning on $S^{(l)}$ and using Lemma~\ref{lem:sb_parabola_props}(b) together with $|B_0\cap [0,x]| = O(\sqrt{x})$.
+\item Finally, $r_{B_0}(n)$ is deterministic, so its covariance with all random terms vanishes and its Abel variance is at most $V_{B_0} + o(1)$.
+\end{itemize}
+Summing these contributions, the cross-means $4\binom{m}{2}\mu_S + 4m\sqrt{\mu_S\mu_{B_0}}$ cancel identically against $2\mu_A = 2m^2\mu_S + 4m\sqrt{\mu_S\mu_{B_0}} + 2\mu_{B_0}$, leaving
+\[
+\limsup_{r\to 1^-}\Big(\E[M_{2,\widetilde{r}}(r)] - \mu_A^2 - 2\mu_A\Big) \le -m\,\Delta_{\mathrm{copy}} + (V_{B_0} - 2\mu_{B_0}) =: -\varepsilon_0 < 0
+\]
+by~\eqref{eq:sb_m_choice}. Applying Lemmas~\ref{lem:sb_kloosterman_conc}--\ref{lem:sb_mixed_conc} to each of the $O(m^4)$ components of $M_{2,\widetilde{r}}(r)$ yields $\Var(M_{2,\widetilde{r}}(r)) = O_m((1-r^2)^{1/4}\log^6 \frac{1}{1-r^2})$. Discretizing along $r_j = \exp(-(1+\delta)^{-j})$ with $10\delta < \varepsilon_0/(4\mu_A)$ and applying Chebyshev, Borel--Cantelli, and monotonicity exactly as in the proof of Theorem~\ref{thm:sb_smooth_parabola} yields, almost surely,
+\[
+\limsup_{r\to 1^-} \frac{M_{2,A}(r) - \mu_A(r)^2}{\mu_A(r)} \le \limsup_{r\to 1^-} \frac{M_{2,\widetilde{r}}(r) - \mu_A(r)^2}{\mu_A(r)} \le 2 - \frac{\varepsilon_0}{2\mu_A} < 2. \qedhere
+\]
+\end{proof}
+
+\section{Exact Rational Ceiling-9 Polytope and Proof of Proposition~\ref{prop:sb_ceiling9_polytope}}\label{sec:sb_polytope}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sb_ceiling9_polytope}]
+Because $r_A(n) \le 9$ for $n \ge n_0$ and $2A$ has zero Abel density, every limit point $(p_2,p_4,p_6,p_8)$ is a probability vector on $\{2,4,6,8\}$ with mean $\mu = \sum j p_j$ and second moment $m_2 = \sum j^2 p_j$. Expanding $(r-2)(r-8) = r^2 - 10r + 16$ gives $0$ at $r \in \{2,8\}$ and $-8$ at $r \in \{4,6\}$, so $m_2 = 10\mu - 16 - 8(p_4+p_6)$. Subtracting $\mu^2$ and dividing by $\mu$ yields~\eqref{eq:sb_polytope_id}:
+\[
+\frac{m_2 - \mu^2}{\mu} = 10 - \mu - \frac{16}{\mu} - \frac{8(p_4+p_6)}{\mu} = 2 - \frac{(\mu - 4)^2}{\mu} - \frac{8(p_4+p_6)}{\mu}.
+\]
+Assume $(m_2 - \mu^2)/\mu \ge c \in (8-4\sqrt{3}, 2)$.
+\begin{enumerate}
+\item \emph{Lower bound on $p_2$:} For fixed $p_2$, writing $p_8 = 1 - p_2 - p_4 - p_6$ gives $\mu = 8 - 6p_2 - 4p_4 - 2p_6$, so $4(p_4+p_6) = 8 - 6p_2 - \mu + 2p_6 \ge 8 - 6p_2 - \mu$ with equality at $p_6 = 0$. Substituting $8(p_4+p_6) \ge 16 - 12p_2 - 2\mu$ into~\eqref{eq:sb_polytope_id} gives
+\[
+c \le 12 - \mu - \frac{32 - 12p_2}{\mu} \le 12 - 2\sqrt{32 - 12p_2},
+\]
+with equality at $\mu = \sqrt{32-12p_2} = (12-c)/2$. Rearranging yields $p_2 \ge (128 - (12-c)^2)/48$.
+\item \emph{Lower bound on $p_8$:} Similarly, $\mu = 2 + 2p_4 + 4p_6 + 6p_8$ gives $4(p_4+p_6) = \mu - 2 - 6p_8 + 2p_4 \ge \mu - 2 - 6p_8$ with equality at $p_4 = 0$. Substituting $8(p_4+p_6) \ge 2\mu - 4 - 12p_8$ into~\eqref{eq:sb_polytope_id} gives
+\[
+c \le 8 - \mu - \frac{12 - 12p_8}{\mu} \le 8 - 2\sqrt{12 - 12p_8},
+\]
+with equality at $\mu = \sqrt{12-12p_8} = (8-c)/2$, yielding $p_8 \ge 1 - (8-c)^2/48$.
+\item \emph{Lower bound on $p_2 + p_8$:} From~\eqref{eq:sb_polytope_id}, $8(p_4+p_6) \le (2-c)\mu - (\mu-4)^2 = -\mu^2 + (10-c)\mu - 16 \le (10-c)^2/4 - 16$, whence $p_2+p_8 = 1-(p_4+p_6) \ge (96-(10-c)^2)/32$.
+\end{enumerate}
+Evaluating these three rational expressions at $c = 17401/16000$ and $c = 2187/2000$ (verified in exact \texttt{Fraction} arithmetic in \texttt{[B5]}, together with interior attainment of the optimal distributions) produces the stated fractions. Finally, for $u = r/2$ with $p_1 = 2/3, p_4 = 1/3$, the raw moments $\frac{2}{3}\cdot 1^k + \frac{1}{3}\cdot 4^k$ equal $(2, 6, 22, 86)$ for $k=1,2,3,4$, whereas $\mathrm{Pois}(2)$ has raw moments $(2, 6, 22, 94)$.
+\end{proof}
+
+\begin{remark}[Bypassing the universal second-moment barrier]\label{rem:sb_outlook}
+Corollary~\ref{cor:sb_variance_barrier} shows that excluding $r_A \le 9$ requires observables strictly beyond global $M_2$ versus $\mu$. Proposition~\ref{prop:sb_ceiling9_polytope} highlights three natural avenues: (i) shift-rigidity and localized-spectrum attacks on the indicator $t_n := \ind_{\{r_A(n)=2\}}$, whose guaranteed density $p_2 \ge 18.85\%$ is thirty times larger than $p_8 \ge 0.625\%$ and whose complement $\{4,6,8\}$ has maximum variance-to-mean ratio $12 - 8\sqrt{2} \approx 0.6863 \ll 1.0935$; (ii) fourth-moment / phase-sensitive functionals exploiting the exact support identity $(r-2)(r-4)(r-6)(r-8)=0$ and the $86$ vs.\ $94$ separation from $2\,\mathrm{Pois}(2)$; and (iii) genuine multiscale cross-scale coupling $P_k + T_k$, where our sub-Poissonian basis~$A$ still develops unbounded $r_A(n)$.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{BorweinChoiChu2006}
+P.~Borwein, S.~Choi, and F.~Chu,
+\emph{An old conjecture of Erd\H{o}s--Tur\'an on additive bases},
+Math.\ Comp.\ \textbf{75} (2006), 475--484.
+
+\bibitem{ErdosTuran1941}
+P.~Erd\H{o}s and P.~Tur\'an,
+\emph{On a problem of Sidon in additive number theory, and on some related problems},
+J.\ London Math.\ Soc.\ \textbf{16} (1941), 212--215.
+
+\bibitem{Grekos2003}
+G.~Grekos, L.~Haddad, C.~Helou, and J.~Pihko,
+\emph{On the Erd\H{o}s--Tur\'an conjecture},
+J.\ Number Theory \textbf{102} (2003), 339--352.
+
+\bibitem{Ruzsa1990}
+I.~Z.~Ruzsa,
+\emph{A just basis},
+Monatsh.\ Math.\ \textbf{109} (1990), 145--151.
+
+\bibitem{Weil1948}
+A.~Weil,
+\emph{On some exponential sums},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{34} (1948), 204--207.
+
+\end{thebibliography}
+
+\end{document}
