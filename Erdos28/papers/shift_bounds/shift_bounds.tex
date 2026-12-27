@@ -1,0 +1,430 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,77,100}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\nn}[1]{\left\lVert #1\right\rVert}
+\title[Shifts of cross sums]{A power bound for changes of the odd representation counts of a bounded additive basis}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+If an additive basis of order two has bounded representation function,
+its odd counts must change at least $c_K q(T/q)^{\gamma_K}$ times
+under each shift $1\le q\le c'_K T$ on a prefix of length $T$.
+Here $\gamma_K>0$ is explicit and very small.
+We also rule out tight Fourier energy profiles even after grouping
+frequencies into cosets of sublinear size, and mean-square approximation
+to arbitrary accuracy by bounded-complexity quadratic phases.
+All conclusions are necessary conditions on a hypothetical
+counterexample to the Erd\H{o}s--Tur\'an conjecture.
+\end{abstract}
+\maketitle
+
+\section{Statements and scope}
+Write $r_{X,Y}(n)$ for the number of ordered solutions of $x+y=n$
+in $X\times Y$, with $X,Y\subseteq\N$, and $r_X=r_{X,X}$.
+Throughout let $r=r_{X,Y}$ and suppose that for an integer $K\ge1$,
+\begin{equation}\label{hyp}
+  r_X,r_Y,r\le K,\qquad
+  \sum_{0\le n<N}r(n)\ge N/2\quad\text{for all sufficiently large }N.
+\end{equation}
+Indeed if $A=2X\cup(2Y+1)$ is an asymptotic basis of order two and
+$r_A\le K$, then $r_A(2n+1)=2r(n)$ and
+$r_A(2n)=r_X(n)+r_Y(n-1)$ with zero extension. Initial exceptions
+to a bound on $r_A$ may be absorbed by increasing $K$.
+For a positive integer $u<T$ put
+\[
+ H_T(u)=\#\{0\le n<T-u:r(n+u)\ne r(n)\},\qquad
+ \dd_T(u)=\sum_{0\le n<T-u}|r(n+u)-r(n)|^2.
+\]
+The interval is ordinary, with no cyclic wrap. In particular $H_T(1)+1$
+is the number of constant runs.
+
+\begin{theorem}\label{main}
+Under \eqref{hyp}, there are constants $a_K,b_K>0$ such that
+for all sufficiently large $T$ and all $1\le q\le b_K T$,
+\[
+ \boxed{\displaystyle H_T(q)\ \ge\ a_K q(T/q)^{\gamma_K}.}
+\]
+One may take $L=64K^2$, $M=4L$, $B=32M$, $c=1/(8L)$,
+$s=\lfloor16K^2/c\rfloor+1$ and
+$\gamma_K=1/(2(3B)^{s-1})$.
+\end{theorem}
+
+\begin{theorem}\label{separation}
+From every sequence $T_i\to\infty$ one can extract a subsequence
+and find a fixed $\theta>0$ such that for every fixed $0<\lambda<\theta$,
+eventually on this subsequence
+\[
+   \dd_{T_i}(u)\ge\theta T_i
+   \qquad(\lambda T_i\le u\le\theta T_i).
+\]
+The subsequence and $\theta$ are chosen before $\lambda$.
+\end{theorem}
+
+Both results control shifts of the actual counts. A lower bound for
+distance to periodic sequences alone would permit a single long jump
+between two constant blocks. Sections~\ref{spectra} and~\ref{quad} give
+consequences for spectral concentration and for quadratic phases.
+The proof develops the weighted difference method in Section~3 of
+\emph{Near uniqueness of cross sums and the parity problem for additive
+bases} (companion note of the same date). We supply all details.
+The key changes are to use only high powers of the marks, to discard
+large first moments separately at both ends, and to test a fixed
+number of multiples of a single displacement.
+
+\section{Recovering nearby pairs on a fixed prefix}
+Set $N=\lfloor T/8\rfloor$, so $8N\le T\le9N$ for $T$ large.
+For integer $\ell\ge1$ write $z=2^{-1/N}$,
+\[
+ R_\ell(n)=r(n)z^{\ell n}\quad(n\ge0),\qquad
+ D_\ell(d)=\sum_{x-y=d} z^{\ell(x+y)}\quad(d\in\Z),
+\]
+with $R_\ell(n)=0$ for $n<0$. Set $\Delta_u f(n)=f(n+u)-f(n)$.
+Exchanging the two $Y$ entries of a quadruple preserves its weight
+and changes the difference of differences into the difference of sums.
+All series converge absolutely. Hence
+\begin{equation}\label{iso}
+ \nn{D_\ell}_2^2=\nn{R_\ell}_2^2\le2K^2N,\qquad
+ \nn{\Delta_uD_\ell}_2^2=\nn{\Delta_uR_\ell}_2^2 .
+\end{equation}
+Here $\sum_{n\ge0}z^{2\ell n}\le2N$, since $1-2^{-1/N}\ge1/(2N)$.
+For $1\le u\le N$,
+\begin{equation}\label{inc}
+ \frac{\nn{\Delta_uD_\ell}_2^2}{N}
+ \le K^2\left(\frac uN+4\ell^2(u/N)^2+
+              2\cdot2^{-14\ell}\right)+2\dd_T(u)/N.
+\end{equation}
+The negative boundary contributes at most $K^2u$.
+For $0\le n<T-u$ split the increment into a weight change and a count
+change, using $1-z^{\ell u}\le\ell u/N$ and $(a+b)^2\le2(a^2+b^2)$.
+For $n\ge T-u\ge7N$ both nonnegative terms are at most
+$Kz^{\ell n}$. This proves \eqref{inc}.
+
+Retain $L,M,B,c$ from Theorem~\ref{main}. For each integer $j\ge5$ set
+\[
+ \rho=2^{-j},\quad h=\rho^B,\quad P=4Mj,\quad J=P+2M,\quad
+ \tau=\rho^{8M}.
+\]
+A mark of $d$ is a number $z^{x+y}$ for $x-y=d$, counted once per
+ordered pair. Thus $D_\ell(d)$ is the sum of the $\ell$th powers.
+\begin{lemma}\label{match}
+If $1\le u\le hN$ and $\dd_T(u)\le hN$, then at least $cN/2$
+distinct integers $d$ admit pairs $(x,y),(x',y')\in X\times Y$
+with $x-y=d$, $x'-y'=d+u$, $x+y<N$, $x'+y'<2N$ and
+\[
+    |x'-x|,\,|y'-y|\le5\rho N .
+\]
+\end{lemma}
+\begin{proof}
+There are at least $N/2$ pairs with $x+y<N$. Each has mark greater
+than $1/2$. At most $2\nn{D_1}_2^2/L\le N/16$ such pairs occur at
+differences with $D_1(d)>L$. Each remaining difference accounts for
+at most $2L$ pairs, giving at least $cN$ distinct starting differences.
+Discard those with $D_1(d+u)>L$. This removes at most
+$2K^2N/L^2=cN/4$ differences.
+
+For $P\le\ell\le J$ the right side of \eqref{inc} is at most
+$12K^2h$, using $J^2h\le1$ and $2^{-14P}=\rho^{56M}$.
+Consequently at most $12K^2JN\rho^{16M}\le cN/4$ further
+differences fail any comparison
+$|D_\ell(d+u)-D_\ell(d)|\le\tau$ in this range.
+For the last numerical bound use $J\le5Mj$, $K^2=M/256$,
+$c=1/(2M)$ and $2^{16Mj}\ge(16Mj)^3$.
+
+Fix a remaining $d$ and a mark $t>1/2$ coming from $x+y<N$.
+List the marks $w_i\ge1/4$ at $d+u$ with multiplicity.
+There are at most $M$. If all satisfy $|t-w_i|\ge\rho$, then
+\[
+      Q(v)=v^P\prod_i(v-w_i)^2
+\]
+has sum over the marks at $d$ at least $\rho^{6M}$ from $t$ alone.
+At $d+u$ the sum is at most $L4^{1-P}=4L\rho^{8M}$.
+The comparisons bound the absolute difference by $2^{2M}\tau$
+since the coefficient norm is at most $2^{2M}$ and only powers
+$P,\ldots,J$ appear. This is impossible because
+$(4L+2^{2M})\rho^{2M}<1$. Hence there is a mark within $\rho$,
+necessarily above $1/4$. On $[1/4,1]$ the derivative of $\log_2$
+is less than eight. Thus the sums differ by at most $8\rho N$.
+Solving for the two coordinates proves the lemma.
+\end{proof}
+
+\section{A single shift charges an interval of differences}
+
+For $Z=X,Y$ set $Z_{2N}=Z\cap[0,2N)$ and let $b_Z(v)$ count pairs
+$(z',z)\in Z_{2N}^2$ with $z'-z=v$. For $I\subseteq[0,\infty)$ put
+\[
+ \EE_N(I)=\frac1N\sum_{|v|/N\in I}
+           \left(b_X(v)^2+b_Y(v)^2\right).
+\]
+By exchange of entries,
+$\sum_v b_Z(v)^2=\sum_n r_{Z_{2N}}(n)^2\le4K^2N$.
+In particular $\EE_N([0,2])\le8K^2$.
+Fix the integer $R=(128K^2/c)^2$.
+
+\begin{lemma}\label{charge}
+For any integer $j\ge5$ use $\rho,h$ from Lemma~\ref{match}.
+If a positive integer $v_0$ satisfies
+\[
+ Rv_0\le hN,\qquad
+ \dd_T(i v_0)\le hN\quad(1\le i\le R),
+\]
+then
+\begin{equation}\label{ann}
+ \EE_N\big([v_0/(2N),5\rho]\big)\ge c/2 .
+\end{equation}
+Either $R K^2 H_T(v_0)\le hN$ or $R^2\dd_T(v_0)\le hN$
+suffices for the second hypothesis.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{match} for each shift $u=i v_0$. Distinct choices
+of $(d,i)$ give distinct quadruples. Write $v=x'-x$ and $w=y'-y$.
+Then $v-w=i v_0$. We have at least $cNR/2$ quadruples, bounded above by
+\[
+ \sum_{\substack{|v|,|w|\le5\rho N\\v-w\in\{v_0,2v_0,\ldots,Rv_0\}}}
+ b_X(v)b_Y(w).
+\]
+On the rows $|v|<v_0/2$ there are at most $R$ entries per row
+and one per column. Cauchy--Schwarz over the entries gives at most
+$4K^2N\sqrt R$ for these rows. The same holds for the analogous columns.
+Together the discarded entries cost at most $cNR/4$. On the remaining
+entries both degrees are at most $R$. Apply $2ab\le a^2+b^2$ to
+obtain \eqref{ann}. Finally
+\[
+ H_T(iu)\le i H_T(u),\qquad
+ \dd_T(iu)\le i^2\dd_T(u),\qquad \dd_T(u)\le K^2 H_T(u)
+\]
+by tracing the $i$ successive shifts on the ordinary prefix and
+using Cauchy--Schwarz for the squared increments.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $D=2B(3B)^{s-1}$ and
+$j=\lfloor D^{-1}\log_2(N/(2q))\rfloor$. Choose $b_K>0$ small enough
+that $j\ge5$ and $R2^{-Bj}\le1$ whenever $q\le b_K T$.
+For $1\le i\le s$ define
+\[
+  j_i=j(3B)^{i-1},\qquad \rho_i=2^{-j_i},\qquad
+  h_i=\rho_i^B,\qquad k_i=\lfloor h_i^2 N/q\rfloor.
+\]
+Then $h_s^2 N/q\ge2$, hence
+$h_i^2N/2\le k_i q\le h_i^2N$ and $Rk_iq\le h_iN$.
+If $H_T(q)\le q/(RK^2 h_1)$, then
+\[
+  RK^2 H_T(k_iq)\le RK^2 k_i H_T(q)
+       \le h_i^2 N/h_1\le h_iN .
+\]
+Apply Lemma~\ref{charge} with $v_0=k_iq$.
+Each interval $[h_i^2/4,5\rho_i]$ receives mass at least $c/2$.
+They are disjoint since $5\rho_{i+1}=5h_i^3<h_i^2/4$.
+Their total exceeds $8K^2$, a contradiction. Therefore
+\[
+ H_T(q)>\frac q{RK^2}2^{Bj}
+ \ge\frac{2^{-B}}{RK^2}\,q\,(T/(18q))^{B/D}.
+\]
+This is the claimed exponent. All parameters are fixed before $T$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{separation}]
+Pass to a subsequence on which the finite measures $\EE_N$ on
+$[0,2]$ converge weakly to a finite measure $\EE$. Choose $j\ge5$
+so large that $\EE((0,5\rho])<c/2$. This excludes the possible atom
+at zero. Put $\theta=h/(10R^2)$. If along a further subsequence
+$\lambda T\le u\le\theta T$ and $\dd_T(u)<\theta T$, then
+$Ru\le hN$ and $R^2\dd_T(u)\le hN$.
+Lemma~\ref{charge} gives mass at least $c/2$ on the fixed closed
+interval $[\lambda/2,5\rho]$. The closed-set inequality for weak
+convergence contradicts the choice of $j$. The proof applies for
+each $\lambda>0$ without changing the original extraction.
+\end{proof}
+
+\section{Energy escaping every fixed list of cosets}\label{spectra}
+Write $\e(t)=\exp(2\pi\mathrm i t)$ and
+$\widehat r_T(k)=T^{-1}\sum_{n<T}r(n)\e(-kn/T)$, where indices start at zero.
+For $q\mid T$ group the energies $|\widehat r_T(k)|^2$ into cosets
+of the subgroup of order $q$ of $\Z/T\Z$. Denote the sums in decreasing
+order by $a_{T,1},a_{T,2},\ldots$, padded by zeros.
+\begin{theorem}\label{escape}
+Suppose $T\to\infty$, $q=q_T\mid T$ and $q_T=o(T)$.
+Along any subsequence on which the total energy and all the ordered
+entries converge, one has
+\[
+     \sum_{j\ge1}\lim a_{T,j}
+     \ <\ \lim \frac1T\sum_{n<T} r(n)^2 .
+\]
+The deficit may depend on the subsequence. In particular this applies
+to individual frequencies by taking $q_T=1$.
+\end{theorem}
+\begin{proof}
+If equality held, for each $\epsilon>0$ a fixed number $d=d(\epsilon)$
+of cosets would approximate $r$ with normalized squared error at most
+$\epsilon$ eventually. Each projected coset with representative $k_i$
+equals $p_i(n)\e(k_i n/T)$, where $p_i$ is the average of
+$r(b)\e(-k_i b/T)$ over the indices $0\le b<T$ congruent to $n$
+modulo $q$. Thus $p_i$ is $q$-periodic and $|p_i|\le K$.
+
+More generally this approximation is impossible even for
+$p(n)=\sum_{i=1}^d p_i(n)\e(\alpha_i n)$ with arbitrary frequencies,
+a common period $q=o(T)$ and $|p_i|\le C_\epsilon$.
+Indeed, first take the subsequence and $\theta$ in
+Theorem~\ref{separation}. Choose $\epsilon<\theta/32$, then
+an integer $m$ with $2(2\pi d C_\epsilon/m)^2<\theta/2$.
+Let $V=m^d$ and $w=q\lfloor\theta T/(Vq)\rfloor$.
+Eventually $\theta T/(2V)\le w\le\theta T/V$.
+Among the $V+1$ vectors of fractional parts
+$(\{\alpha_i b w\})_{i=1}^d$ for $0\le b\le V$,
+two lie in a common cube of side $1/m$. The corresponding positive
+shift $u$ is a multiple of $w$, lies in $[\theta T/(2V),\theta T]$,
+and satisfies $|p(n+u)-p(n)|\le2\pi d C_\epsilon/m$.
+It follows that $\dd_T(u)/T\le8\epsilon+2(2\pi d C_\epsilon/m)^2<\theta$,
+contradicting Theorem~\ref{separation}. All choices after the extraction
+may depend on $\epsilon$. This order is what permits $d(\epsilon)$ to
+grow without a prescribed rate.
+\end{proof}
+
+\section{An obstruction for genuinely quadratic phases}\label{quad}
+
+The previous section uses simultaneous almost periods. Quadratic
+phases need not admit such shifts. Instead the separate self-sum
+bounds in \eqref{hyp} give a useful inverse statement.
+Write $\|t\|_{\mathbb R/\Z}$ for distance to the nearest integer.
+\begin{lemma}\label{inverse}
+If $\left|\sum_{0\le n<T}r(n)\e(\alpha n^2+\beta n)\right|
+\ge\delta T$ for a fixed $\delta>0$ and $T$ sufficiently large,
+then for some integer $1\le b\ll_{K,\delta}1$,
+\[
+       \|b\alpha\|_{\mathbb R/\Z}\ll_{K,\delta}T^{-2}.
+\]
+\end{lemma}
+\begin{proof}
+Partition $[0,T)$ into a fixed large number $m$ of equal real
+intervals. The rectangles meeting the line $x+y=T$ contribute in
+the triangle at most $K(2T/m+2)$ in absolute value, since their sums
+inside the triangle lie in $[T-2T/m,T)$. For $m$ large in terms of
+$K,\delta$, some interior rectangle gives sets
+$U\subseteq X\cap[0,T)$ and $V\subseteq Y\cap[0,T)$ with
+\[
+   \left|\sum_{x\in U,\ y\in V}a_x b_y\,\e(2\alpha xy)\right|
+        \gg_{K,\delta} T,\qquad |a_x|=|b_y|=1 .
+\]
+Here the phases depending on a single coordinate have been absorbed.
+In this proof all implicit constants may depend on $K,\delta$.
+Put $F(t)=\sum_{y\in V} b_y\e(yt)$.
+Since $|U|^2\le2KT$, Cauchy--Schwarz gives
+$\sum_{x\in U}|F(2\alpha x)|^2\gg T^{3/2}$.
+
+Divide the circle into $T$ equal half-open intervals $I$.
+Write $m_I=\#\{x\in U:2\alpha x\bmod 1\in I\}$.
+We have $\sum_I\sup_I|F|^4\ll T^2$.
+Indeed $G=F^2$ has degree at most $2T$ and
+$\|G\|_2^2\le\sum_n r_V(n)^2\le2K^2T$ by Parseval.
+Bound the supremum of $|G|^2$ on each interval by its average
+plus the integral of $2|G'||G|$ there. Sum and use
+$\|G'\|_2\le4\pi T\|G\|_2$. Consequently
+\[
+ T^{3/2}\ll\sum_I m_I\sup_I |F|^2
+     \ll T\Big(\sum_I m_I^2\Big)^{1/2}.
+\]
+There are therefore $\gg T$ ordered pairs of $U$ in common cells.
+The squared difference counts of $U$ sum to at most $2K^2T$
+by exchanging entries. A second Cauchy--Schwarz inequality gives
+$\gg T$ distinct positive integers $v<T$ with
+$\|2\alpha v\|_{\mathbb R/\Z}\le 1/T$ (the diagonal has size $O(\sqrt T)$).
+
+Two such integers have a positive gap $l\ll1$. Write
+$2l\alpha=a+\xi$ with $a$ integral and $|\xi|\le2/T$.
+All the selected $v$ have $\|\xi v\|_{\mathbb R/\Z}\le l/T$
+and $|\xi v|\le2$. One fixed nearest integer therefore serves
+$\gg T$ of them. Taking two of these separated by $\gg T$ gives
+$|\xi|\ll T^{-2}$. Take $b=2l$.
+\end{proof}
+
+\begin{theorem}\label{quadratic}
+There is no sequence $T\to\infty$ along which, for every
+$\epsilon>0$, the counts $r$ eventually admit normalized squared error
+at most $\epsilon$ from a sum
+\[
+   \sum_{i=1}^{d_\epsilon} c_i
+        \e(\alpha_i n^2+\beta_i n),\qquad |c_i|\le C_\epsilon .
+\]
+Only $d_\epsilon,C_\epsilon$ need be fixed as $T$ varies.
+In particular this rules out a fixed bounded-complexity model and
+also approximation by successively more complex models on the same
+sequence of prefixes.
+\end{theorem}
+\begin{proof}
+Assume such approximation and first extract the subsequence and
+$\theta$ of Theorem~\ref{separation}. Fix $\epsilon<\theta/512$.
+For the resulting finite list, pass to a further subsequence such
+that for every $i$ and positive integer $b$ the quantities
+$T^2\|b\alpha_i\|_{\mathbb R/\Z}$ have limits in $[0,\infty]$
+by diagonal extraction. Call a term major if at least one such
+limit is finite. For each major term,
+$\alpha_i=a_i/b_i+O(T^{-2})$ with fixed denominator.
+By Lemma~\ref{inverse}, every other term has normalized inner product
+$o(1)$ with $r$. Its inner product with any major term is also $o(1)$.
+For clarity, the latter fact follows from the elementary calculation
+below, since subtracting a major coefficient preserves divergence
+for every fixed denominator (multiply by $b_i$).
+
+Indeed, if $|S|=|\sum_{n<T}\e(\gamma n^2+\sigma n)|\ge\delta T$,
+expanding $|S|^2$ by shifts and using a geometric sum gives
+\[
+ \delta^2 T^2\le T+2\sum_{1\le v<T}
+       \min\{T,(2\|2\gamma v\|_{\mathbb R/\Z})^{-1}\},
+\]
+where a zero denominator gives $T$ in the minimum.
+Hence $\gg_\delta T$ shifts satisfy
+$\|2\gamma v\|_{\mathbb R/\Z}\ll_\delta 1/T$.
+The last paragraph of Lemma~\ref{inverse} works with these constants
+as well, proving the asserted orthogonality.
+
+Write the approximant as $p_{\rm maj}+p_{\rm rem}$.
+For the normalized squared norm, expansion gives
+\[
+ \|r-p_{\rm maj}-p_{\rm rem}\|_{2,T}^2
+ =\|r-p_{\rm maj}\|_{2,T}^2+\|p_{\rm rem}\|_{2,T}^2+o(1)
+\]
+because the coefficients and the number of terms are bounded.
+Thus we may discard the remainder. Each major term has a periodic
+factor $\e(a_i n^2/b_i)$, a linear phase and a factor
+$\e(\lambda_i(n/T)^2)$ with $|\lambda_i|$ bounded.
+Approximate the last factor to any fixed uniform accuracy on $[0,1]$
+by trigonometric polynomials in $\e(t/2)$ and its conjugate,
+with uniformly bounded degree and coefficients. This follows by
+Stone--Weierstrass on the semicircle and a finite net in the compact
+parameter interval. Choosing the total uniform error below
+$\sqrt\epsilon$ gives normalized squared error at most $5\epsilon$
+for all sufficiently large $T$. The resulting model is a finite sum
+of linear phases with bounded periodic amplitudes, of common period
+dividing the product of the fixed denominators. The final pigeonhole
+argument in Theorem~\ref{escape} applies with $5\epsilon<\theta/32$,
+a contradiction.
+\end{proof}
+
+\section{What remains}
+The power estimate gives a quantitative constraint even when no
+spectral approximation is postulated. The separation argument loses
+uniformity in the limiting mass of very short nonzero differences.
+It cannot assert a universal positive density of adjacent changes.
+The spectral conclusions allow a component of energy spread over a
+growing number of frequencies. Such a component has not been ruled
+out for a bounded basis. The argument gives no contradiction to the
+existence of a bounded basis in full generality.
+
+The companion script \texttt{verify\_shift\_bounds.py} checks finite
+identities and the numerical inequalities used in the proof in exact
+arithmetic. The compactness and asymptotic arguments are mathematical
+proofs, outside the scope of the program.
+\end{document}
+

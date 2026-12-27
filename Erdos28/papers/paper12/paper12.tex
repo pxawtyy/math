@@ -10147,112 +10147,180 @@ the algebraic identity $2h(h-1) + 8h + 4 = 2(h+1)(h+2)$, and exact moment
 evaluation of $\{1, 4\}$ versus $\mathrm{Pois}(2)$ (\texttt{[MC5]}).
 \end{proof}
 
-\begin{theorem}[Unconditional Exponential Annihilation of All Harmonics $k\xi$ ($k \ge 2$) and $\frac{3}{2}\xi$, $3$-Wave Parseval Identity, and the Multilinear Block-Threshold Survivor]
-\label{thm:harmonic_annihilation_3wave_counterexample}
-Let $A \subset G = \Z/N\Z$ ($|A| = K \to \infty$, $h \ge 4$) satisfy
-$R_{h,A}(n) \le 4$ for all $n \in G$, and write
-$Z_A(\xi) := \frac{1}{K}|\sum_{a\in A} e(-\xi a/N)|^2$.
+\subsection{Harmonic Annihilation, $\lfloor h/4\rfloor$ Three-Wave Bounds, Asymmetric Gabor--Fej\'er Delocalization, and the 4-XOR/Kashin Barrier}
+\label{subsec:harmonics_gabor_4xor}
+
+Throughout this subsection, let $G = \mathbb{Z}/N\mathbb{Z}$ with $N$ large and $A \subset G$ of size $|A| = K \to \infty$ ($h$ fixed) satisfying $R_{h,A}^{\mathrm{multi}}(n) \le 4$ for all $n \in G$ and $N = \frac{K^h}{2\,h!}(1 + o(1))$, corresponding to the Regime~II bimodal core $R_{h,A} \in \{1,4\}$ ($p_1 = 2/3 + o(1)$, $p_4 = 1/3 + o(1)$, $\mu = 2 + o(1)$, $\mathrm{Var}(R_{h,A}) = 2 + o(1)$). We write $Z_A(\xi) := |\widehat{\mathbf{1}_A}(\xi)|^2/K$, $f(n) := R_{h,A}(n) - 2$, $u(\xi) := \widehat{f}(\xi)/\sqrt{N}$ ($\xi \neq 0$), and
+\[
+  D_p(\Delta) := \#\bigl\{(a_1,\dots,a_p,b_1,\dots,b_p) \in A^{2p} : \sum_{i=1}^p a_i - \sum_{j=1}^p b_j = \Delta\bigr\},
+  \qquad \widetilde{D}_p(\Delta) := D_p(\Delta) - \frac{K^{2p}}{N}.
+\]
+All exact identities and numerical bounds below are independently certified in zero-\texttt{float64} arithmetic by \texttt{verify\_paper12\_harmonics\_gabor.py} (\texttt{[AST]}, \texttt{[HG1]}--\texttt{[HG5]}).
+
+\begin{theorem}[$\lfloor h/3\rfloor$-Sidon inheritance and spectral moment cage]
+\label{thm:p12_sidon_third_moment_cage}
+Suppose $R_{h,A}(n) \le 4$ for all $n \in G$ with $K > 2h^2$ and $\mathbb{E}[R_{h,A}(R_{h,A}-1)] = (4 + o(1))$. Then:
 \begin{enumerate}
-\item[\textup{(a)}] \emph{(Exact mixed-harmonic Parseval bound under $B_{ap+bq}[4]$.)}
-  For any integers $1 \le a < b$ and $p, q \ge 1$ with $ap + bq \le h$,
-  putting
-  $W_{p,q}^{(a,b)}(n) := \#\{(x_1,\dots,x_p,y_1,\dots,y_q) \in A^{p+q} : a\sum_{i=1}^p x_i + b\sum_{j=1}^q y_j \equiv n \pmod N\}$,
-  Parseval's identity gives
+  \item[\emph{(a)}] There exists $B \subset A$ with $|B| \le h^2$ such that $A' := A \setminus B$ is strictly a $B_{\lfloor h/3\rfloor}[1]$ (Sidon) set of order $\lfloor h/3\rfloor$.
+  \item[\emph{(b)}] Let $q_p := Q_p^{\mathrm{disj}}/\binom{K}{p}$ denote the normalized count of disjoint colliding $p$-subset pairs in $A$. Then $\sum_{p=2}^h \binom{h}{p} q_p = 2 + O_h(K^{-1})$, $q_p = O_h(K^{-1})$ for all $2 \le p \le \lfloor h/3\rfloor$, and consequently
   \[
-    \frac{1}{N}\sum_{\xi \in \widehat{G}} Z_A(a\xi)^p\, Z_A(b\xi)^q
-    \;=\; \frac{1}{K^{p+q}}\sum_{n \in G} W_{p,q}^{(a,b)}(n)^2,
+    \mathbb{E}_{\xi \neq 0}\bigl[Z_{A'}(\xi)^p\bigr] = p!\bigl(1 + O_h(K^{-1})\bigr) \qquad (1 \le p \le \lfloor h/3\rfloor),
   \]
-  and hereditary $B_{ap+bq}[4]$ (Lemma~\ref{lem:hereditary_bp4}) yields the
-  unconditional bound (\texttt{[HA1]})
   \[
-    \frac{1}{N}\sum_{\xi \neq 0} Z_A(a\xi)^p\, Z_A(b\xi)^q
-    \;\le\; 4\,p!\,q!\,\bigl(1 + O_h(K^{-1})\bigr).
+    p!\bigl(1 - O_h(K^{-1})\bigr) \le \mathbb{E}_{\xi \neq 0}\bigl[Z_A(\xi)^p\bigr] \le \left(1 + \frac{2p(p-1)}{h(h-1)}\right)p!\bigl(1 + O_h(K^{-1})\bigr) \qquad (1 \le p \le h-1),
   \]
-\item[\textup{(b)}] \emph{(Exponential harmonic annihilation below $e^{-h}$ and universal $L^2$-weighted exclusion.)}
-  \begin{enumerate}
-  \item[\rm(i)] Optimizing $(p, q)$ along $ap + bq = h$ yields shell-intersection
-    rates $\frac{p!\,q!}{h^{p+q}} = \exp\bigl((\alpha_{a,b} + o_h(1))h\bigr)$
-    strictly below the shell density $e^{-h}$ for every integer harmonic
-    $b/a = k \ge 2$ ($k = o(h/\ln h)$) as well as for $b/a = 3/2$
-    (\texttt{[HA2]}):
-    \[
-      \alpha_{1,2} < -1.44314,\quad
-      \alpha_{1,3} < -1.31360,\quad
-      \alpha_{1,4} < -1.23760,\quad
-      \alpha_{1,9} < -1.09640,\quad
-      \alpha_{2,3} < -1.06460.
-    \]
-  \item[\rm(ii)] \emph{(Universal $L^2$-weighted exclusion):} For every
-    integer $k \ge 2$ and arbitrary constants $C, \beta > 0$, choosing
-    $q = \lfloor t h\rfloor$ and $p = h - k q$ gives
-    \[
-      \frac{1}{h!}\,\frac{1}{N}\sum_{\xi\neq 0}
-        Z_A(\xi)^h\,\mathbf{1}_{\{Z_A(\xi)\le Ch,\; Z_A(k\xi)\ge \beta Z_A(\xi)\}}
-      \;\le\; 4\,\frac{p!\,q!\,(Ch/\beta)^q}{h!}\,\bigl(1 + O_h(K^{-1})\bigr)
-      \;=\; \exp\bigl((g_{k,C/\beta}(t) + o_h(1))h\bigr),
-    \]
-    where $g_{k,M}(t) := (1-kt)\ln(1-kt) + t\ln t + t(k - 1 + \ln M)$
-    satisfies $g_{k,M}(0) = 0$ and $g'_{k,M}(t) \to -\infty$ as $t \to 0^+$,
-    so there exists $t_\star(k, C/\beta) > 0$ with $g_{k,C/\beta}(t_\star) < 0$
-    (\texttt{[HA3]}). Consequently, any $1$-dimensional block modulation,
-    subgroup, interval, or zero-centered Bohr shell carrying a positive
-    $L^2$-fraction on $k\xi$ ($k \ge 2$) is exponentially excluded.
-  \end{enumerate}
-\item[\textup{(c)}] \emph{(Exact $3$-wave Parseval identity and rate threshold.)}
-  For even $h = 2m$, setting $D_m(\Delta) := \sum_{n\in G} r_{m,A}^{\mathrm{ord}}(n) r_{m,A}^{\mathrm{ord}}(n+\Delta)$,
-  Parseval yields the exact identity (\texttt{[HA4]})
+  together with $\mathbb{E}_{\xi \neq 0}[Z_A(\xi)^h] = h!(1 + o(1))$.
+  \item[\emph{(c)}] For $h = 2m$ even, $\mathbb{E}_{\xi\neq 0}[Z_A(\xi)^m] \le \frac{3}{2}m!(1 + O_h(K^{-1}))$. In the bimodal core $S_4 = \{R_{h,A}=4\}$, this forces the Wiener algebra norm bound
   \[
-    \frac{1}{N^2}\sum_{\xi_1,\xi_2 \in \widehat{G}}
-      Z_A(\xi_1)^m\, Z_A(\xi_2)^m\, Z_A(\xi_1+\xi_2)^m
-    \;=\; \frac{1}{K^{3m}}\sum_{\Delta \in G} D_m(\Delta)^3,
+    \frac{1}{N}\sum_{\xi \neq 0} \bigl|\widehat{\mathbf{1}_{S_4}}(\xi)\bigr|
+    \le \frac{\sqrt{2}}{2}\,(2h)^{1/4}\,2^{-h/2}\sqrt{N}\,\bigl(1 + o(1)\bigr),
   \]
-  and for general $p \le \lfloor h/6\rfloor$ the normalized $3$-wave rate
-  $\frac{p!^2(h-p)!}{h^{h+p}}$ satisfies $\le \exp((-1.9158 + o(1))h)$ at
-  $p/h = 1/6$ (crossing $-2h$ by $p/h = 1/5$, \texttt{[HA4]}).
-\item[\textup{(d)}] \emph{(Formal barrier: multilinear Gaussian threshold and the block-modulated survivor.)}
-  The $\{2, 3, \dots, K_0\}$-free shell property of Part~\textup{(b)} alone
-  does not contradict $f \in \{-1, +2\}^N$: for $d$ linearly independent
-  frequencies $\omega_1,\dots,\omega_d \in \widehat{G}$, the Gaussian
-  threshold $f(n) := 3\mathbf{1}_{\{\frac{1}{\sqrt{d/2}}\sum_{j=1}^d \cos(2\pi\omega_j n/N) \ge t\}} - 1$
-  ($\Phi(t) = 2/3$) concentrates $1 - o_d(1)$ of its $L^2$-energy on
-  multilinear combinations $\sum_{j \in I} (\pm 1)\omega_j$ with coefficient
-  vectors in $\{-1,0,+1\}^d \setminus \{0\}$, which is completely disjoint
-  from $k\cdot(\{-1,0,+1\}^d \setminus \{0\})$ for every integer $k \ge 2$
-  (\texttt{[HA5]}). While a single global threshold is ruled out by the
-  minor-arc ceiling $Z_A(\xi) \le K^{1/2}$ (forcing $d \ge \sqrt{N}$ and
-  degree-$2$ saturation $d^2 \ge N$), modulating $k = e^{-2ch}\sqrt{N}$
-  physical blocks of length $N/k$ with $d = e^{ch}$ local frequencies per
-  block yields an exact $\{-1, +2\}$ survivor with $M_1 = k^2 d = e^{-3ch}N$,
-  $M_2 = k^2 d^2 = e^{-2ch}N \ll N$, harmonic weight $O(e^{-ch})$, and
-  $E(\mathcal{S}) \le 2^{-h}M^3$---isolating $3$-wave coupling at
-  $p/h \ge 1/4$ and physical Gabor delocalization as the next obstructions.
+  and exponential suppression of the lower shell tail: for every $c_1 \in (0, 2/e)$,
+  \[
+    \frac{1}{h!}\,\mathbb{E}_{\xi \neq 0}\bigl[Z_A(\xi)^h\,\mathbf{1}_{Z_A(\xi) \le c_1 h}\bigr]
+    \le \frac{3}{2}\,(c_1 e/2)^{h/2}\,\bigl(1 + o(1)\bigr) \longrightarrow 0.
+  \]
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-For~\textup{(a)}, orthogonality of characters on $G = \Z/N\Z$ gives
-$\frac{1}{N}\sum_{\xi\in\widehat{G}} |f_A(a\xi)|^{2p}|f_A(b\xi)|^{2q} = \sum_{n\in G} W_{p,q}^{(a,b)}(n)^2$,
-and dividing by $K^{p+q}$ yields the exact Parseval identity. Every
-$(p+q)$-tuple $(x_1,\dots,x_p,y_1,\dots,y_q) \in A^{p+q}$ of pairwise
-distinct elements determines an $(ap+bq)$-multiset of $A$ with $p$ elements
-of multiplicity $a$ and $q$ elements of multiplicity $b$; since $ap+bq \le h$,
-Lemma~\ref{lem:hereditary_bp4} bounds the number of such multisets summing
-to $n$ by $4$, and each multiset has exactly $p!\,q!$ ordered
-representations, so $W_{p,q}^{\mathrm{dist}}(n) \le 4 p!\,q!$. Tuples with
-at least one internal collision contribute $O_h(K^{p+q-1})$ to
-$\sum_n W_{p,q}^{(a,b)}(n)^2$, while $\sum_n W_{p,q}^{\mathrm{dist}}(n) \le K^{p+q}$;
-dropping the nonnegative $\xi = 0$ term yields the stated bound
-(\texttt{[HA1]}). Parts~\textup{(b)(i)--(ii)} follow immediately from
-Markov's inequality on $\{Z_A(\xi) \ge \alpha h, Z_A(b\xi/a) \ge \beta h\}$
-(and on $\{Z_A(\xi) \le Ch, Z_A(k\xi) \ge \beta Z_A(\xi)\}$ via
-$Z_A(\xi)^h \le (Ch/\beta)^q Z_A(\xi)^p Z_A(k\xi)^q$ for $p + kq = h$),
-together with Stirling's formula and the certified interval bounds in
-\texttt{[HA2]}--\texttt{[HA3]}. Part~\textup{(c)} follows from expanding
-$|f_A(\xi_1)|^{2m}|f_A(\xi_2)|^{2m}|f_A(\xi_1+\xi_2)|^{2m}$ and applying
-character orthogonality over $(\xi_1, \xi_2) \in \widehat{G}^2$
-(\texttt{[HA4]}). Part~\textup{(d)} is direct combinatorics on
-$\{-1,0,+1\}^d \setminus \{0\}$ (\texttt{[HA5]}).
+\emph{(a)} If $2 \le p \le \lfloor h/3\rfloor$ and there existed three pairwise disjoint colliding $p$-pairs $(T_1^{(j)}, T_2^{(j)})$ ($j=1,2,3$) with $\sum T_1^{(j)} = \sum T_2^{(j)}$, then completing with any $U \in \binom{A \setminus \bigcup T}{h - 3p}$ would yield $2^3 = 8 > 4$ distinct $h$-representations of the same sum, contradicting $R_{h,A} \le 4$. Thus the maximum matching of disjoint $p$-collisions has size at most $2$; taking $B_p$ to be the union of its $\le 4p$ vertices leaves $A \setminus B_p$ free of disjoint $p$-collisions. Setting $B := \bigcup_{s=2}^{\lfloor h/3\rfloor} B_s$ gives $|B| \le \sum_{s=2}^{\lfloor h/3\rfloor} 4s \le h^2$ and $A' = A \setminus B \in B_{\lfloor h/3\rfloor}[1]$.
+
+\emph{(b)} Counting ordered distinct colliding pairs $(S_1, S_2) \in \binom{A}{h}^2$ by overlap size $r = |S_1 \cap S_2| = h - p$ ($2 \le p \le h$) yields the exact identity $\sum_{p=2}^h Q_p^{\mathrm{disj}} \binom{K-2p}{h-p} = \sum_{n \in G} R_{h,A}(n)(R_{h,A}(n)-1) = (4 + o(1))N$. Dividing by $\binom{K}{h} = (2+o(1))N$ gives $\sum_{p=2}^h \binom{h}{p} q_p = 2 + O_h(K^{-1})$. For $1 \le p \le h-1$, Parseval gives $\mathbb{E}_{\xi\neq 0}[Z_A(\xi)^p]/p! = 1 + \sum_{s=2}^p \binom{p}{s} q_s + O_h(K^{-1})$. Since $\binom{p}{s}/\binom{h}{s}$ is decreasing in $s \ge 2$,
+\[
+  \sum_{s=2}^p \binom{p}{s} q_s \le \frac{\binom{p}{2}}{\binom{h}{2}} \sum_{s=2}^p \binom{h}{s} q_s \le \frac{2p(p-1)}{h(h-1)}.
+\]
+For $p \le \lfloor h/3\rfloor$, $A' \in B_{\lfloor h/3\rfloor}[1]$ forces $q_p(A') = 0$, giving $\mathbb{E}_{\xi\neq 0}[Z_{A'}^p] = p!(1 + O_h(K^{-1}))$.
+
+\emph{(c)} At $p = m = h/2$, $1 + \frac{2m(m-1)}{2m(2m-1)} < \frac{3}{2}$. Since $|\widehat{\mathbf{1}_{S_4}}(\xi)| = \frac{1}{3}|\widehat{R_{h,A}}(\xi)| = \frac{K^{h/2}}{3\,h!} Z_A(\xi)^{h/2}(1+o(1))$ with $K^{h/2} = \sqrt{2\,h!\,N}$, averaging over $\xi \neq 0$ and using $\binom{2m}{m} \ge 4^m/\sqrt{4m}$ gives the Wiener bound. Likewise, $Z_A^h \mathbf{1}_{Z_A \le c_1 h} \le (c_1 h)^m Z_A^m$, yielding the lower-tail decay via Stirling's bound.
 \end{proof}
+
+\begin{theorem}[Exponential annihilation of all harmonics $k\xi$ and $\frac{3}{2}\xi$]
+\label{thm:p12_harmonic_annihilation}
+Assume $R_{h,A}^{\mathrm{multi}}(n) \le 4$ for all $n \in G$. For any coprime integers $1 \le a < b$ with $\gcd(ab, N) = O_h(1)$ and any integers $p, q \ge 0$ with $ap + bq \le h$,
+\begin{equation}
+  \label{eq:harmonic_moment_bound}
+  \mathbb{E}_{\xi \neq 0}\Bigl[Z_A(a\xi)^p\, Z_A(b\xi)^q\Bigr]
+  \le 4\,p!\,q!\,\bigl(1 + O_h(K^{-1})\bigr).
+\end{equation}
+Consequently, for $K \to \infty$:
+\begin{enumerate}
+  \item[\emph{(a)}] On the shell $\mathcal{S} := \{\xi \neq 0 : Z_A(\xi) \ge h\}$, every integer harmonic $k \ge 2$ satisfies $|\mathcal{S} \cap (k^{-1}\mathcal{S})|/N \le 4\,e^{-c_k h}(1+o(1))$ with $c_k > 1$ for all $k = o(h/\log h)$ (certified explicitly: $c_2 > 1.44314$, $c_3 > 1.31360$, $c_4 > 1.23766$, $c_5 > 1.18855$, $c_9 > 1.09649$), and the rational dilation $3/2$ satisfies $|\mathcal{S} \cap (\frac{2}{3}\mathcal{S})|/N \le 4\,e^{-c_{3/2} h}(1+o(1))$ with $c_{3/2} > 1.06463 > 1$.
+  \item[\emph{(b)}] \emph{Universal $L^2$-weighted annihilation:} for every integer $k \ge 2$ and every $C, \beta > 0$, there exists $c(k, C/\beta) > 0$ such that
+  \[
+    \frac{1}{h!}\,\mathbb{E}_{\xi \neq 0}\Bigl[Z_A(\xi)^h\,\mathbf{1}_{Z_A(\xi) \le C h,\; Z_A(k\xi) \ge \beta Z_A(\xi)}\Bigr]
+    \le 4\,\exp\!\bigl(-c(k, C/\beta)\,h\bigr)\,\bigl(1 + o(1)\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Parseval,
+\[
+  \mathbb{E}_{\xi \in \widehat{G}}\bigl[Z_A(a\xi)^p Z_A(b\xi)^q\bigr]
+  = \frac{1}{K^{p+q}}\sum_{n \in G} W_{p,q}^{(a,b)}(n)^2,
+  \quad W_{p,q}^{(a,b)}(n) := \#\Bigl\{(x,y) \in A^p \times A^q : a\sum_{i=1}^p x_i + b\sum_{j=1}^q y_j = n\Bigr\}.
+\]
+Decompose $W_{p,q}^{(a,b)} = W^{\mathrm{dist}} + W^{\mathrm{col}}$, where $W^{\mathrm{dist}}$ counts tuples with all $p+q$ coordinates pairwise distinct. Each such tuple determines an $(ap+bq)$-multiset in $A$ having $p$ elements of multiplicity $a$ and $q$ elements of multiplicity $b$; since $ap+bq \le h$, hereditary $B_{ap+bq}[4]$ implies at most $4$ multisets sum to $n$, and each distinct multiset arises from exactly $p!\,q!$ ordered tuples. Hence $W^{\mathrm{dist}}(n) \le 4\,p!\,q!$ for all $n \in G$, giving $\sum_n W^{\mathrm{dist}}(n)^2 \le 4\,p!\,q!\,K^{p+q}$. Meanwhile, $\sum_n W^{\mathrm{col}}(n) = O_h(K^{p+q-1})$ and $W^{\mathrm{col}}(n) \le 4\,h!$, so $\sum_n W^{\mathrm{col}}(n)^2 = O_h(K^{p+q-1})$. Dropping the nonnegative modes where $ab\xi \equiv 0 \pmod N$ yields \eqref{eq:harmonic_moment_bound}.
+
+Part~(a) follows from Markov's inequality $|\mathcal{S}\cap((a/b)\mathcal{S})|/N \le 4\,p!\,q!/h^{p+q}$ upon optimizing $q = t h$, $p = (1 - b t)h/a$ (certified at rational $t$ in \texttt{[HG2]}). For part~(b), take $q = \lfloor t h \rfloor$, $p = h - k q$; on $\{Z_A(\xi) \le C h,\; Z_A(k\xi) \ge \beta Z_A(\xi)\}$ we have $Z_A(\xi)^h \le (C h/\beta)^q Z_A(\xi)^p Z_A(k\xi)^q$, so the $L^2$ weight is bounded by $4\,p!\,q!\,(Ch/\beta)^q / h! \approx 4\exp(g(t)h)$ where $g(t) = (1-kt)\log(1-kt) + t\log t + t(k - 1 + \log(C/\beta))$. Since $g(0)=0$ and $g'(t) = \log t - k\log(1-kt) + \log(C/\beta) \to -\infty$ as $t \to 0^+$, there exists $t_\star > 0$ with $g(t_\star) < 0$.
+\end{proof}
+
+\begin{theorem}[$\lfloor h/4\rfloor$ three-wave bound below $e^{-2h}$ and universal subshell $T_3$]
+\label{thm:p12_3wave_fourth_and_subshell_T3}
+Assume $R_{h,A}^{\mathrm{multi}}(n) \le 4$ for all $n \in G$. Let $p := \lfloor h/4\rfloor$ and $r := h - p = \lceil 3h/4\rceil$. Then:
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{Uniform difference bound:} $\max_{\Delta \neq 0} D_p(\Delta) = O_p(K^{p-1})$.
+  \item[\emph{(b)}] \emph{$(m+1)$-wave decoupling:} for every integer $m \ge 2$,
+  \[
+    \mathbb{E}_{\xi_1,\dots,\xi_m \neq 0}\!\left[\left(\prod_{j=1}^m Z_A(\xi_j)^p\right) Z_A\!\left(\sum_{j=1}^m \xi_j\right)^r\right]
+    \le 3\,(p!)^m\,r!\,\bigl(1 + O_{h,m}(K^{-1})\bigr).
+  \]
+  In particular, for $m = 2$, the $3$-cycle count on $\mathcal{S} = \{Z_A \ge h\}$ beats $e^{-2h}$ exponentially:
+  \[
+    \frac{T_3(\mathcal{S})}{N^2} \le 3\,\frac{(p!)^2\,r!}{h^{h+p}}\,\bigl(1 + O_h(K^{-1})\bigr)
+    \le 3\,e^{-2.15890\,h + O(\log h)},
+  \]
+  which is strictly below $e^{-2h}$ for all $h \ge 64$ and all $4 \mid h \ge 56$ ($< 2.23 \times 10^{-2}\,e^{-2h}$ at $h=80$, $< 7.08 \times 10^{-5}\,e^{-2h}$ at $h=120$).
+  \item[\emph{(c)}] \emph{Universal subshell $T_3$:} for every subset $B \subset \widehat{G}$ and $\mathcal{S}_\lambda := \{\xi \neq 0 : Z_A(\xi) \ge \lambda\}$,
+  \[
+    T_3(B, B, \mathcal{S}_\lambda) := \sum_{\xi \in \mathcal{S}_\lambda} r_{B-B}(\xi)
+    \le \frac{p!}{\lambda^p}\,|B|^2 + O_h\!\left(\frac{N|B|}{\lambda^p K}\right).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} Fix $\Delta \neq 0$ and classify solutions $(a,b) \in A^p \times A^p$ of $\sum a_i - \sum b_j = \Delta$ by overlap size $s = |a \cap b| \in \{0,\dots,p-1\}$ (solutions with repeated coordinates inside $a$ contribute $O_p(K^{p-1})$ via $B_p[4]$). Removing the $s$ common elements leaves disjoint $(p-s)$-tuples $(a', b')$ with $\sum a' - \sum b' = \Delta$ and $p' := p - s \le p$. If there existed $4$ pairwise disjoint solutions $(T_1^{(i)}, T_2^{(i)})$ ($i=1,\dots,4$) of size $p'$ with the same difference $\Delta$, then since $4p' \le 4p \le h$, the $\binom{4}{2} = 6$ sums $T_1^{(i)} \cup T_1^{(j)} \cup T_2^{(k)} \cup T_2^{(\ell)}$ ($\{i,j\}\sqcup\{k,\ell\} = \{1,2,3,4\}$) would all equal $2\Delta + \sum_{u=1}^4 \sum T_2^{(u)}$, contradicting $B_{4p'}[4]$. Hence every disjoint solution hits a blocking set of size $\le 6p'$, giving $O_p(K^{p'-1})$ disjoint solutions and $K^s \cdot O_p(K^{p-s-1}) = O_p(K^{p-1})$ total.
+
+\emph{(b)} By Parseval, the $(m+1)$-wave expectation equals $K^{-(mp+r)} \sum_{\Delta \in G} D_p(\Delta)^m D_r(\Delta)$. At $\Delta = 0$, Theorem~\ref{thm:p12_sidon_third_moment_cage}(b) gives $D_p(0)^m D_r(0)/K^{mp+r} \le 3(p!)^m r!(1 + O_h(K^{-1}))$. For $\Delta \neq 0$, pulling out $(m-1)$ factors of $\max_{\Delta \neq 0} D_p(\Delta) = O_p(K^{p-1})$ and using $\sum_{\Delta \in G} D_p(\Delta) D_r(\Delta) = E_{p+r}(A) = E_h(A) = (3+o(1))h!\,K^h$ yields
+\[
+  \frac{1}{K^{mp+r}}\sum_{\Delta \neq 0} D_p(\Delta)^m D_r(\Delta)
+  \le \frac{O_p(K^{p-1})^{m-1} \cdot 3\,h!\,K^{p+r}}{K^{mp+r}} = O_{h,m}\bigl(K^{-(m-1)}\bigr).
+\]
+Applying Markov on $\mathcal{S}$ gives the $T_3(\mathcal{S})$ bound (certified in \texttt{[HG3]}).
+
+\emph{(c)} Apply Parseval to $\sum_{\xi \in \widehat{G}} r_{B-B}(\xi) Z_A(\xi)^p = K^{-p} \sum_{d \in G} D_p(d) |\widehat{\mathbf{1}_B}(d)|^2$. The left-hand side is at least $K^p |B| + \lambda^p T_3(B,B,\mathcal{S}_\lambda)$, while on the right-hand side $d=0$ gives $p!|B|^2(1+O_h(K^{-1}))$ and $d \neq 0$ gives $O_p(K^{-1}) \sum_{d} |\widehat{\mathbf{1}_B}(d)|^2 = O_p(N|B|/K)$ by part~(a).
+\end{proof}
+
+\begin{theorem}[Asymmetric Gabor--Fej\'er and $W-W$ delocalization]
+\label{thm:p12_asymmetric_gabor_delocalization}
+Assume $R_{h,A}^{\mathrm{multi}}(n) \le 4$ for all $n \in G$ with $h \ge 8$, and set $p := \lfloor h/4\rfloor$, $q := \lfloor h/2\rfloor$. Let $\kappa : \widehat{G} \to \mathbb{R}_{\ge 0}$ be any positive-definite kernel (i.e., $\widehat{\kappa}(\Delta) \ge 0$ for all $\Delta \in G$) normalized by $\sum_{\delta \in \widehat{G}} \kappa(\delta) = R \ge 1$ and $\kappa(\delta) \le 1$, such as the Fej\'er kernel $F_R(\delta) = (1 - |\delta|/R)_+$ or the difference kernel $\kappa_W(\delta) := |W|^{-1} r_{W-W}(\delta)$ of any subset $W \subset \widehat{G}$ of size $|W| = R$. Set $L := N/R$ and $\alpha(\kappa) := \frac{1}{h!\,N} \sum_{\delta \neq 0} \mathbf{1}_{\kappa(\delta)>0} Z_A(\delta)^h$. Then
+\begin{equation}
+  \label{eq:gabor_asym_main}
+  \frac{1}{R}\sum_{\delta \in \widehat{G}} \kappa(\delta)\,\mathbb{E}_{\xi \neq 0}\Bigl[Z_A(\xi)^p\, Z_A(\xi+\delta)^q\Bigr]
+  \le \frac{3}{2}\,p!\,q! + O_h\!\left(\sqrt{\frac{K^{p-1}}{R}} + \frac{(L\,\alpha(\kappa))^{1/8}}{\sqrt{K}} + \frac{(L\,\alpha(\kappa))^{1/4}}{K^{h/2}}\right).
+\end{equation}
+Consequently, whenever $R \gg N^{1/4 - 1/h}$ and $L\,\alpha(\kappa) \ll N^{4/h}$:
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{Universal cross-energy bound:} for $\mathcal{S} = \{Z_A \ge h\}$ and $\kappa = \kappa_W$,
+  \[
+    E_2(\mathcal{S}, W) \le \frac{3}{2}\,e^{-1.44314\,h + O(\log h)}\,N\,|W|^2.
+  \]
+  \item[\emph{(b)}] \emph{$L^2$-weighted delocalization:} for every $C, \beta > 0$ satisfying $C/\beta^2 < 16/e \approx 5.88607$,
+  \[
+    \frac{1}{R}\sum_{\delta \in \widehat{G}} \kappa(\delta)\,\frac{1}{h!}\,\mathbb{E}_{\xi \neq 0}\!\Bigl[Z_A(\xi)^h\,\mathbf{1}_{Z_A(\xi)\le C h,\; Z_A(\xi+\delta)\ge \beta Z_A(\xi)}\Bigr]
+    \le \frac{3}{2}\left(\frac{C e}{16\,\beta^2}\right)^{h/4} \cdot \mathrm{poly}(h) + o_{N\to\infty}(1).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By positivity of $Z_A$ and $\kappa$ and Parseval, the left-hand side of \eqref{eq:gabor_asym_main} is bounded by
+\[
+  \frac{1}{K^{p+q}}\sum_{\Delta \in G} D_p(\Delta)\,D_q(\Delta)\,\frac{\widehat{\kappa}(\Delta)}{R}
+  = \underbrace{\frac{D_p(0)D_q(0)}{K^{p+q}}}_{\text{(I)}}
+  + \underbrace{\frac{K^{2q}/N}{K^{p+q}}\sum_{\Delta \neq 0} D_p(\Delta)\frac{\widehat{\kappa}(\Delta)}{R}}_{\text{(II)}}
+  + \underbrace{\frac{1}{K^{p+q}}\sum_{\Delta \neq 0} D_p(\Delta)\widetilde{D}_q(\Delta)\frac{\widehat{\kappa}(\Delta)}{R}}_{\text{(III)}}.
+\]
+By Theorem~\ref{thm:p12_sidon_third_moment_cage}(b)--(c), $\text{(I)} \le \frac{3}{2}p!\,q!(1+O_h(K^{-1}))$. Since $2q \le h$, we have $K^{2q}/N \le 2\,h!$, and Parseval gives
+\[
+  \sum_{\Delta \in G} D_p(\Delta)\frac{\widehat{\kappa}(\Delta)}{R}
+  = \frac{K^{2p}}{R} + \frac{K^p}{R}\sum_{\delta \neq 0} \kappa(\delta) Z_A(\delta)^p
+  \le \frac{K^{2p}}{R} + K^p\bigl(h!\,L\,\alpha(\kappa)\bigr)^{p/h},
+\]
+where the last inequality uses H\"older's inequality ($L^{h/p}$) and $\sum_\delta \kappa(\delta) = R$. Because $p/h \le 1/4$ and $q \ge (h-1)/2$, this yields $\text{(II)} = O_h\bigl(K^{-h/4}R^{-1} + (L\,\alpha(\kappa))^{1/4} K^{-h/2}\bigr)$.
+
+For $\text{(III)}$, Cauchy--Schwarz with the nonnegative weight $\widehat{\kappa}(\Delta)/R \in [0, 1]$ gives
+\[
+  |\text{(III)}| \le \frac{1}{K^{p+q}}
+  \left(\sum_{\Delta \neq 0} D_p(\Delta)^2 \frac{\widehat{\kappa}(\Delta)}{R}\right)^{1/2}
+  \left(\sum_{\Delta \in G} \widetilde{D}_q(\Delta)^2\right)^{1/2}.
+\]
+Because $2q \le h$, Parseval gives $\sum_{\Delta \in G} \widetilde{D}_q(\Delta)^2 = K^{2q}\mathbb{E}_{\xi \neq 0}[Z_A(\xi)^{2q}] \le 3\,(2q)!\,K^{2q}$ unconditionally (with no dependence on $\max_{\xi \neq 0} Z_A(\xi)$). Pulling out $\max_{\Delta \neq 0} D_p(\Delta) = O_p(K^{p-1})$ (Theorem~\ref{thm:p12_3wave_fourth_and_subshell_T3}(a)) in the first factor and substituting the bound on $\sum_{\Delta} D_p(\Delta)\widehat{\kappa}(\Delta)/R$ yields $\text{(III)} = O_h\bigl(\sqrt{K^{p-1}/R} + (L\alpha(\kappa))^{1/8} K^{-1/2}\bigr)$, proving \eqref{eq:gabor_asym_main}.
+
+Part~(a) follows by Markov on $\mathcal{S}$ using $\sum_{\delta_1,\delta_2 \in W}\sum_{\xi}\mathbf{1}_{\mathcal{S}}(\xi)\mathbf{1}_{\mathcal{S}}(\xi+\delta_1-\delta_2) = E_2(\mathcal{S}, W)$ and $\frac{(h/4)!(h/2)!}{h^{3h/4}} \approx e^{-1.44315 h}$. Part~(b) follows from $Z_A(\xi)^h \le (Ch)^{h-p-q}\beta^{-q} Z_A(\xi)^p Z_A(\xi+\delta)^q$ and Stirling's formula, giving the critical ratio $C/\beta^2 < 16/e$ (certified in \texttt{[HG4]}).
+\end{proof}
+
+\begin{proposition}[Formal barriers: abstract hypergraph, block-modulation witnesses, and the 4-XOR/Kashin wall]
+\label{prop:p12_hypergraph_block_4xor_barriers}
+The following structural separations govern the Regime~II bimodal core $f = R_{h,A} - 2 \in \{-1, +2\}$:
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{Abstract hypergraph barrier:} The $1$-swap lower bound $E(S_4,S_4)/E(S_4,G) \ge \frac{4p_4}{\mu} - O_h(K^{-1}) = \frac{2}{3} - O_h(K^{-1})$ follows purely from Cauchy--Schwarz over $m \in \operatorname{supp}(R_{h-1})$ and is achieved with equality by an abstract hypergraph map $\sigma : \binom{[K]}{h} \to [N]$ partitioned into $\frac{2}{3}N$ singletons and $\frac{1}{3}N$ blocks of size $4$, which moreover matches the first three factorial moments $(2,4,8)$ of $\mathrm{Pois}(2)$ and diverges only at the fourth ($8$ vs.\ $16$, centered $6$ vs.\ $14$, $L_{\mathrm{off}} = -6$). Thus no purely $1$-swap/size-biased argument ignoring additive group structure can refute $\{1,4\}$.
+  \item[\emph{(b)}] \emph{Block-modulated binary witnesses and their elimination:} Partitioning $G$ into $k$ intervals $J_1,\dots,J_k$ of length $L = N/k$ and setting $f(n) = \sum_{j=1}^k \mathbf{1}_{J_j}(n)\,\psi(\omega_j n/N) \in \{-1,+2\}$ (1D square waves) or replacing $\psi$ by $d$-frequency Gaussian thresholds $\mathbf{1}_{\{d^{-1/2}\sum_{r=1}^d \cos(2\pi\omega_{j,r} n/N) \ge t\}}$ yields exact binary functions $f \in \{-1,+2\}$ supported ($1-\varepsilon$) on a flat, expanding shell $\mathcal{S}$ of density $e^{-h}$ with $E_2(\mathcal{S}) \le 2^{-h} M^3$ and $T_3(\mathcal{S}) \le 2^{-h} M^2$ (for $k \ge e^{-h/2}\sqrt{N}$). The 1D family is eliminated exponentially by Theorem~\ref{thm:p12_harmonic_annihilation} (via $2\omega_j$), while the entire $d$-frequency threshold family (together with all its dilations and Bohr-set modulations across all admissible scales $R = k \ge e^{-h/2}\sqrt{N} \gg N^{1/4}$) is eliminated by Theorem~\ref{thm:p12_asymmetric_gabor_delocalization}.
+  \item[\emph{(c)}] \emph{4-XOR / Kashin free-phase barrier:} If one discards the atomic phase coupling $\theta(\xi) = h\arg\widehat{\mathbf{1}_A}(\xi)$ and seeks a deterministic proof that $\min_{\theta \in \mathbb{T}^{M/2}} \mathbb{E}_n[g_\theta(n)^4] > 6$ (where $g_\theta(n) = \sqrt{2/M}\sum_{\xi \in \mathcal{S}} e^{i\theta(\xi)} e(\xi n/N)$) purely from low-energy properties of $\mathcal{S}$ of size $M = \delta N \gg \sqrt{N}$, then: (i) the true minimum for random $\mathcal{S}$ and for deterministic multiplicative subgroups $H \subset \mathbb{F}_p^\times$ obeys the scale-invariant law $12 - C\sqrt{\delta} > 6$ (arising from equating the torus covering entropy $C_1 \delta N$ with the fourth-moment large-deviation rate $c_2 t^2 N$); (ii) however, the pairwise SDP relaxation ($V \succeq 0$, $V_{\xi,\xi}=1$) collapses to $0$ at $V = I_M$, and degree-$4$ SOS / matrix flattening yields only $|L_{\mathrm{off}}| \le 4\sqrt{E_2(\mathcal{S})}/M \approx 4\sqrt{\delta M} = 4 e^{-h}\sqrt{N} \to \infty$. Consequently, closing Regime~II beyond Theorems~\ref{thm:p12_sidon_third_moment_cage}--\ref{thm:p12_asymmetric_gabor_delocalization} requires either derandomizing Kashin's theorem / super-critical $4$-XOR refutation in dimension $\delta N$, or exploiting the low-dimensional rank-$1$ factorization $z(\xi) = K^{-1/2}\sum_{a\in A} e(\xi a/N)$ with $K = O(N^{1/h})$ directly.
+\end{enumerate}
+\end{proposition}
 
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
