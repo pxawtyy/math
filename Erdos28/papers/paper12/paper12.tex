@@ -10874,6 +10874,189 @@ The following structural separations govern the Regime~II bimodal core $f = R_{h
 \end{enumerate}
 \end{proposition}
 
+\subsection{Vandermonde--Parseval Moment Cage, Uniform Gabor Delocalization, and the Desarguesian Trace-Partition Barrier}\label{subsec:vandermonde_dtp_barrier}
+
+In this subsection we complete the structural closure of the Fourier-shell program in Regime~II and establish its sharp irreducible boundary. First, an exact Parseval--Vandermonde decomposition of mid-order difference functions, combined with a shared-atom injection for opposite parity, extends the Sidon moment cage of Theorem~\ref{thm:p12_sidon_third_moment_cage} from $k \le \lfloor h/3 \rfloor$ all the way to $k = h-3$ (locking all $h$ moments of $Z_A$ to $\mathrm{Exp}(1)$ and forcing every Regime~II basis to be asymptotically $B_{h-1}[1]$) and yields \emph{uniform} exponential Gabor delocalization $|\mathcal{S}_A \cap (\mathcal{S}_A + \zeta)| \le 2^{-h+o(h)} M$ for \emph{every} $\zeta \neq 0$. Second, we construct an explicit algebraic Desarguesian trace-partition witness $g_{\mathrm{DTP}}$ (and a zero-$3$-torsion prime-field multilinear extension $g_{\mathrm{M\text{-}DTP}}$) proving that no argument based solely on $(g,\mathcal{S})$---even simultaneously using $g \in \{-1,+2\}$, flat thin support $M \approx e^{-h}N$, random additive energy $E(\mathcal{S}) = O(e^{-h}M^3)$, uniform Gabor delocalization $O(e^{-h}M)$, annihilation of all rational dilations $\frac{a}{b}\xi$, and vanishing Gowers norms $\|g\|_{U^s}\to 0$ ($\forall s\ge 2$)---can close Regime~II. Finally, we prove the exact dual-transversality separation theorem explaining why these witnesses cannot arise from a sparse $h$-basis of size $K = O_h(N^{1/h}) \ll \sqrt{N}$. All identities and $50$-dps interval bounds in this subsection are certified without \texttt{float64} in \texttt{verify\_paper12\_vandermonde\_dtp\_barrier.py} (\texttt{[AST]}, \texttt{[VD1]--[VD6]}).
+
+\begin{theorem}[Parseval--Vandermonde Disjoint Collision Cage]\label{thm:p12_vandermonde_moment_cage}
+Let $h \ge 4$ be an integer, let $G = \mathbb{Z}/N\mathbb{Z}$ (or any finite abelian group with $|\ker(\times 2)| \le 2$), and let $A \subset G$ have size $|A| = K \to \infty$ with $\mu := \binom{K}{h}/N = \Theta_h(1)$ and $1 \le R_{h,A}^{\mathrm{dist}}(n) \le 4$ for all $n \in G$. For each integer $s \ge 2$, let $E_s^{\mathrm{nontriv,disj}}(A) := 2(s!)^2 N_{\mathrm{coll}}^{\mathrm{disj}}(s)$ denote the ordered count of non-trivial collisions of \emph{disjoint} $s$-subsets $\{S_1, S_2\} \subset \binom{A}{s}$ with $\sigma(S_1) = \sigma(S_2)$ in $G$.
+\begin{enumerate}
+\item[(a)] \textbf{Even $h = 2m$:} for every even $s = 2j$ ($1 \le j \le m-1$) and every odd $s = 2j+1$ ($0 \le j \le m-2$),
+\[
+\frac{E_{2j}^{\mathrm{nontriv,disj}}(A)}{K^{2j}}
+\;\le\; \frac{(j!)^4 ((m-j)!)^2}{(m!)^2} + O_h(K^{-1}),
+\qquad
+\frac{E_{2j+1}^{\mathrm{nontriv,disj}}(A)}{K^{2j+1}}
+\;\le\; \frac{(j!)^2 ((j+1)!)^2 ((m-j-1)!)^2}{(m!)^2} + O_h(K^{-1}).
+\]
+\item[(b)] \textbf{Odd $h = 2m+1$:} for every odd $s = 2j+1$ ($0 \le j \le m-1$) and every even $s = 2j$ ($1 \le j \le m-1$),
+\[
+\frac{E_{2j+1}^{\mathrm{nontriv,disj}}(A)}{K^{2j+1}}
+\;\le\; \frac{((j+1)!)^2 (j!)^2 ((m-j)!)^2}{(m+1)!\,m!} + O_h(K^{-1}),
+\qquad
+\frac{E_{2j}^{\mathrm{nontriv,disj}}(A)}{K^{2j}}
+\;\le\; \frac{(j!)^4 ((m-j)!)^2}{(m+1)!\,m!} + O_h(K^{-1}).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We give the proof for $h = 2m$ even; the odd case $h = 2m+1$ is completely analogous using $D_{m+1,m}(d) := (f_{m+1} * \widetilde{f_m})(d)$ and the Vandermonde identity $\sum_{r=0}^{m-1} \binom{m+1}{r+1}\binom{m}{r} = \binom{2m+1}{m} - 1$ (verified in \texttt{[VD1]}).
+
+Let $f_m(x) := R_{m,A}^{\mathrm{dist}}(x)$ ($M_m := \binom{K}{m}$) and $D_m(d) := (f_m * \widetilde{f_m})(d)$ for $d \in G$. First, decompose $(f_m * f_m)(n) = \binom{2m}{m} R_{2m,A}^{\mathrm{dist}}(n) + \sum_{t=1}^{m} \Delta_t(n)$, where $\Delta_t(n)$ counts pairs $(T_1, T_2)$ with $|T_1 \cap T_2| = t$ and $\sigma(T_1) + \sigma(T_2) = n$. Writing $T_1 \cap T_2 = I$ ($|I|=t$) and $U_i = T_i \setminus I$ ($|U_i|=m-t$), each $\Delta_t$ is dominated pointwise by a constant multiple of $(\mathbf{1}_A^{*(2m-2t)}) * \psi_t$, where $\psi_t(y) := (\mathbf{1}_A^{*t})(y/2)$ on $2G$. By Parseval, the modes with $2\xi = 0$ (at most $|\ker(\times 2)| \le 2$ modes) contribute $O_m(K^{4m-2t}/N^2) = O_m(K^{-2t})$, while on $\{2\xi \neq 0\}$ H\"older's inequality yields
+\[
+\frac{1}{N^2}\sum_{2\xi \neq 0} |\widehat{\mathbf{1}_A}(\xi)|^{4(m-t)} |\widehat{\mathbf{1}_A}(2\xi)|^{2t}
+= \frac{K^{2m-t}}{N}\,\mathbb{E}_{2\xi\neq 0}\!\left[Z_A(\xi)^{2m-2t} Z_A(2\xi)^t\right]
+\le \frac{K^{2m-t}}{N}\bigl(2\,\mathbb{E}[Z_A^{2m}]\bigr)^{\frac{2m-t}{2m}} = O_m(K^{-t}).
+\]
+Hence by Parseval,
+\begin{equation}\label{eq:p12_vd_parseval}
+\frac{1}{N}\sum_{d \in G} D_m(d)^2
+= \frac{1}{N}\sum_{n \in G} (f_m * f_m)(n)^2
+= \binom{2m}{m}^2 \mathbb{E}\!\left[(R_{2m,A}^{\mathrm{dist}})^2\right] + O_m(K^{-1}).
+\end{equation}
+
+Next, decompose $D_m(d) = \sum_{r=0}^m D_m^{(r)}(d)$ by $r = |T_1 \setminus T_2| \in \{0,\dots,m\}$. Since every $D_m^{(r)}(d) \ge 0$, we have $\sum_{d \in G} D_m(d)^2 \ge \sum_{r=0}^m \sum_{d \in G} D_m^{(r)}(d)^2$.
+\begin{itemize}
+\item For $r = 0$, $D_m^{(0)}(d) = M_m \mathbf{1}_{d=0}$, contributing $\frac{M_m^2}{N} = \mu\binom{2m}{m} + O_m(K^{-1})$.
+\item For $r = m$, $\sum_{d\in G} D_m^{(m)}(d) = \binom{K}{m}\binom{K-m}{m}$, so Cauchy--Schwarz gives $\frac{1}{N}\sum_{d\in G} D_m^{(m)}(d)^2 \ge \mu^2\binom{2m}{m}^2 - O_m(K^{-1})$.
+\item For each $1 \le r \le m-1$ and \emph{every} $d \in G$ (including $d = 0$), writing $X = T_1 \setminus T_2$, $Y = T_2 \setminus T_1$, and $U = T_1 \cap T_2 \subset A \setminus (X \cup Y)$ gives the exact identity $D_m^{(r)}(d) = \binom{K-2r}{m-r} c_r(d)$, where $c_r(d)$ counts ordered pairs $(X,Y)$ of disjoint $r$-subsets of $A$ with $\sigma(X)-\sigma(Y)=d$. Using $c_r(d)^2 = c_r(d) + c_r(d)(c_r(d)-1)$ and $\sum_{d\in G} c_r(d) = \binom{K}{r}\binom{K-r}{r}$, the no-collision baseline is $\frac{1}{N}\binom{K-2r}{m-r}^2 \binom{K}{r}\binom{K-r}{r} = \mu\binom{2m}{m}\binom{m}{r}^2 + O_m(K^{-1})$.
+\end{itemize}
+Summing the baselines over $r = 0,\dots,m-1$ via Vandermonde's identity $\sum_{r=0}^{m-1}\binom{m}{r}^2 = \binom{2m}{m} - 1$ and combining with \eqref{eq:p12_vd_parseval} gives the exact collision budget
+\begin{equation}\label{eq:p12_vd_budget}
+\sum_{r=1}^{m-1} \frac{\binom{K-2r}{m-r}^2}{N}\sum_{d\in G} c_r(d)\bigl(c_r(d)-1\bigr)
+\;\le\; \bigl(\operatorname{Var}(R_{2m,A}^{\mathrm{dist}}) - \mu\bigr)\binom{2m}{m}^2 + \mu\binom{2m}{m} + O_m(K^{-1}).
+\end{equation}
+Since $R := R_{2m,A}^{\mathrm{dist}} \in \{1,2,3,4\}$ satisfies $(R-1)(4-R) \ge 0$, we have $\operatorname{Var}(R) - \mu = -(\mu-2)^2 - 2(p_2+p_3) \le 0$ unconditionally, so the right-hand side of \eqref{eq:p12_vd_budget} is at most $\mu\binom{2m}{m} + O_m(K^{-1})$, and $\mu$ cancels identically against $N^{-1} = \mu (2m)!/K^{2m} (1 + O_m(K^{-1}))$:
+\begin{equation}\label{eq:p12_cr_universal}
+\frac{1}{K^{2r}}\sum_{d\in G} c_r(d)\bigl(c_r(d)-1\bigr)
+\;\le\; \frac{((m-r)!)^2}{(m!)^2} + O_m(K^{-1})
+\qquad (1 \le r \le m-1).
+\end{equation}
+
+For even $s = 2j$ ($1 \le j \le m-1$), every unordered disjoint collision $\{S_1, S_2\}$ yields $2\binom{2j}{j}^2$ distinct ordered colliding pairs $((X_1,Y_1),(X_2,Y_2))$ in $\sum_{d\in G} c_j(d)(c_j(d)-1)$ via $S_1 = X_1 \sqcup Y_2$, $S_2 = X_2 \sqcup Y_1$ ($|X_i|=|Y_i|=j$), with $\{S_1,S_2\}$ uniquely recovered from $((X_1,Y_1),(X_2,Y_2))$ (and $X_1 \neq X_2$ since $S_1 \cap S_2 = \emptyset$). Substituting into \eqref{eq:p12_cr_universal} at $r=j$ and multiplying by $2((2j)!)^2$ gives the first bound in (a).
+
+For odd $s = 2j+1$ ($0 \le j \le m-2$), split each disjoint collision $\{S_1, S_2\}$ into $S_1 = X_1 \sqcup Y_2$ and $S_2 = X_2 \sqcup Y_1$ with $|X_i|=j+1$, $|Y_i|=j$, and choose any external atom $a \in A \setminus (S_1 \cup S_2)$ ($K - 4j - 2$ choices). Setting $Y_1' := Y_1 \cup \{a\}$ and $Y_2' := Y_2 \cup \{a\}$ produces ordered pairs $(X_1, Y_1') \neq (X_2, Y_2')$ of disjoint $(j+1)$-subsets with identical difference $\sigma(X_1)-\sigma(Y_1') = \sigma(X_2)-\sigma(Y_2') \in G$. Because $Y_1 \cap Y_2 = \emptyset$, the shared atom is recovered uniquely as $\{a\} = Y_1' \cap Y_2'$, whence $S_1 = X_1 \cup (Y_2' \setminus \{a\})$ and $S_2 = X_2 \cup (Y_1' \setminus \{a\})$ are recovered with zero double-counting (\texttt{[VD2]}). Thus $\sum_{d\in G} c_{j+1}(d)(c_{j+1}(d)-1) \ge 2\binom{2j+1}{j}^2 (K - 4j - 2) N_{\mathrm{coll}}^{\mathrm{disj}}(2j+1)$. Plugging into \eqref{eq:p12_cr_universal} at $r = j+1$ and multiplying by $2((2j+1)!)^2$ yields the second bound in (a). For odd $h = 2m+1$, the identical injection adds $a$ to $X_1, X_2$ for even $s = 2j$, completing (b).
+\end{proof}
+
+\begin{corollary}[Cyclic Laguerre Lower Bound and Full Moment Locking to $k = h-3$]\label{cor:p12_cyclic_laguerre_and_bh1}
+Under the hypotheses of Theorem~\ref{thm:p12_vandermonde_moment_cage} (in fact for any bounded-representation $h$-set $R_{h,A}^{\mathrm{dist}} \le C$ in $G$ with $|\ker(\times 2)|\le 2$):
+\begin{enumerate}
+\item[(a)] Dropping the non-negative left-hand side of \eqref{eq:p12_vd_budget} yields the elementary cyclic Laguerre lower bound
+\[
+\frac{\operatorname{Var}(R_{h,A}^{\mathrm{dist}})}{\mu} \;\ge\; 1 - \binom{h}{\lfloor h/2\rfloor}^{-1} - O_h(K^{-1}).
+\]
+\item[(b)] For $1 \le R_{h,A}^{\mathrm{dist}} \le 4$, combining Theorem~\ref{thm:p12_vandermonde_moment_cage} with $B_{\lfloor h/3\rfloor}[1]$ (Theorem~\ref{thm:p12_sidon_third_moment_cage}) locks the full additive energy $E_k(A) = \sum_{s} r_{k,A}(s)^2$ all the way to $k = h - 3$:
+\[
+\frac{E_k(A)}{k!\,K^k}
+\;\le\; 1 + \sum_{s=\lfloor h/3\rfloor + 1}^{k} \frac{k!}{(s!)^2 (k-s)!}\,\frac{E_s^{\mathrm{nontriv,disj}}(A)}{K^s} + O_h(K^{-1}).
+\]
+Certified $50$-dps bounds (\texttt{[VD3]}) give $E_{h-3}(A)/((h-3)!\,K^{h-3}) \le 1 + \delta_h$ with $\delta_{12} \le 0{,}02276$, $\delta_{13} \le 0{,}05733$, $\delta_{20} \le 0{,}01313$, $\delta_{40} \le 3{,}90\times 10^{-4}$, $\delta_{100} \le 9{,}67\times 10^{-10}$, and $\delta_{200} \le 1{,}16\times 10^{-19}$. By H\"older's inequality between $h-3$ and $h$, $\mathbb{E}_{\xi \neq 0}[Z_A(\xi)^k] = k!(1 + O(1/h))$ for \emph{all} $1 \le k \le h$, so every Regime~II basis is asymptotically $B_{h-1}[1]$ and almost all $4$-tuples of representations in $S_4$ are pairwise disjoint.
+\end{enumerate}
+\end{corollary}
+
+\begin{theorem}[Uniform Exponential Gabor Delocalization of $\mathcal{S}_A$]\label{thm:p12_uniform_gabor_delocalization}
+Under the hypotheses of Theorem~\ref{thm:p12_vandermonde_moment_cage} together with minor-arc flatness $\max_{\xi \neq 0} |\widehat{\mathbf{1}_A}(\xi)|/K = o(1)$, let $\mathcal{S}_A := \{\xi \neq 0 : Z_A(\xi) \ge h - C\sqrt{h\ln h}\}$ ($M = |\mathcal{S}_A| = e^{-h + O(\sqrt{h\ln h})}N$). For every integer $1 \le r < \lfloor h/2\rfloor$ and every $\zeta \in G \setminus \{0\}$,
+\[
+C_{r,r}(\zeta) := \frac{1}{N}\sum_{\xi \in G} Z_A(\xi)^r Z_A(\xi + \zeta)^r
+\;\le\; (r!)^2 \bigl(1 + \mathcal{E}_{h,r}\bigr) + o_{h}(1),
+\]
+where
+\[
+\mathcal{E}_{h,r} := \sum_{\substack{0 \le t_1, t_2 \le r \\ (r-t_1)+(r-t_2) > \lfloor h/3\rfloor}}
+\frac{(r!)^2}{((r-t_1)!)^2 t_1!\, ((r-t_2)!)^2 t_2!}\,
+\frac{E_{2r - t_1 - t_2}^{\mathrm{nontriv,disj}}(A)}{K^{2r-t_1-t_2}}.
+\]
+Consequently, for every $h \ge 12$ and \emph{uniformly over all} $\zeta \in G \setminus \{0\}$,
+\[
+|\mathcal{S}_A \cap (\mathcal{S}_A + \zeta)|
+\;\le\; \exp\bigl(-\gamma(h)\,h + O(\sqrt{h\ln h})\bigr)\,M,
+\]
+with $\gamma(h) \to \ln 2 \approx 0{,}69315$ as $h \to \infty$ (certified $50$-dps values in Table~\ref{tab:p12_vandermonde_gabor}, \texttt{[VD3]}).
+\end{theorem}
+
+\begin{proof}
+By Parseval, $C_{r,r}(\zeta) = K^{-2r}\sum_{a+d=b+c} e\bigl((\sum a_i - \sum b_i)\zeta/N\bigr)$ over $(a,b,c,d)\in (A^r)^4$. For the trivial multisets $\{a,d\}=\{b,c\}$, counting matchings with $k$ elements matched between $a$ and $c$ yields the exact coefficient $\binom{r}{k}^2 (r!)^2$, giving $(r!)^2\sum_{k=0}^r \binom{r}{k}^2 (Z_A(\zeta)/K)^k = (r!)^2(1 + o_h(1))$ by minor-arc flatness. For non-trivial solutions, any shared element matched across sides ($a \leftrightarrow c$ or $b \leftrightarrow d$) contributes a free factor $\widehat{\mathbf{1}_A}(\pm\zeta)/K = o(1)$, while $t_1$ same-side cancellations $a \leftrightarrow b$ and $t_2$ cancellations $c \leftrightarrow d$ leave a disjoint $(2r-t_1-t_2)$-collision with multiplicity $\binom{r}{t_1}^2 t_1! \binom{r}{t_2}^2 t_2!$, bounded via Theorem~\ref{thm:p12_vandermonde_moment_cage} (terms with $2r-t_1-t_2 \le \lfloor h/3\rfloor$ vanish as $K\to\infty$ by $B_{\lfloor h/3\rfloor}[1]$). Markov's inequality on $\mathcal{S}_A \cap (\mathcal{S}_A + \zeta)$ gives $|\mathcal{S}_A \cap (\mathcal{S}_A + \zeta)|/N \le (r!)^2(1+\mathcal{E}_{h,r})/(h - C\sqrt{h\ln h})^{2r}$, whose exponent approaches $1 + \ln 2$ as $r/h \to 1/2$, beating $M/N \approx e^{-h}$ by $2^{-h + o(h)}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Certified $50$-dps (\texttt{mp.iv.dps=50}) moment-cage and uniform Gabor delocalization bounds from Theorems~\ref{thm:p12_vandermonde_moment_cage}--\ref{thm:p12_uniform_gabor_delocalization} (\texttt{[VD3]}).}\label{tab:p12_vandermonde_gabor}
+\begin{tabular}{rrrrrr}
+\hline
+$h$ & $k=h-3$ & $E_k/(k!K^k)-1 \le$ & $r$ & $\mathcal{E}_{h,r} \le$ & Gabor gain $\gamma(h)$ over $M$ \\
+\hline
+$12$ & $9$ & $2{,}276\times 10^{-2}$ & $4$ & $0{,}1192$ & $0{,}11754$ \\
+$13$ & $10$ & $5{,}733\times 10^{-2}$ & $5$ & $0{,}7143$ & $0{,}19504$ \\
+$20$ & $17$ & $1{,}313\times 10^{-2}$ & $8$ & $0{,}5010$ & $0{,}31581$ \\
+$21$ & $18$ & $6{,}233\times 10^{-3}$ & $8$ & $0{,}1820$ & $0{,}30171$ \\
+$40$ & $37$ & $3{,}899\times 10^{-4}$ & $17$ & $0{,}4533$ & $0{,}45094$ \\
+$41$ & $38$ & $2{,}214\times 10^{-4}$ & $18$ & $0{,}8314$ & $0{,}47055$ \\
+$100$ & $97$ & $9{,}661\times 10^{-10}$ & $46$ & $0{,}6215$ & $0{,}57287$ \\
+$101$ & $98$ & $5{,}120\times 10^{-10}$ & $46$ & $0{,}3348$ & $0{,}56828$ \\
+$200$ & $197$ & $1{,}153\times 10^{-19}$ & $95$ & $0{,}6113$ & $0{,}62286$ \\
+\hline
+\end{tabular}
+\end{table}
+
+Despite Theorem~\ref{thm:p12_uniform_gabor_delocalization}, the next theorem proves that \emph{even uniform random-level Gabor delocalization, rational-dilation-free support, and vanishing Gowers norms $U^s$ ($\forall s \ge 2$) cannot contradict $g \in \{-1,+2\}$}.
+
+\begin{theorem}[Desarguesian Trace-Partition Barriers $g_{\mathrm{DTP}}$ and $g_{\mathrm{M\text{-}DTP}}$]\label{thm:p12_desarguesian_dtp_barrier}
+Let $q$ be a prime, $r \ge 2$ ($R := q^r$), $s \ge 1$, and $G := \mathbb{F}_{q^r} \times T_0 \times \mathbb{F}_q^s$ of order $N = q^{2r-1+s}$, where $T_0 := \{y \in \mathbb{F}_{q^r} : \operatorname{Tr}_{\mathbb{F}_{q^r}/\mathbb{F}_q}(y) = 0\}$. Choose $\alpha \in \mathbb{F}_{q^r}$ with $\operatorname{Tr}(\alpha) \neq 0$.
+\begin{enumerate}
+\item[(a)] \textbf{Exact affine partition and annihilator multiplicity:} The $R$ affine subspaces $\widetilde{P}_a := \{(\alpha a - a y, y, z) : y \in T_0,\, z \in \mathbb{F}_q^s\}$ ($a \in \mathbb{F}_{q^r}$) partition $G$ disjointly, with inverse index $a(x,y) = x(\alpha - y)^{-1}$. Their linear parts $H_a \times \mathbb{F}_q^s = \{(-a y, y, z)\}$ have annihilators $\widetilde{W}_a = W_a \times \{0\}^s$ of size $R$ satisfying
+\[
+\max_{\zeta \in \widehat{G}\setminus\{0\}} \#\{a \in \mathbb{F}_{q^r} : \zeta \in \widetilde{W}_a\} \;=\; q
+\qquad \text{and} \qquad
+\max_{d \in (\mathbb{F}_{q^r}\times T_0)\setminus\{0\}} \#\{a \in \mathbb{F}_{q^r} : d \in H_a\} \;=\; 1.
+\]
+\item[(b)] \textbf{Exact bimodal witness $g_{\mathrm{DTP}}$ ($q = 3$, $3^{s-1} \asymp e^h$):} For uniformly random $\xi_a \in \widehat{G}$ with nonzero $\mathbb{F}_3^s$-projection, the function $g_{\mathrm{DTP}}(x) := \omega^{\langle \xi_a, x\rangle} + \omega^{-\langle \xi_a, x\rangle}$ ($x \in \widetilde{P}_a$, $\omega = e^{2\pi i/3}$) takes values \emph{identically} in $\{-1,+2\}$ with $p_1 = 2/3$, $p_4 = 1/3$, $g_{\mathrm{DTP}}^2 = g_{\mathrm{DTP}} + 2$, kurtosis $3/2$, and off-diagonal $4$-wave sum $-6$. Its Fourier support $\mathcal{S} = \operatorname{supp}(\widehat{g_{\mathrm{DTP}}})$ has size $M = 2\cdot 3^{1-s}N(1 - O(e^{-h})) \approx 2e^{-h}N$, carries $100\%$ of $\|g_{\mathrm{DTP}}\|_2^2$ (flat on $1 - O(e^{-h})$ of $\mathcal{S}$), and as $r \to \infty$ (with $s$ fixed) satisfies
+\[
+E(\mathcal{S}) = \bigl(1 + o_r(1)\bigr)\frac{M^4}{N} \approx 2e^{-h}M^3,
+\qquad
+\max_{\zeta \neq 0}|\mathcal{S} \cap (\mathcal{S}+\zeta)| = \bigl(3 + o_r(1)\bigr)e^{-h}M,
+\qquad
+\|g_{\mathrm{DTP}}\|_{U^k} \to 0 \;\; (\forall k \ge 2).
+\]
+\item[(c)] \textbf{Zero-$3$-torsion, rational-dilation-free extension $g_{\mathrm{M\text{-}DTP}}$ ($q$ arbitrary large prime):} Fix $\varepsilon > 0$, let $t_\star \in [0{,}4307272992954574,\, 0{,}4307272992954576]$ satisfy $\frac{1}{2}\operatorname{erfc}(t_\star/\sqrt{2}) = 1/3$, and choose $K_0(\varepsilon)$ so that the Hermite expansion of $3\mathbf{1}_{\{X > t_\star\}}-1$ ($X \sim \mathcal{N}(0,1)$) captures $\ge 1-\varepsilon/2$ of its $L^2$-energy in levels $k \le K_0$ (\texttt{[VD6]}). Choosing $d \gg K_0^2/\varepsilon$ and setting $g_{\mathrm{M\text{-}DTP}}(x) := 3\mathbf{1}\{\sum_{j=1}^d \cos(\frac{2\pi}{q}\langle \xi_{a,j}, x\rangle) > t_\star\} - 1 \in \{-1,+2\}$ on $\widetilde{P}_a$ for random $\xi_{a,j} \in \widehat{G}$ (with $q^{s-1}/D \asymp e^h$, $D = \sum_{k=1}^{K_0} 2^k \binom{d}{k}$), a fraction $\ge 1-\varepsilon$ of $\|g_{\mathrm{M\text{-}DTP}}\|_2^2$ lives on a set $\mathcal{S}$ of size $M \asymp e^{-h}N$ built from primitive square-free combinations $\{-1,0,+1\}^d \setminus \{0\}$---simultaneously obeying $E(\mathcal{S}) = O(e^{-h}M^3)$, uniform Gabor delocalization $\max_{\zeta \neq 0}|\mathcal{S}\cap(\mathcal{S}+\zeta)| = O(e^{-h}M)$, $\|g_{\mathrm{M\text{-}DTP}}\|_{U^k}\to 0$ ($\forall k\ge 2$), and \emph{zero} harmonics $\frac{a}{b}\xi$ for all $1 \le a < b < q^{1/2}$ (up to $O(\varepsilon + e^{-h})$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) If $(\alpha a - a y, y) = (\alpha b - b y, y)$ with $a \neq b$, then $y = \alpha$, contradicting $\operatorname{Tr}(\alpha) \neq 0 = \operatorname{Tr}(y)$. Under the trace pairing $\langle (x,y),(u,v)\rangle = \operatorname{Tr}(xu+yv)$ on $(\mathbb{F}_{q^r}\times T_0) \times (\mathbb{F}_{q^r}\times (\mathbb{F}_{q^r}/\mathbb{F}_q))$, a dual vector $(u,v+\mathbb{F}_q)$ annihilates $H_a$ iff $v - au \in \mathbb{F}_q$; for $u \neq 0$ this determines $a \in u^{-1}v + u^{-1}\mathbb{F}_q$ in exactly $q$ ways, and for $u = 0, v \notin \mathbb{F}_q$ in $0$ ways. Dually, $(x,y) \in H_a$ means $x + a y = 0$, which for $y \neq 0$ has the unique solution $a = -x y^{-1}$ and for $y = 0, x \neq 0$ has $0$ solutions (\texttt{[VD4]}).
+
+(b) Each piece $\widetilde{P}_a$ contributes Fourier support $(\xi_a + \widetilde{W}_a) \cup (-\xi_a + \widetilde{W}_a)$ of size $2R$, with constant amplitude $N/R$. Since $\dim(\widetilde{W}_a \cap \widetilde{W}_b) = 1$, two cosets with the same $\mathbb{F}_3^s$-coordinate intersect in a line of size $3$, so the collision fraction per coset is at most $3(R/3^s)/R = 3^{1-s} = O(e^{-h})$. For any $\zeta = (\zeta_1,\zeta_2) \neq 0$, intra-block overlap is at most $2q R = 6 R = O(\sqrt{M}) = o_r(e^{-h}M)$ by (a), while inter-block overlap is $(3 + o_r(1)) 3^{-s} M = (3 + o_r(1)) e^{-h} M$, giving $E(\mathcal{S}) = (1+o_r(1)) M^4/N$. For any fixed $k \ge 2$, a generic $k$-cube $(x + \sum \epsilon_i h_i)$ has distinct piece indices $a$ and independent random phases $\xi_a$, forcing $\|g_{\mathrm{DTP}}\|_{U^k} \to 0$ as $r\to\infty$. Exact $\mathbb{Z}[\omega]$-DFT certification for $(q,r,s)=(3,2,3)$ ($N=729$) is performed in \texttt{[VD5]}.
+
+(c) For $X_d(\theta) := \sqrt{2/d}\sum_{j=1}^d \cos(2\pi \theta_j)$ on $\mathbb{T}^d$, the $k$-th Hermite level splits into square-free primitive modes $\sum_{j=1}^d \epsilon_j e_j$ ($\epsilon_j \in \{-1,0,+1\}$, $\sum|\epsilon_j|=k$) carrying fraction $1 - O(k^2/d)$ of the level-$k$ energy and collinear/repeated modes carrying $O(k^2/d)$. No two distinct vectors in $\{-1,0,+1\}^d \setminus \{0\}$ are rational multiples of one another except negatives, eliminating all harmonics $\frac{a}{b}\xi$ for $1 \le a < b < q^{1/2}$ on generic $\xi_{a,j} \in \widehat{G}$, while preserving the Desarguesian overlap and $U^k$ bounds of (b).
+\end{proof}
+
+\begin{theorem}[Dual-Transversality Separation vs.\ Rank-$K$ Atomicity]\label{thm:p12_transversality_rank_separation}
+Let $A \subset G = \mathbb{F}_{q^r} \times T_0 \times \mathbb{F}_q^s$ have size $|A| = K$ and suppose that for each $a \in \mathbb{F}_{q^r}$ the Fourier shell $\mathcal{S}_A = \{\xi : Z_A(\xi) \ge h\}$ contains an affine coset $\xi_a + \widetilde{W}_a$ of the Desarguesian annihilator $\widetilde{W}_a$ from Theorem~\ref{thm:p12_desarguesian_dtp_barrier}(a). Let $H_0 := \{0\}^{2r-1} \times \mathbb{F}_q^s$ ($|H_0| = q^s \asymp e^h$) and assume $A$ is $B_2[1]$ on cosets of $H_0$ (at most $O(1)$ pairs $x \neq y \in A$ satisfy $x - y \in H_0$). Then necessarily
+\[
+K \;\ge\; (h - 1)\,R - O(1) \;=\; \Omega_h(\sqrt{N}).
+\]
+In particular, no sparse $h$-basis of size $K = (2h!\,N)^{1/h}$ ($h \ge 3$) can realize the Fourier-shell structure of $g_{\mathrm{DTP}}$ or $g_{\mathrm{M\text{-}DTP}}$.
+\end{theorem}
+
+\begin{proof}
+For every $a \in \mathbb{F}_{q^r}$, Parseval on $G/\widetilde{W}_a^\perp$ (\texttt{[VD5]}) gives
+\[
+h \;\le\; \frac{1}{|\widetilde{W}_a|}\sum_{w \in \widetilde{W}_a} Z_A(\xi_a + w)
+= \frac{1}{K}\sum_{\substack{x, y \in A \\ x - y \in \widetilde{W}_a^\perp}} e\bigl(-\langle x-y, \xi_a\rangle\bigr)
+\;\le\; 1 + \frac{1}{K}\#\{(x,y) \in A^2 : x \neq y,\, x - y \in \widetilde{W}_a^\perp\}.
+\]
+Summing over all $R = q^r$ indices $a \in \mathbb{F}_{q^r}$ and applying the exact dual transversality $\max_{d \notin H_0} \#\{a : d \in \widetilde{W}_a^\perp\} = 1$ from Theorem~\ref{thm:p12_desarguesian_dtp_barrier}(a) yields
+\[
+R(h-1)K \;\le\; \sum_{\substack{x \neq y \in A \\ x - y \notin H_0}} \#\{a : x - y \in \widetilde{W}_a^\perp\} + R \cdot \#\{(x,y) \in A^2 : x \neq y,\, x - y \in H_0\}
+\;\le\; K(K-1) + O(R),
+\]
+whence $K \ge (h-1)R - O(1) = \Omega_h(\sqrt{N})$. For every $h \ge 3$, $K = O_h(N^{1/h}) \ll \sqrt{N}$, a contradiction.
+\end{proof}
+
+\begin{remark}[Irreducible Boundary of Regime~II]\label{rem:p12_irreducible_rankK_hadamard}
+Theorems~\ref{thm:p12_vandermonde_moment_cage}--\ref{thm:p12_transversality_rank_separation} isolate the exact irreducible core of the $R_{h,A} \le 4$ problem: the Desarguesian barriers $g_{\mathrm{DTP}}$ and $g_{\mathrm{M\text{-}DTP}}$ achieve kurtosis $3/2$ ($J_{\mathrm{off}} = -6$) inside a uniformly Gabor-delocalized, dilation-free, $U^s$-uniform shell of size $e^{-h}N$ by embedding $R = \Theta_h(\sqrt{N})$ coherent transverse blocks whose total intra-block energy $O(M^2)$ is invisible to $E(\mathcal{S}) = \Theta(e^{-h}M^3)$, but whose realization via a single indicator $\mathbf{1}_A$ would require $\operatorname{rank}(M_1) = K = \Omega_h(\sqrt{N})$. Closing Regime~II therefore reduces to proving a global rank--phase rigidity theorem: that a rank-$K$ circulant PSD matrix $M_1(\xi,\eta) = \widehat{\mathbf{1}_A}(\xi-\eta)$ with $K = O_h(N^{1/h}) \ll \sqrt{N}$ cannot produce a negative off-diagonal $4$-wave sum $J_{\mathrm{off}} = -6$ under the $h$-th Hadamard power $M_1^{\circ h}$.
+\end{remark}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
