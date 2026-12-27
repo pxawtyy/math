@@ -1,0 +1,520 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,70,100}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title[Linear Fourier spread at the first open ceiling]{Linear Fourier spread of odd representation counts at the first open ceiling}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+Let $A$ be an asymptotic basis of order two. If its ordered
+representation function is eventually at most nine, a positive fraction
+of the Fourier coefficients of its odd counts have size comparable
+to the square root of the prefix length, on every sufficiently large
+prefix. In particular each sufficiently short shift changes a positive
+proportion of the odd counts. The same conclusion holds for the continuous Fourier transform
+on the circle. Conversely, sublinear spectral concentration on even a
+single subsequence forces $\limsup r_A\ge10$.
+The proof separates three contributions to the fourth moment, using
+a localized version of the degree-six positive kernel of Paper~6.
+No regularity of the counting function or of its parity bias is assumed.
+\end{abstract}
+\maketitle
+
+\section{A conditional step from eight to ten}
+
+Let $A\subseteq\N$ and $r(n)=\#\{(a,b)\in A^2:a+b=n\}$.
+Assume $r(n)\ge1$ eventually. Put $\e(x)=\exp(2\pi\mathrm i x)$,
+$\T=\mathbb R/\Z$ with probability Haar measure, and
+\[
+   P_T(x)=\sum_{0\le n<T}r(2n+1)\e(nx).
+\]
+
+\begin{theorem}\label{main}
+If $r(n)\le9$ eventually, then there exists $\eta_A>0$ such that,
+for every sufficiently large integer $T$, both estimates hold:
+\begin{equation}\label{l1}
+ \int_{\T}|P_T(x)|\,dx\ge\eta_A\sqrt T,\qquad
+ \frac1T\sum_{k=0}^{T-1}|P_T(k/T)|\ge\eta_A\sqrt T .
+\end{equation}
+In either model a set of probability at least $\delta_A>0$ satisfies
+$\delta_A\sqrt T\le |P_T|\le\delta_A^{-1}\sqrt T$.
+\end{theorem}
+
+\begin{corollary}\label{rank}
+If on some $T_i\to\infty$ all but $o(T_i^2)$ of the unnormalized
+discrete Fourier energy of $P_{T_i}$ is carried by $o(T_i)$ frequencies,
+then $\limsup r(n)\ge10$. The same holds if the continuous energy
+outside sets of measure $o(1)$ is $o(T_i)$.
+\end{corollary}
+\begin{proof}
+Under the contrary assumption, $r$ is bounded, so the mean square
+in either model is $O_A(T)$ by Parseval. Cauchy--Schwarz on the
+specified set and its complement contradicts \eqref{l1}.
+\end{proof}
+
+\begin{corollary}\label{shift}
+Under the hypotheses of Theorem~\ref{main}, there is a constant
+$c_A>0$ such that for all sufficiently large $T$ and every integer
+$1\le h\le c_AT$,
+\[
+ \boxed{\displaystyle
+ \#\{0\le n<T-h:r(2n+2h+1)\ne r(2n+1)\}\ge c_AT.}
+\]
+In particular, for any asymptotic basis, if along one subsequence
+$h_i=o(T_i)$ with $h_i\ge1$ there are $o(T_i)$ such changes,
+then $\limsup r(n)\ge10$.
+\end{corollary}
+\begin{proof}
+Write $b_n=r(2n+1)$ and let $K$ be a global bound on the counts.
+Take $0<\delta=\delta_A\le1$ from the discrete result.
+Among $0\le k<T$ at most $\delta T/4+\gcd(h,T)$ have
+$\operatorname{dist}(kh/T,\Z)<\delta/8$, since the grid of
+$T/\gcd(h,T)$ points is repeated $\gcd(h,T)$ times.
+For $h\le\delta T/4$ at least $\delta T/2$ indices with
+$|P_T(k/T)|\ge\delta\sqrt T$ therefore satisfy
+$|1-\e(kh/T)|\ge\delta/2$. Parseval yields
+\[
+   \sum_{n<T}|b_{(n+h)\bmod T}-b_n|^2
+   =T^{-1}\sum_{k<T}|P_T(k/T)|^2|1-\e(kh/T)|^2
+   \ge\delta^5 T/8.
+\]
+At most $h$ indices wrap around, and each squared difference is
+at most $K^2$. Thus $c_A=\min(\delta/4,\delta^5/(16K^2))$ works.
+\end{proof}
+
+For example, the discrete conclusion excludes mean-square approximation
+with error $o(1)$ per entry by an arbitrary $o(T)$-term Fourier series
+on the cyclic group, even if its number of terms grows like
+$\lfloor T/\log\log T\rfloor$. The restriction to the ceiling nine
+is essential to the numerical argument below. The preceding
+\emph{Shift Bounds} note handles a different quantifier, a fixed
+complexity for each accuracy, under any fixed ceiling.
+
+\subsection*{Abel quantities}
+We argue by contradiction, assuming $1\le r(n)\le9$ eventually and
+failure of either estimate along a subsequence. Constants may depend on $A$.
+Write $F(z)=\sum_{a\in A}z^a$, $F_t(x)=F(e^{-t}\e(x))=E_t(x)+O_t(x)$
+for its even and odd parts, and put
+\[
+ \begin{split}
+ p&=\sqrt{2t}\int |E_t|^2,\quad q=\sqrt{2t}\int|O_t|^2,\quad
+ m=p+q,\qquad \mu=m^2,\qquad \lambda=(p-q)^2,\\
+ M_2&=2t\int|F_t|^4=2t\sum_n r(n)^2 e^{-2tn}.
+ \end{split}
+\]
+A dot denotes $t\,d/dt$. Thus
+$\mu=2t\sum_n r(n)e^{-2tn}$ and
+$\lambda=2t\sum_n(-1)^nr(n)e^{-2tn}$.
+All these quantities are bounded as $t\downarrow0$.
+As $|A\cap[0,x]|=O(\sqrt{x+1})$ by counting pairs, the diagonal
+exceptions $n\in 2\cdot A=\{2a:a\in A\}$ have vanishing Abel density.
+Off this set the eventual counts lie in $\{2,4,6,8\}$, so
+\begin{equation}\label{upper}
+   \mu\ge2-o(1),\qquad M_2\le10\mu-16+o(1).
+\end{equation}
+
+The core of the proof will give a log-window lower bound with
+$c_*=17401/16000$,
+\begin{equation}\label{goal}
+ \av M_2\ \ge\
+ \av\!\left[\mu^2+\lambda^2+(\mu-\lambda)+c_*\mu\right]-o(1).
+\end{equation}
+The three contributions are the two distinguished arcs, the rest of
+a small exceptional region, and its complement. In particular the
+extra $\mu-\lambda=4pq$ is separate from both other terms.
+Combining \eqref{upper} and \eqref{goal} is impossible because
+\begin{equation}\label{margin}
+ \mu^2+(c_*-9)\mu+16+\lambda^2-\lambda
+ =\left(\mu-\tfrac{9-c_*}{2}\right)^2+
+   \left(\lambda-\tfrac12\right)^2+
+   \frac{63-(9-c_*)^2}{4}>0 .
+\end{equation}
+
+\section{Localizing the product of the two parity parts}
+
+\begin{lemma}\label{analytic}
+There are integers $N_i\to\infty$ and sets $H_i\subset\T$ invariant
+under translation by $1/2$, with the following properties.
+For some $L_i\to\infty$ with $L_i=o(N_i)$, $H_i$ contains the arcs
+of radius $L_i/N_i$ about $0,1/2$ and its $L_i/N_i$-neighborhood
+has measure $o(1)$. For every fixed $J>1$ and $R>0$, uniformly for
+$x\notin H_i$, $t\in[1/(JN_i),J/N_i]$ and $|y-x|\le Rt$ on the circle,
+\begin{equation}\label{local}
+       t\,|E_t(x)O_t(y)|^2=o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a sequence $T_i$ on which one of the two means in
+\eqref{l1} divided by $\sqrt{T_i}$ tends to zero.
+For a fixed smooth function $\phi$ compactly supported in $(0,1)$,
+the polynomial with coefficients $r(2n+1)\phi(n/T_i)$
+has continuous $L^1$ norm $o(\sqrt{T_i})$.
+Indeed the kernel $K_T(x)=\sum_{n\in\Z}\phi(n/T)\e(nx)$ satisfies
+$|K_T(x)|\ll_\phi T(1+T\operatorname{dist}(x,\Z))^{-2}$
+by two summations by parts. Use convolution with $P_T$, or in
+the discrete case the exact interpolant
+$T^{-1}\sum_k P_T(k/T)K_T(x-k/T)$.
+
+For every fixed positive integer $b$ and real $s>0$ put
+$N=\lfloor T_i/b\rfloor$. From
+\[
+ 2E_{s/N}(x)O_{s/N}(x)=
+ \sum_{n\ge0}r(2n+1)e^{-(2n+1)s/N}\e((2n+1)x)
+\]
+it follows that the upper limit of
+$N^{-1/2}\|E_{s/N}O_{s/N}\|_1$ is $O_s(e^{-2sb})$.
+For $n<T_i$ approximate the weight $e^{-2sb n/T_i}$ in mean square
+by smooth cutoffs as above, with $b$ fixed. The floor and the
+additional factor $e^{-s/N}$ give $o(1)$ after normalization.
+For $n\ge T_i$ use Parseval and the geometric tail.
+By diagonal choice of $b\to\infty$ sufficiently slowly, we obtain
+$N_i\to\infty$ for which this normalized product tends to zero
+for every positive rational $s$.
+
+For $x$ uniform on $\T$ consider the analytic functions on $\Re z>0$
+\[
+ U_i(x,z)=N_i^{-1/4}\sum_{a\in A,\ a\ {\rm even}}e^{-za/N_i}\e(ax),
+ \qquad V_i(x,z)=N_i^{-1/4}\sum_{a\in A,\ a\ {\rm odd}}e^{-za/N_i}\e(ax).
+\]
+Their suprema on each compact set have bounded fourth moments, by
+the submean inequality on a slightly larger compact region and
+$\int|F_t|^4=O(1/t)$ for small $t$ (also for the separate parts).
+For every compact $D$ in this half-plane,
+\begin{equation}\label{normal}
+  \sup_{z,w\in D}|U_i(x,z)V_i(x,w)|\longrightarrow0
+        \quad\text{in measure in }x.
+\end{equation}
+Here are details of the compactness argument. Outside a set of
+arbitrarily small probability, both functions are bounded on each
+member of a compact exhaustion by fixed bounds, chosen using Markov's
+inequality with summable exceptional probabilities.
+If \eqref{normal} failed, one could pick points in this bounded family
+with the displayed supremum bounded below and the products on the
+first $k$ positive rationals at most $1/k$, for an increasing $k$.
+This uses the preceding $L^1$ convergence for each finite list.
+A normally convergent subsequence gives two analytic limits whose
+product vanishes identically. One limit must vanish identically,
+contradicting the lower bound on $D$.
+
+Take $D_L=\{z:1/L\le\Re z\le L,\ |\Im z|\le L\}$.
+Choose integers $L_i\to\infty$ so slowly that $L_i=o(N_i)$ and the
+set where the supremum for $D_{10L_i}$ exceeds $1/L_i$ has measure
+$o(1)$. Define $H_i$ by that threshold for $D_{L_i}$, adjoining the
+two arcs in the statement. A translation of at most $L_i/N_i$
+changes each imaginary coordinate by at most $2\pi L_i$.
+Thus the enlarged set still has measure $o(1)$.
+Parity gives invariance under the half turn. Taking $z=tN_i$ and
+$w=tN_i-2\pi\mathrm i N_i(y-x)$ gives \eqref{local}.
+\end{proof}
+
+\section{The two contributions inside the exceptional set}
+
+Fix $J>1$ and use $t\in[u,v]=[1/(JN_i),J/N_i]$.
+All limits in this section are uniform on this window with $J$ fixed.
+\begin{lemma}\label{hot}
+For the sets in Lemma~\ref{analytic},
+\[
+ 2t\int_{H_i}|F_t|^4\ \ge\
+   \mu^2+\dot\mu^{\,2}+\lambda^2+\mu-\lambda-o(1).
+\]
+\end{lemma}
+\begin{proof}
+First let $D$ be the two arcs of radius $Bt$ at $0,1/2$, for fixed
+large $B$. They lie in $H_i$ eventually. Test $\sqrt{2t}F_t^2$
+against the three functions
+\[
+  \sqrt{2t}\sum_{n\ge0} e^{-tn}\e(nx),\quad
+  \sqrt{2t}\sum_{n\ge0}(1-2tn)e^{-tn}\e(nx),\quad
+  \sqrt{2t}\sum_{n\ge0}(-1)^ne^{-tn}\e(nx).
+\]
+Their Gram matrix tends to the identity by geometric summation, or
+the orthonormality of $1,1-y$ for $e^{-y}dy$ and cancellation of
+the alternating terms. Their inner products give
+$\mu,\dot\mu,\lambda$. Each test has squared norm outside $D$ of
+order $O(1/B)$ by the geometric series and its first derivative.
+Bessel's inequality applied to the function restricted to $D$
+therefore gives
+\begin{equation}\label{arcs}
+  2t\int_D |F_t|^4\ge\mu^2+\dot\mu^{\,2}+\lambda^2
+       -O(B^{-1/2})-o(1).
+\end{equation}
+
+For the rest put $P=\sqrt{2t}|E_t|^2$, $Q=\sqrt{2t}|O_t|^2$.
+Both have bounded $L^2$ norms and nonnegative Fourier coefficients
+because the original coefficients are nonnegative.
+Let $\eta$ be uniform probability on $[-Rt,Rt]$ for fixed $R>B$.
+As the zero coefficients are $p,q$, Parseval gives
+\begin{equation}\label{positive}
+       \langle P*\eta,Q*\eta\rangle
+       =\sum_k\widehat P(k)\widehat Q(k)|\widehat\eta(k)|^2
+       \ \ge pq .
+\end{equation}
+Terms where either input lies outside $H_i$ contribute $o(1)$
+by \eqref{local} with $2R$ in place of $R$, since the two inputs
+are at distance at most $2Rt$. This also covers the order in which
+$O_t$ is evaluated outside, by the symmetric statement
+\eqref{normal} used in constructing $H_i$.
+Terms with an input in $D$ cost at most $O(\sqrt{B/R})$ by
+\[
+  \|(\mathbf1_D P)*\eta\|_2
+  \le\|\mathbf1_D P\|_1\|\eta\|_2\ll\sqrt{B/R}
+\]
+and the analogous estimate for $Q$.
+Put $S=H_i\setminus D$. As $S$ is invariant under a half turn,
+averaging over that turn removes the linear cross term in
+$(P+Q+2\sqrt{2t}\Re(E_t\overline{O_t}))^2$. Hence
+\[
+ \begin{split}
+  2t\int_S |F_t|^4
+   &\ge\|\mathbf1_S(P+Q)\|_2^2
+    \ge\|(\mathbf1_S P)*\eta+(\mathbf1_S Q)*\eta\|_2^2\\
+   &\ge 4\langle(\mathbf1_S P)*\eta,(\mathbf1_S Q)*\eta\rangle
+    \ge 4pq-O(\sqrt{B/R})-o(1).
+ \end{split}
+\]
+Take first $i\to\infty$, then $R\to\infty$ and finally $B\to\infty$.
+Adding \eqref{arcs} proves the lemma since $4pq=\mu-\lambda$.
+\end{proof}
+
+\section{An integrated inequality for complex coefficients}
+
+We need the non-spherical kernel from Theorem 2B of M. Kuwahara,
+\emph{Paper 6}, local manuscript
+\texttt{Erdos28/papers/paper6/paper6.tex}. We use its rational
+positive-semidefinite certificate and prove the localization in
+Section~5. The accompanying verifier reproduces the two
+rational Gram matrices and checks the polynomial identity independently.
+
+\begin{lemma}\label{psd}
+Let $G(z)=\sum_{a\ge1}g_a z^a$ have complex coefficients with
+exponential decay, $G_t(x)=G(e^{-t}\e(x))$, and
+$m_G(t)=\sqrt{2t}\int |G_t|^2$. Then
+\begin{equation}\label{complex}
+ 2\int_0^\infty\int_\T |G_t(x)|^4\,dx\,dt
+ \ \ge\ \int_0^\infty
+       \left(c_*m_G(t)^2-\tfrac12\dot m_G(t)^2\right)\frac{dt}{t}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\alpha=(3/25,-383/500,447/1000,-261/200)$.
+For $S=u+v$ and $W=(u-v)^2/4$, define
+\[
+ K(u,v)=\frac4S+
+   \sum_{j=1}^3 \alpha_j\,\frac{4^{j+1}(1-W^j)}{S^{2j+1}}
+       +\alpha_4\,\frac{256 W(1-W)}{S^7}.
+\]
+The certificate has vectors $\Phi=(s^p u^q)_{0\le q\le p\le3}$,
+$\Psi=(s^p u^q)_{0\le q\le p\le2}$ ordered first by $p$. It verifies
+\[
+ K(u,v)=\int_0^\infty e^{-sS}
+ \big(\Phi(s,u)^T M\Phi(s,v)+s\Psi(s,u)^T H\Psi(s,v)\big)\,ds,
+ \qquad M,H\succ0.
+\]
+This proves positivity on complex vectors as well.
+The left side of \eqref{complex} is
+$\sum_{a+b=c+e}g_a g_b\overline{g_c g_e}/(a+b)$.
+The terms with $a=c$ contribute
+$\sum_{a,b}|g_a g_b|^2/(a+b)$.
+For $d=a-c=e-b>0$ use $u=(a+c)/d$, $v=(e+b)/d$.
+Combining the two signs of $d$ gives the quadratic form of
+$4/(dS)$ on the vector $g_{b+d}\overline{g_b}$.
+Replace this kernel by $K(u,v)/d$. Indeed, if $n=a+b$ and
+$d'=|a-e|$, the change in the coefficient is
+\[
+ \frac2n\left[
+ \sum_{j=1}^3\alpha_j\frac{d^{2j}-(d')^{2j}}{n^{2j}}
+ +\alpha_4\frac{d^2(d')^2(d^2-(d')^2)}{n^6}\right].
+\]
+For $dd'\ne0$ the changes cancel by exchanging $c,e$ in the
+full signed sum, which preserves the complex weight.
+For $d'=0$ they must be subtracted. Dropping the resulting
+nonnegative forms yields the lower bound
+\begin{equation}\label{diagonal}
+ \sum_{a,b\ge1}\frac{|g_a g_b|^2}{a+b}
+     \left[1-\sum_{j=1}^3\alpha_j
+               \left(\frac{a-b}{a+b}\right)^{2j}\right].
+\end{equation}
+
+For completeness, take the Fourier transform in $\log t$ with
+phase $e^{-\mathrm i\omega\log t}$. Relative to the kernel
+$1/(a+b)$, multiplication by $((a-b)/(a+b))^{2j}$ gives multiplier
+\[
+ R_j(\omega)=\sum_{k=0}^j(-1)^k\binom jk
+   \prod_{h=1}^k
+   \frac{(2h-1)^2+4\omega^2}{(2h)(2h-1)}.
+\]
+To see this, put $x=\log a-\log b$ and $U(x)=1/\cosh(x/2)$.
+After extracting the factor $(ab)^{-1/2}$ the kernel is
+$U(1-U^2)^j/2$. Expand and integrate by parts using
+\[
+      4(U^l)''=l^2 U^l-l(l+1)U^{l+2}.
+\]
+The base kernel $U/2$ is the autocorrelation of $\sqrt{2t}e^{-t}$
+in $\log t$. Thus \eqref{diagonal} equals the Plancherel integral
+for $m_G$ with multiplier
+\[
+ \begin{aligned}
+ 1-\sum_{j=1}^3\alpha_j R_j(\omega)
+ &=c_*-\frac{9143}{20000}\omega^2-\frac{107}{3000}\omega^4
+       +\frac{149}{3750}\omega^6\\
+ &\ge c_*-\tfrac12\omega^2 .
+ \end{aligned}
+\]
+The last comparison follows from the negative discriminant
+of the residual quadratic in $\omega^2$ after factoring out $\omega^2$.
+This proves \eqref{complex}.
+\end{proof}
+
+\section{Localizing the complex inequality on the complement}
+
+The localization uses a polynomial window and a difference of radial
+dilates. This allows the complex inequality to be used on the
+complement of $H_i$ while leaving the two estimates inside $H_i$
+unchanged.
+
+\begin{lemma}\label{cold}
+With the notation of Lemma~\ref{analytic}, for fixed $J>1$ and
+$u=1/(JN_i)$, $v=J/N_i$,
+\[
+ \int_u^v 2t\int_{\T\setminus H_i}|F_t|^4\,\frac{dt}{t}
+ \ \ge\ \int_u^v\left(c_*\mu-\tfrac12\dot m^2\right)\frac{dt}{t}
+          -O_A(1)-o_{i\to\infty;J}(1).
+\]
+The constant in $O_A(1)$ is independent of $J$.
+\end{lemma}
+\begin{proof}
+Put $D_i=\lfloor N_i/\sqrt{L_i}\rfloor$.
+Convolve the indicator of the complement of the $L_i/N_i$-neighborhood
+of $H_i$ with the normalized Fej\'er kernel
+$D_i^{-1}|\sum_{k=0}^{D_i-1}\e(kx)|^2$. The result $w_i$ lies between
+zero and one, tends to one in $L^2$, and is $o(1)$ uniformly on $H_i$
+by the tail bound $O(N_i/(D_i L_i))$. Multiplying by $\e(D_i x)$
+produces the boundary values of a polynomial $B_i$ of degree at most
+$2D_i$ with $B_i(0)=0$. In the disk $|B_i|\le1$ and
+$|B_i'|\le2D_i$ by Bernstein's inequality. Thus on $[u,v]$,
+\[
+ \big||B_i(e^{-t}\e(x))|-w_i(x)\big|+
+ |\partial_{\log t} B_i(e^{-t}\e(x))|=o_{i\to\infty;J}(1)
+\]
+uniformly in $x$. In particular its modulus is uniformly small on $H_i$.
+
+Use Lemma~\ref{psd} with
+\[
+       G(z)=B_i(z)\big(F(e^{-u}z)-F(e^{-v}z)\big).
+\]
+We give details of the endpoints to ensure that the cost does not
+grow with $\log J$. For $k=1,2$ one has
+$\|\partial_t^k F_t\|_4\ll_A t^{-k-1/4}$ for all $t>0$.
+For small $t$, use Cauchy's formula on the complex disk of radius
+$t/2$ and angular translation, since $\|F_t\|_4\ll_A t^{-1/4}$.
+For $t\ge1$ use exponential decay after differentiation.
+For $0<t<u$,
+$\|G_t\|_4+\|\dot G_t\|_4\ll_A u^{-1/4}$.
+For $t>v$, the difference of dilates and its logarithmic derivative
+have norms $\ll_A(v/t)t^{-1/4}$ by integration of the derivative bounds.
+The same holds after multiplication by $B_i$, since its radial logarithmic
+derivative is bounded absolutely by Cauchy's formula on the same disk.
+It follows that
+\begin{equation}\label{endpoints}
+ \int_{(0,u)\cup(v,\infty)}
+ \left(2t\|G_t\|_4^4+m_G^2+\dot m_G^2\right)\frac{dt}{t}\ll_A1 .
+\end{equation}
+Here we used
+$|\dot m_G|\le m_G/2+2\sqrt{2t}\|G_t\|_2\|\dot G_t\|_2$.
+
+On $u\le t\le v$, replacing $F_{t+u}-F_{t+v}$ by $F_t$ in value
+and in logarithmic derivative costs at most
+\[
+   O_A\left(t^{-1/4}\left(u/t+(t/v)^{1/4}\right)\right)
+\]
+in $L^4$, by the same bounds. The parenthesis has bounded integral
+against $dt/t$ independent of $J$.
+For the left side of \eqref{complex}, the fourth-power error after
+multiplication by $2t$ therefore has bounded integral as well.
+The remaining factor $|B_i|^4$ is bounded by one off $H_i$ and is
+$o_{i\to\infty;J}(1)$ on $H_i$.
+For the right side, replacing $|B_i|^2$ by one in the angular
+integrals for $m_G,\dot m_G$ costs $o_{i\to\infty;J}(1)$ by
+Cauchy--Schwarz, the $L^2$ convergence of $w_i^2$ and the $L^4$
+bounds for $F_t,\dot F_t$. The derivative of $B_i$ contributes
+$o_{i\to\infty;J}(1)$ as well. All normalized moments here are bounded,
+so the integrated error in the squares is $O_A(1)+o_{i\to\infty;J}(1)$.
+Together with \eqref{endpoints} this proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Add Lemmas~\ref{hot} and~\ref{cold} and divide the integrals by
+$\log(v/u)=2\log J$. The derivative terms have sum
+\[
+   \dot\mu^{\,2}-\tfrac12\dot m^2=(4\mu-\tfrac12)\dot m^2\ge0
+\]
+for all sufficiently large $i$ by \eqref{upper}. Thus \eqref{goal}
+holds with error $O_A(1/\log J)+o_{i\to\infty;J}(1)$.
+Taking first $i\to\infty$ and then $J\to\infty$ contradicts the
+fixed positive margin in \eqref{margin}. This proves both inequalities.
+For the final assertion use the bounded second moment of
+$|P_T|/\sqrt T$. The first-moment contribution from values below
+$\eta_A/4$ is at most $\eta_A/4$, and from values above a sufficiently
+large fixed constant it is also at most $\eta_A/4$. The remaining
+interval has probability bounded below.
+\end{proof}
+
+\section{Robustness and limits}
+\begin{corollary}\label{holes}
+Let $w\in\{2,4,6,8\}$. The two Fourier bounds of
+Theorem~\ref{main} and the shift bound of Corollary~\ref{shift}
+hold for any set $A$ with $r\le w+1$ eventually and upper Abel
+density of holes strictly below
+\[
+   d_w=\frac{8w-1-(w+1-c_*)^2}{8w}.
+\]
+Here the upper Abel density is
+$\limsup_{t\downarrow0}2t\sum_{n:r(n)=0} e^{-2tn}$.
+\end{corollary}
+\begin{proof}
+For upper density $d<d_w$ we have $\mu\ge2(1-d)-o(1)$.
+All four thresholds are below $3/4$, so the derivative comparison
+still holds. The other bound in \eqref{upper} becomes
+$M_2\le(w+2)\mu-2w+2wd+o(1)$, by the chord between $2$ and $w$
+with the correction $2w$ at each hole. For $w=2$ the same inequality
+holds with equality away from the diagonal and initial exceptions.
+The square completion in \eqref{margin} now leaves
+$2w(d_w-d)>0$.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{rcc}
+\hline
+Eventual ceiling & Exact threshold $d_w$ & Strict lower bound\\
+\hline
+$3$ & $2903701199/4096000000$ & $0.708911$\\
+$5$ & $4017365199/8192000000$ & $0.490401$\\
+$7$ & $3083029199/12288000000$ & $0.250897$\\
+$9$ & $100693199/16384000000$ & $0.006145$\\
+\hline
+\end{tabular}
+\end{center}
+
+The argument rules out sublinear concentration at ceiling nine.
+It is consistent with genuinely dispersed odd spectra at that ceiling.
+It does not exclude all bounded bases or establish an unconditional
+lower bound of ten. The companion program
+\texttt{verify\_linear\_spread.py} checks the algebraic certificate,
+the Mellin multiplier, and the gap in rational arithmetic.
+The localization and limiting arguments are analytic and require
+separate mathematical review.
+\end{document}
+
