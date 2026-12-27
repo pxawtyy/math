@@ -872,6 +872,66 @@ Writing $2p = 2(1-\theta) + 4\theta$ with $\theta = p-1 \in [0,1]$, H\"older giv
 Theorems~\ref{thm:gp_us_all_order_kaps}--\ref{thm:gp_hard_cap9_dtp_and_real_barriers} and Proposition~\ref{prop:gp_lp_holder_scale_barrier} close the cap-$9$ program on both sides: every bounded-degree variance/moment attack (including sums--differences PSD) is capped strictly below $2$ by \texttt{subpoisson\_barrier}/\texttt{finite\_moments}, while every pure multi-point, $k$-AP, $U^s$-uniformity, and randomized-bipartition criterion is simultaneously satisfied by hard-cap-$9$ barriers. Breaking $\limsup r_A \ge 10$ in $h=2$ thus collapses to the exact same irreducible rank--phase rigidity mechanism isolated for $R_{h,A} \le 4$ in $h \ge 3$: coupling the sparse binary rank-$\sqrt{T}$ structure of $\mathbf{1}_A \in \{0,1\}$ globally with zero-hole analyticity in $\mathbb{D}$ and the hard $L^\infty$ cap $r_A \le 9$ without discarding Fourier phases.
 \end{remark}
 
+\subsection{Causal Multiscale Repulsion, $E_3$--Flatness Anticoncentration, and the Cap-$9$ Forbidden Zone in $\mathbb{N}$}\label{subsec:gp_causal_e3_cap9}
+
+Unlike cyclic wraparound barriers ($A_{199}$, Bose hard-cap-$8$, and $f_{\mathrm{Sin}}$) and unbounded-mean constructions in $\mathbb{N}$ (\texttt{subpoisson\_barrier}/\texttt{finite\_moments}), any causal prefix cut $X = A \cap [0, M]$, $Y = A \cap (M, \lambda M]$ ($\lambda > 1$) in $\mathbb{N}$ enjoys exact causal orthogonality $r_X(n)\,r_Y(n) \equiv 0$ (since $X+X \subseteq [0,2M]$ and $Y+Y \subseteq (2M, 2\lambda M]$ are disjoint) and boundary-free cross-correlation $\sum_{n=M+1}^{2M} r_X(n) r_{X,Y}(n) = \sum_{y \in Y} F_X(y)$ where $F_X(b) := \sum_{a \in X} r_X(a+b)$.
+
+\begin{theorem}[Discrete causal step identity and multiscale causal variance law]\label{thm:gp_causal_step_and_variance}
+\begin{enumerate}
+\item[(a)] \textbf{Unconditional discrete step identity:} For every subset $A \subseteq \mathbb{N}$ and every $N \ge 1$, writing $A_N = A \cap [0, N]$ and $E_2(A_N) = \sum_{n=0}^{2N} r_{A_N}(n)^2$,
+\[
+E_2(A_N) \;=\; |A_N| + 2|A_N|(|A_N|-1) + 4\sum_{b \in A_N}\sum_{\substack{a \in A_N \\ a < b}} r_{A_{b-1}}(a+b).
+\]
+\item[(b)] \textbf{Smooth causal constants:} Under the smooth profile $A(x) \sim c\sqrt{x}$ ($\mu = \frac{\pi c^2}{4}$, $m_{\mathrm{tail}}(t) = \frac{2\mu}{\pi}\arcsin\frac{2-t}{t}$ on $t \in [1,2]$),
+\[
+4\int_0^1 \frac{2\arcsin\!\big(\frac{1-u}{1+u}\big)}{\sqrt{u}}\,du = 16\ln 2,
+\qquad
+\int_1^2 \left(2\arcsin\!\left(\frac{2-s}{s}\right)\right)^2 ds = 16\ln 2 - \pi^2,
+\]
+and the spillover cross-mass $M_{XY}^{(2)}(1+\delta)$ of $2r_{X,Y}$ on $(2M,(2+\delta)M]$ ($\delta \in (0,1]$) is
+\[
+M_{XY}^{(2)}(1+\delta) \;=\; \frac{2}{\pi}\Big(4\sqrt{1+\delta}+2\arccos\delta-2\sqrt{1-\delta^2}-\pi-2\Big) \;=\; \frac{\delta^2}{\pi} - \frac{\delta^3}{6\pi} + O(\delta^4).
+\]
+\item[(c)] \textbf{Multiscale causal variance law and differential repulsion:} Writing $u := \mathbb{E}[Z_X^2] = \frac{\pi}{4}(V_A + V_{\mathrm{tail}})$, for every $\lambda = s^2 > 1$,
+\[
+(\lambda-1)(V_A+V_{\mathrm{tail}}) \;=\; \frac{4}{\pi}(s-1)(s+3) + D_Y(\lambda) + 4D_{XY}(\lambda) + C_1(\lambda) + C_2(\lambda),
+\]
+giving the causal gap $-C_1(s^2) - 4D_{XY}(s^2) + V_{XY}^{(2)}(s^2) \ge \frac{4}{\pi}(s-1)\big(4-(s+1)u\big)$. In particular, every sub-Poissonian base ($u < 2$) obeys macroscopic negative causal repulsion on thin shells $Y_\delta = A \cap (M, (1+\delta)M]$:
+\[
+\sum_{b \in Y_\delta} \widetilde{F_X}(b) \;=\; -\frac{\delta}{4}(2-u)|X|^2 + o(\delta|X|^2) \qquad (\delta \to 0^+).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Causal $E_3$--flatness anticoncentration and all-$u < 2$ dichotomy]\label{thm:gp_causal_e3_flatness_dichotomy}
+Let $A \subseteq \mathbb{N}$ be a smooth-profile asymptotic basis with hard cap $1 \le r_A(n) \le 9$ eventually, and set $u := \mathbb{E}[Z_X^2]$ and $w := \mathbb{E}[Z_X^3] - u^2 \ge 0$.
+\begin{enumerate}
+\item[(a)] \textbf{Global $H^6$--$H^4$ trade-off:} For every $s = \sqrt{1+\delta} \in (1, \sqrt{2}]$,
+\[
+\frac{16}{\pi}\sqrt{s-1}\,\sqrt{w} \;\ge\; \frac{4}{\pi}(s-1)\Big(4 - (s+1)u - 4\sqrt{7}\sqrt{u-1}\Big) - 8\,M_{XY}^{(2)}(s^2).
+\]
+In particular, no hard-cap-$9$ causal basis in $\mathbb{N}$ can have a flat spectrum $(u,w) \to (1,0)$: at $u=1$, $w \ge \frac{788}{100000}$ (cap-$9$, $\delta = \frac{143}{1000}$) and $w \ge \frac{1003}{100000}$ (cap-$7$, $\delta = \frac{184}{1000}$); at $u = \frac{101}{100}$, $w \ge \frac{78}{100000}$; and at $u = \frac{102}{100}$, $w \ge \frac{1}{10000}$.
+\item[(b)] \textbf{Exact all-$u \in [1,2)$ dichotomy:} Defining the boundary $E_3$-density $B(\delta) := \frac{1}{\delta|X|^3}\sum_{b=M+1}^{(1+\delta)M} \widetilde{F_X}(b)^2$ and short-difference fraction $\theta(\delta) := D_X^{\le \delta M}/D_X$,
+\[
+2\sqrt{2}\sqrt{B(\delta)} + 2\sqrt{7}\sqrt{(u-1)\theta(\delta)} \;\ge\; (2-u) - O(\delta).
+\]
+Consequently, as $\delta \to 0^+$, either $\liminf_{\delta \to 0^+} B(\delta) \ge \frac{(2-u)^2}{32}$ (upgrading to $\frac{(2-u)^2}{8}$ whenever $\theta(\delta) \to 0$), or $\liminf_{\delta \to 0^+} \frac{1}{\mu M}\sum_{d=1}^{\delta M} \tilde{r}_{X-X}(d)^2 \ge \frac{(2-u)^2}{56\pi}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Hard-cap-$9$ polytope and causal forbidden zone]\label{prop:gp_causal_forbidden_zone}
+Under the weighted-variance bound $c_{\mathrm{WV}} = \frac{2187}{2000}$, every asymptotic basis with $r_A(n) \le 9$ eventually satisfies
+\[
+\mu \in \left[\frac{17813-\sqrt{61302969}}{4000},\;\frac{17813+\sqrt{61302969}}{4000}\right],
+\qquad
+p_8 \ge \frac{1201031}{192000000},
+\qquad
+p_2 \ge \frac{36193031}{192000000}.
+\]
+On every thin causal window $I_\delta = (M, (1+\delta)M]$, the cap-saturation set $H_{M,\delta} = \{n \in I_\delta : r_X(n) = 8\}$ enforces the pointwise sumset exclusion $(Y_{\delta/2} + A_{\le \delta M/2}) \cap H_{M,\delta} = \varnothing$, where $A_{\le \delta M/2}$ is a complete $2$-basis of $[0, \delta M/2]$.
+\end{proposition}
+\noindent All discrete identities, closed-form integrals, $50$-dps interval lower bounds on $w$, and rational polytope constants of Theorems~\ref{thm:gp_causal_step_and_variance}--\ref{thm:gp_causal_e3_flatness_dichotomy} and Proposition~\ref{prop:gp_causal_forbidden_zone} are certified without \texttt{float64} in \texttt{Erdos28/certificates/gowers\_patterns/verify\_frente3\_causal\_e3\_cap9.py} (\texttt{[AST]}, \texttt{[F3-1]--[F3-4]}).
+
 \begin{thebibliography}{2}
 \raggedright
 \bibitem{Sz} E. Szemer\'edi, \href{https://www.cs.umd.edu/users/gasarch/TOPICS/vdw/szdensity.pdf}{\emph{On sets of integers containing
