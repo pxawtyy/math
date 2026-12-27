@@ -77,9 +77,11 @@ Suites:
           R_{3,A}^{dist} on p == 7 (mod 12): 25 nonempty (mask,inc) pairs
           forming 7 cyclic orbits; includes the p = 67 cubic-subgroup
           witness row and 6 further infinite orbit families.
-  [H3-15] Exact order-5 coset scan for all primes p <= 200000: exactly
-          90 primes occur, distributed over the 6 intrinsic (eps,|I|)
-          types with counts 23,36,11,7,7,6; direct seed witnesses and the
+  [H3-15] Complete order-5 intrinsic-type classification and scan: an
+          exact enumeration of all 540 Dickson tuples modulo 9 proves that
+          only the 6 types (eps,|I|) in {(0,2),(0,3),(0,4),(1,1),(1,3),
+          (1,4)} can ever occur; the exact scan for p <= 200000 finds 90
+          primes with counts 23,36,11,7,7,6; direct seed witnesses and the
           order-5 Jacobi-sum linear determinant/modulus arithmetic
           (det = 800, Hecke ray modulus 5,760,000) are certified.
 
@@ -2648,6 +2650,113 @@ def _det4(M):
     return total
 
 
+def _order5_mod9_feasible_types():
+    inv16 = pow(16 % 9, -1, 9)
+    inv25 = pow(25 % 9, -1, 9)
+    inv50 = pow(50 % 9, -1, 9)
+    inv100 = pow(100 % 9, -1, 9)
+    inv5 = pow(5 % 9, -1, 9)
+    feasible = set()
+    tuple_count = 0
+    for x in range(9):
+        for u in range(9):
+            for v in range(9):
+                for w in range(9):
+                    if (x * w - (v * v - 4 * u * v - u * u)) % 9:
+                        continue
+                    p = ((x * x + 50 * u * u + 50 * v * v + 125 * w * w) % 9) * inv16 % 9
+                    if p % 3 == 0:
+                        continue
+                    tuple_count += 1
+                    fsz = ((p - 1) * inv5) % 9
+                    N = [[0] * 5 for _ in range(5)]
+                    N[0][0] = (p - 14 + 3 * x) * inv25 % 9
+                    val = (4 * p - 16 - 3 * x + 50 * v + 25 * w) * inv100 % 9
+                    for i, j in ((0, 1), (1, 0), (4, 4)):
+                        N[i][j] = val
+                    val = (4 * p - 16 - 3 * x + 50 * u - 25 * w) * inv100 % 9
+                    for i, j in ((0, 2), (2, 0), (3, 3)):
+                        N[i][j] = val
+                    val = (4 * p - 16 - 3 * x - 50 * u - 25 * w) * inv100 % 9
+                    for i, j in ((0, 3), (3, 0), (2, 2)):
+                        N[i][j] = val
+                    val = (4 * p - 16 - 3 * x - 50 * v + 25 * w) * inv100 % 9
+                    for i, j in ((0, 4), (4, 0), (1, 1)):
+                        N[i][j] = val
+                    val = (2 * p + 2 + x - 25 * w) * inv50 % 9
+                    for i, j in ((1, 2), (2, 1), (3, 4), (4, 3),
+                                 (1, 4), (4, 1)):
+                        N[i][j] = val
+                    val = (2 * p + 2 + x + 25 * w) * inv50 % 9
+                    for i, j in ((1, 3), (3, 1), (2, 3), (3, 2),
+                                 (2, 4), (4, 2)):
+                        N[i][j] = val
+
+                    def conv(A, B):
+                        out = [0] * 6
+                        out[0] = (A[0] * B[0]) % 9
+                        for i in range(5):
+                            out[1 + i] = (A[0] * B[1 + i] +
+                                          A[1 + i] * B[0]) % 9
+                        for i in range(5):
+                            ai = A[1 + i]
+                            if not ai:
+                                continue
+                            for j in range(5):
+                                bj = B[1 + j]
+                                if not bj:
+                                    continue
+                                c = (ai * bj) % 9
+                                if j == i:
+                                    out[0] = (out[0] + c * fsz) % 9
+                                for k in range(5):
+                                    nk = N[(i - k) % 5][(j - k) % 5]
+                                    if nk:
+                                        out[1 + k] = (
+                                            out[1 + k] + c * nk) % 9
+                        return out
+
+                    for inc in (0, 1):
+                        for mask in range(1, 31):
+                            typ = (inc, bin(mask).count("1"))
+                            if typ in feasible:
+                                continue
+                            found = False
+                            for c2 in range(5):
+                                for c3 in range(5):
+                                    A = [0] * 6
+                                    f2 = [0] * 6
+                                    f3 = [0] * 6
+                                    A[0] = inc
+                                    f2[0] = inc
+                                    f3[0] = inc
+                                    for i in range(5):
+                                        if (mask >> i) & 1:
+                                            A[1 + i] = 1
+                                            f2[1 + (i + c2) % 5] = (
+                                                f2[1 + (i + c2) % 5] + 1) % 9
+                                            f3[1 + (i + c3) % 5] = (
+                                                f3[1 + (i + c3) % 5] + 1) % 9
+                                    tmp = conv(A, A)
+                                    f3o = conv(tmp, A)
+                                    ft2 = conv(A, f2)
+                                    ok = True
+                                    for i in range(6):
+                                        num = (f3o[i] + 3 * ft2[i] +
+                                               2 * f3[i]) % 9
+                                        if num != 6:
+                                            ok = False
+                                            break
+                                    if ok:
+                                        found = True
+                                        break
+                                if found:
+                                    break
+                            if found:
+                                feasible.add(typ)
+    return tuple_count, feasible
+
+
 def suite_h3_15_order5_coset_scan():
     print("[H3-15] Certifying the exact order-5 coset scan for p <= 200000...")
     expected_rows = [
@@ -2702,11 +2811,15 @@ def suite_h3_15_order5_coset_scan():
             counts[key] = counts.get(key, 0) + 1
         assert counts == expected_counts, (counts, expected_counts)
         assert sum(counts.values()) == 90
+    tuple_count, feasible = _order5_mod9_feasible_types()
+    assert tuple_count == 540
+    assert feasible == expected_counts.keys()
     for p, mask, inc in examples:
         _order5_direct_check(p, mask, inc)
-    print("  PASS [H3-15]: p <= 200000 exact scan yields 90 primes in the 6 "
-          "intrinsic order-5 types; Hecke modulus arithmetic and 6 direct "
-          "seed witnesses verified.")
+    print("  PASS [H3-15]: mod-9 Dickson enumeration (540 tuples) excludes all "
+          "other order-5 types; p <= 200000 scan yields 90 primes in the 6 "
+          "intrinsic types; Hecke modulus arithmetic and 6 direct witnesses "
+          "verified.")
 
 
 def main():
