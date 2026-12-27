@@ -707,6 +707,71 @@ Applying Lemma~\ref{lem:ao_linear_p1p4} on every atom $B \in \mathcal{B}$ and us
 for sufficiently small $\kappa$. Since $w_r(n) \le \frac{1}{T}$ on $[0, L T)$, we obtain $\frac{1}{L T}\sum_{B \in \mathcal{B}} |B|\,\min(p_1(B), p_4(B)) \ge \frac{1}{150 L}$. Independently subsampling each $n \in B \cap \{R_{h,A}=1\}$ with probability $\min(p_1(B), p_4(B))/p_1(B)$ and each $n \in B \cap \{R_{h,A}=4\}$ with probability $\min(p_1(B), p_4(B))/p_4(B)$ (and adjusting $O(\sqrt{T})$ points to equalize $|X| = |Y|$) produces sets $X, Y \subseteq [0, L T)$ with $|X| = |Y| \ge \delta_h L T$ and $\mathbb{E}[\ind_X - \ind_Y \mid \mathcal{B}] = 0$, hence $\|\ind_X - \ind_Y\|_{U^3} = o(1)$. The pattern counts follow immediately from the generalized von Neumann theorem for $U^3$ (after rescaling $L T \mapsto T$).
 \end{proof}
 
+\section{Exclusion of All-Degree Polynomial Phases and Bounded-Complexity Nilsequences for All $h \ge 2$}
+\label{sec:ao_all_degree_nilsequences}
+
+In this section we close the general cubic phase gap $2 \le h \le 9$ left open in Theorem~\ref{thm:ao_cubic} and extend $L^2$-exclusion simultaneously to \emph{all} polynomial degrees $d \ge 1$ and \emph{all} bounded-complexity $s$-step nilsequences, for every order $h \ge 2$ and every finite ceiling $K \ge 1$.
+
+\begin{lemma}[Self-contained uniform linear shift-change bound for all $h \ge 2$, $K \ge 1$]
+\label{lem:ao_uniform_linear_shifts}
+Let $A \subset \mathbb{N}$ be an asymptotic basis of order $h \ge 2$ satisfying $1 \le r_{h,A}(n) \le K$ for all $n \ge N_0$ (for unordered $R_{h,A}(n) \le K_{\mathrm{unord}}$, take $K = h!K_{\mathrm{unord}}$; repeated-element tuples contribute $O((1-r^2)^{1/h}) = o(1)$ in $L^2$). Define
+\[
+\delta := (4^{h+1} K^2)^{-\frac{1}{h-1}} \in (0, \tfrac{1}{2}), \qquad
+c_1 := \frac{1}{2}\Bigl(\frac{3}{4}\Bigr)^h \delta^2, \qquad
+B_0 := \frac{1}{2}\log\!\Bigl(\frac{4 K^2}{c_1}\Bigr).
+\]
+Then for all sufficiently large $T$ and every integer shift $1 \le q \le \frac{\delta}{B_0} T$,
+\[
+\#\bigl\{q \le n < T : r_{h,A}(n) \neq r_{h,A}(n - q)\bigr\} \ge \frac{c_1}{4 B_0 K^2}\, T =: c_{\mathrm{shift}}(h, K)\, T.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $r := 1 - B_0/T$ and $E_q(\delta) := \{\theta \in \mathbb{T} : \|q\theta\|_{\mathbb{R}/\mathbb{Z}} < \delta/2\}$, a disjoint union of $q$ arcs of total Lebesgue measure $\delta$. For $\theta \notin E_q(\delta)$, concavity of $\sin(\pi x/2)$ on $[0,1]$ and Bernoulli's inequality $1 - r^q \le B_0 q / T \le \delta$ yield $|1 - r^q e^{2\pi i q\theta}| \ge 2\sin(\pi\delta/2) - \delta \ge \delta$. Since $f(r^2)^h \ge \frac{1}{2(1-r^2)}$ and $\int_{\mathbb{T}} |f|^{2h} \le \frac{2 K^2}{1-r^2}$ for $T$ large, H\"older's inequality gives $\int_{E_q(\delta)} |f|^2 \le \delta^{1-1/h}(4K^2)^{1/h} f(r^2) = \frac{1}{4} f(r^2)$, whence $\int_{E_q(\delta)^c} |f|^{2h} \ge (\frac{3}{4})^h f(r^2)^h \ge \frac{1}{2}(\frac{3}{4})^h (1-r^2)^{-1}$. By Parseval on $(1-z^q)f(z)^h$,
+\[
+(1-r^2)\sum_{n=0}^{\infty} \bigl(r_{h,A}(n) - r_{h,A}(n-q)\bigr)^2 r^{2n} \ge c_1.
+\]
+The tail $n \ge T$ is bounded by $K^2 r^{2T} \le K^2 e^{-2 B_0} = \frac{1}{4} c_1$, leaving at least $\frac{3}{4} c_1$ on $n < T$; using $1 - r^2 \le 2 B_0 / T$ and $(\Delta_q r_{h,A})^2 \le K^2 \mathbf{1}_{\{\Delta_q \neq 0\}}$ gives the claim.
+\end{proof}
+
+\begin{lemma}[Quantitative extreme-mode annihilator inequality on $\mathbb{T}^s$]
+\label{lem:ao_extreme_mode_annihilator}
+Let $E \subset \mathbb{Z}$ be a finite set of size $|E| = K$ with annihilator $\Pi_E(z) := \prod_{m\in E}(z - m)$, and let $\Phi(\mathbf{t}) = c_{\mathbf{0}} + \sum_{j=1}^{L'} c_j e(\mathbf{k}_j \cdot \mathbf{t})$ ($L' < L$, $\mathbf{k}_j \in \mathbb{Z}^s \setminus \{\mathbf{0}\}$ distinct) with $\|c\|_1 \le B$. Setting $M_1 := \max(\max_{m\in E}|m|, B)$, $\Lambda := K(2M_1)^{K-1}$, and $V := \operatorname{Var}_{\mathbb{T}^s}(\Phi) = \sum_{j=1}^{L'} |c_j|^2 > 0$, we have
+\[
+\int_{\mathbb{T}^s} \bigl|\Pi_E\bigl(\Phi(\mathbf{t})\bigr)\bigr|^2\, d\mathbf{t}
+\ge \frac{1}{4}\left[(2 L \Lambda)^{-\frac{K^{L'-1}-1}{K-1}} \Bigl(\frac{V}{L}\Bigr)^{\frac{1}{2} K^{L'-1}}\right]^{2K}.
+\]
+\end{lemma}
+
+\begin{proof}
+Order the non-constant magnitudes $r_1 \ge r_2 \ge \dots \ge r_{L'} > r_{L'+1} := 0$ ($r_1 \ge \sqrt{V/L}$) and define $\theta_1 := r_1$, $\theta_{j+1} := \theta_j^K / (2 L \Lambda)$. Since $2 L \Lambda > M_1^{K-1} \ge r_1^{K-1}$, the sequence $\{\theta_j\}$ is strictly decreasing. By the pigeonhole principle there exists $j \in \{1,\dots,L'\}$ with $r_j \ge \theta_j$ and $r_{j+1} < \theta_{j+1}$. Split $\Phi = \Phi_{\mathrm{hi}} + \Phi_{\mathrm{lo}}$ keeping the $j$ largest non-constant modes. Pick a nonzero extreme point $\mathbf{k}_\star \in \{\mathbf{k}_1,\dots,\mathbf{k}_j\}$ of $\operatorname{conv}(\{\mathbf{0},\mathbf{k}_1,\dots,\mathbf{k}_j\})$: some linear functional $\ell$ satisfies $\ell(\mathbf{k}_\star) > \ell(\mathbf{k})$ for all other vertices (in particular $\ell(\mathbf{k}_\star) > 0$), so $K\mathbf{k}_\star$ has a unique representation $\mathbf{k}_\star + \dots + \mathbf{k}_\star$ and cannot appear in $\Phi_{\mathrm{hi}}^r$ for $r < K$. Parseval on $\mathbb{T}^s$ gives $\|\Pi_E(\Phi_{\mathrm{hi}})\|_{L^2} \ge |c_{\mathbf{k}_\star}|^K \ge \theta_j^K$, while $\|\Pi_E(\Phi) - \Pi_E(\Phi_{\mathrm{hi}})\|_\infty \le \Lambda \|\Phi_{\mathrm{lo}}\|_\infty < \frac{1}{2}\theta_j^K$, yielding $\|\Pi_E(\Phi)\|_{L^2} \ge \frac{1}{2}\theta_j^K \ge \frac{1}{2}\theta_{L'}^K$.
+\end{proof}
+
+\begin{theorem}[All-degree polynomial phase exclusion for all $h \ge 2$]
+\label{thm:ao_all_degree_polynomials}
+Let $A \subset \mathbb{N}$ be an asymptotic basis of order $h \ge 2$ with $1 \le r_{h,A}(n) \le K$ eventually (or $1 \le R_{h,A}(n) \le K_{\mathrm{unord}}$). For every $d \ge 1$, $L \ge 1$, and $M > 0$, there exists $\varepsilon_0 = \varepsilon_0(h, K, L, M, d) > 0$ such that for all sufficiently large $T$, all real polynomials $P_{1,T},\dots,P_{L,T} \in \mathbb{R}[n]$ of degree $\le d$, and all $|c_{j,T}| \le M$,
+\[
+\frac{1}{T}\sum_{n=0}^{T-1}\left|r_{h,A}(n) - \sum_{j=1}^L c_{j,T}\, e\bigl(P_{j,T}(n)\bigr)\right|^2 \ge \varepsilon_0^2 > 0.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose the left-hand side is $\le \varepsilon^2$. We perform iterative dimension descent on $s_t \le L$ real polynomials $\{\theta_{1,T},\dots,\theta_{s_t,T}\}$ (initially $s_0 = L$, $\theta_{j,T} = P_{j,T}$) representing each $P_{j,T}$ as an integer linear combination of $\theta_{u,T}$ plus a major-arc polynomial $\phi_{j,T}$ of bounded period $Q_t$ and drift $\le B_t T^{-r}$ in degree $r$. If on some subinterval $I_b$ of length $\eta_t T$ (where the drift varies by $\le \varepsilon$) and some coset $r \bmod Q_t$ there is a nonzero integer vector $\|\mathbf{k}\|_1 \le H_{\mathrm{req}}(K,L,t)$ whose Weyl sum exceeds $\delta_t$, quantitative Weyl equidistribution applied to $m = (n-n_0)/Q_t$ yields $q \le C_d \delta_t^{-C_d}$ with $\|q \widetilde{\beta}_r\|_{\mathbb{R}/\mathbb{Z}} \le C T^{-r}$. Substituting $m = (n-n_0)/Q_t$ back by downward induction $r = d,\dots,1$ yields exact real identities $q Q_t^d \sum_u k_u \beta_{u,r} = m_r + \gamma_r$ ($m_r \in \mathbb{Z}$, $|\gamma_r| \le C' T^{-r}$). Dividing in $\mathbb{R}$ by $q Q_t^d k_{u_0} \neq 0$ (avoiding any $\bmod\,1$ root-of-unity ambiguity) eliminates $\theta_{u_0,T}$, reduces $s_{t+1} = s_t - 1$, and updates $Q_{t+1} \mid q Q_t^{d+1}|k_{u_0}|$. In at most $L$ steps the process halts either at $s_t = 0$ (purely major-arc, directly contradicting Lemma~\ref{lem:ao_uniform_linear_shifts}) or at $s_t \ge 1$ with Weyl equidistribution of all nonzero modes of $|\Pi_E(\Phi_{b,r}(\mathbf{t}))|^2$ on every block $I_b \cap (r + Q_t\mathbb{Z})$. Since $\Pi_E(r_{h,A}) \equiv 0$, we have $\frac{1}{T}\sum_{n<T} |\Pi_E(F_T(n))|^2 \le \Lambda^2 \varepsilon^2$, so Lemma~\ref{lem:ao_extreme_mode_annihilator} forces $\operatorname{Var}_{\mathbb{T}^{s_t}}(\Phi_{b,r}) = O(\varepsilon^{\kappa_0})$ on almost all blocks. Thus $F_T$ is $O(\varepsilon^{\kappa_0/2})$-close in $L^2$ to a blockwise $Q_t$-periodic function, forcing $\#\{n < T - Q_t : r_{h,A}(n+Q_t) \neq r_{h,A}(n)\} = O(\varepsilon^{\kappa_0}) T < c_{\mathrm{shift}}(h,K) T$ for $\varepsilon$ small, contradicting Lemma~\ref{lem:ao_uniform_linear_shifts}.
+\end{proof}
+
+\begin{theorem}[All-step nilsequence exclusion and mandatory $U^s$-uniform variance]
+\label{thm:ao_all_step_nilsequences}
+Under the hypotheses of Theorem~\ref{thm:ao_all_degree_polynomials}, for every fixed complexity tuple $(s, D, M_0, L_0)$ there exists $\varepsilon_0 = \varepsilon_0(h, K, s, D, M_0, L_0) > 0$ such that for all sufficiently large $T$ and every $L_0$-Lipschitz $s$-step nilsequence $\psi_T(n) = \Phi(g_T(n)\Gamma)$ on a nilmanifold of dimension $\le D$ and complexity $\le M_0$,
+\[
+\frac{1}{T}\sum_{n=0}^{T-1} \bigl|r_{h,A}(n) - \psi_T(n)\bigr|^2 \ge \varepsilon_0^2 > 0.
+\]
+Consequently, in any decomposition $r_{h,A} = f_{\mathrm{str},T} + f_{\mathrm{unf},T}$ where $f_{\mathrm{str},T}$ is a bounded-complexity $(s-1)$-step nilsequence, $\liminf_{T\to\infty} \frac{1}{T}\|f_{\mathrm{unf},T}\|_{L^2[0,T)}^2 \ge \varepsilon_0^2 > 0$.
+\end{theorem}
+
+\begin{proof}
+Fix a growth function $\mathcal{F}(M)$ depending only on $(D, L_0, M)$ prior to choosing $\varepsilon_0$. By the Green--Tao quantitative factorization theorem, $g_T(n) = \varepsilon_T(n) g'_T(n) \gamma_T(n)$ with $M \le M_{\max}(s, D, M_0, L_0)$, $\gamma_T$ periodic of period $Q \le M^{O_{s,D}(1)}$, $\varepsilon_T$ $(M, T)$-smooth, and $g'_T$ totally $\mathcal{F}(M)^{-1}$-equidistributed on a connected $M$-rational subnilmanifold $X_r = G'\gamma_r\Gamma/\Gamma$. Partition $[0,T)$ into blocks $I_b$ of length $\eta T$ where $\Psi_{b,r}(x) := \Phi(\varepsilon_b x)$ approximates $\psi_T$ up to $\varepsilon_0$ on $I_b \cap (r + Q\mathbb{Z})$. If $\operatorname{diam}(\Psi_{b,r}(X_r)) \le 1/4$ (Case~A), then $|r_{h,A}(n)-\psi_T(n)| \le 1/4$ and $|r_{h,A}(n+Q)-\psi_T(n+Q)| \le 1/4$ force $|r_{h,A}(n+Q)-r_{h,A}(n)| \le \frac{3}{4} + 2\varepsilon_0 < 1$, hence $r_{h,A}(n+Q) = r_{h,A}(n)$ by integrality, so the fraction of shift changes in the block is $\le 32\,\mathbb{E}_{I_b,r}[|r_{h,A}-\psi_T|^2]$. If $\operatorname{diam}(\Psi_{b,r}(X_r)) > 1/4$ (Case~B), connectedness of $X_r$ forces $\operatorname{Re}\Psi_{b,r}(X_r)$ or $\operatorname{Im}\Psi_{b,r}(X_r)$ to contain an interval of length $> 1/6$, hence a subinterval of length $\ge 1/24$ at distance $\ge 1/24$ from $\mathbb{Z}$; a Lipschitz metric ball of radius $(48L)^{-1}$ in $X_r$ yields $\mathbb{E}_{I_b,r}[|r_{h,A}-\psi_T|^2] \ge \kappa(M) \ge \kappa(M_{\max}) > 0$. Setting $\varepsilon_0^2 := \frac{1}{100}\min(c_{\mathrm{shift}},\, c_{\mathrm{shift}}\kappa(M_{\max}))$ bounds the total shift-change fraction at shift $Q$ by $\frac{33}{100} c_{\mathrm{shift}} + o(1) < c_{\mathrm{shift}}$, contradicting Lemma~\ref{lem:ao_uniform_linear_shifts}. All quantitative constants are independently certified in \texttt{verify\_ao\_all\_degree\_nilsequences.py} (\texttt{[AST],[N1]--[N5]} PASS).
+\end{proof}
+
 \begin{thebibliography}{9}
 
 \bibitem{ErdosTuran1941}
