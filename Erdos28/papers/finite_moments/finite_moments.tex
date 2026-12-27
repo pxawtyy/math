@@ -1,0 +1,813 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\av}[1]{\langle #1\rangle_X}
+\newcommand{\norm}[2]{\|#1\|_{#2,X}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\fac}[2]{(#1)_{\underline{#2}}}
+\newcommand{\eps}{\varepsilon}
+\title[Finite moment bounds for additive bases]{Complete additive bases below Poisson and Gaussian moment bounds of prescribed finite order}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+For any prescribed finite $K$, we construct a single complete additive
+basis whose unordered representation counts have strictly smaller
+factorial moments than a Poisson variable of the same limiting mean,
+simultaneously in orders $2$ through $2K$. The inequalities hold for
+upper limits on ordinary prefixes and for Abel averages. The even
+centered moments up to order $2K$ are also strictly below the
+Gaussian moments at the Poisson variance. We may prescribe
+any sufficiently large mean depending on $K$. The construction also
+gives a pointwise bound with arbitrarily small positive exponent.
+The key steps are a finite-field sampling estimate for dependent
+tuples and a reduction to pairings for the leading two orders
+in the number of independent copies.
+\end{abstract}
+\maketitle
+
+\section{The result}
+For $A\subset\N=\{1,2,\ldots\}$ let $r_A(n)$ count ordered
+representations of $n$ and put
+$J_A(n)=\#\{a<b:a,b\in A,\ a+b=n\}$. Write
+\[
+ \av{f}=\frac1X\sum_{0\le n<X}f(n),\quad
+ \norm{f}{s}=\av{|f|^s}^{1/s},\qquad
+ \fac{x}{s}=\prod_{j=0}^{s-1}(x-j).
+\]
+\begin{theorem}\label{main}
+For every integer $K\ge3$ and all sufficiently large real $c$
+depending on $K$, there is a set $A$ with $A+A=\{2,3,\ldots\}$ and
+\begin{equation}\label{count}
+ |A\cap[1,x]|=2c\sqrt{x}+O_{c,K}(x^{1/4}\log(2x)),\qquad
+        \av{J_A}\longrightarrow\lambda=\pi c^2/2.
+\end{equation}
+Put $d=8(8K)^2$ and $\kappa_K=2^{-2d-12}$. For $2\le s\le 2K$,
+\begin{equation}\label{mainbound}
+ \boxed{\displaystyle\limsup_{X\to\infty}\av{\fac{J_A}{s}}
+       \ \le\ \lambda^s-\kappa_K\lambda^{s-3/2}.}
+\end{equation}
+For every $1\le s\le K$, with the same choice of $A$,
+\begin{equation}\label{gaussbound}
+ \limsup_{X\to\infty}\av{(J_A-\lambda)^{2s}}
+       \le (2s-1)!!\,\lambda^s-\kappa_K\lambda^{s-1/2}.
+\end{equation}
+Also $\limsup_X\av{r_A^{8K}}<\infty$, hence
+$r_A(n)=O_{c,K}(n^{1/(8K)})$. All moment assertions hold also
+for the averages $(1-e^{-t})\sum_{n\ge0} e^{-tn}f(n)$ as
+$t\downarrow0$.
+\end{theorem}
+
+For a Poisson variable $Z$ of mean $\lambda$ the factorial moment
+is $\lambda^s$. The central moment $\E(Z-\lambda)^{2s}$ is at
+least $(2s-1)!!\,\lambda^s$, by retaining the quadratic term
+inside $\exp(\lambda(e^t-1-t))$ and comparing coefficients.
+The comparison Gaussian in \eqref{gaussbound} has variance
+$\lambda$. By the nonnegative Stirling expansion,
+$\limsup_X\av{r_A^s}<\E(2Z)^s$ for $2\le s\le 2K$, since the
+diagonal contributes on $O_c(\sqrt X)$ indices and is negligible
+by Hölder's inequality. One can include the diagonal in $J_A$ as well.
+Here $K$ is fixed \emph{before} choosing the basis. We make no
+claim of one basis working for unbounded $K$, or of a basis of
+ordered mean four. In particular these results leave the eventual
+ceiling nine open. They exclude a universal requirement of Poisson
+size in at least one of a prescribed finite list of moments, even
+under coverage and an arbitrarily small fixed power bound.
+
+\subsection*{Plan}
+A single random component has one point in each row of a digit block.
+Against an independent set it behaves, in averaged low moments, like
+independent sampling. In its own sums the carry patterns save a
+fixed amount of variance. A covering component costs a bounded
+amount. With $m$ further copies the net variance saving is linear
+in $m$. Section~\ref{combine} proves a pairing formula with error
+one power of $m$ smaller than this saving in every fixed even
+moment. The construction extends
+the local manuscript \emph{Sub-Poisson variance on ordinary prefixes
+of complete additive bases}. We give the arguments needed here.
+
+\section{Sampling by an affine perturbation of a parabola}
+
+Fix $R=8K$ and $d=8R^2$. For an odd prime $p$ put $q=p^d$,
+$Q=q^2$. Identify $\F_q$ additively with $\F_p^d$ by a fixed
+basis and encode the coordinates as $d$ digits in base $p$.
+Use $[x]$ for the resulting integer. In a block $[N,N+Q)$ use
+the graph
+\begin{equation}\label{graph}
+ P=\{N+q[x]+[f(x)]:x\in\F_q\},\qquad
+ f(x)=a x^2+Lx+b .
+\end{equation}
+Here $a$ is uniform in $\F_q^\times$, $L$ is a uniform
+$\F_p$-linear map $\F_q\to\F_q$, and $b$ is uniform in $\F_q$,
+all independent. Write $w=q^{-1}\ind_{[N,N+Q)}$.
+Sets are also used as their indicators. Every interval has
+discrepancy at most two for $P-w$. The full graph and all
+expectations in this section are taken before conditioning on
+any other component.
+
+\begin{lemma}[Sampling finitely many points]\label{sample}
+Let $\mathcal C\subset\F_q^2$ contain at most $Cq$ points and
+at most $Cq^{1/2}$ points in each row $x$. For $l\le2R$, the sum
+over ordered distinct $l$-tuples from $\mathcal C$ of
+\[
+ \left|\Pr\{\text{all points lie on the graph}\}-q^{-l}\right|
+                         \ll_{C,R}q^{-1/4}.
+\]
+\end{lemma}
+\begin{proof}
+If the row coordinates are affinely independent over $\F_p$,
+the probability conditional on $a$ is exactly $q^{-l}$ by
+uniform affine interpolation. Tuples with a repeated row have
+zero probability and total reference mass $O_{C,R}(q^{-1/2})$.
+For distinct dependent rows choose $s<l$ affine basis rows.
+There are at most $p^{(s-1)(l-s)}$ choices of their affine
+coefficient vectors for the remaining rows. The reference mass
+is at most
+\[
+ O_{C,R}\big(p^{(s-1)(l-s)}q^{-(l-s)/2}\big)
+\]
+by the row bound. For the true mass select the $s$ basis points
+first. Their joint probability is $q^{-s}$, and $a$ remains uniform.
+For the first extra row $x=\sum_i t_i x_i$, $\sum_i t_i=1$, its
+ordinate must be
+\[
+      \sum_i t_i y_i+aD,\qquad
+      D=\left(\sum_i t_i x_i\right)^2-\sum_i t_i x_i^2.
+\]
+If $D\ne0$, the probability this lies in the required row set
+is $O_C(q^{-1/2})$. All further ordinates are determined given $a$
+and the basis values, so there is no multiplicity from them.
+If $D=0$, the same saving holds in counting basis points.
+Indeed the polynomial is nonzero because two coefficients $t_i$
+are nonzero and $p$ is odd. With the product of the row weights
+$\#\mathcal C_x/q$, a nonzero quadratic equation has mass
+$O_{C,R}(q^{-1/2})$, by successively counting roots in a variable
+and applying induction to its leading coefficient. We may discard
+the independence restriction for this upper bound. Finally
+$(s-1)(l-s)\le R^2$ and $p^{R^2}=q^{1/8}$. Summing over the
+boundedly many choices of basis proves the lemma.
+\end{proof}
+
+\subsection*{Averaged tests}
+We work on geometric grids $X=\lfloor(1+1/j)^h\rfloor$ for every
+fixed positive integer $j$. All probability-one assertions below
+are intersected over these grids. Constants may depend on fixed
+dimension and fixed component types. Write $C$ for a bounded
+nonnegative integer sequence, independent of the graph, with mass
+$O(\sqrt X)$ on $[0,X)$ and
+\begin{equation}\label{local}
+ \sum_{u\in I} C(u)\ll \sqrt{|I|}+\log(2X)
+ \quad\text{for every integer interval } I\subset[0,X).
+\end{equation}
+Take $q\ge X^\eta$ for a fixed small $\eta>0$, $q=O(\sqrt X)$.
+Put $Z=P*C$ and $\ell=w*C$. For a weight $v$ independent of this
+graph, the following estimates hold almost surely on the grids:
+\begin{align}
+ \av{v(Z-\ell)}&=o(1)\norm{v}{2},\label{first}\\
+ \av{v((Z-\ell)^2-w*C^2)}&=o(1)\norm{v}{2},\label{second}\\
+ \av{Z^R}&\ll\av{\ell}+o(1).\label{large}
+\end{align}
+Here and below $C^2$ denotes a pointwise square. The $o(1)$
+in these three estimates can be taken to be a negative power of
+$X$, uniformly for any prescribed list of at most a fixed power
+of $\log(2X)$ tests. The pair $(C,v)$ must be jointly independent
+of the sampled graph and may depend on all other independent components.
+
+\begin{proof}
+Condition on $C,v$. At $n$ the candidate points $z$ have
+$C(n-z)\ne0$ in the block. The two size
+bounds in Lemma~\ref{sample} follow from \eqref{local} on
+intervals of lengths $Q$ and $q$.
+Apply the lemma also to the union of the candidate sets for $n,n'$.
+On expanding the powers and identifying repeated points, every
+moment through order $R$ and every product of two such moments
+differs by $O(q^{-1/4})$ from the model of independent Bernoulli
+sampling of each point with probability $1/q$. The coefficients
+of the distinct-point sums are bounded in terms of the order
+and the weight bound. In the independent model the variance is
+$(1-1/q)(w*C^2)$ and the $R$th moment is $O(\ell)$ since
+$\ell=O(1)$. The covariance of powers at $n,n'$ is
+$O(|\mathcal C_n\cap\mathcal C_{n'}|/q)$, as only overlapping
+tuples survive, with at least one common retained point.
+For fixed $n$ the sum of intersection sizes over $n'<X$ is
+$O(q\sqrt X)$. By $2|v_n v_{n'}|\le |v_n|^2+|v_{n'}|^2$
+the variance of a tested average is consequently
+\[
+               O(q^{-1/4}+X^{-1/2})\norm{v}{2}^2 .
+\]
+Use Chebyshev with a sufficiently small power saving and sum on
+the geometric grids. If the input bounds hold only eventually
+almost surely, intersect each failure event with the bounds on
+the conditioned inputs first, and then take a countable union over
+their constants. This proves the assertions.
+\end{proof}
+
+\section{Savings inside a single graph}
+
+Write $S=P*P$ and $\phi=w*w$. For a fixed sum, the carries
+between adjacent digits of two $2d$-digit integers have at most
+$2^{2d-1}$ patterns. The final overflow is determined by the sum.
+With the carries fixed the two field sums $x+x'=u$ and
+$f(x)+f(x')=v'$ are fixed. The resulting quadratic has at most
+two roots, so $S\le 2^{2d}$ and $\phi\le1$. Let $\phi_e$ denote
+the contribution to $\phi$ from carry pattern $e$ and set
+\[
+       G_X(P)=\sum_{n<X}\sum_e \phi_e(n)^2
+            \ge 2^{1-2d}\sum_{n<X}\phi(n)^2 .
+\]
+In this notation $G_X(P)$ depends only on the block.
+
+\begin{lemma}\label{self}
+On the grids, for $q\ge X^\eta$ and independent tests as above,
+\[
+  \av{v(S-\phi)}=o(1)\norm{v}{2}.
+\]
+The error has a power saving. Moreover, along geometrically growing
+block sizes, almost surely uniformly in $X$,
+\begin{equation}\label{saving}
+ \sum_{n<X} S(n)^2=\sum_{n<X}\phi(n)^2+
+              2\sum_{n<X}\phi(n)-G_X(P)+o(Q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first assertion the mean agrees with $\phi$ up to
+$O_d(q^{-1})$, since distinct rows are sampled independently
+and the equation $2x=u$ has only one solution per pattern.
+Consider two targets with unequal horizontal sums $u,u'$ for
+two specified carry patterns. For each pair of free rows $x,z$,
+the four rows $x,u-x,z,u'-z$ are affinely independent when
+$u-u',2x-u,2z-u'$ are linearly independent over $\F_p$.
+Except for $O(qp^2)$ pairs this is the case. Then the four low
+digits (each a field element) are independent and uniform.
+For an exceptional pair the probability of the two required
+vertical sums is still $q^{-2}$, because $Lu+2b,Lu'+2b$
+are independent uniform at fixed $a$. The same upper bound holds
+for the product of the two separate probabilities.
+The resulting covariance is $O_d(p^2/q)$.
+For each target only $O_d(q)$ others can share a horizontal sum,
+since the upper half of the target digits is fixed up to boundedly
+many carry choices, including final overflow. Using boundedness of
+$S$ and $q=O(\sqrt X)$ proves the first assertion by the preceding
+variance argument.
+
+For \eqref{saving} two representations with the same carries
+coincide as unordered pairs. Their contribution is
+$2\sum_{n<X} S(n)+O(q)$. By the row discrepancy this is
+$2\sum_{n<X}\phi(n)+O(q)$, by replacing each factor in the
+triangular sum separately. It remains to compare distinct carries
+with the independent density count. We give details because
+equal horizontal offsets can now occur even with different carries.
+
+Use representations $z_1+z_2=z_3+z_4$, omitting the common block
+translation. In the digit vector space form the two differences
+$z_1-z_3=(u,v')$ and $z_4-z_2=(u+s,v'+t)$, where
+$(s,t)\ne(0,0)$ is fixed by the two carry patterns. Indeed the
+difference of the two incoming carries in each coordinate gives
+the corresponding offset, with sign fixed by the order of the pairs.
+For $u\ne0$ the unique starting point of the first difference is
+\[
+ B(u,v')=(x,f(x)),\qquad x=\frac{v'-Lu}{2au}-\frac u2 .
+\]
+The other start is $B(u+s,v'+t)$ when $u+s\ne0$.
+Zero horizontal differences on the graph require zero vertical
+difference and contribute $O(q)$ in total for this offset.
+
+The six field coordinates
+\[
+       (u,v',B(u,v'),B(u+s,v'+t))
+\]
+with $u(u+s)\ne0$ become equidistributed in $[0,1]^{6d}$ on
+dividing their individual base-$p$ digits by $p$. We justify the
+claim for each offset, allowing the offset to depend on the prime.
+An integer Fourier mode on the cube is a product of field
+characters $\exp(2\pi\mathrm i\Tr(\xi x)/p)$ by trace duality.
+A fixed nonzero mode remains nonzero for all sufficiently large
+$p$. With $u$ fixed the phase in $v'$ is quadratic, since a
+linear functional of $L(v'/(2au))$ is a trace-linear functional.
+If the coefficients of the two starting ordinates are $b_1,b_2$,
+the quadratic coefficient is
+\[
+      \frac1{4a}\left(\frac{b_1}{u^2}+\frac{b_2}{(u+s)^2}\right).
+\]
+For $s\ne0$ and $(b_1,b_2)\ne(0,0)$ it is nonzero except at
+most two $u$. The normalized quadratic sum then has modulus
+$q^{-1/2}$, by squaring and using character orthogonality.
+With $b_1=b_2=0$, the linear coefficient has the form
+$h+A/(2au)+A'/(2a(u+s))$. Unless it vanishes identically there
+are at most two zeros. If it vanishes identically, only a
+nontrivial mode in $u$ remains.
+
+If $s=0$, then $t\ne0$. The quadratic sum applies unless
+$b_1+b_2=0$. In the latter case the linear coefficient is
+\[
+                  h+\frac{A+A'}{2au}+\frac{b_2t}{2au^2}.
+\]
+It vanishes identically only if $h=b_1=b_2=0$ and $A'=-A$.
+The remaining phase is a character of $k u+A't/(2au)$.
+If $A'=0$ use orthogonality in $u$. Otherwise the normalized
+sum over $u\ne0$ has second moment $O(1/q)$ over $a$, by
+enlarging the average over $1/a$ to the whole field and using
+injectivity of $u\mapsto1/u$. Borel--Cantelli on the geometric
+blocks proves convergence for all fixed modes and finitely
+many offsets. This proves the cube assertion by Fourier approximation.
+
+In the density count the same six coordinates are free, with
+weight $q^{-4}$ per quadruple, hence the same normalization $q^2$
+as on the graph. For either count reconstruct the other two
+endpoints by adding the differences digitwise modulo $p$.
+Require the two indicated carry patterns, equal integer sums
+and the prefix cutoff. These are piecewise linear inequalities
+in the normalized digits, with a bounded number of boundary
+hyperplanes for fixed $d$. In particular each digit sum minus
+the other, after including the prescribed incoming and outgoing
+carries, is already zero modulo $p$ by the choice of offset.
+One tests that it lies strictly between $-p$ and $p$.
+The final overflows must agree. Thus no extra thin equality
+is being estimated by continuous volume. Partitioning into a
+fixed fine mesh of boxes and then refining it justifies the
+comparison uniformly, since the volume of boxes meeting a
+hyperplane is $O_d(\text{mesh})$. Excluding the two exceptional
+horizontal differences costs $O(q)$ also for the density count.
+This yields $\sum_{n<X}\phi(n)^2-G_X(P)+o(Q)$ for distinct
+carries, as desired.
+\end{proof}
+
+\section{The components}\label{components}
+
+\subsection*{Ordinary independent copies}
+Choose odd primes $p_j\sim5^{j/(2d)}$ by the prime number theorem
+and use $q_j=p_j^d$, $Q_j=q_j^2$, $N_{j+1}=N_j+Q_j$,
+starting with a sufficiently large fixed initial index.
+Then $N_j/Q_j\to1/4$. In each block take an independent graph
+\eqref{graph}. On the union of these blocks add independent
+Bernoulli trials at the individual integers with means
+\[
+          t(n)=2/\sqrt n-\sum_j w_j(n).
+\]
+Start far enough out that $0\le t\le1$, setting it to zero on
+any remaining finite initial segment. Indeed
+$\sqrt{N_{j+1}}/q_j\to\sqrt{5/4}<2$.
+Count the components with multiplicities for now. Their sum
+is one ordinary copy $U_i$, of parameter $c_i=2$.
+Take $m$ independent such copies.
+
+\subsection*{A single covering component}
+At each sufficiently large $M=4^j$ choose $p$ with
+$Q=p^{2d}\sim M/32$, so $M/64<Q<M/16$. Work over $\F_q$.
+Choose $z\notin\{0,\pm1,\pm2\}$ with $1-z^2$ a nonsquare.
+Such $z$ exist for $q\ge11$, since
+$\sum_z\chi(1-z^2)=-\chi(-1)$ by counting $(z-y)(z+y)=1$.
+With one independent triple $a,L,b$ per scale use the three graphs
+\[
+         f_\alpha(x)=a\alpha x^2+Lx+b,\qquad
+         \alpha\in\{1,(1+z)^{-1},(1-z)^{-1}\}.
+\]
+Place copies of each at every start
+\[
+ M/4+j'Q-\sum_{l=1}^{2d-1} e_l p^l,\qquad
+               0\le j'\le256,\quad e_l\in\{0,1\}.
+\]
+Each individual graph has the law \eqref{graph}. Joint independence
+within a scale is unnecessary. No two coefficients are opposite,
+so the sum of any two graphs at this scale has at most $2^{2d}$
+ordered representations of any integer for fixed starts.
+
+For $M\le n<4M$ express $n-M/2=j_0 Q+t_0$, $0\le t_0<Q$.
+Take the upper and lower halves of the digits of $t_0$ as field
+elements $u,v'$. At fixed sum $u$ the possible vertical sums are
+\[
+ Lu+2b+a\left(
+ \frac{\alpha\beta}{\alpha+\beta}u^2+
+ (\alpha+\beta)\left(x-\frac{\beta u}{\alpha+\beta}\right)^2\right).
+\]
+For the two pairs $(1,1)$ and $((1+z)^{-1},(1-z)^{-1})$ the
+first quadratic coefficient is $1/2$ and the two square
+coefficients have nonsquare ratio. Their union attains every
+$v'$. The two encoded integers therefore add to $t_0$ plus
+$\sum_{l=1}^{2d}e_l p^l$ for some bits, by comparing each pair
+of digits directly with the corresponding digit of $t_0$.
+Take the first start to be $M/4$ and the second with
+$j'=j_0-e_{2d}$ and the other bits as displayed. The bounds
+on $Q$ guarantee $0\le j'\le256$. This proves coverage.
+
+Write $B$ for the sum of these graph indicators and $b_0=\E B$.
+All starts and ends at this scale lie in $[M/8,18M]$.
+There are at most $771\cdot2^{2d-1}$ graphs per scale and at
+most five scales per site. Therefore $b_0(n)\le D/\sqrt n$,
+for example with $D=10^6\,4^d$. Add an independent sequence
+of Bernoulli trials with means $c_0/\sqrt n-b_0(n)$ for
+sufficiently large $n$, where $D\le c_0<D+2$. This gives $U_0$.
+We take $m=\lfloor(c-D)/2\rfloor$ and $c_0=c-2m$.
+
+\section{From the local estimates to convolution moments}\label{tests}
+
+We give the details of this passage. All $o(1)$ statements below
+are on the countable grids, with $m$ fixed, and all eventual
+norm bounds for a single component or a pair of components have
+constants depending only on $K$, uniformly in $c_0\in[D,D+2)$.
+We use $*$ only for convolution of sequences supported on positive
+integers. Write $\rho_i=\E U_i=c_i/\sqrt n$ up to a finite
+initial segment, and $\mu_{ij}=\pi c_i c_j$.
+We denote the Bernoulli part of any one component by $T$ and
+its mean by $t$.
+
+\subsection*{Counting and coincidences}
+The union with multiplicities of any one component has bounded
+site counts, since only a bounded number of its graphs can meet
+one site. Almost surely
+\begin{equation}\label{regular}
+ \sum_{n\le x} U_i(n)=2c_i\sqrt{x}+O_K(x^{1/4}\log(2x)).
+\end{equation}
+Here and in eventual almost sure estimates a finite initial error
+may be absorbed by increasing the starting scale. For the graphs
+the discrepancy against the mean is $O_K(\log(2x))$ by the row
+property. For the trials use the exponential moment bound
+$\E\exp(s\sum_{n\in I}(T-t))\le\exp(O(s^2\sum_{n\in I}t(n)))$
+for $|s|\le1$. It gives summable tails for the prefix error
+in \eqref{regular}. It also gives almost surely on every interval
+$I\subset[H,2H]$, for large dyadic $H$,
+\begin{equation}\label{row}
+             \sum_{n\in I}U_i(n)\ll_K |I|/\sqrt H+\log(2H).
+\end{equation}
+Indeed the probability that a trial count exceeds a sufficiently
+large constant times this bound is $O(H^{-4})$, and the graphs
+there have row length comparable to $\sqrt H$. These facts give
+\eqref{local} as well, by treating intervals starting below their
+own length with the prefix bound. All the same upper bounds apply
+to subsequences obtained by omitting pieces.
+
+Pairwise coincidences of independent pieces from distinct components
+or different scales have total expectation $O_{K,m}(\log(2X))$
+up to $X$, by summing products of marginals. This applies also
+to the independent trials against graphs. For two distinct graphs
+at the same covering scale, a fixed integer difference of their
+encodings gives only $O_d(1)$ possible field differences by digit
+borrows. For different coefficients a quadratic equation bounds
+the number of pairs per difference by two. For equal coefficients
+a nonzero horizontal difference gives a linear equation and zero
+horizontal difference forces identical points, impossible for
+distinct starts at a coincidence. The starts are distinct by digit
+uniqueness. Thus inside a covering scale there are $O_d(1)$
+coincidences. Markov's inequality on dyadic prefixes now bounds the
+total almost surely by $O_{K,m}(\log^3(2X))$.
+In particular $U_i^2-U_i$ and $U_iU_j$ for $i\ne j$ have this
+mass bound. Deleting repeated points in the total sum of the
+components changes its self-convolution at $O_{K,m}(\sqrt X\log^3(2X))$
+sites, each by at most $O_{K,m}(\log^3(2X))$. Hence the error
+is $o(1)$ in every fixed normalized finite norm.
+
+\subsection*{Smoothing and small blocks}
+For $C=U_j$ we have, for every fixed finite $l\ge1$,
+\begin{equation}\label{smooth}
+       \norm{\rho_i*C-\mu_{ij}}{l}=o(1).
+\end{equation}
+Here is a proof of the endpoint control in this approximation.
+On $H\le n<2H$ terms with $0<n-u\le\log^4(2H)$ in
+$\sum_u C(u)/\sqrt{n-u}$ affect $O_K(\sqrt H\log^4(2H))$
+indices, with size at most $O_K(\log^2(2H))$.
+For $\log^4(2H)< n-u\le\delta H$, dyadic summation of
+\eqref{row} gives $O_K(\sqrt\delta+1/\log(2H))$.
+The remaining sum differs by $o_{\delta,K}(1)$ from its integral
+against $c_j\,du/\sqrt u$ by partial summation in \eqref{regular}.
+The full integral is $\pi c_j$. Let $\delta$ decrease to zero,
+then combine the dyadic intervals. A finite change to $\rho_i$
+affects only $O_K(\sqrt X)$ sites. Also \eqref{smooth} holds
+with $C=U_j^2$, and is additive for a sum of distinct $U_j$'s
+and its pointwise square, by the coincidence estimate. Indeed
+the $\ell^l$ norm of each translated $\rho_i$ after normalization
+is $O_K(X^{-1/(2l)})$ by boundedness and the mass bound.
+
+For a graph of size $q$ and a bounded integer input $C$ as in
+\eqref{local}, with support satisfying the same condition, one has
+$\av{w*C}\ll_K q/\sqrt X$. Hence \eqref{large} gives
+\begin{equation}\label{tail}
+ \norm{P*C}{R}\ll_K(q/\sqrt X)^{1/R}+O_K(X^{-\gamma})
+ \qquad(q\ge X^\eta)
+\end{equation}
+for some $\gamma>0$. If $q<X^\eta$, the convolution has support
+$O_K(q\sqrt X)$ and size $O_K(q)$. Fix
+$\eta=1/(8(R+1))$. The total $R$-norm of these small terms tends
+to zero even after summing $O_K(\log(2X))$ of them.
+By geometric summation, terms with $q<\tau\sqrt X$ in a graph
+family contribute $O_K(\tau^{1/R})+o(1)$ in $R$-norm,
+provided that for each graph the other input satisfies the stated
+bounds and is independent of that graph. The same estimate holds
+for $w*C$ by the deterministic bounds on $w*C$. These statements
+also hold if the input is chosen by deleting whole independent
+components according to their sizes. We will always take $X$ to
+infinity first at fixed $\tau$, then let $\tau$ decrease through a
+countable sequence.
+
+Two useful deterministic comparisons for a graph with
+$q\ge\tau\sqrt X$ are
+\[
+ \norm{w*(U_j-\rho_j)}{\infty}=o_{\tau,K}(1),\qquad
+ \norm{w*(T-t)}{\infty}=o_{\tau,K}(1)
+\]
+by prefix discrepancy divided by $q$. Here the infinity norm means
+the maximum below $X$. The same works for individual graph pieces
+in the input. For a whole component the function $t$ is its smooth
+mean minus the sum of its graph means, up to finite terms. Thus
+$t*(U_j-\rho_j)=o(1)$ in every fixed norm up to $R$ by
+\eqref{smooth} and the deterministic version of \eqref{tail}.
+Likewise $t*(P-w)=o(1)$ in $R$-norm for an individual large graph
+piece from an independent component or from the same ordinary copy.
+For the smooth term use the endpoint argument of \eqref{smooth}
+with the bounded prefix discrepancy of $P-w$, and for the other
+graph means use the preceding cutoff argument.
+
+\subsection*{Tests involving the independent trials}
+For $Z=T*C$, with independent bounded integer input $C$ drawn
+from a component, a sum of two components or their graph pieces,
+put $\ell=t*C$. In the applications $\ell$ is bounded in normalized
+$R$-norm by \eqref{smooth} and positivity, and in maximum norm by
+$O_K(\log^2(2X))$ by \eqref{local}. We have \eqref{first}
+and \eqref{second} with $w$ replaced by $t$, and
+$\norm{Z}{R}=O_K(1)$. In the second estimate the additional
+subtraction $t^2*C^2$ in the variance is negligible in normalized
+$L^2$, since its mean is $O_K(\log(2X)/\sqrt X)$ and its maximum
+is polylogarithmic. To prove concentration, expand products of
+moments as for the graph. The surviving covariance terms at $n,n'$
+are bounded by a fixed power of $\log(2X)$ times
+\[
+       \sum_z t(z)\ind_{\{C(n-z)C(n'-z)\ne0\}}.
+\]
+Choose a shared trial first, then bound all other sums by powers
+of $1+\ell(n)+\ell(n')$. The row sum is $O_K(\sqrt X\log^2(2X))$
+before the polylogarithmic factor. The same variance argument
+applies. For the $R$-norm use $\E Z(n)^R\ll_K\ell(n)+\ell(n)^R$.
+
+For $H_T(n)=\sum_{a<b,\ a+b=n}T(a)T(b)$ the terms at fixed
+$n$ are independent indicators and $\alpha(n)=\E H_T(n)$ is
+bounded by $\frac12(t*t)(n)=O_K(1)$. For an independent test $v$,
+\begin{equation}\label{trialself}
+ \av{v(H_T-\alpha)}=o(1)\norm{v}{2},\qquad
+ \av{(H_T-\alpha)^2}\le\av{\alpha}+o(1),\qquad
+ \norm{H_T}{R}=O_K(1).
+\end{equation}
+For completeness, the product variance inequality bounds the
+variance of $\sum_n v_n H_T(n)^l$ by the expected sum of squared
+changes on deleting one successful trial. This follows by summing
+conditional single-coordinate variances, each at most the expected
+squared deletion cost. Each deletion affects at most
+$N_T=\sum_{a<X}T(a)$ sums, each by one in $H_T$. Cauchy--Schwarz
+and then summing over deletions bound the variance by
+\[
+ O_l(1)\sum_{n<X}v_n^2\,\E[N_T H_T(n)^{2l-1}]
+                  \ll_{K,l}\sqrt X\sum_{n<X}v_n^2 .
+\]
+Here $\E N_T^2=O_K(X)$ and all pointwise moments of $H_T$ are
+bounded. This proves \eqref{trialself} on the grids. Replacing
+$H_T$ by $T*T/2$ and $\alpha$ by $t*t/2$ changes these normalized
+estimates by negligible diagonal terms.
+
+\subsection*{Uniform moment bounds}
+We record that $\norm{U_i*U_j}{R}\ll_K1$ in upper limit, including
+$i=j$. For separate components this follows from the trial
+estimates and \eqref{tail}. For a self-sum, order the graph scales
+by size and pair each graph with the union of strictly earlier
+scales, counting multiplicity. This is an independent input in
+\eqref{tail}. For pairs within one scale the count is bounded
+pointwise by the carry bound, and only boundedly many scales can
+contribute at one target. The terms with trials have just been
+handled. In particular the small-scale removal argument applies
+also to ordinary self-convolutions: the interaction of all removed
+graphs with the rest of the same copy uses the removed graph
+against the independent remaining input, and interactions among
+removed graphs use the ordering just described. Their same-scale
+sums have support $O_K(\tau^2 X)$ and bounded size.
+
+\section{Orthogonality between copies and the variance saving}
+
+For $0\le i\le m$ and $i\ne j$ put
+\[
+        X_{ij}=U_i*U_j-\mu_{ij},\qquad
+        Y_i=\tfrac12 U_i*U_i-\lambda_i,\qquad
+        \lambda_i=\mu_{ii}/2 .
+\]
+We use $X_{ij}=X_{ji}$, distinct from the scalar prefix length $X$.
+The following tests hold for each prescribed weight $v$ constructed
+from the components other than $U_i$, with
+$\norm{v}{4}=O(1)$ eventually.
+
+\begin{lemma}\label{testslemma}
+For any $i\ne j$ one has $\av{v X_{ij}}=o(1)$.
+For $i\ge1$, $j,k\ne i$, one also has
+\begin{align}
+ \av{vY_i}&=o(1),\label{selfmean}\\
+ \av{v X_{ij} X_{ik}}&=\ind_{\{j=k\}}\mu_{ij}\av{v}+o(1),\label{mixed}\\
+ \limsup_X\av{Y_i^2}&\le\lambda_i-\delta_d,\qquad
+                         \delta_d=2^{-2d-8}.\label{loss}
+\end{align}
+\end{lemma}
+\begin{proof}
+Take $C=U_j$ or $U_j+U_k$ for distinct $j,k\ne i$.
+For the first moment, replace each graph against $C$ by its density
+using \eqref{first}, and the trials by their means. The tests are
+independent of the piece being replaced. Use \eqref{tail} for
+omitted small pieces and \eqref{smooth} for the deterministic limit.
+This works even for $i=0$ since the first moment is linear.
+
+For $i\ge1$ the pieces of $U_i$ are independent. At fixed cutoff
+$\tau$ there are boundedly many retained pieces. In the tested
+square of $(U_i-\rho_i)*C$, two different centered pieces have
+negligible product by \eqref{first} applied to one, with the other
+absorbed in the weight. Its normalized $L^2$ norm is bounded by
+Hölder and the fourth norm bounds. The diagonal terms contribute
+$\av{v(\rho_i*C^2)}+o(1)$ by \eqref{second} and the trial estimates,
+after removing the cutoff. All cutoff errors here tend to zero by
+\eqref{tail} and Hölder. Use \eqref{smooth} for $C$ and $C^2$ and
+polarize to get \eqref{mixed}.
+
+For the self-sum of an ordinary copy, write $V_a$ for the
+independent pieces (one per retained graph and one for the trials)
+and $w_a=\E V_a$. Decompose $U_i*U_i/2$ into edges $V_a*V_b$
+for $a<b$ and loops $V_a*V_a/2$. Center each by its density product
+$w_a*w_b$ or $w_a*w_a/2$. The sum of the centers, when all pieces
+are included, is $\rho_i*\rho_i/2$ and tends to $\lambda_i$ in
+every fixed normalized finite norm by the integral for
+$1/\sqrt{x(1-x)}$. The omitted small terms in the counts and their
+centers have vanishing norm as $\tau\downarrow0$.
+
+Every centered loop has negligible tested first moment by
+Lemma~\ref{self} and \eqref{trialself}. Each centered edge has
+negligible tested first moment even for a test depending on its
+other endpoint, provided the test is independent of the endpoint
+being sampled. In fact \eqref{first} and the trial estimate give
+this first with conditional center $w_a*V_b$. Its difference
+from $w_a*w_b$ tends to zero in fourth norm by the deterministic
+comparisons in Section~\ref{tests}, including when $a$ is the
+trial piece. This proves \eqref{selfmean}.
+It also shows that distinct centered terms have negligible
+inner product. For two edges choose an endpoint present in just one
+of them. For a loop and an edge choose the edge endpoint outside
+the loop. For distinct loops use independence and the loop test.
+
+The mean square of a centered edge is at most
+$\av{w_a*w_b}+o(1)$. Indeed sample a graph endpoint $a$ and use
+\eqref{second} with the other indicator, whose pointwise square
+equals itself, followed by the center comparison.
+The trial loop costs at most the mean of its center by
+\eqref{trialself}. A graph loop costs the mean of its center
+\emph{minus} $G_X(P)/(4X)$ up to $o(1)$, by \eqref{saving}
+and the tested first moment with weight $\phi$.
+Consequently it suffices to retain the saving from just the last
+block with $2N_{j+1}\le X$. For this block $Q_j\ge X/16$ eventually,
+since $2N_{j+2}/Q_j\to25/2$. It survives every sufficiently small
+fixed cutoff. Its density convolution has mass $Q_j$ on at most
+$2Q_j$ sites, all below $X$. Cauchy--Schwarz gives
+\[
+       \frac{G_X(P)}{4X}\ \ge\
+        \frac{2^{1-2d}Q_j}{8X}\ \ge\ 2^{-2d-6}.
+\]
+Taking first $X\to\infty$ and then $\tau\downarrow0$ proves
+\eqref{loss} with room to spare.
+\end{proof}
+
+\section{Pairings and the contribution of the covering component}\label{combine}
+
+Set
+\[
+ V=\tfrac12\left(\sum_{i=0}^m U_i\right)*
+             \left(\sum_{i=0}^m U_i\right),\qquad
+ W=V-\lambda=\sum_{0\le i<j\le m} X_{ij}+\sum_{i=0}^m Y_i .
+\]
+All summands have means tending to zero, by Lemma~\ref{testslemma}
+and \eqref{regular} for $Y_0$ (integrate $dx\,dy/\sqrt{xy}$
+on $x+y<1$). Two distinct summands have inner product tending
+to zero. For two distinct edges or an edge and a loop use the
+first moment test at an unshared endpoint, including endpoint zero
+if necessary. For distinct loops use \eqref{selfmean} at an ordinary
+loop. Assign variance weights $\mu_{ij}$ to the edges $X_{ij}$
+and $\av{Y_i^2}$ to the loops $Y_i$. Write $S_X$ for the sum of
+these weights. By \eqref{mixed} and \eqref{loss},
+\begin{equation}\label{variance}
+ \av{W^2}=S_X+o(1),\qquad
+ \limsup_X S_X\le\lambda-m\delta_d+O_K(1).
+\end{equation}
+Only the covering loop needs the $O_K(1)$ allowance. All estimates
+in $m$ take upper limits in $X$ first. The input bounds for any
+fixed number of components are uniform in $m$ and $c_0\in[D,D+2)$.
+
+\begin{lemma}\label{pairing}
+For $2\le l\le 2K$ even and $3\le j<2K$ odd,
+\begin{align}
+ \limsup_X\left|\av{W^l}-(l-1)!!\,S_X^{l/2}\right|
+                                      &\ll_K m^{l-2},\label{even}\\
+ \limsup_X|\av{W^j}|                  &\ll_K m^{j-1}.\label{odd}
+\end{align}
+\end{lemma}
+\begin{proof}
+Expand in ordered lists of summands. Compare each average with
+the sum over pairings of its positions, where a pair contributes
+zero for different summands and the assigned variance weight
+for identical summands. Summing the comparison over all lists
+gives $(l-1)!!S_X^{l/2}$ for even $l$ and zero for odd $l$.
+Represent each list by edges and loops, keeping vertex zero fixed.
+Call vertices $i\ge1$ ordinary. If $v$ distinct ordinary vertices
+are present in a list of length $h$, its pattern has $O_K(m^v)$
+labelings. All averages and pairing sums per list are bounded in
+upper limit by a constant depending only on $K$, by Hölder.
+
+For each ordinary vertex count one occurrence per incident factor,
+so a loop counts once. A vertex occurring once makes the average
+$o(1)$ and the pairing sum zero by the first moment tests.
+If a vertex occurs exactly twice, both times in edges to distinct
+neighbors, \eqref{mixed} gives the same conclusion. In particular
+a triangle on three distinct ordinary vertices contributes $o(1)$
+for each labeling. If the two edges have the same neighbor $j$,
+\eqref{mixed} removes them at cost of the factor $\mu_{ij}$
+up to $o(1)$. The same removal is forced in the pairing sum.
+All applications use independent test weights given by the
+remaining factors. Their fourth norms are bounded because
+$4(h-1)\le R$.
+
+Removing a double edge decreases $h$ by two and $v$ by one or
+two. In particular $h-v$ never increases. First consider even
+$h$ with $h-v\le1$. After all possible removals, either a
+vanishing case has occurred or every remaining ordinary vertex
+has at least two occurrences and those with exactly two have
+a loop. Let $b$ count ordinary loops, $b_0$ loops at vertex zero,
+$z$ edges incident to zero excluding loops, and $d_i$ the
+occurrence counts at the remaining ordinary vertices. Then
+\[
+          2(h-v)=b+2b_0+z+\sum_{i>0,\ d_i>0}(d_i-2).
+\]
+Each remaining ordinary vertex contributes at least one on the
+right, through its loop or its excess count. Hence $v\le2$,
+and $h\le v+1\le3$. As the remaining length is even, it is
+zero or two. In both cases the average and pairing sum agree
+up to $o(1)$ by the second moment identities already established.
+The other even patterns have $v\le h-2$ and give \eqref{even}.
+
+For odd $h$ it suffices to eliminate $v\ge h$. The same identity
+shows that after removals a nonvanishing terminal pattern would have
+no ordinary vertices and length zero, impossible by parity.
+This gives \eqref{odd}. For fixed $m$ there are finitely many
+applications of the tests, so the $o(1)$ errors disappear before
+estimating in $m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $A$ be the support of the sum of the components, enlarged by
+a finite initial segment to ensure full coverage from two.
+The counting and coincidence estimates give \eqref{count}.
+The normalized $R$-norm of $J_A-V$ tends to zero by the same
+estimates, since a finite addition and removal of the representation
+diagonal affect only $O_{K,m}(\sqrt X)$ sites by bounded amounts.
+The normalized $R$-norm of $r_A$ is bounded for fixed $m$.
+Consequently \eqref{variance}, \eqref{even} and \eqref{odd}
+apply with $W$ replaced by $J_A-\lambda$.
+
+For large $m$, $\lambda\asymp_K m^2$. Applying \eqref{even}
+and expanding the upper bound for $S_X$ gives
+\[
+ \limsup_X\av{(J_A-\lambda)^{2s}}
+ \le (2s-1)!!\big(\lambda^s-s\lambda^{s-1}m\delta_d\big)
+                         +O_K(m^{2s-2}).
+\]
+For factorial moments of orders $2\le s\le2K$ expand
+$\fac{x}{s}=x^s-\binom{s}{2}x^{s-1}+\cdots$ at $x=\lambda$.
+The first centered moment tends to zero. The third centered term
+is $O_K(m^{2s-4})$ by \eqref{odd}. Terms of order at least four
+cost $O_K(m^{2s-4})$ by \eqref{even} and \eqref{odd}, as do
+the lower coefficients in the constant and quadratic terms.
+Terms of degree exceeding $s$ are absent. Thus
+\[
+ \limsup_X\av{\fac{J_A}{s}}
+ \le\lambda^s-\binom{s}{2}\lambda^{s-2}m\delta_d+O_K(m^{2s-4}).
+\]
+Both savings exceed their errors by a factor of order $m$ for
+fixed $K$. Choose $m$ sufficiently large to retain half of each
+saving. As $m\ge c/4\ge\sqrt{\lambda}/8$ eventually, we may take
+$\kappa_K=\delta_d/16$. This proves \eqref{mainbound} and
+\eqref{gaussbound} on
+every grid with common constants. The bounds for input norms and
+pairings are independent of the grid ratio. Rounding $X$ up on a
+grid and then letting its ratio decrease to one transfers the
+upper bounds to all prefixes by nonnegativity of the integer
+factorials, even powers and raw powers. For the pointwise bound
+take $X=n+1$. Abel statements follow by partial summation, since
+an Abel average is a positive weighted average of prefix means
+with vanishing mass at fixed lengths.
+\end{proof}
+
+\section*{Scope of verification}
+The companion \texttt{verify\_finite\_moments.py} checks exponent
+inequalities, finite-field sampling, digit lifts, and small
+multigraph and factorial identities in exact arithmetic.
+These tests do not prove the probability limits. No value of
+the sufficiently large threshold for $c$ is inferred from them.
+\end{document}
+

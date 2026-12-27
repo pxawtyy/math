@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\meas}{\operatorname{meas}}
+
+\title[All-Order Spectral Absolute Continuity and Difference Rigidity]{%
+All-Order Spectral Absolute Continuity, Unconditional Higher-Order\\
+Difference Bounds, and Linear Recurrence Obstructions\\
+for Additive Bases}
+
+\date{December 27, 2026}
+
+\begin{document}
+
+\begin{abstract}
+For any subset $A \subseteq \N = \{0,1,2,\dots\}$ and any integer order $h \ge 2$, let $r_{h,A}(n) := \#\{(a_1,\dots,a_h) \in A^h : a_1+\dots+a_h = n\}$, $F_A(z) := \sum_{a\in A} z^a$, and for $r \in (0,1)$ define
+\[
+\mu_{h,A}(r) := (1-r^2) F_A(r^2)^h,
+\qquad
+M_{2,h}(r) := (1-r^2)\sum_{n=0}^{\infty} r_{h,A}(n)^2 r^{2n}
+= (1-r^2)\frac{1}{2\pi}\int_0^{2\pi} |F_A(r e^{i\theta})|^{2h}\,d\theta.
+\]
+Coupling the atomic Parseval identity $\frac{1}{2\pi}\int_0^{2\pi} |F_A(re^{i\theta})|^2\,d\theta = F_A(r^2)$ to H\"older's inequality with exponents $(h, \frac{h}{h-1})$, we establish a unified spectral and difference-rigidity theory valid for \emph{all} orders $h \ge 2$ and \emph{all} representation ceilings $K \ge 1$, without positive-semidefinite certificates or small-ceiling hypotheses:
+\begin{enumerate}
+\item Every weak-$*$ limit point $\nu = w(\theta)\frac{d\theta}{2\pi} + \nu_{\mathrm{sing}}$ of $d\nu_{h,r}(\theta) := (1-r^2)|F_A(re^{i\theta})|^{2h}\frac{d\theta}{2\pi}$ for a bounded-mean-square basis of order~$h$ satisfies $\int_{\T} w(\theta)^{1/h}\frac{d\theta}{2\pi} \ge \mu_\star^{1/h}$ and $\nu_{\mathrm{ac}}(\T) \ge \mu_\star \ge 1$. Consequently, concentration of $L^2$ spectral mass on $o(T)$ frequencies (or on a Lebesgue null set) along a single subsequence forces $\limsup r_{h,A}(n) = \infty$, and the AC spectral support satisfies $\frac{\meas(\supp(w))}{2\pi} \ge \big(\frac{\mu_\star}{M_\star-\mu_\star^2}\big)^{1/(h-1)}$ (in particular, $\ge 1/2$ for $h=2, r_A \le 9$ and $\ge (h!)^{-1/(h-1)} \sim e/h$ for $h \ge 3, R_{h,A} \le 4$).
+\item Whenever $h \ge 2d + 2$, the $d$-th order finite differences $\Delta_{h_0}^d r_{h,A}$ satisfy the \emph{unconditional, $M_2$-free} inequality $(1-r^2)\sum_{n=0}^{\infty}(\Delta_{h_0}^d r_{h,A}(n))^2 r^{2n} \ge \mathcal{K}(h,d)\,r^{d h_0}\,\mu_{h,A}(r)$ for every subset $A \subseteq \N$ and every $h_0 \ge 1$, with explicit Euler Beta constant $\mathcal{K}(h,d) = \exp(-\frac{\pi^2 d^2}{6(h-1)} + O(h^{-2})) \to 1$.
+\item For all $h \ge 2$, $d \ge 1$, and all bounded bases $1 \le r_{h,A}(n) \le K$, sharp sublevel-H\"older optimization yields exact constants $C(h,d)$ (including $C(2,1) = \frac{64}{729}$, $C(3,1) = \frac{1}{16}$) and \emph{linear} prefix growth $\#\{n < T : \Delta_{h_0}^d r_{h,A}(n) \ne 0\} \ge c(h,d,K)\,T$ uniformly for $1 \le h_0 \le c'(h,d,K)\,T$.
+\item Combining the same engine with both an elementary root-factorization sublevel bound and Nazarov's fewnomial lemma excludes all linear recurrences and all sparse $(d+1)$-term linear relations $\sum_{j=0}^d c_j r_{h,A}(n-m_j)$ with arbitrary shifts $m_d \le c\,T$.
+\end{enumerate}
+All symbolic optimizations, $65$-digit Euler Beta enclosures, and finite-set checks are certified without floating-point arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:ao_intro}
+
+Let $\N = \{0,1,2,\dots\}$ and fix an integer order $h \ge 2$. A set $A \subseteq \N$ is an \emph{asymptotic basis of order~$h$} if its ordered $h$-fold representation function
+\[
+r_{h,A}(n) := \#\big\{(a_1,\dots,a_h) \in A^h : a_1 + \dots + a_h = n\big\}
+\]
+satisfies $r_{h,A}(n) \ge 1$ for all $n \ge n_0$. The Erd\H{o}s--Tur\'an conjecture~\cite{ErdosTuran1941} predicts $\limsup_{n\to\infty} r_{h,A}(n) = \infty$ for every such basis.
+
+For $F_A(z) := \sum_{a \in A} z^a$ ($|z| < 1$), we have $F_A(z)^h = \sum_{n=0}^{\infty} r_{h,A}(n) z^n$. For $r \in (0,1)$, define the Abel-normalized $L^2$ spectral measure on $\T = \R/(2\pi\Z)$ by
+\begin{equation}\label{eq:ao_spec_meas}
+d\nu_{h,r}(\theta) := (1-r^2)\,\big|F_A(r e^{i\theta})\big|^{2h}\,\frac{d\theta}{2\pi},
+\end{equation}
+whose total mass is the Abel second moment $M_{2,h}(r) := \nu_{h,r}(\T) = (1-r^2)\sum_{n=0}^{\infty} r_{h,A}(n)^2 r^{2n}$, and define the Abel mean
+\[
+\mu_{h,A}(r) := (1-r^2)\sum_{n=0}^{\infty} r_{h,A}(n)\,r^{2n} = (1-r^2)\,F_A(r^2)^h.
+\]
+Note that for any basis of order~$h$ ($r_{h,A}(n) \ge 1$ for $n \ge n_0$), $\liminf_{r\to 1^-}\mu_{h,A}(r) \ge 1$. Moreover, because the indicator coefficients of $F_A$ lie in $\{0,1\}$ (so $a_n^2 = a_n$), Parseval's identity yields the exact \emph{atomic $L^2$ identity}
+\begin{equation}\label{eq:ao_atomic_parseval}
+\frac{1}{2\pi}\int_0^{2\pi} \big|F_A(r e^{i\theta})\big|^2\,d\theta
+= \sum_{a \in A} r^{2a} = F_A(r^2) = \left(\frac{\mu_{h,A}(r)}{1-r^2}\right)^{1/h}.
+\end{equation}
+In contrast to global variance methods for $h=2$ (which are restricted to small ceilings such as $r_{2,A} \le 9$ and cannot reach variance-to-mean ratio~$2$), identity~\eqref{eq:ao_atomic_parseval} coupled with H\"older's inequality for $(h, \frac{h}{h-1})$ applies uniformly to \emph{every} order $h \ge 2$ and \emph{every} ceiling $K \ge 1$.
+
+\begin{theorem}[Universal AC spectral component and $L^{1/h}$ Radon--Nikodym bound]\label{thm:ao_ac_spectral}
+Let $h \ge 2$ and let $A \subseteq \N$ satisfy $\limsup_{r\to 1^-} M_{2,h}(r) < \infty$. Let $r_m \to 1^-$ be any sequence along which $\nu_{h,r_m} \rightharpoonup \nu$ weak-$*$ on $\T$, $\mu_{h,A}(r_m) \to \mu_\star$, and $M_{2,h}(r_m) \to M_\star$. Write the Lebesgue decomposition $\nu = w(\theta)\frac{d\theta}{2\pi} + \nu_{\mathrm{sing}}$ with $w \in L^1(\T)$, $w \ge 0$, and $\nu_{\mathrm{sing}} \perp d\theta$. Then
+\begin{equation}\label{eq:ao_l1h_bound}
+\int_{\T} w(\theta)^{1/h}\,\frac{d\theta}{2\pi} \;\ge\; \mu_\star^{1/h},
+\qquad
+\nu_{\mathrm{ac}}(\T) = \int_{\T} w(\theta)\,\frac{d\theta}{2\pi} \;\ge\; \mu_\star.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[All-order spectral spread]\label{cor:ao_spectral_spread}
+Let $A \subseteq \N$ be an asymptotic basis of order $h \ge 2$.
+\begin{enumerate}
+\item[(a)] If $\limsup_{r\to 1^-} M_{2,h}(r) < \infty$, then every weak-$*$ limit point $\nu$ of $\nu_{h,r}$ has a nontrivial absolutely continuous component of mass at least $\mu_\star \ge 1$; purely atomic and purely singular continuous limit spectra are impossible.
+\item[(b)] If along a single sequence $r_m \to 1^-$ there exist measurable sets $E_m \subseteq \T$ with $\meas(E_m) \to 0$ (for example, $o((1-r_m^2)^{-1})$ frequency arcs of width $1-r_m^2$) such that $\nu_{h,r_m}(\T \setminus E_m) \to 0$, then $\limsup_{r\to 1^-} M_{2,h}(r) = \infty$, and hence $\limsup_{n\to\infty} r_{h,A}(n) = \infty$.
+\end{enumerate}
+\end{corollary}
+
+Normalizing the AC density $\widetilde{w}(\theta) := w(\theta)/\nu_{\mathrm{ac}}(\T)$ yields a quantitative spectral uncertainty principle.
+
+\begin{theorem}[R\'enyi differential entropy and minimum AC support]\label{thm:ao_renyi_support}
+Under the hypotheses of Theorem~\ref{thm:ao_ac_spectral} with $\mu_\star > 0$, the atom at $\theta=0$ carries mass $\nu(\{0\}) \ge \mu_\star^2$, so $\nu_{\mathrm{ac}}(\T) \le M_\star - \mu_\star^2$. Consequently:
+\begin{enumerate}
+\item[(a)] The R\'enyi differential entropy of order $\alpha = 1/h$ satisfies
+\[
+H_{1/h}(\widetilde{w}) := \frac{1}{1 - 1/h}\ln\!\left(\int_{\T} \widetilde{w}(\theta)^{1/h}\,\frac{d\theta}{2\pi}\right)
+\;\ge\; -\frac{1}{h-1}\ln\!\left(\frac{M_\star - \mu_\star^2}{\mu_\star}\right).
+\]
+\item[(b)] The normalized Lebesgue measure of $\supp(w) := \{\theta \in \T : w(\theta) > 0\}$ satisfies
+\begin{equation}\label{eq:ao_supp_lb}
+\frac{\meas(\supp(w))}{2\pi} \;\ge\; \left(\frac{\mu_\star}{\nu_{\mathrm{ac}}(\T)}\right)^{\frac{1}{h-1}}
+\;\ge\; \left(\frac{\mu_\star}{M_\star - \mu_\star^2}\right)^{\frac{1}{h-1}}.
+\end{equation}
+\item[(c)] For every measurable $E \subseteq \T$ of normalized measure $\alpha = \meas(E)/(2\pi)$ carrying fraction $\beta = \nu_{\mathrm{ac}}(E)/\nu_{\mathrm{ac}}(\T)$ of the AC mass,
+\[
+\alpha^{1-1/h}\beta^{1/h} + (1-\alpha)^{1-1/h}(1-\beta)^{1/h} \;\ge\; \left(\frac{\mu_\star}{\nu_{\mathrm{ac}}(\T)}\right)^{1/h}.
+\]
+\end{enumerate}
+In particular, if $h=2$ and $r_{2,A}(n) \le 9$ eventually, then $\frac{\meas(\supp(w))}{2\pi} \ge \frac{1}{2}$; if $h \ge 3$ and the unordered count $R_{h,A}(n) \le 4$ eventually (so $M_\star - \mu_\star^2 \le h!\,\mu_\star$), then $\frac{\meas(\supp(w))}{2\pi} \ge (h!)^{-\frac{1}{h-1}} > \frac{1}{h}$ (giving $> 0.4082, 0.3466, 0.3021, 0.2682$ for $h=3,4,5,6$).
+\end{theorem}
+
+Next, for any shift $h_0 \ge 1$ and difference order $d \ge 1$, define $(\Delta_{h_0}^d f)(n) := \sum_{j=0}^{d}(-1)^j\binom{d}{j} f(n - j h_0)$ (with $f(m)=0$ for $m < 0$). When $h \ge 2d + 2$, a direct Euler Beta integral eliminates $M_{2,h}(r)$ completely.
+
+\begin{theorem}[Unconditional $M_2$-free difference bound for $h \ge 2d + 2$]\label{thm:ao_m2_free}
+Let $d \ge 1$ and $h \ge 2d + 2$. For \emph{every} subset $A \subseteq \N$ (without any upper bound on $r_{h,A}$ or finiteness of $M_{2,h}$), every shift $h_0 \ge 1$, and every $r \in (0,1)$,
+\begin{equation}\label{eq:ao_m2_free}
+(1-r^2)\sum_{n=0}^{\infty} \big(\Delta_{h_0}^d r_{h,A}(n)\big)^2\,r^{2n}
+\;\ge\; \mathcal{K}(h, d)\, r^{d h_0}\,\mu_{h,A}(r),
+\end{equation}
+where
+\begin{equation}\label{eq:ao_Khd_def}
+\mathcal{K}(h, d) := 4^d \left(\frac{\sqrt{\pi}\,\Gamma\big(1 - \frac{d}{h-1}\big)}{\Gamma\big(\frac{1}{2} - \frac{d}{h-1}\big)}\right)^{h-1}.
+\end{equation}
+Moreover, as $h \to \infty$ with $d \ge 1$ fixed, $\log \mathcal{K}(h, d) = -\frac{\pi^2 d^2}{6(h-1)} + O\big(\frac{d^3}{(h-1)^2}\big)$, so $\mathcal{K}(h, d) \to 1$.
+\end{theorem}
+
+For $2 \le h \le 2d + 1$ (including $h=2,3$ at $d=1$), optimizing a sublevel-set split on $\T$ yields exact rational/algebraic constants and upgrades polynomial shift bounds to \emph{linear} growth for all $h \ge 2, d \ge 1, K \ge 1$.
+
+\begin{theorem}[Sharp sublevel-H\"older bound and linear prefix growth for all $h \ge 2, K \ge 1$]\label{thm:ao_sublevel_linear}
+Let $h \ge 2$, $d \ge 1$, $h_0 \ge 1$, and $r \in (0,1)$. For every $A \subseteq \N$ with $M_{2,h}(r) \ge \mu_{h,A}(r) > 0$,
+\begin{equation}\label{eq:ao_sublevel_abel}
+(1-r^2)\sum_{n=0}^{\infty} \big(\Delta_{h_0}^d r_{h,A}(n)\big)^2\,r^{2n}
+\;\ge\; C(h, d)\, r^{d h_0}\,\frac{\mu_{h,A}(r)^{1 + \frac{2d}{h-1}}}{M_{2,h}(r)^{\frac{2d}{h-1}}},
+\end{equation}
+where
+\begin{equation}\label{eq:ao_Chd_def}
+C(h, d) := 4^d \left(\frac{h-1}{2d+h-1}\right)^h \left(\frac{2d}{2d+h-1}\right)^{\frac{2dh}{h-1}}.
+\end{equation}
+In particular, $C(2,1) = \frac{64}{729}$, $C(3,1) = \frac{1}{16}$, $C(2,2) = \frac{1048576}{9765625}$, and $C(3,2) = \frac{1024}{19683}$. Consequently, if $A \subseteq \N$ is an asymptotic basis of order~$h$ with $1 \le r_{h,A}(n) \le K$ for all $n \ge n_0$, then there exist explicit constants $c_1(h,d), c_2(h,d) > 0$ such that for all sufficiently large $T$ and all shifts $1 \le h_0 \le \frac{c_2(h,d)}{\log(2K)}\,T$,
+\begin{equation}\label{eq:ao_prefix_linear}
+\#\big\{n < T : \Delta_{h_0}^d r_{h,A}(n) \ne 0\big\}
+\;\ge\;
+\begin{cases}
+\dfrac{c_1(h,d)}{K^{2 + \frac{4d}{h-1}}\log(2K)}\,T, & 2 \le h \le 2d+1, \\[10pt]
+\dfrac{c_1(h,d)}{K^2\log(2K)}\,T, & h \ge 2d+2.
+\end{cases}
+\end{equation}
+\end{theorem}
+
+The same mechanism excludes arbitrary linear recurrences and sparse $(d+1)$-term trigonometric annihilators with unrestricted gaps.
+
+\begin{theorem}[Exclusion of linear recurrences and sparse fewnomial relations]\label{thm:ao_recurrences}
+Let $P(z) = \sum_{j=0}^{d} c_j z^{m_j}$ ($0 = m_0 < m_1 < \dots < m_d$, $c_0 c_d \neq 0$) be any $(d+1)$-term polynomial, and set $\|P_r\|_2 := (\sum_{j=0}^d |c_j|^2 r^{2m_j})^{1/2}$.
+\begin{enumerate}
+\item[(a)] \emph{Elementary fixed-degree bound:} If $P(z)$ is monic of degree $m_d = d$, then for every $r \in (0,1)$ and $\delta \in (0, (r/2)^d)$,
+\[
+\frac{1}{2\pi}\meas\big\{\theta \in [0,2\pi) : |P(r e^{i\theta})| \le \delta\big\} \;\le\; \frac{d}{\sqrt{2}\,r}\,\delta^{1/d}.
+\]
+\item[(b)] \emph{Arbitrary-gap fewnomial bound:} By Nazarov's Tur\'an lemma~\cite{Nazarov1993}, there is an absolute constant $C_N > 0$ independent of $m_1,\dots,m_d$ such that $\frac{1}{2\pi}\meas\{\theta : |P(r e^{i\theta})| \le \delta\} \le C_N(\delta/\|P_r\|_2)^{1/d}$. Consequently, for every $A \subseteq \N$ with $M_{2,h}(r) \ge \mu_{h,A}(r) > 0$:
+\[
+(1-r^2)\sum_{n=0}^{\infty} \left|\sum_{j=0}^{d} c_j r_{h,A}(n - m_j)\right|^2 r^{2n}
+\;\ge\;
+\begin{cases}
+\mathcal{K}_{\mathrm{Naz}}(h,d)\,\|P_r\|_2^2\,\mu_{h,A}(r), & h \ge 2d+2, \\[6pt]
+C_{\mathrm{Naz}}(h,d)\,\|P_r\|_2^2\,\dfrac{\mu_{h,A}(r)^{1+\frac{2d}{h-1}}}{M_{2,h}(r)^{\frac{2d}{h-1}}}, & 2 \le h \le 2d+1.
+\end{cases}
+\]
+In particular, for every bounded basis $1 \le r_{h,A}(n) \le K$ and every $(d+1)$-term relation with $m_d \le c(h,d,K)\,T$, $\#\{n < T : \sum_{j=0}^d c_j r_{h,A}(n-m_j) \ne 0\} \ge c'(h,d,K)\frac{\|P\|_2^2}{\|P\|_1^2}\,T$.
+\end{enumerate}
+\end{theorem}
+
+Finally, we record the exact orthogonal multiscale splitting of $r_{h,A}$ across any scale cut $M$.
+
+\begin{proposition}[Orthogonal multiscale decomposition]\label{prop:ao_multiscale}
+For any $A \subseteq \N$, $h \ge 2$, and $M \ge 1$, set $P_M := A \cap [0,M]$, $T_M := A \cap (M,\infty)$, and $r_{\mathrm{cross}}(n) := r_{h,A}(n) - r_{h,P_M}(n) - r_{h,T_M}(n) \ge 0$. Then $r_{h,P_M}(n)\,r_{h,T_M}(n) = 0$ identically for all $n \in \N$. Setting $\theta_P(r) := F_{P_M}(r^2)/F_A(r^2) \in [0,1]$,
+\[
+M_{2,h}(r) \ge \big(\theta_P(r)^h + (1-\theta_P(r))^h\big)\mu_{h,A}(r)
++ (1-r^2)\sum_{n=0}^{\infty}\Big(r_{\mathrm{cross}}(n)^2 + 2\big(r_{h,P_M}(n)+r_{h,T_M}(n)\big)r_{\mathrm{cross}}(n)\Big)r^{2n},
+\]
+and any weak-$*$ AC spectral densities $w_{P_M}, w_{T_M}$ of $P_M, T_M$ along a sequence with $\theta_P(r_m) \to \theta_\star$ satisfy $\int_{\T} w_{P_M}^{1/h}\frac{d\theta}{2\pi} \ge \theta_\star \mu_\star^{1/h}$ and $\int_{\T} w_{T_M}^{1/h}\frac{d\theta}{2\pi} \ge (1-\theta_\star)\mu_\star^{1/h}$.
+\end{proposition}
+
+\section{Proofs of Theorems~\ref{thm:ao_ac_spectral} and~\ref{thm:ao_renyi_support}}\label{sec:ao_proof_ac}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ao_ac_spectral}]
+Let $\mathcal{P} = \{I_1, \dots, I_m\}$ be any finite partition of $\T$ into half-open arcs whose endpoints carry zero $\nu$-mass ($\nu(\partial I_j) = 0$). Writing $|I_j| := \meas(I_j)/(2\pi)$ for the normalized arc lengths, H\"older's inequality with conjugate exponents $(h, \frac{h}{h-1})$ on each arc $I_j$ gives
+\[
+\frac{1}{2\pi}\int_{I_j} |F_A(r e^{i\theta})|^2\,d\theta
+\;\le\; |I_j|^{1 - 1/h} \left(\frac{1}{2\pi}\int_{I_j} |F_A(r e^{i\theta})|^{2h}\,d\theta\right)^{1/h}
+= (1-r^2)^{-1/h}\,|I_j|^{1-1/h}\,\nu_{h,r}(I_j)^{1/h}.
+\]
+Summing over $j = 1,\dots,m$ and substituting~\eqref{eq:ao_atomic_parseval} yields
+\begin{equation}\label{eq:ao_partition_sum}
+\mu_{h,A}(r)^{1/h} \;\le\; \sum_{j=1}^{m} |I_j|^{1-1/h}\,\nu_{h,r}(I_j)^{1/h}.
+\end{equation}
+Since $\nu(\partial I_j) = 0$ for each $j$, the Portmanteau theorem gives $\lim_{m\to\infty} \nu_{h,r_m}(I_j) = \nu(I_j)$, hence
+\[
+\mu_\star^{1/h} \;\le\; \sum_{j=1}^{m} |I_j|^{1-1/h}\,\nu(I_j)^{1/h}.
+\]
+By the standard variational characterization of the Hellinger/$L^{1/h}$ integral of a finite positive Borel measure on $\T$ (taking a sequence of refining partitions separating $\nu_{\mathrm{sing}}$ inside open sets $U_\varepsilon$ of measure $< \varepsilon$, where $|U_\varepsilon|^{1-1/h}\nu(U_\varepsilon)^{1/h} \le \varepsilon^{1-1/h} M_\star^{1/h} \to 0$, and applying Lebesgue differentiation on $\T \setminus U_\varepsilon$),
+\[
+\inf_{\mathcal{P}} \sum_{j=1}^{m} |I_j|^{1-1/h}\,\nu(I_j)^{1/h} = \int_{\T} w(\theta)^{1/h}\,\frac{d\theta}{2\pi}.
+\]
+This proves the first inequality in~\eqref{eq:ao_l1h_bound}. The second follows immediately by H\"older's inequality: $\mu_\star^{1/h} \le \int_{\T} w(\theta)^{1/h}\frac{d\theta}{2\pi} \le \big(\int_{\T} w(\theta)\frac{d\theta}{2\pi}\big)^{1/h} = \nu_{\mathrm{ac}}(\T)^{1/h}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ao_spectral_spread}]
+Part~(a) is immediate from Theorem~\ref{thm:ao_ac_spectral} since $\mu_\star \ge 1$ for every asymptotic basis of order~$h$. For part~(b), applying H\"older $(h, \frac{h}{h-1})$ to $E_m$ and $\T \setminus E_m$ gives
+\[
+\mu_{h,A}(r_m)^{1/h} \;\le\; \left(\frac{\meas(E_m)}{2\pi}\right)^{1-1/h} M_{2,h}(r_m)^{1/h} + \nu_{h,r_m}(\T \setminus E_m)^{1/h}.
+\]
+If $M_{2,h}(r_m)$ remained bounded, the right-hand side would tend to~$0$, contradicting $\liminf \mu_{h,A}(r_m) \ge 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ao_renyi_support}]
+For any continuous $\varphi \in C(\T)$ with $0 \le \varphi \le 1$ and $\varphi(0)=1$, the major-arc contribution around $\theta=0$ gives $\nu(\{0\}) = \inf_{\varphi}\lim_{m\to\infty}\int_{\T}\varphi\,d\nu_{h,r_m} \ge \mu_\star^2$ (since $(1-r^2)\sum_{n} r_{h,A}(n)^2 r^{2n} - \mu_{h,A}(r)^2 = (1-r^2)\sum_n (r_{h,A}(n)-\mu_{h,A}(r))^2 r^{2n} \ge 0$ and the centered measure $(1-r^2)|F_A(re^{i\theta})^h - \frac{\mu_{h,A}(r)}{1-re^{i\theta}}|^2\frac{d\theta}{2\pi}$ converges weak-$*$ to $\nu - \mu_\star^2\delta_0$). Thus $\nu_{\mathrm{ac}}(\T) \le M_\star - \mu_\star^2$.
+
+(a) Dividing~\eqref{eq:ao_l1h_bound} by $\nu_{\mathrm{ac}}(\T)^{1/h}$ gives $\int_{\T}\widetilde{w}^{1/h}\frac{d\theta}{2\pi} \ge (\mu_\star/\nu_{\mathrm{ac}}(\T))^{1/h} \ge (\mu_\star/(M_\star-\mu_\star^2))^{1/h}$; taking logarithms and dividing by $1-1/h$ yields the R\'enyi entropy bound.
+
+(b) Applying H\"older $(h, \frac{h}{h-1})$ to $\int_{\supp(w)} w^{1/h}\frac{d\theta}{2\pi} \ge \mu_\star^{1/h}$ yields
+\[
+\mu_\star^{1/h} \le \left(\frac{\meas(\supp(w))}{2\pi}\right)^{1-1/h} \nu_{\mathrm{ac}}(\T)^{1/h},
+\]
+and raising to the power $\frac{h}{h-1}$ gives~\eqref{eq:ao_supp_lb}.
+
+(c) Split $\int_{\T} \widetilde{w}^{1/h}\frac{d\theta}{2\pi} = \int_E \widetilde{w}^{1/h}\frac{d\theta}{2\pi} + \int_{\T\setminus E} \widetilde{w}^{1/h}\frac{d\theta}{2\pi}$ and apply H\"older $(h, \frac{h}{h-1})$ on each piece. The numerical evaluations for $h=2, r_{2,A}\le 9$ (where $M_\star - \mu_\star^2 \le 2\mu_\star$) and $h\ge 3, R_{h,A} \le 4$ (where $r_{h,A}(n) = h! R_{h,A}(n)$ outside lower-dimensional diagonals, so $(M_\star-\mu_\star^2)/\mu_\star \le h!$) are certified in \texttt{[S4]}.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:ao_m2_free}, \ref{thm:ao_sublevel_linear}, \ref{thm:ao_recurrences}, and Proposition~\ref{prop:ao_multiscale}}\label{sec:ao_proof_diff}
+
+For any polynomial $P(z) = \sum_{j=0}^{d} c_j z^{m_j}$, Parseval's identity gives the exact relation
+\begin{equation}\label{eq:ao_parseval_P}
+I_P(r) := \frac{1}{2\pi}\int_0^{2\pi} |P(r e^{i\theta})|^2\,|F_A(r e^{i\theta})|^{2h}\,d\theta
+= \sum_{n=0}^{\infty} \left|\sum_{j=0}^{d} c_j r_{h,A}(n - m_j)\right|^2 r^{2n}.
+\end{equation}
+In particular, for $P(z) = (1 - z^{h_0})^d$, we have $\sum_{j=0}^d (-1)^j\binom{d}{j} r_{h,A}(n-j h_0) = \Delta_{h_0}^d r_{h,A}(n)$, and for every $\theta \in \T$,
+\begin{equation}\label{eq:ao_sin_lb}
+|1 - r^{h_0} e^{i h_0 \theta}|^2 = (1 - r^{h_0})^2 + 4 r^{h_0}\sin^2(h_0\theta/2) \ge 4 r^{h_0}\sin^2(h_0\theta/2).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ao_m2_free}]
+Set $p := \frac{2d}{h-1} \in (0,1)$ (since $h \ge 2d + 2$). By H\"older's inequality with exponents $(h, \frac{h}{h-1})$ applied to $|F_A|^2 = \big(|1 - r^{h_0}e^{ih_0\theta}|^{2d}|F_A|^{2h}\big)^{1/h} \cdot |1 - r^{h_0}e^{ih_0\theta}|^{-2d/h}$,
+\[
+F_A(r^2) = \frac{1}{2\pi}\int_0^{2\pi} |F_A(r e^{i\theta})|^2\,d\theta
+\;\le\; I_{(1-z^{h_0})^d}(r)^{1/h}\left(\frac{1}{2\pi}\int_0^{2\pi} |1 - r^{h_0} e^{i h_0 \theta}|^{-p}\,d\theta\right)^{1-1/h}.
+\]
+By~\eqref{eq:ao_sin_lb} and measure preservation of $\theta \mapsto h_0\theta \bmod 2\pi$ on $\T$,
+\[
+\frac{1}{2\pi}\int_0^{2\pi} |1 - r^{h_0} e^{i h_0 \theta}|^{-p}\,d\theta
+\;\le\; (2 r^{h_0/2})^{-p}\,\frac{1}{\pi}\int_0^{\pi} (\sin u)^{-p}\,du
+= (2 r^{h_0/2})^{-p}\,\frac{\Gamma(\frac{1-p}{2})}{\sqrt{\pi}\,\Gamma(1 - \frac{p}{2})}.
+\]
+Raising both sides to the $h$-th power, multiplying by $(1-r^2)$, and using $p(h-1) = 2d$ gives~\eqref{eq:ao_m2_free}--\eqref{eq:ao_Khd_def}. Setting $\varepsilon := \frac{d}{h-1}$, Taylor expansion of $\log\Gamma(1-\varepsilon) - \log\Gamma(\frac{1}{2}-\varepsilon)$ using $\psi(1)-\psi(\frac{1}{2}) = 2\ln 2$ and $\psi'(1)-\psi'(\frac{1}{2}) = -\frac{\pi^2}{3}$ gives $\log\mathcal{K}(h,d) = -\frac{\pi^2 d^2}{6(h-1)} + O(\frac{d^3}{(h-1)^2})$, certified in \texttt{[S2]}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ao_sublevel_linear}]
+Set $\rho := r^{h_0/2} \in (0,1)$ and, for $\delta \in (0, 2\rho]$, let $\mathcal{B}_\delta := \{\theta \in \T : |1 - r^{h_0} e^{i h_0 \theta}| \le \delta\}$. By~\eqref{eq:ao_sin_lb}, measure preservation of $\theta \mapsto h_0\theta$, and the elementary convexity bound $\frac{2}{\pi}\arcsin(u) \le u$ on $[0,1]$,
+\[
+\alpha := \frac{\meas(\mathcal{B}_\delta)}{2\pi}
+\;\le\; \frac{2}{\pi}\arcsin\!\left(\frac{\delta}{2\rho}\right) \;\le\; \frac{\delta}{2\rho}.
+\]
+Splitting~\eqref{eq:ao_atomic_parseval} over $\mathcal{B}_\delta$ and $\T \setminus \mathcal{B}_\delta$ and applying H\"older $(h, \frac{h}{h-1})$ to each region (with $|1 - r^{h_0}e^{ih_0\theta}|^{-2d/h} \le \delta^{-2d/h}$ on $\T \setminus \mathcal{B}_\delta$) yields, after multiplying by $(1-r^2)^{1/h}$ and setting $J := (1-r^2)I_{(1-z^{h_0})^d}(r)$:
+\[
+\mu_{h,A}(r)^{1/h} \;\le\; \left(\frac{\delta}{2\rho}\right)^{1-1/h} M_{2,h}(r)^{1/h} + \delta^{-2d/h}\,J^{1/h}.
+\]
+Setting $A_0 := \mu_{h,A}(r)^{1/h}$, $B_0 := (2\rho)^{-(h-1)/h} M_{2,h}(r)^{1/h}$, $p := 2d/h$, and $q := (h-1)/h$, we obtain $J^{1/h} \ge \delta^p(A_0 - B_0 \delta^q)$. Maximizing over $\delta > 0$ at $B_0 \delta_{\mathrm{opt}}^q = \frac{p}{p+q}A_0$ (note $(\delta_{\mathrm{opt}}/(2\rho))^q = \frac{p}{p+q}(\mu_{h,A}(r)/M_{2,h}(r))^{1/h} < 1$ since $M_{2,h}(r) \ge \mu_{h,A}(r)$, so $\delta_{\mathrm{opt}} < 2\rho$ automatically!) and raising to the $h$-th power yields~\eqref{eq:ao_sublevel_abel}--\eqref{eq:ao_Chd_def} (verified symbolically in \texttt{[S1]}).
+
+To deduce~\eqref{eq:ao_prefix_linear} under $1 \le r_{h,A}(n) \le K$ ($n \ge n_0$), note that $|\Delta_{h_0}^d r_{h,A}(n)| \le 2^d K$ for all $n \ge n_0 + d h_0$, $\mu_{h,A}(r) \ge 1 - o(1)$, and $M_{2,h}(r) \le K^2 + o(1)$. Let $E(h,d,K)$ denote the lower bound on $(1-r^2)\sum_{n\ge 0}(\Delta_{h_0}^d r_{h,A}(n))^2 r^{2n}$ from Theorem~\ref{thm:ao_m2_free} (if $h \ge 2d+2$, giving $E \ge \frac{1}{2}\mathcal{K}(h,d) 2^{-d}$) or from~\eqref{eq:ao_sublevel_abel} (if $2 \le h \le 2d+1$, giving $E \ge \frac{1}{2}C(h,d) 2^{-d} K^{-4d/(h-1)}$) whenever $r^{h_0} \ge 1/2$. Choose $r := e^{-L/(2T)}$ with $L := \ln\!\big(\frac{2\cdot 4^d K^2}{E(h,d,K)}\big) = \Theta_{h,d}(\log(2K))$; then the tail $n \ge T$ contributes at most $4^d K^2 e^{-L} = \frac{1}{2} E(h,d,K)$, and $r^{h_0} \ge 1/2$ holds for all $1 \le h_0 \le \frac{2\ln 2}{L}\,T$. Therefore
+\[
+4^d K^2\,\#\big\{n < T : \Delta_{h_0}^d r_{h,A}(n) \ne 0\big\}
+\;\ge\; \sum_{n=0}^{T-1} \big(\Delta_{h_0}^d r_{h,A}(n)\big)^2 r^{2n}
+\;\ge\; \frac{E(h,d,K)}{2(1-r^2)} \;\asymp\; \frac{E(h,d,K)}{2L}\,T,
+\]
+which gives~\eqref{eq:ao_prefix_linear}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ao_recurrences}]
+(a) Factor $P(z) = \prod_{j=1}^d (z - \zeta_j)$. If $|P(r e^{i\theta})| \le \delta$, then $|r e^{i\theta} - \zeta_j| \le \rho := \delta^{1/d} < r/2$ for some $j$. If $|\zeta_j| < r/2$, then $|r e^{i\theta} - \zeta_j| > r/2 > \rho$ is empty; if $|\zeta_j| \ge r/2$, writing $\zeta_j = |\zeta_j|e^{i\theta_j}$ gives $|r e^{i\theta} - \zeta_j|^2 \ge 4 r |\zeta_j|\sin^2((\theta-\theta_j)/2) \ge 2r^2\sin^2((\theta-\theta_j)/2)$, whence $|\sin((\theta-\theta_j)/2)| \le \rho/(\sqrt{2}r)$, an arc of normalized measure at most $\rho/(\sqrt{2}r)$. Summing over $j=1,\dots,d$ yields $\frac{d}{\sqrt{2}r}\delta^{1/d}$.
+
+(b) By Nazarov's lemma~\cite{Nazarov1993}, for every measurable $E \subseteq \T$ of normalized measure $\alpha$, $\|P_r\|_2 \le \sup_{\T}|P(r e^{i\theta})| \le (C_N/\alpha)^d \sup_E |P(r e^{i\theta})|$, giving $\alpha_P(\delta) \le C_N(\delta/\|P_r\|_2)^{1/d}$. For $h \ge 2d + 2$, layer-cake integration of $|P(r e^{i\theta})|^{-2/(h-1)}$ converges since $\frac{1}{d} > \frac{2}{h-1}$:
+\[
+\frac{1}{2\pi}\int_0^{2\pi} |P(r e^{i\theta})|^{-\frac{2}{h-1}}\,d\theta
+= \frac{2}{h-1}\int_0^{\infty} t^{-\frac{2}{h-1}-1}\alpha_P(t)\,dt
+\;\le\; \frac{C_N^{\frac{2d}{h-1}}}{1 - \frac{2d}{h-1}}\,\|P_r\|_2^{-\frac{2}{h-1}},
+\]
+and H\"older $(h, \frac{h}{h-1})$ gives the $M_2$-free bound with $\mathcal{K}_{\mathrm{Naz}}(h,d) = C_N^{-2d}(1 - \frac{2d}{h-1})^{h-1}$. For $2 \le h \le 2d+1$, optimizing the sublevel-H\"older split $\mu_{h,A}(r)^{1/h} \le \alpha_P(\delta)^{1-1/h} M_{2,h}(r)^{1/h} + \delta^{-2/h}((1-r^2)I_P(r))^{1/h}$ exactly as in Theorem~\ref{thm:ao_sublevel_linear} yields the stated lower bound and linear prefix count.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ao_multiscale}]
+Every $h$-sum in $P_M$ is at most $hM$, while every $h$-sum in $T_M$ is strictly greater than $hM$, so $r_{h,P_M}(n)\,r_{h,T_M}(n) = 0$ for all $n \in \N$. Expanding $r_{h,A}(n)^2 = (r_{h,P_M}(n)+r_{h,T_M}(n)+r_{\mathrm{cross}}(n))^2$ and applying Theorem~\ref{thm:ao_ac_spectral} to $F_{P_M}$ and $F_{T_M}$ (using $\frac{1}{2\pi}\int |F_{P_M}(re^{i\theta})|^{2h}d\theta \ge F_{P_M}(r^2)^h = \theta_P(r)^h F_A(r^2)^h$ and similarly for $T_M$) gives all stated inequalities.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{ErdosTuran1941}
+P.~Erd\H{o}s and P.~Tur\'an,
+\emph{On a problem of Sidon in additive number theory, and on some related problems},
+J.\ London Math.\ Soc.\ \textbf{16} (1941), 212--215.
+
+\bibitem{Nazarov1993}
+F.~L.~Nazarov,
+\emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type},
+Algebra i Analiz \textbf{5} (1993), no.~4, 3--66; English transl.\ in St.\ Petersburg Math.\ J.\ \textbf{5} (1994), 663--717.
+
+\end{thebibliography}
+
+\end{document}
