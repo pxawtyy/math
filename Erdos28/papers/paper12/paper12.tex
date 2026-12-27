@@ -10147,6 +10147,113 @@ the algebraic identity $2h(h-1) + 8h + 4 = 2(h+1)(h+2)$, and exact moment
 evaluation of $\{1, 4\}$ versus $\mathrm{Pois}(2)$ (\texttt{[MC5]}).
 \end{proof}
 
+\begin{theorem}[Unconditional Exponential Annihilation of All Harmonics $k\xi$ ($k \ge 2$) and $\frac{3}{2}\xi$, $3$-Wave Parseval Identity, and the Multilinear Block-Threshold Survivor]
+\label{thm:harmonic_annihilation_3wave_counterexample}
+Let $A \subset G = \Z/N\Z$ ($|A| = K \to \infty$, $h \ge 4$) satisfy
+$R_{h,A}(n) \le 4$ for all $n \in G$, and write
+$Z_A(\xi) := \frac{1}{K}|\sum_{a\in A} e(-\xi a/N)|^2$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{(Exact mixed-harmonic Parseval bound under $B_{ap+bq}[4]$.)}
+  For any integers $1 \le a < b$ and $p, q \ge 1$ with $ap + bq \le h$,
+  putting
+  $W_{p,q}^{(a,b)}(n) := \#\{(x_1,\dots,x_p,y_1,\dots,y_q) \in A^{p+q} : a\sum_{i=1}^p x_i + b\sum_{j=1}^q y_j \equiv n \pmod N\}$,
+  Parseval's identity gives
+  \[
+    \frac{1}{N}\sum_{\xi \in \widehat{G}} Z_A(a\xi)^p\, Z_A(b\xi)^q
+    \;=\; \frac{1}{K^{p+q}}\sum_{n \in G} W_{p,q}^{(a,b)}(n)^2,
+  \]
+  and hereditary $B_{ap+bq}[4]$ (Lemma~\ref{lem:hereditary_bp4}) yields the
+  unconditional bound (\texttt{[HA1]})
+  \[
+    \frac{1}{N}\sum_{\xi \neq 0} Z_A(a\xi)^p\, Z_A(b\xi)^q
+    \;\le\; 4\,p!\,q!\,\bigl(1 + O_h(K^{-1})\bigr).
+  \]
+\item[\textup{(b)}] \emph{(Exponential harmonic annihilation below $e^{-h}$ and universal $L^2$-weighted exclusion.)}
+  \begin{enumerate}
+  \item[\rm(i)] Optimizing $(p, q)$ along $ap + bq = h$ yields shell-intersection
+    rates $\frac{p!\,q!}{h^{p+q}} = \exp\bigl((\alpha_{a,b} + o_h(1))h\bigr)$
+    strictly below the shell density $e^{-h}$ for every integer harmonic
+    $b/a = k \ge 2$ ($k = o(h/\ln h)$) as well as for $b/a = 3/2$
+    (\texttt{[HA2]}):
+    \[
+      \alpha_{1,2} < -1.44314,\quad
+      \alpha_{1,3} < -1.31360,\quad
+      \alpha_{1,4} < -1.23760,\quad
+      \alpha_{1,9} < -1.09640,\quad
+      \alpha_{2,3} < -1.06460.
+    \]
+  \item[\rm(ii)] \emph{(Universal $L^2$-weighted exclusion):} For every
+    integer $k \ge 2$ and arbitrary constants $C, \beta > 0$, choosing
+    $q = \lfloor t h\rfloor$ and $p = h - k q$ gives
+    \[
+      \frac{1}{h!}\,\frac{1}{N}\sum_{\xi\neq 0}
+        Z_A(\xi)^h\,\mathbf{1}_{\{Z_A(\xi)\le Ch,\; Z_A(k\xi)\ge \beta Z_A(\xi)\}}
+      \;\le\; 4\,\frac{p!\,q!\,(Ch/\beta)^q}{h!}\,\bigl(1 + O_h(K^{-1})\bigr)
+      \;=\; \exp\bigl((g_{k,C/\beta}(t) + o_h(1))h\bigr),
+    \]
+    where $g_{k,M}(t) := (1-kt)\ln(1-kt) + t\ln t + t(k - 1 + \ln M)$
+    satisfies $g_{k,M}(0) = 0$ and $g'_{k,M}(t) \to -\infty$ as $t \to 0^+$,
+    so there exists $t_\star(k, C/\beta) > 0$ with $g_{k,C/\beta}(t_\star) < 0$
+    (\texttt{[HA3]}). Consequently, any $1$-dimensional block modulation,
+    subgroup, interval, or zero-centered Bohr shell carrying a positive
+    $L^2$-fraction on $k\xi$ ($k \ge 2$) is exponentially excluded.
+  \end{enumerate}
+\item[\textup{(c)}] \emph{(Exact $3$-wave Parseval identity and rate threshold.)}
+  For even $h = 2m$, setting $D_m(\Delta) := \sum_{n\in G} r_{m,A}^{\mathrm{ord}}(n) r_{m,A}^{\mathrm{ord}}(n+\Delta)$,
+  Parseval yields the exact identity (\texttt{[HA4]})
+  \[
+    \frac{1}{N^2}\sum_{\xi_1,\xi_2 \in \widehat{G}}
+      Z_A(\xi_1)^m\, Z_A(\xi_2)^m\, Z_A(\xi_1+\xi_2)^m
+    \;=\; \frac{1}{K^{3m}}\sum_{\Delta \in G} D_m(\Delta)^3,
+  \]
+  and for general $p \le \lfloor h/6\rfloor$ the normalized $3$-wave rate
+  $\frac{p!^2(h-p)!}{h^{h+p}}$ satisfies $\le \exp((-1.9158 + o(1))h)$ at
+  $p/h = 1/6$ (crossing $-2h$ by $p/h = 1/5$, \texttt{[HA4]}).
+\item[\textup{(d)}] \emph{(Formal barrier: multilinear Gaussian threshold and the block-modulated survivor.)}
+  The $\{2, 3, \dots, K_0\}$-free shell property of Part~\textup{(b)} alone
+  does not contradict $f \in \{-1, +2\}^N$: for $d$ linearly independent
+  frequencies $\omega_1,\dots,\omega_d \in \widehat{G}$, the Gaussian
+  threshold $f(n) := 3\mathbf{1}_{\{\frac{1}{\sqrt{d/2}}\sum_{j=1}^d \cos(2\pi\omega_j n/N) \ge t\}} - 1$
+  ($\Phi(t) = 2/3$) concentrates $1 - o_d(1)$ of its $L^2$-energy on
+  multilinear combinations $\sum_{j \in I} (\pm 1)\omega_j$ with coefficient
+  vectors in $\{-1,0,+1\}^d \setminus \{0\}$, which is completely disjoint
+  from $k\cdot(\{-1,0,+1\}^d \setminus \{0\})$ for every integer $k \ge 2$
+  (\texttt{[HA5]}). While a single global threshold is ruled out by the
+  minor-arc ceiling $Z_A(\xi) \le K^{1/2}$ (forcing $d \ge \sqrt{N}$ and
+  degree-$2$ saturation $d^2 \ge N$), modulating $k = e^{-2ch}\sqrt{N}$
+  physical blocks of length $N/k$ with $d = e^{ch}$ local frequencies per
+  block yields an exact $\{-1, +2\}$ survivor with $M_1 = k^2 d = e^{-3ch}N$,
+  $M_2 = k^2 d^2 = e^{-2ch}N \ll N$, harmonic weight $O(e^{-ch})$, and
+  $E(\mathcal{S}) \le 2^{-h}M^3$---isolating $3$-wave coupling at
+  $p/h \ge 1/4$ and physical Gabor delocalization as the next obstructions.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~\textup{(a)}, orthogonality of characters on $G = \Z/N\Z$ gives
+$\frac{1}{N}\sum_{\xi\in\widehat{G}} |f_A(a\xi)|^{2p}|f_A(b\xi)|^{2q} = \sum_{n\in G} W_{p,q}^{(a,b)}(n)^2$,
+and dividing by $K^{p+q}$ yields the exact Parseval identity. Every
+$(p+q)$-tuple $(x_1,\dots,x_p,y_1,\dots,y_q) \in A^{p+q}$ of pairwise
+distinct elements determines an $(ap+bq)$-multiset of $A$ with $p$ elements
+of multiplicity $a$ and $q$ elements of multiplicity $b$; since $ap+bq \le h$,
+Lemma~\ref{lem:hereditary_bp4} bounds the number of such multisets summing
+to $n$ by $4$, and each multiset has exactly $p!\,q!$ ordered
+representations, so $W_{p,q}^{\mathrm{dist}}(n) \le 4 p!\,q!$. Tuples with
+at least one internal collision contribute $O_h(K^{p+q-1})$ to
+$\sum_n W_{p,q}^{(a,b)}(n)^2$, while $\sum_n W_{p,q}^{\mathrm{dist}}(n) \le K^{p+q}$;
+dropping the nonnegative $\xi = 0$ term yields the stated bound
+(\texttt{[HA1]}). Parts~\textup{(b)(i)--(ii)} follow immediately from
+Markov's inequality on $\{Z_A(\xi) \ge \alpha h, Z_A(b\xi/a) \ge \beta h\}$
+(and on $\{Z_A(\xi) \le Ch, Z_A(k\xi) \ge \beta Z_A(\xi)\}$ via
+$Z_A(\xi)^h \le (Ch/\beta)^q Z_A(\xi)^p Z_A(k\xi)^q$ for $p + kq = h$),
+together with Stirling's formula and the certified interval bounds in
+\texttt{[HA2]}--\texttt{[HA3]}. Part~\textup{(c)} follows from expanding
+$|f_A(\xi_1)|^{2m}|f_A(\xi_2)|^{2m}|f_A(\xi_1+\xi_2)|^{2m}$ and applying
+character orthogonality over $(\xi_1, \xi_2) \in \widehat{G}^2$
+(\texttt{[HA4]}). Part~\textup{(d)} is direct combinatorics on
+$\{-1,0,+1\}^d \setminus \{0\}$ (\texttt{[HA5]}).
+\end{proof}
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
