@@ -162,10 +162,11 @@ exhaustive small-prime classification ($p \le 19$), a universal mod-$9$
 size obstruction, exclusion of all solutions with $|A| \le 9$ for every
 prime $p \ge 7$, an exhaustive medium-size classification for
 $10 \le |A| \le 20$ (leaving only the full/co-one/co-two pairs), and a
-complete order-$6$ cyclotomic classification for all $p\equiv1\pmod6$
-(yielding $15$ new infinite coset-union families, including pure and
-zero-augmented cubic subgroups), showing that the $h = 2$ rigidity does
-not extend to $h = 3$.
+complete order-$6$ cyclotomic classifications for both the multiset and
+distinct triple counts for all $p\equiv1\pmod6$ (yielding $15$ new
+multiset and $12$ new distinct-triple infinite coset-union families,
+including pure and zero-augmented cubic subgroups), showing that the
+$h = 2$ rigidity does not extend to $h = 3$.
 Finally, we prove an exact phase-sensitive collision decomposition with a sharp
 atomic phase-locking defect floor
 $\mathcal{L}_{K,h} = \frac{h(h-1)}{2K} + O_h(K^{-2})$ and a matching
@@ -4534,10 +4535,11 @@ audited without \texttt{float64} arithmetic (with embedded AST verification) in
 calculus, non-rigidity witnesses, medium-size classification, and
 complete order-$6$ cyclotomic classification of
 Proposition~\ref{prop:f3_h3_nonrigidity},
-Theorem~\ref{thm:f3_h3_K10_20_classification}, and
-Theorem~\ref{thm:f3_h3_order6_classification} are certified in
+Theorem~\ref{thm:f3_h3_K10_20_classification},
+Theorem~\ref{thm:f3_h3_order6_classification}, and
+Theorem~\ref{thm:f3_h3_order6_distinct_classification} are certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_f3\_h3.py}
-(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-12]}), the multivariate
+(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-14]}), the multivariate
 degree-$3h$/$(3h+2)$ collapse of Theorem~\ref{thm:lasserre_3h_corner2plus}
 is independently certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_lasserre\_3h.py}
@@ -8967,6 +8969,112 @@ sizes in the tables: for $p\equiv1\pmod{12}$ the boundary case $p=13$
 produces the known co-two solution at $I=\{0,1,2,3,4\}$,
 $\varepsilon=1$; for every other admissible prime and row,
 $|G\setminus A_{I,\varepsilon}|>2$.
+\end{proof}
+
+\begin{theorem}[Complete order-$6$ classification for distinct triple sumsets at $h=3$]
+\label{thm:f3_h3_order6_distinct_classification}
+Let $p\equiv1\pmod6$ be prime, and use the notation
+$G,\ H,\ g,\ C_i,\ A_{I,\varepsilon}$ of
+Theorem~\ref{thm:f3_h3_order6_classification}, with $g$ normalized by
+$g^{(p-1)/3}\equiv-(a+b)/(a-b)\pmod p$ where
+$p=a^2+3b^2$ as in that theorem. Then
+$R_{3,A_{I,\varepsilon}}^{\mathrm{dist}}(n)\equiv1\pmod3$ for every
+$n\in G$ if and only if one of the following holds:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+  \item $I=\Z/6\Z$, $\varepsilon=1$ (full set) and $p\equiv13\pmod{18}$
+    (the co-one case $I=\Z/6\Z$, $\varepsilon=0$ never occurs);
+  \item $p\equiv1\pmod{12}$, $I$ is a cyclic translate of a row of
+    Table~\ref{tab:f3_h3_order6_dist_p1}, and $(a,b)\bmod108$ belongs to
+    the product set displayed in that row, with $a\equiv1\pmod6$ and $b$
+    even;
+  \item $p\equiv7\pmod{12}$, $I$ is a cyclic translate of a row of
+    Table~\ref{tab:f3_h3_order6_dist_p7}, and $(a,b)\bmod108$ belongs to
+    the product set displayed in that row, with $a\equiv4\pmod6$ and $b$
+    odd.
+\end{enumerate}
+Every row of both tables is realized for infinitely many primes. In
+particular, the cubic-subgroup witness $p=67$ of
+Theorem~\ref{thm:p12_telescoping_mod3_allh}\textup{(c)} is the first
+member of the row $I=\{0,3\}$, $\varepsilon=0$ of
+Table~\ref{tab:f3_h3_order6_dist_p7} (with $a=-8$, $b=1$), and $p=61$
+($a=7,b=2$) realizes the $I=\{0,1,3,4\}$, $\varepsilon=0$ row for
+$p\equiv1\pmod{12}$. Thus, besides the full-set family, there are $12$
+new infinite cyclic orbit families of genuine distinct-triple solutions.
+The exact classification is certified without \texttt{float64} arithmetic
+in \texttt{[H3-13]} and \texttt{[H3-14]}.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Distinct-triple order-$6$ classification for $p\equiv1\pmod{12}$:
+$a\equiv1\pmod6$, $b$ even, $(a,b)\bmod108$ in the displayed product set,
+and $I$ up to cyclic translation.}
+\label{tab:f3_h3_order6_dist_p1}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$I$ & $\varepsilon$ & $(a,b)\bmod108$ \\
+\midrule
+$\{0\}$ & $1$ & $\{49,103\}\!\times\!\{54\}$\\
+$\{0,1\}$ & $1$ & $\{43,97\}\!\times\!\{50,58\}$\\
+$\{0,3\}$ & $0$ & $\{19,73\}\!\times\!\{26,28,80,82\}$\\
+$\{0,3\}$ & $1$ & $\{43,97\}\!\times\!\{4,50,58,104\}$\\
+$\{0,1,3,4\}$ & $0$ & $\{7,61\}\!\times\!\{2,52,56,106\}$\\
+$\{0,1,3,4\}$ & $1$ &
+$\{13,67\}\!\times\!\{16,38,70,92\}\cup\{25,79\}\!\times\!\{12,42,66,96\}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Distinct-triple order-$6$ classification for $p\equiv7\pmod{12}$:
+$a\equiv4\pmod6$, $b$ odd, $(a,b)\bmod108$ in the displayed product set,
+and $I$ up to cyclic translation.}
+\label{tab:f3_h3_order6_dist_p7}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$I$ & $\varepsilon$ & $(a,b)\bmod108$ \\
+\midrule
+$\{0,2\}$ & $1$ & $\{76\}\!\times\!\{7,47,61,101\}$\\
+$\{0,3\}$ & $0$ & $\{46,100\}\!\times\!\{1,53,55,107\}$\\
+$\{0,3\}$ & $1$ & $\{16,70\}\!\times\!\{23,31,77,85\}$\\
+$\{0,1,3,4\}$ & $0$ & $\{34,88\}\!\times\!\{25,29,79,83\}$\\
+$\{0,1,3,4\}$ & $1$ &
+$\{40,94\}\!\times\!\{11,43,65,97\}\cup\{52,106\}\!\times\!\{15,39,69,93\}$\\
+$\{0,1,2,3,4\}$ & $0$ & $\{94\}\!\times\!\{19,35,73,89\}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+The proof is parallel to that of
+Theorem~\ref{thm:f3_h3_order6_classification}, except that the
+cycle-index identity for distinct $3$-element subsets carries the
+alternating sign
+\[
+  6R_{3,A}^{\mathrm{dist}}(n)
+  =f_A^3(n)-3f_A(n)f_A(2n)+2f_A(3n),
+\]
+and the same order-$6$ cyclotomic tables for $p\equiv1\pmod{12}$ and
+$p\equiv7\pmod{12}$ are substituted into the class algebra modulo $18$.
+Over the $128$ pairs $(I,\varepsilon)$ and the $34\,992$ residue lifts in
+each congruence class of $p\bmod12$, exactly $25$ pairs are nonempty in
+each class, forming $7$ cyclic orbits per class: one full-set orbit (with
+condition $p\equiv13\pmod{18}$) and the $6$ rows of each of
+Tables~\ref{tab:f3_h3_order6_dist_p1}
+and~\ref{tab:f3_h3_order6_dist_p7}. The finite enumeration, explicit
+prime witnesses for every row, and direct checks against actual
+cyclotomic counts are certified in \texttt{[H3-13]} and \texttt{[H3-14]}.
+
+Infinitude again follows from Chebotarev's density theorem in the ray
+class field of $\mathbb Q(\sqrt{-3})$ modulo $216$: every displayed
+residue pair $(a_0,b_0)\bmod108$ lifts to an admissible ray class whose
+prime elements $\pi=a'+b'\sqrt{-3}$ have
+$a'\equiv a_0$, $b'\equiv b_0\pmod{108}$ and infinitely many rational
+prime norms $p$. The finite class-algebra table then yields infinitely
+many distinct-triple solutions in every listed row.
 \end{proof}
 
 \begin{theorem}[Exhaustive medium-size classification for $10\le K\le 20$ at $h=3$]

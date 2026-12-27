@@ -69,6 +69,14 @@ Suites:
           pairs yield exactly 26 nonempty patterns forming 8 cyclic orbits,
           with explicit mod-108 conditions in (a,b); exact C enumeration
           plus 8 prime witnesses and direct sample checks.
+  [H3-13] Complete order-6 classification for the DISTINCT triple count
+          R_{3,A}^{dist} on p == 1 (mod 12): 25 nonempty (mask,inc) pairs
+          forming 7 cyclic orbits, with explicit mod-108 tables; exact C
+          enumeration, 7 prime witnesses, and direct sample checks.
+  [H3-14] Complete order-6 classification for the DISTINCT triple count
+          R_{3,A}^{dist} on p == 7 (mod 12): 25 nonempty (mask,inc) pairs
+          forming 7 cyclic orbits; includes the p = 67 cubic-subgroup
+          witness row and 6 further infinite orbit families.
 
 Uses only ast, math.isqrt, os, subprocess, tempfile, time, itertools, and
 sympy.isprime, plus zero-float exact C classification engines compiled with
@@ -1704,6 +1712,66 @@ def _direct_order6_check(p, a, b, mask, inc):
     assert out is True, (p, a, b, mask, inc, out)
 
 
+def _order6_dist_outcome(p, N, e2, e3, mask, inc, nu):
+    f = (p - 1) // 6
+
+    def conv(A, B):
+        out = [0] * 7
+        out[0] = (A[0] * B[0]) % 18
+        for i in range(6):
+            out[1 + i] = (A[0] * B[1 + i] + A[1 + i] * B[0]) % 18
+        for i in range(6):
+            ai = A[1 + i]
+            if not ai:
+                continue
+            for j in range(6):
+                bj = B[1 + j]
+                if not bj:
+                    continue
+                c = (ai * bj) % 18
+                if j == (i + nu) % 6:
+                    out[0] = (out[0] + c * (f % 18)) % 18
+                for k in range(6):
+                    nk = N[(i - k) % 6][(j - k) % 6] % 18
+                    if nk:
+                        out[1 + k] = (out[1 + k] + c * nk) % 18
+        return out
+
+    A = [0] * 7
+    f2 = [0] * 7
+    f3 = [0] * 7
+    A[0] = inc
+    f2[0] = inc
+    f3[0] = inc
+    for i in range(6):
+        if (mask >> i) & 1:
+            A[1 + i] = 1
+            f2[1 + (i + e2) % 6] = (f2[1 + (i + e2) % 6] + 1) % 18
+            f3[1 + (i + e3) % 6] = (f3[1 + (i + e3) % 6] + 1) % 18
+    tmp = conv(A, A)
+    f3o = conv(tmp, A)
+    ft2 = conv(A, f2)
+    for i in range(7):
+        num = (f3o[i] - 3 * ft2[i] + 2 * f3[i]) % 18
+        if num % 6:
+            return None
+        if (num // 6) % 3 != 1:
+            return False
+    return True
+
+
+def _direct_order6_dist_check(p, a, b, mask, inc):
+    assert a * a + 3 * b * b == p, (p, a, b)
+    g = _order6_norm_g(p, a, b)
+    N, cls = _order6_counts(p, g)
+    e2 = _order6_ind_mod6(g, 2, p)
+    e3 = _order6_ind_mod6(g, 3, p)
+    nu = cls[p - 1]
+    assert nu in (0, 3)
+    out = _order6_dist_outcome(p, N, e2, e3, mask, inc, nu)
+    assert out is True, (p, a, b, mask, inc, out)
+
+
 def _rot_mask(mask):
     return ((mask << 1) & 63) | (mask >> 5)
 
@@ -1792,7 +1860,8 @@ def _check_order6_orbit_table(true_sets, orbits, a_base, b_parity, pmod_conditio
         len(observed_nonempty), len(expected_nonempty))
 
 
-def _sample_validate_order6(true_sets, a_base, b_parity, pmod12, limit):
+def _sample_validate_order6(true_sets, a_base, b_parity, pmod12, limit,
+                            distinct=False):
     for p in range(13, limit + 1):
         if p % 12 != pmod12 or not isprime(p):
             continue
@@ -1832,9 +1901,399 @@ def _sample_validate_order6(true_sets, a_base, b_parity, pmod12, limit):
         for mask in range(64):
             for inc in (0, 1):
                 pred = 1 if (ai, bi) in true_sets[(mask, inc)] else 0
-                out = _order6_outcome(p, N, e2, e3, mask, inc, nu)
+                if distinct:
+                    out = _order6_dist_outcome(p, N, e2, e3, mask, inc, nu)
+                else:
+                    out = _order6_outcome(p, N, e2, e3, mask, inc, nu)
                 assert out is not None
                 assert int(out) == pred, (p, a, b, mask, inc, out, pred)
+
+
+C_ORDER6_DIST_1 = r"""#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static int Nm[6][6];
+static int pmod_global;
+
+static int norm(long long x){x%=648;if(x<0)x+=648;return (int)x;}
+static int div36mod18(long long x){int r=norm(x);if(r%36){fprintf(stderr,"notdiv %d\n",r);exit(1);}return (r/36)%18;}
+
+static void buildN(int pmod,int A,int B,int m){
+    long long p=pmod,a=A,b=B;
+    long long row[6],r12,r13,r14,r24;
+    if(m==0){
+        row[0]=p-17-20*a; row[1]=p-5+4*a+18*b; row[2]=p-5+4*a+6*b;
+        row[3]=p-5+4*a; row[4]=p-5+4*a-6*b; row[5]=p-5+4*a-18*b;
+        r12=p+1-2*a; r13=r12; r14=r12; r24=r12;
+    } else if(m==1){
+        row[0]=p-17-8*a+6*b; row[1]=p-5+4*a+12*b; row[2]=p-5+4*a-6*b;
+        row[3]=p-5+4*a-6*b; row[4]=p-5-8*a; row[5]=p-5+4*a-6*b;
+        r12=p+1-2*a-6*b; r13=r12; r14=p+1-2*a+12*b; r24=p+1+10*a+6*b;
+    } else {
+        row[0]=p-17-8*a-6*b; row[1]=p-5+4*a+6*b; row[2]=p-5-8*a;
+        row[3]=p-5+4*a+6*b; row[4]=p-5+4*a+6*b; row[5]=p-5+4*a-12*b;
+        r12=p+1-2*a+6*b; r13=p+1-2*a-12*b; r14=p+1-2*a+6*b; r24=p+1+10*a-6*b;
+    }
+    long long M[6][6]; memset(M,0,sizeof(M));
+    for(int j=0;j<6;j++)M[0][j]=row[j];
+    M[1][1]=row[5]; M[2][2]=row[4]; M[3][3]=row[3]; M[4][4]=row[2]; M[5][5]=row[1];
+    M[1][2]=M[1][5]=M[4][5]=r12;
+    M[1][3]=M[2][5]=M[3][4]=r13;
+    M[1][4]=M[2][3]=M[3][5]=r14;
+    M[2][4]=r24;
+    for(int i=1;i<6;i++)M[i][0]=row[i];
+    for(int i=0;i<6;i++)for(int j=0;j<i;j++)M[i][j]=M[j][i];
+    for(int i=0;i<6;i++)for(int j=0;j<6;j++)Nm[i][j]=div36mod18(M[i][j]);
+}
+
+static void convmod(const int *A,const int *B,int *out,int mod){
+    int d=6;
+    for(int i=0;i<=d;i++)out[i]=0;
+    out[0]=(A[0]*B[0])%mod;
+    for(int i=0;i<d;i++)out[1+i]=(A[0]*B[1+i]+A[1+i]*B[0])%mod;
+    for(int i=0;i<d;i++){
+        int ai=A[1+i]; if(!ai)continue;
+        for(int j=0;j<d;j++){
+            int bj=B[1+j]; if(!bj)continue;
+            int c=(ai*bj)%mod;
+            if(j==(i)%d) out[0]=(out[0]+c*(((pmod_global-1)/6)%18))%mod;
+            for(int k=0;k<d;k++){
+                int nk=Nm[(i-k+d)%d][(j-k+d)%d];
+                if(nk)out[1+k]=(out[1+k]+c*nk)%mod;
+            }
+        }
+    }
+}
+
+static int outcome6(int c2,int c3,int inc0,int mask){
+    int A[7],f2[7],f3[7],tmp[7],f3o[7],ft2[7];
+    for(int i=0;i<=6;i++){A[i]=0;f2[i]=0;f3[i]=0;}
+    A[0]=inc0?1:0; f2[0]=inc0?1:0; f3[0]=inc0?1:0;
+    for(int i=0;i<6;i++) if((mask>>i)&1){
+        A[1+i]=1; f2[1+(i+c2)%6]++; f3[1+(i+c3)%6]++;
+    }
+    convmod(A,A,tmp,18); convmod(tmp,A,f3o,18); convmod(A,f2,ft2,18);
+    for(int i=0;i<=6;i++){
+        int num=(f3o[i]-3*ft2[i]+2*f3[i])%18; if(num<0)num+=18;
+        if(num%6)return -1;
+        if((num/6)%3!=1)return 0;
+    }
+    return 1;
+}
+
+static int c2_from_pmod(int pmod,int m){
+    int par=((pmod%8)==1)?0:1;
+    for(int c=0;c<6;c++)if((c%2)==par && (c%3)==m)return c;
+    return -1;
+}
+
+int main(int argc,char**argv){
+    if(argc<2){fprintf(stderr,"usage: %s out.bin\n",argv[0]);return 1;}
+    const int NA=108, NB=324;
+    const int TOT=128*NA*NB;
+    unsigned char *all=malloc(TOT);
+    for(int A=1; A<648; A+=6){
+        int ai=(A-1)/6;
+        for(int b=0; b<648; b+=2){
+            int bi=b/2;
+            int pmod=norm((long long)A*A+3LL*b*b);
+            if(pmod%12!=1)continue;
+            pmod_global=pmod;
+            int m=((-b)%3+3)%3;
+            buildN(pmod,A,b,m);
+            int c2=c2_from_pmod(pmod,m);
+            for(int inc0=0;inc0<=1;inc0++){
+                for(int mask=0;mask<64;mask++){
+                    int res[3]; int nv=0,first=0;
+                    for(int t=0;t<3;t++){
+                        int c3=2*t;
+                        res[t]=outcome6(c2,c3,inc0,mask);
+                        if(res[t]>=0){
+                            if(nv==0)first=res[t];
+                            else if(first!=res[t]){fprintf(stderr,"MIXED A=%d b=%d mask=%d inc=%d\n",A,b,mask,inc0);return 1;}
+                            nv++;
+                        }
+                    }
+                    if(nv==0){fprintf(stderr,"NOVALID A=%d b=%d mask=%d inc=%d\n",A,b,mask,inc0);return 1;}
+                    int idx=((mask*2+inc0)*NA+ai)*NB+bi;
+                    all[idx]=(unsigned char)first;
+                }
+            }
+        }
+    }
+    FILE *fp=fopen(argv[1],"wb");
+    fwrite(all,1,TOT,fp);
+    fclose(fp);
+    int merged=0;
+    for(int mask=0;mask<64;mask++)for(int inc0=0;inc0<=1;inc0++){
+        long long cnt=0;
+        for(int ai=0;ai<NA;ai++)for(int bi=0;bi<NB;bi++){
+            cnt+=all[((mask*2+inc0)*NA+ai)*NB+bi];
+        }
+        if(cnt>0){
+            printf("mask=%2d inc0=%d true=%lld\n",mask,inc0,cnt);
+            merged++;
+        }
+    }
+    printf("masks_with_true=%d total_positions=%d\n",merged,NA*NB);
+    free(all);
+    return 0;
+}
+"""
+
+C_ORDER6_DIST_7 = r"""
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static const int T7[3][6][6][4] = {
+{
+  {
+    {1,-8,0,-11},
+    {1,4,6,-5},
+    {1,4,-6,-5},
+    {1,-8,0,-11},
+    {1,4,6,-5},
+    {1,4,-6,-5},
+  },
+  {
+    {1,4,6,-5},
+    {1,-2,-12,1},
+    {1,-2,0,1},
+    {1,-2,12,1},
+    {1,4,-6,-5},
+    {1,-2,0,1},
+  },
+  {
+    {1,4,-6,-5},
+    {1,-2,0,1},
+    {1,-2,-12,1},
+    {1,-2,12,1},
+    {1,-2,0,1},
+    {1,4,6,-5},
+  },
+  {
+    {1,-8,0,-11},
+    {1,-2,12,1},
+    {1,-2,12,1},
+    {1,16,0,1},
+    {1,-2,-12,1},
+    {1,-2,-12,1},
+  },
+  {
+    {1,4,6,-5},
+    {1,4,-6,-5},
+    {1,-2,0,1},
+    {1,-2,-12,1},
+    {1,-2,12,1},
+    {1,-2,0,1},
+  },
+  {
+    {1,4,-6,-5},
+    {1,-2,0,1},
+    {1,4,6,-5},
+    {1,-2,-12,1},
+    {1,-2,0,1},
+    {1,-2,12,1},
+  }
+},
+{
+  {
+    {1,-2,0,-11},
+    {1,-2,6,-5},
+    {1,4,-6,-5},
+    {1,-2,0,-11},
+    {1,-2,6,-5},
+    {1,4,-6,-5},
+  },
+  {
+    {1,-2,6,-5},
+    {1,-2,12,1},
+    {1,4,0,1},
+    {1,4,0,1},
+    {1,4,-6,-5},
+    {1,-8,-12,1},
+  },
+  {
+    {1,4,-6,-5},
+    {1,4,0,1},
+    {1,-8,-12,1},
+    {1,-2,12,1},
+    {1,4,0,1},
+    {1,-2,6,-5},
+  },
+  {
+    {1,-2,0,-11},
+    {1,4,0,1},
+    {1,-2,12,1},
+    {1,10,-12,1},
+    {1,-8,-12,1},
+    {1,-2,12,1},
+  },
+  {
+    {1,-2,6,-5},
+    {1,4,-6,-5},
+    {1,4,0,1},
+    {1,-8,-12,1},
+    {1,-2,12,1},
+    {1,4,0,1},
+  },
+  {
+    {1,4,-6,-5},
+    {1,-8,-12,1},
+    {1,-2,6,-5},
+    {1,-2,12,1},
+    {1,4,0,1},
+    {1,4,0,1},
+  }
+},
+{
+  {
+    {1,-2,0,-11},
+    {1,4,6,-5},
+    {1,-2,-6,-5},
+    {1,-2,0,-11},
+    {1,4,6,-5},
+    {1,-2,-6,-5},
+  },
+  {
+    {1,4,6,-5},
+    {1,4,0,1},
+    {1,4,0,1},
+    {1,-2,-12,1},
+    {1,-2,-6,-5},
+    {1,-8,12,1},
+  },
+  {
+    {1,-2,-6,-5},
+    {1,4,0,1},
+    {1,-2,-12,1},
+    {1,-8,12,1},
+    {1,4,0,1},
+    {1,4,6,-5},
+  },
+  {
+    {1,-2,0,-11},
+    {1,-2,-12,1},
+    {1,-8,12,1},
+    {1,10,12,1},
+    {1,-2,-12,1},
+    {1,4,0,1},
+  },
+  {
+    {1,4,6,-5},
+    {1,-2,-6,-5},
+    {1,4,0,1},
+    {1,-2,-12,1},
+    {1,-8,12,1},
+    {1,4,0,1},
+  },
+  {
+    {1,-2,-6,-5},
+    {1,-8,12,1},
+    {1,4,6,-5},
+    {1,4,0,1},
+    {1,4,0,1},
+    {1,-2,-12,1},
+  }
+}
+};
+
+static int Nm[6][6];
+static int pmod_global;
+static int nu_global;
+
+static int norm(long long x){x%=648;if(x<0)x+=648;return (int)x;}
+static int div36mod18(long long x){int r=norm(x);if(r%36){fprintf(stderr,"notdiv %d\n",r);exit(1);}return (r/36)%18;}
+
+static void buildN7(int m,int A,int b){
+    for(int i=0;i<6;i++)for(int j=0;j<6;j++){
+        long long v=(long long)T7[m][i][j][0]*pmod_global+(long long)T7[m][i][j][1]*A+(long long)T7[m][i][j][2]*b+T7[m][i][j][3];
+        Nm[i][j]=div36mod18(v);
+    }
+}
+static void convmod(const int *A,const int *B,int *out,int mod){
+    int d=6;
+    for(int i=0;i<=d;i++)out[i]=0;
+    out[0]=(A[0]*B[0])%mod;
+    for(int i=0;i<d;i++)out[1+i]=(A[0]*B[1+i]+A[1+i]*B[0])%mod;
+    for(int i=0;i<d;i++){
+        int ai=A[1+i]; if(!ai)continue;
+        for(int j=0;j<d;j++){
+            int bj=B[1+j]; if(!bj)continue;
+            int c=(ai*bj)%mod;
+            if(j==(i+nu_global)%d) out[0]=(out[0]+c*(((pmod_global-1)/6)%18))%mod;
+            for(int k=0;k<d;k++){
+                int nk=Nm[(i-k+d)%d][(j-k+d)%d];
+                if(nk)out[1+k]=(out[1+k]+c*nk)%mod;
+            }
+        }
+    }
+}
+static int outcome6(int c2,int c3,int inc0,int mask){
+    int A[7],f2[7],f3[7],tmp[7],f3o[7],ft2[7];
+    for(int i=0;i<=6;i++){A[i]=0;f2[i]=0;f3[i]=0;}
+    A[0]=inc0?1:0; f2[0]=inc0?1:0; f3[0]=inc0?1:0;
+    for(int i=0;i<6;i++) if((mask>>i)&1){
+        A[1+i]=1; f2[1+(i+c2)%6]++; f3[1+(i+c3)%6]++;
+    }
+    convmod(A,A,tmp,18); convmod(tmp,A,f3o,18); convmod(A,f2,ft2,18);
+    for(int i=0;i<=6;i++){
+        int num=(f3o[i]-3*ft2[i]+2*f3[i])%18; if(num<0)num+=18;
+        if(num%6)return -1;
+        if((num/6)%3!=1)return 0;
+    }
+    return 1;
+}
+static int c2_from_pmod(int pmod,int m){
+    int r=pmod%8;
+    int par=(r==1||r==7)?0:1;
+    for(int c=0;c<6;c++)if((c%2)==par && (c%3)==m)return c;
+    return -1;
+}
+int main(int argc,char**argv){
+    if(argc<2){fprintf(stderr,"usage: %s out.bin\n",argv[0]);return 1;}
+    const int NA=108,NB=324;
+    const int TOT=128*NA*NB;
+    unsigned char *all=malloc(TOT);
+    for(int A=4;A<648;A+=6){
+        int ai=(A-4)/6;
+        for(int b=0;b<648;b++){
+            if(!(b&1))continue;
+            int bi=b/2;
+            int pmod=norm((long long)A*A+3LL*b*b);
+            if(pmod%12!=7){fprintf(stderr,"bad pmod A=%d b=%d pmod=%d\n",A,b,pmod);return 1;}
+            pmod_global=pmod; nu_global=3;
+            int m=((-b)%3+3)%3;
+            buildN7(m,A,b);
+            int c2=c2_from_pmod(pmod,m);
+            for(int inc0=0;inc0<=1;inc0++){
+                for(int mask=0;mask<64;mask++){
+                    int first=0,nv=0;
+                    for(int t=0;t<3;t++){
+                        int c3=1+2*t;
+                        int res=outcome6(c2,c3,inc0,mask);
+                        if(res>=0){
+                            if(nv==0)first=res;
+                            else if(first!=res){fprintf(stderr,"MIXED A=%d b=%d mask=%d inc=%d\n",A,b,mask,inc0);return 1;}
+                            nv++;
+                        }
+                    }
+                    if(nv==0){fprintf(stderr,"NOVALID A=%d b=%d mask=%d inc=%d\n",A,b,mask,inc0);return 1;}
+                    all[((mask*2+inc0)*NA+ai)*NB+bi]=(unsigned char)first;
+                }
+            }
+        }
+    }
+    FILE *fp=fopen(argv[1],"wb");
+    if(!fp){perror("fopen");return 1;}
+    fwrite(all,1,TOT,fp);fclose(fp);
+    printf("written %d bytes\n",TOT);
+    free(all);
+    return 0;
+}
+"""
 
 
 def suite_h3_11_order6_coset_classification_1mod12():
@@ -1917,6 +2376,68 @@ def suite_h3_12_order6_coset_classification_7mod12():
           "mod-108 table and 8 explicit prime witnesses verified.")
 
 
+def suite_h3_13_order6_distinct_1mod12():
+    print("[H3-13] Certifying order-6 distinct-triple classification for p == 1 (mod 12)...")
+    orbits = [
+        (1, 1, [((49, 103), (54,))]),
+        (3, 1, [((43, 97), (50, 58))]),
+        (9, 0, [((19, 73), (26, 28, 80, 82))]),
+        (9, 1, [((43, 97), (4, 50, 58, 104))]),
+        (27, 0, [((7, 61), (2, 52, 56, 106))]),
+        (27, 1, [((13, 67), (16, 38, 70, 92)),
+                 ((25, 79), (12, 42, 66, 96))]),
+    ]
+    with tempfile.TemporaryDirectory() as td:
+        data = _load_order6_mask_table(C_ORDER6_DIST_1, "order6_dist_p1", td)
+        true_sets = _analyze_order6_data(data)
+        _check_order6_orbit_table(true_sets, orbits, 1, 0, ((1, (13,)),))
+        examples = [
+            (1, 1, 11149, 49, 54),
+            (3, 1, 7621, -11, 50),
+            (9, 0, 2389, 19, 26),
+            (9, 1, 4273, -65, 4),
+            (27, 0, 61, 7, 2),
+            (27, 1, 937, 13, 16),
+            (63, 1, 13, 1, 2),
+        ]
+        for mask, inc, p, a, b in examples:
+            _direct_order6_dist_check(p, a, b, mask, inc)
+        _sample_validate_order6(true_sets, 1, 0, 1, 400, distinct=True)
+    print("  PASS [H3-13]: 25 nonempty (mask,inc) pairs = 7 cyclic orbits; "
+          "mod-108 table and 7 explicit distinct-triple witnesses verified.")
+
+
+def suite_h3_14_order6_distinct_7mod12():
+    print("[H3-14] Certifying order-6 distinct-triple classification for p == 7 (mod 12)...")
+    orbits = [
+        (5, 1, [((76,), (7, 47, 61, 101))]),
+        (9, 0, [((46, 100), (1, 53, 55, 107))]),
+        (9, 1, [((16, 70), (23, 31, 77, 85))]),
+        (27, 0, [((34, 88), (25, 29, 79, 83))]),
+        (27, 1, [((40, 94), (11, 43, 65, 97)),
+                 ((52, 106), (15, 39, 69, 93))]),
+        (31, 0, [((94,), (19, 35, 73, 89))]),
+    ]
+    with tempfile.TemporaryDirectory() as td:
+        data = _load_order6_mask_table(C_ORDER6_DIST_7, "order6_dist_p7", td)
+        true_sets = _analyze_order6_data(data)
+        _check_order6_orbit_table(true_sets, orbits, 4, 1, ((1, (13,)),))
+        examples = [
+            (5, 1, 1171, -32, 7),
+            (9, 0, 67, -8, 1),
+            (9, 1, 4327, -38, 31),
+            (27, 0, 7351, -74, 25),
+            (27, 1, 4567, -2, 39),
+            (31, 0, 1279, -14, 19),
+            (63, 1, 31, -2, 3),
+        ]
+        for mask, inc, p, a, b in examples:
+            _direct_order6_dist_check(p, a, b, mask, inc)
+        _sample_validate_order6(true_sets, 4, 1, 7, 400, distinct=True)
+    print("  PASS [H3-14]: 25 nonempty (mask,inc) pairs = 7 cyclic orbits; "
+          "mod-108 table and 7 explicit distinct-triple witnesses verified.")
+
+
 def main():
     t0 = time.time()
     suite_ast()
@@ -1932,7 +2453,9 @@ def main():
     suite_h3_10_medium_size_classification()
     suite_h3_11_order6_coset_classification_1mod12()
     suite_h3_12_order6_coset_classification_7mod12()
-    print(f"\nALL [AST], [H3-1]--[H3-12] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
+    suite_h3_13_order6_distinct_1mod12()
+    suite_h3_14_order6_distinct_7mod12()
+    print(f"\nALL [AST], [H3-1]--[H3-14] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
 
 
 if __name__ == "__main__":
