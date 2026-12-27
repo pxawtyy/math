@@ -46,6 +46,12 @@ Suites:
           {(1,+-2),(17,+-28),(37,+-2),(53,+-28)} mod 72, the class
           convolution mod 18 gives R_{3,G\\C_0} == 1 (mod 3) on all five
           classes; also direct check for p = 1229.
+  [H3-9]  Exact sextic-subgroup congruence table modulo 108: using the
+          classical order-6 cyclotomic-number formulas over all 34,992
+          lifts (a,b) mod 648 (a == 1 mod 6, b even), the class algebra
+          mod 18 for A = (F_p^*)^6 gives R_{3,A} == 1 (mod 3) exactly on
+          (a,b) mod 108 in {(37,+-4),(91,+-4),(43,0),(97,0)}; also direct
+          check for p = 337 (|A| = 56).
 
 Uses exclusively ast, time, itertools, and sympy.isprime (ZERO float64).
 """
@@ -510,6 +516,132 @@ def suite_h3_8_quartic_coset_ray_classes():
     print(f"  PASS [H3-8]: {lifts_checked} ray-class lifts mod 288 verified; p=1229 witness certified.")
 
 
+def suite_h3_9_sextic_subgroup_ray_classes():
+    print("[H3-9] Certifying the sextic-subgroup congruence table mod 108...")
+    S = {(37, 4), (37, 104), (91, 4), (91, 104), (43, 0), (97, 0)}
+
+    def norm648(x):
+        return x % 648
+
+    def div36mod18(x):
+        r = norm648(x)
+        assert r % 36 == 0, (r, x)
+        return (r // 36) % 18
+
+    def table_mod18(pmod, A, B, m):
+        if m == 0:
+            row = [
+                pmod - 17 - 20 * A,
+                pmod - 5 + 4 * A + 18 * B,
+                pmod - 5 + 4 * A + 6 * B,
+                pmod - 5 + 4 * A,
+                pmod - 5 + 4 * A - 6 * B,
+                pmod - 5 + 4 * A - 18 * B,
+            ]
+            r12 = r13 = r14 = r24 = pmod + 1 - 2 * A
+        elif m == 1:
+            row = [
+                pmod - 17 - 8 * A + 6 * B,
+                pmod - 5 + 4 * A + 12 * B,
+                pmod - 5 + 4 * A - 6 * B,
+                pmod - 5 + 4 * A - 6 * B,
+                pmod - 5 - 8 * A,
+                pmod - 5 + 4 * A - 6 * B,
+            ]
+            r12 = r13 = pmod + 1 - 2 * A - 6 * B
+            r14 = pmod + 1 - 2 * A + 12 * B
+            r24 = pmod + 1 + 10 * A + 6 * B
+        else:
+            row = [
+                pmod - 17 - 8 * A - 6 * B,
+                pmod - 5 + 4 * A + 6 * B,
+                pmod - 5 - 8 * A,
+                pmod - 5 + 4 * A + 6 * B,
+                pmod - 5 + 4 * A + 6 * B,
+                pmod - 5 + 4 * A - 12 * B,
+            ]
+            r12 = pmod + 1 - 2 * A + 6 * B
+            r13 = pmod + 1 - 2 * A - 12 * B
+            r14 = pmod + 1 - 2 * A + 6 * B
+            r24 = pmod + 1 + 10 * A - 6 * B
+        M = [[0] * 6 for _ in range(6)]
+        M[0] = row[:]
+        M[1][1] = row[5]
+        M[2][2] = row[4]
+        M[3][3] = row[3]
+        M[4][4] = row[2]
+        M[5][5] = row[1]
+        M[1][2] = M[1][5] = M[4][5] = r12
+        M[1][3] = M[2][5] = M[3][4] = r13
+        M[1][4] = M[2][3] = M[3][5] = r14
+        M[2][4] = r24
+        for i in range(1, 6):
+            M[i][0] = row[i]
+        for i in range(6):
+            for j in range(i):
+                M[i][j] = M[j][i]
+        return [[div36mod18(M[i][j]) for j in range(6)] for i in range(6)]
+
+    def outcome_h6(pmod, N, c2, c3):
+        mod = 18
+        fsz = ((pmod - 1) // 6) % mod
+        # A = C_0: tmp = A*A, f3ord = tmp*A, ft2 = A*f2.
+        tmp = [fsz] + [N[(-k) % 6][(-k) % 6] for k in range(6)]
+        f3ord = [0] * 7
+        f3ord[0] = (tmp[1] * fsz) % mod
+        for k in range(6):
+            s = tmp[0] if k == 0 else 0
+            nrow = (-k) % 6
+            for j in range(6):
+                s += tmp[1 + j] * N[nrow][(j - k) % 6]
+            f3ord[1 + k] = s % mod
+        ft2 = [fsz if c2 == 0 else 0]
+        ft2 += [N[(-k) % 6][(c2 - k) % 6] for k in range(6)]
+        for r in range(7):
+            f3r = 1 if r == 1 + c3 else 0
+            num = (f3ord[r] + 3 * ft2[r] + 2 * f3r) % mod
+            if num % 6:
+                return None
+            if (num // 6) % 3 != 1:
+                return False
+        return True
+
+    pairs = 0
+    true_pairs = 0
+    for A in range(1, 648, 6):
+        for b in range(0, 648, 2):
+            pairs += 1
+            pmod = (A * A + 3 * b * b) % 648
+            assert pmod % 12 == 1
+            m = (-b) % 3
+            N = table_mod18(pmod, A, b, m)
+            assert pmod % 8 in (1, 5)
+            parity = 1 if pmod % 8 == 5 else 0
+            c2 = [c for c in range(6) if c % 2 == parity and c % 3 == m][0]
+            vals = []
+            for c3 in (0, 2, 4):
+                out = outcome_h6(pmod, N, c2, c3)
+                if out is not None:
+                    vals.append(out)
+            assert vals, (A, b)
+            assert all(v == vals[0] for v in vals), (A, b, vals)
+            expected = (A % 108, b % 108) in S
+            assert vals[0] == expected, (A, b, vals, expected)
+            if vals[0]:
+                true_pairs += 1
+    assert pairs == 34992 and true_pairs == 216
+    # Direct witness p = 337 = (-17)^2 + 3*4^2, (a,b) == (91,4) mod 108.
+    p = 337
+    a, b = -17, 4
+    assert a * a + 3 * b * b == p and a % 3 == 1
+    assert (a % 108, b % 108) in S
+    H6 = sorted({pow(x, 6, p) for x in range(1, p)})
+    assert len(H6) == (p - 1) // 6 == 56
+    assert all(v == 1 for v in r3_mod3(H6, p))
+    print(f"  PASS [H3-9]: {pairs} lifts mod 648 verified; {true_pairs} true lifts "
+          f"= six classes mod 108; p=337 sextic-subgroup witness (|A|=56) certified.")
+
+
 def main():
     t0 = time.time()
     suite_ast()
@@ -521,7 +653,8 @@ def main():
     suite_h3_6_small_K_all_primes()
     suite_h3_7_constancy_equivalence_and_counterexample()
     suite_h3_8_quartic_coset_ray_classes()
-    print(f"\nALL [AST], [H3-1]--[H3-8] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
+    suite_h3_9_sextic_subgroup_ray_classes()
+    print(f"\nALL [AST], [H3-1]--[H3-9] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
 
 
 if __name__ == "__main__":

@@ -4529,7 +4529,7 @@ audited without \texttt{float64} arithmetic (with embedded AST verification) in
 calculus and non-rigidity witnesses of
 Proposition~\ref{prop:f3_h3_nonrigidity} are certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_f3\_h3.py}
-(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-8]}), the multivariate
+(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-9]}), the multivariate
 degree-$3h$/$(3h+2)$ collapse of Theorem~\ref{thm:lasserre_3h_corner2plus}
 is independently certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_lasserre\_3h.py}
@@ -8695,6 +8695,120 @@ $p = N(\pi)$ are rational primes, with $p = a^2+b^2$ and
 $(a,b) \equiv (1,2) \pmod{72}$, yielding infinitely many witnesses.
 \end{proof}
 
+\begin{theorem}[Infinitely many sextic-subgroup non-rigid solutions at $h = 3$]
+\label{thm:f3_h3_sextic_infinite}
+Let $p$ be a prime and write $p = a^2 + 3b^2$ with integers $a, b$ such that
+$a \equiv 1 \pmod 3$ and $b$ is even. Suppose that, modulo $108$,
+\[
+  (a,b) \in \bigl\{(37,\pm4),\; (91,\pm4),\; (43,0),\; (97,0)\bigr\}.
+\]
+Then $p \equiv 13 \pmod{108}$. For $G = \mathbb{Z}/p\mathbb{Z}$ and
+$H := (\mathbb{F}_p^\times)^6$, the set $A := H$ (so $0 \notin A$) has
+\[
+  |A| = \frac{p-1}{6}
+\]
+and satisfies $R_{3,A}(n) \equiv 1 \pmod 3$ for every $n \in G$. There are
+infinitely many such primes; for example $p = 337$ ($|A| = 56$) and
+$p = 8329$ ($|A| = 1388$). Thus $h = 3$ admits a second infinite family of
+non-rigid solutions, now supported on a genuine multiplicative subgroup
+rather than on a complement of a quartic coset.
+\end{theorem}
+
+\begin{proof}
+The six residue classes all give $p \equiv 13 \pmod{108}$: indeed
+$43^2 \equiv 97^2 \equiv 37^2 + 3\cdot 4^2 \equiv
+91^2 + 3\cdot 4^2 \equiv 13 \pmod{108}$. Choose a primitive root $g$ of
+$\mathbb{F}_p^\times$ with
+\[
+  g^{(p-1)/3} \equiv -\frac{a+b}{a-b} \pmod p
+\]
+(possible because the right-hand side is a primitive cube root of unity;
+changing $g$ to $g^{-1}$ interchanges the two cube roots and the sign of $b$).
+Then the cubic-residue normalization gives
+$m := \operatorname{ind}_g(2) \equiv -b \pmod 3$. Put
+$C_i := g^i H$ ($i \in \mathbb{Z}/6\mathbb{Z}$) and
+$N_{ij} := \#\{x \in C_i : 1-x \in C_j\}$. Since $p \equiv 1 \pmod{12}$, the
+integer $f := (p-1)/6$ is even and $-1 \in H$, and the classical order-$6$
+cyclotomic-number formulas \cite{LehmerLehmer1984,AcharyaKatre1995} give the
+following exact values (all other $N_{ij}$ follow from $N_{ij}=N_{ji}$ and
+the symmetries listed after the table):
+\begin{align*}
+36(N_{00},N_{01},N_{02},N_{03},N_{04},N_{05})
+&=\begin{cases}
+(p-17-20a,\; p-5+4a+18b,\; p-5+4a+6b,\; p-5+4a,\; p-5+4a-6b,\; p-5+4a-18b), & m=0,\\
+(p-17-8a+6b,\; p-5+4a+12b,\; p-5+4a-6b,\; p-5+4a-6b,\; p-5-8a,\; p-5+4a-6b), & m=1,\\
+(p-17-8a-6b,\; p-5+4a+6b,\; p-5-8a,\; p-5+4a+6b,\; p-5+4a+6b,\; p-5+4a-12b), & m=2,
+\end{cases}\\[1ex]
+36N_{12}=36N_{15}
+&=\begin{cases}
+p+1-2a, & m=0,\\
+p+1-2a-6b, & m=1,\\
+p+1-2a+6b, & m=2,
+\end{cases}\qquad
+36N_{13}=\begin{cases}
+p+1-2a, & m=0,\\
+p+1-2a-6b, & m=1,\\
+p+1-2a-12b, & m=2,
+\end{cases}\\
+36N_{14}&=\begin{cases}
+p+1-2a, & m=0,\\
+p+1-2a+12b, & m=1,\\
+p+1-2a+6b, & m=2,
+\end{cases}\qquad
+36N_{24}=\begin{cases}
+p+1-2a, & m=0,\\
+p+1+10a+6b, & m=1,\\
+p+1+10a-6b, & m=2,
+\end{cases}
+\end{align*}
+together with $36N_{11}=36N_{05}$, $36N_{22}=36N_{04}$,
+$36N_{33}=36N_{03}$, $36N_{44}=36N_{02}$, $36N_{55}=36N_{01}$,
+$36N_{12}=36N_{45}$, $36N_{13}=36N_{25}=36N_{34}$,
+$36N_{14}=36N_{23}=36N_{35}$ and symmetry.
+
+Let $c_2 := \operatorname{ind}_g(2)$ and $c_3 := \operatorname{ind}_g(3)$
+in $\mathbb{Z}/6\mathbb{Z}$. Then $c_2$ is determined by $m$ and the parity
+of $\operatorname{ind}_g(2)$ (the latter is fixed by $p \bmod 8$), while
+$(3/p)=1$ (as $p \equiv 1 \pmod{12}$) forces $c_3$ to be even, hence
+$c_3 \in \{0,2,4\}$. In the class algebra of
+$\mathbb{F}_3[G]$ the cycle-index identity reads
+\[
+  6R_{3,A}(n) = f_A^3(n) + 3f_A(n)f_A(2n) + 2f_A(3n),
+\]
+where $f_A$ is supported on $A=C_0$, $f_A(2\,\cdot\,)$ on
+$C_{c_2}$ and $f_A(3\,\cdot\,)$ on $C_{c_3}$. Since each numerator
+$36N_{ij}$ is linear in $p,a,b$ and $p=a^2+3b^2$, the condition
+$R_{3,A}\equiv 1\pmod 3$ depends only on the residues of $(a,b)$ modulo
+$648=36\cdot 18$. Evaluating the class convolution modulo $18$ over all
+$108\cdot 324 = 34\,992$ pairs
+\[
+  a \bmod 648,\quad a\equiv 1 \pmod 6,\qquad
+  b \bmod 648,\quad b\equiv 0 \pmod 2,
+\]
+and over the three possible even $c_3$, yields $R_{3,A}\equiv 1\pmod3$
+precisely on the six residue classes modulo $108$ stated above (in all
+cases the admissible even $c_3$ give the same answer); this exact finite
+computation is certified in \texttt{[H3-9]}.
+
+It remains to see that infinitely many primes fall into these classes. Let
+$K = \mathbb{Q}(\sqrt{-3}) = \mathbb{Q}(\omega)$ with
+$\mathcal{O}_K = \mathbb{Z}[\omega]$. The element
+$\rho = 91 + 4\sqrt{-3} \in \mathbb{Z}[\sqrt{-3}] \subset \mathcal{O}_K$
+has norm $N(\rho) = 8329$, which is coprime to $108$. By Chebotarev's
+density theorem for the ray class field of $K$ modulo $(108)$, the ray
+class of $\rho$ contains infinitely many prime elements $\pi$ of
+$\mathcal{O}_K$; ordering prime ideals by norm, the degree-two prime ideals
+(norms $q^2$) have density zero, so infinitely many have rational prime
+norm $p$. Multiplying $\pi$ by a unit and using that $108$ is even, the
+congruence class of $\rho$ selects a unique associate of the form
+$\pi' = a' + b'\sqrt{-3}$ with $a' \equiv 1\pmod 3$ and $b'$ even;
+moreover $N(\pi') \equiv N(\rho) \equiv 13 \pmod{108}$ gives $p \equiv
+13\pmod{12}$ automatically. Then $(a',b')\equiv (91,4)\pmod{108}$, and
+similarly each of the other five classes is a nonempty ray class modulo
+$108$; hence all six classes contain infinitely many prime norms. This
+proves the theorem.
+\end{proof}
+
 \begin{theorem}[Phase-Sensitive Collision Decomposition, Atomic Phase-Locking Defect Floor, and Exact $D_{f_A}$-Overlap Identity]
 \label{thm:p12_phase_defect_lock}
 All identities, rational coefficient evaluations, and $60$-dps interval
@@ -10471,6 +10585,16 @@ Duke Math. J. \textbf{113} (2002), no.~3, 399--419.
 G.~Szeg\H{o},
 \emph{Orthogonal Polynomials},
 4th ed., Amer. Math. Soc. Colloq. Publ. \textbf{23}, Providence, RI, 1975.
+
+\bibitem{LehmerLehmer1984}
+D.~H.~Lehmer and E.~Lehmer,
+\emph{The sextic period polynomial},
+Pacific J. Math. \textbf{111} (1984), no.~2, 341--355.
+
+\bibitem{AcharyaKatre1995}
+V.~V.~Acharya and S.~A.~Katre,
+\emph{Cyclotomic numbers of order $2\ell$, $\ell$ an odd prime},
+Acta Arith. \textbf{69} (1995), no.~1, 51--74.
 
 \end{thebibliography}
 
