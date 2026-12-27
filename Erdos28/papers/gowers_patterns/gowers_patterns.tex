@@ -7,6 +7,9 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 \newcommand{\T}{\mathbb T}
 \newcommand{\N}{\mathbb N_0}
 \newcommand{\E}{\mathbb E}
@@ -760,6 +763,114 @@ the analytic limits. The second assertion of Theorem~\ref{main}
 uses the independent degree-fourteen certificate for \eqref{WV}.
 No assertion about arbitrary lengths of progressions follows
 from the size of the sets $\cI_q$.
+
+\section{All-Order $U^s$ Indistinguishability, Exact Cap-$9$ Difference Pinch, and Hard-Cap-$9$ Barriers}\label{sec:gp_us_cap9_barriers}
+
+In this section we complete the pattern-theoretic and barrier analysis of the cap-$9$ regime ($r_A(n) \le 9$ eventually in $\mathbb{N}$). First, combining the all-step nilsequence exclusion of \texttt{all\_order\_spectral} (Section~10) with the Green--Tao $U^s$ arithmetic regularity lemma via a denominator-free nilfactor product cancellation, we upgrade $U^3$-indistinguishability ($4$-APs) to \emph{every} Gowers norm $U^s$ ($s \ge 2$) and $k$-term arithmetic progressions of arbitrary length $k \ge 3$. Second, exploiting the exact pairwise disjointness of odd-sum representations in order $h=2$, we establish the exact rational cap-$9$ polytope and bilateral difference-variance pinch under $c = 2187/2000$, together with exact Binomial thinning and Rademacher diagonality identities. Third, we prove that hard-cap-$9$ multi-point, $k$-AP, and bipartition criteria cannot close $\limsup r_A \ge 10$ on their own: we construct hard-cap-$9$ Desarguesian barriers ($r_{\mathrm{DTP}}, r_{\mathrm{M\text{-}DTP}} \in \{2,8\}$), an explicit real complete prime-modulus basis $A_{199} \subset \mathbb{Z}/199\mathbb{Z}$ ($1 \le r_A \le 9$, $\operatorname{Var}/\mu = 6631/5970 > 2187/2000$) exhibiting all $16$ words in $\{2,8\}^4$, an infinite real hard-cap-$8$ Bose family $A_q = S_q \bmod (q^2-1)/4$, and a universal $L^p$--H\"older $T^{1/2}$ scale barrier. All rational identities, exhaustive sign checks, finite witnesses, and $50$-dps interval bounds are certified without \texttt{float64} in \texttt{verify\_frente3\_cap9\_us\_barriers.py} (\texttt{[AST]}, \texttt{[C9-1]--[C9-6]}).
+
+\begin{theorem}[All-Order $U^s$ Indistinguishability and Arbitrary-$k$ Progressions]\label{thm:gp_us_all_order_kaps}
+Let $A \subset \mathbb{N}$ be an asymptotic $2$-basis satisfying $r_A(n) \le 9$ for all $n \ge n_0$, and write $R(m) := r_A(2m+1) \in V := \{2,4,6,8\}$.
+\begin{enumerate}
+\item[(a)] \textbf{Unconditional $U^s$ upgrade for all $s \ge 2$:} For every integer $s \ge 2$, there exist distinct levels $u < v$ in $V$, a constant $\delta_s = \delta_s(A) > 0$, and an infinite sequence of scales $T \to \infty$ carrying equal-size subsets $X \subset \{m < T : R(m)=u\}$ and $Y \subset \{m < T : R(m)=v\}$ with $|X| = |Y| \ge \delta_s T$ and
+\[
+\|\mathbf{1}_X - \mathbf{1}_Y\|_{U^s([T])} \;=\; o_{s,T\to\infty}(1).
+\]
+Consequently, for every $k \ge 3$ and every finite-complexity linear system $\Psi = (\psi_1,\dots,\psi_k)$ of Cauchy--Schwarz complexity at most $s-1$ (in particular, $k$-term arithmetic progressions for $s = k-1$), \emph{all $2^k$ words $w \in \{u,v\}^k$} occur simultaneously in $\gg_{k,\Psi,A} T^d$ configurations. (The same statement holds for any order $h \ge 2$ and any finite cap $r_{h,A} \le K$.)
+\item[(b)] \textbf{Sharp pair selection:} For $s = 2$ (periodic factors mod $Q$), the coset-diagonal lower bound $\mathbb{E}[\operatorname{Var}(r_A \mid n \equiv k \bmod Q)] \ge \mu$ forces $\sqrt{v} - \sqrt{u} \ge 1$, i.e., $\{u,v\} \in \{\{2,6\},\{2,8\}\}$. Whenever the conditional variance on the $(s-1)$-step nilfactor $\mathcal{B}_s$ satisfies $\mathbb{E}[\operatorname{Var}(R \mid \mathcal{B}_s)] \ge c\,\mathbb{E}[R]$ with $c > 8 - 4\sqrt{3}$ (in particular $c = 2187/2000$), the winning pair is uniquely forced to be $\{u,v\} = \{2,8\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $s \ge 2$, $\varepsilon > 0$, and a rapid growth function $\mathcal{F}$. Applying the simultaneous Green--Tao $U^s$ arithmetic regularity lemma to the four level indicators $f_v := \mathbf{1}_{\{R=v\}}$ ($v \in V$) on $[T]$ yields $M \le M_0(\varepsilon, \mathcal{F}, s)$ and decompositions $f_v = f_{v,\mathrm{str}} + f_{v,\mathrm{sml}} + f_{v,\mathrm{unf}}$, where $f_{v,\mathrm{str}}(m) = F_v(g(m)\Gamma) \in [0,1]$ are Lipschitz-$(M)$ $(s-1)$-step nilsequences on a nilmanifold $G/\Gamma$ of complexity $\le M$ satisfying $\sum_{v\in V} f_{v,\mathrm{str}} \equiv 1$, $\|f_{v,\mathrm{sml}}\|_{L^2} \le \varepsilon$, and $\|f_{v,\mathrm{unf}}\|_{U^s} \le 1/\mathcal{F}(M)$.
+
+Set $R_{\mathrm{str}} := \sum_{v \in V} v f_{v,\mathrm{str}}$. By the all-step nilsequence exclusion (\texttt{all\_order\_spectral}, Section~10), there exists $\eta_0 = \eta_0(A, s) > 0$ independent of $(M, \varepsilon)$ such that $\|R - R_{\mathrm{str}}\|_{L^2([T])}^2 \ge \eta_0$ along a subsequence $T \to \infty$. Choosing $\mathcal{F}(M)$ large enough that $\|R_{\mathrm{unf}}\|_{U^s} \|R_{\mathrm{str}}\|_{(U^s)^*} \le \varepsilon$, expanding $\|R - R_{\mathrm{str}}\|_{L^2}^2$ yields
+\[
+\eta_0 \;\le\; \|R - R_{\mathrm{str}}\|_{L^2}^2
+= \mathbb{E}_m\!\left[\sum_{u < v \in V} (v - u)^2 f_{u,\mathrm{str}}(m) f_{v,\mathrm{str}}(m)\right] + O(\varepsilon)
+\;\le\; 216 \max_{u < v \in V} \mathbb{E}_m\!\left[f_{u,\mathrm{str}}(m) f_{v,\mathrm{str}}(m)\right] + O(\varepsilon)
+\]
+(verified over the simplex in \texttt{[C9-2]}). Hence for $\varepsilon$ small enough there exists a pair $u < v \in V$ with $\mathbb{E}[f_{u,\mathrm{str}} f_{v,\mathrm{str}}] \ge \delta_0 := \eta_0/250 > 0$.
+
+Now define the denominator-free weighted indicators
+\[
+\phi_u(m) := f_{v,\mathrm{str}}(m)\, f_u(m) \in [0, f_u(m)],
+\qquad
+\phi_v(m) := f_{u,\mathrm{str}}(m)\, f_v(m) \in [0, f_v(m)].
+\]
+The structured $(s-1)$-step nilsequence parts cancel \emph{identically}:
+\[
+\phi_u - \phi_v
+= \bigl(f_{v,\mathrm{str}} f_{u,\mathrm{sml}} - f_{u,\mathrm{str}} f_{v,\mathrm{sml}}\bigr)
++ \bigl(f_{v,\mathrm{str}} f_{u,\mathrm{unf}} - f_{u,\mathrm{str}} f_{v,\mathrm{unf}}\bigr).
+\]
+For the small part, $\|f_{v,\mathrm{str}} f_{u,\mathrm{sml}}\|_{U^s} \le \|f_{u,\mathrm{sml}}\|_{L^2}^{2^{-s}} \le \varepsilon^{2^{-s}}$. For the uniform part, by the Green--Tao--Ziegler inverse theorem for $U^s$, any correlation of $f_{v,\mathrm{str}} f_{u,\mathrm{unf}}$ with an $(s-1)$-step nilsequence $\Psi$ produces correlation of $f_{u,\mathrm{unf}}$ with the product $(s-1)$-step nilsequence $f_{v,\mathrm{str}} \Psi$, so choosing $\mathcal{F}(M)$ sufficiently rapid forces $\|f_{v,\mathrm{str}} f_{u,\mathrm{unf}}\|_{U^s} \le \varepsilon$. Moreover, $\mathbb{E}[\phi_u] = \mathbb{E}[f_{v,\mathrm{str}} f_{u,\mathrm{str}}] + O(\varepsilon) \ge \delta_0/2$ and $|\mathbb{E}[\phi_u] - \mathbb{E}[\phi_v]| = O(\varepsilon)$. Independent randomized rounding of $\phi_u, \phi_v$ to indicators $\mathbf{1}_X \le f_u$ and $\mathbf{1}_Y \le f_v$ (trimming $O(\varepsilon T)$ points to equalize cardinalities) preserves the $U^s$ norm up to $o(1)$ and yields (a), with the $k$-AP / linear-system count following from Szemer\'edi's theorem on $X$ and the generalized von Neumann theorem.
+
+For (b), on each residue class $k \bmod Q$, splitting $S_k(z) = \sum_{i+j \equiv k \bmod Q} f_{A_i}(z) f_{A_j}(z)$ has Parseval diagonal $\sum_{i+j \equiv k} (1 + \mathbf{1}_{i\neq j}) f_{A_i}(r^2) f_{A_j}(r^2) \ge \mu_k/(1-r^2)$ (\texttt{[C9-6]}), giving conditional variance $\ge \mu_k$ and hence $\max(\sqrt{v}-\sqrt{u})^2 \ge 1$. Finally, $\max_{R\in\{2,4,6\}}\operatorname{Var}(R)/\mu = 8 - 4\sqrt{3} < 1{,}07180 < 2187/2000$ and $\max_{R\in\{4,6,8\}}\operatorname{Var}(R)/\mu = 12 - 8\sqrt{2} < 0{,}68630 < 2187/2000$ (\texttt{[C9-1]}), forcing both $2$ and $8$ to carry positive conditional mass on a dense family of atoms whenever $\mathbb{E}[\operatorname{Var}(R \mid \mathcal{B}_s)] \ge c\,\mathbb{E}[R]$.
+\end{proof}
+
+\begin{theorem}[Exact Cap-$9$ Difference Pinch, Rational Polytope, and Disjoint-Pair Thinning/Rademacher Laws]\label{thm:gp_cap9_difference_pinch_rademacher}
+Let $A \subset \mathbb{N}$ satisfy $r_A(2m+1) \in \{2,4,6,8\}$ for $m \ge m_0$, with Abel mean $\mu = \mu(r^2)$ and level frequencies $(p_2, p_4, p_6, p_8)$ on odd integers.
+\begin{enumerate}
+\item[(a)] \textbf{Bilateral difference pinch and exact rational polytope (\texttt{[C9-1]}):} Along any radius subsequence satisfying $\operatorname{Var}(r_A)/\mu \ge c := 2187/2000$ (from \texttt{weighted\_variance}), the Abel difference-sum excess is pinched bilaterally by
+\[
+\frac{187}{2000}\,\mu
+\;\le\; 2(1 - r^2)\sum_{d=1}^\infty r_{A-A}(d; r)^2 - \mu^2
+\;=\; \mu - (\mu - 4)^2 - 8(p_4 + p_6)
+\;\le\; \mu,
+\]
+with exact rational extremes over $\mathbb{Q}$:
+\[
+p_2 \ge \frac{36\,193\,031}{192\,000\,000} \approx 0{,}188505,
+\qquad
+p_8 \ge \frac{1\,201\,031}{192\,000\,000} \approx 0{,}006255,
+\qquad
+p_4 + p_6 \le \frac{61\,302\,969}{128\,000\,000} \approx 0{,}478929,
+\]
+and $\mu \in [2{,}495845,\; 6{,}410655]$ (the exact roots of $\mu^2 - \frac{17813}{2000}\mu + 16 = 0$).
+\item[(b)] \textbf{Exact Binomial thinning and Rademacher diagonality (\texttt{[C9-2]}):} Because the $R(n) = r_A(n)/2$ unordered pairs $\{a_j, b_j\} \subset A$ summing to any odd $n$ are pairwise disjoint without exception:
+\begin{itemize}
+\item Under independent $q$-thinning $X \subseteq A$ ($p := q^2$), $R_X(n) \sim \mathrm{Bin}(R(n), p)$ identically on every odd $n$, yielding $\mathbb{E}_X[\operatorname{Var}(r_X)]/\mathbb{E}_X[\mu_X] = 2 - p\bigl(2 - \operatorname{Var}(r_A)/\mu_A\bigr)$.
+\item For i.i.d.\ Rademacher signs $\sigma : A \to \{\pm 1\}$ with $f_\sigma(z) = \sum_{a\in A}\sigma_a z^a$ and $r_\sigma(n) = [z^n] f_\sigma(z)^2$, every pair of odd integers $(n,m)$ satisfies exact diagonality $\mathbb{E}_\sigma[r_\sigma(n) r_\sigma(m)] = 2 r_A(n)\delta_{n,m}$ and exact fourth moment $\mathbb{E}_\sigma[r_\sigma(n)^4] = 12 r_A(n)^2 - 16 r_A(n)$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) From Parseval on $|z|=r$, $M_2(r^2) = (1-r^2)\sum_{d\in\mathbb{Z}} r_{A-A}(d;r)^2 = \mu(r^2) + 2(1-r^2)\sum_{d\ge 1} r_{A-A}(d;r)^2$, while $(R-2)(8-R) = 8\mathbf{1}_{\{R\in\{4,6\}\}}$ gives $\operatorname{Var}(R) - \mu = \mu - (\mu-4)^2 - 8(p_4+p_6)$. On $\{2,4,6,8\}$, the pointwise inequalities $R^2 \le 12R - 32 + 12\mathbf{1}_{\{R=2\}}$ (equality iff $p_6=0$) and $R^2 \le 8R - 12 + 12\mathbf{1}_{\{R=8\}}$ (equality iff $p_4=0$) yield $12 p_2 \ge (\mu - (6-c/2))^2 + 32 - (6-c/2)^2$ and $12 p_8 \ge (\mu - (4-c/2))^2 + 12 - (4-c/2)^2$, whose exact rational minima are achieved on $\{2,4,8\}$ and $\{2,6,8\}$ respectively (\texttt{[C9-1]}).
+(b) For odd $n$, $r_\sigma(n) = 2\sum_{j=1}^{R(n)} \eta_j$ with $\eta_j = \sigma_{a_j}\sigma_{b_j}$ strictly i.i.d.\ Rademacher because the pairs $\{a_j,b_j\}$ are disjoint; for odd $n \neq m$, no pair $\{a,b\}$ with $a+b=n$ can coincide with $\{c,d\}$ with $c+d=m$, forcing $\mathbb{E}_\sigma[r_\sigma(n) r_\sigma(m)] = 0$, while $\mathbb{E}[(\sum_{j=1}^R \eta_j)^4] = 3R^2 - 2R$ gives $\mathbb{E}_\sigma[r_\sigma(n)^4] = 16(3R^2 - 2R) = 12 r_A(n)^2 - 16 r_A(n)$ (\texttt{[C9-2]}).
+\end{proof}
+
+\begin{theorem}[Hard-Cap-$9$ Structural and Real $\{0,1\}$ Cyclic Barriers]\label{thm:gp_hard_cap9_dtp_and_real_barriers}
+Beyond the unbounded-peak marginal moment barriers of \texttt{subpoisson\_barrier}, \texttt{prefix\_barrier}, and \texttt{finite\_moments}, the cap-$9$ multi-point, $k$-AP, and bipartition criteria face three explicit hard-bounded barriers:
+\begin{enumerate}
+\item[(a)] \textbf{Hard-cap-$9$ Desarguesian barriers $r_{\mathrm{DTP}}, r_{\mathrm{M\text{-}DTP}}$ (\texttt{[C9-5]}):} Setting $r := 4 + 2g$ for the Desarguesian trace-partition functions $g_{\mathrm{DTP}}$ on $\mathbb{F}_3^{2r-1+s}$ and $g_{\mathrm{M\text{-}DTP}}$ on $\mathbb{F}_q^{2r-1+s}$ ($q$ large prime, zero $3$-torsion) from \texttt{paper12} produces functions satisfying $r(x) \in \{2,8\}$ identically (hard cap $\le 8 < 9$, zero holes), $\mu = 4$, $\operatorname{Var}(r)/\mu = 2 > 1{,}0935$, uniform Gabor delocalization $O(e^{-h}M)$, annihilation of all rational dilations $\frac{a}{b}\xi$ (in $r_{\mathrm{M\text{-}DTP}}$), $\|r-4\|_{U^s} \to 0$ for every $s \ge 2$, and therefore \emph{all $2^k$ words in $\{2,8\}^k$} occurring at full random density $(2/3)^{\#_2(w)}(1/3)^{\#_8(w)} N^2 (1+o(1))$ for every $k \ge 3$. For $(q,r,s)=(3,2,3)$ ($N=729$), exact integer verification confirms $\{2:486,\, 8:243\}$, $\operatorname{Var}/\mu = 2$, all $8/8$ $3$-AP words ($\min = 23\,814$), and all $16/16$ $4$-point cube words in $\{2,8\}^4$ ($\min = 903$).
+\item[(b)] \textbf{Real complete hard-cap-$9$ prime-modulus witness $A_{199} \subset \mathbb{Z}/199\mathbb{Z}$ (\texttt{[C9-3]}):} Above the cap-$7$ witness ceiling $m = 185$, the explicit $30$-element subset
+\[
+A_{199} = \{13, 25, 34, 39, 42, 44, 50, 53, 55, 58, 62, 70, 88, 97, 108, 126, 138, 139, 141, 145, 151, 159, 160, 161, 163, 177, 184, 185, 191, 195\}
+\]
+in $\mathbb{Z}/199\mathbb{Z}$ satisfies $1 \le r_{A_{199}}(n) \le 9$ everywhere (zero holes), $\operatorname{Var}(r_{A_{199}})/\mu = \frac{6631}{5970} \approx 1{,}11072 > 2187/2000$ (strictly beating the \texttt{weighted\_variance} threshold), all $16/16$ $4$-AP words in $\{2,8\}^4$ strictly positive ($\min = 10$, with $(8,8,8,8)$ occurring $10$ times and $(2,8,8,2)$ occurring $34$ times), and balanced bipartition separation $\#\{n : r_X(n) \neq r_Y(n)\} \ge 103/199 > 1/2$.
+\item[(c)] \textbf{Infinite real hard-cap-$8$ Bose projection family (\texttt{[C9-4]}):} For every odd prime power $q \ge 5$, projecting a Bose affine Sidon set $S_q \subset \mathbb{Z}/(q^2-1)\mathbb{Z}$ ($|S_q| = q$) modulo $m_q := (q^2-1)/4$ produces an infinite family of genuine $\{0,1\}$-sets $A_q \subset \mathbb{Z}/m_q\mathbb{Z}$ obeying the hard cap $r_{A_q}(n) \le 8 < 9$ everywhere (with only $\sim 1/16$ holes) and exhibiting all $16/16$ $4$-AP words in $\{2,8\}^4$ at full random density (certified at $q=53$, $m=702$: $\min = 8$, $(8,8,8,8) = 8$, $(2,8,8,2) = 58$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[$L^p$--H\"older Scale-$T^{1/2}$ Barrier for Flat-Spectrum Correlations]\label{prop:gp_lp_holder_scale_barrier}
+Let $A \subset [0, T)$ have $|A| \asymp \sqrt{T}$ and $M_2 = \frac{1}{T}\sum_n r_A(n)^2 = O(1)$, and let $\psi : [0, T) \to \mathbb{C}$ have $\|\psi\|_{L^2([T])} = 1$. For every conjugate exponent pair $(p,q)$ with $1 \le p \le 2$ and $\frac{1}{p} + \frac{1}{q} = 1$, H\"older interpolation between $L^2$ and $L^4$ on $\widehat{\mathbf{1}_A}$ gives
+\[
+\left(\int_0^1 |\widehat{\mathbf{1}_A}(\theta)|^{2p}\, d\theta\right)^{1/p} \;\le\; C\,\sqrt{T},
+\qquad
+\frac{1}{T}\left|\sum_{n < T} r_A(n)\psi(n)\right|
+\;\le\; C\,\left(\frac{\|\widehat{\psi}\|_{L^\infty(\mathbb{T})}}{\sqrt{T}}\right)^{1 - 2/q}
+\]
+(\texttt{[C9-6]}). Because Parseval enforces $\|\widehat{\psi}\|_{L^\infty(\mathbb{T})} \ge \sqrt{T}\,\|\psi\|_{L^2([T])} = \sqrt{T}$, no pure $L^p$--H\"older estimate on $\widehat{\mathbf{1}_A}$ can force $\frac{1}{T}\sum_{n<T} r_A(n)\psi(n) = o(1)$ for flat-spectrum phases (such as quadratic phases $e(\alpha n^2)$ or higher-step nilcharacters).
+\end{proposition}
+
+\begin{proof}
+Writing $2p = 2(1-\theta) + 4\theta$ with $\theta = p-1 \in [0,1]$, H\"older gives $\int |\widehat{\mathbf{1}_A}|^{2p} \le (\int |\widehat{\mathbf{1}_A}|^2)^{1-\theta}(\int |\widehat{\mathbf{1}_A}|^4)^\theta \ll T^{(1-\theta)/2 + \theta} = T^{p/2}$, so the $1/p$-th power has exponent $1/2$ identically for all $p \in [1,2]$. Meanwhile $(\int |\widehat{\psi}|^q)^{1/q} \le \|\widehat{\psi}\|_\infty^{1-2/q} (\int |\widehat{\psi}|^2)^{1/q} = \|\widehat{\psi}\|_\infty^{1-2/q} T^{1/q}$. Multiplying by $T^{-1} \cdot T^{1/2}$ gives $T^{-1/2 + 1/q}\|\widehat{\psi}\|_\infty^{1-2/q} = (\|\widehat{\psi}\|_\infty / \sqrt{T})^{1-2/q}$.
+\end{proof}
+
+\begin{remark}[Unified Irreducible Closure of Cap-$9$ ($h=2$) and Cap-$4$ ($h \ge 3$)]\label{rem:gp_unified_cap9_closure}
+Theorems~\ref{thm:gp_us_all_order_kaps}--\ref{thm:gp_hard_cap9_dtp_and_real_barriers} and Proposition~\ref{prop:gp_lp_holder_scale_barrier} close the cap-$9$ program on both sides: every bounded-degree variance/moment attack (including sums--differences PSD) is capped strictly below $2$ by \texttt{subpoisson\_barrier}/\texttt{finite\_moments}, while every pure multi-point, $k$-AP, $U^s$-uniformity, and randomized-bipartition criterion is simultaneously satisfied by hard-cap-$9$ barriers. Breaking $\limsup r_A \ge 10$ in $h=2$ thus collapses to the exact same irreducible rank--phase rigidity mechanism isolated for $R_{h,A} \le 4$ in $h \ge 3$: coupling the sparse binary rank-$\sqrt{T}$ structure of $\mathbf{1}_A \in \{0,1\}$ globally with zero-hole analyticity in $\mathbb{D}$ and the hard $L^\infty$ cap $r_A \le 9$ without discarding Fourier phases.
+\end{remark}
 
 \begin{thebibliography}{2}
 \raggedright
