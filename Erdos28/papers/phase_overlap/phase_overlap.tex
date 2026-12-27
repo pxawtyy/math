@@ -1,0 +1,446 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,75,94}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title[Short differences and arbitrary phases]{Short differences and arbitrary phase weights in the Erd\H{o}s--Tur\'an problem}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+Suppose an additive basis of order two has counting function
+$O(\sqrt N)$ and its Abel variance divided by its Abel
+mean has upper limit at most two. This includes the eventual ceiling
+nine. We prove linear Fourier spread for the cross sum of any two
+independently chosen unimodular weightings of the basis, uniformly
+on all long prefixes. Under a pointwise bound on the counts, every two-coloring has
+linearly many indices where the two monochromatic counts differ. A balanced
+coloring also has linear spread of its bichromatic counts. The main
+input is a strict bound on short differences at one of six scales,
+proved by a three-vector Gram inequality with mixed radial parameters.
+\end{abstract}
+\maketitle
+
+\section{The variance criterion}
+Let $A\subseteq\N$ be an asymptotic basis of order two with
+$|A\cap[0,N)|=O_A(\sqrt N)$ and ordered representation function
+$r(n)=\#\{(a,b)\in A^2:a+b=n\}$. Write $\e(x)=\exp(2\pi\mathrm i x)$ and use
+probability Haar measure on $\T=\mathbb R/\Z$. Define
+\[
+ \mu(t)=2t\sum_{n\ge0}r(n)e^{-2tn},\qquad
+ M(t)=2t\sum_{n\ge0}r(n)^2 e^{-2tn}.
+\]
+Our assumption is
+\begin{equation}\label{criterion}
+   \limsup_{t\downarrow0}\frac{M(t)-\mu(t)^2}{\mu(t)}\le2.
+\end{equation}
+By partial summation the counting hypothesis gives $\mu(t)=O_A(1)$.
+Fix an integer $K$ with $\mu(t)\le K+o(1)$ as $t\downarrow0$.
+Then \eqref{criterion} gives $M(t)=O_A(1)$. Hence $1-e^{-2t}$
+may replace $2t$ in the criterion. In particular
+\begin{equation}\label{energy}
+ \sum_{n<L}r(n)^2\ll_A L\qquad(L\ge1)
+\end{equation}
+by taking $t=1/L$. Also $\mu(t)\ge2-o(1)$ since the diagonal
+$\{2a:a\in A\}$ is negligible. If $r(n)\le9$ eventually, the counting
+hypothesis follows by counting pairs, and only $2,4,6,8$ occur off this diagonal
+and finitely many initial exceptions. Thus
+\begin{equation}\label{ceiling}
+ M(t)\le10\mu(t)-16+o(1)
+      =\mu(t)^2+2\mu(t)-(\mu(t)-4)^2+o(1),
+\end{equation}
+which implies \eqref{criterion}.
+
+For any functions $f,g:A\to\mathbb C$ with $|f|,|g|\le1$ put
+\[
+ b_{f,g}(n)=\sum_{a+b=n} f(a)g(b),\qquad
+ P_{f,g,T}(x)=\sum_{0\le n<T} b_{f,g}(n)\e(nx).
+\]
+All summands in representation counts lie in $A$ unless specified.
+The weights may vary with $T$.
+
+\begin{theorem}\label{main}
+There are constants $\delta,c>0$ depending only on $A$ such that the
+following holds for all sufficiently large integers $T$. Either of the
+following hypotheses suffices:
+\begin{enumerate}
+\item $|f(a)|=|g(a)|=1$ for all $a<T$ in $A$.
+\item $|f(a)|^2+|g(a)|^2=1$ for all $a<T$ in $A$ and
+\begin{equation}\label{balance}
+  \sup_{0\le y\le T}\left|
+  \sum_{\substack{a\in A\\a<y}}\left(|f(a)|^2-|g(a)|^2\right)
+  \right|\le\delta\sqrt T .
+\end{equation}
+\end{enumerate}
+For either probability Haar measure or the uniform probability
+measure on $\{k/T:0\le k<T\}$, one has
+\begin{equation}\label{spread}
+  \boxed{\displaystyle \|P_{f,g,T}\|_1\ge c\sqrt T.}
+\end{equation}
+In particular, a set of probability at least $c'$ has
+$c'\sqrt T\le |P_{f,g,T}|\le (c')^{-1}\sqrt T$ with $c'>0$
+depending only on $A$.
+\end{theorem}
+
+\begin{corollary}\label{color}
+Assume additionally $r(n)\le K_0$ for all $n$. For \emph{every}
+partition $A=X\sqcup Y$ and all sufficiently large $T$,
+write $d(n)=r_X(n)-r_Y(n)$ for the difference of ordered self-sums.
+There is $c_A>0$ independent of the partition such that
+\begin{align}
+ \#\{n<T:d(n)\ne0\}&\ge c_AT,\label{count}\\
+ \#\{0\le n<T-h:d(n+h)\ne d(n)\}&\ge c_AT
+      \qquad(1\le h\le c_AT).\label{shifts}
+\end{align}
+If the two color counts in every prefix below $T$ differ by at most
+$\delta\sqrt T$, the same assertions hold for $r_{X,Y}$.
+In particular the latter applies when consecutive pairs of elements
+of $A$ in increasing order receive opposite colors, with an arbitrary
+orientation for each pair.
+\end{corollary}
+\begin{proof}
+For $d$ take $f=1$, $g=\mathbf1_X-\mathbf1_Y$. Mixed pairs cancel.
+For $r_{X,Y}$ take $f=\mathbf1_X$, $g=\mathbf1_Y$.
+Parseval and the global bound $K_0$ give \eqref{count} from \eqref{spread}.
+For \eqref{shifts}, put $\rho=c'$ in Theorem~\ref{main}.
+At most $\rho T/4+\gcd(h,T)$ grid indices satisfy
+$\operatorname{dist}(kh/T,\Z)<\rho/8$. When $h\le\rho T/4$
+at least $\rho T/2$ large coefficients therefore retain a factor
+$|1-\e(kh/T)|\ge\rho/2$. The sum of squared cyclic changes is
+at least $\rho^5T/8$. Discard the $h$ wraparound terms at cost at
+most $4K_0^2h$ and decrease $c_A$ as needed.
+\end{proof}
+
+In particular, for any asymptotic basis, finding colorings along
+$T_i\to\infty$ with $r_X=r_Y$ outside $o(T_i)$ indices implies
+$\limsup r(n)\ge10$. If the counts are bounded, it also forces the
+upper limit in \eqref{criterion} to be strictly greater than two.
+No balance condition enters this implication.
+
+\section{Short differences at six scales}
+
+For real $N>0$ and fixed $s>0$ write $\mu_s=\mu(s/N)$ and
+$M_s=M(s/N)$. Let $F(z)=\sum_{a\in A}z^a$ and define
+\[
+ U_s(x)=\sqrt{2s/N}\,|F(e^{-s/N}\e(x))|^2,\qquad
+ C_s(k)=\widehat U_s(k)=\sqrt{2s/N}
+       \sum_{a-b=k}e^{-s(a+b)/N}.
+\]
+Thus $C_s(0)=\sqrt{\mu_s}$, $C_s(k)\ge0$ and
+$\sum_k C_s(k)^2=M_s$.
+
+\begin{theorem}\label{cap}
+Let $L=16K$, $S=\{1,L^2,L^4\}$ and
+$\mathcal S=\{(s+t)/2:s,t\in S\}$, a set of six numbers.
+There exist $\epsilon,\eta>0$ such that for every sufficiently large $N$
+at least one $s\in\mathcal S$ satisfies
+\begin{equation}\label{short}
+ \boxed{\displaystyle
+     \sum_{0<|k|\le\epsilon N} C_s(k)^2\le (1-\eta)\mu_s .}
+\end{equation}
+Under the eventual ceiling nine one may instead use
+$S=\{1,64,4096\}$ and $\eta=2^{-50000}$.
+\end{theorem}
+
+\subsection*{An exact identity at different radii}
+For a power series $G$ with bounded complex coefficients let
+$W_s(x)=\sqrt{2s/N}|G(e^{-s/N}\e(x))|^2$.
+For $s,t>0$ and $\tau=(s+t)/2$,
+\begin{equation}\label{gram}
+ \langle W_s,W_t\rangle
+  =\frac{2\sqrt{st}}{s+t}
+   \sum_{k\in\Z}\cosh((s-t)k/N)\,|\widehat W_\tau(k)|^2 .
+\end{equation}
+To see this, expand over $a+b=c+d$, with coefficient
+$g_a g_b\overline{g_cg_d}$. The exponent before division by $N$ is
+\[
+ s(a+c)+t(b+d)=\tau(a+b+c+d)+(s-t)(a-d).
+\]
+Grouping by $k=a-d=c-b$ gives the squared modulus of the difference
+coefficient at radius $\tau$. Pairing the two signs of $k$ gives
+\eqref{gram}, since $W_\tau$ is real. All sums converge absolutely.
+
+\subsection*{Removing the contribution at the origin}
+We record the details for any sequence $N\to\infty$ and
+$\epsilon_N\to0$ of positive numbers. Choose $D=D_N\to\infty$
+so slowly that $D/N\to0$ and $D\epsilon_N\to0$. Set
+\[
+  G(z)=F(z)\frac{1-z}{1-z+D/N}.
+\]
+The multiplier has modulus at most one in the disk and the
+coefficients of $G$ are bounded (write the multiplier as one
+minus a geometric series of coefficient sum one). For each fixed $s>0$,
+\begin{align}
+ \int W_s &=\sqrt{\mu_s}+o(1),\label{same}\\
+ \sum_{|k|\le\epsilon_N N}
+      |\widehat W_s(k)-C_s(k)|^2&=o(1),\label{low}\\
+ \|W_s\|_2^2&\le M_s-\mu_s^2+o(1)\le2\mu_s+o(1).
+ \label{drop}
+\end{align}
+Indeed, the $L^2$ norm of one minus the multiplier on the circle of
+radius $e^{-s/N}$ is $O(\sqrt{D/N})$ by geometric summation.
+By Cauchy--Schwarz and boundedness of $\|U_s\|_2$,
+$\|U_s-W_s\|_1\ll_A\sqrt{D/N}$. This proves \eqref{same}
+and \eqref{low} by bounding each coefficient separately.
+
+For \eqref{drop} test $\sqrt{2s/N}\,F(e^{-s/N}\e(x))^2$ against
+$\sqrt{2s/N}/(1-e^{-s/N}\e(x))$. The inner product equals $\mu_s$,
+the test norm tends to one, and its squared norm outside
+$\operatorname{dist}(x,\Z)\le B/N$ is $O_s(1/B)$.
+Thus the integral of $U_s^2$ on this arc is at least
+$\mu_s^2-O_{A,s}(B^{-1/2})-o(1)$. For fixed $B$ the multiplier
+tends uniformly to zero there. Send $N$ and then $B$ to infinity.
+This proves \eqref{drop}. In the special case \eqref{ceiling} we retain
+the stronger estimate
+\begin{equation}\label{sharper}
+  \|W_s\|_2^2\le 2\mu_s-(\mu_s-4)^2+o(1)\le9+o(1).
+\end{equation}
+
+\subsection*{The Gram contradiction}
+\begin{proof}[Proof of Theorem~\ref{cap}]
+If the general assertion fails, take $N\to\infty$ with
+$\epsilon_N,\eta_N\downarrow0$ so that \eqref{short} fails at every
+$s\in\mathcal S$ for these parameters. The zero coefficient adds
+exactly $\mu_s$. Thus \eqref{low} and \eqref{drop} give
+\begin{equation}\label{tail}
+     \sum_{|k|>\epsilon_N N}|\widehat W_s(k)|^2=o(1)
+                    \qquad(s\in\mathcal S).
+\end{equation}
+The hyperbolic weight in \eqref{gram} does not obstruct this
+localization. For $1\le s<t$ in $S$ and any fixed $B>0$, the portion
+of its right side with $|k|>BN$ is bounded by
+\begin{equation}\label{outer}
+ 2\sqrt{2}\,e^{-B}\,\|W_{s-1/2}\|_2\,\|W_{t+1/2}\|_2 .
+\end{equation}
+In fact the midpoint is unchanged and
+$\cosh((t-s)y)\le 2e^{-y}\cosh((t-s+1)y)$ for $y\ge0$.
+Apply \eqref{gram} at the shifted parameters, whose prefactor
+is at least $1/\sqrt{2}$ times the original one.
+On $\epsilon_N N<|k|\le BN$ use \eqref{tail} with fixed $B$.
+On the remaining portion $\cosh((t-s)k/N)=1+o(1)$.
+Taking limits in this order gives
+\[
+  \langle W_s,W_t\rangle
+     \le \frac{2\sqrt{st}}{s+t}\,2\mu_{(s+t)/2}+o(1).
+\]
+Now put $Z_s=W_s/\sqrt{\mu_s}$ for $s\in S$.
+As $2-o(1)\le\mu_s\le K+o(1)$ and $t/s\ge L^2$,
+\[
+ \int Z_s=1+o(1),\qquad
+ \|Z_s\|_2^2\le2+o(1),\qquad
+ \langle Z_s,Z_t\rangle\le 2K/L+o(1)=1/8+o(1).
+\]
+This is impossible: the squared norm of $\sum_{s\in S}Z_s$
+is at least $9-o(1)$ by its mean and at most $6+6/8+o(1)$
+by the Gram matrix.
+
+\emph{Explicit version for ceiling nine.}
+Suppose instead that \eqref{short} fails at all six prescribed
+parameters along $\epsilon_N\downarrow0$ with $\eta=2^{-50000}$ fixed.
+By \eqref{sharper}, at these six parameters,
+\[
+  (\mu_s-4)^2\le\eta\mu_s+o(1),\qquad
+  \sum_{|k|>\epsilon_N N}|\widehat W_s(k)|^2
+       \le9\eta+o(1).
+\]
+In particular $3.99\le\mu_s\le4.01$ eventually. In \eqref{outer}
+take $B=8$. The resulting bound is at most $26e^{-8}+o(1)$.
+The intermediate portion is at most
+$9\eta e^{4095\cdot8}+o(1)$. Together these are less than $1/10$
+for large $N$, as checked by rational bounds in the companion script.
+Each diagonal is at most $8.1$ and each off-diagonal is at most
+$8.1\cdot2\sqrt{st}/(s+t)+1/10$. Consequently
+\[
+ \left\|\sum_{s\in S}W_s\right\|_2^2
+ \le 3(8.1)+2(8.1)\left(\frac{32}{65}+\frac{128}{4097}\right)
+       +\frac6{10}
+ < 9(3.99).
+\]
+This contradicts \eqref{same}. Only $\eta$ and the list of scales
+are explicit here. The width $\epsilon$ is obtained by compactness.
+\end{proof}
+
+\section{From a small product to excessive short-difference energy}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+It suffices to treat the second case, since in the first we can
+divide each weight by $\sqrt2$. Suppose the conclusion fails.
+Take $T_i\to\infty$ and weights $f_i,g_i$ in case two with the
+left side of \eqref{balance} equal to $o(\sqrt{T_i})$ and with one
+of the two normalized $L^1$ norms tending to zero, passing to a fixed
+model. This follows by taking both proposed constants to zero.
+Extend the weights beyond $T_i$ with $f_i=g_i=1/\sqrt2$, preserving
+the discrepancy bound. Write $P_i(z)=\sum_{a\in A} f_i(a)z^a$
+and $Q_i(z)=\sum_{a\in A} g_i(a)z^a$ for the full generating functions.
+
+\subsection*{Choosing the common scale}
+There exist $N_i\to\infty$, $N_i=o(T_i)$ such that for every
+positive rational $s$,
+\begin{equation}\label{small}
+ N_i^{-1/2}\int
+ |P_i(e^{-s/N_i}\e(x)) Q_i(e^{-s/N_i}\e(x))|\,dx\to0,
+\end{equation}
+and the discrepancy of the extended weights is $o(\sqrt{N_i})$.
+Here is the cutoff argument. For fixed $\phi\in C_c^\infty(0,1)$,
+the coefficients of $P_{f_i,g_i,T_i}$ multiplied by $\phi(n/T_i)$
+give a polynomial of continuous $L^1$ norm $o(\sqrt{T_i})$.
+Indeed $K_T(x)=\sum_{n\in\Z}\phi(n/T)\e(nx)$ has bounded $L^1$
+norm by two summations by parts. Use convolution in the continuous
+case, and in the grid case the exact interpolant
+$T^{-1}\sum_{k<T}P_{f_i,g_i,T}(k/T)K_T(x-k/T)$ with $T=T_i$.
+For fixed positive integer $l$ put $N=T_i/l$ and apply the
+observation to $e^{-sly}$ times a smooth cutoff between zero and one,
+equal to one on $[\xi,1/2]$ for fixed $0<\xi<1/2$.
+After division by $\sqrt N$, terms lost below $\xi T_i$ cost
+$O_A(\sqrt{l\xi})$ by Parseval and \eqref{energy}.
+The entire error above $T_i/2$, including the tail, costs
+$O_{A,s}(e^{-sl/4})$. Indeed $|b_{f_i,g_i}(n)|\le r(n)$,
+and on squaring we extract $e^{-sl/2}$ from $e^{-2sn/N}$
+and use $M(s/(2N))=O_A(1)$ in the application
+of Parseval. Let $\xi\downarrow0$ for fixed $l$. Taking $l=l_i\to\infty$ sufficiently slowly gives
+\eqref{small} for all positive rationals by diagonal extraction,
+with the claimed discrepancy bound at $N_i=T_i/l_i$.
+
+\subsection*{Local separation of the factors}
+On the right half-plane consider the analytic functions
+\[
+ X_i(x,z)=N_i^{-1/4}P_i(e^{-z/N_i}\e(x)),\qquad
+ Y_i(x,z)=N_i^{-1/4}Q_i(e^{-z/N_i}\e(x)).
+\]
+For any compact set $D$ in this half-plane the suprema over $D$
+of both moduli have bounded fourth moments in $x$, by the submean
+inequality on a larger compact neighborhood. Indeed at a point
+$z$ the fourth moment is at most
+$M(\Re z/N_i)/(2\Re z)$ by Parseval.
+We claim that
+\begin{equation}\label{separate}
+  \min\{\sup_D|X_i(x,z)|,\sup_D|Y_i(x,z)|\}
+                  \to0\quad\text{in measure in }x.
+\end{equation}
+Otherwise one can choose points $x_i$ on a subsequence where both
+suprema stay bounded below, both functions obey fixed bounds on
+a compact exhaustion, and the products tend to zero at each
+positive rational. For the exhaustion use Markov's inequality with
+summable exceptional probabilities totaling less than half the
+probability of failure. For the products use \eqref{small} on
+successive finite lists. Passing to a normally convergent subsequence
+yields two analytic limits whose product vanishes identically. One
+limit must vanish identically, a contradiction.
+
+\subsection*{The sign of the local difference}
+Fix $s\in\mathcal S$ from Theorem~\ref{cap} and put
+\[
+ D_s(x)=\sqrt{2s}\big(|X_i(x,s)|^2-|Y_i(x,s)|^2\big)
+\]
+with the index $i$ suppressed and $N=N_i$.
+For any fixed $R>0$ let $\sigma_R$ be uniform probability on
+$[-R/N,R/N]$ modulo one. We have
+\begin{equation}\label{sign}
+      \|D_s*\sigma_R\|_1=\sqrt{\mu_s}+o(1).
+\end{equation}
+Indeed translating $x$ by $y$ corresponds to replacing $s$ by
+$s-2\pi\mathrm i Ny$. Thus over the entire interval of convolution
+the smaller of the two local suprema tends to zero in measure by
+\eqref{separate}, applied to the compact vertical segment.
+The squared smaller supremum tends to zero in $L^1$ by the fourth
+moment bound. For nonnegative $a,b$, $|a-b|=a+b-2\min(a,b)$.
+Apply this to the two convolved intensities. The sum of their
+integrals is exactly $\sqrt{\mu_s}$ by $|f_i|^2+|g_i|^2=1$.
+
+On the other hand, at every integer difference $k$,
+\begin{equation}\label{dom}
+ |\widehat D_s(k)|\le C_s(k),\qquad \widehat D_s(0)=o(1).
+\end{equation}
+For the first inequality the coefficient at each ordered pair
+$a-b=k$ is bounded by
+\[
+ |f_i(a)\overline{f_i(b)}-g_i(a)\overline{g_i(b)}|
+ \le\sqrt{|f_i(a)|^2+|g_i(a)|^2}\sqrt{|f_i(b)|^2+|g_i(b)|^2}=1 .
+\]
+For the second use partial summation with the normalized
+discrepancy bound and the decreasing weights $e^{-2sa/N}$.
+
+By Cauchy--Schwarz, \eqref{sign}, Parseval and \eqref{dom}, for
+the fixed $\epsilon$ in Theorem~\ref{cap},
+\[
+ \mu_s-o(1)
+ \le\|D_s*\sigma_R\|_2^2
+ \le o(1)+\sum_{0<|k|\le\epsilon N} C_s(k)^2
+         +\frac{M_s}{(2\pi R\epsilon)^2}.
+\]
+Choose $R$ large enough that the last term is less than $\eta/2$
+uniformly on the finite list. This contradicts \eqref{short} at
+the selected scale for all sufficiently large $i$ since
+$\mu_s\ge2-o(1)$. This proves the uniform lower bound.
+Finally the second moment of $P_{f,g,T}/\sqrt T$ in either model
+is at most some $B_A$ by Parseval and \eqref{energy}.
+Discarding moduli below $c/4$ and above $4B_A/c$ costs at most
+$c/2$ in first moment. The remaining
+set has probability bounded below, as required.
+\end{proof}
+
+\section{Spectral overlap under arbitrary rotations}
+For $A_T=A\cap[0,T)$ put $S_{f,T}(x)=\sum_{a\in A_T} f(a)\e(ax)$.
+
+\begin{corollary}\label{overlap}
+Under \eqref{criterion}, for any unit weights $f,g$ on $A_T$ and
+any $\alpha\in\T$, uniformly in all three parameters,
+\[
+   \int_\T |S_{f,T}(x) S_{g,T}(x+\alpha)|\,dx\gg_A\sqrt T.
+\]
+On a set of measure $\gg_A1$, both factors have modulus
+$\asymp_A T^{1/4}$ simultaneously.
+\end{corollary}
+\begin{proof}
+Absorb the rotation into $g$. If the product norm were
+$o(\sqrt T)$ on a sequence, use the smooth convolution cutoff of
+Section~3 on the product. For fixed large integer $m$, among $m$
+equal subintervals of $[T/2,T)$ at least one carries $O_A(T/m)$
+of $\sum r(n)^2$ by \eqref{energy}. Pass to a subsequence with
+this interval fixed in scaled coordinates. Use a smooth cutoff
+between zero and one which vanishes near zero, equals one from
+$1/m$ to the chosen left endpoint, and decreases to zero by the right
+endpoint. The resulting polynomial differs from the prefix ending
+at the left endpoint by $O_A(\sqrt{T/m})$ in $L^1$ by Parseval
+and \eqref{energy}. Take the ceiling of the left endpoint for
+the prefix length. For $m$ large enough this contradicts
+\eqref{spread} since the length is at least $T/2$, and its summands
+are unaffected by truncation of the factors.
+Each normalized factor $S_{f,T}/T^{1/4}$ has bounded fourth moment
+by \eqref{energy} up to $2T$. The normalized product has
+bounded second moment. Removing the sets on which either normalized
+factor is above a large constant or below a small constant therefore
+costs arbitrarily little first moment, by Cauchy--Schwarz.
+\end{proof}
+
+For $f=g=1$ this implies quantitative overlap of the large values
+of the Fourier sum with every translate. The earlier two-frequency
+argument tested differences of squares of translated sums. The
+product estimate also applies to unrelated phase assignments on
+individual elements of the basis.
+
+\subsection*{Scope and verification}
+The obstruction in Theorem~\ref{cap} uses the three radii and their
+three pairwise midpoints. It gives no bound at a single prescribed
+radius. The explicit $\eta$ serves only to give a strict margin. The uniformity in
+Theorem~\ref{main} is existential. No explicit useful value for
+$c_A$ is claimed.
+
+The companion \texttt{verify\_phase\_overlap.py} checks the
+mixed-radius identity on finite complex inputs, the coefficient
+comparison, the color decomposition, the two Gram contradictions
+and the numerical estimates by exact arithmetic. It does not certify
+the analytic compactness argument. These restrictions on a possible
+basis at ceiling nine do not establish that such a basis is impossible.
+\end{document}
+

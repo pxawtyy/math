@@ -1,0 +1,550 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,67,96}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title[Two frequencies and additive bases]{Two frequencies, both parities and differences of a bounded additive basis}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+At the eventual ceiling nine, the full representation polynomial and
+each of its translates satisfy a uniform two-sided $L^1$ estimate for
+all complex linear combinations. This includes separations smaller than
+the inverse prefix length. Both parity classes must exhibit linearly
+many changes under every sufficiently short shift. For Abel-weighted
+differences, two distinct heights cannot both have approximately
+translation-invariant squared modulus at a common nonzero angle.
+The proof compares the Fourier coefficients of an intensity and a mixed
+product, then uses a uniqueness argument for bounded analytic functions.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+Let $A\subseteq\N$ be an asymptotic basis of order two. Throughout
+$r(n)=\#\{(a,b)\in A^2:a+b=n\}$ counts ordered representations.
+Suppose $r(n)\le9$ eventually, and fix a global bound $K$ absorbing
+the finitely many exceptions. Write $\T=\mathbb R/\Z$,
+$\e(x)=\exp(2\pi\mathrm i x)$ and $\|\alpha\|=\dist(\alpha,\Z)$.
+Define
+\[
+   R_T(x)=\sum_{0\le n<T}r(n)\e(nx),\qquad
+   D_T(a,b,\alpha)=|a+b|+(|a|+|b|)\min(1,T\|\alpha\|).
+\]
+For $L^1$ we use either probability Haar measure or the uniform
+measure on the grid $\{k/T:0\le k<T\}$. A translated polynomial is
+evaluated at the translated arguments, with no rounding to the grid.
+
+\begin{theorem}\label{two}
+For all sufficiently large integers $T$, every $a,b\in\mathbb C$
+and every $\alpha\in\T$, in both models,
+\begin{equation}\label{twosided}
+ \boxed{\displaystyle
+ \|aR_T(x)+bR_T(x+\alpha)\|_{L^1_x}
+      \asymp_A \sqrt T\,D_T(a,b,\alpha).}
+\end{equation}
+If $D_T>0$, a set of probability $\gg_A1$ has modulus
+$\asymp_A\sqrt T D_T$. The constants are independent of the angle
+and of the coefficients.
+\end{theorem}
+
+In particular, at $\alpha=1/2$ and $a=1/2$, $b=\pm1/2$, we get
+linear Fourier spread on the even and odd indices separately.
+The odd case was obtained in \cite{LS}. The new estimate treats all
+rotations by one argument, without a factorization into parity parts.
+
+\begin{corollary}\label{both}
+There is a constant $c_A>0$ such that, for both $s=0,1$, all large
+$T$ and all integers $1\le h\le c_AT$,
+\[
+ \#\{0\le m<T-h:r(2m+2h+s)\ne r(2m+s)\}\ge c_AT.
+\]
+Consequently, for any asymptotic basis, $o(T)$ changes on either parity
+along just one sequence of prefixes with shifts $1\le h=o(T)$ imply
+$\limsup r(n)\ge10$.
+\end{corollary}
+
+\begin{corollary}\label{arithmetic}
+There is $c>0$ depending only on $A$ such that for all large $T$,
+$1\le h\le cT$, every divisor $d\ge2$ of $h$ and every residue $j\bmod d$,
+\[
+ \#\{0\le n<T-h:n\not\equiv j\bmod d,\ r(n+h)\ne r(n)\}\ge cT .
+\]
+\end{corollary}
+
+We will also study $F_t(x)=\sum_{a\in A}e^{-ta}\e(ax)$ and
+$U_t(x)=\sqrt{2t}|F_t(x)|^2$. Its Fourier coefficients are weighted
+counts of \emph{differences} $a-b$. A separate consequence
+(Theorem~\ref{diff}) concerns translations of $U_t$ at two scales.
+
+\section{A local obstruction for translated generating functions}
+We state the analytic input precisely. For scales $N_i\to\infty$
+and angles $\alpha_i$ with $N_i\|\alpha_i\|\to\infty$, let
+\[
+ X_i(x,z)=N_i^{-1/4}F_{z/N_i}(x),\qquad
+ Y_i(x,z)=X_i(x+\alpha_i,z),\qquad \Re z>0,
+\]
+where complex subscripts denote analytic continuation in the damping
+parameter. Call a pair proportional if $Y=\gamma X$ with $|\gamma|=1$,
+including the pair of zero functions. For compact $D\subset\{\Re z>0\}$
+put
+\[
+ \Delta_{i,D}(x)=\min_{|\gamma|=1}\ \sup_{z\in D}
+                    |Y_i(x,z)-\gamma X_i(x,z)|.
+\]
+The minimizing phase is allowed to depend on $x$.
+\begin{lemma}\label{obst}
+It is impossible that $\Delta_{i,D}\to0$ in measure in $x$
+for every compact $D$.
+\end{lemma}
+
+\subsection*{The localized fourth moment used below}
+Set $m=\int U_t$, $\mu=m^2$, $M_2=\int U_t^2$ and
+$\dot m=t\,dm/dt$. By Parseval and the negligible density of the
+diagonal $\{2a:a\in A\}$,
+\begin{equation}\label{upper}
+ \mu=2t\sum_{n\ge0}r(n)e^{-2tn}\ge2-o(1),\qquad
+ M_2=2t\sum_{n\ge0}r(n)^2e^{-2tn}\le10\mu-16+o(1).
+\end{equation}
+Indeed $|A\cap[0,x]|\ll_A\sqrt{x+1}$ by counting pairs, and
+$(r-2)(r-8)\le0$ off the diagonal and the initial exceptions.
+
+We use the complex-coefficient estimate of \cite[Lemma 4.1]{LS}
+and its localization \cite[Lemma 5.1]{LS}. For clarity the precise
+localization needed here is the following. If $H_i\subset\T$ has
+an $L_i/N_i$-neighborhood of measure $o(1)$, where
+$L_i\to\infty$, $L_i=o(N_i)$, then for $u=1/(JN_i)$, $v=J/N_i$
+and each fixed $J>1$,
+\begin{equation}\label{cold}
+ \int_u^v\int_{\T\setminus H_i}U_t^2\,dx\,\frac{dt}{t}
+ \ge \int_u^v\left(c_*\mu-\tfrac12\dot m^2\right)\frac{dt}{t}
+      -O_A(1)-o_{i\to\infty;J}(1),
+ \qquad c_*=\frac{17401}{16000}.
+\end{equation}
+The bounded error is independent of $J$. No half-turn symmetry of
+$H_i$ enters this step. In fact the proof convolves the indicator
+of the complement of that neighborhood with the Fej\'er kernel of
+order $\lfloor N_i/\sqrt{L_i}\rfloor$. The resulting polynomial
+window tends to one in $L^2$ and uniformly to zero on $H_i$.
+The proof of \cite[Lemma 5.1]{LS} applies unchanged, using the
+radial difference $F(e^{-u}z)-F(e^{-v}z)$ and multiplying the window
+by a monomial to place all its frequencies in the positive integers.
+
+\subsection*{Comparison at every difference}
+For fixed $t$ and $\alpha=\alpha_i$ define
+\[
+ V_t(x)=\sqrt{2t}F_t(x+\alpha)\overline{F_t(x)},\qquad
+ \lambda=\left|\int V_t\right|^2
+   =\left|\sqrt{2t}\sum_{a\in A} e^{-2ta}\e(a\alpha)\right|^2 .
+\]
+For each $d\in\Z$,
+\[
+ |\widehat V_t(d)|=
+ \sqrt{2t}\left|\sum_{a-b=d} e^{-t(a+b)}\e(a\alpha)\right|
+ \le \widehat U_t(d).
+\]
+Thus for every probability convolution kernel $\eta$ on the circle,
+\begin{equation}\label{mix}
+   \|U_t*\eta\|_2^2-\|V_t*\eta\|_2^2\ \ge\ \mu-\lambda .
+\end{equation}
+This keeps just the zero coefficient of a sum of nonnegative terms.
+It is the source of the extra fourth-moment contribution for a
+general rotation.
+
+\begin{proof}[Proof of Lemma~\ref{obst}]
+Assume the convergence in measure. Put
+$D_L=\{z:1/L\le\Re z\le L,\ |\Im z|\le L\}$.
+All compact suprema of $X_i,Y_i$ have bounded fourth moments by
+\eqref{upper} and the submean inequality on a larger compact set.
+Consequently for each fixed $L$,
+\[
+ B_{i,L}(x)=\Delta_{i,D_L}(x)\,
+          \sup_{D_L}(|X_i|+|Y_i|)\longrightarrow0
+          \quad\hbox{in measure}.
+\]
+Choose integers $L_i\to\infty$ sufficiently slowly that $L_i=o(N_i)$
+and $|\{B_{i,20L_i}>1/L_i\}|=o(1)$.
+Let $H_i$ be $\{B_{i,L_i}>1/L_i\}$ together with the arcs of radius
+$L_i/N_i$ at $0,\alpha_i$. Its $L_i/N_i$-neighborhood has measure
+$o(1)$, since translating $x$ by $y$ translates both imaginary
+coordinates by $-2\pi N_i y$. Hence \eqref{cold} holds.
+
+Fix $J$ as in \eqref{cold}, and restrict $t$ to $[u,v]$.
+Fix large constants $R>B>1$ and let $\eta$ be uniform probability
+on $[-Rt,Rt]$. For $x\notin H_i$ choose the minimizing phase
+$\gamma(x)$ in the definition of $\Delta_{i,D_{L_i}}(x)$.
+All translates by $|y|\le Rt$ correspond to arguments
+$N_it-2\pi\mathrm i N_i y$ in $D_{L_i}$ for large $i$. Hence
+\[
+ \sup_{|y|\le Rt}|V_t(x+y)-\gamma(x)U_t(x+y)|
+ \ \le\ \sqrt{2J}/L_i .
+\]
+The same phase works throughout this interval. Since $U_t,V_t$
+have bounded $L^2$ norms, the integral over $\T\setminus H_i$ of
+$|U_t*\eta|^2-|V_t*\eta|^2$ is $o(1)$. By \eqref{mix},
+\begin{equation}\label{reserve}
+      \int_{H_i}|U_t*\eta|^2\ge \mu-\lambda-o(1).
+\end{equation}
+
+Write $D$ for the union of the two arcs of radius $Bt$ at $0,\alpha_i$.
+They are disjoint for large $i$, since $\|\alpha_i\|/t\to\infty$.
+Let $H_i^+$ be the $L_i/N_i$-neighborhood of $H_i$.
+For $x\in H_i$ only inputs from $H_i^+$ contribute to the convolution.
+Moreover
+\[
+   \|(\mathbf1_D U_t)*\eta\|_2
+       \le\|\mathbf1_D U_t\|_1\|\eta\|_2
+       \ll_A\sqrt{B/R}.
+\]
+Removing these inputs from \eqref{reserve} and applying $L^2$
+contraction gives
+\[
+    \int_{H_i^+\setminus D} U_t^2
+       \ge\mu-\lambda-O_A(\sqrt{B/R})-o(1).
+\]
+The set $H_i^+$ still has an $L_i/N_i$-neighborhood of measure $o(1)$,
+since translations by $2L_i/N_i$ use at most $D_{20L_i}$ in the initial
+choice. We apply \eqref{cold} with $H_i^+$.
+
+On $D$ use the three tests on $\sqrt{2t}F_t^2$ with Fourier
+coefficients, for $n\ge0$,
+\[
+ \sqrt{2t}\,e^{-tn}
+       \ \times\ \big(1,\ 1-2tn,\ \e(-n\alpha_i)\big).
+\]
+Their scalar products have moduli $\mu,|\dot\mu|,\lambda$.
+The Gram matrix tends to the identity by geometric summation and
+$t/\|\alpha_i\|\to0$. The squared $L^2$ norm of each test off $D$
+is $O(1/B)$ by the geometric series and its derivative. Thus
+\[
+  \int_D U_t^2\ge\mu^2+\dot\mu^{\,2}+\lambda^2
+                    -O_A(B^{-1/2})-o(1).
+\]
+These estimates are uniform over the fixed window. Adding the three
+disjoint contributions, dividing by $2\log J$ and using
+$\dot\mu^{\,2}-\dot m^2/2=(4\mu-1/2)\dot m^2\ge0$, we obtain a
+contradiction to \eqref{upper}. Indeed the excess of the lower bound
+over $10\mu-16$ is at least
+\[
+ \left(\mu-\tfrac{9-c_*}{2}\right)^2
+ +\left(\lambda-\tfrac12\right)^2
+ +\frac{63-(9-c_*)^2}{4}
+\]
+up to errors vanishing by taking $i\to\infty$, then $R\to\infty$,
+then $B\to\infty$, then $J\to\infty$. The constant is
+$100693199/1024000000>0$.
+\end{proof}
+
+\section{Prefixes and arbitrary angular separation}
+
+\begin{proof}[Proof of Theorem~\ref{two}]
+The $L^2$ upper bound $\ll_A\sqrt T D_T$ is immediate from
+$|a+b\e(\alpha n)|\le |a+b|+2\pi |b|\min(1,T\|\alpha\|)$
+and Parseval in either model. The positive proportion claim then
+follows from the $L^1$ lower bound by discarding the two tails
+of the normalized modulus. We prove the lower bound by contradiction.
+Take $T_i\to\infty$ on which the ratio to $\sqrt{T_i}D_{T_i}$ tends
+to zero, with $D_{T_i}>0$. Normalize $|a_i|+|b_i|=1$.
+Take representatives $\alpha_i\in[-1/2,1/2]$.
+
+We use a cutoff observation. If a polynomial of degree $<T$ has
+norm $o(\sqrt T)$ in either model, multiplication of its coefficients
+by $\phi(n/T)$ for fixed $\phi\in C_c^\infty(0,1)$ gives continuous
+$L^1$ norm $o(\sqrt T)$. Indeed
+$K_T(x)=\sum_{n\in\Z}\phi(n/T)\e(nx)$ has bounded $L^1$ norm
+by two summations by parts. Convolve with $K_T$ in the continuous
+case. On the grid, use the exact interpolation formula
+$T^{-1}\sum_{k<T}P(k/T)K_T(x-k/T)$ for the input polynomial $P$.
+
+\emph{Bounded $T_i|\alpha_i|$.}
+Pass to a subsequence with $T_i\alpha_i\to\tau$.
+The functions
+\[
+ w_i(y)=(a_i+b_i\e(T_i\alpha_i y))/D_{T_i}
+\]
+have a uniform limit on $[0,1]$ after extraction, with at most finitely
+many zeros. For $\tau\ne0$ this follows by coefficient compactness.
+For $\tau=0$ the uniform expansion is
+\[
+ w_i(y)=\frac{a_i+b_i}{D_{T_i}}+
+    2\pi\mathrm i\,\frac{b_iT_i\alpha_i}{D_{T_i}}y+o(1).
+\]
+Both displayed coefficients are bounded. They cannot both tend to
+zero: if the constant tends to zero, $|b_i|\to1/2$ and
+$T_i|\alpha_i|/D_{T_i}\to1$. Denote the nonzero limit by $w$.
+For any fixed $s>0$, use the cutoff observation on the normalized
+input with coefficients $r(n)w_i(n/T_i)$, dividing by $w$ away from
+its zeros and cutting off near the endpoints and those zeros.
+As the removed neighborhoods shrink, Parseval and the boundedness
+of $r$ give
+\[
+ T_i^{-1/2}\left\|\sum_{n<T_i} r(n)e^{-sn/T_i}\e(nx)\right\|_1\to0 .
+\]
+The omitted tail of $F_{s/T_i}^2$ in this normalization has norm
+$\ll_A e^{-s}/\sqrt{s}$ in the limit. But
+$T_i^{-1/2}\|F_{s/T_i}^2\|_1=m(s/T_i)/\sqrt{2s}$
+is bounded below by $(1-o(1))/\sqrt{s}$. Take $s$ large.
+
+\emph{Unbounded separation.}
+Pass to a subsequence with $T_i|\alpha_i|\to\infty$ and
+$(a_i,b_i)\to(a,b)$. For each fixed positive integer $l$ first
+put $N=\lfloor T_i/l\rfloor$. As above, use smooth approximation to
+$e^{-sly}$ on $[0,1]$ in the cutoff observation, now without dividing
+by any multiplier. Parseval bounds the tail beyond $T_i$.
+For every fixed $s>0$ this gives
+\[
+ \limsup_i N^{-1/2}
+ \|a_i F_{s/N}^2+b_i F_{s/N}(\,\cdot+\alpha_i)^2\|_1
+            \ll_{A,s} e^{-sl}.
+\]
+Choose $l=l_i\to\infty$ slowly enough that $N_i=\lfloor T_i/l_i\rfloor$
+still satisfies $N_i\|\alpha_i\|\to\infty$, and the displayed norms
+with the normalization tend to zero for every positive rational $s$.
+Replacing $a_i,b_i$ by their limits costs $o(1)$ for each such $s$.
+The reverse triangle inequality, translation invariance and the
+lower bound for $m$ imply $|a|=|b|=1/2$.
+
+Thus $aX_i(x,s)^2+bY_i(x,s)^2\to0$ in measure for every positive
+rational $s$. For clarity, the compactness argument used here and
+below is as follows. By the compact fourth-moment bounds one can
+impose simultaneous bounds on a compact exhaustion outside a set
+of arbitrarily small probability, using Markov's inequality with
+summable errors. If $\Delta_{i,D}$ stayed bounded below on a set
+of fixed positive probability, choose $x_i$ in that set satisfying
+these bounds and the first $k$ comparisons to within $1/k$, along
+a subsequence with $k\to\infty$. Normal convergence after extraction
+gives analytic limits $X,Y$ with $aX^2+bY^2=0$ identically.
+Factoring on the connected half-plane gives $Y=\gamma X$ with
+$|\gamma|=1$, also allowing both functions to vanish. This contradicts
+the bound on $\Delta_{i,D}$. Lemma~\ref{obst} now rules out this case.
+\end{proof}
+
+\section{Consequences for ordinary shifts}
+
+We record a general form that also covers irrational rotations.
+There exists $c>0$ depending only on $A$ such that
+whenever $T$ is sufficiently large,
+\[
+ 1\le h\le cT,\qquad T\|\alpha\|\ge1,\qquad \|h\alpha\|\le c ,
+\]
+then for every $\beta\in\T$,
+\begin{equation}\label{strip}
+ \#\{0\le n<T-h:r(n+h)\ne r(n),\
+              \|n\alpha-\beta\|\ge c\}\ \ge cT .
+\end{equation}
+\begin{proof}
+Let $w(n)=1-\e(\alpha n-\beta)$ and $b_n=w(n)r(n)$ for $0\le n<T$.
+By Theorem~\ref{two} at least $\delta T$ of the unnormalized
+discrete Fourier coefficients of $b$ have modulus at least
+$\delta\sqrt{T}$ for a uniform $\delta\in(0,1)$.
+Among $0\le k<T$, at most $\delta T/4+\gcd(h,T)$ have
+$\|kh/T\|<\delta/8$, by counting the repeated grid. For
+$h\le\delta T/4$ there remain at least $\delta T/2$ large
+coefficients with $|1-\e(kh/T)|\ge\delta/2$.
+Cyclic Parseval gives
+\[
+   \sum_{n<T}|b_{(n+h)\bmod T}-b_n|^2\ge\delta^5T/8 .
+\]
+The wraparound costs at most $16K^2h$. On the ordinary prefix,
+\[
+ |b_{n+h}-b_n|\le
+ |w(n)|\,|r(n+h)-r(n)|+2\pi K\|h\alpha\| .
+\]
+Every index outside the set in \eqref{strip} thus contributes
+at most $16\pi^2 K^2c^2$ to the squared sum.
+Since every term is at most $16K^2$, taking $c\le\delta/4$ with
+$32K^2 c+16\pi^2 K^2c^2<\delta^5/8$ proves \eqref{strip}.
+\end{proof}
+
+\begin{proof}[Proofs of Corollaries~\ref{both} and~\ref{arithmetic}]
+For Corollary~\ref{arithmetic} take $\alpha=1/d$, $\beta=j/d$.
+For Corollary~\ref{both} use length $2T$, shift $2h$,
+$d=2$ and exclude the other parity. The same constant can be
+decreased to cover both statements.
+\end{proof}
+
+\subsection*{A consequence for limiting correlations}
+For a word $b_0,\ldots,b_{T-1}$ define its spectral measure by
+\[
+    d\nu_{b,T}(x)=\frac1T\left|\sum_{n<T} b_n\e(nx)\right|^2\,dx.
+\]
+Its Fourier coefficients are ordinary empirical correlations, with
+zero extension at the ends.
+
+\begin{corollary}\label{ac}
+For each of the two words $b_n=r(2n+s)$, $s=0,1$, every weak limit
+of $\nu_{b,T}$ has an absolutely continuous part of mass at least
+$\kappa_A>0$. Its density is at least $\kappa_A$ on a set of measure
+at least $\kappa_A$. The same assertions hold for
+$b_n=r(n)(a+b\e(\alpha n))/D_T(a,b,\alpha)$ with arbitrary parameters
+varying with $T$ and $D_T>0$.
+If words $v$ along the same subsequence have a purely singular limiting
+spectral measure, then
+\[
+     \liminf_T T^{-1}\sum_{n<T}|b_n-v_n|^2\ \ge\ \kappa_A .
+\]
+\end{corollary}
+\begin{proof}
+For a parity word use Theorem~\ref{two} at length $2T$, with
+$a=1/2$, $b=(-1)^s/2$ and $\alpha=1/2$. The map $x\mapsto 2x$
+preserves Haar measure. In both cases there is a uniform
+$0<\delta<1$ and sets $S_T$ of measure at least $\delta$ where
+$d\nu_{b,T}/dx\ge\delta^2$. Extract a weak star limit of
+$\mathbf1_{S_T}$ in $L^\infty$, say $0\le w\le1$ with
+$\int w\ge\delta$. The limiting measure dominates $\delta^2w\,dx$,
+and $|\{w\ge\delta/2\}|\ge\delta/2$.
+
+Let $\nu_{v,T}$ converge weakly to a singular measure $\sigma$.
+For any $\varepsilon>0$, take a compact Haar-null set $C$ with
+$\sigma(\T\setminus C)<\varepsilon$ and an open neighborhood of
+$C$ of measure less than $\varepsilon$. Take a continuous cutoff
+$0\le f\le1$ vanishing on $C$ and equal to one off the neighborhood.
+By Parseval and the reverse triangle inequality in $L^2(f\,dx)$,
+the lower limit of the normalized root mean square error is at least
+$\delta\sqrt{\delta-\varepsilon}-\sqrt{\varepsilon}$.
+Letting $\varepsilon\downarrow0$ and squaring proves the claim
+with $\kappa_A=\delta^3/2$. If the first word's spectral measures
+do not yet converge, extract along the lower limit.
+\end{proof}
+
+\section{A second obstruction for weighted differences}
+The following estimates concern the Fourier transform of the sequence
+$d\mapsto \sqrt{2t}\sum_{a-b=d}e^{-t(a+b)}$. This is the real
+nonnegative function $U_t$ from Section~2.
+
+\begin{theorem}\label{diff}
+Let $0<s_1<s_2$ be fixed. For every sufficiently small $t>0$
+and every $\alpha\in\T$,
+\begin{equation}\label{heights}
+ \boxed{\displaystyle
+ \max_{s\in\{s_1,s_2\}}\|U_{st}(\,\cdot+\alpha)-U_{st}\|_1
+       \asymp_{A,s_1,s_2}\min(1,\|\alpha\|/t).}
+\end{equation}
+In particular, at one of $t,2t$, the Fourier series of the odd
+differences of $A$, with the indicated weights, has $L^1$ norm
+bounded below by a fixed positive constant. The estimate does not
+select a single prescribed height.
+\end{theorem}
+
+\begin{lemma}\label{lines}
+Let $X,Y$ be analytic on the right half-plane and of at most
+polynomial growth on $\Re z\ge s_1/2$. If $|X|=|Y|$ on the two
+vertical lines of real parts $s_1,s_2$, then $Y=\gamma X$ with
+$|\gamma|=1$.
+\end{lemma}
+\begin{proof}
+The case $X\equiv0$ is immediate. Otherwise use the meromorphic
+quotient $Q=Y/X$. For $j=1,2$, equality on a line implies
+\[
+ Q(z)\overline{Q(2s_j-\bar z)}=1
+       \qquad (0<\Re z<2s_j)
+\]
+as a meromorphic identity by analytic continuation. Composing the
+reflections gives $Q(z+2(s_2-s_1))=Q(z)$ first on the smaller strip
+and then throughout the right half-plane.
+Choose $z_0$ on the first line with $X(z_0)\ne0$, and
+$\gamma=Q(z_0)$. Then $Y-\gamma X$ vanishes at every
+$z_0+2k(s_2-s_1)$, $k\ge0$, including possible common zeros.
+Dividing by a sufficiently high power of $1+z$ produces a bounded
+analytic function on $\Re z>s_1/2$.
+Under a conformal map from this half-plane to the unit disk these
+zeros violate the Blaschke condition, since their distances to the
+unit circle are comparable to $1/(k+1)$. The function is identically
+zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{diff}]
+The upper bound follows from $\|F_{st}\|_2\ll t^{-1/4}$,
+$\|\partial_x F_{st}\|_2\ll t^{-5/4}$ by counting elements and
+Cauchy--Schwarz in the derivative of the intensity.
+If the lower bound fails, take a sequence $t_i\downarrow0$ with
+nonzero angles along which the ratio tends to zero.
+When $\|\alpha_i\|<t_i$ replace $\alpha_i$ by
+$\lceil t_i/\|\alpha_i\|\rceil\alpha_i$ modulo one.
+The new distance to zero is between $t_i$ and $2t_i$, and
+telescoping in $L^1$ still gives convergence of the two differences
+to zero. Hence for $N_i=1/t_i$ we may assume $N_i\|\alpha_i\|\ge1$.
+
+Use the same analytic functions $X_i,Y_i$ as before.
+At $z=s_j+\mathrm i y$ for each rational $y$, the difference of
+squared moduli tends to zero in $L^1$ by translation of $x$.
+The compactness argument in Section~3 is applicable with polynomial
+growth bounds as well. Indeed on $\Re z\ge s_1/4$ the fourth
+moments at each point are uniformly bounded, since
+$\int |F_a|^4\ll_A1+1/a$ for real $a>0$.
+Cover $\Re z\ge s_1/2$ by a grid of small fixed squares whose
+slightly enlarged squares lie in $\Re z\ge s_1/4$.
+The submean inequality bounds the fourth moments of the suprema
+on each square uniformly. Markov's inequality with threshold
+$C(1+|z|)$ at the center of each square has summable probabilities,
+with total $O_{A,s_1}(C^{-4})$. Both functions therefore satisfy a
+common linear growth bound outside a set of arbitrarily small probability.
+
+If proportionality in measure on some compact failed, choose a
+convergent subsequence of pairs as in Section~3, imposing also
+these growth bounds. The limits have equal modulus on both lines
+by continuity from rational heights. Lemma~\ref{lines} implies
+proportionality, a contradiction. Thus $\Delta_{i,D}\to0$ in measure
+for every compact $D$.
+
+Finally this convergence also holds at scales $lN_i$ for every
+fixed positive integer $l$, by replacing the pair by
+$l^{-1/4}(X_i(x,z/l),Y_i(x,z/l))$. A diagonal choice $l_i\to\infty$
+sufficiently slowly preserves convergence on a compact exhaustion.
+Now $l_iN_i\|\alpha_i\|\to\infty$, contradicting Lemma~\ref{obst}.
+For odd differences take $\alpha=1/2$ and divide the translated
+difference by two.
+\end{proof}
+
+\begin{corollary}\label{allshifts}
+Write $b_s(d)=\sum_{a-b=d}e^{-s(a+b)}$ for $a,b\in A$.
+For every sufficiently small $t$, one can choose a single
+$s\in\{t,2t\}$ so that simultaneously for all integers $h\ne0$,
+\[
+     \sum_{d\ {\rm odd}}|b_s(d+2h)-b_s(d)|^2\gg_A 1/t .
+\]
+\end{corollary}
+\begin{proof}
+Choose $s$ by Theorem~\ref{diff} at the half turn and let
+$W=(U_s(x)-U_s(x+1/2))/2$. It has $L^1$ norm bounded below and
+bounded $L^2$ norm by \eqref{upper}. Thus $|W|$ is bounded below
+on a set of fixed positive measure. For every $h\ne0$ the set
+$\{\|2hx\|<\varepsilon\}$ has measure $2\varepsilon$ for
+$0<\varepsilon<1/2$. Choose $\varepsilon$ smaller than one quarter
+of the preceding measure. Then $\|(\e(2hx)-1)W\|_2^2\gg_A1$,
+which gives the assertion by Parseval. This is a lower bound on
+squared differences. The individual counts need not be bounded.
+\end{proof}
+
+\section{Scope}
+All conclusions use the fourth-moment gap at the eventual ceiling nine.
+The same argument works at ceilings $w+1$ for $w\in\{2,4,6,8\}$ under
+the exceptional-set condition of \cite[Corollary 6.1]{LS}:
+upper Abel density of holes strictly below
+$[8w-1-(w+1-c_*)^2]/(8w)$. This changes \eqref{upper} and the final
+square completion exactly as there, and leaves a positive lower
+bound on $m$.
+The argument permits both parity sequences to change often.
+It does not prove that such a basis is impossible.
+
+\begin{thebibliography}{1}
+\bibitem{LS} \emph{Linear Fourier spread of odd representation counts at
+the first open ceiling}, 27 December 2026. Local manuscript
+\texttt{Erdos28/papers/linear\_spread/linear\_spread.tex},
+especially Lemmas 4.1 and 5.1. The Laplace certificate uses
+the non-spherical kernel of Paper 6.
+\end{thebibliography}
+\end{document}
+
