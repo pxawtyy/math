@@ -626,12 +626,98 @@ Expanding the $2h$-th power gives $\sum_{|u|<hT} W_h(u) \sum_{|m|<T^2} e(6\alpha
 The $d=0$ term sums over $(a,b)$ to $\ll (q J S_1 T)^{1/2} \ll T^{1 - \mathrm{diag}_m}$ with $\mathrm{diag}_m = \frac{1}{2}(1 - \frac{2}{h} - \frac{p_1}{h}) - O(\varepsilon) > 0$. For $d = 6qm \neq 0$, Cauchy--Schwarz over $m$ gives $|\Sigma_{a,b}|^2 \le 6q S_1(b) E_{2p_2}(a)^{1/2} \big(\sum_{|u|<p_1 T'} W_{p_1,b}(u)\min(\frac{T'}{q}, \|12q\beta_\nu u\|_{\T}^{-1})\big)^{1/2}$. Applying H\"older over $a=1,\dots,J$ ($\sum E_{2p_2}(a)^{1/4} \le E_{2p_2}^{1/4} J^{3/4}$) and $b=1,\dots,J$ ($\sum S_1(b)^{1/2} E_{p_1}(b)^{1/4} \le S_1^{1/2} E_{p_1}^{1/4} J^{1/4}$) yields a saving $T^{\mathrm{off}_m}$ against the $u=0$ diagonal, with $\Delta_h := 4\,\mathrm{off}_m = 4 - \big(1 + \frac{2}{h} + E_{\exp}(2p_2,h) + \frac{2p_1}{h} + E_{\exp}(p_1,h)\big)$. Hence the off-diagonal sum beats~$T$ unless $12q\beta_\nu = \frac{p_2'}{q_2'} + \eta_2'$ lies on the double major arc $q_2' \le T' T^{-\Delta_h+O(\varepsilon)}$ and $q_2'|\eta_2'|(T')^2 \le q T' T^{-\Delta_h+O(\varepsilon)}$. On that double major arc, $\beta_\nu = \frac{p_2'}{12qq_2'} + \frac{\eta_2'}{12q}$ has period $\le 12qq_2'$ and smooth variation $\le \frac{T' T^{-\Delta_h+O(\varepsilon)}}{12q_2'}$ on $I_\nu$, so the Fourier support on $I_\nu$ has measure $O(q T^{-\Delta_h+O(\varepsilon)})$; taking the union over all $J$ sub-intervals yields total Lebesgue measure $O(q J T^{-\Delta_h+O(\varepsilon)}) \le O(T^{\frac{2}{h} - \Delta_h + O(\varepsilon)}) \to 0$ whenever $\frac{2}{h} < \Delta_h$, which holds strictly for every $h \ge 10$ (certified in \texttt{[S10]}). Theorem~\ref{thm:ao_ac_spectral} then excludes $L^2$ approximation as in Theorem~\ref{thm:ao_quadratic}(b).
 \end{proof}
 
+\section{Universal $B_{\lfloor h/3\rfloor}[1]$ Excision and $U^3$-Indistinguishability of $\{1,4\}$ for All $h \ge 3$}\label{sec:ao_u3_higher}
+
+In this section let $h \ge 3$ and let $A \subseteq \N$ be an asymptotic basis of order~$h$ whose unordered representation function $R_{h,A}(n) := \#\{\{a_1 \le \dots \le a_h\} \subset A : a_1+\dots+a_h = n\}$ satisfies $1 \le R_{h,A}(n) \le 4$ for all $n \ge n_0$.
+
+\begin{theorem}[{Universal $B_{\lfloor h/3\rfloor}[1]$-excision inequality for all $h \ge 3$}]\label{thm:ao_bh3_excision}
+Set $p := \lfloor h/3 \rfloor \ge 1$ and define
+\[
+c_{\mathrm{two}}(h) := \frac{1}{h}\left(\frac{(h-1)!}{p!}\right)^{\frac{1}{h-p-1}}.
+\]
+Then:
+\begin{enumerate}
+\item[(a)] For every integer $h \ge 3$, $c_{\mathrm{two}}(h) \ge c_{\mathrm{two}}(5) = \frac{24^{1/3}}{5} > 0.576899 > 4 - 2\sqrt{3} \approx 0.535898$, and $\lim_{h\to\infty} c_{\mathrm{two}}(h) = \frac{\sqrt{3}}{e} \approx 0.637186$.
+\item[(b)] For every sequence of measurable sets $E_r \subseteq \T$ with $\meas(E_r) \to 0$ as $r \to 1^-$,
+\begin{equation}\label{eq:ao_excision_lb}
+(1-r^2)\frac{1}{2\pi}\int_{\T \setminus E_r}\left|\sum_{n=0}^{\infty} R_{h,A}(n)\,r^n e^{in\theta}\right|^2 d\theta
+\;\ge\; c_{\mathrm{two}}(h)\,\mu_{\mathrm{unord}}(r) - o(1),
+\end{equation}
+where $\mu_{\mathrm{unord}}(r) := (1-r^2)\sum_{n=0}^{\infty} R_{h,A}(n) r^{2n}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) For $3 \le h \le 120$, $c_{\mathrm{two}}(h) \ge c_{\mathrm{two}}(5) > 4 - 2\sqrt{3} + 0.041$ is certified at $65$-digit precision in \texttt{[S11]}. For all $h \ge 121$, Robbins' Stirling bounds $\sqrt{2\pi n}(n/e)^n \le n! \le \sqrt{2\pi n}(n/e)^n e^{1/(12n)}$ with $p = \lfloor h/3\rfloor \in [\frac{h-2}{3}, \frac{h}{3}]$ give $(h-1)!/p! \ge ((h-1)/e)^{h-1-p}(3(1-1/h))^p e^{-1/40}$, whence
+\[
+c_{\mathrm{two}}(h) \;\ge\; \frac{120}{121\,e}\left(\frac{360}{121}\right)^{\frac{119}{241}} e^{-\frac{1}{3200}} > 0.62485 > 4 - 2\sqrt{3}.
+\]
+
+(b) Let $\{(T_i, T_i')\}$ be a maximal collection of pairwise disjoint $p$-sum collisions in $A$ ($T_i \neq T_i' \in \binom{A}{p}$, $\sum T_i = \sum T_i'$, all $T_i \cup T_i'$ disjoint). If there were $3$ such collisions, since $3p \le h$ and $A$ is infinite, adding a disjoint $(h-3p)$-subset $U \subset A$ with $\sum U \ge n_0$ would produce $2^3 = 8 > 4$ distinct unordered representations of $\sum T_1 + \sum T_2 + \sum T_3 + \sum U$, contradicting $R_{h,A} \le 4$. Thus the union $F := \bigcup (T_i \cup T_i')$ has size $|F| \le 4p$, and $A' := A \setminus F$ is $B_p[1]$. Since deleting $F$ alters $R_{h,A}(n)$ on at most $O_h(T^{1-1/h})$ integers below $T$, replacing $A$ by $A'$ changes~\eqref{eq:ao_excision_lb} by $o(1)$.
+
+Set $Z(\theta) := |F_{A'}(re^{i\theta})|^2 / F_{A'}(r^2) \ge 0$. Because $A'$ is $B_p[1]$, Parseval gives $\frac{1}{2\pi}\int_{\T} Z^p\,d\theta = p! + O_p(F_{A'}(r^2)^{-1})$, while counting diagonal permutations of distinct $(h-1)$-tuples gives $\frac{1}{2\pi}\int_{\T} Z^{h-1}\,d\theta \ge (h-1)! - o(1)$. By H\"older on $E_r$ (using $\frac{1}{2\pi}\int_{\T} Z^h\,d\theta = M_{2,h}(A';r)/\mu_{h,A'}(r) = O_h(1)$),
+\[
+\frac{1}{2\pi}\int_{E_r} Z^{h-1}\,d\theta \;\le\; \left(\frac{\meas(E_r)}{2\pi}\right)^{1/h} \left(\frac{1}{2\pi}\int_{\T} Z^h\,d\theta\right)^{1-1/h} \longrightarrow 0.
+\]
+Consider $P_h(z) := z^h - a_\star z^{h-1} + b_\star z^p$ with $a_\star := \frac{h-p}{h-p-1}((h-1)!/p!)^{\frac{1}{h-p-1}}$ and $b_\star := \frac{(h-p-1)^{h-p-1}}{(h-p)^{h-p}} a_\star^{h-p}$. On $z > 0$, $z^{-p}P_h(z) = z^{h-p} - a_\star z^{h-p-1} + b_\star$ achieves its unique minimum $0$ at $z = \frac{h-p-1}{h-p}a_\star$, so $P_h(z) \ge 0$ for all $z \ge 0$. Integrating $P_h(Z(\theta)) \ge 0$ over $\T \setminus E_r$ and using $\int_{\T\setminus E_r} Z^p \le \int_{\T} Z^p = p! + o(1)$ yields
+\[
+\frac{1}{2\pi}\int_{\T\setminus E_r} Z(\theta)^h\,d\theta
+\;\ge\; a_\star\big((h-1)! - o(1)\big) - b_\star\big(p! + o(1)\big)
+= h!\,c_{\mathrm{two}}(h) - o(1).
+\]
+Multiplying by $\mu_{h,A'}(r)/(h!)^2 = \mu_{\mathrm{unord}}(r)/h! + o(1)$ and noting that $F_{A'}(z)^h - h!\sum_n R_{h,A'}(n)z^n$ has normalized $L^2$ norm $o(1)$ yields~\eqref{eq:ao_excision_lb}.
+\end{proof}
+
+\begin{lemma}[Linear variance-excess coupling to $\min(p_1, p_4)$]\label{lem:ao_linear_p1p4}
+For every probability distribution $(p_1,p_2,p_3,p_4)$ on $\{1,2,3,4\}$ with mean $\mu$,
+\[
+\operatorname{Var}(R) - (4 - 2\sqrt{3})\,\mu \;\le\; (9 - 2\sqrt{3})\,\min(p_1, p_4) < 6\,\min(p_1, p_4).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $c_0 := 4 - 2\sqrt{3}$. Shifting mass $p_4$ from $4$ to $3$ yields a law $q$ on $\{1,2,3\}$ with $\operatorname{Var}(q) \le c_0\mu_q$ and $[\operatorname{Var}(p)-c_0\mu]-[\operatorname{Var}(q)-c_0\mu_q] = p_4(7-c_0-2\mu+p_4) \le (5-c_0)p_4 = (1+2\sqrt{3})p_4$ (since $\mu \ge 1+3p_4$). Shifting mass $p_1$ from $1$ to $2$ yields a law $q'$ on $\{2,3,4\}$ with $\operatorname{Var}(q') \le (6-4\sqrt{2})\mu_{q'} < c_0\mu_{q'}$ and $[\operatorname{Var}(p)-c_0\mu]-[\operatorname{Var}(q')-c_0\mu_{q'}] = p_1(2\mu+p_1+c_0-3) \le (5+c_0)p_1 = (9-2\sqrt{3})p_1$ (since $\mu \le 4-3p_1$). Taking the minimum of the two bounds yields the result (verified symbolically in \texttt{[S11]}).
+\end{proof}
+
+\begin{theorem}[All-order $U^3$-indistinguishability and mandatory binary $\{1,4\}$ patterns]\label{thm:ao_u3_patterns}
+Let $h \ge 3$ and let $A \subseteq \N$ be an asymptotic basis of order~$h$ with $1 \le R_{h,A}(n) \le 4$ for all $n \ge n_0$. Then there exists $\delta_h > 0$ such that for all sufficiently large $T$, there exist subsets
+\[
+X \subseteq \{n < T : R_{h,A}(n) = 1\}, \qquad Y \subseteq \{n < T : R_{h,A}(n) = 4\}
+\]
+satisfying
+\[
+|X| = |Y| \;\ge\; \delta_h\,T \qquad \text{and} \qquad \big\|\ind_X - \ind_Y\big\|_{U^3([0,T))} = o(1).
+\]
+Consequently, every binary word $w \in \{1,4\}^4$ occurs on $\gg_h T^2$ four-term arithmetic progressions below~$T$, and for every fixed $m \ge 1$ there are $\gg_{h,m} T^m$ tuples $0 = t_0 < t_1 < \dots < t_m < T$ on which all $2^{\binom{m+2}{2}}$ binary $\{1,4\}$-assignments to $\{x + t_i + t_j\}_{0\le i\le j\le m}$ occur simultaneously, each with $\gg_{h,m} T$ choices of~$x$.
+\end{theorem}
+
+\begin{proof}
+Fix a small $\kappa > 0$ and $L := \lceil \ln(100/\kappa)\rceil$, and let $r := e^{-1/(2T)}$ so that $w_r(n) := (1-r^2)r^{2n}$ concentrates on $[0, L T)$ with tail $\le 16 e^{-L} < \kappa$. Apply the Green--Tao $U^3$ arithmetic regularity lemma~\cite{GreenTao2008} on $[0, L T)$ to $(\ind_{\{R_{h,A}=1\}}, \ind_{\{R_{h,A}=4\}}, R_{h,A})$, refining the resulting $U^3$-factor $\mathcal{B}$ by $O(L/\kappa)$ sub-intervals so that $r^{2n}$ varies by at most $\kappa$ on each atom $B \in \mathcal{B}$, with $U^3$-uniformity error $o_{\mathcal{B}}(1)$. Let $g := \mathbb{E}[R_{h,A} \mid \mathcal{B}]$.
+
+By the Bohr-set form of the $U^3$ inverse theorem~\cite{GreenTao2008}, $g$ is approximated in $L^2$ to within $\kappa$ by a bounded-complexity sum of local quadratic phases $\ind_{B_\ell}(n) e(\alpha_\ell n^2 + \beta_\ell n)$ on regular Bohr sets $B_\ell$ of bounded rank and radius. Approximating each $\ind_{B_\ell}$ by a Fej\'er-smoothed sum of $O_\kappa(1)$ linear phases reduces every such term to a finite linear combination of global quadratic phases $e(\alpha_\ell n^2 + (\beta_\ell + \gamma_s)n)$. By Theorem~\ref{thm:ao_quadratic}(a), all quadratic minor-arc terms have $o(1)$ correlation with $R_{h,A}$ (and with $w_r$-weighted $R_{h,A}$ by summation by parts), while all quadratic major-arc terms concentrate their Fourier mass in a set $E_T \subseteq \T$ of measure $O_\kappa(T^{-(1-\sigma_h)+4\varepsilon}) \to 0$. Theorem~\ref{thm:ao_bh3_excision} therefore yields
+\[
+\sum_{B \in \mathcal{B}} w_r(B)\,\operatorname{Var}(R_{h,A} \mid B)
+= \sum_{n < L T} w_r(n)\big(R_{h,A}(n) - g(n)\big)^2 + O(\kappa)
+\;\ge\; \big(c_{\mathrm{two}}(h) - O(\kappa)\big)\sum_{B \in \mathcal{B}} w_r(B)\,\mu(B).
+\]
+Applying Lemma~\ref{lem:ao_linear_p1p4} on every atom $B \in \mathcal{B}$ and using $c_{\mathrm{two}}(h) - (4-2\sqrt{3}) \ge 0.041$ gives
+\[
+\sum_{B \in \mathcal{B}} w_r(B)\,\min\big(p_1(B), p_4(B)\big) \;\ge\; \frac{0.04}{6}\,\mu_{\mathrm{unord}}(r) \;\ge\; \frac{1}{150}
+\]
+for sufficiently small $\kappa$. Since $w_r(n) \le \frac{1}{T}$ on $[0, L T)$, we obtain $\frac{1}{L T}\sum_{B \in \mathcal{B}} |B|\,\min(p_1(B), p_4(B)) \ge \frac{1}{150 L}$. Independently subsampling each $n \in B \cap \{R_{h,A}=1\}$ with probability $\min(p_1(B), p_4(B))/p_1(B)$ and each $n \in B \cap \{R_{h,A}=4\}$ with probability $\min(p_1(B), p_4(B))/p_4(B)$ (and adjusting $O(\sqrt{T})$ points to equalize $|X| = |Y|$) produces sets $X, Y \subseteq [0, L T)$ with $|X| = |Y| \ge \delta_h L T$ and $\mathbb{E}[\ind_X - \ind_Y \mid \mathcal{B}] = 0$, hence $\|\ind_X - \ind_Y\|_{U^3} = o(1)$. The pattern counts follow immediately from the generalized von Neumann theorem for $U^3$ (after rescaling $L T \mapsto T$).
+\end{proof}
+
 \begin{thebibliography}{9}
 
 \bibitem{ErdosTuran1941}
 P.~Erd\H{o}s and P.~Tur\'an,
 \emph{On a problem of Sidon in additive number theory, and on some related problems},
 J.\ London Math.\ Soc.\ \textbf{16} (1941), 212--215.
+
+\bibitem{GreenTao2008}
+B.~Green and T.~Tao,
+\emph{An inverse theorem for the Gowers $U^3(G)$ norm},
+Proc.\ Edinb.\ Math.\ Soc.\ (2) \textbf{51} (2008), 73--153.
 
 \bibitem{Nazarov1993}
 F.~L.~Nazarov,

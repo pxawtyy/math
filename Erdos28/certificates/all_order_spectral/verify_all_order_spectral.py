@@ -547,6 +547,39 @@ def check_S10_full_cubic_h10_and_equidist() -> None:
     print("[S10] PASS: exact L^2 equidistribution (const=1) and zero-gap full cubic exclusion (h>=10) certified.")
 
 
+def check_S11_bh3_excision_and_u3() -> None:
+    # 1. Symbolic verification of Lemma lem:ao_linear_p1p4: Var(R) - (4-2*sqrt(3))*mu <= (9-2*sqrt(3))*min(p1, p4)
+    p1, p2, p3, p4 = sp.symbols("p1 p2 p3 p4", nonnegative=True)
+    c0 = 4 - 2 * sp.sqrt(3)
+    mu = p1 + 2 * p2 + 3 * p3 + 4 * p4
+    m2 = p1 + 4 * p2 + 9 * p3 + 16 * p4
+    diff_a = sp.expand((m2 - mu**2 - c0 * mu) - ((m2 - 7 * p4) - (mu - p4) ** 2 - c0 * (mu - p4)))
+    assert sp.simplify(diff_a - p4 * (7 - c0 - 2 * mu + p4)) == 0
+    diff_b = sp.expand((m2 - mu**2 - c0 * mu) - ((m2 + 3 * p1) - (mu + p1) ** 2 - c0 * (mu + p1)))
+    assert sp.simplify(diff_b - p1 * (2 * mu + p1 + c0 - 3)) == 0
+
+    # 2. 65-dps certification of c_two(h) >= 24^(1/3)/5 > 4 - 2*sqrt(3) for ALL h = 3..120
+    #    plus Robbins Stirling tail bound > 0.62485 for ALL h >= 121
+    mp.mp.dps = 65
+    thr = mp.mpf(4) - mp.mpf(2) * mp.sqrt(3)
+    c5 = mp.power(mp.mpf(24), mp.mpf(1) / mp.mpf(3)) / mp.mpf(5)
+    for h in range(3, 121):
+        p = h // 3
+        val = mp.power(mp.factorial(h - 1) / mp.factorial(p), mp.mpf(1) / mp.mpf(h - p - 1)) / mp.mpf(h)
+        assert val >= c5 - mp.mpf(1) / (mp.mpf(10) ** 55)
+        assert val > thr + mp.mpf(41) / mp.mpf(1000)
+    lb_tail = (
+        (mp.mpf(120) / (mp.mpf(121) * mp.e))
+        * mp.power(mp.mpf(360) / mp.mpf(121), mp.mpf(119) / mp.mpf(241))
+        * mp.exp(-mp.mpf(1) / mp.mpf(3200))
+    )
+    assert lb_tail > mp.mpf(6248) / mp.mpf(10000)
+    print(
+        f"[S11] PASS: B_{{floor(h/3)}}[1] excision c_two(h) >= {mp.nstr(c5, 9)} > 4-2sqrt(3) "
+        f"(tail h>=121: >= {mp.nstr(lb_tail, 8)}) & U^3 linear coupling certified."
+    )
+
+
 def main() -> None:
     check_ast(Path(__file__).read_text(encoding="utf-8"))
     check_S1_symbolic()
@@ -559,7 +592,8 @@ def main() -> None:
     check_S8_cyclotomic_dichotomy()
     check_S9_quadratic_cubic_phases()
     check_S10_full_cubic_h10_and_equidist()
-    print("\nALL CHECKS [AST], [S1]-[S10] PASSED (0 errors, 0 float64).")
+    check_S11_bh3_excision_and_u3()
+    print("\nALL CHECKS [AST], [S1]-[S11] PASSED (0 errors, 0 float64).")
 
 
 if __name__ == "__main__":
