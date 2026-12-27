@@ -2569,6 +2569,98 @@ directly from $60$-dps interval evaluation and shifted positivity at $k=55+u$
 (\texttt{[OS4]}). Part~\textup{(ii)} is verified directly in~\texttt{[OS5]}.
 \end{proof}
 
+\subsection{Exact Thresholds in Bounded-Exponent Groups, Triple Separation, and the Multivariate $L^2$ Barrier}
+\label{subsec:p9_torsion_and_multivariate_l2}
+
+While Theorem~\ref{thm:ordered_prime_separation} separates the ordered cyclic-prime threshold $m_{0,\mathrm{cyc}}'(h) \ge (\alpha_\star - o(1))^h$ ($\alpha_\star = 7.0917304\ldots$) from the universal unordered bound $m_0(h) \le (27/4 + o(1))^h$, the growth rate of $m_0'(h)$ depends dramatically on the group exponent $\exp(G)$. In this subsection we determine $m_{0,\mathbb{F}_2^d}'(h)$ \emph{exactly} for every $h \ge 4$ with zero asymptotic gap, prove strict monoexponentiality across all bounded-exponent abelian groups, and establish a sharp multivariate $L^2$ barrier explaining why second-moment methods cannot collapse $O((c h)^h)$ to $C^h$ in large-exponent cyclic groups. All computations are certified in zero-\texttt{float64} arithmetic by \texttt{verify\_paper9\_torsion\_and\_l2.py} (\texttt{[AST]}, \texttt{[TL1]}--\texttt{[TL5]}).
+
+\begin{theorem}[Exact ordered threshold in elementary $2$-groups $\mathbb{F}_2^d$]
+\label{thm:p9_f2_exact_threshold}
+For every integer $h \ge 4$, define
+\[
+  d_{\max}(h) := \max\Bigl\{d \ge 1 : [x^h]\,e^x\,(\cosh x)^d < 4\Bigr\}.
+\]
+Then $d_{\max}(h) \le h$, and a group $G = (\mathbb{Z}/2\mathbb{Z})^d$ admits an additive basis $A \subset G$ of order $h$ with $\max_{n \in G} r_{h,A}(n) < 4\,h!$ if and only if $d \le d_{\max}(h)$. Consequently, the ordered threshold restricted to elementary $2$-groups is given \emph{exactly} by
+\[
+  m_{0,\;\mathbb{F}_2^d}'(h) = 2^{d_{\max}(h) + 1} \qquad (\forall\, h \ge 4),
+\]
+(e.g.\ $m_{0,\mathbb{F}_2^d}'(4)=32$, $m_{0,\mathbb{F}_2^d}'(5)=m_{0,\mathbb{F}_2^d}'(6)=64$, $m_{0,\mathbb{F}_2^d}'(7)=m_{0,\mathbb{F}_2^d}'(8)=m_{0,\mathbb{F}_2^d}'(9)=128$, $m_{0,\mathbb{F}_2^d}'(10)=m_{0,\mathbb{F}_2^d}'(11)=256$), and its asymptotic exponential base exists with zero gap:
+\[
+  \lim_{h \to \infty} \bigl(m_{0,\;\mathbb{F}_2^d}'(h)\bigr)^{1/h}
+  = 2^{\beta_2^\star} = 1.43709300165\ldots,
+\]
+where $y_\star = 1.9850223196\ldots$ is the unique positive root of $\ln(\cosh y) = y\tanh(y)\ln y$ and $\beta_2^\star := (y_\star \tanh y_\star)^{-1} = 0.5231534290\ldots$.
+\end{theorem}
+
+\begin{proof}
+First we verify $d_{\max}(h) \le h$ for all $h \ge 4$. Direct exact expansion gives $[x^4]e^x(\cosh x)^5 = 4$ and $[x^5]e^x(\cosh x)^6 = 4.5083\ldots > 4$. For even $h = 2s \ge 6$ ($s \ge 3$), retaining only $s$ pairs from $(\cosh x)^{2s+1}$ yields $[x^{2s}]e^x(\cosh x)^{2s+1} \ge \binom{2s+1}{s}/2^s \ge \binom{7}{3}/8 = 35/8 > 4$ (strictly increasing in $s \ge 3$). For odd $h = 2s+1 \ge 7$ ($s \ge 3$), taking $x$ from $e^x$ and $s$ pairs from $(\cosh x)^{2s+2}$ yields $[x^{2s+1}]e^x(\cosh x)^{2s+2} \ge \binom{2s+2}{s}/2^s \ge \binom{8}{3}/8 = 7 > 4$. Thus $d_{\max}(h) \le h$ for all $h \ge 4$.
+
+\emph{Necessity:} Let $A \subset \mathbb{F}_2^d$ ($|A| = k$) satisfy $hA = \mathbb{F}_2^d$ and $\max_n r_{h,A}(n) < 4\,h!$. Pick any $a_0 \in A$ and replace $A$ by $A' := A - a_0$, which preserves $hA' = \mathbb{F}_2^d$ and $\max_n r_{h,A'}(n) < 4\,h!$ while ensuring $0 \in A'$. Since $\langle A' \setminus \{0\} \rangle = \mathbb{F}_2^d$, we have $k - 1 \ge d$. Moreover, because $2a = 0$ for every $a \in A' \setminus \{0\}$, every choice of multiplicities $m_0 \ge 0$ (for $0$) and even $m_1,\dots,m_{k-1} \in 2\mathbb{Z}_{\ge 0}$ with $m_0 + m_1 + \dots + m_{k-1} = h$ sums to $0$ and contributes $h!/(m_0!m_1!\cdots m_{k-1}!)$ ordered tuples. Hence
+\[
+  4 > \frac{r_{h,A'}(0)}{h!} \ge [x^h]\,e^x\,(\cosh x)^{k-1} \ge [x^h]\,e^x\,(\cosh x)^d,
+\]
+where the last inequality uses nonnegativity of the Taylor coefficients of $\cosh x \ge 1$. Therefore $d \le d_{\max}(h)$.
+
+\emph{Sufficiency:} Conversely, if $d \le d_{\max}(h) \le h$, take $A := \{0, e_1, \dots, e_d\} \subset \mathbb{F}_2^d$. Every $n \in \mathbb{F}_2^d$ of Hamming weight $w \le d \le h$ lies in $hA$ (using $h-w$ zeros), and its ordered representation count is
+\[
+  \frac{r_{h,A}(n)}{h!} = [x^h]\,e^x\,(\cosh x)^{d-w}\,(\sinh x)^w.
+\]
+Now $e^x \cosh x = \frac{1}{2}(e^{2x}+1)$ and $e^x \sinh x = \frac{1}{2}(e^{2x}-1)$ satisfy $e^x \sinh x \preceq_{\mathrm{coeff}} e^x \cosh x$ coefficientwise (identical for $x^m$, $m \ge 1$, and $0 < 1$ at $x^0$). Since $\cosh x$ and $\sinh x$ have nonnegative Taylor coefficients, induction on $w = 1,\dots,d$ yields
+\[
+  e^x\,(\cosh x)^{d-w}\,(\sinh x)^w \preceq_{\mathrm{coeff}} e^x\,(\cosh x)^d
+  \implies \frac{r_{h,A}(n)}{h!} \le [x^h]\,e^x\,(\cosh x)^d < 4
+\]
+for all $n \in \mathbb{F}_2^d$ (both even and odd $h$).
+
+\emph{Asymptotic limit:} Writing $d = \beta h$, the saddle-point exponent of $[x^h]e^x(\cosh x)^{\beta h}$ is $\Phi(\beta) = \inf_{y > 0}(\beta\ln\cosh y - \ln y)$, achieved at $\beta y\tanh y = 1$. Setting $\Phi(\beta_2^\star) = 0$ gives $\ln(\cosh y_\star) = y_\star\tanh(y_\star)\ln y_\star$, with unique positive root $y_\star = 1.9850223196\ldots$ and $\beta_2^\star = 0.5231534290\ldots$ (certified in \texttt{[TL2]}). Standard Laplace asymptotics yields $d_{\max}(h) = \beta_2^\star h + O(\log h)$, whence $(m_{0,\mathbb{F}_2^d}'(h))^{1/h} \to 2^{\beta_2^\star}$.
+\end{proof}
+
+\begin{theorem}[Universal monoexponentiality in bounded-exponent groups and triple separation]
+\label{thm:p9_bounded_exponent_monoexp}
+For any integer $q \ge 2$, let $E_q(x) := \sum_{j=0}^\infty \frac{x^{qj}}{(qj)!} = \frac{1}{q}\sum_{\zeta^q=1} e^{\zeta x}$, let $y_q^\star > 1$ be the unique root of $\ln E_q(y) = y\frac{E_q'(y)}{E_q(y)}\ln y$, and set $\beta_q^\star := \bigl(y_q^\star E_q'(y_q^\star)/E_q(y_q^\star)\bigr)^{-1}$ and
+\[
+  C_{\mathrm{EGF}}(q) := \min\!\left(q^{\beta_q^\star},\; \frac{(\beta_q^\star+1)^{\beta_q^\star+1}}{(\beta_q^\star)^{\beta_q^\star}}\right).
+\]
+Then:
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{Universal $q$-torsion coset cap:} For \emph{every} finite abelian group $G$, every subset $A \subset G$ with $\max_n r_{h,A}(n) < 4\,h!$, and every coset $x_0 + G[q]$ of the $q$-torsion subgroup $G[q] = \{x \in G : qx = 0\}$,
+  \[
+    \bigl|A \cap (x_0 + G[q])\bigr| \le \beta_q^\star\,h + O_q(\log h).
+  \]
+  \item[\emph{(b)}] \emph{Two-sided monoexponential law for $\exp(G) \mid q$:} For every fixed $q \ge 3$,
+  \[
+    q^{\frac{1}{q-1}} \le \liminf_{h\to\infty} m_{0,\;\exp(G)\mid q}'(h)^{1/h}
+    \le \limsup_{h\to\infty} m_{0,\;\exp(G)\mid q}'(h)^{1/h} \le C_{\mathrm{EGF}}(q),
+  \]
+  with certified values $C_{\mathrm{EGF}}(3) \in (2.653694,\, 2.653695)$, $C_{\mathrm{EGF}}(4) \in (7.651577,\, 7.651578)$, $C_{\mathrm{EGF}}(5) \in (25.617280,\, 25.617281)$, $C_{\mathrm{EGF}}(6) \in (121.582712,\, 121.582713)$, and $C_{\mathrm{EGF}}(q) = (q-1)! + O(1)$.
+  \item[\emph{(c)}] \emph{Strict triple exponential separation:}
+  \[
+    1.437093\ldots = \lim_{h\to\infty} m_{0,\;\mathbb{F}_2^d}'(h)^{1/h}
+    < \limsup_{h\to\infty} m_{0,\;\mathbb{F}_3^d}'(h)^{1/h} < 2.653695
+    < \frac{27}{4} < 7.0917304\ldots = \alpha_\star \le \liminf_{h\to\infty} m_{0,\;\mathbb{Z}/p\mathbb{Z}}'(h)^{1/h}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} Translating $A$ by an element of $A \cap (x_0 + G[q])$, we may assume $0 \in A_0 := A \cap G[q]$ of size $k_0$. Every choice of $m_0 \ge 0$ copies of $0$ and multiples $m_i \in q\mathbb{Z}_{\ge 0}$ of the remaining $k_0-1$ elements of $A_0 \setminus \{0\}$ with $\sum m_i = h$ sums to $0$, giving $4 > r_{h,A}(0)/h! \ge [x^h]e^x E_q(x)^{k_0-1}$. Saddle-point evaluation at $y_q^\star$ forces $k_0 - 1 \le \beta_q^\star h + O_q(\log h)$.
+
+\emph{(b)} If $\exp(G) \mid q$, then $G = G[q]$, so part~(a) gives $k = |A| \le \beta_q^\star h + O_q(\log h)$. Combining $|G| \le |\langle A \rangle| \le q^{k-1}$ with multiset coverage $|G| \le \binom{k+h-1}{h}$ yields the upper bound $C_{\mathrm{EGF}}(q)^h$. For the lower bound ($q \ge 3$), take $G = (\mathbb{Z}/q\mathbb{Z})^d$ with $d = \lfloor h/(q-1)\rfloor$ and $A = \{0, e_1, \dots, e_d\}$. Since $(q-1)d \le h$, we have $hA = G$, and for every $n \in G$ the EGF is $e^x \prod_{r=0}^{q-1} E_{q,r}(x)^{n_r}$ where $E_{q,r}(x) = \sum_{j \ge 0} x^{qj+r}/(qj+r)!$. By Cauchy's inequality at $y > 0$,
+\[
+  \frac{r_{h,A}(n)}{h!} \le e^y \left(\frac{\max_{0 \le r < q} E_{q,r}(y)}{y^{q-1}}\right)^d \cdot y^{h - (q-1)d}.
+\]
+Evaluating at $y = 2$ for $q = 3$ and $y = q$ for $q \ge 4$ gives $\max_r E_{q,r}(y) < y^{q-1}$ (for $q \ge 4$, $E_{q,r}(q) < e^q/q + 1 < q^{q-1}$; certified rigorously in \texttt{[TL2]}), so $\max_n r_{h,A}(n)/h! \to 0 < 4$ exponentially in $h$, giving $m_{0,\exp(G)\mid q}'(h) > q^{\lfloor h/(q-1)\rfloor}$. Part~(c) follows immediately from the certified intervals in \texttt{[TL3]}.
+\end{proof}
+
+\begin{proposition}[Half-order Sidon inheritance and multivariate $L^2$ barrier for $m_0'(h)$]
+\label{prop:p9_half_sidon_and_multivariate_l2_barrier}
+Let $G$ be any finite abelian group and $A \subset G$ of size $k$ satisfy $hA = G$ and $\max_{n \in G} r_{h,A}(n) < 4\,h!$.
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{Half-order Sidon inheritance:} Whenever $k \ge 2h$, for every $2 \le p \le \lfloor h/2\rfloor$ there cannot exist two pairwise disjoint colliding $p$-subset pairs $(T_1, T_2)$ and $(T_1', T_2')$ (as completing with $U \in \binom{A \setminus \bigcup T}{h - 2p}$ would yield $2^2 = 4$ distinct $h$-subsets of the same sum, forcing $r_{h,A} \ge 4\,h!$). Consequently, removing a blocking set $B \subset A$ of size $|B| \le \lfloor h/2\rfloor(\lfloor h/2\rfloor+1) - 2$ leaves $A \setminus B$ strictly a $B_{\lfloor h/2\rfloor}[1]$ set (and removing $|B_2| \le 4$ elements leaves $A \setminus B_2$ strictly Sidon $B_2[1]$).
+  \item[\emph{(b)}] \emph{Multivariate free-group $L^2$ barrier:} In the scaling limit $h \to \infty$ with $k = c\,h^2$ ($m = k^h/(\mu\,h!)$), let $X_r(n)$ count $h$-multisets summing to $n$ with exactly $r$ repeated pairs ($r = 0,1,2,\dots$), so that $\mathbb{E}[X_r] = \mu\,\rho_r(c) := \mu\,e^{-1/(2c)}(1/c)^r/r!$, $R = \sum_r X_r \ge 1$, and $Y = \sum_r 2^{-r} X_r < 4$. While the uncoupled $L^2$ barrier lies at $c = 1/\ln(4/3) \approx 3.47606$, even imposing \emph{simultaneously} all free-group second-moment inequalities $\mathrm{Var}(Y) \ge \mu\sum 4^{-r}\rho_r$, $\mathrm{Var}(R) \ge \mathbb{E}[R]$, $\operatorname{Cov}(R,Y) \ge \mathbb{E}[Y]$, $\operatorname{Cov}(X_0,Y) \ge \mathbb{E}[X_0]$, $\operatorname{Cov}(X_0,R) \ge \mathbb{E}[X_0]$, and $\mathrm{Var}(X_r) \ge \mathbb{E}[X_r]$ ($r=0,1,2$) remains strictly feasible below $c \le 3.00$; in particular, at $c = 3/2$ and $\mu = 17/10$, an explicit $6$-state distribution on $\{(0,0,1),(0,1,0),(0,7,0),(3,1,0),(0,0,15),(3,0,0)\}$ satisfies all eight inequalities simultaneously with $\mathrm{Var}(Y)$ margin $> 0.85$ (certified in \texttt{[TL4]}). Thus no multivariate second-moment method can reduce $m_0'(h) \le O((c h)^h)$ to a monoexponential bound $C^h$ in large-exponent groups.
+\end{enumerate}
+\end{proposition}
+
 \section{Poisson Saturation and the $M_4$ Barrier}\label{sec:m4}
 
 \begin{remark}[Poisson Saturation and the $M_4$ Barrier]
