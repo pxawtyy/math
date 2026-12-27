@@ -7336,6 +7336,64 @@ No proof of $R_{2,m} \ge 8$ for large $m$ can rely exclusively on either $\{0,1\
 Theorems~\ref{thm:bar_r8_deficit_kurtosis_teichmuller}--\ref{thm:bar_r8_decoupled_barriers} pinpoint the exact coupled Littlewood--Turyn/Barker rigidity required to break the Four-Corner Map for $R_{2,m} \ge 8$: one must simultaneously enforce the sparse binary integrality $\sum_n f(n)^4 = K$ ($\mathbf{1}_A \in \{0,1\}^m$, rank $K = \sqrt{\mu m}$) together with both $f * f \in \{2,6\}$ a.e.\ (negative $4$-wave deficit $J_{\mathrm{off}}/\operatorname{Var}^2 \in [-2, -2/3]$) and $f * \widetilde{f} \in \{3,4\}$ a.e.\ ($\operatorname{Var}(Z_A) \le 7 - 4\sqrt{3}$), unifying this cyclic problem with the rank--phase Hadamard-power rigidity isolated for $R_{h,A} \le 4$ ($h \ge 3$) and $r_A \le 9$ ($h = 2$) in $\mathbb{N}$.
 \end{remark}
 
+\subsection{Even-Modulus Rigidity, the Coupled $(A,S,T)$ System, and the Four-Way Relaxation Barrier}\label{subsec:bar_even_ast_fourway}
+
+\begin{theorem}[Even-modulus deficit, quadrature locking, and cross-sum rigidity]\label{thm:bar_even_m_rigidity}
+Let $m=2N$ be even and let $A=2B_0\sqcup(2B_1+1)\subset\mathbb{Z}/m\mathbb{Z}$ ($|B_0|=K_0$, $|B_1|=K_1$, $K=K_0+K_1$, $\mu=K^2/m$) satisfy $1\le r_A(n)\le 7$ for all $n\in\mathbb{Z}/m\mathbb{Z}$. Let $\Delta_{\mathrm{ed}}=\sum_{d=1}^{N-1}(r_D(2d)-3)(r_D(2d)-4)$ and $\Delta_{\mathrm{od}}=\sum_{d=0}^{N-1}(r_D(2d+1)-3)(r_D(2d+1)-4)$. Then:
+\begin{enumerate}
+\item[(a)] \textbf{Tighter even-$m$ deficit:}
+\[
+\sum_{d\notin\{0,N\}}(r_D(d)-3)(r_D(d)-4) + \big(r_D(N)-1\big)^2 + 4N_4 + 8(N_3+N_5) \;=\; 12K - 23.
+\]
+In particular, $r_D(N)\le 1+\sqrt{12K-23}$.
+\item[(b)] \textbf{Bilateral parity balance and quadrature locking:} Setting $x=\frac{2K_0K_1}{N}=\mu-\frac{(K_0-K_1)^2}{m}$, $y=\frac{K_0^2+K_1^2}{N}=\mu+\frac{(K_0-K_1)^2}{m}$, and $\psi_\xi=\arg\!\big(e(\frac{\xi}{2N})\widehat{B_0}(\xi)\overline{\widehat{B_1}(\xi)}\big)$,
+\[
+\frac{4}{N}\sum_{\xi=1}^{N-1}|\widehat{B_0}(\xi)|^2|\widehat{B_1}(\xi)|^2\cos^2\psi_\xi \;=\; N(x-3)(4-x)+\Delta_{\mathrm{od}},
+\]
+\[
+\frac{4}{N}\sum_{\xi=1}^{N-1}|\widehat{B_0}(\xi)|^2|\widehat{B_1}(\xi)|^2\sin^2\psi_\xi \;=\; 2K_0K_1 - 4N_4^{\mathrm{odd}} - \Delta_{\mathrm{od}}.
+\]
+Hence $x,y\in[3-O(m^{-1/2}),\,4+O(m^{-1/2})]$, $\frac{(K_0-K_1)^2}{m}\le\min(\mu-3,4-\mu)+O(m^{-1/2})$, and the weighted phase average obeys
+\[
+\mathbb{E}_w[\cos^2\psi_\xi] \;\le\; \frac{(x-3)(4-x)}{(x-2)(6-x)} + O(m^{-1/2}) \;\le\; \frac{2-\sqrt{3}}{4} + O(m^{-1/2}),
+\]
+with maximum attained at $x=2\sqrt{3}$.
+\item[(c)] \textbf{Even-sum cross identity:} Writing $r_0(j)=r_{B_0+B_0}(j)$ and $r_1(j)=r_{B_1+B_1}(j-1)$,
+\[
+2\sum_{j=0}^{N-1} r_0(j)\,r_1(j) \;=\; 6K_0K_1 - 6N + \Delta_{\mathrm{od}} + 2N_4^{\mathrm{odd}},
+\]
+forcing at least $75\%-o(1)$ of even sums with $r_A(2j)=6$ to split as $(4,2)$ or $(2,4)$ when $K_0/K\to\frac12$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Coupled $(A,S,T)$ system, non-flatness of $S$, and all-$m$ difference-set bounds]\label{thm:bar_ast_ds_elimination}
+Let $A\subset\mathbb{Z}/m\mathbb{Z}$ satisfy $1\le r_A(n)\le 7$, with $S=\{n:r_A(n)\in\{5,6,7\}\}$ and $T=\{d\neq 0:r_D(d)\ge 4\}$.
+\begin{enumerate}
+\item[(a)] \textbf{Non-flatness of $S$:} In the interior $\mu\in(3,4)$,
+\[
+\frac{\max_{\xi\neq 0}|\widehat{S}(\xi)|}{\operatorname{RMS}(|\widehat{S}|)} \;\ge\; \sqrt{1+\frac{(\mu-3)(4-\mu)}{\mu}} - O(m^{-1/2}) \;>\; 1,
+\]
+excluding every exact difference set as $S$ for $\mu\in(3,4)$. At the Hadamard/Paley endpoint $|S|=\frac{m-1}{2}$ with $|\widehat{S}(\xi)|=\frac{\sqrt{m+1}}{2}$, necessarily $N_4\ge\frac{3}{10}K-O(1)$.
+\item[(b)] \textbf{$K\times K$ operator sandwich:} On $\mathbf{1}_K^\perp\subset\mathbb{C}^A$, the matrices $(M_+)_{a,b}=r_A(a+b)$ and $(M_-)_{a,b}=r_D(a-b)$ satisfy $-M_-\preceq M_+\preceq M_-$, while the unique-sum graph $\overline{G_S}\subset K_K$ ($a\sim b\iff r_A(a+b)=2$) has edge density $\frac{6-\mu}{2\mu}\in[\frac14,\frac12]$ and no additive $4$-cycles.
+\item[(c)] \textbf{All-$m$ cyclic difference-set elimination ($\lambda\notin\{3,4\}$) and Turyn descent:} No cyclic $(m,K,\lambda)$ difference set with $\lambda\notin\{3,4\}$ satisfies $1\le r_A\le 7$ for any $m>175$ (and none exists for any $m\ge 1$ when $\lambda\ge 7$; sharp bounds: $\lambda=1\Rightarrow m\le 3$, $\lambda=2\Rightarrow m\le 67$, $\lambda=5\Rightarrow m\le 175$, $\lambda=6\Rightarrow m\le 23$). Moreover, for $\lambda=3$ no even $m$ admits a cyclic difference set; for $\lambda\in\{3,4\}$, if a multiplier $t$ satisfies $t^r\equiv -1\pmod d$ for $d\mid m$, then $(K-\lambda)d\le (7-\lambda)m$, and if Turyn self-conjugacy mod a prime $q\mid m$ forces fiber counts $(1+p^k,1,\dots,1)$, then $A\cap q\mathbb{Z}$ descends to an exact $(m/q,p^k+1,\lambda)$ cyclic difference set.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Four-way relaxation barrier for $R_{2,m}\ge 8$]\label{thm:bar_fourway_barrier}
+Every single-axis relaxation of $\{f=\mathbf{1}_A\in\{0,1\}^m,\;1\le r_A\le 7\}$ admits an explicit infinite barrier (or reduces to the Hall--Ryser--Lander conjecture):
+\begin{enumerate}
+\item[(a)] \textbf{Signed Paley square-root barrier ($f\le 1$, drops $f\ge 0$):} On $\mathbb{F}_p$, $\widehat{f_0}(\xi)=\varepsilon_\xi\sqrt{4\widehat{\mathrm{QR}_p}(\xi)}$ satisfies $f_0*f_0=2+4\mathbf{1}_{\mathrm{QR}_p}\in\{2,6\}$, $f_0\star f_0\equiv 4$ ($d\neq 0$), $\operatorname{Var}(Z)=0$, and $\|f_0\|_\infty=o(1)$ for random signs; it is blocked from $\mathbb{Z}[\zeta_p]$ for every prime $p>3$ because $\operatorname{Gal}(X^4+4X^2+4(1\mp p)/\mathbb{Q})\cong D_4$ is non-abelian.
+\item[(b)] \textbf{Positive Singer barrier ($f>0$, drops $f\le 1$):} For every prime power $q$, $m=q^2+q+1$, and Singer $(m,q+1,1)$ difference set $D\subset\mathbb{Z}/m\mathbb{Z}$, the strictly positive function
+\[
+f_{\mathrm{Sin}}(x) \;=\; \frac{\sqrt{2}\big(\sqrt{2q^2+3q+2}-q-1\big)}{q^2+q+1} + \sqrt{2}\,\mathbf{1}_D(x) \;>\; 0
+\]
+satisfies $T_{\widehat{f_{\mathrm{Sin}}}}\succ 0$, $(f_{\mathrm{Sin}}*f_{\mathrm{Sin}})(n)=2+2r_{D+D}(n)\in\{2,4,6\}$ (taking $4$ on only $q+1$ points), $(f_{\mathrm{Sin}}\star f_{\mathrm{Sin}})(d)=4$ for all $d\neq 0$, $\operatorname{Var}(Z)=0$, $\sum f_{\mathrm{Sin}}=2q+\frac32+O(q^{-1})$, and $\sum f_{\mathrm{Sin}}^2=2q+4$. Its unique failure is $\max f_{\mathrm{Sin}}=\sqrt{2}+O(q^{-1})>1$, with Boolean residual $\sum f_{\mathrm{Sin}}^2(f_{\mathrm{Sin}}-1)^2=(6-4\sqrt{2})q+O(1)$. Scaling $c_1=\mu^{1/4}$ extends this positive flat barrier to all $\mu\in\big[\frac{3+\sqrt{5}}{2},\frac{15-\sqrt{29}}{2}\big]\supset[3,4]$ (and to even $m=q^2-1$ via Bose sets).
+\item[(c)] \textbf{Base-$b$ cross sparse mod-$4$ barrier ($\{0,1\}$ + mod $4$, drops $\operatorname{Var}(Z)\le 7-4\sqrt{3}$):} For every odd $b\ge 5$ and $m=b^2$, $A_{\mathrm{cross}}=\{0,\dots,b-1\}\cup\{b,2b,\dots,(b-1)b\}$ has $K=2b-1$, satisfies $u_{A_{\mathrm{cross}}}(n)=1\equiv 1\pmod 2$ on all $(b-2)(b-1)$ residues $qb+r$ ($2\le q<b$, $1\le r<b$), hence $|W(A_{\mathrm{cross}})|\le 3b-2<\frac32 K\ll 4K$, while failing flatness via $E_2(A_{\mathrm{cross}})>b^3$.
+\item[(d)] \textbf{Flatness-only relaxation ($\{0,1\}$ + $\operatorname{Var}(Z)\le 7-4\sqrt{3}$, drops $1\le r_A\le 7$):} Eliminating all large sets with $\operatorname{Var}(Z_A)\le 7-4\sqrt{3}$ implies finiteness of all cyclic $(m,K,3)$ and $(m,K,4)$ difference sets (Hall--Ryser--Lander conjecture).
+\end{enumerate}
+\end{theorem}
+\noindent All symbolic identities, finite witnesses, and exact bounds of Theorems~\ref{thm:bar_even_m_rigidity}--\ref{thm:bar_fourway_barrier} are certified without \texttt{float64} in \texttt{Erdos28/certificates/barriers/verify\_frente1\_even\_ast\_barriers.py} (\texttt{[AST]}, \texttt{[F1-1]--[F1-5]}).
+
 \begin{thebibliography}{9}
 
 \bibitem{DSZ2026}
