@@ -576,6 +576,11 @@ structure of $f(z) = \sum_{a\in A} z^a$ beyond $Q_{2m}(Z) \to 0$ and
 $L^2$ growth alone.
 \end{remark}
 
+\begin{remark}[Resolution of the even-order outer-function barrier via multi-radius coupling]
+\label{rem:even_barrier_resolved}
+The outer-function obstruction in Remark~\ref{rem:allh_singular_inner_barrier} applies strictly to single-radius tests depending solely on $Q_{2m}(Z_r) \to 0$. In Section~\ref{sec:even_allh_multiradius} below, we break this barrier unconditionally (with zero regularity assumptions) for \emph{every} even order $h = 2m \ge 4$ by coupling two radii $r_1 < r_2$ (for all $m \ge 3$) or three radii $r_1 < r_2 < r_3$ (for $m = 2$). Conversely, Theorem~\ref{thm:multiradius_ceiling_shotnoise} shows that the entire $L$-radius Laguerre hierarchy (even as $L \to \infty$) is sharply capped at $\le 1$ for all $h \ge 3$ and at $\le \frac{2}{3} + \frac{2^{1/3}\Gamma(1/3)}{9\Gamma(2/3)^2} < 0.8712$ for $h = 3$.
+\end{remark}
+
 %======================================================================
 \section{Proofs}
 %======================================================================
@@ -1138,6 +1143,143 @@ Remark~\ref{rem:allh_singular_inner_barrier} are certified with zero
 \texttt{float64} in
 \texttt{Erdos28/certificates/paper7/verify\_paper7\_odd\_effective.py}
 (\texttt{[AST]}, \texttt{[K1]}--\texttt{[K4]}).
+
+\section{Multi-Radius Laguerre Closure for All Even Orders $h = 2m \ge 4$ and Sharp Ceiling}
+\label{sec:even_allh_multiradius}
+
+Throughout this section, let $A \subset \mathbb{N}$ be an asymptotic basis of order $h \ge 3$ with generating function $f(z) = \sum_{a \in A} z^a$, Abel mean $\mu_r := (1-r^2)\sum_{n \ge 0} R_{h,A}(n) r^{2n}$ satisfying $\limsup_{r \to 1^-} \mu_r < \infty$ (otherwise $\limsup_{n\to\infty} R_{h,A}(n) = \infty$ immediately), and normalized modulus $Z_r(\theta) := |f(r e^{2\pi i \theta})|^2 / f(r^2)$. Write $L_k(z) = \sum_{j=0}^k (-1)^j \binom{k}{j} z^j / j!$ for the standard Laguerre polynomials, orthonormal with respect to $e^{-z}\,dz$ on $[0,\infty)$, and $c_h := 1 - \binom{h}{\lfloor h/2\rfloor}^{-1}$.
+
+\begin{lemma}[Exact Laguerre--Jacobi commutator identity]
+\label{lem:laguerre_jacobi_commutator}
+For every $m \ge 2$, let $J_m \in \mathbb{R}^{m\times m}$ be the symmetric tridiagonal Jacobi matrix of $L_0,\dots,L_{m-1}$ with $(J_m)_{a,a} = 2a+1$ and $(J_m)_{a,a+1} = (J_m)_{a+1,a} = -(a+1)$, and let $D_m := \operatorname{diag}(0,1,\dots,m-1)$. Then
+\begin{equation}\label{eq:lag_jacobi_comm}
+[J_m, [J_m, D_m]] = -2 J_m + 2 m^2 e_{m-1} e_{m-1}^T.
+\end{equation}
+Consequently, if $0 < \lambda_1 < \dots < \lambda_m$ are the roots of $L_m(z)$, then for every $i \neq j$,
+\begin{equation}\label{eq:lag_deriv_closed}
+\sum_{a=0}^{m-1} a\, L_a(\lambda_i) L_a(\lambda_j) = \frac{2 m^2\, L_{m-1}(\lambda_i) L_{m-1}(\lambda_j)}{(\lambda_i - \lambda_j)^2}.
+\end{equation}
+In particular, for every $m \ge 3$ and every pair $i \neq j$ with $i \equiv j \pmod{2}$, the unique $m\times m$ coupling kernel $p_{i,j}(\rho^2) := w_i w_j \sum_{a=0}^{m-1} \rho^{2a} L_a(\lambda_i) L_a(\lambda_j)$ (with Gauss--Laguerre weights $w_i > 0$) satisfies $p_{i,j}(1) = 0$ and $p'_{i,j}(1) > 0$, hence $p_{i,j}(\rho^2) < 0$ on a nonempty interval $\rho^2 \in (1 - \delta_m, 1)$.
+\end{lemma}
+
+\begin{proof}
+Write $J_m = 2 D_m + I_m + T_m$, where $(T_m)_{a,a+1} = (T_m)_{a+1,a} = -(a+1)$. Direct computation gives $[J_m, D_m] = [T_m, D_m] = S_m$, where $(S_m)_{a,a+1} = -(a+1)$ and $(S_m)_{a+1,a} = +(a+1)$, and $[2D_m + I_m, S_m] = -2 T_m$. For $[T_m, S_m]$, the super- and sub-diagonal entries at distance $2$ cancel identically since $(T_m S_m)_{a,a+2} = (S_m T_m)_{a,a+2} = (a+1)(a+2)$; on the diagonal, $([T_m, S_m])_{a,a} = 2a^2 - 2(a+1)^2 = -2(2a+1)$ for $0 \le a \le m-2$, while for $a = m-1$ the $(a+1)$ term is absent, giving $([T_m, S_m])_{m-1,m-1} = 2(m-1)^2 = -2(2m-1) + 2m^2$. Summing $[2D_m + I_m, S_m]$ and $[T_m, S_m]$ yields~\eqref{eq:lag_jacobi_comm}.
+
+Since $v_i := (L_0(\lambda_i),\dots,L_{m-1}(\lambda_i))^T$ satisfies $J_m v_i = \lambda_i v_i$ and $v_i \perp v_j$ for $i \neq j$, applying $v_i^T (\,\cdot\,) v_j$ to~\eqref{eq:lag_jacobi_comm} gives $(\lambda_i - \lambda_j)^2 v_i^T D_m v_j = 2 m^2 L_{m-1}(\lambda_i) L_{m-1}(\lambda_j)$, which is~\eqref{eq:lag_deriv_closed}. By strict interlacing of the roots of $L_{m-1}$ and $L_m$, the sign of $L_{m-1}(\lambda_i)$ alternates strictly with $i$. Thus $L_{m-1}(\lambda_i) L_{m-1}(\lambda_j) > 0$ whenever $i \equiv j \pmod{2}$ (which admits $i \neq j$ for all $m \ge 3$), so $p'_{i,j}(1) > 0$ while $p_{i,j}(1) = w_i w_j v_i^T v_j = 0$, forcing $p_{i,j}(\rho^2) < 0$ for $\rho^2 \in (1 - \delta_m, 1)$.
+\end{proof}
+
+\begin{lemma}[Exact bivariate Laguerre--collision identity and 1D positivity]
+\label{lem:bivariate_laguerre_collisions}
+Let $0 < r_1 < r_2 < 1$, $w_s(x) := r_s^x / \sqrt{f(r_s^2)}$, $\rho := f(r_1 r_2) / \sqrt{f(r_1^2) f(r_2^2)} \in (0,1)$, and $R := f(r_2^2) / f(r_1^2) > 1$. For $r \ge 2$ and $0 \le p, q \le r$, define the nonnegative disjoint-collision tensor
+\[
+U^{(r)}_{p,q} := \sum_{\substack{S, T \subset A,\; |S|=|T|=r \\ S \cap T = \emptyset,\; \sum S = \sum T}} u_S(p)\, u_T(q) \ge 0,
+\qquad
+u_S(p) := \sum_{\substack{I \subset S \\ |I| = p}} \prod_{x \in I} w_1(x) \prod_{y \in S \setminus I} w_2(y).
+\]
+Then:
+\begin{enumerate}
+\item[(a)] \textbf{Bivariate identity.} For every $a, b \ge 0$ with $a + b \le h - 1$ (excising a pole arc $I_\delta$ with $1 - r_1 \ll \delta \to 0$ and bounded $R$),
+\begin{equation}\label{eq:bivar_lag_coll}
+\mathbb{E}_{\mathrm{off}}\!\left[(-1)^{a+b} L_a(Z_{r_1}) L_b(Z_{r_2})\right]
+= \delta_{a,b}\,\rho^{2a} + \sum_{r=2}^{a+b} \sum_{\substack{0 \le p,q \le r \\ p+q = a-b+r \\ p \le a,\; q \le a}} \frac{a!\, b!}{(a-p)!\, (a-q)!}\,\rho^{a+b-r}\, U^{(r)}_{p,q} + o(1).
+\end{equation}
+\item[(b)] \textbf{Pointwise collision domination.} For all $r \ge 2$ and $0 \le p, q \le r$,
+\begin{equation}\label{eq:coll_dom}
+0 \le U^{(r)}_{p,q} \le \binom{r}{p}\binom{r}{q} R^{(p+q)/2}\, U^{(r)}_{0,0}.
+\end{equation}
+\item[(c)] \textbf{Universal 1D collision positivity.} For every $m \ge 1$, expanding $L_m(z)^2 = \sum_{r=0}^{2m} a_{m,r} (-1)^r L_r(z)$, the Even--Gillis formula $a_{m,r} = \sum_{j=0}^r \binom{m}{j}\binom{m}{r-j}\binom{r}{j}$ satisfies $a_{m,r} \le \frac{1}{2}\binom{2m}{m}\binom{2m}{r}$ for all $0 \le r \le 2m - 1$. Consequently,
+\begin{equation}\label{eq:1d_lag_pos}
+\frac{\mathbb{E}_{\mathrm{off}}[Z_{r_s}^{2m}]}{(2m)!} - c_{2m}
+= \frac{\mathbb{E}_{\mathrm{off}}[L_m(Z_{r_s})^2]}{\binom{2m}{m}} + \sum_{r=2}^{2m-1} \gamma_{m,r}\, r!\, U^{(r)}_{0,0}(r_s) + o(1),
+\qquad
+\gamma_{m,r} := \binom{2m}{r} - \frac{a_{m,r}}{\binom{2m}{m}} \ge \frac{1}{2}\binom{2m}{r} \ge 1.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Grouping the $(i+j)$-tuple expansion of $\mathbb{E}[Z_{r_1}^i Z_{r_2}^j]$ by the common overlap multiset $C$ of size $k = i + j - r$ and disjoint remainder $(S, T)$ of size $r$ (with repeated-element tuples $O(f(r_1^2)^{-1/2}) = o(1)$ by Cauchy--Schwarz when $d_k$ is bounded), the coefficient of $u_S(p) u_T(q)$ in $\mathbb{E}[Z_{r_1}^i Z_{r_2}^j]$ is
+\[
+(i!)^2 (j!)^2 \sum_{s} \frac{\rho^{(i-p)+(i-q)-2s}}{s!\, (i-p-s)!\, (i-q-s)!\, (j - r + p + q - i + s)!}.
+\]
+Substituting into $(-1)^{a+b} L_a(Z_{r_1}) L_b(Z_{r_2}) = \sum_{i=0}^a \sum_{j=0}^b \frac{(-1)^{a-i}(-1)^{b-j}}{i!\, j!} \binom{a}{i}\binom{b}{j} Z_{r_1}^i Z_{r_2}^j$, the inner sum over $j$ equals $\frac{(1-1)^{b-(r-p-q+i-s)}}{(b-(r-p-q+i-s))!} = \mathbf{1}_{\{s = i+r-b-p-q\}}$. Substituting $s = i+r-b-p-q$, the remaining sum over $i$ equals $\frac{(1-1)^{a+r-b-p-q}}{(a+r-b-p-q)!} = \mathbf{1}_{\{p+q = a-b+r\}}$, collapsing the triple sum to $\frac{a!\, b!}{(a-p)!\,(a-q)!} \rho^{a+b-r}$ for $p,q \le a$ (and $r = 0$ recovers $\delta_{a,b}\rho^{2a}$).
+
+(b) Since $r_1 < r_2$, we have $w_1(x) = \sqrt{R}\,(r_1/r_2)^x w_2(x) \le \sqrt{R}\, w_2(x)$ for every $x \in \mathbb{N}$, whence $u_S(p) \le \binom{r}{p} R^{p/2} u_S(0)$ and~\eqref{eq:coll_dom} follows.
+
+(c) For $0 \le r \le 2m - 1$ and $0 \le j \le r$, we have $\binom{r}{j} \le \binom{2m-1}{m-1} = \frac{1}{2}\binom{2m}{m}$. Multiplying by $\binom{m}{j}\binom{m}{r-j}$ and summing over $j$ via Vandermonde's identity gives $a_{m,r} \le \frac{1}{2}\binom{2m}{m}\binom{2m}{r}$, yielding $\gamma_{m,r} \ge \frac{1}{2}\binom{2m}{r}$. Expanding $Z_{r_s}^{2m}/(2m)! = \sum_{r=0}^{2m}\binom{2m}{r}(-1)^r L_r(Z_{r_s})$ and eliminating $(-1)^{2m} L_{2m}(Z_{r_s})$ via $L_m(Z_{r_s})^2$ gives~\eqref{eq:1d_lag_pos}.
+\end{proof}
+
+\begin{lemma}[Zero-regularity universal radius selection]
+\label{lem:zero_reg_radius_selection}
+Let $A \subset \mathbb{N}$ be an asymptotic basis of order $h \ge 3$ with $\limsup_{r \to 1^-} \mu_r < \infty$, and set $g(u) := f(e^{-u}) = \sum_{a \in A} e^{-ua}$ and $\phi(u) := \log g(u)$.
+\begin{enumerate}
+\item[(a)] \textbf{Two-radius selection (basis-independent).} For every $R > 2^{1/h}$ and every target $\rho_\star^2 \in \bigl(R^{-\frac{R^h - 2}{R^h - 1}},\, 1\bigr)$, there exist infinitely many pairs $0 < r_1 < r_2 < 1$ ($r_1 \to 1^-$) satisfying simultaneously $\rho^2(r_1, r_2) = \rho_\star^2$ and $1 < f(r_2^2)/f(r_1^2) \le R^2$.
+\item[(b)] \textbf{Three-radius curvature selection ($h = 4$).} Writing $D(u,\delta) := \phi(u+\delta) + \phi(u-\delta) - 2\phi(u)$, there exist a constant $K_{\max} = K_{\max}(A) < \infty$, a small $c \in (0, 1/4)$, and infinitely many $u_n \to 0^+$ such that $(u_1, u_2, u_3) = ((1+2c)u_n, u_n, (1-2c)u_n)$ satisfies $\frac{c^2}{12} \le D(u_n, 2cu_n) \le 16 K_{\max} c^2 \le 0.01$ and $D(u_n, cu_n) \ge \frac{1}{6} D(u_n, 2cu_n)$, hence $\rho_{12}\rho_{23} \ge \rho_{13}^{2/3}$ and bounded $g(u_3)/g(u_1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $A$ is a basis of order $h$ with bounded $\mu_r$, there exist $0 < C_1 \le C_2 < \infty$ such that $C_1 u^{-1/h} \le g(u) \le C_2 u^{-1/h}$ on $(0, u_0)$.
+
+(a) Define $u_0 > u_1 > u_2 > \dots \to 0^+$ inductively by $g(u_k) = R^k g(u_0)$. Then $\prod_{k=0}^{K-1} (u_k / u_{k+1}) = u_0 / u_K = \Theta_A(R^{hK})$, so for every $\eta > 0$ small enough that $\Lambda_\eta := (1-\eta)R^h > 2$, there exist infinitely many $k$ with $u_k / u_{k+1} \ge \Lambda_\eta$. Writing $\frac{u_k + u_{k+2}}{2} = \theta u_k + (1-\theta) u_{k+1}$ with $\theta > \frac{\Lambda_\eta - 2}{2(\Lambda_\eta - 1)}$, log-convexity of $g$ yields
+\[
+\rho^2(u_k, u_{k+2}) = \frac{g\bigl(\frac{u_k + u_{k+2}}{2}\bigr)^2}{g(u_k)\,g(u_{k+2})} \le R^{-2\theta} < R^{-\frac{\Lambda_\eta - 2}{\Lambda_\eta - 1}}.
+\]
+Letting $\eta \to 0^+$ and applying the intermediate value theorem to $u' \mapsto \rho^2(u_k, u')$ on $[u_{k+2}, u_k]$ yields $u'$ with $\rho^2(u_k, u') = \rho_\star^2$ and $g(u')/g(u_k) \le g(u_{k+2})/g(u_k) = R^2$.
+
+(b) From $x^2 e^{-x/2} \le 16 e^{-2}$ ($x \ge 0$) applied to $x = u a$, we have $u^2 \phi''(u) \le u^2 g''(u)/g(u) \le 16 e^{-2} g(u/2)/g(u) \le 16 e^{-2} 2^{1/4} C_2/C_1 =: K_{\max}$ on $(0, u_0/2)$. By Taylor's integral formula, for $c \in (0, 1/4)$, $D(u, 2cu) = \int_0^{2cu} (2cu-t)[\phi''(u+t)+\phi''(u-t)]\,dt \le 16 K_{\max} c^2$ uniformly. On the other hand, since $\phi(u) = \frac{1}{4}\log(1/u) + O_A(1)$, the Haar average on $[U, R_0 U]$ ($R_0 \to \infty$) satisfies
+\[
+\frac{1}{\log R_0} \int_U^{R_0 U} \Bigl[D(u, cu) - \frac{1}{6} D(u, 2cu)\Bigr] \frac{du}{u}
+\longrightarrow \frac{1}{4}\Bigl(\log\frac{1}{1-c^2} - \frac{1}{6}\log\frac{1}{1-4c^2}\Bigr) > \frac{c^2}{12} > 0,
+\]
+yielding infinitely many $u_n \to 0^+$ with the stated properties. Since $\log(1/\rho_{12}^2) + \log(1/\rho_{23}^2) = D(u_n, 2cu_n) - 2 D(u_n, cu_n) \le \frac{2}{3}\log(1/\rho_{13}^2)$, we obtain $\rho_{12}\rho_{23} \ge \rho_{13}^{2/3}$.
+\end{proof}
+
+\begin{theorem}[Unconditional zero-regularity closure of all even orders $h = 2m \ge 4$ and certified rational SOS bounds]
+\label{thm:even_allh_multiradius_break}
+Let $A \subset \mathbb{N}$ be any asymptotic basis of order $h \ge 4$ with $\limsup_{r \to 1^-} \mu_r < \infty$ (with \textbf{no} regularity assumptions).
+\begin{enumerate}
+\item[(a)] \textbf{All even orders $h = 2m \ge 6$.} There exists an explicit constant $\varepsilon_{2m} > 0$, depending only on $m$ (independent of $A$ and $\limsup \mu_r$), such that
+\[
+\limsup_{r \to 1^-} \frac{\operatorname{Var}_r(R_{2m, A})}{\mu_r} \ge c_{2m} + \varepsilon_{2m} > 1 - \binom{2m}{m}^{-1}.
+\]
+\item[(b)] \textbf{Order $h = 4$.} $\limsup_{r \to 1^-} \frac{\operatorname{Var}_r(R_{4, A})}{\mu_r} > \frac{5}{6} = c_4$.
+\item[(c)] \textbf{Exact rational SOS records (zero regularity).} Using $R = 3/2$ (so $f(r_2^2)/f(r_1^2) \le 9/4$) and explicit bivariate sum-of-squares certificates verified in exact $\mathbb{Q}$ arithmetic (\texttt{verify\_paper7\_even\_multiradius.py}, \texttt{[AST],[M1]--[M5]} PASS),
+\begin{align*}
+\limsup_{r \to 1^-} \frac{\operatorname{Var}_r(R_{5, A})}{\mu_r} &\ge \frac{902939}{1000000} > \frac{9}{10}, &
+\limsup_{r \to 1^-} \frac{\operatorname{Var}_r(R_{6, A})}{\mu_r} &\ge \frac{952176}{1000000} > \frac{19}{20}, \\
+\limsup_{r \to 1^-} \frac{\operatorname{Var}_r(R_{7, A})}{\mu_r} &\ge \frac{972053}{1000000} > \frac{34}{35}, &
+\limsup_{r \to 1^-} \frac{\operatorname{Var}_r(R_{8, A})}{\mu_r} &\ge \frac{986701}{1000000} > \frac{69}{70}.
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Fix $R = 3/2$ (so $R^{2m} \ge (3/2)^6 > 11 > 2$) and choose $\rho_\star^2 \in (\max(R^{-\frac{R^{2m}-2}{R^{2m}-1}}, 1 - \delta_m), 1)$ so that $p_{0,2}(\rho_\star^2) < 0$ by Lemma~\ref{lem:laguerre_jacobi_commutator}. Set $\eta := \frac{1}{2}|p_{0,2}(\rho_\star^2)| > 0$. With the Lagrange basis polynomials $\ell_i(z) := \frac{L_m(z)}{L'_m(\lambda_i)(z-\lambda_i)}$ (degree $m-1$), the function $\ell_0(z_1)\ell_2(z_2) + \eta$ is strictly positive ($\ge \eta$) on the zero locus $\{\lambda_1,\dots,\lambda_m\}^2$ of $L_m(z_1)^2 + L_m(z_2)^2$ and has strictly lower degree $2m-2 < 2m$; hence there exists an explicit $C_m(\eta) > 0$ such that
+\[
+P_{m,\eta}(z_1, z_2) := \ell_0(z_1)\ell_2(z_2) + \eta + C_m(\eta)\bigl(L_m(z_1)^2 + L_m(z_2)^2\bigr) \ge 0 \qquad \forall (z_1, z_2) \in \mathbb{R}_{\ge 0}^2.
+\]
+Choose pairs $(r_{1,n}, r_{2,n}) \to (1^-,1^-)$ via Lemma~\ref{lem:zero_reg_radius_selection}(a) and excise the single pole arc $I_n = \{|\theta| \le (1-r_{1,n})^{1/2}\}$ (so $1-r_{2,n} < 1-r_{1,n} \ll |I_n| \to 0$). Taking $\mathbb{E}_{\mathrm{off}}[P_{m,\eta}(Z_{r_{1,n}}, Z_{r_{2,n}})] \ge 0$, applying~\eqref{eq:bivar_lag_coll}--\eqref{eq:1d_lag_pos} with $\delta := \limsup_{r\to 1^-} \frac{\operatorname{Var}_r(R_{2m,A})}{\mu_r} - c_{2m}$, and bounding $\mathbb{E}_{\mathrm{off}}[L_m(Z_{r_s})^2] \le \binom{2m}{m}\delta + o(1)$ and $U^{(r)}_{0,0}(r_2) \le \frac{\delta}{r!\,\gamma_{m,r}} + o(1)$ yields $0 \le -\eta + \bigl(2 C_m(\eta)\binom{2m}{m} + \mathcal{E}_m\bigr)\delta$, whence $\delta \ge \varepsilon_{2m} > 0$.
+
+(b) For $h = 4$ ($m = 2$), suppose $\limsup \operatorname{Var}_r(R_{4,A})/\mu_r \le 5/6$. Applying Lemma~\ref{lem:zero_reg_radius_selection}(b) and passing to a weak limit $\nu$ of $(Z_{r_1}, Z_{r_2}, Z_{r_3})$ on $I_n^c$,~\eqref{eq:1d_lag_pos} forces $\operatorname{supp}(\nu) \subseteq \{\lambda_0, \lambda_1\}^3$ and vanishing of all $r = 2, 3$ collisions. Matching the degree-$\le 3$ permanent moments uniquely determines $\nu(\{(\lambda_1,\lambda_0,\lambda_1)\}) = w_1^2 w_0 K_{1,0,1}$, where
+\[
+K_{1,0,1} = 1 - \rho_{12}^2 - \rho_{23}^2 + (3 + 2\sqrt{2})\rho_{13}^2 - 2(\sqrt{2}+1)\rho_{12}\rho_{13}\rho_{23}.
+\]
+Using $\rho_{12}\rho_{23} \ge \rho_{13}^{2/3}$ and $\rho_{12}^2 + \rho_{23}^2 \ge 2\rho_{13}^{2/3}$ with $1 - \rho_{13} \in [\frac{c^2}{25}, 0.01]$ gives $K_{1,0,1} \le -\frac{4+2\sqrt{2}}{3}(1-\rho_{13}) + O((1-\rho_{13})^2) < 0$, contradicting $\nu \ge 0$.
+
+(c) For each $h \in \{5,6,7,8\}$, \texttt{verify\_paper7\_even\_multiradius.py} verifies over exact $\mathbb{Q}$ that an explicit rational sum of squares $S_{\mathbb{Q}}(z_1, z_2) = S_0 + z_1 S_1 + z_2 S_2 + z_1 z_2 S_3 \ge 0$ (divided exactly by $1 + z_1 + z_2$ for $h = 5$ with remainder absorbed via $z_2^j / (1 + z_1 + z_2) \le 1 + z_2^5$) yields $P_{\mathbb{Q}}(z_1, z_2) = \sum_{i=0}^h W_i \frac{z_1^i z_2^{h-i}}{h!} - \sum_{a+b\le h-1} c_{a,b}(-1)^{a+b} L_a(z_1) L_b(z_2) \ge 0$ on $\mathbb{R}_{\ge 0}^2$ with all $W_i \ge 0$, all collision slacks nonnegative under~\eqref{eq:coll_dom} at $\sqrt{R} = 3/2$, and $\rho_\star^2 > R^{-\frac{R^h-2}{R^h-1}}$ certified at $50$ dps. By Young's inequality $z_1^i z_2^{h-i} \le \frac{i}{h} z_1^h + \frac{h-i}{h} z_2^h$, $\limsup \operatorname{Var}_r/\mu_r \ge (\sum_a c_{a,a} \rho_\star^{2a}) / \sum_{i=0}^h W_i$.
+\end{proof}
+
+\begin{theorem}[Sharp ceiling of the multi-radius Laguerre hierarchy]
+\label{thm:multiradius_ceiling_shotnoise}
+\begin{enumerate}
+\item[(a)] \textbf{Universal Gaussian ceiling ($\forall h \ge 3$, $\forall L \in \mathbb{N} \cup \{\infty\}$).} For every $h \ge 3$, $\Sigma_h(t) := \operatorname{sech}(t/2)^{1/h}$ is positive definite on $\mathbb{R}$ (with Fourier transform $\frac{2^{1/h}}{\Gamma(1/h)}|\Gamma(\frac{1}{2h}+i\omega)|^2 > 0$). Taking $Z_t := |U_t|^2$ for the stationary circularly symmetric complex Gaussian process $U_t$ with covariance $\Sigma_h$, the process $\{Z_t\}_{t\in\mathbb{R}}$ matches all $L$-radius Laguerre moments of all orders while attaining $\mathbb{E}[Z_t^h]/h! = 1$. Hence no pure multi-radius Laguerre moment method can exceed $1$.
+\item[(b)] \textbf{Exact $L = \infty$ shot-noise ceiling for $h = 3$.} Define the strictly positive kernel $K_{1/3}(t) := e^{-t/3}\exp(-e^{-t})$ on $\mathbb{R}$, with $I_p := \int_{\mathbb{R}} K_{1/3}(t)^p\,dt = p^{-p/3}\Gamma(p/3)$ ($I_1 = \Gamma(1/3)$, $I_2 = 2^{-2/3}\Gamma(2/3)$, $I_3 = 1/3$) and exact autocorrelation $(K_{1/3} * \widetilde{K_{1/3}})(t) = I_2 \operatorname{sech}(t/2)^{2/3}$. For a homogeneous Poisson point process $\{t_j\}$ on $\mathbb{R}$ of intensity $\lambda = I_2/I_1^2$ and amplitude $c = I_1/I_2$, the stationary positive process $Z_t := c \sum_j K_{1/3}(t - t_j) > 0$ satisfies $\mathbb{E}[Z_t] = 1$ and $\operatorname{Cov}(Z_s, Z_t) = \operatorname{sech}\bigl(\frac{t-s}{2}\bigr)^{2/3}$ for all $s, t \in \mathbb{R}$, while
+\[
+\frac{\mathbb{E}[Z_t^3]}{3!} = \frac{2}{3} + \frac{2^{1/3}\Gamma(1/3)}{9\,\Gamma(2/3)^2} = 0.87119363851509833281\ldots < 1.
+\]
+\end{enumerate}
+\end{theorem}
 
 %======================================================================
 \section*{AI Declaration}
