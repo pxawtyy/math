@@ -166,9 +166,11 @@ complete order-$6$ cyclotomic classifications for both the multiset and
 distinct triple counts for all $p\equiv1\pmod6$ (yielding $15$ new
 multiset, $12$ new distinct-triple, and $6$ new index-$5$ infinite
 coset-union families, including pure and zero-augmented cubic
-subgroups), and a complete order-$5$ classification by intrinsic type
-(including the infinite families via Jacobi-sum Hecke characters),
-showing that the $h = 2$ rigidity does not extend to $h = 3$.
+subgroups), a complete order-$5$ classification by intrinsic type
+(including the infinite families via Jacobi-sum Hecke characters), and
+twelve infinite order-$7$ coset-union families via ray classes in
+$\mathbb Q(\zeta_7)$, showing that the $h = 2$ rigidity does not extend
+to $h = 3$.
 Finally, we prove an exact phase-sensitive collision decomposition with a sharp
 atomic phase-locking defect floor
 $\mathcal{L}_{K,h} = \frac{h(h-1)}{2K} + O_h(K^{-2})$ and a matching
@@ -4540,10 +4542,13 @@ Proposition~\ref{prop:f3_h3_nonrigidity},
 Theorem~\ref{thm:f3_h3_K10_20_classification},
 Theorem~\ref{thm:f3_h3_order6_classification},
 Theorem~\ref{thm:f3_h3_order6_distinct_classification},
-Proposition~\ref{prop:f3_h3_order5_scan}, and the infinite order-$5$
-families of Theorem~\ref{thm:f3_h3_order5_infinite} are certified in
+Proposition~\ref{prop:f3_h3_order5_scan}, the infinite order-$5$
+families of Theorem~\ref{thm:f3_h3_order5_infinite}, and the order-$7$
+propagation lemma and families of
+Lemma~\ref{lem:f3_h3_jacobi_propagation} and
+Theorem~\ref{thm:f3_h3_order7_infinite} are certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_f3\_h3.py}
-(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-15]}), the multivariate
+(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-16]}), the multivariate
 degree-$3h$/$(3h+2)$ collapse of Theorem~\ref{thm:lasserre_3h_corner2plus}
 is independently certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_lasserre\_3h.py}
@@ -9284,6 +9289,145 @@ $p\not\equiv0\pmod3$, all $25$ pairs $(c_2,c_3)\in(\Z/5\Z)^2$, and all
 $30$ proper nonempty masks, leaves only the six intrinsic types above
 (the two missing types $(0,1)$ and $(1,2)$ admit no solution modulo~$9$).
 This fixed finite computation is certified in \texttt{[H3-15]}.
+\end{proof}
+
+\begin{lemma}[Jacobi-sum propagation for prime index $\ell\ge5$]
+\label{lem:f3_h3_jacobi_propagation}
+Let $\ell\ge5$ be prime, $K:=\mathbb Q(\zeta_\ell)$, and
+$M:=18\ell^2$. Let $p,p'\equiv1\pmod\ell$ be primes and let
+$\mathfrak p,\mathfrak p'$ be prime ideals of $\mathcal O_K$ above
+$p,p'$ lying in the same ray class modulo $M\mathcal O_K$. Let
+$g,g'$ be primitive roots modulo $p,p'$ normalized so that the
+order-$\ell$ residue characters satisfy
+$\chi_{\mathfrak p}(g)=\zeta_\ell=\chi_{\mathfrak p'}(g')$. Put
+$H_\ell=(\mathbb F_p^\times)^\ell$, $C_i=g^iH_\ell$, and
+\[
+  N_{ij}:=\#\{x\in C_i:1-x\in C_j\}\qquad (i,j\in\Z/\ell\Z),
+\]
+and define $N'_{ij}$ analogously for $p',g'$. Then
+\[
+  N_{ij}\equiv N'_{ij}\pmod{18}\qquad\text{for all }i,j\in\Z/\ell\Z.
+\]
+Consequently, for every mask $I\subseteq\Z/\ell\Z$ and
+$\varepsilon\in\{0,1\}$, the class-algebra condition
+$R_{3,A_{I,\varepsilon}}\equiv1\pmod3$ holds for $(p,g)$ if and only if
+it holds for $(p',g')$.
+\end{lemma}
+
+\begin{proof}
+For $a,b\in\Z/\ell\Z$, define the Jacobi sum
+\[
+  J_{a,b}(p,\chi_{\mathfrak p})
+  :=\sum_{x\in\mathbb F_p\setminus\{0,1\}}
+      \chi_{\mathfrak p}(x)^a\chi_{\mathfrak p}(1-x)^b
+  =\sum_{i,j}N_{ij}\,\zeta_\ell^{ai+bj}.
+\]
+By Weil's theorem \cite{Weil1952} (see also the order-$5$ formulas of
+\cite{Lazarus1992}), the map $\mathfrak q\mapsto J_{a,b}(\mathfrak q)$
+extends to a Hecke character on fractional ideals of $K$ prime to $\ell$
+with conductor dividing $\ell^2$. Thus the equality
+$\mathfrak p'=\mathfrak p(\alpha)$ from the common ray class modulo
+$M=18\ell^2$ yields
+\[
+  J_{a,b}(\mathfrak p')
+  =J_{a,b}(\mathfrak p)\,J_{a,b}((\alpha))
+  =J_{a,b}(\mathfrak p)\,\alpha^{w_{a,b}}
+\]
+for an integral element $w_{a,b}$ of the group ring of
+$\mathrm{Gal}(K/\mathbb Q)$. Since $\alpha\equiv1\pmod{18\ell^2}$ and
+$18\mathbb Z$ is Galois-invariant, every conjugate of $\alpha$ is
+$\equiv1\pmod{18}$; hence $J_{a,b}(\mathfrak p')\equiv
+J_{a,b}(\mathfrak p)\pmod{18\mathcal O_K}$ for every $a,b$.
+
+Inverting the finite Fourier transform over $\Z/\ell\Z$ (using
+$\gcd(\ell,18)=1$) gives
+\[
+  N_{ij}=\frac{1}{\ell^2}\sum_{a,b\in\Z/\ell\Z}
+    J_{a,b}(\mathfrak p)\,\zeta_\ell^{-ai-bj}
+  \equiv \frac{1}{\ell^2}\sum_{a,b}
+    J_{a,b}(\mathfrak p')\,\zeta_\ell^{-ai-bj}
+  =N'_{ij}\pmod{18}.
+\]
+Finally, the row sums of $N$ determine $f=(p-1)/\ell$ modulo $18$:
+$\sum_jN_{0j}=f-1$ and $\sum_jN_{ij}=f$ for $i\ne0$. The class-algebra
+evaluation of $6R_{3,A}=f_A^3+3f_Af_A(x^2)+2f_A(x^3)$ modulo $18$ uses
+only the matrices $N\bmod18$, the entries $0/1$ of the mask, and the
+indices $(c_2,c_3)$ of $2,3$ modulo $\ell$; hence it has the same
+outcome for $(p,g)$ and $(p',g')$.
+\end{proof}
+
+\begin{theorem}[Twelve infinite order-$7$ coset-union families at $h=3$]
+\label{thm:f3_h3_order7_infinite}
+Let $p\equiv1\pmod7$ be prime, $H_7:=(\mathbb F_p^\times)^7$, and for a
+primitive root $g$ let $C_i:=g^iH_7$ ($i\in\Z/7\Z$). For each of the
+twelve rows of Table~\ref{tab:f3_h3_order7_seeds}, there exist infinitely
+many primes $p\equiv1\pmod7$ and primitive roots $g$ such that, with
+$I,\varepsilon$ as in that row,
+\[
+  A_{I,\varepsilon}
+  :=\varepsilon\{0\}\cup\bigcup_{i\in I}C_i
+  \qquad\text{satisfies}\qquad
+  R_{3,A_{I,\varepsilon}}(n)\equiv1\pmod3\quad\forall n\in\mathbb F_p.
+\]
+More precisely, for each seed prime $p_0$ and mask $I$ in the table,
+choose the prime ideal $\mathfrak p_0$ above $p_0$ in
+$K=\mathbb Q(\zeta_7)$ with $\chi_{\mathfrak p_0}(g_0)=\zeta_7$.
+Every degree-one prime ideal $\mathfrak p$ in the ray class of
+$\mathfrak p_0$ modulo $882\,\mathcal O_K$ then gives a prime
+$p=N\mathfrak p$ with the same solution mask $I$ for its associated
+normalized primitive root. All twelve families are genuinely
+non-co-small.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Seed witnesses for the twelve intrinsic
+$\mathrm{AGL}(1,7)$-orbits of order-$7$ coset solutions. For each row,
+infinitely many primes in the same ray class modulo $882$ realize the
+same mask.}
+\label{tab:f3_h3_order7_seeds}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$\varepsilon$ & $I$ & seed prime $p_0$ & type note \\
+\midrule
+$0$ & $\{0\}$ & $251203$ & $k=1$\\
+$0$ & $\{0,2\}$ & $71359$ & $k=2$\\
+$0$ & $\{0,1,3,4\}$ & $5503$ & $k=4$\\
+$0$ & $\{0,2,3,4\}$ & $293651$ & $k=4$ (second orbit)\\
+$0$ & $\{0,1,2,3,5\}$ & $293651$ & $k=5$\\
+$0$ & $\{0,1,2,3,4,5\}$ & $146987$ & $k=6$\\
+$1$ & $\{0,2\}$ & $45613$ & $k=2$\\
+$1$ & $\{0,1,4\}$ & $10837$ & $k=3$\\
+$1$ & $\{0,2,3\}$ & $7001$ & $k=3$ (second orbit)\\
+$1$ & $\{0,1,3,4\}$ & $152027$ & $k=4$\\
+$1$ & $\{0,1,2,3,5\}$ & $498961$ & $k=5$\\
+$1$ & $\{0,1,2,3,4,5\}$ & $78121$ & $k=6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Every line of Table~\ref{tab:f3_h3_order7_seeds} has $p_0\equiv1\pmod7$
+and supplies a direct verified solution for the displayed mask and seed
+prime. Fix one row and choose the prime ideal
+$\mathfrak p_0\subset\mathcal O_K$ above $p_0$ for which
+$\chi_{\mathfrak p_0}(g_0)=\zeta_7$; then the seed gives
+$N_{ij}(p_0,g_0)\bmod18$ satisfying the class-algebra identity for that
+mask. By Chebotarev's density theorem for the ray class field of $K$
+modulo $882\mathcal O_K$ (with $882=18\cdot7^2$), the ray class of
+$\mathfrak p_0$ contains infinitely many prime ideals; as in the proof
+of Theorem~\ref{thm:f3_h3_order5_infinite}, degree-one prime ideals have
+positive density up to $O(\sqrt X)$ exceptions, so infinitely many have
+rational prime norm $p=N\mathfrak p$. Applying
+Lemma~\ref{lem:f3_h3_jacobi_propagation} with $\ell=7$ and
+$M=882$ shows that $N_{ij}(p,g)\equiv N_{ij}(p_0,g_0)\pmod{18}$ under
+the normalized primitive root attached to $\mathfrak p$. The same
+mask $I$ therefore gives $R_{3,A_{I,\varepsilon}}\equiv1\pmod3$ for all
+$n$. The twelve masks have $1\le|I|\le6$ and neither $I=\emptyset$ nor
+$|I|=7$, and their sizes are large as soon as $p\ge5503$; hence all are
+non-co-small (and the class-algebra check in \texttt{[H3-16]} verifies
+all twelve seeds directly).\par
 \end{proof}
 
 \begin{theorem}[Exhaustive medium-size classification for $10\le K\le 20$ at $h=3$]
