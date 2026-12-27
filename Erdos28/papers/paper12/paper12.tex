@@ -167,10 +167,11 @@ distinct triple counts for all $p\equiv1\pmod6$ (yielding $15$ new
 multiset, $12$ new distinct-triple, and $6$ new index-$5$ infinite
 coset-union families, including pure and zero-augmented cubic
 subgroups), a complete order-$5$ classification by intrinsic type
-(including the infinite families via Jacobi-sum Hecke characters), and
+(including the infinite families via Jacobi-sum Hecke characters),
 twelve infinite order-$7$ coset-union families via ray classes in
-$\mathbb Q(\zeta_7)$, showing that the $h = 2$ rigidity does not extend
-to $h = 3$.
+$\mathbb Q(\zeta_7)$, and eight infinite order-$8$ coset-union families
+via the general Jacobi-sum propagation lemma, showing that the $h = 2$
+rigidity does not extend to $h = 3$.
 Finally, we prove an exact phase-sensitive collision decomposition with a sharp
 atomic phase-locking defect floor
 $\mathcal{L}_{K,h} = \frac{h(h-1)}{2K} + O_h(K^{-2})$ and a matching
@@ -4545,10 +4546,11 @@ Theorem~\ref{thm:f3_h3_order6_distinct_classification},
 Proposition~\ref{prop:f3_h3_order5_scan}, the infinite order-$5$
 families of Theorem~\ref{thm:f3_h3_order5_infinite}, and the order-$7$
 propagation lemma and families of
-Lemma~\ref{lem:f3_h3_jacobi_propagation} and
-Theorem~\ref{thm:f3_h3_order7_infinite} are certified in
+Lemma~\ref{lem:f3_h3_jacobi_propagation},
+Theorem~\ref{thm:f3_h3_order7_infinite}, and
+Theorem~\ref{thm:f3_h3_order8_infinite} are certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_f3\_h3.py}
-(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-16]}), the multivariate
+(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-17]}), the multivariate
 degree-$3h$/$(3h+2)$ collapse of Theorem~\ref{thm:lasserre_3h_corner2plus}
 is independently certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_lasserre\_3h.py}
@@ -9291,69 +9293,76 @@ $30$ proper nonempty masks, leaves only the six intrinsic types above
 This fixed finite computation is certified in \texttt{[H3-15]}.
 \end{proof}
 
-\begin{lemma}[Jacobi-sum propagation for prime index $\ell\ge5$]
+\begin{lemma}[General Jacobi-sum coset propagation]
 \label{lem:f3_h3_jacobi_propagation}
-Let $\ell\ge5$ be prime, $K:=\mathbb Q(\zeta_\ell)$, and
-$M:=18\ell^2$. Let $p,p'\equiv1\pmod\ell$ be primes and let
-$\mathfrak p,\mathfrak p'$ be prime ideals of $\mathcal O_K$ above
-$p,p'$ lying in the same ray class modulo $M\mathcal O_K$. Let
-$g,g'$ be primitive roots modulo $p,p'$ normalized so that the
-order-$\ell$ residue characters satisfy
-$\chi_{\mathfrak p}(g)=\zeta_\ell=\chi_{\mathfrak p'}(g')$. Put
-$H_\ell=(\mathbb F_p^\times)^\ell$, $C_i=g^iH_\ell$, and
+Let $m\ge2$, $K:=\mathbb Q(\zeta_m)$, and $M:=18m^2$. Let
+$p,p'\equiv1\pmod m$ be primes and let $\mathfrak p,\mathfrak p'$ be
+prime ideals of $\mathcal O_K$ above $p,p'$ lying in the same ray class
+modulo $M\mathcal O_K$. Let $g,g'$ be primitive roots modulo $p,p'$
+normalized so that the order-$m$ residue characters satisfy
+$\chi_{\mathfrak p}(g)=\zeta_m=\chi_{\mathfrak p'}(g')$. Put
+$H_m:=(\mathbb F_p^\times)^m$, $C_i:=g^iH_m$ ($i\in\Z/m\Z$), and
 \[
-  N_{ij}:=\#\{x\in C_i:1-x\in C_j\}\qquad (i,j\in\Z/\ell\Z),
+  N_{ij}:=\#\{x\in C_i:1-x\in C_j\}\qquad (i,j\in\Z/m\Z),
 \]
-and define $N'_{ij}$ analogously for $p',g'$. Then
+with $N'_{ij}$ defined analogously for $p',g'$. Then
 \[
-  N_{ij}\equiv N'_{ij}\pmod{18}\qquad\text{for all }i,j\in\Z/\ell\Z.
+  N_{ij}\equiv N'_{ij}\pmod{18}\qquad(i,j\in\Z/m\Z),
 \]
-Consequently, for every mask $I\subseteq\Z/\ell\Z$ and
-$\varepsilon\in\{0,1\}$, the class-algebra condition
+the indices $c_2,c_3,\nu\in\Z/m\Z$ defined by
+$\chi_{\mathfrak p}(2)=\zeta_m^{c_2}$,
+$\chi_{\mathfrak p}(3)=\zeta_m^{c_3}$ and
+$\chi_{\mathfrak p}(-1)=\zeta_m^\nu$ coincide with the corresponding
+indices for $\mathfrak p'$, and consequently the class-algebra condition
 $R_{3,A_{I,\varepsilon}}\equiv1\pmod3$ holds for $(p,g)$ if and only if
-it holds for $(p',g')$.
+it holds for $(p',g')$ for every mask
+$I\subseteq\Z/m\Z$ and $\varepsilon\in\{0,1\}$.
 \end{lemma}
 
 \begin{proof}
-For $a,b\in\Z/\ell\Z$, define the Jacobi sum
+For $a,b\in\Z/m\Z$, define the Jacobi sum
 \[
   J_{a,b}(p,\chi_{\mathfrak p})
   :=\sum_{x\in\mathbb F_p\setminus\{0,1\}}
       \chi_{\mathfrak p}(x)^a\chi_{\mathfrak p}(1-x)^b
-  =\sum_{i,j}N_{ij}\,\zeta_\ell^{ai+bj}.
+  =\sum_{i,j}N_{ij}\,\zeta_m^{ai+bj}.
 \]
-By Weil's theorem \cite{Weil1952} (see also the order-$5$ formulas of
-\cite{Lazarus1992}), the map $\mathfrak q\mapsto J_{a,b}(\mathfrak q)$
-extends to a Hecke character on fractional ideals of $K$ prime to $\ell$
-with conductor dividing $\ell^2$. Thus the equality
-$\mathfrak p'=\mathfrak p(\alpha)$ from the common ray class modulo
-$M=18\ell^2$ yields
+By Weil's theorem \cite{Weil1952}, each map
+$\mathfrak q\mapsto J_{a,b}(\mathfrak q)$ extends to a Hecke character
+on fractional ideals of $K$ prime to $m$, with conductor dividing $m^2$.
+The common ray class modulo $M=18m^2$ gives
+$\mathfrak p'=\mathfrak p(\alpha)$ with
+$\alpha\equiv1\pmod{M\mathcal O_K}$; hence every conjugate of $\alpha$
+is $\equiv1\pmod{18m^2}$, and the Hecke character relation
+$J_{a,b}(\mathfrak p')=J_{a,b}(\mathfrak p)\alpha^{w_{a,b}}$ (with
+$w_{a,b}$ in the integral group ring of $\mathrm{Gal}(K/\mathbb Q)$)
+gives $J_{a,b}(\mathfrak p')\equiv J_{a,b}(\mathfrak p)
+\pmod{18m^2\mathcal O_K}$. Inverting the finite Fourier transform over
+$\Z/m\Z$,
 \[
-  J_{a,b}(\mathfrak p')
-  =J_{a,b}(\mathfrak p)\,J_{a,b}((\alpha))
-  =J_{a,b}(\mathfrak p)\,\alpha^{w_{a,b}}
+  N_{ij}=\frac{1}{m^2}\sum_{a,b\in\Z/m\Z}
+    J_{a,b}(\mathfrak p)\,\zeta_m^{-ai-bj},
 \]
-for an integral element $w_{a,b}$ of the group ring of
-$\mathrm{Gal}(K/\mathbb Q)$. Since $\alpha\equiv1\pmod{18\ell^2}$ and
-$18\mathbb Z$ is Galois-invariant, every conjugate of $\alpha$ is
-$\equiv1\pmod{18}$; hence $J_{a,b}(\mathfrak p')\equiv
-J_{a,b}(\mathfrak p)\pmod{18\mathcal O_K}$ for every $a,b$.
+shows that $m^2(N_{ij}-N'_{ij})$ is divisible by $18m^2$ in
+$\mathcal O_K$, hence $N_{ij}\equiv N'_{ij}\pmod{18}$.
 
-Inverting the finite Fourier transform over $\Z/\ell\Z$ (using
-$\gcd(\ell,18)=1$) gives
-\[
-  N_{ij}=\frac{1}{\ell^2}\sum_{a,b\in\Z/\ell\Z}
-    J_{a,b}(\mathfrak p)\,\zeta_\ell^{-ai-bj}
-  \equiv \frac{1}{\ell^2}\sum_{a,b}
-    J_{a,b}(\mathfrak p')\,\zeta_\ell^{-ai-bj}
-  =N'_{ij}\pmod{18}.
-\]
-Finally, the row sums of $N$ determine $f=(p-1)/\ell$ modulo $18$:
-$\sum_jN_{0j}=f-1$ and $\sum_jN_{ij}=f$ for $i\ne0$. The class-algebra
-evaluation of $6R_{3,A}=f_A^3+3f_Af_A(x^2)+2f_A(x^3)$ modulo $18$ uses
-only the matrices $N\bmod18$, the entries $0/1$ of the mask, and the
-indices $(c_2,c_3)$ of $2,3$ modulo $\ell$; hence it has the same
-outcome for $(p,g)$ and $(p',g')$.
+The rational power-residue symbols $(2/\mathfrak p)_m$ and
+$(3/\mathfrak p)_m$ are Hecke characters of conductors dividing
+$6m\,\mathcal O_K$, which divides $M=18m^2$ (for $m$ odd the factor $2$
+covers the prime above $2$, and $18$ covers the powers of $2$ and $3$
+required when $m$ is even); therefore
+$\chi_{\mathfrak p}(2)=\chi_{\mathfrak p'}(2)$ and
+$\chi_{\mathfrak p}(3)=\chi_{\mathfrak p'}(3)$, so $c_2,c_3$ coincide.
+The value $\chi_{\mathfrak p}(-1)=(-1)^{(p-1)/m}$ depends only on
+$p\bmod 2m$, and $p'\equiv p\pmod{2m}$ because $M$ is divisible by
+$2m$; hence $\nu$ also coincides.
+
+Finally, the row sums of $N$ determine $f=(p-1)/m\bmod18$:
+$\sum_jN_{0j}=f-1$ and $\sum_jN_{ij}=f$ for $i\ne0$ (as $1\in C_0$).
+The class-algebra evaluation of
+$6R_{3,A}=f_A^3+3f_Af_A(x^2)+2f_A(x^3)$ modulo $18$ uses only
+$N\bmod18$, the $0/1$ mask entries, $f\bmod18$, and $c_2,c_3,\nu$;
+therefore the outcome is identical for $(p,g)$ and $(p',g')$.
 \end{proof}
 
 \begin{theorem}[Twelve infinite order-$7$ coset-union families at $h=3$]
@@ -9420,14 +9429,65 @@ $\mathfrak p_0$ contains infinitely many prime ideals; as in the proof
 of Theorem~\ref{thm:f3_h3_order5_infinite}, degree-one prime ideals have
 positive density up to $O(\sqrt X)$ exceptions, so infinitely many have
 rational prime norm $p=N\mathfrak p$. Applying
-Lemma~\ref{lem:f3_h3_jacobi_propagation} with $\ell=7$ and
-$M=882$ shows that $N_{ij}(p,g)\equiv N_{ij}(p_0,g_0)\pmod{18}$ under
+Lemma~\ref{lem:f3_h3_jacobi_propagation} with $m=7$ and
+$M=18\cdot7^2=882$ shows that $N_{ij}(p,g)\equiv N_{ij}(p_0,g_0)\pmod{18}$ under
 the normalized primitive root attached to $\mathfrak p$. The same
 mask $I$ therefore gives $R_{3,A_{I,\varepsilon}}\equiv1\pmod3$ for all
 $n$. The twelve masks have $1\le|I|\le6$ and neither $I=\emptyset$ nor
 $|I|=7$, and their sizes are large as soon as $p\ge5503$; hence all are
 non-co-small (and the class-algebra check in \texttt{[H3-16]} verifies
 all twelve seeds directly).\par
+\end{proof}
+
+\begin{theorem}[Eight infinite order-$8$ coset-union families at $h=3$]
+\label{thm:f3_h3_order8_infinite}
+Let $p\equiv1\pmod8$ be prime, $H_8:=(\mathbb F_p^\times)^8$, and for a
+primitive root $g$ let $C_i:=g^iH_8$ ($i\in\Z/8\Z$). For each of the
+eight rows of Table~\ref{tab:f3_h3_order8_seeds}, there exist infinitely
+many primes $p\equiv1\pmod8$ and primitive roots $g$ such that
+$A_{I,\varepsilon}:=\varepsilon\{0\}\cup\bigcup_{i\in I}C_i$ satisfies
+$R_{3,A_{I,\varepsilon}}(n)\equiv1\pmod3$ for every $n\in\mathbb F_p$.
+More precisely, each seed prime $p_0$ and mask $I$ propagates through
+the ray class modulo $18\cdot8^2=1152$ of the associated prime ideal in
+$\mathbb Q(\zeta_8)$, and all eight families are genuinely non-co-small.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Seed witnesses for the eight order-$8$ intrinsic coset orbits.
+The row $I=\{0,1,2,4,5,6\}$ is the quartic-coset complement lifted to
+the order-$8$ subgroup; the other seven rows are new order-$8$ families.}
+\label{tab:f3_h3_order8_seeds}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$\varepsilon$ & $I$ & seed prime $p_0$ & type note \\
+\midrule
+$0$ & $\{0,2,3\}$ & $60737$ & $k=3$\\
+$0$ & $\{0,1,2,3,5\}$ & $74353$ & $k=5$\\
+$1$ & $\{0,1,3\}$ & $135841$ & $k=3$\\
+$1$ & $\{0,1,4\}$ & $47857$ & $k=3$ (second orbit)\\
+$1$ & $\{0,2,4\}$ & $35521$ & $k=3$ (third orbit)\\
+$1$ & $\{0,1,2,4,6\}$ & $19009$ & $k=5$\\
+$1$ & $\{0,1,2,4,5,6\}$ & $2297$ & $k=6$ (quartic lift)\\
+$1$ & $\{0,1,2,3,4,5,6\}$ & $68993$ & $k=7$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Each row of Table~\ref{tab:f3_h3_order8_seeds} gives a prime
+$p_0\equiv1\pmod8$ and a directly verified mask $I$ for which
+$R_{3,A_{I,\varepsilon}}\equiv1\pmod3$. Choose the prime ideal
+$\mathfrak p_0$ of $\mathcal O_{\mathbb Q(\zeta_8)}$ above $p_0$
+normalized so that $\chi_{\mathfrak p_0}(g_0)=\zeta_8$. By
+Lemma~\ref{lem:f3_h3_jacobi_propagation} with $m=8$ and
+$M=18\cdot8^2=1152$, every degree-one prime ideal $\mathfrak p$ in the
+ray class of $\mathfrak p_0$ modulo $1152\mathcal O_{\mathbb Q(\zeta_8)}$
+(and there are infinitely many by Chebotarev) yields a rational prime
+$p=N\mathfrak p$ and a normalized primitive root for which the same
+mask $I$ satisfies the congruence. The class-algebra checks for all
+eight seeds are certified in \texttt{[H3-17]}.
 \end{proof}
 
 \begin{theorem}[Exhaustive medium-size classification for $10\le K\le 20$ at $h=3$]

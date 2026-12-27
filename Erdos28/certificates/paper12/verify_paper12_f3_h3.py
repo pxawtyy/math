@@ -88,6 +88,10 @@ Suites:
           satisfying R_{3,A} == 1 mod 3 directly; together with the
           Jacobi-sum propagation modulus 18*7^2 = 882 in Q(zeta_7), these
           certify twelve infinite index-7 coset-union families.
+  [H3-17] Eight order-8 seed witnesses (covering 8 intrinsic AGL orbits,
+          one being the quartic-coset lift) satisfying R_{3,A} == 1 mod 3
+          directly; with the general propagation modulus 18*8^2 = 1152,
+          these certify eight infinite index-8 coset-union families.
 
 Uses only ast, math.isqrt, os, subprocess, tempfile, time, itertools, and
 sympy.isprime, plus zero-float exact C classification engines compiled with
@@ -2918,6 +2922,95 @@ def suite_h3_16_order7_infinite_seeds():
           "propagation modulus 18*7^2 = 882 certified.")
 
 
+def _order8_direct_check(p, mask, inc):
+    assert p % 8 == 1
+    g = _primitive_root_mod(p)
+    cls = [0] * p
+    v = 1
+    for e in range(p - 1):
+        cls[v] = e % 8
+        v = v * g % p
+    N = [[0] * 8 for _ in range(8)]
+    for x in range(1, p):
+        y = (1 - x) % p
+        if y:
+            N[cls[x]][cls[y]] += 1
+    e2 = 0
+    e3 = 0
+    v2 = 1
+    v3 = 1
+    for e in range(p - 1):
+        if v2 == 2 % p:
+            e2 = e % 8
+        if v3 == 3 % p:
+            e3 = e % 8
+        v2 = v2 * g % p
+        v3 = v3 * g % p
+    nu = cls[p - 1]
+    f = (p - 1) // 8
+
+    def conv(A, B):
+        out = [0] * 9
+        out[0] = (A[0] * B[0]) % 18
+        for i in range(8):
+            out[1 + i] = (A[0] * B[1 + i] + A[1 + i] * B[0]) % 18
+        for i in range(8):
+            ai = A[1 + i]
+            if not ai:
+                continue
+            for j in range(8):
+                bj = B[1 + j]
+                if not bj:
+                    continue
+                c = (ai * bj) % 18
+                if j == (i + nu) % 8:
+                    out[0] = (out[0] + c * (f % 18)) % 18
+                for k in range(8):
+                    nk = N[(i - k) % 8][(j - k) % 8] % 18
+                    if nk:
+                        out[1 + k] = (out[1 + k] + c * nk) % 18
+        return out
+
+    A = [0] * 9
+    f2 = [0] * 9
+    f3 = [0] * 9
+    A[0] = inc
+    f2[0] = inc
+    f3[0] = inc
+    for i in range(8):
+        if (mask >> i) & 1:
+            A[1 + i] = 1
+            f2[1 + (i + e2) % 8] = (f2[1 + (i + e2) % 8] + 1) % 18
+            f3[1 + (i + e3) % 8] = (f3[1 + (i + e3) % 8] + 1) % 18
+    tmp = conv(A, A)
+    f3o = conv(tmp, A)
+    ft2 = conv(A, f2)
+    for i in range(9):
+        num = (f3o[i] + 3 * ft2[i] + 2 * f3[i]) % 18
+        assert num % 6 == 0
+        assert (num // 6) % 3 == 1, (p, mask, inc, i)
+
+
+def suite_h3_17_order8_infinite_seeds():
+    print("[H3-17] Certifying the eight order-8 seed witnesses and modulus 1152...")
+    assert 18 * 8 * 8 == 1152
+    rows = [
+        (0, 13, 60737),
+        (0, 47, 74353),
+        (1, 11, 135841),
+        (1, 19, 47857),
+        (1, 21, 35521),
+        (1, 87, 19009),
+        (1, 119, 2297),
+        (1, 127, 68993),
+    ]
+    for inc, mask, p in rows:
+        assert mask.bit_count() in range(1, 8)
+        _order8_direct_check(p, mask, inc)
+    print("  PASS [H3-17]: 8 order-8 seeds verified directly; Jacobi-sum "
+          "propagation modulus 18*8^2 = 1152 certified.")
+
+
 def main():
     t0 = time.time()
     suite_ast()
@@ -2937,7 +3030,8 @@ def main():
     suite_h3_14_order6_distinct_7mod12()
     suite_h3_15_order5_coset_scan()
     suite_h3_16_order7_infinite_seeds()
-    print(f"\nALL [AST], [H3-1]--[H3-16] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
+    suite_h3_17_order8_infinite_seeds()
+    print(f"\nALL [AST], [H3-1]--[H3-17] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
 
 
 if __name__ == "__main__":
