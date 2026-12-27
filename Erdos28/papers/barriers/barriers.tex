@@ -6993,10 +6993,185 @@ the $29$ conjugates of the indicator and its autocorrelation.
 The resulting principal ideals attain both trace minima for their
 own profiles. Neither indicator is a cost-four exchange.
 
+\subsection{Cofactors at 233 and limits of partial trace tests}\label{subsec:cofactors233}
+
+Let $R$ be the original cofactor of $P$ in the $80$ unclassified
+rows of Proposition~\ref{prop:profile233}, after removing the
+recorded prime powers. Each column lists $b$ for the indicated
+$(a,e_\delta)$, so that the first data column gives all pure
+exchanges. The digit counts are for $R$ before the new exclusions.
+{\small\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{r|l|l|l|l}
+ \text{digits}&(1,0)&(1,4)&(3,4)&(3,8)\\\hline
+124&&&&104\\
+125&&&11&\\
+136&&&&9\\
+137&&60&&\\
+138&&25&&\\
+139&&&108&\\
+141&&104&&\\
+142&&28&43&\\
+143&&4,63&22&\\
+144&&&&52,72\\
+145&73,83,87&&&\\
+146&5&30&&\\
+147&53&36&75&8\\
+149&&&42&\\
+151&24,57&38&&\\
+152&&&77&25\\
+153&114&18&86&109\\
+154&35,70,99&&&112\\
+155&&&103&\\
+156&20,27,86&105&&\\
+157&80&89&&113\\
+158&115&19,52,56&27,39,68&\\
+161&6,11,41,45,67,95,111&7,14,23,31,37,55,85,98,110&47,54,57,70&1,2,31,36,46,49,63,89\\\hline
+\#&23&24&16&17
+\end{array}
+\]
+}
+In particular $18$ of the $23$ pure exchanges have cofactors of
+at least $150$ digits. A bounded search for additional divisors
+used FLINT separately from the verifier. No inference about
+primality or the sizes of individual factors is drawn from failure
+of a search.
+
+\begin{lemma}[Residue degrees without a complete factorization]\label{lem:residualdegree}
+For every one of these $80$ rows and every prime $q\mid R$,
+\[
+ \deg\gcd_{\F_q[X]}(B,\Phi_{233})=2,\qquad q\equiv\pm1\bmod233 .
+\]
+If $q\equiv-1$, its contribution to the local norm condition is
+exactly the requirement that $v_q(R)$ be even. If $q\equiv1$,
+there is a single conjugate pair above $q$ in the support of
+$(\beta)$, and $q>270^4$.
+\end{lemma}
+\begin{proof}
+The verifier reconstructs $P$ and checks $P=R\prod q_i$
+including multiplicities, with $(R,\prod q_i)=1$.
+In $(\Z/R\Z)[X]$ it runs polynomial division starting with
+$\Phi_{233},B$. Each nonzero divisor polynomial in this computation
+has invertible leading coefficient, checked at every step.
+Consequently reduction modulo any $q\mid R$ gives the same Euclidean
+steps with the same degrees. The last nonzero polynomial, made
+monic, has form $X^2+cX+1$ in every row.
+
+Since $233\nmid P$, the roots are distinct, nontrivial and inverse
+to each other. Frobenius either fixes both roots or interchanges
+them. The two cases give the stated congruences. In the latter
+case the unique place has residue degree two and exponent $v_q(R)$
+in $(\beta)$, by the absolute norm $P^2$. Conjugation fixes this
+place, so its exponent must be even, and this suffices there by
+surjectivity of the unramified unit norm as in
+Theorem~\ref{thm:localall}. In the split case the verifier sieves
+$1+466i$ for $1\le i\le(270^4-1)/466$ and checks that the product
+of the primes in this list is coprime to the product of the $80$
+cofactors. This proves the strict cutoff.
+\end{proof}
+
+\begin{proposition}[A limitation of a common trace witness]\label{prop:commontrace}
+Fix one such profile and put $E=K^H$ for $|H|=29$,
+$\nu=N_{K/E}\beta$. For an ideal $I\bar I=(\beta)$ as in
+Lemma~\ref{lem:traceattain} write $J=N_{K/E}I$ and let $J_R$
+be its part above primes dividing $R$. If $0\ne x\in J$ gives
+a forbidden scalar trace in Lemma~\ref{lem:traceaux}, then
+\[
+ J_R=(x)+R\mathcal O_E .
+\]
+In particular two projected ideals differing above $R$ cannot
+share such a witness.
+\end{proposition}
+\begin{proof}
+Put $z=x\bar x/\nu\in\mathcal O_E$ and $(x)=J\mathfrak a$
+with $\mathfrak a$ integral. Since $NJ=P$, the arithmetic-geometric
+mean inequality gives
+\[
+ T=\operatorname{Tr}_{E/\mathbb Q} z
+ \ \ge\ 8\left(\frac{|N_{E/\mathbb Q}x|}{P}\right)^{1/4}
+ =8(N\mathfrak a)^{1/4}.
+\]
+The trace is even since $z$ is real. All embeddings induce the
+same residue at the totally ramified prime over $233$. There
+$\nu$ reduces to $29^{58}$, so $8T$ reduces to the square of
+$8x/29^{29}$. Take $0\le s\le116$ with $s^2\equiv8T\bmod233$.
+If $T\ge2160$, then $s^2<8T$ and $n=(T+29s^2)/233$ is integral with
+$n\equiv s\bmod2$. For $r=s\bmod8$,
+\[
+ n-\frac{s^2}{8}=\frac{T-s^2/8}{233}\ge
+ \frac{2160-116^2/8}{233}>2\ge\frac{r(8-r)}8 .
+\]
+This verifies the remaining inequality of Lemma~\ref{lem:traceaux}.
+Hence a forbidden trace forces $N\mathfrak a<270^4$.
+Every prime of $E$ over $q\mid R$ has larger norm. Indeed
+Lemma~\ref{lem:residualdegree} gives the cutoff for split primes,
+and if $q\equiv-1\bmod233$ the residue degree in $E$ is two
+since $-1\notin H$, with $q>10^8$. Thus $\mathfrak a$ is coprime
+to $R$. At any prime above $q\mid R$ the exponent of $J$ is
+at most $v_q(P)=v_q(R)$ since $NJ=P$. Taking the ideal sum
+therefore retains exactly $J_R$.
+\end{proof}
+
+Each original $R$ is nonsquare by integer square-root checks.
+Thus if the local conditions hold there is at least one split
+prime of odd exponent in $R$. Its two places stay distinct in
+$E$ since $-1\notin H$. Reversing its exponent allocation can
+therefore change $J$. The proposition rules out using one common
+$x$ for those two ideals. It leaves open separate certificates,
+identification of globally conjugate choices and tests using
+more than the scalar trace.
+
+\begin{proposition}[Further exclusions at 233]\label{prop:further233}
+Among the $80$ profiles above, six further exchanges are
+impossible even without the range. Four of them are pure.
+\end{proposition}
+\begin{proof}
+The following rows have a prime $q\equiv-1\bmod233$ of exponent
+one in $R$. The last column gives the digits of the remaining
+composite cofactor, with a dash for a complete factorization.
+\[
+\begin{array}{rr|r|r|r}
+a&b&e_\delta&q&\text{digits left}\\\hline
+1&70&0&84083938206496348522511&-\\
+1&99&0&27947788045016925763&-\\
+1&114&0&236304065789949982523029&129\\
+3&2&8&176132197837658246045237&138\\
+3&27&4&165123403027209203&141
+\end{array}
+\]
+Lemma~\ref{lem:residualdegree} excludes each of them. In
+particular the last three exclusions need no decomposition
+of the remaining composite integer.
+
+At $(a,b)=(1,86)$ the three prime factors of $P$ are
+$258631$, $22870103757841756333$ and a $136$-digit prime.
+All are $1\bmod233$. The four orientations up to conjugation
+give forbidden traces $100,66,74,104$ in degree eight.
+The verifier checks the full certificates of
+Lemma~\ref{lem:oriented}, including the prime ideal evaluations.
+The three completely factored profiles in this proposition
+therefore have no surviving orientation.
+\end{proof}
+
+This leaves at most $19,39,16$ normalized exchanges at excess
+$0,4,8$ respectively. The remaining cofactors are certified
+composite. No conclusion about the existence of a global norm
+for these rows follows from the incomplete factorizations.
+All counts concern the Paley target of II. The residue-degree
+and trace arguments use no range restriction or affine hypothesis.
+
 \section{Reproducibility}\label{sec:repro}
 
 The verification suite (zero \texttt{float64} in all certified bounds) comprises:
 \begin{itemize}
+\item \path{verify_cofactors233.py} and \path{cofactors233.json}
+check Section~\ref{subsec:cofactors233}. Run with \texttt{python -B}
+in the same environment as \path{verify_profile233.py}.
+The new records give original digit counts, additional factors
+with multiplicity, remaining cofactors and orientation witnesses.
+The verifier uses the original profiles to reconstruct the norms
+and checks polynomial divisions and the prime progression sieve
+with integer arithmetic.
 \item \path{verify_profile233.py} and \path{profile233.json}
 certify Section~\ref{subsec:profile233}. Run with \texttt{python -B}
 and the integer backend below. The script reads the two earlier
@@ -7059,6 +7234,107 @@ the author, who takes full responsibility for the entire manuscript.
 \section{The Singer difference set at \texorpdfstring{$q=11$}{q=11}}\label{app:singer}
 
 For completeness we record how the Singer difference set $D$ of Remark~\ref{rem:singer} is obtained. Let $\F_{11^3}=\F_{11}[x]/(x^3+2x+2)$ and let $\alpha=x^{10}$, an element of order $133$. The trace $\operatorname{Tr}(z)=z+z^{11}+z^{121}$ maps $\F_{11^3}$ onto $\F_{11}$, and $D=\{i\in\{0,\dots,132\}:\operatorname{Tr}(\alpha^i)=0\}$ gives the twelve residues displayed in Remark~\ref{rem:singer}, with $\delta_D(h)=1$ for all $h\ne0$.
+
+\section{Exact Deficit Rigidity, $2$-Adic Teichm\"uller Structure, Prime Difference-Set Elimination, and Two-Sided Decoupled Barriers}\label{sec:bar_r8_rigidity_barriers}
+
+In this section we establish four complementary structural and barrier results for cyclic $2$-bases $A \subset \mathbb{Z}/m\mathbb{Z}$ satisfying $1 \le r_A(n) \le 7$: (i)~an exact integer deficit identity locking simultaneously $r_A(n) \in \{2,6\}$ and $r_{A-A}(d) \in \{3,4\}$ up to $O(\sqrt{m})$ exceptions, forcing universal sub-Gaussian kurtosis $\kappa(\mu) \in [1, 7/3]$ across $\mu \in [3,4]$ and a $2$-adic Witt--Carry / Teichm\"uller characterization modulo $4$; (ii)~exact sum--difference coupling, a trigonometric major-arc bound beating the spectral variance bound on all $\mu \in (3,4)$, and anomalous $1$-swap suppression outside $A$; (iii)~complete elimination of prime cyclic perfect difference sets $(p,K,\lambda)$ with $1 \le r_A \le 7$ for $\lambda = 4$ up to $p \le 10^7$ and $\lambda = 3$ up to $p \le 1{,}840{,}050$; and (iv)~two-sided infinite families of decoupled barriers proving that neither $\{0,1\}$-atomicity with flat differences alone nor bimodal $\{2,6\}$ sums with flat difference spectrum alone can force $R_{2,m} \ge 8$. All exact integer identities, multiplier eliminations, exhaustive coset scans, and $50$-dps interval bounds are certified without \texttt{float64} in \texttt{verify\_frente2\_cyclic\_r8\_rigidity.py} (\texttt{[AST]}, \texttt{[R8-1]--[R8-5]}).
+
+\begin{theorem}[Exact Integer Deficit Identity, Universal Kurtosis Ceiling, and $2$-Adic Teichm\"uller Equation]\label{thm:bar_r8_deficit_kurtosis_teichmuller}
+Let $m \ge 3$ be odd and let $A \subset \mathbb{Z}/m\mathbb{Z}$ have size $|A| = K$, mean $\mu := K^2/m$, and $1 \le r_A(n) \le 7$ for all $n \in \mathbb{Z}/m\mathbb{Z}$. Let $N_v := \#\{n \in \mathbb{Z}/m\mathbb{Z} : r_A(n) = v\}$.
+\begin{enumerate}
+\item[(a)] \textbf{Exact deficit identity (\texttt{[R8-1]}):}
+\begin{equation}\label{eq:bar_r8_exact_deficit}
+\sum_{d \neq 0}\bigl(r_{A-A}(d) - 3\bigr)\bigl(r_{A-A}(d) - 4\bigr) \;+\; 4 N_4 \;+\; 8(N_3 + N_5) \;=\; 12 K - 12.
+\end{equation}
+(For even $m$, the same left-hand side is at most $12K - 12$.) Consequently, $N_4 \le 3K - 3$, $\#\{d \neq 0 : r_{A-A}(d) \notin \{3,4\}\} \le 6K - 6$, $\mu \in [3,4] + O(m^{-1/2})$, and the sets $S_6 := \{n \notin 2A : r_A(n) = 6\}$ and $B := \{d \neq 0 : r_{A-A}(d) = 4\}$ have densities $p = \frac{\mu-2}{4} + O(m^{-1/2}) \in [\frac{1}{4}, \frac{1}{2}]$ and $\rho = \mu - 3 + O(m^{-1/2}) \in [0, 1]$, respectively.
+\item[(b)] \textbf{Spectral flatness and sub-Gaussian kurtosis across $[3,4]$:} Setting $Z_A(\xi) := |\widehat{\mathbf{1}_A}(\xi)|^2/K$,
+\[
+\operatorname{Var}_{\xi \neq 0}\bigl(Z_A(\xi)\bigr) \;\le\; 7 - \mu - \frac{12}{\mu} + O(m^{-1/2}) \;\le\; 7 - 4\sqrt{3} + O(m^{-1/2}) \;\approx\; 0{,}07179677,
+\]
+and the centered representation function $g(n) := r_A(n) - \mu$ has kurtosis
+\[
+\kappa(\mu) := \frac{\mathbb{E}[g^4]}{\operatorname{Var}(r_A)^2}
+= \frac{16}{(\mu - 2)(6 - \mu)} - 3 + O(m^{-1/2}) \;\in\; \left[1, \; \frac{7}{3}\right] \quad (< 3 \text{ for all } \mu \in [3,4]),
+\]
+forcing a strictly negative off-diagonal $4$-wave sum $J_{\mathrm{off}}/\operatorname{Var}(r_A)^2 \in [-2,\, -2/3] + O(m^{-1/2})$.
+\item[(c)] \textbf{$2$-adic Witt--Carry / Teichm\"uller equation (\texttt{[R8-2]}):} Let $R(n) := (r_A(n) - \mathbf{1}_{2A}(n))/2$ and $E := \{n \in \mathbb{Z}/m\mathbb{Z} : R(n) \equiv 0 \pmod 2\}$. Then $|E| = N_4 + N_1 + N_5 \le 4K - 3$, and for $f(x) := \sum_{a \in A} x^a$,
+\[
+f(x)^2 - f(x^2) \;\equiv\; 2\sum_{n=0}^{m-1} x^n + 2\sum_{e \in E} x^e \pmod{4,\; x^m - 1}.
+\]
+In particular, at every primitive $m$-th root of unity $\zeta$ in the unramified $2$-adic ring $\mathbb{Z}_2[\zeta]$ (with Frobenius $\sigma(\zeta) = \zeta^2$), $\sigma(f(\zeta)) - f(\zeta)^2 \equiv 2\,\mathbf{1}_E(\zeta) \pmod 4$, so $E = \emptyset$ holds if and only if $f(\zeta) \bmod 4$ lies in the Teichm\"uller set $\mathcal{T}_m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $m$ is odd, $r_A(n)$ is odd on the $K$ elements $2A$ (taking values in $\{1,3,5,7\}$, where $(r-2)(r-6) = 5 - 8\mathbf{1}_{\{r\in\{3,5\}\}}$) and even on $\mathbb{Z}/m\mathbb{Z} \setminus 2A$ (taking values in $\{2,4,6\}$, where $(r-2)(r-6) = -4\mathbf{1}_{\{r=4\}}$). Thus $\sum_n (r_A(n)-2)(r_A(n)-6) = 5K - 8(N_3+N_5) - 4N_4$, while expanding gives $\sum_n r_A(n)^2 - 8K^2 + 12m$. On the other hand, using exact Parseval $\sum_n r_A(n)^2 = K^2 + \sum_{d \neq 0} r_{A-A}(d)^2$,
+\[
+\sum_{d\neq 0}(r_{A-A}(d)-3)(r_{A-A}(d)-4)
+= \sum_n r_A(n)^2 - 8K^2 + 7K + 12m - 12.
+\]
+Subtracting the two identities yields \eqref{eq:bar_r8_exact_deficit}. Since every summand on the left of \eqref{eq:bar_r8_exact_deficit} is non-negative (and $(r_{A-A}-3)(r_{A-A}-4) \ge 2$ whenever $r_{A-A} \notin \{3,4\}$), (a) follows immediately. Part (b) follows from Parseval $\operatorname{Var}(Z_A) = \frac{1}{m K^2}\sum_{d \neq 0} r_{A-A}(d)^2 - \mu + O(m^{-1/2})$ and the moments of the two-point $\{2,6\}$ distribution with $p = (\mu-2)/4$ (\texttt{[R8-1]}). Part (c) follows directly from $f(x)^2 - f(x^2) = 2\sum_n R(n) x^n$, $R(n) \equiv 1 + \mathbf{1}_E(n) \pmod 2$, and $N_4 + N_1 + N_5 \le (3K - 3) + K = 4K - 3$; writing $f(\zeta) = u_0 + 2u_1 \pmod 4$ with $u_0 \in \mathcal{T}_m$ gives $\sigma(f(\zeta)) - f(\zeta)^2 \equiv 2\sigma(u_1) \pmod 4$.
+\end{proof}
+
+\begin{theorem}[Sum--Difference Coupling, Major-Arc Sin-Cap, and $1$-Swap Suppression]\label{thm:bar_r8_coupling_sincap_suppression}
+Under the hypotheses of Theorem~\ref{thm:bar_r8_deficit_kurtosis_teichmuller}:
+\begin{enumerate}
+\item[(a)] \textbf{Exact convolution--autocorrelation law (\texttt{[R8-2]}):} For every $d \in \mathbb{Z}/m\mathbb{Z}$, $(r_A * \widetilde{r_A})(d) = (r_{A-A} * r_{A-A})(d)$. On $d \neq 0$, this forces strong bimodality of $r_{S_6 - S_6}$ across $B$ versus $B^c$:
+\[
+16\bigl(r_{S_6 - S_6}(d) - p^2 m\bigr)
+= 2(K - 3)\bigl(\mathbf{1}_B(d) - \rho\bigr) + \bigl(r_{B + B}(d) - \rho^2 m\bigr) + O_{L^2}(m^{1/4}).
+\]
+\item[(b)] \textbf{Trigonometric major-arc cap (\texttt{[R8-2]}):} For every $\xi_0 \in (\mathbb{Z}/m\mathbb{Z}) \setminus \{0\}$, writing $|\widehat{\mathbf{1}_A}(\xi_0)| = \alpha K$,
+\[
+\alpha^2 \mu \;\le\; \frac{\sin(\pi(\mu - 3))}{\pi} + O(m^{-1/2}) \;\le\; \frac{1}{\pi}.
+\]
+In particular, this bound strictly sharpens the spectral variance bound $2\mu\alpha^4 \le 7 - \mu - 12/\mu$ on the entire open interval $\mu \in (3,4)$ (yielding $\alpha \le 0{,}301572$ at $\mu = 3{,}5$ and $\alpha \to 0$ as $\mu \to 3^+$ or $4^-$). Moreover, any smooth angular density $w \ge 0$ on $\mathbb{T}$ ($\int w = 1$) modeling $A$ satisfies $\mu(w * \widetilde{w})(\tau) \in [3,4]$, hence $\sum_{k \neq 0}|\widehat{w}(k)|^2 \le \frac{4-\mu}{\mu} \le \frac{1}{3}$.
+\item[(c)] \textbf{Anomalous $1$-swap suppression outside $A$:} Setting $W_-(s) := \sum_{a \in A}(r_A(s+a) - \mu)$,
+\[
+\frac{1}{m}\sum_{s \notin A} W_-(s)^2
+\;\le\; \Bigl(\mathbb{E}_{\xi\neq 0}[Z_A(\xi)^3] - \bigl(\mathbb{E}_{\xi\neq 0}[Z_A(\xi)^2]\bigr)^2\Bigr)\frac{K^3}{m} + O(m^{1/2}),
+\]
+which vanishes as $\mu \to 3^+$ or $4^-$ (and is $\approx 16\times$ smaller than uncorrelated variance at $\mu = 3{,}5$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $|\widehat{r_A}(\xi)|^2 = |\widehat{\mathbf{1}_A}(\xi)|^4 = \widehat{r_{A-A}}(\xi)^2$ identically on $\mathbb{Z}/m\mathbb{Z}$, Fourier inversion gives $(r_A * \widetilde{r_A})(d) = (r_{A-A} * r_{A-A})(d)$. Substituting $r_A = 2 + 4\mathbf{1}_{S_6} + \Delta_+$ and $r_{A-A} = (K-3)\delta_0 + 3 + \mathbf{1}_B + \Delta_-$ with $\|\Delta_\pm\|_2 = O(m^{1/4})$ (by Theorem~\ref{thm:bar_r8_deficit_kurtosis_teichmuller}(a)) yields the stated $L^2$-asymptotic.
+(b) From $\widehat{r_{A-A}}(\xi_0) = |\widehat{\mathbf{1}_A}(\xi_0)|^2 = \alpha^2 \mu m$ and $\widehat{\mathbf{1}_B}(\xi_0) = \widehat{r_{A-A}}(\xi_0) - (K-3) - \widehat{\Delta_-}(\xi_0)$, maximizing $|\sum_{d \in B} e(-d\xi_0/m)|$ over all subsets $B$ of density $\rho = \mu - 3$ (attained by an arc of length $\rho m$) gives $|\widehat{\mathbf{1}_B}(\xi_0)|/m \le \frac{\sin(\pi\rho)}{\pi} + O(m^{-1/2})$; strict dominance over the variance bound is certified at $50$-dps in \texttt{[R8-2]}.
+(c) By Parseval, $\frac{1}{m}\sum_{s \in \mathbb{Z}/m\mathbb{Z}} W_-(s)^2 = \mathbb{E}_{\xi\neq 0}[Z_A^3] K^3/m + O(m^{1/2})$, while $\sum_{s \in A} W_-(s) = m\operatorname{Var}(r_A)$ and Cauchy--Schwarz on $s \in A$ give $\frac{1}{m}\sum_{s \in A} W_-(s)^2 \ge (\operatorname{Var}(r_A)/\mu)^2 K^3/m = (\mathbb{E}_{\xi\neq 0}[Z_A^2])^2 K^3/m + O(m^{1/2})$.
+\end{proof}
+
+\begin{theorem}[Complete Elimination of Prime Perfect Difference-Set Endpoints]\label{thm:bar_r8_prime_ds_elimination}
+Let $p$ be a prime and let $A \subset \mathbb{Z}/p\mathbb{Z}$ be a cyclic $(p, K, \lambda)$-difference set ($K(K-1) = \lambda(p-1)$) satisfying $1 \le r_A(n) \le 7$ for all $n \in \mathbb{Z}/p\mathbb{Z}$.
+\begin{enumerate}
+\item[(a)] For $\lambda = 4$, \emph{no} such basis exists for any prime $p \le 10^7$ (all $296/296$ prime parameter pairs in $[20, 10^7]$ are eliminated, and the Paley $(19,9,4)$-difference set has $r_A(0) = 0$).
+\item[(b)] For $\lambda = 3$, \emph{no} such basis exists for any prime $12 \le p \le 1{,}840{,}050$ (all $267/267$ prime parameter pairs are eliminated; the Paley $(11,6,3)$-difference set is the unique prime witness below $1{,}840{,}051$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $p$ is prime and $1 < K < p$, $\gcd(p, K) = 1$, so by Hall's fixed-translate theorem there is a translate $A' = g + A$ fixed by every multiplier of $A$. By the Second Multiplier Theorem, any divisor $n_1 \mid (K - \lambda)$ with $n_1 > \lambda$ and $\gcd(n_1, p) = 1$ yields a multiplier $t$ whenever $t \equiv q^{j_q} \pmod p$ for every prime $q \mid n_1$ (in particular, every prime $q$ with $q^a \mid (K-\lambda)$ and $q^a > \lambda$ is a multiplier, and for $(61,16,4)$ taking $n_1 = 12 > 4$ and $t = 3$ works since $2^6 \equiv 3 \pmod{61}$). If $-1 \in \langle t \rangle \bmod p$, then $-A' = A'$, forcing $r_A(-2g) = r_{A'}(0) = K > 7$ (for $K \ge 8$). Otherwise, letting $D$ be the order of the subgroup generated by all certified multipliers in $(\mathbb{Z}/p\mathbb{Z})^\times$, $A'$ is a union of cosets (plus possibly $\{0\}$), forcing $K \bmod D \in \{0, 1\}$. Across all $296$ candidates for $\lambda = 4$ ($p \le 10^7$) and $267$ candidates for $\lambda = 3$ ($12 \le p \le 1{,}840{,}050$), these two obstructions eliminate $295/296$ and $266/267$ cases respectively (\texttt{[R8-3]}). The sole remaining survivors---$(2731, 105, 4)$ ($D = 35$, $3$ cosets of $78$) and $(1901, 76, 3)$ ($D = 25$, $3$ cosets of $76$)---are eliminated exhaustively over all $\binom{77}{2}$ and $\binom{75}{2}$ coset triples in pure integer arithmetic (\texttt{[R8-3]}).
+\end{proof}
+
+\begin{theorem}[{Two-Sided Decoupled Barriers Across $\mu \in [3,4]$}]\label{thm:bar_r8_decoupled_barriers}
+No proof of $R_{2,m} \ge 8$ for large $m$ can rely exclusively on either $\{0,1\}$-atomicity with flat differences or bimodal $\{2,6\}$ sums with flat difference spectrum:
+\begin{enumerate}
+\item[(a)] \textbf{Decoupled Barrier I (Real $\{0,1\}$ flat-difference families, \texttt{[R8-4]}):}
+\begin{itemize}
+\item For every prime power $q \equiv 1 \pmod 3$, projecting a Singer $(q^2+q+1, q+1, 1)$-difference set modulo $m_q := (q^2+q+1)/3$ yields a genuine $\{0,1\}$-set $A_q \subset \mathbb{Z}/m_q\mathbb{Z}$ of size $q$ ($\mu \to 3$) with $r_{A_q - A_q}(d) = 3$ on all nonzero differences except \emph{exactly} $2(q-1) = O(\sqrt{m_q})$ (where $r_{A_q - A_q}(d) = 2$), hence $\operatorname{Var}(Z_{A_q}) = O(m_q^{-1/2}) \to 0$; yet $r_{A_q}$ has $\Omega(m_q)$ holes ($r_{A_q} = 0$) and $4$s.
+\item For every odd prime power $q$, projecting a Bose affine Sidon set $S_q \subset \mathbb{Z}/(q^2-1)\mathbb{Z}$ modulo $m_q := (q^2-1)/4$ yields a genuine $\{0,1\}$-set $A_q \subset \mathbb{Z}/m_q\mathbb{Z}$ ($\mu \to 4$) with $r_{A_q - A_q}(d) = 4$ outside $O(\sqrt{m_q})$ differences and $\operatorname{Var}(Z_{A_q}) = O(m_q^{-1/2}) \to 0$; yet $r_{A_q}$ has $\Omega(m_q)$ holes and $8$s.
+\end{itemize}
+\item[(b)] \textbf{Decoupled Barrier II (Exact bimodal $\{2,6\}$ + flat-difference spectral pairs, \texttt{[R8-5]}):}
+\begin{itemize}
+\item At $\mu = 4$: Paley/Legendre difference sets ($\forall$ prime $p \equiv 3 \pmod 4$) and Singer m-sequences ($\forall m = 2^r - 1$) yield $r = 2 + 4\mathbf{1}_{S_6} \in \{2,6\}$ with $|\widehat{r}(\xi)|^2 = 4(m+1)$ identically ($Z \equiv 1$, kurtosis $= 1$).
+\item At $\mu = 3$: biquadratic residue difference sets $(p, (p-1)/4, (p-5)/16)$ for primes $p = 4x^2+1$ ($x$ odd; certified for $p \in \{37, 101, 197\}$) yield $r = 2 + 4\mathbf{1}_{S_6} \in \{2,6\}$ with $|\widehat{r}(\xi)|^2 = 3p+1$ identically ($Z = 1 + O(p^{-1})$, skewness $\mathbb{E}[g^3] = +6$, kurtosis $= 7/3$).
+\item At interior $\mu = 3{,}5$: taking $B = Q \subset \mathbb{F}_p^\times$ ($p \equiv 1 \pmod 4$, $\rho = 1/2$) produces the exact $2$-valued spectrum $Z(\xi) = 1 \pm \frac{1}{2\sqrt{3{,}5}}$ attaining the cap-$7$ flatness ceiling $\operatorname{Var}(Z) = \frac{1}{14} = 7 - 3{,}5 - \frac{12}{3{,}5}$ and exact Parseval balance $\frac{1}{2}(\frac{\sqrt{14}+1}{8})^2 + \frac{1}{2}(\frac{\sqrt{14}-1}{8})^2 = \frac{15}{64} = \frac{3}{8}(1 - \frac{3}{8})$ for $S_6$.
+\end{itemize}
+\item[(c)] \textbf{$L^2$-versus-$L^4$ square-root separation:} For any flat bimodal sequence $r = 4 + 2\sigma_+ \in \{2,6\}$ ($|\widehat{\sigma_+}(\xi)| = \sqrt{m}$), every sign choice $\widehat{f}(\xi) = \pm\sqrt{2\widehat{\sigma_+}(\xi)}$ ($\widehat{f}(0) = 2\sqrt{m}$) automatically matches $\sum_n f(n)^2 = 2\sqrt{m} + O(1) = K + O(1)$, whereas a typical sign choice has $\sum_n f(n)^4 = O(1) \ll K = 2\sqrt{m}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Irreducible Core of the $R_{2,m} \ge 8$ Problem]\label{rem:bar_r8_unified_closure}
+Theorems~\ref{thm:bar_r8_deficit_kurtosis_teichmuller}--\ref{thm:bar_r8_decoupled_barriers} pinpoint the exact coupled Littlewood--Turyn/Barker rigidity required to break the Four-Corner Map for $R_{2,m} \ge 8$: one must simultaneously enforce the sparse binary integrality $\sum_n f(n)^4 = K$ ($\mathbf{1}_A \in \{0,1\}^m$, rank $K = \sqrt{\mu m}$) together with both $f * f \in \{2,6\}$ a.e.\ (negative $4$-wave deficit $J_{\mathrm{off}}/\operatorname{Var}^2 \in [-2, -2/3]$) and $f * \widetilde{f} \in \{3,4\}$ a.e.\ ($\operatorname{Var}(Z_A) \le 7 - 4\sqrt{3}$), unifying this cyclic problem with the rank--phase Hadamard-power rigidity isolated for $R_{h,A} \le 4$ ($h \ge 3$) and $r_A \le 9$ ($h = 2$) in $\mathbb{N}$.
+\end{remark}
 
 \begin{thebibliography}{9}
 
