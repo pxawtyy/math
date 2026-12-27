@@ -1,0 +1,1073 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,68,96}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\indic}{\mathbf 1}
+\title[Cross sums and the even representations of a basis]{Near uniqueness of cross sums and the parity problem for additive bases}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+Let $A=2X\cup(2Y+1)$ be a set of nonnegative integers with
+$|A\cap[0,N)|=O(\sqrt N)$. If its ordered odd representation counts
+converge to two in mean square, then almost every even integer is
+missing from $A+A$. Positive lower density of the represented even
+indices already forces a strictly positive lower mean-square deviation
+on the odd indices, even with no upper bound on the even counts.
+Under exact eventual
+uniqueness of cross sums and with both factors infinite, we find
+arbitrarily long blocks of even holes repeated on arithmetic
+progressions. We also prove a finite logarithmic lower bound on
+normalized self-sum energies. With linear self-sum energy bounds
+we exclude approximation by varying short periods. For a basis with
+bounded representations we also exclude any fixed number of Fourier
+modes, even if their frequencies vary with the prefix.
+\end{abstract}
+\maketitle
+\section{The parity reduction and the finite estimate}
+
+Write $X_t=X\cap[0,t)$ for $X\subseteq\N$ and let
+$r_{X,Y}(n)=\#\{(x,y)\in X\times Y:x+y=n\}$, with $r_X=r_{X,X}$.
+All representations are ordered. For a set $A=2X\cup(2Y+1)$ the identities
+\begin{equation}\label{parity}
+ r_A(2m+1)=2r_{X,Y}(m),\qquad
+ r_A(2m)=r_X(m)+r_Y(m-1)
+\end{equation}
+hold with zero extension to negative indices.
+These identities apply to arbitrary sets, including asymptotic bases.
+Our starting question is the $K=11$ obstruction in \cite{p11}.
+The argument below uses order on the half-line. It does not assume any
+classification of exact tilings.
+The finite estimate is proved in Section~2. The periodic result is
+Theorem~\ref{period}. For exact eventual uniqueness see
+Theorem~\ref{exact}. The thin-set results, Theorems~\ref{thinmain},
+\ref{vanish} and~\ref{local}, are independent of the discrete classification.
+
+For an integer $N\ge1$, put
+\[
+ E=E_N(X,Y)=\sum_{0\le n<4N}(r_{X,Y}(n)-1)^2,\qquad
+ C_X=\frac{\sum_n r_{X_N,X_{2N}}(n)^2}{|X_N|\,|X_{2N}|}
+\]
+and define $C_Y$ in the same way. Use $C_X=0$ if the denominator vanishes.
+For $|X_N|>0$, $C_X$ is a weighted average of the nonzero
+multiplicities of the truncated sum, so $1\le C_X\le\max_{n<3N}r_X(n)$.
+
+\begin{theorem}\label{main}
+For every $N\ge1$ and all $X,Y\subseteq\N$,
+\begin{equation}\label{log}
+  \boxed{\displaystyle
+  \log\frac{N}{121(1+E)}\ \le\ 100\sqrt{C_X C_Y}.}
+\end{equation}
+The logarithm is natural. No a priori bound on any multiplicity is required.
+\end{theorem}
+
+\begin{corollary}\label{odd}
+Put $M_A(T)=\max_{0\le m<T}r_A(2m)$. Then
+\[
+ M_A(3N+1)\ \ge\
+ \frac1{100}\log\frac{N}{121\left(1+\frac14
+      \sum_{0\le m<4N}(r_A(2m+1)-2)^2\right)}.
+\]
+In particular, if $r_A(2m+1)=2$ eventually, then
+$M_A(T)\ge(\log T)/100-O_A(1)$ for all sufficiently large $T$.
+If $r_A(2m+1)=2$ outside a set of lower natural density zero
+in the index $m$, then $\limsup_n r_A(n)=\infty$.
+\end{corollary}
+
+\begin{proof}
+The first assertion follows from \eqref{parity} and \eqref{log}.
+For the second, the sum of squares is bounded independently of $N$.
+For the last assertion suppose $r_A$ is bounded. Choose $T_i\to\infty$
+with $o(T_i)$ exceptions below $T_i$ and take $N_i=\lfloor T_i/4\rfloor$.
+Then $E_{N_i}=o(N_i)$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{density}
+If $r_A(n)\le K$ eventually with an integer $K\ge2$, set
+$D_K=\max(1,\lfloor K/2\rfloor-1)$. Then
+\[
+ \liminf_{T\to\infty}\frac1T
+ \#\{0\le m<T:r_A(2m+1)\ne2\}
+ \ \ge\ \frac{e^{-100K}}{484D_K^2}.
+\]
+For an asymptotic basis this is a lower density of odd indices with
+at least four ordered representations.
+\end{corollary}
+\begin{proof}
+For each infinite factor, the finitely many exceptional coefficients
+of $r_X$ or $r_Y$ contribute $o(1)$ to the corresponding normalized
+energy, giving $C_X,C_Y\le K+o(1)$. If either factor is finite, bounded
+self-sums imply that the other has $O(\sqrt T)$ elements up to $T$, and
+the exception density is one. In the infinite case use
+$E\le D_K^2\#\{m<4N:r_A(2m+1)\ne2\}+O_A(1)$ and take $N=\lfloor T/4\rfloor$.
+\end{proof}
+
+\section{A finite count of short differences}
+The reflected count in the gap argument of Davis~\cite{davis} suggests
+comparing the sum $x+b=y+s$ with the difference $x-y=s-b$.
+We sum the displacement over all starting points and all shifts in a
+window. The resulting inequality is stable under missing and repeated sums.
+
+For $1\le H\le N$, write
+\[
+ U_X(H)=\sum_{x\in X}(1-x/H)_+,\qquad
+ M_Y(H)=\#\{(y,b)\in Y_N\times Y_{2N}:|y-b|<H\}.
+\]
+\begin{lemma}\label{flow}
+For $B=|Y_N|$ one has
+\begin{align}
+ U_X(H)M_Y(H)
+ &\ge B\left(\frac{H+1}2-\left(1+\frac NH\right)E\right),\label{transport}\\
+ U_X(H)U_Y(H)&\le 1+\frac{2H}3+E.\label{wedge}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $Z$ count holes in $[0,4N)$ and let
+$D(d)=\#\{(x,y)\in X_{2N}\times Y_N:x-y=d\}$. Write
+$F=\sum_d(D(d)-1)_+$. Two distinct pairs with the same difference give
+two distinct equal sums upon exchanging their $Y$ entries. This is
+an injection on unordered pairs, since exchanging back recovers the
+original collision. All resulting sums are below $3N$. Hence
+\begin{equation}\label{excess}
+ Z+F\le Z+\sum_d\binom{D(d)}2
+ \le Z+\sum_{0\le n<4N}\binom{r_{X,Y}(n)}2\le E .
+\end{equation}
+
+For each $y\in Y_N$ and $0\le s<H$, select one representation
+$x+b=y+s$ if possible, and draw the arrow $y\to b$ marked by $x$.
+There are at most $BZ$ missing arrows. Every selected $x,b$ is below $2N$.
+Use $w(u)=(N-u)_+$, so $y-b\le w(b)-w(y)$ even for $b\ge N$.
+For a fixed $s$ the indegree at $b$ is at most $D(s-b)$, because
+each incoming arrow supplies a different pair $(x,y)$.
+Only $b\in Y_N$ contributes positive incoming weight. For each such $b$,
+$\sum_{s<H}(D(s-b)-1)_+\le F$, where shifts start at zero.
+The baseline of $H$ outgoing and $H$ incoming arrows at each point of
+$Y_N$ cancels. The missing outgoing arrows cost at most $NBZ$. Therefore
+\[
+ \sum_{\rm arrows}(y-b)
+ \le \sum_{\rm arrows}\big(w(b)-w(y)\big)
+ \le NB(F+Z)\le NBE.
+\]
+As $x=s+y-b$, it follows that
+\[
+ \sum_{\rm arrows}(1-x/H)_+
+ \ge BH-BZ-\frac{BH(H-1)/2+NBE}{H}.
+\]
+Every positive contribution has $|y-b|=|x-s|<H$. For fixed $(y,b)$
+each $x$ determines $s$, so the total per pair is at most $U_X(H)$.
+This proves \eqref{transport}. To see \eqref{wedge}, for $x,y<H$ use
+$(1-x/H)(1-y/H)\le(1-(x+y)/(2H))^2$ and sum. Repetitions contribute
+at most $E$ beyond the first occurrence. The decreasing sum of the
+squared weight is at most $1+\int_0^{2H}(1-t/(2H))^2dt$.
+\end{proof}
+
+\begin{lemma}\label{hardy}
+For the same sets, $\sum_{H=1}^N M_X(H)^2/H^2
+\le 8 |X_N|\,|X_{2N}| C_X$.
+\end{lemma}
+\begin{proof}
+Let $d(v)$ count pairs in $X_N\times X_{2N}$ with difference $v$.
+Then $\sum_v d(v)^2=\sum_n r_{X_N,X_{2N}}(n)^2$ by exchanging entries.
+Set $a_1=d(0)$ and $a_{j+1}=d(j)+d(-j)$ for $j\ge1$. Hence
+$M_X(H)=\sum_{j=1}^H a_j$ and $\sum a_j^2\le2\sum d(v)^2$.
+For completeness, put $w_j=\sqrt j-\sqrt{j-1}$.
+Cauchy--Schwarz yields $M_X(H)^2\le\sqrt H\sum_{j\le H}a_j^2/w_j$.
+By convexity and integration over unit intervals centered at integers,
+$\sum_{H\ge j}H^{-3/2}\le2/\sqrt{j-1/2}\le4w_j$, the last inequality
+following from concavity of the square root. Summation gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We may assume $N>121(1+E)$. Write $A=|X_N|$, $B=|Y_N|$ and
+$A'=|X_{2N}|$, $B'=|Y_{2N}|$. Then $AB\ge N-E$ and $A'B'\le4N+E$.
+Take $H_0=\lceil10\sqrt{N(1+E)}\rceil\le N$. For $H_0\le H\le N$,
+Lemma~\ref{flow} and its version with the factors exchanged give
+\[
+ U_X M_Y\ge \tfrac{12}{25}BH,\qquad
+ U_Y M_X\ge \tfrac{12}{25}AH,\qquad
+ U_X U_Y\le(\tfrac23+\tfrac1{100})H .
+\]
+Thus $M_X(H)M_Y(H)\ge ABH/3$. Summing after division by $H^2$ and
+applying Lemma~\ref{hardy} gives
+\[
+ \frac{AB}3\log\frac{N+1}{H_0}
+ \le 8\sqrt{AA'BB'C_X C_Y}.
+\]
+Now $\sqrt{AB/(A'B')}\ge\sqrt{99/401}\ge12/25$ and
+$H_0\le11\sqrt{N(1+E)}$. Substitution proves \eqref{log}.
+\end{proof}
+
+\section{Periodic approximation with a varying period}
+
+We next remove the special value $1$ from the obstruction. The constants
+in this section are much weaker. The hypotheses involve only two
+self-sum energies and a lower bound on total cross mass. In particular
+no equality of growth rates or asymptotic formula for either factor is
+needed. A related argument for termwise balanced factors and fixed
+periods uses weighted differences and convergence of norms \cite{balance}.
+Here the proof makes direct use of integer atoms at each finite scale.
+
+\begin{theorem}\label{period}
+Fix $B\ge1$ and $0<a\le1$. Suppose $X,Y\subseteq\N$ satisfy
+\begin{equation}\label{energies}
+ \sum_{n<L} r_X(n)^2\le BL,\qquad \sum_{n<L}r_Y(n)^2\le BL
+ \qquad(L=1,2,\ldots).
+\end{equation}
+There are $\eta,\kappa>0$ depending only on $a,B$ such that for every
+integer $T$ with $\sum_{n<T}r_{X,Y}(n)\ge 2aT$, every $q$-periodic
+real sequence $p$ with $1\le q\le\kappa T$ satisfies
+\begin{equation}\label{approx}
+ \frac1T\sum_{0\le n<T}(r_{X,Y}(n)-p(n))^2>\eta .
+\end{equation}
+In particular the approximating sequence may change with the prefix.
+\end{theorem}
+
+\begin{corollary}\label{oddperiod}
+Let $A$ be an asymptotic basis of order two with bounded $r_A$.
+There exist $\kappa_A,c_A>0$ such that for every sufficiently large
+$T$, every periodic sequence of period at most $\kappa_A T$ disagrees with
+$m\mapsto r_A(2m+1)$ at least $c_A T$ times on $0\le m<T$.
+Consequently, agreement up to $o(T_i)$ errors along even a single
+sequence of prefixes with periods $o(T_i)$ forces unbounded $r_A$.
+\end{corollary}
+\begin{proof}
+Use \eqref{parity}. If $r_A\le K$ globally, then \eqref{energies}
+holds for $B=K^2$, and $r_{X,Y}$ is eventually positive, so $a=1/4$
+works. Clip the proposed odd values to $[0,K]$ and divide by two.
+This cannot introduce a disagreement. Each squared error is at most
+$K^2/4$, so $c_A=4\eta/K^2$ works.
+\end{proof}
+
+\subsection*{The shift identity}
+Put $r=r_{X,Y}$. By Cauchy--Schwarz on difference counts of $X_L,Y_L$,
+\begin{equation}\label{cross}
+ \sum_{n<L}r(n)^2\le\sum_n r_{X_L,Y_L}(n)^2
+ \le \left(\sum_n r_{X_L}(n)^2\sum_n r_{Y_L}(n)^2\right)^{1/2}
+ \le 2BL.
+\end{equation}
+Fix a positive integer $N$. For integer $\ell\ge1$ put
+\[
+ z=2^{-1/N},\quad R_\ell(n)=r(n)z^{\ell n}\ (n\ge0),\qquad
+ D_\ell(d)=\sum_{\substack{x\in X,\ y\in Y\\x-y=d}} z^{\ell(x+y)} .
+\]
+Extend $R_\ell$ by zero. For any integer $u$ let
+$\Delta_u f(d)=f(d+u)-f(d)$. Then
+\begin{equation}\label{isom}
+ \norm{\Delta_u D_\ell}_2^2=\norm{\Delta_u R_\ell}_2^2,
+ \qquad \norm{D_\ell}_2^2=\norm{R_\ell}_2^2\le4BN .
+\end{equation}
+Indeed, $x-y-(x'-y')=(x+y')-(x'+y)$, and the total weight is
+unchanged. This gives equality of the autocorrelations for all $u$.
+The bound follows from \eqref{cross} by summation by parts, since
+$\sum_{n\ge0}r(n)^2 z^n\le 2B/(1-z)\le4BN$. The last inequality
+uses $1-2^{-1/N}\ge1/(2N)$ by concavity.
+
+If $p$ is $q$-periodic and $\sum_{n<T}|r(n)-p(n)|^2\le\eta T$,
+then for $0<u\le hN$, $0<h\le1$, $q\mid u$ and $T\ge2N$,
+\begin{equation}\label{increments}
+ \frac{\norm{\Delta_u D_\ell}_2^2}{N}
+ \le 2Bh+8B\ell^2h^2+8\eta T/N+32B\,2^{-(T/N-1)} .
+\end{equation}
+For $-u\le n<0$ use \eqref{cross}. For $n\ge0$ split the increment
+of $R_\ell$ into the change of weight and
+$z^{\ell(n+u)}(r(n+u)-r(n))$, using $(v+w)^2\le2v^2+2w^2$.
+The weight change uses $1-z^{\ell u}\le\ell u/N$. For $n+u<T$
+the two values of $p$ cancel. For the tail use $n\ge T-u$ and
+$\sum r(n)^2 z^n\le4BN$ on both copies. This proves \eqref{increments}.
+
+\subsection*{Recovering a nearby pair from finitely many moments}
+The marks of a difference $d$ are the numbers $2^{-(x+y)/N}$
+for $x-y=d$, counted with multiplicity. Their $\ell$th power sum is
+$D_\ell(d)$.
+\begin{lemma}\label{atom}
+Let $L_0\ge1$ be an integer and let $j\ge5$. Set
+\[
+ \rho=2^{-j},\quad M=4(L_0+1),\quad
+ P=2jM+M+4,\quad J=P+2M,\quad
+ \tau=2^{-P-2jM-2M-2}.
+\]
+If $D_1(d)\le L_0$, $d$ has a mark $t\ge1/2$, and
+$|D_\ell(d+u)-D_\ell(d)|\le\tau$ for $1\le\ell\le J$, then
+$d+u$ has a mark $w$ with $|w-t|<\rho$.
+\end{lemma}
+\begin{proof}
+List all marks $w_i\ge1/4$ at $d+u$. There are at most $M$ since
+$D_1(d+u)\le L_0+1$. If none is close, use the nonnegative polynomial
+$Q(v)=v^P\prod_i(v-w_i)^2$. Summed over marks at $d$ it gives at least
+$2^{-P-2jM}$ from $t$ alone. At $d+u$ its sum is at most
+$(L_0+1)4^{1-P}\le 2^{-P-2jM}/4$, because all large marks are roots.
+But its degree is at most $J$, its constant term is zero, and its
+coefficient $\ell^1$ norm is at most $2^{2M}$. Hence the sums differ
+by at most $2^{2M}\tau=2^{-P-2jM}/4$, a contradiction.
+\end{proof}
+
+\subsection*{Separate intervals of differences}
+Suppose for now that $\sum_{n<N} r(n)\ge aN$. Choose
+\[
+ L_0=\lceil32 B/a\rceil,\qquad c=a/(4L_0),\qquad
+ \beta=(c/(128B))^2 .
+\]
+There are at least $cN$ distinct $d$ with the first two properties of
+Lemma~\ref{atom}. Indeed, the pairs with $x+y<N$ at differences
+where $D_1>L_0$ number at most $2\norm{D_1}_2^2/L_0\le aN/4$.
+Each remaining difference accounts for at most $2L_0$ such pairs.
+
+For $j\ge5$ use the parameters of Lemma~\ref{atom} and put
+\[
+ \delta=\frac{c\tau^2}{4J},\qquad h=\min\left(\rho,
+ \frac{\delta}{64 B J^2}\right),\qquad
+ I_j=\{v\in\Z:\beta hN<|v|\le5\rho N\}.
+\]
+For $Z=X,Y$ let $b_Z(v)$ count pairs $(z',z)\in Z_{2N}^2$
+with $z'-z=v$. Then
+$\sum_v b_Z(v)^2=\sum_n r_{Z_{2N}}(n)^2\le4BN$.
+
+\begin{lemma}\label{annuli}
+If $q\le\beta hN$ and
+$\norm{\Delta_u D_\ell}_2^2\le\delta N$ for all $1\le\ell\le J$
+and all positive multiples $u$ of $q$ up to $hN$, then
+\[
+ \sum_{v\in I_j}\big(b_X(v)^2+b_Y(v)^2\big)\ \ge\ cN/2 .
+\]
+\end{lemma}
+\begin{proof}
+There are $U=\lfloor hN/q\rfloor\ge hN/(2q)$ such shifts.
+For each $u$, at most $J\delta N/\tau^2=cN/4$ differences fail
+the moment comparisons. Hence at least $cN/2$ distinct starting
+differences yield matched pairs $(x,y),(x',y')$ as in Lemma~\ref{atom},
+where $x+y<N$. Both marks exceed or equal $1/4$ and the derivative of
+$\log_2$ there is less than $8$. Consequently $x'+y'\le2N$
+(in fact strictly less since $1/2-\rho>1/4$),
+$|(x'+y')-(x+y)|\le8\rho N$ and
+\[
+ v=x'-x,\qquad w=y'-y,\qquad v-w=u,\qquad
+ |v|,|w|\le 5\rho N.
+\]
+Distinct choices of $(d,u)$ yield distinct quadruples. Their count is
+at least $cNU/2$ and is bounded above by the sum of $b_X(v)b_Y(w)$
+over the indicated offsets and shifts.
+
+Discard the portion where $|v|\le\beta hN$. The incidence matrix
+$\indic_{\{v-w\in\{q,\ldots,Uq\},\,q\mid(v-w)\}}$ on these rows has
+at most $U$ ones per row and $2\beta hN/q+1\le6\beta U$ per column.
+Cauchy--Schwarz over its entries bounds the discarded contribution by
+$4BN U\sqrt{6\beta}$. The same estimate applies to $|w|\le\beta hN$.
+Together they cost at most $cNU/4$. On the remaining rows and columns
+each degree is at most $U$. Using $2b_X(v)b_Y(w)\le b_X(v)^2+b_Y(w)^2$
+gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{period}]
+Choose $s=\lfloor16B/c\rfloor+1$ indices, starting with $j_1=5$,
+and recursively taking $j_{i+1}>j_i$ so large that
+$5\cdot2^{-j_{i+1}}<\beta h_{j_i}$. These $I_{j_i}$ are disjoint.
+Let $\delta_*,h_*$ be the minima of $\delta,h$ over this finite list.
+Choose an integer $L\ge2$ with $32B\,2^{-(L-1)}\le\delta_*/4$.
+It suffices to take
+\[
+ \kappa=\frac{\beta h_*}{2L},\qquad
+ \eta=\min\left(\frac{\delta_*}{64L},\,\frac{a^2}{128 L}\right).
+\]
+Suppose \eqref{approx} fails. Replacing $p$ by its positive part only
+improves the fit. Put $N=\lfloor T/L\rfloor$. Since $1\le q\le\kappa T$,
+we have $T\ge2L$, $L\le T/N\le2L$ and $q\le\beta h_* N\le N/8$.
+By periodicity and nonnegativity,
+\[
+ \sum_{n<N}p(n)
+ \ge\frac{N-q}{T+q}\sum_{n<T}p(n)
+ \ge\frac{N-q}{T+q}(2a-\sqrt\eta)T .
+\]
+Subtracting $\sqrt{\eta TN}$ gives $\sum_{n<N}r(n)\ge aN$.
+Indeed the ratio after division by $N$ is bounded below by
+$(7/9)(2a-a/8)-a/8>a$.
+For each selected index, the first two terms of \eqref{increments}
+sum to at most $10BJ^2 h\le\delta/4$, and each remaining term
+is at most $\delta_*/4$. Thus Lemma~\ref{annuli} applies on every
+selected interval. Summing yields $scN/2>8BN$, contrary to
+the two energy bounds. This proves the theorem.
+\end{proof}
+
+\subsection*{A spectral restriction on every bounded candidate}
+\begin{theorem}\label{tones}
+Let $A$ be an order-two asymptotic basis with $r_A\le K$ and write
+$r(n)=r_A(2n+1)/2$. For every fixed positive integer $d$ there are
+$\kappa,\eta>0$ depending only on $K,d$ with the following property.
+For all sufficiently large $T$ and any $q\le\kappa T$, we have
+\[
+ \frac1T\sum_{n<T}|r(n)-p(n)|^2>\eta,\qquad
+ p(n)=p_0(n)+\sum_{i=1}^d p_i(n)e^{2\pi\mathrm i\alpha_i n},
+\]
+where the frequencies $\alpha_i$ are arbitrary real numbers, all
+$p_i$ are complex $q$-periodic sequences and $|p_i|\le K$ for
+$i\ge1$. The periodic term $p_0$ is unrestricted in size.
+\end{theorem}
+\begin{proof}
+Use $B=K^2$ and $a=1/2$ in the construction before
+Lemma~\ref{annuli}. The initial mass condition now holds at every
+sufficiently large $N$, by the basis property. For each $j$ retain
+$\rho,\delta,h$ as there, and put
+\[
+ \omega=\sqrt\delta/8,\qquad
+ M'=\lceil 8dK/\omega\rceil,\qquad P'=(M')^d,\qquad
+ \beta_j=\beta/(4P').
+\]
+Use $\beta_j$ in place of $\beta$ only in the inner radius of $I_j$
+and the bound $q\le\beta_j hN$.
+Among the $V=1+\lfloor hN/q\rfloor$ points
+$(\{\alpha_i bq\})_{i=1}^d$, $0\le b<V$, partitioned into $P'$
+equal cubes of side $1/M'$, there are at least $V^2/P'$ ordered
+pairs in common cubes. Since $V\ge2P'$, discarding the diagonal
+and taking positive differences leaves at least $V^2/(4P')$ pairs.
+Each difference occurs at most $V$ times. Thus there are
+$U\ge hN/(4qP')$ distinct shifts $u$, positive multiples of $q$
+up to $hN$, with $|p(n+u)-p(n)|\le 2\pi dK/M'\le\omega$ for all $n$.
+
+The proof of Lemma~\ref{annuli} uses only these shifts. Each row of
+the incidence matrix has at most $U$ entries and each column in the
+discarded part has at most $2\beta_j hN/q+1\le3\beta U$ entries.
+The same count holds after transposition. Thus the conclusion
+persists provided the moment comparisons hold for these shifts.
+In \eqref{increments} replace $8\eta T/N$ by
+$16\eta T/N+8\omega^2$. Indeed, split the increment into the error
+increment and the increment of $p$, using
+$\sum_{n\ge0}z^{2\ell(n+u)}\le2N$. The tail still uses $r$ alone.
+
+Choose the same number $s$ of intervals, now successively taking
+$5\cdot 2^{-j_{i+1}}<\beta_{j_i} h_{j_i}$. Choose $L$ as above,
+take $\kappa=\min_i(\beta_{j_i}h_{j_i})/(2L)$ and
+$\eta=\delta_*/(128L)$. For $N=\lfloor T/L\rfloor$ and all large $T$
+we have $T/N\le2L$. The four contributions to the normalized
+increment are bounded by $\delta/4$ for the two weight and boundary
+terms together, $\delta/4$ for the fit, $\delta/8$ for the phases
+and $\delta/4$ for the tail. The same disjoint-interval contradiction
+proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{cosets}
+With $\widehat r_T(k)=T^{-1}\sum_{0\le n<T}r(n)e^{-2\pi\mathrm i kn/T}$,
+for any divisor $q\mid T$ with $q\le\kappa T$ and any union $F$ of
+at most $d$ cosets of the subgroup of order $q$ in $\mathbb Z/T\mathbb Z$,
+\[
+   \sum_{k\notin F}|\widehat r_T(k)|^2>\eta .
+\]
+In particular no fixed number of Fourier coefficients can capture
+all but $o(1)$ of the normalized energy on any sequence of prefixes.
+\end{corollary}
+\begin{proof}
+For a coset with representative $k_i$, the Fourier projection is
+$e^{2\pi\mathrm i k_i n/T}$ times the average of
+$r(b)e^{-2\pi\mathrm i k_i b/T}$ over $0\le b<T$ with $b\equiv n\bmod q$.
+This average is $q$-periodic and bounded by $K$. Sum over distinct
+cosets and apply Theorem~\ref{tones} and Parseval's identity.
+\end{proof}
+
+\section{Exact eventual uniqueness forces gaps among the even sums}
+
+In this section we return to $r_{X,Y}=1$ on a tail.
+The complete-structure conclusion for almost perfect complements is
+given in \cite{structure}. The implication from eventual uniqueness to
+almost perfection appears in \cite{davis}, answering a question of
+\cite{vlt}. We give a direct derivation of the structure from the
+interior-gap estimate of \cite{davis}. The steps after that estimate
+are included to make the dependence on external results explicit.
+In particular, the no-collision conclusion is already implied by these
+works. The key point for the parity problem is what the two consecutive
+digit blocks do to the \emph{two self-sums simultaneously}.
+
+\begin{theorem}\label{exact}
+Let $X,Y$ be infinite subsets of $\N$ with $r_{X,Y}(n)=1$ for all
+sufficiently large $n$.
+\begin{enumerate}
+\item $r_{X,Y}(n)\le1$ for every $n$.
+\item For any fixed nonnegative integers $u,v$ and every positive integer $L$,
+there is a modulus $t>L$ such that
+\[
+  ((X+X+u)\cup(Y+Y+v))\ \bmod t
+     \quad\text{misses all of } t-L,\ldots,t-1 .
+\]
+\item For $A=2X\cup(2Y+1)$ one has $M_A(T)\gg_{X,Y}\sqrt T$
+for all large $T$.
+\end{enumerate}
+\end{theorem}
+
+\noindent
+\textit{Convention on offsets.} In the second assertion, the terminal
+residues as written apply to $u,v\ge0$. For arbitrary signed offsets
+one must translate the omitted block by $\min(0,u,v)$, equivalently
+apply the nonnegative case after subtracting this common offset.
+
+\begin{corollary}\label{notbasis}
+Every order-two asymptotic basis with both parity parts infinite
+has infinitely many odd integers with at least four ordered
+representations. If both parity parts are infinite
+and $r_A(2m+1)=2$ eventually, there are arbitrarily long blocks of
+consecutive indices $m$ with $r_A(2m)=0$, repeated on arithmetic
+progressions. In particular the even holes have positive lower density.
+\end{corollary}
+\begin{proof}
+For two infinite parts apply Theorem~\ref{exact} with $u=0,v=1$.
+A basis with a finite
+parity part can have all large odd counts equal to two, for instance
+$A=2\N\cup\{1\}$. If a parity part is finite, eventual odd coverage
+forces the other part to have positive lower density.
+\end{proof}
+
+\begin{corollary}\label{p11close}
+Every asymptotic $1$-tiling in the sense of \cite{p11} satisfies
+$M_A(T)\gg_A\sqrt T$ for all sufficiently large $T$. In particular
+the eventual even bound $K=11$, or any fixed $K$, is impossible
+independently of the density of even holes.
+\end{corollary}
+\begin{proof}
+For two infinite factors this is Theorem~\ref{exact}. If one factor
+has finite size $b$, then $b>0$ and the other has at least
+$(l-O_A(1))/b$ elements below $l$ by odd coverage. For
+$l=\lfloor T/2\rfloor$ all ordered pairs of those elements contribute
+to even indices below $T$. Their total is $\gg_A T^2$, hence
+$M_A(T)\gg_A T$ in this case.
+\end{proof}
+
+\subsection*{A gap estimate and limits of translates}
+Subtract the minima of the two factors, absorbing the translations
+in the offsets. Denote the resulting sets again by $X,Y$. They contain
+zero. Fix $m\ge1$ so that $r_{X,Y}(n)=1$ for $n\ge m$.
+Let $b<t$ be consecutive elements of $Y$, and $g=t-b$.
+We use the following interior-gap estimate of Davis~\cite[Sections 1--3]{davis}:
+there exists $K$ independent of this gap such that
+\begin{equation}\label{gapinput}
+ (X+Y_t)\cap[t+K,t+g-K]=\varnothing .
+\end{equation}
+For clarity we give a compressed verification. Write
+$X[l]=|X\cap[0,l]|$ and likewise for $Y$. The inequalities
+$X[l]Y[r]\le l+r+O(1)$ imply $X[l],Y[l]=o(l)$, since both sets
+are infinite. For any interval of length $l$, the same argument
+with a fixed finite prefix of the other set shows uniform $o(l)$
+occupancy. With $D(d)$ counting all solutions of $x-y=d$, put
+$F(d)=(D(d)-1)_+$ and $W=\sum F(d)<\infty$. Indeed any repetition
+forces both crossed sums below $m$, so $F$ is supported on $|d|<m$.
+
+For $m\le s<g$, the number of triples $x+b'=c+s$ with
+$x\in X$, $b'\in Y_t$, $c\in Y\setminus Y_t$ is at most
+$\sum_{b'\in Y_t}F(s-b')$: dropping the last restriction adds
+exactly $|Y_t|$ triples. Thus the total through $s\le R$ is at most
+$W Y[R+m]$. Taking $c=t$ shows that
+\[
+ |Y\cap[t,t+l]|\ge l/(2 X[l])
+\]
+whenever $l<g$ is sufficiently large, by counting the other
+representations of $t+s$, $m\le s\le l$. As $l/X[l]\to\infty$,
+every $b'\in Y$ has at least $P$ points of $Y$ within a fixed
+distance $H=H(P)$. Indeed, fix such an $l$ giving at least $P$ points.
+Look back $P$ points from $b'$: either they lie within $Pl$ or
+the last intervening gap larger than $l$ ends within $Pl$ of $b'$.
+The first $P$ points are covered by increasing $H$.
+
+If $x+b'=t+w$ with $b'\in Y_t$ and both $w$ and $g-w$
+arbitrarily large, keep $x$ and vary $b'$ within $H$ and $c$ over
+$Y\cap[t,t+l]$, now with $l=\lfloor w/3\rfloor$.
+The resulting shifts lie in $[m,g)$ and are at most $2w$.
+Hence $Pl/2\le W X[l]Y[2w+m]\le W(l+2w+O(1))$,
+impossible for $P=32(W+1)$. This proves \eqref{gapinput}.
+
+\begin{lemma}\label{returns}
+For any sequence of such gaps with $g\to\infty$, the translates
+$\indic_Y(t+n)$ converge at every fixed $n\in\Z$ to $\indic_Y(n)$
+with zero extension. In particular, $X+Y$ has no repeated sums.
+\end{lemma}
+\begin{proof}
+Choose a subsequence converging at every integer to $\indic_C(n)$.
+Then $C\subseteq\N$, $0\in C$. For $s\ge0$ the representations of
+$t+s$ using a $Y$ entry at least $t$ give $r_{X,C}(s)\le1$ in the
+limit, with equality for $s\ge K$ by \eqref{gapinput}.
+Write $F_Z=\sum_{n\in Z}z^n$ and let
+\[
+  Q=(1-z)F_XF_Y,\qquad P=(1-z)F_XF_C .
+\]
+These are polynomials with $P(0)=Q(0)=1$. We have $QF_C=PF_Y$.
+
+We claim that every $(P/Q)^k F_Y$, $k=0,1,2,\ldots$, has binary
+coefficients. The first two cases are established. Inductively put
+$G_k=(P/Q)^k F_Y$. Given $QG_k=PG_{k-1}$ for $k\ge1$,
+pass to a further subsequence of the \emph{same} translating integers
+along which the coefficients of $G_k$ translated by $t$ converge
+on $\Z$ to a binary sequence $V$. The shifted $G_{k-1}$ already
+converges to $G_k$ by the preceding step. Since both multipliers
+are finite, $QV=PG_k$ as a bilateral coefficient identity.
+For negative indices this is a homogeneous recurrence. All the
+sequences so obtained inherit the uniform $o(l)$ occupancy of $Y$
+on intervals of length $l$. Thus there are arbitrarily far negative
+runs of zeros longer than $\deg Q$. As $Q(0)=1$, the recurrence
+propagates these zeros forward to $-1$. Consequently $V$ has no
+negative terms and equals $G_{k+1}$. This proves the claim.
+
+If $P/Q=1+c z^d+\cdots$ with $c\ne0$ at its first positive degree,
+then $[z^d]G_k=[z^d]F_Y+kc$, which cannot stay binary. Hence $P=Q$,
+$C=Y$, and $r_{X,Y}\le1$ everywhere. The argument holds for every
+convergent subsequence, proving convergence of the original sequence.
+\end{proof}
+
+\subsection*{Alternating records and finite prefixes}
+Write $f$ for the last hole in $X+Y$, with $f=-1$ if there are no holes.
+For every gap $b<t$ of $Y$ and $m\le s<g$, the triple count above
+is now zero, since $F(d)=0$ for all $d$. In particular
+\begin{equation}\label{void}
+ X\cap[g+m,2g)=\varnothing .
+\end{equation}
+For sufficiently large $g$, Lemma~\ref{returns} ensures an exact copy
+of $Y_m$ in $Y\cap[t,t+m)$ after translation. The same statements
+hold with the factors exchanged.
+
+Let $G$ be the greatest gap of $Y$ preceding $b<t$ (zero if absent).
+Consider a large record with $g>G+m$. Such records are unbounded:
+otherwise consecutive record lengths would eventually differ by at
+most $m$, so the intervals \eqref{void} would cover an entire tail.
+For each sufficiently large record of this type,
+\begin{equation}\label{end}
+ X\cap[0,t+m)=X_t,\qquad \max X_t=g+f,\qquad
+ F_{X_t}F_{Y_t}=(1-z^t)F_XF_Y.
+\end{equation}
+Indeed, if $a\in X$ satisfies $g+m\le a<t+m$, the first $b'\in Y$
+with $a+b'\ge t+m$ is positive, is at most $b$ and has preceding
+gap at most $G$. Then $m\le a+b'-t<m+G<g$, which is forbidden.
+For $0\le s<m$ the new copy of $Y_m$ covers $t+s$ exactly when $s$
+is not a hole. Thus old sums in that interval occur precisely above
+the holes. If there are no holes the largest old sum is $t-1$.
+This proves \eqref{end}, since $b=t-g$ and all old sums lie below
+$t+m$.
+
+Put $a=g+f$ and let $t'$ be the next element of $X$ after $a$.
+Then $t'\ge t+m$ and \eqref{void} gives $t'\ge2g$.
+The gap $g'=t'-a$ is also a record exceeding all preceding gaps
+of $X$ by more than $m$. To see this, for either infinite factor
+the greatest gap ending by a large member $a$ is at most $a-3m-3$.
+Indeed gaps starting before $3m+3$ have fixed bounded lengths.
+Now $g'\ge g-f=a-2f$. Take the initial record large enough that
+these bounds and the copying property apply to both factors.
+The argument iterates: at the next step the old maximum is at least
+$t$ and the next record length is that maximum minus $f$, so all
+subsequent steps remain above the fixed thresholds.
+
+We show $t'=kt$ with integer $k\ge2$. Since $X$ has no new term
+before $t'$, \eqref{end} and $F_{X_t}(0)=1$ give
+\[
+ F_Y\equiv F_{Y_t}/(1-z^t)\pmod {z^{t'}},
+ \qquad [z^{t'}]\big(F_{Y_t}/(1-z^t)-F_Y\big)=1 .
+\]
+Thus $t'$ is a predicted term in the repeated prefix. Its distance
+from the preceding term is $t'-\max Y_{t'}=a-f=g$ by
+\eqref{end} with the roles exchanged. Every internal gap of $Y_t$
+is at most $G<g$. Only the start of another copy can have gap $g$.
+This proves the divisibility and gives
+\begin{equation}\label{digits}
+ X_{t'}=X_t,\qquad Y_{t'}=Y_t+\{0,t,\ldots,(k-1)t\}
+\end{equation}
+as a disjoint union of translates. The next step exchanges the roles.
+This also derives the finite modular prefix followed by alternating
+digits: at the first such $t$, the product in \eqref{end} covers
+each residue once, and \eqref{digits} determines both infinite sets.
+
+\subsection*{Consequences for the two self-sums}
+Let $t_0,t_1,\ldots$ be the successive endpoints just constructed.
+For every $j$ all later translations are multiples of $t_j$, so the
+residue sets modulo $t_j$ are exactly $X_{t_j},Y_{t_j}$.
+Take a step $t=t_j$ to $t'=t_{j+1}$ where $Y$ gets the new digit,
+and write $s=t_{j-1}$, so $X$ got the preceding digit.
+Since $t'\ge2t$ and $\max X_t+\max Y_t=t+f$,
+\[
+ t'-2\max X_{t'}\ge2(\max Y_t-f)\longrightarrow\infty,\qquad
+ t-2\max Y_t\ge2(\max X_s-f)\longrightarrow\infty .
+\]
+For fixed nonnegative offsets the first inequality misses the last
+$L$ residues modulo $t'$ for $X+X+u$ and the second misses the last
+$L$ modulo $t$ for $Y+Y+v$. Since $t\mid t'$, these omissions coincide
+on the last $L$ residues modulo $t'$. This proves the second assertion.
+
+Finally for $t_j\le U<t_{j+1}$ stop the last digit after
+$d=\lfloor U/t_j\rfloor$ choices and fix both initial residues to zero.
+The resulting digit sets in $[0,U)$ are individually symmetric under
+reflection about half their respective maxima. Their cardinalities
+have product $d t_j/t_0\ge U/(2t_0)$. The larger set gives at least
+$\sqrt{U/(2t_0)}$ ordered representations at its maximum. Undoing
+the initial translations adds only fixed offsets to the corresponding
+self-sum indices. Taking $U=\lfloor T/2\rfloor$ proves the final
+assertion of Theorem~\ref{exact}.
+
+\section{Thin sets with no bound on even multiplicities}\label{thin}
+
+There is a stronger stability statement when the two self-sums are
+required to cover almost all indices. It needs only a counting-function
+bound. No self-sum energy estimate is assumed here.
+
+\begin{theorem}\label{thinmain}
+For every $C>0$ there are $\epsilon_C>0$ and $N_C$ such that if
+$|X_l|,|Y_l|\le C\sqrt l$ for all positive integers $l$, then
+for all $N\ge N_C$
+\begin{equation}\label{thinbound}
+ \sum_{0\le n<N}(r_{X,Y}(n)-1)^2+
+ \#\{0\le n<N:r_X(n)+r_Y(n-1)=0\}\ \ge\ \epsilon_C N .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{thinbasis}
+Every order-two asymptotic basis $A$ with $|A_N|=O(\sqrt N)$ satisfies
+\[
+ \liminf_{N\to\infty}\frac1N\sum_{m<N}
+       \big(r_A(2m+1)-2\big)^2>0.
+\]
+If the odd counts alone are bounded, the odd indices with at least four
+representations have positive lower density.
+\end{corollary}
+\begin{proof}
+Apply \eqref{parity} and note that only finitely many even indices
+can be holes. A bound on the odd counts converts mean square to density.
+\end{proof}
+
+\subsection*{Passage to measures}
+Suppose \eqref{thinbound} fails along a sequence $N\to\infty$, allowing
+the sets to vary, with left side $e_N=o(N)$. Put
+$R=\sqrt{N(1+e_N)}$, so $R\to\infty$, $R=o(N)$ and $e_N=o(R)$.
+Extract simultaneous vague limits of the measures
+\[
+ R^{-1/2}\sum_{x\in X}\delta_{x/R}\longrightarrow\mu,\qquad
+ R^{-1/2}\sum_{y\in Y}\delta_{y/R}\longrightarrow\nu .
+\]
+The mass bounds on compact intervals justify this extraction.
+Write $\lambda_+$ for Lebesgue measure on the positive half-line,
+$\lambda$ for Lebesgue measure on the line, and $\widetilde\nu$
+for reflection in zero. We obtain
+\begin{align}
+ \mu([0,l]),\ \nu([0,l])&\le C\sqrt l\quad(l>0),\label{growth}\\
+ \mu*\nu&=\lambda_+,\label{sumlaw}\\
+ \mu*\widetilde\nu&\le\lambda,\label{difflaw}\\
+ \mu*\mu+\nu*\nu&\ge\lambda_+.\label{evenlaw}
+\end{align}
+For \eqref{growth} first estimate a slightly larger open interval.
+Products of the two approximating measures converge on compactly
+supported continuous tests by approximation by sums of tensor products.
+For \eqref{sumlaw}, the $\ell^1$ error through any fixed multiple of $R$
+is at most the corresponding squared error, since the counts are integers.
+For \eqref{evenlaw} the original one-unit shift scales to $1/R$ and the
+missing mass is at most $e_N/R$ on each fixed compact interval.
+Nonnegativity keeps both summands in a compact interval for these tests.
+For \eqref{difflaw}, first restrict both coordinates to $[0,LR]$ using
+continuous cutoffs bounded by one. Before weighting, the excess over one
+per difference is at most $\sum_{n\le2LR}\binom{r_{X,Y}(n)}2\le e_N$
+by the same exchange as in \eqref{excess}. After division by $R$ this
+vanishes. Increase the cutoffs to one by monotone convergence. This last
+truncation is essential since the preimage of a compact set under
+subtraction need not be bounded.
+
+\subsection*{Every support point carries mass on every scale}
+Let $S=\operatorname{supp}\mu$ and $T=\operatorname{supp}\nu$.
+By \eqref{growth} and \eqref{sumlaw} each measure has mass at least
+$\sqrt l/C$ on $[0,l]$. Both supports contain zero and are unbounded.
+Also $\mu([x,x+l])\nu([0,l])\le2l$ for $x\ge0$ and likewise
+with the measures interchanged. Both measures are atomless and their
+supports have no isolated points.
+
+For $h>0$ and a real cut $z$, define
+\[
+ J(z,h)=\iiint_{\substack{b\le z<c\\0\le x+b-c\le h}}
+                  d\mu(x)\,d\nu(b)\,d\nu(c).
+\]
+Removing $c>z$ gives at most $h\nu((-\infty,z])$ by \eqref{difflaw}.
+For $c\le z$ the sums $x+b\in[c,\min(c+h,z)]$ necessarily have $b\le z$,
+and their mass is $\min(h,z-c)$ by \eqref{sumlaw}. Thus
+\begin{equation}\label{flux}
+ J(z,h)\le\int_0^h\nu((z-s,z])\,ds .
+\end{equation}
+
+\begin{lemma}\label{regularity}
+For every $p\in T$ and every $r>0$,
+$\nu([p-2r,p+2r])\ge\sqrt r/(32C)$. The same holds for $\mu$ on $S$.
+In particular neither support contains a nonempty open interval.
+\end{lemma}
+\begin{proof}
+Write $I_i=[p-r-2^{-i}r,p+r+2^{-i}r]$ and $B_i=\nu(I_i)$.
+Suppose $B_0<\sqrt r/(32C)$. We show inductively $B_i\le 3^{-i}B_0$.
+At step $i$ put $d=2^{-i-1}r$, $h=d/4$, and let $l$ be the left
+endpoint of $I_i$. For each $c\in I_{i+1}\cap T$ the
+mass of pairs with $x+b\in[c,c+h]$ equals $h$.
+Those with $b\in I_i$ contribute at most
+$\mu([0,4r])B_i\le2C\sqrt r\,B_i\le h/2$ by induction.
+All the others have $b<l$ since $h<d$.
+For $l+h\le z<l+d$ this gives $J(z,h)\ge hB_{i+1}/2$.
+Integrate \eqref{flux} over these cuts, so $(z-s,z]\subseteq I_i$ throughout.
+Each point then contributes for a set of cuts of length at most $s$.
+It follows that
+\[
+ (d-h)(h/2)B_{i+1}\le h^2 B_i/2,\qquad B_{i+1}\le B_i/3 .
+\]
+Hence $\nu([p-r,p+r])=0$, contradicting $p\in T$.
+Interchanging the two factors is legitimate by reflection in
+\eqref{difflaw}. If a support contained an interval, one could pack
+order $1/r$ disjoint intervals of radius $2r$ centered in it.
+The lower bounds would contradict local finiteness as $r\downarrow0$.
+\end{proof}
+
+\subsection*{A gap leads to a common missing interval}
+We finish the proof of Theorem~\ref{thinmain}. Pick a bounded gap
+$(b,t)$ of $T$ whose length $g=t-b$ exceeds the length of every
+earlier gap. Such a gap exists: take an interval from zero to a
+point of $T$ containing a complementary interval, and take the
+leftmost longest gap therein. Only finitely many gaps in that
+compact interval exceed any fixed positive length. We have $b>0$
+since zero is not isolated. Put $T_0=T\cap[0,b]$.
+
+At $z=t$ and $h=g$ the right side of \eqref{flux} vanishes.
+Consequently
+\begin{equation}\label{forbid}
+ (S+T_0)\cap(t,t+g)=\varnothing.
+\end{equation}
+Indeed a sum in this open interval and a point $c\in T$ just to the
+right of $t$ would give positive mass to $J(t,g)$ by taking small
+neighborhoods of all three support points. Such $c$ exist since
+$t$ is not isolated.
+
+No $x\in S$ lies in $(g,t)$. Otherwise $w=t-x$ belongs to $(0,b)$
+and $(w,w+g)$ meets $T_0$, since the earlier gaps are shorter
+than $g$. This would violate \eqref{forbid}. Also $t\notin S$
+because there are arbitrarily small positive elements of $T_0$,
+and $S$ misses $(t,t+g)$ since $0\in T_0$.
+As $\mu*\nu=\lambda_+$, the sums below $t$ approach $t$ from below,
+and their $T$ entries are at most $b$. Thus $g\in S$ by closedness.
+The next point of $S$ after $g$ is some $t'\ge t+g$. The new gap
+has length $g'=t'-g\ge t>g$, strictly larger than all preceding
+gaps of $S$, which lie in $[0,g]$. We may therefore exchange the
+factors and repeat. In particular $\max(T\cap[0,t'))=g'$.
+
+Let $\alpha=\mu|_{[0,g]}$ and $\gamma=\nu|_{[0,b]}$.
+By support and \eqref{sumlaw}, $\alpha*\gamma=\lambda|_{[0,t]}$:
+this holds below $t$ and there is no atom at the endpoint.
+Since $\mu$ equals $\alpha$ below $t'$, we have
+\[
+ \alpha*\nu=\lambda|_{[0,t]}*
+   \sum_{k\ge0}\delta_{kt}=\lambda_+ \quad\text{on }[0,t').
+\]
+It follows that $\nu=\sum_{k\ge0}\delta_{kt}*\gamma$ on $[0,t')$.
+In detail, convolve the difference of the proposed measures with
+$\alpha$ and then $\gamma$. The result vanishes below $t'$. The
+cumulative mass of that difference therefore equals its translate
+by $t$ below $t'$, first almost everywhere and then everywhere by
+continuity. It is zero on the negative half-line, hence zero below $t'$.
+
+We must have $t'=kt$ for some integer $k\ge2$. Indeed, if
+$t'=kt+w$ with $0<w<t$, there is a point of $T_0$ in $(w-g,w)$.
+For $w>b$ use $b$, for $w<g$ use zero, and in the remaining case
+use the strict bound on earlier gap lengths. Its translate by $kt$
+contradicts $\max(T\cap[0,t'))=t'-g$.
+
+Apply this argument to the next record as well. We obtain
+$t''=k't'$ with $k'\ge2$, with $T$ below $t''$ confined to $[0,g']$
+and $S$ below $t''$ confined to the union of
+$[it',it'+g]$ for $0\le i<k'$.
+Now $t'-2g\ge2b>0$ and $t''-2g'\ge2g>0$.
+It follows that
+\[
+ \big((S+S)\cup(T+T)\big)\cap
+       (t''-2\min(b,g),\,t'')=\varnothing .
+\]
+For $S+S$ use the last possible base point $(k'-1)t'$ below
+$t''$, and for $T+T$ use the maximum $2g'$.
+This contradicts \eqref{evenlaw}, proving Theorem~\ref{thinmain}.
+\hfill$\square$
+
+\subsection*{When the discrepancy is small along the full sequence}
+\begin{theorem}\label{vanish}
+Suppose $|X_N|,|Y_N|\le C\sqrt N$ and
+$\sum_{n<N}(r_{X,Y}(n)-1)^2=o(N)$ as $N\to\infty$.
+Then for $Z=X$ and for $Z=Y$,
+\[
+  |(Z+Z)\cap[0,N)|=o(N).
+\]
+In particular, for a thin $A$, if the odd counts converge to two
+in mean square then the even holes have natural density one in their
+own parity class.
+\end{theorem}
+\begin{proof}
+Start from any sequence $N\to\infty$, now taking $R=N$ in the
+compactness argument. The error on every fixed multiple of $N$
+is $o(N)$ by the full-sequence hypothesis. Thus \eqref{growth},
+\eqref{sumlaw} and \eqref{difflaw} hold along a subsequence.
+No even coverage assumption is used. We show that both $S+S$
+and $T+T$ have Lebesgue measure zero.
+
+Fix $D>0$. There are starting records with endpoints $t_0$ arbitrarily
+close to zero: $T$ has points arbitrarily close to zero on the right
+and contains no interval. Start the alternating construction at such
+a record and stop at the first $t_j>D$. Each $k_i=t_{i+1}/t_i$ is an
+integer $\ge2$. At each step one measure has unchanged mass on
+$[0,t_i]$ and $[0,t_{i+1}]$, so the two-sided square-root bounds give
+$k_i\le C^4$. The other measure repeats in $k_i$ identical translated
+copies by the convolution argument just given. There are no endpoint
+atoms.
+
+Let $\mathcal I$ consist of those $i<j$ at which $\mu$ repeats.
+The mass formula gives
+\[
+  \prod_{i\in\mathcal I} k_i
+    =\frac{\mu([0,t_j))}{\mu([0,t_0))}
+    \le C^2\sqrt{t_j/t_0}.
+\]
+The support below $t_j$ is contained in translates of $[0,t_0]$
+by $\sum_{i\in\mathcal I} a_i t_i$, $0\le a_i<k_i$ integral.
+One can use closed intervals here by taking the closure of the
+translated supports; a possible endpoint $t_j$ lies beyond $D$.
+There is a useful sharp bound on the number of covering intervals.
+Write $\sigma=\log_4 3$. For every integer $k\ge2$,
+$2k-1\le k^{2\sigma}$. Equality holds at two, and the derivative of
+$x^{2\sigma}$ on $[2,\infty)$ is at least $3\sigma>2$.
+Consequently $(S+S)\cap[0,D]$ is covered by intervals of length $2t_0$
+whose number is at most
+\[
+   \prod_{i\in\mathcal I}(2k_i-1)
+   \ \le\ C^{4\sigma}(t_j/t_0)^\sigma
+   \ \le\ C^{8\sigma}(D/t_0)^\sigma .
+\]
+As $t_0\downarrow0$, this proves Hausdorff dimension at most $\sigma$
+and in particular nullity, also for $T+T$. The interval count before
+overlaps is attained at every stage for alternating binary places:
+the sums of the digits in the even places have independent base-four
+digits in $\{0,1,2\}$.
+
+For the return to integers, the measures
+$N^{-1}\sum_{n\in X+X}\delta_{n/N}$ are dominated by the scaled
+counting measure of all integers and by the scaled ordered
+self-convolution. Any vague limit is therefore dominated both by
+$\lambda_+$ and by $\mu*\mu$, which is supported on the null set
+$S+S$. This limit must be zero. The same holds for $Y$. Every
+starting subsequence admits this conclusion after extraction, so
+the asserted densities tend to zero along the full sequence.
+\end{proof}
+
+\subsection*{A single prefix suffices}
+\begin{theorem}\label{local}
+For each $C\ge1$ and $\delta>0$ there exist $\eta>0$ and $N_0$
+such that for every $N\ge N_0$ and any two sets satisfying
+$|X_l|,|Y_l|\le C\sqrt l$ for $1\le l\le N$,
+\[
+ \#\{0\le m<N/2:r_X(m)+r_Y(m-1)>0\}\ge\delta N
+ \quad\Longrightarrow\quad
+ \sum_{0\le n<N}(r_{X,Y}(n)-1)^2\ge\eta N .
+\]
+The same implication holds if the left side counts only sums of
+one of the two factors, with or without the unit shift.
+\end{theorem}
+\begin{proof}
+Suppose the implication fails along prefixes tending to infinity
+with squared discrepancy $o(N)$. Truncate both factors at $N$,
+scale by $R=N$ and extract limits as before. Now \eqref{growth}
+and \eqref{sumlaw} hold below one. The difference estimate
+\eqref{difflaw} holds with \emph{both} measures restricted to
+$[0,H)$, where $H=1/2$, since the corresponding exchanged sums
+are below one. There is no assumption on the rest of the difference
+measure. On $(0,1)$ both factors are atomless by the same interval
+estimate as before, using sufficiently short intervals. They have
+no atom at zero by \eqref{growth}.
+
+Here are the details that localize the record construction.
+Restrict $x,c$ in $J(z,h)$ to $[0,H)$. For $0<z<H$ the proof of
+\eqref{flux} is unchanged for every $h>0$. The subtracted pairs
+have $x+b\le z$, hence $x<H$. Lemma~\ref{regularity} holds at
+$0<p<H$ for all sufficiently small $r$ by taking
+$[p-3r,p+3r]\subset(0,H)$. Thus there are initial records $t_0$
+arbitrarily close to zero. For a record $(b,t)$ with $t<H$ the
+exclusion \eqref{forbid} holds with $S$ replaced by $S\cap[0,H)$,
+since $c$ can be chosen arbitrarily close to $t$ from above.
+In particular $S$ has maximum $g$ below $t$, misses $t$, and
+has no point between $t$ and $\min(H,t+g)$.
+
+If the next point $t'$ of $S$ after $g$ lies below $H$, it gives
+the next record as before. Applying the localized exclusion there
+gives $\max(T\cap[0,t'))=t'-g$. The convolution argument up to
+$t'$ and the divisibility argument therefore work without change.
+In particular each completed step has an integer ratio at least
+two, so there are only finitely many steps before the construction
+stops. At its last record $t_j<H$, one measure is unchanged up to
+$H$, and the other repeats its restriction below $t_j$ up to $H$,
+possibly ending in a partial copy. Indeed the convolution proof with
+$\alpha,\gamma$ only needs the unchanged factor below the chosen
+cutoff and \eqref{sumlaw} there. The bounds on the unchanged mass
+give $\sqrt H/C\le C\sqrt{t_j}$ by taking a limit from below.
+
+The final partial step thus adds at most $\lceil C^4\rceil$ translates
+to the description of either support, counting the original copy.
+The preceding covering argument through $t_j$ bounds the number of
+intervals of length $2t_0$ covering each self-sum below $H$ by
+$\lceil C^4\rceil^2 C^{4\sigma}(H/t_0)^\sigma$.
+Letting $t_0$ decrease to zero again gives nullity. Finally the
+scaled counting measure of represented indices in $[0,HN)$ has
+mass at least $\delta$ and is supported after scaling in $[0,H]$.
+Any limit is dominated by Lebesgue measure and, on $[0,H)$, by
+$\mu*\mu+\nu*\nu$ since shifts of size $1/N$ vanish.
+It is zero below $H$ by nullity and has no atom at $H$.
+This contradicts its mass. The same domination proves the variants.
+\end{proof}
+
+\begin{corollary}\label{positive}
+If $|A_N|=O(\sqrt N)$ and the represented even indices have positive
+lower density, then the odd mean-square deviation in
+Corollary~\ref{thinbasis} has positive lower limit. More generally,
+along any sequence of prefixes with vanishing odd mean-square
+deviation, the represented even indices have density tending to zero
+on the corresponding half-prefixes.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{local} for each fixed $\delta>0$ and use
+\eqref{parity}, which multiplies the squared discrepancy by four.
+\end{proof}
+
+\section{Scope and verification}
+The parity conclusions exclude exact eventual uniqueness, vanishing
+mean-square deviation from uniqueness for a thin basis, and periodic
+approximation on a sequence of prefixes under bounded representations.
+They leave open the case of a bounded, nonperiodic odd representation
+sequence with a positive density of repeated sums. The estimate
+\eqref{transport} charges repeated differences to the excess in
+\eqref{excess}; if that excess is proportional to $N$, the useful
+range of scales in \eqref{log} may disappear. Neither the finite
+cyclic problem nor the higher-order four-representation problem is
+settled by these arguments.
+
+The companion program \texttt{verify\_cross\_sums.py} uses integer
+and rational arithmetic. It checks the finite counting identities on
+small inputs, the numerical inequalities in the scale arguments and
+mixed-radix examples. The arguments for arbitrary sets are the proofs
+above. The program is not a formal proof of the limit steps.
+
+\begin{thebibliography}{9}
+\bibitem{p11} M. Kuwahara, \emph{Cross-Difference Uniqueness, Unconditional
+Closure of $K=9$, and a Sharp Spectral Barrier at $K=11$ for Asymptotic
+$1$-Tilings}, local manuscript, \texttt{Erdos28/papers/paper11},
+revision \texttt{5a7329c}, December 2026.
+\bibitem{davis} C. Davis, \emph{Eventual uniqueness forces almost perfect
+additive complements}, online proof, 11 December 2026.
+\url{https://itsdavis.com/solved-conjectures/results/eventual-additive-complements/proof/}.
+\bibitem{structure} sadougu, \emph{Complete Structure of Almost Perfect
+Additive Complements and Resolution of the van Doorn--Liu--Tang Conjecture},
+Theorem 1 and Corollary 1,
+\href{https://github.com/sadougu/almost-perfect-additive-complements}{Manuscript and source repository}.
+\bibitem{vlt} W. van Doorn, B. Liu and Q. Tang, \emph{On almost perfect
+additive complements}, \href{https://arxiv.org/abs/2610.35027}{arXiv:2610.35027},
+2026.
+\bibitem{balance} Open Erd\H{o}s research notes, \emph{Nonconstant
+representations}, Problem 1145, section on weighted difference energy,
+\url{https://erdosproblems.ai/wiki/research/erdos_1145/nonconstant_representations}.
+\end{thebibliography}
+\end{document}
+
