@@ -4529,7 +4529,7 @@ audited without \texttt{float64} arithmetic (with embedded AST verification) in
 calculus and non-rigidity witnesses of
 Proposition~\ref{prop:f3_h3_nonrigidity} are certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_f3\_h3.py}
-(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-6]}), the multivariate
+(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-8]}), the multivariate
 degree-$3h$/$(3h+2)$ collapse of Theorem~\ref{thm:lasserre_3h_corner2plus}
 is independently certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_lasserre\_3h.py}
@@ -8536,9 +8536,18 @@ Then for every $n \in G$,
   \qquad
   \Lambda_p(b) := \frac{(p+1)(p+2)}6 - \frac{b(p+1)}2 + \binom b2.
 \]
-Consequently, $R_{3,A}(n) \equiv 1 \pmod 3$ for all $n \in G$ if and only if
-$N_{3,B}(n)$ is constant modulo $3$ as a function of $n$. In particular, for
-prime $p \ge 5$:
+Consequently, $R_{3,A}$ is constant modulo $3$ as a function of $n$ if and
+only if $N_{3,B}$ is constant modulo $3$; more precisely,
+\[
+  R_{3,A}(n) \equiv 1 \pmod 3 \text{ for all } n \in G
+  \iff
+  N_{3,B}(n) \equiv \Lambda_p(b) - 1 \pmod 3 \text{ for all } n \in G.
+\]
+In particular, when $N_{3,B}$ is constant modulo $3$ but
+$\Lambda_p(b) \not\equiv 1 \pmod 3$, one only gets a constant value different
+from $1$; for example, at $p = 67$ with $B = (\mathbb{F}_{67}^\times)^2$ one
+has $N_{3,B} \equiv 2$ and $\Lambda_{67}(33) \equiv 2$, hence
+$R_{3,A} \equiv 0$ (certified in \texttt{[H3-7]}). For prime $p \ge 5$:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em]
   \item $B = \emptyset$ (i.e.\ $A = G$) works iff $p \equiv 1, 5 \pmod{18}$;
   \item $|B| = 1$ works iff $p \equiv 5, 13 \pmod{18}$;
@@ -8586,7 +8595,13 @@ Translation shows that $R_{1,G} = J$, $R_{2,G} = \frac{p+1}{2}J$, and
 $R_{3,G} = \frac{(p+1)(p+2)}6 J$, where $J := \sum_{g \in G} g$. Since
 $gJ = J$ for every $g \in G$, we have
 $e_1(B)J = bJ$ and $e_2(B)J = \binom b2 J$, while the coefficient of $x^n$
-in $e_3(B)$ is $N_{3,B}(n)$. This proves the displayed identity.
+in $e_3(B)$ is $N_{3,B}(n)$. This proves the displayed identity. The
+corrected criterion follows immediately: subtracting the two sides and using
+that $\Lambda_p(b)$ is independent of $n$, constancy of $R_{3,A}$ is
+equivalent to constancy of $N_{3,B}$, with the value $1$ requiring the
+additional constant congruence $N_{3,B} \equiv \Lambda_p(b) - 1 \pmod 3$
+(the $p=67$ quadratic-residue witness in \texttt{[H3-7]} shows that
+constancy alone does not force the value $1$).
 
 For $b \le 2$ one has $N_{3,B} \equiv 0$, so the condition reduces to
 $\Lambda_p(b) \equiv 1 \pmod 3$; checking the six residue classes of
@@ -8612,6 +8627,72 @@ $(6,11),(6,17),(6,23),(6,29),(6,41),(6,47),(6,53)$, all excluded in
 \texttt{[H3-6]} (translation and dilation preserve the congruence, so it
 suffices to test subsets containing $0$ and $1$); and $K \in \{7,8,9\}$ is
 impossible directly by \textup{(vii)}.
+\end{proof}
+
+\begin{theorem}[Infinitely many quartic-coset non-rigid solutions at $h = 3$]
+\label{thm:f3_h3_quartic_infinite}
+Let $p$ be a prime and write $p = a^2 + b^2$ with integers $a, b$ such that
+$a \equiv 1 \pmod 4$ and $b$ is even. Suppose that, modulo $72$,
+\[
+  (a,b) \in
+  \{(1,\pm2),\; (17,\pm28),\; (37,\pm2),\; (53,\pm28)\}.
+\]
+Then $p \equiv 5 \pmod{12}$. For $G = \Z/p\Z$ and
+$H := (\mathbb{F}_p^\times)^4$, every coset $cH$ ($c \in \mathbb{F}_p^\times$) yields a set
+\[
+  A = G \setminus cH, \qquad |A| = \frac{3(p-1)}4,
+\]
+satisfying $R_{3,A}(n) \equiv 1 \pmod 3$ for every $n \in G$. There are
+infinitely many such primes $p$; consequently the $h = 3$ congruence
+$R_{3,A} \equiv 1 \pmod 3$ admits infinitely many genuinely non-co-small
+solutions which are not cubic-subgroup witnesses.
+\end{theorem}
+
+\begin{proof}
+The residue conditions give $a \not\equiv 0 \pmod 3$, $b \not\equiv 0 \pmod 3$,
+so $p \equiv 1 \pmod 4$ and $p \equiv 2 \pmod 3$, i.e.\ $p \equiv 5 \pmod{12}$.
+Choose a primitive root $g$ of $\mathbb{F}_p^\times$ such that
+$g^{(p-1)/4} \equiv a b^{-1} \pmod p$ (possible because $(a/b)^2 \equiv -1$).
+Write $f := (p-1)/4$, $C_i := g^i H$ ($i \in \Z/4\Z$), and
+$N_{ij} := \#\{x \in C_i : 1-x \in C_j\}$. The order-$4$ cyclotomic-number
+formulas give, with the signed representative $b$ aligned as above,
+\[
+  16(N_{ij})_{0\le i,j<4} =
+  \begin{cases}
+  \begin{pmatrix}
+  p+2a-7 & p-2a-3 & p+2a-7 & p-2a-3\\
+  p-2a-3 & p+2a+4b+1 & p+2a-4b+1 & p-2a-3\\
+  p+2a-7 & p+2a-4b+1 & p-6a+1 & p+2a+4b+1\\
+  p-2a-3 & p-2a-3 & p+2a+4b+1 & p+2a-4b+1
+  \end{pmatrix}, & p \equiv 5 \pmod 8,\\[3ex]
+  \begin{pmatrix}
+  p-6a-11 & p+2a+4b-3 & p+2a-3 & p+2a-4b-3\\
+  p+2a+4b-3 & p+2a-4b-3 & p-2a+1 & p-2a+1\\
+  p+2a-3 & p-2a+1 & p+2a-3 & p-2a+1\\
+  p+2a-4b-3 & p-2a+1 & p-2a+1 & p+2a+4b-3
+  \end{pmatrix}, & p \equiv 1 \pmod 8.
+  \end{cases}
+\]
+Let $c_2, c_3 \in \Z/4\Z$ be defined by
+$2^f \equiv (a/b)^{c_2}$ and $3^f \equiv (a/b)^{c_3} \pmod p$. The
+supplementary laws of quartic reciprocity in $\Z[i]$ give
+$c_2 \equiv -b/2 \pmod 4$, while $c_3$ depends only on $a \bmod 12$ and
+$b \bmod 12$: $c_3 = 1$ for $(a,b) \equiv (1,2),(1,4),(5,8),(5,10) \pmod{12}$
+and $c_3 = 3$ for $(a,b) \equiv (1,8),(1,10),(5,2),(5,4) \pmod{12}$.
+
+Computing in the class algebra of $\mathbb{F}_3[G]$ modulo $18$ from these $N_{ij}$
+and $c_2,c_3$ (the five values correspond to $0,C_0,C_1,C_2,C_3$) gives
+$R_{3,A} \equiv 1 \pmod 3$ on every class for all $128$ residue lifts of the
+eight classes modulo $72$ to modulo $288$; this finite exact calculation is
+certified in \texttt{[H3-8]}. Dilation by $c$ transfers the conclusion from
+$G\setminus H$ to $G\setminus cH$.
+
+Finally, the eight residue classes modulo $72$ in $\Z[i]$ are ray classes of
+Gaussian primes modulo $72$; for instance $1+2i$ is coprime to $72$, and
+Chebotarev's density theorem for the ray class field of $\Q(i)$ modulo $72$
+gives infinitely many Gaussian primes $\pi \equiv 1+2i \pmod{72}$. Their norms
+$p = N(\pi)$ are rational primes, with $p = a^2+b^2$ and
+$(a,b) \equiv (1,2) \pmod{72}$, yielding infinitely many witnesses.
 \end{proof}
 
 \begin{theorem}[Phase-Sensitive Collision Decomposition, Atomic Phase-Locking Defect Floor, and Exact $D_{f_A}$-Overlap Identity]
