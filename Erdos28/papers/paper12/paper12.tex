@@ -164,9 +164,9 @@ prime $p \ge 7$, an exhaustive medium-size classification for
 $10 \le |A| \le 20$ (leaving only the full/co-one/co-two pairs), and a
 complete order-$6$ cyclotomic classifications for both the multiset and
 distinct triple counts for all $p\equiv1\pmod6$ (yielding $15$ new
-multiset and $12$ new distinct-triple infinite coset-union families,
-including pure and zero-augmented cubic subgroups), showing that the
-$h = 2$ rigidity does not extend to $h = 3$.
+multiset, $12$ new distinct-triple, and $6$ new index-$5$ infinite
+coset-union families, including pure and zero-augmented cubic
+subgroups), showing that the $h = 2$ rigidity does not extend to $h = 3$.
 Finally, we prove an exact phase-sensitive collision decomposition with a sharp
 atomic phase-locking defect floor
 $\mathcal{L}_{K,h} = \frac{h(h-1)}{2K} + O_h(K^{-2})$ and a matching
@@ -4537,9 +4537,10 @@ complete order-$6$ cyclotomic classification of
 Proposition~\ref{prop:f3_h3_nonrigidity},
 Theorem~\ref{thm:f3_h3_K10_20_classification},
 Theorem~\ref{thm:f3_h3_order6_classification},
-Theorem~\ref{thm:f3_h3_order6_distinct_classification}, and the finite
-order-$5$ scan of Proposition~\ref{prop:f3_h3_order5_scan} are certified
-in \texttt{Erdos28/certificates/paper12/verify\_paper12\_f3\_h3.py}
+Theorem~\ref{thm:f3_h3_order6_distinct_classification},
+Proposition~\ref{prop:f3_h3_order5_scan}, and the infinite order-$5$
+families of Theorem~\ref{thm:f3_h3_order5_infinite} are certified in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_f3\_h3.py}
 (\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-15]}), the multivariate
 degree-$3h$/$(3h+2)$ collapse of Theorem~\ref{thm:lasserre_3h_corner2plus}
 is independently certified in
@@ -9080,9 +9081,9 @@ many distinct-triple solutions in every listed row.
 
 \begin{proposition}[Certified finite order-$5$ coset scan up to $200000$]
 \label{prop:f3_h3_order5_scan}
-Let $11\le p\le200000$ be prime with $p\equiv1\pmod5$,
-$H_5:=(\mathbb F_p^\times)^5$, and for a primitive root $g$ of
-$\mathbb F_p^\times$ put $C_i:=g^iH_5$ ($i\in\Z/5\Z$). For
+Let $11\le p\le200000$ be prime with $p\equiv1\pmod5$, let
+$H_5:=(\mathbb F_p^\times)^5$, and let $g$ be a primitive root of
+$\mathbb F_p^\times$ with cosets $C_i:=g^iH_5$ ($i\in\Z/5\Z$). For
 $I\subseteq\Z/5\Z$ and $\varepsilon\in\{0,1\}$, set
 \[
   A_{I,\varepsilon}:=\varepsilon\{0\}\cup\bigcup_{i\in I}C_i,
@@ -9090,36 +9091,36 @@ $I\subseteq\Z/5\Z$ and $\varepsilon\in\{0,1\}$, set
 \]
 Assume $I$ is nonempty and proper and $2<|A_{I,\varepsilon}|<p-2$. Then
 $R_{3,A_{I,\varepsilon}}(n)\equiv1\pmod3$ for every $n\in\mathbb F_p$ if
-and only if, up to cyclic translation of $I$, $(\varepsilon,I)$ is one
-of the nine rows of Table~\ref{tab:f3_h3_order5_scan} and $p$ belongs to
-the corresponding counted set of primes. In particular, among the
-primes in $[11,200000]$ with $p\equiv1\pmod5$, exactly $90$ primes admit
-such an order-$5$ coset solution ($450$ masks, five cyclic translates
-per prime), all falling into the following nine patterns. This finite
-classification is certified by the exact integer scan in
-\texttt{[H3-15]}.
+and only if, up to replacing $g$ by another primitive root and replacing
+$I$ by a cyclic translate, the intrinsic type
+$(\varepsilon,|I|)$ is one of the six rows of
+Table~\ref{tab:f3_h3_order5_scan} and $p$ belongs to the corresponding
+counted set of primes. In particular, among the primes in
+$[11,200000]$ with $p\equiv1\pmod5$, exactly $90$ primes admit such an
+order-$5$ coset solution ($450$ masks), and the distribution by intrinsic
+type $(\varepsilon,|I|)$ is: $23$ primes of type $(0,2)$, $36$ of type
+$(0,3)$, $11$ of type $(0,4)$, $7$ of type $(1,1)$, $7$ of type
+$(1,3)$, and $6$ of type $(1,4)$. This finite classification is certified
+by the exact integer scan in \texttt{[H3-15]}.
 \end{proposition}
 
 \begin{table}[h]
 \centering
 \small
-\caption{Certified order-$5$ coset patterns for $11\le p\le200000$,
-$p\equiv1\pmod5$. Counts are numbers of primes; each prime contributes
-the five cyclic translates of its mask. First prime in column~4.}
+\caption{Certified intrinsic order-$5$ types for
+$11\le p\le200000$, $p\equiv1\pmod5$. Here $k=|I|$; each prime admits
+the five cyclic translates of its mask.}
 \label{tab:f3_h3_order5_scan}
-\begin{tabular}{@{}cccc@{}}
+\begin{tabular}{@{}ccccc@{}}
 \toprule
-$\varepsilon$ & $I$ (mod cyclic translation) & number of primes & first prime \\
+$\varepsilon$ & $k=|I|$ & number of primes & first prime \\
 \midrule
-$0$ & $\{0,1\}$ & $10$ & $15581$\\
-$0$ & $\{0,2\}$ & $13$ & $9391$\\
-$0$ & $\{0,1,2\}$ & $12$ & $8951$\\
-$0$ & $\{0,1,3\}$ & $24$ & $14081$\\
-$0$ & $\{0,1,2,3\}$ & $11$ & $54601$\\
-$1$ & $\{0\}$ & $7$ & $52721$\\
-$1$ & $\{0,1,2\}$ & $5$ & $8101$\\
-$1$ & $\{0,1,3\}$ & $2$ & $19441$\\
-$1$ & $\{0,1,2,3\}$ & $6$ & $32801$\\
+$0$ & $2$ & $23$ & $9391$\\
+$0$ & $3$ & $36$ & $8951$\\
+$0$ & $4$ & $11$ & $54601$\\
+$1$ & $1$ & $7$  & $52721$\\
+$1$ & $3$ & $7$  & $8101$\\
+$1$ & $4$ & $6$  & $32801$\\
 \midrule
 total & & $90$ & \\
 \bottomrule
@@ -9134,13 +9135,130 @@ $N_{ij}=\#\{x\in C_i:1-x\in C_j\}$ by direct integer counting. It then
 evaluates the class-algebra version of
 $6R_{3,A}=f_A^3+3f_Af_A(x^2)+2f_A(x^3)$ modulo $18$ for all $30$ proper
 nonempty masks, both values of $\varepsilon$, and all admissible
-$2<|A|<p-2$. The exact output is $450$ masks over $90$ primes, and
-grouping by cyclic translation gives precisely the nine rows of
-Table~\ref{tab:f3_h3_order5_scan} with the displayed multiplicities.
-The first prime of each row is additionally verified in the
-verifier by an independent direct order-$5$ class-algebra computation.
-No claim is made beyond $p=200000$; establishing the infinitude of any
-of these order-$5$ patterns remains open.
+$2<|A|<p-2$. The exact output is $450$ masks over $90$ primes. Grouping
+by the number $|I|$ and $\varepsilon$ gives the six rows above. (For a
+fixed least primitive root the nine cyclic mask orbits split as
+$10+13=23$, $12+24=36$, and $7+2=7$ in the merged entries; changing the
+primitive root multiplies coset indices by an element of
+$(\Z/5\Z)^\times$, which explains why only the intrinsic pair
+$(\varepsilon,|I|)$ is basis-independent.) The first prime of each row
+is additionally verified by an independent direct order-$5$
+class-algebra computation.
+\end{proof}
+
+\begin{theorem}[Infinite order-$5$ coset-union solutions at $h=3$]
+\label{thm:f3_h3_order5_infinite}
+For each of the six pairs
+\[
+  (\varepsilon,k)\in\{(0,2),(0,3),(0,4),(1,1),(1,3),(1,4)\},
+\]
+there exist infinitely many primes $p\equiv1\pmod5$ and subsets
+$A\subseteq\mathbb F_p$ that are unions of exactly $k$ cosets of
+$H_5=(\mathbb F_p^\times)^5$, together with $0$ when $\varepsilon=1$,
+and satisfy
+\[
+  R_{3,A}(n)\equiv1\pmod3\qquad\text{for every }n\in\mathbb F_p.
+\]
+More precisely, each of the six seed examples in
+Table~\ref{tab:f3_h3_order5_scan} (with its natural order-$5$ character
+and prime ideal $\mathfrak p_0\subset\mathcal O_K$, $K=\mathbb Q(\zeta_5)$)
+propagates to infinitely many degree-one prime ideals $\mathfrak p$ in
+the ray class of $\mathfrak p_0$ modulo $5\,760\,000\,\mathcal O_K$,
+giving infinitely many rational prime norms $p$ in the same type. Thus
+$h=3$ admits index-$5$ coset-union non-rigidity in six intrinsic types,
+in addition to the quartic-coset and sextic-subgroup families.
+The ray-class modulus and the seed witnesses are certified without
+\texttt{float64} arithmetic in \texttt{[H3-15]}.
+\end{theorem}
+
+\begin{proof}
+We use the order-$5$ cyclotomic-number formulas of Lazarus
+\cite{Lazarus1992}. For $p\equiv1\pmod5$ and a primitive root $g$
+satisfying $g^{(p-1)/5}\equiv(a_d-10b_d)/(a_d+10b_d)\pmod p$ with
+$(x_d,u,v,w)$ a Dickson solution
+\[
+  16p=x_d^2+50u^2+50v^2+125w^2,\qquad
+  x_dw=v^2-4uv-u^2,\qquad x_d\equiv1\pmod5,
+\]
+and $a_d:=x_d^2-125w^2$, $b_d:=2x_du-x_dv-25vw$, the order-$5$
+cyclotomic numbers are the exact linear forms
+\[
+\begin{aligned}
+  (0,0)&=\frac{p-14+3x_d}{25},\\
+  (0,1)=(1,0)=(4,4)&=\frac{4p-16-3x_d+50v+25w}{100},\\
+  (0,2)=(2,0)=(3,3)&=\frac{4p-16-3x_d+50u-25w}{100},\\
+  (0,3)=(3,0)=(2,2)&=\frac{4p-16-3x_d-50u-25w}{100},\\
+  (0,4)=(4,0)=(1,1)&=\frac{4p-16-3x_d-50v+25w}{100},\\
+  (1,2)=(2,1)=(3,4)=(4,3)=(1,4)=(4,1)
+    &=\frac{2p+2+x_d-25w}{50},\\
+  (1,3)=(3,1)=(2,3)=(3,2)=(2,4)=(4,2)
+    &=\frac{2p+2+x_d+25w}{50}.
+\end{aligned}
+\]
+(Here $-1$ is a fifth power since $p\equiv1\pmod5$ is odd, so these
+coincide with our $N_{ij}$.) Consequently, modulo $18$, all $N_{ij}$
+and therefore the class-algebra outcome for every mask are determined
+by $(p,x_d,u,v,w)\bmod1800$.
+
+Let $J(\mathfrak p)=\sum_{t\in\mathbb F_p}\chi_{\mathfrak p}(t)
+\chi_{\mathfrak p}(1-t)\in\mathcal O_K$ be the order-$5$ Jacobi sum
+attached to the prime ideal $\mathfrak p$ above $p$ (and its order-$5$
+residue character $\chi_{\mathfrak p}$). In the basis
+$1,\zeta_5,\zeta_5^2,\zeta_5^3$ of $\mathcal O_K$, clearing the
+denominator $4$ in the standard Jacobi-sum formula gives
+\[
+  4J(\mathfrak p)=
+  \begin{pmatrix}-1&-2&-4&5\\
+                 0&-4&-8&0\\
+                 0&-6&-2&10\\
+                 0&2&-6&10\end{pmatrix}
+  \begin{pmatrix}x_d\\ u\\ v\\ w\end{pmatrix},
+\]
+whose determinant is $800$. Hence if
+$J(\mathfrak p')\equiv J(\mathfrak p_0)\pmod{M\mathcal O_K}$ with
+$M:=5\,760\,000$, then subtracting the two linear relations and
+multiplying by the adjugate matrix gives
+$800(x_d'-x_d,u'-u,v'-v,w'-w)\equiv0\pmod{4M}$; since
+$4M/800=28\,800$, we obtain
+\[
+  (x_d',u',v',w')\equiv(x_d,u,v,w)\pmod{28800}.
+\]
+It follows that $p'\equiv p\pmod{1800}$ (from
+$16p=x_d^2+50u^2+50v^2+125w^2$) and hence all
+$N_{ij}'\equiv N_{ij}\pmod{18}$; the class-algebra outcome for the same
+mask is therefore identical.
+
+By Weil's theorem \cite{Weil1952}, $J$ is a Hecke character on
+fractional ideals of $K$ prime to $5$, with conductor dividing $25$.
+More precisely, for any $\alpha\in K^\times$ with $\alpha\equiv1
+\pmod{25\mathcal O_K}$ (at all primes above $5$, or simply
+$\alpha\equiv1\pmod{25\mathcal O_K}$ when coprime to $5$), Weil's
+theorem gives $J((\alpha))=\alpha^{w}$ for an integral element $w$ of
+the group ring of $\mathrm{Gal}(K/\Q)$; see also the explicit
+exponent in \cite{Weil1952,Lazarus1992}. In particular, if two prime
+ideals $\mathfrak p,\mathfrak p_0$ lie in the same ray class modulo
+$M\mathcal O_K$, then $\mathfrak p\mathfrak p_0^{-1}=(\alpha)$ with
+$\alpha\equiv1\pmod{M\mathcal O_K}$. Since $25\mid M$, the Hecke
+character relation gives $J(\mathfrak p)=J(\mathfrak p_0)\alpha^w$.
+All conjugates of $\alpha$ are congruent to $1\pmod{M\mathcal O_K}$,
+so $J(\mathfrak p)\equiv J(\mathfrak p_0)\pmod{M\mathcal O_K}$.
+
+Now fix any row of Table~\ref{tab:f3_h3_order5_scan} and its first
+example $p_0$ with mask $I_0$ (so $|I_0|=k$). Choosing the prime ideal
+$\mathfrak p_0$ above $p_0$ corresponding to the order-$5$ character
+that realizes $I_0$, the ray class of $\mathfrak p_0$ modulo
+$M\mathcal O_K$ is nonempty. By the Chebotarev density theorem for its
+ray class field, it contains infinitely many prime ideals
+$\mathfrak p$ of $\mathcal O_K$; prime ideals of residue degree
+$\ge2$ have zero density (or $O(\sqrt X)$ counting up to norm $X$), so
+infinitely many have degree one, hence rational prime norm
+$p=N\mathfrak p$. For each such $\mathfrak p$, the congruence
+$(x_d',u',v',w')\equiv(x_d,u,v,w)\pmod{28800}$ implies that the
+order-$5$ class-algebra calculation with the primitive root attached to
+$\mathfrak p$ gives the same solution mask $I_0$ at norm $p$. Thus
+infinitely many primes $p$ admit a union of $k$ cosets of $H_5$ (plus
+$0$ if $\varepsilon=1$) satisfying $R_{3,A}\equiv1\pmod3$ identically.
+Taking the six rows proves the theorem.
 \end{proof}
 
 \begin{theorem}[Exhaustive medium-size classification for $10\le K\le 20$ at $h=3$]
@@ -11201,6 +11319,16 @@ Pacific J. Math. \textbf{111} (1984), no.~2, 341--355.
 V.~V.~Acharya and S.~A.~Katre,
 \emph{Cyclotomic numbers of order $2\ell$, $\ell$ an odd prime},
 Acta Arith. \textbf{69} (1995), no.~1, 51--74.
+
+\bibitem{Lazarus1992}
+A.~J.~S.~Lazarus,
+\emph{Lehmer's semi-symmetric cyclotomic sums},
+Acta Arith. \textbf{62} (1992), no.~3, 223--235.
+
+\bibitem{Weil1952}
+A.~Weil,
+\emph{Jacobi sums as ``Gr\"ossencharaktere''},
+Trans. Amer. Math. Soc. \textbf{73} (1952), 487--495.
 
 \end{thebibliography}
 

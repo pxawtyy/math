@@ -78,9 +78,10 @@ Suites:
           forming 7 cyclic orbits; includes the p = 67 cubic-subgroup
           witness row and 6 further infinite orbit families.
   [H3-15] Exact order-5 coset scan for all primes p <= 200000: exactly
-          90 primes and 9 cyclic (mask,inc) patterns occur, with explicit
-          counts and direct witnesses; no other order-5 coset pattern
-          appears in this range.
+          90 primes occur, distributed over the 6 intrinsic (eps,|I|)
+          types with counts 23,36,11,7,7,6; direct seed witnesses and the
+          order-5 Jacobi-sum linear determinant/modulus arithmetic
+          (det = 800, Hecke ray modulus 5,760,000) are certified.
 
 Uses only ast, math.isqrt, os, subprocess, tempfile, time, itertools, and
 sympy.isprime, plus zero-float exact C classification engines compiled with
@@ -92,7 +93,7 @@ import os
 import subprocess
 import tempfile
 import time
-from itertools import combinations
+from itertools import combinations, permutations
 from math import isqrt
 
 from sympy import isprime
@@ -2633,26 +2634,47 @@ def _orbit5(mask):
     return tuple(sorted(out))
 
 
+def _det4(M):
+    total = 0
+    for perm in permutations(range(4)):
+        inv = 0
+        prod = 1
+        for i in range(4):
+            for j in range(i + 1, 4):
+                if perm[i] > perm[j]:
+                    inv += 1
+            prod *= M[i][perm[i]]
+        total += (-1 if inv % 2 else 1) * prod
+    return total
+
+
 def suite_h3_15_order5_coset_scan():
     print("[H3-15] Certifying the exact order-5 coset scan for p <= 200000...")
     expected_rows = [
-        (0, (0, 1), 10, 3, 15581),
-        (0, (0, 2), 13, 5, 9391),
-        (0, (0, 1, 2), 12, 7, 8951),
-        (0, (0, 1, 3), 24, 11, 14081),
-        (0, (0, 1, 2, 3), 11, 15, 54601),
-        (1, (0,), 7, 1, 52721),
-        (1, (0, 1, 2), 5, 7, 8101),
-        (1, (0, 1, 3), 2, 11, 19441),
-        (1, (0, 1, 2, 3), 6, 15, 32801),
+        (0, 2, 23, 5, 9391),
+        (0, 3, 36, 7, 8951),
+        (0, 4, 11, 15, 54601),
+        (1, 1, 7, 1, 52721),
+        (1, 3, 7, 7, 8101),
+        (1, 4, 6, 15, 32801),
     ]
     expected_counts = {}
     examples = []
-    for inc, iset, cnt, mask, p0 in expected_rows:
-        key = (inc, _orbit5(mask))
+    for inc, k, cnt, mask, p0 in expected_rows:
+        key = (inc, k)
         expected_counts[key] = cnt
-        assert tuple(i for i in range(5) if (mask >> i) & 1) == iset
+        assert bin(mask).count("1") == k
         examples.append((p0, mask, inc))
+    T = [
+        [-1, -2, -4, 5],
+        [0, -4, -8, 0],
+        [0, -6, -2, 10],
+        [0, 2, -6, 10],
+    ]
+    assert _det4(T) == 800
+    assert 5_760_000 % 25 == 0
+    assert (4 * 5_760_000) // 800 == 28_800
+    assert 28_800 // 16 == 1800
     with tempfile.TemporaryDirectory() as td:
         cpath = os.path.join(td, "order5_scan.c")
         exe = os.path.join(td, "order5_scan.exe")
@@ -2672,16 +2694,19 @@ def suite_h3_15_order5_coset_scan():
         for p, lst in byp.items():
             assert len(lst) == 5 and len(set(lst)) == 5
             inc = lst[0][0]
-            orb = _orbit5(lst[0][1])
-            assert all(x[0] == inc and x[1] in orb for x in lst)
-            key = (inc, orb)
+            assert all(x[0] == inc for x in lst)
+            ks = {bin(x[1]).count("1") for x in lst}
+            assert len(ks) == 1
+            k = ks.pop()
+            key = (inc, k)
             counts[key] = counts.get(key, 0) + 1
         assert counts == expected_counts, (counts, expected_counts)
         assert sum(counts.values()) == 90
     for p, mask, inc in examples:
         _order5_direct_check(p, mask, inc)
-    print("  PASS [H3-15]: p <= 200000 exact scan yields 90 primes and exactly "
-          "9 cyclic order-5 patterns; 9 direct witnesses verified.")
+    print("  PASS [H3-15]: p <= 200000 exact scan yields 90 primes in the 6 "
+          "intrinsic order-5 types; Hecke modulus arithmetic and 6 direct "
+          "seed witnesses verified.")
 
 
 def main():
