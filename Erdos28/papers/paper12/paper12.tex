@@ -159,8 +159,10 @@ $+75.8\%$; $92$ primes in $[5, 1000]$), together with an exact
 $\mathbb{F}_3$ complement calculus for $h = 3$ that produces co-one/co-two
 complement families, cubic-subgroup witnesses at $p = 61, 271$, an
 exhaustive small-prime classification ($p \le 19$), a universal mod-$9$
-size obstruction, and exclusion of all solutions with $|A| \le 9$ for every
-prime $p \ge 7$, showing that the $h = 2$ rigidity does not extend to $h = 3$.
+size obstruction, exclusion of all solutions with $|A| \le 9$ for every
+prime $p \ge 7$, and an exhaustive medium-size classification for
+$10 \le |A| \le 20$ (leaving only the full/co-one/co-two pairs), showing
+that the $h = 2$ rigidity does not extend to $h = 3$.
 Finally, we prove an exact phase-sensitive collision decomposition with a sharp
 atomic phase-locking defect floor
 $\mathcal{L}_{K,h} = \frac{h(h-1)}{2K} + O_h(K^{-2})$ and a matching
@@ -4526,10 +4528,11 @@ Propositions~\ref{prop:corner2plus_bose_chowla}--\ref{prop:f3_h2_rigid} are
 audited without \texttt{float64} arithmetic (with embedded AST verification) in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_triangle\_refinement.py}
 (\texttt{[AST]}, \texttt{[T1]}--\texttt{[T7]}), the exact $h=3$ complement
-calculus and non-rigidity witnesses of
-Proposition~\ref{prop:f3_h3_nonrigidity} are certified in
+calculus, non-rigidity witnesses, and medium-size classification of
+Proposition~\ref{prop:f3_h3_nonrigidity} and
+Theorem~\ref{thm:f3_h3_K10_20_classification} are certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_f3\_h3.py}
-(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-9]}), the multivariate
+(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-10]}), the multivariate
 degree-$3h$/$(3h+2)$ collapse of Theorem~\ref{thm:lasserre_3h_corner2plus}
 is independently certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_lasserre\_3h.py}
@@ -8807,6 +8810,95 @@ moreover $N(\pi') \equiv N(\rho) \equiv 13 \pmod{108}$ gives $p \equiv
 similarly each of the other five classes is a nonempty ray class modulo
 $108$; hence all six classes contain infinitely many prime norms. This
 proves the theorem.
+\end{proof}
+
+\begin{theorem}[Exhaustive medium-size classification for $10\le K\le 20$ at $h=3$]
+\label{thm:f3_h3_K10_20_classification}
+Let $p\ge5$ be prime, let $A\subseteq\Z/p\Z$ and put $K:=|A|$. Suppose
+$R_{3,A}(n)\equiv1\pmod3$ for every $n\in\Z/p\Z$. If $10\le K\le20$, then
+\[
+  (p,K)\in\{(13,11),\,(13,12),\,(17,15),\,(19,19)\}.
+\]
+All four pairs are attained: $(19,19)$ is the full set $A=\Z/19\Z$, and
+the other three are the co-two/co-one solutions of
+Proposition~\ref{prop:f3_h3_nonrigidity}\textup{(i)}--\textup{(iii)}.
+In particular, there is no solution with $10\le K\le20$ that is neither
+full nor co-small. This finite classification is certified without
+\texttt{float64} arithmetic in \texttt{[H3-10]}.
+\end{theorem}
+
+\begin{proof}
+Set $G:=\Z/p\Z$ and $b:=p-K$. Since $R_{3,A}(n)\equiv1\pmod3$ implies
+$R_{3,A}(n)>0$ for every $n$, we have $3A=G$. Cauchy--Davenport gives
+$p=|3A|\ge\min(p,3K-2)$, hence $K\le p\le3K-2$. Summing the congruences
+over $n\in G$ yields
+\begin{equation}\label{eq:f3_h3_K10_20_sum}
+  \binom{K+2}{3}
+  \;=\;\sum_{n\in G}R_{3,A}(n)
+  \;\equiv\;p \pmod3 .
+\end{equation}
+For $10\le K\le20$, listing the primes in $[K,3K-2]$ satisfying
+\eqref{eq:f3_h3_K10_20_sum} gives exactly the following $25$ pairs,
+written as $(K,p)$:
+\begin{gather*}
+(10,13),(10,19),\quad
+(11,13),(11,19),(11,31),\quad
+(12,13),(12,19),(12,31),\\
+(13,17),(13,23),(13,29),\quad
+(14,17),(14,23),(14,29),\\
+(15,17),(15,23),(15,29),(15,41),\\
+(19,19),(19,31),(19,37),(19,43),\quad
+(20,31),(20,37),(20,43).
+\end{gather*}
+The four pairs $(11,13),(12,13),(15,17),(19,19)$ have $b\in\{0,1,2\}$
+and all are realized by
+Proposition~\ref{prop:f3_h3_nonrigidity}\textup{(i)}--\textup{(iii)}.
+The two pairs $(10,13)$ and $(14,17)$ have $b=3$ and are impossible by
+part~\textup{(iv)} of the same proposition. It remains to exclude the
+remaining $19$ pairs, all of which satisfy $b\ge4$.
+
+For these $19$ pairs set $S:=A$ when $K\le b$ and $S:=G\setminus A$ when
+$K>b$, so that $M:=|S|=\min(K,b)\le20$, while $p\le43$ and
+$\lfloor(p-1)/2\rfloor,\lceil(p-1)/2\rceil\le21$. By the complement
+identity of Proposition~\ref{prop:f3_h3_nonrigidity}, the condition on
+$A$ is equivalent to the statement that the triple-count function of
+$S$ modulo $3$ is constant with value $1$ in mode $A$ ($S=A$), or with
+value $\Lambda_p(b)-1$ in mode $B$ ($S=G\setminus A$, where the
+triple-count function is $N_{3,B}$). Both conditions are invariant under
+translations and dilations of $S$: triple sums shift by $3t$ under
+$S\mapsto S+t$ and multiply by $\lambda$ under $S\mapsto\lambda S$, and
+both maps permute $\Z/p\Z$ since $p\ne3$ and $\lambda\ne0$.
+
+We use these two affine symmetries to normalize the enumeration.
+Since $M<p$, a unique translation puts $\sum_{s\in S}s\equiv0\pmod p$;
+dilation preserves this normalization. For fixed $\varepsilon\in\{0,1\}$
+with $\varepsilon=1$ when $0\in S$, put $w:=M-\varepsilon=|S\setminus\{0\}|$
+and $P(S):=\prod_{s\in S\setminus\{0\}}s\in\mathbb F_p^\times$. Under
+$S\mapsto\lambda S$ one has $P(\lambda S)=\lambda^wP(S)$. If
+$d:=\gcd(w,p-1)$ and $g$ is a primitive root modulo $p$, then
+$H_w:=\langle g^d\rangle=(\mathbb F_p^\times)^w$, so we may normalize
+$P(S)$ to the least integer representative of its coset in
+$\mathbb F_p^\times/H_w$. The residual scalings
+$\mu_d:=\{\lambda:\lambda^w=1\}$ preserve $P(S)$; they act on
+$\sum_{s\in S}s^2$ by multiplication by $\lambda^2$, and when $d$ is
+even the element $-1\in\mu_d$ flips the sign of
+$\sum_{s\in S}s^3$. The search uses the corresponding exact orbit
+filters on these two power sums.
+
+An exact meet-in-the-middle enumeration over the two halves of
+$\mathbb F_p^\times$ (sizes at most $21$, hence at most $2^{21}$ masks
+each) precomputes the pair- and triple-sum tables modulo $3$ for every
+half (with repetition in mode $A$ and without repetition in mode $B$),
+buckets the right-half subsets by $(\text{weight},\text{sum},\text{product})$,
+and matches every left-half subset against the unique weight, sum, and
+admissible product cosets. Every candidate pair is then tested on all
+$p$ residues modulo $3$ using precomputed bit masks and packed pair/triple
+tables; the total number of tested candidate pairs across the $19$ pairs
+is $1\,065\,045\,612$. The exact integer search, compiled and run by
+\texttt{[H3-10]}, finds no solution for any of the $19$ pairs (the largest
+checks are at $(p,K)=(43,19)$ and $(43,20)$, with $457\,106\,492$ and
+$538\,493\,273$ tested pairs, and all tested counts match the asserted
+checksums). This completes the exclusion and proves the theorem.
 \end{proof}
 
 \begin{theorem}[Phase-Sensitive Collision Decomposition, Atomic Phase-Locking Defect Floor, and Exact $D_{f_A}$-Overlap Identity]

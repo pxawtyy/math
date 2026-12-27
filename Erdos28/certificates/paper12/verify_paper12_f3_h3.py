@@ -52,11 +52,22 @@ Suites:
           mod 18 for A = (F_p^*)^6 gives R_{3,A} == 1 (mod 3) exactly on
           (a,b) mod 108 in {(37,+-4),(91,+-4),(43,0),(97,0)}; also direct
           check for p = 337 (|A| = 56).
+  [H3-10] Exact medium-size classification for 10 <= K <= 20: Cauchy--
+          Davenport and the sum congruence reduce to exactly 25 prime
+          pairs (K,p); an embedded zero-float exact C meet-in-the-middle
+          engine certifies the four full/co-one/co-two solutions and
+          reports 0 solutions for the remaining 21 pairs (including the
+          two b = 3 pairs), with exact tested-pair checksums asserted.
 
-Uses exclusively ast, time, itertools, and sympy.isprime (ZERO float64).
+Uses only ast, os, subprocess, tempfile, time, itertools, and sympy.isprime,
+plus a zero-float exact C meet-in-the-middle engine compiled with gcc
+(ZERO float64).
 """
 
 import ast
+import os
+import subprocess
+import tempfile
 import time
 from itertools import combinations
 
@@ -642,6 +653,542 @@ def suite_h3_9_sextic_subgroup_ray_classes():
           f"= six classes mod 108; p=337 sextic-subgroup witness (|A|=56) certified.")
 
 
+C_MITM_ENGINE = r"""
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+
+/*
+ * Exact zero-float meet-in-the-middle engine for the medium-size
+ * classification at h = 3 (10 <= K <= 20).
+ *
+ * In every candidate pair, M = min(K, p-K) is at most 20 and p <= 43.
+ * The searched set S is A (mode A, target R_{3,A} == 1 mod 3) or its
+ * complement B (mode B, target N_{3,B} == Lambda_p(b) - 1 mod 3).
+ * Translation normalizes sum(S) == 0 mod p; dilation normalizes the
+ * product of the nonzero elements of S to a coset representative modulo
+ * the w-th powers, where w = |S \ {0}|.  The residual stabilizer of the
+ * product normalization supplies the additional sum-of-squares (and,
+ * for even stabilizer order, sign-of-cubes) orbit filters.
+ *
+ * All arithmetic is exact integer arithmetic modulo p or modulo 3.
+ */
+
+static int P, M, MODEA, TARGET, HAS0, W, INK;
+static int NL, NR;
+static int elemsL[64], elemsR[64];
+static uint8_t *H2L, *H3L, *H2R, *H3R;
+static uint64_t *XMASK_L, *XMASK_R;
+static uint8_t *SUML, *PRODL, *S2L, *S3L, *WTL;
+static uint8_t *SUMR, *PRODR, *S2R, *S3R, *WTR;
+
+typedef struct {
+    uint64_t bits_h;
+    uint64_t r1;
+    uint64_t r2;
+    uint64_t rev;
+} Meta;
+typedef struct {
+    Meta meta;
+    int mask;
+} Entry;
+static Entry *ENTRIES;
+static int *OFFS;
+static int prodInv[128], powx2[128], powx3[128];
+static int allowedS2[128];
+static int allowS3;
+static int allowedProdList[128], nAllowedProd;
+static long long checked = 0, passedFilters = 0, found = 0;
+static uint64_t foundMask = 0;
+static Meta *METAL, *METAR;
+static uint64_t FULLMASK;
+
+static int gcd_int(int a, int b) {
+    while (b) {
+        int t = a % b;
+        a = b;
+        b = t;
+    }
+    return a;
+}
+
+static long long powmod(long long a, int e, int mod) {
+    long long r = 1;
+    while (e) {
+        if (e & 1) r = r * a % mod;
+        a = a * a % mod;
+        e >>= 1;
+    }
+    return r;
+}
+
+static int primroot(int p) {
+    int phi = p - 1, n = phi, fac[32], nf = 0;
+    for (int q = 2; q * q <= n; q++) {
+        if (n % q == 0) {
+            fac[nf++] = q;
+            while (n % q == 0) n /= q;
+        }
+    }
+    if (n > 1) fac[nf++] = n;
+    for (int g = 2; g < p; g++) {
+        int ok = 1;
+        for (int i = 0; i < nf; i++) {
+            if (powmod(g, phi / fac[i], p) == 1) {
+                ok = 0;
+                break;
+            }
+        }
+        if (ok) return g;
+    }
+    return -1;
+}
+
+static inline uint64_t rotlP(uint64_t x, int n) {
+    if (n == 0) return x & FULLMASK;
+    return (((x << n) | (x >> (P - n))) & FULLMASK);
+}
+
+static void build_half(int sz, const int *elems, uint8_t *h2, uint8_t *h3,
+                       uint64_t *xmask, uint8_t *suma, uint8_t *proda,
+                       uint8_t *s2a, uint8_t *s3a, uint8_t *wta) {
+    int N = 1 << sz;
+    xmask[0] = 0;
+    suma[0] = 0;
+    proda[0] = 1;
+    s2a[0] = 0;
+    s3a[0] = 0;
+    wta[0] = 0;
+    memset(h2, 0, (size_t)P);
+    memset(h3, 0, (size_t)P);
+    for (int mask = 1; mask < N; mask++) {
+        int lb = mask & -mask;
+        int j = __builtin_ctz((unsigned)lb);
+        int prev = mask ^ lb;
+        int x = elems[j];
+        uint64_t prevbits = xmask[prev];
+        xmask[mask] = prevbits | (1ULL << x);
+        suma[mask] = (uint8_t)((suma[prev] + x) % P);
+        proda[mask] = (uint8_t)((int)proda[prev] * x % P);
+        s2a[mask] = (uint8_t)((s2a[prev] + powx2[x]) % P);
+        s3a[mask] = (uint8_t)((s3a[prev] + powx3[x]) % P);
+        wta[mask] = (uint8_t)(wta[prev] + 1);
+        uint8_t *cp2 = h2 + (size_t)mask * P;
+        uint8_t *cp3 = h3 + (size_t)mask * P;
+        const uint8_t *pp2 = h2 + (size_t)prev * P;
+        const uint8_t *pp3 = h3 + (size_t)prev * P;
+        if (MODEA) {
+            int x2 = (2 * x) % P, x3 = (3 * x) % P;
+            for (int n = 0; n < P; n++) {
+                int i1 = n - x;
+                if (i1 < 0) i1 += P;
+                int i2 = n - x2;
+                if (i2 < 0) i2 += P;
+                int v = pp3[n] + pp2[i1] + (int)((prevbits >> i2) & 1ULL) + (n == x3);
+                cp3[n] = (uint8_t)(v % 3);
+                int w2 = pp2[n] + (int)((prevbits >> i1) & 1ULL) + (n == x2);
+                cp2[n] = (uint8_t)(w2 % 3);
+            }
+        } else {
+            for (int n = 0; n < P; n++) {
+                int i1 = n - x;
+                if (i1 < 0) i1 += P;
+                int v = pp3[n] + pp2[i1];
+                if (v >= 3) v -= 3;
+                cp3[n] = (uint8_t)v;
+                int w2 = pp2[n] + (int)((prevbits >> i1) & 1ULL);
+                if (w2 >= 3) w2 -= 3;
+                cp2[n] = (uint8_t)w2;
+            }
+        }
+    }
+}
+
+static void build_meta(size_t N, const uint64_t *xmask, const uint8_t *h2,
+                       const uint8_t *h3, Meta *meta) {
+    for (size_t mask = 0; mask < N; mask++) {
+        uint64_t bits = xmask[mask];
+        uint64_t r1 = 0, r2 = 0, rev = 0;
+        const uint8_t *row2 = h2 + mask * P;
+        for (int y = 0; y < P; y++) {
+            int idx = (y == 0 ? 0 : P - y);
+            uint8_t v = row2[idx];
+            if (v == 1) r1 |= (1ULL << y);
+            else if (v == 2) r2 |= (1ULL << y);
+        }
+        for (int z = 1; z < P; z++) {
+            if ((bits >> (P - z)) & 1ULL) rev |= (1ULL << z);
+        }
+        meta[mask].r1 = r1;
+        meta[mask].r2 = r2;
+        meta[mask].rev = rev;
+        uint64_t pack = 0;
+        for (int n = 0; n < 5; n++) {
+            uint8_t h2v = row2[n];
+            uint8_t h3v = h3[mask * P + n];
+            pack |= ((uint64_t)h2v) << (44 + 4 * n);
+            pack |= ((uint64_t)h3v) << (46 + 4 * n);
+        }
+        meta[mask].bits_h = bits | pack;
+    }
+}
+
+static void compute_allowed(int w) {
+    int n = P - 1, d = gcd_int(w, n);
+    int g = primroot(P);
+    int gd = (int)powmod(g, d, P);
+    int H[128], nh = 0, seen[128] = {0};
+    int cur = 1;
+    while (!seen[cur]) {
+        seen[cur] = 1;
+        H[nh++] = cur;
+        cur = (int)((long long)cur * gd % P);
+    }
+    int vis[128] = {0};
+    nAllowedProd = 0;
+    for (int v = 1; v < P; v++) {
+        if (!vis[v]) {
+            int mn = v;
+            for (int j = 0; j < nh; j++) {
+                int u = (int)((long long)v * H[j] % P);
+                vis[u] = 1;
+                if (u < mn) mn = u;
+            }
+            allowedProdList[nAllowedProd++] = mn;
+        }
+    }
+    memset(seen, 0, sizeof(seen));
+    int Hp[128], nhp = 0;
+    for (int a = 1; a < P; a++) {
+        if (powmod(a, d, P) == 1) {
+            int sq = (int)((long long)a * a % P);
+            if (!seen[sq]) {
+                seen[sq] = 1;
+                Hp[nhp++] = sq;
+            }
+        }
+    }
+    memset(allowedS2, 0, sizeof(allowedS2));
+    allowedS2[0] = 1;
+    memset(vis, 0, sizeof(vis));
+    for (int v = 1; v < P; v++) {
+        if (!vis[v]) {
+            int mn = v;
+            for (int j = 0; j < nhp; j++) {
+                int u = (int)((long long)v * Hp[j] % P);
+                vis[u] = 1;
+                if (u < mn) mn = u;
+            }
+            allowedS2[mn] = 1;
+        }
+    }
+    allowS3 = (d % 2 == 0);
+}
+
+static inline int test_residue(int n, int maskL, int maskR,
+                               const Meta *L, const Meta *R) {
+    uint64_t bitsL = L->bits_h, bitsR = R->bits_h;
+    uint64_t loL = bitsL & FULLMASK, loR = bitsR & FULLMASK;
+    int val = (int)H3L[(size_t)maskL * P + n] + (int)H3R[(size_t)maskR * P + n];
+    uint64_t rL1 = rotlP(L->r1, n), rL2 = rotlP(L->r2, n);
+    uint64_t rR1 = rotlP(R->r1, n), rR2 = rotlP(R->r2, n);
+    val += __builtin_popcountll(loR & rL1) + 2 * __builtin_popcountll(loR & rL2);
+    val += __builtin_popcountll(loL & rR1) + 2 * __builtin_popcountll(loL & rR2);
+    if (HAS0) {
+        int h2tot = (int)H2L[(size_t)maskL * P + n] + (int)H2R[(size_t)maskR * P + n];
+        uint64_t revR = rotlP(R->rev, n);
+        h2tot += __builtin_popcountll(loL & revR);
+        if (MODEA) {
+            int h1Y = (int)(((loL | loR) >> n) & 1ULL);
+            val += h2tot + h1Y + (n == 0);
+        } else {
+            val += h2tot;
+        }
+    }
+    int r = val % 3;
+    if (r < 0) r += 3;
+    return r;
+}
+
+static int test_candidate(int maskL, const Meta *L, int maskR, const Meta *R) {
+    checked++;
+    uint64_t bitsL = L->bits_h & FULLMASK;
+    uint64_t bitsR = R->bits_h & FULLMASK;
+    for (int n = 0; n < 5; n++) {
+        uint64_t a = L->bits_h, b = R->bits_h;
+        int val = (int)((a >> (46 + 4 * n)) & 3) + (int)((b >> (46 + 4 * n)) & 3);
+        uint64_t rL1 = rotlP(L->r1, n), rL2 = rotlP(L->r2, n);
+        uint64_t rR1 = rotlP(R->r1, n), rR2 = rotlP(R->r2, n);
+        val += __builtin_popcountll(bitsR & rL1) + 2 * __builtin_popcountll(bitsR & rL2);
+        val += __builtin_popcountll(bitsL & rR1) + 2 * __builtin_popcountll(bitsL & rR2);
+        if (HAS0) {
+            int h2tot = (int)((a >> (44 + 4 * n)) & 3)
+                      + (int)((b >> (44 + 4 * n)) & 3);
+            uint64_t revR = rotlP(R->rev, n);
+            h2tot += __builtin_popcountll(bitsL & revR);
+            if (MODEA) {
+                int h1Y = (int)(((bitsL | bitsR) >> n) & 1ULL);
+                val += h2tot + h1Y + (n == 0);
+            } else {
+                val += h2tot;
+            }
+        }
+        if ((val % 3) != TARGET) return 0;
+    }
+    for (int n = 5; n < P; n++) {
+        if (test_residue(n, maskL, maskR, L, R) != TARGET) return 0;
+    }
+    found++;
+    foundMask = bitsL | bitsR;
+    if (HAS0) foundMask |= 1ULL;
+    printf("FOUND p=%d K=%d elements:", P, INK);
+    for (int i = 0; i < P; i++) {
+        if ((foundMask >> i) & 1ULL) printf(" %d", i);
+    }
+    printf("\n");
+    return 1;
+}
+
+static int run_case(int has0) {
+    HAS0 = has0;
+    found = 0;
+    checked = 0;
+    passedFilters = 0;
+    W = M - has0;
+    if (W < 0) return 0;
+    compute_allowed(W);
+    int Nlmask = 1 << NL;
+    for (int ml = 0; ml < Nlmask; ml++) {
+        int wl = WTL[ml];
+        int wr = W - wl;
+        if (wr < 0 || wr > NR) continue;
+        int sr = (-(int)SUML[ml]) % P;
+        if (sr < 0) sr += P;
+        int s2l = S2L[ml], s3l = S3L[ml];
+        for (int ap = 0; ap < nAllowedProd; ap++) {
+            int targetProd = allowedProdList[ap];
+            int pr = (int)((long long)targetProd * prodInv[PRODL[ml]] % P);
+            int key = ((wr * P) + sr) * P + pr;
+            int start = OFFS[key], end = OFFS[key + 1];
+            for (int ei = start; ei < end; ei++) {
+                const Entry *E = &ENTRIES[ei];
+                int mr = E->mask;
+                int s2tot = s2l + S2R[mr];
+                if (s2tot >= P) s2tot -= P;
+                if (allowedS2[s2tot]) {
+                    int ok = 1;
+                    if (allowS3) {
+                        int s3tot = s3l + S3R[mr];
+                        if (s3tot >= P) s3tot -= P;
+                        if (!(s3tot == 0 || s3tot <= (P - 1) / 2)) ok = 0;
+                    }
+                    if (ok) {
+                        passedFilters++;
+                        if (test_candidate(ml, &METAL[ml], mr, &E->meta)) {
+                            return found;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    printf("case p=%d K=%d has0=%d checked=%lld filtered=%lld found=%lld\n",
+           P, INK, has0, checked, passedFilters, found);
+    return found;
+}
+
+static int lambda_p(int p, int b) {
+    return (p + 1) * (p + 2) / 6 - b * (p + 1) / 2 + b * (b - 1) / 2;
+}
+
+int main(int argc, char **argv) {
+    if (argc < 3) {
+        fprintf(stderr, "usage: %s p K\n", argv[0]);
+        return 1;
+    }
+    P = atoi(argv[1]);
+    int K = atoi(argv[2]);
+    INK = K;
+    int b = P - K;
+    if (K <= b) {
+        MODEA = 1;
+        M = K;
+        TARGET = 1;
+    } else {
+        MODEA = 0;
+        M = b;
+        int t = (lambda_p(P, b) - 1) % 3;
+        if (t < 0) t += 3;
+        TARGET = t;
+    }
+    int n = P - 1;
+    NL = n / 2;
+    NR = n - NL;
+    int idx = 0;
+    for (int x = 1; x < P; x++) {
+        if (idx < NL) elemsL[idx++] = x;
+        else elemsR[idx++ - NL] = x;
+    }
+    for (int x = 0; x <= P; x++) {
+        powx2[x] = (int)((long long)x * x % P);
+        powx3[x] = (int)((long long)powx2[x] * x % P);
+    }
+    size_t sizeL = (size_t)1 << NL, sizeR = (size_t)1 << NR;
+    H2L = (uint8_t *)malloc(sizeL * P);
+    H3L = (uint8_t *)malloc(sizeL * P);
+    H2R = (uint8_t *)malloc(sizeR * P);
+    H3R = (uint8_t *)malloc(sizeR * P);
+    XMASK_L = (uint64_t *)malloc(sizeof(uint64_t) * sizeL);
+    XMASK_R = (uint64_t *)malloc(sizeof(uint64_t) * sizeR);
+    METAL = (Meta *)malloc(sizeof(Meta) * sizeL);
+    METAR = (Meta *)malloc(sizeof(Meta) * sizeR);
+    SUML = (uint8_t *)malloc(sizeL);
+    PRODL = (uint8_t *)malloc(sizeL);
+    S2L = (uint8_t *)malloc(sizeL);
+    S3L = (uint8_t *)malloc(sizeL);
+    WTL = (uint8_t *)malloc(sizeL);
+    SUMR = (uint8_t *)malloc(sizeR);
+    PRODR = (uint8_t *)malloc(sizeR);
+    S2R = (uint8_t *)malloc(sizeR);
+    S3R = (uint8_t *)malloc(sizeR);
+    WTR = (uint8_t *)malloc(sizeR);
+    FULLMASK = (P >= 64) ? ~0ULL : ((1ULL << P) - 1);
+    build_half(NL, elemsL, H2L, H3L, XMASK_L, SUML, PRODL, S2L, S3L, WTL);
+    build_half(NR, elemsR, H2R, H3R, XMASK_R, SUMR, PRODR, S2R, S3R, WTR);
+    build_meta(sizeL, XMASK_L, H2L, H3L, METAL);
+    build_meta(sizeR, XMASK_R, H2R, H3R, METAR);
+    printf("built p=%d K=%d mode=%s M=%d target=%d NL=%d NR=%d\n",
+           P, K, MODEA ? "A" : "B", M, TARGET, NL, NR);
+    int maxW = M;
+    int nkeys = (maxW + 1) * P * P;
+    int *cnt = (int *)malloc(sizeof(int) * nkeys);
+    OFFS = (int *)malloc(sizeof(int) * (nkeys + 1));
+    for (int i = 0; i < nkeys; i++) cnt[i] = 0;
+    for (size_t mask = 0; mask < sizeR; mask++) {
+        int wr = WTR[mask];
+        if (wr > maxW) continue;
+        int key = ((wr * P) + SUMR[mask]) * P + PRODR[mask];
+        cnt[key]++;
+    }
+    OFFS[0] = 0;
+    for (int i = 0; i < nkeys; i++) OFFS[i + 1] = OFFS[i] + cnt[i];
+    int total = OFFS[nkeys];
+    ENTRIES = (Entry *)malloc(sizeof(Entry) * total);
+    int *cur = (int *)malloc(sizeof(int) * nkeys);
+    for (int i = 0; i < nkeys; i++) cur[i] = OFFS[i];
+    for (size_t mask = 0; mask < sizeR; mask++) {
+        int wr = WTR[mask];
+        if (wr > maxW) continue;
+        int key = ((wr * P) + SUMR[mask]) * P + PRODR[mask];
+        int pos = cur[key]++;
+        ENTRIES[pos].meta = METAR[mask];
+        ENTRIES[pos].mask = (int)mask;
+    }
+    free(cnt);
+    free(cur);
+    for (int a = 1; a < P; a++) prodInv[a] = (int)powmod(a, P - 2, P);
+    if (run_case(0)) {
+        printf("DONE p=%d K=%d FOUND has0=0\n", P, K);
+        return 0;
+    }
+    if (run_case(1)) {
+        printf("DONE p=%d K=%d FOUND has0=1\n", P, K);
+        return 0;
+    }
+    printf("DONE p=%d K=%d mode=%s M=%d target=%d NO_SOLUTION\n",
+           P, K, MODEA ? "A" : "B", M, TARGET);
+    return 2;
+}
+"""
+
+
+def suite_h3_10_medium_size_classification():
+    print("[H3-10] Certifying the medium-size classification for 10 <= K <= 20...")
+    candidates = []
+    for K in range(10, 21):
+        vol = K * (K + 1) * (K + 2) // 6
+        for p in range(K, 3 * K - 1):
+            if isprime(p) and p % 3 == vol % 3:
+                candidates.append((p, K))
+    expected_found = {(13, 11), (13, 12), (17, 15), (19, 19)}
+    expected_none = {
+        (13, 10): (2, 1),
+        (19, 10): (191, 138),
+        (19, 11): (138, 93),
+        (31, 11): (58739, 37681),
+        (19, 12): (93, 66),
+        (31, 12): (102240, 58739),
+        (17, 13): (9, 2),
+        (23, 13): (1342, 983),
+        (29, 13): (46111, 40115),
+        (17, 14): (2, 1),
+        (23, 14): (983, 666),
+        (29, 14): (61680, 46111),
+        (23, 15): (666, 337),
+        (29, 15): (61680, 46111),
+        (41, 15): (26920567, 14495781),
+        (31, 19): (102240, 58739),
+        (37, 19): (8510754, 6454577),
+        (43, 19): (247383893, 209722599),
+        (31, 20): (58739, 37681),
+        (37, 20): (6454577, 5787278),
+        (43, 20): (291109380, 247383893),
+    }
+    assert len(candidates) == 25
+    assert set(candidates) == expected_found | set(expected_none)
+    assert len(expected_found) == 4 and len(expected_none) == 21
+    total_checked = 0
+    found_seen = set()
+    with tempfile.TemporaryDirectory() as td:
+        cpath = os.path.join(td, "mitm_engine.c")
+        exe = os.path.join(td, "mitm_engine.exe")
+        with open(cpath, "w", encoding="utf-8") as fh:
+            fh.write(C_MITM_ENGINE)
+        subprocess.run(["gcc", "-O3", "-std=c99", cpath, "-o", exe], check=True)
+        for p, K in candidates:
+            res = subprocess.run([exe, str(p), str(K)],
+                                 capture_output=True, text=True)
+            out = res.stdout
+            if (p, K) in expected_found:
+                assert res.returncode == 0, (p, K, res.returncode, res.stderr, out)
+                assert "NO_SOLUTION" not in out
+                assert "FOUND" in out and "DONE" in out
+                found_lines = [ln for ln in out.splitlines() if ln.startswith("FOUND ")]
+                assert len(found_lines) == 1, (p, K, out)
+                _, tail = found_lines[0].split("elements:", 1)
+                B = [int(x) for x in tail.split()]
+                assert len(B) == len(set(B)) and all(0 <= x < p for x in B)
+                assert len(B) == p - K, (p, K, B)
+                A = [x for x in range(p) if x not in set(B)]
+                assert all(v == 1 for v in r3_mod3(A, p)), (p, K, B)
+                found_seen.add((p, K))
+            else:
+                assert res.returncode == 2, (p, K, res.returncode, res.stderr, out)
+                assert "NO_SOLUTION" in out and "FOUND" not in out
+                cases = []
+                for ln in out.splitlines():
+                    if ln.startswith("case "):
+                        kv = {}
+                        for tok in ln.split()[1:]:
+                            key, val = tok.split("=", 1)
+                            kv[key] = int(val)
+                        cases.append(kv)
+                assert len(cases) == 2, (p, K, cases)
+                for idx, has0 in enumerate((0, 1)):
+                    c = cases[idx]
+                    assert c["p"] == p and c["K"] == K and c["has0"] == has0
+                    assert c["found"] == 0
+                    exp = expected_none[(p, K)][idx]
+                    assert c["checked"] == exp and c["filtered"] == exp, (
+                        p, K, has0, c, exp)
+                    total_checked += c["checked"]
+    assert found_seen == expected_found
+    print(f"  PASS [H3-10]: 25 (K,p) candidates certified; exact C MITM engine "
+          f"tests {total_checked:,d} pairs for 21 excluded cases; "
+          f"4 full/co-1/co-2 pairs verified.")
+
+
 def main():
     t0 = time.time()
     suite_ast()
@@ -654,7 +1201,8 @@ def main():
     suite_h3_7_constancy_equivalence_and_counterexample()
     suite_h3_8_quartic_coset_ray_classes()
     suite_h3_9_sextic_subgroup_ray_classes()
-    print(f"\nALL [AST], [H3-1]--[H3-9] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
+    suite_h3_10_medium_size_classification()
+    print(f"\nALL [AST], [H3-1]--[H3-10] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
 
 
 if __name__ == "__main__":
