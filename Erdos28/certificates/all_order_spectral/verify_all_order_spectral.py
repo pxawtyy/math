@@ -238,13 +238,39 @@ def check_S4_support_and_prefix() -> None:
     print("[S4] PASS: AC spectral support lower bounds certified for h=2 (r_A <= 9 -> >= 1/2) and h=3..8.")
 
 
+def check_S5_kurtosis_and_deriv() -> None:
+    mp.mp.dps = 65
+    fact = 1
+    for h in range(2, 11):
+        fact *= h
+        if h == 3:
+            c12 = mp.mpf(67537357) / mp.mpf(100000000)
+            lb12 = mp.power(mp.mpf(6) * c12, mp.mpf(1) / mp.mpf(2))
+            assert lb12 > mp.mpf(2013) / mp.mpf(1000)
+        elif h >= 4:
+            c_lag = mp.mpf(1) - mp.mpf(1) / mp.binomial(h, h // 2)
+            lb = mp.power(mp.mpf(fact) * c_lag, mp.mpf(1) / mp.mpf(h - 1))
+            assert lb > mp.mpf(2)
+            if h == 4:
+                assert lb > mp.mpf(27144) / mp.mpf(10000)
+            elif h == 5:
+                assert lb > mp.mpf(32237) / mp.mpf(10000)
+        ub_d = mp.power(mp.mpf(h + 1), mp.mpf(1) / mp.mpf(h))
+        wn_d = mp.gamma(mp.mpf(1) + mp.mpf(1) / mp.mpf(h)) * mp.power(
+            mp.mpf(2 * fact), mp.mpf(1) / mp.mpf(h)
+        )
+        assert wn_d > ub_d
+    print("[S5] PASS: super-Gaussian H^4 kurtosis (h=3..10) & derivative non-Gaussianity (h=2..10) certified at 65 dps.")
+
+
 def main() -> None:
     check_ast(Path(__file__).read_text(encoding="utf-8"))
     check_S1_symbolic()
     check_S2_beta_and_Khd()
     check_S3_finite_sets()
     check_S4_support_and_prefix()
-    print("\nALL CHECKS [AST], [S1]-[S4] PASSED (0 errors, 0 float64).")
+    check_S5_kurtosis_and_deriv()
+    print("\nALL CHECKS [AST], [S1]-[S5] PASSED (0 errors, 0 float64).")
 
 
 if __name__ == "__main__":

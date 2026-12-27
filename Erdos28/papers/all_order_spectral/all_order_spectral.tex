@@ -299,6 +299,61 @@ and H\"older $(h, \frac{h}{h-1})$ gives the $M_2$-free bound with $\mathcal{K}_{
 Every $h$-sum in $P_M$ is at most $hM$, while every $h$-sum in $T_M$ is strictly greater than $hM$, so $r_{h,P_M}(n)\,r_{h,T_M}(n) = 0$ for all $n \in \N$. Expanding $r_{h,A}(n)^2 = (r_{h,P_M}(n)+r_{h,T_M}(n)+r_{\mathrm{cross}}(n))^2$ and applying Theorem~\ref{thm:ao_ac_spectral} to $F_{P_M}$ and $F_{T_M}$ (using $\frac{1}{2\pi}\int |F_{P_M}(re^{i\theta})|^{2h}d\theta \ge F_{P_M}(r^2)^h = \theta_P(r)^h F_A(r^2)^h$ and similarly for $T_M$) gives all stated inequalities.
 \end{proof}
 
+\section{Super-Gaussian $H^{2q}$ Kurtosis, Autocorrelations, and Derivative Non-Gaussianity}\label{sec:ao_kurtosis}
+
+Let $G(z) := F_A(z)^h$ and define the centered generating function
+\[
+H(z) := F_A(z)^h - \frac{\mu_{h,A}(r)}{1-z} = \sum_{n=0}^{\infty}\big(r_{h,A}(n) - \mu_{h,A}(r)\big)z^n,
+\]
+which satisfies $\|H_r\|_{H^2(\mathbb{D})}^2 := \frac{1}{2\pi}\int_0^{2\pi}|H(re^{i\theta})|^2\,d\theta = \frac{M_{2,h}(r)-\mu_{h,A}(r)^2}{1-r^2}$ identically.
+
+\begin{theorem}[Universal $H^{2q}$ kurtosis and long-range autocorrelation bound]\label{thm:ao_kurtosis}
+Let $h \ge 2$ and $q > 1$. For any $A \subseteq \N$ with $0 < \liminf \mu_{h,A}(r) \le \limsup M_{2,h}(r) < \infty$,
+\begin{equation}\label{eq:ao_h2q_kurt}
+\frac{\|H_r\|_{H^{2q}(\mathbb{D})}^{2q}}{\|H_r\|_{H^2(\mathbb{D})}^{2q}}
+\;\ge\; \left(\frac{M_{2,h}(r) - \mu_{h,A}(r)^2}{\mu_{h,A}(r)}\right)^{\frac{q-1}{h-1}} - o(1)
+\qquad (r \to 1^-).
+\end{equation}
+In particular, at $q=2$, the normalized autocorrelation $\rho_A(d) := \frac{\sum_{n\ge 0}(r_{h,A}(n)-\mu)(r_{h,A}(n+d)-\mu)r^{2n+d}}{\sum_{n\ge 0}(r_{h,A}(n)-\mu)^2 r^{2n}}$ satisfies
+\[
+2\sum_{d=1}^{\infty} \rho_A(d)^2 = \frac{\|H_r\|_{H^4(\mathbb{D})}^4}{\|H_r\|_{H^2(\mathbb{D})}^4} - 1
+\;\ge\; \left(\frac{M_{2,h}(r) - \mu_{h,A}(r)^2}{\mu_{h,A}(r)}\right)^{\frac{1}{h-1}} - 1 - o(1).
+\]
+Consequently, combined with the Laguerre lower bound $(M_{2,h}-\mu_{h,A}^2)/\mu_{h,A} \ge h!(1-\binom{h}{\lfloor h/2\rfloor}^{-1})$ (and $c_3 \ge 0.67537357$), every asymptotic basis of order $h \ge 3$ in $\N$ is strictly super-Gaussian:
+\[
+\limsup_{r\to 1^-}\frac{\|H_r\|_{H^4(\mathbb{D})}^4}{\|H_r\|_{H^2(\mathbb{D})}^4}
+\;\ge\; \left(h!\Big(1 - \binom{h}{\lfloor h/2\rfloor}^{-1}\Big)\right)^{\frac{1}{h-1}} > 2
+\qquad (\forall\,h \ge 3),
+\]
+with explicit values $> 2.0130$ ($h=3$), $> 2.7144$ ($h=4$), $> 3.2237$ ($h=5$), and asymptotic growth $h/e$.
+\end{theorem}
+
+\begin{proof}
+Since $2/h \in (0,1]$, subadditivity of $t \mapsto t^{2/h}$ yields $|G(re^{i\theta})|^{2/h} \le |H(re^{i\theta})|^{2/h} + \mu_{h,A}(r)^{2/h}|1-re^{i\theta}|^{-2/h}$. Integrating over $\T$ and using~\eqref{eq:ao_atomic_parseval} together with $\frac{1}{2\pi}\int_0^{2\pi}|1-re^{i\theta}|^{-2/h}d\theta = O(\log\frac{1}{1-r})$ ($h=2$) or $O(1)$ ($h \ge 3$) gives
+\[
+\frac{1}{2\pi}\int_0^{2\pi} |H(re^{i\theta})|^{2/h}\,d\theta \;\ge\; \left(\frac{\mu_{h,A}(r)}{1-r^2}\right)^{1/h}\big(1 - o(1)\big).
+\]
+Set $X(\theta) := |H(re^{i\theta})|^2 \ge 0$ on $(\T, \frac{d\theta}{2\pi})$. Writing $1 = \frac{q-1}{q-1/h}\cdot\frac{1}{h} + \frac{1-1/h}{q-1/h}\cdot q$, H\"older's inequality yields $\mathbb{E}[X] \le \mathbb{E}[X^{1/h}]^{\frac{q-1}{q-1/h}}\,\mathbb{E}[X^q]^{\frac{1-1/h}{q-1/h}}$. Rearranging for $\mathbb{E}[X^q]/\mathbb{E}[X]^q$ gives
+\[
+\frac{\mathbb{E}[X^q]}{\mathbb{E}[X]^q} \;\ge\; \left(\frac{\mathbb{E}[X]}{\mathbb{E}[X^{1/h}]^h}\right)^{\frac{q-1}{h-1}}
+= \left(\frac{M_{2,h}(r) - \mu_{h,A}(r)^2}{\mu_{h,A}(r)}\right)^{\frac{q-1}{h-1}} - o(1).
+\]
+At $q=2$, Parseval on $|H(re^{i\theta})|^2$ gives $\|H_r\|_{H^4}^4 = \|H_r\|_{H^2}^4(1 + 2\sum_{d\ge 1}\rho_A(d)^2)$.
+\end{proof}
+
+\begin{theorem}[Derivative non-Gaussianity bound]\label{thm:ao_deriv}
+For every $h \ge 2$, every $A \subseteq \N$, and every $r \in (0,1)$,
+\[
+\frac{1}{2\pi}\int_0^{2\pi} \big|r e^{i\theta} G'(r e^{i\theta})\big|^{2/h}\,d\theta
+\;\le\; h^{2/h}\left(\sum_{a \in A} a^2 r^{2a}\right)^{1/h}\left(\sum_{a \in A} r^{2a}\right)^{1-1/h}.
+\]
+In particular, if $|A \cap [0,x]| \sim c x^{1/h}$, then the right-hand side is $(h+1)^{1/h}\mu_{h,A}^{1/h}(1-r^2)^{-3/h}$, strictly below the complex Gaussian white-noise value $\Gamma(1+1/h)(2h!)^{1/h}\mu_{h,A}^{1/h}(1-r^2)^{-3/h}$ for every $h \ge 2$.
+\end{theorem}
+
+\begin{proof}
+Since $zG'(z) = h(zF_A'(z))F_A(z)^{h-1}$, applying H\"older $(h, \frac{h}{h-1})$ to $|zG'|^{2/h} = h^{2/h}|zF_A'|^{2/h}|F_A|^{2(h-1)/h}$ and using Parseval with $a_n^2 = a_n$ ($\frac{1}{2\pi}\int |r F_A'(re^{i\theta})|^2\,d\theta = \sum_{a\in A} a^2 r^{2a}$) gives the inequality. For $|A\cap [0,x]| \sim c x^{1/h}$, Abelian summation gives $\sum_{a\in A} a^2 r^{2a} / \sum_{a\in A} r^{2a} \sim \frac{\Gamma(2+1/h)}{\Gamma(1/h)}(1-r^2)^{-2} = \frac{h+1}{h^2}(1-r^2)^{-2}$, yielding $(h+1)^{1/h}\mu_{h,A}^{1/h}(1-r^2)^{-3/h}$.
+\end{proof}
+
 \begin{thebibliography}{9}
 
 \bibitem{ErdosTuran1941}

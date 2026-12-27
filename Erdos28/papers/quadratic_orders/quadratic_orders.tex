@@ -1,0 +1,805 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ds}{\operatorname{dist}}
+\newcommand{\av}[1]{\langle #1\rangle_T}
+\newcommand{\nrm}[1]{\|#1\|_{2,T}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\title[Quadratic orders and additive bases]{Growth and interlacing of representation counts in every quadratic order}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+For any asymptotic basis, if the integer parts of the square roots
+of its representation counts have few runs in a quadratic ordering,
+the largest representation count must grow polynomially.
+Suppose an asymptotic basis of order two has at most nine ordered
+representations eventually. Sort a prefix of length $T$ by any
+quadratic phase modulo one, then retain only the counts two and
+eight. The resulting list must change value at least
+$T^{1/5-\varepsilon}$ times, even after a small positive proportion
+of arbitrary deletions. A corresponding result for the threshold
+eight gives a criterion for sixteen representations. We also give
+a lower bound for approximation by arbitrary superpositions of
+quadratic phases. The proof combines a localized variance estimate,
+a bilinear estimate averaged over harmonics and a separate treatment
+of concentration near the endpoints of intervals.
+\end{abstract}
+\maketitle
+
+\section{Results}
+For $A\subset\N$ let $r(n)$ count ordered pairs in $A^2$ with sum
+$n$. An asymptotic basis has $r(n)\ge1$ eventually.
+Sort $0\le n<T$ in increasing order of
+$\{\alpha n^2+\beta n\}$, breaking ties by increasing $n$.
+We count changes between consecutive retained entries in the list.
+The coefficients $\alpha,\beta\in\mathbb R$ may depend on the
+prefix and the counts. Write $\T=\mathbb R/\Z$,
+$\e(x)=\exp(2\pi\mathrm i x)$ and
+$\nrm{u}^2=T^{-1}\sum_{n<T}|u_n|^2$.
+
+\begin{theorem}[Growth or many runs]\label{growth}
+For any asymptotic basis put
+\[
+   M=\max_{0\le n<T} r(n),\qquad k_n=\lfloor\sqrt{r(n)}\rfloor.
+\]
+Let $J$ be the number of constant runs of $k_n$ in any quadratic
+order. For every $\varepsilon>0$, uniformly for all sufficiently
+large $T$,
+\begin{equation}\label{growthineq}
+             \boxed{\displaystyle J M^8\ge T^{1/5-\varepsilon}.}
+\end{equation}
+This holds even after deleting up to
+$T/(M^3\log^{12} T)$ entries before counting the runs, with $M$
+still taken on the full prefix.
+\end{theorem}
+
+Thus $J=O(T^\theta)$ on one sequence of prefixes with
+$\theta<1/5$ forces $M\ge T^{(1/5-\theta)/8-o(1)}$ there.
+In particular the representation function is unbounded under
+this hypothesis. The proof in Section~\ref{growthproof} uses
+the elementary estimates in Section~\ref{phases} and does not
+require the variance certificate.
+
+\begin{theorem}\label{order}
+Fix $0<\varepsilon<1/5$. For all sufficiently large $T$ the
+following conclusions hold uniformly over the quadratic order.
+\begin{enumerate}
+\item If $A$ is an asymptotic basis with $r\le9$ eventually,
+retain only $r=2$ and $r=8$. Even after deleting up to $\eta T$
+further entries, there are at least $T^{1/5-\varepsilon}$ changes.
+\item For any asymptotic basis put $s_n=\ind_{\{r(n)\ge8\}}$.
+Either
+\begin{equation}\label{tail}
+       \sum_{\substack{n<T\\r(n)\ge16}}r(n)^2\ge\eta T
+\end{equation}
+or its list of labels has at least $T^{1/5-\varepsilon}$ changes
+after any deletion of up to $\eta T$ entries.
+\end{enumerate}
+Here $\eta>0$ can be taken absolute. The starting length may
+depend on $A$ and $\varepsilon$.
+\end{theorem}
+
+In particular, a threshold list admitting $O(T^\theta)$ changes
+for any fixed $\theta<1/5$ on a subsequence, even with $o(T)$
+deletions, forces $\limsup r(n)\ge16$. If $r$ is bounded,
+a positive fraction of the indices on that subsequence reach
+sixteen. For the first assertion one can take $\alpha=a/p$,
+$\beta=b/p$ for any prime $p$ and any integers $a,b$, with
+no condition relating $p$ to $T$.
+
+\begin{corollary}\label{pairs}
+In the first case of Theorem~\ref{order}, there are $\gg T$
+disjoint pairs $(n,m)$ with $r(n)=2$, $r(m)=8$ such that
+\[
+ \|\alpha(n^2-m^2)+\beta(n-m)\|_{\T}\le T^{-1/5+\varepsilon}
+\]
+and their ranks in the full sorted prefix differ by at most
+$2T^{4/5+\varepsilon}$. Here $\|x\|_{\T}=\ds(x,\Z)$.
+\end{corollary}
+\begin{proof}
+Split the circle into $\lceil T^{1/5-\varepsilon}\rceil$ equal
+arcs and the sorted list into consecutive blocks of at most
+$\lceil T^{4/5+\varepsilon}\rceil$ entries. Their common refinement
+has $O(T^{1/5-\varepsilon})$ parts. In each part pair as many
+opposite levels as possible. Deleting the minority in each part
+would leave at most this many changes, contradicting the theorem
+with $\varepsilon/2$ if the number of pairs were at most $\eta T$.
+\end{proof}
+
+\begin{theorem}\label{atoms}
+For an asymptotic basis with $r\le9$ eventually, assign label zero at $r=2$ and
+one at $r=8$. At all remaining sites take arbitrary values in
+$[0,1]$. There are absolute constants $\eta,c_1>0$ such that for
+all sufficiently large $T$, every approximation
+\[
+   g_n=\sum_{j=1}^J b_j\e(\alpha_j n^2+\beta_j n),
+   \qquad \nrm{s-g}\le\eta
+\]
+satisfies
+\[
+ \boxed{\displaystyle \sum_j|b_j|\ge c_1(\log T)^{3/2}.}
+\]
+If all quadratic coefficients agree modulo one, the lower bound
+improves to $c_1T^{1/10}$. Both conclusions also apply to the
+threshold sequence in Theorem~\ref{order} whenever \eqref{tail}
+fails, with $\eta$ decreased if necessary.
+\end{theorem}
+For example the normalized sum of the moduli of the discrete
+Fourier coefficients of $s_n\e(-\alpha n^2)$ is at least
+$c_1T^{1/10}$ for every $\alpha$, using the unnormalized transform
+and dividing its sum by $T$.
+
+\section{Tests outside a small set of angles}
+
+We work with two pairs of intervals $I_j=[l_j,u_j]$,
+\[
+    ([2,6],[4,8])\qquad\text{or}\qquad ([2,6],[8,14]).
+\]
+For a label $s_n\in[0,1]$ require $r(n)\in I_0$ if $s_n<1$
+and $r(n)\in I_1$ if $s_n>0$. The error $E$ is the sum of
+$1+r(n)^2$ over sites $n<T$ violating any requirement.
+Write
+\[
+ c=2187/2000,\quad b=3/5,\quad
+ \lambda_j=(l_j+u_j-c)/2,\quad
+ \gamma_j=l_j u_j-\lambda_j^2,\quad \Delta=\lambda_1-\lambda_0.
+\]
+In both cases $0\le p\le1$ gives
+\begin{equation}\label{poly}
+ Q(p)=\big(4((1-p)l_0+pl_1)-b\big)
+       \big((1-p)\gamma_0+p\gamma_1\big)-b\Delta^2p(1-p)>3/8 .
+\end{equation}
+This follows by completing the square, with the exact coefficients
+checked in the companion script.
+
+We use a single analytic input from the local manuscript \cite{WV},
+Lemma~3.1. For a complex polynomial $G$ with $G(0)=0$, let
+$G_t(x)=G(e^{-t}\e(x))$, $m_G=\sqrt{2t}\int_\T|G_t|^2$ and
+$\dot h=t\,dh/dt$. That lemma gives
+\begin{equation}\label{input}
+ 2\int_0^\infty\int_\T |G_t|^4\,dx\,dt
+   \ \ge\ \int_0^\infty (c m_G^2-b\dot m_G^2)\,\frac{dt}{t}.
+\end{equation}
+The following version of the localization leaves a test against
+the label outside an arbitrary exceptional set. We do not assume
+that the label itself is concentrated on this set.
+
+For $D>1$ fixed put $J=[D/T,e^D/T]$ and write $\mathbb A$ for
+normalized integration over $J$ with $dt/t$. Put
+\[
+ R_t(x)=\sqrt{2t}\sum_{n<T}r(n)e^{-tn}\e(nx),\qquad
+ S_t[u](x)=\sqrt{2t}\sum_{n<T}u_n e^{-tn}\e(nx).
+\]
+Partition $\T$ into $T$ equal bins. The inner product is linear
+in its first variable. For $\Omega$ a union of bins define
+\begin{equation}\label{functional}
+ \cL_\Omega(u)=\mathbb A\int_{\T\setminus\Omega}
+                   S_t[Wu](x)\overline{R_t(x)}\,dx,
+ \qquad (Wu)_n=W(n/T)u_n .
+\end{equation}
+
+\begin{lemma}\label{dual}
+There are a fixed $D$, a smooth $0\le W\le1$ compactly supported
+in $(0,1/2)$ and constants $\delta,\sigma,\rho>0$ such that,
+for all large $T$, if $E\le\delta T$ then
+\[
+            \Re\cL_\Omega(s)\ge\rho,\qquad
+            |\cL_\Omega(u)|\ll \nrm{u}
+\]
+for every union $\Omega$ of at most $\sigma T$ bins containing
+$\{\|x\|_{\T}\le D e^D/T\}$.
+\end{lemma}
+
+\begin{proof}
+It suffices to take sequences with $E=o(T)$ and $o(T)$ bins,
+then obtain a uniform positive margin. Otherwise one could take
+$\delta,\sigma\downarrow0$ and $T\to\infty$ along counterexamples.
+Use $D$ large but fixed while taking this limit. All $o_T(1)$
+errors below may depend on $D$. All other constants are absolute.
+The second assertion follows from Parseval. Extend the counts by
+zero past the prefix and the labels by zero there. Write $\E_t$
+for geometric weights $(1-e^{-2t})e^{-2tn}$ on $n\ge0$ and put
+$\mu=\E_t r$, $p=\E_t s$. On $J$ these means and their dotted
+derivatives are bounded. The exceptions cost at most $2tE=o_T(1)$
+in weighted second moment. The tail beyond $T$ has probability
+$O(e^{-2D})$. In particular,
+\begin{align}
+ \mu&\ge (1-p)l_0+pl_1-O(e^{-2D})-o_T(1),\label{mulow}\\
+ \|R_t-S_t[\lambda_0+\Delta s]\|_2^2
+   &\le c\mu-(1-p)\gamma_0-p\gamma_1+O(e^{-2D})+o_T(1).
+       \label{chord}
+\end{align}
+Use convexity in $s$ and
+$(r-\lambda_j)^2-cr=(r-l_j)(r-u_j)-\gamma_j$.
+The norm in \eqref{chord} uses Haar measure on $\T$.
+
+\subsection*{The fourth moment on the complement}
+We claim
+\begin{equation}\label{outside}
+ \mathbb A\|\ind_{\Omega^c}R_t\|_2^2
+ \ge \mathbb A\left(c\mu-\frac{b\dot\mu^2}{4\mu}\right)
+                         -O(\log D/D)-o_T(1).
+\end{equation}
+Set $H=\lceil T/(D e^D)\rceil$ and
+$F(z)=\sum_{a\in A,\ a<T/2} z^{a+H}$.
+The unshifted counts $r'$ agree with $r$ below $T/2$,
+are bounded by $r$ elsewhere and vanish at $T$ and beyond.
+Write $m=m_F$ and $M=2t\int_\T |F_t|^4$.
+For all $t>0$,
+\[
+ M\ll\big(\min(tT,1+t)+t E\big)e^{-4tH}.
+\]
+Hence $\sup_t M=O(1)$ and
+$\int_{(0,\infty)\setminus J} M\,dt/t=O(\log D)+o_T(1)$,
+by integrating separately below $1/T$ and above $1/H$.
+On $J$ we have $tH\le D^{-1}+o_T(1)$ and
+$m^2=2t\sum r'(n)e^{-2t(n+2H)}$.
+It follows that
+\[
+ |m^2-\mu|+|2m\dot m-\dot\mu|\ll D^{-1}+o_T(1).
+\]
+Indeed the bounded part above $T/2$ contributes
+$O((1+D)e^{-D})$ to both estimates. Cauchy--Schwarz against
+the geometric weights bounds the exceptional part by $o_T(1)$.
+The same truncation and shift change the angular fourth mass on
+any set by $O(D^{-1})+o_T(1)$, by comparing
+$\sqrt{2t}F_t^2$ with $\e(2Hx)R_t$ in $L^2$.
+
+If $\Omega$ uses $M_0=o(T)$ bins, choose $B_T\to\infty$
+so slowly that $B_T M_0/T\to0$. Convolve the indicator of the
+complement of its $B_T/T$-neighborhood with the Fej\'er kernel
+of order $k=\lfloor T/\sqrt{B_T}\rfloor$. The result $w$ is
+between zero and one, tends to one in $L^2$, and is $o_T(1)$
+on $\Omega$ by the kernel tail bound $O(T/(B_T k))$.
+The analytic polynomial $B$ with boundary values $\e(kx)w(x)$
+has modulus at most one on the disk. Bernstein's inequality gives
+$\big||B_t|-w\big|+|\dot B_t|\ll kt=o_T(1)$ on $J$.
+Set $G=BF$. The bound for $M$ gives
+$t^{1/4}(\|F_t\|_4+\|\dot F_t\|_4)\ll1$ by Cauchy's integral
+formula in the complex disk of radius $t/2$ about $t$, using
+angular translation for imaginary increments. The same holds
+for $G$. Thus $m_G,\dot m_G$ are bounded everywhere, and on
+$J$ they differ from $m,\dot m$ by $o_T(1)$, by Cauchy--Schwarz.
+
+For $h=m_G$, the nonnegative coefficient squares imply
+$\ddot h-2\dot h+3h/4\ge0$ by applying the operator to
+$\sqrt{2t}e^{-2jt}$ termwise. Integration against $h\,dt/t$
+on each exterior interval gives
+$\int\dot h^2\,dt/t\le(3/4)\int h^2\,dt/t+O(1)$, with bounded
+endpoint terms. Since $c>3b/4$, the exterior of $J$ contributes
+at least $-O(1)$ to the right side of \eqref{input}.
+On the left its cost is $O(\log D)+o_T(1)$, while on $J$
+the factor $|B_t|^4$ suppresses $\Omega$. Divide by
+$\log(e^D/D)$ and use \eqref{mulow} to prove \eqref{outside}.
+
+\subsection*{Keeping the label as a test}
+Write $V_t=S_t[\lambda_0+\Delta s]$. On $\Omega$ test
+$R_t-V_t$ against the function with coefficients
+$\sqrt{2t}(1-2tn)e^{-tn}$ for $n\ge0$.
+Its norm is $1+o_T(1)$, and its squared norm off $\Omega$
+is $O(1/D)$ by the geometric series and its derivative.
+The full inner product equals $\dot\mu-\Delta\dot p$
+up to $O((1+D)e^{-2D})+o_T(1)$, by differentiating the
+geometric normalization. The constant part $S_t[1]$ has norm
+$O(D^{-1/2})$ off $\Omega$ as well. Separating the two regions
+and dropping a nonnegative square off $\Omega$ gives
+\begin{align*}
+ \|R_t-V_t\|_2^2
+ &\ge \|\ind_{\Omega^c}R_t\|_2^2+(\dot\mu-\Delta\dot p)^2\\
+ &\quad-2\Delta\Re\int_{\Omega^c}S_t[s]\overline{R_t}
+                   -O(D^{-1/2})-o_T(1).
+\end{align*}
+Use $\dot p=-\Cov_t(s,2tn)$, where $\Cov_t$ denotes covariance
+under the geometric law. Thus $\dot p^2\le p(1-p)$ since
+$\Var_t(2tn)=t^2/\sinh^2t\le1$. Completing a square gives
+\[
+ \frac{b\dot\mu^2}{4\mu}-(\dot\mu-\Delta\dot p)^2
+      \le\frac{b\Delta^2p(1-p)}{4\mu-b}.
+\]
+Combining this inequality with \eqref{chord} and \eqref{outside},
+the lower bound for $2\Delta$ times the real averaged test before
+the cutoff $W$ is
+\[
+ \mathbb A\frac{Q(p)}{4((1-p)l_0+pl_1)-b}
+                    -O(D^{-1/2}+\log D/D)-o_T(1).
+\]
+Here we used \eqref{mulow}. The first term has an absolute positive
+minimum by \eqref{poly}. Choose $D$ large. A smooth cutoff $W$
+equal to one on $[\epsilon,1/3]$, supported in $(0,1/2)$,
+changes the test by $O((e^D\epsilon)^{1/2}+e^{-D/3})+o_T(1)$
+by Parseval. Choose $\epsilon$ sufficiently small. This proves the lemma.
+\end{proof}
+
+\section{Quadratic phases and their harmonics}\label{phases}
+
+For $1\le H\le T$ define
+\[
+ \cD_H(\alpha)=\min_{q\ge1,\ q\in\Z}
+           \big(q+HT^2\|q\alpha\|_{\T}\big),\qquad
+ L(\alpha)=\cD_1(\alpha).
+\]
+Dirichlet approximation gives $L(\alpha)\le 2T$.
+Let $P(n)=\alpha n^2+\beta n$. All smooth weights below
+are compactly supported on a fixed interval with bounded derivatives
+up to a sufficiently large fixed order.
+
+\begin{lemma}\label{chirp}
+Let $q$ attain $L=L(\alpha)$. For a smooth weight $w$ put
+$B(x)=\sum_{n\in\Z}w(n/T)\e(P(n)+nx)$. Then
+\[
+ \|B\|_1\ll\sqrt L,\qquad
+ |B(x)|\ll\frac T{\sqrt L}
+       \left(1+\frac{T\|q(x+\beta)\|_{\T}}{L}\right)^{-2}.
+\]
+\end{lemma}
+\begin{proof}
+Write $\alpha=a/q+\theta$, with $(a,q)=1$ by minimality,
+and $V=1+T^2|\theta|=L/q$. Expand $\e(an^2/q)$ on the
+residue classes. Its normalized coefficients are at most
+$\sqrt{2/q}$ by squaring the complete sum and using orthogonality.
+For $f(y)=w(y)\e(T^2\theta y^2)$, the integral estimate
+\[
+          |\widehat f(u)|\ll V^{-1/2}(1+|u|/V)^{-3}
+\]
+follows by the quadratic second derivative estimate for
+$|u|=O(V)$ and repeated integration by parts beyond the stationary
+range. For the former one may remove an interval of length
+$O(V^{-1/2})$ about the stationary point and integrate by parts
+on each side. Poisson summation now majorizes $|B(x)|$ by
+\[
+ \frac{O(T)}{\sqrt L}\sum_{k\in\Z}
+   \big(1+(T/L)|q(x+\beta)-k|\big)^{-3}.
+\]
+Since $T/L\ge1/2$, this proves both bounds.
+\end{proof}
+
+\begin{lemma}[Harmonic average]\label{bilinear}
+Suppose $\sum_{n<T}r(n)^2=O(T)$. For smooth $w$ supported in $(0,1/2)$ put
+\[
+ Z_j=\frac1T\sum_{n<T} r(n) w(n/T)\e(jP(n)).
+\]
+For $1\le H\le T$ and every $\xi>0$,
+\begin{equation}\label{fourth}
+ \sum_{j=1}^H |Z_j|^4\ll_\xi
+       H T^\xi\big(\cD_H(\alpha)^{-1/2}+T^{-1/2}\big).
+\end{equation}
+For $H=1$ the factor $T^\xi$ may be omitted.
+\end{lemma}
+\begin{proof}
+Put $A'=A\cap[0,T/2)$ and
+$d(h)=\#\{a,a'\in A':a-a'=h\}$. Since all sums of $A'$ are
+below $T$, we have
+\[
+ \sum_h d(h)^2=\sum_n r_{A'}(n)^2\ll T,\qquad |A'|\ll\sqrt T.
+\]
+By Fourier inversion for $w$ with bounded integral of the absolute
+transform, and Minkowski, it suffices to bound the sums over
+$(a,a')\in (A')^2$ with quadratic phase $jP(a+a')$ and an
+arbitrary linear term. Absorb the two pure phases into unimodular
+weights. Cauchy--Schwarz twice, once in each variable, gives
+for their unnormalized sum $U_j$
+\[
+ |U_j|^4\le |A'|^4\sum_{h,k}d(h)d(k)\e(2j\alpha hk).
+\]
+The right-hand sum is nonnegative by the difference identity.
+The $h=0$ contribution inside the sum is $O(T^{3/2})$.
+For $h\ne0$ collect $u=jh$ and write
+$D(u)=\sum_{1\le j\le H,\ j\mid u}d(u/j)$.
+Then $\sum_{u\ne0}|D(u)|^2\ll_\xi HT^{1+2\xi}$
+by Cauchy--Schwarz and the divisor bound on $|u|\le T^2$.
+For $H=1$ no divisor loss is present.
+
+We claim the matrix $\e(2\alpha uk)$ for $|u|\le HT,|k|\le T$
+has squared operator norm at most
+\begin{equation}\label{matrix}
+             O\big(HT^2(\cD_H(\alpha)^{-1}+T^{-1})\big).
+\end{equation}
+Majorize the $k$ interval by a nonnegative smooth weight of scale
+$T$. The resulting Gram kernel on the $u$ side is bounded in
+absolute value by $O(T)(1+T\|2\alpha(u-u')\|_{\T})^{-3}$
+by Poisson summation. Put $M=HT$. The lattice
+\[
+       \left\{(a/M,T(2\alpha a-b')):a,b'\in\Z\right\}
+\]
+has determinant $1/H$ and shortest nonzero length
+$\gg\cD_H(\alpha)/M$. Indeed
+$\cD_H(\alpha)\le 2|a|+HT^2|2\alpha a-b'|$ for $a\ne0$,
+and the vertical vectors also satisfy the bound.
+A translate of any fixed bounded box contains
+$O(1+H+M/\cD_H(\alpha))$ lattice points. To see this,
+if the shortest length $s$ is bounded, use parallel lines
+in a primitive shortest direction, separated by $1/(Hs)$.
+There are $O(1+Hs)$ such lines and $O(1+1/s)$ points on
+each. If $s$ is large, use separation directly. Apply the
+bound in successive strips of unit height and sum the kernel
+decay. The row sum proves \eqref{matrix} by Schur's test.
+Finally apply this operator bound to $D$ and $d$, and multiply
+by $|A'|^4/T^4$. This gives \eqref{fourth}.
+\end{proof}
+
+\section{A test at each spectral scale}
+
+Use Lemma~\ref{dual}. In a bin $I_k$ put
+$z_k=T^{-1/2}\sup_{x\in I_k,t\in J}|R_t(x)|$.
+Then $\sum_k z_k^2\ll1$. Indeed rescale $x$ by $T$ in each
+bin and write $\tau=Tt$. Apply the one-dimensional Sobolev
+bound in each of the two variables on the resulting fixed
+rectangle. Summing the integrals of squared derivatives of
+orders zero or one in each variable, including the mixed derivative,
+gives $O(1)$ after the factor $T^{-1}$ in $z_k^2$ by Parseval,
+as $n/T\le1$ and $\sum_{n<T}r(n)^2=O(T)$.
+The constants may depend on the fixed $D$.
+Rearrange these numbers in decreasing order
+$z_1^*\ge\cdots\ge z_T^*$.
+
+For dyadic $m\le\sigma T/2$ take $\Omega_m$ to consist of the
+$m$ largest bins and all bins meeting the required central arc.
+Write $\cL_m=\cL_{\Omega_m}$ and put
+\[
+ A_m=\sqrt m\,z^*_{m+1}+
+       m^{-1/2}\left(1+\sum_{j\le m} z_j^*\right).
+\]
+The following bound is independent of $T$:
+\begin{equation}\label{budget}
+                    \sum_{m\ {\rm dyadic}} A_m^2\ll1 .
+\end{equation}
+For the first term use disjoint preceding half-blocks. For the
+second group the sum by dyadic blocks, use Cauchy--Schwarz on
+each, and convolve the resulting block norms with the summable
+kernel $2^{-l/2}$ for $l\ge0$. The constant in the parentheses
+suffices up to an absolute factor for the fixed number of central
+bins. We use
+\[
+ \sup_{\Omega_m^c}|R_t|\ll A_m\sqrt{T/m},\qquad
+ \int_{\Omega_m}|R_t|\ll A_m\sqrt{m/T}.
+\]
+
+For $\chi(n)=\e(P(n))$, Lemmas~\ref{chirp} and \ref{bilinear}
+therefore give
+\begin{align}
+ |\cL_m(\chi)|&\ll A_m\sqrt{L(\alpha)/m},\label{slow}\\
+ |\cL_m(\chi)|&\ll L(\alpha)^{-1/8}
+                       +A_m\sqrt{m/L(\alpha)} .\label{fast}
+\end{align}
+For \eqref{slow} use the first bound on $R_t$ and the integral
+norm in Lemma~\ref{chirp}. For \eqref{fast} take the full inner
+product, which is $Z_1$ of Lemma~\ref{bilinear} with a smooth
+weight $2Tt e^{-2Tt y}W(y)$, and subtract the integral on
+$\Omega_m$ using the maximum norm in Lemma~\ref{chirp}.
+All bounds are uniform in $t\in J$.
+In particular the averaged estimate with $m=1$ gives
+\begin{equation}\label{band}
+ \sum_{j=1}^H|\cL_1(\e(jP))|^2
+ \ll_\xi H T^\xi\big(\cD_H(\alpha)^{-1/4}+T^{-1/4}\big)
+                           +\frac{H^2}{\cD_H(\alpha)} .
+\end{equation}
+Use Cauchy--Schwarz in \eqref{fourth} and
+$L(j\alpha)\ge\cD_H(\alpha)/H$ for $1\le j\le H$.
+The same bound applies to negative harmonics.
+
+\begin{proof}[Proof of Theorem~\ref{atoms} for small $E$]
+By the norm bound in Lemma~\ref{dual}, a good enough approximation
+satisfies $|\cL_m(g)|\ge\rho/2$ for every indicated $m$.
+If all phases have the same quadratic coefficient, use
+\eqref{slow} at the largest dyadic scale $\asymp T$, and
+\eqref{fast} at $m=1$. For $L=L(\alpha)$ the smaller of
+$\sqrt{L/T}$ and $L^{-1/8}$ is at most $T^{-1/10}$.
+This gives the second assertion.
+
+In general put $M=\sum_j|b_j|$. We may assume
+$M\le(\log T)^{3/2}$, and use just the dyadic scales
+$\sqrt T\le m\le\sigma T/2$. Apply \eqref{slow} to terms
+with $L_j=L(\alpha_j)\le m$ and \eqref{fast} to the others.
+The contribution $O(M T^{-1/16})$ tends to zero. Hence
+\[
+           \frac1{A_m}\ll
+        \sum_j |b_j|\min\big(\sqrt{L_j/m},\sqrt{m/L_j}\big).
+\]
+Sum over the scales. The right side is $O(M)$ by geometric
+summation, and the left side is $\gg(\log T)^{3/2}$ by
+\eqref{budget} and Cauchy--Schwarz. This proves both bounds.
+\end{proof}
+
+\section{From smooth phases to sharp changes of label}
+
+We prove that when $E\le\delta T$ and $s$ is binary, no sequence
+$u_n$ differing from $s_n$ at at most $\eta T$ sites, with
+$\eta$ sufficiently small, is constant on fewer than
+$2T^{1/5-\varepsilon}+2$ consecutive pieces of a quadratic order.
+Indeed $|\cL_m(u)|\ge 3\rho/4$ for binary $u$ this close to $s$.
+More generally a further change of sufficiently small normalized
+$L^2$ norm on the support of $W(n/T)$ still gives
+$|\cL_m|\ge\rho/2$. This follows directly from \eqref{functional}
+and Parseval. It suffices to treat binary $u$, as will be used below.
+
+Perturb $\beta$ by an arbitrarily small positive amount if needed.
+For a fixed finite prefix this preserves the strict comparisons,
+separates ties in the stipulated order, and avoids wrapping any
+phase through one. Thus $u_n=\ind_{\mathcal B}(P(n)\bmod1)$ for
+a union of $k\le 2T^{1/5-\varepsilon}+2$ arcs of $\T$.
+Set $H=\lceil C(k+1)\rceil$ with a sufficiently large fixed $C$.
+Take the Fej\'er mean $g=F_H*\ind_{\mathcal B}$ on $\T$,
+of degree less than $H$. Its values are in $[0,1]$ and its
+Fourier coefficients have squared sum at most one.
+
+\subsection*{When the endpoints carry little mass}
+First suppose $g(P(n))$ is a sufficiently good further
+approximation on the support of $W$. Put $D_H=\cD_H(\alpha)$.
+Using the largest available dyadic $m\asymp T$, \eqref{slow} and
+$L(j\alpha)\le D_H$ for $|j|\le H$ give
+\[
+                   \rho/2\ll\sqrt{H D_H/T}.
+\]
+Thus $D_H\gg T/H$. The constant Fourier term of $g$ is harmless
+at the small scale as well. Indeed
+$\cL_1(1)=O(D^{-1/2})+O((e^D\epsilon)^{1/2}+e^{-D/3})+o_T(1)$
+by the central arc estimate in Lemma~\ref{dual}, where $\epsilon$
+is the cutoff parameter there. In that lemma the positive lower
+bound before the errors is independent of $D$. We choose $D$
+large and the cutoff narrow enough from the outset that this last
+bound is at most $\rho/4$. By \eqref{band} and Cauchy--Schwarz
+applied at $m=1$ we consequently have
+\[
+  1\ll_\xi H T^\xi (H/T)^{1/4}+H^3/T .
+\]
+This tends to zero for $H=O(T^{1/5-\varepsilon})$ and
+$0<\xi<5\varepsilon/4$, a contradiction.
+
+\subsection*{When many phase values lie near endpoints}
+If the approximation fails, a fixed positive fraction of the
+indices in the full prefix, lying on the support of $W$, have
+phase within $J_0/H$ of an endpoint, for a sufficiently large
+fixed $J_0$. This follows from the $O(1/J_0)$ tail mass of
+$F_H$ off that arc. Take a nonnegative smooth function $\psi$
+equal to one on the support of $W$ and supported in $(0,1)$.
+Convolve $F_H$ with the indicator of the union of arcs of radius
+$2J_0/H$ about the endpoints. The result is at least $1/2$
+on the smaller arcs, has squared coefficient sum at most one
+and has constant term $O(kJ_0/H)$. Choose $C$ large after
+$J_0$ so this term contributes less than half the lower bound
+in the $\psi$-weighted average. Cauchy--Schwarz yields some
+$1\le j\le H$ with
+\[
+   \left|T^{-1}\sum_n\psi(n/T)\e(jP(n))\right|\gg H^{-1/2}.
+\]
+Apply Lemma~\ref{chirp} at $x=0$ to $jP$. For the minimizing
+denominator $q$ it gives $L'=L(j\alpha)\ll H$ and
+\[
+ T\|qj\beta\|_{\T}\ll L'(H/L')^{1/4}\ll H .
+\]
+In particular there are integers $a,b'$ and $h=qj\ll H^2$ with
+\[
+             T^2|h\alpha-a|+T|h\beta-b'|\ll H .
+\]
+On each residue class modulo $h$, the rational polynomial
+$(an^2+b'n)/h$ is constant modulo one. The remaining real
+polynomial has variation $O(H/h)$ on $[0,T]$ and at most two
+monotone pieces. Thus on each progression $u$ is constant on
+at most $B_0\ll H(1+H/h)$ intervals, including possible isolated
+endpoint hits. A constant remainder presents no additional change.
+
+We give the norm bound here to keep the square-root saving in the
+number of progressions. Write $\sum_{n<T}u_n\e(nx)$ as
+$\sum_{a'=0}^{h-1}\e(a'x)U_{a'}(hx)$, where $U_{a'}$ is the
+polynomial in the progression index. Then
+\[
+  |U_{a'}(y)|\ll\min(T/h+1,B_0/\|y\|_{\T}).
+\]
+Averaging the absolute value over $x=(y+l)/h$, $0\le l<h$,
+Cauchy--Schwarz and orthogonality give the bound
+$(\sum_{a'}|U_{a'}(y)|^2)^{1/2}$. Integrating over $y$ proves
+\[
+ \left\|\sum_{n<T}u_n\e(nx)\right\|_1
+       \ll\sqrt h\,B_0\log(2T)\ll H^2\log(2T).
+\]
+Multiplication of coefficients by $W(n/T)e^{-tn}$ costs a
+bounded factor in this integral norm by convolution with a
+smooth kernel of uniformly bounded $L^1$ norm (Lemma~\ref{chirp}
+with zero phase). At $m\asymp T$ we have
+$\sup_{\Omega_m^c}|R_t|\ll1$, so
+$|\cL_m(u)|\ll T^{-1/2}H^2\log(2T)=o(1)$.
+This contradicts the lower bound also in the second case.
+
+\subsection*{Application to bases}
+In the first case of Theorem~\ref{order}, only finitely many holes,
+initial exceptions and the diagonal sites $2a$ can violate
+the interval requirements for the indicated labels. The eventual
+bound gives $|A\cap[0,T/2)|=O_A(\sqrt T)$ by counting pairs.
+Thus $E=o(T)$ uniformly over the intermediate labels.
+If too few changes remained, extend the surviving binary labels
+constantly between them in the sorted order, including the two
+ends. On the original count-two and count-eight sites correct
+any altered labels. This changes at most the number of deletions
+and produces an admissible $s$ and its forbidden approximation $u$.
+
+In the second case, if \eqref{tail} fails, then $\sum_{n<T}r(n)=O(T)$
+and again there are $O(\sqrt T)$ diagonal sites. Below sixteen,
+only odd counts or finitely many holes violate the two intervals.
+Hence $E\le 2\eta T+O_A(\sqrt T+1)$. Choose $\eta$ small enough
+and extend the retained labels as before. This proves
+Theorem~\ref{order}, and the same error estimates complete the
+application of Theorem~\ref{atoms}.
+
+\section{A growth alternative without a fixed ceiling}\label{growthproof}
+
+\begin{proof}[Proof of Theorem~\ref{growth}]
+Suppose \eqref{growthineq} fails on a sequence. By absorbing
+logarithms and decreasing $\varepsilon$ we may assume
+\[
+       B=M\log^4 T,\qquad J B^8\le T^{1/5-\varepsilon}.
+\]
+In particular $B\le T^{1/40}$. Write $t=(\log T)^2/T$ in
+this section and use the earlier $R_t,S_t$, with no angular
+averaging. Set $\mu=2t\sum_{n<T}r(n)e^{-2tn}$. Then
+$1-o(1)\le\mu\le 2M$, and
+\begin{equation}\label{rootnorm}
+       \|R_t\|_2\le2M,\qquad
+       \|R_t\|_1\ge\sqrt\mu-O_A(T^{-10}).
+\end{equation}
+Indeed replacing $r$ by the counts of $A'=A\cap[0,T/2)$
+changes the polynomial by $O_A(T^{-10})$ in $L^2$, since only
+$n\ge T/2$ can change. The new integral norm is
+$\sqrt{2t}\sum_{a\in A'}e^{-2ta}$, whose square is the corresponding
+$\mu$. This uses only the square of the generating polynomial.
+
+\subsection*{The predictor}
+For $k=\lfloor\sqrt r\rfloor$ put $g(r)=k(k+1)-1/2$.
+Concavity and the two endpoints of the integer interval
+$[k^2,k^2+2k]$ give
+\begin{equation}\label{rootmargin}
+       r-(r-g(r))^2\ge k-1/4\ge3/4 \qquad(r\ge1).
+\end{equation}
+Let $u_n$ be the extension of the retained predictor values across
+the deleted entries, constant between changes. The number of
+deletions is at most $T/B^3$. After breaking ties by the same
+perturbation of $\beta$ as before, $u_n=f(P(n))$ for a periodic
+step function with at most $2J$ endpoints and $|f|\le 2M$.
+
+Call a sequence $v$ acceptable here if $v=u$ or if
+$\|S_t[v-u]\|_2=o(M^{-1/2})$ along the sequence in question.
+The deletions change $S_t[g(r)]$ by at most
+$O(M\log T/B^{3/2})=o(M^{-1/2})$ in $L^2$.
+Using \eqref{rootmargin}, the finitely many holes and
+$2t\sum_{n<T}e^{-2tn}=1+o(1)$, every acceptable $v$ satisfies
+\[
+              \|R_t-S_t[v]\|_2^2\le\mu-3/4+o(1).
+\]
+Indeed the reference residual has norm $O(\sqrt M)$.
+By \eqref{rootnorm} and convolution with the Poisson kernel,
+\begin{equation}\label{linearroot}
+   \left\|\sum_{n<T}v_n\e(nx)\right\|_1
+      \ge\frac{\|S_t[v]\|_1}{\sqrt{2t}}
+      \gg \frac{\sqrt T}{\sqrt M\log T}\gg \sqrt{T/B}.
+\end{equation}
+Also, with $\Omega=\{x:\|x\|_{\T}\le t B^4\}$, we have
+$\int_{\Omega}|R_t|\ll M\sqrt t B^2=o(M^{-1/2})$
+by $B\le T^{1/40}$. Thus
+$\|\ind_{\Omega^c}R_t\|_2^2\ge\mu-o(1)$ and
+\begin{equation}\label{rootdual}
+  \Re\int_{\Omega^c} S_t[v]\overline{R_t}\gg1 .
+\end{equation}
+The constant part of any trigonometric approximation with constant
+coefficient $O(M)$ contributes $O(M^2/B^2)=o(1)$ to this integral,
+since $\|\ind_{\Omega^c}S_t[1]\|_2\ll B^{-2}$ by geometric summation.
+
+\subsection*{A trigonometric approximation or joint rational approximation}
+Set $H=\lceil C J B^{10/3}\rceil$ for a sufficiently large absolute
+constant $C$. Convolve $f$ with the normalized cube of the
+Fej\'er kernel of order $\lfloor H/3\rfloor$. The result $f_H$
+has degree less than $H$, absolute value at most $2M$, and squared
+coefficient sum at most $4M^2$. This nonnegative convolution
+kernel of integral one has tail $O(Y^{-5})$ beyond distance $Y/H$
+for $Y\ge1$. This follows from $F_l(x)\ll l/(1+l\|x\|_{\T})^2$
+and $\int F_l^3\gg l^2$.
+Take $Y=B^{1/3}$. If at most $T/B^3$ phase values lie within
+$Y/H$ of an endpoint, then $v_n=f_H(P(n))$ is acceptable.
+On these sites use the deletion estimate and elsewhere the uniform
+error $O(M B^{-5/3})=o(M^{-1/2})$.
+
+Otherwise use the convolution of $F_H$ with the indicator of the
+union of the doubled endpoint arcs. It is at least $1/2$ on the
+smaller arcs and has constant coefficient $O(JY/H)\ll 1/(CB^3)$.
+Take a nonnegative smooth weight equal to one on $[0,1]$ and zero
+outside $[-1,2]$, summing now over all integers. For $C$ large,
+Cauchy--Schwarz as in the endpoint argument above gives a nonzero
+harmonic $1\le j\le H$ with normalized smooth sum of modulus
+$\gg B^{-3}H^{-1/2}$. By Lemma~\ref{chirp}, there are integers
+$a,b',h$ such that
+\[
+         1\le h\ll B^6 H^2,\qquad
+         T^2|h\alpha-a|+T|h\beta-b'|\ll B^6 H.
+\]
+On each progression modulo $h$ the number of constant pieces
+is $O(J(1+B^6H/h))$. The progression norm argument, now with
+values of size at most $2M$, gives
+\[
+ \left\|\sum_{n<T}u_n\e(nx)\right\|_1
+     \ll M\sqrt h\,J(1+B^6H/h)\log(2T)\ll B^7 JH.
+\]
+By \eqref{linearroot} this forces
+$T\ll B^{15}J^2H^2\ll B^{65/3}J^4=o(T)$, a contradiction.
+
+\subsection*{The two bounds for the acceptable approximation}
+We are left with $v_n=f_H(P(n))$ acceptable. Put $D_H=\cD_H(\alpha)$.
+By Lemma~\ref{chirp} with a smooth weight equal to one on $[0,1]$,
+followed by convolution with the Dirichlet kernel of the prefix,
+the integral norm of each harmonic is $O(\sqrt{D_H}\log(2T))$.
+Use Cauchy--Schwarz on the coefficients of $f_H$ in
+\eqref{linearroot} to obtain
+\begin{equation}\label{Droot}
+                \sqrt{T/B}\ll B\sqrt{H D_H},\qquad
+                D_H\gg T/(B^3 H).
+\end{equation}
+
+For the full inner product of $S_t[\e(jP)]$ with $R_t$ write
+$Z_j=2t\sum_{n<T}r(n)e^{-2tn}\e(jP(n))$.
+The proof of Lemma~\ref{bilinear} gives
+\[
+ \sum_{j=1}^H |Z_j|^4
+    \ll_\xi B^6 H T^\xi (D_H^{-1/2}+T^{-1/2}).
+\]
+In detail, the tail $n\ge T/2$ costs less than any fixed negative
+power of $T$. For $A'$ the radial weight factors into bounded
+weights on the two summands. The factor $|A'|^4$ costs at most
+$M^2T^2$, and $\sum d(h)^2\le M^2 T$ for its difference counts.
+The two vector norms in the matrix estimate together cost at
+most $M^2$ times the previous bound, while the term $h=0$
+costs no more since $|A'|^3\le(MT)^{3/2}$. The normalization costs
+$O(\log^8 T)$, and $M^4\log^8 T\le B^6$.
+
+The contribution of $\Omega$ to each nonconstant harmonic's
+inner product has absolute value at most
+\[
+ \|R_t\|_2\,|\Omega|^{1/2}
+   \|S_t[\e(jP)]\|_\infty
+          \ll M B^2\log^3 T/\sqrt{L(j\alpha)}
+          \ll B^3/\sqrt{L(j\alpha)} .
+\]
+Here use Lemma~\ref{chirp} followed by the prefix cutoff
+and Poisson convolution. Squaring \eqref{rootdual}, dropping the
+negligible constant term, and using Cauchy--Schwarz and
+$L(j\alpha)\ge D_H/H$ gives
+\begin{align*}
+ 1&\ll_\xi B^5 H T^\xi(D_H^{-1/4}+T^{-1/4})+
+                     B^8 H^2/D_H\\
+  &\ll_\xi B^{23/4}H^{5/4}T^{-1/4+\xi}+B^{11}H^3/T\\
+  &\ll_\xi B^{119/12} J^{5/4}T^{-1/4+\xi}+B^{21}J^3/T .
+\end{align*}
+The last line uses \eqref{Droot} and the choice of $H$.
+Both terms tend to zero because $119/12<10$, $21<24$,
+$JB^8\le T^{1/5-\varepsilon}$ and we can choose
+$0<\xi<5\varepsilon/4$. This contradiction proves the theorem.
+\end{proof}
+
+\section*{Reproducibility and scope}
+The companion \texttt{verify\_quadratic\_orders.py} checks the
+rational margins and the exponent balance, and tests the finite
+harmonic and ordering identities. It does not verify the
+asymptotic analysis. The earlier degree-fourteen certificate for
+\eqref{input} is required separately. No exclusion of all bases
+with eventual ceiling nine follows from these necessary conditions.
+
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{WV} \emph{Weighted variance, large representation counts
+and a criterion for sixteen representations}, local companion
+manuscript, Lemma~3.1 and Section~5,
+\texttt{Erdos28/papers/weighted\_variance/weighted\_variance.tex}.
+\end{thebibliography}
+\end{document}
+
