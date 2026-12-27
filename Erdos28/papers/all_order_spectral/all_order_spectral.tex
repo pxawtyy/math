@@ -354,6 +354,143 @@ In particular, if $|A \cap [0,x]| \sim c x^{1/h}$, then the right-hand side is $
 Since $zG'(z) = h(zF_A'(z))F_A(z)^{h-1}$, applying H\"older $(h, \frac{h}{h-1})$ to $|zG'|^{2/h} = h^{2/h}|zF_A'|^{2/h}|F_A|^{2(h-1)/h}$ and using Parseval with $a_n^2 = a_n$ ($\frac{1}{2\pi}\int |r F_A'(re^{i\theta})|^2\,d\theta = \sum_{a\in A} a^2 r^{2a}$) gives the inequality. For $|A\cap [0,x]| \sim c x^{1/h}$, Abelian summation gives $\sum_{a\in A} a^2 r^{2a} / \sum_{a\in A} r^{2a} \sim \frac{\Gamma(2+1/h)}{\Gamma(1/h)}(1-r^2)^{-2} = \frac{h+1}{h^2}(1-r^2)^{-2}$, yielding $(h+1)^{1/h}\mu_{h,A}^{1/h}(1-r^2)^{-3/h}$.
 \end{proof}
 
+\section{Atomic Shift-Overlap Identity and Inverse AP Explosion}\label{sec:ao_inverse_ap}
+
+For any $A \subseteq \N$, shift $h_0 \ge 1$, and $r \in (0,1)$, define the Abel shift-overlap fraction
+\[
+\gamma_A(h_0; r) := \frac{\sum_{a \in A \cap (A + h_0)} r^{2a}}{F_A(r^2)} \in [0, 1].
+\]
+
+\begin{theorem}[Atomic shift-overlap lower bound]\label{thm:ao_overlap}
+For every $A \subseteq \N$, $h \ge 2$, $h_0 \ge 1$, and $r \in (0,1)$,
+\begin{equation}\label{eq:ao_overlap_h}
+(1-r^2)\sum_{n=0}^{\infty} \big(\Delta_{h_0}^h r_{h,A}(n)\big)^2 r^{2n}
+\;\ge\; \big(1 + r^{2h_0} - 2\gamma_A(h_0; r)\big)^h\,\mu_{h,A}(r),
+\end{equation}
+and consequently
+\begin{equation}\label{eq:ao_overlap_1}
+(1-r^2)\sum_{n=0}^{\infty} \big(r_{h,A}(n) - r_{h,A}(n - h_0)\big)^2 r^{2n}
+\;\ge\; \frac{\big(1 + r^{2h_0} - 2\gamma_A(h_0; r)\big)^h}{2^{h-1}(1 + r^{2h_0})^{h-1}}\,\mu_{h,A}(r).
+\end{equation}
+More generally, for any polynomial $P(z) = \sum_{j=0}^{m} c_j z^{s_j}$ ($0 = s_0 < \dots < s_m$),
+\[
+(1-r^2)\frac{1}{2\pi}\int_0^{2\pi} |P(re^{i\theta})|^{2h}|F_A(re^{i\theta})|^{2h}\,d\theta
+\;\ge\; \left(\|P_r\|_2^2 + 2\operatorname{Re}\sum_{0\le j < \ell \le m} c_j\overline{c_\ell}\,r^{2s_j}\gamma_A(s_\ell - s_j; r)\right)^h\mu_{h,A}(r).
+\]
+\end{theorem}
+
+\begin{proof}
+Set $W(z) := (1 - z^{h_0})F_A(z) = \sum_{n=0}^{\infty}(\ind_A(n)-\ind_A(n-h_0))z^n$, so $W(z)^h = \sum_{n=0}^{\infty}(\Delta_{h_0}^h r_{h,A}(n))z^n$. Because $(\ind_A(n)-\ind_A(n-h_0))^2 = \ind_A(n)+\ind_A(n-h_0)-2\ind_A(n)\ind_A(n-h_0)$, Parseval gives
+\[
+\frac{1}{2\pi}\int_0^{2\pi} |W(re^{i\theta})|^2\,d\theta
+= (1 + r^{2h_0})F_A(r^2) - 2\sum_{a \in A \cap (A+h_0)} r^{2a}
+= \big(1 + r^{2h_0} - 2\gamma_A(h_0; r)\big) F_A(r^2).
+\]
+Jensen's inequality $\big(\frac{1}{2\pi}\int |W|^2\big)^h \le \frac{1}{2\pi}\int |W|^{2h}$ multiplied by $(1-r^2)$ yields~\eqref{eq:ao_overlap_h} (and the identical argument for $W_P(z) = P(z)F_A(z)$ yields the general polynomial inequality). Writing $\Delta_{h_0}^h f(n) = \sum_{j=0}^{h-1}(-1)^j\binom{h-1}{j}\Delta_{h_0}^1 f(n-jh_0)$, Cauchy--Schwarz gives $(\Delta_{h_0}^h f(n))^2 \le 2^{h-1}\sum_{j=0}^{h-1}\binom{h-1}{j}(\Delta_{h_0}^1 f(n-jh_0))^2$; summing against $(1-r^2)r^{2n}$ yields the factor $2^{h-1}(1+r^{2h_0})^{h-1}$ and proves~\eqref{eq:ao_overlap_1}.
+\end{proof}
+
+\begin{theorem}[Inverse almost-periodicity, arithmetic progressions, and sharpened prefix exponents]\label{thm:ao_inverse_ap}
+Let $h \ge 2$, $A \subseteq \N$, $h_0 \ge 1$, and $r \in (0,1)$ with $\mu_{h,A}(r) > 0$. Set
+\[
+\varepsilon_{h_0}(r) := \left(\frac{(1-r^2)\sum_{n=0}^{\infty}(\Delta_{h_0}^h r_{h,A}(n))^2 r^{2n}}{\mu_{h,A}(r)}\right)^{1/h},
+\qquad
+\eta := \frac{1 - r^{2h_0} + \varepsilon_{h_0}(r)}{2}.
+\]
+\begin{enumerate}
+\item[(a)] For every integer $L \ge 1$, the endpoints of length-$L$ arithmetic progressions of step~$h_0$ contained in~$A$ satisfy
+\[
+\sum_{\substack{a \in A \\ \{a, a-h_0, \dots, a-(L-1)h_0\} \subseteq A}} r^{2a}
+\;\ge\; \big(1 - (L-1)\eta\big)\,F_A(r^2).
+\]
+\item[(b)] If $F_A(r^2) \to \infty$ as $r \to 1^-$ and along some sequence $r_m \to 1^-$ with $h_m = o((1-r_m^2)^{-1})$ we have $\varepsilon_{h_m}(r_m) \to 0$, then $A$ contains arbitrarily long arithmetic progressions and
+\[
+\limsup_{n\to\infty} r_{h,A}(n) \;\ge\; \limsup_{m\to\infty} \frac{1}{h}\left\lfloor\frac{2}{1 - r_m^{2h_m} + \varepsilon_{h_m}(r_m)}\right\rfloor^{h-1} = \infty.
+\]
+\item[(c)] If $1 \le r_{h,A}(n) \le K$ for all $n \ge n_0$, then $1 - \gamma_A(h_0; r) \ge \frac{1}{(hK)^{1/(h-1)} + 1} - o(1)$ for every $h_0 \ge 1$, upgrading the uniform all-shift bound~\eqref{eq:ao_prefix_linear} at $d=1$ to $\#\{n < T : r_{h,A}(n) \ne r_{h,A}(n-h_0)\} \ge \frac{c(h)}{K^{2 + \frac{h}{h-1}}\log(2K)}\,T$ (giving $K^{-4}/\log(2K)$ at $h=2$ and $K^{-7/2}/\log(2K)$ at $h=3$). Moreover, for $h=2$ (and for $h \ge 3$ under $R_{h,A} \le 4$), all but $O_K(1)$ shifts $h_0$ satisfy $\gamma_A(h_0; r) \le 1/4$, yielding the optimal exponent $\frac{c'(h)}{K^2\log(2K)}\,T$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By~\eqref{eq:ao_overlap_h}, $1 + r^{2h_0} - 2\gamma_A(h_0; r) \le \varepsilon_{h_0}(r)$, hence $1 - \gamma_A(h_0; r) \le \eta$. If $a \in A$ fails $\{a, a-h_0, \dots, a-(L-1)h_0\} \subseteq A$, let $i \in \{0,\dots,L-2\}$ be the least index with $a-(i+1)h_0 \notin A$; then $b := a - i h_0 \in A \setminus (A+h_0)$ and $r^{2a} = r^{2i h_0} r^{2b} \le r^{2b}$. Summing over $i = 0,\dots,L-2$ gives
+\[
+\sum_{\substack{a \in A \\ \{a,\dots,a-(L-1)h_0\} \not\subseteq A}} r^{2a}
+\;\le\; (L-1)\sum_{b \in A \setminus (A+h_0)} r^{2b}
+= (L-1)\big(1 - \gamma_A(h_0; r)\big) F_A(r^2) \le (L-1)\eta F_A(r^2).
+\]
+(b) For any $n_0$ and $L := \lfloor 1/\eta_m \rfloor$, the prefix $a < n_0 + (L-1)h_m$ contributes $O(1) = o(F_A(r_m^2))$, so $A \cap [n_0, \infty)$ contains an AP of length $L$ and step $h_m$. By log-concavity and pigeonhole on the $h(L-1)+1$ possible sums of $\{0,\dots,L-1\}^h$, the midpoint $n$ of this AP satisfies $r_{h,A}(n) \ge \frac{L^h}{h(L-1)+1} \ge \frac{L^{h-1}}{h}$ (and $r_{2,A}(n) \ge L$).
+
+(c) Forbidding APs of length $L_0 := \lfloor (hK)^{1/(h-1)} \rfloor + 1$ in $A \cap [n_0,\infty)$ forces $(L_0 - 1)(1 - \gamma_A(h_0; r)) \ge 1 - o(1)$, whence~\eqref{eq:ao_overlap_1} gives $(1-r^2)\sum (\Delta_{h_0}^1 r_{h,A}(n))^2 r^{2n} \ge c_h K^{-\frac{h}{h-1}}\mu_{h,A}(r)$ uniformly for all $1 \le h_0 \le c(h,K)T$, yielding prefix count $\Omega_h(K^{-2 - \frac{h}{h-1}}(\log(2K))^{-1} T)$. Finally, Parseval on $|F_A(re^{i\theta})|^2$ gives $\sum_{h_0 \ge 1}\gamma_A(h_0; r)^2 \le \frac{1}{2}(\frac{M_{2,2}(r)}{\mu_{2,A}(r)} - 1)$ (bounded by $O(K^2)$ for $h=2$, and by $2$ for $h\ge 3$ under $R_{h,A} \le 4$ by hereditary $B_2[4]$), so at most $O_K(1)$ shifts have $\gamma_A(h_0; r) > 1/4$.
+\end{proof}
+
+\section{Multidimensional Discrete Wave Rigidity and $k$-Cube Explosion}\label{sec:ao_kcube}
+
+For any dimension $k \ge 1$ and shifts $h_1, \dots, h_k \ge 1$ (not necessarily distinct), set
+\[
+W_{h_1,\dots,h_k}(z) := \prod_{j=1}^{k}(1 - z^{h_j})\,F_A(z),
+\qquad
+E_k(h_1,\dots,h_k; r) := \frac{\sum_{n=0}^{\infty}(\Delta_{h_1}\cdots\Delta_{h_k}\ind_A(n))^2 r^{2n}}{F_A(r^2)},
+\]
+and define the normalized $k$-dimensional $h$-th difference defect
+\[
+\varepsilon_{h_1,\dots,h_k}(r) := \left(\frac{(1-r^2)\sum_{n=0}^{\infty}(\Delta_{h_1}^h\cdots\Delta_{h_k}^h r_{h,A}(n))^2 r^{2n}}{\mu_{h,A}(r)}\right)^{1/h}.
+\]
+
+\begin{lemma}[Discrete wave rigidity ($k=2$) and $k$-cube telescoping ($k \ge 1$)]\label{lem:ao_kcube}
+Let $k \ge 1$, $L \ge 2$, and let $g \colon \{0,\dots,L-1\}^k \to \{0,1\}$ satisfy $g(0,\dots,0)=1$ and $(\Delta_1\cdots\Delta_k g)(x) = 0$ for all $x \in \{0,\dots,L-2\}^k$.
+\begin{enumerate}
+\item[(a)] If $k=2$, then either $g(i,0)=1$ for all $0 \le i < L$ or $g(0,j)=1$ for all $0 \le j < L$.
+\item[(b)] For every $k \ge 1$, $|\supp(g)| \ge L$, and there exists an odd-weight vector $\varepsilon^\star \in \{0,1\}^k$ such that $\#\{0 \le t < L : g(t\varepsilon^\star) = 1\} \ge 1 + \lceil(L-1)/2^{k-1}\rceil \ge L/2^{k-1}$.
+\item[(c)] For $k=3$, axis-AP rigidity fails: for any binary functions $u,v,w \colon \{0,\dots,L-1\} \to \{0,1\}$ with $u(0)=v(0)=w(0)=0$, $g(x_1,x_2,x_3) := \ind[u(x_1)=v(x_2)=w(x_3)]$ satisfies $\Delta_1\Delta_2\Delta_3 g \equiv 0$ and $g(0,0,0)=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Summing $\Delta_1\Delta_2 g = 0$ over $[0,i-1]\times[0,j-1]$ gives $g(i,j) = g(i,0) + g(0,j) - g(0,0) = g(i,0) + g(0,j) - 1$. Since $g(i,j) \in \{0,1\}$, one can never have $g(i,0) = g(0,j) = 0$, proving~(a).
+
+(b) For every $t \in \{1,\dots,L-1\}$, summing $\Delta_1\cdots\Delta_k g = 0$ over $\{0,\dots,t-1\}^k$ telescopes to
+\[
+\sum_{\varepsilon \in \{0,1\}^k} (-1)^{|\varepsilon|} g(t\varepsilon) = 0.
+\]
+Since $g(0,\dots,0)=1$ contributes $+1$, for each $t \in \{1,\dots,L-1\}$ there is an odd-weight vector $\varepsilon_t \in \{0,1\}^k$ with $g(t\varepsilon_t)=1$. As $\max_j (t\varepsilon_{t,j}) = t$, these $L-1$ points and the origin are all distinct, giving $|\supp(g)| \ge L$. Pigeonhole over the $2^{k-1}$ odd-weight vectors $\varepsilon \in \{0,1\}^k$ yields $\varepsilon^\star$ hit at least $\lceil(L-1)/2^{k-1}\rceil$ times for $t \ge 1$, plus $t=0$.
+
+(c) Expanding $u v w + (1-u)(1-v)(1-w) = 1 - u - v - w + uv + uw + vw$ cancels the degree-$3$ term, so $\Delta_1\Delta_2\Delta_3 g \equiv 0$.
+\end{proof}
+
+\begin{theorem}[All-dimension $k$-cube inverse theorem and $M_2$-free lower bound]\label{thm:ao_kcube_main}
+Let $h \ge 2$, $k \ge 1$, $A \subseteq \N$, shifts $h_1,\dots,h_k \ge 1$, and $r \in (0,1)$ with $\mu_{h,A}(r) > 0$.
+\begin{enumerate}
+\item[(a)] By Parseval and Jensen on $W_{h_1,\dots,h_k}$, $E_k(h_1,\dots,h_k; r) \le \varepsilon_{h_1,\dots,h_k}(r)$. For $k=2$ and $h_2 \ge h_1$,
+\[
+E_2(h_1,h_2; r) = (1+r^{2h_1})(1+r^{2h_2}) - 2(1+r^{2h_2})\gamma_A(h_1;r) - 2(1+r^{2h_1})\gamma_A(h_2;r) + 2\gamma_A(h_1+h_2;r) + 2r^{2h_1}\gamma_A(h_2-h_1;r).
+\]
+\item[(b)] For every integer $L \ge 2$, let $\mathcal{G}_{k,L} \subseteq A$ be the set of $a \in A$ such that $A$ contains a subset of size $\ge L/2^{k-1}$ of $\{a - t D : 0 \le t < L\}$ for some odd-weight step $D = \sum_{j=1}^k \varepsilon_j^\star h_j \ge 1$ (and a full length-$L$ AP of step $h_1$ or $h_2$ when $k=2$). Then
+\[
+\sum_{a \in \mathcal{G}_{k,L}} r^{2a} \;\ge\; \Big(1 - (L-1)^k\,\varepsilon_{h_1,\dots,h_k}(r)\Big) F_A(r^2).
+\]
+\item[(c)] If $F_A(r^2) \to \infty$ as $r \to 1^-$ and along some sequence $r_m \to 1^-$ with $\sum_{j=1}^k h_{j,m} = o((1-r_m^2)^{-1})$ we have $\varepsilon_{h_{1,m},\dots,h_{k,m}}(r_m) \to 0$, then
+\[
+\limsup_{n\to\infty} r_{h,A}(n) \;\ge\;
+\begin{cases}
+\limsup_{m\to\infty}\dfrac{1}{h}\big\lfloor \varepsilon_{h_{1,m},h_{2,m}}(r_m)^{-1/2}\big\rfloor^{h-1} = \infty, & k=2, \\[8pt]
+\limsup_{m\to\infty}\dfrac{1}{h\cdot 2^{h(k-1)}}\big\lfloor \varepsilon_{h_{1,m},\dots,h_{k,m}}(r_m)^{-1/k}\big\rfloor^{h-1} = \infty, & k \ge 1.
+\end{cases}
+\]
+\item[(d)] Conversely, if $1 \le r_{h,A}(n) \le K$ for all $n \ge n_0$, then for every $h_1,\dots,h_k \ge 1$ with $\sum_{j=1}^k h_j = o((1-r^2)^{-1})$ we have $(1-r^2)\sum_{n=0}^{\infty}(\Delta_{h_1}^h\cdots\Delta_{h_k}^h r_{h,A}(n))^2 r^{2n} \ge c(h,k)\,K^{-\frac{kh}{h-1}}\mu_{h,A}(r)$ (with zero exceptional shift tuples).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $W_{h_1,\dots,h_k}(z)^h = \sum_{n=0}^{\infty}(\Delta_{h_1}^h\cdots\Delta_{h_k}^h r_{h,A}(n))z^n$, Jensen gives $E_k \le \varepsilon_{h_1,\dots,h_k}$; the $k=2$ expansion follows by integrating $|1-r^{h_1}e^{ih_1\theta}|^2|1-r^{h_2}e^{ih_2\theta}|^2|F_A(re^{i\theta})|^2$ over~$\T$.
+
+(b) For $a \in A \setminus \mathcal{G}_{k,L}$, applying Lemma~\ref{lem:ao_kcube} to $g(x) := \ind_A(a - \sum_{j=1}^k x_j h_j)$ forces some $x \in \{0,\dots,L-2\}^k$ with $|\Delta_{h_1}\cdots\Delta_{h_k}\ind_A(a - \sum_{j=1}^k x_j h_j)| \ge 1$. Squaring and summing over $a \in A \setminus \mathcal{G}_{k,L}$ with weight $r^{2a}$ gives
+\[
+\sum_{a \in A \setminus \mathcal{G}_{k,L}} r^{2a}
+\;\le\; \sum_{x \in \{0,\dots,L-2\}^k} r^{2\sum x_j h_j}\sum_{n=0}^{\infty}(\Delta_{h_1}\cdots\Delta_{h_k}\ind_A(n))^2 r^{2n}
+\;\le\; (L-1)^k E_k(h_1,\dots,h_k;r) F_A(r^2).
+\]
+(c)--(d) For any $a \in \mathcal{G}_{k,L}$ above $n_0 + (L-1)\sum h_j$, the set $B \subseteq A \cap [n_0,\infty)$ of size $\ge L/2^{k-1}$ inside $\{a - t D : 0 \le t < L\}$ (or full AP of size $L$ when $k=2$) has $B + \dots + B$ supported in at most $h(L-1)+1 \le hL$ integers, so pigeonhole yields $\max_{n\ge n_0} r_{h,A}(n) \ge |B|^h / (hL) \ge L^{h-1}/(h\cdot 2^{h(k-1)})$ (and $\ge L^{h-1}/h$ for $k=2$). Taking $L = \lfloor \varepsilon^{-1/k}\rfloor$ gives~(c), while forbidding $L > 2^{\frac{h(k-1)}{h-1}}(hK)^{\frac{1}{h-1}}$ gives~(d).
+\end{proof}
+
 \begin{thebibliography}{9}
 
 \bibitem{ErdosTuran1941}

@@ -23,9 +23,11 @@ Checks:
 
 import ast
 from fractions import Fraction
+from itertools import product
 from pathlib import Path
 
 import mpmath as mp
+from ortools.sat.python import cp_model
 import sympy as sp
 
 
@@ -263,6 +265,142 @@ def check_S5_kurtosis_and_deriv() -> None:
     print("[S5] PASS: super-Gaussian H^4 kurtosis (h=3..10) & derivative non-Gaussianity (h=2..10) certified at 65 dps.")
 
 
+def check_S6_overlap_and_inverse_ap() -> None:
+    mp.mp.dps = 50
+    for h in (2, 3, 4, 5):
+        for L in (2, 3, 5, 8):
+            poly = [1]
+            for _ in range(h):
+                nxt = [0] * (len(poly) + L - 1)
+                for i, v in enumerate(poly):
+                    for j in range(L):
+                        nxt[i + j] += v
+                poly = nxt
+            mid = (h * (L - 1)) // 2
+            assert poly[mid] == max(poly)
+            assert poly[mid] * (h * (L - 1) + 1) >= L**h
+            assert poly[mid] * h >= L ** (h - 1)
+            if h == 2:
+                assert poly[mid] == L
+
+    A = [0, 1, 2, 3, 4, 5, 10, 11, 12, 13, 25, 26, 27, 40, 60, 81]
+    A_set = set(A)
+    r = mp.mpf(98) / mp.mpf(100)
+    F_r2 = sum(r ** (2 * a) for a in A)
+    for h in (2, 3, 4):
+        poly = poly_pow_dict(A, h)
+        mu_h = (mp.mpf(1) - r**2) * (F_r2**h)
+        for h0 in (1, 2, 3, 7):
+            ov = sum(r ** (2 * a) for a in A if (a - h0) in A_set)
+            gamma = ov / F_r2
+            eta = mp.mpf(1) - gamma
+            supp_h = {n + j * h0 for n in poly for j in range(h + 1)}
+            lhs_h = (mp.mpf(1) - r**2) * sum(
+                mp.mpf(diff_d_val(poly, n, h0, h) ** 2) * (r ** (2 * n)) for n in supp_h
+            )
+            rhs_h = ((mp.mpf(1) + r ** (2 * h0) - mp.mpf(2) * gamma) ** h) * mu_h
+            assert lhs_h >= rhs_h - mp.mpf(1) / (mp.mpf(10) ** 40)
+            supp_1 = set(poly.keys()) | {n + h0 for n in poly}
+            lhs_1 = (mp.mpf(1) - r**2) * sum(
+                mp.mpf(diff_d_val(poly, n, h0, 1) ** 2) * (r ** (2 * n)) for n in supp_1
+            )
+            rhs_1 = rhs_h / ((mp.mpf(2) ** (h - 1)) * ((mp.mpf(1) + r ** (2 * h0)) ** (h - 1)))
+            assert lhs_1 >= rhs_1 - mp.mpf(1) / (mp.mpf(10) ** 40)
+            if h == 2:
+                for L in range(1, 7):
+                    ap_w = sum(r ** (2 * a) for a in A if all((a - j * h0) in A_set for j in range(L)))
+                    assert ap_w >= (mp.mpf(1) - mp.mpf(L - 1) * eta) * F_r2 - mp.mpf(1) / (mp.mpf(10) ** 40)
+    print("[S6] PASS: atomic overlap identity, K-free h-th/1st-diff bounds, and sharp (L-1)*eta AP explosion verified.")
+
+
+def check_S7_multidim_wave() -> None:
+    for k in (1, 2, 3, 4):
+        eps_list = list(product((0, 1), repeat=k))
+        for t in (1, 2, 3):
+            coeffs: dict[tuple[int, ...], int] = {}
+            for x in product(range(t), repeat=k):
+                for e in eps_list:
+                    pt = tuple(x[j] + e[j] for j in range(k))
+                    sgn = 1 if (sum(e) % 2 == 0) else -1
+                    coeffs[pt] = coeffs.get(pt, 0) + sgn
+            expected = {
+                tuple(t * e[j] for j in range(k)): (1 if sum(e) % 2 == 0 else -1) for e in eps_list
+            }
+            assert {pt: v for pt, v in coeffs.items() if v != 0} == expected
+
+    for L in (2, 3, 4, 5):
+        model = cp_model.CpModel()
+        g = {c: model.NewBoolVar(f"g_{c}") for c in product(range(L), repeat=2)}
+        model.Add(g[(0, 0)] == 1)
+        for i in range(L - 1):
+            for j in range(L - 1):
+                model.Add(g[(i, j)] - g[(i + 1, j)] - g[(i, j + 1)] + g[(i + 1, j + 1)] == 0)
+        model.Add(sum(g[(i, 0)] for i in range(L)) <= L - 1)
+        model.Add(sum(g[(0, j)] for j in range(L)) <= L - 1)
+        assert cp_model.CpSolver().Solve(model) == cp_model.INFEASIBLE
+
+    W3 = {(0, 0, 0), (1, 1, 1), (1, 1, 2), (1, 2, 1), (1, 2, 2), (2, 0, 0)}
+    eps3 = list(product((0, 1), repeat=3))
+    for x in product(range(2), repeat=3):
+        val = sum(
+            (1 if sum(e) % 2 == 0 else -1)
+            * (1 if (x[0] + e[0], x[1] + e[1], x[2] + e[2]) in W3 else 0)
+            for e in eps3
+        )
+        assert val == 0
+    assert (0, 0, 0) in W3 and len(W3) == 6
+    assert sum(1 for t in range(3) if (t, 0, 0) in W3) == 2
+
+    mp.mp.dps = 50
+    A = [0, 1, 2, 3, 5, 6, 7, 10, 12, 13, 15, 20, 22, 25, 31]
+    A_set = set(A)
+    r = mp.mpf(97) / mp.mpf(100)
+    F_r2 = sum(r ** (2 * a) for a in A)
+
+    def apply_diff(poly: dict[int, int], h0: int, d: int) -> dict[int, int]:
+        cur = dict(poly)
+        for _ in range(d):
+            nxt: dict[int, int] = {}
+            for n, v in cur.items():
+                nxt[n] = nxt.get(n, 0) + v
+                nxt[n + h0] = nxt.get(n + h0, 0) - v
+            cur = {n: v for n, v in nxt.items() if v != 0}
+        return cur
+
+    def gamma_val(d: int) -> mp.mpf:
+        if d == 0:
+            return mp.mpf(1)
+        return sum(r ** (2 * a) for a in A if (a - d) in A_set) / F_r2
+
+    base_ind = {a: 1 for a in A}
+    for h1, h2 in [(1, 2), (1, 3), (2, 5), (3, 7)]:
+        d12_A = apply_diff(apply_diff(base_ind, h1, 1), h2, 1)
+        E2_exact = sum(mp.mpf(v * v) * (r ** (2 * n)) for n, v in d12_A.items()) / F_r2
+        E2_formula = (
+            (mp.mpf(1) + r ** (2 * h1)) * (mp.mpf(1) + r ** (2 * h2))
+            - mp.mpf(2) * (mp.mpf(1) + r ** (2 * h2)) * gamma_val(h1)
+            - mp.mpf(2) * (mp.mpf(1) + r ** (2 * h1)) * gamma_val(h2)
+            + mp.mpf(2) * gamma_val(h1 + h2)
+            + mp.mpf(2) * (r ** (2 * h1)) * gamma_val(h2 - h1)
+        )
+        assert abs(E2_exact - E2_formula) < mp.mpf(1) / (mp.mpf(10) ** 40)
+        for L in (2, 3, 4):
+            good_w = sum(
+                r ** (2 * a)
+                for a in A
+                if all((a - t * h1) in A_set for t in range(L))
+                or all((a - t * h2) in A_set for t in range(L))
+            )
+            assert good_w >= (mp.mpf(1) - mp.mpf((L - 1) ** 2) * E2_exact) * F_r2 - mp.mpf(1) / (mp.mpf(10) ** 40)
+        for h in (2, 3):
+            poly_h = poly_pow_dict(A, h)
+            mu_h = (mp.mpf(1) - r**2) * (F_r2**h)
+            mixed_h = apply_diff(apply_diff(poly_h, h1, h), h2, h)
+            lhs_h = (mp.mpf(1) - r**2) * sum(mp.mpf(v * v) * (r ** (2 * n)) for n, v in mixed_h.items())
+            assert lhs_h >= (E2_exact**h) * mu_h - mp.mpf(1) / (mp.mpf(10) ** 40)
+    print("[S7] PASS: k-cube telescoping (k=1..4), 2D wave rigidity CP-SAT (L=2..5), k=3 witness, and 2D Jensen verified.")
+
+
 def main() -> None:
     check_ast(Path(__file__).read_text(encoding="utf-8"))
     check_S1_symbolic()
@@ -270,7 +408,9 @@ def main() -> None:
     check_S3_finite_sets()
     check_S4_support_and_prefix()
     check_S5_kurtosis_and_deriv()
-    print("\nALL CHECKS [AST], [S1]-[S5] PASSED (0 errors, 0 float64).")
+    check_S6_overlap_and_inverse_ap()
+    check_S7_multidim_wave()
+    print("\nALL CHECKS [AST], [S1]-[S7] PASSED (0 errors, 0 float64).")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,775 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\hatnu}{\widehat\nu}
+\newcommand{\UU}[2]{\left\|#1\right\|_{U^{#2}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pair}[2]{\left\langle #1,#2\right\rangle}
+
+\title[Gowers norms and representation patterns]{Prescribing additive representation counts\\ on sums of two and three increments}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+Assume an asymptotic basis of order two has at most nine ordered
+representations eventually. For any fixed $m$ one can prescribe two
+or eight representations independently at all points $x+t_i+t_j$,
+$0=t_0<t_1<\cdots<t_m$, even allowing repeated indices.
+A positive proportion of choices of the increments work for all
+prescriptions simultaneously, each with a positive proportion of
+starting points. Every prescription is also possible on the larger
+set of threefold sums, allowing the increments to depend on it.
+We prove this by extracting two positive-density subsets of the
+levels whose indicator difference is small in the third Gowers norm.
+For any bounded representation function an analogous result holds
+for two even values whose square roots differ by more than one.
+An explicit list applies through ceiling nineteen.
+\end{abstract}
+\maketitle
+
+\section{Results}
+
+Write $r(n)=\#\{(a,b)\in A^2:a+b=n\}$ for $A\subset\N$.
+An asymptotic basis satisfies $r(n)\ge1$ eventually.
+Given $m\ge1$ and $q\in\{2,3\}$ put
+\[
+ \cI_q=\{v\in\N^m:|v|=v_1+\cdots+v_m\le q\},
+ \qquad L_v(x,t)=x+v\cdot t.
+\]
+These are precisely the points obtained by adding $q$ increments
+from $0,t_1,\ldots,t_m$ to $x$, with repetition allowed.
+For $0<t_1<\cdots<t_m<T$ and a word $w$ indexed by $\cI_q$ put
+\[
+ C_w(t)=\#\{x\ge0:x+qt_m<T,\ r(L_v(x,t))=w_v\ \forall v\in\cI_q\}.
+\]
+We only count tuples $t$ with all $v\cdot t$, $v\in\cI_q$, distinct.
+
+\begin{theorem}[Prescribed counts at ceiling nine]\label{nine}
+If $A$ is an asymptotic basis and $r(n)\le9$ eventually, then for
+each fixed $m$ there exists $c_m>0$ such that for all
+sufficiently large $T$
+\begin{align}
+ \#\{t:\min_{w\in\{2,8\}^{\cI_2}} C_w(t)\ge c_mT\}
+            &\ge c_m T^m,\label{all}\\
+ \min_{w\in\{2,8\}^{\cI_3}}\#\{t:C_w(t)\ge c_m T\}
+            &\ge c_m T^m.\label{each}
+\end{align}
+\end{theorem}
+
+Thus for $m=1$ the same positive proportion of differences realize
+all eight length-three words, each with linearly many starts.
+All sixteen length-four words occur on $\gg T^2$ progressions
+each, with no common-difference assertion for length four.
+For $m=2$ the six sites
+\[
+ x,\quad x+t_1,\quad x+t_2,\quad x+2t_1,\quad x+t_1+t_2,\quad x+2t_2
+\]
+allow all $64$ assignments for the same increments.
+In general the number of simultaneous prescriptions is
+$2^{\binom{m+2}{2}}$. Deleting up to
+$c_mT/(2\binom{m+3}{3})$ arbitrary sites still leaves the two bounds
+with $c_m/2$, since each deletion spoils at most $|\cI_q|$ starts
+for fixed increments.
+
+For each $T$ choose any prime $4T<p<8T$. Use $G=\Z/p\Z$ with
+probability measure and embed $[0,T)$ in $G$ in the usual way.
+The following condition on subsets $X,Y$ of a prefix is understood
+along a sequence of lengths, with fixed $\delta>0$:
+\begin{equation}\label{match}
+ |X|=|Y|\ge\delta T,\qquad
+       \UU{\ind_X-\ind_Y}{3}=o(1).
+\end{equation}
+
+\begin{theorem}[Two levels]\label{main}
+Let $A$ be an asymptotic basis. For each sufficiently large prefix
+in either of the following cases one can choose even levels
+$2\le u<v$ and sets
+\[
+ X\subset\{n<T:r(n)=u\},\qquad Y\subset\{n<T:r(n)=v\}
+\]
+satisfying \eqref{match}.
+\begin{enumerate}
+\item If $r\le K$ eventually for any fixed $K$, one can require
+      $v\le K$ and $\sqrt v-\sqrt u>1$. Here $\delta$ depends only on $K$.
+\item Let $K$ be one of $9,11,13,15,17,19$.
+      Along any sequence with
+      \begin{equation}\label{tail}
+       \sum_{\substack{n<T\\r(n)>K}}r(n)^2=o(T)
+      \end{equation}
+      one can require $v\le K$ and $(u,v)\in\cP$, where the
+      seventeen pairs in $\cP$ are
+      \[
+      \begin{array}{c|l}
+          v&\text{possible }u\\ \hline
+          8&2\\
+          10&2,4\\
+          12&2,4\\
+          14&2,4,6\\
+          16&2,4,6,8\\
+          18&2,4,6,8,10
+      \end{array}
+      \]
+      Here $\delta$ can be absolute. Every listed pair satisfies
+      $(\sqrt v-\sqrt u)^2>2187/2000$ and $v-u\ge6$.
+\end{enumerate}
+The pair can depend on $T$. A single pair works on an infinite
+subsequence. For the chosen levels both \eqref{all} and \eqref{each}
+hold with alphabet $\{u,v\}$ for every fixed $m$.
+\end{theorem}
+
+At ceiling fifteen the two exact counts must straddle
+the threshold eight. At ceiling nine the pair is forced.
+
+\begin{corollary}[Alternatives at ten and twenty]\label{twenty}
+For every asymptotic basis there is an absolute lower bound
+\begin{equation}\label{ten}
+ \boxed{\displaystyle\liminf_{T\to\infty}
+ \left(\frac1T\sum_{\substack{n<T\\r(n)\ge10}}r(n)^2
+       +\min_{w\in\{2,8\}^4}\frac1{T^2}\sum_{d=1}^{T-1}C_w(d)\right)>0.}
+\end{equation}
+Here $m=1$ and $q=3$. In particular, if a length-four word in
+two and eight occurs on $o(T^2)$ progressions along a subsequence,
+then $\limsup r(n)\ge10$.
+
+For each fixed $m$ there is $a_m>0$ such that every asymptotic
+basis satisfies, on every sufficiently large prefix, at least one
+of the following statements.
+\begin{enumerate}
+\item $\displaystyle\sum_{n<T,\ r(n)\ge20} r(n)^2\ge a_mT$.
+\item Some $(u,v)\in\cP$ satisfies both \eqref{all} and \eqref{each}
+with alphabet $\{u,v\}$ and constant $a_m$.
+\end{enumerate}
+In particular if each of the seventeen pairs misses even one of
+its sixteen length-four words on all proper progressions, the
+first alternative holds and $\limsup r(n)\ge20$.
+\end{corollary}
+
+The first part of Theorem~\ref{main} uses the integral norm of
+a square and the transfer argument below. The sharper list uses
+the weighted fourth-moment inequality in \cite{WV}, Lemma~3.1.
+We give the localization here. These necessary conditions do not
+exclude the eventual ceiling nine.
+
+\section{From Fourier uniformity to higher uniformity}\label{transfer}
+
+On $G$ write $\widehat f(\xi)=\E_x f(x)\e(-\xi x/p)$, with
+$\e(y)=\exp(2\pi i y)$, and use normalized convolution.
+A probability measure acting by translations will be denoted by
+$\nu$, with $\nu*f(x)=\sum_z\nu(z) f(x-z)$.
+For real $f$ put $\Delta_h f(x)=f(x)f(x+h)$ and
+\[
+ \UU{f}{s}^{2^s}=\E_{x,h_1,\ldots,h_s}
+         \Delta_{h_1}\cdots\Delta_{h_s}f(x).
+\]
+For complex functions conjugate the second factor in the difference.
+We use $\UU{f}{1}=|\E f|$ and $\UU{f}{2}^4=\sum_\xi|\widehat f(\xi)|^4$.
+Repeated Cauchy--Schwarz in the cube variables bounds a mixed cube
+average by the product of its vertex norms. Taking half the vertices
+equal to one gives monotonicity. The same inequality, by expansion,
+gives the triangle inequality.
+
+We recall a useful form of repeated Cauchy--Schwarz. Suppose a target
+linear form $L$ in uniform variables over $G$ is accompanied by
+other forms split into $m$ classes. If for each class there is a
+direction annihilating the forms in that class but not $L$, the
+average of the product of functions of these forms is bounded in
+modulus by the $U^m$ norm of the target function, provided the
+other functions have modulus at most one. Indeed, average a
+translation by a random multiple of the first direction, factor out
+the invariant class, and apply Cauchy--Schwarz in the original
+variables. The two translates can be recentered at one translate
+and an independent increment. Iterate in the remaining directions,
+with earlier increments held fixed at each step. The final target
+average is its cube moment since each target increment is uniform.
+
+
+\begin{lemma}[Transfer for convolutions]\label{lift}
+Let $a\ge0$, $R=a*a$, $D=a*\widetilde a$ with
+$\widetilde a(x)=a(-x)$, and $\|R\|_2\le M$. Let $\nu$ be any
+probability measure. Suppose $f$ is real, $|f|\le1$, and
+\[
+ f=\kappa(R-\nu*R)+e,\qquad |\kappa|\le1,\qquad \|e\|_1\le\epsilon .
+\]
+Then
+\begin{equation}\label{liftineq}
+ \boxed{\displaystyle
+ \UU{f}{3}^{8}
+   \le \epsilon+2M\,\UU{f}{2}^{1/2}.}
+\end{equation}
+In particular, for bounded $M$ and $\epsilon=o(1)$,
+$\|\widehat f\|_\infty=o(1)$ implies $\UU{f}{3}=o(1)$.
+\end{lemma}
+
+\begin{proof}
+We have $\|D\|_2=\|R\|_2$ by Parseval and
+$\E a\le\sqrt M$. In the cube moment replace the origin
+by the displayed expression for $f$. The error costs at most
+$\epsilon$. It suffices to bound the average with $R(x-z)$
+at the origin for each fixed $z$.
+
+Write $x=u+v+z$ with weights $a(u)a(v)$, and write
+the three increments as $u'-u,v'-v,c$, with $u',v',c$ uniform.
+For fixed $u',v',c$, every remaining factor except
+$f(u+v+z+c)$ depends on at most one of $u,v$.
+Two applications of Cauchy--Schwarz in the weighted variables
+bound the fourth power of the inner average in modulus by
+\[
+ (\E a)^4\,\E_{u,v,U,V} a(u)a(v)a(U)a(V)
+  F(u+v)F(U+v)F(u+V)F(U+V),
+ \qquad F(y)=f(y+z+c).
+\]
+First remove the factor in $u$ by Cauchy--Schwarz in $u$,
+then remove the factors in $v,V$ by Cauchy--Schwarz in $(v,V)$.
+By Jensen we may average this bound over $c,u',v'$.
+The base point $y=u+v+z+c$ is now uniform independently of
+$h=U-u$ and $j=V-v$. Hence after removing the factor $(\E a)^4$
+the bound becomes
+\begin{align*}
+ \E_{h,j,y}D(h)D(j)\Delta_h\Delta_j f(y)
+    &=\E_h \sum_\xi D(h)\widehat D(\xi)
+             |\widehat{\Delta_h f}(\xi)|^2 .
+\end{align*}
+Let $B(h,\xi)=|\widehat{\Delta_h f}(\xi)|^2$. Its row sums
+are at most one. Its column averages are
+\[
+ \E_h B(h,\xi)=\sum_\eta|\widehat f(\eta)|^2
+                   |\widehat f(\xi-\eta)|^2\le \UU{f}{2}^4.
+\]
+Cauchy--Schwarz with weight $B$ bounds the last bilinear form by
+$\|D\|_2\|\widehat D\|_{\ell^2}\UU{f}{2}^2\le M^2\UU{f}{2}^2$.
+Taking fourth roots and using the two terms of
+$R-\nu*R$ proves \eqref{liftineq}. The final assertion follows by
+Parseval and $\UU{f}{2}^4\le\|\widehat f\|_\infty^2$.
+\end{proof}
+
+The use of the free shift $c$ is specific to a three-dimensional
+cube. With two remaining directions the three shifts $c_1,c_2,c_1+c_2$
+cannot all absorb the same translation. No higher-order transfer is
+used here.
+
+\begin{lemma}[Short smoothing]\label{smooth}
+For bounded $\|R\|_2$ as in Lemma~\ref{lift}, there is a symmetric
+probability measure $\nu$ supported on integers $|z|\le L=o(T)$
+with the following properties:
+\begin{align}
+ w(\theta)&=\sum_z\nu(z)\e(z\theta)\in[0,1],&
+ \int_{\T}w(\theta)\,d\theta&=o(1),\label{symbol}\\
+ \|\widehat{R-\nu*R}\|_\infty&=o(1).&&\label{four}
+\end{align}
+Here $\T=\R/\Z$ has probability Haar measure.
+\end{lemma}
+\begin{proof}
+For a fixed integer $j\ge2$ collect the $O_M(j^2)$ frequencies with
+$|\widehat R|\ge1/j$. Group $0\le h\le T/j$ by the bins of length
+$1/j$ containing $h\xi/p$ modulo one at all collected frequencies.
+A largest class has cardinality tending to infinity for fixed $j$.
+Take $\nu$ to be the law of the difference of two independent
+uniform choices from that class. Its symbol is a squared modulus,
+its integral is the reciprocal class size, and at each collected
+frequency $1-w(\xi/p)=O(1/j)$. Let $j$ tend to infinity sufficiently
+slowly. This gives all assertions.
+\end{proof}
+
+\section{Obtaining two sets from failure of prediction}\label{separation}
+
+On $G$ let $\cD$ denote the family of real functions
+\[
+ D_g(x)=\E_{h\in G^3}\prod_{0\ne\omega\in\{0,1\}^3}
+                  g_\omega(x+\omega\cdot h),\qquad |g_\omega|\le1
+\]
+with real factors. The family is symmetric and contains constants
+of modulus at most one. A product of such functions lies in their
+convex hull. Indeed write their independent increments as one common
+triple and independent offsets for all other triples. For fixed
+offsets the factors at each vertex combine into one. Consequently,
+for real $H$ with $\UU{H}{3}=o(1)$, any fixed number of functions
+$F_i\in\operatorname{conv}(\cD)$, and any fixed continuous function
+$\Phi$ on their range cube,
+\begin{equation}\label{orth}
+            \E_x H(x)\Phi(F_1(x),\ldots,F_b(x))=o(1)
+\end{equation}
+provided $\|H\|_1=O(1)$. Use polynomial approximation and mixed
+cube Cauchy--Schwarz. A compact uniformly equicontinuous family of
+bounded $\Phi$ also works, by a finite net. One may insert any
+character multiplying the integrand, since twisting $H$ by a
+character preserves its $U^3$ norm.
+
+Let $\mathcal V$ be a fixed finite alphabet of positive even counts
+and $\mathcal E$ a list of unordered pairs in it. Suppose a fixed
+finite family of intervals covers every subset of $\mathcal V$
+containing no pair from $\mathcal E$, in the sense that one
+interval contains the entire subset. Attach a prescribed real
+number $\lambda_j$ to each interval $I_j$.
+Write $S_u=\{n<T:r(n)=u\}$ inside $G$.
+
+\begin{lemma}[Separation]\label{sep}
+Fix $\tau>0$ and let $b_p=\lfloor\tau p\rfloor$.
+Suppose, along a sequence, that for every pair $(u,v)\in\mathcal E$
+there is no choice of functions $0\le f_u\le\ind_{S_u}$,
+$0\le f_v\le\ind_{S_v}$ of common sum $b_p$ with
+\[
+ \sup_{D\in\cD}|\E (f_u-f_v)D|<\epsilon
+\]
+for some fixed $\epsilon>0$. Then there is a predictor
+$g(n)=\sum_j \pi_j(n)\lambda_j$, with $\pi_j(n)\ge0$,
+$\sum_j\pi_j(n)=1$, satisfying \eqref{orth} in place of
+$\Phi(F_1,\ldots,F_b)$. Except at most $2|\mathcal E| b_p$
+sites with $r(n)\in\mathcal V$, the intervals with $\pi_j(n)>0$
+all contain $r(n)$.
+\end{lemma}
+
+\begin{proof}
+If a level in a pair has fewer than $b_p$ sites, always choose the
+other level for that comparison. Otherwise minimax applied to the
+two compact convex sets of subdensities and the symmetric convex
+hull of $\cD$ gives one $F\in\operatorname{conv}(\cD)$ for which
+$\E(f_u-f_v)F\ge\epsilon$ for all choices. Equivalently, the
+average of the smallest $b_p$ values on $S_u$ exceeds the
+average of the largest $b_p$ on $S_v$ by at least $\epsilon$.
+The two corresponding order statistics are separated by at least
+that much. A continuous ramp of slope at most $1/\epsilon$ between
+them chooses $u$ with probability one above the upper threshold
+and $v$ with probability one below the lower threshold, including
+the endpoints. The number of potentially misclassified sites is
+at most $2b_p$.
+
+Make all comparisons independently at each site. Retain the levels
+that lost no comparison. They contain no pair from $\mathcal E$,
+so choose an interval containing them by a fixed rule, including
+a fixed choice for the empty set. Let $\pi_j$ be its probability.
+Outside the stated exceptions the actual level always survives.
+The probabilities are polynomials in a fixed number of ramps,
+which form a bounded equicontinuous family. Thus \eqref{orth}
+applies as claimed.
+\end{proof}
+
+Conversely, suppose that for some $\tau>0$ the minimum discrepancy
+over all pairs and feasible weights tends to zero. Taking each of
+the seven functions in the dual test equal to $f_u-f_v$ gives
+$\UU{f_u-f_v}{3}^8=o(1)$. Independent Bernoulli rounding on the
+two levels gives actual subsets. Each centered rounding error has
+expected eighth power of its $U^3$ norm at most $28/p$: a cube with
+distinct vertices has zero expectation, and a given pair of
+vertices agrees with probability $1/p$. Take a realization where
+both norms are $o(1)$. Both sizes are $b_p+o(p)$ by monotonicity.
+Equalize them by deleting $o(p)$ sites, changing each norm by
+$o(1)$ by the cube formula. This proves \eqref{match}.
+
+\section{A lower bound for the error of prediction}\label{predict}
+
+Work along the lengths in either part of Theorem~\ref{main}.
+The proofs also work for varying sets, provided the number of
+holes below $T$ is $o(T)$ and \eqref{tail} holds at the stated
+$K$. Put $A'=A\cap[0,T/2)$ and $a=\sqrt p\,\ind_{A'}$ on $G$.
+Then $R=a*a$ consists of ordinary representation counts for $A'$,
+supported on $[0,T)$, bounded by $r$ there and equal to $r$ below
+$T/2$. In particular
+\[
+ \sum_{n<T} R(n)^2\le K^2 T+o(T),\qquad |A'|=O_K(\sqrt T).
+\]
+Odd counts below $T$ occur only at $2a'$ for $a'\in A'$. We use
+$\mathcal V=\{2,4,\ldots,2\lfloor K/2\rfloor\}$. The total weight
+$1+r(n)^2$ at sites outside this alphabet below $T$ is $o(T)$.
+
+Take $\nu$ from Lemma~\ref{smooth}. For $R_0=\min(R,K)$ one has
+$\|R-R_0\|_2=o(1)$. Applying Lemma~\ref{lift} to
+$H=(R_0-\nu*R_0)/K$ gives $\UU{H}{3}=o(1)$ by \eqref{four}.
+It follows from \eqref{orth} that for any predictor there, bounded
+by a fixed constant, and any fixed $D>1$, uniformly for
+$t\in J=[D/T,e^D/T]$,
+\begin{equation}\label{radial}
+  2t\sum_{n<T}e^{-2tn}g(n)(R-\nu*R)(n)=o_T(1).
+\end{equation}
+Indeed the factor $2pt\,\ind_{[0,T)}(n)e^{-2tn}$ as a function
+of $n/p$ has uniformly bounded variation for fixed $D$. It can
+be approximated in normalized $L^2$ to arbitrary fixed accuracy
+by a trigonometric polynomial of uniformly bounded degree and
+coefficients, by summation by parts and Parseval. Apply the
+character version of \eqref{orth} and restore the $o(1)$ error in
+$L^2$. All limits in $T$ below keep $D$ fixed.
+
+Write
+\[
+ P_t(\theta)=\sqrt{2t}\sum_{n<T} R(n)e^{-tn}\e(n\theta),\qquad
+ V_t(\theta)=\sqrt{2t}\sum_{n<T} g(n)e^{-tn}\e(n\theta).
+\]
+All circle norms and integrals use probability Haar measure.
+Equation~\eqref{radial} gives
+\begin{equation}\label{high}
+          \int_\T(1-w)P_t\overline{V_t}=o_T(1).
+\end{equation}
+Indeed $\nu$ has support of radius $o(T)$, so $e^{-tn}$ changes
+by $o_T(1)$ under its shifts on the prefix. Parseval gives the
+identity up to this error. There is no wraparound between two
+points of $[0,T)$.
+
+\subsection*{The elementary bound for arbitrary ceilings}
+For the first case take $\mathcal E$ to consist of the pairs with
+$\sqrt v-\sqrt u>1$. Take all intervals $[l,u]$ with endpoints
+in the alphabet satisfying $\sqrt u-\sqrt l\le1$, including
+singletons. They cover all subsets without an edge by taking
+the extreme points. In fact equality of the square-root gap to
+one is impossible. It would force $\sqrt l$ to be an integer
+and $l,u$ to be consecutive squares of opposite parity. Thus
+for some $\eta_K>0$ every such interval has predictor
+$\lambda=\sqrt{lu}$ satisfying
+\[
+ (r-\lambda)^2\le (1-\eta_K)r\qquad(l\le r\le u).
+\]
+This follows by checking the endpoints for the convex function
+$(r-\lambda)^2/r$.
+
+Suppose the predicted subsets in \eqref{match} cannot be extracted.
+More precisely, for a small fixed $\tau$ to be chosen, pass to
+a subsequence satisfying the discrepancy hypothesis of
+Lemma~\ref{sep}. At $t=D/T$ write $\mu_0=2t\sum_{n<T} R(n)e^{-2tn}$.
+For large $D$ we have $\mu_0\ge1/2$ from coverage below $T/2$.
+Since $P_t$ is $\sqrt{2t}$ times a square,
+\[
+      \|P_t\|_1=\sqrt{\mu_0},\qquad \|P_t\|_2=O_{K,D}(1).
+\]
+By \eqref{symbol}, Cauchy--Schwarz and \eqref{high},
+\begin{align*}
+  \|P_t-V_t\|_2^2
+   &\ge \int(1-w)|P_t|^2-o_T(1)
+    \ge \left(\int(1-w)|P_t|\right)^2-o_T(1)
+    \ge\mu_0-o_T(1).
+\end{align*}
+But the predictor in Lemma~\ref{sep}, by convexity, gives at most
+\[
+       (1-\eta_K)\mu_0+O_K(e^{-D}+D\tau)+o_T(1).
+\]
+Here $n\ge T/2$ contributes $O_K(e^{-D})+o_T(1)$ and the
+$O_K(\tau T)$ possible comparison errors inside the alphabet
+cost $O_K(D\tau)$. Choose $D$ large and then $\tau$ small
+depending only on $K$. This is a contradiction. The minimum
+discrepancy therefore tends to zero, proving the first assertion
+by rounding.
+
+\section{Keeping both the mean and its derivative}\label{sharp}
+
+For the sharper list let $\mathcal E$ be the pairs from $\cP$
+inside $\mathcal V$. Use the six intervals
+\begin{equation}\label{six}
+ [2,6],\quad[4,8],\quad[6,12],\quad[8,14],\quad[10,16],\quad[12,18].
+\end{equation}
+Two levels form an edge precisely when no interval contains both.
+As above this covers every subset without an edge. Write
+\[
+ c=2187/2000,\quad b=3/5,\qquad
+ \lambda_j=(l_j+u_j-c)/2,\quad \gamma_j=l_j u_j-\lambda_j^2
+\]
+for the endpoints $l_j,u_j$ of these intervals.
+
+\begin{lemma}[Six intervals]\label{margin}
+For any probability distribution on the six intervals, put
+$z=\E\lambda_j$, $\Gamma=\E\gamma_j$ and $V=\Var\lambda_j$.
+Uniformly for $1\le m\le20$,
+\begin{equation}\label{ineq}
+       (4m-b)\big(\Gamma+(m-z)^2\big)-bV>2/5.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $m,z$. The expression is affine in the probabilities under
+these two constraints of total mass and prescribed mean $z$.
+It is minimized at a distribution on at most two intervals, since
+a support of size at least three admits a nontrivial two-sided
+perturbation preserving both constraints. For each of the $21$
+pairs including repetition, denote the two predictors by $v,w$
+and their margins by $g,h$. The resulting polynomial is
+\[
+ (4m-b)\big(g+t(h-g)+(m-v-t(w-v))^2\big)
+             -bt(1-t)(v-w)^2,\qquad 0\le t\le1.
+\]
+For reproducibility we give the exact finite check in
+\texttt{verify\_gowers\_patterns.py}. On
+$[1,20]\times[0,1]$ interpolate in the Bernstein basis of
+bidegree $(3,2)$ at equally spaced nodes in each variable.
+Bisect the first coordinate at its midpoint by de Casteljau
+averaging and interchange the coordinates at each recursion.
+Stop when every coefficient exceeds $2/5$. There are $330$
+terminal rectangles in total, at depth at most $15$, with least
+coefficient $4127777/10240000>2/5$. The Bernstein basis is
+nonnegative and sums to one, so these checks prove \eqref{ineq}.
+\end{proof}
+
+The mean term matters. For the mixture of $[2,6]$ and $[6,12]$
+with weights $3/4,1/4$ and $m=3$, omitting $(m-z)^2$ makes the
+left side $-49951233/80000000$.
+
+\subsection*{A localized fourth moment}
+Use $\dot f=t\,df/dt$ and let $\A$ denote normalized integration
+over $J$ with measure $dt/t$. Under the geometric law
+$\Pr_t(n)=(1-e^{-2t})e^{-2tn}$ on $n\ge0$ put $\mu=\E_t R$,
+extending $R$ by zero. We have $1\le\mu\le20$ on $J$ for fixed
+large $D$ and large $T$, by the alphabet condition, the bound on
+the tail, and coverage below $T/2$. We claim
+\begin{equation}\label{W}
+ \A\int_\T (1-w)|P_t|^2
+ \ \ge\ \A\left(c\mu-\frac{b\dot\mu^2}{4\mu}\right)
+                       -O(\log D/D)-o_T(1).
+\end{equation}
+
+The input from \cite{WV}, Lemma~3.1, for a complex polynomial $Q$
+with $Q(0)=0$, $Q_t(\theta)=Q(e^{-t}\e(\theta))$ and
+$m_Q=\sqrt{2t}\int_\T|Q_t|^2$, is
+\begin{equation}\label{WV}
+ 2\int_0^\infty\int_\T |Q_t|^4\,d\theta\,dt
+       \ge\int_0^\infty(c m_Q^2-b\dot m_Q^2)\frac{dt}{t}.
+\end{equation}
+Set $H_0=\lceil T/(D e^D)\rceil$ and
+$F(Z)=\sum_{a\in A'}Z^{a+H_0}$. With
+$E=\sum_{n<T,r(n)>K}r(n)^2=o(T)$ we have
+\[
+ M(t)=2t\int_\T|F_t|^4
+ \ll \big(\min(tT,1+t)+tE\big)e^{-4tH_0}.
+\]
+In particular $\sup_t M(t)=O(1)$ and
+$\int_{(0,\infty)\setminus J} M(t)\,dt/t=O(\log D)+o_T(1)$,
+by integration below $1/T$, from $1/T$ to $D/T$, and above
+$e^D/T$. On $J$ the identity
+$m_F^2=2t\sum R(n)e^{-2t(n+2H_0)}$ gives
+\[
+ |m_F^2-\mu|+|2m_F\dot m_F-\dot\mu|\ll D^{-1}+o_T(1),
+\]
+since $tH_0\le D^{-1}+o_T(1)$ and $\mu,\dot\mu=O(1)$ there.
+For the exceptional tail use Cauchy--Schwarz and $2tE=o_T(1)$.
+
+Let $B$ be the analytic polynomial with boundary values
+$\e(L\theta)(1-w(\theta))$, where $L$ is from
+Lemma~\ref{smooth}. Then $\deg B\le2L$, $|B|\le1$ on the disk,
+and $\big||B_t|-(1-w)\big|+|\dot B_t|\ll tL=o_T(1)$ on $J$
+by Bernstein's inequality. Put $Q=BF$.
+Cauchy's integral formula in the complex disk of radius $t/2$
+about $t$ and the uniform bound on $M$ give
+$t^{1/4}(\|F_t\|_4+\|\dot F_t\|_4)\ll1$, since imaginary increments
+are angular translations. The same holds for $Q$. Thus $m_Q,\dot m_Q$
+are bounded everywhere, and on $J$ they differ from $m_F,\dot m_F$
+by $o_T(1)$ by Cauchy--Schwarz and $\int w^2=o(1)$.
+
+For $h=m_Q$, termwise differentiation of the nonnegative
+coefficient squares gives $\ddot h-2\dot h+3h/4\ge0$.
+Integrate against $h\,dt/t$ on the two exterior intervals to get
+$\int\dot h^2\,dt/t\le (3/4)\int h^2\,dt/t+O(1)$ there. Endpoints
+are bounded and $Q(0)=0$. As $c>3b/4$, the exterior contributes
+at least $-O(1)$ on the right of \eqref{WV}. Its cost on the left
+is $O(\log D)+o_T(1)$. On $J$ use
+$2t|F_t|^4=e^{-4tH_0}|P_t|^2$ and $(1-w)^4\le1-w$.
+Dividing by $\log(e^D/D)$ proves \eqref{W}.
+
+\subsection*{Contradiction for the six intervals}
+Suppose again that Lemma~\ref{sep} applies along a sequence.
+Use its predictor $g$, extending the probabilities $\pi_j(n)$
+by a fixed choice of interval past the prefix, and set
+\[
+ z=\E_t g,\qquad
+ \Gamma=\E_t\sum_j \pi_j(n)\gamma_j,\qquad
+ V=\E_t\sum_j\pi_j(n)\lambda_j^2-z^2 .
+\]
+These quantities depend on $t$ through the geometric law. Write
+$\mathcal R_D=e^{-D/2}+e^D\tau$. Convexity and the identity
+\[
+       (R-\lambda_j)^2-cR=(R-l_j)(R-u_j)-\gamma_j
+\]
+give
+\begin{equation}\label{upper}
+ \|P_t-V_t\|_2^2\le c\mu-\Gamma+O(\mathcal R_D)+o_T(1).
+\end{equation}
+Indeed the bounded part past $T/2$ has geometric weight $O(e^{-D})$,
+the comparison failures cost $O(e^D\tau)$, and the exceptional
+second moment costs $o_T(1)$. The ratio $2t/(1-e^{-2t})$ is
+$1+o_T(1)$.
+
+To retain two independent terms, use the circle functions with
+Fourier coefficients on $n\ge0$
+\[
+ b_0(n)=\sqrt{2t}\,e^{-tn},\qquad
+ b_1(n)=\sqrt{2t}\,e^{-tn}(1-2tn).
+\]
+Denote these functions by $B_0,B_1$. Their Gram matrix tends to the
+identity uniformly on $J$ by geometric summation. Also
+$\int (1-w)|B_i|^2=o_T(1)$ for $i=0,1$. Indeed on
+$\|\theta\|_\T\le C t$ we have $1-w=o_T(1)$ for fixed $C$ by
+the support of $\nu$. Off this arc the squared norms are $O(1/C)$
+by the geometric series and its derivative. Take the two limits
+in that order. Thus testing $\sqrt w(P_t-V_t)$ against
+$\sqrt w B_0,\sqrt w B_1$ yields
+\[
+ \int w|P_t-V_t|^2\ge
+       (\mu-z)^2+(\dot\mu-\dot z)^2-O(e^{-D/2})-o_T(1).
+\]
+For the second test differentiate the geometric normalization.
+Replacing $1-2tn$ by $2t/(e^{2t}-1)-2tn$ costs $o_T(1)$.
+Extending $g$ beyond $T$ costs $O((1+D)e^{-2D})$.
+On the complementary weight $1-w$, \eqref{high} permits us to
+drop the predictor square with error $o_T(1)$.
+
+Combining with \eqref{W} and \eqref{upper} gives
+\[
+ \A\left[\Gamma+(\mu-z)^2+(\dot\mu-\dot z)^2
+               -\frac{b\dot\mu^2}{4\mu}\right]
+ \le O(\log D/D+\mathcal R_D)+o_T(1).
+\]
+But $\dot z=-\Cov_t(g,2tn)$ and
+$\Var_t(2tn)=t^2/\sinh^2 t\le1$, so $\dot z^2\le V$.
+Completing a square in $\dot\mu$ bounds the bracket below by
+\[
+       \Gamma+(\mu-z)^2-\frac{bV}{4\mu-b}>\frac1{200}
+\]
+using Lemma~\ref{margin} and $\mu\le20$.
+First take $D$ sufficiently large and then $\tau$ sufficiently
+small, both absolute. This contradicts the preceding bound.
+Lemma~\ref{sep} and the rounding argument prove \eqref{match}
+for the stated list.
+
+\section{Prescribing the values}\label{progressions}
+
+Put $S=X\cup Y$ and $B=\ind_S/2$. Each of $\ind_X,\ind_Y$
+differs from $B$ by a function tending to zero in $U^3$.
+We prove that replacing individual factors by $B$ is harmless
+for the particular systems in the statements.
+
+\subsection*{Counting the forms}
+Fix $q\in\{2,3\}$ and a target $v\in\cI_q$. Append the coordinate
+$v_0=q-|v|$. For every $0\le i\le m$ and $0\le j<v_i$ use the
+class of forms indexed by $w$ with $w_i=j$. These $q$ classes
+cover all $w\ne v$, since the augmented vectors all sum to $q$.
+Assign an overlap to any eligible class. In coordinates $(x,t)$
+an annihilating direction for $i\ge1$ is $(-j,e_i)$, with
+$e_i$ a unit vector. For $i=0$ take $(q-j,-1,\ldots,-1)$.
+On the target the increments are $v_i-j\ne0$ in $G$.
+The repeated Cauchy--Schwarz bound of Section~\ref{transfer}
+therefore uses at most $q$ directions.
+
+For a word $w$ write
+\[
+ P_w(t)=\E_{x\in G}\prod_{\alpha\in\cI_q} f_{w_\alpha}(L_\alpha(x,t)),
+ \qquad P_B(t)=\E_{x\in G}\prod_{\alpha\in\cI_q}B(L_\alpha(x,t))
+\]
+where $f_u=\ind_X$, $f_v=\ind_Y$ for the chosen two levels.
+For $q=2$ we claim
+\begin{equation}\label{ms}
+              \E_{t\in G^m}|P_w(t)-P_B(t)|^2=o(1).
+\end{equation}
+Telescope one replacement at a time. In the square of each
+difference use two starts $x,y$ with common $t$. For the target
+in the first copy, the second copy is one additional class,
+annihilated by the direction changing $x$ alone. The first two
+classes still work, with the $y$ coordinate held fixed.
+This proves \eqref{ms} by the $U^3$ estimate.
+
+For $q=3$ we only use a first moment. Let $\mathcal B$ require
+$0<t_1<\cdots<t_m<T$ in the integer representatives.
+Then
+\begin{equation}\label{avg}
+       \E_t \ind_{\mathcal B}(t)(P_w(t)-P_B(t))=o(1).
+\end{equation}
+Without the restriction this follows by telescoping and the three
+classes above. To insert the restriction one may approximate its
+indicator in normalized $L^1$ by a finite sum of characters to
+arbitrary fixed accuracy, uniformly for large $T$. For example
+partition $[0,1)^m$ into fixed small boxes in the variables $t_i/p$.
+The boundary boxes have total measure bounded by a constant times
+their side length plus $O_m(1/p)$, uniformly in $T/p$.
+Approximate each remaining box by trigonometric polynomials in
+its coordinates, using continuous upper and lower cutoffs.
+A character of $t$ factors into characters of $x,x+t_1,\ldots,x+t_m$,
+which are present among the forms. Absorb the characters into
+their factors, using invariance of the target $U^3$ norm if needed.
+This proves \eqref{avg}. The tuples with any two dot products
+equal make up $O_m(1/p)$, since each collision imposes a nonzero
+linear equation. These tuples may be discarded.
+
+\subsection*{A positive lower bound for the reference count}
+For completeness, if $S\subset[0,T)$ has density at least
+$\delta_0>0$, then it contains $\gg_{\delta_0} T^2$ ordinary
+four-term progressions. Indeed by the finite form of
+Szemer\'edi's theorem \cite{Sz} take a fixed length $L_0$ such that
+density $\delta_0/16$ ensures a proper four-term progression.
+In $G$ sample $x+jd$, $0\le j<L_0$ with $x$ uniform on $G$
+and $d$ uniform on $G\setminus\{0\}$. Expected density is at least
+$\delta_0/8$, so a fixed positive proportion qualify. Each
+progression obtained can arise from at most $L_0^2$ parameter
+pairs by fixing the positions of its first two entries.
+As all four values lie in $[0,T)$, successive differences
+congruent modulo $p$ agree as ordinary integers. Reverse negative
+progressions. This proves the lower bound.
+
+In particular $\gg_{\delta_0}T$ positive $d$ give a set
+$\bigcap_{i=0}^3(S-id)$ of size $\gg_{\delta_0}T$.
+Iterate this fact $m$ times on the successive intersections.
+It produces $\gg_{m,\delta_0}T^{m+1}$ grids
+\[
+          x+\sum_{i=1}^m j_i t_i\in S
+                \qquad(0\le j_i\le3).
+\]
+Sort the increments, losing at most a factor $m!$, and remove
+collisions at cost $O_m(T^m)$. Hence
+$\E_t\ind_{\mathcal B}(t)P_B(t)\gg_{m,\delta}1$ for either $q$.
+For tuples in $\mathcal B$, the cyclic count agrees with the
+ordinary count, since $x<T$ is forced and $x+qt_m<4T<p$
+before reduction.
+
+Now for $q=2$ a positive proportion of tuples have $P_B(t)$
+bounded below, and by \eqref{ms} all but $o(p^m)$ have all the
+finitely many word counts within any prescribed positive tolerance
+of $P_B(t)$. For $q=3$ use \eqref{avg} for each word separately
+and $0\le P_w\le1$. Multiplying by $p$ gives the claimed lower
+bounds on starts. This proves Theorems~\ref{main} and~\ref{nine}.
+
+For \eqref{ten}, a sequence along which both terms vanish satisfies
+\eqref{tail} for $K=9$. The only pair is $(2,8)$, and \eqref{each}
+at $m=1$ bounds the second term below by $c_1^2$. This argument
+works for varying sets with $o(T)$ holes, so the lower bound is
+absolute by choosing a diagonal sequence if needed.
+For the rest of Corollary~\ref{twenty}, suppose no such $a_m$ exists.
+Choose bases and arbitrarily long failing prefixes with constants
+$1/j$ tending to zero, taking the prefixes so long that the
+proportion of holes is also at most $1/j$. This is possible
+because a violating basis for a fixed constant must have
+arbitrarily long failures. The varying-set proof of
+Theorem~\ref{main} applies with $K=19$, yielding a uniform
+positive lower bound for both pattern counts, a contradiction.
+The assertion about a missing word follows from $m=1$ and the
+fact that finitely many large values cannot give linear mass.
+
+\section*{Reproducibility and scope}
+The companion script checks the rational polynomial margin,
+the list of pairs, weighted box identities, and the directions
+in the counting argument on finite examples. It does not certify
+the analytic limits. The second assertion of Theorem~\ref{main}
+uses the independent degree-fourteen certificate for \eqref{WV}.
+No assertion about arbitrary lengths of progressions follows
+from the size of the sets $\cI_q$.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{Sz} E. Szemer\'edi, \href{https://www.cs.umd.edu/users/gasarch/TOPICS/vdw/szdensity.pdf}{\emph{On sets of integers containing
+no four elements in arithmetic progression}}, Acta Math. Acad.
+Sci. Hungar. 20 (1969), 89--104.
+\bibitem{WV} \emph{Weighted variance, large representation counts
+and a criterion for sixteen representations}, local research
+manuscript, Lemma~3.1,
+\texttt{Erdos28/papers/weighted\_variance/weighted\_variance.tex}.
+\end{thebibliography}
+\end{document}
+
