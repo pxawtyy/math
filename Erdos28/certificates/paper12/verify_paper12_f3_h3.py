@@ -77,6 +77,10 @@ Suites:
           R_{3,A}^{dist} on p == 7 (mod 12): 25 nonempty (mask,inc) pairs
           forming 7 cyclic orbits; includes the p = 67 cubic-subgroup
           witness row and 6 further infinite orbit families.
+  [H3-15] Exact order-5 coset scan for all primes p <= 200000: exactly
+          90 primes and 9 cyclic (mask,inc) patterns occur, with explicit
+          counts and direct witnesses; no other order-5 coset pattern
+          appears in this range.
 
 Uses only ast, math.isqrt, os, subprocess, tempfile, time, itertools, and
 sympy.isprime, plus zero-float exact C classification engines compiled with
@@ -2296,6 +2300,117 @@ int main(int argc,char**argv){
 """
 
 
+C_ORDER5_SCAN = r"""#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+
+#define PLIM 1000000
+
+static int modpow(long long a, long long e, int p){
+    long long r=1;
+    while(e){ if(e&1) r=r*a%p; a=a*a%p; e>>=1; }
+    return (int)r;
+}
+static int primroot(int p){
+    int phi=p-1, n=phi, fac[32], nf=0;
+    for(int q=2; q*q<=n; q++) if(n%q==0){ fac[nf++]=q; while(n%q==0)n/=q; }
+    if(n>1)fac[nf++]=n;
+    for(int g=2; g<p; g++){
+        int ok=1;
+        for(int i=0;i<nf;i++) if(modpow(g,phi/fac[i],p)==1){ok=0;break;}
+        if(ok)return g;
+    }
+    return -1;
+}
+
+static int cls[PLIM+1];
+static int Nmat[5][5];
+
+static void convmod(const int *A, const int *B, int *out, int mod, int fsz){
+    int d=5;
+    for(int i=0;i<=d;i++)out[i]=0;
+    out[0]=(A[0]*B[0])%mod;
+    for(int i=0;i<d;i++)out[1+i]=(A[0]*B[1+i]+A[1+i]*B[0])%mod;
+    for(int i=0;i<d;i++){
+        int ai=A[1+i]; if(!ai)continue;
+        for(int j=0;j<d;j++){
+            int bj=B[1+j]; if(!bj)continue;
+            int c=(ai*bj)%mod;
+            if(j==i) out[0]=(out[0]+c*(fsz%mod))%mod;
+            for(int k=0;k<d;k++){
+                int nk=Nmat[(i-k+d)%d][(j-k+d)%d];
+                if(nk) out[1+k]=(out[1+k]+c*nk)%mod;
+            }
+        }
+    }
+}
+static int testmask(int mask, int inc0, int fsz, int c2, int c3){
+    int A[6],f2[6],f3[6],tmp[6],f3o[6],ft2[6];
+    for(int i=0;i<=5;i++){A[i]=0;f2[i]=0;f3[i]=0;}
+    A[0]=inc0?1:0; f2[0]=inc0?1:0; f3[0]=inc0?1:0;
+    for(int i=0;i<5;i++) if((mask>>i)&1){
+        A[1+i]=1;
+        f2[1+(i+c2)%5]++;
+        f3[1+(i+c3)%5]++;
+    }
+    convmod(A,A,tmp,18,fsz);
+    convmod(tmp,A,f3o,18,fsz);
+    convmod(A,f2,ft2,18,fsz);
+    for(int i=0;i<=5;i++){
+        int num=(f3o[i]+3*ft2[i]+2*f3[i])%18;
+        if(num%6)return 0;
+        if((num/6)%3!=1)return 0;
+    }
+    return 1;
+}
+static int comb3mod3(int K){ return (int)(((long long)K*(K+1)*(K+2)/6)%3); }
+
+int main(int argc, char **argv){
+    int plim = (argc>1)?atoi(argv[1]):PLIM;
+    if(plim>PLIM) plim=PLIM;
+    unsigned char *comp = calloc((size_t)plim+1,1);
+    for(int i=2; (long long)i*i<=plim; i++) if(!comp[i])
+        for(long long j=(long long)i*i; j<=plim; j+=i) comp[j]=1;
+    long long hits=0;
+    for(int p=5; p<=plim; p++){
+        if(comp[p] || p%5!=1) continue;
+        int g=primroot(p);
+        long long v=1;
+        for(int e=0;e<p-1;e++){ cls[(int)v]=e%5; v=v*g%p; }
+        memset(Nmat,0,sizeof(Nmat));
+        for(int x=1;x<p;x++){
+            int y=1-x; if(y<0)y+=p;
+            if(y) Nmat[cls[x]][cls[y]]++;
+        }
+        int fsz=(p-1)/5;
+        long long vg=1; int e2=0,e3=0;
+        int v2=1,v3=1;
+        for(int e=0;e<p-1;e++){
+            if(v2==2%p) e2=e%5;
+            if(v3==3%p) e3=e%5;
+            v2=(int)((long long)v2*g%p);
+            v3=(int)((long long)v3*g%p);
+        }
+        for(int inc0=0;inc0<=1;inc0++){
+            for(int mask=1;mask<=30;mask++){
+                int K=inc0+fsz*__builtin_popcount((unsigned)mask);
+                if(K<=2 || K>=p-2) continue;
+                if(comb3mod3(K)!=p%3) continue;
+                if(testmask(mask,inc0,fsz,e2,e3)){
+                    printf("%d %d %d\n",p,inc0,mask);
+                    hits++;
+                }
+            }
+        }
+    }
+    fprintf(stderr,"hits=%lld\n",hits);
+    free(comp);
+    return 0;
+}
+"""
+
+
 def suite_h3_11_order6_coset_classification_1mod12():
     print("[H3-11] Certifying full order-6 coset classification for p == 1 (mod 12)...")
     orbits = [
@@ -2438,6 +2553,137 @@ def suite_h3_14_order6_distinct_7mod12():
           "mod-108 table and 7 explicit distinct-triple witnesses verified.")
 
 
+def _order5_direct_check(p, mask, inc):
+    g = _primitive_root_mod(p)
+    cls = [0] * p
+    v = 1
+    for e in range(p - 1):
+        cls[v] = e % 5
+        v = v * g % p
+    N = [[0] * 5 for _ in range(5)]
+    for x in range(1, p):
+        y = (1 - x) % p
+        if y:
+            N[cls[x]][cls[y]] += 1
+    e2 = 0
+    e3 = 0
+    v2 = 1
+    v3 = 1
+    for e in range(p - 1):
+        if v2 == 2 % p:
+            e2 = e % 5
+        if v3 == 3 % p:
+            e3 = e % 5
+        v2 = v2 * g % p
+        v3 = v3 * g % p
+    f = (p - 1) // 5
+
+    def conv(A, B):
+        out = [0] * 6
+        out[0] = (A[0] * B[0]) % 18
+        for i in range(5):
+            out[1 + i] = (A[0] * B[1 + i] + A[1 + i] * B[0]) % 18
+        for i in range(5):
+            ai = A[1 + i]
+            if not ai:
+                continue
+            for j in range(5):
+                bj = B[1 + j]
+                if not bj:
+                    continue
+                c = (ai * bj) % 18
+                if j == i:
+                    out[0] = (out[0] + c * (f % 18)) % 18
+                for k in range(5):
+                    nk = N[(i - k) % 5][(j - k) % 5] % 18
+                    if nk:
+                        out[1 + k] = (out[1 + k] + c * nk) % 18
+        return out
+
+    A = [0] * 6
+    f2 = [0] * 6
+    f3 = [0] * 6
+    A[0] = inc
+    f2[0] = inc
+    f3[0] = inc
+    for i in range(5):
+        if (mask >> i) & 1:
+            A[1 + i] = 1
+            f2[1 + (i + e2) % 5] = (f2[1 + (i + e2) % 5] + 1) % 18
+            f3[1 + (i + e3) % 5] = (f3[1 + (i + e3) % 5] + 1) % 18
+    tmp = conv(A, A)
+    f3o = conv(tmp, A)
+    ft2 = conv(A, f2)
+    for i in range(6):
+        num = (f3o[i] + 3 * ft2[i] + 2 * f3[i]) % 18
+        assert num % 6 == 0
+        assert (num // 6) % 3 == 1, (p, mask, inc, i)
+
+
+def _rot5(mask):
+    return ((mask << 1) & 31) | (mask >> 4)
+
+
+def _orbit5(mask):
+    out = []
+    cur = mask
+    while cur not in out:
+        out.append(cur)
+        cur = _rot5(cur)
+    return tuple(sorted(out))
+
+
+def suite_h3_15_order5_coset_scan():
+    print("[H3-15] Certifying the exact order-5 coset scan for p <= 200000...")
+    expected_rows = [
+        (0, (0, 1), 10, 3, 15581),
+        (0, (0, 2), 13, 5, 9391),
+        (0, (0, 1, 2), 12, 7, 8951),
+        (0, (0, 1, 3), 24, 11, 14081),
+        (0, (0, 1, 2, 3), 11, 15, 54601),
+        (1, (0,), 7, 1, 52721),
+        (1, (0, 1, 2), 5, 7, 8101),
+        (1, (0, 1, 3), 2, 11, 19441),
+        (1, (0, 1, 2, 3), 6, 15, 32801),
+    ]
+    expected_counts = {}
+    examples = []
+    for inc, iset, cnt, mask, p0 in expected_rows:
+        key = (inc, _orbit5(mask))
+        expected_counts[key] = cnt
+        assert tuple(i for i in range(5) if (mask >> i) & 1) == iset
+        examples.append((p0, mask, inc))
+    with tempfile.TemporaryDirectory() as td:
+        cpath = os.path.join(td, "order5_scan.c")
+        exe = os.path.join(td, "order5_scan.exe")
+        with open(cpath, "w", encoding="utf-8") as fh:
+            fh.write(C_ORDER5_SCAN)
+        subprocess.run(["gcc", "-O3", "-std=c99", cpath, "-o", exe], check=True)
+        res = subprocess.run([exe, "200000"], capture_output=True, text=True)
+        assert res.returncode == 0, (res.returncode, res.stderr)
+        byp = {}
+        lines = 0
+        for ln in res.stdout.splitlines():
+            p, inc, mask = (int(x) for x in ln.split())
+            lines += 1
+            byp.setdefault(p, []).append((inc, mask))
+        assert lines == 450 and len(byp) == 90
+        counts = {}
+        for p, lst in byp.items():
+            assert len(lst) == 5 and len(set(lst)) == 5
+            inc = lst[0][0]
+            orb = _orbit5(lst[0][1])
+            assert all(x[0] == inc and x[1] in orb for x in lst)
+            key = (inc, orb)
+            counts[key] = counts.get(key, 0) + 1
+        assert counts == expected_counts, (counts, expected_counts)
+        assert sum(counts.values()) == 90
+    for p, mask, inc in examples:
+        _order5_direct_check(p, mask, inc)
+    print("  PASS [H3-15]: p <= 200000 exact scan yields 90 primes and exactly "
+          "9 cyclic order-5 patterns; 9 direct witnesses verified.")
+
+
 def main():
     t0 = time.time()
     suite_ast()
@@ -2455,7 +2701,8 @@ def main():
     suite_h3_12_order6_coset_classification_7mod12()
     suite_h3_13_order6_distinct_1mod12()
     suite_h3_14_order6_distinct_7mod12()
-    print(f"\nALL [AST], [H3-1]--[H3-14] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
+    suite_h3_15_order5_coset_scan()
+    print(f"\nALL [AST], [H3-1]--[H3-15] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
 
 
 if __name__ == "__main__":

@@ -4536,10 +4536,11 @@ calculus, non-rigidity witnesses, medium-size classification, and
 complete order-$6$ cyclotomic classification of
 Proposition~\ref{prop:f3_h3_nonrigidity},
 Theorem~\ref{thm:f3_h3_K10_20_classification},
-Theorem~\ref{thm:f3_h3_order6_classification}, and
-Theorem~\ref{thm:f3_h3_order6_distinct_classification} are certified in
-\texttt{Erdos28/certificates/paper12/verify\_paper12\_f3\_h3.py}
-(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-14]}), the multivariate
+Theorem~\ref{thm:f3_h3_order6_classification},
+Theorem~\ref{thm:f3_h3_order6_distinct_classification}, and the finite
+order-$5$ scan of Proposition~\ref{prop:f3_h3_order5_scan} are certified
+in \texttt{Erdos28/certificates/paper12/verify\_paper12\_f3\_h3.py}
+(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-15]}), the multivariate
 degree-$3h$/$(3h+2)$ collapse of Theorem~\ref{thm:lasserre_3h_corner2plus}
 is independently certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_lasserre\_3h.py}
@@ -9075,6 +9076,71 @@ prime elements $\pi=a'+b'\sqrt{-3}$ have
 $a'\equiv a_0$, $b'\equiv b_0\pmod{108}$ and infinitely many rational
 prime norms $p$. The finite class-algebra table then yields infinitely
 many distinct-triple solutions in every listed row.
+\end{proof}
+
+\begin{proposition}[Certified finite order-$5$ coset scan up to $200000$]
+\label{prop:f3_h3_order5_scan}
+Let $11\le p\le200000$ be prime with $p\equiv1\pmod5$,
+$H_5:=(\mathbb F_p^\times)^5$, and for a primitive root $g$ of
+$\mathbb F_p^\times$ put $C_i:=g^iH_5$ ($i\in\Z/5\Z$). For
+$I\subseteq\Z/5\Z$ and $\varepsilon\in\{0,1\}$, set
+\[
+  A_{I,\varepsilon}:=\varepsilon\{0\}\cup\bigcup_{i\in I}C_i,
+  \qquad |A_{I,\varepsilon}|=\varepsilon+|I|\,\frac{p-1}{5}.
+\]
+Assume $I$ is nonempty and proper and $2<|A_{I,\varepsilon}|<p-2$. Then
+$R_{3,A_{I,\varepsilon}}(n)\equiv1\pmod3$ for every $n\in\mathbb F_p$ if
+and only if, up to cyclic translation of $I$, $(\varepsilon,I)$ is one
+of the nine rows of Table~\ref{tab:f3_h3_order5_scan} and $p$ belongs to
+the corresponding counted set of primes. In particular, among the
+primes in $[11,200000]$ with $p\equiv1\pmod5$, exactly $90$ primes admit
+such an order-$5$ coset solution ($450$ masks, five cyclic translates
+per prime), all falling into the following nine patterns. This finite
+classification is certified by the exact integer scan in
+\texttt{[H3-15]}.
+\end{proposition}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Certified order-$5$ coset patterns for $11\le p\le200000$,
+$p\equiv1\pmod5$. Counts are numbers of primes; each prime contributes
+the five cyclic translates of its mask. First prime in column~4.}
+\label{tab:f3_h3_order5_scan}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\varepsilon$ & $I$ (mod cyclic translation) & number of primes & first prime \\
+\midrule
+$0$ & $\{0,1\}$ & $10$ & $15581$\\
+$0$ & $\{0,2\}$ & $13$ & $9391$\\
+$0$ & $\{0,1,2\}$ & $12$ & $8951$\\
+$0$ & $\{0,1,3\}$ & $24$ & $14081$\\
+$0$ & $\{0,1,2,3\}$ & $11$ & $54601$\\
+$1$ & $\{0\}$ & $7$ & $52721$\\
+$1$ & $\{0,1,2\}$ & $5$ & $8101$\\
+$1$ & $\{0,1,3\}$ & $2$ & $19441$\\
+$1$ & $\{0,1,2,3\}$ & $6$ & $32801$\\
+\midrule
+total & & $90$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+The scan in \texttt{[H3-15]} sieves all primes $p\le200000$ with
+$p\equiv1\pmod5$. For each such prime it constructs a primitive root,
+the five cosets $C_i$, and the order-$5$ cyclotomic numbers
+$N_{ij}=\#\{x\in C_i:1-x\in C_j\}$ by direct integer counting. It then
+evaluates the class-algebra version of
+$6R_{3,A}=f_A^3+3f_Af_A(x^2)+2f_A(x^3)$ modulo $18$ for all $30$ proper
+nonempty masks, both values of $\varepsilon$, and all admissible
+$2<|A|<p-2$. The exact output is $450$ masks over $90$ primes, and
+grouping by cyclic translation gives precisely the nine rows of
+Table~\ref{tab:f3_h3_order5_scan} with the displayed multiplicities.
+The first prime of each row is additionally verified in the
+verifier by an independent direct order-$5$ class-algebra computation.
+No claim is made beyond $p=200000$; establishing the infinitude of any
+of these order-$5$ patterns remains open.
 \end{proof}
 
 \begin{theorem}[Exhaustive medium-size classification for $10\le K\le 20$ at $h=3$]
