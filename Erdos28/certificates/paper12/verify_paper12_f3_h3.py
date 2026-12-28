@@ -88,10 +88,17 @@ Suites:
           satisfying R_{3,A} == 1 mod 3 directly; together with the
           Jacobi-sum propagation modulus 18*7^2 = 882 in Q(zeta_7), these
           certify twelve infinite index-7 coset-union families.
-  [H3-17] Eight order-8 seed witnesses (covering 8 intrinsic AGL orbits,
-          one being the quartic-coset lift) satisfying R_{3,A} == 1 mod 3
-          directly; with the general propagation modulus 18*8^2 = 1152,
-          these certify eight infinite index-8 coset-union families.
+  [H3-17] Nine order-8 seed witnesses (covering all 9 non-trivial
+          AGL(1,8) orbits, one being the quartic-coset lift) satisfying
+          R_{3,A} == 1 mod 3 directly; with the general propagation
+          modulus 18*8^2 = 1152, these certify nine infinite index-8
+          coset-union families.
+  [H3-18] Complete order-8 orbit classification by exact mod-9
+          enumeration: all 432 representation tuples (x,y,a,b) mod 9,
+          both p mod 16 cases, all admissible c2 in {0,2,4,6} and all
+          c3 of the required parity are tested over all 512 masks.
+          Exactly 11 (mask,eps) AGL orbits survive: 9 non-trivial
+          orbits plus full/co-one.
 
 Uses only ast, math.isqrt, os, subprocess, tempfile, time, itertools, and
 sympy.isprime, plus zero-float exact C classification engines compiled with
@@ -2991,12 +2998,188 @@ def _order8_direct_check(p, mask, inc):
         assert (num // 6) % 3 == 1, (p, mask, inc, i)
 
 
+C_ORDER8_CLASSIFY = r"""static const int TAB8[4][8][8][6] = {
+ {
+  {{1,0,0,3,0,4},{1,2,7,4,7,2},{1,6,7,0,0,2},{1,2,2,4,7,2},{1,7,0,8,0,2},{1,2,7,4,2,2},{1,6,2,0,0,2},{1,2,2,4,2,2}},
+  {{1,2,7,4,7,2},{1,2,2,4,2,2},{1,2,0,5,0,1},{1,3,0,4,0,1},{1,2,0,5,0,1},{1,2,0,5,0,1},{1,3,0,4,0,1},{1,2,0,5,0,1}},
+  {{1,6,7,0,0,2},{1,2,0,5,0,1},{1,6,2,0,0,2},{1,3,0,4,0,1},{1,7,0,0,0,1},{1,2,0,5,0,1},{1,7,0,0,0,1},{1,3,0,4,0,1}},
+  {{1,2,2,4,7,2},{1,3,0,4,0,1},{1,3,0,4,0,1},{1,2,7,4,2,2},{1,2,0,5,0,1},{1,2,0,5,0,1},{1,2,0,5,0,1},{1,2,0,5,0,1}},
+  {{1,7,0,8,0,2},{1,2,0,5,0,1},{1,7,0,0,0,1},{1,2,0,5,0,1},{1,7,0,8,0,2},{1,2,0,5,0,1},{1,7,0,0,0,1},{1,2,0,5,0,1}},
+  {{1,2,7,4,2,2},{1,2,0,5,0,1},{1,2,0,5,0,1},{1,2,0,5,0,1},{1,2,0,5,0,1},{1,2,2,4,7,2},{1,3,0,4,0,1},{1,3,0,4,0,1}},
+  {{1,6,2,0,0,2},{1,3,0,4,0,1},{1,7,0,0,0,1},{1,2,0,5,0,1},{1,7,0,0,0,1},{1,3,0,4,0,1},{1,6,7,0,0,2},{1,2,0,5,0,1}},
+  {{1,2,2,4,2,2},{1,2,0,5,0,1},{1,3,0,4,0,1},{1,2,0,5,0,1},{1,2,0,5,0,1},{1,3,0,4,0,1},{1,2,0,5,0,1},{1,2,7,4,7,2}},
+ },
+ {
+  {{1,6,0,0,0,4},{1,2,0,4,0,2},{1,7,2,1,0,2},{1,2,0,4,0,2},{1,8,0,0,0,2},{1,2,0,4,0,2},{1,7,7,1,0,2},{1,2,0,4,0,2}},
+  {{1,2,0,4,0,2},{1,2,0,4,0,2},{1,3,0,4,0,1},{1,2,0,5,2,1},{1,2,7,5,0,1},{1,2,2,5,0,1},{1,2,0,5,7,1},{1,3,0,4,0,1}},
+  {{1,7,2,1,0,2},{1,3,0,4,0,1},{1,7,7,1,0,2},{1,2,0,5,7,1},{1,6,0,8,0,1},{1,3,0,4,0,1},{1,6,0,8,0,1},{1,2,0,5,2,1}},
+  {{1,2,0,4,0,2},{1,2,0,5,2,1},{1,2,0,5,7,1},{1,2,0,4,0,2},{1,2,2,5,0,1},{1,3,0,4,0,1},{1,3,0,4,0,1},{1,2,7,5,0,1}},
+  {{1,8,0,0,0,2},{1,2,7,5,0,1},{1,6,0,8,0,1},{1,2,2,5,0,1},{1,8,0,0,0,2},{1,2,7,5,0,1},{1,6,0,8,0,1},{1,2,2,5,0,1}},
+  {{1,2,0,4,0,2},{1,2,2,5,0,1},{1,3,0,4,0,1},{1,3,0,4,0,1},{1,2,7,5,0,1},{1,2,0,4,0,2},{1,2,0,5,2,1},{1,2,0,5,7,1}},
+  {{1,7,7,1,0,2},{1,2,0,5,7,1},{1,6,0,8,0,1},{1,3,0,4,0,1},{1,6,0,8,0,1},{1,2,0,5,2,1},{1,7,2,1,0,2},{1,3,0,4,0,1}},
+  {{1,2,0,4,0,2},{1,3,0,4,0,1},{1,2,0,5,2,1},{1,2,7,5,0,1},{1,2,2,5,0,1},{1,2,0,5,7,1},{1,3,0,4,0,1},{1,2,0,4,0,2}},
+ },
+ {
+  {{1,7,0,0,0,3},{1,2,0,4,0,2},{1,7,0,1,0,2},{1,2,0,4,0,2},{1,7,0,0,0,3},{1,2,0,4,0,2},{1,7,0,1,0,2},{1,2,0,4,0,2}},
+  {{1,2,0,4,0,2},{1,2,2,5,0,1},{1,3,0,4,2,1},{1,3,0,4,7,1},{1,2,7,5,0,1},{1,2,0,4,0,2},{1,2,0,5,0,1},{1,2,0,5,0,1}},
+  {{1,7,0,1,0,2},{1,3,0,4,2,1},{1,6,7,8,0,1},{1,2,0,5,0,1},{1,6,2,8,0,1},{1,3,0,4,7,1},{1,7,0,1,0,2},{1,2,0,5,0,1}},
+  {{1,2,0,4,0,2},{1,3,0,4,7,1},{1,2,0,5,0,1},{1,2,7,5,0,1},{1,2,2,5,0,1},{1,2,0,5,0,1},{1,3,0,4,2,1},{1,2,0,4,0,2}},
+  {{1,7,0,0,0,3},{1,2,7,5,0,1},{1,6,2,8,0,1},{1,2,2,5,0,1},{1,0,0,0,0,1},{1,2,7,5,0,1},{1,6,7,8,0,1},{1,2,2,5,0,1}},
+  {{1,2,0,4,0,2},{1,2,0,4,0,2},{1,3,0,4,7,1},{1,2,0,5,0,1},{1,2,7,5,0,1},{1,2,2,5,0,1},{1,2,0,5,0,1},{1,3,0,4,2,1}},
+  {{1,7,0,1,0,2},{1,2,0,5,0,1},{1,7,0,1,0,2},{1,3,0,4,2,1},{1,6,7,8,0,1},{1,2,0,5,0,1},{1,6,2,8,0,1},{1,3,0,4,7,1}},
+  {{1,2,0,4,0,2},{1,2,0,5,0,1},{1,2,0,5,0,1},{1,2,0,4,0,2},{1,2,2,5,0,1},{1,3,0,4,2,1},{1,3,0,4,7,1},{1,2,7,5,0,1}},
+ },
+ {
+  {{1,8,0,1,0,3},{1,2,7,4,0,2},{1,6,0,0,0,2},{1,2,2,4,0,2},{1,8,0,1,0,3},{1,2,7,4,0,2},{1,6,0,0,0,2},{1,2,2,4,0,2}},
+  {{1,2,7,4,0,2},{1,2,0,5,7,1},{1,2,0,5,0,1},{1,2,0,5,0,1},{1,2,0,5,2,1},{1,2,2,4,0,2},{1,3,0,4,0,1},{1,3,0,4,0,1}},
+  {{1,6,0,0,0,2},{1,2,0,5,0,1},{1,7,2,0,0,1},{1,3,0,4,0,1},{1,7,7,0,0,1},{1,2,0,5,0,1},{1,6,0,0,0,2},{1,3,0,4,0,1}},
+  {{1,2,2,4,0,2},{1,2,0,5,0,1},{1,3,0,4,0,1},{1,2,0,5,7,1},{1,2,0,5,2,1},{1,3,0,4,0,1},{1,2,0,5,0,1},{1,2,7,4,0,2}},
+  {{1,8,0,1,0,3},{1,2,0,5,2,1},{1,7,7,0,0,1},{1,2,0,5,2,1},{1,6,0,6,0,1},{1,2,0,5,7,1},{1,7,2,0,0,1},{1,2,0,5,7,1}},
+  {{1,2,7,4,0,2},{1,2,2,4,0,2},{1,2,0,5,0,1},{1,3,0,4,0,1},{1,2,0,5,7,1},{1,2,0,5,2,1},{1,3,0,4,0,1},{1,2,0,5,0,1}},
+  {{1,6,0,0,0,2},{1,3,0,4,0,1},{1,6,0,0,0,2},{1,2,0,5,0,1},{1,7,2,0,0,1},{1,3,0,4,0,1},{1,7,7,0,0,1},{1,2,0,5,0,1}},
+  {{1,2,2,4,0,2},{1,3,0,4,0,1},{1,3,0,4,0,1},{1,2,7,4,0,2},{1,2,0,5,7,1},{1,2,0,5,0,1},{1,2,0,5,0,1},{1,2,0,5,2,1}},
+ },
+};
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static int orbit_id[256], orbit_rep[256];
+static int norb = 0;
+
+static void build_orbits() {
+    memset(orbit_id, -1, sizeof(orbit_id));
+    for (int m = 0; m < 256; m++) {
+        if (orbit_id[m] >= 0) continue;
+        int pts[8], np = 0;
+        for (int i = 0; i < 8; i++) if ((m >> i) & 1) pts[np++] = i;
+        int oid = norb++;
+        int rep = 255;
+        for (int s = 1; s < 8; s += 2) for (int t = 0; t < 8; t++) {
+            int nm = 0;
+            for (int k = 0; k < np; k++) nm |= 1 << ((s * pts[k] + t) % 8);
+            if (nm < rep) rep = nm;
+            orbit_id[nm] = oid;
+        }
+        orbit_rep[oid] = rep;
+    }
+}
+
+static void conv_d8(const int A[9], const int B[9], int out[9],
+                    int N[8][8], int f9, int nu) {
+    out[0] = (A[0] * B[0]) % 9;
+    for (int i = 0; i < 8; i++)
+        out[1 + i] = (A[0] * B[1 + i] + A[1 + i] * B[0]) % 9;
+    for (int i = 0; i < 8; i++) {
+        int ai = A[1 + i];
+        if (!ai) continue;
+        for (int j = 0; j < 8; j++) {
+            int bj = B[1 + j];
+            if (!bj) continue;
+            int c = (ai * bj) % 9;
+            if (j == (i + nu) % 8) out[0] = (out[0] + c * f9) % 9;
+            for (int k = 0; k < 8; k++) {
+                int nk = N[(i - k + 8) % 8][(j - k + 8) % 8];
+                if (nk) out[1 + k] = (out[1 + k] + c * nk) % 9;
+            }
+        }
+    }
+}
+
+static int test_mask(int mask, int inc0, int N[8][8], int f9, int nu,
+                     int c2, int c3) {
+    int A[9], f2[9], f3[9], tmp[9], f3o[9], ft2[9];
+    for (int i = 0; i < 9; i++) { A[i] = 0; f2[i] = 0; f3[i] = 0; }
+    A[0] = inc0; f2[0] = inc0; f3[0] = inc0;
+    for (int i = 0; i < 8; i++) if ((mask >> i) & 1) {
+        A[1 + i] = 1;
+        f2[1 + ((i + c2) % 8)]++;
+        f3[1 + ((i + c3) % 8)]++;
+    }
+    conv_d8(A, A, tmp, N, f9, nu);
+    conv_d8(tmp, A, f3o, N, f9, nu);
+    conv_d8(A, f2, ft2, N, f9, nu);
+    for (int i = 0; i < 9; i++) {
+        int num = (f3o[i] + 3 * ft2[i] + 2 * f3[i]) % 9;
+        if (num != 6) return 0;
+    }
+    return 1;
+}
+
+int main() {
+    build_orbits();
+    /* feasible[orbit][inc] for generic actual-consistent enumeration */
+    int feasible[24][2] = {{0}};
+    long long tuples = 0, cases = 0;
+    for (int x = 0; x < 9; x++) for (int y = 0; y < 9; y++) {
+        int p = (x * x + 4 * y * y) % 9;
+        if (p % 3 == 0) continue;
+        for (int a = 0; a < 9; a++) for (int b = 0; b < 9; b++) {
+            if ((a * a + 2 * b * b) % 9 != p) continue;
+            tuples++;
+            int c3start = (p % 3 == 1) ? 0 : 1;
+            int f9 = ((p - 1 + 9) % 9) * 8 % 9;
+            for (int kase = 0; kase < 2; kase++) {
+                int nu = (kase == 0) ? 0 : 4;
+                for (int c2 = 0; c2 < 8; c2 += 2) {
+                    int qnot = (c2 % 4 != 0);
+                    int tab = kase * 2 + qnot;
+                    int N[8][8];
+                    for (int i = 0; i < 8; i++) for (int j = 0; j < 8; j++) {
+                        const int *co = TAB8[tab][i][j];
+                        int num = co[0]*p + co[1]*x + co[2]*y
+                                + co[3]*a + co[4]*b + co[5];
+                        num %= 9; if (num < 0) num += 9;
+                        N[i][j] = num;
+                    }
+                    cases++;
+                    for (int inc0 = 0; inc0 <= 1; inc0++) {
+                        for (int mask = 0; mask < 256; mask++) {
+                            int oid = orbit_id[mask];
+                            if (feasible[oid][inc0]) continue;
+                            int ok = 0;
+                            for (int c3 = c3start; c3 < 8 && !ok; c3 += 2) {
+                                if (test_mask(mask, inc0, N, f9, nu, c2, c3)) ok = 1;
+                            }
+                            if (ok) feasible[oid][inc0] = 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    printf("tuples=%lld case-tests=%lld orbits=%d\n", tuples, cases, norb);
+    int nf = 0;
+    for (int oid = 0; oid < norb; oid++) for (int inc = 0; inc <= 1; inc++) {
+        if (!feasible[oid][inc]) continue;
+        int rep = orbit_rep[oid];
+        nf++;
+        printf("FEASIBLE inc=%d orb_rep=%3d bits=", inc, rep);
+        for (int i = 0; i < 8; i++) if ((rep >> i) & 1) printf("%d", i);
+        printf(" k=%d opsz=", __builtin_popcount((unsigned)rep));
+        int sz = 0;
+        for (int s = 1; s < 8; s += 2) for (int t = 0; t < 8; t++) {
+            int nm = 0, pts[8], np = 0;
+            for (int i = 0; i < 8; i++) if ((rep >> i) & 1) pts[np++] = i;
+            for (int q = 0; q < np; q++) nm |= 1 << ((s * pts[q] + t) % 8);
+            if (orbit_rep[orbit_id[nm]] == rep) sz++;
+        }
+        printf("%d\n", sz);
+    }
+    printf("total feasible (orbit,inc) = %d\n", nf);
+    return 0;
+}
+"""
+
+
 def suite_h3_17_order8_infinite_seeds():
-    print("[H3-17] Certifying the eight order-8 seed witnesses and modulus 1152...")
+    print("[H3-17] Certifying the nine order-8 seed witnesses and modulus 1152...")
     assert 18 * 8 * 8 == 1152
     rows = [
         (0, 13, 60737),
         (0, 47, 74353),
+        (1, 7, 603217),
         (1, 11, 135841),
         (1, 19, 47857),
         (1, 21, 35521),
@@ -3006,9 +3189,43 @@ def suite_h3_17_order8_infinite_seeds():
     ]
     for inc, mask, p in rows:
         assert mask.bit_count() in range(1, 8)
+        assert p % 8 == 1
         _order8_direct_check(p, mask, inc)
-    print("  PASS [H3-17]: 8 order-8 seeds verified directly; Jacobi-sum "
+    print("  PASS [H3-17]: 9 order-8 seeds verified directly; Jacobi-sum "
           "propagation modulus 18*8^2 = 1152 certified.")
+
+
+def suite_h3_18_order8_complete_classification():
+    print("[H3-18] Certifying the complete order-8 AGL(1,8)-orbit classification...")
+    expected = {
+        (1, 7), (0, 11), (1, 11), (1, 19), (1, 21),
+        (0, 47), (1, 87), (1, 119), (1, 127),
+        (0, 255), (1, 255),
+    }
+    with tempfile.TemporaryDirectory() as td:
+        cpath = os.path.join(td, "order8_classify.c")
+        exe = os.path.join(td, "order8_classify.exe")
+        with open(cpath, "w", encoding="utf-8") as fh:
+            fh.write(C_ORDER8_CLASSIFY)
+        subprocess.run(["gcc", "-O3", "-std=c99", cpath, "-o", exe], check=True)
+        res = subprocess.run([exe], capture_output=True, text=True)
+        assert res.returncode == 0, (res.returncode, res.stderr)
+        lines = res.stdout.splitlines()
+        assert lines, res.stdout
+        head = lines[0].split()
+        assert "tuples=432" in head and "case-tests=3456" in head
+        assert "orbits=24" in head
+        feasible = set()
+        for ln in lines:
+            if ln.startswith("FEASIBLE "):
+                parts = ln.split()
+                inc = int(parts[1].split("=")[1])
+                rep = int(ln.split("orb_rep=")[1].split()[0])
+                feasible.add((inc, rep))
+        assert feasible == expected, (feasible, expected)
+    print("  PASS [H3-18]: 432 representation tuples mod 9 and 3456 case "
+          "matrices exhaust all 512 masks; only the 9 non-trivial orbits "
+          "plus full/co-one survive.")
 
 
 def main():
@@ -3031,7 +3248,8 @@ def main():
     suite_h3_15_order5_coset_scan()
     suite_h3_16_order7_infinite_seeds()
     suite_h3_17_order8_infinite_seeds()
-    print(f"\nALL [AST], [H3-1]--[H3-17] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
+    suite_h3_18_order8_complete_classification()
+    print(f"\nALL [AST], [H3-1]--[H3-18] CERTIFIED PASS (ZERO float64) in {time.time() - t0:.2f}s")
 
 
 if __name__ == "__main__":

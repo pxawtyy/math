@@ -169,8 +169,8 @@ coset-union families, including pure and zero-augmented cubic
 subgroups), a complete order-$5$ classification by intrinsic type
 (including the infinite families via Jacobi-sum Hecke characters),
 twelve infinite order-$7$ coset-union families via ray classes in
-$\mathbb Q(\zeta_7)$, and eight infinite order-$8$ coset-union families
-via the general Jacobi-sum propagation lemma, showing that the $h = 2$
+$\mathbb Q(\zeta_7)$, and a complete order-$8$ orbit classification with nine infinite coset-union
+families via the general Jacobi-sum propagation lemma, showing that the $h = 2$
 rigidity does not extend to $h = 3$.
 Finally, we prove an exact phase-sensitive collision decomposition with a sharp
 atomic phase-locking defect floor
@@ -250,7 +250,9 @@ budget, $S_4$-graph edge floor $E(S_4, S_4)/E(S_4, G) \ge \frac{2}{3} - O_h(K^{-
 under $r_{A-A} \le 9$, three-level $2$-swap decomposition
 $2h(h-1) + 8h + 4 = 2(h+1)(h+2)$, and the formal $S_{h-1}$ moment barrier
 showing that the first divergence between $\{1,4\}$ and size-biased
-$\mathrm{Pois}(2)$ occurs at $\mathbb{E}_{S_{h-1}}[Y^3] = 5$ vs.\ $9$).
+$\mathrm{Pois}(2)$ occurs at $\mathbb{E}_{S_{h-1}}[Y^3] = 5$ vs.\ $9$). Finally, a universal rank-$d$ atomic deletion profile theorem shows that all aggregate pointwise deletion moments $\sum_{|S|=d}D_S(n)^q$ on exact $\{1,4\}$ sumsets are determined solely by $R_{h,A}^{\mathrm{dist}}(n)$ (coefficient formula for $U_{d,q}$), so any atomic closure must couple distinct frequencies; a companion cross-shift identity isolates the containing-deletion correlation and bounds it below by the ordered difference multiplicity $r_{A-A}^{\mathrm{ord}}(d)$ and above by the universal deletion profile; its rank-$d$ generalization yields the explicit family of inequalities
+$A_d\sum_nS(n)S(n+g)+\binom{K-2}{h-1}\binom{h-1}{d}r_{A-A}^{\mathrm{ord}}(g)
+\le\sum_nU_{d,2}(K,h,S(n))$ for all $1\le d<h$ and $g\ne0$. A sporadic finite-group classification shows that, for exact multiset triples with $|A|\le8$, the only solutions are four small orbits in $\Z/4\Z$, $\Z/5\Z$, $(\Z/2\Z)^3$, and $\Z/2\Z\times\Z/10\Z$; in particular $K=6,7,8$ are impossible.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A05, 43A25}
@@ -4548,9 +4550,10 @@ families of Theorem~\ref{thm:f3_h3_order5_infinite}, and the order-$7$
 propagation lemma and families of
 Lemma~\ref{lem:f3_h3_jacobi_propagation},
 Theorem~\ref{thm:f3_h3_order7_infinite}, and
+the order-$8$ classification and propagation of
 Theorem~\ref{thm:f3_h3_order8_infinite} are certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_f3\_h3.py}
-(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-17]}), the multivariate
+(\texttt{[AST]}, \texttt{[H3-1]}--\texttt{[H3-18]}), the multivariate
 degree-$3h$/$(3h+2)$ collapse of Theorem~\ref{thm:lasserre_3h_corner2plus}
 is independently certified in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_lasserre\_3h.py}
@@ -9439,25 +9442,45 @@ non-co-small (and the class-algebra check in \texttt{[H3-16]} verifies
 all twelve seeds directly).\par
 \end{proof}
 
-\begin{theorem}[Eight infinite order-$8$ coset-union families at $h=3$]
+\begin{theorem}[Complete order-$8$ orbit classification and nine infinite families at $h=3$]
 \label{thm:f3_h3_order8_infinite}
 Let $p\equiv1\pmod8$ be prime, $H_8:=(\mathbb F_p^\times)^8$, and for a
-primitive root $g$ let $C_i:=g^iH_8$ ($i\in\Z/8\Z$). For each of the
-eight rows of Table~\ref{tab:f3_h3_order8_seeds}, there exist infinitely
-many primes $p\equiv1\pmod8$ and primitive roots $g$ such that
-$A_{I,\varepsilon}:=\varepsilon\{0\}\cup\bigcup_{i\in I}C_i$ satisfies
-$R_{3,A_{I,\varepsilon}}(n)\equiv1\pmod3$ for every $n\in\mathbb F_p$.
-More precisely, each seed prime $p_0$ and mask $I$ propagates through
-the ray class modulo $18\cdot8^2=1152$ of the associated prime ideal in
-$\mathbb Q(\zeta_8)$, and all eight families are genuinely non-co-small.
+primitive root $g$ let $C_i:=g^iH_8$ ($i\in\Z/8\Z$). For
+$I\subseteq\Z/8\Z$ and $\varepsilon\in\{0,1\}$, put
+$A_{I,\varepsilon}:=\varepsilon\{0\}\cup\bigcup_{i\in I}C_i$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+  \item If $R_{3,A_{I,\varepsilon}}(n)\equiv1\pmod3$ for every
+    $n\in\mathbb F_p$, then either
+    \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+      \item $I=\Z/8\Z$, $\varepsilon=1$ (the full set) and
+        $p\equiv1\pmod{18}$;
+      \item $I=\Z/8\Z$, $\varepsilon=0$ (the co-one set) and
+        $p\equiv13\pmod{18}$;
+      \item $(\varepsilon,I)$ belongs, modulo the action of
+        $\mathrm{AGL}(1,8)$ on $\Z/8\Z$ by $i\mapsto ai+b$
+        ($a\in(\Z/8\Z)^\times$, $b\in\Z/8\Z$), to one of the nine
+        rows of Table~\ref{tab:f3_h3_order8_seeds}.
+    \end{enumerate}
+  \item Conversely, each of the nine rows of
+    Table~\ref{tab:f3_h3_order8_seeds} is realized for infinitely many
+    primes $p\equiv1\pmod8$ and primitive roots $g$. More precisely,
+    each seed prime $p_0$ and mask $I$ in that table propagates through
+    the ray class modulo $18\cdot8^2=1152$ of the associated prime ideal
+    in $\mathbb Q(\zeta_8)$.
+\end{enumerate}
+In particular, the nine rows yield nine genuinely non-co-small infinite
+order-$8$ coset-union families; the row
+$I=\{0,1,2,4,5,6\}$ is the quartic-coset complement lifted to the
+order-$8$ subgroup, while the other eight are new order-$8$ families.
 \end{theorem}
 
 \begin{table}[h]
 \centering
 \small
-\caption{Seed witnesses for the eight order-$8$ intrinsic coset orbits.
-The row $I=\{0,1,2,4,5,6\}$ is the quartic-coset complement lifted to
-the order-$8$ subgroup; the other seven rows are new order-$8$ families.}
+\caption{Seed witnesses for all nine non-trivial
+$\mathrm{AGL}(1,8)$-orbits of order-$8$ coset solutions. Every row
+propagates to infinitely many primes in the same ray class modulo
+$1152$ in $\mathbb Q(\zeta_8)$.}
 \label{tab:f3_h3_order8_seeds}
 \begin{tabular}{@{}cccl@{}}
 \toprule
@@ -9465,9 +9488,10 @@ $\varepsilon$ & $I$ & seed prime $p_0$ & type note \\
 \midrule
 $0$ & $\{0,2,3\}$ & $60737$ & $k=3$\\
 $0$ & $\{0,1,2,3,5\}$ & $74353$ & $k=5$\\
+$1$ & $\{0,1,2\}$ & $603217$ & $k=3$ (new orbit)\\
 $1$ & $\{0,1,3\}$ & $135841$ & $k=3$\\
-$1$ & $\{0,1,4\}$ & $47857$ & $k=3$ (second orbit)\\
-$1$ & $\{0,2,4\}$ & $35521$ & $k=3$ (third orbit)\\
+$1$ & $\{0,1,4\}$ & $47857$ & $k=3$\\
+$1$ & $\{0,2,4\}$ & $35521$ & $k=3$\\
 $1$ & $\{0,1,2,4,6\}$ & $19009$ & $k=5$\\
 $1$ & $\{0,1,2,4,5,6\}$ & $2297$ & $k=6$ (quartic lift)\\
 $1$ & $\{0,1,2,3,4,5,6\}$ & $68993$ & $k=7$\\
@@ -9476,18 +9500,78 @@ $1$ & $\{0,1,2,3,4,5,6\}$ & $68993$ & $k=7$\\
 \end{table}
 
 \begin{proof}
-Each row of Table~\ref{tab:f3_h3_order8_seeds} gives a prime
-$p_0\equiv1\pmod8$ and a directly verified mask $I$ for which
-$R_{3,A_{I,\varepsilon}}\equiv1\pmod3$. Choose the prime ideal
+The full and co-one congruences in \textup{(i)(a)--(b)} are the
+standard evaluations of $R_{3,\mathbb F_p}$ and
+$R_{3,\mathbb F_p\setminus\{0\}}$; in particular, for
+$p\equiv1\pmod8$ they occur only for $p\equiv1$ and $13\pmod{18}$,
+respectively.
+
+For the remaining masks we use Lehmer's explicit order-$8$
+cyclotomic numbers \cite{Lehmer1955}. For $p\equiv1\pmod8$, write
+\[
+  p=x^2+4y^2=a^2+2b^2,\qquad x\equiv a\equiv1\pmod4.
+\]
+Lehmer's tables split into Case I ($p\equiv1\pmod{16}$) and Case II
+($p\equiv9\pmod{16}$), and each split further according to whether $2$
+is a quartic residue modulo $p$. In every branch each cyclotomic
+number $N_{ij}=\#\{t\in C_i:1-t\in C_j\}$ is of the form
+\[
+  N_{ij}=\frac{\alpha p+\beta x+\gamma y+\delta a+\eta b+\zeta}{64}
+\]
+with fixed integer coefficients $\alpha,\beta,\gamma,\delta,\eta,\zeta$;
+the tables are reproduced in \texttt{[H3-18]} and were checked directly
+against the actual cyclotomic matrices for primes $p<3000$.
+
+Fix a primitive root $g$ and write $2\in C_{c_2}$, $3\in C_{c_3}$,
+$-1\in C_\nu$. Since $p\equiv1\pmod8$, one has $c_2\in\{0,2,4,6\}$;
+moreover $2$ is a quartic residue precisely when $c_2\equiv0\pmod4$.
+Also $c_3$ is even when $p\equiv1\pmod3$ and odd when
+$p\equiv2\pmod3$, while $\nu=0$ in Case I ($p\equiv1\pmod{16}$) and
+$\nu=4$ in Case II ($p\equiv9\pmod{16}$). Finally, the row sums of
+$(N_{ij})$ give $f=(p-1)/8$ modulo $9$ from $p\bmod9$, since
+$8^{-1}\equiv8\pmod9$ and $64\equiv1\pmod9$.
+
+Consequently, modulo $9$, all $N_{ij}$ and the class-algebra outcome
+depend only on the following finite data: the Case I/II branch, the
+residue class of $(x,y,a,b)\bmod9$ satisfying
+\[
+  x^2+4y^2\equiv a^2+2b^2\equiv p\not\equiv0\pmod3,
+\]
+the choice of $c_2\in\{0,2,4,6\}$ (which determines the quartic
+branch), and the choice of $c_3$ of the required parity. There are
+exactly $432$ representation tuples $(x,y,a,b)\bmod9$; together with
+the two Case branches and four values of $c_2$ this gives $3456$
+cyclotomic matrices modulo $9$.
+
+For each of these $3456$ matrices and each of the $2^9=512$ masks
+$(I,\varepsilon)$ we evaluate the class-algebra version modulo $9$ of
+\[
+  6R_{3,A}=f_A^3+3f_Af_A(x^2)+2f_A(x^3),
+\]
+testing the exact condition $6R_{3,A}\equiv6\pmod9$ in all $9$ classes
+(the identity class and the eight cosets). The exact integer
+enumeration leaves only $11$ pairs $(\varepsilon,I)$ up to the
+$\mathrm{AGL}(1,8)$-action: the full/co-one pairs
+$(\varepsilon,I)=(1,\Z/8\Z),(0,\Z/8\Z)$ and precisely the nine
+non-trivial orbits of Table~\ref{tab:f3_h3_order8_seeds}. Since every
+actual prime $p\equiv1\pmod8$ gives one of the enumerated data, this
+proves part~\textup{(i)}.
+
+For part~\textup{(ii)}, each row of
+Table~\ref{tab:f3_h3_order8_seeds} gives a prime $p_0\equiv1\pmod8$ and
+a mask $I$ for which
+$R_{3,A_{I,\varepsilon}}\equiv1\pmod3$ holds identically; the direct
+checks are certified in \texttt{[H3-17]}. Choose the prime ideal
 $\mathfrak p_0$ of $\mathcal O_{\mathbb Q(\zeta_8)}$ above $p_0$
 normalized so that $\chi_{\mathfrak p_0}(g_0)=\zeta_8$. By
 Lemma~\ref{lem:f3_h3_jacobi_propagation} with $m=8$ and
 $M=18\cdot8^2=1152$, every degree-one prime ideal $\mathfrak p$ in the
 ray class of $\mathfrak p_0$ modulo $1152\mathcal O_{\mathbb Q(\zeta_8)}$
-(and there are infinitely many by Chebotarev) yields a rational prime
+(there are infinitely many by Chebotarev) gives a rational prime
 $p=N\mathfrak p$ and a normalized primitive root for which the same
-mask $I$ satisfies the congruence. The class-algebra checks for all
-eight seeds are certified in \texttt{[H3-17]}.
+mask $I$ satisfies the congruence. The exact mod-$9$ enumeration and
+the nine seed checks are certified in \texttt{[H3-17]} and
+\texttt{[H3-18]}.
 \end{proof}
 
 \begin{theorem}[Exhaustive medium-size classification for $10\le K\le 20$ at $h=3$]
@@ -11037,6 +11121,384 @@ for repetition-free $n \in S_j$, $(4 - j)^2 j(j-1) h^2$ equals $8h^2$ ($j=2$)
 and $6h^2$ ($j=3$), yielding $(8p_2 + 6p_3)h^2 - O_h(K^{-1})$.
 \end{proof}
 
+\begin{proposition}[Universal Rank-$d$ Atomic Deletion Profile Barrier on $\{1,4\}$ Sumsets]
+\label{prop:p12_deletion_profile_universality}
+Let $G$ be a finite abelian group, $A \subseteq G$ with $|A|=K$, $h\ge2$,
+and suppose that $R_{h,A}^{\mathrm{dist}}(n)\in\{1,4\}$ for every $n\in G$
+and $R_{h-1,A}^{\mathrm{dist}}(m)\le1$ for every $m\in G$. Then at every
+$n\in G$ with $r:=R_{h,A}^{\mathrm{dist}}(n)\in\{1,4\}$, the $r$ subsets of
+$A$ representing $n$ are pairwise disjoint $h$-subsets. For
+$S\in\binom{A}{d}$ put $D_S(n):=R_{h,A\setminus S}^{\mathrm{dist}}(n)$.
+For all integers $0\le d\le K$ and $q\ge0$,
+\begin{equation}\label{eq:p12_deletion_profile}
+  \sum_{S\in\binom{A}{d}} D_S(n)^q
+  \;=\;
+  [y^d]\,(1+y)^{K-rh}
+  \sum_{t=0}^{r}\binom{r}{t}(r-t)^q\bigl((1+y)^h-1\bigr)^t
+  \;=:\;U_{d,q}(K,h,r),
+\end{equation}
+with the convention $0^0=1$. Consequently, writing
+$N_4:=|\{n\in G:R_{h,A}^{\mathrm{dist}}(n)=4\}|$ and $N_1:=|G|-N_4$,
+\begin{equation}\label{eq:p12_deletion_profile_global}
+  \sum_{n\in G}\sum_{S\in\binom{A}{d}} D_S(n)^q
+  \;=\;N_1\,U_{d,q}(K,h,1)+N_4\,U_{d,q}(K,h,4),
+\end{equation}
+which depends only on $(K,|G|,h,d,q)$ (since
+$\binom{K}{h}=N_1+4N_4$ determines $N_1,N_4$), and not on the additive
+geometry of $A$ nor on the internal arrangement of the representation
+blocks. In particular:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item $d=1,q=1$ recovers
+    $\sum_{a\in A}D_{\{a\}}(n)=(K-h)r$ and, summed over $G$,
+    $\sum_{a\in A,n}D_{\{a\}}(n)=(K-h)\sum_n R_{h,A}^{\mathrm{dist}}(n)$;
+  \item $d=1,q=2$ gives the exact pointwise deletion-$L^2$ identity
+    \[
+      \sum_{a\in A}D_{\{a\}}(n)^2
+      \;=\;(K-2h)r^2+hr,
+    \]
+    and after summing,
+    $\sum_{a\in A}\|D_{\{a\}}\|_2^2
+       =(K-2h)\sum_n\bigl(R_{h,A}^{\mathrm{dist}}(n)\bigr)^2
+        +h\sum_n R_{h,A}^{\mathrm{dist}}(n)$;
+  \item for every rank $d$ and every moment order $q$, the entire aggregate
+    profile (as a function of $n$ summed over all $S\in\binom{A}{d}$) is
+    universally determined by the pointwise values $R_{h,A}^{\mathrm{dist}}(n)\in\{1,4\}$.
+\end{enumerate}
+Thus no invariant formed solely from the pointwise rank-$d$ atomic deletion
+counts $D_S(n)$ at a fixed sum $n$---and their aggregate moments over all
+$d$-subsets $S$---can by itself refute a hypothetical exact $\{1,4\}$
+sumset. Any closure of Regime~II through the atomic route must couple
+deletion data at \emph{distinct} frequencies/sums $n$ (i.e.\ genuinely use
+the additive group structure and shifts), as in the $1$-swap identities
+below. The coefficient formula and the explicit low-rank instances are
+certified in exact integer arithmetic in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_deletion\_profile.py}
+(\texttt{[AST]}, \texttt{[DP1]}--\texttt{[DP2]}).
+\end{proposition}
+
+\begin{proof}
+If two distinct $h$-subsets representing the same $n$ shared an atom $a$,
+deleting $a$ would give two distinct $(h-1)$-subsets summing to $n-a$,
+contradicting $R_{h-1,A}^{\mathrm{dist}}(n-a)\le1$. Hence the $r$ blocks
+are disjoint and their union has size $rh$. For a fixed $d$-subset
+$S\subseteq A$, the count $D_S(n)=R_{h,A\setminus S}^{\mathrm{dist}}(n)$
+equals $r-t(S)$, where $t(S)$ is the number of representing blocks met by
+$S$. Choosing exactly $t$ of the $r$ blocks is done in $\binom{r}{t}$ ways;
+from each chosen block one selects a nonempty subset, with generating
+function $(1+y)^h-1$, while from the $K-rh$ atoms outside the union one
+selects an arbitrary subset with generating function $(1+y)^{K-rh}$.
+Extracting the coefficient of $y^d$ and weighting by $(r-t)^q$ yields
+\eqref{eq:p12_deletion_profile}. Summing over the $N_1$ points with $r=1$
+and the $N_4$ points with $r=4$ gives
+\eqref{eq:p12_deletion_profile_global}; the count
+$\binom{K}{h}=N_1+4N_4$ fixes $N_1,N_4$ from $K,|G|$. The specializations
+$d=1$, $q=1,2$ follow by direct expansion of the coefficient. For example,
+for $q=2$ and $r$ disjoint blocks one has
+$U_{d=1,2}(K,h,r)=(K-rh)r^2+rh(r-1)^2=(K-2h)r^2+hr$.
+\end{proof}
+
+\begin{proposition}[Cross-Shift Atomic Correlation Identity and Ordered Difference Lower Bound]
+\label{prop:p12_atomic_cross_shift_correlation}
+Let $G$ be a finite abelian group, $A\subseteq G$ with $|A|=K$, and $h\ge2$.
+Put $S(n):=R_{h,A}^{\mathrm{dist}}(n)$,
+$D_a(n):=R_{h,A\setminus\{a\}}^{\mathrm{dist}}(n)$ (representations avoiding
+$a$) and $X_a(n):=R_{h-1,A\setminus\{a\}}^{\mathrm{dist}}(n-a)$
+(representations containing $a$). Then, for every $a\in A$ and $n\in G$,
+\[
+  S(n)=D_a(n)+X_a(n),\qquad
+  \sum_{a\in A}D_a(n)=(K-h)S(n),\qquad
+  \sum_{a\in A}X_a(n)=hS(n).
+\]
+For every $d\in G$ one has the exact cross-shift identity
+\begin{equation}\label{eq:p12_cross_shift_identity}
+  \sum_{a\in A}\sum_{n\in G}D_a(n)D_a(n+d)
+  \;=\;
+  (K-2h)\sum_{n\in G}S(n)S(n+d)
+  +\sum_{a\in A}\sum_{n\in G}X_a(n)X_a(n+d).
+\end{equation}
+Moreover, writing
+$r_{A-A}^{\mathrm{ord}}(d):=\#\{(b,c)\in A^2:c-b=d\}$, for every $d\ne0$
+one has the exact lower bound
+\begin{equation}\label{eq:p12_containing_cross_lower}
+  \sum_{a\in A}\sum_{n\in G}X_a(n)X_a(n+d)
+  \;\ge\;
+  (K-2)\binom{K-3}{h-2}\,r_{A-A}^{\mathrm{ord}}(d)
+\end{equation}
+(with the convention $\binom{K-3}{h-2}=0$ if $K-3<h-2$ or $K<3$).
+
+Assume in addition that $S(n)\in\{1,4\}$ for all $n$ and
+$R_{h-1,A}^{\mathrm{dist}}\le1$ (so the representing $h$-subsets at each
+$n$ are pairwise disjoint). Then $X_a(n)\in\{0,1\}$, and by
+Proposition~\ref{prop:p12_deletion_profile_universality},
+\begin{equation}\label{eq:p12_cross_shift_inequality}
+  \sum_{a\in A}\sum_{n\in G}D_a(n)D_a(n+d)
+  \;\le\;
+  \sum_{n\in G}\Bigl((K-2h)S(n)^2+hS(n)\Bigr).
+\end{equation}
+Combining \eqref{eq:p12_cross_shift_identity},
+\eqref{eq:p12_containing_cross_lower}, and
+\eqref{eq:p12_cross_shift_inequality} yields, for every $d\ne0$,
+\begin{equation}\label{eq:p12_cross_shift_difference_bound}
+  (K-2h)\sum_n S(n)S(n+d)
+  +(K-2)\binom{K-3}{h-2}r_{A-A}^{\mathrm{ord}}(d)
+  \;\le\;
+  (K-2h)\sum_n S(n)^2+h\sum_nS(n).
+\end{equation}
+Thus the first atomic invariant not fixed universally by the pointwise
+values of $S$ is precisely the containing-deletion correlation, whose
+leading term is the ordered difference multiplicity $r_{A-A}^{\mathrm{ord}}(d)$.
+The exact identities and lower bounds are certified in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_deletion\_profile.py}
+(\texttt{[AST]}, \texttt{[DP1]}--\texttt{[DP3]}).
+\end{proposition}
+
+\begin{proof}
+The partitions $S=D_a+X_a$ and the sums over $a$ are immediate from
+partitioning $h$-subsets according to whether they contain $a$. Expanding
+$D_a(n)=S(n)-X_a(n)$ in
+$\sum_{a,n}D_a(n)D_a(n+d)$ and using
+$\sum_aX_a(n)=hS(n)$ yields
+\eqref{eq:p12_cross_shift_identity}. For \eqref{eq:p12_containing_cross_lower}
+and $d\ne0$, choose an ordered pair $(b,c)\in A^2$ with $c-b=d$
+(hence $b\ne c$), an atom $a\in A\setminus\{b,c\}$ and a
+$(h-2)$-subset $T\subseteq A\setminus\{a,b,c\}$. Then
+$M=T\cup\{a,b\}$ and $M'=T\cup\{a,c\}$ are distinct $h$-subsets
+containing $a$ with $\sum M'-\sum M=c-b=d$, so they contribute a marked
+term to $X_a(n)X_a(n+d)$ (with $n=\sum M$). The resulting marked pairs are
+distinct for distinct tuples $(a,b,c,T)$, giving the lower bound.
+
+For the bounded case, $X_a(n)\in\{0,1\}$ follows because two distinct
+$h$-subsets summing to $n$ and containing $a$ would yield two distinct
+$(h-1)$-subsets summing to $n-a$, contradicting
+$R_{h-1,A}^{\mathrm{dist}}\le1$. Nonnegativity of $D_a$ and
+Cauchy--Schwarz over $a$ give
+\[
+  \sum_{a\in A}D_a(n)D_a(n+d)
+  \le \Bigl(\sum_{a\in A}D_a(n)^2\Bigr)^{1/2}
+       \Bigl(\sum_{a\in A}D_a(n+d)^2\Bigr)^{1/2}
+  \le \frac{G(n)+G(n+d)}{2},
+\]
+where $G(n):=\sum_aD_a(n)^2$. Inserting the formula
+$G(n)=(K-2h)S(n)^2+hS(n)$ from
+Proposition~\ref{prop:p12_deletion_profile_universality} and summing over
+$n$ yields \eqref{eq:p12_cross_shift_inequality}; combining all three
+identities gives \eqref{eq:p12_cross_shift_difference_bound}.
+\end{proof}
+
+\begin{proposition}[Rank-$d$ Cross-Shift Atomic Correlation Family]
+\label{prop:p12_cross_shift_rank_d}
+Let $G$ be a finite abelian group, $A\subseteq G$ with $|A|=K$, $h\ge2$,
+and fix $1\le d\le h-1$. Put $S(n):=R_{h,A}^{\mathrm{dist}}(n)$. For
+$P\in\binom{A}{d}$ let
+\[
+  t_P(n):=\#\{\,M\in\binom{A}{h}:\ \sum M=n,\ M\cap P\ne\varnothing\,\}
+\]
+be the number of $h$-representations at $n$ meeting $P$. Then
+\[
+  D_P(n):=R_{h,A\setminus P}^{\mathrm{dist}}(n)=S(n)-t_P(n),
+\]
+and with
+\[
+  B_d:=\binom{K}{d}-\binom{K-h}{d},\qquad
+  A_d:=\binom{K}{d}-2B_d
+      =2\binom{K-h}{d}-\binom{K}{d}
+\]
+one has, for every shift $g\in G$, the exact identity
+\begin{equation}\label{eq:p12_rankd_cross_identity}
+  \sum_{P\in\binom{A}{d}}\sum_{n\in G}D_P(n)D_P(n+g)
+  =
+  A_d\sum_{n\in G}S(n)S(n+g)
+  +\sum_{P\in\binom{A}{d}}\sum_{n\in G}t_P(n)t_P(n+g).
+\end{equation}
+For every $g\ne0$,
+\begin{equation}\label{eq:p12_rankd_cross_lower}
+  \sum_{P\in\binom{A}{d}}\sum_{n\in G}t_P(n)t_P(n+g)
+  \;\ge\;
+  \binom{K-2}{h-1}\binom{h-1}{d}\,r_{A-A}^{\mathrm{ord}}(g).
+\end{equation}
+
+Assume now that $S(n)\in\{1,4\}$ for all $n$ and
+$R_{h-1,A}^{\mathrm{dist}}\le1$, so the $S(n)$ representing
+$h$-subsets at each $n$ are pairwise disjoint. Then
+$D_P(n)=S(n)-t_P(n)\in\{S(n),S(n)-1,\dots\}$ and, by
+Proposition~\ref{prop:p12_deletion_profile_universality},
+\begin{equation}\label{eq:p12_rankd_square_sum}
+  \sum_{P\in\binom{A}{d}}D_P(n)^2
+  \;=\;U_{d,2}(K,h,S(n)).
+\end{equation}
+Cauchy--Schwarz over $P$ followed by summing in $n$ gives
+\begin{equation}\label{eq:p12_rankd_cross_upper}
+  \sum_{P\in\binom{A}{d}}\sum_{n\in G}D_P(n)D_P(n+g)
+  \;\le\;
+  \sum_{n\in G}U_{d,2}(K,h,S(n)).
+\end{equation}
+Combining \eqref{eq:p12_rankd_cross_identity}--\eqref{eq:p12_rankd_cross_upper}
+yields, for every $g\ne0$,
+\begin{equation}\label{eq:p12_rankd_cross_inequality}
+  A_d\sum_n S(n)S(n+g)
+  +\binom{K-2}{h-1}\binom{h-1}{d}\,r_{A-A}^{\mathrm{ord}}(g)
+  \;\le\;
+  \sum_n U_{d,2}(K,h,S(n)).
+\end{equation}
+For $d=1$ this is exactly
+Proposition~\ref{prop:p12_atomic_cross_shift_correlation}; for larger $d$
+the coefficient of $r_{A-A}^{\mathrm{ord}}(g)$ grows as
+$\binom{h-1}{d}$ while the right-hand side is still a universal function
+of the pointwise values $S(n)\in\{1,4\}$.
+The exact identities and lower bounds for all tested $d$ are certified in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_deletion\_profile.py}
+(\texttt{[AST]}, \texttt{[DP1]}--\texttt{[DP4]}).
+\end{proposition}
+
+\begin{proof}
+Every $h$-subset summing to $n$ is either disjoint from $P$ (count
+$D_P(n)$) or meets $P$ (count $t_P(n)$), proving $D_P=S-t_P$.
+For fixed $n$, summing $t_P(n)$ over all $P\in\binom{A}{d}$ counts pairs
+$(P,M)$ with $M$ an $h$-subset summing to $n$ and $M\cap P\ne\varnothing$.
+For each of the $S(n)$ subsets $M$, the number of $P$ meeting $M$ is
+$B_d$; hence $\sum_P t_P(n)=B_d S(n)$. Expanding
+$D_P(n)D_P(n+g)=(S(n)-t_P(n))(S(n+g)-t_P(n+g))$ and summing over $P$ and
+$n$ gives \eqref{eq:p12_rankd_cross_identity}.
+
+For \eqref{eq:p12_rankd_cross_lower} and $g\ne0$, choose an ordered pair
+$(b,c)\in A^2$ with $c-b=g$ (so $b\ne c$), a common
+$(h-1)$-subset $Q\subseteq A\setminus\{b,c\}$, and a $d$-subset
+$P\subseteq Q$. Then $M=Q\cup\{b\}$ and $M'=Q\cup\{c\}$ are distinct
+$h$-subsets with $\sum M'-\sum M=g$, both meeting $P$ (since
+$P\subseteq M\cap M'$), so they contribute to
+$t_P(\sum M)t_P(\sum M')$ at shift $g$. The map
+$(b,c,Q,P)\mapsto(P,M,M')$ is injective, and there are
+$r_{A-A}^{\mathrm{ord}}(g)\binom{K-2}{h-1}\binom{h-1}{d}$ such tuples,
+proving \eqref{eq:p12_rankd_cross_lower}.
+
+Under the disjoint-representation hypothesis, deleting $P$ removes from
+the $r=S(n)$ blocks precisely those met by $P$, so
+$D_P(n)=r-t_P(n)$; summing its square over all $d$-subsets $P$ is the
+coefficient $U_{d,2}(K,h,r)$ of
+Proposition~\ref{prop:p12_deletion_profile_universality}, proving
+\eqref{eq:p12_rankd_square_sum}. Nonnegativity of $D_P$ and
+Cauchy--Schwarz over $P$ yield
+\[
+  \sum_P D_P(n)D_P(n+g)
+  \le \Bigl(\sum_PD_P(n)^2\Bigr)^{1/2}
+       \Bigl(\sum_PD_P(n+g)^2\Bigr)^{1/2}
+  \le \frac{G(n)+G(n+g)}{2},
+\]
+where $G(n)=U_{d,2}(K,h,S(n))$; summing over $n$ gives
+\eqref{eq:p12_rankd_cross_upper}. Combining the four identities proves
+\eqref{eq:p12_rankd_cross_inequality}.
+\end{proof}
+
+\begin{proposition}[Complete sporadic classification of exact $\{1,4\}$ triples with $|A|\le8$]
+\label{prop:p12_exact14_K_le6}
+Let $G$ be a finite abelian group and $A\subseteq G$ with $2\le |A|=K\le8$.
+Suppose that the multiset triple-representation function satisfies
+\[
+  R_{3,A}^{\mathrm{mult}}(n)\in\{1,4\}\qquad\text{for every }n\in G .
+\]
+Then $K\in\{2,4,5\}$ (so $K=3,6,7,8$ are impossible), and, up to
+translation and group automorphism, the only possibilities are:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+  \item $K=2$, $G\cong\Z/4\Z$ and $A=\{0,1\}$ (translation of one point),
+    with $R_{3,A}^{\mathrm{mult}}\equiv1$;
+  \item $K=4$, $G\cong\Z/5\Z$ and $A=G\setminus\{0\}$, with
+    $R_{3,A}^{\mathrm{mult}}\equiv4$;
+  \item $K=4$, $G\cong(\Z/2\Z)^3$ and $A$ is an affine basis of the
+    $3$-dimensional $\mathbb F_2$-space (four affinely independent points), with
+    exactly four points of representation $1$ and four of representation $4$;
+  \item $K=5$, $G\cong\Z/2\Z\times\Z/10\Z$ and, uniquely in the
+    automorphism-translation orbit,
+    \[
+      A=\{(0,0),(0,1),(0,2),(1,1),(1,6)\},
+    \]
+    with $15$ group elements of representation $1$ and $5$ of
+    representation $4$.
+\end{enumerate}
+In particular, all solutions with $K\le5$ have group order at most $20$,
+and no solution with $K=6$, $K=7$, or $K=8$ exists in any finite abelian group.
+\end{proposition}
+
+\begin{proof}
+Since $1\le R_{3,A}^{\mathrm{mult}}(n)\le4$ for all $n$,
+\[
+  N:=|G|\le \binom{K+2}{3}\le 4N,
+  \qquad
+  \binom{K+2}{3}
+  =\sum_{n\in G}R_{3,A}^{\mathrm{mult}}(n)\equiv N\pmod3,
+\]
+because $R_{3,A}^{\mathrm{mult}}(n)\equiv1\pmod3$. For each fixed
+$2\le K\le8$, these two conditions leave finitely many admissible orders
+$N$. Every finite abelian group of admissible order is enumerated through
+its invariant-factor chain, and every $K$-subset is normalized to contain
+$0$ by translation.
+
+An exact integer C scan checked all $23\,233\,798$ normalized subsets
+for $K\le6$ arising from these groups, and separate pruned exhaustive
+scans covered all admissible orders and groups for $K=7$ and $K=8$ with
+zero solutions. The only nonempty solution sets are:
+\[
+\begin{array}{c|c|c|c}
+K & N & \text{invariant factors} & \#\{A\ni0:\ R_{3,A}^{\mathrm{mult}}\in\{1,4\}\}\\
+\hline
+2 & 4 & (4) & 2\\
+4 & 5 & (5) & 4\\
+4 & 8 & (2,2,2) & 28\\
+5 & 20 & (2,10) & 10
+\end{array}
+\]
+(with all other admissible $(K,N,\text{type})$ giving count $0$).
+For $N=4$, the two normalized subsets are $\{0,1\}$ and $\{0,3\}$,
+which are translates/negatives of one another and give all-$1$
+representations. For $N=5$, the four normalized subsets are complements
+of one point, all translates of $G\setminus\{0\}$, and give all-$4$
+representations. In $(\Z/2\Z)^3$, the $28$ normalized solutions are
+precisely the $28$ unordered linear bases containing $0$, i.e.\ after
+translation all affine bases of the $3$-dimensional $\mathbb F_2$-space; direct
+enumeration gives four points with value $1$ and four with value $4$.
+Finally, in $\Z/2\Z\times\Z/10\Z$ the ten normalized solutions form a
+single automorphism-translation orbit; the element of that orbit
+containing $0$ and $(0,1),(0,2)$ is represented as above (encoding
+$(a,b)$ by the unique element with mixed-radix coordinates $(a,b)$), and
+its representation distribution is $15$ points of value $1$ and $5$ of
+value $4$. The full exhaustive scan and the direct checks of the four
+representative orbits are certified without \texttt{float64} in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_exact14\_K6.py}
+(\texttt{[AST]}, \texttt{[E14-1]}--\texttt{[E14-2]}); the $K=7$
+exhaustion is certified in
+\texttt{verify\_paper12\_exact14\_K7.py} (\texttt{[AST]},
+\texttt{[E14-K7]}), and the $K=8$ exhaustion (all admissible orders
+$30\le N\le120$) in \texttt{verify\_paper12\_exact14\_K8.py}
+(\texttt{[AST]}, \texttt{[E14-K8]}). An additional exact scan for $K=9$
+covers all $17$ admissible finite abelian groups with $N\le63$ and also
+finds zero solutions (this $K=9$ check is not needed for the $|A|\le8$
+statement).
+\end{proof}
+
+\begin{corollary}[Deletion obstruction for hypothetical $K=9$ exact $\{1,4\}$ triples]
+\label{cor:p12_exact14_K9_deletion_obstruction}
+Let $G$ be a finite abelian group and $A\subseteq G$ with $|A|=9$, and
+suppose $R_{3,A}^{\mathrm{mult}}(n)\in\{1,4\}$ for every $n\in G$. For
+$a\in A$ put
+\[
+  D_a(n):=R_{3,A}^{\mathrm{mult}}(n)-R_{3,A\setminus\{a\}}^{\mathrm{mult}}(n)
+        =R_{2,A}^{\mathrm{mult}}(n-a)\ge0.
+\]
+Then for every $a\in A$ there exists $n\in G$ such that either
+\[
+  R_{3,A}^{\mathrm{mult}}(n)=1\quad\text{and}\quad D_a(n)=1,
+\]
+or
+\[
+  R_{3,A}^{\mathrm{mult}}(n)=4\quad\text{and}\quad D_a(n)\in\{1,2,4\}.
+\]
+Equivalently, no atom $a\in A$ can be \emph{clean}, i.e.\ satisfy
+$D_a(n)=0$ on every $1$-point and $D_a(n)\in\{0,3\}$ on every
+$4$-point; a clean atom would give
+$R_{3,A\setminus\{a\}}^{\mathrm{mult}}(n)\in\{1,4\}$ everywhere, hence
+an exact $K=8$ solution, contradicting
+Proposition~\ref{prop:p12_exact14_K_le6}.
+\end{corollary}
+
 \begin{proposition}[Exact $1$-/$2$-Swap Pinning $L_1, L_2$, $S_4$-Transition Graph, and $S_{h-1}$ Moment Barrier]
 \label{prop:kswap_pinning_and_moment_barrier}
 Assume $\E[Y] = 0$ ($v(0) = 0$) and define
@@ -11470,6 +11932,29 @@ whence $K \ge (h-1)R - O(1) = \Omega_h(\sqrt{N})$. For every $h \ge 3$, $K = O_h
 Theorems~\ref{thm:p12_vandermonde_moment_cage}--\ref{thm:p12_transversality_rank_separation} isolate the exact irreducible core of the $R_{h,A} \le 4$ problem: the Desarguesian barriers $g_{\mathrm{DTP}}$ and $g_{\mathrm{M\text{-}DTP}}$ achieve kurtosis $3/2$ ($J_{\mathrm{off}} = -6$) inside a uniformly Gabor-delocalized, dilation-free, $U^s$-uniform shell of size $e^{-h}N$ by embedding $R = \Theta_h(\sqrt{N})$ coherent transverse blocks whose total intra-block energy $O(M^2)$ is invisible to $E(\mathcal{S}) = \Theta(e^{-h}M^3)$, but whose realization via a single indicator $\mathbf{1}_A$ would require $\operatorname{rank}(M_1) = K = \Omega_h(\sqrt{N})$. Closing Regime~II therefore reduces to proving a global rank--phase rigidity theorem: that a rank-$K$ circulant PSD matrix $M_1(\xi,\eta) = \widehat{\mathbf{1}_A}(\xi-\eta)$ with $K = O_h(N^{1/h}) \ll \sqrt{N}$ cannot produce a negative off-diagonal $4$-wave sum $J_{\mathrm{off}} = -6$ under the $h$-th Hadamard power $M_1^{\circ h}$.
 \end{remark}
 
+\begin{theorem}[Non-circulant Hadamard--Welch floor, codimension obstruction, and structural no-go]\label{thm:p12_hadamard_welch_codim}
+Let $h\ge 3$ and let $P_N\in\mathbb{C}^{N\times N}$ be a sequence of equal-diagonal Hermitian orthogonal projections ($P_N^2=P_N=P_N^*$, $(P_N)_{jj}=K/N$) with $K^h=h!\,\mu N$ ($\mu>0$ fixed, $N\to\infty$), and set $M_h:=\frac{N^{h-1}}{h!}P_N^{\circ h}$.
+\begin{enumerate}
+\item[(a)] \textbf{Non-circulant Hadamard--Welch floor:} Using only the $(h-1)$-th Welch bound on $X_{jk}=K|\langle u_j,u_k\rangle|^2$ and the exact non-negative factorization
+\[
+x^h - \frac{h-1}{h-2}x_\star x^{h-1} + \frac{1}{h-2}x_\star^{h-1}x \;=\; x(x-x_\star)^2\sum_{j=0}^{h-3}\frac{j+1}{h-2}\,x^j x_\star^{h-3-j} \;\ge\; 0
+\]
+with $x_\star=((h-1)!)^{1/(h-2)}$, one has
+\[
+\liminf_{N\to\infty}\frac{\operatorname{Var}(\lambda(M_h))}{\mu} \;\ge\; c_h^{\mathrm{Welch}} \;:=\; \frac{((h-1)!)^{\frac{1}{h-2}}}{h} \;>\; \frac{1}{e}.
+\]
+In particular, $c_3^{\mathrm{Welch}}=\frac{2}{3}$ recovers the Laguerre constant $c_3$ without any group or circulant structure, and $c_h^{\mathrm{Welch}}>4-2\sqrt{3}$ for $h\in\{3,4,5,6\}$, excluding any integer spectrum $\mathrm{Spec}(M_h)\subseteq\{1,2,3\}$ for large $N$.
+\item[(b)] \textbf{Continuous vs.\ integral spectrum dichotomy:} For $h=3$ above the Gerzon threshold ($N=150>12^2$, $N=229>14^2$), Grassmannian descent produces non-circulant equal-diagonal rank-$K$ projections with $I_N\preceq M_3\preceq 4I_N$, showing that the continuous two-sided operator bound alone does not obstruct rank-$K$ Hadamard powers. By contrast, any $4$-valued integral spectrum flag manifold $\mathcal{F}_{p_1,p_2,p_3,p_4}\subset\mathrm{Herm}_N(\mathbb{C})$ has real codimension $(\sum p_i^2)N^2\ge\frac{1}{4}N^2$ (and $\frac{5}{9}N^2$ for bimodal $\{1,4\}$), exceeding $\dim_{\mathbb{R}}\operatorname{Gr}(K,\mathbb{C}^N)=2K(N-K)=O(N^{1+1/h})$ by $\Theta(N^2)$.
+\item[(c)] \textbf{Block-diagonal and Kronecker no-go:} No block-diagonal equal-diagonal projection $P=\bigoplus_{i=1}^r P_i$ ($r\ge 2$) satisfies $M_h\succeq I_N$ for $h\ge 3$ and $\mu\le 4$ (asymptotically $\operatorname{rank}(M_h)\le\frac{\mu}{r^{h-1}}N<N$ for $r\ge 3$ or $h\ge 4$ or $r=2,\mu=2$). No Kronecker product $P=P_1\otimes P_2$ ($P_i$ of rank $k_i$ and size $m_i$) satisfies $I_N\preceq M_h\preceq 4I_N$ whenever $k_1,k_2\ge k_0(h)$, with exact thresholds $k_0(3)=14$, $k_0(4)=6$, $k_0(5)=k_0(6)=5$.
+\item[(d)] \textbf{$(S,A)$ difference-shell $(2h-2)$-th moment floor:} For any asymptotically $B_{h-1}[1]$ set $A\subset\mathbb{Z}/N\mathbb{Z}$ with $S=(h-1)^\wedge A$, the difference-shell decomposition $r_{S-S}(d)=\sum_{r=0}^{h-1} r_{S-S}^{(r)}(d)$ forces
+\[
+\mathbb{E}\big[Z_A^{2h-2}\big] \;\ge\; (h-1)!^2\sum_{r=0}^{\lfloor(h-1)/2\rfloor}\binom{h-1}{r}^2 \;\ge\; \frac{1}{2}(2h-2)!
+\]
+(explicitly $\ge 20$ for $h=3$, $\ge 360$ for $h=4$, and $\ge 30{,}528$ for $h=5$), extending the spectral moment floor past $k=h-3$ and $k=h$ to order $2h-2$.
+\end{enumerate}
+\end{theorem}
+\noindent All symbolic factorizations, codimension bounds, Kronecker thresholds, difference-shell moment floors, and $50$-dps interval inequalities of Theorem~\ref{thm:p12_hadamard_welch_codim} are certified without \texttt{float64} in \texttt{Erdos28/certificates/paper12/verify\_frente2\_hadamard\_welch.py} (\texttt{[AST]}, \texttt{[F2-1]--[F2-4]}).
+
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant
 during the development of this work---specifically for exploring Laguerre,
@@ -11548,6 +12033,11 @@ Pacific J. Math. \textbf{111} (1984), no.~2, 341--355.
 V.~V.~Acharya and S.~A.~Katre,
 \emph{Cyclotomic numbers of order $2\ell$, $\ell$ an odd prime},
 Acta Arith. \textbf{69} (1995), no.~1, 51--74.
+
+\bibitem{Lehmer1955}
+E.~Lehmer,
+\emph{On the number of solutions of $u^k+D\equiv w^2\pmod p$},
+Pacific J. Math. \textbf{5} (1955), 103--118.
 
 \bibitem{Lazarus1992}
 A.~J.~S.~Lazarus,
