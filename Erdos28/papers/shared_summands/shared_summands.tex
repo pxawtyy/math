@@ -1,0 +1,559 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cV}{\mathcal V}
+\title[Shared summands in additive bases]{Shared summands of unique and fourfold sums\\ in additive bases}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+Suppose an asymptotic basis of order two has eventually at most
+nine ordered representations. On each sufficiently long prefix,
+linearly many sums with four unordered representations each contain
+at least three distinct summands participating in many unique sums.
+The three summands can also be required to participate in many
+fourfold sums within the same family. We deduce a condition for ten
+ordered representations in terms of single intersections under
+translation. For an arbitrary finite ceiling we find two even
+levels $u<v$ with $(\sqrt v-\sqrt u)^2>2187/2000$ incident in
+large numbers to the same summands. The argument uses weights on
+individual elements of the basis. The gain from unequal weights on
+the two ends of a representation controls the cost of varying the
+radial mean.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Let $A\subset\N$ be an asymptotic basis of order two, and put
+\[
+ r(n)=\#\{(a,b)\in A^2:a+b=n\},\qquad S_n=A\cap(n-A).
+\]
+Thus $|S_n|=r(n)$, and if $r(n)$ is even, the endpoints are
+partitioned into $r(n)/2$ disjoint unordered pairs.
+For a positive integer $T$ put
+\[
+ B=A\cap[0,T/2),\qquad
+ d_j(a)=\#\{b\in B:a+b<T/2,\ r(a+b)=j\}.
+\]
+The full prefix up to $T$ controls all sums of $B$.
+All the configurations we count are in its first half.
+Write $E_K(T)=\sum_{n<T,\ r(n)>K}r(n)^2$.
+
+\begin{theorem}[Three summands]\label{three}
+There exists an absolute $\eta>0$ such that for every asymptotic
+basis and every sufficiently large $T$, either
+\begin{equation}\label{tail}
+                  E_9(T)\ge\eta T
+\end{equation}
+or there are a family $\cH\subset\{n<T/2:r(n)=8\}$ and
+a set $P\subset B$ satisfying
+\begin{align}
+ |\cH|&\ge\eta T,\qquad |P|\ge\eta\sqrt T,\label{size}\\
+ |S_n\cap P|&\ge3 &&(n\in\cH),\label{threeeq}\\
+ d_2(a)&\ge\eta\sqrt T,\qquad
+       \#\{n\in\cH:a\in S_n\}\ge\eta\sqrt T &&(a\in P).\label{degree}
+\end{align}
+\end{theorem}
+
+In particular the second conclusion is forced by the eventual
+ceiling nine. The three endpoints are distinct and meet at least
+two of the four representations. We do not assert they meet three
+different representations. The unique partners in \eqref{degree}
+may depend on the summand.
+
+\begin{corollary}[Single intersections]\label{shift}
+There is an absolute $\delta>0$ such that, unless
+$E_9(T)\ge\delta T$, at least $\delta T$ distinct nonzero integer
+shifts $h$ with $|h|<T/2$ have the following property for all
+sufficiently large $T$. For each such $h$ there is a fixed pair
+$e,b\in B$ with $b-e=h$ and at least $\delta\sqrt T$ distinct
+$n\in\cH$ such that
+\begin{equation}\label{single}
+ e\in S_n,\quad n-e\in P,\quad b\notin S_n,\quad
+       (S_n+h)\cap A=\{b\},\quad r(n+h)=2,\quad 0\le n+h<T/2 .
+\end{equation}
+Thus $n+h=(n-e)+b$ has a unique unordered representation.
+\end{corollary}
+
+A simpler criterion uses the number of shared summands
+\[
+ L_T=\sum_{a\in B}d_2(a)d_8(a).
+\]
+Theorem~\ref{three} gives the unconditional bound
+\begin{equation}\label{wedge}
+ \boxed{\displaystyle
+ \liminf_{T\to\infty}\left(\frac{E_9(T)}T+
+                             \frac{L_T}{T^{3/2}}\right)>0 .}
+\end{equation}
+In particular, $L_T=o(T^{3/2})$ on a single subsequence forces
+$\limsup r(n)\ge10$. Under the ceiling nine the scale $T^{3/2}$
+is sharp up to constants by $|B|=O(\sqrt T)$.
+
+\begin{theorem}[Two levels at common summands]\label{all}
+Let $K\ge 2$ be a fixed integer. There is a constant $\eta_K>0$
+such that for every asymptotic basis and all sufficiently large $T$,
+either $E_K(T)\ge\eta_KT$, or there exist even levels
+$2\le u<v\le K$ with
+\begin{equation}\label{gap}
+    \boxed{\displaystyle
+     (\sqrt v-\sqrt u)^2>c,\qquad c=\frac{2187}{2000},}
+\end{equation}
+for which
+\begin{equation}\label{common}
+  \#\{a\in B:\min(d_u(a),d_v(a))\ge\eta_K\sqrt T\}
+                \ \ge\ \eta_K\sqrt T .
+\end{equation}
+The pair may vary with the prefix. A pair may be fixed on an
+infinite subsequence whenever $E_K(T)=o(T)$ on such a subsequence.
+\end{theorem}
+
+For $K=9$ the only possible pair is $(2,8)$. For $K=15$ all
+possible pairs satisfy $u\le6$ and $v\ge8$. For $K=19$ one
+recovers the seventeen pairs in \cite{GP}. Here the two levels
+occur frequently at the very same elements of the basis.
+No bound on $K$ is needed for \eqref{gap} other than its being fixed.
+
+\begin{corollary}[Rectangles in the basis]\label{rectangle}
+In the second alternative of Theorem~\ref{all}, for each fixed
+$s,t\ge1$ and every choice $j_1,\ldots,j_t\in\{u,v\}$ there
+are $\gg_{K,s,t}T^{(s+t)/2}$ ordered choices of distinct
+$a_1,\ldots,a_s,b_1,\ldots,b_t$ in $B$ such that all $st$ sums
+are distinct, below $T/2$, and
+\[
+                    r(a_i+b_l)=j_l\qquad(1\le i\le s,\ 1\le l\le t).
+\]
+The row elements $a_i$ may be required to satisfy the two degree
+bounds in \eqref{common}. At ceiling nine they may instead be chosen
+from $P$, with all sums in the columns of level eight belonging to
+$\cH$.
+\end{corollary}
+
+The color is prescribed by column. The result does not prescribe
+individual entries in the rectangle independently.
+The analytic input below is the degree-fourteen inequality of
+\cite{WV}, Lemma~3.1. The incidence statements are necessary
+conditions. They do not exclude the eventual ceiling nine.
+
+\section{An obstruction for weights on the summands}\label{weights}
+
+We allow $A$ to vary with $T$ in the proof and assume only that
+\begin{equation}\label{exceptions}
+ \#\{n<T:r(n)=0\}=o(T),\qquad E_K(T)=o(T)
+\end{equation}
+for fixed $K$. Then
+$|B|^2\le\sum_{n<T}r(n)\le KT+o(T)$, and there are $o(T)$ odd
+counts, since they require $n=2a$, $a\in B$. A set of $o(T)$
+exceptional sites carries $o(T)$ total weight $1+r(n)^2$.
+
+For arbitrary $0\le w_a\le1$ on $B$ define three sequences
+by summing over ordered pairs of $B$ with sum $n$:
+\[
+ Z_n=\sum_{a+b=n}w_aw_b,\quad
+ Y_n=\sum_{a+b=n}w_a^2w_b^2,\quad
+ V_n=\sum_{a+b=n}w_aw_b(w_a-w_b)^2 .
+\]
+All three vanish for $n\ge T$ and lie between zero and $r(n)$.
+
+\begin{lemma}[Weighted obstruction]\label{obstruction}
+Assume \eqref{exceptions}. Fix $\lambda\in\mathbb R$,
+$\Delta>0$ and $L\ge1/2$. There cannot be weights for which,
+at all but $o(T)$ indices $n<T/2$, both
+\begin{equation}\label{point}
+             L\le Z_n\le3L,\qquad
+       cY_n-(Z_n-\lambda)^2\ge\Delta+V_n
+\end{equation}
+hold along a sequence $T\to\infty$.
+\end{lemma}
+
+The last term measures variation of the weights within each
+representation. The proof uses it to pay for a difference between
+the two radial means associated to $w$ and $w^2$.
+
+\subsection*{Separating the central part of the fourth moment}
+
+Write $\dot f=t\,df/dt$ and use Haar probability measure on
+$\T=\mathbb R/\mathbb Z$, with $\e(x)=\exp(2\pi i x)$.
+For a polynomial $Q$ define $Q_t(x)=Q(e^{-t}\e(x))$ and
+$m_Q=\sqrt{2t}\int_\T|Q_t|^2$. We use the following input for
+complex polynomials satisfying $Q(0)=0$:
+\begin{equation}\label{input}
+  2\int_0^\infty\int_\T |Q_t|^4\,dx\,dt
+   \ \ge\ \int_0^\infty(c\,m_Q^2-b\,\dot m_Q^2)\frac{dt}t,
+           \qquad b=3/5.
+\end{equation}
+This is Lemma~3.1 of \cite{WV}. We include the localization since
+the two means no longer coincide.
+
+Fix $D>2$, take $J=[D/T,e^D/T]$ and let $\A$ denote normalized
+integration over $J$ with $dt/t$. Take $T\to\infty$ first,
+then $D\to\infty$. Terms denoted by $o_T(1)$ are uniform on
+$J$ when used there and may depend on fixed $D$. Set
+\begin{align*}
+ z&=\sqrt{2t}\sum_{a\in B}w_a e^{-2ta},&
+ m&=\sqrt{2t}\sum_{a\in B}w_a^2 e^{-2ta},\\
+ \mu&=z^2=2t\sum_n Z_ne^{-2tn},&
+ m^2&=2t\sum_n Y_ne^{-2tn}.
+\end{align*}
+Let $U_t(x)=\sqrt{2t}\sum_{n\ge0}(Z_n-\lambda)e^{-tn}\e(nx)$.
+We first prove
+\begin{equation}\label{local}
+  \A\|U_t\|_2^2\ge
+  \A\big(c m^2-b\dot m^2+(\mu-\lambda)^2+\dot\mu^2\big)
+                 -O_K(\log D/D)-o_T(1).
+\end{equation}
+Here and below constants in error bounds may also depend on the
+fixed parameters $\lambda,L,\Delta$.
+
+Take $H=\lceil T/(De^D)\rceil$ and
+$F(X)=\sum_{a\in B}w_a X^{a+H}$. With $E=E_K(T)$, Parseval gives
+\begin{equation}\label{large}
+ M(t)=2t\int_\T|F_t|^4
+   \ll_K \big(\min(tT,1+t)+tE\big)e^{-4tH}.
+\end{equation}
+Consequently $\sup_t M(t)=O_K(1)$ and its $dt/t$ integral
+outside $J$ is $O_K(\log D)+o_T(1)$. Indeed below $1/T$
+use $tT$, from $1/T$ to $D/T$ use boundedness, and above
+$e^D/T$ use $e^{-4tH}$, with $H e^D/T\ge1/D$.
+The total contribution from $E$ is $O(E/H)=o_T(1)$.
+
+To remove the central arc put $k=\lfloor T/\log T\rfloor$ and
+let $C$ be the analytic polynomial with boundary values
+\[
+ C(\e(x))=\e(kx)\left(1-\left|k^{-1}\sum_{j=0}^{k-1}
+                                           \e(jx)\right|^2\right).
+\]
+It has degree at most $2k$ and modulus at most one on the disk.
+On $J$, Bernstein's inequality gives
+$\|C_t-C(\e(\cdot))\|_\infty+\|\dot C_t\|_\infty=O(kt)=o_T(1)$.
+Thus $|C_t|\to1$ in $L^2(\T)$, but $C_t=o_T(1)$ uniformly on
+$\|x\|_\T\le Rt$ for any fixed $R$, where
+$\|x\|_\T$ denotes distance to the nearest integer.
+
+Set $Q=CF$. The bound \eqref{large} and Cauchy's integral
+formula in the complex disk of radius $t/2$ about $t$ show
+$t^{1/4}(\|F_t\|_4+\|\dot F_t\|_4)=O_K(1)$ globally.
+Imaginary increments just translate the angle. The same holds
+for $Q_t$. Hence $m_Q,\dot m_Q$ are bounded, and on $J$
+\[
+ |m_Q-m|+|\dot m_Q-\dot m|\ll_K D^{-1}+o_T(1)
+\]
+by Cauchy--Schwarz, $m_F=e^{-2tH}m$ and $tH\le1/D+o_T(1)$.
+For $g=m_Q$, the nonnegative coefficient squares give
+$\ddot g-2\dot g+3g/4\ge0$ by direct differentiation.
+Integration against $g\,dt/t$ on the two exterior intervals
+yields $\int\dot g^2\,dt/t\le(3/4)\int g^2\,dt/t+O_K(1)$ there.
+The boundary terms are bounded and $Q(0)=0$. Since $c>3b/4$,
+the exterior of $J$ contributes at least $-O_K(1)$ on the right
+of \eqref{input}. The left exterior costs
+$O_K(\log D)+o_T(1)$ by \eqref{large}. Dividing by $\log(e^D/D)$
+therefore gives
+\[
+ \A\left(2t\int|Q_t|^4\right)
+       \ge\A(c m^2-b\dot m^2)-O_K(\log D/D)-o_T(1).
+\]
+
+Write $P_t=\sqrt{2t}\sum_n Z_ne^{-tn}\e(nx)$ and
+$W=|C_t|^4$. The integrand on the left is
+$e^{-4tH}\int W|P_t|^2$. The two circle functions $B_0,B_1$
+with respective coefficients on $n\ge0$
+\[
+      \sqrt{2t}e^{-tn},\qquad
+      \sqrt{2t}e^{-tn}(1-2tn)
+\]
+have Gram matrix $I+o_T(1)$ by geometric summation, and
+$\int W|B_i|^2=o_T(1)$. For the latter use the central arc
+bound for $C_t$ and the $O(1/R)$ squared mass of $B_i$ off
+$\|x\|_\T\le Rt$, by the geometric series and its derivative.
+Then let $R\to\infty$. Since $U_t=P_t-\lambda B_0$ and
+$\|P_t\|_2=O_K(1)$ on $J$, we get
+\[
+ \int W|U_t|^2\ge 2t\int|Q_t|^4-o_T(1).
+\]
+On the complementary weight $1-W$, test $U_t$ against $B_0,B_1$.
+The weighted Gram matrix is still $I+o_T(1)$ and the inner
+products are $\mu-\lambda+o_T(1)$ and $\dot\mu+o_T(1)$.
+Bessel's inequality proves \eqref{local}.
+
+\subsection*{The cost of the radial derivative}
+
+Assume \eqref{point}. Use $\varepsilon_D=O_K((1+D^2)e^{-D})+o_T(1)$
+for errors tending to zero in the indicated order of limits.
+By geometric summation,
+\[
+ L-\varepsilon_D\le\mu\le3L+\varepsilon_D,\qquad
+ 2t\sum_n Z_ne^{-2tn}(2tn-1)^2\le3L+\varepsilon_D .
+\]
+Indeed the bounded part past $T/2$ contributes
+$O_K((1+D^2)e^{-D})$, and the exceptional part costs $o_T(1)$
+by \eqref{exceptions} for fixed $D$.
+Give $a\in B$ probability proportional to $w_ae^{-2ta}$
+and write $X=2ta$, $W_a=w_a$, $\rho=\E W_a=m/z$ under this law.
+For two independent draws $a,a'$,
+\[
+  2\Var X=\Var(X+X')
+       \le \E(X+X'-1)^2\le 3+O(\varepsilon_D).
+\]
+Direct differentiation gives
+\begin{align}
+  \dot m-\rho\dot z&=-z\Cov(W_a,X),\qquad
+     \dot\mu=2z\dot z,\label{cov}\\
+  2t\sum_n V_n e^{-2tn}&=2\mu\,\Var W_a.\label{gain}
+\end{align}
+In \eqref{cov}, $\rho$ is its value at the given radius, and no
+derivative of $\rho$ is taken. Completing a square in $\dot z$,
+using $4\mu>b\rho^2$, gives
+\begin{align}
+ b\dot m^2-\dot\mu^2
+ &\le \frac{4b\mu}{4\mu-b\rho^2}
+            (\dot m-\rho\dot z)^2 \notag\\
+ &\le \big(9/7+O(\varepsilon_D)\big)\mu\,\Var W_a .
+ \label{cost}
+\end{align}
+Indeed $4\mu\ge2-O(\varepsilon_D)$, $\rho\le1$ and
+$\Var X\le3/2+O(\varepsilon_D)$, giving the constant
+$(2b/(2-b))(3/2)=9/7$.
+
+On the other hand the second bound in \eqref{point},
+Parseval and \eqref{gain} give
+\[
+ \|U_t\|_2^2
+  \le c m^2-\Delta-2\mu\,\Var W_a+O(\varepsilon_D).
+\]
+The exceptional second moment is $o_T(1)$ after weighting by
+$2te^{-2tn}$, and the bounded tail costs $O_K(e^{-D})$.
+Combine this with \eqref{local} and \eqref{cost}. We obtain
+\[
+ \Delta+\big(2-9/7-O(\varepsilon_D)\big)\A(\mu\,\Var W_a)
+        \le O_K(\log D/D)+O(\varepsilon_D).
+\]
+Letting $T\to\infty$ and then $D\to\infty$ contradicts
+$\Delta>0$, and proves Lemma~\ref{obstruction}.
+
+\section{A certificate for the number of shared summands}
+
+For $P_0\subset B$ write $Q_0=B\setminus P_0$. Define
+\[
+ \cD_2=\{n<T/2:r(n)=2,\ S_n\not\subset P_0\},
+ \qquad
+ \cD_8=\{n<T/2:r(n)=8,\ |S_n\cap P_0|\ge3\}.
+\]
+The following is a dichotomy for \emph{every} partition, including
+partitions chosen after the counts are known.
+
+\begin{lemma}\label{partition}
+There is an absolute $\alpha>0$ such that for every sufficiently
+large $T$, every $A$ and every $P_0$ we have
+\begin{equation}\label{parts}
+ \#\{n<T:r(n)=0\}+E_9(T)+|\cD_2|+|\cD_8|\ge\alpha T .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Otherwise take a sequence on which the left side is $o(T)$.
+Assign weight $1$ to $P_0$ and $x=19/25$ to $Q_0$.
+Outside $o(T)$ sites below $T/2$, the counts are even in $[2,8]$.
+Let $p,h,q$ denote the numbers of unordered representations of
+types $P_0P_0,P_0Q_0,Q_0Q_0$ respectively. At such sites
+\[
+ r=2(p+h+q),\quad Z=2(p+hx+qx^2),\quad
+ Y=2(p+hx^2+qx^4),\quad V=2hx(1-x)^2 .
+\]
+Excluding $\cD_2,\cD_8$ forces $p=1$ at level two and $2p+h\le2$
+at level eight. Take $\lambda=(8-c)/2$. The following table gives
+the complete check of the remaining cases by substitution.
+\[
+\begin{array}{c|c|c|c}
+ r&\text{triples}&\text{range of }Z&
+            \min\{cY-(Z-\lambda)^2-V\}\\ \hline
+ 2&1&\{2\}&1201031/16000000\\
+ 4&6&[4x^2,4]&7657772787/50000000000\\
+ 6&10&[6x^2,6]&1201031/16000000\\
+ 8&4&[8x^2,2+6x^2]&10570092787/50000000000
+\end{array}
+\]
+All cases satisfy \eqref{point} with $L=2,\ \Delta=3/40$,
+contradicting Lemma~\ref{obstruction}. The minima are checked
+in exact rational arithmetic by the companion program.
+\end{proof}
+
+The endpoint threshold here has content even among the mixed
+representations. With three $P_0$ endpoints the profiles
+$(p,h,q)=(0,3,1)$ and $(1,1,2)$ give negative margins for these
+weights. This particular certificate therefore does not force four.
+
+\begin{proof}[Proof of Theorem~\ref{three}]
+Take $\alpha\le1$ in \eqref{parts}. We may suppose
+$E_9(T)<\alpha T/8$, since the constant in the theorem can be
+decreased. For a basis the holes cost at most $\alpha T/8$
+eventually, and $|B|\le4\sqrt T$ by counting pairs.
+Choose $P_0=\{a\in B:d_2(a)\ge\theta\sqrt T\}$ with
+$\theta=\alpha/32$. Each site in $\cD_2$ has an endpoint outside
+$P_0$, so $|\cD_2|\le4\theta T$. Hence
+$|\cD_8|\ge5\alpha T/8$.
+
+Mark three members of $S_n\cap P_0$ for every $n\in\cD_8$.
+Whenever a vertex of $P_0$ has fewer than $\theta\sqrt T$
+remaining marks, remove it and all sites at which it is marked.
+This costs at most $|B|\theta\sqrt T\le\alpha T/8$ sites in total.
+The surviving family $\cH$ has size at least $\alpha T/2$.
+Every remaining marked vertex satisfies \eqref{degree} with
+constant $\theta$, and all three marks at any surviving site
+remain present. Since one vertex belongs to at most $|B|$ sites,
+the surviving vertex set $P$ has size at least $3|\cH|/|B|$.
+Taking $\eta=\alpha/32$ suffices.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{shift}]
+Suppose the second alternative of Theorem~\ref{three} holds and
+$E_9(T)<\eta T$. For each remaining marked incidence $(n,a)$ put
+$e=n-a$, and take any $b\notin S_n$ counted by $d_2(a)$.
+There are at least $\eta\sqrt T-8$ choices for $b$.
+Write $h=b-e$. Then $n+h=a+b$ has exactly two ordered
+representations. If $z\in S_n$ and $z+h\in A$, the ordered pair
+$(n-z,z+h)$ represents $n+h$. Since $n-z\in S_n$ and
+$b\notin S_n$, necessarily $n-z=a$ and $z=e$. This proves
+the singleton assertion in \eqref{single}.
+
+In total there are $\gg T^{3/2}$ distinct triples $(n,e,b)$.
+For a fixed pair $(e,b)$ there are at most $|B|\le4\sqrt T$
+possible $n$ and there are at most $16T$ pairs. Thus $\gg T$
+pairs each have $\gg\sqrt T$ choices of $n$, by removing pairs
+below a sufficiently small constant times $\sqrt T$.
+Let $D_B(h)$ count ordered differences in $B$. Then
+\[
+       \sum_h D_B(h)^2=\sum_{n<T} r_B(n)^2
+          \le 81T+E_9(T)=O(T).
+\]
+Cauchy--Schwarz shows that the retained pairs give $\gg T$
+distinct shifts. Choose one pair for each such shift.
+Reducing $\delta$ proves the stated alternative.
+\end{proof}
+
+\section{An arbitrary fixed ceiling}
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+Suppose the assertion fails for a fixed $K$. Take a sequence of
+bases and arbitrarily long failing prefixes with candidate constants
+tending to zero, also making the proportion of holes tend to zero.
+Then \eqref{exceptions} holds. With
+$\cV=\{2,4,\ldots,2\lfloor K/2\rfloor\}$ put
+\[
+ \cP_K=\{(u,v)\in\cV^2:u<v,\ (\sqrt v-\sqrt u)^2>c\}.
+\]
+For a sequence $\tau_T\to0$ we may discard $o(\sqrt T)$ vertices
+so that for each remaining $a\in B$ the set
+\[
+             J_a=\{j\in\cV:d_j(a)\ge\tau_T\sqrt T\}
+\]
+contains no pair from $\cP_K$. Indeed, take $\tau_T$ to be the
+candidate constant at failure and use the union bound over the
+fixed finite list of pairs. Write $l_a=\min J_a$, $u_a=\max J_a$
+when $J_a$ is nonempty. For discarded vertices and empty lists use
+the dummy interval $[2,2]$.
+
+Give vertex $a$ the weight
+\[
+                g_a=\sqrt{l_a u_a},\qquad w_a=g_a^{-1/2}.
+\]
+At all but $o(T)$ sites $n<T/2$ the count belongs to $\cV$ and,
+for \emph{every} representation $n=a+b$, belongs to both endpoint
+intervals. In fact discarded vertices are incident to
+$o(\sqrt T)|B|=o(T)$ pairs, and the remaining incidences with a
+level in $\cV$ outside the corresponding list number at most
+$|\cV|\,|B|\tau_T\sqrt T=o(T)$.
+
+For each interval $[l,u]$ occurring here we have
+$(\sqrt u-\sqrt l)^2\le c$. Equality is impossible since a rational
+value of $u+l-2\sqrt{ul}$ for integers $l,u$ is an integer and
+$c$ is not. Thus there is a strict margin $\gamma_K>0$ such that
+for every real $r\in[l,u]$,
+\begin{equation}\label{band}
+             cr-(r-\sqrt{lu})^2\ge \gamma_K r .
+\end{equation}
+Indeed the maximum of $(r-\sqrt{lu})^2/r$ is attained at an
+endpoint, with value $(\sqrt u-\sqrt l)^2$, and the list is
+finite. Also $u/l\le3$, since $l=2$ permits at most $u=6$
+and $l\ge4$ gives $\sqrt{u/l}\le1+\sqrt{c/4}<\sqrt3$.
+
+Fix a good site with count $r$. For each ordered pair set
+$x=w_aw_b$, $s=1/x=\sqrt{g_ag_b}$. We have
+$1/\sqrt3\le r x\le\sqrt3$ and therefore
+$1/\sqrt3\le Z_n\le\sqrt3$.
+The function $F(s)=cr-(r-s)^2$ lies above its chord between
+$g_a$ and $g_b$ by the amount $(s-g_a)(g_b-s)$, writing the
+smaller endpoint first. Thus \eqref{band} implies
+\begin{align*}
+ c x^2-r(x-1/r)^2
+   &=\frac{x^2}r F(s)\\
+   &\ge\gamma_K x^2+\frac{(w_a-w_b)^2}{r w_a w_b}\\
+   &\ge\gamma_K x^2+2w_aw_b(w_a-w_b)^2.
+\end{align*}
+In the middle line use $s=1/(w_aw_b)$ to expand the chord gain.
+The last line follows from $g_a,g_b\ge\sqrt{2r}$.
+Equal endpoints give the same inequality directly.
+
+Summing over the $r$ ordered pairs and using Cauchy--Schwarz on
+$\sum(x-1/r)=Z_n-1$ yields
+\[
+          cY_n-(Z_n-1)^2\ge\gamma_K Y_n+2V_n .
+\]
+Here $Y_n\ge r/K^2\ge2/K^2$ since $g_a\le K$.
+This is \eqref{point} with $\lambda=1$, $L=1/\sqrt3$ and
+$\Delta=2\gamma_K/K^2$, contradicting Lemma~\ref{obstruction}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{rectangle}]
+Let $P$ consist of the indicated row vertices. For each $a\in P$
+there are $\gg_{K,t}T^{t/2}$ ordered column tuples satisfying its
+$t$ prescribed counts. At ceiling nine only count level-eight
+neighbors with sum in $\cH$. If $N(\mathbf b)$ is the number of
+eligible rows for a column tuple, then
+\[
+   \sum_{\mathbf b\in B^t} N(\mathbf b)
+       \gg_{K,t} T^{(t+1)/2},\qquad
+   \sum_{\mathbf b\in B^t} N(\mathbf b)^s
+       \gg_{K,s,t} T^{(s+t)/2}
+\]
+by convexity and $|B|=O_K(\sqrt T)$. Each equality of two
+coordinates or two distinct formal sums fixes one coordinate
+given all the others, so removing all such choices costs at most
+$O_{s,t}(|B|^{s+t-1})$. This proves the assertion.
+\end{proof}
+
+\section*{Verification and scope}
+The script \texttt{verify\_shared\_summands.py} checks the rational
+margins, the derivative identity, examples of the interpolation
+and the level lists, and tests the finite counting identities.
+The argument for arbitrary $K$ is symbolic and does not use an
+enumeration cutoff. The asymptotic proof is separate from these
+checks. Its input \eqref{input} is covered by the independent
+certificate in \cite{WV}.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{GP} \emph{Prescribing additive representation counts on
+sums of two and three increments}, local research manuscript,
+Theorem~1.2, \texttt{Erdos28/papers/gowers\_patterns/gowers\_patterns.tex}.
+\bibitem{WV} \emph{Weighted variance, large representation counts
+and a criterion for sixteen representations}, local research
+manuscript, Lemma~3.1,
+\texttt{Erdos28/papers/weighted\_variance/weighted\_variance.tex}.
+\end{thebibliography}
+\end{document}
+
