@@ -930,7 +930,32 @@ p_2 \ge \frac{36193031}{192000000}.
 \]
 On every thin causal window $I_\delta = (M, (1+\delta)M]$, the cap-saturation set $H_{M,\delta} = \{n \in I_\delta : r_X(n) = 8\}$ enforces the pointwise sumset exclusion $(Y_{\delta/2} + A_{\le \delta M/2}) \cap H_{M,\delta} = \varnothing$, where $A_{\le \delta M/2}$ is a complete $2$-basis of $[0, \delta M/2]$.
 \end{proposition}
-\noindent All discrete identities, closed-form integrals, $50$-dps interval lower bounds on $w$, and rational polytope constants of Theorems~\ref{thm:gp_causal_step_and_variance}--\ref{thm:gp_causal_e3_flatness_dichotomy} and Proposition~\ref{prop:gp_causal_forbidden_zone} are certified without \texttt{float64} in \texttt{Erdos28/certificates/gowers\_patterns/verify\_frente3\_causal\_e3\_cap9.py} (\texttt{[AST]}, \texttt{[F3-1]--[F3-4]}).
+\begin{theorem}[Zero-regularity Abel causal identity and quartic Poisson--causal obstruction]\label{thm:gp_abel_causal_phi4}
+\begin{enumerate}
+\item[(a)] \textbf{Exact Abel causal step identity:} For every subset $A \subseteq \mathbb{N}$ (without any regularity hypothesis), the formal power series identity in $\mathbb{Z}[[r^2]]$ holds:
+\[
+\sum_{n=0}^{\infty} r_A(n)^2 r^{2n} \;=\; 2\,f_A(r^2)^2 - f_A(r^4) + 4\sum_{b \in A} r^{2b}\sum_{\substack{a \in A \\ a < b}} r^{2a}\,r_{A_{b-1}}(a+b),
+\]
+so that $\operatorname{Var}_{\mathrm{Abel}}(r_A; r) = 2\mu(r) + \mathcal{R}_{\mathrm{Abel}}(r) - (1-r^2)f_A(r^4)$, where $\mathcal{R}_{\mathrm{Abel}}(r) := 4(1-r^2)\sum_{b \in A} r^{2b}\sum_{a \in A,\,a < b} r^{2a} r_{A_{b-1}}(a+b) - \mu(r)^2$.
+\item[(b)] \textbf{Quartic obstruction across $\mu \in [2,8]$:} For every hard-cap-$9$ asymptotic basis $A \subseteq \mathbb{N}$ (no regularity), the combined fourth-and-second moment functional $\Phi_C(r) := \big(M_4(r) - M_4^{\mathrm{Pois}}(\mu(r))\big) + C\big(M_2(r) - M_2^{\mathrm{Pois}}(\mu(r))\big)$ satisfies
+\[
+\limsup_{r \to 1^-} \Phi_{100}(r) \le -23.54, \qquad \limsup_{r \to 1^-} \Phi_{200}(r) \le -47.21, \qquad \limsup_{r \to 1^-} \Phi_{500}(r) \le -79.55 < 0.
+\]
+Moreover, the quartic annihilator $Q(X) = (X-1)(X-2)(X-3)(X-4)$ vanishes on $r_A(n)/2$ outside $2A$ while obeying the exact SOS identity over $\mathbb{Q}$:
+\[
+\mathbb{E}_{\mathrm{Pois}(\lambda)}[Q(X)] \;=\; (\lambda^2 - 2\lambda + 2)^2 + 4(\lambda - 2)^2 + 4 \;\ge\; 4 \qquad (\forall \lambda \in \mathbb{R}).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Super-Gaussian $2k$-point correlation explosion along $B$]\label{thm:gp_causal_2k_correlation}
+In any thin causal window $(M, M+W]$ ($W = \delta M$) with $H = \{n \in (M, M+W] : r_X(n) = 8\} - M$ of density $\alpha \ge p_8 - O(\sqrt{\delta}) > 0$, $g_H = \mathbf{1}_H - \alpha$, $B = A \cap [0, W/2]$ ($|B| \asymp \sqrt{W}$), and $Y' = (A \cap (M, M+W/2]) - M$ ($|Y'| \asymp \sqrt{\delta}\sqrt{W}$), the causal disjointness $(Y' + B) \cap H = \varnothing$ forces $(g_H \star \mathbf{1}_B)(y) = -\alpha|B|$ for all $y \in Y'$. Consequently, for every integer $k \ge 2$,
+\[
+\sum_{u=0}^{W/2} \big((g_H \star \mathbf{1}_B)(u)\big)^{2k} \;\ge\; |Y'|\,(\alpha|B|)^{2k} \;=\; \Omega\!\left(\delta^{1/2}\alpha^{2k}\,W^{\frac12 + k}\right),
+\]
+exceeding the $2k$-independent Gaussian baseline $\Theta(W^{1+k/2})$ by a polynomial factor $\Omega(W^{(k-1)/2}) \to \infty$.
+\end{theorem}
+\noindent All discrete identities, closed-form integrals, $50$-dps interval lower bounds on $w$ and $\Phi_C$, SOS decompositions, and rational polytope constants of Theorems~\ref{thm:gp_causal_step_and_variance}--\ref{thm:gp_causal_2k_correlation} and Proposition~\ref{prop:gp_causal_forbidden_zone} are certified without \texttt{float64} in \texttt{Erdos28/certificates/gowers\_patterns/verify\_frente3\_causal\_e3\_cap9.py} (\texttt{[AST]}, \texttt{[F3-1]--[F3-6]}).
 
 \begin{thebibliography}{2}
 \raggedright
