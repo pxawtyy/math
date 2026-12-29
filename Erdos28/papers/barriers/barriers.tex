@@ -7406,10 +7406,17 @@ with congruence $T_{3\mathrm{AP}}(A)\equiv K^2+2(D/4)\pmod 4$ (where $D=\sum_{d\
 \[
 |V| \;=\; m - 4K + 6 + d^2 + 3N_3 + N_7 + 2d_4 + 2N_5 + \frac{D'}{4} \;\ge\; m - 4K + 6.
 \]
-Combined with the certified spectral bound $K<2\sqrt{m}+7$, this gives $|V|>m-8\sqrt{m}-22$, so $|V|/m\to 1$ as $m\to\infty$ (in particular $V=\varnothing$ is impossible for every even $m\ge 48$). Moreover, symmetric/palindromic sets ($A=-A$ or $A=c-A$) satisfy $m\le 49$, every valid set obeys the almost-symmetry lower bound $|A\triangle(-A)|\ge 2(K-7)$, and $79/79$ subgroup coset-union CP-SAT instances across $16/17$ target moduli in $p\ge 157$, $m\ge 186$ are certified \texttt{INFEASIBLE}.
+Combined with the certified spectral bound $K<2\sqrt{m}+7$, this gives $|V|>m-8\sqrt{m}-22$, so $|V|/m\to 1$ as $m\to\infty$ (in particular $V=\varnothing$ is impossible for every even $m\ge 48$). Moreover, symmetric/palindromic sets ($A=-A$ or $A=c-A$) satisfy $m\le 49$, every valid set obeys the almost-symmetry lower bound $|A\triangle(-A)|\ge 2(K-7)$, and all $17/17$ target moduli in $p\ge 157$, $m\ge 186$ are certified \texttt{INFEASIBLE} for subgroup coset-unions ($79/79$ CP-SAT instances across $16/17$ moduli, plus exact exhaustive orbit-union DFS closing the final modulus $m=193, h=3$ across the full certified window $K\in\{22,24,25,27,28,30,31\}$).
+\item[(c)] \textbf{Sparse-$V^c$ carry approximation and Singer-scale limit:} Writing $g:=c-2\mathbf{1}_{V^c}$ on even $m$, one has the exact sparse decomposition $r_A-2=4\mathbf{1}_{W'}+g$ with $|\operatorname{supp}(g)|=N_4+K-2d\le 4K-6$, exact non-DC Parseval identity
+\[
+\frac{1}{m}\sum_{\zeta\neq 1}\bigl|f_A(\zeta)^2-4W'(\zeta)\bigr|^2
+\;=\; 4N_4+K-2d-\frac{(K-2|V^c|)^2}{m}
+\;\le\; 13K-24,
+\]
+and $L^4$ moment compatibility $256\bigl(E_2(W')-W^4/m\bigr)=\bigl(M_4(A)-K^8/m\bigr)\bigl(1+O(m^{-1/8})\bigr)$ (since $\|f_A(\zeta^2)-2V^c(\zeta)\|_{4,\neq 1}\le 3\cdot 13^{1/4}K^{3/4}=O(m^{3/8})$). This sparse-$O(K)$ defect scale is matched exactly by the positive Singer barrier of Theorem~\ref{thm:bar_fourway_barrier}(b) (certified at $q=11, m=133$, where the defect support has size $q+1=12$ and squared $L^2$ norm $4(q+1)=48$), confirming that closing $R_{2,m}\ge 8$ requires Booleanity ($f\le 1$) beyond purely spectral or moment carry bounds.
 \end{enumerate}
 \end{theorem}
-\noindent All symbolic identities, $T_{3\mathrm{AP}}$ bounds, odd-witness checks up to $m=185$ (including $p=151$), the $|V|/m\to 1$ rigidity law, symmetric/almost-symmetry bounds, and the $79/79$ coset-union CP-SAT certificates are verified without \texttt{float64} in \texttt{Erdos28/certificates/barriers/verify\_barriers\_teichmuller\_carry.py} (\texttt{[AST]}, \texttt{[A4R2-1]}, \texttt{[A4R2-2]}) and \texttt{verify\_barriers\_even\_V\_density\_cpsat.py} (\texttt{[AST]}, \texttt{[5A-1]}--\texttt{[5B-1]}).
+\noindent All symbolic identities, $T_{3\mathrm{AP}}$ bounds, odd-witness checks up to $m=185$ (including $p=151$), the $|V|/m\to 1$ rigidity law, symmetric/almost-symmetry bounds, the $17/17$ subgroup coset-union exclusions (including $m=193,h=3$), and the sparse-$V^c$ carry approximation and Singer barrier match are verified without \texttt{float64} in \texttt{Erdos28/certificates/barriers/verify\_barriers\_teichmuller\_carry.py} (\texttt{[AST]}, \texttt{[A4R2-1]}, \texttt{[A4R2-2]}), \texttt{verify\_barriers\_even\_V\_density\_cpsat.py} (\texttt{[AST]}, \texttt{[5A-1]}--\texttt{[5B-1]}), and \texttt{verify\_barriers\_sparse\_Vc\_m193.py} (\texttt{[AST]}, \texttt{[6A-1]}--\texttt{[6B-1]}, with \texttt{dfs193\_search.cpp}).
 
 \begin{thebibliography}{9}
 

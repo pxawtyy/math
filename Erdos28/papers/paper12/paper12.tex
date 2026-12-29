@@ -10849,7 +10849,13 @@ as in Theorem~\ref{thm:p12_atomic_distinct_h2_rigidity}.
     $439$, $499$, $643$, $727$, $997$, $1021$, $1093$, $1399$, $1597$, $1933$,
     in \texttt{[NP6]});
   \item only a single prime $p = 601$ (index~$8$, $|H_{601}| = 75$ odd)
-    remains undecided in $[5, 1000]$.
+    remains undecided in $[5, 1000]$; moreover, exact cyclic-coset
+    $\mathbb{F}_{3^{75}}$ trace certification ($(T(7^e))_{e=0}^7 = [0,2,1,1,1,2,0,1]$)
+    now eliminates all supports of size $1 \le |S| \le 5$
+    (\texttt{verify\_paper12\_prime601\_s1\_5.py}) and all $4$ rotation orbits
+    of size $|S| = 6$ ($2{,}471{,}595{,}306$ normalized configurations,
+    \texttt{verify\_paper12\_prime601\_s6.py}), narrowing $p = 601$ to
+    $7 \le |S| \le 8$ (normalized barrier $9\cdot 601^5 \approx 7.06\times 10^{14}$).
   \end{itemize}
   In particular, all $107$ primes in $[5, 600]$ ($105$ impossible, $2$ cubic
   counterexamples) and $165/166$ ($99.4\%$) of all primes in $[5, 1000]$ are
@@ -11562,6 +11568,22 @@ $R_{3,A\setminus\{a\}}^{\mathrm{mult}}(n)\in\{1,4\}$ everywhere, hence
 an exact $K=11$ solution, contradicting
 Proposition~\ref{prop:p12_exact14_K_le6}.
 \end{corollary}
+
+\begin{remark}[Progress toward $K=12$: $89/92$ admissible orders eliminated]
+\label{rem:p12_exact14_K12_frontier}
+For $K=12$, the admissible orders $N\equiv 1\pmod 3$ in $[91,364]$ partition
+into $23$ primes, $15$ cyclic orders $N=2q$ ($q\in\{47,\dots,179\}$), and $54$
+non-$2q$ composite orders ($92$ orders in total). Exact zero-\texttt{float64}
+certificates already eliminate $89/92$ orders: all $23/23$ primes (by
+Theorem~\ref{thm:f3_h3_K10_20_classification}), all $15/15$ cyclic orders
+$N=2q$ (via $\mathbb{F}_3[x]/(x^q-1)$ parity linearization for both $(4,8)$
+and $(6,6)$ splits in \texttt{verify\_paper12\_exact14\_K12\_2q.py}), and
+$51/54$ non-$2q$ composite orders (including all $22$ groups of order $256$,
+$N=196$, $N=217$, and $N=343$, in
+\texttt{verify\_paper12\_exact14\_K12\_main.py}), leaving only the three
+composite frontier orders $N\in\{169,259,301\}$ (four groups:
+$(\Z/13\Z)^2$, $\Z/169\Z$, $\Z/259\Z$, $\Z/301\Z$).
+\end{remark}
 
 \begin{proposition}[Exact $1$-/$2$-Swap Pinning $L_1, L_2$, $S_4$-Transition Graph, and $S_{h-1}$ Moment Barrier]
 \label{prop:kswap_pinning_and_moment_barrier}
