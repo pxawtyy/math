@@ -447,17 +447,37 @@ finite variance ceiling as $k\to\infty$. In particular, every bounded
 representation ceiling $r_A(n)\le K$ ($K\in\{11,13,15,17,19,21,23,\dots\}$)
 is covered using $k\in\{4,5,6,7,9,10,11,\dots\}$ radii. Furthermore,
 on any causal bipartition $A=X\sqcup Y$ with complex phase twist
-$f_\phi=f_X+\e(\phi/(2\pi))f_Y$, opposite phase $\phi=\pi$ is pointwise
-optimal and yields the integrated causal cross-correlation bound
-$8K_X(t)\le 10\mu(t)-16-c_t(x-y)^4+o(1)$.
+$f_\phi=f_X+\e(\phi/(2\pi))f_Y$, phase optimization is concave in
+$1-\cos\phi$ (so only $\phi=0$ or $\phi=\pi$ can minimize the twisted
+Gram diagonal), and on all $24$ off-diagonal cap-nine causal states
+the pointwise inequalities $3SZ\le 8M-16$ and $SZ\le 6Z$ yield the
+strictly sharper uniform causal cross-correlation bound
+\[
+  K_X(t)\;\le\;\min\!\left\{
+    \frac{4\mu(t)-8}{3},\;
+    6x(t)y(t),\;
+    \frac{10\mu(t)-16-c_t(x-y)^4}{8}
+  \right\}+o(1),
+\]
+where $(4\mu-8)/3<(10\mu-16)/8$ for every $\mu<8$ and equality is
+saturated by an explicit extremal causal state $E_1$ ($\operatorname{Var}/\mu=2$).
+Conversely, explicit extremal algebraic models $E_1,E_2,E_3$ satisfy all
+causal state, phase-twist, and $4\times 4$ Gram PSD constraints (while
+the multi-radius $F^2$ border Gram yields only $\mu^2\le\frac{8}{5}M$),
+showing that the causal $k$-radius Gram mechanism alone does not close
+ceiling nine.
 \end{theorem}
 \noindent Exact Gaussian-integer mixed-radius identities ($k=4,5,6$),
 minimality and Gram margins for ceilings up to $K=23$, the diagonal
-barrier $\tau\ge k$, and the causal phase identities are certified
-without \texttt{float64} in
+barrier $\tau\ge k$, the sharp causal cap-nine inequalities, concavity
+in $1-\cos\phi$, and the extremal algebraic barriers $E_1,E_2,E_3$ are
+certified without \texttt{float64} in
 \texttt{Erdos28/certificates/phase\_overlap/verify\_phase\_overlap\_kradii.py}
 (\texttt{[AST]}, \texttt{[G1]}--\texttt{[G3]}, \texttt{[C1]}--\texttt{[C2]},
-\texttt{[B1]}--\texttt{[B2]}, \texttt{[P1]}--\texttt{[P5]}).
+\texttt{[B1]}--\texttt{[B2]}, \texttt{[P1]}--\texttt{[P5]}) and
+\texttt{verify\_phase\_overlap\_cap9\_causal\_kradii.py}
+(\texttt{[AST]}, \texttt{[CAP9]}, \texttt{[C1]}--\texttt{[C2]},
+\texttt{[PHASE]}, \texttt{[KRADII]}, \texttt{[GRAM]}).
 
 \subsection*{Scope and verification}
 The obstruction in Theorem~\ref{cap} uses three radii and their pairwise

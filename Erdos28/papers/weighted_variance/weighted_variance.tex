@@ -769,7 +769,19 @@ multi-radius $L^4$ coupling $\int_\T |Q_t|^2|Q_{\alpha t}|^2\,dx$
 and that the quartic annihilator $Q(r/2)=0$ plus H\"older bounds add no
 cut to the cap-nine polytope
 (\texttt{verify\_weighted\_variance\_multiradius\_barrier.py}, zero
-\texttt{float64}).
+\texttt{float64}). Furthermore, two non-quadratic cap-nine relaxations
+are likewise rigorously blocked without exact Boolean integrality:
+direct $L^6/L^8$ Abel norms are saturated by the explicit causal family
+$g_{a,b}(z)=a(1-z)^{-1/2}+b(1+z)^{-1/2}$ ($0\le g_n\le 1$ for $n\ge 4$,
+$1\le [z^n]g^2\le 9$, $\operatorname{Var}/\mu>c_{18}$, and the
+scale-sharp H\"older inequality $I_6^2\le I_4I_8$ certified via
+$\pi^2>9$ in \texttt{verify\_weighted\_variance\_cap9\_L6\_L8\_barrier.py}),
+while causal density, dyadic window-packing, and local parity-histogram
+bounds are saturated by $f(t)=\sqrt{2/\pi}\,t^{-1/2}$ ($f*f\equiv 2\in[2,8]$),
+with certified first-moment entropy thresholds
+$N_{\mathrm{ent}}(7)\in(34481,34482)$ and
+$N_{\mathrm{ent}}(9)\in(287125,287126)$
+(\texttt{verify\_weighted\_variance\_cap9\_entropy\_barrier.py}).
 
 \section{Scope and reproducibility}
 The coefficient improvement concerns harmonic prefixes and the
