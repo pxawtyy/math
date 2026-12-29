@@ -7394,6 +7394,23 @@ satisfies $T_{\widehat{f_{\mathrm{Sin}}}}\succ 0$, $(f_{\mathrm{Sin}}*f_{\mathrm
 \end{theorem}
 \noindent All symbolic identities, finite witnesses, and exact bounds of Theorems~\ref{thm:bar_even_m_rigidity}--\ref{thm:bar_fourway_barrier} are certified without \texttt{float64} in \texttt{Erdos28/certificates/barriers/verify\_frente1\_even\_ast\_barriers.py} (\texttt{[AST]}, \texttt{[F1-1]--[F1-5]}).
 
+\begin{theorem}[2-Adic Teichm\"uller carry--$3$-AP identities and even-modulus edge elimination]\label{thm:bar_teichmuller_carry_3ap}
+Let $A\subset\mathbb{Z}/m\mathbb{Z}$ ($|A|=K$) satisfy $1\le r_A(n)\le 7$ for all $n$, and let $T_{3\mathrm{AP}}(A):=\#\{(a,b,c)\in A^3:a+b\equiv 2c\pmod m\}=\sum_{c\in A}r_A(2c)$.
+\begin{enumerate}
+\item[(a)] \textbf{Odd-$m$ carry identity and exact $T_{3\mathrm{AP}}$ formulas:} For odd $m$, setting $W=\{n:r_A(n)\ge 4\}$ and $E=\{n:r_A(n)\in\{1,4,5\}\}$, the group-ring carry identity $f_A(\zeta)^2-f_A(\zeta^2)=4W(\zeta)-2E(\zeta)$ holds at every $\zeta\in\mu_m$, with $|E|\equiv\binom{K}{2}-m\pmod 2$ (ruling out $E=\varnothing$ unless $K\equiv 2,3\pmod 4$). Moreover,
+\[
+T_{3\mathrm{AP}}(A) \;=\; K(K+2)-2m-2N_4-4N_6 \;=\; K^2+6K-6m+2N_4+4N_2,
+\]
+with congruence $T_{3\mathrm{AP}}(A)\equiv K^2+2(D/4)\pmod 4$ (where $D=\sum_{d\neq 0}(r_D-3)(r_D-4)\equiv 4(K-1-N_4)\pmod 8$) and $S_{2\xi}(A)\in[3,7]$ on $E=\varnothing$. The full-sum Parseval norm of the carry identity is a linear consequence of the counting identities, so scalar conservation improvements require individual frequency or $2$-orbit constraints.
+\item[(b)] \textbf{Even-$m$ carry identity, density $|V|/m\to 1$, and structured eliminations:} For even $m$, writing $c(n)=\mathbf{1}_{2A}(n)$ and $U=(r_A-c)/2=2\mathbf{1}_{W'}+\mathbf{1}_V$, one has $f_A(x)^2-f_A(x^2)=4W'(x)+2V(x)$, $D_{\mathrm{even}}\equiv 4(K-N_4)\pmod 8$, and the exact identity
+\[
+|V| \;=\; m - 4K + 6 + d^2 + 3N_3 + N_7 + 2d_4 + 2N_5 + \frac{D'}{4} \;\ge\; m - 4K + 6.
+\]
+Combined with the certified spectral bound $K<2\sqrt{m}+7$, this gives $|V|>m-8\sqrt{m}-22$, so $|V|/m\to 1$ as $m\to\infty$ (in particular $V=\varnothing$ is impossible for every even $m\ge 48$). Moreover, symmetric/palindromic sets ($A=-A$ or $A=c-A$) satisfy $m\le 49$, every valid set obeys the almost-symmetry lower bound $|A\triangle(-A)|\ge 2(K-7)$, and $79/79$ subgroup coset-union CP-SAT instances across $16/17$ target moduli in $p\ge 157$, $m\ge 186$ are certified \texttt{INFEASIBLE}.
+\end{enumerate}
+\end{theorem}
+\noindent All symbolic identities, $T_{3\mathrm{AP}}$ bounds, odd-witness checks up to $m=185$ (including $p=151$), the $|V|/m\to 1$ rigidity law, symmetric/almost-symmetry bounds, and the $79/79$ coset-union CP-SAT certificates are verified without \texttt{float64} in \texttt{Erdos28/certificates/barriers/verify\_barriers\_teichmuller\_carry.py} (\texttt{[AST]}, \texttt{[A4R2-1]}, \texttt{[A4R2-2]}) and \texttt{verify\_barriers\_even\_V\_density\_cpsat.py} (\texttt{[AST]}, \texttt{[5A-1]}--\texttt{[5B-1]}).
+
 \begin{thebibliography}{9}
 
 \bibitem{DSZ2026}

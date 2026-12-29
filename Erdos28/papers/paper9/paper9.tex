@@ -32,7 +32,7 @@
 
 \begin{document}
 \begin{abstract}
-Let $G$ be a finite abelian group of order $m=|G|$ and let $h\ge 3$. For $A\subseteq G$ of size $k=|A|$, denote by $R_{h,A}(n)$ the number of unordered $h$-tuples (multisets) from $A$ summing to $n\in G$, with mean $\lambda_h=\binom{k+h-1}{h}/m$ and second moment $M_2(R_{h,A})=\frac{1}{m}\sum_{n\in G}R_{h,A}(n)^2$. By decomposing the $2j$-fold additive energies into disjoint multiset remainders and applying the nonnegative Laguerre polynomials $P_{2s}^{\mathrm{Lag}}(z)=(s!L_s(z))^2$ and $P_{2s+1}^{\mathrm{Lag}}(z)=z(s!L_s^{(1)}(z))^2$ to the normalized Fourier energies $Z_\xi=|\widehat{\mathbf{1}_A}(\xi)|^2/k$ ($\xi\neq 0$), we prove a completely elementary, computer-free \emph{Master Laguerre Inequality} in every finite abelian group, with the sharp constant $c_h=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$. Consequently $R_h(G)\ge 4$ for every $h\ge 3$ and every $|G|\ge m_0(h)$, with explicit certified thresholds, and every order-$h$ basis with $1\le R_{h,A}\le 4$ obeys an exponential quasi-$B_{h-1}$ law. We also prove a universal sumset reduction valid in any additive commutative monoid, $R_{r,A}(u)\le1+\lfloor(K-1)/\lfloor h/r\rfloor\rfloor$ whenever $R_{h,A}\le K$, and an ordered lower bound $r_{h,G}\ge4\cdot h!$ for all $h\ge3$ and all sufficiently large $|G|$, with exceptional-set thresholds obtained from diagonal excision, ordered padding, and exact two-term dual certificates. For $h=3$ the threshold is sharpened to $142{,}587$ by a computer-free SOS argument, together with the universal quasi-Sidon law $\Delta_2\le(\sqrt6-2)/4$ and $p_{2,3}\le25/72$. For $h\ge 4$, replacing the Laguerre polynomial by rational SOS polynomials sharpens $m_0(h)$ and $m_0'(h)$ by orders of magnitude (certified for all $4\le h\le 16$ and $h\in\{20,24,28,32\}$); in particular, the explicit sparse SOS family $P_h^\star(z)=z^{h-2}(z-h)^2$ cuts the asymptotic threshold scale $k_1(h)/h^2$ by exactly one third, from $\frac{3}{2\ln(4/3)}\approx 5.21409$ down to $\frac{1}{\ln(4/3)}\approx 3.47606$ (and from $5.98169$ to $4.29883$ in the ordered setting), while the refined family $P_h^\sharp(z)=z^{h-6}(z-h)^2(z-\frac{7}{10}h)^2(z+\frac{9}{10}h)^2$ ($h\ge 7$) keeps both optimal leading constants and cuts the unordered linear correction from $K_0\approx 9.63473$ down to $K^\sharp\approx 3.86156$ ($-59.92\%$), yielding $4.6\times$--$6.2\times$ further reductions in the certified exact thresholds for $h\in\{20,24,28,32\}$. Finally, replacing the Laguerre/Fourier moment step by a \emph{Symmetrized Cycle-Index Parseval Theorem} (factoring out $\mathbf{1}_A^{\lfloor h/2\rfloor}$ from the $S_h$-cycle-index expansion of $h!\,R_{h,A}$, conjugating it to $\mathbf{1}_{-A}^{\lfloor h/2\rfloor}$, and bounding the resulting nonnegative count via zero-overlap disjoint remainders and integer supporting lines) eliminates the $-k^{h-1}/m$ penalty and slashes the universal unordered thresholds across \emph{every} finite abelian group to $m_0(3)\le 15{,}212$ ($9.37\times$ below $142{,}587$), $m_0(4)\le 113{,}229$ ($22.80\times$ below $2{,}581{,}497$), $m_0(5)\le 1{,}179{,}106$ ($175.80\times$ below $207{,}285{,}378$), and $m_0(6)\le 25{,}008{,}971$ ($960.51\times$ below $24{,}021{,}457{,}813$)---cuts of $81.24\times$ to $353{,}500.56\times$ versus the direct Laguerre baselines. Coupling this with an exact \emph{Free-Group Parseval Identity} on $\Z^k$ and an exact Burnside multiplicity formula cancels the diagonal saving $D_h(k)$ identically, shatters the finite-$h$ universal unordered thresholds for $7\le h\le 12$ to $m_0(7)\le 22{,}278{,}701$ ($152{,}254.6\times$ below SOS; $568{,}581{,}419.9\times$ below Table~\ref{tab:thresholds}), $m_0(8)\le 104{,}058{,}617$ ($2{,}253{,}737.3\times$ below SOS), $m_0(9)\le 246{,}842{,}836$ ($98{,}787{,}630.1\times$ below SOS), $m_0(10)\le 2{,}989{,}848{,}985$ ($4.29\times 10^9\times$ below SOS), $m_0(11)\le 4{,}202{,}859{,}859$ ($4.09\times 10^{11}\times$ below SOS), and $m_0(12)\le 39{,}931{,}121{,}504$ ($1.36\times 10^{13}\times$ below SOS), and collapses the asymptotic unordered threshold growth from super-exponential $h^{(1+o(1))h}$ to \emph{single-exponential}: $R_h(G)\ge 4$ holds for \emph{every} integer $h\ge 3$ and \emph{every} finite abelian group $G$ with $|G|\ge 45^h$, with asymptotic base $\limsup_{h\to\infty} m_0(h)^{1/h}\le 7^7/6^6 < 17.6514$. In Section~\ref{sec:ordered_and_base} we sharpen both sides of this theory decisively: (1)~an exact all-multiset pointwise identity $\sum_{n\in G} r_{h,A}(n)^2\le 3(h!)^2\binom{k+h-1}{h}-3(h!)^2 m+E_h^{\mathrm{free}}(k)$ under $1\le r_{h,A}\le 4h!-1$ collapses the ordered SOS functional identically onto the unordered one, slashing the asymptotic ordered scale $c_{\mathrm{ord}}^\star\approx 4.29883$ down to the unordered optimum $1/\ln(4/3)\approx 3.47606$ (cutting every certified $m_0'(h)$ for $4\le h\le 32$ by $1.47\times$--$543.3\times$), while ordered Free-Group Parseval sharpens $m_0'(3)\le 138{,}246$ and $m_0'(4)\le 2{,}543{,}081$; (2)~a Jacobi--Anger transfer bound on $\Z/(8^d\cdot 3^r)\Z$ and modular postage-stamp product bases on $(\Z/27\Z)^d$ and $(\Z/80\Z)^d$ establish the first deterministic exponential lower bounds on $m_0'(h)$, namely $m_{0,\mathrm{cyc}}'(h)>\frac{9}{16}\cdot 2^h$ for all $h\ge 2$ ($\liminf m_{0,\mathrm{cyc}}'(h)^{1/h}\ge 2$) and $\liminf_{h\to\infty} m_0'(h)^{1/h}\ge 80^{1/5}>2.4022488$, identifying the exact $k=h^2/\ln(4/3)$ ordered $L^2$ phase transition; and (3)~an exact Burnside fixed-point generative model paired with an alternating-series MGF lemma and a Poissonization support bound slashes the universal unordered law from $45^h$ to $m_0(h)\le 25^h$ for \emph{every} $h\ge 3$ (matching the exact $h=3$ integer ceiling $\lceil 15{,}212^{1/3}\rceil=25$, cutting $m_0(13)$ and $m_0(14)$ by $1{,}491\times$ and $2{,}660\times$) and cuts the asymptotic single-exponential base across all $p_0\in[0,1/4)$ by $2.615\times$, from $7^7/6^6\approx 17.6514$ down to $\limsup_{h\to\infty} m_0(h,p_0)^{1/h}\le 27/4 = 6.75$. Finally, we prove a \emph{strict exponential separation} between ordered and unordered thresholds even inside prime-order cyclic groups: $\limsup_{h\to\infty} m_0(h)^{1/h}\le 27/4 = 6.75 < 7.0917304\ldots = \alpha_\star \le \liminf_{h\to\infty} m_{0,\mathrm{cyc}}'(h)^{1/h} \le \liminf_{h\to\infty} m_0'(h)^{1/h}$ ($m_{0,\mathrm{cyc}}'(h)/m_0(h)\ge (1.0506)^h\to\infty$), prove an exact $<4$ base barrier for the entire product-EGF method alongside improved explicit constructive records $238^{1/6}>2.4894084$ and $675^{1/7}>2.53621608$, and establish a $2$- and $3$-torsion-free quasi-Sidon strangulation inequality and second-moment barrier for $m_0(3)$. All rational identities, Sturm certificates, and interval enclosures are verified in exact rational or high-precision interval arithmetic.
+Let $G$ be a finite abelian group of order $m=|G|$ and let $h\ge 3$. For $A\subseteq G$ of size $k=|A|$, denote by $R_{h,A}(n)$ the number of unordered $h$-tuples (multisets) from $A$ summing to $n\in G$, with mean $\lambda_h=\binom{k+h-1}{h}/m$ and second moment $M_2(R_{h,A})=\frac{1}{m}\sum_{n\in G}R_{h,A}(n)^2$. By decomposing the $2j$-fold additive energies into disjoint multiset remainders and applying the nonnegative Laguerre polynomials $P_{2s}^{\mathrm{Lag}}(z)=(s!L_s(z))^2$ and $P_{2s+1}^{\mathrm{Lag}}(z)=z(s!L_s^{(1)}(z))^2$ to the normalized Fourier energies $Z_\xi=|\widehat{\mathbf{1}_A}(\xi)|^2/k$ ($\xi\neq 0$), we prove a completely elementary, computer-free \emph{Master Laguerre Inequality} in every finite abelian group, with the sharp constant $c_h=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$. Consequently $R_h(G)\ge 4$ for every $h\ge 3$ and every $|G|\ge m_0(h)$, with explicit certified thresholds, and every order-$h$ basis with $1\le R_{h,A}\le 4$ obeys an exponential quasi-$B_{h-1}$ law. We also prove a universal sumset reduction valid in any additive commutative monoid, $R_{r,A}(u)\le1+\lfloor(K-1)/\lfloor h/r\rfloor\rfloor$ whenever $R_{h,A}\le K$, and an ordered lower bound $r_{h,G}\ge4\cdot h!$ for all $h\ge3$ and all sufficiently large $|G|$, with exceptional-set thresholds obtained from diagonal excision, ordered padding, and exact two-term dual certificates. For $h=3$ the threshold is sharpened to $142{,}587$ by a computer-free SOS argument, together with the universal quasi-Sidon law $\Delta_2\le(\sqrt6-2)/4$ and $p_{2,3}\le25/72$. For $h\ge 4$, replacing the Laguerre polynomial by rational SOS polynomials sharpens $m_0(h)$ and $m_0'(h)$ by orders of magnitude (certified for all $4\le h\le 16$ and $h\in\{20,24,28,32\}$); in particular, the explicit sparse SOS family $P_h^\star(z)=z^{h-2}(z-h)^2$ cuts the asymptotic threshold scale $k_1(h)/h^2$ by exactly one third, from $\frac{3}{2\ln(4/3)}\approx 5.21409$ down to $\frac{1}{\ln(4/3)}\approx 3.47606$ (and from $5.98169$ to $4.29883$ in the ordered setting), while the refined family $P_h^\sharp(z)=z^{h-6}(z-h)^2(z-\frac{7}{10}h)^2(z+\frac{9}{10}h)^2$ ($h\ge 7$) keeps both optimal leading constants and cuts the unordered linear correction from $K_0\approx 9.63473$ down to $K^\sharp\approx 3.86156$ ($-59.92\%$), yielding $4.6\times$--$6.2\times$ further reductions in the certified exact thresholds for $h\in\{20,24,28,32\}$. Finally, replacing the Laguerre/Fourier moment step by a \emph{Symmetrized Cycle-Index Parseval Theorem} (factoring out $\mathbf{1}_A^{\lfloor h/2\rfloor}$ from the $S_h$-cycle-index expansion of $h!\,R_{h,A}$, conjugating it to $\mathbf{1}_{-A}^{\lfloor h/2\rfloor}$, and bounding the resulting nonnegative count via zero-overlap disjoint remainders and integer supporting lines) eliminates the $-k^{h-1}/m$ penalty and slashes the universal unordered thresholds across \emph{every} finite abelian group to $m_0(3)\le 15{,}212$ ($9.37\times$ below $142{,}587$), $m_0(4)\le 113{,}229$ ($22.80\times$ below $2{,}581{,}497$), $m_0(5)\le 1{,}179{,}106$ ($175.80\times$ below $207{,}285{,}378$), and $m_0(6)\le 25{,}008{,}971$ ($960.51\times$ below $24{,}021{,}457{,}813$)---cuts of $81.24\times$ to $353{,}500.56\times$ versus the direct Laguerre baselines. Coupling this with an exact \emph{Free-Group Parseval Identity} on $\Z^k$ and an exact Burnside multiplicity formula cancels the diagonal saving $D_h(k)$ identically, shatters the finite-$h$ universal unordered thresholds for $7\le h\le 12$ to $m_0(7)\le 22{,}278{,}701$ ($152{,}254.6\times$ below SOS; $568{,}581{,}419.9\times$ below Table~\ref{tab:thresholds}), $m_0(8)\le 104{,}058{,}617$ ($2{,}253{,}737.3\times$ below SOS), $m_0(9)\le 246{,}842{,}836$ ($98{,}787{,}630.1\times$ below SOS), $m_0(10)\le 2{,}989{,}848{,}985$ ($4.29\times 10^9\times$ below SOS), $m_0(11)\le 4{,}202{,}859{,}859$ ($4.09\times 10^{11}\times$ below SOS), and $m_0(12)\le 39{,}931{,}121{,}504$ ($1.36\times 10^{13}\times$ below SOS), and collapses the asymptotic unordered threshold growth from super-exponential $h^{(1+o(1))h}$ to \emph{single-exponential}: $R_h(G)\ge 4$ holds for \emph{every} integer $h\ge 3$ and \emph{every} finite abelian group $G$ with $|G|\ge 45^h$, with asymptotic base $\limsup_{h\to\infty} m_0(h)^{1/h}\le 7^7/6^6 < 17.6514$. In Section~\ref{sec:ordered_and_base} we sharpen both sides of this theory decisively: (1)~an exact all-multiset pointwise identity $\sum_{n\in G} r_{h,A}(n)^2\le 3(h!)^2\binom{k+h-1}{h}-3(h!)^2 m+E_h^{\mathrm{free}}(k)$ under $1\le r_{h,A}\le 4h!-1$ collapses the ordered SOS functional identically onto the unordered one, slashing the asymptotic ordered scale $c_{\mathrm{ord}}^\star\approx 4.29883$ down to the unordered optimum $1/\ln(4/3)\approx 3.47606$ (cutting every certified $m_0'(h)$ for $4\le h\le 32$ by $1.47\times$--$543.3\times$), while ordered Free-Group Parseval sharpens $m_0'(3)\le 138{,}246$ and $m_0'(4)\le 2{,}543{,}081$; (2)~a Jacobi--Anger transfer bound on $\Z/(8^d\cdot 3^r)\Z$ and modular postage-stamp product bases on $(\Z/27\Z)^d$ and $(\Z/80\Z)^d$ establish the first deterministic exponential lower bounds on $m_0'(h)$, namely $m_{0,\mathrm{cyc}}'(h)>\frac{9}{16}\cdot 2^h$ for all $h\ge 2$ ($\liminf m_{0,\mathrm{cyc}}'(h)^{1/h}\ge 2$) and $\liminf_{h\to\infty} m_0'(h)^{1/h}\ge 80^{1/5}>2.4022488$, identifying the exact $k=h^2/\ln(4/3)$ ordered $L^2$ phase transition; and (3)~an exact Burnside fixed-point generative model paired with an alternating-series MGF lemma and a Poissonization support bound slashes the universal unordered law from $45^h$ to $m_0(h)\le 25^h$ for \emph{every} $h\ge 3$ (matching the exact $h=3$ integer ceiling $\lceil 15{,}212^{1/3}\rceil=25$, cutting $m_0(13)$ and $m_0(14)$ by $1{,}491\times$ and $2{,}660\times$) and cuts the asymptotic single-exponential base across all $p_0\in[0,1/4)$ by $2.615\times$, from $7^7/6^6\approx 17.6514$ down to $\limsup_{h\to\infty} m_0(h,p_0)^{1/h}\le 27/4 = 6.75$. Finally, we prove a \emph{strict exponential separation} between ordered and unordered thresholds even inside prime-order cyclic groups: $\limsup_{h\to\infty} m_0(h)^{1/h}\le 27/4 = 6.75 < 7.0917304\ldots = \alpha_\star \le \liminf_{h\to\infty} m_{0,\mathrm{cyc}}'(h)^{1/h} \le \liminf_{h\to\infty} m_0'(h)^{1/h}$ ($m_{0,\mathrm{cyc}}'(h)/m_0(h)\ge (1.0506)^h\to\infty$), prove an exact $<4$ base barrier for the entire product-EGF method alongside improved explicit constructive records $238^{1/6}>2.4894084$ and $675^{1/7}>2.53621608$, and establish a $2$- and $3$-torsion-free quasi-Sidon strangulation inequality and second-moment barrier for $m_0(3)$. We also isolate an exact \emph{birthday-paradox weight barrier} for ordered Free-Group Parseval: for $k/h\to c$ every fixed fraction of the maximal ordered multiset weight $M=h!$ carries only $\exp(-h/(2c)+O(\log h))$ of the ordered mass, and the quadratic supporting-line threshold $q$ obeys $q\ge M$, so the unordered heavy-family mechanism ($q\approx\sqrt3\,M>M$) has no ordered analogue. All rational identities, Sturm certificates, and interval enclosures are verified in exact rational or high-precision interval arithmetic.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 43A25}
@@ -1686,7 +1686,7 @@ all-multiset identity collapsing the ordered SOS functional identically onto
 the unordered one (improving every $m_0'(h)$ for $3\le h\le 32$ and reducing
 $c_{\mathrm{ord}}^\star$ from $4.298833$ to $1/\ln(4/3)\approx 3.476059$),
 while Theorem~\ref{thm:ordered_exp_lower} and Proposition~\ref{prop:egf_product_barrier_and_records} establish deterministic
-exponential lower bounds on $m_0'(h)$ (reaching $238^{1/6}>2.4894084$ and $675^{1/7}>2.53621608$ explicitly, subject to an exact $<4$ product-EGF barrier) and identify the exact $k = h^2/\ln(4/3)$ ordered $L^2$ phase-transition barrier. Most decisively, Theorem~\ref{thm:ordered_prime_separation} separates the ordered and unordered regimes exponentially even inside prime-order cyclic groups: $\limsup_{h\to\infty} m_0(h)^{1/h}\le 27/4 = 6.75 < 7.0917304\ldots = \alpha_\star \le \liminf_{h\to\infty} m_{0,\mathrm{cyc}}'(h)^{1/h}$.
+exponential lower bounds on $m_0'(h)$ (reaching $238^{1/6}>2.4894084$ and $675^{1/7}>2.53621608$ explicitly, subject to an exact $<4$ product-EGF barrier) and identify the exact $k = h^2/\ln(4/3)$ ordered $L^2$ phase-transition barrier. Most decisively, Theorem~\ref{thm:ordered_prime_separation} separates the ordered and unordered regimes exponentially even inside prime-order cyclic groups: $\limsup_{h\to\infty} m_0(h)^{1/h}\le 27/4 = 6.75 < 7.0917304\ldots = \alpha_\star \le \liminf_{h\to\infty} m_{0,\mathrm{cyc}}'(h)^{1/h}$. Finally, Proposition~\ref{prop:p9_birthday_weight_barrier} quantifies the exact birthday-paradox obstruction to transferring the unordered free-group Parseval proof to ordered weights: bounded ordered multiset weights $w(U)\le M$ cannot realize the required heavy threshold $q+1>M$, and every fixed fraction of $M$ has exponentially vanishing ordered mass when $k=ch$.
 \end{remark}
 
 \section{Ordered--Unordered Collapse, Exponential Lower Bounds, and the Sharp Base $27/4$}
@@ -1704,9 +1704,15 @@ asymptotic base $27/4 = 6.75$. All identities, finite-range checks, and
 $50$--$60$-dps interval enclosures in this section are certified with zero \texttt{float64}
 operations in
 \texttt{Erdos28/certificates/paper9/verify\_paper9\_ordered\_and\_base.py}
-(suites \texttt{[AST]} and \texttt{[OB1]}--\texttt{[OB8]}) and
+(suites \texttt{[AST]} and \texttt{[OB1]}--\texttt{[OB8]}),
 \texttt{Erdos28/certificates/paper9/verify\_paper9\_ordered\_separation.py}
-(suites \texttt{[AST]} and \texttt{[OS1]}--\texttt{[OS5]}).
+(suites \texttt{[AST]} and \texttt{[OS1]}--\texttt{[OS5]}), and
+\texttt{Erdos28/certificates/paper9/verify\_paper9\_birthday\_barrier.py}
+(suites \texttt{[AST]} and \texttt{[BB1]}--\texttt{[BB4]}). We also record
+an exact birthday-paradox weight barrier for ordered Free-Group Parseval
+(Proposition~\ref{prop:p9_birthday_weight_barrier}), explaining why the
+unordered heavy-family mechanism cannot be transferred verbatim to the
+ordered weights $w_\mu$.
 
 \begin{theorem}[Exact All-Multiset Ordered Identity and Ordered--Unordered SOS Collapse]
 \label{thm:ordered_exact_collapse}
@@ -2569,6 +2575,100 @@ directly from $60$-dps interval evaluation and shifted positivity at $k=55+u$
 (\texttt{[OS4]}). Part~\textup{(ii)} is verified directly in~\texttt{[OS5]}.
 \end{proof}
 
+\begin{proposition}[Birthday-Paradox Weight Barrier for Ordered Free-Group Parseval]
+\label{prop:p9_birthday_weight_barrier}
+Let $h\ge 2$, $M:=h!$, let $A$ be a finite set of size $k\ge h$, and for an
+$h$-multiset $U$ from $A$ with occupancy multiplicities $m_a(U)\ge 0$
+($\sum_{a\in A}m_a(U)=h$), put
+\[
+  w(U):=\frac{M}{\prod_{a\in A}m_a(U)!}\in\{1,\dots,M\},
+  \qquad
+  D(U):=h-|\operatorname{supp}(U)|
+       =\sum_{a:\,m_a(U)>0}\bigl(m_a(U)-1\bigr).
+\]
+Let $U^*$ denote the multiset of a uniformly random ordered $h$-tuple from $A$.
+Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every integer $0\le D_0\le h$,
+  \begin{equation}\label{eq:birthday_D_tail}
+    \Pr\bigl(D(U^*)\le D_0\bigr)
+    \;\le\; \binom{h}{D_0}\frac{k^{\underline{h-D_0}}}{k^{h-D_0}}
+    \;\le\; \binom{h}{D_0}\exp\!\left(-\frac{(h-D_0)(h-D_0-1)}{2k}\right).
+  \end{equation}
+  \item For every fixed $\delta\in(0,1]$, writing
+  $D_\delta:=\lfloor\log_2(1/\delta)\rfloor$, every $k\ge ch$ with $c>0$
+  obeys
+  \begin{equation}\label{eq:birthday_heavy_tail}
+    \Pr\bigl(w(U^*)\ge \delta M\bigr)
+    \;\le\; \Pr\bigl(D(U^*)\le D_\delta\bigr)
+    \;\le\; h^{D_\delta}
+      \exp\!\left(-\frac{h}{2c}+\frac{2D_\delta+1}{2c}\right).
+  \end{equation}
+  In particular, when $k=ch$ with $c$ fixed, every fixed positive fraction
+  $\delta M$ of the maximal weight $M$ is carried by only
+  $\exp(-h/(2c)+O_{c,\delta}(\log h))=o(1)$ of the total ordered mass $k^h$.
+  \item Let $q\ge0$ be the unique integer with
+  $q(q+1)\le 3M^2<(q+1)(q+2)$. For every $M\ge 2$ one has $q\ge M$.
+  Hence no ordered multiset weight satisfies $w(U)\ge q+1$; the heavy-family
+  hypothesis $w_{\min}\ge q+1$ of Lemma~\ref{lem:bin_merging}\textup{(i)}
+  is empty for ordered weights. Any nonzero ordered heavy family with
+  threshold $q'\le M-1$ has supporting-line slope
+  $2q'+1\le 2M-1<2\sqrt3\,M-2$, strictly below the slope required in
+  the free-group reduction~\eqref{eq:four_term_reduction}. Lowering the
+  threshold to a fixed fraction $\delta M$ does not repair this, by~\textup{(ii)}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(i)} Since $D(U^*)\le D_0$ means that at least $h-D_0$ entries of
+the ordered tuple are pairwise distinct, at least one of the
+$\binom{h}{h-D_0}=\binom{h}{D_0}$ position subsets of size $h-D_0$ has
+pairwise distinct entries. For a fixed position subset this event has
+probability $k^{\underline{h-D_0}}/k^{h-D_0}$; the union bound gives the
+first inequality in~\eqref{eq:birthday_D_tail}. For the second, write
+$k^{\underline{h-D_0}}/k^{h-D_0}=\prod_{i=0}^{h-D_0-1}(1-i/k)
+\le\exp\!\bigl(-\sum_{i=0}^{h-D_0-1}i/k\bigr)$.
+
+\textbf{(ii)} For every integer $m\ge1$ one has $m!\ge2^{m-1}$
+(induction: $(m+1)!\ge2m!\ge2^m$). Applying this to the positive
+occupancies $m_a(U)$ gives
+\[
+  \prod_{a\in A}m_a(U)!\;\ge\;
+  2^{\sum_{a:\,m_a(U)>0}(m_a(U)-1)}\;=\;2^{D(U)},
+\]
+so $w(U^*)/M\le2^{-D(U^*)}$. Thus $w(U^*)\ge\delta M$ forces
+$D(U^*)\le\log_2(1/\delta)$, hence $D(U^*)\le D_\delta$ as $D(U^*)\in\Z$.
+Putting $m:=h-D_\delta$ in~\eqref{eq:birthday_D_tail} and using
+$\binom{h}{D_\delta}\le h^{D_\delta}$ and $k\ge ch$,
+\[
+  \Pr\bigl(D(U^*)\le D_\delta\bigr)
+  \le h^{D_\delta}\exp\!\left(-\frac{m(m-1)}{2ch}\right)
+  \le h^{D_\delta}\exp\!\left(-\frac{h}{2c}+\frac{2D_\delta+1}{2c}\right),
+\]
+because $(h-D)(h-D-1)=h^2-h(2D+1)+D(D+1)\ge h^2-h(2D+1)$.
+The final assertion follows upon taking $D=D_\delta$ fixed for fixed
+$\delta$.
+
+\textbf{(iii)} If $q\le M-1$, then $(q+1)(q+2)\le M(M+1)<3M^2$ for
+every $M\ge1$ (as $M(M+1)<3M^2\iff M+1<3M\iff M>1/2$), contradicting
+$3M^2<(q+1)(q+2)$; hence $q\ge M$. Since $w(U)\le M$ for every
+multiset $U$, the condition $w(U)\ge q+1$ is impossible. Finally
+$2M-1<2\sqrt3\,M-2$ is equivalent to $8M^2-4M-1>0$, which holds for all
+$M\ge1$; indeed $(2q+1)+2>2\sqrt3\,M$ in the proof of
+Theorem~\ref{thm:freegroup_single_exp} gives $2q+1>2\sqrt3\,M-2$.
+The \emph{unordered} weights $w_h(R_1,R_2;k)$ used in
+Theorem~\ref{thm:freegroup_single_exp} are nonconstant polynomials in
+$k$ and are not bounded by $M$, which is exactly why the unordered
+supporting-line mechanism has access to slopes larger than $2M-1$,
+whereas the ordered multiset weights $w(U)$ do not. All exact shape
+identities, small-$h$ occupancy enumerations, the threshold arithmetic
+$q\ge M$, and the $60$-dps interval enclosures of
+\eqref{eq:birthday_heavy_tail} are certified with zero \texttt{float64}
+operations in
+\texttt{Erdos28/certificates/paper9/verify\_paper9\_birthday\_barrier.py}
+(suites \texttt{[AST]} and \texttt{[BB1]}--\texttt{[BB4]}).
+\end{proof}
+
 \subsection{Exact Thresholds in Bounded-Exponent Groups, Triple Separation, and the Multivariate $L^2$ Barrier}
 \label{subsec:p9_torsion_and_multivariate_l2}
 
@@ -2660,6 +2760,38 @@ Let $G$ be any finite abelian group and $A \subset G$ of size $k$ satisfy $hA = 
   \item[\emph{(b)}] \emph{Multivariate free-group $L^2$ barrier:} In the scaling limit $h \to \infty$ with $k = c\,h^2$ ($m = k^h/(\mu\,h!)$), let $X_r(n)$ count $h$-multisets summing to $n$ with exactly $r$ repeated pairs ($r = 0,1,2,\dots$), so that $\mathbb{E}[X_r] = \mu\,\rho_r(c) := \mu\,e^{-1/(2c)}(1/c)^r/r!$, $R = \sum_r X_r \ge 1$, and $Y = \sum_r 2^{-r} X_r < 4$. While the uncoupled $L^2$ barrier lies at $c = 1/\ln(4/3) \approx 3.47606$, even imposing \emph{simultaneously} all free-group second-moment inequalities $\mathrm{Var}(Y) \ge \mu\sum 4^{-r}\rho_r$, $\mathrm{Var}(R) \ge \mathbb{E}[R]$, $\operatorname{Cov}(R,Y) \ge \mathbb{E}[Y]$, $\operatorname{Cov}(X_0,Y) \ge \mathbb{E}[X_0]$, $\operatorname{Cov}(X_0,R) \ge \mathbb{E}[X_0]$, and $\mathrm{Var}(X_r) \ge \mathbb{E}[X_r]$ ($r=0,1,2$) remains strictly feasible below $c \le 3.00$; in particular, at $c = 3/2$ and $\mu = 17/10$, an explicit $6$-state distribution on $\{(0,0,1),(0,1,0),(0,7,0),(3,1,0),(0,0,15),(3,0,0)\}$ satisfies all eight inequalities simultaneously with $\mathrm{Var}(Y)$ margin $> 0.85$ (certified in \texttt{[TL4]}). Thus no multivariate second-moment method can reduce $m_0'(h) \le O((c h)^h)$ to a monoexponential bound $C^h$ in large-exponent groups.
 \end{enumerate}
 \end{proposition}
+
+\begin{theorem}[Global quadratic optimality, universal probabilistic ceiling $\alpha_\star$, and infinite mixed-type heredity]\label{thm:p9_ordered_opt_heredity}
+Let $h\ge 3$ and $M=h!$.
+\begin{enumerate}
+\item[(a)] \textbf{Global optimality of $(1,3)$ over all asymmetric quadratic ordered collapses:} For every $(a,b)\in(0,1]\times[3,4)$ and every $r=M\sum_{j\ge 0}2^{-j}u_j\in(0,4M)$,
+\[
+(r-aM)(r-bM) \;\le\; M^2\sum_{j\ge 1}\max\!\Big(\mathbf{1}_{2^{-j}<a}(a-2^{-j})(b-2^{-j}),\;\mathbf{1}_{2^{-j}<4-b}(4-a-2^{-j})(4-b-2^{-j})\Big)\,u_j.
+\]
+In the regime $k=h^2/\lambda$, the resulting $L^2$ contradiction margin at $\lambda\to 0^+$ is $1-(\sqrt{b}-\sqrt{a})^2$, uniquely maximized on $(0,1]\times[3,4)$ at $(a,b)=(1,3)$, where $\lambda_{\max}=\ln(4/3)$ ($k=h^2/\ln(4/3)$).
+\item[(b)] \textbf{Universality of $\alpha_\star$ across random, greedy, alteration, and LLL paradigms:} Let $c_\star\in(2{,}124902312,\,2{,}124902313)$ be the unique root of $f_d(c)^4=f_m(c)^3$, where $f_d(c)=c^c/(c-1)^{c-1}$ and $f_m(c)=(c+1)^{c+1}/c^c$, so $\alpha_\star=f_m(c_\star)\in(7{,}09173044,\,7{,}09173046)$. Uniform random subsets, sequential greedy $B_h^{\mathrm{dist}}[3]$ sets, $4$-collision deletion/alteration, and the symmetric Lov\'asz Local Lemma on $4$-tuples of distinct $h$-subsets in $\mathbb{Z}/p\mathbb{Z}$ all share the exact exponential ceiling $\alpha_\star^h$.
+\item[(c)] \textbf{Infinite mixed-type hereditary exclusion:} For every $j\ge 0$, set $r_j:=\lceil\frac{\ln 4}{\ln(1+2^{-j})}\rceil$ ($(r_0,\dots,r_8)=(2,4,7,12,23,46,90,179,356)$) and $t_j:=\lfloor h/r_j\rfloor$. If $A\subset G$ satisfies $1\le r_{h,A}(n)<4h!$ for all $n\in G$, then deleting fewer than $2h$ elements from $A$ yields $A^\star\subset A$ satisfying, for every $y\in G$,
+\[
+u_0^{(t_j)}(y)\le 1, \qquad u_0^{(t_j)}(y)\,u_j^{(t_j)}(y)=0, \qquad u_j^{(t_j)}(y)\le 2^j.
+\]
+\item[(d)] \textbf{Exact $h=3$ parity and $(r_2\star r_2)$ identity:} For every $A\subset G$ ($|A|=k$), $\sum_{a\neq b\in A}(r_{2,A}\star r_{2,A})(a-b)=\sum_{n\in G}r_{3,A}(n)^2-kE_2(A)$. Moreover, in any $2$-torsion-free group ($m=|G|$ odd), any $h=3$ counterexample with $k=54$ satisfies $N_2\equiv\binom{56}{3}-m\equiv 1\pmod 2$, ruling out $N_2=0$ at $k=54$.
+\end{enumerate}
+\end{theorem}
+\noindent All $719$ exact states, symbolic margins, $50$-dps interval bounds on $(c_\star,\alpha_\star)$, mixed-type hereditary integers $r_j$, and $h=3$ identities of Theorem~\ref{thm:p9_ordered_opt_heredity} are certified without \texttt{float64} in \texttt{Erdos28/certificates/paper9/verify\_paper9\_ordered\_optimality\_and\_heredity.py} (\texttt{[AST]}, \texttt{[P9-1]--[P9-4]}).
+
+\begin{theorem}[Order-$3$ threshold $m_0(3)\le 14{,}449$ and ordered product-EGF record $2^{7/5}>2.639$]\label{thm:p9_m0_14449_and_egf_16384}
+\leavevmode
+\begin{enumerate}
+\item[(a)] \textbf{Strict reduction $m_0(3)\le 14{,}449$:} For every finite abelian group $G$ of order $m\ge 14{,}449$, one has $R_3(G)\ge 4$ (improving $m_0(3)\le 15{,}212$ by $763$). Specifically, the $p=4$ upper bound $28m\le 2k^3+46k^2-20k$ and $p=5$ lower bound $12m\ge 2k^3-42k^2+52k$ have difference $\frac{2k(k-1)(k-53)}{21}$, ruling out $k\ge 54$ and squeezing $k=53$ uniquely to $(m,k)=(15{,}211,53)$, where equality forces $F_3=10\,\mathbf{1}_G+98\,\mathbf{1}_A$ pointwise. Since $15{,}211=7\cdot 41\cdot 53$ is squarefree and coprime to $6$, an order-$7$ character $\chi$ gives $(S^2+3S_2)\overline{S}=98S$ in $\mathbb{Z}[\zeta_7]$ with $S\equiv 4\pmod{1-\zeta_7}$ invertible at $7$; exhaustive mod-$7\to 49$ lifting ($343$ mod-$7$ solutions, $2{,}401$ mod-$49$ lifts, $14$ sum-$53$ candidates) certifies $0$ solutions, eliminating $k=53$. Every $k\le 52$ satisfies $m\le\lfloor(2\cdot 52^3+46\cdot 52^2-20\cdot 52)/28\rfloor=14{,}448$.
+\item[(b)] \textbf{Local-slack barrier at $k=52$:} At $k=52$, the top surviving orders $m=14{,}448$ ($G_4=16$) and $m=14{,}447$ ($G_4=44$) admit explicit realizable integer state/value distributions as well as order-$2,3,4$ cyclotomic witnesses, so pushing below $14{,}449$ requires global additive/multiplicative structure beyond local Parseval slack and single small characters.
+\item[(c)] \textbf{New explicit ordered product-EGF record:} The $10$-element modular basis $A_0=\{0,12645,3770,10827,8388,11366,13042,15891,10348,8384\}\subset\mathbb{Z}/16384\mathbb{Z}$ has exact $10$-fold coverage and satisfies $\max_{x\in\mathbb{Z}/16384\mathbb{Z}} g_x(5/4)/(5/4)^{10}<999/1000<1$, yielding
+\[
+  \liminf_{h\to\infty} m_0'(h)^{1/h} \;\ge\; 16384^{1/10} \;=\; 2^{7/5} \;>\; 2.639 \;>\; 675^{1/7}\approx 2.536216
+\]
+explicitly on $(\mathbb{Z}/16384\mathbb{Z})^d$.
+\end{enumerate}
+\end{theorem}
+\noindent Parts~(a)--(c) are certified in pure exact integer/rational arithmetic without \texttt{float64} in \texttt{Erdos28/certificates/paper9/verify\_paper9\_m0\_14449\_egf.py} (\texttt{[AST]}, \texttt{[H3-BOUNDS]}, \texttt{[H3-ORD7]}, \texttt{[H3]}) and \texttt{verify\_paper9\_k52\_barrier\_egf16384.py} (\texttt{[AST]}, \texttt{[H3-K52-SLACK]}, \texttt{[H3-BARRIER]}, \texttt{[H3-SMALLCHAR]}, \texttt{[OS3-NEW-R2]}).
 
 \section{Poisson Saturation and the $M_4$ Barrier}\label{sec:m4}
 

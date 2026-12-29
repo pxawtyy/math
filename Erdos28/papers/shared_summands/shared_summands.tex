@@ -536,8 +536,71 @@ given all the others, so removing all such choices costs at most
 $O_{s,t}(|B|^{s+t-1})$. This proves the assertion.
 \end{proof}
 
+\section{Three-weight multi-level incidences and two-weight barriers}\label{sec:threeweight}
+
+Using the degree-$18$ refinement $c_{18}=1093697/1000000$ of \cite{WV}
+in Lemma~\ref{obstruction}, we record both a sharp barrier for
+two-weight partitions and a new three-weight multi-level dichotomy.
+
+\begin{theorem}[Two-weight infeasibility and three-weight dichotomy]\label{thm:threeweight}
+Assume the eventual ceiling $r(n)\le 9$ and the degree-$18$ weighted
+variance constant $c=1093697/1000000$ in Lemma~\ref{obstruction}.
+\begin{enumerate}
+\item[(a)] \textbf{Two-weight barrier:} No two-weight partition
+$w_a\in\{1,x\}$ ($0<x<1$) can satisfy \eqref{point} while forcing a
+$P_0P_0$ pair ($p\ge 1$) at level $r=8$. Indeed, $(1,0,0)$ at $r=2$ and
+$(3,0,0)$ at $r=6$ force $L=2$, $(0,4,0)$ at $r=8$ forces $x\le 3/4$,
+and for all $x\in(0,3/4]$ the $\lambda$-intervals of $(0,4,0)$ and
+$(0,0,2)$ are disjoint (certified by $K^2>225c$ for
+$K=77/3-(23/4)c=232534907/12000000$). Likewise, no two-weight partition
+can force four $P_0$ endpoints at level $r=8$.
+\item[(b)] \textbf{Three-weight multi-level dichotomy:} For any
+three-way partition $B=P_0\sqcup P_1\sqcup Q_0$ assigned weights
+$(1, 19/25, 16/25)$ with $\lambda=173/50$ and $\Delta=1/100$, all $89$
+allowed profiles (counts $1,6,10,72$ at $r=2,4,6,8$) satisfy
+$2\le Z\le 6$ and $cY-(Z-\lambda)^2-V\ge 27897/500000 > \Delta$.
+Consequently, either $E_9(T)+\#\{n<T:r(n)=0\}\ge\alpha T$, or linearly
+many sites hit one of the $54$ target $r=8$ profiles, every one of which
+satisfies simultaneously $\mathrm{pc}_0(n)\ge 3$ and
+$\mathrm{pc}_0(n)+\mathrm{pc}_1(n)\ge 5$ (splitting into $19$ profiles
+with $\mathrm{pc}_0\ge 5$ and $35$ mixed profiles coupling $P_0$ and
+$P_1$ on a common dense family).
+\end{enumerate}
+\end{theorem}
+\noindent Both parts are certified in exact rational arithmetic without
+\texttt{float64} in
+\texttt{Erdos28/certificates/shared\_summands/verify\_shared\_summands\_3weight.py}
+(\texttt{[AST]}, \texttt{[1A1]}, \texttt{[1A1b]}, \texttt{[1A2]}).
+
+\begin{theorem}[Sharpened $V_n$-penalty, $\kappa=0$ continuous-weight barrier, and layer-cake bound]\label{thm:kappa_limit}
+\leavevmode
+\begin{enumerate}
+\item[(a)] \textbf{Sharpened Lemma~\ref{obstruction}:} In \eqref{point}, the
+coefficient $1$ of $V_n$ may be lowered to $\kappa_s(L,b)=\frac{3bL}{4L-b}$
+($\frac{18}{37}$ at $L=2,b=3/5$), and via the exact sharp variance ceiling
+$\Var(X)\le V^*/2$ under $L\le Z_n\le 3L$ ($V^*=b_0^2/4<881/500$, where
+$b_0>2$ solves $b-2=2(b+2)\e^{-b}$) further to
+$\kappa_{\mathrm{ref}}(2,3/5)<\frac{2643}{9250}\approx 0.2857$.
+\item[(b)] \textbf{Exact continuous-weight barrier even at $\kappa=0$:}
+Even upon deleting $V_n$ completely ($\kappa=0$), no two-weight partition
+can force $p\ge 1$ or $|S_n\cap P_0|\ge 4$ at level $r=8$. By formal
+embedding of two-class profiles into arbitrary $k$-weight profiles with
+identical $(Z,Y,V)$, no finite $k$-weight or continuous-weight scheme
+$w_a\in[0,1]$ can force either target via Lemma~\ref{obstruction}.
+\item[(c)] \textbf{Quantitative layer-cake bound:} From the partition
+constant $\alpha>0$ and $L_T=\sum_{n:r(n)=8}\sum_{a\in S_n}d_2(a)$,
+discrete layer-cake summation doubles the single-threshold lower bound
+to $\liminf_{T\to\infty}(E_9(T)/T+L_T/T^{3/2})\ge\frac38\alpha^2$.
+\end{enumerate}
+\end{theorem}
+\noindent Certified without \texttt{float64} in
+\texttt{Erdos28/certificates/shared\_summands/verify\_shared\_summands\_kappa\_limit.py}
+(\texttt{[AST]}, \texttt{[KAPPA]}, \texttt{[P1]}, \texttt{[PC4]}, \texttt{[KW]}, \texttt{[QUANT]}).
+
 \section*{Verification and scope}
-The script \texttt{verify\_shared\_summands.py} checks the rational
+The scripts \texttt{verify\_shared\_summands.py},
+\texttt{verify\_shared\_summands\_3weight.py}, and
+\texttt{verify\_shared\_summands\_kappa\_limit.py} check the rational
 margins, the derivative identity, examples of the interpolation
 and the level lists, and tests the finite counting identities.
 The argument for arbitrary $K$ is symbolic and does not use an

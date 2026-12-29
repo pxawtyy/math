@@ -722,6 +722,55 @@ mixed blocks. Choose a pair from each and pigeonhole its distance
 $jh$, $1\le j<B$. Take $C=B$ and $\eta=\delta/(2B^2)$.
 \end{proof}
 
+\section{Degree-eighteen refinement and saturation of the PSD class}\label{sec:degree18}
+Increasing the kernel degree in Lemma~\ref{kernel} from $14$ ($D=7$) to
+$18$ ($D=9$) with exact rational positive-definite blocks of orders
+$55$, $45$, and $5$ (and $v_0(w)=(1,w^2,w^4,w^6,w^8)^T$) sharpens the
+constant in Theorems~\ref{weighted}--\ref{many} and their applications
+from $c=2187/2000=1.0935$ to
+\[
+ c_{18}=\frac{1093697}{1000000}=1.093697,\qquad b=\frac35.
+\]
+The exact Mellin value at $z=0$ is
+\[
+ f(0)=\frac{330549822379750758708447}{302231454903657293676544}
+     \approx 1.093697618221507,
+\]
+and the Sturm sequence of $f(z)-c_{18}+\frac35 z$ has $(4,4)$ sign
+variations at $0$ and $+\infty$, certifying strict positivity on
+$z\ge0$. All $361$ exact SOS coefficient identities and all $55+45+5$
+leading principal minors are verified in exact rational arithmetic
+without \texttt{float64} by
+\texttt{Erdos28/certificates/weighted\_variance/verify\_weighted\_variance\_d18.py}.
+Substituting $c_{18}$ yields the improved exact constants:
+\begin{align*}
+ \gamma_{18} &= 12-\frac{(8-c_{18})^2}{4}
+              = \frac{302978872191}{4000000000000}\approx 0.0757447,\\
+ \liminf_{N\to\infty}\frac{J_A(N)}{\log N}
+             &\ge \frac{\gamma_{18}}{6}
+              = \frac{100992957397}{8000000000000}\approx 0.0126241,
+\end{align*}
+a hole threshold $\gamma_{18}/12 = 100992957397/16000000000000\approx
+0.00631206$ at ceiling seven, S\'andor oscillation
+$>2.0915\sqrt u + 1.093697$, and cap-nine bounds
+$p_2\ge 9052554872191/48000000000000\approx 0.1885949$,
+$p_8\ge 100992957397/16000000000000\approx 0.00631206$, and
+$\mu\in[249597/100000,\,6410333/1000000]$.
+Numerically, the SDP hierarchy in this coupled sums--differences PSD
+class gives $\max f(0)\approx 1.093535$ ($D=7$), $1.093711$ ($D=9$),
+and $1.093760$ ($D=11$), with even half-degrees plateauing and geometric
+extrapolation saturating near $1.09378$; thus $c_{18}$ already lies
+within $8\times 10^{-5}$ of the numerical ceiling of this PSD class.
+Moreover, an exact rational dual certificate at $D=7$ (Bareiss PSD
+checks on blocks $36,28,4$ giving $34176942341/31250000000 < 1.093663$,
+coupled with a degree-$15$ Bernstein positivity certificate) proves that
+multi-radius $L^4$ coupling $\int_\T |Q_t|^2|Q_{\alpha t}|^2\,dx$
+($\alpha>1$) is strictly weaker than the single-radius kernel $\alpha=1$,
+and that the quartic annihilator $Q(r/2)=0$ plus H\"older bounds add no
+cut to the cap-nine polytope
+(\texttt{verify\_weighted\_variance\_multiradius\_barrier.py}, zero
+\texttt{float64}).
+
 \section{Scope and reproducibility}
 The coefficient improvement concerns harmonic prefixes and the
 consequences proved here. The estimate for arbitrary bases guarantees
@@ -732,10 +781,12 @@ The criterion for sixteen requires a hypothesis on the threshold
 sequence. An unconditional exclusion of an eventual ceiling of nine
 remains open in this argument.
 
-Run \texttt{python -B verify\_weighted\_variance.py} with Python 3.10
-or later. The script includes the certificate and uses only the standard
-library. The Fourier analysis and the limiting arguments are mathematical
-proofs outside the scope of this algebraic verifier.
+Run \texttt{python -B verify\_weighted\_variance.py} (degree $14$) and
+\texttt{python -B verify\_weighted\_variance\_d18.py} (degree $18$) with
+Python 3.10 or later. Both scripts include their exact certificates and
+use only exact integer/rational arithmetic. The Fourier analysis and the
+limiting arguments are mathematical proofs outside the scope of these
+algebraic verifiers.
 
 \begin{thebibliography}{9}
 \raggedright

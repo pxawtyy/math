@@ -429,18 +429,43 @@ argument tested differences of squares of translated sums. The
 product estimate also applies to unrelated phase assignments on
 individual elements of the basis.
 
-\subsection*{Scope and verification}
-The obstruction in Theorem~\ref{cap} uses the three radii and their
-three pairwise midpoints. It gives no bound at a single prescribed
-radius. The explicit $\eta$ serves only to give a strict margin. The uniformity in
-Theorem~\ref{main} is existential. No explicit useful value for
-$c_A$ is claimed.
+\section{Extension to arbitrary $k$ radii and all finite ceilings}\label{sec:kradii}
 
-The companion \texttt{verify\_phase\_overlap.py} checks the
-mixed-radius identity on finite complex inputs, the coefficient
-comparison, the color decomposition, the two Gram contradictions
-and the numerical estimates by exact arithmetic. It does not certify
-the analytic compactness argument. These restrictions on a possible
-basis at ceiling nine do not establish that such a basis is impossible.
+\begin{theorem}[$k$-radius Gram theorem without finite variance ceiling]\label{thm:kradii}
+For every integer $k\ge 3$, the mixed-radius Gram identity of
+Theorem~\ref{cap} extends to $k$ positive radii $r_1,\dots,r_k$ and all
+$\binom{k}{2}$ pairwise midpoints $(r_i+r_j)/2$, forcing the same
+short-difference and bipartition/unimodular-phase rigidity conclusions
+(Theorem~\ref{main}, Corollaries~\ref{color} and~\ref{overlap})
+under the strict threshold
+\[
+  \limsup_{t\to 0^+}\frac{M(t)-\mu(t)^2}{\mu(t)} \;<\; k.
+\]
+For fixed $k$, the threshold $k$ is sharp (the diagonal Gram matrix
+$\tau I_k$ is feasible for $\tau\ge k$), so the method has \emph{no}
+finite variance ceiling as $k\to\infty$. In particular, every bounded
+representation ceiling $r_A(n)\le K$ ($K\in\{11,13,15,17,19,21,23,\dots\}$)
+is covered using $k\in\{4,5,6,7,9,10,11,\dots\}$ radii. Furthermore,
+on any causal bipartition $A=X\sqcup Y$ with complex phase twist
+$f_\phi=f_X+\e(\phi/(2\pi))f_Y$, opposite phase $\phi=\pi$ is pointwise
+optimal and yields the integrated causal cross-correlation bound
+$8K_X(t)\le 10\mu(t)-16-c_t(x-y)^4+o(1)$.
+\end{theorem}
+\noindent Exact Gaussian-integer mixed-radius identities ($k=4,5,6$),
+minimality and Gram margins for ceilings up to $K=23$, the diagonal
+barrier $\tau\ge k$, and the causal phase identities are certified
+without \texttt{float64} in
+\texttt{Erdos28/certificates/phase\_overlap/verify\_phase\_overlap\_kradii.py}
+(\texttt{[AST]}, \texttt{[G1]}--\texttt{[G3]}, \texttt{[C1]}--\texttt{[C2]},
+\texttt{[B1]}--\texttt{[B2]}, \texttt{[P1]}--\texttt{[P5]}).
+
+\subsection*{Scope and verification}
+The obstruction in Theorem~\ref{cap} uses three radii and their pairwise
+midpoints, while Theorem~\ref{thm:kradii} extends the same Gram mechanism
+to any $k\ge 3$ radii and hence to every finite representation ceiling.
+The companion scripts \texttt{verify\_phase\_overlap.py} and
+\texttt{verify\_phase\_overlap\_kradii.py} check the mixed-radius
+identities, Gram contradictions, and causal phase bounds in exact
+arithmetic without \texttt{float64}.
 \end{document}
 

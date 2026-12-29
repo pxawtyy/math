@@ -11389,14 +11389,14 @@ where $G(n)=U_{d,2}(K,h,S(n))$; summing over $n$ gives
 \eqref{eq:p12_rankd_cross_inequality}.
 \end{proof}
 
-\begin{proposition}[Complete sporadic classification of exact $\{1,4\}$ triples with $|A|\le8$]
+\begin{proposition}[Complete sporadic classification of exact $\{1,4\}$ triples with $|A|\le11$]
 \label{prop:p12_exact14_K_le6}
-Let $G$ be a finite abelian group and $A\subseteq G$ with $2\le |A|=K\le8$.
+Let $G$ be a finite abelian group and $A\subseteq G$ with $2\le |A|=K\le11$.
 Suppose that the multiset triple-representation function satisfies
 \[
   R_{3,A}^{\mathrm{mult}}(n)\in\{1,4\}\qquad\text{for every }n\in G .
 \]
-Then $K\in\{2,4,5\}$ (so $K=3,6,7,8$ are impossible), and, up to
+Then $K\in\{2,4,5\}$ (so $K=3,6,7,8,9,10,11$ are impossible), and, up to
 translation and group automorphism, the only possibilities are:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
   \item $K=2$, $G\cong\Z/4\Z$ and $A=\{0,1\}$ (translation of one point),
@@ -11415,7 +11415,7 @@ translation and group automorphism, the only possibilities are:
     representation $4$.
 \end{enumerate}
 In particular, all solutions with $K\le5$ have group order at most $20$,
-and no solution with $K=6$, $K=7$, or $K=8$ exists in any finite abelian group.
+and no solution with $K\in\{6,7,8,9,10,11\}$ exists in any finite abelian group.
 \end{proposition}
 
 \begin{proof}
@@ -11460,23 +11460,87 @@ single automorphism-translation orbit; the element of that orbit
 containing $0$ and $(0,1),(0,2)$ is represented as above (encoding
 $(a,b)$ by the unique element with mixed-radix coordinates $(a,b)$), and
 its representation distribution is $15$ points of value $1$ and $5$ of
-value $4$. The full exhaustive scan and the direct checks of the four
+value $4$.
+
+For $K=9$, writing $B:=\{n\in G:R_{3,A}^{\mathrm{mult}}(n)=4\}$ and
+$m:=|B|$ gives $N+3m=\binom{11}{3}=165$ with $42\le N\le165$, $3\mid N$,
+and Newton's group-ring identity
+$p_1^{*3}+3p_1*p_2+2p_3=6\mathbf1_G+18\mathbf1_B$. Pushing forward along
+any homomorphism $\pi\colon G\to H$ of kernel size $N/|H|$ yields
+$a^{*3}+3a*a^{(2)}+2a^{(3)}=6(N/|H|)\mathbf1_H+18b$.
+First, every order-$3$ character forces $m\equiv1\pmod3$ across all $16$
+feasible fiber profiles, hence $9\mid N$ (eliminating $28$ of the $42$
+admissible orders). Second, for even $N$ an order-$2$ character forces
+$f^3+29f=18e$, hence $f=\pm5$, $m\ge15$ ($N\le120$), and $2$-rank at most
+$2$ with coset profiles $(7,2)$ or $(6,1,1,1)$, leaving only the $11$
+orders $\{45,54,63,72,81,90,99,108,117,135,153\}$. Third, order-$p$
+character integrality in $\Z[\zeta_p]$ for $p=7,13,17$ eliminates
+$N=63,117,153$ ($0$ valid profiles out of $918$, $34\,347$, and
+$195\,739$ max-first profiles). Finally, exact quotient pushforwards
+eliminate every finite abelian group of the remaining eight orders:
+$\Z/15\Z$ for $N\in\{45,90,135\}$; $\Z/18\Z$ and $\Z/2\Z\times(\Z/3\Z)^2$
+for $N\in\{54,72\}$; $\Z/27\Z$, $\Z/9\Z\times\Z/3\Z$, and the exponent-$3$
+cap $9>4$ for $N=81$; $\Z/33\Z$ for $N=99$; and $\Z/18\Z$,
+$\Z/4\Z\times(\Z/3\Z)^2$, and the exponent/order-$2$ bound $6>4$ for
+$N=108$. Thus $K=9$ is impossible in every finite abelian group.
+
+The full exhaustive scan and the direct checks of the four
 representative orbits are certified without \texttt{float64} in
 \texttt{Erdos28/certificates/paper12/verify\_paper12\_exact14\_K6.py}
 (\texttt{[AST]}, \texttt{[E14-1]}--\texttt{[E14-2]}); the $K=7$
 exhaustion is certified in
 \texttt{verify\_paper12\_exact14\_K7.py} (\texttt{[AST]},
-\texttt{[E14-K7]}), and the $K=8$ exhaustion (all admissible orders
+\texttt{[E14-K7]}), the $K=8$ exhaustion (all admissible orders
 $30\le N\le120$) in \texttt{verify\_paper12\_exact14\_K8.py}
-(\texttt{[AST]}, \texttt{[E14-K8]}). An additional exact scan for $K=9$
-covers all $17$ admissible finite abelian groups with $N\le63$ and also
-finds zero solutions (this $K=9$ check is not needed for the $|A|\le8$
-statement).
+(\texttt{[AST]}, \texttt{[E14-K8]}), and the complete algebraic $K=9$
+closure across all finite abelian groups in
+\texttt{verify\_paper12\_exact14\_K9.py} (\texttt{[AST]},
+\texttt{[3B-BASE]}--\texttt{[3B-N108]}).
+
+For $K=10$, one has $N+3m=\binom{12}{3}=220$ with $55\le N\le 220$ and
+$N\equiv1\pmod3$ ($56$ admissible orders: $16$ prime and $40$ composite).
+All $16$ prime orders are already excluded by the $K=10$ case of
+Theorem~\ref{thm:f3_h3_K10_20_classification}. Among the $40$ composite
+orders, $28$ are eliminated across all finite abelian groups by
+order-$p$ character integrality ($p\in\{7,13,19,23,29,31,37\}$),
+order-$32$/$20$/$22$/$34$ quotient lifts ($N\in\{64,160,100,220,88,136\}$),
+direct CRT margin enumeration ($N\in\{55,85,187\}$), and the
+projective-direction pair-count obstruction for $(\Z/11\Z)^2$ at $N=121$
+(\texttt{verify\_paper12\_exact14\_K10\_main.py}). The remaining $13$
+candidate groups across $12$ orders are eliminated completely in exact
+integer arithmetic: $\Z/121\Z$ via $66$ mod-$11$ profiles ($2$ affine
+orbits, $0$ digit lifts) and $\Z/2q\Z$ for $q\in\{41,47,53,59\}$ via
+parity-coordinate $\mathbb F_3[x]/(x^q-1)$ linearization
+(\texttt{verify\_paper12\_exact14\_K10\_partA.py}); and the remaining
+$8$ groups ($N\in\{142,166,172\text{ (both)},178,202,205,214\}$) via
+$\mathbb F_3[\Z/q\Z]$ linear inversion and $\mathrm{GF}(3^8)$ DFT scans
+(\texttt{verify\_paper12\_exact14\_K10\_partB.py}). Thus $K=10$ is
+impossible in every finite abelian group.
+
+For $K=11$, one has $N+3m=\binom{13}{3}=286$ with $72\le N\le 286$ and
+$N\equiv1\pmod3$ ($72$ admissible orders: $20$ prime and $52$ composite).
+All $20$ prime orders are excluded by Theorem~\ref{thm:f3_h3_K10_20_classification}
+(whose unique $K=11$ prime solution is $p=13<72$). Order-$2$ character
+integrality eliminates $N=286$ outright and forces $(n_0,n_1)\in\{(5,6),(6,5)\}$
+for all $35$ even orders $N\le 280$, while $27$ exact cyclic-quotient profile
+checks eliminate $27$ more composite orders
+(\texttt{verify\_paper12\_exact14\_K11\_main.py}). The remaining $24$
+composite orders split cleanly into two families, both eliminated with zero
+solutions in exact integer arithmetic: all $12$ orders $N=2q$
+($q\in\{41,47,53,59,71,83,89,101,107,113,131,137\}$) via
+$\mathbb F_3[x]/(x^q-1)$ parity linearization over $81\,818$ affine
+$5$-subset orbits (\texttt{verify\_paper12\_exact14\_K11\_2q.py}), and all
+$12$ non-$2q$ composite orders ($46$ finite abelian groups:
+$N\in\{91,121,124,148,169,172,208,217,232,244,256,268\}$) via CRT/orbit
+lifts, projective-direction obstructions for $(\Z/11\Z)^2$ and $(\Z/13\Z)^2$,
+order-$8$ quotients for $N=256$, and $\Z/2\Z\times\Z/q\Z$ quotients
+(\texttt{verify\_paper12\_exact14\_K11\_non2q.py}). Thus $K=11$ is also
+impossible in every finite abelian group.
 \end{proof}
 
-\begin{corollary}[Deletion obstruction for hypothetical $K=9$ exact $\{1,4\}$ triples]
+\begin{corollary}[Deletion obstruction for hypothetical $K=12$ exact $\{1,4\}$ triples]
 \label{cor:p12_exact14_K9_deletion_obstruction}
-Let $G$ be a finite abelian group and $A\subseteq G$ with $|A|=9$, and
+Let $G$ be a finite abelian group and $A\subseteq G$ with $|A|=12$, and
 suppose $R_{3,A}^{\mathrm{mult}}(n)\in\{1,4\}$ for every $n\in G$. For
 $a\in A$ put
 \[
@@ -11495,7 +11559,7 @@ Equivalently, no atom $a\in A$ can be \emph{clean}, i.e.\ satisfy
 $D_a(n)=0$ on every $1$-point and $D_a(n)\in\{0,3\}$ on every
 $4$-point; a clean atom would give
 $R_{3,A\setminus\{a\}}^{\mathrm{mult}}(n)\in\{1,4\}$ everywhere, hence
-an exact $K=8$ solution, contradicting
+an exact $K=11$ solution, contradicting
 Proposition~\ref{prop:p12_exact14_K_le6}.
 \end{corollary}
 
