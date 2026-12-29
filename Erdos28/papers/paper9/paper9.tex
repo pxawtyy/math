@@ -2779,19 +2779,23 @@ u_0^{(t_j)}(y)\le 1, \qquad u_0^{(t_j)}(y)\,u_j^{(t_j)}(y)=0, \qquad u_j^{(t_j)}
 \end{theorem}
 \noindent All $719$ exact states, symbolic margins, $50$-dps interval bounds on $(c_\star,\alpha_\star)$, mixed-type hereditary integers $r_j$, and $h=3$ identities of Theorem~\ref{thm:p9_ordered_opt_heredity} are certified without \texttt{float64} in \texttt{Erdos28/certificates/paper9/verify\_paper9\_ordered\_optimality\_and\_heredity.py} (\texttt{[AST]}, \texttt{[P9-1]--[P9-4]}).
 
-\begin{theorem}[Order-$3$ threshold $m_0(3)\le 14{,}449$ and ordered product-EGF record $2^{7/5}>2.639$]\label{thm:p9_m0_14449_and_egf_16384}
+\begin{theorem}[Order-$3$ threshold $m_0(3)\le 14{,}449$, Sylow-$2$ $k=52$ obstruction, and ordered product-EGF record $165000^{1/12}>2.721$]\label{thm:p9_m0_14449_and_egf_16384}
 \leavevmode
 \begin{enumerate}
 \item[(a)] \textbf{Strict reduction $m_0(3)\le 14{,}449$:} For every finite abelian group $G$ of order $m\ge 14{,}449$, one has $R_3(G)\ge 4$ (improving $m_0(3)\le 15{,}212$ by $763$). Specifically, the $p=4$ upper bound $28m\le 2k^3+46k^2-20k$ and $p=5$ lower bound $12m\ge 2k^3-42k^2+52k$ have difference $\frac{2k(k-1)(k-53)}{21}$, ruling out $k\ge 54$ and squeezing $k=53$ uniquely to $(m,k)=(15{,}211,53)$, where equality forces $F_3=10\,\mathbf{1}_G+98\,\mathbf{1}_A$ pointwise. Since $15{,}211=7\cdot 41\cdot 53$ is squarefree and coprime to $6$, an order-$7$ character $\chi$ gives $(S^2+3S_2)\overline{S}=98S$ in $\mathbb{Z}[\zeta_7]$ with $S\equiv 4\pmod{1-\zeta_7}$ invertible at $7$; exhaustive mod-$7\to 49$ lifting ($343$ mod-$7$ solutions, $2{,}401$ mod-$49$ lifts, $14$ sum-$53$ candidates) certifies $0$ solutions, eliminating $k=53$. Every $k\le 52$ satisfies $m\le\lfloor(2\cdot 52^3+46\cdot 52^2-20\cdot 52)/28\rfloor=14{,}448$.
-\item[(b)] \textbf{Local-slack barrier at $k=52$:} At $k=52$, the top surviving orders $m=14{,}448$ ($G_4=16$) and $m=14{,}447$ ($G_4=44$) admit explicit realizable integer state/value distributions as well as order-$2,3,4$ cyclotomic witnesses, so pushing below $14{,}449$ requires global additive/multiplicative structure beyond local Parseval slack and single small characters.
-\item[(c)] \textbf{New explicit ordered product-EGF record:} The $10$-element modular basis $A_0=\{0,12645,3770,10827,8388,11366,13042,15891,10348,8384\}\subset\mathbb{Z}/16384\mathbb{Z}$ has exact $10$-fold coverage and satisfies $\max_{x\in\mathbb{Z}/16384\mathbb{Z}} g_x(5/4)/(5/4)^{10}<999/1000<1$, yielding
+\item[(b)] \textbf{Local-slack barrier and Sylow-$2$ parity obstruction at $k=52$:} At $k=52$, the admissible window $[14{,}196,14{,}448]$ contains $253$ moduli ($25$ primes, led by $14{,}447$). At the top composite modulus $m=14{,}448=2^4\cdot 3\cdot 7\cdot 43$ ($G_4=16$, forcing $R_{3,A}\in\{1,3\}$ everywhere, $F_3(a)=106$ on $A$, Sidon and $3$-AP-free), projecting to the Sylow-$2$ quotient $Q$ ($|Q|=16$) and solving the exact $\mathbb{F}_2[Q]$ cube-parity equation over all five abelian groups of order $16$ forces every coset count $B_g$ to be odd. Nevertheless, both $m=14{,}448$ and $m=14{,}447$ admit explicit realizable local state/value distributions and small-character witnesses (orders $2,3,4$), so pushing below $14{,}449$ requires global additive/multiplicative structure beyond local Parseval slack, Sylow-$2$ parity, and single small characters.
+\item[(c)] \textbf{New explicit ordered product-EGF record:} The $12$-element modular basis
 \[
-  \liminf_{h\to\infty} m_0'(h)^{1/h} \;\ge\; 16384^{1/10} \;=\; 2^{7/5} \;>\; 2.639 \;>\; 675^{1/7}\approx 2.536216
+  A_0=\{0,29523,32534,36890,39877,57999,61839,80996,121449,129961,139974,153086\}\subset\mathbb{Z}/165000\mathbb{Z}
 \]
-explicitly on $(\mathbb{Z}/16384\mathbb{Z})^d$.
+($h_0=12$, $k_0=11$) has exact $12$-fold coverage and satisfies $\max_{x\in\mathbb{Z}/165000\mathbb{Z}} g_x(5/4)/(5/4)^{12}<994/1000<1$ (exact rational DP at $J=36$ plus rigorous tail), yielding
+\[
+  \liminf_{h\to\infty} m_0'(h)^{1/h} \;\ge\; 165000^{1/12} \;>\; 2.721 \;>\; 2^{7/5}=16384^{1/10}\approx 2.639016 \;>\; 675^{1/7}\approx 2.536216
+\]
+explicitly on $(\mathbb{Z}/165000\mathbb{Z})^d$ (superseding the $h_0=10$ basis in $\mathbb{Z}/16384\mathbb{Z}$).
 \end{enumerate}
 \end{theorem}
-\noindent Parts~(a)--(c) are certified in pure exact integer/rational arithmetic without \texttt{float64} in \texttt{Erdos28/certificates/paper9/verify\_paper9\_m0\_14449\_egf.py} (\texttt{[AST]}, \texttt{[H3-BOUNDS]}, \texttt{[H3-ORD7]}, \texttt{[H3]}) and \texttt{verify\_paper9\_k52\_barrier\_egf16384.py} (\texttt{[AST]}, \texttt{[H3-K52-SLACK]}, \texttt{[H3-BARRIER]}, \texttt{[H3-SMALLCHAR]}, \texttt{[OS3-NEW-R2]}).
+\noindent Parts~(a)--(c) are certified in pure exact integer/rational arithmetic without \texttt{float64} in \texttt{Erdos28/certificates/paper9/verify\_paper9\_m0\_14449\_egf.py} (\texttt{[AST]}, \texttt{[H3-BOUNDS]}, \texttt{[H3-ORD7]}, \texttt{[H3]}), \texttt{verify\_paper9\_k52\_barrier\_egf16384.py}, \texttt{verify\_paper9\_k52\_sylow2\_barrier.py} (\texttt{[R7-AST]}, \texttt{[R7-CAND]}, \texttt{[R7-F2PAR]}, \texttt{[R7-CHAR]}, \texttt{[R7-BARRIER]}), and \texttt{verify\_paper9\_egf\_165000\_h12.py} (\texttt{[AST]}, \texttt{[OS3-NEW-R7A5]}).
 
 \section{Poisson Saturation and the $M_4$ Barrier}\label{sec:m4}
 

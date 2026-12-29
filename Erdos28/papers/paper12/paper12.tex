@@ -11395,14 +11395,14 @@ where $G(n)=U_{d,2}(K,h,S(n))$; summing over $n$ gives
 \eqref{eq:p12_rankd_cross_inequality}.
 \end{proof}
 
-\begin{proposition}[Complete sporadic classification of exact $\{1,4\}$ triples with $|A|\le11$]
+\begin{proposition}[Complete sporadic classification of exact $\{1,4\}$ triples with $|A|\le12$]
 \label{prop:p12_exact14_K_le6}
-Let $G$ be a finite abelian group and $A\subseteq G$ with $2\le |A|=K\le11$.
+Let $G$ be a finite abelian group and $A\subseteq G$ with $2\le |A|=K\le12$.
 Suppose that the multiset triple-representation function satisfies
 \[
   R_{3,A}^{\mathrm{mult}}(n)\in\{1,4\}\qquad\text{for every }n\in G .
 \]
-Then $K\in\{2,4,5\}$ (so $K=3,6,7,8,9,10,11$ are impossible), and, up to
+Then $K\in\{2,4,5\}$ (so $K=3,6,7,8,9,10,11,12$ are impossible), and, up to
 translation and group automorphism, the only possibilities are:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
   \item $K=2$, $G\cong\Z/4\Z$ and $A=\{0,1\}$ (translation of one point),
@@ -11421,7 +11421,7 @@ translation and group automorphism, the only possibilities are:
     representation $4$.
 \end{enumerate}
 In particular, all solutions with $K\le5$ have group order at most $20$,
-and no solution with $K\in\{6,7,8,9,10,11\}$ exists in any finite abelian group.
+and no solution with $K\in\{6,7,8,9,10,11,12\}$ exists in any finite abelian group.
 \end{proposition}
 
 \begin{proof}
@@ -11542,11 +11542,37 @@ lifts, projective-direction obstructions for $(\Z/11\Z)^2$ and $(\Z/13\Z)^2$,
 order-$8$ quotients for $N=256$, and $\Z/2\Z\times\Z/q\Z$ quotients
 (\texttt{verify\_paper12\_exact14\_K11\_non2q.py}). Thus $K=11$ is also
 impossible in every finite abelian group.
+
+For $K=12$, one has $N+3m=\binom{14}{3}=364$ with $91\le N\le 364$ and
+$N\equiv 1\pmod 3$, giving exactly $92$ admissible orders: $23$ primes, $15$
+cyclic orders $N=2q$ ($q\in\{47,\dots,179\}$), and $54$ non-$2q$ composite
+orders. All $23/23$ primes are excluded by
+Theorem~\ref{thm:f3_h3_K10_20_classification} (unique $K=12$ prime solution
+$p=13<91$). All $15/15$ cyclic orders $N=2q$ are eliminated by
+$\mathbb{F}_3[x]/(x^q-1)$ parity linearization across both admissible splits
+$(4,8)$ and $(6,6)$ (\texttt{verify\_paper12\_exact14\_K12\_2q.py}).
+Fifty-one of the $54$ non-$2q$ composite orders (including all $22$ groups of
+order $256$, $N=196$, and $N=343$) are eliminated by quotient profiles, CRT
+and prime-power lifts, and $\mathbb{F}_3$ parity linearization
+(\texttt{verify\_paper12\_exact14\_K12\_main.py}), while the remaining three
+frontier orders $N\in\{169,259,301\}$---together with a corrected discrete-log
+FKM re-certification of $N=217$ ($q=31$)---are closed in
+\texttt{verify\_paper12\_exact14\_K12\_final3.py}: for $\Z/169\Z$, all four
+affine orbits of $\Z/13\Z$ quotient profiles lift to $0$ solutions (including
+the transversal orbit $(0,1^{12})$ via exact monotone-histogram DFS,
+$57{,}839{,}683$ nodes, $0$ solutions); for $(\Z/13\Z)^2$, the valid mod-$13$
+collision counts $\{0,7,9,10\}$ force either a transversal projection (killed
+by exhaustive $(f,f-x)$-injective permutation search, $79{,}259$ leaves, $0$
+valid collision vectors) or same-point pair count $R\in\{3,4,5\}$ (killed by
+line-count parity and type-A capacity); and for $N\in\{217,259,301\}$,
+exhaustive discrete-log FKM profile enumeration on $\Z/q\Z$ ($q\in\{31,37,43\}$,
+$K_0=7$) certifies $0$ valid profiles. Thus $K=12$ is impossible in every
+finite abelian group ($92/92$ orders closed).
 \end{proof}
 
-\begin{corollary}[Deletion obstruction for hypothetical $K=12$ exact $\{1,4\}$ triples]
+\begin{corollary}[Deletion obstruction for hypothetical $K=13$ exact $\{1,4\}$ triples]
 \label{cor:p12_exact14_K9_deletion_obstruction}
-Let $G$ be a finite abelian group and $A\subseteq G$ with $|A|=12$, and
+Let $G$ be a finite abelian group and $A\subseteq G$ with $|A|=13$, and
 suppose $R_{3,A}^{\mathrm{mult}}(n)\in\{1,4\}$ for every $n\in G$. For
 $a\in A$ put
 \[
@@ -11565,25 +11591,9 @@ Equivalently, no atom $a\in A$ can be \emph{clean}, i.e.\ satisfy
 $D_a(n)=0$ on every $1$-point and $D_a(n)\in\{0,3\}$ on every
 $4$-point; a clean atom would give
 $R_{3,A\setminus\{a\}}^{\mathrm{mult}}(n)\in\{1,4\}$ everywhere, hence
-an exact $K=11$ solution, contradicting
+an exact $K=12$ solution, contradicting
 Proposition~\ref{prop:p12_exact14_K_le6}.
 \end{corollary}
-
-\begin{remark}[Progress toward $K=12$: $89/92$ admissible orders eliminated]
-\label{rem:p12_exact14_K12_frontier}
-For $K=12$, the admissible orders $N\equiv 1\pmod 3$ in $[91,364]$ partition
-into $23$ primes, $15$ cyclic orders $N=2q$ ($q\in\{47,\dots,179\}$), and $54$
-non-$2q$ composite orders ($92$ orders in total). Exact zero-\texttt{float64}
-certificates already eliminate $89/92$ orders: all $23/23$ primes (by
-Theorem~\ref{thm:f3_h3_K10_20_classification}), all $15/15$ cyclic orders
-$N=2q$ (via $\mathbb{F}_3[x]/(x^q-1)$ parity linearization for both $(4,8)$
-and $(6,6)$ splits in \texttt{verify\_paper12\_exact14\_K12\_2q.py}), and
-$51/54$ non-$2q$ composite orders (including all $22$ groups of order $256$,
-$N=196$, $N=217$, and $N=343$, in
-\texttt{verify\_paper12\_exact14\_K12\_main.py}), leaving only the three
-composite frontier orders $N\in\{169,259,301\}$ (four groups:
-$(\Z/13\Z)^2$, $\Z/169\Z$, $\Z/259\Z$, $\Z/301\Z$).
-\end{remark}
 
 \begin{proposition}[Exact $1$-/$2$-Swap Pinning $L_1, L_2$, $S_4$-Transition Graph, and $S_{h-1}$ Moment Barrier]
 \label{prop:kswap_pinning_and_moment_barrier}
