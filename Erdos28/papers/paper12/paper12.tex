@@ -11595,6 +11595,26 @@ an exact $K=12$ solution, contradicting
 Proposition~\ref{prop:p12_exact14_K_le6}.
 \end{corollary}
 
+\begin{remark}[Progress toward $K=13$: $104/114$ admissible orders eliminated]
+\label{rem:p12_exact14_K13_frontier}
+For $K=13$, one has $N+3m=\binom{15}{3}=455$ with $114\le N\le 455$ and
+$N\equiv 2\pmod 3$, giving $114$ admissible orders ($29$ primes, $57$ even
+orders including $17$ cyclic orders $N=2q$, and $28$ odd composite orders).
+Exact zero-\texttt{float64} certificates already eliminate $104/114$
+($91.2\%$) of these orders: $100\%$ of primes ($29/29$, by
+Theorem~\ref{thm:f3_h3_K10_20_classification}), $100\%$ of even orders
+($57/57$, including all $17/17$ cyclic orders $N=2q$, via order-$2$ character
+filters and $\mathbb{F}_3[x]/(x^q-1)$ parity linearization in
+\texttt{verify\_paper12\_exact14\_K13\_main.py} and
+\texttt{verify\_paper12\_exact14\_K13\_even6.py}), and $18/28$ odd composite
+orders (including $N=455$ by $B_3$ count $1027>455$, $N=125$ across all
+three groups, and $N\in\{155,185,203,377\}$ via discrete-log FKM quotients
+in \texttt{verify\_paper12\_exact14\_K13\_odd5.py} and
+\texttt{verify\_paper12\_exact14\_K13\_odd7\_13.py}), leaving only $10$ odd
+composite frontier orders:
+$N\in\{215,245,287,305,329,335,365,371,395,413\}$.
+\end{remark}
+
 \begin{proposition}[Exact $1$-/$2$-Swap Pinning $L_1, L_2$, $S_4$-Transition Graph, and $S_{h-1}$ Moment Barrier]
 \label{prop:kswap_pinning_and_moment_barrier}
 Assume $\E[Y] = 0$ ($v(0) = 0$) and define
