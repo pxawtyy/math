@@ -7419,6 +7419,71 @@ and $L^4$ moment compatibility $256\bigl(E_2(W')-W^4/m\bigr)=\bigl(M_4(A)-K^8/m\
 \end{theorem}
 \noindent All symbolic identities, $T_{3\mathrm{AP}}$ bounds, odd-witness checks up to $m=185$ (including $p=151$), the $|V|/m\to 1$ rigidity law, symmetric/almost-symmetry bounds, the $17/17$ subgroup coset-union exclusions (including $m=193,h=3$), the sparse-$V^c$ carry approximation and Singer barrier match, the Boolean $Q_6\ge 9K$ exclusion and capped rational barrier, and the $|H|=3$ prime window exclusions are verified without \texttt{float64} in \texttt{Erdos28/certificates/barriers/verify\_barriers\_teichmuller\_carry.py} (\texttt{[AST]}, \texttt{[A4R2-1]}, \texttt{[A4R2-2]}), \texttt{verify\_barriers\_even\_V\_density\_cpsat.py} (\texttt{[AST]}, \texttt{[5A-1]}--\texttt{[5B-1]}), \texttt{verify\_barriers\_sparse\_Vc\_m193.py} (\texttt{[AST]}, \texttt{[6A-1]}--\texttt{[6B-1]}, with \texttt{dfs193\_search.cpp}), \texttt{verify\_barriers\_boolean\_Q6\_capped.py} (\texttt{[AST]}, \texttt{[R7A-1]}--\texttt{[R7A-4]}), and \texttt{verify\_barriers\_primes\_h3\_271\_337.py}.
 
+\begin{theorem}[Even-$m$ parity-split rigidity, pointwise phase identities, and fractional/2-adic barriers]\label{thm:bar_even_parity_phase}
+Let $m = 2N$ be even and let $A = 2A_0 \sqcup (2A_1+1) \subset \mathbb{Z}/2N\mathbb{Z}$ with $k_i = |A_i|$, $K = k_0 + k_1$, $\mu = K^2/(2N) \in [3,4]$, and $\tau = 4k_0 k_1/K^2 \in (0,1]$. Define on $\mathbb{Z}/N\mathbb{Z}$ the cross-sum $r = r_{A_0,A_1}$, cross-correlation $h = r_{A_0-A_1}$, and the paired sequences
+\[
+U(j) = r_{A_0}(j) + r_{A_1}(j-1), \qquad \Delta_+(j) = r_{A_0}(j) - r_{A_1}(j-1),
+\]
+\[
+S(s) = r_{A_0-A_0}(s) + r_{A_1-A_1}(s), \qquad \delta(s) = r_{A_0-A_0}(s) - r_{A_1-A_1}(s),
+\]
+\[
+T(s) = h(s+1) + h(-s), \qquad \Delta_-(s) = h(s+1) - h(-s).
+\]
+\begin{enumerate}
+\item[(a)] \textbf{2-Adic Boolean barrier (isolated mod-$4$ congruence):} For every $q \equiv 1 \pmod 4$, $q \ge 5$, setting $N = 3q$, $m = 6q$, $H = 3\mathbb{Z}/N\mathbb{Z}$, $B_1 = H$, and $B_0 = \{0\} \cup (1+H) \cup (2+H)$, the Boolean set $A_q = 2B_0 \sqcup (2B_1+1) \subset \mathbb{Z}/m\mathbb{Z}$ satisfies $|A_q| = m/2 + 1$, $V^c = \varnothing$, and $f_{A_q}(x)^2 - f_{A_q}(x^2) \equiv 2\sum_{n=0}^{m-1} x^n \pmod{4, x^m-1}$ exactly (with $R(2j) \in \{q,(q+1)/2\}$ and $R(2j+1) \in \{1,q\}$, all odd), yet $\max_n r_{A_q}(n) \ge 2q \to \infty$ (certified for $q = 5, 9, \dots, 101$). Thus Booleanity together with the isolated mod-$4$ congruence cannot force $R_{2,m} \ge 8$ without sparsity $|A| = O(\sqrt{m})$ and the pointwise ceiling $r_A \le 7$.
+\item[(b)] \textbf{Odd-difference density law and $(\mu,\tau)$ region cut:} If $1 \le r_A(n) \le 7$ for all $n$, then $\sum_{s\neq 0} S(s) = (2-\tau)\mu N - K$ and $\sum_{s\in\mathbb{Z}/N\mathbb{Z}} T(s) = 2k_0 k_1 = \tau\mu N$. Since $S(s), T(s) \in \{3,4\}$ outside total defect $O(\sqrt{N})$, we obtain both $3 \le (2-\tau)\mu \le 4 + o(1)$ and the independent constraint $3 \le \tau\mu \le 4 + o(1)$, shrinking the asymptotically admissible region to
+\[
+\max\!\left(2 - \frac{4}{\mu},\, \frac{3}{\mu}\right) - o(1) \;\le\; \tau \;\le\; 1 \qquad (3 \le \mu \le 4).
+\]
+In particular, $2(1-\tau)\mu \le 1 + o(1)$ (pinning $\tau = 1 + o(1)$ at both endpoints $\mu = 3$ and $\mu = 4$), and the newly eliminated strip $3 \le \mu < 7/2$, $2-4/\mu \le \tau < 3/\mu$ has strictly positive area $7\log(7/6) - 1 > 0$ (e.g., separating $(\mu,\tau) = (16/5, 4/5)$ where $(2-\tau)\mu = 96/25 \in [3,4]$ but $\tau\mu = 64/25 < 3$).
+\item[(c)] \textbf{Exact pointwise phase identities and locked imbalance energies:} Writing $a = \widehat{A_0}(\xi)$, $b = \widehat{A_1}(\xi)$, $\omega = e^{-2\pi i \xi/N}$, $c = \omega^{1/2}$, and $\phi(\xi) = \arg(c a \bar b)$, every frequency $\xi \in \mathbb{Z}/N\mathbb{Z}$ satisfies the exact identities
+\[
+|\widehat{\Delta_-}|^2 + |\widehat{U}|^2 = \widehat{S}^2, \qquad
+|\widehat{\Delta_-}|^2 + |\widehat{T}|^2 = 4|\widehat{r}|^2, \qquad
+|\widehat{\Delta_+}|^2 - |\widehat{\Delta_-}|^2 = |\widehat{\delta}|^2,
+\]
+and $\widehat{U}\overline{\widehat{\Delta_+}} = \widehat{S}\widehat{\delta} + 2i|a|^2|b|^2\sin(2\phi)$, with $\widehat{T} = 2c|a||b|\cos\phi$ and $\widehat{\Delta_-} = 2ic|a||b|\sin\phi$. Because $U \in \{2,6\}$, $r \in \{1,3\}$, and $S, T \in \{3,4\}$ outside $O(\sqrt{N})$ exceptions, the three imbalance energies are locked to
+\[
+\sum_{s} \delta(s)^2 = (16 - 15\tau)\mu N + O(\sqrt{N}), \qquad
+\sum_{s} \Delta_-(s)^2 = \tau\mu N + O(\sqrt{N}), \qquad
+\sum_{j} \Delta_+(j)^2 = (16 - 14\tau)\mu N + O(\sqrt{N}),
+\]
+with equal cross-inner-products $\sum_{s\neq 0} r_{A_0-A_0}(s)r_{A_1-A_1}(s) = \sum_j r_{A_0}(j)r_{A_1}(j-1) = (\frac{3}{2}\tau\mu - 3)N + O(\sqrt{N})$.
+\item[(d)] \textbf{Corner moment-feasibility and fractional phase barriers:} The second-moment identities and pointwise integer bounds of~(b)--(c) remain simultaneously feasible at both pinned corners $(\mu,\tau) = (3,1)$ (energies $(3N,3N,6N)$) and $(4,1)$ (energies $(4N,4N,8N)$). Moreover, for every $N = 5M \ge 40$, the $5$-periodic algebraic family $f_i(x) = a_i[x \bmod 5]/\sqrt{N}$ defined over the degree-$8$ minimal polynomial $R_u(u)$ in \texttt{verify\_barriers\_even\_fractional\_phase.py} ($\mu \approx 3.7589$, $\tau \approx 0.9582$) satisfies $0 < f_i \le 1$, $L^1(f_i) = \Theta(\sqrt{N})$, $1 \le f_0 * f_1 \le 3$ pointwise (strict rational intervals), all three locked energy equalities identically modulo $R_u(u)$, and all four pointwise phase identities of~(c). (As a caveat delimiting the remaining gap, this $5$-periodic family satisfies $1 \le U \le 7$ numerically, but does \emph{not} enforce the almost-everywhere flat-difference condition $S, T \in [3,4]$.)
+\end{enumerate}
+\end{theorem}
+\noindent All exact checks of Theorem~\ref{thm:bar_even_parity_phase} are certified without \texttt{float64} in \texttt{Erdos28/certificates/barriers/verify\_barriers\_2adic\_boolean\_barrier.py}, \texttt{verify\_barriers\_even\_T\_average.py} (\texttt{[AST]}, \texttt{[AVG-1]}--\texttt{[AVG-2]}), \texttt{verify\_barriers\_even\_spectral\_identities.py} (\texttt{[AST]}, $m=64,98,100$), \texttt{verify\_barriers\_even\_corner\_feasibility.py} (\texttt{[AST]}), and \texttt{verify\_barriers\_even\_fractional\_phase.py} (\texttt{[AST]}, \texttt{[ROOT]}).
+
+\begin{corollary}[Uniform-barrier exclusion and forced Booleanity]\label{cor:bar_even_forced_booleanity}
+In the notation of Theorem~\ref{thm:bar_even_parity_phase}, put $A = (2-\tau)\mu$, $B = \tau\mu$, and let $f_0, f_1 : \mathbb{Z}/N\mathbb{Z} \to [0,1]$ satisfy $L^1(f_0) + L^1(f_1) = K = \sqrt{(A+B)N}$, $S(s) \in [3,4]$ for $s \neq 0$ (outside $O(\sqrt{N})$ exceptions), and $s_0 := S(0) = \sum_x (f_0(x)^2 + f_1(x)^2) =: \lambda\sqrt{N}$.
+\begin{enumerate}
+\item[(a)] \textbf{Exclusion of uniform periodic barriers:} If $\sum_s \delta(s)^2 = (8A-7B)N + O(\sqrt{N})$, then summing $|\widehat{\delta}(\xi)|^2 \le \widehat{S}(\xi)^2$ over $\xi \neq 0$ and applying $S(s)^2 \le 7S(s) - 12$ for $s \neq 0$ yields
+\[
+\lambda^2 \;\ge\; A + B^2 - 7B + 12 \;=\; A + (B-3)(B-4) \;\ge\; \frac{11}{4} > 0
+\]
+for all $A, B \in [3,4]$ (with minimum $11/4$ at $A=3, B=7/2$). Hence no fixed-period uniform barrier ($f_i = O(N^{-1/2})$, $\lambda \to 0$) can satisfy $S \in [3,4]$ a.e.\ together with the locked $\delta$-energy. For Boolean $f_i \in \{0,1\}$ ($\lambda^2 = A+B$), this reduces to $(B-2)(B-6) \le 0$, which holds on $[3,4]$.
+\item[(b)] \textbf{Forced Booleanity:} If moreover $\sum_j U(j)^2 = (8A-12)N + O(\sqrt{N})$ (e.g., $U \in \{2,6\}$ a.e.) and $\sum_s \Delta_-(s)^2 = BN + O(\sqrt{N})$ (e.g., $r \in \{1,3\}$ a.e.), then the exact identity $\sum_s \Delta_-(s)^2 + \sum_j U(j)^2 = \sum_s S(s)^2$ forces $\lambda^2 \ge A + B - o(1)$. Since $0 \le f_i \le 1$ gives $s_0 = \lambda\sqrt{N} \le K = \sqrt{(A+B)N}$, it follows that
+\[
+\sum_{x\in\mathbb{Z}/N\mathbb{Z}} \Bigl(f_0(x)\bigl(1-f_0(x)\bigr) + f_1(x)\bigl(1-f_1(x)\bigr)\Bigr) \;=\; o(\sqrt{N}),
+\]
+so no fractional relaxation can evade Booleanity under the full parity-split package.
+\item[(c)] \textbf{Exact finite-defect identity:} Writing $D_S = \sum_{s\neq 0}(S(s)-3)(S(s)-4)$, $D_T = \sum_s(T(s)-3)(T(s)-4)$, $D_U = \sum_j(U(j)-2)(U(j)-6)$, and $D_r = \sum_j(r(j)-1)(r(j)-3)$, every pair of Boolean sets $A_0, A_1 \subset \mathbb{Z}/N\mathbb{Z}$ satisfies the exact identity
+\[
+D_S + D_T + 12 \;=\; 7K + D_U + 4D_r.
+\]
+\item[(d)] \textbf{Parity congruence and $\mathbb{F}_2$-Frobenius bound:} Setting $D' = D_S + D_T$, $d = \#\{j \in \mathbb{Z}/N\mathbb{Z} : \#\{a \in A : a \equiv j \pmod N\} = 2\}$, and $N_2^{\mathrm{odd}} = -D_r = \#\{j : r(j) = 2\}$ (for $1 \le r_A \le 7$), one has $N_1(U) + N_3(U) + N_5(U) + N_7(U) = K - 2d$,
+\[
+D' \;=\; 7K - 12 - 4N_2^{\mathrm{odd}} + 5\bigl(N_1(U)+N_7(U)\bigr) - 3\bigl(N_3(U)+N_5(U)\bigr) - 4N_4(U),
+\]
+and the exact congruence $D' \equiv 2d \pmod 4$ (so $D' \ge 2$ whenever $d$ is odd). Moreover, for odd $N$, writing $a = \sum_{A_0} x^i$, $b = \sum_{A_1} x^i$ in $\mathbb{F}_2[x]/(x^N-1)$ gives $ab = J_N + C$ and $a^2 + xb^2 = D$ with $\operatorname{wt}(C) = N_2^{\mathrm{odd}}$ and $\operatorname{wt}(D) = K - 2d$; multiplying by $b^2$ (resp.\ $a^2$) yields $J_N + C^2 = Db^2 + xb^4$ and hence the strictly Boolean bound
+\[
+N - N_2^{\mathrm{odd}} \;\le\; (K - 2d + 1)\,\min(k_0, k_1).
+\]
+\end{enumerate}
+\end{corollary}
+\noindent Certified without \texttt{float64} in \texttt{Erdos28/certificates/barriers/verify\_barriers\_even\_forced\_booleanity.py} (\texttt{[AST]}, \texttt{[FB-1]}--\texttt{[FB-3]}) and \texttt{verify\_barriers\_even\_defect\_parity.py} (\texttt{[AST]}, $m=64,98,100$).
+
 \begin{thebibliography}{9}
 
 \bibitem{DSZ2026}
