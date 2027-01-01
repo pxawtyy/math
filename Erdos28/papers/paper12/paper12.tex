@@ -252,7 +252,7 @@ $2h(h-1) + 8h + 4 = 2(h+1)(h+2)$, and the formal $S_{h-1}$ moment barrier
 showing that the first divergence between $\{1,4\}$ and size-biased
 $\mathrm{Pois}(2)$ occurs at $\mathbb{E}_{S_{h-1}}[Y^3] = 5$ vs.\ $9$). Finally, a universal rank-$d$ atomic deletion profile theorem shows that all aggregate pointwise deletion moments $\sum_{|S|=d}D_S(n)^q$ on exact $\{1,4\}$ sumsets are determined solely by $R_{h,A}^{\mathrm{dist}}(n)$ (coefficient formula for $U_{d,q}$), so any atomic closure must couple distinct frequencies; a companion cross-shift identity isolates the containing-deletion correlation and bounds it below by the ordered difference multiplicity $r_{A-A}^{\mathrm{ord}}(d)$ and above by the universal deletion profile; its rank-$d$ generalization yields the explicit family of inequalities
 $A_d\sum_nS(n)S(n+g)+\binom{K-2}{h-1}\binom{h-1}{d}r_{A-A}^{\mathrm{ord}}(g)
-\le\sum_nU_{d,2}(K,h,S(n))$ for all $1\le d<h$ and $g\ne0$. We then prove that exact third-order realizability for a single binary set $f=\mathbf 1_A$ strictly separates this entire rank-$d$ cross-shift barrier: the cubic Newton--bispectrum closure $6\widehat S_3(\chi)=\widehat f(\chi)^3-3\widehat f(\chi)\widehat f(\chi^2)+2\widehat f(\chi^3)$, the valid Boolean degree-$3$ triple-correlation inequalities, and the order-$3$ character cubic coset identity exclude every synthetic barrier witness (whose $r$-profile has $\widehat r(\chi)=-K(K-3)/2<0$), and at the first barrier-admissible Regime-II instance $(h,K,N)=(3,36,3570)$ the resulting exact integer cubic system has no solution, excluding every exact $\{1,4\}$ restricted triple sumset at that order. A sporadic finite-group classification shows that, for exact multiset triples with $|A|\le8$, the only solutions are four small orbits in $\Z/4\Z$, $\Z/5\Z$, $(\Z/2\Z)^3$, and $\Z/2\Z\times\Z/10\Z$; in particular $K=6,7,8$ are impossible.
+\le\sum_nU_{d,2}(K,h,S(n))$ for all $1\le d<h$ and $g\ne0$. We then prove that exact third-order realizability for a single binary set $f=\mathbf 1_A$ strictly separates this entire rank-$d$ cross-shift barrier: the cubic Newton--bispectrum closure $6\widehat S_3(\chi)=\widehat f(\chi)^3-3\widehat f(\chi)\widehat f(\chi^2)+2\widehat f(\chi^3)$, the valid Boolean degree-$3$ triple-correlation inequalities, and the order-$3$ character cubic coset identity exclude every synthetic barrier witness (whose $r$-profile has $\widehat r(\chi)=-K(K-3)/2<0$), and at the first barrier-admissible Regime-II instance $(h,K,N)=(3,36,3570)$ the resulting exact integer cubic system has no solution, excluding every exact $\{1,4\}$ restricted triple sumset at that order. An infinite Eisenstein-ring refinement of the order-$3$ cubic identity for general two-valued sumsets $S_3\in\{a,a+3m\}$ eliminates four of the nine Regime-II residue classes modulo $27$ compatible with $3\mid |G|$ when $N=\binom K3/2$ (namely $K\equiv9,11,18,20\pmod{27}$, including $K=36$ without enumeration), and an exact cyclotomic profile analysis at character orders $2,3,4,6,12$ closes the smallest surviving case $K=10$, $N=60$ in every abelian group of order $60$. A sporadic finite-group classification shows that, for exact multiset triples with $|A|\le8$, the only solutions are four small orbits in $\Z/4\Z$, $\Z/5\Z$, $(\Z/2\Z)^3$, and $\Z/2\Z\times\Z/10\Z$; in particular $K=6,7,8$ are impossible.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A05, 43A25}
@@ -11783,6 +11783,242 @@ and the exhaustive $K=36$ cubic coset scan are certified without
 \texttt{Erdos28/papers/paper12/verify\_paper12\_third\_order.py}
 (\texttt{[AST]}, \texttt{[NEWTON]}, \texttt{[BOOL]}, \texttt{[TENSOR]},
 \texttt{[BARRIER]}, \texttt{[REGIME]}).
+
+\subsection{Infinite Eisenstein-Ring Obstruction, Optimal Mod-27 Exclusion, and Closure of the Smallest Regime-II Case}\label{subsec:eisenstein_infinite}
+
+The norm identity~\eqref{eq:p12_third_coset} discarded the phase of the
+Eisenstein integer $\widehat f(\chi)\in\Z[\omega]$. Working directly in
+$\Z[\omega]$ turns the cubic closure into an infinite arithmetic obstruction.
+
+\begin{theorem}[Exact Eisenstein-ring obstruction for two-valued triple sumsets]\label{thm:p12_eisenstein_infinite}
+Let $G$ be a finite abelian group of order $N$ with $3\mid N$, let
+$A\subseteq G$ have size $K$, and let $S:=R_{3,A}^{\mathrm{dist}}$. Suppose
+there are integers $a\ge0$ and $m\ge1$ such that
+\[
+  S(n)\in\{a,\;a+3m\}\qquad\text{for every }n\in G.
+\]
+Let $T:=\#\{n\in G:S(n)=a+3m\}$ and $C:=\binom K3=Na+3mT$. Fix a character
+$\chi\in\widehat G$ of order $3$; write $\omega=e^{2\pi i/3}$ and label the
+three cosets of $\ker\chi$ so that $\chi\equiv\omega^j$ on the $j$-th coset.
+Put
+\[
+  k_j:=|A\cap\{\chi=\omega^j\}|,\qquad
+  t_j:=\#\{n:\chi(n)=\omega^j,\ S(n)=a+3m\}\quad(j=0,1,2),
+\]
+and set
+\[
+  x:=k_0-k_2,\qquad y:=k_1-k_2,\qquad z:=x+y\omega,\qquad
+  s:=|z|^2=x^2-xy+y^2,\qquad u:=x+y=K-3k_2.
+\]
+Then:
+\begin{enumerate}
+  \item[\textup{(a)}] The following exact identities hold in $\Z$:
+  \begin{align}
+    xy(x-y)&=6m\,(t_1-t_2),\label{eq:p12_eis_I}\\
+    18m\,(t_0-t_2)&=x^3+y^3-3xy^2-3(x^2-xy+y^2)+2K,\label{eq:p12_eis_II}\\
+    18m\,(t_0+t_1-2t_2)&=u^3-3u^2+2K+9xy(1-y).\label{eq:p12_eis_III}
+  \end{align}
+  \item[\textup{(b)}] There is no such set with $K\equiv3$ or $6\pmod9$.
+  \item[\textup{(c)}] If $K=9c$ or $K=9c+2$ ($c\in\Z$), then
+  \[
+    mT\equiv c\pmod3,
+    \qquad\text{equivalently}\qquad
+    C-aN\equiv 3c\pmod9 .
+  \]
+  \item[\textup{(d)}] If $K=9c+1$ and $b:=(x+y-1)/3\in\Z$, then
+  \[
+    2mT\equiv -b+2c+xy(1-y)\pmod3.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Newton's identity gives
+$6\widehat S(\chi)=z^3-3z\,\widehat f(\chi^2)+2\widehat f(\chi^3)
+=z^3-3s+2K$, because $\widehat f(\chi^2)=\overline z$ and
+$\widehat f(\chi^3)=K$. On the other hand each coset sum of $S$ equals
+$(N/3)a+3m t_j$, so the constant terms cancel in
+$\widehat S(\chi)=\sum_j((N/3)a+3m t_j)\omega^j$ and
+\[
+  6\widehat S(\chi)=18m\bigl[(t_0-t_2)+(t_1-t_2)\omega\bigr].
+\]
+Since $z^3=(x^3+y^3-3xy^2)+3xy(x-y)\omega$, comparing the $\omega$ and $1$
+coefficients yields \eqref{eq:p12_eis_I}--\eqref{eq:p12_eis_II}.
+Equation~\eqref{eq:p12_eis_I} forces $3\mid xy(x-y)$. Adding
+\eqref{eq:p12_eis_II} and the pre-division form
+$18m(t_1-t_2)=3xy(x-y)$ gives
+\[
+  18m(t_0+t_1-2t_2)=x^3+y^3-3xy^2+3xy(x-y)-3s+2K,
+\]
+which simplifies to \eqref{eq:p12_eis_III}.
+
+For \textup{(b)}, $K\equiv3,6\pmod9$ implies $u\equiv K\equiv0\pmod3$.
+Write $y=-x+3r$; then
+$xy(x-y)\equiv -2x^3\equiv x\pmod3$, so $3\mid xy(x-y)$ forces
+$3\mid x$ and $3\mid y$. Hence in \eqref{eq:p12_eis_III} the left side is
+divisible by $9$, while $u^3-3u^2$ and $9xy(1-y)$ are divisible by $9$;
+thus $2K\equiv0\pmod9$, contradiction.
+
+For \textup{(c)}, if $K=9c$ the same argument gives $3\mid x,y$. Writing
+$u=3b$ and $x=3X,y=3Y$, the right side of \eqref{eq:p12_eis_III} is
+congruent to $2K=18c\pmod{27}$. If $K=9c+2$, then
+$3\mid xy(x-y)$ and $x+y\equiv2\pmod3$ force
+$(x,y)\equiv(0,2),(2,0),(1,1)\pmod3$, so in all cases
+$xy(1-y)\equiv0\pmod3$; writing $u=3b+2$ gives
+$u^3-3u^2+2K\equiv18c\pmod{27}$. Thus in both cases
+\[
+  18m(t_0+t_1-2t_2)\equiv18c\pmod{27}.
+\]
+Since $t_0+t_1-2t_2\equiv t_0+t_1+t_2=T\pmod3$, dividing by $9$ and
+reducing modulo $3$ gives $mT\equiv c\pmod3$. The equivalent form follows
+from $C-aN=3mT$.
+
+For \textup{(d)}, $K=9c+1$ gives $u=3b+1$ and
+\[
+  u^3-3u^2+2K=(3b+1)^3-3(3b+1)^2+18c+2
+  =27b^3-9b+18c.
+\]
+Hence \eqref{eq:p12_eis_III} modulo $27$ gives
+$18m(t_0+t_1-2t_2)\equiv9(-b+2c+xy(1-y))\pmod{27}$, and again
+$t_0+t_1-2t_2\equiv T\pmod3$ yields the claimed congruence.
+\end{proof}
+
+\begin{corollary}[Infinite Regime-II mod-$27$ exclusion]\label{cor:p12_regime2_mod27_exclusion}
+Let $G$ be a finite abelian group of order $N=\binom K3/2$, with $|A|=K$,
+$3\mid N$, and $R_{3,A}^{\mathrm{dist}}(n)\in\{1,4\}$ for every $n\in G$.
+Then $K\equiv0,1,2\pmod9$ automatically, and among the nine resulting
+residue classes modulo $27$ the four classes
+\[
+  K\equiv 9,\ 11,\ 18,\ 20\pmod{27}
+\]
+are impossible. Equivalently, only
+\[
+  K\equiv0,\ 1,\ 2,\ 10,\ 19\pmod{27}
+\]
+can survive. In particular $K=36\equiv9\pmod{27}$ is excluded directly by
+Theorem~\ref{thm:p12_eisenstein_infinite}, without any enumeration, while
+$K=54\equiv0\pmod{27}$ remains compatible with the cubic coset system.
+More generally, for $S\in\{a,a+3m\}$ with $N=\binom K3/2$ and $3\nmid a$,
+the same four classes are excluded (for $3\mid a$ the congruence in
+Theorem~\ref{thm:p12_eisenstein_infinite}\textup{(c)} is automatic).
+\end{corollary}
+
+\begin{proof}
+Since $3\mid N=C/2$, $6\mid\binom K3$; among the three consecutive integers
+$K,K-1,K-2$ the unique multiple of $3$ must be a multiple of $9$, so
+$K\equiv0,1,2\pmod9$. Here $a=1$, $m=1$, and $C=N+3T$ with $N=C/2$
+gives $T=C/6$. For $K=9c$,
+\[
+  \frac C6=\frac{K(K-1)(K-2)}{36}
+  =\frac{c(9c-1)(9c-2)}4\equiv 2c\pmod3
+\]
+(the denominator $4\equiv1\pmod3$), so Theorem~\ref{thm:p12_eisenstein_infinite}\textup{(c)}
+forces $2c\equiv c\pmod3$, i.e.\ $c\equiv0\pmod3$, equivalently
+$K\equiv0\pmod{27}$. Hence $K\equiv9,18\pmod{27}$ are impossible. For
+$K=9c+2$,
+\[
+  \frac C6=\frac{c(9c+2)(9c+1)}4\equiv2c\pmod3,
+\]
+so again $3\mid c$ and $K\equiv2\pmod{27}$; thus $K\equiv11,20\pmod{27}$
+are impossible. The classes $K\equiv1\pmod9$ are $1,10,19\pmod{27}$ and
+are not excluded by Theorem~\ref{thm:p12_eisenstein_infinite}(c). The
+general-$a$ statement follows from
+$mT=(C-aN)/3=C(2-a)/6$ and the same computation, giving the condition
+$ac\equiv0\pmod3$.
+\end{proof}
+
+We next close the smallest residue class not excluded above.
+
+\begin{theorem}[No exact $\{1,4\}$ restricted triple sumset with $K=10$, $N=60$]\label{thm:p12_no_exact14_K10_order60}
+There is no finite abelian group $G$ of order $60$ and subset
+$A\subseteq G$ with $|A|=10$ such that
+\[
+  R_{3,A}^{\mathrm{dist}}(n)\in\{1,4\}\qquad\text{for every }n\in G.
+\]
+\end{theorem}
+
+\begin{proof}
+Set $F:=\{n\in G:R_{3,A}^{\mathrm{dist}}(n)=4\}$; since
+$\binom{10}{3}=120=60+3|F|$, we have $|F|=20$. For every nonprincipal
+character $\chi$ of $G$, the Newton identity gives the exact equation
+\begin{equation}\label{eq:p12_K10_char}
+  z_1^3-3z_1z_2+2z_3=6\widehat S(\chi)=18\sum_{n\in F}\chi(n),
+  \qquad z_j:=\widehat{\mathbf1_A}(\chi^j).
+\end{equation}
+There are two abelian groups of order $60$:
+$G\cong\Z/60\Z$ or $G\cong\Z/2\Z\times\Z/30\Z
+\cong(\Z/2\Z)^2\times\Z/3\Z\times\Z/5\Z$.
+
+\emph{Case $G\cong(\Z/2\Z)^2\times\Z/3\Z\times\Z/5\Z$.} The quotient
+$(\Z/2\Z)^2$ has three nontrivial order-$2$ characters. For one such
+character let $k$ be the number of elements of $A$ in its $+1$ coset and
+$t$ the number of elements of $F$ in that coset. Then $z_1=2k-10$,
+$z_2=K=10$, $z_3=z_1$, and
+$\sum_{n\in F}\chi(n)=2t-20\in[-20,20]$ is even. Writing $k=5+a$ with
+$a\in[-5,5]$, \eqref{eq:p12_K10_char} becomes
+\[
+  \frac{4a(a^2-7)}{9}\in[-20,20],
+\]
+whose only integral solutions are $a=-4,0,4$, i.e.\
+$k\in\{1,5,9\}$. Thus all three projections $k_1,k_2,k_3$ of $A$ onto the
+four cosets of $(\Z/2\Z)^2$ lie in $\{1,5,9\}$. If those four coset counts
+are $n_{00},n_{01},n_{10},n_{11}$ (summing to $10$), the three $+1$-kernel
+counts are $n_{00}+n_{01}$, $n_{00}+n_{10}$, and $n_{00}+n_{11}$; their sum
+is $10+2n_{00}$, which is even, whereas the sum of three odd numbers is
+odd; contradiction.
+
+\emph{Case $G\cong\Z/60\Z$.} The characters $\chi_d(g)=\zeta_d^g$
+($d\mid60$) are all available. For a character of order $d$, let
+$k_j$ (resp.\ $t_j$) be the number of elements of $A$ (resp.\ $F$) in the
+coset $g\equiv j\pmod d$; these counts satisfy \eqref{eq:p12_K10_char} in
+$\Z[\zeta_d]$ and are compatible under projection when one order divides
+another. Exact finite integer enumeration gives the following complete
+profile counts:
+\begin{itemize}
+  \item $d=2$: $(k,t)\in\{(1,2),(5,10),(9,18)\}$ (three profiles);
+  \item $d=3$: exactly $12$ profiles $(k_0,k_1,k_2;t_0,t_1,t_2)$ in
+  $\Z[\omega]$;
+  \item $d=4$ compatible with $d=2$: exactly four profiles, with
+  $(k_0,k_1,k_2,k_3)$ one of
+  $(2,2,3,3),(2,3,3,2),(3,2,2,3),(3,3,2,2)$ and
+  $(t_0,t_1,t_2,t_3)=(5,5,5,5)$;
+  \item $d=6$ compatible with $d=2,3$: exactly $21$ profiles in
+  $\Z[\zeta_6]=\Z[\omega]$;
+  \item $d=12$ matching the $d=2,3,4$ profiles in $\Z[\zeta_{12}]$:
+  exactly $768$ profiles.
+\end{itemize}
+However, for every one of the $768$ order-$12$ profiles, its natural mod-$6$
+projection $(k_r+k_{r+6},t_r+t_{r+6})_{r=0}^5$ is \emph{not} among the $21$
+admissible order-$6$ profiles. This is a contradiction. All steps are exact
+integer computations in $\Z[i]$, $\Z[\omega]$, and $\Z[\zeta_{12}]$; they
+are certified without \texttt{float64} in
+\texttt{Erdos28/papers/paper12/verify\_paper12\_eisenstein\_infinite.py}
+(\texttt{[AST]}, \texttt{[K10]}).
+\end{proof}
+
+\begin{remark}[Higher $h$, order-$9$ characters, and prime orders]\label{rem:p12_higher_newton_prime_orders}
+For $h\ge3$, if $R_{h,A}^{\mathrm{dist}}\in\{1,4\}$ on an order-$3$
+character, Newton's recursion applied to $p_j=\widehat f(\chi^j)$ gives
+$h!e_h=P_h(z,\overline z,K)=3h!(t_0-t_2+(t_1-t_2)\omega)$, so
+$P_h\equiv0\pmod{3h!}$ in $\Z[\omega]$. For $h=4$, divisibility by $72$
+allows $K\bmod9\in\{0,1,2,3,6\}$ (and modulo $8$ imposes no restriction);
+for $h=5$, divisibility by $360$ allows
+$K\bmod9\in\{0,1,2,3,4,6,7\}$. Thus the exclusion of $K\equiv3,6\pmod9$
+is special to $h=3$ and does not extend by the same congruence to $h=4,5$
+(\texttt{[HIGHER]}). A direct residue analysis of order-$9$ characters in
+$\Z[\zeta_9]$ yields no new restriction on $K\bmod27$ beyond
+$K\equiv0,1,2\pmod9$ already forced by order $3$; likewise an order-$5$
+character at $K=10,N=60$ admits $11$ exact profiles including the fully
+balanced one (\texttt{[EXT5]}), so prime orders coprime to $3$ do not
+produce universal mod-$3$ exclusions by the mod-$9$ Newton congruence.
+\end{remark}
+
+\noindent The infinite Eisenstein theorem, the finite $K=10$ profile
+elimination, the higher-$h$ checks, and the order-$5$ test are certified
+without \texttt{float64} in
+\texttt{Erdos28/papers/paper12/verify\_paper12\_eisenstein\_infinite.py}
+(\texttt{[AST]}, \texttt{[EIS]}, \texttt{[HIGHER]}, \texttt{[K10]},
+\texttt{[EXT5]}).
 
 \begin{proposition}[Complete sporadic classification of exact $\{1,4\}$ triples with $|A|\le12$]
 \label{prop:p12_exact14_K_le6}
