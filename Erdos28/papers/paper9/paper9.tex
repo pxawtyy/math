@@ -2733,7 +2733,7 @@ operations in
 \subsection{Exact Thresholds in Bounded-Exponent Groups, Triple Separation, and the Multivariate $L^2$ Barrier}
 \label{subsec:p9_torsion_and_multivariate_l2}
 
-While Theorem~\ref{thm:ordered_prime_separation} separates the ordered cyclic-prime threshold $m_{0,\mathrm{cyc}}'(h) \ge (\alpha_\star - o(1))^h$ ($\alpha_\star = 7.0917304\ldots$) from the universal unordered bound $m_0(h) \le (27/4 + o(1))^h$, the growth rate of $m_0'(h)$ depends dramatically on the group exponent $\exp(G)$. In this subsection we determine $m_{0,\mathbb{F}_2^d}'(h)$ \emph{exactly} for every $h \ge 4$ with zero asymptotic gap, prove strict monoexponentiality across all bounded-exponent abelian groups, and establish a sharp multivariate $L^2$ barrier explaining why second-moment methods cannot collapse $O((c h)^h)$ to $C^h$ in large-exponent cyclic groups. All computations are certified in zero-\texttt{float64} arithmetic by \texttt{verify\_paper9\_torsion\_and\_l2.py} (\texttt{[AST]}, \texttt{[TL1]}--\texttt{[TL5]}).
+While Theorem~\ref{thm:ordered_prime_separation} separates the ordered cyclic-prime threshold $m_{0,\mathrm{cyc}}'(h) \ge (\alpha_\star - o(1))^h$ ($\alpha_\star = 7.0917304\ldots$) from the universal unordered bound $m_0(h) \le (27/4 + o(1))^h$, the growth rate of $m_0'(h)$ depends dramatically on the group exponent $\exp(G)$. In this subsection we determine $m_{0,\mathbb{F}_2^d}'(h)$ \emph{exactly} for every $h \ge 4$ with zero asymptotic gap, prove strict monoexponentiality across all bounded-exponent abelian groups, and establish a sharp multivariate $L^2$ barrier explaining why second-moment methods cannot collapse $O((c h)^h)$ to $C^h$ in large-exponent cyclic groups. We then refine that barrier by passing to the degree-$3$ Poisson-moment relaxation and to the half-order Sidon blocking structure. All computations are certified in zero-\texttt{float64} arithmetic by \texttt{verify\_paper9\_torsion\_and\_l2.py} (\texttt{[AST]}, \texttt{[TL1]}--\texttt{[TL5]}) and \texttt{verify\_paper9\_third\_moment\_barrier.py} (\texttt{[AST]}, \texttt{[TM1]}--\texttt{[TM4]}).
 
 \begin{theorem}[Exact ordered threshold in elementary $2$-groups $\mathbb{F}_2^d$]
 \label{thm:p9_f2_exact_threshold}
@@ -2817,10 +2817,104 @@ Evaluating at $y = 2$ for $q = 3$ and $y = q$ for $q \ge 4$ gives $\max_r E_{q,r
 \label{prop:p9_half_sidon_and_multivariate_l2_barrier}
 Let $G$ be any finite abelian group and $A \subset G$ of size $k$ satisfy $hA = G$ and $\max_{n \in G} r_{h,A}(n) < 4\,h!$.
 \begin{enumerate}
-  \item[\emph{(a)}] \emph{Half-order Sidon inheritance:} Whenever $k \ge 2h$, for every $2 \le p \le \lfloor h/2\rfloor$ there cannot exist two pairwise disjoint colliding $p$-subset pairs $(T_1, T_2)$ and $(T_1', T_2')$ (as completing with $U \in \binom{A \setminus \bigcup T}{h - 2p}$ would yield $2^2 = 4$ distinct $h$-subsets of the same sum, forcing $r_{h,A} \ge 4\,h!$). Consequently, removing a blocking set $B \subset A$ of size $|B| \le \lfloor h/2\rfloor(\lfloor h/2\rfloor+1) - 2$ leaves $A \setminus B$ strictly a $B_{\lfloor h/2\rfloor}[1]$ set (and removing $|B_2| \le 4$ elements leaves $A \setminus B_2$ strictly Sidon $B_2[1]$).
+  \item[\emph{(a)}] \emph{Half-order Sidon inheritance:} Whenever $k \ge 2h$, for every $2 \le p \le \lfloor h/2\rfloor$ there cannot exist two colliding $p$-subset pairs $(T_1, T_2)$ and $(T_1', T_2')$ with all four sets pairwise disjoint (as completing the four cross-unions $T_i \cup T_j'$ with $U \in \binom{A \setminus \bigcup T}{h - 2p}$ would yield $2^2 = 4$ distinct $h$-subsets of the same sum, forcing $r_{h,A} \ge 4\,h!$). Consequently, removing a blocking set $B \subset A$ of size $|B| \le 2\lfloor h/2\rfloor \le h$ (depending only on $p$) leaves $A \setminus B$ strictly a $B_{\lfloor h/2\rfloor}[1]$ set; in particular, at $p=2$ one removes at most $|B_2| \le 4$ elements to leave a strictly Sidon set $A \setminus B_2$.
   \item[\emph{(b)}] \emph{Multivariate free-group $L^2$ barrier:} In the scaling limit $h \to \infty$ with $k = c\,h^2$ ($m = k^h/(\mu\,h!)$), let $X_r(n)$ count $h$-multisets summing to $n$ with exactly $r$ repeated pairs ($r = 0,1,2,\dots$), so that $\mathbb{E}[X_r] = \mu\,\rho_r(c) := \mu\,e^{-1/(2c)}(1/c)^r/r!$, $R = \sum_r X_r \ge 1$, and $Y = \sum_r 2^{-r} X_r < 4$. While the uncoupled $L^2$ barrier lies at $c = 1/\ln(4/3) \approx 3.47606$, even imposing \emph{simultaneously} all free-group second-moment inequalities $\mathrm{Var}(Y) \ge \mu\sum 4^{-r}\rho_r$, $\mathrm{Var}(R) \ge \mathbb{E}[R]$, $\operatorname{Cov}(R,Y) \ge \mathbb{E}[Y]$, $\operatorname{Cov}(X_0,Y) \ge \mathbb{E}[X_0]$, $\operatorname{Cov}(X_0,R) \ge \mathbb{E}[X_0]$, and $\mathrm{Var}(X_r) \ge \mathbb{E}[X_r]$ ($r=0,1,2$) remains strictly feasible below $c \le 3.00$; in particular, at $c = 3/2$ and $\mu = 17/10$, an explicit $6$-state distribution on $\{(0,0,1),(0,1,0),(0,7,0),(3,1,0),(0,0,15),(3,0,0)\}$ satisfies all eight inequalities simultaneously with $\mathrm{Var}(Y)$ margin $> 0.85$ (certified in \texttt{[TL4]}). Thus no multivariate second-moment method can reduce $m_0'(h) \le O((c h)^h)$ to a monoexponential bound $C^h$ in large-exponent groups.
 \end{enumerate}
 \end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:p9_half_sidon_and_multivariate_l2_barrier}\textup{(a)}]
+Fix $2\le p\le\lfloor h/2\rfloor$. If there is no colliding $p$-subset pair, take $B=\varnothing$. Otherwise pick distinct $p$-subsets $T_1,T_2\subset A$ with $\sum T_1=\sum T_2=:\sigma$, and put $B:=T_1\cup T_2$, so $|B|\le 2p$. Suppose for contradiction that two distinct $p$-subsets $S_1,S_2\subset A\setminus B$ satisfy $\sum S_1=\sum S_2=:\tau$. Then all $T_i$ are disjoint from all $S_j$, and the four $h$-subsets $T_i\cup S_j\cup U$ ($i,j\in\{1,2\}$), where $U$ is any $(h-2p)$-subset of $A\setminus(T_1\cup T_2\cup S_1\cup S_2)$, are pairwise distinct and all have sum $\sigma+\tau+\sum U$; such a $U$ exists because
+\[
+  |T_1\cup T_2\cup S_1\cup S_2|\le 4p,\qquad
+  k-4p\ge 2h-4p\ge h-2p.
+\]
+This forces $r_{h,A}(n)\ge 4\cdot h!$ at $n=\sigma+\tau+\sum U$, a contradiction. Hence $A\setminus B$ contains no colliding $p$-subsets, i.e.\ it is a $B_p[1]$ set. Taking $p=2$ gives $|B_2|\le4$.
+\end{proof}
+
+\begin{proposition}[Degree-3 Poisson-moment barrier for the three-mode relaxation]
+\label{prop:p9_third_moment_barrier}
+For $c>0$ and $\mu>0$ put $s:=1/c$, $t:=\mu e^{-1/(2c)}$ and
+\[
+  \lambda_0:=t,\qquad \lambda_1:=s\,t,\qquad \lambda_2:=\frac{s^2}{2}\,t.
+\]
+Let $\mathcal{P}_3(c,\mu)$ be the set of probability distributions of $(X_0,X_1,X_2)\in\mathbb{Z}_{\ge0}^3$ supported on
+\[
+  R:=X_0+X_1+X_2\ge1,\qquad
+  Y:=X_0+\frac{X_1}{2}+\frac{X_2}{4}<4,
+\]
+with $\mathbb{E}[X_r]=\lambda_r$ ($r=0,1,2$) and satisfying the degree-$2$ and degree-$3$ Poisson moment floors
+\begin{equation}\label{eq:p9_deg3_floors}
+  \mathbb{E}\Bigl[\prod_{r=0}^2 X_r^{a_r}\Bigr]\;\ge\;\prod_{r=0}^2 T_{a_r}(\lambda_r)
+  \qquad\bigl(2\le a_0+a_1+a_2\le3\bigr),
+\end{equation}
+where $T_m(\lambda):=\sum_{j=0}^m S(m,j)\lambda^j$ are the Touchard polynomials ($T_1=\lambda$, $T_2=\lambda^2+\lambda$, $T_3=\lambda^3+3\lambda^2+\lambda$). Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item At $c=3/2$ and $\mu=17/10$, the set $\mathcal{P}_3(3/2,17/10)$ is nonempty: the explicit $8$-state distribution in Table~\ref{tab:p9_deg3_witness} satisfies all floors~\eqref{eq:p9_deg3_floors}, all eight inequalities of Proposition~\ref{prop:p9_half_sidon_and_multivariate_l2_barrier}\textup{(b)}, and the ordered-magic upper bound
+  \[
+    \mathbb{E}[Y^2]\le \mu\bigl(3e^{1/(2c)}+e^{-1/(4c)}\bigr)-3.
+  \]
+  By contrast, the former $6$-state witness has $X_0X_2\equiv0$ on its support and therefore violates the degree-$2$ floor $\mathbb{E}[X_0X_2]\ge\lambda_0\lambda_2=(17/45)e^{-2/3}>0$ at $c=3/2$.
+  \item For every $c\ge5/2$ and every $\mu>0$, one has $\mathcal{P}_3(c,\mu)=\varnothing$. Equivalently, the degree-$3$ Poisson-moment relaxation admits no counterexample in the regime $k=ch^2$ with $c\ge5/2$; this sharpens the admissible upper barrier from the uncoupled $L^2$ value $c=1/\ln(4/3)\approx3.47606$ to $c\le5/2$, while the point $c=3/2$ remains admissible by~(i).
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[h]
+\centering
+\caption{The $8$-state witness at $c=3/2$, $\mu=17/10$: probabilities are $p_j=a_j+b_j e^{-1/3}$ with the listed rationals $a_j,b_j$.}
+\label{tab:p9_deg3_witness}
+{\small
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$j$ & $(X_0,X_1,X_2)$ & $a_j$ & $b_j$ \\
+\midrule
+$1$ & $(0,0,1)$ & $3/5$ & $-29\,311\,753/45\,000\,000$ \\
+$2$ & $(0,2,0)$ & $2/5$ & $-780\,977/2\,812\,500$ \\
+$3$ & $(1,0,0)$ & $1/5$ & $9\,775\,769/45\,000\,000$ \\
+$4$ & $(1,4,3)$ & $-1/5$ & $6\,379\,733/22\,500\,000$ \\
+$5$ & $(2,3,1)$ & $0$ & $85\,593/1\,000\,000$ \\
+$6$ & $(3,0,2)$ & $0$ & $20\,941/500\,000$ \\
+$7$ & $(3,0,3)$ & $0$ & $1\,527/500\,000$ \\
+$8$ & $(3,1,0)$ & $0$ & $297\,741/1\,000\,000$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{proof}
+All rational identities and interval inequalities below are certified in \texttt{verify\_paper9\_third\_moment\_barrier.py} (\texttt{[AST]}, \texttt{[TM1]}--\texttt{[TM3]}).
+
+\textbf{(i)} For $j=1,\dots,8$ set $p_j:=a_j+b_j e^{-1/3}>0$. Direct exact rational checking gives $\sum_j a_j=1$, $\sum_j b_j=0$, and, for each $r\in\{0,1,2\}$,
+\[
+  \sum_{j=1}^8 a_j X_{j,r}=0,\qquad
+  \sum_{j=1}^8 b_j X_{j,r}=\frac{17}{10}\rho_{r+1}
+  \qquad(\rho_0,\rho_1,\rho_2)=(1,2/3,2/9),
+\]
+so $\mathbb{E}[X_r]=\mu\rho_r e^{-1/3}=\lambda_r$ exactly. Every state in Table~\ref{tab:p9_deg3_witness} satisfies $R\ge1$ and $4X_0+2X_1+X_2<16$ (i.e.\ $Y<4$). The $50$-digit interval check verifies all sixteen degree-$2$ and degree-$3$ inequalities~\eqref{eq:p9_deg3_floors} with strict margin $>10^{-3}$, together with the eight second-moment floors and the ordered-magic upper bound with positive intervals.
+
+\textbf{(ii)} Fix $s\in(0,2/5]$ and $t>0$ (so $c=1/s\ge5/2$ and $\lambda=(t,st,s^2t/2)$). Consider the exact rational dual multipliers
+\[
+  u_0:=\frac{9472}{11},\quad
+  (u_1,u_2,u_3):=\Bigl(-\frac{30784}{33},-\frac{30784}{33},-\frac{9472}{11}\Bigr),
+\]
+and the nonnegative weights $v_{01}=2368/11$, $v_{02}=3072/11$, $v_{11}=v_{000}=v_{011}=2368/33$, $v_{112}=256/11$, all other $v_a=0$. Define the cubic polynomial
+\[
+  C(x_0,x_1,x_2):=u_0+\sum_{r=0}^2 u_{r+1}x_r+\sum_a v_a\prod_r x_r^{a_r}.
+\]
+An exact finite check over all integer states with $R\ge1$ and $Y<4$ gives $C(x)\le0$, with equality at $(0,0,1)$. Hence any distribution satisfying the support and first-moment constraints would obey
+\[
+  0\;\ge\;\mathbb{E}[C(X)]
+  \;\ge\;u_0+\sum_{r=0}^2 u_{r+1}\lambda_r+\sum_a v_a\prod_r T_{a_r}(\lambda_r)
+  \;=\;R_s(t),
+\]
+because all $v_a\ge0$ and~\eqref{eq:p9_deg3_floors} hold. On the other hand, direct expansion gives
+\begin{align*}
+  R_s(t)&=\Bigl(\frac{128}{11}s^4+\frac{2368}{33}s^2+\frac{2368}{33}\Bigr)t^3
+  +\Bigl(\frac{128}{11}s^3+\frac{6976}{33}s^2+\frac{9472}{33}s+\frac{2368}{11}\Bigr)t^2\\
+  &\quad-\Bigl(\frac{4736}{11}s^2+\frac{9472}{11}s+\frac{9472}{11}\Bigr)t+\frac{9472}{11}.
+\end{align*}
+For $t\ge4$ it is bounded below by the increasing positive cubic
+$\frac{2368}{33}t^3+\frac{2368}{11}t^2-\bigl(\frac{4736}{11}\cdot\frac{4}{25}+\frac{9472}{11}\cdot\frac{2}{5}+\frac{9472}{11}\bigr)t+\frac{9472}{11}>0$,
+and on the compact rectangle $0\le s\le2/5$, $0\le t\le4$, a finite exact rational Bernstein subdivision (de Casteljau) expresses $R_s(t)$ on a partition into rectangles with strictly positive Bernstein coefficients. Thus $R_s(t)>0$ for all $s\in(0,2/5]$, $t>0$, contradicting $\mathbb{E}[C(X)]\le0$.
+\end{proof}
 
 \begin{theorem}[Global quadratic optimality, universal probabilistic ceiling $\alpha_\star$, and infinite mixed-type heredity]\label{thm:p9_ordered_opt_heredity}
 Let $h\ge 3$ and $M=h!$.
@@ -2858,6 +2952,56 @@ explicitly on $(\mathbb{Z}/24000000\mathbb{Z})^d$ (superseding the $h_0=14,12,10
 \end{enumerate}
 \end{theorem}
 \noindent Parts~(a)--(c) are certified in pure exact integer/rational arithmetic without \texttt{float64} in \texttt{Erdos28/certificates/paper9/verify\_paper9\_m0\_14449\_egf.py} (\texttt{[AST]}, \texttt{[H3-BOUNDS]}, \texttt{[H3-ORD7]}, \texttt{[H3]}), \texttt{verify\_paper9\_k52\_barrier\_egf16384.py}, \texttt{verify\_paper9\_k52\_sylow2\_barrier.py} (\texttt{[R7-AST]}, \texttt{[R7-CAND]}, \texttt{[R7-F2PAR]}, \texttt{[R7-CHAR]}, \texttt{[R7-BARRIER]}), \texttt{verify\_paper9\_egf\_165000\_h12.py}, \texttt{verify\_paper9\_egf\_1850048\_h14.py}, and \texttt{verify\_paper9\_egf\_24000000\_h16.py} (\texttt{[AST]}, \texttt{[OS3-NEW-R9A4]}).
+
+\begin{theorem}[Break of the univariate $L^2$ ordered barrier]\label{thm:p9_ordered_barrier_break}
+Let $c_{\mathrm{new}}^\star = 3.376391765225401\ldots$ be the unique positive root of
+\[
+e^{1/c} \;=\; \frac{4}{3}\left(1 + \frac{7}{72\,c^2}\right).
+\]
+For every $c_0 > c_{\mathrm{new}}^\star$ there exists $h_0(c_0)$ such that, for every $h \ge h_0(c_0)$, no finite abelian group $G$ admits a subset $A \subseteq G$ of size $k = |A| \ge c_0 h^2$ with $1 \le r_{h,A}(n) < 4h!$ for all $n \in G$. Consequently, for every $\varepsilon > 0$ and all sufficiently large $h$,
+\[
+m_0'(h) \;\le\; \binom{\lfloor (c_{\mathrm{new}}^\star + \varepsilon)h^2 \rfloor + h - 1}{h} \;=\; O\!\left(\big((c_{\mathrm{new}}^\star + \varepsilon)\,e\,h\big)^h\right),
+\]
+strictly improving the univariate $L^2$ threshold $c_{\mathrm{ord}}^\star = 1/\ln(4/3) = 3.47605949678\ldots$ of Theorem~\ref{thm:ordered_exact_collapse} by an exponential factor $(c_{\mathrm{ord}}^\star / c_{\mathrm{new}}^\star)^h = (1.029519\ldots)^h$.
+\end{theorem}
+
+\begin{proof}
+Fix a finite abelian group $G$ of order $m = |G|$ and $A \subseteq G$ of size $k$ with $1 \le r_{h,A}(n) < 4h!$ for all $n \in G$ (hence $m > k^h/(4h!)$). For each partition $\mu = (m_1, \dots, m_t) \vdash h$, let $u_\mu(n)$ count unordered $h$-multisets in $A$ of multiplicity type $\mu$ summing to $n$, and set
+\[
+\widetilde{w}_\mu := \frac{1}{\prod_{i=1}^t m_i!}, \qquad
+q_\mu := \widetilde{w}_\mu \sum_{i=1}^t m_i(m_i-1),
+\]
+\[
+R(n) := \frac{r_{h,A}(n)}{h!} = \sum_{\mu\vdash h} \widetilde{w}_\mu u_\mu(n) < 4, \qquad
+W_1(n) := \frac{(r_{h-2,A} * r_{(2),A})(n)}{(h-2)!} = \sum_{\mu\vdash h} q_\mu u_\mu(n),
+\]
+where $r_{(2),A}(x) := \#\{a \in A : 2a = x\}$. The identity for $W_1(n)$ holds regardless of $2$-torsion: each pair $((a_1,\dots,a_{h-2}), b) \in A^{h-2} \times A$ with $\sum a_i + 2b = n$ determines a unique multiset $\{a_1,\dots,a_{h-2},b,b\}$ of type $\mu$, and fixing $b$ of multiplicity $m_i \ge 2$ yields exactly $(h-2)!\,m_i(m_i-1)\widetilde{w}_\mu$ orderings of the remaining $h-2$ entries.
+
+\emph{Step 1 (Weight bounds).} Ignoring parts equal to $1$, write the remaining parts as $m_1 \ge \dots \ge m_s \ge 2$, and set $S = \sum_{i=1}^s m_i(m_i-1)$ and $P = \prod_{i=1}^s m_i!$, so $q_\mu = S/P$ and $q_\mu^2/\widetilde{w}_\mu = S^2/P$. By induction on $s$, $S/P \le 1$ (base $1/(m-2)! \le 1$; step $S + f(m) \le P + g(m) \le Pg(m)$ for $P, g(m) \ge 2$). For $S^2/P \le 6$: when $s=1$, $m(m-1)/(m-2)!$ peaks at $6$ ($m \in \{3,4\}$) and decreases for $m \ge 4$; when $m_1=2$, $4s^2/2^s \le 9/2 < 6$; when $m_1 \ge 3$, $P_r \ge 6$ for all $r \ge 1$, and adding $m = m_{r+1} \ge 2$ preserves $S^2 \le 6P$ since $(S_r+2)^2 \le (\sqrt{6P_r}+2)^2 < 12P_r$ for $m=2$ (as $(3P_r-2)^2 - 24P_r = 9P_r(P_r-4)+4 > 0$) and $(S_r+f)/\sqrt{6P_rg} \le g^{-1/2} + P_r^{-1/2} \le 2/\sqrt{6} < 1$ for $m \ge 3$.
+
+\emph{Step 2 (Coupled pointwise inequality).} With $\gamma := 7/72$, we claim that for every $h \ge 2$ and every $n \in G$ with $R(n) < 4$ and $\sum_{\mu\vdash h} u_\mu(n) \ge 1$,
+\[
+R(n)^2 + \gamma W_1(n)^2 \;\le\; -3 + \sum_{\mu\vdash h} \big(3 + \widetilde{w}_\mu^2 + \gamma q_\mu^2\big) u_\mu(n).
+\]
+Write $u_0 := u_{(1^h)}(n) \in \{0,1,2,3\}$, $N' := \sum_{\mu\neq(1^h)} u_\mu(n)$, $R' := R - u_0 < M := 4 - u_0$, and $Q := W_1$. For $N'=0$, $\Phi := \mathrm{RHS} - \mathrm{LHS} = (u_0-1)(3-u_0) \ge 0$. For $N' \ge 1$, Cauchy--Schwarz and Step~1 give $Q^2 \le \min(N'^2, 6R'N')$ and
+\[
+\Phi \;\ge\; -3 + 4u_0 - u_0^2 + 3N' - 2u_0 R' - \frac{N'-1}{N'}R'^2 - \gamma\frac{N'-1}{N'}\min(N'^2, 6R'N').
+\]
+For $N' \ge 25$, using $R < 4$ and $Q^2 \le 24N'$ gives $\Phi \ge -19 + 3N' - 24\gamma(N'-1) = \frac{2}{3}N' - \frac{50}{3} \ge 0$. For $1 \le N' \le 25$, the right-hand side decreases in $R'$ and satisfies $R' \le N'/2$ ($N'<2M$), $R' \le M - 1/4$ ($N'=2M$, since $\widetilde{w}_\mu \le 1/2$ and any $\widetilde{w}_\mu \neq 1/2$ is $\le 1/4$, while all $1/2$ would give $R=4$), and $R' \le M$ ($N'>2M$). Exact rational verification across all $4 \times 25 = 100$ pairs $(u_0,N')$ confirms $\Phi_{\mathrm{lb}} \ge 0$ with minimum $0$ at $(u_0,N',R') = (0,1,1/2)$.
+
+\emph{Step 3 (Free-energy cancellation and hereditary bounds).} Summing over $n \in G$ and applying Parseval with $p_r(\chi) = \sum_{a\in A} \chi(ra)$ yields
+\[
+\frac{k^{2h}}{m(h!)^2}\!\left(1 + \gamma\frac{h^2(h-1)^2}{k^2}\right) + 3m + \frac{I_h - E_h^{\mathrm{free,ord}}(k)}{(h!)^2} + \gamma\frac{J_{h-2} - E_{h-2,2}^{\mathrm{free}}(k)}{((h-2)!)^2} \;\le\; 3\binom{k+h-1}{h},
+\]
+where $I_q := \frac{1}{m}\sum_{\chi\neq 0}|p_1(\chi)|^{2q}$, $J_p := \frac{1}{m}\sum_{\chi\neq 0}|p_1(\chi)|^{2p}|p_2(\chi)|^2$, $E_h^{\mathrm{free,ord}}(k)/(h!)^2 = [z^h]I(z)^k$, and $E_{j,2}^{\mathrm{free}}(k)/(j!)^2 = k[z^j]I(z)^k + k(k-1)[z^{j+2}](B(z)^2 I(z)^{k-2})$ with $I(z) = \sum_{m\ge 0} z^m/(m!)^2$ and $B(z) = \sum_{m\ge 2} z^m/(m!(m-2)!)$. Using the coefficient-wise inequalities $I'(z) \preceq I(z) \preceq e^z$, $I(z) \preceq I'(z) + \frac{z}{2}I(z)$, $B'(z) \preceq zI(z)$, and $B(z) \preceq \frac{z^2}{2}I(z)$, together with the torsion-free hereditary bound $(r_{p,A}*r_{(2),A})(n) \le \frac{\binom{k}{d}}{\binom{k-p-1}{d}} 4h(h-1)p!$ ($d = h-2-p$) and the two-term AM--GM polynomial $z^j \ge \frac{d}{d-1}tz^{j-1} - \frac{1}{d-1}t^d z^{j-d}$ ($t = (1-\varepsilon)(h-2)k$, $d = \lceil 3\ln h/\varepsilon\rceil$), one obtains $I_h \ge (1-o_h(1))E_h^{\mathrm{free,ord}}(k)$ and $J_{h-2} \ge (1-o_h(1))E_{h-2,2}^{\mathrm{free}}(k)$ uniformly for $k \ge c_0 h^2$.
+
+\emph{Step 4 (Asymptotic closure).} Writing $c = k/h^2 \ge c_0$ and $\mu_m = (k^h/h!)/m$, dividing by $k^h/h!$, and applying AM--GM to $\mu_m(1+\gamma/c^2 - O(h^{-1})) + 3/\mu_m \le 3e^{1/(2c)} + o_h(1)$ gives
+\[
+h(1/c) := \frac{4}{3} + \frac{4\gamma}{3}\left(\frac{1}{c}\right)^2 - e^{1/c} \;\le\; o_h(1).
+\]
+Since $h''(x) = 7/27 - e^x < 0$ for all $x \ge 0$, $h$ is strictly concave on $[0,\infty)$ with $h(0)=1/3>0$ and unique positive root $x_\star = 1/c_{\mathrm{new}}^\star$. For $c \ge c_0 > c_{\mathrm{new}}^\star$, $h(1/c) \ge h(1/c_0) > 0$, a contradiction for all sufficiently large $h$.
+\end{proof}
+\noindent All weight bounds, $2$-torsion identities, exact rational pointwise checks at $\gamma = 7/72$, free-energy generating-function identities, and $50$-dps interval bounds on $c_{\mathrm{new}}^\star$ of Theorem~\ref{thm:p9_ordered_barrier_break} are certified without \texttt{float64} in \texttt{Erdos28/certificates/paper9/verify\_paper9\_ordered\_barrier\_break.py} (\texttt{[AST]}, \texttt{[B1]--[B4]}).
 
 \section{Poisson Saturation and the $M_4$ Barrier}\label{sec:m4}
 
