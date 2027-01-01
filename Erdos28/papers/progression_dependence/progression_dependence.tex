@@ -1,0 +1,199 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ind}{\mathbf1}
+\title[Dependence along progressions]{Dependence between representations along progressions\\ at the ordered ceiling eight}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+For a fixed asymptotic basis with eventually at most eight ordered
+representations, sample a sum uniformly from a short arithmetic
+progression. Label each unordered representation by the distance
+between its endpoints. Compare the resulting count with a sum of
+independent indicators having exactly the same individual
+probabilities. The combined mean square discrepancy of the second
+and third factorial moments is at least $(16/37-o(1))/H$, where $H$
+is the progression length. The estimate holds for growing even
+steps and growing lengths in an explicit range. No regularity of
+the basis is assumed.
+\end{abstract}
+\maketitle
+\section{Statement}
+Let $A\subset\N$ be an asymptotic basis of order two. Write $r(n)$
+for the ordered count and $Y(n)$ for its unordered count including
+the diagonal. Let $T\to\infty$ and choose positive integers $H,d$
+with
+\[
+ H\to\infty,\qquad dH\log T=o(\sqrt T).
+\]
+For each $n\ge2d(H-1)$ choose $j$ uniformly in $0,\ldots,H-1$
+and write $I_b$ for the indicator that $n-2dj$ has an unordered
+representation of distance $b\ge0$ between its endpoints.
+There is at most one such pair per distance. Set
+\[
+ w_b=\E_j I_b,\qquad Y=\sum_b I_b=Y(n-2dj),\qquad
+ Y^*=\sum_b I_b^* ,
+\]
+where $I_b^*$ are independent with probabilities $w_b$.
+The only randomness in $Y$ comes from the common choice of $j$.
+For $k=2,3$ define
+\[
+ D_k(n)=\E_j(Y)_k-\E(Y^*)_k,\qquad
+ (y)_k=y(y-1)\cdots(y-k+1).
+\]
+Equivalently, $D_k$ sums the differences
+$\E_j\prod I_b-\prod w_b$ over ordered lists of $k$ distinct
+distances. Use $D_k(n)=0$ for shorter initial windows and write
+$\langle u\rangle=T^{-1}\sum_{n\ge0}e^{-n/T}u(n)$.
+\begin{theorem}\label{main}
+If $r(n)\le8$ eventually, then
+\[
+ \boxed{\displaystyle
+ \liminf_{T\to\infty} H\langle D_2^2+D_3^2\rangle\ge16/37 .}
+\]
+\end{theorem}
+In particular, any basis with a strictly smaller lower limit
+along some such sequence satisfies $\limsup r(n)\ge9$.
+The theorem is a necessary dependence estimate. It does not
+supply the required upper bound for arbitrary bases.
+
+\section{Two local tests}
+Write $\lambda=\E_jY$, $S_k=\sum_b w_b^k$, $h=\lambda-2$.
+We ignore windows meeting the finite initial exceptions when taking
+averages. For all remaining windows $1\le Y\le4$.
+The comparison variable has factorial moments
+$\lambda^2-S_2$ and $\lambda^3-3\lambda S_2+2S_3$.
+Expanding the nonnegative expectations of
+$(Y-1)(Y-4)^2$ and $(4-Y)(Y-1)^2$ gives
+\begin{align*}
+ 0&\le 4h+h^3-3h S_2+2S_3+D_3-6D_2,\\
+ 0&\le -4h-3h^2-h^3+3(1+h)S_2-2S_3+3D_2-D_3 .
+\end{align*}
+For negative $h$ use the first inequality with $h\ge-1$,
+$S_3\le S_2$. For positive $h$ use the second with $h\le2$.
+Thus
+\begin{equation}\label{loc}
+ 4|h|\le9S_2+\sqrt{37}\sqrt{D_2^2+D_3^2}.
+\end{equation}
+This use of the cubic tests from \cite{tail} compares moments
+of a deterministic basis without any independence assumption on it.
+
+For comparison, if the full joint moments of distinct indicators
+factor through order three, there is a stronger one-sided test.
+If no $w_b=1$, put
+\[
+ f=1-\frac12\sum_b \frac{I_b-w_b}{1-w_b}.
+\]
+Orthogonality of different centered indicators and the vanishing
+of their distinct triple products give
+\[
+ 0\le\E_j[(Y-1)f^2]
+  =(\lambda-2)\left(\tfrac12+\tfrac14\sum_b
+                   \frac{w_b}{1-w_b}\right).
+\]
+Indeed the constant and linear contributions sum to
+$\lambda-1-\lambda=-1$, and the remaining diagonal contributions
+are $\sum_b w_b(\lambda-2w_b)/(4(1-w_b))$.
+Hence $\lambda\ge2$. The aggregate estimate \eqref{loc} needs
+only the two scalar discrepancies.
+
+\section{Repeated distances}
+Write $q=e^{-1/(2T)}$, $\ee(x)=e^{2\pi i x}$ and
+$F(z)=\sum_{a\in A}z^a$. The ceiling bounds all counts by a finite
+constant $K$ depending on $A$, whence
+$|A\cap[0,X]|\ll_A 1+\sqrt X$.
+In any progression of length $H$ and step $d$ there are
+$O_A(\sqrt H)$ elements of $A$ by counting their pair sums in
+a progression of length $2H-1$. For fixed $b$ the smaller endpoint
+runs in such a progression as $j$ varies, so
+\[
+ \max_b w_b\ll_A H^{-1/2},\qquad S_2\ll_A H^{-1/2}.
+\]
+
+Define $c_l=\sum_{a,a+l\in A} q^{2a}$ for $l\ge0$.
+Parseval on $|F|^2$ and on $F^2$ gives
+\[
+ \sum_{l\ge0}q^{2l}c_l^2\le
+ \int_\T |F(q\ee(x))|^4\,dx=\sum_{m\ge0}q^{2m}r(m)^2\ll_A T .
+\]
+For shifts $j,k$ a common distance corresponds to a pair of
+representations with both endpoints translated by $l=d|j-k|$.
+The smaller sum is $n-2d\max(j,k)$. Summing over $n$ and distances
+with weight $q^{2n}$ therefore costs at most $c_l^2$ by counting
+ordered endpoint choices. Each $l$ is used by at most $2H$ choices
+of $j,k$, and $q^{2l}=1+o(1)$ uniformly. Expanding $w_b^2$ yields
+\[
+ \langle S_2\rangle\ll_A 1/H,\qquad
+ \langle S_2^2\rangle\ll_A H^{-3/2}.
+\]
+Here $S_2$ is set to zero on initial incomplete windows.
+
+\section{A lower bound for the moving mean}
+For $|z|<1$ put
+\[
+ W(z)=H^{-1}\sum_{j=0}^{H-1}z^{2dj},\qquad
+ L(z)=\tfrac12(F(z)^2+F(z^2))-\frac2{1-z}.
+\]
+On the circle $z=q\ee(x)$ use normalized Haar measure.
+Then $\|W\|_2^2=(1+o(1))/H$ and $\|W\|_\infty\le1$.
+Since the Fourier coefficients of $|F|^2$ and $|W|^2$ are all
+nonnegative,
+\[
+ \int_\T |F|^2|W|^2\ge F(q^2)\|W\|_2^2,\qquad
+ F(q^2)^2=\sum_n r(n)q^{2n}\ge(2-o(1))T .
+\]
+The last bound uses covering and the negligible count of doubled
+elements. The geometric series costs $O(\log T)$ in $L^1$,
+while
+\[
+ \int_\T |F(z^2)|\,|W|^2
+ \le F(q^4)^{1/2}\|W\|_2\ll_A T^{1/4}/\sqrt H .
+\]
+Both errors are $o(\sqrt T/H)$. Cauchy--Schwarz and the triangle
+inequality now give
+\[
+ 2\|LW\|_2\|W\|_2\ge2\int_\T |L|\,|W|^2
+       \ge (1-o(1))F(q^2)\|W\|_2^2 .
+\]
+The coefficient of $LW$ is $h(n)$ on each complete window.
+The incomplete windows and windows meeting initial exceptions
+cost $O_A(dH+1)=o(T/H)$ in the squared norm since $Y$ is bounded.
+Consequently
+\[
+ \langle h^2\rangle\ge(1/2-o(1))/H
+\]
+with zero extension on discarded windows. In fact we can double this lower bound on any sequence relevant
+to a finite lower limit in Theorem~\ref{main}. On such a sequence
+assume $H\langle D_2^2+D_3^2\rangle=O(1)$. By \eqref{loc} and
+the repeated-distance bound, $\langle h^2\rangle=O(1/H)$ and hence
+$\langle h\rangle=o(1)$. Summing the coefficients of $LW$ at
+$q^2$, with the discarded windows contributing $O_A(dH+1)$,
+gives $L(q^2)W(q^2)=o(T)$. Since $W(q^2)=1+o(1)$,
+$F(q^4)=O_A(\sqrt T)$ and $(1-q^2)^{-1}\sim T$, this yields
+$F(q^2)^2=(4+o(1))T$. Substituting back gives
+$\langle h^2\rangle\ge(1-o(1))/H$.
+The weighted triangle inequality in \eqref{loc} now gives
+\[
+ 4-o(1)\le 9\sqrt{H\langle S_2^2\rangle}
+                     +\sqrt{37H\langle D_2^2+D_3^2\rangle}.
+\]
+The first term tends to zero, proving Theorem~\ref{main}.
+
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{tail} \emph{A simultaneous degree-four obstruction for
+ceiling eight and a parity test in degree six}, companion manuscript,
+\texttt{Erdos28/papers/boolean\_tail/boolean\_tail.tex}.
+\end{thebibliography}
+\end{document}

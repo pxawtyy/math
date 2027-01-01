@@ -1,0 +1,176 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Translations in the basis]{Representation patterns with translations\\ taken from the basis}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+We obtain simultaneous two-eight patterns with all three variables
+in the basis. A single bipartite grid works for every matching,
+with many choices of a common third summand for each word.
+Allowing a common subtraction from the third summands also permits
+the initial grid to be prescribed entirely at level two or at
+level eight. The estimates use the fourth Fourier moments of the
+three sparse vertex sets.
+\end{abstract}
+\maketitle
+\section{Statement}
+Write $r(n)=\#\{(a,b)\in A^2:a+b=n\}$ for an asymptotic
+basis $A\subset\N$ of order two, with $r(n)\le9$ eventually.
+Fix $k\ge1$. A matching is a subset of $[k]\times[k]$ in
+which each index occurs at most once on each side. A grid is
+given by $2k$ distinct vertices $a_i,b_j\in A\cap[0,N)$ with
+all $s_{ij}=a_i+b_j$ distinct and less than $N$.
+
+\begin{theorem}\label{main}
+There exists $\gamma=\gamma(A,k)>0$ such that for all large $N$
+the following two conclusions hold.
+\begin{enumerate}
+\item There are at least $\gamma N^k$ grids having a common
+initial level $r(s_{ij})=u\in\{2,4,6,8\}$. For every matching
+$M$ and every $w:M\to\{2,8\}$, there are at least $\gamma\sqrt N$
+elements $c\in A\cap[0,N)$ satisfying
+\[
+  s_{ij}+c<N,\qquad r(s_{ij}+c)=w(i,j)\qquad ((i,j)\in M).
+\]
+The level $u$ may depend on $N$.
+\item For either prescribed $u=2$ or $u=8$ there is
+$c_0\in A\cap[0,N)$ and there are at least $\gamma N^k$ grids
+with $r(s_{ij})=u$ throughout and the same matching property
+with $c$ replaced in the display by $c-c_0$, requiring $c>c_0$.
+\end{enumerate}
+\end{theorem}
+
+For example take a Latin square of order $k$ with symbol map
+$L(i,j)$ and prescribe arbitrary values $w_{ij}\in\{2,8\}$.
+In part one the same vertices work for every prescription in
+\[
+ r(a_i+b_j+c_{L(i,j)})=w_{ij}\qquad(1\le i,j\le k).
+\]
+Indeed each symbol class is a matching. One may avoid the grid
+vertices and all earlier choices when choosing the $k$ distinct
+$c$'s, giving $\gg_{A,k}N^{3k/2}$ tuples with the prescribed
+levels. The third summand is common within each matching.
+No common third summand for the whole square is asserted.
+
+\section{Proof}
+Take a prime $4N<p<8N$ and the group $Z=\mathbb Z/p\mathbb Z$
+with normalized counting measure. Use Theorem 1.2 of \cite{patterns}
+as in \cite{grids}. There are sets $X_2,X_8$ of equal size
+at least $\alpha N$ in $[0,N)$ at the two indicated levels with
+\[
+ \|\widehat{\ind_{X_2}-\ind_{X_8}}\|_{\ell^4}=o(1).
+\]
+Here $\widehat f(t)=\E_{x\in Z} f(x)\ee^{-2\pi i tx/p}$ and sums
+over frequencies are unnormalized. The estimate follows from
+the third Gowers norm bound there by $U^2\le U^3$ and Parseval.
+
+Set $B=A\cap[0,N)$, $C=A\cap[0,\alpha N/8)$.
+Both have cardinality comparable to $\sqrt N$ by coverage and
+boundedness. Write $\mu_D=p\ind_D/|D|$ for $D=B,C$.
+For any $|v|\le1$,
+\[
+ \|\widehat{\mu_D v}\|_{\ell^4}^4
+ \le p|D|^{-4}\sum_j r_D(j)^2=O_A(1).
+\]
+This follows by expansion and the absence of wraparound.
+If $|U(a,b)|,|V(c)|\le1$ and $a,b,c$ are independent uniform
+vertices of $B,B,C$, respectively, then for $f=\ind_{X_2}-\ind_{X_8}$
+and any $t\in Z$,
+\begin{equation}\label{change}
+ \big|\E f(a+b+c-t)U(a,b)V(c)\big|=o(1).
+\end{equation}
+Indeed the density $P(s)$ of $a+b$ weighted by $U$ is bounded
+in modulus by $p r_B(s)/|B|^2=O_A(1)$.
+Use Fourier expansion and H\"older with exponents $4,2,4$ on
+$\widehat f,\widehat P,\widehat{\mu_C V}$.
+The estimate is uniform in the weights and $t$.
+
+\subsection*{Positive starting density}
+We will use an edge restriction $G\subset B^2$, a shift $t$ and
+an allowed set $C'\subset C$ such that
+\begin{equation}\label{dense}
+ \E_{a,b,c}\ind_G(a,b)\ind_{C'}(c)\ind_{X_2}(a+b+c-t)\ge d>0.
+\end{equation}
+All allowed edges have $a+b<N$ and the desired initial level.
+In part one use $t=0$ and $C'=C$. For each $c\in C$ the set
+$X_2-c$ contains at least $\alpha N/2$ nonnegative sums
+represented by $B^2$ by coverage. Removing odd counts costs
+$O_A(\sqrt N)$ sites since a double is required. The finitely
+many initial exceptions also cost $o(N)$. Choose the most
+frequent of the four even levels over all the remaining triples,
+and use the corresponding edges. This gives \eqref{dense}.
+
+In part two take $G=\{(a,b):a+b\in X_u\}$ and first replace
+$X_2$ in \eqref{dense} by $X_u$. For independent uniform
+$c,c_0\in C$ the mean number of $s\in X_u$ with
+$s+c-c_0\in X_u$ is at least $|X_u|^2/(2N)$.
+Indeed this is the sum of squares over $z$ of
+$\Pr_c(z-c\in X_u)$, supported on $[0,2N)$.
+Equal shifts cost at most $N/|C|=o(N)$, and the two strict
+orders give equal contributions by symmetry. Every such $s$
+has at least one pair in $G$. Fixing a suitable $t=c_0$ and
+$C'=\{c\in C:c>c_0\}$ therefore gives a positive bound.
+Equation \eqref{change} recovers \eqref{dense} if $u=8$.
+
+\subsection*{One grid for all matchings}
+Choose the $2k$ vertices independently and uniformly from $B$.
+Set $J=\prod_{ij}\ind_G(a_i,b_j)$ and for any perfect matching
+$M$ and word $w$ write
+\[
+ P_{M,w}=\E_{c\in C}\ind_{C'}(c)
+                \prod_{(i,j)\in M}\ind_{X_{w(i,j)}}(a_i+b_j+c-t).
+\]
+Consider also $P_*$ defined by the same formula with the full
+grid and all letters equal to two. By two applications of Jensen
+to the complete bipartite product for each $c$, then one over $c$,
+\[
+ \E JP_*\ge d^{k^2}.
+\]
+Indeed the edge function is the product in \eqref{dense} and
+repeating the indicator of $C'$ has no effect.
+
+Write $0$ for an all-two word. For each perfect matching
+\[
+ \E J(P_{M,w}-P_{M,0})^2=o(1).
+\]
+To prove this, expand with independent $c,c'$ in the two copies.
+Change one factor at $(i,j,c)$ at a time, fixing everything
+except $a_i,b_j,c$. The second copy and all edge restrictions
+are functions of $a_i,b_j$ with these variables free. All other
+first-copy edges depend only on $c$ by the matching property.
+Thus \eqref{change} applies, and the same argument interchanging
+copies proves the assertion by telescoping.
+
+A positive proportion of tuples have $J=1$ and
+$P_*\ge d^{k^2}/2$. There $P_{M,0}\ge P_*$, and outside an
+$o(1)$ fraction of tuples all matching word frequencies are
+at least $d^{k^2}/4$ by the squared estimates. There are only
+finitely many choices, and partial matchings extend to perfect
+ones. Duplicate vertices and equal sums in distinct cells cost
+$o(1)$ by fixing all but one vertex. All translated sites in
+these products are ordinary positive or zero integers below $N$
+when matched, since $0\le c-t<N$ on $C'$ and $s_{ij}<N$.
+This proves Theorem~\ref{main}.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{patterns} \emph{Prescribing additive representation counts
+on sums of two and three increments}, companion manuscript,
+\texttt{gowers\_patterns.tex}.
+\bibitem{grids} \emph{Prescribing representation counts on translated
+grids of sums from the basis itself}, companion manuscript,
+\texttt{summand\_grids.tex}.
+\end{thebibliography}
+\end{document}

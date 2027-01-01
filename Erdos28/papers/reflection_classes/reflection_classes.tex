@@ -1,0 +1,157 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\title[Mixed counts on selected classes]{A reflection inequality for mixed counts\\ on selected residue classes}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+For an asymptotic basis with at most eight ordered representations
+eventually, we give a lower bound for the frequency of one or two
+representations by $a+db$ on selected residue classes. The proof
+uses a reflection of difference quadruples and separates the
+constant and central parts of a Fourier integral. The bound
+excludes the residue law of a four-dilation example even if its
+second moments are allowed to increase without restriction.
+\end{abstract}
+\maketitle
+
+\section{A restricted moment}
+Let $A\subset\N$ be an asymptotic basis of order two with
+$r(n)=\#\{(a,b)\in A^2:a+b=n\}\le8$ eventually.
+Write $F_B(z)=\sum_{a\in B} z^a$ and $F=F_A$.
+Fix an integer $d\ge1$, a set $S$ of classes modulo $d$ and
+$A_j=A\cap(j+d\mathbb Z)$. Suppose
+\[
+ \sqrt t F(e^{-t})\to\sqrt U,\qquad
+ \sqrt t F_{A_j}(e^{-t})\to\sqrt U p_j\quad(j\in S).
+\]
+Only the selected classes need limits. Put $B_j=\sqrt d\,U p_j$,
+$s=U\sum_{j\in S}p_j$, $a=\sqrt d\,U\sum_{j\in S}p_j^2$.
+Write $q(n)=\#\{(x,y)\in A^2:x+dy=n\}$ and set
+\[
+ I=\{n:n\bmod d\in S,\quad 1\le q(n)\le2\}.
+\]
+\begin{theorem}\label{main}
+With $W=9U-16-U^2$ and $V=3s^2/U+4a/\sqrt d-a^2$,
+both quantities are nonnegative and
+\[
+ 2\sqrt d\,\liminf_{t\downarrow0}
+ t\sum_{n\in I}e^{-tn}\ \ge\ 2s-Ua-\sqrt{VW}.
+\]
+\end{theorem}
+
+\begin{proof}
+Use the circle with probability measure and write
+$\ee(x)=e^{2\pi i x}$. Set $z=e^{-t/2}\ee(x)$ and
+\[
+ H(x)=\sqrt t\sum_{j\in S}|F_{A_j}(z)|^2,\qquad
+ Y(x)=\sqrt{dt}|F(z^d)|^2 .
+\]
+Their integrals tend to $s/\sqrt U$ and $\sqrt U$ respectively.
+By Parseval and the disjoint output classes,
+\[
+ \int H Y=\sqrt d\,t\sum_{n\bmod d\in S} q(n)^2e^{-tn}.
+\]
+The same sum with $q$ instead of $q^2$ tends to $s$ by the
+two real Laplace transforms. On nonnegative integers
+$q^2\ge3q-2\ind_{\{1,2\}}(q)$.
+
+We bound the two squared norms. For $C\subset A$ let
+$E_C=t\int|F_C(z)|^4$. The cap gives
+$E_C\le 8t F_C(e^{-t})^2+O_A(t)$ by Parseval. For
+$B=\bigcup_{j\in S} A_j$ we have
+\begin{equation}\label{reflection}
+ 2\int H^2\le E_B+\sum_{j\in S} E_{A_j}.
+\end{equation}
+Indeed $E_B$ sums the weights $t e^{-t(u+v+w+y)/2}$
+over $u-v=w-y$ in $B$. The integral on the left before
+doubling counts the part with $u\equiv v\bmod d$ and hence
+$w\equiv y\bmod d$. Interchanging $v,w$ preserves the equation
+and weights. The intersection of the two parts requires all
+four entries in one class. This proves \eqref{reflection} and
+yields $\limsup\int H^2\le4s^2/U+4a/\sqrt d$.
+Also $\limsup\int Y^2\le10U-16$, since
+$r^2\le10r-16$ off a finite set and the doubled elements.
+The latter have vanishing normalized mass by
+$\sqrt t F(e^{-t})=O(1)$. In particular $2\le U\le8$.
+
+Remove the $d$ arcs $x=h/d+t v$, $|v|\le L$,
+$0\le h<d$, with $L$ fixed. Uniformly on these arcs,
+\[
+ \sqrt t(H(x),Y(x))\longrightarrow
+ \frac{(a,U)}{\sqrt d\,|1/2-2\pi\mathrm i v|}.
+\]
+Indeed for each of the assumed Laplace limits the same limit
+at $tz'$ is obtained with factor $(z')^{-1/2}$ when the
+prefactor remains $\sqrt t$. This holds first on the positive
+real line by rescaling and then locally uniformly in the right
+half-plane by normal families and the identity theorem. Absolute
+values are bounded there on compact sets by comparison at the
+minimum real part. Each class contributes a constant phase at
+the indicated center, which cancels on taking absolute squares.
+
+The first moments on the arcs vanish in the limit by the norm
+bounds. Their Gram matrix tends, as $t\downarrow0$ followed by
+$L\to\infty$, to the outer product of $(a,U)$ with itself since
+$\int_{\mathbb R}(1/4+4\pi^2 v^2)^{-1}dv=1$.
+On the complement subtract the means there and apply
+Cauchy--Schwarz. After the two limits the squared norms available
+are bounded above by $V,W$, proving nonnegativity and
+$\limsup\int HY\le s+aU+\sqrt{VW}$. Combining with the
+integer inequality proves Theorem~\ref{main}.
+\end{proof}
+
+\section{Two applications}
+If $B_j\le 1/5$ on $S$ and $s\sqrt d\ge5$, then
+\[
+ \liminf_{t\downarrow0}t\sum_{n\in I}e^{-tn}
+ \ge\frac{s}{100\sqrt d}.
+\]
+In fact $Ua\le s/5$, $W\le U$ by $(U-4)^2\ge0$, and
+$UV\le(3+4/25)s^2$. Now $\sqrt{3+4/25}<9/5-1/50$.
+
+For the example in \cite{four} take $d=81$, $U=5$ and let
+$S$ consist of the $61$ classes with $U p_j=796/22875$.
+The remaining $20$ proportions need not be specified here.
+We obtain
+\[
+ s=796/375,\quad a=633616/4765625,\quad W=4,\qquad
+ \liminf_{t\downarrow0}t\sum_{n\in I}e^{-tn}>1483/100000 .
+\]
+The verifier \texttt{verify\_reflection\_classes.py} checks that
+$2s-Ua-18(1483/100000)$ is positive with square above $VW$.
+At $t=6/N$ the normalized tail beyond or at $N$ is bounded
+by $e^{-6}+o(1)<1/400+o(1)$. Thus
+\[
+ \liminf_{N\to\infty}\frac{|I\cap[0,N)|}N>1/500.
+\]
+In particular the prescription $q(n)\equiv0\bmod3$ on those
+classes fails on a set of positive lower density. This conclusion
+allows arbitrary counts on exceptional sites. The joint moment
+test in \cite{joint} imposed a different constraint on the second
+moment at dilation three. Here the other dilations are unnecessary.
+
+The specified proportions and the choice of zero classes matter.
+A polynomial description modulo three on long intervals may change
+its zero classes between intervals. The argument does not identify
+a common set of zero classes for an arbitrary basis.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{four} \emph{A finite obstruction to removing the residue
+hypothesis by four mixed moment tests}, companion manuscript,
+\texttt{four\_dilations.tex}.
+\bibitem{joint} \emph{A joint moment inequality for dilations of
+an additive basis}, companion manuscript,
+\texttt{joint\_dilations.tex}.
+\end{thebibliography}
+\end{document}

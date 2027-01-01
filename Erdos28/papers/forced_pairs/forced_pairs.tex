@@ -1,0 +1,187 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\title[Forced pairs in degree six]{Forced representations in independent degree-six\\ witnesses for the ordered ceiling eight}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+We show that every independent Boolean law passing the degree-six
+localizing inequalities for the ordered ceiling eight has many
+representations of probability exactly one. Their endpoints carry
+at least $1/\sqrt{42}$ of the squared marginal mass in lower Abel
+ratio. We compare the squares of two power series, one for the
+inclusion probabilities and one for their squares. This strengthens
+the earlier concentration bound for the two scalar cubic tests.
+\end{abstract}
+\maketitle
+\section{Statement}
+Let $X_i$, $i\in\mathbb N_0$, be independent Boolean variables of
+means $p_i\in[0,1]$. For each $n$ write
+\[
+ Y_n=\sum_{\substack{i+j=n\\0\le i<j}}X_iX_j+
+          \ind_{2\mid n}X_{n/2}
+\]
+with the last term omitted at odd indices. An actual set has
+between one and eight ordered representations eventually precisely
+when $1\le Y_n\le4$ eventually. Suppose that for all sufficiently
+large $n$ and every real polynomial $f$ of degree at most two
+in finitely many bits we have
+\begin{equation}\label{loc}
+ \E[(Y_n-1)f^2]\ge0,\qquad \E[(4-Y_n)f^2]\ge0 .
+\end{equation}
+Write $\lambda_n=\E Y_n$,
+$B=\{i:p_i=1\}$, $P(x)=\sum_i p_i x^i$,
+$G(x)=\sum_i p_i^2x^i$ and $B(x)=\sum_{i\in B}x^i$.
+\begin{theorem}\label{main}
+Every sufficiently large $n$ with $\lambda_n<16/9$ has exactly
+one unordered representation in $B+B$, allowing the diagonal.
+Moreover
+\[
+ \liminf_{x\uparrow1}\frac{\sum_{\lambda_n<16/9}x^n}{G(x)^2}
+ \ge\frac1{84},\qquad
+ \liminf_{x\uparrow1}\frac{B(x)}{G(x)}\ge\frac1{\sqrt{42}} .
+\]
+In particular, $B(e^{-t})\gg t^{-1/4}$ as $t\downarrow0$.
+\end{theorem}
+The scalar cubic tests in \cite{tail} force $\limsup p_i\ge
+\sqrt{5/12}$ and $G(e^{-t})\gg t^{-1/4}$. The present result
+excludes even a law with all $p_i<1$ and upper limit one.
+It does not exclude a general dependent witness, or a deterministic
+basis, for which $p_i$ are already zero or one.
+
+\section{Local inequalities}
+Fix $n$ in the tail. Label the summands of $Y_n$ by $I_j$ and
+their means by $w_j$. These are independent Bernoulli variables
+since the pairs have disjoint endpoints. Use
+\[
+ \lambda=\sum w_j,\qquad h=\lambda-2,\qquad S=\sum w_j^2 .
+\]
+We have $1\le\lambda\le4$ by \eqref{loc}. Every affine function of
+the $I_j$ is a permissible $f$. If no $w_j=1$, take
+\[
+ f=1-\tfrac12\sum_j(I_j-w_j)/(1-w_j).
+\]
+Expanding by independence gives
+\[
+ 0\le\E[(Y_n-1)f^2]=
+ (\lambda-2)\left(\tfrac12+\tfrac14\sum_j w_j/(1-w_j)\right).
+\]
+Thus $\lambda<2$ forces a representation of probability one,
+necessarily unique among such representations. This proves the
+first assertion.
+
+We next show the uniform upper bound
+\begin{equation}\label{shape}
+ (h-S/4)^2\le S/4+(21/16)\ind_{\{\lambda<16/9\}}.
+\end{equation}
+For the upper constraint compress multiplication by $4-Y_n$ to
+the span of one and the standardized nondeterministic $I_j$.
+The entry at the constant is $4-\lambda$, the first off-diagonal
+entries are $-\sqrt{w_j(1-w_j)}$, and the remaining block is
+diagonal with entries $3-\lambda+2w_j$. Each diagonal entry in
+that block must be strictly positive because the matrix is
+positive semidefinite with nonzero corresponding off-diagonal.
+The Schur complement yields
+\begin{equation}\label{schur}
+ 4-\lambda\ge
+ \sum_{w_j>0}\frac{w_j(1-w_j)}{3-\lambda+2w_j},
+\end{equation}
+where terms of probability one contribute zero.
+
+For $2\le\lambda\le3$, Jensen's inequality with weights $w_j/\lambda$
+for the convex function $(1-w)/(3-\lambda+2w)$ on $w>0$
+bounds the right side of \eqref{schur} below by
+$\lambda(\lambda-S)/((3-\lambda)\lambda+2S)$.
+Consequently
+\[
+ S\ge\frac{(2+h)h(4-h)}{6-h}
+ \ge\frac{12h+4h^2}{9}
+ \ge\max(4h/3,16h^2/9).
+\]
+The second inequality reduces to $h^2(6-5h)\ge0$.
+In particular $S+2\sqrt S\ge4h$.
+For $\lambda>3$ each term of \eqref{schur} is at least
+$(1-w_j)/2$. If $m$ means are positive then $m\le8-\lambda<5$.
+Thus $S\ge\lambda^2/4$ and
+\[
+ S+2\sqrt S-4h\ge(\lambda-4)(\lambda-8)/4\ge0.
+\]
+In both ranges $S-2\sqrt S\le0$ since $S\le4$, proving
+\eqref{shape} for $\lambda\ge2$.
+
+For $16/9\le\lambda<2$ we know $1\le S\le\lambda$.
+The inequality $2-\lambda+S/4\le\sqrt S/2$ follows since
+$S/4-\sqrt S/2$ increases on $[1,\lambda]$ and
+$2-3\lambda/4\le\sqrt\lambda/2$ in this range.
+For $1\le\lambda<16/9$ use $2-\lambda+S/4\le5/4$
+and $S/4\ge1/4$. This proves \eqref{shape}.
+
+\section{Comparison on the circle}
+We recall the growth estimate needed to discard geometric errors.
+Taking $f=Y_n-4$ and $Y_n-1$ in the respective inequalities
+of \eqref{loc} gives the scalar cubic tests of \cite{tail}.
+Explicitly their expectations are
+\[
+ 4h+h^3-3hS+2S_3,\qquad
+ -4h-3h^2-h^3+3(1+h)S-2S_3,
+ \quad S_3=\sum_jw_j^3 .
+\]
+As $-1\le h\le2$ and $0\le S_3\le S$, using the first
+for $h<0$ and the second for $h>0$ yields $|h|\le9S/4$.
+
+Write $S_n$ for $S$ at $n$ and $J(z)=\sum p_i^4z^i$.
+The diagonal corrections give the identities
+\begin{align*}
+ \sum_n\lambda_n z^n&=P(z)^2/2+P(z^2)-G(z^2)/2,\\
+ \sum_n S_n z^n&=G(z)^2/2+G(z^2)-J(z^2)/2 .
+\end{align*}
+Evaluating the first at $-x$ for $0<x<1$ gives
+$P(x^2)/2\le O(1)+(9/4)(G(x)^2/2+G(x))$.
+Evaluating at $x^2$ and using $\lambda_n\ge1$ on the tail gives
+$(1-x^2)^{-1}-O(1)\le P(x^2)^2/2+P(x^2)$.
+Hence $G(x)\gg(1-x)^{-1/4}$.
+
+Set $z=\sqrt{x}\exp(2\pi i\theta)$ and take norms in circle
+probability measure. The reverse triangle inequality gives
+\[
+ \|P(z)^2-G(z)^2/4\|_1\ge G(x)-J(x)/4\ge3G(x)/4 .
+\]
+On the other hand twice the power series with coefficients
+$\lambda_n-2-S_n/4$ is
+\[
+ P(z)^2-G(z)^2/4-4/(1-z)
+                 +2P(z^2)-3G(z^2)/2+J(z^2)/4 .
+\]
+The geometric term costs $O(1+\log(1/(1-x)))$ in $L^1$ and
+the three diagonal terms cost $O(\sqrt{G(x)})$ by Parseval.
+All are $o(G(x))$. Cauchy--Schwarz, Parseval and \eqref{shape}
+now imply
+\begin{align*}
+ (9/16-o(1))G(x)^2
+ &\le4\sum_n(\lambda_n-2-S_n/4)^2 x^n\\
+ &\le G(x)^2/2+G(x)+(21/4)\sum_{\lambda_n<16/9}x^n+O(1).
+\end{align*}
+Moving $G(x)^2/2$ to the left gives the factor $1/84$.
+Finally the exceptional sum is bounded above by
+$(B(x)^2+B(x^2))/2+O(1)$ by the forced representation.
+Since $B(x^2)\le G(x)$, this proves Theorem~\ref{main}.
+
+The companion program \texttt{verify\_forced\_pairs.py} checks
+the algebra, endpoint bounds, and the local matrices on finite
+probability lists in exact arithmetic.
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{tail} \emph{A simultaneous degree-four obstruction for
+ceiling eight and a parity test in degree six}, companion manuscript,
+\texttt{Erdos28/papers/boolean\_tail/boolean\_tail.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,258 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Exceptional shifts]{Exceptional shifts for exact two-eight patterns\\ at sums of three basis elements}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+Suppose the ordered representation count of an asymptotic basis
+is eventually at most nine. For rank $R$ we bound the set of
+integer shifts for which most translates by a summand admit
+two-eight prediction matrices of this rank with small error.
+There are $O(R^4)$ exceptional shifts, of which at most $O(R^2)$
+can belong to the basis itself. We obtain exact two-eight patterns
+at sums of three summands outside boundedly many shifts for
+each fixed pattern size.
+\end{abstract}
+\maketitle
+\section{Statement}
+Let $A\subset\N$ be an asymptotic basis, $r(j)$ its ordered
+two-term representation count, $r(j)=0$ at negative integers.
+Assume $r\le9$ eventually. Put $B=A\cap[0,N)$ and
+\[
+ \ell(j,z)=\ind_{\{r(j)=2\}}z+\ind_{\{r(j)=8\}}(1-z).
+\]
+Call $a\in B$ good at shift $v$ and rank $R$ if for all
+real matrices $P\in[0,1]^{B\times B}$ of rank at most $R$,
+$\E_{b,c\in B}\ell(v+a+b+c,P_{bc})\ge\epsilon$.
+\begin{theorem}\label{main}
+There are $\epsilon,\delta,\lambda>0$ depending only on $A$
+such that the following holds for all large $N$ and every
+integer $R\ge1$. Call $|v|\le\delta N$ bad if fewer than
+$\epsilon |B|$ elements are good for it. Every nonempty
+set $V$ of bad shifts satisfies
+\[
+ \mathcal E(V):=\#\{(i,j,k,l)\in V^4:i+j=k+l\}
+ \ \ge\ \lambda |V|^4/R^4 .
+\]
+Hence there are $O_A(R^4)$ bad shifts in total and $O_A(R^2)$
+in any one translate of $A$.
+\end{theorem}
+Indeed $\mathcal E(V)\le|V|^3$, or at most $(\sup r)|V|^2$
+in a translate of the basis.
+\begin{corollary}\label{words}
+For some $C,\beta>0$ and all large $N$, take any positive integer
+$k$ with $\exp(Ck)\le N^{1/8}$. Outside at most $\exp(Ck)$
+integer shifts $v$ in $[-\delta N,\delta N]$, at least
+$\beta|B|$ elements $a\in B$ have the following property.
+There are distinct $b_1,\ldots,b_k\in B\setminus\{a\}$ such that
+each word $w\in\{2,8\}^k$ has at least $\sqrt N\exp(-Ck)$
+witnesses $c\in B\setminus\{a,b_1,\ldots,b_k\}$ with
+\[
+ r(v+a+b_i+c)=w_i\qquad(1\le i\le k).
+\]
+The count $r(a+b_i)$ can be held constant over the columns and
+$r(a+c)$ constant over all witnesses, possibly at different levels.
+\end{corollary}
+The exceptional set may vary with $N$ and may contain zero.
+For zero shift \cite{slices} gives a fixed high level in $\{6,8\}$.
+For fixed $k$, among any $\lfloor\exp(Ck)\rfloor+1$ distinct
+elements of $A$ at least one can serve as $v$ for infinitely
+many $N$, by the pigeonhole principle.
+
+\section{Weighted matrix estimate}
+On $Z=\mathbb Z/p\mathbb Z$, $p=8N$, use probability measure
+and normalized convolution. Put
+$\widehat f(\xi)=\E_x f(x)e^{-2\pi i x\xi/p}$. Write $\mu_b$
+for the probability density of $b$ and
+$D_b(d)=p\Pr(b'-b=d)$ for an independent copy $b'$.
+Then $\|D_b\|_2^2=\sum|\widehat\mu_b|^4$.
+\begin{lemma}\label{weighted}
+Let $n,b,c$ be independent with densities $\nu,\mu_b,\mu_c$.
+Let $P_n(b,c)$ be real matrices bounded by one in modulus
+of rank at most $R$. For real $f$ with $\|f\|_2\le1$,
+\[
+ |\E f(n+b+c)P_n(b,c)|
+ \le\sqrt R\,\|\nu\|_2^{1/2}\|D_b\|_2^{1/2}
+               \|D_c\|_2^{1/4}\|\widehat f\|_\infty^{1/4}.
+\]
+\end{lemma}
+\begin{proof}
+Use the factorization from \cite{grids},
+$P_n(b,c)=\langle u_{n,b},v_{n,c}\rangle$, with vector norms
+at most one and $\sqrt R$ respectively.
+
+For rank $r>0$ start with a factorization in dimension $r$ with
+row vectors $z_b$ spanning the space. Maximize
+$\det M$ for $M=\sum_b p_b z_b z_b^t$ over probability weights.
+The maximum is positive. Differentiating $\log\det$ toward
+the point mass at $b$ gives $z_b^t M^{-1}z_b\le r$.
+Use rows $M^{-1/2}z_b/\sqrt r$ and multiply the column vectors
+by $\sqrt r M^{1/2}$. The squared column norms are then
+$r\sum_b p_b P_n(b,c)^2\le r$. The zero matrix is immediate.
+
+Apply Cauchy--Schwarz over $(n,c)$ to remove the column vector
+and duplicate $b$. With $d=b'-b$, $t=n+b+c$, the square is at most
+\[
+ R\,\E_{d,t\ {\rm uniform}}D_b(d)\Delta_d f(t)
+                         \E_c Q_d(t-c),\qquad
+ \Delta_d f(t)=f(t)f(t+d),
+\]
+where
+\[
+ Q_d(x)=\E\left[\nu(x-b)
+ \langle u_{x-b,b},u_{x-b,b'}\rangle\mid b'-b=d\right].
+\]
+Set $Q_d=0$ on null events and unused matrices to zero.
+The triangle inequality gives $\|Q_d\|_2\le\|\nu\|_2$.
+Apply Parseval and Cauchy--Schwarz first in frequency and then
+in $d$. The fourth power of the original average is at most
+\[
+ R^2\|\nu\|_2^2\|D_b\|_2^2
+       \sum_\xi|\widehat\mu_c(\xi)|^2 B_\xi,\qquad
+ B_\xi=\E_{d\ {\rm uniform}}|\widehat{\Delta_d f}(\xi)|^2 .
+\]
+Expanding in $d$ gives
+$B_\xi=\sum_\zeta|\widehat f(\zeta)|^2|\widehat f(\xi-\zeta)|^2$.
+Hence $\sum B_\xi\le1$, $\max B_\xi\le\|\widehat f\|_\infty^2$.
+Cauchy--Schwarz in $\xi$ finishes.
+\end{proof}
+
+\section{Normalization}
+Write $\mu$ for the density of a uniform element of $B$, and
+$\sigma$ for that of a uniform element of $V$ with
+$\delta<1/8$. Set $\nu=\mu*\sigma$, $\rho=\mu*\mu*\nu$.
+We have
+\[
+ |B|\asymp_A\sqrt N,\quad
+ \|\mu*\mu\|_\infty+\sum|\widehat\mu|^4\ll_A1,\quad
+ \|\nu\|_2\ll_A(p\mathcal E(V)/|V|^4)^{1/4}.
+\]
+The first two follow by coverage, bounded counts and Parseval.
+For the third apply Cauchy--Schwarz to the squared Fourier norm,
+using $\sum|\widehat\sigma|^4=p\mathcal E(V)/|V|^4$.
+
+Suppose all shifts in $V$ are bad. For $n=a+v$ choose $P_n$
+minimizing the loss at $n+b+c$ among the indicated matrices.
+These choices exist by compactness and depend only on $n$.
+The mean loss for independent uniform $a,b,c\in B$, $v\in V$
+is at most $2\epsilon$. Set
+\[
+ L(j)=p\,\E_{n,b,c}\ind_{\{n+b+c=j\}}P_n(b,c).
+\]
+Then $0\le L\le\rho\ll_A1$. For real $f$ with $\|f\|_2\le1$
+and $\|\widehat f\|_\infty\le3/\sqrt p$, Lemma~\ref{weighted}
+gives
+\begin{equation}\label{dual}
+ |\E_j f(j)L(j)|\ll_A\sqrt R(\mathcal E(V)/|V|^4)^{1/8}.
+\end{equation}
+
+Take $\zeta\in(0,1/8)$ fixed and $\delta\le\zeta/4$.
+For $\zeta N\le j<N$ we have $\rho(j)\ge c_\zeta>0$ uniformly.
+Indeed for each $v$ count $a$ in $[2\delta N,\zeta N/2]$
+and represent $j-v-a$ inside $B^2$. Take $\delta$ sufficiently
+small depending on $\zeta,A$ so the count of such $a$ is
+$\gg_{A,\zeta}\sqrt N$, by the upper and lower square root bounds.
+The remaining sum is sufficiently large and less than $N$.
+No negative or large sum aliases into this prefix modulo $p$.
+
+Put $W=\ind_{[\zeta N,N)}/\rho$ with zero extension and let
+$B_j=W(j)L(j)$ on the prefix. The prefix loss of this $[0,1]$
+prediction is at most
+\begin{equation}\label{loss}
+ \zeta+1/N+2p\epsilon/(Nc_\zeta).
+\end{equation}
+This follows by averaging the affine loss at each sum and using
+the lower density bound.
+
+For every $\tau>0$ there is a real Fourier polynomial $W_0$
+with $\|W-W_0\|_2\le\tau$ and $\sum|\widehat W_0|\le C_{A,\zeta,\tau}$.
+Indeed $\sum|\widehat\rho|^{4/3}\ll_A1$ since
+$|\widehat\sigma|\le1$. The interval indicator also has bounded
+Fourier $4/3$ sum by the geometric series estimate. For either
+function keeping the $m$ largest modes costs $O_A(m^{-1/4})$
+in $L^2$. Approximate $1/x$ on $[c_\zeta,\sup\rho]$ by a fixed
+polynomial, using the uniform upper bound for the right endpoint.
+To multiply a bounded function $D$ from this pair into an
+existing Fourier approximation $P$, first bound the previous
+error times $\|D\|_\infty$, then replace $D$ in $DP$ by its
+truncation at cost $O_A(m^{-1/4}\|P\|_\infty)$.
+Taking sufficiently many terms in each of finitely many steps
+proves the assertion, since the sup norm is bounded by the
+coefficient sum norm, which grows by at most a fixed factor
+at each step. Take real parts if necessary.
+
+To test the continuous Fourier cost, choose a complex $\phi$ of
+modulus at most one whose product with $\sum_{j<N}B_j e^{2\pi i jx}$
+equals the absolute value. With Fej\'er kernels $K_m$ of coefficients
+$(1-|j|/m)_+$ put $U=2K_{2N}-K_N$. On least absolute
+representatives set
+\[
+ f(j)=\sqrt p\,\widehat U(j)\operatorname{Re}
+                    \int_0^1\phi(x)e^{2\pi i jx}\,dx .
+\]
+Then $\|f\|_2\le1$ by Parseval and
+$\|\widehat f\|_\infty\le3/\sqrt p$ by convolution with $U$
+and conjugate reflection, since $\|U\|_1\le3$. As $\widehat U=1$
+on the prefix, the normalized continuous cost is
+\[
+ \frac1{\sqrt N}\int_0^1\left|\sum_{j<N} B_j e^{2\pi i jx}\right|dx
+ =\sqrt{p/N}\,\E_j f(j)W(j)L(j)
+ \ll_A \tau+C_{A,\zeta,\tau}\sqrt R(\mathcal E(V)/|V|^4)^{1/8}.
+\]
+The error uses Cauchy--Schwarz and boundedness of $L$.
+For the remaining term apply \eqref{dual} to real and imaginary
+parts of each modulation of $f$ by a character. Both norm
+bounds are preserved.
+
+Lemma 2.1 of \cite{prediction} bounds the sum of this cost and
+\eqref{loss} below by a fixed positive constant. Choose $\zeta$
+small, then $\delta$ as above, then $\epsilon,\tau$ small.
+For all sufficiently large $N$ this forces the claimed lower
+bound for $\mathcal E(V)$, proving Theorem~\ref{main}.
+
+\section{Patterns}
+For a good $a$ partition rows $c$ by $r(a+c)$ and columns $b$
+by $r(a+b)$. There are at most $J=1+\sup r$ classes on each
+side. One rectangle has minimum total loss at least
+$\epsilon|B|^2/J^2$ at rank $\lfloor R/J^2\rfloor$,
+since otherwise one could assemble a better predictor by zero
+extension and summation. Both sides have size at least
+$\beta|B|$ with $\beta=\epsilon/J^2$. Apply the deletion
+argument in Section 4 of \cite{prediction} with
+$m=\lceil8k/\beta\rceil$. It gives a proportion at least
+$\beta/(4\binom{m+1}k)$ of column $k$-sets with every word
+at row frequency at least $\beta/(8\cdot3^{m+1})$, since the
+alternative gives loss below $\beta$ with rank at most $3^m$.
+Use $R=J^2 3^m$. The exceptional bound $O_A(R^4)$ and both
+reciprocals of the frequency bounds grow at most exponentially
+in $k$. Choose $C$ large enough to cover all three, allowing
+also for the factor $|B|/\sqrt N$ and the rectangle proportion.
+The size hypothesis leaves room to avoid the column $a$ and
+to delete the $k+1$ forbidden rows. This proves
+Corollary~\ref{words}.
+
+\begin{thebibliography}{3}
+\raggedright
+\bibitem{prediction} \emph{Prediction of representation levels and
+logarithmically many prescribed offsets}, companion manuscript,
+\texttt{translate\_prediction.tex}.
+\bibitem{grids} \emph{Prescribing representation counts on translated
+grids of sums from the basis itself}, companion manuscript,
+\texttt{summand\_grids.tex}.
+\bibitem{slices} \emph{Representation levels at sums of three elements
+of an asymptotic basis}, companion manuscript,
+\texttt{summand\_slices.tex}.
+\end{thebibliography}
+\end{document}

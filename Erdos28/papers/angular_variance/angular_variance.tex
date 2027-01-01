@@ -1,0 +1,254 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\title[An angular variance bound]{An angular variance bound from all fixed differences\\ in the additive basis problem}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+Retaining all fixed differences in a positive kernel identity
+gives a measure inequality for joint logarithmic limits of the
+second and fourth powers of the generating function. Its constant
+is $1.093697618$. For a basis at the ordered ceiling nine, the
+absolutely continuous spectrum of the representation function
+must occupy more than $54.68$ percent of the circle. The inequality
+also gives a variance bound for every fixed nonnegative moving
+average and a stronger dependence test in an iterated limit.
+\end{abstract}
+\maketitle
+\section{Joint logarithmic limits}
+Write $\ee(x)=e^{2\pi\mathrm i x}$ and use probability Haar
+measure on $\mathbb T=\mathbb R/\mathbb Z$. For $A\subset\N$
+write $F(z)=\sum_{a\in A}z^a$ and let $r$ be its ordered
+two-sum representation function. Assume $r$ is bounded.
+Take $L,R\to\infty$ with $J=\log(R/L)\to\infty$ and let
+$\E$ denote the mean against $dt/t$ on $[1/R,1/L]$. Put
+\[
+ z=e^{-t/2}\ee(x),\quad G_t=\sqrt t\,|F(z)|^2,\quad
+ u_t=tF(e^{-t})^2,\qquad c=1093697618/10^9.
+\]
+Along a joint subsequence define the weak limits
+\[
+ \sigma=\lim(\E G_t)\,dx,\qquad
+ \nu=\lim(\E G_t^2)\,dx,\qquad
+ U=\lim\E u_t,\quad V=\lim\E(u_t-U)^2 .
+\]
+These limits exist after extraction by boundedness of $r$ and
+Parseval. Ordinary Cauchy--Schwarz gives $\sigma=s\,dx$ for
+a nonnegative $s\in L^2$. All Fourier coefficients of $s$
+are nonnegative by expansion of $G_t$.
+
+\begin{theorem}\label{main}
+For any such limit we have
+\[
+ \boxed{\nu\ \ge\ c\,s^2\,dx+(U^2+V)\delta_0 .}
+\]
+\end{theorem}
+The earlier absolute-continuity argument \cite{ac} has coefficient
+one and applies even to single-scale limits. The gain here uses
+long logarithmic intervals. We use the degree-eighteen rational
+matrices from \cite{wv}, without a derivative penalty.
+
+\section{Keeping the nonzero differences}
+For a bounded sequence $b_n$, direct integration shows
+\[
+ \E\,t\sum_{n\ge0}b_n e^{-tn}
+ =\frac1J\sum_{L\le n\le R}\frac{b_n}{n}+o(1).
+\]
+Indeed before division by $J$ the weight at $n>0$ is
+$(e^{-n/R}-e^{-n/L})/n$ and the total absolute error is $O(1)$.
+For a sequence with bounded absolute mass on each multiplicative
+interval $[Y,2Y)$ after weighting by $n^{-1/2}$, the analogous
+formula for $\sqrt t$ has weight $\sqrt{\pi/n}$. This follows
+by setting $v=tn$ and moving the log interval past
+$v^{1/2}e^{-v}dv/v$ at an endpoint cost $O(1+|\log v|)$.
+We may ignore any fixed finite number of initial coefficients.
+
+Fix an analytic polynomial $K$ with zero constant term and set
+$KF=\sum g_n z^n$. Both $g$ and the convolution of $|g|$ with
+itself are bounded, and the support has $O_K(\sqrt Y)$ points
+below $Y$ by counting pairs. In particular
+\begin{align}
+ \int |K|^4\,d\nu
+ &=\lim\frac1J\sum_{L\le n\le R}\frac{|(g*g)_n|^2}{n},\label{energy}\\
+ \widehat{|K|^2s}(h)
+ &=\lim \frac{\sqrt\pi}J\sum_{L\le a\le R}
+       \frac{g_{a+h}\overline{g_a}}{\sqrt a}\quad(h\ge0).\label{fixed}
+\end{align}
+Here $K$ on the circle is evaluated at $\ee(x)$. Replacing it
+by $K(z)$ costs $o(1)$ by uniform convergence. The extra factor
+$e^{-th/2}$ in the second identity tends uniformly to one.
+
+Truncate $g$ to the interval $[L,R]$, calling the result $b$.
+In \eqref{energy} we can use $b$ and sum over all $n\ge1$.
+The part at $R<n\le2R$ costs $O_K(1)$ before normalization.
+At $L\le n\le R$, removed pairs with a summand below $L$
+cost $O_K(1)$ on $[L,2L]$ by boundedness. Above $2L$ they
+cost $O_K(\sqrt L\sum_{a\ge L}|g_a|/a)=O_K(1)$ by dyadic
+summation. The same truncation in \eqref{fixed} costs $o(1)$
+for each fixed $h$.
+
+We recall the kernel properties used here. The verified polynomial
+$P(x,y)$ is even in both variables and satisfies
+\[
+ 1=\tfrac12(P(x,y)+P(y,x))+v(x+y)^t M v(x-y),
+ \qquad v(w)=(1,w^2,w^4,w^6,w^8)^t,\quad M\succeq0 .
+\]
+For $u,v'>0$ the kernel
+\[
+ \frac{1}{u+v'}P\left(\frac{u-v'}{u+v'},\frac{2}{u+v'}\right)
+\]
+is positive semidefinite. In the notation of \cite{wv} it is
+the integral
+\[
+ \int_0^\infty e^{-\tau(u+v')}\sum_{e=0}^1\tau^e
+ \Phi_e(\tau,u)^t M_e\Phi_e(\tau,v')\,d\tau .
+\]
+Here $\Phi_e$ has coordinates
+$(2\tau)^{p-q}L_q^{(2(p-q)+e)}(2\tau u)$ for
+$0\le q\le p\le9-e$, with $L$ the generalized Laguerre polynomial.
+The matrices $M_e$ are positive definite. The exact identities
+are checked by the companion program. Finally,
+\[
+ c_0=\frac1\pi\int_{-1}^1 \frac{P(x,0)}{\sqrt{1-x^2}}\,dx>c .
+\]
+
+Expand the energy of $b$ over $a+b'=i+j=n$, with coefficient
+$b_a b_{b'}\overline{b_i b_j}/n$. Put $x=(a-j)/n$,
+$y=(a-i)/n$. The $M$ term is nonnegative on each sum $n$,
+and interchanging $i,j$ identifies the two other terms.
+Thus the energy dominates the sum over signed differences
+$h=a-i=j-b'$ of the forms, for $h\ge0$,
+\[
+ \sum_{i,j'\ge1}
+ \frac{b_{i+h}\overline{b_i}\,\overline{b_{j'+h}} b_{j'}}
+      {i+j'+h}
+ P\left(\frac{i-j'}{i+j'+h},\frac{h}{i+j'+h}\right).
+\]
+The negative differences duplicate the positive ones.
+Each form for $h>0$ is nonnegative by using
+$u=1+2i/h$, $v'=1+2j'/h$ in the kernel above.
+The form at zero follows by continuity in the kernel parameter
+$h\downarrow0$. We retain any finite list $|h|\le B$.
+For fixed $h$ replacing $h$ in the denominator and the arguments
+of $P$ by zero costs $O_{K,h}(J/L)$ or less: the relative
+scale of the perturbation is $O_h(1/L)$ and the sum of
+absolute products with weight $1/(i+j')$ is $O_K(J+1)$
+by counting support points in dyadic intervals. The coefficients
+$b_{i+h}\overline{b_i}$ are left unchanged.
+
+The resulting form is the energy of the complex measure
+$\xi_h=\sum_i i^{-1/2}b_{i+h}\overline{b_i}\delta_{\log i}$
+under the translation invariant positive kernel
+\[
+ k(w)=\frac{P(\tanh(w/2),0)}{2\cosh(w/2)} .
+\]
+Positivity follows by taking the same continuous limit for
+arbitrary positive real $i,j'$ and conjugating by the square
+roots of those arguments. Substitution gives
+$\int_{\mathbb R}k=\pi c_0$. Test the energy against Lebesgue
+measure on $[\log L,\log R]$ in the kernel Cauchy--Schwarz
+inequality. That measure has energy $\pi c_0J+O(1)$, and the
+cross term is $\pi c_0\xi_h(\mathbb R)+O_K(1)$, by exponential
+decay of $k$ and bounded absolute mass of $\xi_h$ on unit
+intervals. Thus after division by $J$ the lower limit of the
+form is at least $c_0|\widehat{|K|^2s}(h)|^2$ by \eqref{fixed}.
+Sending $B\to\infty$ and using Parseval proves
+$\int|K|^4d\nu\ge c_0\int |K|^4 s^2dx$.
+
+Every continuous nonnegative test is a uniform limit of $|K|^4$:
+approximate its fourth root by trigonometric polynomials and shift
+the frequencies into positive integers. This proves the density
+part of Theorem~\ref{main}. To see the atom, test $\sqrt t F(z)^2$
+against $\sqrt t/(1-z)$. Their inner product is $u_t$, the latter
+squared norm tends to one, and its squared norm outside each
+fixed neighborhood of zero tends to zero. By Cauchy--Schwarz
+each closed arc centered at zero of positive length carries
+limiting mass at least $\lim\E u_t^2=U^2+V$. Shrinking these
+arcs proves the theorem.
+
+\section{Consequences for a basis}
+Suppose now that $A$ is an asymptotic basis with $r\le9$ eventually.
+Only doubled elements have odd counts and they have negligible
+weight. Thus $2-o(1)\le u_t\le8+o(1)$,
+$\nu(\mathbb T)\le10U-16$, and
+\[
+ (\textstyle\int s)^2=(\lim\E\sqrt{u_t})^2\ge U-V/8
+\]
+because the square root is asymptotically $1/\sqrt8$-Lipschitz
+on this range. Consequently the set where the density of the
+absolutely continuous part of $\nu$ is positive has measure at least
+\[
+ \frac{c(U-V/8)}{10U-16-U^2-V}\ \ge\ c/2=0.546848809.
+\]
+Indeed $10U-16-U^2=2U-(U-4)^2$.
+
+For fixed nonnegative weights $w_i$ of finite support on $\N$,
+let $W(\zeta)=\sum_i w_i\zeta^i$, $a=\sum_i w_i$,
+$b=\sum_i w_i^2$. For real $\lambda$,
+\begin{equation}\label{window}
+ \lim\frac1J\sum_{L\le n\le R}
+ \frac{(\sum_i w_i r(n-i)-\lambda)^2}{n}
+ \ge(aU-\lambda)^2+cUb+(a^2-cb/8)V .
+\end{equation}
+In fact the left side equals
+$\int|W|^2d\nu-2a\lambda U+\lambda^2$ by the same Abel integration
+as in \eqref{energy}, here applied to the coefficients of $WF^2$. Now
+$\int |W|^2s\ge b\int s$ by nonnegative Fourier coefficients.
+Cauchy--Schwarz then gives
+$\int |W|^2s^2\ge b(\int s)^2$. Use Theorem~\ref{main}
+to conclude. The last coefficient in \eqref{window} is
+nonnegative since $a^2\ge b$.
+
+\begin{corollary}
+For $r\le8$ eventually, let $D_i(n)$ be the factorial
+discrepancies of \cite{mid} for $n,n-d,\ldots,n-(H-1)d$
+with integer $d\ge1$. For incomplete windows put $D_i=0$.
+Then
+\[
+ \liminf_{H\to\infty}\ \inf_{d\ge1}\ 
+ \liminf_{\substack{L\to\infty\\R/L\to\infty}}
+ \frac H J \sum_{L\le n\le R}\frac{D_2(n)^2+D_3(n)^2}{n}
+ \ \ge\ \frac{225c}{416}>0.59 .
+\]
+\end{corollary}
+\begin{proof}
+In the inner limit $H,d$ are fixed. Take a joint subsequence
+and apply \eqref{window} with uniform weights on the shifts
+and $\lambda=4$. The moving mean of $Y$ differs from half the
+moving mean of $r$ only on translates of doubled elements, whose
+harmonic weight is negligible. The limiting mean square of
+$h=\E_{\mathcal P}Y-2$ is at least
+$((U-4)^2+cU/H)/4\ge c/H-c^2/(16H^2)$.
+Theorem 1.1 of \cite{mid} gives $S_2\le56/H$.
+Use the triangle inequality on
+$(15/4)|h|\le\sqrt{26}\sqrt{D_2^2+D_3^2}+12S_2$
+and send $H\to\infty$. All errors after the inner limit
+are independent of the step.
+\end{proof}
+
+The argument concerns joint scale averages. It does not assert
+the improved constant for every single Abel scale or for a
+step varying inside the inner limit.
+\begin{thebibliography}{3}
+\raggedright
+\bibitem{ac} \emph{All-order spectral absolute continuity,
+unconditional higher-order difference bounds, and linear recurrence
+obstructions for additive bases}, companion manuscript.
+\bibitem{wv} \emph{Weighted variance, large representation counts
+and a criterion for sixteen representations}, Section 3, with
+degree-eighteen data from
+\texttt{verify\_weighted\_variance\_d18.py}.
+\bibitem{mid} \emph{Midpoints and separated distance intervals
+in the representation function of a basis}, companion manuscript,
+\texttt{midpoint\_distances.tex}.
+\end{thebibliography}
+\end{document}

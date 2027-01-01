@@ -1,0 +1,191 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\title[Joint mixed moments]{A joint moment inequality for dilations\\ of an additive basis}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+The normalized mixed second moments for powers of a common dilation
+satisfy a matrix inequality after subtraction of both a constant
+and a matrix calculated from residue frequencies. For a previous
+four-dilation example, we prove that the moment at dilation three
+must exceed its prescribed value by at least $395/1000$, even
+when the other three mixed moments are allowed to increase. The
+test uses only the prescribed residue proportions and makes no
+equidistribution assumption on finer progressions.
+\end{abstract}
+\maketitle
+\section{A simultaneous inequality}
+Let $A\subset\N$ have bounded ordered representation counts.
+For $d\ge1$ write
+\[
+ F(z)=\sum_{a\in A}z^a,\qquad
+ q_d(n)=\#\{(a,b)\in A^2:a+db=n\}.
+\]
+Assume, for some fixed modulus $D$, that
+\begin{equation}\label{reg}
+ \sqrt{t}\sum_{a\in A,\ a\equiv s\bmod D}e^{-ta}
+   \longrightarrow\sqrt U\,p_s,\qquad
+ U>0,\quad p_s\ge0,\quad\sum_{s\bmod D}p_s=1 .
+\end{equation}
+Fix $b\ge2$ an integer, $d_i=b^i$ for $0\le i\le m$.
+Let $\E$ denote normalized integration with $dt/t$ over intervals
+$[\alpha,\beta]$ with $\beta\to0$, $\beta/\alpha\to\infty$.
+Along any sequence where the limits exist put
+\[
+ C_i=\lim\E\sqrt{d_i}\,t\sum_{n\ge0} q_{d_i}(n)^2 e^{-tn}.
+\]
+These quantities are bounded by Cauchy--Schwarz and the bound on $q_1$.
+Put $\ee(x)=e^{2\pi i x}$,
+$\phi(h)=\sum_s p_s\ee(hs/D)$, and define
+\[
+ M_{ij}=\frac{U^2}{\sqrt{d_i d_j}}
+            \sum_{h\bmod D}|\phi(d_i h)|^2|\phi(d_j h)|^2 .
+\]
+\begin{theorem}\label{joint}
+The real symmetric matrix with entries
+\[
+ C_{|i-j|}-M_{ij}-U,\qquad 0\le i,j\le m ,
+\]
+is positive semidefinite. Only the listed $D$ centers enter $M$.
+\end{theorem}
+
+\begin{proof}
+On the circle with probability measure set
+\[
+ Z_i(t,x)=\sqrt{d_i t}\,|F(e^{-d_i t/2}\ee(d_i x))|^2.
+\]
+The mean tends to $\sqrt U$ by \eqref{reg}. The squared norms
+are uniformly bounded by Parseval applied to $F^2$.
+For $i\le j$, the substitution $y=d_i x$ on the circle gives
+\[
+ \int Z_i Z_j=\sqrt{d_{j-i}}\,(d_i t)
+       \sum_n q_{d_{j-i}}(n)^2 e^{-d_i t n}.
+\]
+The log average is unchanged up to $o(1)$ by replacing $t$ by
+$d_i t$, since the integrand is bounded. Hence the full Gram matrix
+has limit $(C_{|i-j|})$.
+
+For $L>0$ fixed take disjoint arcs $x=h/D+tu$, $|u|\le L$.
+Uniformly on these arcs,
+\[
+ \sqrt t\, Z_i(t,h/D+tu)
+ \longrightarrow
+ \frac{U|\phi(d_i h)|^2}
+      {\sqrt{d_i}\,|1/2-2\pi i_{\rm c} u|},
+\]
+where $i_{\rm c}=\sqrt{-1}$. Indeed the analytic Laplace transforms
+$\sqrt t\sum_{a\equiv s}e^{-taz}$ over $A$ converge to
+$\sqrt U p_s z^{-1/2}$ for positive real $z$ by rescaling.
+Local boundedness in the right half-plane follows by comparison
+with the transform at $\operatorname{Re}z$. The identity theorem
+and normal compactness give locally uniform convergence there.
+Taking $z=d_i(1/2-2\pi i_{\rm c}u)$ gives the displayed limit.
+The combined Gram contribution of the arcs thus tends to $M$
+times $\int_{-L}^L(1/4+4\pi^2u^2)^{-1}\,du$, whose scalar factor
+tends to one as $L\to\infty$. For fixed $L$ their contribution
+to the first moments vanishes by Cauchy--Schwarz.
+Apply Cauchy--Schwarz to each real linear combination of the
+$Z_i$ on the complement, take scale limits, then let $L$ increase.
+This subtracts the additional matrix with all entries $U$.
+\end{proof}
+
+\section{Testing the four-dilation data}
+Take $U=5$, $b=3$, $D=81$, $m=4$. We recall the data from
+\cite{four}. For $d=3,9,27$ and $0\le j<d$ let $c_{d,j}$ be
+the least residue modulo three of
+$2^{(d+1)/2}\binom{j+(d-1)/2}{(d-1)/2}$.
+Put $\sigma_1=\sigma_9=\sigma_{10}=1$, $\sigma_4=2$ and all
+other $\sigma_j=0$. For $0\le j<81$, with $a=j\bmod27$, take
+\[
+ c_{81,j}=2c_{27,a}(1+\lfloor j/27\rfloor+\sigma_a)\pmod3
+ \quad\text{in least residues}.
+\]
+The proportions $p_s=P_s/5$ are specified by
+\[
+ P_s=\begin{cases}
+ c_{81,s}/9&c_{81,s}>0,\\
+ 79/1500&c_{81,s}=0,\ c_{27,s\bmod27}=2,\\
+ 796/22875&\text{otherwise}.
+ \end{cases}
+\]
+For each $i\ge1$, $d=d_i$, $0\le j<d$, write
+\[
+ B_{d,j}=\sqrt d\sum_{s\equiv j\bmod d}P_s,\qquad
+ l_{d,j}=c_{d,j}+3\left\lfloor(B_{d,j}-c_{d,j})/3\right\rfloor.
+\]
+Define $C_0^*=34$ and
+\[
+ C_i^*=\frac1{\sqrt d}\sum_{j<d}
+       \left((2l_{d,j}+3)B_{d,j}-l_{d,j}(l_{d,j}+3)\right).
+\]
+These are the normalized second moments of the individual
+two-point laws in \cite{four}.
+
+\begin{corollary}\label{example}
+Suppose \eqref{reg} holds with these proportions, $A$ is an
+asymptotic basis, and $q_1\le8$ eventually.
+If $C_i\ge C_i^*$ for $i=2,3,4$, then
+\[
+ C_1>C_1^*+395/1000>19493/1000 .
+\]
+In particular the four proposed second moments are not jointly
+realizable. The lower bounds for $i=2,3,4$ hold, for example, if
+$q_{d_i}(n)\equiv c_{d_i,n\bmod d_i}\pmod3$ except on sets
+of natural density zero.
+\end{corollary}
+\begin{proof}
+Since $q_1(n)$ is odd only at doubled elements, the inequality
+$q_1^2\le10q_1-16$ outside a set of density zero gives
+$C_0\le10U-16=34$. Indeed counting pairs gives $A(X)=O(\sqrt X)$.
+For the sufficient condition, \eqref{reg} gives
+$d\,t\sum_{n\equiv j\bmod d}q_d(n)e^{-tn}\to B_{d,j}$
+by multiplying the two real Laplace transforms. On each allowed
+class $(q_d-l_{d,j})(q_d-l_{d,j}-3)\ge0$. On all other sites
+the product is bounded below by $-2$, so the exceptions cost $o(1)$
+even without a pointwise bound for the mixed counts.
+
+Apply Theorem~\ref{joint} to $v=(34,32,5,-24,-30)^t$.
+The coefficients of $C_0,\ldots,C_4$ in the quadratic form are
+\[
+ (a_0,a_1,a_2,a_3,a_4)=(3681,3696,-1496,-3552,-2040).
+\]
+The companion verifier establishes
+\[
+ v^t M v+U\left(\sum_i v_i\right)^2-\sum_{i=0}^4 a_i C_i^*
+          >3696\cdot395/1000 .
+\]
+The signs of the coefficients now prove the claim.
+
+For the exact computation let $w_i$ be the pushforward of $p$
+by multiplication by $d_i$ modulo $D$, and let
+$A_i(h)=\sum_j w_i(j)w_i(j-h)$ on the cyclic group.
+Orthogonality replaces the sum over frequencies in $M_{ij}$ by
+$D\sum_h A_i(h)A_j(h)$. The rest is rational arithmetic with
+outward bounds for $\sqrt3$. The program
+\texttt{verify\_joint\_dilations.py} checks all floor operations
+before using the linear formulas for $C_i^*$.
+\end{proof}
+
+The conclusion concerns second moments. Convergence of frequencies
+of individual values need not imply convergence of second moments
+if a vanishing fraction of sites carries large mixed counts.
+The inequality leaves room for a larger second moment at dilation
+three, so this does not exclude the ceiling in general.
+
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{four} \emph{A finite obstruction to removing the residue
+hypothesis by four mixed moment tests}, companion manuscript,
+\texttt{Erdos28/papers/four\_dilations/four\_dilations.tex}.
+\end{thebibliography}
+\end{document}

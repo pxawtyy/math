@@ -1,0 +1,179 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\odd}{\mathrm{odd}}
+\title[Mixed dilations at three and nine]{Mixed dilations at three and nine\\ with a variable diagonal error}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+For a thin set of integers we bound the number of failures of two
+local congruences for mixed dilations. The second uses a cancellation
+specific to the doubled set. It applies even when the doubled set
+itself has order $\sqrt N$ and lies entirely in one nonzero defect
+class modulo three. For a basis with eventually at most nine ordered
+representations, failures at a positive density of sites imply a
+trade-off between middle counts and variation at doubled elements.
+\end{abstract}
+\maketitle
+
+\section{A finite-difference test}
+Let $A\subset\N$, $r(n)=\#\{(a,b)\in A^2:a+b=n\}$,
+$q_d(n)=\#\{(a,b)\in A^2:a+db=n\}$, and
+$\nabla_h q(n)=q(n)-q(n-h)$ with zero extension to negative indices.
+For $c\in\F$ define the discrepancy
+\[
+ l_c=\#\{0\le n<N:r(n)\not\equiv2+c\ind_{\{n\in 2\cdot A\}}\pmod3\},
+ \qquad 2\cdot A=\{2a:a\in A\}.
+\]
+Here $\ind$ denotes the indicator. Write $o$ for the odd part of
+this count (independent of $c$), and $a_N=1+|A\cap[0,N)|$.
+\begin{theorem}\label{test}
+For every $A,N,c$, writing $l=l_c$, one has
+\begin{align}
+ \#\{n<N\text{ odd}:\nabla_2 q_3(n)\not\equiv2\pmod3\}
+ &\ll (1+o)(a_N+l),\label{three}\\
+ \#\{n<N\text{ odd}:\nabla_4^4 q_9(n)\not\equiv2\pmod3\}
+ &\ll (1+o)(1+l)(a_N+l).\label{nine}
+\end{align}
+The constants are absolute.
+\end{theorem}
+The phase in \eqref{nine} is the fourth difference at step four,
+not a comparison of two sites at distance sixteen. In characteristic
+three the left test function is
+$q_9(n)-q_9(n-4)-q_9(n-12)+q_9(n-16)$.
+
+\section{The cancellation}
+Use $\F[[z]]$, and put $F=\sum_{a\in A}z^a$, $H=(1-z)^{-1}$.
+A subscript $d$ on a series denotes substitution of $z^d$ for $z$.
+Write
+\[
+ F^2=2H+E,\qquad E=cF_2+L,\qquad
+ Q=F F_3,\qquad P=F F_9.
+\]
+For a series $X$, let $s(X)$ be the number of nonzero coefficients
+below $N$ and let $X^{\odd}$ be its odd part. Thus $s(L)=l$,
+$s(L^{\odd})=o$, and $s(E)\le D:=a_N+l$. We use
+$s(XY)\le s(X)s(Y)$ and $s(X_d)\le s(X)$, with $d\ge1$.
+
+By Frobenius,
+\[
+ Q=(2H+E)^2=4H^2+4HE+E^2.
+\]
+The odd part of $E^2$ has support size at most $Do$ because
+it equals twice the product of the even and odd parts of $E$.
+The odd coefficients of $(1-z^2)4H^2$ are all two modulo three.
+The term $(1-z^2)4HE$ has support of size at most $2D$.
+This proves \eqref{three}.
+
+For the next step compress the square at even arguments:
+\begin{align}
+ Q&=4H^2+4HE+2c^2H_2+V,\label{short}\\
+ V&=c^2E_2+2cF_2L+L^2,\qquad s(V)\le 4D(1+l).\notag
+\end{align}
+We have used $F_2^2=2H_2+E_2$.
+The decisive product in the next dilation is
+\begin{equation}\label{collapse}
+ F_2 F_6=Q_2=4H_2^2+4H_2 E_2+2c^2H_4+V_2 .
+\end{equation}
+In particular it need not be estimated by the product of two
+square-root support bounds.
+
+Since $P=Q(2H_3+E_3)$ and $H_3=H^3$, expand \eqref{short}.
+The term $8H^5$ is the leading term. We show that on odd indices
+every other term becomes supported at $O((1+o)(1+l)D)$ sites
+after multiplication by $(1-z^4)^4$.
+Any product of at most four factors in $\{H,H_2,H_4\}$ is cleared
+by this polynomial, leaving a polynomial of degree at most sixteen.
+It therefore suffices to give the stated support bound on the
+remaining numerator of each term.
+\begin{enumerate}
+\item The remaining terms with $2H_3$ have numerators $E,1,V$.
+Those with $E_3$ multiplying $4H^2$ or $2c^2H_2$ have numerator $E_3$.
+\item For $4HEE_3$ use
+\[
+ EE_3=c^2 Q_2+cF_2 L_3+cF_6 L+L L_3.
+\]
+The last three terms each have support size at most $Dl$.
+Use \eqref{collapse} on the first.
+\item It remains to treat $VE_3=V L_3+cVF_6$.
+Since the clearing polynomial is even, we need only the odd part.
+Rather than bounding $V L_3$ without a parity restriction,
+use
+\[
+ V^{\odd}=2c F_2 L^{\odd}+2(L-L^{\odd})L^{\odd},
+ \qquad s(V^{\odd})\le 2Do .
+\]
+Thus $s((VL_3)^{\odd})\le 2Dol+4D(1+l)o$.
+Finally
+\[
+ V^{\odd}F_6=2cQ_2 L^{\odd}
+                  +2(L-L^{\odd})L^{\odd}F_6.
+\]
+The second term costs at most $loD$, and \eqref{collapse}
+controls the first, including its factor $L^{\odd}$.
+\end{enumerate}
+The cleared leading term is
+\[
+ (1-z^4)^4\,8H^5=8(1+z+z^2+z^3)^4 H .
+\]
+All its coefficients from index twelve onward are
+$8\cdot4^4\equiv2\pmod3$. This proves \eqref{nine}.
+
+\section{A local signature and the diagonal alternative}
+Partition the nonnegative integers into blocks $[36b,36b+36)$.
+For each residue $u=1,3$ split its nine sites into the triples
+\[
+ 36b+u+4v+12j,\qquad j=0,1,2,\quad v=0,1,2.
+\]
+Call a block regular if for each $u$ exactly two triples have
+all three residues of $q_9$ modulo three and the remaining triple
+has one constant residue.
+\begin{corollary}\label{blocks}
+There are $O((1+o)(1+l_c)(a_N+l_c))$ irregular complete blocks
+below $N$. Each regular block has at least eight odd sites represented
+by $a+9b$ and at least twelve such representations at odd sites.
+\end{corollary}
+\begin{proof}
+On a block free of the failures in \eqref{nine}, restrict to
+$n=36b+u+4k$, $0\le k\le8$. The resulting sequence modulo three
+has the form $\sum_{i=0}^4 c_i\binom ki$ with $c_4=2$.
+Indeed one can interpolate the first four entries after removing
+$2\binom k4$, and the recurrence then determines the others.
+Writing $k=v+3j$, the digit rule from $(1+x)^3=1+x^3$ gives
+$\binom k4=vj$ and $\binom k3=j$ modulo three, while the lower
+binomials depend only on $v$. Thus the slope in $j$ is $c_3+2v$,
+nonzero at exactly two of the three values of $v$. Each nonzero
+slope contributes two represented sites with at least three
+representations in total. Apply Theorem~\ref{test}.
+\end{proof}
+
+Suppose now that $A$ is an asymptotic basis and $r\le9$ eventually.
+Define $m_N=\#\{n<N:r(n)\in\{4,6\}\}$ and
+\[
+ b_N=\min_{c\in\F}\#\{a\in A:2a<N,\ r(2a)\not\equiv2+c\pmod3\}.
+\]
+Then $\min_c l_c=m_N+b_N+O_A(1)$, $a_N=O_A(\sqrt N)$ and
+$o\le m_N+O_A(1)$. Consequently if the number of irregular blocks
+is $\gg N$ on a sequence, then on that sequence
+\begin{equation}\label{diag}
+             (1+o)(1+m_N+b_N)\gg_A\sqrt N .
+\end{equation}
+Indeed this is immediate for $\min l_c\ge\sqrt N$ and otherwise
+follows from Corollary~\ref{blocks}. If $m_N=O(1)$, at least two
+residue classes among the values $r(2a)$ must each have
+$\gg_A\sqrt N$ occurrences on that sequence. In particular at least
+$\gg_A\sqrt N$ of those $a$ are centers of a nontrivial three-term
+arithmetic progression in $A$, since $r(2a)=1$ at every other center.
+The argument does not show that irregular blocks have positive
+density or rule out all the possible diagonal distributions.
+The companion \texttt{verify\_mixed\_nine.py} checks the polynomial
+identities, the complete finite recurrence table, and incidence
+calculations on test sets.
+\end{document}

@@ -1,0 +1,305 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\ee}{\mathrm e}
+\title[Row types in additive bases]{Three row types cannot predict representation counts\\ in an asymptotic basis at ceiling nine}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+For a basis with eventually at most nine ordered representations,
+the rows $b\mapsto r(a+b)$ cannot be approximated by three arbitrary
+functions with a vanishing proportion of errors. Even the binary
+question of uniqueness cannot be predicted by membership in different
+classes of an arbitrary partition. We give an explicit lower bound
+on the probability of a triple with exactly one unique pair sum.
+The proof compresses a Hankel contraction fixing the vector of radial
+weights. Equality for three rows forces an almost Sidon class at
+several scales. A four-class example identifies a limit of this test.
+\end{abstract}
+\maketitle
+\section{Results}
+Let $A\subset\N$ be an asymptotic basis of order two. Write
+\[
+ r(n)=\#\{(a,b)\in A^2:a+b=n\},\quad B=A\cap[0,T/2),\quad
+ E_9(T)=\sum_{n<T,\ r(n)>9}r(n)^2.
+\]
+On pairs put $U(a,b)=\ind_{\{r(a+b)=2\}}$. This records a unique
+unordered representation by distinct terms. We count ordered pairs
+and triples throughout.
+\begin{theorem}\label{main}
+There is an absolute $\eta>0$ such that for every such basis and
+all sufficiently large $T$, either $E_9(T)\ge\eta T$ or all the
+following hold.
+\begin{enumerate}
+\item For every map $i:B\to\{1,2,3\}$ and every three functions
+$h_j:B\to\mathbb R$,
+\[
+ \#\{(a,b)\in B^2:r(a+b)\ne h_{i(a)}(b)\}\ge\eta T .
+\]
+\item For every partition of $B$, of arbitrary size, the indicator
+of lying in different parts disagrees with $U$ on at least $\eta T$ pairs.
+\item At least $\eta T^{3/2}$ triples of distinct elements $a,b,c\in B$
+satisfy
+\[
+ r(a+b)=2,\qquad r(a+c),r(b+c)\in\{4,6,8\}.
+\]
+\end{enumerate}
+\end{theorem}
+In particular, failure of any of these bounds with little-oh counts
+on a subsequence implies $\limsup r(n)\ge10$. The three functions can
+use the full second summand. They need not be constant on classes.
+All conclusions apply at ceiling eight.
+
+\begin{theorem}\label{abel}
+Suppose $r\le9$ eventually. Sample $a,b,c$ independently from $A$
+with probabilities proportional to $\exp(-2ta)$, $t>0$.
+As $t\downarrow0$, the lower limit of the error probability in
+part 2, uniformly over partitions, is at least $1/1800$.
+The lower limit of the probability in part 3 exceeds $1/40000000$.
+\end{theorem}
+
+\section{A signed kernel on the summands}
+We first work along any sequence with $E_9(T)=o(T)$.
+The sets may vary if the number of missing sums below $T$ is $o(T)$.
+We have $|B|^2\le 9T+E_9(T)$, and odd counts require $n=2a$
+with $a\in B$. Hence
+\[
+ L=\sum_{\substack{n<T\\r(n)\notin\{2,4,6,8\}}}(1+r(n)^2)=o(T).
+\]
+For a contradiction let $M=o(T)$ be the number of errors in part
+1 or 2, or the number of triples in part 3 divided by $\sqrt T$.
+Choose $D\to\infty$ so slowly that $D^2(1+L+M)/T\to0$.
+Use $t=D/T$ or any fixed positive multiple thereof. Put
+\[
+ w_a=e^{-ta},\quad k=\sum_{a\in B}w_a^2,\quad p_a=w_a^2/k,
+ \qquad F(x)=\sum_{a\in B}w_a\ee(ax),\quad \ee(x)=e^{2\pi i x}.
+\]
+Write $r_B$ for counts from $B$ and use $\E$ for independent samples
+with law $p$. For $j=2,4,6,8$ define the mass
+$s_j=2t\sum_{n<T/2,\ r(n)=j}e^{-2tn}$. Then
+\begin{equation}\label{means}
+ \sum_j s_j=1+o(1),\qquad
+ \mu=2tk^2=\sum_j j s_j+o(1),\qquad
+ 2t\sum_{n\ge T/2}e^{-2tn}r_B(n)^2=o(1).
+\end{equation}
+Indeed $r_B=r$ below $T/2$, and the last term is bounded by
+$2te^{-tT}(81T+E_9(T))$. Thus $k\asymp t^{-1/2}$.
+All exceptional pair events above have probability $o(1)$, as do
+the assumed prediction errors or triple events, by $p_a\le1/k$.
+For Theorem~\ref{abel} take $B=A$ directly and sum to infinity in
+$s_j$. Finite initial exceptions and odd counts have negligible mass
+since $|A\cap[0,X]|\ll_A1+\sqrt X$ by the ceiling.
+
+Define $D_n=\int_\T \ee(nx)\overline F/F\,dx$, with the quotient
+set to zero at zeros of $F$. These numbers are real by reflection.
+The matrix $H=(D_{a+b})_{a,b\in B}$ is a real symmetric contraction
+on $\ell^2(B)$ by Cauchy--Schwarz and Parseval. Moreover
+$Hw=w$ by direct integration. Set
+\[
+ q(a,b)=\frac{kD_{a+b}}{w_aw_b}.
+\]
+Then $\E_a q(a,b)=1$ for every $b$ and $\E q=1$.
+Call a pair regular if $a+b<T/2$ and $r(a+b)\in\{2,4,6,8\}$,
+omitting the cutoff in the infinite version. By Bessel's inequality
+$\sum_n D_n^2\le1$. Consequently
+\begin{equation}\label{con}
+ \E[q^2\ind_{\rm reg}]\le8,\qquad
+ \E[|q|\ind_{\rm exc}]\le
+ k^{-1}\left(\sum_{n\ {\rm exceptional}}e^{-2tn}r_B(n)^2\right)^{1/2}=o(1).
+\end{equation}
+Here and below we only use a second moment on regular pairs.
+Define $g(a,b)=8/r(a+b)$ on regular pairs and $1$ elsewhere. Then
+\begin{equation}\label{orth}
+ \E[gq]=o(1).
+\end{equation}
+Indeed the regular contribution is $8k^{-1}\sum_{n\ {\rm regular}}
+e^{-tn}D_n$. Extending to all nonnegative integers costs $o(1)$
+by Cauchy--Schwarz and the negligible weighted mass of omitted indices.
+The extended sum before division by $k$ is $O(\log(2/t))$ by integrating
+$|1-e^{-t}\ee(x)|^{-1}\ll(t+\|x\|_{\mathbb R/\mathbb Z})^{-1}$.
+
+\section{A negative pairing for unique sums}
+Since $\int_\T |F|^2=k$, subtracting $4/(1-e^{-t}\ee(x))$
+from $F^2$ leaves $L^1$ norm at least $k-O(\log(2/t))$.
+Bounding it by the $L^2$ norm and using \eqref{means} gives
+\[
+ \mu\le 4s_2+4s_6+16s_8+o(1)
+ \le 4\big(\mu-4(s_4+s_8)\big)+o(1).
+\]
+The second inequality follows coefficient by coefficient.
+The regular coefficients of $r(1+2U)-6$ are $0,-2,0,2$
+at the four levels. As in \eqref{orth}, subtract the constant
+coefficient sequence $6$ and apply Cauchy--Schwarz to obtain
+\begin{equation}\label{negative}
+ |1+2\E[Uq]|\le \sqrt{4(s_4+s_8)/\mu}+o(1)
+ \le\sqrt{3}/2+o(1),\qquad
+ \E[Uq]\le-1/15+o(1).
+\end{equation}
+For a partition let $V$ indicate different parts. Contractivity gives
+\[
+ \E[Vq]=1-k^{-1}\sum_C\langle w\ind_C,H(w\ind_C)\rangle\ge0 .
+\]
+Thus \eqref{con} forces $\Pp(U\ne V)\ge 1/1800-o(1)$.
+More generally $\E[Vq]\ge0$ for any squared Hilbert distance
+$V(a,b)=\|v_a-v_b\|^2$ of bounded vectors, by expanding in coordinates
+and using $Hw=w$. Hence the same argument bounds the mean square
+error from below by $1/1800-o(1)$ for such $V$ in $[0,1]$.
+
+For the triple assertion let $\tau=\Pp(U(a,b)=1,\
+U(a,c)=U(b,c)=0)$. Draw $m$ independent pivots.
+Label each vertex by the first pivot to which its $U$ value
+is zero, giving separate singleton parts to unassigned vertices.
+A unique pair in the same part costs at most $m\tau$ in probability.
+For a nonunique pair assigned different labels, a pivot distinguishing
+the two vertices costs at most $2m\tau$ in total. If neither vertex
+is assigned, the contribution is at most
+$\E_a z_a(1-z_a)^m\le 1/(m+1)$, with $z_a=\Pp_b(U(a,b)=0)$.
+Thus
+\[
+ 3m\tau+1/(m+1)\ge 1/1800-o(1).
+\]
+Taking $m=3600$ proves the stated bound. Repeated vertices and
+exceptional pairs have probability $o(1)$.
+This proves Theorem~\ref{abel} and parts 2 and 3 of
+Theorem~\ref{main} by contradiction.
+
+\section{Three possible rows}
+Suppose the errors in part 1 have probability $o(1)$ at every
+fixed multiple of the chosen scale. Convert each predicted level
+$j\in\{2,4,6,8\}$ to $8/j$ and all other predictions to $1$.
+Denote the resulting three functions by $g_i(b)$. By
+\eqref{con} and \eqref{orth},
+\[
+ \E_b\sum_{i=1}^3 g_i(b)y_i(b)=o(1),\qquad
+ y_i(b)=\E_a[\ind_{\{i(a)=i\}}q(a,b)] .
+\]
+Writing $p_i$ for the mass of class $i$, we have
+$\sum_i y_i=1$, $\E y_i=p_i$, and $\E y_i^2\le p_i$ by applying
+$H$ to $w$ restricted to the class. For any such real vector $y$,
+put $J=\{i:y_i<0\}$, $m=|J|$, $z_i=(1+m)/3-\ind_{\{i\in J\}}$.
+Completing squares gives
+\begin{align}
+ \sum_i g_i y_i
+ &\ge 1+3\sum_{i\in J}y_i \notag\\
+ &=\tfrac32(1-\|y\|^2)+\tfrac32\|y-z\|^2
+       +\tfrac12m(m-1).\label{square}
+\end{align}
+The expectation of each term on the right is nonnegative.
+Thus $\E\|y-z\|^2=o(1)$, $\Pp(m\ge2)=o(1)$ and
+$\E\|y\|^2=1+o(1)$. As $\|z\|^2=1/3$ for $m=0$ and $1$
+for $m=1$, we have $m=1$ with probability $1-o(1)$.
+Let $j(b)$ be this negative coordinate, defined arbitrarily otherwise.
+The slack in the first line of \eqref{square} tends to zero in mean.
+Since $g_i$ take values in $\{1,4/3,2,4\}$ and the limiting coordinates
+have magnitude at least $1/3$, with probability $1-o(1)$
+\[
+ g_i(b)=1+3\ind_{\{i=j(b)\}}\qquad(1\le i\le3).
+\]
+If $\rho_i=\Pp(j(b)=i)$, comparison of the first two moments gives
+\[
+ p_i=2/3-\rho_i+o(1)=4/9-\rho_i/3+o(1).
+\]
+Here each inequality $\E y_i^2\le p_i$ is asymptotically tight
+because their sum is. Hence $p_i,\rho_i\to1/3$.
+
+\subsection*{Symmetry forces a fixed class}
+We have $U(a,b)=\ind_{\{i(a)=j(b)\}}$ with error $o(1)$.
+Pass to a subsequence on which the nine joint probabilities of
+$(i(a),j(a))$ converge. If $(i,j)$ and $(k,l)$ have positive limiting
+mass, symmetry forces $[i=l]=[k=j]$, where brackets denote truth values.
+For each $(i,j)$ in the support all types with first coordinate $j$
+must therefore have second coordinate $i$. Every first coordinate
+occurs, so the support is the graph of an involution. It fixes
+some $i_0$. The class $C$ with this index satisfies
+\begin{equation}\label{fixed}
+ \Pp(a,b\in C,\ r(a+b)\ne2)=o(1).
+\end{equation}
+At every fixed multiple of $t$ the mass of this same class tends to
+$1/3$ by the moment argument, which applies to all three indices.
+We use \eqref{fixed} only at the original $t$.
+
+\subsection*{Short differences contradict uniqueness}
+Write $X=1/t$. At scale $1/Y$ for any fixed $Y/X>0$,
+\eqref{means} and the class masses give, eventually,
+\[
+ \tfrac14\sqrt Y\le\sum_{a\in C}e^{-2a/Y}\le\sqrt Y .
+\]
+The contribution below $Y/16384$ is at most $e^2\sqrt Y/128$.
+Above $4Y$ it is at most $e^{-4}\sqrt{2Y}$
+using the bound at $2Y$.
+Thus $[Y/16384,4Y]$ contains at least $\sqrt Y/8$ members of $C$.
+Here $e^2<8$ and $e^4>32$ suffice.
+
+Take $Y_j=X/2^{17j}$ for $0\le j<4096$, and $H_0=Y_{4095}$.
+These are finitely many disjoint bands. Within each, partition
+$[0,4Y_j]$ into at most $5Y_j/H_0$ intervals of length at most $H_0$.
+For $s$ class members in this band, the number of positive differences
+at most $H_0$, with multiplicity, is at least
+\[
+ \frac{s^2 H_0}{10Y_j}-\frac{s}{2}
+ \ge H_0/640-o(H_0)\ge H_0/1280 .
+\]
+Indeed $s=O(\sqrt X)$ by the radial bound at $X$ and $H_0$
+is a fixed positive multiple of $X$. In total there are more than
+$3H_0$ pairs and at most $H_0$ possible differences.
+If $d(h)$ counts all positive differences of $C\cap[0,4X]$,
+then $\sum_{h>0}d(h)(d(h)-1)\ge 2H_0$.
+
+For $S=C\cap[0,4X]$ we have the exact identity
+\[
+ 2\sum_{h>0}d(h)(d(h)-1)=
+ \sum_n r_S(n)^2-2|S|^2+|S|.
+\]
+The right side is at most $|S|+\sum_{r(n)\ne2}r_S(n)^2$.
+For $n<8X+1<T/2$ the exceptional contributions are $o(X)$
+by the choice of $D$ (use $8X<T/2$ for all large $T$).
+For the remaining levels $4,6,8$ use $r_S^2\le8r_S$.
+Their total is $o(X)$ by \eqref{fixed}, since each pair in $S^2$
+has probability at least $e^{-16}/k^2$. This contradicts
+$H_0\asymp X$. The proof of Theorem~\ref{main} is complete:
+if there were no absolute constant, one could select prefixes with
+both normalized errors tending to zero, taking $T$ large enough
+for each basis that the missing fraction tends to zero.
+
+\section{What the contraction does not rule out}
+\begin{proposition}
+At four classes the contraction, row sums, scalar orthogonality
+and the weighted Bessel test alone allow exact prediction, even
+with the negative pairing \eqref{negative}.
+\end{proposition}
+\begin{proof}
+Take four equally likely labels and the permutation matrix $P$ of
+$(12)(34)$. Write $J$ for the all-ones matrix. Set
+\[
+ U=P,\quad R=8J-6P,\quad G=J+3P,\qquad
+ Q=J-\tfrac{28}{9}(P-J/4).
+\]
+Here $R,G,Q$ model $r,g,q$, respectively. The operator $Q/4$
+fixes constants and on their orthogonal complement equals $-7P/9$.
+With independent uniform labels, direct calculation gives
+\[
+ \E[GQ]=0,\quad \E[UQ]=-1/3,\quad
+ \E[Q^2/R]=14/27<1.
+\]
+The last inequality models $\sum D_n^2\le1$ after grouping equal
+sums. The associated site masses are $s_2=4/7,s_8=3/7$,
+giving $\mu=32/7$. All diagonal labels have value eight.
+This example has no asserted realization by integer summands.
+In particular, it supplies neither the Hankel structure across
+equal sums nor the compatibility of different radial parameters.
+\end{proof}
+The companion script \texttt{verify\_row\_types.py} checks the rational
+bounds, the square identity, all possible limiting supports, the
+finite energy identity on test sets, and the four-label example.
+The limit arguments above are analytic.
+\end{document}

@@ -1,0 +1,324 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\title[Moving ternary trees]{Moving ternary trees and ordinary local averages\\ at the first open ceiling}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+For an asymptotic basis with at most nine ordered representations
+eventually we prove a quantitative alternative between local
+variation of the ordinary counts and exceptions to the residue two
+modulo three. For consecutive local averages the mean may be any
+number up to $4.309$. No equidistribution of the basis in residue
+classes is assumed. If local averages on progressions of step
+$243$ stabilize at arbitrary class-dependent values, the threshold
+for their mean increases to $5.23205$. We use continuity of a
+fractional integral to show that the first three levels of a
+moving tree cannot change when the total mass is small.
+A progression version separates odd exceptions from doubled elements.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $A\subset\N$ be an asymptotic basis of order two with
+$r(n)=\#\{(a,b)\in A^2:a+b=n\}\le9$ eventually.
+Let $Z=\{0\}\cup\{n:r(n)\not\equiv2\bmod3\}$ and
+$W_0=Z$, $W_i=W_{i-1}+3^{i-1}\cdot Z$ where the dot is dilation.
+Put $w_i=|W_i\cap[0,N)|$, $e_N=|Z\cap[0,N)|$.
+For $s=1$ or $243$, $H\ge1$ integral, and numbers
+$0\le u_j\le 9$ for $j\bmod s$, write $U=s^{-1}\sum u_j$ and
+\[
+ V_N=\frac1N\sum_{0\le n<N}
+ \left|\frac1H\sum_{h=0}^{H-1}r(n-sh)-u_{n\bmod s}\right|^2 ,
+\]
+using zero extension. Use $D=243$ throughout.
+\begin{theorem}\label{main}
+Uniformly over $H$ and the indicated class means, one has
+\[
+ \liminf_{N\to\infty}
+ \left(V_N+\frac{H w_5+w_6}{N}\right)>0
+\]
+in either of the following ranges:
+\[
+ s=1,\quad 2\le U\le4.309,\qquad\text{or}\qquad
+ s=D,\quad 2\le U\le5.23205 .
+\]
+\end{theorem}
+In particular $V_N=o(1)$ in either range implies
+$H e_N^6+e_N^7\gg_A N$. If
+$\liminf_{H\to\infty}\limsup_{N\to\infty}V_N=0$
+for fixed means in the indicated range, then $e_N\gg_A N^{1/7}$:
+choose a sufficiently good fixed $H$ using uniformity.
+The conclusion needs a local hypothesis. The unconditional
+eight-summand bound in \cite{seven} has exponent $1/8$.
+
+\section{Limits of the two mixed counts}
+Suppose the asserted liminf is zero along a sequence, passing
+to limits of the class means and reusing their notation. Take
+\[
+ T=\sqrt{N(1+NV_N+H w_5+w_6)} .
+\]
+Then $T=o(N)$ and $NV_N+Hw_5+w_6=o(T)$. In particular $H=o(T)$.
+Write $F(z)=\sum_{a\in A} z^a$, $z=e^{-1/(2T)}\ee(x)$,
+$\ee(x)=e^{2\pi\mathrm i x}$, and
+$K=H^{-1}\sum_{h=0}^{H-1}z^{sh}$. Parseval gives
+\begin{equation}\label{filter}
+ \frac1T\int_{\mathbb T}\left|K F(z)^2-
+        \sum_{n\ge0} u_{n\bmod s} z^n\right|^2dx=o(1).
+\end{equation}
+Indeed the part below $N$ costs $O(NV_N/T)+o(1)$ and the tail
+is exponentially small by boundedness. The same coefficient
+estimate and Cauchy--Schwarz, using the exponential with any
+fixed positive rate, show for $h\bmod s$ and $\Re y>0$ that
+\begin{equation}\label{lap}
+ T^{-1} F(e^{-y/T}\ee(h/s))^2\to
+ \frac1{sy}\sum_{j\bmod s}u_j\ee(hj/s).
+\end{equation}
+Here the averaging polynomial tends to one since $H=o(T)$.
+
+Pass to vague limits of
+$T^{-1/2}\sum_{a\in A,\ a\equiv j\bmod D}\delta_{a/T}$
+for each $j\bmod D$. The bound $A(X)=O(\sqrt X)$ guarantees
+local compactness and uniform exponential tails.
+At $h=0$ in \eqref{lap}, positivity for real $y>0$ and uniqueness
+of Laplace transforms show that the sum of these limits has density
+$g(v)=\sqrt{U/(\pi v)}$ on $v>0$. Hence each has a density $f_j$
+between zero and $g$. Put
+\[
+ B_j(v)=(f_j*g)(v),\qquad v>0.
+\]
+These functions sum to $U$ since $g*g=U$. They are continuous
+on the open half-line: on compact subintervals away from zero
+the two endpoint contributions within distance $\epsilon$ are
+$O(\sqrt\epsilon)$ uniformly, and the interior convolution is
+continuous by translation in $L^1$ against a bounded function.
+When $s=D$, the Laplace transform of each Fourier combination of
+the $f_j$ has square equal to a constant times $1/y$ by
+\eqref{lap}. On positive real $y$ each transform is a constant
+times $y^{-1/2}$ by continuity, including the zero case. Inverting
+the finite Fourier transform and then the Laplace transforms gives
+$f_j=p_jg$ for constants $p_j\ge0$, so $B_j=Up_j$.
+
+For $d=D,3D$ let $q_d(n)$ count $a+db=n$ in $A^2$. We claim
+that for any fixed $L>0$ and any uniformly bounded tests $\psi(n)$
+supported in $[0,LT]$, constant on each residue modulo $D$ between
+$O_L(1+w_5)$ common breakpoints, one has
+\begin{equation}\label{transfer}
+ \frac1T\sum_n \psi(n)
+ \left(q_d(n)-\frac D{\sqrt d} B_{n\bmod D}(n/T)\right)=o(1).
+\end{equation}
+This also holds after multiplication of the tests by a fixed
+continuous function of $n/T$. Values of $B_j$ at zero can be
+chosen arbitrarily in $[0,U]$.
+
+Here are details of the localization. Write
+\[
+ P=T^{-1/2}F(z)F(z^d),\qquad
+ P_0=T^{-1/2}\sum_{n\ge0}\frac D{\sqrt d} B_{n\bmod D}(n/T)z^n .
+\]
+Their norms in $L^2$ are bounded by Parseval and Cauchy--Schwarz,
+using bounded $r$ for the fourth moments. In $|x-h/D|\le R/T$
+for each fixed $R$, the squared norm of $P-P_0$ tends to zero.
+Indeed at $x=h/D+\xi/T$, division by $\sqrt T$ gives the same
+limit for both functions,
+\[
+ \frac1{\sqrt d}\sum_j\ee(hj/D)
+       \int_0^\infty e^{-(1/2-2\pi\mathrm i\xi)v}B_j(v)\,dv .
+\]
+For $P$ use the two limiting measures since $D\mid d$.
+For $P_0$ use Riemann sums. Uniform bounds on compact $\xi$
+intervals suffice for dominated convergence. The same Riemann
+sums for squared coefficients and Plancherel on the line show
+that these arcs exhaust the squared norm of $P_0$ as $R\to\infty$:
+both totals equal $(D/d)\sum_j\int_0^\infty e^{-v}B_j(v)^2dv$
+in the limit by finite orthogonality.
+
+On the intermediate arcs $R/T<|x-h/D|\le c/H$ with $c>0$
+small and fixed, $P$ has vanishing squared mass in the successive
+limits. Indeed in $y=d(x-h/D)$, the averaging polynomial at radius
+$e^{-d/(2T)}$ has modulus at least $1/2$ there for small enough
+$c$, using $s\le D$ and $H=o(T)$. Choose $c$ also so that
+$|y|<1/(2s)$. Formula \eqref{filter} with $T$ replaced by $T/d$
+bounds the integral of $T^{-1}|F(z^d)|^4$ there by $O(1/R)+o(1)$:
+the periodic reference series has denominator $1-z^{ds}$
+and numerator bounded in terms of $s$. Apply Cauchy--Schwarz
+with the bounded fourth integral of the other factor.
+
+Finally $T^{-1/2}\sum\psi(n)\ee(nx)$ has vanishing squared mass
+outside all the arcs of radius $c/H$. To see this, the squared
+norm of the normalized coefficient difference under a shift
+by $jD$, $1\le j\le H$, is $O_L(jD(1+w_5)/T)=o(1)$.
+Average in $j$. The mean of $|1-\ee(jDx)|^2$ is bounded below
+away from the arcs by a positive constant depending only on $c,D$.
+This follows by geometric summation for $H\|Dx\|$ large and by
+the Riemann sum for bounded $H\|Dx\|\ge Dc$ as $H\to\infty$,
+with bounded $H$ covered by compactness. The same proof works
+with a continuous factor by uniform continuity. Include the factor
+$e^{n/(2T)}$ on the compact support and use Parseval against
+$P-P_0$ to prove \eqref{transfer}.
+
+\section{The limiting trees}
+Use the tree convention and digit identities of \cite{peaks}.
+Partition into aligned blocks of length $3D$. On a block avoiding
+$W_6+[0,3D]$ the tree through level five has $32$ retained classes.
+Each retained $j$ has a label $l_j=1$ or $2$ with
+$q_D(n)\ge l_j$ throughout that class. The three values of
+$q_{3D}$ above it in the block sum to at least three.
+For precision, the first five levels are determined by the values
+of $[z^n]F(z)F(z^{3^i})$ modulo three, $1\le i\le5$.
+These patterns are constant on runs of blocks missing
+$W_5+[0,3D]$ by the support of
+$(1-z^{3^i})F(z)F(z^{3^i})$ modulo three in \cite{peaks}.
+Use those trees even on blocks affected only at level six,
+and fill the other blocks arbitrarily. There are $O_L(1+w_5)$
+changes below $LT$ and only $O_L(1+w_6)=o(T)$ sites in blocks
+without the two guarantees. Here $LT+3D<N$ eventually.
+
+For every $v>0$ there is a tree through level five with
+\begin{equation}\label{floor}
+ \sqrt D B_j(v)\ge\max(l_j,\sqrt3)
+ \quad\text{on all retained classes}.
+\end{equation}
+Otherwise each of the finitely many trees has a violating class
+and a violating bound on a common open interval about $v$ with
+a fixed positive gap by continuity. For each tree take as test
+its blocks in that interval, restricted to the violating class.
+Formula \eqref{transfer} applies. The lower bounds there are $l_j$
+for $q_D$ or a block average of one for $q_{3D}$, using
+$D/\sqrt{3D}=\sqrt{D/3}$. Dropping bad blocks in these lower
+bounds uses only nonnegativity. Each tree would occupy $o(T)$
+sites in the interval, a contradiction.
+
+If $s=D$, the $B_j$ are constants, so fix one such tree.
+At level five the weights
+$x_{5,j}(t)=\sqrt t\sum_{a\in A,\ a\equiv j\bmod D}e^{-ta}$
+at $t=1/T$ tend to $B_j/\sqrt U$.
+Thus the three terminal pair bounds $3,2\sqrt3,4$ in
+\cite{peaks} hold directly by \eqref{floor}. The ordinary
+convolution bound there at this single scale is still $8+o(1)$.
+The same integer recursion yields $U\ge13080127/2500000>5.23205$.
+
+For $s=1$ put $M=16(2+\sqrt3)/\sqrt D$.
+At level three each retained node contains two descendants of
+each terminal label. By \eqref{floor} each of the eight retained
+nodes therefore has
+\[
+ \sum_{j\equiv a\bmod27}B_j(v)\ge M/8 .
+\]
+Since $U\le4.309<9M/8$, there cannot be a ninth such node.
+The set of eight is locally constant: all the excluded nodes
+have a strict gap and remain excluded on a neighborhood by
+continuity. Connectedness makes the set fixed for all $v>0$.
+Taking the Laplace transform at one and using
+$\int_0^\infty g(v)e^{-v}dv=\sqrt U$ gives
+$\lim x_{3,a}(1/T)\ge M/(8\sqrt U)$ at each of those nodes,
+with $x_{3,a}$ defined as above modulo $27$.
+The two first-level nodes yield four unordered cross pairs at
+level two, at least two of them in one output class. These give
+eight pairs at level three, at least three in a common output
+class. Counting both orders in that class now forces
+\[
+ 8U\ge 27\cdot6 M^2/64>8\cdot4.309,
+\]
+again impossible. The rational checks, including the recursion,
+are in \texttt{verify\_moving\_trees.py}.
+\section{One progression of exceptions is enough}
+For fixed $m$ coprime to three and $b\bmod m$, replace $sh$
+in the definition of $V_N$ by $msh$, retaining the targets
+$u_{n\bmod s}$, and denote the result by $V_N^{(m)}$.
+Let $w_6(b;m)$ count elements of $W_6$ below $N$ congruent to
+$b\bmod m$.
+
+\begin{theorem}\label{progression}
+In both ranges of Theorem~\ref{main} one has, uniformly in
+$H$ and the class means,
+\[
+ \liminf_{N\to\infty}
+ \left(V_N^{(m)}+\frac{H e_N^6+w_6(b;m)}{N}\right)>0 .
+\]
+In particular, if $m=2$ and $o_N$ counts the odd members of
+$Z$ below $N$, the last numerator may be replaced by
+$e_N^6(H+o_N)$.
+\end{theorem}
+
+\begin{proof}
+We give the details needed to restrict only the last test to
+one progression. Over $\mathbb F_3$ put $E=F^2-2/(1-z)$.
+For $i=5,6$ let $d_i=3^i$, $a_i=(d_i+1)/2$,
+$Q_i=F(z)F(z^{d_i})$ and $P_i=Q_i-E^{a_i}$.
+Thus $P_i$ contains all terms except the pure error in
+$(2/(1-z)+E)^{a_i}$. The support below $N$ of
+$(1-z^{d_i})P_i$ has size $O(e_N^i)$. In fact each surviving
+error power is a product of at most $i$ dilated copies of $E$
+by the ternary digits of $a_i$, and after clearing the denominator
+each multiplier has degree at most $d_i$.
+Furthermore
+\[
+ (1-z^D)P_6=2Q_5+E(z^D)(1-z^D)P_5
+\]
+since $a_6=a_5+D$. The last term has support of size $O(e_N^6)$
+below $N$. The pure error $E^{a_6}$ itself has support contained
+in $W_6$.
+
+If the claim fails, repeat the scaling argument with
+$T=\sqrt{N(1+NV_N^{(m)}+He_N^6+w_6(b;m))}$.
+Use aligned blocks of length $3Dm$. Choose the first five levels
+as before using $Q_1,\ldots,Q_5$. Apart from $O_m(e_N^6)$
+blocks, these levels are valid and $P_6$ is periodic with period
+$3D$ inside each block. The last identity makes its three
+labels above each retained parent run through $0,1,2$.
+By coprimality the sites in that parent class congruent to
+$b\bmod m$ sample each label once in the block. Excluding
+also the blocks meeting $W_6$ in that progression costs at
+most $w_6(b;m)$ blocks. Thus for the final test we have a
+block average of at least one on the selected sites alone.
+The number of changes of the first five levels is still
+$O_m(1+w_5)$.
+
+For the analytic transfer use $ms$ in the averaging polynomial.
+In \eqref{lap} the limiting squared transform at a frequency
+$h/(ms)$ vanishes unless that frequency is also a multiple of
+$1/s$, since the targets have period $s$. In particular at every
+nontrivial frequency of denominator dividing $m$ the transform
+itself vanishes. For $q_{3D}$ use tests of period $Dm$ between
+breakpoints in \eqref{transfer}. The additional centers are
+$h/(Dm)$ with $m\nmid h$. At each, the second factor has limiting
+transform zero since $3h/m$ is nonintegral. The first factor
+after division by $\sqrt T$ is uniformly bounded. The reference
+series still has only the $D$ original centers in its limiting
+squared mass. The intermediate arc estimate applies unchanged
+because all new centers map under multiplication by $3D$ to
+multiples of $1/(ms)$, and the periodic target either has no
+pole or has the same simple pole bound there. Reduce the fixed
+arc constant $c$ if necessary. For the final concentration of
+the test replace the coefficient shifts $jD$ by $jDm$.
+These observations prove the same transfer with the same
+$B_j$ even on the selected class modulo $m$.
+For $q_D$ the original tests suffice. Thus \eqref{floor} and
+both contradictions follow exactly as before.
+
+Finally, an odd member of $W_6$ requires an odd entry among
+the seven summands, as all dilation factors are odd. Therefore
+$w_6(1;2)\le7o_N e_N^6$. An odd index cannot be a doubled
+element, so apart from finitely many initial sites these
+exceptions in $Z$ are precisely odd indices of counts four or six.
+\end{proof}
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{peaks} \emph{Ordinary convolution peaks forced by two
+adjacent ternary dilations}, companion manuscript,
+\texttt{ternary\_peaks.tex}.
+\bibitem{seven} \emph{Seven ternary layers and the distribution
+of exceptions modulo three}, companion manuscript,
+\texttt{seven\_layers.tex}.
+\end{thebibliography}
+\end{document}

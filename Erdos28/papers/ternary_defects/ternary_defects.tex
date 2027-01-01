@@ -1,0 +1,188 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\title[Defects modulo three]{Defects modulo three in additive bases\\ and a mixed dilation inequality}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+For a basis with eventually at most nine ordered representations,
+let $e$ count the integers below $N$ at which the representation
+count is not two modulo three, and let $o$ count the odd ones.
+We prove $(1+e)^{11}(1+o)\gg N$. More precisely a fixed sum
+of dilates of the defect set has positive lower density, even when
+the contribution with twelve summands is restricted to odd outputs.
+The proof uses a digit bound for binomial coefficients on complete
+ternary blocks, the Frobenius identity, and continuity of a signed
+Laplace transform.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+For $A\subset\N$ let $r(n)=\#\{(a,b)\in A^2:a+b=n\}$. Put
+\[
+ E=\{n\ge0:r(n)\not\equiv2\pmod3\},\qquad Z=E\cup\{0\}.
+\]
+Let $e_N$ count members of $E$ below $N$, and $o_N$ the odd ones.
+In a sum of sets, $3^i\cdot Z$ denotes a dilation.
+Define $W$ as the set of all sums
+\begin{equation}\label{words}
+ z_*+\sum_{i=0}^{10}3^iz_i,\qquad z_*,z_0,\ldots,z_{10}\in Z .
+\end{equation}
+Write $W_0$ for those admitting such an expression with at least
+one zero entry, and $W_o$ for the odd members of $W$.
+\begin{theorem}\label{thm}
+If $r(n)\le9$ eventually, then
+\[
+ \liminf_{N\to\infty}\frac{|(W_0\cup W_o)\cap[0,N)|}{N}>0 .
+\]
+In particular, for all large $N$,
+\begin{equation}\label{bound}
+ (1+e_N)^{11}(1+o_N)\gg_A N,\qquad
+ 1+e_N\gg_A N^{1/12}.
+\end{equation}
+\end{theorem}
+For an asymptotic basis the odd defects are precisely counts four
+or six up to finite exceptions. Away from the doubled set
+$\{2a:a\in A\}$ this is true on both parities. At a doubled element
+the count is odd, and the only nondefect under the ceiling is five.
+Thus if only finitely many odd indices have counts four or six,
+there are $\gg_A N^{1/11}$ defects in total. In particular, if
+all large counts off the doubled set lie in $\{2,8\}$, this many
+$a<N/2$ must satisfy $r(2a)\ne5$. These are necessary conditions.
+The doubled set itself can have order $\sqrt N$ elements.
+
+\section{A ternary block estimate}
+All reductions and series calculations in this section take place
+over $\F$. For an element of this field its least residue means
+the representative in $\{0,1,2\}$. For $j\ge1$ put
+$D=3^j$, $m=(D+1)/2$, $d=m-1$.
+\begin{lemma}\label{digit}
+On $n=0,\ldots,D-1$ let
+\[
+ P(n)=\sum_{i=0}^{d} c_i\binom ni,\qquad c_d\ne0 .
+\]
+Then $P$ is nonzero at least $2^j$ times and the sum of its least
+residues is at least $3\cdot2^{j-1}$.
+\end{lemma}
+\begin{proof}
+The digit rule $\binom ni=\prod_\ell\binom{n_\ell}{i_\ell}$
+in $\F$ follows by expanding $(1+x)^n=\prod_\ell
+(1+x^{3^\ell})^{n_\ell}$. The base-three digits of $d$ are all
+one. Write $n=u+3^{j-1}v$, $0\le u<3^{j-1}$, $0\le v<3$.
+Then $P(n)=B(u)+vC(u)$, where $C$ has the asserted leading form
+with $j-1$ digits. For zero digits it is a nonzero constant.
+Inductively at least $2^{j-1}$ values of $u$ give nonzero slope,
+each contributing two nonzero entries with total least residue three.
+\end{proof}
+
+Let $F(z)=\sum_{a\in A}z^a$, $H(z)=(1-z)^{-1}$, and
+$B(z)=F(z)^2-2H(z)$, supported on $E$ after reduction. Put
+$q_D(n)=\#\{(a,b)\in A^2:a+Db=n\}$. We have
+\begin{equation}\label{expand}
+ \sum q_D(n)z^n=F(z)F(z^D)=(2H+B)^m .
+\end{equation}
+Consider a block $[b,b+2D)$, $b$ a nonnegative multiple of $2D$.
+Suppose it avoids the supports of $B^\ell$ for all $1\le\ell<m$
+with $\binom m\ell\ne0$ in $\F$, and contains no odd index in the
+support of $B^m$. We claim
+\begin{equation}\label{block}
+ \sum_{\substack{b\le n<b+2D\\n\ {\rm odd}}}q_D(n)\ge3\cdot2^{j-1}.
+\end{equation}
+Indeed each term $B^\ell H^{m-\ell}$ with $0<\ell<m$ and nonzero
+multiplier contributes only from coefficients of $B^\ell$ at
+indices $a<b$. Each contribution is a multiple of
+$\binom{n-a+m-\ell-1}{m-\ell-1}$.
+By Vandermonde's identity, written in the variable $n-b$, its
+binomial degree is at most $d-1$. The pure $H^m$ term has degree
+$d$ with leading coefficient $2^m\ne0$. The pure $B^m$ term
+vanishes on odd indices in the block. Finally the odd indices
+traverse every residue modulo $D$ once, and all the binomial
+functions in question are periodic modulo $D$ by the digit rule.
+Lemma~\ref{digit} and nonnegativity give \eqref{block}.
+
+For $j=11$ the digits of $m$ are ten ones followed by a two.
+If $\binom m\ell\ne0$ then each digit of $\ell$ is bounded by the
+corresponding digit of $m$. Since
+$B^\ell=\prod_i B(z^{3^i})^{\ell_i}$, its support lies in $W_0$
+for $\ell<m$ and in $W$ for $\ell=m$.
+Thus any block avoiding $W_0\cup W_o$ satisfies \eqref{block}.
+
+\section{The analytic upper bound}
+Now take $F$ over the reals and set
+\[
+ L(t)=F(e^{-t}),\qquad \mu(t)=tL(t)^2,\qquad
+ \delta(t)=F(-e^{-t})/L(t).
+\]
+Under the eventual ceiling nine, $A$ is nonempty (otherwise the
+conclusion is immediate), $|A\cap[0,X]|\ll_A1+\sqrt X$ and
+$\mu(t)=O_A(1)$. We use
+\begin{equation}\label{upper}
+                      \mu(t)\le7+o(1).
+\end{equation}
+For completeness put $f(x)=F(e^{-t/2}\ee(x))$ on the probability
+circle $\T$, $\ee(x)=e^{2\pi i x}$. Parseval and the triangle
+inequality give
+\[
+ \left(\sum_{n\ge0}(r(n)-\mu(t))^2e^{-tn}\right)^{1/2}
+ \ge\|f^2\|_1-O_A(\log(2/t))=L(t)-O_A(\log(2/t)).
+\]
+Here the removed geometric series has $L^1$ norm $O(\log(2/t))$
+by integrating $(t+\|x\|_{\mathbb R/\mathbb Z})^{-1}$.
+Taking the positive part, squaring and multiplying by $t$ gives
+\[
+ t\sum_n r(n)^2e^{-tn}\ge\mu(t)^2+\mu(t)-o(1).
+\]
+On the other hand $r^2\le8r$ except at finitely many indices and
+at counts nine, which require $n=2a$ and have negligible Abel mass.
+Hence $\mu^2+\mu\le8\mu+o(1)$, proving \eqref{upper}.
+
+\section{A change of parity bias}
+Suppose the density conclusion fails on a sequence $N\to\infty$.
+Let $b_N=|(W_0\cup W_o)\cap[0,N)|=o(N)$ and take
+$t_0=(N(1+b_N))^{-1/2}$. Then $t_0N\to\infty$ and $t_0b_N\to0$.
+Fix $j=11$. Uniformly for $t_0\le t\le Dt_0$, sum \eqref{block}
+on all complete blocks below $N$ using the smallest exponential
+weight in each block. At most $b_N$ blocks are lost, whence
+\begin{align}
+ 2t\sum_{n\ {\rm odd}}q_D(n)e^{-tn}
+ &\ge 2t(3\cdot2^{j-1})
+ \left(\sum_{l=1}^{\lfloor N/(2D)\rfloor}e^{-2Dtl}-b_N\right)\notag\\
+ &\ge \frac{3\cdot2^{j-1}}D-o(1).\label{lower}
+\end{align}
+The left hand side equals
+\[
+ \sqrt{\frac{\mu(t)\mu(Dt)}D}\,
+       \big(1-\delta(t)\delta(Dt)\big).
+\]
+There must be a $t\in[t_0,Dt_0]$ with $\delta(t)\delta(Dt)\ge0$.
+Indeed either $t=t_0$ works or the continuous function $\delta$
+has a zero in the interval. At this $t$, \eqref{upper} and
+\eqref{lower} imply
+\[
+ 7+o(1)\ge\frac{3\cdot2^{10}}{\sqrt{3^{11}}},
+ \qquad\text{whereas}\qquad
+ 9\cdot2^{20}-49\cdot3^{11}>0 .
+\]
+This contradiction proves the positive lower density.
+For \eqref{bound}, choose a zero slot in \eqref{words} for $W_0$
+or an odd slot for $W_o$. There are at most twelve choices of
+the distinguished slot, and each other slot has at most $1+e_N$
+choices. This completes the proof.
+
+\section*{Scope and checks}
+The arithmetic progression argument is exact in characteristic
+three. Its growth bound allows defects entirely on the doubled set,
+so it does not rule out ceiling eight. The companion file
+\texttt{verify\_ternary\_defects.py} checks the threshold, digit
+masks, least residues, and finite block identities. The infinite
+series estimates and passage to the limit are proved above.
+\end{document}

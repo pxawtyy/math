@@ -1,0 +1,362 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}{\operatorname{av}}
+\title[An indefinite fourth moment inequality]{An indefinite fourth moment inequality\\ for partitions of additive bases}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+We obtain a lower bound for the fluctuation of an indefinite
+Hermitian form in two generating functions. It uses the sign of a
+Wronskian and an integral kernel of degree two in each of two
+normalized differences. The bound rules out a two-class moment
+distribution satisfying even the complex scalar tests of the
+four-shared-summands argument. The relative weights of the two
+classes need only balance in mean square over the sampled scales.
+At an eventual ceiling of nine, a balanced class containing almost
+all unique pairs must contain complete pairs in a positive mass of
+sums with eight ordered representations.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $A\subset\N$ be an asymptotic basis of order two with bounded
+ordered representation function $r$. Partition it into $P,Q$ and
+write $p,h,q$ for the ordered counts with both endpoints in $P$,
+one in each class, or both in $Q$, respectively. Thus $r=p+h+q$.
+The partition can vary with the sampling interval. Write
+\[
+ \langle g\rangle_t=t\sum_{n\ge0}g(n)e^{-tn},\qquad
+ [g]=\lim\E\langle g\rangle_t,\qquad
+ \E=\frac1{\log(b/a)}\int_a^b\cdot\,\frac{dt}{t}
+\]
+along intervals $0<a<b\to0$ with $b/a\to\infty$.
+Take subsequences so all first and second profile moments exist.
+Fix $k\ge1$, let $\alpha=(1+k)/2$, and set
+\begin{align*}
+ U&=[r],\\
+ M&=[p^2+q^2+2k^2pq+2k(p+q)h+(1+k^2)h^2/2],\\
+ K&=13M/16+3(k^2-1)[h^2]/8,\qquad D=M-U-\alpha^2 U^2 .
+\end{align*}
+\begin{theorem}\label{main}
+If $[p+q-h]=0$, then
+\[
+ \boxed{\displaystyle D K\ \ge\ U^2/16 .}
+\]
+\end{theorem}
+The balance assumption is automatic for the particular profile
+distribution in Section~\ref{application}. We do not assume regular
+growth of the entire basis, or a pointwise balance of its classes.
+
+\section{Energy and a second derivative}
+With angle $\theta$ modulo $2\pi$ and probability measure
+$d\theta/(2\pi)$, put
+\[
+ X=\sum_{a'\in P}e^{-ta'/2+i a'\theta},\quad
+ Y=\sum_{a'\in Q}e^{-ta'/2+i a'\theta},\quad
+ H=\sqrt t\,(|X|^2+|Y|^2+2k\operatorname{Re}(X\bar Y)).
+\]
+A circle integral below is in this probability measure.
+Expanding $H^2$ and applying Parseval gives $\lim\E\int H^2=M$.
+Let
+\[
+ \partial=t\,d/dt,\qquad L=\partial^2+(t^2/4)\partial_\theta^2,\qquad
+ |\nabla H|^2=|\partial H|^2+(t^2/4)|\partial_\theta H|^2 .
+\]
+All circle $L^2$ norms of $H$ and its derivatives of order
+at most two in these scaled variables are bounded uniformly for
+$0<t<1$. Indeed a scaled derivative on $X,Y$ introduces a polynomial
+in $ta'$ against the exponential. The fourth norm of each such
+series after multiplication by $t^{1/4}$ is bounded by squaring
+and using Parseval, since the coefficients before normalization
+are then bounded by $C r(n)e^{-tn/4}$. The norm assertion for
+products follows by Cauchy--Schwarz.
+
+\begin{lemma}\label{energy}
+One has $\limsup\E\int (LH)^2\le K$.
+\end{lemma}
+\begin{proof}
+For a term of $H$ indexed by $a',b'$ the multiplier from $L$ is
+$1/4-t(a'+b')+t^2a'b'$. Pair this term with the conjugate of
+the term $c',d'$, so $n=a'+d'=b'+c'$.
+Use a weight $w(i,j)$ equal to one on like classes and $k$
+on unlike classes, giving product $w(a',b')w(d',c')$.
+For $n>0$ put
+\[
+ u=(a'-d')/n,\quad v=(b'-c')/n,\quad
+ P_{u,v}(s)=\tfrac14-s(1+(u+v)/2)+s^2(1+u)(1+v)/4 .
+\]
+After log integration the contribution per quadruple before its
+weight, with integration extended to the whole positive axis, is
+$1/n$ times
+\begin{align*}
+ \int_0^\infty e^{-s}P_{u,v}(s)P_{-u,-v}(s)\,ds
+ =\frac5{16}-\frac{u^2+v^2}{2}-\frac34 uv+\frac32 u^2v^2.
+\end{align*}
+This follows from the first five factorial moments, starting at zero.
+For the actual average one can use the full integral on
+$1/b\le n\le1/a$ and omit the other indices with error $o(1)$.
+Indeed the number of terms per $n$ is bounded, the omitted tails
+on this range cost $O(an+e^{-bn/2})/n$ per index, and the outer
+ranges cost $O(b)$ per small index and $O(e^{-an/2}/n)$ per large
+index, before division by $\log(b/a)$. These errors sum to $O(1)$
+before normalization, including $n=0$. The same replacement
+holds for any bounded coefficient sequence in $[\,\cdot\,]$.
+
+Apart from the $uv$ term, the polynomial is at most $13/16$
+by checking the corners in $u^2,v^2$. If one pair has like
+classes, reversal of that pair cancels the weighted $uv$ term.
+When both pairs are mixed, the four orientations have two weights
+one and two weights $k^2$, with opposite signs of $uv$ across
+the two types. The absolute weighted sum of $uv$ is at most
+$2(k^2-1)$ per four orientations. There are $h(n)^2/4$ such
+groups. Combining these estimates proves the lemma.
+\end{proof}
+
+\section{Curvature off the central frequency}
+For any two holomorphic functions $f,g$ of $\theta+i t/2$ put
+$R=|f|^2-|g|^2$ and $y=t/2$. Direct differentiation gives
+\[
+ R(\partial_\theta^2+\partial_y^2)R
+ -(\partial_\theta R)^2-(\partial_y R)^2
+ =-4|fg'-gf'|^2.
+\]
+Here $H=\sqrt t\,R$ for $f=\sqrt{(1+k)/2}(X+Y)$ and
+$g=\sqrt{(k-1)/2}(X-Y)$. Applying the product rule, also at zeros
+of $R$, gives
+\begin{equation}\label{curvature}
+ H L H\le|\nabla H|^2+H\partial H-H^2/2 .
+\end{equation}
+
+Choose a smooth angular weight $0\le W\le1$ vanishing for
+$|\theta|\le\epsilon$ and equal to one for $|\theta|\ge2\epsilon$,
+where $\epsilon\to0$ and $b/\epsilon\to0$. Take
+$\|W^{(j)}\|_\infty\ll_j\epsilon^{-j}$ for $j=1,2$.
+Integrate \eqref{curvature} with weight $W$.
+By integration by parts in $\log t$ and $\theta$,
+\[
+ -\E\int W H L H=\E\int W|\nabla H|^2+o(1)
+ \ \ge\ \tfrac14\E\int W H^2-o(1).
+\]
+Indeed the radial endpoints cost $O(1/\log(b/a))$ by the norm
+bounds, and the angular weight costs $O((b/\epsilon)^2)$ after
+a second integration by parts. For the same reasons
+$\E\int W L H=o(1)$.
+
+Put $m_t=\sqrt t\sum_{c\in A}e^{-tc}$, $m_*=\E m_t$.
+We have $\int H=m_t$ and $\E m_t^2=U+o(1)$.
+The central arc contributes $o(1)$ to the first moment by
+Cauchy--Schwarz. Thus $\E\int W H^2\ge U-o(1)$ by performing
+Cauchy--Schwarz before averaging. Subtract $m_*$ in the pairing
+against $LH$, then apply Lemma~\ref{energy} to obtain
+\begin{equation}\label{concl}
+ U^2/16\le K\big(\E\int W H^2-m_*^2\big)+o(1).
+\end{equation}
+
+\section{Recovering the central mass}
+By hypothesis $\E t|\sum_{c\in P}e^{-tc}-\sum_{c\in Q}e^{-tc}|^2=o(1)$.
+The same estimate holds on replacing $t$ in the sums by $s t$
+for every fixed real $s>0$, by translation of the log interval.
+The scaled signed sums are uniformly bounded on every compact
+subset of the complex right half-plane in $s$, since
+$|A\cap[0,N]|\ll1+\sqrt N$ by counting pairs. In particular,
+for each fixed $R_0>0$,
+\[
+ \E\sup_{|\theta|\le R_0 t}t|X-Y|^2=o(1).
+\]
+For detail, if this failed, a positive proportion of scales would
+have a supremum bounded away from zero. Select from them a scale
+in each of a subsequence of intervals at which the signed sums,
+multiplied by $\sqrt t$, tend to zero on all positive rational
+$s$, by diagonal selection and the preceding mean-square bounds.
+Local uniform subsequential convergence and the identity theorem
+then give a contradiction on $s=1/2-i\theta/t$.
+
+On that arc we may therefore replace $H$ in the averaged squared
+norm by $\alpha\sqrt t\,|X+Y|^2$, at cost $o(1)$ for fixed $R_0$.
+This follows from the preceding estimate and the uniform bound
+$\sqrt t(|X|+|Y|)=O(1)$. Project $\sqrt t(X+Y)^2$ onto the packet
+with coefficients $\sqrt t e^{-tn/2}$, $n\ge0$. Its full inner
+product is $m_t^2$, its squared norm as a test is $1+o(1)$, and
+the squared test mass outside $|\theta|\le R_0t$ is $O(1/R_0)$
+by the geometric series. Cauchy--Schwarz and bounded fourth moments
+give, on sending $R_0$ to infinity,
+\[
+ \E\int W H^2\le M-\alpha^2\E m_t^4+o(1).
+\]
+Here the error notation expresses a limiting upper bound.
+Since $m_t^2\ge2-o(1)$ uniformly by the basis property and the
+negligible contribution of doubles, independent copies show
+$\Var(m_t^2)\ge(8-o(1))\Var(m_t)$. In particular
+$\alpha^2\E m_t^4+m_*^2\ge\alpha^2 U^2+U-o(1)$.
+Now \eqref{concl} proves Theorem~\ref{main}.
+
+\section{An excluded profile law}\label{application}
+Consider the following probabilities in units of $1/100000$:
+\[
+\begin{array}{c|rrrrrrr}
+ (p,h,q)&(0,0,4)&(0,4,0)&(0,8,0)&(2,0,0)&(4,0,2)&(4,2,0)&(6,0,0)\\\hline
+ \text{mass}&28491&3306&27865&28928&2571&1034&7805
+\end{array}
+\]
+The certificate in \cite{shared} shows that these moments satisfy
+the two-class tests there, including all complex scalar inequalities
+at coefficient $547/500$. Nevertheless, no partition as above
+can have even the first and second limiting moments of this law.
+Indeed $[p+q-h]=0$, $U=59553/12500$, and $k=71/50$ gives
+\[
+ 38<M<39,\qquad 0<D<31/1000,\qquad
+ K<38,\qquad U^2/16>7/5 .
+\]
+These contradict Theorem~\ref{main}. The exact check is in
+\texttt{verify\_indefinite\_moment.py}. The conclusion excludes
+this particular law. The next section strengthens the conclusion
+under the balance hypothesis. The general ceiling of eight is
+not excluded.
+\section{A complete pair in a balanced class}
+The previous example can be replaced by an entire class of
+distributions. In this section assume $r\le9$ eventually.
+\begin{theorem}\label{pair}
+Suppose $[p+q-h]=0$. If
+$[\mathbf1_{\{r=2,\ p=0\}}]=0$, then
+\[
+                   [\mathbf1_{\{r=8,\ p>0\}}]>0
+\]
+whenever these limits exist. Thus a class containing both ends
+of almost all unique sums in the sampled law must contain a
+complete pair at a positive mass of fourfold sums.
+\end{theorem}
+This is a balanced-class assertion. The class of endpoints frequent
+in unique sums need not have the required balance.
+
+\subsection*{A sharper energy bound}
+Assume for contradiction that the last mass is zero.
+The limiting profile law is supported on the following $22$ triples:
+\[
+ (2,0,0),\qquad p+h+q\in\{4,6\},\qquad
+ p+h+q=8\text{ with }p=0,
+\]
+with nonnegative even entries. Indeed the odd counts are supported
+on doubles of negligible mass, and the ceiling and basis are eventual.
+The same negligible-site conclusions hold with logarithmic weights
+on $[1/b,1/a]$ by the replacement in Lemma~\ref{energy}.
+
+Fix $k=1431/1000$, $\lambda=5k^2-1$.
+We claim that the bound on the full squared norm of $LH$ can be
+replaced by $5M/16+\lambda U/2$.
+For fixed $n$ use the two normalized differences $u,v$ in
+Lemma~\ref{energy}. Bound the even part of the kernel by
+$5/16+(u^2+v^2)/4$, since $2u^2v^2\le u^2+v^2$.
+Outside the constant term, assign the contributions symmetrically
+to the two ordered representations. On averaging orientations,
+the total charge to $u^2$ per second representation is at most:
+\begin{itemize}
+\item $1/2$ or $k^2/2$ for two pure pairs, according as their
+classes agree or differ,
+\item $k/2$ for one pure and one mixed pair,
+\item $(1+k^2)/4+3(k^2-1)/8$ for two mixed pairs.
+\end{itemize}
+Here the charge includes both symmetric contributions in the
+double sum. The last term uses $2|uv|\le u^2+v^2$ after the
+orientation cancellation. For $r\le6$ the total charge per
+first representation is at most $\max(3k^2,3k,3\lambda/4)$.
+For $r=8$ the opposite pure classes cannot occur together,
+so the total is at most $\max(4k,\lambda)$. Both are at most
+$\lambda$.
+
+Finally the logarithmic average of the sum of $u^2$ over
+representations at each $n$ is at most $U/2+o(1)$.
+To see this put $F(t)=\sum_{a'\in A}e^{-ta'}$, $m_t=\sqrt t F(t)$.
+Then
+\[
+ t^3\sum_{a',d'\in A}(a'-d')^2e^{-t(a'+d')}
+ =(\partial-2)(\partial-1)m_t^2-4(\partial m_t-m_t/2)^2 .
+\]
+Averaging the right side gives $U-4\E(\partial m_t)^2+o(1)$.
+The derivatives of fixed order are bounded by the counting bound
+for $A$, so all endpoint terms vanish after normalization.
+On the left the kernel integration gives twice the stated
+logarithmic average by $\int_0^\infty s^2 e^{-s}ds=2$.
+This proves the claim.
+
+Apply the curvature argument also with weight $1-W$. It gives
+\[
+ \E\int (1-W)(LH)^2\ge\tfrac1{16}\E\int(1-W)H^2-o(1)
+ \ge\alpha^2 U^2/16-o(1)
+\]
+by Cauchy--Schwarz and the central estimate. Thus the proof of
+Theorem~\ref{main} gives
+\[
+ D K'\ge U^2/16,\qquad K'=5M/16+\lambda U/2-\alpha^2U^2/16 .
+\]
+Both factors are nonnegative. Taking $\tau=37/1000$ yields
+$D+\tau^2 K'-\tau U/2\ge0$.
+
+\subsection*{A matrix constraint}
+For $l=(p,h,q)^t$ put $r=p+h+q$, $g=(1,0,1)^t/2$,
+$d=(1,2,1)^t/4$, and
+\[
+ C(l)=\begin{pmatrix}
+ p^2&ph&h^2/4\\
+ ph&h^2/2+2pq&hq\\
+ h^2/4&hq&q^2
+ \end{pmatrix},\qquad
+ Z(l)=\begin{pmatrix} C(l)-rgg^t&rd\\ rd^t&1\end{pmatrix}.
+\]
+Then $[l]=Ud$ by balance and Cauchy--Schwarz on the two
+exponential sums at positive real arguments. We have
+\begin{equation}\label{matrix}
+                         [Z(l)]\succeq0 .
+\end{equation}
+Indeed $[C(l)]$ is the averaged Gram matrix of
+$\sqrt t(|X|^2,2\operatorname{Re}(X\bar Y),|Y|^2)^t$ by Parseval.
+On $|\theta|\le R_0t$ this vector is, in averaged squared norm,
+$d\sqrt t |X+Y|^2+o(1)$ by balance as in the central estimate.
+The central Gram contribution is thus at least $U^2dd^t$
+in the limit as $R_0\to\infty$. Off that arc the first moment vector
+at each radius differs from $m_t g$ by a term tending to zero
+in averaged squared norm, by disjointness of $P,Q$, the circle
+fourth bounds and balance. Cauchy--Schwarz at each radius therefore
+gives a further $Ugg^t$ in the Gram bound. These two estimates
+give \eqref{matrix} by the Schur complement.
+
+\subsection*{Separation of all profiles}
+Set $v=(1,k,1)^t$, so $[v^t C(l)v]=M$. With $r_0=479/100$ define
+\begin{align*}
+ S(l)={}&(1+5\tau^2/16)v^t C(l)v+(\lambda\tau^2/2-\tau/2-1)r\\
+ &-\alpha^2(1+\tau^2/16)(2r_0r-r_0^2).
+\end{align*}
+Then $[S(l)]\ge0$ by $U^2\ge2r_0U-r_0^2$ and the sharper energy
+bound. Yet the exact positive definite matrix
+\[
+ B=10^{-8}\left(200I+
+ \begin{pmatrix}
+ 251113507&109232362&-89054473&-454725576\\
+ 109232362&47515202&-38737981&-197801981\\
+ -89054473&-38737981&31582130&161263114\\
+ -454725576&-197801981&161263114&823433806
+ \end{pmatrix}\right)
+\]
+satisfies on every allowed profile
+\[
+ S(l)+\operatorname{tr}(BZ(l))-6.14640899(p-q)
+                 +3.07203055(h-p-q)<-1/500 .
+\]
+The companion verifier checks the positive pivots and all $22$
+strict inequalities rationally. Taking averages contradicts
+\eqref{matrix} and $[l]=Ud$. This proves Theorem~\ref{pair}.
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{shared} \emph{Four shared summands and three incident pairs
+in additive bases of order two}, local manuscript, final section,
+\texttt{Erdos28/papers/four\_shared/four\_shared.tex}.
+\end{thebibliography}
+\end{document}

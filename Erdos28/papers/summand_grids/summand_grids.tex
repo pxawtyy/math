@@ -1,0 +1,534 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Grids of summands]{Prescribing representation counts on translated\\ grids of sums from the basis itself}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+Suppose an asymptotic basis has eventually at most nine ordered
+representations. Inside any dense graph on a sufficiently short
+prefix of the basis we find complete bipartite graphs of each fixed
+size. On the same graph every assignment of two or eight to the
+edge sums occurs on linearly many translations. In particular all
+the original edges may have unique sums. The transferred estimate
+uses bounded energy of differences in both vertex sets and ordinary
+third Gowers uniformity in the translation variable. A separate
+Fourier estimate handles all sums within one vertex set, including every double.
+For a positive proportion of translations we also obtain a rank
+lower bound and logarithmically many columns realizing every
+word on rows indexed by the basis.
+\end{abstract}
+\maketitle
+\section{Statement}
+Let $A\subset\N$ be an asymptotic basis of order two, and put
+$S_j=A\cap(j-A)$ and $r(j)=|S_j|$.
+\begin{theorem}\label{main}
+Suppose $r(j)\le9$ eventually. There is $\delta\in(0,1/4)$
+such that, for any fixed $k,l\ge1$ and $\eta>0$, the following
+holds for all sufficiently large $N$. Set
+$B=A\cap[0,\delta N]$ and take any $G\subset B\times B$
+with $|G|\ge\eta |B|^2$.
+For some $c=c(A,k,l,\eta)>0$ at least $c|B|^{k+l}$ tuples
+\[
+ (a_1,\ldots,a_k,b_1,\ldots,b_l)\in B^{k+l}
+\]
+have distinct entries and distinct sums $s_{ij}=a_i+b_j$,
+all $(a_i,b_j)\in G$, and the following property.
+For every $w\in\{2,8\}^{k\times l}$ at least $cN$ integers
+$1\le n<N-\max s_{ij}$ satisfy
+\begin{equation}\label{target}
+ r(n+s_{ij})=w_{ij}\qquad(1\le i\le k,\ 1\le j\le l).
+\end{equation}
+For each such translation counted, the sets $S_{n+s_{ij}}$
+are pairwise disjoint and avoid all the displayed vertices.
+\end{theorem}
+
+\begin{corollary}
+One may require $r(a_i+b_j)=2$ on the entire original grid.
+Alternatively one may require $r(a_i+b_j)=8$ throughout.
+One can select $\gg_{A,k,l}\sqrt N$ translations per word with
+all the translated endpoint sets mutually disjoint across the
+entire selection.
+\end{corollary}
+
+The offsets in this result satisfy rectangle identities and
+come from prescribed pairs of actual summands. The translation
+variable is an integer, with no requirement of membership in $A$.
+
+\section{A weighted cube estimate}
+Use probability measure on a finite abelian group $Z$ of order $p$.
+Write $\Delta_h f(t)=f(t)f(t+h)$ for real $f$, and put
+\[
+ \|f\|_{U^3}^8=\E_{h,j}\big|\E_t\Delta_h\Delta_j f(t)\big|^2.
+\]
+For independent random variables $a,b$ of arbitrary laws on $Z$
+let $D_a(h)=p\Pr(a'-a=h)$ and $D_b(j)=p\Pr(b'-b=j)$, where
+primes denote independent copies.
+\begin{lemma}\label{box}
+Let $n$ be uniform and independent of $a,b$.
+For any four real functions $f,F_1,F_2,F_3$ bounded by one
+in absolute value,
+\[
+ \left|\E_{a,b,n} f(n+a+b) F_1(b,n)F_2(a,n)F_3(a,b)\right|^8
+ \le \|D_a\|_2\|D_b\|_2\|f\|_{U^3}^4 .
+\]
+\end{lemma}
+\begin{proof}
+First apply Cauchy--Schwarz in $(a,b)$, removing $F_3$ and
+duplicating $n$. Then apply it in $(a,n,n')$, removing both
+copies of $F_2$ and duplicating $b$. Finally apply it in
+$(b,b',n,n')$, removing the four copies of $F_1$ and duplicating
+$a$. This bounds the eighth power by the expectation of the
+product of $f$ at the eight sums. Conditional on $a,a',b,b'$,
+the base points $n+a+b,n'+a+b$ are independent uniform. Thus
+the bound equals
+\[
+ \E_{h,j}D_a(h)D_b(j)
+    \big|\E_t\Delta_h\Delta_j f(t)\big|^2 .
+\]
+Cauchy--Schwarz and the bound of one on the inner absolute
+value prove the claim.
+\end{proof}
+
+\section{Transfer to a single common grid}
+We use Theorem 1.2 of \cite{patterns}, in its eventual ceiling
+case. Namely take a prime $4N<p<8N$ and $Z=\mathbb Z/p\mathbb Z$.
+There exist $X_2,X_8\subset[0,N)$ at the respective levels,
+of equal size at least $\alpha N$ for a fixed $\alpha>0$, with
+\[
+ \|\ind_{X_2}-\ind_{X_8}\|_{U^3}=o(1).
+\]
+Indeed the only even pair up to nine whose square roots differ
+by more than one is $(2,8)$. Fix $\delta=\alpha/8$, decreasing
+$\alpha$ to at most one if necessary. Then $|B|\asymp_A\sqrt N$
+by coverage and bounded counts. For uniform $a$ on $B$,
+\[
+ \|D_a\|_2^2=\frac p{|B|^4}\sum_h
+     \#\{(x,y)\in B^2:x-y=h\}^2
+   =\frac p{|B|^4}\sum_s r_B(s)^2=O_A(1).
+\]
+There is no wraparound in the equality of sums.
+
+Take independent uniform vertices in $B$ and, for each word $w$,
+define a number depending on those vertices by
+\[
+ P_w=\E_{n\in Z}\ind_{[1,N)}(n)
+       \prod_{i,j}\ind_{X_{w_{ij}}}(n+a_i+b_j).
+\]
+Every match is an ordinary integer match and satisfies the
+upper bound on $n$ in the statement. Write $P_0$ for the
+all-two word statistic. Then
+\begin{equation}\label{mean}
+ \E_{\rm vertices}(P_w-P_0)^2=o(1)
+\end{equation}
+for every word. In fact expand a product $P_wP_v$ using two
+independent translations. Replace the factors by all-two factors
+one at a time. In a change at $(n,a_i,b_j)$, fix all variables
+outside this triple. Every other factor omits at least one of
+the three variables, including the factor at the same edge for
+the other translation. Group them by an omitted variable and
+apply Lemma~\ref{box} to the difference. Each change costs $o(1)$,
+uniformly in the fixed values. Thus each of the three expectations
+in the expanded square equals $\E P_0^2+o(1)$. This argument
+works even if some of the independent variables happen to have
+equal values.
+
+Put $J_G=\prod_{i,j}\ind_G(a_i,b_j)$. For fixed $n$ consider the
+edge function $W_n(a,b)=\ind_G(a,b)\ind_{X_2}(n+a+b)$.
+For any nonnegative edge function $W$ the expectation of
+$\prod_{i,j}W(a_i,b_j)$ is at least $(\E W)^{kl}$.
+Indeed average first in the $b_j$, use Jensen with exponent $l$,
+then average in the $a_i$ and use Jensen with exponent $k$.
+A further application over $n$ with the restriction included in
+the edge function gives
+\[
+ \E J_G P_0
+ \ge \left(\E_{a,b,n}\ind_{[1,N)}(n)W_n(a,b)\right)^{kl}
+ \ge (\eta\alpha/16)^{kl}=:d>0.
+\]
+The last inequality uses $a+b\le2\delta N$, so at least
+$\alpha N-2\delta N-1$ points remain for each allowed edge.
+Hence a proportion at least $d/2$ has $J_G=1$ and $P_0\ge d/2$.
+By \eqref{mean} all but $o(1)$ of these have $P_w\ge d/4$
+simultaneously for the finitely many words.
+
+\section{Removing intersections}
+Write $B'=A\cap[0,N)$, and let $m(h)$ be its ordered difference
+count in the integers. As above $\sum_h m(h)^2=O_A(N)$.
+For two distinct cells the difference of sums has point masses
+at most $O_A(N^{-1/2})$ by conditioning on all but one vertex.
+In fact its distribution has squared norm in counting measure
+$O_A(1/N)$: a single difference of independent vertices has
+this bound by the energy estimate, and adding an independent
+difference cannot increase it by Jensen. Since
+$\#\{h:m(h)>N^{1/4}\}=O_A(N^{1/2})$, Cauchy--Schwarz shows
+that a proportion $o(1)$ of the tuples has any such difference.
+This excludes equal sums as well. Repeated vertices occur on a
+proportion $o(1)$ by direct counting.
+
+For each remaining tuple and each pair of distinct cells of
+sums $s,t$, a common endpoint $x$ of $n+s,n+t$ gives an ordered
+pair $n+s-x,n+t-x$ at difference $s-t$ in $B'$. Thus at most
+$|B'|m(s-t)=O_A(N^{3/4})$ translations need be removed.
+Avoiding the original vertices costs $O_{A,k,l}(\sqrt N)$ more.
+This proves Theorem~\ref{main}.
+
+For the corollary apply the same two-level result at prefix
+length $\lfloor\delta N\rfloor$. Either level yields $\gg_A N$
+edges in $B^2$, since all endpoints belong to $B$.
+Finally one translation uses at most $8kl$ endpoints and each
+endpoint forbids at most $kl|B'|$ translations. Greedy selection
+in any word order therefore gives the claimed simultaneous
+packing after reducing the constant by a factor depending on
+$k,l,A$. The argument gives necessary conditions and does not
+exclude the ceiling of eight.
+
+\section{All pairs from one vertex set, including doubles}
+The preceding positivity argument is bipartite. For cliques we
+use a different estimate, exploiting the translation form of
+all the other edge functions.
+\begin{theorem}\label{clique}
+Under the same assumption and with the same $\delta$, take any
+$B_0\subset B$ of size at least $\eta |B|$, with $\eta>0$ fixed.
+For each fixed $m\ge2$, a positive proportion of the tuples of
+distinct $a_1,\ldots,a_m\in B_0$ have the following property.
+For all words on the sites
+\[
+ \{a_i+a_j:1\le i\le j\le m\}
+\]
+with letters two and eight, at least $cN$ positive translations
+realize the word below $N$. Here $c>0$ and the proportion may
+depend on $A,m,\eta$. The sites are distinct and the disjointness
+conclusions of Theorem~\ref{main} apply.
+\end{theorem}
+All $\binom{m+1}2$ sites can therefore be specified independently.
+The double $2a_i$ is translated as well. There is no claim that
+$n+2a_i$ lies in $2\cdot A$.
+
+Use normalized Fourier coefficients on $Z$, with
+$\widehat f(\xi)=\E_x f(x)\exp(-2\pi i\xi x/p)$.
+For a probability law let $\mu$ denote its density relative to
+uniform probability.
+\begin{lemma}\label{fourier}
+Let $a,b,n$ be independent, with $n$ uniform and
+$\|D_a\|_2,\|D_b\|_2\le K$. For real $f$ with $\|f\|_2\le1$
+and real $F,G,H$ bounded by one in absolute value,
+\[
+ \left|\E f(n+a+b)F(n,a)G(n,b)H(n)\right|
+ \le K^{3/4}\|\widehat f\|_\infty^{1/4}.
+\]
+\end{lemma}
+\begin{proof}
+Square by Cauchy--Schwarz in $(b,n)$ and duplicate $a$.
+Put $t=n+a+b$, $d=a'-a$. The bound for the square is
+\[
+ \E_d D_a(d)\E_{t,b}\Delta_d f(t)P_d(t-b),
+\]
+where $P_d(x)$ is the conditional average of
+$F(x-a,a)F(x-a,a')$ given $a'-a=d$, or zero on null events.
+Here $t$ is uniform independently of the three vertices.
+By Parseval in $t$ and $\|P_d\|_2\le1$ the inner
+absolute value is at most
+$(\sum_\xi|\widehat\mu_b(\xi)|^2|\widehat{\Delta_d f}(\xi)|^2)^{1/2}$.
+Thus the fourth power is bounded by
+$K^2\sum_\xi|\widehat\mu_b(\xi)|^2 B_\xi$, where
+\[
+ B_\xi=\E_d|\widehat{\Delta_d f}(\xi)|^2
+ =\sum_\lambda|\widehat f(\lambda)|^2
+                 |\widehat f(\xi-\lambda)|^2
+\]
+by Fourier expansion in $d$. We have $\sum B_\xi\le1$,
+$\max B_\xi\le\|\widehat f\|_\infty^2$ and
+$\sum|\widehat\mu_b|^4=\|D_b\|_2^2$. Cauchy--Schwarz finishes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{clique}]
+Put $h=\ind_{X_2\cap(2\delta N,N)}$ and $q=\binom{m+1}2$.
+First we show that for independent uniform vertices from $B_0$
+the average over the vertices and uniform $n$ of
+\begin{equation}\label{allh}
+ \ind_{[1,N)}(n)\prod_{1\le i\le j\le m}h(n+a_i+a_j)
+\end{equation}
+is bounded below by a positive constant. The restriction on $n$
+is automatic from any factor on the support of $h$. Also
+$\E h\ge\alpha/16$ for large $N$.
+We include the frequency selection to specify the order of
+all dependencies. Let $b_*=(\alpha/16)^{2q}$,
+$\epsilon=b_*/(100q)$. For each $0<\lambda\le1$ put
+$L=\{\xi:|\widehat h(\xi)|>\lambda\}$, so $|L|\le\lambda^{-2}$.
+Use a probability density $\sigma$ proportional to
+\[
+ \prod_{\xi\in L}(1-\|\xi x/p\|/\epsilon)_+,
+\]
+where $\|\cdot\|$ denotes distance to the nearest integer.
+The normalizing mean is bounded below by
+$u=2^{-|L|}\lceil2/\epsilon\rceil^{-|L|}$:
+two independent uniform phase vectors fall into the same box
+of side at most $\epsilon/2$ with probability at least
+$\lceil2/\epsilon\rceil^{-|L|}$, and their difference comes
+from a uniform group element. Put $\nu=\sigma*\sigma$, using normalized convolution.
+Then $h_0=h*\nu$ lies in $[0,1]$,
+and
+\[
+ |h_0(t+v)-h_0(t)|\le\epsilon
+ \quad\text{if}\quad\max_{\xi\in L}\|\xi v/p\|
+       \le u\epsilon^2/(1+|L|).
+\]
+This follows by telescoping the product and using the Lipschitz
+bound $1/\epsilon$ on each factor, then averaging against the other copy of $\sigma$.
+For empty $L$ the condition
+is vacuous. Partitioning the phases of vertices into boxes of
+at most half this side, choose a box containing a proportion
+at least $\beta(\lambda)>0$ of $B_0$, using the worst bound over
+$|L|\le\lambda^{-2}$. Call the resulting set $C$.
+For vertices in $C$ any two edge shifts differ by
+a displacement satisfying the displayed condition.
+Uniform vertices on $C$ have $\|D\|_2\le K(\lambda)$
+by the energy estimate, with $K(\lambda)$ depending only on
+$\lambda,A,m,\eta$.
+
+Starting at $\lambda_1=1$, choose successively
+$0<\lambda_{j+1}<\lambda_j/2$ so small that
+$K(\lambda_j)^{3/4}(2\lambda_{j+1})^{1/4}\le\epsilon$.
+Among more than $\epsilon^{-2}$ successive bands
+$\lambda_{j+1}<|\widehat h|\le\lambda_j$ one has squared
+Fourier mass at most $\epsilon^2$. Use this $j$ and
+$\lambda=\lambda_j$ above. All choices range over a fixed
+finite list independent of $N$.
+Write $h-h_0=e+f$, retaining in $e$ the frequencies above
+$\lambda_{j+1}$ in magnitude of $\widehat h$. On $L$,
+$|1-\widehat\nu|\le 4\pi\epsilon$ by support, and the middle
+band costs at most $2\epsilon$ in norm. Hence
+$\|e\|_2\le15\epsilon$, $\|\widehat f\|_\infty\le2\lambda_{j+1}$
+and $\|f\|_2\le1$ since $0\le\widehat\nu\le1$.
+
+Condition all vertices to lie in $C$. Replace the off-diagonal
+factors of \eqref{allh} one at a time by $h_0$. Fixing the other
+vertices, all remaining factors group into functions of
+$(n,a_i),(n,a_j),n$ bounded by one. The term $e$ costs at most
+$15\epsilon$ by uniformity of $n$. The term $f$ costs at most
+$\epsilon$ by Lemma~\ref{fourier}. Let $L(n)=\E_{a\in C}h_0(n+2a)$,
+$H(n)=\E_{a\in C}h(n+2a)$. Each smoothed factor can be replaced
+by $L(n)$ at cost $\epsilon$ by the phase box property.
+Averaging the untouched doubles gives $H(n)^m$.
+Since $h_0=h*\sigma*\sigma$ and $\sigma$ is even,
+$L=H*\sigma*\sigma$, and $\E LH=\|H*\sigma\|_2^2\ge(\E h)^2$.
+Consequently
+\[
+ \E L^{q-m}H^m\ge \E (LH)^q\ge(\E h)^{2q}\ge b_* .
+\]
+This leaves at least $b_*-17q\epsilon>0$ after all errors.
+The probability of the conditioning is bounded below by
+$\min_j\beta(\lambda_j)^m$, proving the claim.
+
+\subsection*{Changing an off-diagonal entry}
+Use the word statistics of \eqref{mean} on the $q$ sites, with
+the full sets $X_2,X_8$. In a product of two statistics replace
+off-diagonal factors by the all-two factors via Lemma~\ref{box}.
+The doubles omit at least one of the two changing vertices,
+so this still costs $o(1)$ per change.
+
+\subsection*{Changing a diagonal entry}
+Let $w=\ind_{X_2}-\ind_{X_8}$. Write the two independent uniform
+translations as $n,n+d$. In a change at the first translation
+on vertex $a_i$, pair up the factors at every site across the two
+translations. The target becomes $w_d(n+2a_i)$, where
+$w_d(x)=w(x)g(x+d)$ and $g$ is the other site's indicator at
+the same double. For a change in the other translation exchange
+the variables first. Define
+$\|v\|_{U^2}^4=\E_u|\E_x\Delta_u v(x)|^2$.
+Expanding the square and using the independence of $x$ and $x+d$,
+\[
+ \E_d\|w_d\|_{U^2}^4
+ =\E_{u,v}(\E_x\Delta_u\Delta_v w(x))
+          (\E_y\Delta_u\Delta_v g(y))
+ \le\|w\|_{U^3}^4\|g\|_{U^3}^4=o(1).
+\]
+
+Fix $d$. Each paired factor at an edge incident with $i$ has
+the form $v(n+a_i+a_j)$ with $0\le v\le1$.
+For any $\tau>0$ we can replace $v$ by a real function $v_0$
+in $[0,1]$ with
+\[
+ \|\widehat{v-v_0}\|_\infty\le\tau,\qquad
+ \sum|\widehat v_0|\le C(\tau)
+\]
+uniformly in $p,d$. Indeed use the preceding smoothing construction
+with $h=v$, $\lambda=\tau/2$, $\epsilon=\min(\tau/20,1/10)$.
+On the selected frequencies the support bound gives the first
+inequality and elsewhere use $|1-\widehat\nu|\le 2$.
+Cauchy--Schwarz gives the second since
+$\|v\|_2\|\nu\|_2\le1/u$.
+
+Replace just these $m-1$ paired incident factors. For each change
+all other factors, after fixing the other vertices, depend on
+$(n,a_i)$, $(n,a_j)$ or $n$ alone, including the target double.
+This uses the pairing at fixed $d$ to remove any second factor
+on the changing edge. Thus Lemma~\ref{fourier} bounds the total
+cost by $O_{A,m,\eta}(\tau^{1/4})$ using the energy of $B_0$.
+Expand the smoothed factors in Fourier series, now fixing every
+vertex but $a_i$. Each term apart from the Fourier coefficients
+has the form
+\[
+ \E_{n,a_i} w_d(n+2a_i)P(n)Q(a_i)
+\]
+with functions of modulus at most one. Squaring in $n$ and
+duplicating $a_i$ bounds the squared modulus by
+$\|D_{2a_i}\|_2\|w_d\|_{U^2}^2$, by Cauchy--Schwarz in the
+difference. Doubling permutes the group. After summing the
+coefficients and averaging over $d$ the result is $o_\tau(1)$
+for each fixed $\tau$. Letting $\tau$ decrease to zero proves
+that changing one diagonal costs $o(1)$.
+
+This proves \eqref{mean} for the complete system. The restricted
+all-two product in \eqref{allh} bounds the full all-two statistic
+from below. Its positivity gives all words on the same tuples
+as before. Every difference of distinct sites is either a
+nonzero multiple by $\pm1$ or $\pm2$ of a vertex difference,
+or contains two independent vertices with invertible coefficients
+after the remaining vertices are fixed. Its distribution has
+squared norm $O_{A,\eta}(1/N)$ in counting measure by the same energy
+bound and Cauchy--Schwarz for the convolution of two dilates
+(their Fourier fourth powers have equal sums).
+The removal of intersections follows unchanged, with constants
+also allowed to depend on $\eta$.
+\end{proof}
+
+\section{Growing matrices on a single translation}
+In this section we allow the row selected for a word to depend
+on that word. In return, the dimensions can grow with $N$ and
+the translation is the same for the entire family.
+\begin{theorem}\label{growth}
+There are $\delta_0,c>0$, $C>1$ and $H_0$ depending only on $A$
+such that the following holds for all sufficiently large $N$.
+Let $X=A\cap[0,\delta_0 N]$ and let $Y\subset[0,\delta_0 N]\cap\N$
+be arbitrary with $H=|Y|\ge H_0$. Put $D=\max X+\max Y$.
+For at least $cN$ integers $1\le n<N-D$ the matrix
+\[
+ (r(n+x+y))_{x\in X,\ y\in Y}
+\]
+has both properties below.
+\begin{enumerate}
+\item Any real matrix of entries in $[0,1]$ predicting zero
+on twos and one on eights with average absolute loss at most
+$c$ has rank at least $cH^{1/4}$. Loss is zero at unspecified
+entries and the average uses all entries.
+\item For each $k\ge1$ with $H\ge\exp(Ck)$, at least
+an $\exp(-Ck)$ fraction of the $k$-subsets of columns have
+every word in $\{2,8\}^k$ on at least $|X|\exp(-Ck)$ rows.
+\end{enumerate}
+\end{theorem}
+In fact the rank bound is $cH/\mathcal E(Y)^{1/4}$, where
+$\mathcal E(Y)=\sum_j r_Y(j)^2$ is the additive energy. Thus it
+is at least $c_A\sqrt H$ for every $Y\subset A$, by bounded counts.
+For $Y=X$ one can in particular take $k=\lfloor(\log N)/(4C)\rfloor$
+after increasing $C$. Thus at a single translation one can
+prescribe any $k$ by $k$ array, keeping the columns fixed and
+choosing distinct rows outside those columns. Each requested
+row has $\gg_A N^{1/4}$ choices before exclusions. The theorem
+does not specify the translation in advance.
+
+\subsection*{Matrix version of the Fourier estimate}
+For $n\in Z$ let $P_n(a,b)$ be real matrices of rank at most $R$
+on the two supports, with entries bounded by one in absolute value.
+In the notation of Lemma~\ref{fourier},
+\begin{equation}\label{rankbound}
+ |\E_{n,a,b} f(n+a+b)P_n(a,b)|
+ \le\sqrt R\,\|D_a\|_2^{1/2}\|D_b\|_2^{1/4}
+                       \|\widehat f\|_\infty^{1/4}.
+\end{equation}
+To see this, factor each matrix as
+$P_n(a,b)=\langle u_{n,a},v_{n,b}\rangle$ with vector norms at most
+one and $\sqrt R$, respectively. Here is an elementary justification.
+For rank $r>0$ start with a factorization in dimension $r$ with
+row vectors $z_a$ spanning the space. Maximize
+$\det M$ for $M=\sum_a p_a z_a z_a^t$ over probability weights.
+The maximum is positive. Differentiating $\log\det$ toward
+the point mass at $a$ gives $z_a^t M^{-1}z_a\le r$.
+Use rows $M^{-1/2}z_a/\sqrt r$ and multiply the column vectors
+by $\sqrt r M^{1/2}$. The squared column norms are then
+$r\sum_a p_a P_n(a,b)^2\le r$. The zero matrix is immediate.
+Now apply Cauchy--Schwarz in $(b,n)$ with the column vector.
+The proof of Lemma~\ref{fourier} goes through with an extra
+factor $R$ for the square and with the product of the two $F$
+values replaced by the inner product of the two row vectors.
+Keeping the two difference norms separate yields \eqref{rankbound}.
+
+\subsection*{Continuous Fourier cost}
+Let $a,b$ be independent uniform elements of $X,Y$ respectively.
+Extend the prediction matrices by zero to all other $n$ in $Z$,
+using the prefix $0\le n<N-D$ here. Form the real sequence
+\[
+ B_j=\E_{a,b}P_{j-a-b}(a,b),\qquad 0\le j<N .
+\]
+We claim
+\begin{equation}\label{cont}
+ N^{-1/2}\int_0^1\left|\sum_{j<N}B_j\ee(jt)\right|dt
+          \ll_{A,\delta_0} \sqrt R\, \mathcal E(Y)^{1/8}H^{-1/2}.
+\end{equation}
+Indeed take a complex function $\phi$ of modulus at most one
+whose product with the polynomial equals the absolute value.
+Let $c_j=\int_0^1\phi(t)\ee(jt)\,dt$ for all integers $j$.
+Use the trigonometric polynomial $V=2K_{2N}-K_N$ where the
+Fej\'er kernel $K_M$ has coefficients $(1-|j|/M)_+$.
+Thus $\|V\|_1\le3$ and its coefficients equal one on $|j|\le N$.
+Set $f(j)=\sqrt p\,\widehat V(j)\operatorname{Re}c_j$ on least
+absolute representatives of $Z$. Then $\|f\|_2\le1$ by Parseval,
+and $\|\widehat f\|_\infty\le3/\sqrt p$ by convolution with $V$
+and averaging the two conjugate reflections. There is no aliasing
+since $p>4N$. The left side of \eqref{cont} equals
+$\sqrt{p/N}\E_{n,a,b}f(n+a+b)P_n(a,b)$.
+The norm $\|D_a\|_2$ is bounded as before, while
+$\|D_b\|_2^2=p\mathcal E(Y)/H^4\le p/H$ by the maximum difference multiplicity $H$.
+Equation \eqref{rankbound} proves the claim.
+
+\subsection*{Loss and deletion}
+Lemma 2.1 of \cite{prediction} gives $\epsilon\in(0,1/8)$ such
+that the left side of \eqref{cont} plus the average loss of
+$B_j$ on the prefix is at least $4\epsilon$. Take
+$\delta_0=\epsilon/2$. By affinity, the loss of $B_j$ is at most
+the prediction loss averaged over all matrices on $0\le n<N-D$
+plus $D/N\le\epsilon$. Choose $\rho>0$ small enough that
+\eqref{cont} is at most $\epsilon$ for $R=\lfloor\rho H/\mathcal E(Y)^{1/4}\rfloor\ge\lfloor\rho H^{1/4}\rfloor$.
+Thus the average loss is at least $2\epsilon$. Minimize the
+loss separately at each $n$ among matrices of rank at most $R$
+with entries in $[0,1]$, a compact set. A proportion at least
+$\epsilon$ of the $n$ must have minimum loss at least $\epsilon$,
+since every loss is at most one. Dropping zero and choosing $c$
+sufficiently small gives the first assertion.
+
+Fix any such $n$. The deletion argument in Section 4 of
+\cite{prediction} is purely finite and applies to its matrix.
+More explicitly, for $m=\lceil8k/\epsilon\rceil$,
+if fewer than $\epsilon/(4\binom{m+1}k)$ of the column subsets
+have every word at frequency $\epsilon/(8\cdot3^{m+1})$ or higher,
+that argument constructs a predictor with at most $3^m$ different
+rows and loss strictly below $\epsilon$. It samples $m$ training
+columns and bounds the error on a random deleted column by
+orienting the graph of frequent words differing in one bit.
+Here $C$ can be chosen so large that $H\ge\exp(Ck)$ guarantees
+$m+1\le H$ and $3^m\le R$, and that both displayed lower
+bounds exceed $\exp(-Ck)$. This contradicts the defining minimum
+on the selected translations and proves Theorem~\ref{growth}.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{patterns} \emph{Prescribing additive representation counts
+on sums of two and three increments}, companion manuscript,
+\texttt{gowers\_patterns.tex}.
+\bibitem{prediction} \emph{Prediction of representation levels and
+logarithmically many prescribed offsets}, companion manuscript,
+\texttt{translate\_prediction.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,374 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\title[Ternary frequency layers]{Two dilations and ternary frequency layers\\ and defects in additive bases}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+Let $r$ count ordered representations by an asymptotic basis of
+order two. If $r\le9$ eventually and $e_N,o_N$ count all and odd
+exceptions to $r\equiv2\pmod3$ below $N$, respectively, we show
+$(1+e_N)^8(1+o_N)\gg N$. A binomial polynomial forces excess mass
+on classes modulo successive powers of three. We bound the
+Fourier cost of all these excesses simultaneously and average over
+a chain of radii. The mass near frequency one half contributes at
+one radius and reduces the available fourth moment at the next.
+\end{abstract}
+\maketitle
+
+\section{Result}
+Let $A\subset\N$ be an asymptotic basis of order two, and put
+\[
+ r(n)=\#\{(a,b)\in A^2:a+b=n\},\quad
+ E=\{n\ge0:r(n)\not\equiv2\pmod3\},\quad Z=E\cup\{0\}.
+\]
+Write $e_N=|E\cap[0,N)|$ and let $o_N$ count its odd elements.
+Define $W$ by the expressions
+\[
+ z_*+\sum_{i=0}^{7}3^i z_i,\qquad z_*,z_0,\ldots,z_7\in Z,
+\]
+retaining an expression if at least one entry is zero or the sum is odd.
+\begin{theorem}\label{main}
+If $r\le9$ eventually then $W$ has positive lower density. Consequently
+\begin{equation}\label{result}
+ \boxed{(1+e_N)^8(1+o_N)\gg_A N},\qquad 1+e_N\gg_A N^{1/9}.
+\end{equation}
+\end{theorem}
+The counting implication follows by specifying one zero or odd entry
+and then bounding the remaining eight independently.
+If all sufficiently large counts off $\{2a:a\in A\}$ are two or
+eight, then $\gg_A N^{1/8}$ elements $a<N/2$ satisfy $r(2a)\ne5$.
+This strengthens the exponent $1/10$ of the two-grid argument
+\cite{grid}. The conclusion still permits all the defects to be
+on the doubled set. It does not exclude ceiling eight.
+
+\section{Two codes}
+Fix $j=7$ or $8$. Write
+\[
+ D=3^j,\qquad m=(D+1)/2,\qquad M=\frac{3\cdot2^{j-1}}{\sqrt D},
+ \qquad T_j=5\cdot2^{j-1},\qquad p_l=(2/3)^l.
+\]
+Let $q_j(n)=\#\{(a,b)\in A^2:a+Db=n\}$.
+Use all indices for $j=7$ and only odd indices for $j=8$.
+Write $d=1,2$ respectively, so the selected proportion is $1/d$.
+A block $[2Dk,2D(k+1))$ is clean if it avoids $W$.
+
+Over $\F$ put $F(z)=\sum_{a\in A}z^a$, $H=(1-z)^{-1}$ and
+$B=F^2-2H$. Frobenius gives
+$\sum q_j(n)z^n=F(z)F(z^D)=(2H+B)^m$.
+The ternary digits of $m$ are $j-1$ ones followed by a two.
+The rule $\binom ni=\prod_h\binom{n_h}{i_h}\pmod3$
+follows by expanding $(1+x)^n$ using $(1+x)^3=1+x^3$.
+Thus for $0<i<m$ with $\binom mi\ne0$ in $\F$,
+$B^i=\prod_h B(z^{3^h})^{i_h}$ is supported in $W$ by padding
+with a zero. For $j=7$ this holds also for $i=m$ since at most
+eight entries are used. For $j=8$ the odd support of $B^m$ lies
+in $W$ by definition. This distinction lets us test both dilations.
+
+On the selected sites in a run of consecutive clean blocks the
+coefficients equal a fixed polynomial modulo three
+\[
+ P(n)=\sum_{i=0}^{m-1}a_i\binom ni,\qquad a_{m-1}=2^m\ne0.
+\]
+Indeed mixed terms use only coefficients of $B^i$ from before the
+run, and their shifted binomials have degree at most $m-i-1$ by the
+integer Vandermonde identity before reduction. The selected sites
+in a block visit each residue modulo $D$ exactly $2/d$ times.
+The polynomial depends only on those residues.
+
+\begin{lemma}\label{tree}
+For every clean run there are nonnegative functions $w_l(n)$,
+$1\le l\le j$, periodic modulo $3^l$, with mean one and variance
+$\sigma_l^2$ over a period, such that on each block in the run
+\[
+ \frac{d}{2D}\sum_{n\ {\rm selected}}q_j(n) w_l(n)\ge K_l/\sqrt D,
+ \qquad
+ (K_l,\sigma_l^2)=
+ \begin{cases}
+ (M/p_l,(1-p_l)/p_l),&l<j,\\
+ (T_j/M,T_j/M^2-1),&l=j .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+The top index has $j$ digits all one. A binomial polynomial with
+top index consisting of $k$ ones and nonzero leading coefficient
+is nonzero at least $2^k$ times on the full digit cube. This holds
+for $k=0$. In its highest digit the polynomial is affine with slope
+having top index $k-1$ ones, proving the induction. For $k\ge1$ its
+least residues sum to at least $3\cdot2^{k-1}$ since each nonzero
+slope gives the three residues.
+
+Fixing the bottom $l<j$ digits leaves a polynomial in the remaining
+digits whose coefficient at the highest possible index of $j-l$
+ones is a binomial polynomial in the bottom digits with top index
+$l$ ones and leading coefficient $2^m$. Select $2^l$ inputs where
+it is nonzero. Each gives mass at least $3\cdot2^{j-l-1}$.
+Take $w_l$ equal to $1/p_l$ on the selected input classes and
+zero elsewhere.
+
+For $l=j$, choose $2^{j-1}$ lower-digit inputs where the slope in
+the last digit is nonzero. Let $c$ equal the least residues on
+these triples and zero elsewhere. Its mean is $M/\sqrt D$
+and its second moment $T_j/D$. Since $q_j\ge c$ at the tested
+sites, $w_j=\sqrt D\,c/M$ works.
+\end{proof}
+
+\section{The fourth moment away from the grids}
+Assume $b_N=|W\cap[0,N)|=o(N)$ on a sequence. Set
+\[
+ a=(N^2(1+b_N))^{-1/3},\quad b=(N(1+b_N)^2)^{-1/3},
+ \qquad L=\log(b/a)\to\infty.
+\]
+Write $\mathbb E$ for the normalized integral with $dt/t$ on $[a,b]$,
+and $\dot u=t\,du/dt$. Here $aN\to\infty$ and $b(1+b_N)\to0$.
+All bounded quantities have the same average up to $o(1)$ if $t$
+is replaced by a fixed multiple of $t$, by translation in $\log t$.
+
+Use $F$ over the reals. With probability measure on $\T$ put
+\[
+ f_t(x)=t^{1/4}F(e^{-t/2}\ee(x)),\qquad
+ u_t=tF(e^{-t})^2,\qquad m_t=\sqrt{u_t},\qquad \ee(x)=e^{2\pi i x}.
+\]
+The basis and ceiling give $2-o(1)\le u_t\le8+o(1)$,
+$\int |f_t|^2=m_t$ and
+\begin{equation}\label{total}
+ \int |f_t|^4=t\sum r(n)^2 e^{-tn}\le10u_t-16+o(1).
+\end{equation}
+Indeed $r^2\le10r-16$ on levels two through eight, and counts nine
+require $n=2a'$, $a'\in A$, of negligible Abel mass by the bound
+$|A\cap[0,X]|\ll_A 1+\sqrt X$. In particular $m_t,u_t$ and their
+first two logarithmic derivatives are uniformly bounded.
+
+Choose $\epsilon=\epsilon_N\downarrow0$ sufficiently slowly that
+$\sqrt b=o(\epsilon)$. Use circular intervals of radius $\epsilon$
+at the roots $k/(2\cdot3^8)$ modulo one. Write $B_t,Z_t$ for the
+fourth masses of $f_t$ at $0,1/2$, respectively, meaning the
+integrals over their intervals. Let $X_t$ be the fourth mass over
+the intervals at the nonzero multiples of $1/3^8$ modulo one, and
+$Y_t$ the mass over their translates by $1/2$. Denote their averages
+by $B,Z,X,Y$, and put $U=\mathbb E u_t$, $J=\mathbb E\dot m_t^2$.
+The two letters $B$ and $M$ in this section and below denote
+numerical quantities, separate from the formal series above.
+
+\begin{lemma}\label{budget}
+For $\gamma=2187/2000$,
+\begin{align}
+ X+Y+B+Z &\le(10-\gamma)U-16+\tfrac35 J+o(1),\label{available}\\
+ B&\ge U^2+8J-o(1),\qquad
+ Z_t\ge (t F(-e^{-t})^2)^2-o(1).\label{central}
+\end{align}
+\end{lemma}
+\begin{proof}
+For the central estimates project $f_t^2$ on the two functions
+with coefficients
+$\sqrt t e^{-tn/2}$ and $\sqrt t(1-tn)e^{-tn/2}$ for $n\ge0$.
+Their Gram matrix tends to the identity by Riemann summation.
+Both have $o(1)$ squared mass off $\|x\|<\epsilon$ by summing the
+geometric series and its derivative. Their inner products with
+$f_t^2$ are $u_t,\dot u_t$. By \eqref{total} truncation to the
+interval changes these by $o(1)$. Thus $B_t\ge u_t^2+\dot u_t^2-o(1)$,
+and $\dot u_t^2=4u_t\dot m_t^2$ gives the average bound. Translate
+the first test by $1/2$ to obtain the other estimate.
+
+For \eqref{available} we give the localization of the analytic
+inequality in \cite{wv}, Lemma 3.1, with radial parameter $t/2$.
+For analytic $G$ with exponentially decreasing coefficients and
+$G(0)=0$, write $g_t=t^{1/4}G(e^{-t/2}\ee(x))$ and $h_t=\int|g_t|^2$.
+The input is
+\[
+ \int_0^\infty\!\!\int_\T |g_t|^4\,dx\,\frac{dt}t
+ \ge\int_0^\infty(\gamma h_t^2-\tfrac35\dot h_t^2)\frac{dt}t .
+\]
+For an integer $k\ge1$, choose the polynomial $P_k$ with boundary
+values
+\[
+ P_k(\ee(x))=\ee(kRx)\left(1-
+ \left|\frac{1+\ee(Rx)}{2}\right|^{2k}\right),\qquad R=2\cdot3^8.
+\]
+Its frequencies are nonnegative and its modulus is at most one
+in the disk. Set
+\[
+ G(z)=z^{\lceil1/b\rceil}P_k(z)F(e^{-a/2}z).
+\]
+The bound $\int |g_t|^4\ll_A e^{-2t/b}t(1+1/(t+a))$ gives
+an integral of $O_A(1)$ outside $[a,b]$. The same holds there for
+$\dot h_t^2$. Indeed Parseval and $(1+y)e^{-y}\ll e^{-y/2}$ give
+$|\dot h_t|\ll h_{t/2}$, so the fourth moment estimate applies.
+
+On $[a,b]$ we have $h_t,\dot h_t,\ddot h_t=O_A(1)$ by the same
+coefficient estimate. Moreover
+\[
+ \lim_{k\to\infty}\limsup_{N\to\infty}\mathbb E|h_t-m_t|=0.
+\]
+Indeed the shift and radial displacement cost $O_A(t/b+a/t)$
+in the second moment by summing the squared coefficients of $F$,
+before applying the mask. For the mask loss apply Cauchy--Schwarz
+using the bounded fourth integral and the $L^2$ norm of
+$1-|P_k(e^{-t/2}\ee(x))|^2$. For fixed $k$ this approaches its
+boundary norm uniformly, and the latter tends to zero by dominated
+convergence. Integration by parts in $\log t$ against $h_t-m_t$
+shows that the averaged difference of the squared derivatives
+also tends to zero in these successive limits. The boundary term
+is $O_A(1/L)$.
+
+Finally for fixed $k$ the mask tends uniformly to zero in the
+shrinking grid intervals. Off them its modulus is at most one.
+Replacing the displaced $F$ by the original in this comparison costs
+$o(1)$ in averaged fourth mass. In fact the normalized $L^4$ norm
+of their difference is $O_A(a/t)$, since its squared-series
+coefficients before normalization are bounded by
+$(an/2)^2 r(n)e^{-tn/2}$, and $r$ is bounded.
+Thus the averaged fourth mass off the grids is at least
+$\gamma U-\tfrac35 J-o(1)$, proving \eqref{available}.
+\end{proof}
+
+\section{Testing the frequency layers}
+For each $j$, put $H_j(t)=dt\sqrt D\sum_{n\ {\rm selected}}
+q_j(n)e^{-tn}$, where $d$ denotes the integer $1$ or $2$ above.
+The factor $dt$ in this definition means $d$ times $t$.
+Splitting the two parity classes gives
+\begin{align}
+ H_7(t)&=\sqrt{u_t u_{Dt}},&
+ H_8(t)&=\sqrt{u_t u_{Dt}}-t\sqrt D F(-e^{-t})F(-e^{-Dt}),
+\end{align}
+with the respective values of $D$. Thus \eqref{central} and
+arithmetic--geometric mean give
+\begin{equation}\label{means}
+ \mathbb E H_7(t)\le U+o(1),\qquad
+ \mathbb E H_8(t)\le U+\sqrt Z+o(1).
+\end{equation}
+
+On selected indices in complete clean blocks below $N$ set
+$\chi_l(n)=w_l(n)-1$ using Lemma~\ref{tree}. Put it equal to zero
+elsewhere. Write
+\[
+ C_l(x)=\sqrt t\sum_n\chi_l(n)e^{-tn/2}\ee(nx),\qquad
+ P(x)=f_t(x)f_{Dt}(Dx).
+\]
+The geometric sum of minimum weights on clean blocks is at least
+$\sum_{k=1}^{\lfloor N/(2D)\rfloor}e^{-2Dtk}-b_N=(1+o(1))/(2Dt)$.
+The extreme weights within each block have ratio at most $e^{2Dt}$.
+Consequently
+\begin{equation}\label{test}
+ \|C_l\|_2^2=\sigma_l^2/d+o(1),\qquad
+ \langle P,C_l\rangle\ge\frac{K_l-H_j(t)}{d D^{1/4}}-o(1).
+\end{equation}
+
+For $1\le i\le j$ let $B_{i,0}'$ be the union of intervals of
+radius $\epsilon/D$ at the fractions of exact denominator $3^i$
+on $\T$. For $j=8$ also take $B_{i,1}'=B_{i,0}'+1/2$.
+The squared mass of $C_l$ outside the layers $i\le l$ is $o(1)$.
+Indeed multiply by $\sum_{k=0}^{3^l-1}\ee(dkx)$.
+The undamped sum of shifted coefficients vanishes within each run
+away from the ends, since the shifts traverse a full period on
+selected sites. It is supported at $O_D(1+b_N)$ boundary sites.
+Damping adds $O_D(t)$ in norm after normalization. Thus the product
+has norm $o(1)$ uniformly in $t$. The multiplier vanishes precisely
+at the indicated centers. Compactness off the zeros proves the
+assertion on taking $\epsilon$ to zero sufficiently slowly.
+
+Write $I_{i,k}=\int_{B_{i,k}'}|P|^2$ and
+$Y_i'=\sqrt D(\sum_{k=0}^{d-1}\sqrt{I_{i,k}})^2$.
+For $d=2$ translation through $1/2$ negates $C_l$, so both parts
+of each layer have equal squared mass of $C_l$. Cauchy--Schwarz
+within each part, then over $i$, gives
+\[
+ \langle P,C_l\rangle\le\frac{\|C_l\|_2}{\sqrt d}
+             \left(\sum_{i\le l}Y_i'/\sqrt D\right)^{1/2}+o(1).
+\]
+Here $\|P\|_2=O_A(1)$ by \eqref{total}. Therefore
+\begin{equation}\label{cost}
+ \sum_{i\le l} Y_i'\ge V_l(H_j(t))-o(1),\qquad
+ V_l(h)=\frac{(K_l-h)_+^2}{\sigma_l^2}.
+\end{equation}
+
+\subsection*{Rational linear estimates}
+Let $n_i=2\cdot3^{i-1}$ be the number of centers in $B_{i,0}'$.
+Use the following nonincreasing weights, putting $w_{j+1}^*=0$.
+\[
+\begin{array}{c|c|r|c|c|c}
+ j&(w_i^*)_{1\le i\le j}&L_j^2=\sum n_i(w_i^*)^2&h_*& a_j &s_j\\ \hline
+ 7&(36,36,22,12,6,3,2)&42894&53/10&78/5&123/100\\
+ 8&(75,75,48,24,12,6,3,2)&189018&6&423/20&143/100
+\end{array}
+\]
+For $h\ge0$ we have
+\begin{equation}\label{linear}
+ L_j^{-1}\sum_{l=1}^j(w_l^*-w_{l+1}^*)V_l(h)\ge a_j-s_j h .
+\end{equation}
+For verification take the tangent to each convex function at $h_*$,
+which is below each $K_l$. For $l<j$ use
+$V_l(h)=(M-p_lh)_+^2/(p_l(1-p_l))$ and for $l=j$ use
+$V_j(h)=(T_j-Mh)_+^2/(T_j-M^2)$.
+The tangent intercepts and negative slopes after summation satisfy
+the displayed bounds by rational arithmetic, enclosing $M$ and $L_j$
+between consecutive multiples of $10^{-8}$ by squaring.
+The exact checks are in \texttt{verify\_ternary\_layers.py}.
+
+\subsection*{The shared cost}
+For fixed $j$ let $A_{i,k}=\int_{B_{i,k}'}|f_t|^4$.
+The map $x\mapsto Dx$ sends each interval onto the corresponding
+neighborhood of $0$ or $1/2$. Thus
+\[
+ \sqrt D\, I_{i,0}\le\sqrt{n_i A_{i,0}B_{Dt}},\qquad
+ \sqrt D\, I_{i,1}\le\sqrt{n_i A_{i,1}Z_{Dt}}
+\]
+when the respective parts are used. At $j=8$ use
+$(\sqrt x+\sqrt y)^2\le 12x/11+12y$.
+Multiply \eqref{cost} by successive weight differences, sum and
+apply \eqref{linear}. Cauchy--Schwarz in $i$ cancels $L_j$,
+since $\sum_i A_{i,0}\le X_t$, $\sum_i A_{i,1}\le Y_t$.
+A second application in $t$, using \eqref{means}, gives
+\begin{align*}
+ a_7-s_7U &\le \sqrt{XB}+o(1),\\
+ a_8-s_8(U+\sqrt Z)&\le \tfrac{12}{11}\sqrt{XB}
+                                   +12\sqrt{YZ}+o(1).
+\end{align*}
+The two dilations use the same $X,B$, since the intervals were
+enlarged to common neighborhoods before averaging.
+
+\section{Contradiction}
+Take $\rho=7/2$, $h=29/4$ and put
+\[
+ p=\frac{(\rho+12/11)^2}{4h}=\frac{10201}{14036},
+ \qquad q=\frac{12^2}{4h}=\frac{144}{29}.
+\]
+Add $\rho$ times the first inequality to the second. The right
+side is at most $h(X+Y)+pB+qZ+o(1)$. By
+\eqref{available}--\eqref{central} and
+$3h/5-8(h-p)<0$, we obtain
+\[
+ \rho a_7+a_8\le
+ -16h+\big((10-\gamma)h+\rho s_7+s_8\big)U-(h-p)U^2
+       +s_8\sqrt Z-(h-q)Z+o(1).
+\]
+Maximizing the two quadratics independently gives a contradiction.
+The right side before $o(1)$ is at most
+\[
+ -16h+\frac{((10-\gamma)h+\rho s_7+s_8)^2}{4(h-p)}
+       +\frac{s_8^2}{4(h-q)}
+ =\frac{3268356100897039}{44367360000000}
+ <\rho a_7+a_8-2 .
+\]
+This proves Theorem~\ref{main}.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{grid} \emph{Two frequency grids and a stronger bound for
+defects modulo three}, local manuscript,
+\texttt{Erdos28/papers/ternary\_grids/ternary\_grids.tex}.
+\bibitem{wv} \emph{Weighted variance, large representation counts and a
+criterion for sixteen representations}, local manuscript, Lemma 3.1,
+\texttt{Erdos28/papers/weighted\_variance/weighted\_variance.tex}.
+\end{thebibliography}
+\end{document}

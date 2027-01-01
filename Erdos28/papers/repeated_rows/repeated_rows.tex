@@ -1,0 +1,245 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_7}
+\newcommand{\dd}{\mathcal D}
+\title[Repeated rows at equal sums]{Repeated rows at equal sums and a finite obstruction\\ to separating two from eight}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+We give a necessary condition on every accurate approximation
+to the three-variable representation table of an asymptotic basis
+with eventual ceiling nine. On a rectangle of initial segments
+more than $26$ percent of pairs must have a different unordered
+pair giving almost the same entire row. Analogous percentages
+for at least three and at least four unordered pairs are
+$25$ and $1.45$, on possibly different rectangles. We construct a symmetric
+finite table with variance above the angular threshold and small
+operator norm after centering. It separates two from eight at rank
+seven in every slice. We then rule out even approximate realization
+of this table by such a basis under any relabeling.
+\end{abstract}
+\maketitle
+\section{A condition from equal sums}
+Let $A\subset\N$ be an asymptotic basis of order two, with
+ordered count $r$ at most nine eventually. Write
+$B=A\cap[0,N)$ and $M=|B|$. For a table $T:B^3\to\mathbb R$
+and $0<\tau<1$ let $\dd_\tau(T)$ consist of those pairs
+$(a,b)$ for which there is $(a',b')\in B^2$ different even up
+to interchange such that
+\[
+ \#\{c\in B:T(a,b,c)\ne T(a',b',c)\}<\tau M .
+\]
+For $k=2,3,4$ write $\dd_{\tau,k}(T)$ for the corresponding
+condition with $k$ ordered pairs including $(a,b)$, distinct
+up to interchange and with all pairwise row distances below
+$\tau M$. Thus $\dd_{\tau,2}=\dd_\tau$. Set
+\[
+ \alpha_2=13/50,\qquad\alpha_3=1/4,\qquad\alpha_4=29/2000 .
+\]
+\begin{theorem}\label{rows}
+For each $\tau$ there exists $\eta>0$ such that for all large
+$N$ the following holds. If $T$ differs from $r(a+b+c)$ on at
+most $\eta M^3$ triples, then for each $k=2,3,4$ there are initial segments $X,Y$
+of the ordered set $B$ with $|X|,|Y|\ge\eta M$ such that
+\[
+ |\dd_{\tau,k}(T)\cap(X\times Y)|>\alpha_k |X||Y| .
+\]
+\end{theorem}
+All $k$ pairs can be required to have the same sum below $N$,
+and to have $2k$ distinct endpoints. The segments can depend on
+$k$. In the case $k=4$ one can require exactly eight ordered
+representations, counting each original ordered pair in the
+rectangle only once.
+The condition compares rows indexed by pairs. It is distinct
+from a rank test on matrices with one variable fixed.
+
+\begin{proof}
+If this fails for a fixed $k$ there is a sequence with $o(M^3)$ errors and
+\begin{equation}\label{rect}
+ |\dd_{\tau,k}(T)\cap(X\times Y)|\le
+            \alpha_k |X||Y|+o(M^2)
+\end{equation}
+uniformly on initial segments, by using $\eta\downarrow0$
+and bounding small rectangles trivially. In this proof the
+notation includes the extra requirements following the theorem.
+All but $o(M^2)$ rows have fewer than $\tau M/2$ errors.
+Discard every ordered pair sharing a sum with any of these
+exceptional rows. This costs $o(M^2)$ by boundedness of $r$.
+Also discard pairs summing to a double or to any fixed initial
+exception. This costs $O_A(M)$ pairs. If $a+b<N$ and $r(a+b)\ge2k$,
+a surviving pair belongs to $k$ different unordered pairs at this
+sum, with all endpoints in $B$. The true rows are identical,
+and no two distinct unordered pairs can share an endpoint.
+Thus \eqref{rect} holds with the set on the left replaced by
+$\{(a,b):a+b<N,\ r(a+b)\ge2k\}$.
+
+For $t>0$ set
+\[
+ u_t=t\sum_{n\ge0}r(n)e^{-tn},\qquad
+ l_t=t\sum_{n\ge0}r(n)\ind_{\{r(n)\ge2k\}}e^{-tn},\qquad
+ m_t=t\sum_{n\ge0}r(n)^2e^{-tn}.
+\]
+Choose $K\to\infty$ so slowly that $K^{12}=o(N)$ and $K^2$
+times the relative error in \eqref{rect} tends to zero.
+For $K/N\le t\le2K^2/N$, integration over initial segments
+with weights $e^{-ta},e^{-tb}$ gives
+\[
+ l_t\le \alpha_k u_t+o(1).
+\]
+Indeed each weight is an integral of initial segment indicators
+over a parameter in $[0,1]$. The omitted tail costs $O_A(e^{-tN})$
+and $tM^2=O_A(K^2)$ by counting pairs.
+Since off the doubles the large counts lie in $\{2,4,6,8\}$,
+\[
+ m_t\le 10u_t-16+o(1),\qquad 2-o(1)\le u_t\le8+o(1).
+\]
+Moreover, up to $o(1)$, one has
+\[
+ m_t\le\begin{cases}
+ 2u_t+6l_t & k=2,\\
+ 6u_t-8+3l_t & k=3,\\
+ 8u_t-12+(3/2)l_t & k=4.
+ \end{cases}
+\]
+These follow by testing the four integer levels.
+The doubles have weight $O_A(\sqrt t)$ since $A(x)=O_A(\sqrt x)$
+for $x\ge1$.
+
+Here is the averaged lower bound used for comparison. Take
+$T_0=\lfloor N/K\rfloor$, $H_0=\lfloor T_0/K\rfloor$,
+$J=\log(T_0/H_0)$ and normalized logarithmic average $\E$ on
+$[e^{\sqrt J}/T_0,e^{-\sqrt J}/H_0]$.
+Pass to limits $U=\lim\E u_t$, $V=\lim\operatorname{Var}(u_t)$,
+$v=\lim\E\sqrt{u_t}$. With $c=1093697618/10^9$,
+\begin{equation}\label{lower}
+ \liminf \E m_t\ge U^2+V+cv^2\ge U^2+cU .
+\end{equation}
+For clarity, use $z=e^{-t/2+2\pi i x}$ and
+$F(z)=\sum_{a\in A}z^a$. The full integral of $t|F(z)|^4$
+on the unit circle in $x$ is $m_t$.
+On $|x|\le K/T_0$ it is at least $u_t^2-o(1)$ by testing
+$\sqrt t F(z)^2$ against $\sqrt t/(1-z)$. Their inner product
+is $u_t$, the test norm tends to one and its mass outside
+this arc is $O(tT_0/K)=o(1)$.
+Off the arc the averaged integral is at least $cv^2-o(1)$ by
+the energy estimate in Section 4 of \cite{slices} (also the
+zero-difference argument of \cite{angular}). The required
+$K^3/T_0$ neighborhood of the arc has vanishing measure.
+Finally the derivative of the square root on the indicated
+range gives $U-v^2\le V/8$ in the limit, by considering two
+independent copies. This gives \eqref{lower}.
+
+It follows that $U^2-(10-c)U+16\le0$, which requires $U>249/100$:
+the polynomial is positive and decreasing through that point
+on $[2,249/100]$. Thus for $k=2$ we contradict
+$U+c\le2+6\alpha_2$. In the other two cases we would need
+respectively
+\[
+ U^2-(6+3\alpha_3-c)U+8\le0,\qquad
+ U^2-(8+(3/2)\alpha_4-c)U+12\le0 .
+\]
+Both discriminants are strictly negative. This proves all
+three assertions.
+\end{proof}
+
+\section{A symmetric table}
+For $V=\F^d$, $M=7^d$, give the edge $(x,y)$ the color
+$x\cdot y$. Define $T(x,y,z)$ from the three edge colors to
+be two if all are distinct, six if just two agree, and eight if
+all agree. This construction is a finite table only.
+\begin{theorem}\label{model}
+The following hold as $d\to\infty$.
+\begin{enumerate}
+\item At each fixed $x$, a zero-one matrix of rank at most seven
+predicts zero on two and one on eight without errors.
+\item For independent uniform vertices, the limiting probabilities
+of two, six and eight are $(30,18,1)/49$. In particular
+$\lim\operatorname{Var}(T)/\E T>113/100>c$.
+\item For every fixed function of the three possible values,
+after subtracting its limiting mean the operator from $L^2(V)$
+to $L^2(V^2)$ given by the table has norm $O(M^{-1/2})$
+in probability normalization.
+\item Under any bijection to $B$ of size $M$ the mismatch
+with $r(a+b+c)$ is at least a positive fraction of triples
+for all sufficiently large $M$, depending on $A$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The predictor at $x$ is $\ind_{\{x\cdot y=x\cdot z\}}$, a sum
+of seven outer products. For independent uniform $x,y$, unless
+they are linearly dependent the other two colors obtained from
+$z$ are independent uniform. Each fixed first color gives the
+same probabilities by permutation symmetry. Dependence costs
+$O(1/M)$, proving the first two claims.
+
+For the third, call the centered function $g$. The Gram kernel
+at $z,z'$ is the average over $x,y$ of
+$g(T(x,y,z))g(T(x,y,z'))$. If $z,z'$ are independent as vectors,
+this average is $O_g(1/M)$. Indeed when $x$ lies outside their
+span the three forms of $y$ with coefficients $x,z,z'$ are
+independent uniform. We may replace them by three independent
+uniform colors for all $x$ at cost $O_g(49/M)$.
+Now $(x\cdot z,x\cdot z')$ is also uniform and the two factors
+have conditional mean zero and are independent given the common
+color. On nonzero $z,z'$ at most six entries per row correspond
+to dependence. Thus the normalized absolute row sums are
+$O_g(1/M)$, giving the claimed norm after taking a square root.
+The missing column $z=0$ contributes $O_g(M^{-1/2})$ directly.
+
+For the last claim put $\tau=7^{-4}$. Two different row functions
+disagree on at least this fraction of $z$ because at most four
+linear forms are involved. Suppose $x,y$ are linearly independent
+and $s=x\cdot y\ne0$. If their row equals that of $x',y'$,
+the eight sets coincide. The first is the affine space given by
+$x\cdot z=y\cdot z=s$ of codimension two. Thus $x',y'$ are
+independent and span the same plane in the dual. Write
+$(x',y')^t=L(x,y)^t$ with $L$ invertible and set $s'=x'\cdot y'$.
+In coordinates $u=x\cdot z,v=y\cdot z$ we have
+$L(s,s)^t=(s',s')^t$. The set where the count is six or eight
+is the union of the three lines $u=s$, $v=s$, $u=v$.
+After centering, $L$ permutes the two coordinate axes and the
+diagonal as a set: no other line through zero is contained in
+that union. Since $s\ne0$, the diagonal is preserved. Hence
+$L$ is a scalar $\lambda$ times the identity or the swap.
+The equality $\lambda s=s'=\lambda^2s$ gives $\lambda=1$.
+Thus $\dd_\tau(T)$ is contained in the dependent pairs and
+those of dot product zero.
+
+There are $O(M)$ dependent pairs. In arbitrary subsets $X,Y$
+the number of zero dot products is at most
+\[
+ |X||Y|/7+(6/7)\sqrt{M|X||Y|}
+\]
+by additive character orthogonality and Cauchy--Schwarz in $x$
+for each nontrivial character. This is below $(13/50)|X||Y|$
+even after adding $O(M)$ on all rectangles with both sizes
+at least a fixed positive fraction of $M$, for large $M$.
+Theorem~\ref{rows} finishes the proof.
+\end{proof}
+Thus the variance and centered operator estimates alone permit
+a bounded rank separator. Equal sums give an additional condition.
+The argument does not yet rule out all bounded rank separators
+for the two extreme levels, or the eventual ceiling of eight.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{angular} \emph{An angular variance bound from all fixed
+differences in the additive basis problem}, companion manuscript,
+\texttt{angular\_variance.tex}.
+\bibitem{slices} \emph{Representation levels at sums of three elements
+of an asymptotic basis}, companion manuscript,
+\texttt{summand\_slices.tex}.
+\end{thebibliography}
+\end{document}

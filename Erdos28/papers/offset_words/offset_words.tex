@@ -1,0 +1,228 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\title[All words in arbitrary offset sets]{All two-eight words on one tuple\\ inside arbitrary large offset sets}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+For a hypothetical asymptotic basis at the ordered ceiling nine,
+every sufficiently large prescribed set of offsets contains
+a single $k$-tuple on which all $2^k$ words of levels two and
+eight occur with positive frequency. We give an explicit
+double-exponential bound for the size of the prescribed set.
+The offsets may vary with the prefix.
+In the reverse direction we obtain logarithmically many positions
+with every word witnessed by at least $N^{1/4}$ translations
+from the basis itself. Unspecified entries of
+the incidence matrix stay unspecified throughout the proof.
+\end{abstract}
+\maketitle
+
+\section{Result}
+Let $r$ be the ordered two-sum function of an asymptotic basis
+$A\subset\N$, with $r\le9$ eventually. Fix $k\ge1$, and put
+\[
+ l=2^k,\quad q=2^{12+440l},\quad m=2^{34}l,\qquad
+ \epsilon=(4m l q^k)^{-1}.
+\]
+Write $C_w(S)$ for the event that the ordered tuple of distinct
+offsets $S=(s_1,\ldots,s_k)$ has
+$r(n+s_i)=w_i$ for all $i$, where $w\in\{2,8\}^k$.
+\begin{theorem}\label{prefix}
+There exist $\eta,\delta>0$ depending on $A,k$ such that for
+all sufficiently large $N$ and \emph{every} prescribed set
+$T\subset[0,\delta N]\cap\N$ of size at least $q$, some $S$
+in $T$ has
+\[
+ \min_{w\in\{2,8\}^k}
+ \#\{0\le n<N-\max T:C_w(S)\}\ge\eta N .
+\]
+In fact at least a fraction $1/\binom qk$ of the $k$-subsets
+of $T$ work, in increasing order.
+\end{theorem}
+Thus even a prescribed pool contained in $A$ is allowed.
+The translates are arbitrary integers in the indicated range.
+The tuple may depend on the prefix. The theorem does not require
+that an arithmetic progression of offsets can be selected.
+The point is selection inside an arbitrary pool, in contrast to
+averaging over freely chosen directions.
+
+\begin{theorem}\label{log}
+Let $L\to\infty$, $R/L\to\infty$ and let $T$ vary with
+$|T|=q$ and $\max T=o(L)$. Sample $n\in[L,R]\cap\N$
+with probability proportional to $1/n$. For all sufficiently
+large indices, there is one tuple $S$ from $T$ such that
+$\Pr(C_w(S))\ge\epsilon$ for every $w$.
+\end{theorem}
+
+\section{A finite sampling argument}
+Consider a random row with $q$ columns, each entry either
+$2$, $8$, or a blank. Suppose for each set $B$ of $H=4096$
+columns that
+\begin{equation}\label{split}
+ \E\min(N_2(B),N_8(B))/H\ge1/1000,
+\end{equation}
+where $N_i$ counts entries equal to $i$ in that row.
+We prove the conclusion of Theorem~\ref{log} for this model,
+without any independence assumption between columns.
+
+Take $m$ independent rows with the given distribution. For
+a fixed $B$, the variable $Z=2\min(N_2(B),N_8(B))/H$ is in
+$[0,1]$ with mean at least $1/500$. The probability that its
+sample average is below $1/1024$ is at most $\exp(-m/4000)$.
+Indeed $1/1024$ is below half its mean, and convexity gives
+$\E e^{-Z}\le\exp(-(1-e^{-1})\E Z)$.
+Apply Markov's inequality to the exponential of the negative
+sum, using $1-e^{-1}>5/8$.
+A union bound over at most $q^H$ choices costs less than $1/4$
+since $m/4000-H\log q>2$.
+
+On the complementary event every set $C$ of at least $H$
+columns has a row splitting it with at least $|C|/2048$ entries
+of each specified value. To see this, take a uniform $H$-subset
+of $C$. In each row the minimum of its two proportions has
+expectation at most the minimum for $C$ by concavity. Average
+also over the sampled rows. The bound on every $H$-subset
+now gives the required row.
+
+Say that $C$ shatters a subset of the sampled row indices if
+the columns from $C$ realize all words of two and eight on
+those rows, with no blanks on the selected indices.
+Let $s(C)$ count the shattered subsets. For a splitting row
+form the two children $C_2,C_8$ by retaining the corresponding
+entries, discarding blanks. Then
+\[
+ s(C)\ge s(C_2)+s(C_8).
+\]
+Indeed neither child shatters a set containing the splitting
+row. The union of their shattered families is shattered by $C$,
+and to each member of their intersection one can append the
+splitting row to get a further shattered set.
+
+There are enough columns to split to depth $40l$ since
+$q=H\cdot2048^{40l}$. Each leaf is nonempty and shatters
+the empty set. Hence the full family shatters at least $2^{40l}$
+subsets. Some shattered set has size at least $l$, since
+\[
+ \sum_{j=0}^l\binom mj\le(e m/l)^l<2^{36l}.
+\]
+The first bound follows from the binomial theorem at $l/m$.
+Take $l$ such rows and index them by the $l$ distinct words
+of length $k$. For each of the $k$ coordinate positions choose
+a column producing exactly that coordinate down these rows.
+Shattering supplies all these columns, and their prescribed
+vectors are distinct. The selected tuple displays all the words.
+Sorting the columns only permutes the list of words.
+
+Finally the probability that \emph{any} ordered tuple and word
+of true probability less than $\epsilon$ appears in the sample
+is at most $mq^kl\epsilon=1/4$. Thus with positive probability
+both splitting and the exclusion of all such rare events hold.
+This proves the finite assertion. The numerical comparisons and
+a small exhaustive check of the partial-word recursion are in
+\texttt{verify\_offset\_words.py}.
+
+\section{Application to the representation function}
+Take the row at $n$ to have entries $r(n+t)$ for $t\in T$,
+keeping only the two specified values. The harmonic estimate in
+Theorem 1.1 of \cite{sep} gives \eqref{split} eventually, uniformly
+over $H$-subsets. Otherwise choose one failing subset at each
+index of a subsequence and apply that theorem to the resulting
+varying offsets. The normalization by the harmonic sum instead
+of $\log(R/L)$ has relative error $o(1)$, absorbed by the strict
+gap there. This proves Theorem~\ref{log}.
+
+For the prefix assertion, first take pools of size exactly $q$,
+allowing the upper endpoint for translations to be $N-D-1$
+for any $D\ge\max T$ with $D\le\delta N$. If no uniform constants
+existed we could choose a sequence with $D=o(N)$ on which every
+tuple has a word occurring at most $a_N=o(N)$ times in the
+indicated range. Take $L=\sqrt{N(1+D+a_N)}$ and $R=N-D-1$.
+The probability of each chosen rare word is then $o(1)$, uniformly
+in the tuple, a contradiction. For a larger pool use $D=\max T$
+when applying this result to its $q$-subsets. Double counting
+the incidences of successful $k$-subsets with their containing
+$q$-subsets gives the stated fraction.
+
+\section{Logarithmically many positions, with prescribed translations}
+Reversing the two roles in the sampling argument gives a larger
+dimension when the prescribed set supplies the translations.
+Separation can be imposed on all subset sums of the positions.
+
+\begin{theorem}\label{large}
+For every sufficiently large integer $N$ put
+\[
+ k=\left\lfloor\frac{\log_2 N}{4000}\right\rfloor,\qquad
+ p=\lceil N^{1/4}\rceil .
+\]
+Let $T\subset[0,N^{3/4}]\cap\N$ be any set of size at least
+$N^{3/8}$. There exist $k$ positions $n_1<\cdots<n_k$ in
+$[N^{9/10},N/2]$ such that for every $w\in\{2,8\}^k$,
+\[
+ \#\{t\in T:r(n_i+t)=w_i\text{ for every }i\}\ge p .
+\]
+The positions can be chosen so any two distinct subsets of
+the positions have sums differing by more than $N^{17/20}$.
+In particular the sets $n_i+T$ are pairwise disjoint and
+contained in $[0,N]$. One may take $T=A\cap[0,N^{3/4}]$.
+\end{theorem}
+
+\begin{proof}
+Take $q'=p\,2048^{40k}$ of the prescribed translations and
+sample $m'=2^{36}k$ independent rows from the harmonic measure on
+$[N^{9/10},N/2]$. For large $N$ we have $k\ge2$,
+$q'\le2N^{1/4+440/4000}\le N^{3/8}$, and
+$\log_2 q'\le 2000k$ since $\log_2 N<4000(k+1)$.
+Although the entire pool grows, \eqref{split} holds uniformly
+for its $4096$-subsets. Otherwise a sequence of failing subsets
+would contradict the fixed-size estimate in \cite{sep}, since
+$N^{3/4}=o(N^{9/10})$. The previous sampling estimate costs
+at most $(q')^H\exp(-m'/4000)<1/4$.
+
+Now count subsets of rows for which each word occurs in
+\emph{at least $p$ different columns}. The same two-child
+inequality holds: old words retain their $p$ witnesses in
+one child, and for a set counted in both children either new
+symbol has $p$ witnesses in its own child. Split down to
+depth $40k$, retaining at least $p\ge H$ columns in each
+leaf. Thus at least $2^{40k}$ subsets satisfy the multiplicity
+requirement. Since
+$\sum_{j\le k}\binom{m'}j\le(e m'/k)^k<2^{38k}$, some $k$
+rows satisfy it by restriction.
+
+To check separation before selecting the rows, consider all
+nonzero signed sums with at most $k$ terms among the $m'$ sampled
+indices and coefficients in $\{-1,0,1\}$. There are at most
+$2^k\sum_{j\le k}\binom{m'}j<2^{39k}$ such sums.
+Conditional on all samples but one participating row, the
+probability of absolute value at most $N^{17/20}$ is
+$O(N^{-1/20})$, since a single atom has mass at most
+$N^{-9/10}$ for large $N$. The union bound tends to zero
+by $39/4000<1/20$. Choose a sample satisfying both events.
+Any two subset sums of the selected rows have the required
+separation. Finally coverage gives
+$|A\cap[0,X]|\ge(1-o(1))\sqrt{2X}$ by counting ordered pairs
+and using the negligible diagonal, verifying the indicated
+choice of $T$.
+\end{proof}
+
+The logarithmic scale in this last statement cannot be replaced
+by a superlogarithmic one for finite pools: the $2^k$ disjoint
+sets of witnesses consume at least $p\,2^k$ translations.
+The constants above are not optimized.
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{sep} \emph{Spectral separation of two and eight on
+arbitrary finite translates}, companion manuscript,
+\texttt{spectral\_separation.tex}.
+\end{thebibliography}
+\end{document}

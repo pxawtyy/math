@@ -1,0 +1,229 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dist}{\operatorname{dist}}
+\title[Two frequency grids for ternary defects]{Two frequency grids and a stronger bound\\ for defects modulo three}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+Let $e_N$ count the defects from two modulo three of the ordered
+representation function of an asymptotic basis, and $o_N$ its odd
+defects. At an eventual ceiling of nine we prove
+$(1+e_N)^{10}(1+o_N)\gg N$. The proof uses the squared least residues
+of a binomial polynomial on ternary blocks. Their Fourier mass
+splits equally between two disjoint frequency grids. We compare the
+mass on these grids with the fourth moments available at two radii.
+This saves one factor of $1+e_N$ over a first-moment test.
+\end{abstract}
+\maketitle
+\section{The defect set}
+Let $A\subset\N$ be an asymptotic basis of order two and
+$r(n)=\#\{(a,b)\in A^2:a+b=n\}$. Define
+\[
+ E=\{n\ge0:r(n)\not\equiv2\pmod3\},\qquad Z=E\cup\{0\}.
+\]
+Write $e_N=|E\cap[0,N)|$ and let $o_N$ count its odd members below $N$.
+Form the set $W$ of integers admitting an expression
+\begin{equation}\label{word}
+ z_*+\sum_{\ell=0}^{9}3^\ell z_\ell,\qquad z_*,z_0,\ldots,z_9\in Z,
+\end{equation}
+in which at least one entry is zero or the resulting sum is odd.
+\begin{theorem}\label{main}
+If $r(n)\le9$ eventually then $W$ has positive lower density. Hence
+\begin{equation}\label{conclusion}
+ \boxed{(1+e_N)^{10}(1+o_N)\gg_A N},\qquad
+ 1+e_N\gg_A N^{1/11}.
+\end{equation}
+\end{theorem}
+The count follows by choosing a zero entry or one odd entry in
+\eqref{word}, then bounding the ten remaining entries independently.
+If all large counts outside $\{2a:a\in A\}$ are two or eight, then
+$o_N=O(1)$. In that case $\gg_A N^{1/10}$ of the elements $a<N/2$
+satisfy $r(2a)\ne5$. This leaves open a contribution of order
+$\sqrt N$ from doubled elements.
+
+\section{Two lower bounds from one code}
+Fix $D=3^{10}=59049$, $m=(D+1)/2$, and let $q(n)$ count ordered
+solutions of $a+Db=n$ in $A^2$. Write $F(z)=\sum_{a\in A}z^a$.
+\begin{lemma}\label{block}
+On each block $[2Dl,2D(l+1))$ avoiding $W$, let $c_n$ equal the
+least residue of $q(n)$ modulo three at odd indices and zero at
+even ones. On unions of consecutive such blocks this sequence has
+period $2D$. On each block,
+\[
+ \sum c_n\ge 3\cdot 2^9,\qquad \sum c_n^2\ge5\cdot2^9 .
+\]
+\end{lemma}
+\begin{proof}
+We recall the digit argument of \cite{defects}. In $\F[[z]]$ let
+$H=(1-z)^{-1}$ and $B=F^2-2H$. By Frobenius,
+$\sum q(n)z^n=F(z)F(z^D)=(2H+B)^m$.
+The digits of $m$ are nine ones followed by a two.
+For $\binom mi$ nonzero in $\F$, every ternary digit of $i$ is
+bounded by its counterpart in $m$, by expanding $(1+x)^m$ in
+powers of $x^{3^j}$. Thus for $0<i<m$, $B^i$ has support in $W$
+by Frobenius and padding with a zero. The odd support of $B^m$
+also lies in $W$.
+
+On a run of clean blocks the coefficients at odd indices therefore
+equal a fixed combination of $\binom nk$ for $0\le k\le m-1$,
+with nonzero leading coefficient. Indeed $B^i H^{m-i}$ for
+$0<i<m$ with nonzero multiplier uses only shifts before the run.
+Each shifted coefficient is a translate of a binomial polynomial of
+degree $m-i-1$ (use the integer Vandermonde identity before reduction).
+The top term comes solely from $2^m H^m$.
+The binomials are periodic modulo $D$ by the digit rule, and odd
+indices in the block visit all residues modulo $D$.
+
+The top index $m-1$ has ten digits all one. The polynomial is
+affine in the highest digit with slope a binomial polynomial in the
+remaining digits whose top index has nine ones. By induction this
+slope is nonzero on at least $2^9$ inputs: start with a nonzero
+constant and note that a nonzero slope gives two nonzero outputs.
+Each of these digit triples contributes residues $0,1,2$, proving
+both assertions.
+\end{proof}
+
+Suppose $b_N=|W\cap[0,N)|=o(N)$ on a sequence and put
+$t_0=(N(1+b_N))^{-1/2}$. Set $c_n=0$ outside complete clean blocks
+below $N$. Uniformly in $t_0\le t\le D^2t_0$, we have
+\begin{align}
+ 2t\sum_{n\ {\rm odd}}q(n)e^{-tn}
+ &\ge 2t\sum c_ne^{-tn}\ge 3\cdot 2^9/D-o(1),\label{first}\\
+ t\sqrt D\sum c_n^2 e^{-tn}&\ge\frac{5\cdot 2^9}{2\sqrt D}-o(1).
+ \label{second}
+\end{align}
+Indeed the sum of minimum weights on complete clean blocks is at least
+$\sum_{l=1}^{\lfloor N/(2D)\rfloor} e^{-2Dtl}-b_N$,
+and $tN\to\infty$, $tb_N\to0$.
+Put $\mu(t)=tF(e^{-t})^2$ and
+$\delta(t)=F(-e^{-t})/F(e^{-t})$.
+The left side of \eqref{first} is
+$\sqrt{\mu(t)\mu(Dt)/D}\,(1-\delta(t)\delta(Dt))$.
+At some $t\in[t_0,Dt_0]$ the sign product is nonnegative: either
+it is at $t_0$ or $\delta$ vanishes in that interval. Choosing the
+larger mean at these two scales, we obtain a parameter
+$s\in[t_0,D^2t_0]$ such that
+\begin{equation}\label{big}
+ u:=\mu(s)\ \ge\ \frac{3\cdot2^9}{\sqrt D}-o(1)=\frac{512}{81}-o(1).
+\end{equation}
+
+\section{Available fourth moment}
+On the circle $\T$ with probability measure write
+$f_t(x)=t^{1/4}F(e^{-t/2}\ee(x))$ with $\ee(x)=e^{2\pi i x}$.
+Put $Q(w)=10w-16$, $R(w)=9w-w^2-16$.
+As $t\downarrow0$, $w=\mu(t)$ is bounded by the ceiling, and
+\[
+ \int |f_t|^2=\sqrt w,\qquad
+ \int |f_t|^4=t\sum r(n)^2e^{-tn}\le Q(w)+o(1).
+\]
+Indeed $r^2\le10r-16$ at two through eight. Odd counts and finitely
+many exceptions have negligible mass since $|A\cap[0,X]|\ll_A1+\sqrt X$.
+
+For any fixed neighborhood $I$ of zero and any sets $B_t$ of
+measure tending to zero, one has
+\begin{equation}\label{budget}
+ \int_{B_t\setminus I}|f_t|^4\le R(w)+o(1),
+ \qquad R(w)\ge-o(1),\qquad Q(w)\le50+o(1).
+\end{equation}
+To see this, take $J_t=\{x:\|x\|\le\sqrt t\}\subset I$. The
+function $k_t(x)=\sqrt t/(1-e^{-t/2}\ee(x))$ has squared norm
+$1+o(1)$ and squared mass $O(\sqrt t)$ off $J_t$, by geometric
+summation and direct integration. Since
+$\langle f_t^2,k_t\rangle=w$, Cauchy--Schwarz forces fourth
+mass at least $w^2-o(1)$ on $J_t$. On the complement of
+$B_t\cup J_t$ the second mass is $\sqrt w-o(1)$ by the uniform
+fourth bound, giving fourth mass at least $w-o(1)$ there.
+Subtract both contributions. The upper root of $R$ is
+$(9+\sqrt{17})/2<33/5$, proving the last inequality.
+
+\section{Separation of the two grids}
+At the parameter $s$ of \eqref{big} set
+\[
+ f=f_s,\quad g(x)=f_{Ds}(Dx),\quad v=\mu(Ds),\quad
+ C(x)=\sqrt{s}\,D^{1/4}\sum c_ne^{-sn/2}\ee(nx).
+\]
+We have $\|fg\|_2=O(1)$ by the fourth bounds, and
+\[
+ \langle fg,C\rangle\ge\|C\|_2^2
+ \ge\frac{2560}{2\cdot243}-o(1)
+\]
+by $q(n)\ge c_n$ and \eqref{second}.
+Moreover $\|(1-\ee(2Dx))C\|_2=o(1)$. Indeed the undamped
+coefficients change under a shift by $2D$ at only $O_D(1+b_N)$
+places by Lemma~\ref{block}, and the exponential shift costs
+$O_D(s)$ in norm. The first contribution to the squared norm
+is $O_D(s(1+b_N))$.
+Thus for some $\epsilon_N\downarrow0$ the squared mass of $C$
+off the union of the two sets
+\[
+ B_0=\{\|Dx\|<\epsilon_N\},\qquad
+ B_1=\{\|Dx-1/2\|<\epsilon_N\}
+\]
+is $o(1)$, by taking $\epsilon_N$ to zero sufficiently slowly.
+As $D$ is odd, translation by $1/2$ interchanges the sets and
+negates $C$. They carry equal mass. With $I_i=\int_{B_i}|fg|^2$,
+Cauchy--Schwarz now yields
+\begin{equation}\label{need}
+ \frac{2560}{243}\le(\sqrt{I_0}+\sqrt{I_1})^2+o(1).
+\end{equation}
+
+Use the fixed neighborhood $J=[-1/(4D),1/(4D)]$ when applying
+\eqref{budget} to $f$. Write
+\[
+ a=\int_{B_0\setminus J}|f|^4,\quad z=\int_{B_1}|f|^4,\quad
+ b=\int_{B_0}|g|^4,\quad c=\int_{B_1}|g|^4 .
+\]
+By \eqref{budget}, \eqref{big} and the change of variable $x\mapsto Dx$,
+\[
+ a+z\le R(u)+o(1)\le\frac{6128}{6561}+o(1),\qquad
+ b+c\le Q(v)+o(1),\quad c\le R(v)+o(1).
+\]
+For the last bound the image grid is a shrinking neighborhood of
+$1/2$. The function $g$ has period $1/D$, so its fourth mass on
+$B_0\cap J$ is at most $b/D$. Therefore
+\[
+ I_0\le\sqrt{ab}+\sqrt{50b/D}+o(1),\qquad I_1\le\sqrt{zc}.
+\]
+Put $\lambda=7/10$. Two applications of Cauchy--Schwarz give
+\begin{align*}
+ (\sqrt{I_0}+\sqrt{I_1})^2
+ &\le \frac{I_0}{\lambda}+\frac{I_1}{1-\lambda}\\
+ &\le \sqrt{(a+z)\left(\frac b{\lambda^2}
+                  +\frac c{(1-\lambda)^2}\right)}
+               +\frac{50}{243\lambda}+o(1).
+\end{align*}
+Since $\lambda>1/2$, the weighted expression in parentheses is at most
+\[
+ \frac{v^2+v}{\lambda^2}+\frac{R(v)}{(1-\lambda)^2}+o(1)
+ \le\frac{96325}{882}+o(1),
+\]
+the maximum being attained at $v=45/8$. Finally
+\[
+ \left(\frac{2560}{243}-\frac{50}{243\lambda}\right)^2
+   -\frac{6128}{6561}\frac{96325}{882}
+ =\frac{2772200}{964467}>0 .
+\]
+This contradicts \eqref{need} and proves Theorem~\ref{main}.
+
+\section*{Verification}
+The companion \texttt{verify\_ternary\_grids.py} checks the rational
+inequalities, digit supports, grid symmetry and finite coefficient
+identities. The proof uses no hypothesis on the limiting density of
+the basis. It does not preclude a concentration of defects at doubled
+elements.
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{defects} \emph{Defects modulo three in additive bases
+and a mixed dilation inequality}, local manuscript,
+\texttt{Erdos28/papers/ternary\_defects/ternary\_defects.tex}.
+\end{thebibliography}
+\end{document}

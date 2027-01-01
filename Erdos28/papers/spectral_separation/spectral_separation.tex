@@ -1,0 +1,237 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\title[Separation on arbitrary translates]{Spectral separation of two and eight\\ on arbitrary finite translates}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+If the ordered representation function of an asymptotic basis is
+eventually at most nine, any sufficiently short pattern of $4096$
+distinct offsets has linearly many translates with at least five
+counts of two and at least five counts of eight. The offsets can
+vary with the prefix and need not form a progression. For arbitrary
+real labels separating the two levels we obtain an explicit lower
+bound on the integral of the square root of their spectral density.
+The argument uses a logarithmic variance inequality with moving
+Fourier frequencies.
+\end{abstract}
+\maketitle
+\section{Arbitrary sets of offsets}
+Let $A\subset\N$ be an asymptotic basis of order two,
+$r(n)=\#\{(a,b)\in A^2:a+b=n\}$ and suppose $r(n)\le9$ eventually.
+For $T\subset\N$ with $|T|=H$ define
+\[
+ N_i(n,T)=\#\{t\in T:r(n+t)=i\},\qquad
+ M(n,T)=\min(N_2(n,T),N_8(n,T)).
+\]
+\begin{theorem}\label{offsets}
+There are $\delta,\eta>0$ depending on $A$ such that for all
+large $N$ and every $T\subset[0,\delta N]\cap\N$ of size $4096$,
+\[
+ \#\{0\le n<N-\max T:M(n,T)\ge5\}\ge\eta N .
+\]
+More precisely, for fixed $H\ge4096$, along any $L\to\infty$,
+$R/L\to\infty$ and any varying $T$ of size $H$ with
+$\max T=o(L)$, one has
+\[
+ \liminf\frac1{\log(R/L)}\sum_{L\le n\le R}\frac{M(n,T)}{Hn}
+ >1/1000 .
+\]
+\end{theorem}
+The same translates contain both levels. No prescribed assignment
+of the levels to the individual offsets is claimed. The earlier
+binary label argument in \cite{wv} gives pairs at nearby multiples
+of a step. Here the shape of the set of offsets is arbitrary.
+
+\section{Moving frequencies}
+Use $J=\log(R/L)$, $[b]=\lim J^{-1}\sum_{L\le n\le R} b(n)/n$
+for bounded arrays and $\E$ for normalized $dt/t$ integration on
+$[1/R,1/L]$. When needed take subsequences for all limits.
+Write $z=e^{-t/2}\ee(x)$, $\ee(x)=e^{2\pi\mathrm i x}$,
+$F(z)=\sum_{a\in A}z^a$, $G_t=\sqrt t\,|F(z)|^2$,
+$u_t=tF(e^{-t})^2$ and $v=\lim\E\sqrt{u_t}$. Then
+$2-o(1)\le u_t\le8+o(1)$ since the doubled set has negligible
+weight by $A(X)=O(\sqrt X)$.
+
+List the offsets as $t_1,\ldots,t_H$ and map the circle to
+$\mathbb T^H$ by $\varphi(x)=(t_1x,\ldots,t_H x)$.
+Let $\mu$ be a weak limit of the images of probability Haar
+measure $dx$. We call two integer vectors equivalent if their
+dot products with the offset vector eventually agree.
+By diagonal extraction we may suppose each fixed pair eventually
+agrees or eventually disagrees. Characters indexed by one
+representative of each equivalence class form an orthonormal
+basis of $L^2(\mu)$: their inner products are limits of the
+corresponding circle inner products, and trigonometric
+polynomials are dense. In particular the $H$ coordinate
+characters are orthonormal.
+
+For a uniformly bounded real array $b(n)$ use the weak limit
+\[
+ \nu_b=\lim\varphi_*\left(\E\,t\left|\sum_{n\ge0}b(n)z^n\right|^2dx\right)
+\]
+and write $w_b=d(\nu_b)_{\rm ac}/d\mu$ for the density of
+its absolutely continuous part relative to $\mu$.
+By Parseval and Abel integration its total mass is $[b^2]$.
+All uses of $[\cdot]$ below allow varying arrays.
+Let $\sigma=\lim\varphi_*((\E G_t)dx)$. Then $\sigma=s\,d\mu$
+with $s\in L^2(\mu)$ by Cauchy--Schwarz, and $\int s\,d\mu=v$.
+
+\begin{theorem}\label{mov}
+With $c=1093697618/10^9$ we have $w_r\ge c s^2$ almost everywhere
+relative to $\mu$.
+\end{theorem}
+\begin{proof}
+We give the uniformity details for the fixed-difference proof
+of \cite{angular}. For a fixed trigonometric polynomial $K$ on
+$\mathbb T^H$ pull it back by $\varphi$ and multiply by a
+monomial so that all exponents are positive. The result $K_0$
+has bounded coefficient sum in absolute value and degree
+$D=o(L)$, increasing $D$ to at least one. On the circles used
+here the difference between its modulus and $|K(\varphi(x))|$
+is uniformly $O_K(D/L)$. Put $g_a=[z^a]K_0F$.
+The absolute convolution of $g$ with itself is bounded uniformly
+by the ceiling times a constant depending on $K,A$, including
+the initial exceptions. The support up to $X$ has $O_K(\sqrt X)$
+elements, being contained in a bounded number of nonnegative
+translates of $A$.
+
+As in \cite{angular}, $\int |K|^4d\nu_r$ is the limit of
+$J^{-1}\sum_n |(b*b)_n|^2/n$ with $b=g\ind_{[L,R]}$.
+The endpoint errors are uniform by the preceding two bounds.
+Each fixed character indexed by $k$ pulls back to an index
+$h=\sum_i k_i t_i=o(L)$ in absolute value. After taking a
+conjugate if necessary, its coefficient in $|K|^2s$ equals
+the limit of
+\[
+ \frac{\sqrt\pi}J\sum_i\frac{b_{i+|h|}\overline{b_i}}{\sqrt i}.
+\]
+Indeed the factor $e^{-t|h|/2}$ differs from one by $o(1)$,
+and the intervals lost at the endpoints by shifting $|h|$ have
+bounded mass before division by $J$, by the uniform dyadic bound.
+The Abel integration proof has the same dyadic bound.
+
+Retain any finite list of inequivalent characters in the positive
+kernel decomposition of \cite{angular}. Their signed differences
+are eventually distinct. In each term the kernel arguments differ
+from the zero-lag arguments by $O(|h|/L)$, giving $o(1)$ after
+division by $J$ by the uniform support count. The kernel
+Cauchy--Schwarz estimate there is uniform since the measure
+$\sum_i b_{i+|h|}\overline{b_i} i^{-1/2}\delta_{\log i}$
+has bounded variation on every unit interval with the same
+bound for the entire sequence. Both signs of a given nonzero
+difference give equal real energies, so either or both may
+be kept. Summing and taking Parseval on $L^2(\mu)$ yields
+$\int |K|^4 d\nu_r\ge c\int |K|^4s^2 d\mu$. Uniform approximation
+of fourth roots proves the assertion.
+\end{proof}
+
+\section{Cost of a label}
+Here $\mu$ has no atom at zero, since at least one coordinate
+has nonzero frequency eventually and hence uniform marginal.
+The argument also applies on the ordinary circle by using
+the single fixed offset one. Let $0\le B(n)\le1$ be any labels.
+Define their weighted error by
+\[
+ e=[B\ind_{\{r=2\}}+(1-B)\ind_{\{r=8\}}],\qquad
+ I_B=\int\sqrt{w_B}\,d\mu .
+\]
+Put $Y=r-2B$ and $y_t=t\sum_n Y(n)e^{-tn}$. Then
+\[
+ (Y-2)(Y-6)\le
+ 12(B\ind_{\{r=2\}}+(1-B)\ind_{\{r=8\}})
+\]
+apart from a set of negligible mass. This follows by convexity
+in $B$ and checking its endpoints for the four even levels.
+In particular $0\le y_t+o(1)$ and $y_t\le u_t$.
+Testing against $\sqrt t/(1-z)$ on arcs $|x|\le C t$ gives
+$\nu_Y(\{0\})\ge\lim\E y_t^2$: the squared test mass omitted
+is $O(1/C)$, the target has bounded norm, and the images of these
+arcs shrink to zero since $\max T=o(L)$. Take scale limits first
+and then let $C\to\infty$. Thus
+\[
+ \int w_Y\,d\mu\le [Y^2]-\lim\E y_t^2
+ \le 12e+\lim\E(8y_t-12-y_t^2)\le12e+g(v),
+ \quad g(v)=4-(4-v^2)_+^2 .
+\]
+In the last step maximize over $y_t\le u_t$ and use concavity
+of $g$ on $[\sqrt2,\sqrt8]$.
+
+The inequality $\sqrt{w_r}\le\sqrt{w_Y}+2\sqrt{w_B}$
+holds almost everywhere. Indeed the matrix of joint spectral
+measures of $Y,B$ is positive by testing linear combinations,
+and its density is positive semidefinite almost everywhere.
+Consequently Theorem~\ref{mov} gives
+\begin{equation}\label{cost}
+ \sqrt c\,v\le\sqrt{12e+g(v)}+2I_B .
+\end{equation}
+We record three consequences.
+\begin{enumerate}
+\item If $\nu_B$ is singular then
+$e\ge(12-(8-c)^2/4)/12>0.006312237$.
+\item Any labels with zero error have $I_B>39/4000$.
+On the ordinary circle, since the constant mean accounts for
+an atom of mass at least $[B]^2$, the density $w_B$ has positive
+set of measure greater than $0.00038$ by Cauchy--Schwarz and
+$[B^2]-[B]^2\le1/4$.
+\item If $2I_B\le1/64$ then $e>1/1000$ with a uniform gap.
+\end{enumerate}
+For the constants, if $2I_B\le a\le39/2000$, use
+$\sqrt c<1.046$ and $2v\le v^2/1.86+1.86$ to obtain
+\[
+ 12e\ge12-\frac{(8-k)^2}{4}+a^2-1.046a(1.86),
+ \qquad k=c-\frac{1.046a}{1.86}.
+\]
+Indeed the minimum of $k v^2-g(v)$ occurs at $v^2=(8-k)/2$
+in the stated range. The verifier checks the rational inequalities.
+
+\section{Translating the offsets}
+Choose $b(n)\in\{0,1\}$ to be one when
+$N_2(n,T)\le N_8(n,T)$, and zero otherwise.
+Set $B(n)=H^{-1}\sum_i b(n-t_i)$ with zero extension.
+A shift of size $o(L)$ in the harmonic average costs $o(1)$
+for any bounded sequence, by summing the weight differences
+and bounding the two endpoint pieces. Consequently
+\[
+ e=[M(n,T)/H].
+\]
+In the generating series this average multiplies the series of
+$b$ by $H^{-1}\sum_i z^{t_i}$. Its boundary multiplier on the
+image torus is $P(y)=H^{-1}\sum_i\ee(y_i)$, with uniform radial
+error $o(1)$. Hence $\nu_B=|P|^2\nu_b$.
+As for $Y$, the atom of $\nu_b$ at zero is at least $[b]^2$
+by Jensen. The coordinate characters are orthonormal, so
+\[
+ I_B\le\|P\|_{L^2(\mu)}\left(\int w_b\,d\mu\right)^{1/2}
+ \le\frac1{2\sqrt H}.
+\]
+This proves the harmonic assertion by \eqref{cost} and item 3.
+
+If the first assertion failed, take $H=4096$ and a sequence of
+sets with $\max T=o(N)$ and only $a_N=o(N)$ successful translates
+below $N-\max T$. Put
+$L=\sqrt{N(1+a_N+\max T)}$ and $R=N-\max T-1$.
+The successful translates contribute $o(1)$ to the normalized
+harmonic average, while all others have $M/H\le4/4096<1/1000$.
+This contradiction proves Theorem~\ref{offsets}.
+The proof gives no positive proportion for a prescribed assignment
+of two and eight to a smaller pattern.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{angular} \emph{An angular variance bound from all fixed
+differences in the additive basis problem}, companion manuscript,
+\texttt{angular\_variance.tex}.
+\bibitem{wv} \emph{Weighted variance, large representation counts
+and a criterion for sixteen representations}, companion manuscript.
+\end{thebibliography}
+\end{document}

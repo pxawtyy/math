@@ -1,0 +1,291 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title[Pair deletions at eight]{Four representations of one sum\\ after arbitrary pair deletions}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+Let an asymptotic basis have at most nine ordered representations
+eventually. Delete an arbitrary sufficiently small proportion of
+the pairs in a prefix of the basis. Linearly many sums have exactly
+eight ordered representations, with all four unordered representations
+retained. Of the six ways to compare two of them, at least three
+retain all four crossing pairs as well. The proof smooths the
+two endpoints of a difference independently. A positive kernel
+allows this operation even after arbitrary deletions, while a
+separate lower bound accounts for the zero difference.
+\end{abstract}
+\maketitle
+
+\section{The theorem}
+For an asymptotic basis $A\subset\N$ let $r(n)$ count ordered
+representations by two elements of $A$. Let $B=A\cap[0,N)$.
+For symmetric $E\subset B^2$, a pair is retained if it is not
+in $E$. Two different unordered representations of a sum are
+compatible if all four pairs crossing between their endpoints
+are retained.
+\begin{theorem}\label{main}
+If $r\le9$ eventually, there is $\eta>0$ such that for every
+large $N$ and every symmetric $E$ with $|E|\le\eta |B|^2$,
+at least $\eta N$ different $n<N$ have all of the following
+properties.
+\begin{enumerate}
+\item $r(n)=8$, giving four unordered representations with
+eight distinct summands.
+\item All four representations are retained.
+\item At least three of the six comparisons are compatible.
+\end{enumerate}
+\end{theorem}
+Thus at least one representation is compatible with two others.
+In particular we can require all four original pairs and at least
+twelve of the other twenty-four pairs to have positive distance
+of bounded multiplicity in $B-B$. Indeed for the difference
+multiplicities $d(h)$,
+$\sum_h d(h)^2=\sum_n r_B(n)^2\le(\sup r)|B|^2$,
+so deleting pairs with $d(h)>L$ costs at most
+$(\sup r)|B|^2/L$. The earlier unweighted comparison
+\cite{six} gave one compatible comparison at level six or eight.
+The theorem still assumes an eventual ceiling and does not
+exclude eight.
+
+\section{The kernel}
+We use the degree-six data from \cite{stable}. With
+\[
+ (a,b,c,d)=\frac{1}{500000000000}
+ (35801867033,103310074671,60439076300,172230490380),
+\]
+put $F_0(z)=az+bz^2-cz^3$ and
+\[
+ P(x,y)=1+F_0(x^2)-F_0(y^2)+d x^2y^2(x^2-y^2).
+\]
+Thus $P(x,y)+P(y,x)=2$ and $P$ is even in both variables.
+On $|x|+|y|\le1$ it satisfies
+\begin{equation}\label{min}
+ 4/5<P(x,y)<6/5.
+\end{equation}
+Indeed $F_0'$ is concave and positive at both endpoints of
+$[0,1]$, and $F_0(1)+d/16<1/5$.
+Write
+\[
+ \gamma=2151/2000,\qquad
+ c_0=\frac1\pi\int_{-1}^1\frac{P(x,0)}{\sqrt{1-x^2}}\,dx
+      =1+a/2+3b/8-5c/16>\gamma.
+\]
+
+For each real $h\ge0$ the kernel
+\begin{equation}\label{kernel}
+ K_h(i,j)=\frac{1}{i+j+h}
+ P\left(\frac{i-j}{i+j+h},\frac{h}{i+j+h}\right)
+ \quad (i,j>0)
+\end{equation}
+is positive semidefinite. For clarity the rational check in
+\cite{stable} is as follows. When $h>0$, set $u=1+2i/h$,
+$v=1+2j/h$ and $S=u+v$. For $e=0,1$ take indices
+$0\le q\le p\le3-e$ and write
+\[
+ \Phi_{p,q}^{(e)}(s,u)=(2s)^{p-q}
+ L_q^{(2(p-q)+e)}(2su),\quad
+ L_q^{(m)}(z)=\sum_{j=0}^q(-1)^j\binom{q+m}{q-j}z^j/j!.
+\]
+The two positive definite matrices $M_e$ in the verifier give
+\[
+ \frac1S P((u-v)/S,2/S)
+ =\int_0^\infty e^{-sS}\sum_{e=0}^1 s^e
+   \Phi^{(e)}(s,u)^t M_e\Phi^{(e)}(s,v)\,ds.
+\]
+The certificate substitutes $sS=z$ and integrates powers against
+$e^{-z}$ by factorials. Multiplication by $2/h$ gives
+\eqref{kernel}, and continuity gives the zero case.
+
+For a finite matrix $W$ indexed by positive integers set
+\[
+ \mathcal Q(W)=
+ \sum_{i-j=l-k}
+ W_{ij}\overline{W_{lk}}\,
+ \frac{P((i-l)/(i+k),(i-j)/(i+k))}{i+k}.
+\]
+Each signed difference gives a separate positive semidefinite
+form by \eqref{kernel}, with lower endpoints as indices and
+$h=|i-j|$. In particular $\mathcal Q$ is convex and its square
+root is a seminorm. For $W=f\otimes f$ with real $f$,
+\begin{equation}\label{identity}
+ \mathcal Q(W)=\sum_{n\ge1}(f*f)(n)^2/n.
+\end{equation}
+Here convolution is unnormalized on the integers. The relation
+is $i+k=j+l=n$, so exchanging $j,l$ interchanges the arguments
+of $P$ without changing the product of the four entries.
+For any such quadruple $|i-l|+|i-j|\le n$.
+
+\section{Smoothing after deletions}
+Suppose the theorem fails. Since $|B|\asymp_A\sqrt N$ by
+coverage and bounded counts, take a sequence with $|E|=o(N)$
+and with $o(N)$ sums satisfying all three conclusions.
+Use $K\to\infty$ so slowly that $K^{12}=o(N)$ and both
+little-oh bounds still hold after multiplication by $K^{12}$.
+Set
+\[
+ H=\lfloor N/K^3\rfloor,\quad T=\lfloor N/K\rfloor,\quad
+ L=\lfloor N/K^6\rfloor,\quad J=\log(T/H).
+\]
+Put $f=\ind_{A\cap[H,T]}$, $W=f\otimes f$, and let $W'$ be
+$W$ with its diagonal and the entries in $E$ set to zero.
+Let $\omega$ be uniform on $\{0,\ldots,L-1\}$ and $g=f*\omega$.
+
+\begin{lemma}\label{smooth}
+$\mathcal Q(W')\ge\sum_n(g*g)(n)^2/n-o(J)$.
+\end{lemma}
+\begin{proof}
+Translate the two indices of $W'$ independently by $u,v$
+in the support of $\omega$, calling the resulting matrix $W'_{uv}$.
+Translation preserves the condition $i-j=l-k$. Both numerators
+$i-l,i-j$ change by at most $2L$ and the denominator $n=i+k$
+increases by $u+v$. The change in the kernel entry is $O(L/n^2)$
+by smoothness. Since $n\ge2H$ and the unweighted number of
+quadruples at $n$ is at most $r(n)^2$, the total change is
+$O_A(L/H)=o(1)$. Thus the average matrix $\overline W'$ has
+$\mathcal Q(\overline W')\le\mathcal Q(W')+o(1)$ by convexity.
+
+The average of the translates of $W$ is $g\otimes g$.
+Write $D=g\otimes g-\overline W'$, a nonnegative matrix of
+total mass $b\le|E|+|B|$. Its mass on each signed difference
+is at most $b/L$ because each deleted entry is shifted by
+the difference of two independent uniforms. Consequently
+\[
+ \mathcal Q(D)\ll H^{-1}\sum_h\left(\sum_{i-j=h}D_{ij}\right)^2
+             \le b^2/(HL)=o(1).
+\]
+Since $\mathcal Q(W')=O_A(J)$ by \eqref{min} and bounded counts,
+the triangle inequality and \eqref{identity} prove the result.
+\end{proof}
+
+\section{Two lower bounds}
+For $t>0$ put $u_t=t\sum_n r(n)e^{-tn}$, so that
+$\sqrt{u_t}=\sqrt t\sum_{i\in A} e^{-ti}$. Use normalized
+logarithmic averaging $\E$ on
+\[
+ I=[e^{\sqrt J}/T,e^{-\sqrt J}/H],
+\]
+whose log length is $J-o(J)$. Pass to limits
+$U=\lim\E u_t$, $V=\lim\operatorname{Var}(u_t)$,
+$v=\lim\E\sqrt{u_t}$. Since $2-o(1)\le u_t\le8+o(1)$
+uniformly on $I$ by coverage and the negligible doubles,
+$U-v^2\le V/8$ by the Lipschitz bound for the square root
+applied to two independent copies.
+
+Uniformly on $I$ we have
+\[
+ \sqrt t\sum_i f_i e^{-ti}=\sqrt{u_t}+o(1),\qquad
+ \sqrt t\sum_i g_i e^{-ti}=\sqrt{u_t}+o(1).
+\]
+The lower cutoff costs $O_A(\sqrt{tH})$, the upper cutoff
+$O_A(e^{-tT/2})$ by partial summation, and $tL=o(1)$.
+Cauchy--Schwarz with weights $te^{-tn}$ of total mass $1+o(1)$
+gives $t\sum_n(g*g)(n)^2e^{-tn}\ge u_t^2-o(1)$.
+Integrate on $I$ against $dt/t$ and extend the nonnegative
+left side to all $t>0$. Lemma~\ref{smooth} yields
+\begin{equation}\label{first}
+ \liminf J^{-1}\mathcal Q(W')\ge U^2+V .
+\end{equation}
+
+The diagonal of $W$ makes a distinct contribution $Z$ at
+difference zero. We show
+\begin{equation}\label{second}
+ \liminf J^{-1}Z\ge\gamma v^2 .
+\end{equation}
+In log coordinates put
+\[
+ k(w)=\frac{P(\tanh(w/2),0)}{2\cosh(w/2)},\qquad
+ \xi=\sum_i f_i i^{-1/2}\delta_{\log i}.
+\]
+Then $Z=\iint k(x-y)\,d\xi(x)d\xi(y)$. The kernel is positive
+semidefinite by \eqref{kernel} at $h=0$, decays exponentially
+and has integral $\pi c_0$. Integrating the estimate for $f$
+over $I$ and extending by positivity gives
+$\sqrt\pi\,\xi(\mathbb R)\ge(v-o(1))J$. The measure has bounded
+mass on every unit interval by the counting bound.
+For Lebesgue measure on $[\log H,\log T]$ the kernel energy
+is $\pi c_0J+O(1)$ and the mixed energy with $\xi$ is
+$\pi c_0\xi(\mathbb R)+O_A(1)$. The boundary errors follow by
+summing exponential tails in unit intervals. Kernel
+Cauchy--Schwarz now proves \eqref{second}.
+Combining the bounds gives
+\begin{equation}\label{both}
+ \liminf J^{-1}(\mathcal Q(W')+Z)
+             \ge U^2+\gamma U .
+\end{equation}
+
+\section{Charging the missing comparisons}
+Let $p_j$ be a subsequential limit of
+$J^{-1}\sum_{H\le n\le T,\ r(n)=j}1/n$.
+For any bounded sequence $b_n$,
+\[
+ \E t\sum_n b_n e^{-tn}
+       =J^{-1}\sum_{H\le n\le T}b_n/n+o(1).
+\]
+Indeed enlarging $I$ to $[1/T,1/H]$ changes the average by
+$o(1)$, and the integrated weights are
+$(e^{-n/T}-e^{-n/H})/n$ with total absolute discrepancy $O(1)$
+from the indicated harmonic weights before normalization
+(including the separate term at zero).
+Doubles have vanishing weight, so the four values $2,4,6,8$
+suffice. In particular
+\[
+ \lim J^{-1}\mathcal Q(W)=
+ \lim J^{-1}\sum_{H\le n\le T}r(n)^2/n
+ =8U-12+12p_8-4p_4 .
+\]
+Here \eqref{identity} was used. The tail $T<n\le2T$ costs
+$O_A(1)$ before division by $J$. On $[H,T]$ the missing pairs
+have a summand below $H$, so their cost is also $O_A(1)$:
+on $[H,2H]$ use bounded counts, and above $2H$ use
+$O_A(\sqrt H\sum_{i\in A,\ i\ge H}1/i)=O_A(1)$.
+
+Consider $n\in[H,T]$ at level eight. Discard sums having any
+missing pair from the cutoff, at total unnormalized harmonic cost
+$O_A(1)$ as above. Discard also the sums of deleted original
+pairs and the sums satisfying the theorem. The latter two costs
+together are $o(1)$ by the choice of $K$ and $n\ge H$.
+At every remaining $n$ at least four of the six comparisons
+are incompatible.
+
+Each incompatible comparison contributes at least $4(4/5)/n$
+to $\mathcal Q(W)-Z-\mathcal Q(W')$. Indeed a fixed comparison
+gives eight ordered quadruples $(i,k,j,l)$, by ordering the two
+representations and orienting each of them. For a forbidden
+crossing pair, four of the eight test that pair as $(i,j)$
+or $(l,k)$ up to reversal. They occur at nonzero differences
+and are absent from $\mathcal Q(W')$. Each has weight greater
+than $(4/5)/n$ by \eqref{min}. Different comparisons use disjoint
+quadruples. All other omitted terms are nonnegative.
+
+It follows from \eqref{both} that
+\[
+ U^2+\gamma U\le8U-12+12p_8-4p_4-\frac{64}{5}p_8,
+ \qquad
+ U^2-(8-\gamma)U+12+\frac45p_8+4p_4\le0 .
+\]
+This is impossible because $(8-\gamma)^2<48$.
+This proves Theorem~\ref{main}.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{stable} \emph{Complete pairs at level eight for stable
+classes of an asymptotic basis}, companion manuscript,
+\texttt{stable\_pair.tex}.
+\bibitem{six} \emph{Equal sums surviving arbitrary pair deletions
+in a thin asymptotic basis}, companion manuscript,
+\texttt{six\_pairs.tex}.
+\end{thebibliography}
+\end{document}

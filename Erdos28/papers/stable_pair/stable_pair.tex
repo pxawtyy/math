@@ -1,0 +1,395 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ind}{\mathbf1}
+\title[Complete pairs for stable classes]{Complete pairs at level eight for stable classes\\ of an asymptotic basis}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+Assume that an asymptotic basis has eventually at most nine ordered
+representations. If a class of summands contains almost all unique
+pairs and has any stable relative Abel mass, it must contain a
+complete pair at a positive mass of sums with eight ordered
+representations. We prove a two-component analytic inequality with
+an explicit penalty for mixed representations. The proof uses a
+positive kernel on differences and controls the alternating term
+under interchange of two endpoints. A rational certificate covers
+the entire interval of limiting masses.
+\end{abstract}
+\maketitle
+
+\section{Result}
+Let $A\subset\N$ be an asymptotic basis of order two with $r(n)$
+ordered representations and $r(n)\le9$ eventually. For a partition
+$A=P\sqcup Q$ write $l=(p,h,q)^t$ for the ordered counts with both
+endpoints in $P$, one in each class, and both in $Q$, respectively.
+Write $X,Y$ for the ordinary generating functions of $P,Q$.
+Use the notation
+\[
+ \langle f\rangle_t=t\sum_{n\ge0}f(n)e^{-tn},\quad
+ x=\sqrt t\,X(e^{-t}),\quad y=\sqrt t\,Y(e^{-t}),\quad
+ m=x+y,\quad u=m^2=\langle r\rangle_t .
+\]
+Let $\E$ be normalized integration with $dt/t$ over intervals
+$[a,b]$ with $b\to0$ and $b/a\to\infty$. The partition may depend
+on the interval, but is fixed within each interval. Dots denote
+$t\,d/dt$.
+\begin{theorem}\label{main}
+There is an absolute $\eta>0$ such that
+\begin{align*}
+ \liminf\Big(&\E\langle\ind_{\{r=2,\ p=0\}}
+                  +\ind_{\{r=8,\ p>0\}}\rangle_t\\
+ &\qquad+\min_{0\le s\le1}\E(x-sm)^2\Big)\ge\eta .
+\end{align*}
+\end{theorem}
+Thus if almost all unique pairs are in $P$ and almost no fourfold
+sums contain a complete $P$ pair, the relative mass $x/m$ must
+oscillate. The obstruction holds on every long interval of log
+scales. It extends the balanced case $s=1/2$ of \cite{indef}.
+\begin{corollary}
+Suppose $P$ contains both summands of every sufficiently large
+uniquely represented sum of distinct elements and
+$|P\cap[0,N)|/|A\cap[0,N)|$ has a limit. Then
+$\{n:r(n)=8,\ p(n)>0\}$ has positive lower natural density.
+\end{corollary}
+\begin{proof}
+Partial summation gives $x/m\to s$, the same limit.
+If the exceptional count of complete pairs at level eight below
+$N$ were $e_N=o(N)$ along a sequence, take
+$a=(N^2(1+e_N))^{-1/3}$, $b=(N(1+e_N)^2)^{-1/3}$.
+Then $b e_N\to0$ and $aN\to\infty$, contradicting the theorem.
+\end{proof}
+Neither the existence of such a limiting ratio for a prescribed
+class nor the impossibility of an eventual ceiling of eight is
+asserted here.
+
+\section{An analytic inequality for two components}
+Put $\gamma=2151/2000$, $\beta=3/5$ and $\delta=3/400$.
+For a series with column coefficients $g_j\in\mathbb C^2$ of
+exponential decay, $j\ge1$, let
+\[
+ F_t(\theta)=t^{1/4}\sum_{j\ge1}g_j e^{-tj/2}\ee(j\theta),\quad
+ R_A=F_t^* A F_t,\quad m_A=\int_\T R_A,\qquad
+ \ee(v)=e^{2\pi i v}.
+\]
+In the analytic lemma $A$ denotes a real symmetric matrix of size
+two. Integrals on the circle use probability Haar measure.
+For $w(v)=(v,v^3,v^5)^t$ form
+\[
+ Z_n=\sum_{i+j=n}\det(g_i,g_j)w((i-j)/n),\qquad n\ge1.
+\]
+\begin{lemma}\label{analytic}
+There is a fixed positive matrix $D$ with
+$w(v)^tDw(v)\le\delta$ on $[-1,1]$ such that for $\det A\le0$,
+\begin{equation}\label{ineq}
+ \int_0^\infty\!\!\int_\T R_A^2\,d\theta\,\frac{dt}t
+ \ge\int_0^\infty(\gamma m_A^2-\beta\dot m_A^2)\frac{dt}t
+       -\frac{|\det A|}2\sum_{n\ge1}\frac{Z_n^*D Z_n}{n}.
+\end{equation}
+\end{lemma}
+\subsection*{Certificate}
+The exact rational data in \texttt{verify\_stable\_pair.py} specify
+positive definite matrices $M_0,M_1$ of sizes ten and six and
+the matrix $D$ of size three. For $e=0,1$ take indices
+$0\le q\le p\le3-e$ in increasing order of $p$ then $q$, and set
+\[
+ \Phi_{p,q}^{(e)}(s,u)=(2s)^{p-q}
+ L_q^{(2(p-q)+e)}(2su),\qquad
+ L_q^{(d)}(z)=\sum_{i=0}^q(-1)^i\binom{q+d}{q-i}\frac{z^i}{i!}.
+\]
+With $S=u+v$, $x=(u-v)/S$, $y=2/S$, define $P_*(x,y)$ by
+\[
+ \frac{P_*(x,y)}{S}=\int_0^\infty e^{-sS}\sum_{e=0}^1 s^e
+       \Phi^{(e)}(s,u)^t M_e\Phi^{(e)}(s,v)\,ds.
+\]
+Substituting $sS=z$ gives a polynomial by replacing $z^j$ by $j!$.
+The verifier checks evenness in both variables and
+$P_*(x,y)+P_*(y,x)=2$. Hence for a symmetric matrix $O$,
+\[
+ P_*(x,y)-1=w(x+y)^t O w(x-y).
+\]
+Indeed in the two new variables the left side is odd in each
+and has degree at most six in total. The checks include
+$O+D\succ0$ and the upper bound on $w^tDw$ by positive Bernstein
+coefficients on $1024$ subintervals in $v^2$.
+Writing $P_*(x,0)=\sum_{j=0}^3 d_j x^{2j}$, we also have
+\begin{equation}\label{symbol}
+ f(z)=\sum_{j=0}^3 d_j\sum_{l=0}^j(-1)^l\binom jl
+       \prod_{i=1}^l\frac{(2i-1)^2+4z}{(2i)(2i-1)}
+       \ge\gamma-\beta z\quad(z\ge0).
+\end{equation}
+The difference is a positive constant plus $z$ times a quadratic
+with positive leading coefficient and negative discriminant.
+
+\begin{proof}[Proof of Lemma~\ref{analytic}]
+Write $A_{ij}=g_j^*A g_i$. After integration the left side of
+\eqref{ineq} is the sum of $A_{ac}A_{bd}/n$ over $a+b=c+d=n$.
+Let $x=(a-d)/n$, $y=(a-c)/n$. Insert $P_*(x,y)$ in this sum,
+calling the resulting sum $I$. Subtract the original sum and
+interchange $c,d$ in half the terms. Since $x+y=(a-b)/n$,
+$x-y=(c-d)/n$ and
+\[
+ A_{ac}A_{bd}-A_{ad}A_{bc}
+       =\det(A)\det(g_a,g_b)\overline{\det(g_c,g_d)},
+\]
+the change is $(\det A)\sum_n Z_n^*OZ_n/(2n)$.
+This is at most the penalty in \eqref{ineq} by $O+D\succeq0$.
+
+In $I$ group by $\ell=a-c=d-b$. For $\ell>0$ take
+$u=(a+c)/\ell$, $v=(d+b)/\ell$ so $S=2n/\ell$.
+The summand kernel $P_*(x,y)/n$ is positive semidefinite on the
+vector $(A_{j+\ell,j})_j$ by the defining integral. Negative
+differences give the conjugate contribution. Keeping just the
+zero difference leaves
+\[
+ \sum_{a,b\ge1}\frac{A_{aa}A_{bb}}{a+b}
+                    P_*((a-b)/(a+b),0).
+\]
+For completeness, set $v=\log(a/b)$ and $U(v)=1/\cosh(v/2)$.
+After extraction of $(ab)^{-1/2}$ the kernel for $x^{2j}$ is
+$U(1-U^2)^j/2$. The base $U/2$ is the autocorrelation in $\log t$
+of $\sqrt t e^{-t}$. Using
+$4(U^l)''=l^2 U^l-l(l+1)U^{l+2}$, Plancherel in $\log t$
+gives multiplier $f(\omega^2)$ on the squared Fourier transform
+of $m_A$. This is the scalar calculation of \cite{wv}, Section 3,
+and works for signed real $A_{aa}$. Now apply \eqref{symbol}.
+\end{proof}
+
+\section{Localization}
+Suppose the conclusion fails. Write $[f]=\lim\E\langle f\rangle_t$
+on a subsequence where all profile moments and other bounded averages
+in use have limits. The basis and ceiling imply
+$2-o(1)\le u\le8+o(1)$ since odd counts are confined to doubles
+and $|A\cap[0,N]|\ll_A1+\sqrt N$ by counting pairs.
+Put $U=[r]$ and $J=\lim\E\dot m^2$. By compactness of $[0,1]$ we
+obtain a fixed $s$ with $\E(x-sm)^2=o(1)$. Put
+\[
+ d=(s^2,2s(1-s),(1-s)^2)^t,\qquad g=(s,0,1-s)^t .
+\]
+Then $[l]=Ud$. Because both indicators in Theorem~\ref{main}
+have zero limiting mass, the limiting law is confined to the
+following $22$ ordered profiles with nonnegative even entries:
+\[
+ (2,0,0),\qquad p+h+q\in\{4,6\},\qquad
+ p+h+q=8\ \text{with }p=0.
+\]
+
+Return to the generating functions of the two classes and put
+$F_t=t^{1/4}(X,Y)^t(e^{-t/2}\ee(\theta))$ with entries $F_1,F_2$.
+Use the real vector
+\[
+ R=(|F_1|^2,2\operatorname{Re}(F_1\bar F_2),|F_2|^2)^t,\qquad
+ C(l)=\begin{pmatrix}
+ p^2&ph&h^2/4\\
+ ph&h^2/2+2pq&hq\\
+ h^2/4&hq&q^2
+ \end{pmatrix}.
+\]
+Parseval gives $\int RR^t=\langle C(l)\rangle_t$.
+Write $\Omega$ for the complement of $|\theta|\le L t$ on the
+circle. We use successive limits, first along the sampling intervals
+and then $L\to\infty$. The following lower bounds are understood
+in the limiting sense.
+
+\subsection*{Central contribution}
+The contribution of the omitted arc to the averaged Gram matrix
+is at least $(U^2+8J)dd^t$. Indeed, for every fixed $L$,
+\[
+ \E\sup_{|\theta|\le Lt}t|(1-s)X(e^{-t/2}\ee(\theta))
+                      -sY(e^{-t/2}\ee(\theta))|^2=o(1).
+\]
+For a proof, $\sqrt t((1-s)X-sY)(e^{-zt})$ is locally bounded in
+$\operatorname{Re}z>0$ by the counting estimate. Its mean square
+tends to zero at every fixed positive real $z$ by translation in
+$\log t$. If the supremum assertion fails on a positive fraction
+of scales, select scales from this fraction with convergence to
+zero on a countable dense subset of the positive axis. A locally
+uniformly convergent subsequence and the identity theorem contradict
+failure on the compact segment $z=1/2-2\pi i\theta/t$.
+Consequently on the arc $R$ may be replaced in averaged squared
+norm by $d|F_1+F_2|^2$. The error tends to zero by the uniform
+$O(t^{-1/4})$ bound on $F_1,F_2$.
+Project $(F_1+F_2)^2$ onto the two packets with coefficients
+$\sqrt t e^{-tn/2}$ and $\sqrt t(1-tn)e^{-tn/2}$ for $n\ge0$.
+The Gram matrix tends to the identity, and the squared norms off
+the arc are $O(1/L)$ by geometric summation. The full inner
+products are $u,\dot u$. Since the fourth norms are bounded by
+Parseval and $\dot u^2=4u\dot m^2$, this gives the claimed
+contribution by Cauchy--Schwarz.
+
+\subsection*{Complementary contribution}
+For $v=(v_1,v_2,v_3)^t$ let $\rho(v)=v_2^2-v_1v_3$.
+Off the central arc we always have
+\begin{equation}\label{ordinary}
+ \E\int_\Omega (v^t R)^2\ge U(v^tg)^2-o(1).
+\end{equation}
+In fact $\int R=(x,0,y)^t$ and the central arc contributes
+negligibly to this first moment. Apply Cauchy--Schwarz at each
+radius and use stability. For $\rho(v)\ge0$ we have in addition
+\begin{equation}\label{strong}
+ \E\int_\Omega (v^t R)^2\ge
+ (\gamma U-\beta J)(v^t g)^2-\tfrac\delta2\rho(v)[h^2]-o(1).
+\end{equation}
+
+Here are details proving \eqref{strong}. In Lemma~\ref{analytic}
+use the matrix with diagonal $v_1,v_3$ and off-diagonal $v_2$.
+Set $N=\lceil1/b\rceil$ and
+\[
+ B_j(\ee(\theta))=\ee(j\theta)\big(1-|(1+\ee(\theta))/2|^{2j}\big).
+\]
+This polynomial has modulus at most one in the disk.
+Apply the lemma to the coefficients of
+\[
+ Z^N B_j(Z)\,(X(e^{-a/2}Z),Y(e^{-a/2}Z))^t .
+\]
+For fixed $j$ the mask tends uniformly to zero on the central arc.
+The full fourth integral at radius $t$ is bounded by
+$O(e^{-2t/b}t(1+1/(t+a)))$ by Parseval on the square before
+masking. Its log integral outside $[a,b]$ is $O(1)$.
+The same holds for the squared log derivative of the mean of
+the matrix form, by applying $(1+z)e^{-z}\ll e^{-z/2}$ to the
+diagonal coefficient squares in each component after an orthogonal
+rotation. On the interval the displacement $e^{-a/2}$ costs
+$O(a/t)$ in normalized fourth norm, since the coefficients of
+the square of the difference before normalization are bounded
+by $(an/2)^2r(n)e^{-tn/2}$. Thus the normalized left side of
+the lemma is at most the left side of \eqref{strong} up to $o(1)$.
+The common radial shift factor has modulus at most one.
+
+On $[a,b]$ the mean in the lemma tends in averaged absolute difference
+to $(v^tg)m$ as the sampling intervals tend to their limit and
+then $j\to\infty$. Before masking, the shift and displacement cost
+$O(t/b+a/t)$ by the coefficient squares and the class means satisfy
+stability. For the mask use Cauchy--Schwarz with the bounded
+fourth integrals and the circle norm of
+$1-|B_j(e^{-t/2}\ee(\theta))|^2$, which tends to zero in $L^2$
+in the indicated successive limits. The first two log derivatives
+of both means are bounded by the same coefficient argument.
+Integration by parts against their difference therefore gives
+convergence of the averages of the squared log derivatives too.
+
+It remains to bound the alternating penalty. With $g_i^0$ the
+original pair of indicators at $i\ge0$, set
+\[
+ Z_n^0=\sum_{i+l=n}\det(g_i^0,g_l^0)w((i-l)/n)\quad(n>0),\qquad
+ Z_0^0=0.
+\]
+The $D$ norm of $Z_n^0$ is at most $\sqrt\delta\, h(n)$ by the
+triangle inequality. For fixed $j$ the alternating series for the
+masked coefficients differs from
+\[
+ Z^{2N}B_j(Z)^2\sum_{n\ge0}e^{-an/2}Z_n^0 Z^n
+\]
+by a series whose squared $D$ norms, summed with weights $1/n$,
+are $O_j(1)$. Indeed for shifts $i\mapsto i+N+c$,
+$l\mapsto l+N+d'$ with $0\le c,d'\le2j$, the argument of $w$
+changes by $O_j(N/(n+N))$ when $i+l=n>0$. The polynomial is
+Lipschitz on $[-1,1]$. The representation bound and the finite
+number of shifts reduce the error to
+$O_j(\sum_{n\ge0}N^2/(n+N)^3)=O_j(1)$.
+Multiplication by $B_j^2$ contracts this weighted norm by radial
+integration of Parseval. Consequently, after division by
+$\log(b/a)$, the penalty sum in the lemma is at most
+\[
+ \frac{\delta}{\log(b/a)}\sum_{n\ge0}\frac{e^{-an}h(n)^2}{n+2N}
+       +o(1)=\delta[h^2]+o(1).
+\]
+For the equality, replace the weights on $1/b\le n\le1/a$
+by $1/n$ at total cost $O(1)$ before normalization, using
+boundedness of $h$ and the two geometric tails. The same replacement
+holds in the definition of $[h^2]$. The norm error above contributes
+$o(1)$ by Cauchy--Schwarz. This completes \eqref{strong}.
+
+\section{A finite certificate over the whole interval}
+For a symmetric matrix $I$ of order three put
+$\rho(I)=I_{22}-I_{13}$.
+If $I\succeq0$ and $\rho(I)\ge0$, one may decompose $I=\sum vv^t$
+with each $\rho(v)\ge0$. Indeed factor $I=LL^t$.
+On an orthonormal basis in the domain of $L$ the values
+$\rho(Le_i)$ can all be made equal to their mean. Choose the first
+unit vector by continuity between the smallest and largest
+eigenvectors of the corresponding quadratic form, then repeat
+on its orthogonal complement. This proves the assertion.
+
+Take $G\succeq0$ of order four, with leading block $B$ of order
+three and last column $(z^t,G_{44})^t$. Use a decomposition
+$B=C+I$ with $C,I\succeq0$ and $\rho(I)\ge0$. Suppose
+\begin{equation}\label{radial}
+ d^tBd\ge(3/40)g^tIg .
+\end{equation}
+Apply \eqref{ordinary} to a rank-one decomposition of $C$ and
+\eqref{strong} to the indicated decomposition of $I$.
+Adding the central contribution and using \eqref{radial}
+absorbs $\beta J g^tIg$ since $\beta/8=3/40$.
+Also $U^2 d^tBd+2U z^td+G_{44}\ge0$.
+It follows for arbitrary real $u_1,u_2$ that the profile average
+of the following expression is nonnegative:
+\begin{align}
+ \Psi(l,s)&=\tr(B C(l))+\tfrac{3}{800}\rho(I)h^2+G_{44}
+                     +u_1p+u_2q+r\,\Lambda(s),\label{psi}\\
+ \Lambda(s)&=2z^td-g^t Cg-\gamma g^t I g-u_1d_1-u_2d_3.\notag
+\end{align}
+Here $r=p+h+q$, $C$ is the constant matrix and $C(l)$ the
+profile matrix. We used $[l]=Ud$ for the last two multipliers.
+
+For each successive interval between the following endpoints
+the companion verifier gives such matrices and multipliers:
+\[
+ 0,\quad 1/4,\quad 3/8,\quad 7/16,\quad
+ 4531/10000,\quad 4687/10000,\quad 1/2,\quad 3/4,\quad1 .
+\]
+The data in each row after the two endpoints in ten-thousandths
+are the upper triangles of $G,C$ and the two multipliers.
+In the stored integer normalization add $200$ and $70$ respectively
+to the diagonal entries of the two stored matrices.
+Exact Schur complements verify definiteness. On each interval the
+degree-four Bernstein coefficients of the difference in
+\eqref{radial} are positive. Replacing $\Lambda$ in \eqref{psi}
+by its largest degree-two Bernstein coefficient there gives
+$\Psi<-50000$ on every one of the $22$ profiles. All operations
+are rational. This contradicts nonnegativity of the average.
+
+This establishes a contradiction for any sequence with the three
+nonnegative terms in Theorem~\ref{main} tending to zero for a fixed
+basis. To make the constant absolute, if necessary choose a diagonal
+sequence from bases whose lower limits tend to zero. For each
+fixed basis all limiting estimates above are valid with its own
+finite exceptions. Equivalently one can work directly with the
+limiting profile laws and class means for each basis, as follows.
+For the diagonal sequence take the intervals sufficiently far out
+that $b$ times the sum of $1+r(n)^2$ over the finitely many
+initial exceptional sites tends to zero. Then the fourth bounds
+on fixed dilates of $[a,b]$ are uniform. Outside the interval the
+extra term in the shifted fourth bound is
+$O(t e^{-2t/b}\sum_{\rm exc} (1+r(n)^2))$, with negligible log
+integral. In the alternating penalty each exceptional coefficient
+is weighted by $O_j(1/N)$ in the squared error estimate, again
+negligible. For the unshifted Abel weights the same conclusion
+follows from $t\le b$. The logarithmic replacement for the shifted
+penalty also costs $O(b)$ per exceptional site before multiplication
+by its weight. The uniform counting bound needed on compact
+subsets in the central estimate follows from the uniform bound
+on $t(X(e^{-t})+Y(e^{-t}))^2$ on fixed dilates. Thus the same
+contradiction applies to the diagonal sequence and proves the theorem.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{wv} \emph{Weighted variance, large representation counts
+and a criterion for sixteen representations}, local manuscript,
+Section 3, \texttt{Erdos28/papers/weighted\_variance/weighted\_variance.tex}.
+\bibitem{indef} \emph{An indefinite fourth moment inequality for
+partitions of additive bases}, local manuscript,
+\texttt{Erdos28/papers/indefinite\_moment/indefinite\_moment.tex}.
+\end{thebibliography}
+\end{document}

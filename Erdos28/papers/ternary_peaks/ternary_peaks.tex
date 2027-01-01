@@ -1,0 +1,212 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\title[Peaks from a ternary tree]{Ordinary convolution peaks forced by\\ two adjacent ternary dilations}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+Suppose the ordered counts of an asymptotic basis are eventually
+at most nine. A fixed six-level pattern of lower bounds for two
+mixed representation functions forces a logarithmically averaged
+Abel mean above $5.23205$. A fixed seven-level pattern is impossible.
+The estimates follow by recursively distributing pairs among the
+three possible output digits. Neither a growth asymptotic nor
+limits for individual residue classes are assumed.
+\end{abstract}
+\maketitle
+
+\section{A fixed pattern}
+Let $A\subset\N$ be an asymptotic basis of order two, $F(z)=\sum_{a\in A}z^a$,
+$D_j=3^j$, $Q_j(z)=F(z)F(z^{D_j})$, and $q_j(n)=[z^n]Q_j$.
+Write $r=q_0$ and assume $r(n)\le9$ eventually. Set
+$u_t=tF(e^{-t})^2$.
+
+In a tree of height $k$, each node of level $i$ is a retained
+residue $a\bmod D_i$ with label 1 or 2. Start with residue zero
+of label 2 at level zero. For a node of label $l$ select an
+arbitrary $b\bmod3$. The children $a+hD_i$ for $h=0,1,2$
+receive the labels
+\[
+ b+2lh\pmod3
+\]
+in least residues. Drop the child of label zero. Write $c_j(n)$
+for the label of the residue of $n$ at level $j$, or zero if
+it is absent.
+\begin{theorem}\label{main}
+For $k=6$ or $7$ fix only the tree through level $k-1$.
+Suppose along some sequence
+$N\to\infty$ there are only $e_N=o(N)$ sites $0\le n<N$
+where either of the following lower bounds fails:
+\[
+ q_{k-1}(n)\ge c_{k-1}(n),\qquad
+ \sum_{h=0}^2 q_k(n+hD_{k-1})\ge3\ind_{\{c_{k-1}(n)>0\}} .
+\]
+Set $\alpha=(N^2(1+e_N))^{-1/3}$,
+$\beta=(N(1+e_N)^2)^{-1/3}$. Write $\E$ for normalized
+$dt/t$ integration on $[\alpha,\beta]$. Then
+\[
+ \liminf \E u_t\ \ge\
+ \begin{cases}
+ 13080127/2500000 & (k=6),\\
+ 7 &(k=7).
+ \end{cases}
+\]
+The second case is impossible.
+\end{theorem}
+
+\begin{proof}
+Write $D=D_k$ and use a subsequence with $\E u_t\to U$.
+All fixed rescalings have the same mean limit because
+$\beta/\alpha\to\infty$ and $2-o(1)\le u_t\le8+o(1)$.
+Indeed $r$ is even outside doubled elements, and $A(X)=O(\sqrt X)$
+by counting pairs. This also gives
+$t\sum r(n)^2e^{-tn}\le10u_t-16+o(1)$.
+For clarity, on the circle with probability measure put
+$z=e^{-t/2}e^{2\pi\mathrm i x}$, $G=\sqrt t |F(z)|^2$ and
+$w=\sqrt t/|1-z|$. Then
+$\int G=\sqrt{u_t}$, $\int w=o(1)$, $\int w^2=1+o(1)$ by
+integration, and
+$\int Gw\ge|t\int F(z)^2/(1-\bar z)|=u_t$.
+Expanding the squared norm of $G-\sqrt{u_t}-u_tw$ and using
+Parseval gives $u_t^2\le9u_t-16+o(1)$. This excludes $U\ge7$.
+
+For $0\le i\le k$ define
+\[
+ x_{i,a}=\sqrt t\sum_{v\in A,\ v\equiv a\bmod D_i}e^{-tv}.
+\]
+Parent weights are the sums of their three child weights, including
+any dropped child. Since $\alpha N\to\infty$ and
+$\beta e_N\to0$, the two hypotheses imply uniformly
+for $j=k-1$ and each retained residue $a$,
+\begin{equation}\label{lower}
+ \sqrt{D_j}x_{j,a}\sqrt{u_{D_jt}}\ge c_j(a)-o(1),\qquad
+ \sqrt{D_j}x_{j,a}\sqrt{u_{D_kt}}\ge\sqrt3-o(1).
+\end{equation}
+Indeed the first left side is $D_jt$ times the Abel sum of $q_j$
+on this residue. For the second bound take the second hypothesis
+on $n\equiv a\bmod D_k$ with $0\le a<D_j$ and multiply its
+Abel sum by $D_kt$. The three translates partition the parent
+class, with relative weight errors $O_D(t)$. The left side before
+division by $\sqrt3$ is $\sqrt{D_k}x_{j,a}\sqrt{u_{D_kt}}+o(1)$.
+In particular the positions of the three final labels are free
+to vary even between consecutive blocks.
+For each output residue $s\bmod D_i$,
+\begin{equation}\label{upper}
+ D_i\sum_{a\bmod D_i} x_{i,a}x_{i,s-a}\le8+o(1)
+\end{equation}
+by the ordinary ceiling and the negligible doubled set.
+We may take limits of the averages of all products in these
+expressions.
+
+For a pair of distinct retained nodes $a,b$ at the same level $i$,
+assign weight
+\[
+ U D_i\lim\E x_{i,a}x_{i,b}.
+\]
+By \eqref{lower} at level $k-1$ the three unordered types $11,12,22$ have respective
+weight bounds
+\[
+ 3,\quad 2\sqrt3,\quad 4 .
+\]
+For the middle bound use
+$\E(vw)^{-1/2}\ge 1/\sqrt{(\E v)(\E w)}$ for positive
+$v,w$ by Cauchy--Schwarz and Jensen. This step permits arbitrary
+relative oscillation at the two dilations.
+
+\section*{Distribution over output digits}
+Start with the two different retained nodes at level one.
+Track only pairs between descendants of those different nodes.
+At each level group the unordered pairs by their output residue,
+the sum of the two residues at that level. Within any output
+group the total weight is at most $4U$ by \eqref{upper}, since
+the two orders count separately.
+
+Suppose a group contains $n,p,m$ pairs of types $11,12,22$.
+Each pair produces four unordered pairs at the next level.
+Index the three output children by the negative of the new
+output digit modulo three, absorbing any carry in the initial
+index for each pair. A parent pair of type $11$ produces a
+pair of type $11$ at some index $i$, a pair of type $22$ at
+$i-1$ and two mixed pairs at $i+1$. For type $22$ interchange
+the two directions. A mixed parent produces both like types at
+one index and one mixed pair at each of the other two. These
+rules follow from the two opposite slopes of the labels.
+
+Let $u,v,w$ be triples of nonnegative integers with sums $n,m,p$
+respectively, counting these initial indices. The child profile
+at index $i$ is
+\[
+ L_i=(u_i+v_i+w_i,\quad
+ 2u_{i-1}+2v_{i+1}+p-w_i,\quad u_{i+1}+v_{i-1}+w_i).
+\]
+Let $B=10^7$, $R=17320508$, so $R/B<\sqrt3$.
+Define $P_1(n,p,m)=3Bn+2Rp+4Bm$ and for $j>1$ put
+\[
+ P_j(n,p,m)=\min_{u,v,w}\max_{i=0,1,2}P_{j-1}(L_i).
+\]
+Starting at level $k-j$, some descendant group at level $k-1$
+(possibly the group itself) has weight at least $P_j(n,p,m)/B$. This follows by
+induction from the terminal weight bounds. Allowing arbitrary
+allocations only enlarges the set of possible splits.
+The integer recursion in \texttt{verify\_ternary\_peaks.py} gives
+\[
+ P_5(0,1,0)=14B+4R,\qquad P_6(0,1,0)\ge28B .
+\]
+Comparison with $4U$ proves both claims.
+\end{proof}
+
+\section{Changes of pattern}
+For an application to the original counts let
+$Z=\{0\}\cup\{n:r(n)\not\equiv2\bmod3\}$,
+$W_0=Z$, $W_i=W_{i-1}+D_{i-1}\cdot Z$, where the dot denotes
+dilation. Work over the field of three elements. Put
+$E=F^2-2/(1-z)$, $H_i=(1-z^{D_i})Q_i$.
+The identities
+\[
+ Q_i=Q_{i-1}F(z^{D_{i-1}})^2,\qquad
+ H_i=(1+z^{D_{i-1}}+z^{2D_{i-1}})
+       \big(2Q_{i-1}+E(z^{D_{i-1}})H_{i-1}\big)
+\]
+hold for $i\ge1$ by Frobenius. To track the support it is simpler
+to use $Q_i=(2/(1-z)+E)^{(D_i+1)/2}$. For $i\ge1$ the exponent
+has lowest ternary digit two and the other $i-1$ digits one.
+Thus multiplication by $1-z^{D_i}=(1-z)^{D_i}$ shows
+$\operatorname{supp} H_i\subset W_i+[0,D_i]$, where the interval
+denotes integers. This also holds for $i=0$ directly.
+
+Call an aligned block of length $D_k$ clean if it misses
+$W_k+[0,D_k]$. On this block each $q_i$ is periodic modulo three
+with period $D_i$ within the block, and $q_0\equiv2$. Also
+\[
+ (1-z^{D_{i-1}})Q_i=2Q_{i-1}
+             +E(z^{D_{i-1}})H_{i-1}.
+\]
+The second term vanishes there by the support inclusion. Thus
+the successive digits give exactly the label rule in Section 1,
+taking the intercepts from the first children. Dropping zero
+branches only weakens the resulting lower bounds. The last three
+children of any retained parent carry labels summing to three.
+When a translated triple crosses a block boundary, the same
+conclusion holds if the next block is clean, by the period $D_k$
+on their union.
+
+In particular if $\limsup_{t\downarrow0}u_t\le5.23205$,
+then for $k=6$ and every fixed tree there are $\gg_A N$
+sites below $N$ failing at least one of its two bounds. If
+$|W_6\cap[0,N)|=o(N)$ along a sequence, the unclean blocks
+and their immediate predecessors cover $o(N)$ sites. No single
+tree through level five can then account for
+all but $o(N)$ of the sites on clean blocks, even if chosen
+separately for each $N$, since there are only finitely many trees.
+This is a restriction on changes in the pattern, not a lower bound
+on $W_6$ for arbitrary bases.
+\end{document}

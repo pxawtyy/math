@@ -1,0 +1,352 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Prediction and translate patterns]{Prediction of representation levels and\\ logarithmically many prescribed offsets}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+Let an asymptotic basis have at most nine ordered representations
+eventually. Inside every prescribed pool of $H$ sufficiently short
+offsets, a proportion at least $\exp(-Ck)$ of the $k$-subsets
+realize all words of two and eight on at least $N\exp(-Ck)$
+translations each, whenever $H\ge\exp(Ck)$. Thus the number of
+positions can grow on the logarithmic scale in the pool size.
+The proof combines a Fourier estimate for real labels, matrix
+approximation and prediction by a graph on binary words. It does
+not require that the other representation levels be labeled.
+\end{abstract}
+\maketitle
+\section{Simultaneous words}
+Let $A\subset\N$ be an asymptotic basis of order two. Put
+$r(n)=\#\{(a,b)\in A^2:a+b=n\}$ and assume $r(n)\le9$ eventually.
+\begin{theorem}\label{main}
+There exist $C>0$ and $0<\delta<1/2$, depending only on $A$,
+such that the following holds for all sufficiently large $N$.
+Take any $T\subset[0,\delta N]\cap\N$, put $H=|T|$, $D=\max T$,
+and take any $k\ge1$ with $H\ge\exp(Ck)$. At least a fraction
+$\exp(-Ck)$ of all $k$-subsets $s_1<\cdots<s_k$ of $T$ satisfy
+\[
+ \min_{w\in\{2,8\}^k}
+ \#\{0\le n<N-D:r(n+s_i)=w_i\ (1\le i\le k)\}
+ \ \ge\ N\exp(-Ck).
+\]
+\end{theorem}
+In particular one may prescribe the pool $T=A\cap[0,\delta N]$.
+It has size $\gg_A\sqrt N$ by counting pairs. Taking
+$k=\lfloor(\log N)/(3C)\rfloor$ gives at least $N^{2/3}$
+translations per word, with all positions in $A$.
+The earlier selection argument \cite{offset} had a double
+exponential pool requirement in this direction. The theorem
+does not prescribe the positions individually or require the
+translations also to lie in $A$.
+
+\section{Real labels on a prefix}
+Write $\ee(x)=e^{2\pi\mathrm i x}$ and integrate on the circle
+with probability measure. For $0\le B\le1$ set
+\[
+ \ell(r,B)=\ind_{\{r=2\}} B+\ind_{\{r=8\}}(1-B).
+\]
+\begin{lemma}\label{real}
+For some $0<\epsilon<1/8$, uniformly in real $0\le B_n\le1$
+and all large $N$,
+\[
+ \frac1{\sqrt N}\int\left|\sum_{0\le n<N}B_n\ee(nx)\right|dx
+ +\frac1N\sum_{n<N}\ell(r(n),B_n)\ \ge\ 4\epsilon .
+\]
+\end{lemma}
+We give the real-valued extension of the binary estimate of
+\cite{wv}. The proof uses the positive kernel of \cite{angular}
+only at difference zero.
+
+\begin{proof}
+Suppose both terms tend to zero. Extend $B$ by zero and call
+the two terms $a_N,b_N$. Choose an integer $K\to\infty$ slowly
+with $K^{12}=o(N)$, $K^{10}(a_N+b_N)=o(1)$.
+Put $T_0=\lfloor N/K\rfloor$, $H_0=\lfloor T_0/K\rfloor$,
+$D_0=\lfloor T_0/K^2\rfloor$, $J=\log(T_0/H_0)$.
+Use normalized $dt/t$ integration $\E$ on
+\[
+ I=[e^{\sqrt J}/T_0,e^{-\sqrt J}/H_0].
+\]
+Its log length is $J-o(J)$.
+For $z=e^{-t/2}\ee(x)$ define
+$Z_t=\sqrt t\sum B_n z^n$, $F(z)=\sum_{a\in A}z^a$,
+$G_t=\sqrt t|F(z)|^2$, $u_t=tF(e^{-t})^2$.
+The squared norm of $G_t$ is uniformly bounded by Parseval.
+We have $2-o(1)\le u_t\le8+o(1)$ on $I$ by the ceiling,
+coverage and the bound $A(X)=O_A(\sqrt X)$ for the doubled
+exceptions. Pass to a subsequence with $\E\sqrt{u_t}\to v$.
+
+\subsection*{A common exceptional set}
+Let $\mathcal H$ contain $\{\|x\|\le K/T_0\}$ and exactly the
+additional points where $\sup_{t\in I}|Z_t|>1/K$, using distance
+to zero on the circle. Its $K^3/T_0$ neighborhood has measure
+$o(1)$. In fact the Poisson kernel of radius $e^{-t/2}$ is
+comparable to $t/(t^2+\|x\|^2)$. For $t\in I$ and a displacement
+at most $K^3/T_0$ it is bounded by $O(K^7)$ times the kernel
+at parameter $1/T_0$, by the triangle inequality for distances
+and $1/T_0\le t\le 2K/T_0$. Poisson convolution of the boundary
+polynomial and Markov's inequality therefore give a bound
+$O(K^3/T_0+K^9 a_N)$ for the neighborhood.
+
+Convolve the indicator of the complement of this neighborhood
+with the Fej\'er kernel of order $D_0$. The result $w$ lies in
+$[0,1]$, tends to one in $L^2$, and is $O(1/K)$ on $\mathcal H$
+by the kernel tail integral. Let $P$ have boundary values
+$\ee(D_0 x)w(x)$. It is a polynomial of degree at most $2D_0$
+bounded by one on the disk. Bernstein's inequality gives
+$\big||P(z)|-w(x)\big|\ll tD_0=o(1)$ on $I$.
+
+\subsection*{Energy away from the prediction}
+We claim that with $c=1093697618/10^9$,
+\begin{equation}\label{cold}
+ \liminf\E\int_{\mathcal H^c}G_t^2\,dx\ge c v^2 .
+\end{equation}
+Use $Q(z)=P(z)z^{H_0}\sum_{a\in A,\ a\le T_0}z^a=\sum g_i z^i$.
+On $I$ the discarded tail of $F$ has normalized fourth power
+$O_A(e^{-tT_0})$ by squaring and using the bounded counts,
+and $tH_0=o(1)$. Hence
+\[
+ \E\sqrt t\int|Q(z)|^2dx=v+o(1),\qquad
+ \E t\int|Q(z)|^4dx\le\E\int_{\mathcal H^c}G_t^2dx+o(1).
+\]
+The first relation uses Cauchy--Schwarz with $1-w^2$.
+For all $t>0$, $t\int|Q|^4\ll_A
+e^{-2tH_0}\min(t(T_0+1),1+t)$ by the disk bound for $P$.
+The integral of this bound against $dt/t$ outside $I$ is
+$O_A(1+\sqrt J)$. Integration over all $t>0$ consequently gives
+\[
+ J^{-1}\sum_n |(g*g)_n|^2/n
+ \le \E\int_{\mathcal H^c}G_t^2dx+o(1).
+\]
+Also $\sum_i |g_i|^2/\sqrt i\ge (v-o(1))J/\sqrt\pi$ by
+integrating the first relation over $I$ and extending by positivity.
+
+For completeness the zero-difference step of the kernel
+identity in \cite{angular} bounds the energy sum before division
+by $J$ below by
+\[
+ \iint k(x-y)\,d\xi(x)d\xi(y),\qquad
+ \xi=\sum_i |g_i|^2 i^{-1/2}\delta_{\log i}.
+\]
+Here $k$ is the continuous positive semidefinite kernel of that
+paper, with exponential decay and integral $\pi c_0>\pi c$.
+The measure $\xi$ has bounded mass on unit intervals uniformly:
+use $\int|Q|^2\le\int|F|^2=O_A(\sqrt X)$ at $t=1/X$ for
+$X\ge1$, where for the truncated sum the same inequality follows
+by coefficient positivity and Parseval. Its support is in
+$[\log H_0,\log(2T_0)]$. The kernel inner product with Lebesgue
+measure on this interval is $\pi c_0\xi(\mathbb R)+O_A(1)$
+and the latter measure has energy $\pi c_0J+O(1)$, by exponential
+decay. Kernel Cauchy--Schwarz proves \eqref{cold}.
+
+\subsection*{Cost of the two levels}
+Set $Y_n=r(n)-2B_n$, $y_t=t\sum Y_n e^{-tn}$ and
+$Y_t^*=\sqrt t\sum Y_n z^n$.
+For $r=2,4,6,8$ and $0\le B\le1$,
+\[
+ (r-2B-2)(r-2B-6)\le12\ell(r,B)
+\]
+by convexity and the two endpoints. Thus
+$\|Y_t^*\|_2^2\le8y_t-12+o(1)$ uniformly on $I$, since
+$tNb_N=o(1)$, $tN\to\infty$, and doubled elements have
+negligible mass. On $\mathcal H^c$ the squared norm differs
+from that of $G_t$ there by $o(1)$ since $|Z_t|\le1/K$.
+On $\mathcal H$ it is at least $y_t^2-o(1)$ by testing
+against $\sqrt t/(1-z)$, whose squared norm is $1+o(1)$
+and whose mass outside the included arc is $O(tT_0/K)=o(1)$.
+As $y_t\le u_t$, \eqref{cold} implies
+\[
+ c v^2\le\limsup\E(8y_t-12-y_t^2)
+ \le 4-(4-v^2)_+^2 .
+\]
+The last step maximizes over $y_t\le u_t$ and applies concavity
+of $4-(4-x^2)_+^2$ on $[\sqrt2,\sqrt8]$.
+This contradicts $12-(8-c)^2/4>0$.
+\end{proof}
+
+\section{A matrix lower bound}
+Index rows by $0\le n<N-D$, columns by $t\in T$. A prediction
+matrix $P_{nt}\in[0,1]$ has loss
+\[
+ \mathcal E(P)=\frac1{H(N-D)}
+   \sum_{n,t}\ell(r(n+t),P_{nt}).
+\]
+Write $\|P\|_*$ for its nuclear norm, the sum of singular values.
+\begin{theorem}\label{rank}
+With $\delta=\epsilon$ from Lemma~\ref{real},
+\[
+ \mathcal E(P)+\frac{\|P\|_*}{H\sqrt N}\ge3\epsilon .
+\]
+In particular any predictor of loss at most $\epsilon$ has
+rank at least $4\epsilon^2H$.
+\end{theorem}
+\begin{proof}
+Set $B_j=H^{-1}\sum_{t\in T}P_{j-t,t}$, with missing entries
+zero. The loss of this sequence on the prefix is at most
+$\mathcal E(P)+D/N$ by affinity in the prediction and $D$
+missing entries per column. Its Fourier polynomial is
+$H^{-1}\sum_{n,t}P_{nt}\ee((n+t)x)$.
+Each unit singular vector pair gives a product of two
+polynomials of $L^2$ norm one by distinctness of the indices.
+Cauchy--Schwarz gives the nuclear norm bound by Lemma~\ref{real}.
+Finally $\|P\|_*\le\sqrt{\operatorname{rank}P}\|P\|_F$
+and $\|P\|_F\le\sqrt{HN}$.
+\end{proof}
+
+\section{Prediction by deletion of one column}
+Write the specified symbols $2,8$ as bits $0,1$, leaving
+all other entries blank. We recall the finite graph argument
+used in one-inclusion prediction. A family $\mathcal V$ of
+binary words on a finite set of coordinates shatters a subset
+when every assignment there occurs in $\mathcal V$. If no
+$k$-set is shattered, join words differing at just one position.
+There is an orientation with outdegree at most $2(k-1)$.
+Indeed a family of maximum shattered size $d$ has at most
+$d|\mathcal V|$ edges. Induct on the number of coordinates,
+deleting one and forming the two projected families.
+Their union has maximum shattered size at most $d$ and their
+intersection at most $d-1$ if nonempty. The sum of the edge
+counts of the projections is no larger than the sum for the
+union and intersection, and there are as many crossing edges
+as words in the intersection. This proves the bound, with
+the empty family and zero coordinates immediate. Every induced
+subgraph has the same upper bound on average degree $2d$.
+Remove a vertex of degree at most $2d$ successively and orient
+its edges toward the remaining vertices.
+
+Put
+\[
+ m=\lceil8k/\epsilon\rceil,\qquad
+ \theta=\epsilon/(8\cdot3^{m+1}).
+\]
+Assume $H\ge3^m/\epsilon^2$. Call a $k$-subset good if every
+word occurs with frequency at least $\theta$ among the $N-D$
+rows on those columns, counting only full matches. Let $p$ be
+the proportion of good subsets. We claim
+\[
+ p\ge\frac{\epsilon}{4\binom{m+1}k}.
+\]
+Suppose otherwise. Select $m$ training columns uniformly without
+replacement. Copy their specified entries and fill their blanks
+by zero. At each other column $j$, take the coordinates specified
+in that row among the training columns and adjoin $j$, obtaining
+a set $C$. For every possible $C$ fix in advance the family
+of words on $C$ having frequency at least $\theta$ in the entire
+matrix. If its maximum shattered size is below $k$, fix one
+orientation as above, depending only on $C$. Complete the
+observed bits using this family. With one possible completion
+use it, with two use the head of their edge, and with no
+completion or a family shattering a $k$-set use zero.
+No actual test entry is consulted. The families use the full
+matrix, which is legitimate for an existence bound on rank.
+For fixed training columns the predicted row depends only on
+the ternary training pattern, so the matrix has rank at most
+$3^m$.
+
+To bound the expected loss choose also a uniform test column
+outside the training set. Their union $B$ is uniform of size
+$m+1$, with the deleted column uniform in $B$. The probability
+that $B$ contains any good $k$-set is at most
+$\binom{m+1}k p<\epsilon/4$. Given $B$, a uniform row has
+probability at most $3^{m+1}\theta=\epsilon/8$ of having
+a rare word on any subset of $B$, by summing over all partial
+assignments. Outside these events, fix the row and let $C_0$
+be its specified coordinates in $B$. A blank test costs zero.
+For every specified test $j$, the family used is the same
+family on $C_0$, and it contains the actual word. It cannot
+shatter a $k$-set since that would make the set good in the
+whole matrix. Thus only the outgoing edges of that word can
+give mistakes as $j$ varies. The probability of a mistake
+is at most $2(k-1)/(m+1)\le\epsilon/4$.
+The expected loss on the entire matrix is below $\epsilon$.
+This contradicts Theorem~\ref{rank}.
+
+Finally take $\exp C=(8/\epsilon^2)3^{8/\epsilon+2}$.
+For $H\ge\exp(Ck)$ the size condition holds, $p\ge\exp(-Ck)$
+and $\theta(N-D)\ge N\exp(-Ck)$ by $D\le\epsilon N$ and
+$\binom{m+1}k\le2^{m+1}$. This proves Theorem~\ref{main}.
+The constants are existential because the prefix Fourier
+estimate was proved by contradiction. No ceiling is excluded
+by the pattern count alone.
+
+\section{Disjoint representations with offsets in the basis}
+
+There is a feature specific to additive bases which is not encoded
+in the prediction matrix. Write $S_j=\{a\in A:j-a\in A\}$.
+\begin{corollary}\label{packing}
+After increasing $C$ if needed, for all large $N$ and
+$1\le k\le(\log N)/(5C)$ there are $s_1<\dots<s_k$ in
+$A\cap[0,\delta N]$ and disjoint sets $R_w\subset[0,N-s_k)$,
+one for each word $w\in\{2,8\}^k$, such that
+\[
+ |R_w|\ge \sqrt N\exp(-2Ck),\qquad
+ r(n+s_i)=w_i\quad(n\in R_w).
+\]
+All the sets $S_{n+s_i}$, as $w,n,i$ vary, are pairwise disjoint
+and avoid $\{s_1,\ldots,s_k\}$. In particular each displayed
+sum has its full list of representations inside its own set.
+\end{corollary}
+\begin{proof}
+Write $B=A\cap[0,N)$, $L=|B|\le M\sqrt N$, and
+$d(h)=\#\{(a,b)\in B^2:a-b=h\}$. Exchanging two variables gives
+\[
+ \sum_h d(h)^2=\sum_j r_B(j)^2\le (\sup r)L^2=O_A(N).
+\]
+Use $T=A\cap[0,\delta N]$ so $H\gg_A\sqrt N$.
+The fraction of $k$-subsets containing a pair at a difference
+with $d(h)>N^{1/4}$ is at most
+\[
+ \frac{k(k-1)}{H(H-1)}
+ \sum_{h:d(h)>N^{1/4}}d(h)
+ =O_A(k^2 N^{-1/4})=o(N^{-1/5}).
+\]
+Theorem~\ref{main} therefore supplies a good tuple with no such
+difference, since $\exp(-Ck)\ge N^{-1/5}$.
+
+For $i\ne j$ a shared endpoint $a$ at $n+s_i,n+s_j$ supplies
+the two elements $n+s_i-a,n+s_j-a$ at difference $s_i-s_j$.
+Thus there are at most $L N^{1/4}$ such rows per pair of columns.
+Avoiding offsets as endpoints removes at most $k^2L$ more rows.
+These deletions cost $O_A(k^2N^{3/4})=o(N^{4/5})$ in all.
+Every word retains at least $N\exp(-Ck)/2$ rows.
+
+Now select rows successively in any word order. One selected row
+uses at most $8k$ elements, each belonging to at most $kL$ rows,
+so removes at most $8k^2L$ candidates including itself. Select
+$\lceil\sqrt N\exp(-2Ck)\rceil$ rows per word. This is feasible
+since the total cost is at most
+$16M k^2 2^k N\exp(-2Ck)<N\exp(-Ck)/2$
+on taking $C$ large enough once for all $k$. Increasing $C$
+weakens all the preceding requirements on the conclusions.
+\end{proof}
+In particular, for every $\eta>0$ one can take
+$k=\lfloor c_\eta\log N\rfloor$ with $c_\eta>0$ sufficiently
+small and obtain at least $N^{1/2-\eta}$ rows per word.
+The exponent $1/2$ is an upper bound for disjointness by $L$.
+The corollary concerns the displayed sums only. Other pair sums
+between different sets may coincide.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{angular} \emph{An angular variance bound from all fixed
+differences in the additive basis problem}, companion manuscript,
+\texttt{angular\_variance.tex}.
+\bibitem{wv} \emph{Weighted variance, large representation counts
+and a criterion for sixteen representations}, binary label lemma,
+\texttt{weighted\_variance.tex}.
+\bibitem{offset} \emph{All two-eight words on one tuple inside
+arbitrary large offset sets}, companion manuscript,
+\texttt{offset\_words.tex}.
+\end{thebibliography}
+\end{document}

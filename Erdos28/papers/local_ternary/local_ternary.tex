@@ -1,0 +1,214 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\title[Local averages and ternary defects]{Local averages along progressions and the number\\ of exceptions modulo three}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+A transfer from the ordinary representation function to sums
+with coefficients one and nine gives a dichotomy for asymptotic
+bases at ceiling eight. Uniformity along progressions of step
+thirty-six at mean below six forces at least order $N^{1/3}$
+exceptions to the residue two modulo three under a two-limit
+hypothesis. When the odd exceptions are bounded this becomes
+order $\sqrt N$. A second conclusion detects variation on
+doubled elements.
+\end{abstract}
+\maketitle
+\section{A dichotomy}
+Let $A\subset\N$ be an asymptotic basis of order two with
+ordered counts $r(n)\le8$ eventually. Write
+$E=\{n:r(n)\not\equiv2\bmod3\}$ and $e_N,o_N$ for the numbers
+of all and of odd members of $E$ below $N$. Put
+\[
+ m_N=\#\{n<N:r(n)\in\{4,6\}\},\quad
+ b_N=\min_{c\in\mathbb F_3}\#\{a\in A:2a<N,\
+              r(2a)\not\equiv2+c\bmod3\},
+\]
+\[
+ B_N=(1+o_N)\min\{(1+e_N)^2,\
+            (1+m_N+b_N)(\sqrt N+1+m_N+b_N)\}.
+\]
+For positive integers $H,s$ define
+$W_{H,s} f(n)=H^{-1}\sum_{j=0}^{H-1}f(n-sj)$
+with zero extension to negative arguments and write
+\[
+ V_N(H,s,U)=\frac1N\sum_{0\le n<N}|W_{H,s} r(n)-U|^2 .
+\]
+\begin{theorem}\label{main}
+For every $\epsilon>0$, uniformly in positive integers $H$
+and $2\le U\le6-\epsilon$, one has
+\[
+ \liminf_{N\to\infty}\left(V_N(H,36,U)+\frac{H B_N}{N}\right)>0 .
+\]
+For $2\le U\le8$, with no restriction below six, one has
+\[
+ \liminf_{N\to\infty}\left(V_N(H,54,U)
+              +\frac{H(1+e_N)^3(1+o_N)}{N}\right)>0 .
+\]
+\end{theorem}
+In particular if $V_N(H,36,U)=o(1)$ for $U\le6-\epsilon$
+as above, then along this sequence
+\[
+ (1+e_N)^2(1+o_N)\gg N/H,\qquad
+ (1+m_N+b_N)(1+o_N)\gg\sqrt N/H .
+\]
+For the second bound we may assume $1+m_N+b_N<\sqrt N$.
+\begin{corollary}\label{two}
+Suppose for a fixed $2\le U<6$ that
+$\liminf_{H\to\infty}\limsup_{N\to\infty}V_N(H,36,U)=0$.
+Then for every large $N$,
+\[
+ (1+e_N)^2(1+o_N)\gg N,\qquad
+ (1+m_N+b_N)(1+o_N)\gg\sqrt N.
+\]
+In particular $e_N\gg N^{1/3}$. If sufficiently large sums
+outside $2\cdot A=\{2a:a\in A\}$ have count two or eight, then
+two distinct residue classes modulo three of $r(2a)$ each occur
+$\gg\sqrt N$ times below $N$. In that case $\gg\sqrt N$ elements
+$a<N/2$ are centers of nonconstant three-term arithmetic progressions
+in $A$.
+\end{corollary}
+\begin{proof}
+Fix one $H$ making the upper limit smaller than half the uniform
+positive bound of Theorem~\ref{main}. In the last case both $o_N$
+and $m_N$ are bounded, so $b_N\gg\sqrt N$. At least the second
+largest class has size at least $b_N/2$. A center of no nonconstant
+progression has count one at its double.
+\end{proof}
+The uniformity assumption is additional. The general exponent in
+\cite{seven} is $1/8$ without that assumption.
+
+\section{The recurrences}
+Write $q_D(n)=\#\{(a,b)\in A^2:a+Db=n\}$, and
+$\nabla_l f(n)=f(n)-f(n-l)$.
+For all but $O_A(B_N)$ odd $n<N$ one has
+\begin{equation}\label{rec}
+ \nabla_4^4 q_9(n)\equiv2\pmod3 .
+\end{equation}
+For the second term of the minimum in $B_N$ this is the mixed
+dilation theorem of \cite{mixed} with a minimizing diagonal class.
+Indeed $|A\cap[0,N)|\ll_A\sqrt N$ and the discrepancy with this
+class is $m_N+b_N+O_A(1)$.
+
+For the first term work in $\mathbb F_3[[z]]$ with
+$F(z)=\sum_{a\in A}z^a$, $J=(1-z)^{-1}$ and $L=F^2-2J$.
+By Frobenius $F(z)F(z^D)=(2J+L)^m$ for $D=9,27$,
+$m=(D+1)/2$. Multiply by $(1-z^l)^{m-1}$, where
+$l=4$ for $D=9$ and $l=2$ for $D=27$. The pure $J$ term
+has eventual constant coefficient $2^ml^{m-1}\equiv2\bmod3$.
+Every mixed term with $j$ factors $L$, $1\le j<m$, has
+a polynomial multiplier of bounded degree. The ternary digits
+of $j$ must be bounded by those of $m$ for the binomial coefficient
+to survive modulo three, by expanding $(1+x)^m$ using Frobenius.
+The digit sums are thus at most two for $m=5$ and three for
+$m=14$. By Frobenius again $L^j$ is a product of that many
+dilates of $L$. In the pure $L^m$ term an odd output needs an
+odd input, since the clearing factor has only even exponents.
+This proves \eqref{rec} and also
+\[
+ \nabla_2^{13}q_{27}(n)\equiv2\pmod3
+\]
+except at $O((1+e_N)^3(1+o_N))$ odd indices below $N$.
+
+For either recurrence use blocks of length $lD$. On a run of
+consecutive blocks free of failures, fix an odd residue modulo $l$.
+In the consecutive index $k$ in that residue, starting at zero,
+the mixed counts agree modulo three with
+$\sum_{i=0}^{m-1} c_i\binom ki$, $c_{m-1}=2$, by initial
+values and the recurrence. This polynomial is periodic modulo
+three with period $D$ by $(1+x)^D=1+x^D$ in characteristic three.
+It takes the value two at some position. Indeed $m-1$ has only
+digits one. The polynomial is multi-affine in the ternary digits
+of $k$ by the same binomial rule, with nonzero top coefficient.
+Fix all but the last digit so the slope is nonzero, which is
+possible by successively retaining a nonzero leading coefficient.
+Consequently on the last block of a clean run of $H$ blocks
+some position has $W_{H,lD}q_D(n)\ge2$.
+For $D=27$ the required step here is $54$.
+
+\section{Transfer of the local mean}
+Suppose the conclusion fails on a sequence for one of the two
+dilations. Denote by $B$ the corresponding expression multiplying
+$H/N$ and put $s=lD$. Take a subsequence with $U\to u$.
+In both cases $V_N(H,s,u)=o(1)$.
+Choose $T=\sqrt{N(1+NV_N(H,s,u)+H B)}$, so $T=o(N)$ and
+$NV_N(H,s,u)+H B=o(T)$.
+For $z=e^{-1/(2T)}\ee(\theta)$, $\ee(x)=e^{2\pi i x}$, let
+$W(z)=H^{-1}\sum_{j=0}^{H-1}z^{sj}$.
+On the circle with probability measure, Parseval gives
+\begin{equation}\label{err}
+ \|W(z) F(z)^2-u/(1-z)\|_2^2=o(T).
+\end{equation}
+Here $F$ is now the ordinary complex series. The tail at $N$
+costs $O_A(Te^{-N/T})$ by boundedness. For every fixed $C>1$,
+outside $|\theta|\le C/T$ it follows that
+\[
+ \int |W|^2|F|^4\ll T/C+o(T).
+\]
+Since $|W|\le1$ and $\int |F(z^D)|^4=O_A(T)$ by Parseval, the
+integral of $|W F(z)F(z^D)|^2$ on that complement is
+$O_A(T/\sqrt C)+o(T)$ by Cauchy--Schwarz.
+
+On compact subsets of $\operatorname{Re}v>0$ one has
+\[
+ T^{-1/2}F(e^{-v/T})\longrightarrow\sqrt u\,v^{-1/2}.
+\]
+Indeed the coefficient estimate on $n<N$ gives
+$T^{-1}W(e^{-v/T}) F(e^{-v/T})^2\to u/v$ by
+Cauchy--Schwarz against the exponential, with exponentially small
+tail. Also $H=o(T)$, so $W(e^{-v/T})\to1$ locally uniformly.
+The analytic square root is fixed by positivity on the real axis
+and local boundedness. Applying this at $v$ and $Dv$ shows that
+on $|\theta|\le C/T$, $WF(z)F(z^D)-(u/\sqrt D)/(1-z)=o_C(T)$
+uniformly. Combining the two regions and letting $C\to\infty$,
+Parseval gives
+\[
+ \sum_{n\ge0}e^{-n/T}|W_{H,s} q_D(n)-u/\sqrt D|^2=o(T).
+\]
+But of the complete blocks below $T$, all except
+$O_A(H+HB)=o(T)$ have a clean run of $H$ blocks ending there.
+Each such block contributes at least
+$e^{-1}(2-u/\sqrt D)^2>0$ by the recurrence.
+This proves the theorem.
+
+\section{Connection with factorial moments}
+In the notation of \cite{dep}, take $d=18$. If
+$\langle D_2^2+D_3^2\rangle=o(1)$ with $H\to\infty$ and
+$H\log T=o(\sqrt T)$, then the local cubic inequalities there
+give $V_{\lfloor T\rfloor}(H,36,4)=o(1)$, since the unordered
+mean tends to two in mean square. Indeed $r=2Y-D'$ and the
+zero-one diagonal $D'$ has $O_A(\sqrt T)$ nonzero terms below $T$,
+so its moving mean is negligible in mean square.
+The two variable-window bounds after Theorem~\ref{main} therefore
+apply at $N=\lfloor T\rfloor$. If in addition
+$H\langle D_2^2+D_3^2\rangle=O(1)$, the fraction of sites below
+$T$ with $Y=2$ or $3$ is $O_A(H^{-1/2})$. In fact, in each
+complete window beyond the initial exceptions,
+\[
+ 2\,\E_j\ind_{\{Y=2,3\}}= S_2-(\lambda-2)^2-D_2.
+\]
+Average over window endpoints up to $T$ using the repeated-distance
+estimate and Cauchy--Schwarz. The boundary error is $O_A(H/T)$.
+These are necessary conditions. The argument does not rule out
+the ceiling in general.
+
+\begin{thebibliography}{3}
+\raggedright
+\bibitem{mixed} \emph{Mixed dilations at three and nine with a
+variable diagonal error}, companion manuscript, Theorem 1.1.
+\bibitem{seven} \emph{Seven ternary layers and the distribution
+of exceptions modulo three}, companion manuscript.
+\bibitem{dep} \emph{Dependence between representations along
+progressions at the ordered ceiling eight}, companion manuscript.
+\end{thebibliography}
+\end{document}

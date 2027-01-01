@@ -1,0 +1,249 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\dd}{\,d}
+\title[Separation of classes]{Separation of irregular classes in predictions\\ of unique representations}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+Suppose a fixed finite table predicts unique representations in a thin
+additive basis with a negligible proportion of errors. No limiting
+class frequencies are assumed. We construct a dilation-invariant law
+of limiting counting measures. Between each class and the union of
+its predicted unique partners, the expected integral of
+$1/|x-y|$ on $[u,v]^2$ is at most $2\log(v/u)$. In particular the
+two measures are mutually singular. At a ceiling of nine we apply
+this to the four-class matching prediction for levels two and eight.
+Every individual class must oscillate. If the total counting function
+is regular, the unions taking one class from each matched pair
+must also oscillate.
+\end{abstract}
+\maketitle
+
+\section{A bound at every difference}
+Write $r(n)=\#\{(a,b)\in A^2:a+b=n\}$ for $A\subset\N$,
+and $U(a,b)=\ind_{\{r(a+b)=2\}}$. Assume $r\le K$ everywhere
+for a finite constant $K$. An eventual bound suffices after increasing
+$K$ over the finite exceptional set.
+
+\begin{lemma}\label{rect}
+Let $X,Y\subset A\cap[0,T)$ be disjoint, with
+$e=\#\{(x,y)\in X\times Y:U(x,y)=0\}$. Put
+$d_h=\#\{(x,y)\in X\times Y:y-x=h\}$. Then
+\[
+ \sum_{h\in\mathbb Z}d_h(d_h-1)\le (K-2)e .
+\]
+For every $1\le R\le T$ one has
+\begin{equation}\label{trunc}
+ \sum_{x\in X,y\in Y}\min\{1/R,1/|x-y|\}
+ \le 4+2\log(T/R)+(K-2)e/R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Two distinct pairs $(a,b),(c,d)$ at the same signed difference give
+$a+d=c+b$. As the sets are disjoint, these are different unordered
+representations. Charge $(a,d)$, which is an error. The alternative
+ordered representation $(c,b)$ recovers both pairs. At most $K-2$
+alternatives are available. For \eqref{trunc} retain one pair for
+each nonzero difference and bound the cost of all others by the
+first assertion divided by $R$. For each sign the retained terms
+cost at most $2+\log(T/R)$ by integral comparison.
+\end{proof}
+
+\section{Sampling the scale}
+Suppose $A$ is an asymptotic basis and $T_n\to\infty$.
+For each $n$ partition $B_{T_n}=A\cap[0,T_n)$ into a fixed number
+$d$ of classes $A_{i,n}$. Fix a simple graph $G$ on the labels.
+Suppose only that the number $e_n$ of ordered pairs in adjacent
+classes with $U=0$ is $o(T_n)$. We impose no condition on nonedges.
+Let $N(i)$ be the neighbors of $i$ in $G$.
+\begin{theorem}\label{law}
+There exist numbers $\rho_n\to\infty$ with $\rho_n/T_n\to0$
+such that the following holds. Draw $S$ with law
+$dS/(S\log(T_n/\rho_n))$ on $[\rho_n,T_n]$. The random measures
+\[
+ \nu_i^S=S^{-1/2}\sum_{a\in A_{i,n}}\delta_{a/S}
+\]
+have a jointly convergent subsequence in distribution for the vague
+topology on $[0,\infty)$. Each resulting law $(\nu_1,\ldots,\nu_d)$
+is invariant under $\nu_i\mapsto b^{-1/2}\nu_i(b\,\cdot)$ for every
+$b>0$. With $\nu=\sum_i\nu_i$ and $\nu_{N(i)}=\sum_{j\in N(i)}\nu_j$,
+almost surely
+\[
+ \sqrt x\le \nu([0,x])\le\sqrt{2Kx}\quad(x>0),
+ \qquad \nu_i\perp\nu_{N(i)}\quad(1\le i\le d).
+\]
+More precisely, for $0<u<v$ one has
+\begin{equation}\label{energy}
+ \boxed{\displaystyle
+ \E\int_{[u,v]^2}\frac{d\nu_i(x)\,d\nu_{N(i)}(y)}{|x-y|}
+       \le 2\log(v/u).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Choose $\rho_n=\sqrt{T_n(1+e_n)}$, dropping finitely many indices.
+Then $e_n/\rho_n\to0$. The population in any interval of length $l$
+is at most $\sqrt{K(2l+2)}$ by counting its pair sums.
+This gives uniform bounds on compact sets for the rescaled measures,
+and all limits are nonatomic. Vague compactness on a common compact
+metrizable family, followed by compactness of probability laws there,
+gives a subsequential law. For fixed $b$, replacing $S$ by $bS$
+changes the sampling distribution in total variation by at most
+$|\log b|/\log(T_n/\rho_n)$. The rescaling map is continuous, giving
+invariance. With probability tending to one $T_n/S$ exceeds any fixed
+constant. Thus the elementary lower bound
+$|B_Y|\ge\sqrt{Y-O_A(1)}$ and the interval bound pass to the limit,
+first at positive rational endpoints and then everywhere.
+
+For the integral fix $M>0$ and replace the kernel by
+$\min(M,1/|x-y|)$, set equal to $M$ on the diagonal. An original pair
+$(a,c)$ contributes only while both $a/S,c/S\in[u,v]$, over a set
+of logarithmic length at most $\log(v/u)$. Its contribution at
+each scale, including the two normalizing factors, is
+\[
+ \min(M/S,1/|a-c|)\le\min(M/\rho_n,1/|a-c|).
+\]
+Apply Lemma~\ref{rect} to $X=A_{i,n}$ and $Y$ the union of its
+neighbor classes, taking $R=\rho_n/M$. For large $n$ this lies in
+$[1,T_n]$. The expected truncated integral is at most
+\[
+ \frac{\log(v/u)}{\log(T_n/\rho_n)}
+ \left(4+2\log(T_n/\rho_n)+2\log M+(K-2)Me_n/\rho_n\right).
+\]
+For fixed $M$ the functional is bounded on the common family and
+continuous at every nonatomic limit. Pass to the limit and then
+use monotone convergence in $M$ to get \eqref{energy}.
+
+If the two measures share a nonzero submeasure $\sigma$ on $[u,v]$,
+then for $0<h<v-u$ the mass of $|x-y|\le h$ under $\sigma\otimes\sigma$
+is at least $\sigma([u,v])^2 h/(2(v-u))$ by partition and
+Cauchy--Schwarz. Integrating against $dh/h^2$ gives infinite energy.
+A common submeasure exists whenever the measures are not mutually
+singular, by taking the smaller of their densities relative to their
+sum. Use a countable exhaustion of $(0,\infty)$ and nonatomicity at
+zero to finish.
+\end{proof}
+
+In particular the labels with positive density $d\nu_i/d\nu$ at
+a point form an independent set in $G$ for $\nu$-almost every point.
+The theorem bounds an expectation over scales. It does not assert
+that all individual rescalings have this property.
+
+\section{The four-class matching}
+Let $\pi_0=(12)(34)$. Suppose $r(n)\le9$ eventually. On a sequence of
+prefixes as above suppose all but $o(T_n)$ ordered pairs have
+\begin{equation}\label{table}
+ r(a+b)=
+ \begin{cases}2&j=\pi_0(i),\\8&j\ne\pi_0(i)\end{cases}
+ \qquad(a\in A_{i,n},\ b\in A_{j,n}).
+\end{equation}
+This is the matching model of \cite{rows}. For a set of labels $I$
+call its proportion stable on the sequence if there exists $p$ such
+that for each fixed $0<x\le1$,
+\begin{equation}\label{st}
+ \#\{a\in\bigcup_{i\in I} A_{i,n}:a<xT_n\}
+     =p|B_{xT_n}|+o_x(\sqrt{T_n}).
+\end{equation}
+\begin{theorem}\label{four}
+Under \eqref{table}, no singleton has stable proportion.
+More generally, the counting functions of two matched classes cannot
+be asymptotically proportional in the sense of \eqref{st} with
+$|B_{xT_n}|$ on the right replaced by the partner count.
+If $|B_X|\sim c\sqrt X$ for some $c>0$, no pair of labels from
+different matched pairs has stable proportion either.
+\end{theorem}
+\begin{proof}
+In choosing $\rho_n$ include in $e_n$ all errors of \eqref{table}.
+If testing a stability assertion, include also the square of the
+supremum of the absolute discrepancy in \eqref{st} over $0<x\le1$.
+This is still $o(T_n)$. Indeed the interval estimate in the proof
+of Theorem~\ref{law} gives uniform equicontinuity up to $o(1)$
+after division by $\sqrt{T_n}$, so a finite mesh suffices.
+This choice makes the asserted proportionality exact for the
+corresponding limiting measures.
+
+All four measures have positive mass on every $[0,x]$, $x>0$.
+To see this, apply Theorem~1.1 of \cite{rows} to $B_Y$ with prefix
+parameter $2Y$. If a class is discarded, its rows can be replaced
+by one of the remaining three. This makes at most $|A_{i,n}\cap B_Y|
+\,|B_Y|$ additional errors. The theorem demands $\gg Y$ errors since
+the square tail above nine is bounded. For $\rho_n\le S\le T_n$,
+$Y=xS\le T_n$ and fixed $x>0$, the original errors are $o(Y)$.
+Consequently each class has $\gg\sqrt Y$ members below $Y$.
+Pass to the limit as in Theorem~\ref{law}. A singleton proportional
+to $\nu$, or a class proportional to its partner, now contradicts
+mutual singularity.
+
+For the remaining assertion we also need the limiting identity
+\begin{equation}\label{identity}
+ F(s)^2+6\big(F_1(s)F_2(s)+F_3(s)F_4(s)\big)=8/s,
+ \qquad F_i(s)=\int e^{-sx}\,d\nu_i(x),\quad F=\sum F_i.
+\end{equation}
+Indeed, sum $8/r(a+b)$ over the ordered pairs with weight
+$S^{-1}\exp(-s(a+b)/S)$. Below $T_n$ this gives eight per covered
+sum before weighting. The tail is negligible in probability as
+$T_n/S\to\infty$ in probability, using the finite ceiling. Replacing
+$8/r$ by the table value $1+3\ind_{\{j=\pi_0(i)\}}$ costs
+$O(e_n/S)=o(1)$. Exponential tails are uniformly controlled by the
+interval bound. Thus \eqref{identity} holds almost surely, by first
+using rational $s>0$ and then continuity.
+
+By relabeling take $I=\{1,3\}$ of stable proportion $p\in(0,1)$.
+Let $f_i=d\nu_i/d\nu$. Since $f_1+f_3=p$, $f_2+f_4=1-p$ and
+$f_1f_2=f_3f_4=0$, there are just two possibilities almost everywhere:
+\[
+ (f_1,f_2,f_3,f_4)=(p,0,0,1-p)\quad\text{or}\quad(0,1-p,p,0).
+\]
+Write $D$ for the first region and
+$z(s)=F(s)^{-1}\int_D e^{-sx}\,d\nu(x)$.
+Both regions have positive mass, so $0<z(s)<1$.
+Substitution into \eqref{identity} gives
+\begin{equation}\label{curve}
+ sF(s)^2\big(1+12p(1-p)z(s)(1-z(s))\big)=8 .
+\end{equation}
+If $|B_X|\sim c\sqrt X$, then $F(s)=c\sqrt\pi/(2\sqrt s)$.
+Hence $z(s)(1-z(s))$ is constant and by continuity so is $z(s)$.
+Uniqueness of the Laplace transform forces
+$\ind_D\nu=z(1)\nu$, impossible since $0<z(1)<1$.
+For uniqueness one can weight both measures by $e^{-x}$ and use
+polynomial approximation in $e^{-x}$. This proves Theorem~\ref{four}.
+\end{proof}
+
+\begin{corollary}
+Suppose a fixed partition of the whole basis satisfies
+\eqref{table} with $o(T)$ errors as $T\to\infty$. For each class $i$,
+the ratio $|A_i\cap B_T|/|B_T|$ has strictly different lower and
+upper limits, both strictly between zero and one. The same is true
+of each of the four unions of two nonpartner classes when
+$|B_T|\sim c\sqrt T$.
+\end{corollary}
+\begin{proof}
+The three-row bound gives a positive lower proportion for each
+class for every large $T$. Existence of a limit would imply
+\eqref{st} on every sequence of prefixes.
+\end{proof}
+
+\section{Scope}
+For the four-class prediction the limiting measures must satisfy
+both \eqref{energy} and \eqref{identity}. The argument allows classes
+which oscillate with the scale, and does not rule out the prediction
+in full generality. A basis at ceiling eight need not admit any
+finite prediction. The companion program \texttt{verify\_separation.py}
+checks the incidence accounting on finite examples, the harmonic
+sum majorant, and the exact two-region identities. The existence
+of the law and the limiting arguments are proved above.
+
+\begin{thebibliography}{1}
+\bibitem{rows} \emph{Three row types cannot predict representation
+counts in an asymptotic basis at ceiling nine}, local manuscript,
+Theorem 1.1, \texttt{Erdos28/papers/row\_types/row\_types.tex}.
+\end{thebibliography}
+\end{document}

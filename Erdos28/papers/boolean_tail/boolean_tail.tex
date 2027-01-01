@@ -1,0 +1,336 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ind}{\mathbf1}
+\title[A degree-four obstruction for ceiling eight]{A simultaneous degree-four obstruction for ceiling eight\\ and a parity test in degree six}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+We construct one rational product moment functional for the Boolean
+formulation of the ordered ceiling eight problem on the nonnegative
+integers. It satisfies all degree-four sum-of-squares tests, including
+pairwise products of the inequalities, simultaneously on an infinite
+tail. On each individual sum it also satisfies every valid quadratic
+inequality in the indicators of its unordered representations.
+We then prove a degree-six obstruction to independent witnesses.
+Two cubic tests and the diagonal contribution at negative real
+arguments force a lower bound of order $t^{-1/4}$ for the Abel sum
+of the squared marginal probabilities. A full-circle estimate then
+forces the upper limit of the probabilities to exceed $16/25$.
+\end{abstract}
+\maketitle
+\section{Two precise limitations}
+Let $X_i\in\{0,1\}$, $i\ge0$. For a fixed $n$ use the list
+$\mathcal R_n$ of monomials $X_iX_j$ with $i<j$, $i+j=n$,
+and additionally $X_{n/2}$ if $n$ is even. Write
+\[
+ Y_n=\sum_{e\in\mathcal R_n}e,\qquad
+ D_n=\begin{cases}X_{n/2}&n\ \text{even},\\0&n\ \text{odd}.\end{cases}
+\]
+The ordered count is $r(n)=2Y_n-D_n$. The required covering
+and ordered ceiling eight are exactly
+\begin{equation}\label{req}
+ 1\le Y_n\le4 .
+\end{equation}
+In particular, at a doubled element the upper bound is seven ordered
+representations. Neither the diagonal nor the lower constraint is
+discarded below.
+
+\begin{theorem}\label{four}
+Let $\E$ be expectation for independent bits of means
+\[
+ p_0=1,\qquad p_i=2\binom{2i}{i}4^{-i}\quad(i\ge1).
+\]
+For every $n\ge2^{24}$ put both $Y_n-1$ and $4-Y_n$ in a list
+$\mathcal G$. Simultaneously,
+\begin{enumerate}
+\item $\E f^2\ge0$ for every polynomial $f$, and the Boolean
+identities hold against all polynomial multipliers.
+\item $\E[g f^2]\ge0$ for $g\in\mathcal G$ and every affine $f$,
+including those involving bits outside the sum.
+\item $\E[gg']\ge0$ for any $g,g'\in\mathcal G$.
+\item If $Q$ has degree at most two in the variables indexed by
+$\mathcal R_n$, and is nonnegative on every zero-one vector of
+weight one through four, then $\E Q((e)_{e\in\mathcal R_n})\ge0$.
+\end{enumerate}
+\end{theorem}
+All polynomials involve finitely many variables. Thus on every
+finite subsystem on this tail there is no degree-four refutation by
+sums of squares for \eqref{req} and the Boolean equations, even with
+the products in part 3 and nonnegative linear combinations of the
+valid inequalities in part 4. Degrees are counted before Boolean
+reduction. Applying $\E$ to a purported expression for $-1$ proves
+this assertion. Additional box inequalities $X_i,1-X_i\ge0$ cause
+no difficulty at this degree. A product of a constraint from
+$\mathcal G$ with up to two bit literals is handled by conditioning
+on those bits, as verified below.
+
+\begin{theorem}\label{six}
+Let the independent means $0\le p_i\le1$ now be arbitrary. Suppose
+on some tail that $1\le\E Y_n\le4$ and
+\begin{equation}\label{cub}
+ \E[(Y_n-1)(Y_n-4)^2]\ge0,\qquad
+ \E[(4-Y_n)(Y_n-1)^2]\ge0 .
+\end{equation}
+Then
+\[
+ \sum_{i\ge0}p_i^2 e^{-ti}\gg t^{-1/4}\qquad(t\downarrow0).
+\]
+In particular no independent law with $p_i=O((1+i)^{-1/2})$
+satisfies even these tests on a tail.
+\end{theorem}
+The tests in \eqref{cub} are legal in degree six by using the
+other constraint as a quadratic polynomial to be squared.
+Theorem~\ref{six} does not give a degree-six refutation. A general
+moment functional need not factor. Likewise Theorem~\ref{four}
+does not produce an integer basis. In fact for each large $n$
+the independent law has positive probability of $Y_n=0$.
+
+\section{The product law in degree four}
+Fix $n$. The members of $\mathcal R_n$ are independent bits since
+their sets of indices are disjoint. Denote their means by $w_i$
+using a local index, and set
+\[
+ \lambda=\sum_i w_i,\quad S_j=\sum_i w_i^j,\quad
+ h=\lambda-2,\quad \Delta=S_2-h^2 .
+\]
+One has
+\begin{equation}\label{slack}
+ \E[(Y_n-1)(4-Y_n)]=\Delta .
+\end{equation}
+For the means in Theorem~\ref{four},
+$P(z)=\sum p_i z^i=2(1-z)^{-1/2}-1$. Thus for $n>0$,
+$[z^n]P^2=4-2p_n$. Set $d=p_{n/2}$ for even $n$, zero otherwise.
+Then
+\[
+ \lambda=2-p_n+d-d^2/2 .
+\]
+For odd $n$, $S_2\ge p_n^2$ from the pair $(0,n)$.
+For even $n>0$, $S_2\ge p_n^2+d^2$, and
+$|h|\le\max(p_n,d)$. This proves $\Delta\ge0$ exactly.
+
+The ratio $p_{i+1}/p_i=(2i+1)/(2i+2)$ for $i\ge1$
+gives $p_i\le2/\sqrt{i+1}$ by induction. On $n\ge2^{24}$,
+\begin{equation}\label{size}
+ \max_i w_i\le3/\sqrt n<1/1000,\qquad
+ 1999/1000<\lambda<2001/1000 .
+\end{equation}
+Indeed each pair contains an index at least $n/2$.
+Given values of up to two individual bits, the conditional mean
+can decrease by at most twice the maximal $w_i$. For the upper bound, a fully fixed pair increases the mean by
+at most one. Two affected summands with at least one unfixed partner
+of index $\ge2$ increase it by at most $1+3/4$. Otherwise both
+affected terms attain mean at most one and their original means
+are each at least $p_n$, since the partners have index zero or
+one or the term is diagonal. Now $d\le2p_n$ by multiplying
+$p_{i+1}/p_i\ge i/(i+1)$ from $n/2$ to $n-1$ for even $n$.
+Hence $\lambda\le 2+p_n$, proving the upper bound four in
+this final case too.
+
+\subsection*{All affine tests at once}
+Use the orthonormal family consisting of the constant one and the
+standardized nondeterministic bits
+$Z_i=(X_i-p_i)/\sqrt{p_i(1-p_i)}$.
+On their span the matrix of the bilinear form
+$\E[(Y_n-\lambda)fg]$ has the block structure
+\[
+ \begin{pmatrix}0&b_n^t\\ b_n&L_n\end{pmatrix}.
+\]
+The lower block splits into the disjoint representation blocks and
+zeros elsewhere by independence. The block for a term of mean
+$w_i$ is a compression of multiplication by that bit minus $w_i$.
+Consequently $-(1/1000)I\preceq L_n\preceq I$.
+For an off-diagonal term $X_i X_j$, its contribution to
+$\|b_n\|^2$ is $p_i p_j(p_i+p_j-2p_i p_j)$, valid also for a
+deterministic endpoint. The diagonal contributes $d(1-d)$.
+Since $p_j\le3/\sqrt n$ and $p_j\le p_i$ when $i<j$,
+\[
+ \|b_n\|^2\le\frac3{\sqrt n}
+      +\frac6{\sqrt n}\sum_{i\le n/2}p_i^2
+ \le\frac{3+24(k+1)}{2^{k/2}}<\frac14
+ \qquad(2^k\le n<2^{k+1},\ k\ge24).
+\]
+Here $\sum_{i\le n/2}(i+1)^{-1}\le k+1$ by dyadic grouping,
+and the last bound decreases with $k$.
+The off-diagonal block matrix with entries $b_n,b_n^t$
+and zero diagonal blocks has norm $\|b_n\|<1/2$.
+Together with \eqref{size} this proves part 2 of
+Theorem~\ref{four}. For distinct $n,m$ the covariance of $Y_n,Y_m$
+is $b_n^tb_m$, since each degree-two product $Z_iZ_j$ occurs
+in just one sum. Its magnitude is less than $1/4$, smaller than
+the product of the two mean slacks. For equal indices use
+\eqref{slack} or a square. This proves part 3, and part 1 follows
+from the probability law.
+
+\section{Matching all local quadratic tests}
+We show that, separately for each $n$, the first and second moments
+of the representation bits admit an exact distribution supported
+on subsets of sizes $1,2,4$. This statement concerns representation
+bits, not all joint moments of the original endpoints.
+
+\begin{lemma}\label{cliques}
+Let $w_i>0$, $\lambda=\sum w_i$, $\pi_i=w_i/\lambda$,
+and $\max_i\pi_i<1/1000$ on a finite list. There are nonnegative
+weights $c_S$ on four-element subsets satisfying
+\[
+ \sum_{S\supset\{i,j\}} c_S=w_iw_j\qquad(i\ne j).
+\]
+\end{lemma}
+\begin{proof}
+Use symmetric arrays including their diagonals, in the supremum
+norm. Put $r_i(x)=\sum_j\pi_jx_{ij}$, $m(x)=\sum_i\pi_i r_i(x)$.
+For fixed $i,j$ take $k,l$ independently with law $\pi$ and sum
+the six entries of $x$ on the six pairs of positions of $(i,j,k,l)$.
+Its expectation defines
+\[
+ (A_0x)_{ij}=x_{ij}+2r_i(x)+2r_j(x)+m(x).
+\]
+The inverse sends $y$ to
+$y_{ij}-(2/3)(r_i(y)+r_j(y))+m(y)/2$, by taking means.
+Its norm is at most $17/6$. For $i\ne j$ multiply the random sum
+by the indicator that the four indices are distinct before taking
+expectation, leaving diagonal equations unchanged. The new operator
+$A$ has $\|A-A_0\|\le30\max\pi_i$ by the union bound on the
+five possible collisions. Hence
+$\|A_0^{-1}(A-A_0)\|<1/2$. Since $A_0^{-1}\ind=\ind/6$,
+the Neumann series gives $x=A^{-1}\ind$ strictly positive.
+Take
+\[
+ c_S=\frac2{\lambda^2}\left(\prod_{i\in S}w_i\right)
+                           \sum_{\{i,j\}\subset S}x_{ij}.
+\]
+The two orders of the remaining indices give exactly the stated
+equations after multiplication of $(Ax)_{ij}=1$ by $w_iw_j$.
+\end{proof}
+
+Apply the lemma using \eqref{size}. Write
+$J=\sum_{i<j}w_iw_j=(\lambda^2-S_2)/2$ and
+$\eta=\Delta/(2J)$. We have $J>1$ and $0\le\eta<1/100$
+by $S_2\le\lambda/1000$. Assign masses
+\begin{align*}
+ (1-\eta)c_S &\quad (|S|=4),\\
+ \eta w_iw_j &\quad (S=\{i,j\},\ i<j),\\
+ w_i\big(1-((1-\eta)/3+\eta)(\lambda-w_i)\big)
+ &\quad (S=\{i\}).
+\end{align*}
+These are nonnegative by \eqref{size}. They have marginal inclusion
+probabilities $w_i$ and joint probabilities $w_iw_j$ by the
+clique equations. The mass sums to
+$\lambda-J/2-\eta J/2=1$ since $\lambda-J/2=1+\Delta/4$.
+Boolean reduction now gives part 4 and completes the proof of
+Theorem~\ref{four}.
+
+\section{A parity obstruction in degree six}
+For arbitrary independent means use the same local notation.
+The second and third factorial moments of $Y_n$ are
+$\lambda^2-S_2$ and $\lambda^3-3\lambda S_2+2S_3$.
+Consequently the two left sides of \eqref{cub} are respectively
+\begin{align*}
+ 4h+h^3-3h S_2+2S_3,\qquad
+ -4h-3h^2-h^3+3(1+h)S_2-2S_3 .
+\end{align*}
+If $h<0$ the first gives $4|h|\le5S_2$ using $h\ge-1$ and
+$S_3\le S_2$. If $h>0$ the second gives $4h\le9S_2$ using
+$h\le2$. Thus
+\begin{equation}\label{abs}
+ |\lambda_n-2|\le(9/4)S_2(n)
+\end{equation}
+on the tail. Write $P(z)=\sum_i p_i z^i$,
+$G(z)=\sum_i p_i^2 z^i$. For $0<r<1$ the exact identities are
+\begin{align*}
+ \sum_n\lambda_n z^n&=\tfrac12 P(z)^2+P(z^2)-\tfrac12 G(z^2),\\
+ \sum_n S_2(n)r^n&=\tfrac12 G(r)^2+G(r^2)-\tfrac12\sum_i p_i^4r^{2i}.
+\end{align*}
+At $z=-r$ the square is nonnegative and $G(r^2)\le P(r^2)$.
+By \eqref{abs},
+\[
+ \tfrac12 P(r^2)-\frac2{1+r}
+ \le\sum_n(\lambda_n-2)(-r)^n
+ \le O(1)+\tfrac94\big(\tfrac12 G(r)^2+G(r)\big).
+\]
+At $z=r^2$ the lower mean constraint gives
+$P(r^2)^2/2+P(r^2)\ge(1-r^2)^{-1}-O(1)$.
+Hence $G(r)\gg(1-r)^{-1/4}$, proving Theorem~\ref{six}
+on setting $r=e^{-t}$.
+
+\section{Concentration forced by the cubic tests}
+The lower bound from the diagonal can be amplified on the full
+circle. The resulting necessary condition also provides a numerical
+separation from diffuse probabilities.
+\begin{theorem}\label{atom}
+Under the hypotheses of Theorem~\ref{six} put
+$H(r)=\sum_i p_i^3r^i$. Then
+\[
+ \liminf_{r\uparrow1}\frac{H(r)}{G(r)}\ge\sqrt{5/12},
+ \qquad
+ \limsup_{i\to\infty}p_i\ge\sqrt{5/12}>\frac{16}{25}.
+\]
+In particular, no independent witness with $p_i\to0$ is possible.
+\end{theorem}
+\begin{proof}
+We first sharpen the pointwise estimate to
+\begin{equation}\label{cubicmass}
+ h^2\le(6/5) S_3 .
+\end{equation}
+Use $S_2\le\sqrt{\lambda S_3}$. If $h=-a<0$ and $S_3<a^2$,
+the first cubic inequality would give
+$4+a^2<3a\sqrt{2-a}+2a$. This is impossible on $0<a\le1$
+since $4+a^2-2a\ge3$ and $a\sqrt{2-a}\le1$.
+If $h=a>0$ and $S_3<5a^2/6$, put $u=\sqrt{S_3}$.
+The second cubic inequality gives
+\[
+ 4a+3a^2+a^3\le3(1+a)\sqrt{2+a}\,u-2u^2 .
+\]
+The right side is increasing up to $u=\sqrt{5/6}\,a$,
+since $3(1+a)\sqrt{2+a}>4a$. Substituting this endpoint and
+dividing by $a$ would yield
+\[
+ 4+\tfrac{14}3 a+a^2<\sqrt{15/2}\,(1+a)\sqrt{2+a}.
+\]
+But the difference of the squares is
+$1-a/6-2a^2/9+11a^3/6+a^4>0$. For $a\le1$ retain the
+first three terms, and for $a\ge1$ the cubic absorbs both
+negative terms. This proves \eqref{cubicmass}.
+
+Let $z=r\exp(2\pi i\theta)$ and take norms in normalized
+circle measure. From the generating function for $\lambda_n$,
+\[
+ P(z)^2=\frac4{1-z}
+       +2\sum_n(\lambda_n-2)z^n-2P(z^2)+G(z^2).
+\]
+The left side has $L^1$ norm $G(r^2)$. The geometric term costs
+$O(1+\log(1/(1-r)))$ by integration. The last two terms cost
+$O(\sqrt{G(r^2)})$ by Parseval. Both costs are $o(G(r^2))$
+by Theorem~\ref{six}. Consequently
+\begin{align*}
+ (1-o(1))G(r^2)^2
+ &\le4\sum_n(\lambda_n-2)^2r^{2n}\\
+ &\le O(1)+\tfrac{24}5\sum_n S_3(n)r^{2n}\\
+ &\le O(1)+\tfrac{12}5 H(r^2)^2+\tfrac{24}5 H(r^4).
+\end{align*}
+The last estimate separates the distinct pairs and the diagonal.
+Since $H(r^4)\le G(r^2)$, this proves the ratio bound on
+replacing $r^2$ by $r$. For every $\alpha>\limsup p_i$ we have
+$H(r)\le\alpha G(r)+O(1)$. The conclusion now follows from
+the divergence of $G(r)$.
+\end{proof}
+
+\subsection*{Scope and verification}
+The two bounds concern the Boolean formulation \eqref{req}.
+Neither excludes a dependent degree-six witness or an actual
+basis at ceiling eight. The companion program
+\texttt{verify\_boolean\_tail.py} checks the rational constants,
+local moment identities, inverse operator coefficients and local
+mass formulas. The uniform tail and limiting arguments are analytic.
+\end{document}

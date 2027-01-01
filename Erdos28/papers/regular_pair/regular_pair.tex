@@ -1,0 +1,311 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ind}{\mathbf1}
+\title[Pairs under regular total growth]{Complete pairs at level eight under regular growth\\ of the whole basis}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+For an asymptotic basis with an eventual ceiling of nine ordered
+representations and a counting function asymptotic to a constant
+times the square root, we prove a positive lower density statement.
+At many sums with eight representations there is a pair both of
+whose endpoints have many uniquely represented sums. The proof
+permits arbitrary oscillations and changes of the endpoint classes.
+It combines a variable central moment, a convolution estimate in
+logarithmic coordinates, and a rational certificate.
+\end{abstract}
+\maketitle
+\section{Statement}
+Let $A\subset\N$ be an asymptotic basis of order two. Write
+$r(n)$ for the ordered representation count. Suppose
+\begin{equation}\label{reg}
+ r(n)\le9\ \text{eventually},\qquad
+ A(N)=|A\cap[0,N]|\sim C\sqrt N,\quad C>0 .
+\end{equation}
+For a partition $A=P\sqcup Q$ denote by $l=(p,h,q)^t$ the counts
+of ordered pairs in $P^2$, in the two mixed classes, and in $Q^2$.
+\begin{theorem}\label{main}
+Under \eqref{reg}, there exists $\eta>0$ such that for all large
+$N$, uniformly over the partition,
+\[
+ \#\{n\le N:r(n)=2,\ p(n)=0\}
+ +\#\{n\le N:r(n)=8,\ p(n)>0\}\ge\eta N.
+\]
+\end{theorem}
+\begin{corollary}
+For some $\delta>0$ and all large $N$, at least $\delta N$ sums
+$n\le N$ with $r(n)=8$ have a representation $a+b=n$ such that
+each of $a,b$ occurs in at least $\delta\sqrt N$ sums up to $N$
+with $r=2$.
+\end{corollary}
+\begin{proof}
+Put in $P$ all endpoints satisfying the last condition. Each
+unique pair missed by $P$ uses a member of $Q$, so the first count
+is at most $A(N)\delta\sqrt N$. Choose $\delta$ sufficiently small.
+\end{proof}
+The partition in this application depends on $N$. In particular
+a relative growth asymptotic for $P$ is unavailable. The preceding
+stable-class theorem \cite{stable} treats a different hypothesis.
+Neither theorem rules out the ceiling of eight.
+
+\section{Limiting averages}
+If Theorem~\ref{main} fails, let $e_N=o(N)$ be the sum of the
+two counts along a sequence and fix the respective partition on
+each interval of scales
+\[
+ a=(N^2(1+e_N))^{-1/3}\le t\le
+ b=(N(1+e_N)^2)^{-1/3}.
+\]
+Use $\langle f\rangle_t=t\sum_{n\ge0}e^{-tn}f(n)$, and write
+$\E$ for integration with $dt/(tH)$, $H=\log(b/a)\to\infty$.
+Pass to subsequences for all bounded averages used below, with
+$[f]=\lim\E\langle f\rangle_t$. For bounded $f$ this is also the
+limit of $H^{-1}\sum_{1/b\le n\le1/a}f(n)/n$ by integrating
+the exponential and bounding both tails. Since $be_N\to0$ and
+$aN\to\infty$, both exceptional indicators have zero mean.
+Diagonals have zero mean by \eqref{reg}. The limiting profiles
+are therefore supported on the following $22$ possibilities,
+all entries nonnegative and even:
+\[
+ (2,0,0),\qquad p+h+q\in\{4,6\},\qquad
+ p+h+q=8\ \text{with }p=0 .
+\]
+Let $X,Y$ be the generating functions of $P,Q$. Set
+$x=\sqrt t X(e^{-t})$, $y=\sqrt t Y(e^{-t})$,
+$m=x+y$, $U=\pi C^2/4$. Partial summation gives
+\[
+ \sqrt t (X+Y)(e^{-tz})\longrightarrow\sqrt U\, z^{-1/2}
+ \qquad(\operatorname{Re}z>0)
+\]
+uniformly on compact subsets. In particular $m\to\sqrt U$ and
+$[r]=U\in[2,8]$. Write $\mu=[l]$, $s=\lim\E x/\sqrt U$.
+Then
+\begin{equation}\label{means}
+ \mu=\lim\E(x^2,2xy,y^2)^t,\qquad
+ \mu_1+\mu_2/2=Us,\quad \mu_3+\mu_2/2=U(1-s).
+\end{equation}
+
+\section{The kernel and its mixed term}
+We give the changes to the kernel argument of \cite{stable},
+Sections 2--3. Use the same Laguerre construction and notation
+$P_*,M_0,M_1,O,D$ with the new rational data in
+\texttt{verify\_regular\_pair.py}. In detail, $w(v)=(v,v^3,v^5)^t$,
+$d(v)=w(v)^tDw(v)$, and
+\[
+ P_*(x,y)-1=w(x+y)^tO w(x-y),\qquad
+ D,\ O+D,\ M_0,\ M_1\succ0 .
+\]
+Define the linear map on even polynomials by
+\[
+ \mathcal L(v^{2j})(z)=\sum_{l=0}^j(-1)^l\binom jl
+ \prod_{i=1}^l\frac{(2i-1)^2+4z}{2i(2i-1)}.
+\]
+Put $f=\mathcal L(P_*(v,0))$, $g=\mathcal L(d)$,
+$\gamma=27/25$, $\kappa=21/3125$.
+The verifier establishes
+\begin{equation}\label{cert}
+ f(0)>\gamma,\quad f(z)>0,\quad
+ \beta=\kappa-g(0)>0,\quad
+ g(z)+\beta\cosh(\pi\sqrt z)>0 \quad(z\ge0).
+\end{equation}
+For the last test use the first sixteen Taylor terms with
+$\pi$ replaced by $314159/100000$ from below. This elementary
+bound follows, for example, by the alternating series through
+degree $11$ at $1/5$ and degree $5$ at $1/239$ in Machin's formula.
+Both polynomial tests use positive Bernstein coefficients on
+intervals of length $1/8$ up to $25$, then positive coefficients
+after translating by $25$.
+
+\begin{lemma}\label{mix}
+Write $D_m(n)$ for the sum of $d((i-j)/n)$ over ordered mixed
+pairs $i+j=n>0$, with value zero at $n=0$. Then
+\[
+ [D_m]\le2U\kappa s(1-s).
+\]
+\end{lemma}
+\begin{proof}
+Use log coordinates $u=\log i$, $v=\log j$ for positive indices.
+The measure $\nu_A=\sum_{i\in A,\ i>0}i^{-1/2}\delta_{\log i}$
+has bounded mass on unit intervals, and for fixed $\epsilon>0$
+its mass on $[u,u+\epsilon)$ is $C\epsilon/2+o(1)$ uniformly
+as $u\to\infty$, by partial summation.
+Let $J=[\log(1/b),\log(1/a)]$ and put
+\[
+ K(v)=\frac{d(\tanh(v/2))}{2\pi\cosh(v/2)}.
+\]
+The weight $d((i-j)/(i+j))/(i+j)$ equals
+$\pi K(u-v)/\sqrt{ij}$. We may restrict both log coordinates
+to $J$ instead of restricting $\log(i+j)$ to $J$, at cost
+$O(1)$ before division by $H$. Indeed $\log(i+j)$ differs from
+$\max(u,v)$ by at most $\log 2$, and pairs straddling an endpoint
+cost $O(\sum_{k\ge0}(k+1)e^{-k/2})$ by unit interval bounds.
+Terms with index zero are negligible by $\sum_{i\in A,\ i>0}1/i<\infty$.
+
+Partition $J$ into bins of length $\epsilon\le1$, discarding an
+end remainder. On each bin set $\xi=\nu_P(\text{bin})/\nu_A(\text{bin})$
+and put $\xi=0$ on the remainder. Then $0\le\xi\le1$ and
+$H^{-1}\int_J\xi\to s$ for each fixed $\epsilon$. Indeed
+$\E x=\sqrt\pi\,\nu_P(J)/H+o(1)$ by integrating
+$\sqrt{ti}\,e^{-ti}$ in $\log t$ with bounded boundary cost.
+Replace each of $\nu_P,\nu_Q$ in the double integral by densities
+$(C/2)\xi,(C/2)(1-\xi)$, respectively. The total error after
+normalization is $O(\epsilon)+o_\epsilon(1)$, where the last term
+vanishes as $N\to\infty$ for fixed $\epsilon$. This follows by
+spreading the mass within each bin using
+$|K|+|K'|\ll e^{-|v|/2}$, then using the uniform bin mass estimate.
+Thus the expression whose limit is $[D_m]$ becomes
+\[
+ \frac{2U}{H}\int_{J^2} K(u-v)\xi(u)(1-\xi(v))\,du\,dv
+\]
+up to this error. With Fourier convention $e^{-i\omega v}$,
+$\widehat K(\omega)=g(\omega^2)/\cosh(\pi\omega)$ by the
+transform of $1/(2\pi\cosh(v/2))$ and the differentiation identity
+in \cite{stable}, Section 2. In particular $\widehat K\ge-\beta$.
+Write $\xi=s+\zeta$ on $J$ and extend $\zeta$ by zero. The
+constant contribution inside the normalized integral is
+$g(0)s(1-s)+o(1)$, and linear terms tend to zero by the mean and
+bounded boundary cost. Plancherel bounds the negative quadratic
+term above by $\beta\|\zeta\|_2^2/H\le\beta s(1-s)+o(1)$.
+Letting $\epsilon\downarrow0$ gives the claim.
+\end{proof}
+
+\section{The two arcs}
+Put $(F_1,F_2)=t^{1/4}(X,Y)(e^{-t/2}\ee(\theta))$ with
+$\ee(\theta)=e^{2\pi i\theta}$, and
+\[
+ R=(|F_1|^2,2\operatorname{Re}(F_1\bar F_2),|F_2|^2)^t,\quad
+ V=(F_1^2,2F_1F_2,F_2^2)^t .
+\]
+Here and below the middle entry of $R$ uses the real part of the
+whole product. Integrals use circle probability measure.
+Take the arc $|\theta|\le Lt$ and its complement $\Omega$, taking
+the scale limit first and then $L\to\infty$. Write
+$\rho(B)=B_{22}-B_{13}$ and
+\[
+ T=\begin{pmatrix}0&0&-2\\0&1&0\\-2&0&0\end{pmatrix},
+ \qquad \mathcal H(B)=B-\rho(B)T/2 .
+\]
+Expanding gives $R^tBR=V^*\mathcal H(B)V$ pointwise for real
+symmetric $B$. The full averaged integral is $[l^t\mathcal H(B)l]$.
+
+\subsection*{Central arc}
+Let $S$ be the limiting real part of the averaged integral of
+$VV^*$ on the central arc, using subsequences as necessary.
+The fourth moment bounds follow from the ceiling and Parseval.
+With $\ind=(1,1,1)^t$ we have
+\begin{equation}\label{central}
+ S-\mu\mu^t\succeq0,\qquad (S-\mu\mu^t)\ind=0.
+\end{equation}
+Indeed $D_t=\sqrt t/(1-e^{-t/2}\ee(\theta))$ has squared norm
+tending to one and squared norm $O(1/L)$ off the arc. The full
+inner products of $V$ with $D_t$ average to $\mu$ in the limit,
+which gives the first assertion by projection. On each fixed arc,
+$\ind^tV-U D_t$ tends to zero in squared norm by the uniform
+Laplace asymptotic. This proves the second assertion since
+$\ind^t\mu=U$. In particular $\mathcal H(B)$ need only be
+nonnegative on $\ind^\perp$ to give the central lower bound
+$\mu^t\mathcal H(B)\mu$.
+
+\subsection*{Complement}
+Write $b_s=(s,0,1-s)^t$ and $M=\lim\E\int_\Omega RR^t$ with
+the same successive limits. For $B,I\succeq0$ and $\rho(I)\ge0$,
+\begin{align}
+ \tr(BM)&\ge B_{11}\mu_1+B_{13}\mu_2+B_{33}\mu_3,\label{ord}\\
+ \tr(IM)&\ge\gamma U b_s^tI b_s-2\kappa U\rho(I).\label{str}
+\end{align}
+For \eqref{ord} use the first circle moment $(x,0,y)^t$ at each
+radius and Cauchy--Schwarz. The central first moment is negligible.
+For \eqref{str} decompose $I$ into $vv^t$ with $\rho(vv^t)\ge0$
+as in \cite{stable}, Section 4, by equalizing the diagonal of
+the quadratic form on a factorization of $I$.
+
+For each such vector apply the proof of the analytic lemma of
+\cite{stable} to the matrix with diagonal $v_1,v_3$ and off-diagonal
+$v_2$. Keep the zero-difference term in its exact form
+$\int f(\omega^2)|\widehat m_v(\omega)|^2\,d\omega/(2\pi)$,
+where $m_v$ is the circle mean of the masked form as a function
+of $\log t$. For clarity, use precisely the mask in Section 3
+of that paper, multiplying $(X,Y)(e^{-a/2}Z)$ by
+$Z^{\lceil1/b\rceil}B_j(Z)$, where
+\[
+ B_j(\ee(\theta))=\ee(j\theta)(1-|(1+\ee(\theta))/2|^{2j}).
+\]
+All localization estimates preceding the replacement of the class
+means by a stable proportion apply unchanged. In particular the
+normalized fourth integral is at most $v^t Mv$ in the successive
+limits, and $m_v$ has squared integral $O(H)$ and mean on the log
+interval tending to $\sqrt U\,v^tb_s$ as the mask index $j$ tends
+to infinity after the scale limit. These estimates use the bound
+on $r$, the mask contraction, and the mean of $v_1x+v_3y$.
+
+To see the gain without a derivative cost, project onto
+$H^{-1/2}\ind_{[\log a,\log b]}$ in log coordinates. For every
+fixed $\epsilon>0$ the squared Fourier norm of this unit vector
+on $|\omega|>\epsilon$ is $O(1/(H\epsilon))$ with Plancherel
+normalization. The discarded part of its inner product with
+$m_v$ is $o(\sqrt H)$. Since $f$ is positive and $f(0)>\gamma$,
+choose $\epsilon$ small enough that $f\ge\gamma$ on the retained
+band. Cauchy--Schwarz gives the lower bound
+$\gamma U(v^tb_s)^2$ after division by $H$.
+
+Finally the alternating penalty after localization is at most
+$\rho(vv^t)[(Z_n^0)^tDZ_n^0]/2$, where $Z_n^0$ sums
+$w((i-j)/n)$ over ordered mixed pairs with sign according to
+their orientation. The shift error estimate of \cite{stable}
+uses only boundedness and Lipschitz continuity of $w$ and the
+ceiling. Cauchy--Schwarz gives
+$(Z_n^0)^tDZ_n^0\le h(n) D_m(n)$, and $h\le8$ eventually
+by parity. Thus Lemma~\ref{mix} bounds the penalty by
+$8U\kappa s(1-s)\rho(vv^t)\le2U\kappa\rho(vv^t)$.
+Summing proves \eqref{str}.
+
+\section{Rational separation}
+The verifier gives $37$ intervals covering $[2,8]$. After their
+endpoints in ten-thousandths each row contains the upper triangles
+of $B,I$, then $z\in\mathbb R^3,c,j,k,m_0$, then the upper
+triangle of $W$ of size two. These data have a common arbitrary
+positive scale. With $F=\mathcal H(B+I)$ the checked conditions are
+\[
+ B,I,W\succ0,\quad \rho(I)>0,\quad
+ \begin{pmatrix}I_{11}&I_{13}&j\\I_{13}&I_{33}&k\\j&k&m_0\end{pmatrix}
+ \succ0,\qquad
+ U^2 F+U(z\ind^t+\ind z^t)+c\ind\ind^t\succ0 .
+\]
+The last condition is checked by the three degree-two matrix
+Bernstein coefficients on each interval. All definiteness checks
+use rational Schur complements. It follows that $F$ is positive
+on $\ind^\perp$ and that $\mu^tF\mu+2z^t\mu+c\ge0$.
+Using \eqref{central}, \eqref{ord}, \eqref{str} and
+\eqref{means}, the following expression must have nonnegative
+profile average:
+\begin{align*}
+ l^tFl+2z^tl+c&-B_{11}p-B_{13}h-B_{33}q+2\kappa\rho(I)r\\
+ &+\gamma\big(j(2p+h)+k(2q+h)+m_0r\big)\\
+ &+W_{11}p+W_{12}h+W_{22}q .
+\end{align*}
+Indeed the terms with $\gamma$ combine with the lower bound
+in \eqref{str} to give the positive matrix test at $(s,1-s,1)$
+times $\gamma U$. The last line has nonnegative mean by
+\eqref{means}. Yet for each of the $22$ profiles in every row
+the expression is strictly less than $-100000$ in the stored
+normalization. This contradiction proves Theorem~\ref{main}.
+
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{stable} \emph{Complete pairs at level eight for stable
+classes of an asymptotic basis}, companion manuscript,
+\texttt{Erdos28/papers/stable\_pair/stable\_pair.tex}.
+\end{thebibliography}
+\end{document}

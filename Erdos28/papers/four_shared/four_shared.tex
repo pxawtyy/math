@@ -1,0 +1,364 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title[Four shared summands]{Four shared summands and three incident pairs\\ in additive bases of order two}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+Suppose an asymptotic basis has eventually at most nine ordered
+representations. On each sufficiently long prefix, linearly many
+sums with eight representations each have four distinct summands
+participating in many unique sums. A second conclusion forces
+incidence with three distinct unordered pairs. We prove two
+partition inequalities using different positive decompositions
+of one quartic form near and away from the central frequency.
+Continuity of the relative mass rules out transitions between
+the three intervals in the first certificate.
+\end{abstract}
+\maketitle
+\section{Statement}
+For an asymptotic basis $A\subset\N$ put
+\[
+ S_n=A\cap(n-A),\quad r(n)=|S_n|,\quad B_T=A\cap[0,T/2),\quad
+ E_9(T)=\sum_{n<T,\ r(n)>9}r(n)^2 .
+\]
+For $a\in B_T$ let $d_2(a)$ count $b\in B_T$ with
+$a+b<T/2$ and $r(a+b)=2$. Such sums have a unique unordered
+representation by distinct terms. If $r(n)=8$, the eight distinct
+summands are grouped into four unordered pairs.
+\begin{theorem}\label{main}
+There is an absolute $\eta>0$ such that for all sufficiently large
+$T$, either $E_9(T)\ge\eta T$ or both of the following hold.
+\begin{enumerate}
+\item There is a family $\mathcal H$ of at least $\eta T$ indices
+$n<T/2$ with $r(n)=8$. At each index one can mark four members
+of $S_n$ so that every marked element $a$ satisfies
+$d_2(a)\ge\eta\sqrt T$ and is marked at least $\eta\sqrt T$ times.
+\item There is a family with the same bounds where one marks
+three members belonging to three different unordered pairs.
+\end{enumerate}
+\end{theorem}
+These families need not coincide. Part 1 strengthens the three
+summands in \cite{shared}. Part 2 guarantees three different pairs
+where the three summands alone would guarantee only two.
+The result applies in particular under an eventual ceiling of eight
+or nine. Neither conclusion proves that either ceiling is impossible.
+
+\section{Partition and profiles}
+Partition $B_T$ arbitrarily into $P_0,Q_0$. Let $\mathcal D$ count
+the sites $n<T/2$ with $r(n)=2$ and $S_n\not\subset P_0$.
+Let $\mathcal H_1$ count sites below $T/2$ with $r(n)=8$ and
+at least four endpoints in $P_0$, and $\mathcal H_2$ those with
+$r(n)=8$ and at least three unordered pairs meeting $P_0$.
+We prove for $j=1,2$ and arbitrary $A\subset\N$ that
+\begin{equation}\label{partition}
+ \#\{n<T:r(n)=0\}+E_9(T)+\mathcal D+\mathcal H_j\gg T ,
+\end{equation}
+with absolute constants for sufficiently large $T$.
+
+Suppose the left side is $o(T)$ along a sequence. The set may
+vary. Counting pairs gives $|B_T|=O(\sqrt T)$. Odd counts below $T$
+require a doubled element, so they are exceptional at $O(\sqrt T)$
+sites. Thus below $T/2$, outside a set of total weight $o(T)$
+for $1+r^2$, the vector $l=(p,h,q)^t$ of ordered counts of types
+$P_0P_0$, mixed, and $Q_0Q_0$ has one of the following profiles:
+\begin{itemize}
+\item $(2,0,0)$, or nonnegative even entries of sum four or six,
+\item nonnegative even entries of sum eight with $2p+h\le6$ for
+$j=1$, or $q\ge4$ for $j=2$.
+\end{itemize}
+Each list has $23$ entries. Extend $l$ using only pairs of $B_T$
+at all indices. For the sites from $T/2$ to $T$ the squared norm
+has total $O(T)$.
+
+Let $e=o(T)$ include one plus all exceptional weight below $T/2$
+and $E_9(T)$. Set
+\[
+ \alpha=(T^2 e)^{-1/3},\qquad\beta=(T e^2)^{-1/3}.
+\]
+Use normalized averaging $\E$ on $[\alpha,\beta]$ with $dt/t$.
+Then $\alpha T\to\infty$, $\beta e\to0$ and
+$\log(\beta/\alpha)\to\infty$. Define
+$\langle L\rangle_t=t\sum_{n\ge0}L(n)e^{-tn}$.
+For every fixed polynomial of degree at most two in $l$, the
+exceptional terms below $T/2$ and the tail from $T/2$ contribute
+$o(1)$ uniformly, including after multiplication by a fixed
+polynomial in $tn$. This follows from the two endpoint limits
+and exponential decay. Also $\langle1\rangle_t=1+o(1)$.
+
+\section{Two decompositions}
+Write $X,Y$ for the two polynomials with coefficients the indicators
+of $P_0,Q_0$, respectively. Let
+\[
+ x=\sqrt t\,X(e^{-t}),\quad y=\sqrt t\,Y(e^{-t}),\quad
+ r_*=\langle l\rangle_t=(x^2,2xy,y^2)^t,\qquad f=x/(x+y).
+\]
+Here and below superscript $t$ on vectors denotes transpose.
+Since $2-o(1)\le(x+y)^2\le8+o(1)$, $f$ is continuous on the interval.
+Put $\ee(s)=e^{2\pi i s}$,
+$U=t^{1/4}X(e^{-t/2}\ee(s))$ and $V=t^{1/4}Y(e^{-t/2}\ee(s))$.
+On the circle with Haar probability measure use the vectors
+\[
+ A_0=(U^2,2UV,V^2)^t,\qquad
+ R=(|U|^2,2\operatorname{Re}(U\bar V),|V|^2)^t .
+\]
+For a real symmetric matrix $D$ of size three put
+\[
+ T_0=\begin{pmatrix}0&0&-2\\0&1&0\\-2&0&0\end{pmatrix},
+ \qquad H(D)=D+(D_{13}-D_{22})T_0/2 .
+\]
+Then $R^t D R=A_0^*H(D)A_0$ pointwise by expansion.
+In particular $H$ need not preserve positive semidefiniteness.
+Parseval gives
+$\int A_0^*D A_0=\langle l^t D l\rangle_t$ and
+$\langle h^2-4pq\rangle_t=8\int(\operatorname{Im}(U\bar V))^2\ge0$.
+
+Use real positive semidefinite matrices $B,K$ of size three,
+a real positive semidefinite matrix $G$ of size four with leading
+block $G_0$ of size three, a scalar $w\ge0$ and
+$v=(1,s_0,s_0^2)^t$. Here $s_0$ is a weight, not the circle variable.
+Require
+\begin{equation}\label{split}
+ G_0+H(K)=H(B)+wvv^t,\qquad G_0\succeq (w/5)vv^t.
+\end{equation}
+For $w>0$ use $0<s_0\le1$ and assume $2\le v^t l\le8$
+on the profile list. Define
+\begin{align*}
+ b_B(l)&=B_{11}p+B_{13}h+B_{33}q,\\
+ m_s(l)&=\tfrac{2187}{2000}(p+s_0^2 h+s_0^4 q)
+                       -h s_0(1-s_0)^2,\\
+ \Phi(l)&=(l^t,1)G(l^t,1)^t+l^tH(K)l-b_B(l)-w m_s(l).
+\end{align*}
+
+\begin{lemma}\label{est}
+Under \eqref{split}, $\E\langle\Phi(l)\rangle_t\ge-o(1)$.
+When $w=0$ the bound holds before averaging, uniformly in $t$.
+\end{lemma}
+\begin{proof}
+Take a central arc $|s|<\epsilon$ with $\epsilon\downarrow0$
+sufficiently slowly and $\sqrt\beta=o(\epsilon)$.
+All fourth integrals of $U,V$ are bounded by the profile estimates.
+Write $\dot u=t\,du/dt$.
+
+On the central arc use the left decomposition in \eqref{split}.
+The $K$ term is nonnegative in the real coordinates $R$.
+Project $A_0$ onto the two packets with coefficients
+$\sqrt t e^{-tn/2}$ and $\sqrt t(1-tn)e^{-tn/2}$ for $n\ge0$.
+Their Gram matrix tends to the identity by Riemann sums. Both
+concentrate in the arc by summing the geometric series and its
+derivative. The two projection vectors are $r_*,\dot r_*$ up to
+$o(1)$ by Cauchy--Schwarz. The integral of the quadratic part
+on the arc is therefore at least
+\[
+ r_*^t G_0 r_*+(w/5)(v^t\dot r_*)^2-o(1).
+\]
+Together with the affine part of the $G$ test the first term is
+nonnegative, up to $o(1)$.
+
+On the complement use the right decomposition.
+Since $\int R=(x,0,y)^t$ and the central arc contributes $o(1)$
+to these first moments, Cauchy--Schwarz bounds the $B$ term below
+by $(x,0,y)B(x,0,y)^t=b_B(r_*)$, up to $o(1)$.
+This proves the uniform assertion if $w=0$.
+
+For the remaining term suppose $w>0$. Define
+\[
+ z=x+s_0y,\quad m=x+s_0^2y,\quad \mu=z^2=v^t r_* .
+\]
+We need the following bound off the central arc:
+\begin{equation}\label{off}
+ \E\int_{|s|\ge\epsilon}|U+s_0 V|^4\,ds
+ \ge \E\left(\tfrac{2187}{2000}m^2-\tfrac35\dot m^2\right)-o(1).
+\end{equation}
+We give details of the localization of Lemma 3.1 of \cite{wv}.
+That lemma, after a change of radial variable, bounds the integral
+of $|g_t|^4$ over the circle and $dt/t$ on $(0,\infty)$ below by
+the integral of $(2187/2000)m_g^2-(3/5)\dot m_g^2$ against $dt/t$,
+where $g_t=t^{1/4}g(e^{-t/2}\ee(s))$, $m_g=\int|g_t|^2$,
+and $g$ is a polynomial vanishing at zero.
+
+Put $F=X+s_0Y$. For a fixed integer $k\ge1$ use
+\[
+ P_k(\ee(s))=\ee(ks)\big(1-|(1+\ee(s))/2|^{2k}\big),\qquad
+ g(Z)=Z^{\lceil1/\beta\rceil}P_k(Z)F(e^{-\alpha/2}Z).
+\]
+Here $P_k$ is analytic and bounded by one in the disk. The full
+fourth integral at radius $t$ is
+$O(e^{-2t/\beta}t(1+1/(t+\alpha)+e))$ by the bound on exceptions
+and Parseval. Its integral outside $[\alpha,\beta]$ is $O(1)$.
+The same holds for $\dot m_g^2$ there by
+$|\dot m_g(t)|\ll m_g(t/2)$ from the coefficient squares.
+The first two log derivatives and $m_g$ are uniformly bounded
+on the interval by the same coefficient argument.
+The analogous bounds for $m$ use the unshifted polynomial on that
+interval and its fixed dilates.
+
+In the successive limits of large $T$ and then large $k$,
+$\E|m_g-m|\to0$. Indeed before inserting $P_k$, the shift and
+displacement cost $O(t/\beta+\alpha/t)$ by the coefficient squares.
+The loss to the mask is bounded by a constant times the $L^2$
+norm of $1-|P_k(e^{-t/2}\ee(s))|^2$, by the fourth bound.
+This norm approaches its boundary value for fixed $k$ and the
+latter tends to zero by dominated convergence. Integration by parts
+in $\log t$ against $m_g-m$ gives the same convergence for the
+difference of averaged derivative squares. For fixed $k$ the mask
+tends uniformly to zero on the shrinking central arc. Off the arc
+replace the displaced $F$ by the original one at an averaged
+$o(1)$ cost in fourth mass. In fact the normalized $L^4$ norm of
+their difference is $O(\alpha/t)$ by Parseval on the square,
+whose unnormalized coefficients are bounded by
+$(\alpha n/2)^2r(n)e^{-tn/2}$ below $T$. Thus applying the stated
+lemma and taking the successive limits proves \eqref{off}.
+
+To absorb the derivative loss give $a\in B_T$ probability proportional
+to $w_a e^{-ta}$, with $w_a=1$ on $P_0$ and $s_0$ on $Q_0$.
+Write $W=w_a$, $D=ta$ and $\rho=m/z$ under this law. For independent
+copies $D,D'$ we have
+\[
+ 2\Var D\le \mathbb E_{\!a,a'}(D+D'-1)^2
+ =\frac{\langle(v^t l)(tn-1)^2\rangle_t}{\mu}\le4+o(1)
+\]
+using $2\le v^t l\le8$ on the list. Differentiation gives
+$\dot m-\rho\dot z=-z\Cov(W,D)$ and $\dot\mu=2z\dot z$.
+With $b_0=3/5$ and $\delta=1/5$, completing a square yields
+\begin{align*}
+ b_0\dot m^2-\delta\dot\mu^2
+ &\le\frac{4\delta\mu b_0}{4\delta\mu-b_0\rho^2}
+             (\dot m-\rho\dot z)^2\\
+ &\le(1.92+o(1))\mu\Var W
+ \le \langle h s_0(1-s_0)^2\rangle_t+o(1).
+\end{align*}
+Indeed $\mu\ge2-o(1)$, $\rho\le1$, and the final average equals
+$2\mu\Var W$ by expansion. Since
+$m^2=\langle p+s_0^2h+s_0^4q\rangle_t$,
+the central derivative contribution and \eqref{off} pay for
+$w\langle m_s(l)\rangle_t$ after averaging. This proves the lemma.
+\end{proof}
+
+\section{Certificates and continuity}
+For a closed interval $[a,b]\subset[0,1]$ put
+\begin{align*}
+ D_1&=h^2-4pq, & D_2&=2(1-a)p-ah, & D_3&=(1-a)h-2aq,\\
+ D_4&=bh-2(1-b)p, & D_5&=2bq-(1-b)h,\\
+ D_6&=-(1-a)(1-b)p+(a+b-2ab)h/2-abq .
+\end{align*}
+Whenever $f(t)\in[a,b]$, all six have nonnegative averages
+$\langle D_i\rangle_t$. The first was proved by Parseval.
+The next four are nonnegative multiples of $(f-a)$ or $(b-f)$,
+and the last average is $(x+y)^2(f-a)(b-f)$.
+
+The exact data in \texttt{verify\_four\_shared.py} give the following
+six instances of \eqref{split} with $u_i\ge0$ satisfying
+\begin{equation}\label{strict}
+ \Phi(l)+\sum_{i=1}^6 u_i D_i(l)<-300000
+\end{equation}
+on the entire indicated list. The integer normalization is common
+to all rows. The first two rows use $w=0$.
+\[
+\begin{array}{c|c|c|c|r}
+ j&a&b&s_0&\text{lower bound for the negative of the maximum}\\\hline
+ 1&.27&.27&0&447000\\
+ 1&.43&.43&0&425000\\
+ 1&0&.27&.88&6162000\\
+ 1&.27&.43&.94&543000\\
+ 1&.43&1&.72&1514000\\
+ 2&0&1&.80&425000
+\end{array}
+\]
+For reproducibility each data row gives $100a,100b,100s_0,w$,
+the six $u_i$, the last column of $G$ and the upper triangles
+of $B,K$ in row order. The verifier constructs $G_0$ by equality
+in \eqref{split}, checks positive definiteness by exact Schur
+complements, and evaluates all $23$ profiles. No optimization is
+needed to verify the certificate.
+
+For $j=1$ the uniform assertion of Lemma~\ref{est} and \eqref{strict}
+exclude the two values $.27,.43$ at every radius of the interval
+for all sufficiently large $T$. The estimates of exceptional
+contributions are uniform. By continuity the entire interval must
+map into a single one of the next three ranges. The averaged assertion
+of the lemma contradicts \eqref{strict} in that range.
+For $j=2$ the last row gives the contradiction directly.
+This proves \eqref{partition}.
+
+\section{From the partition to the marked families}
+Take a common constant $c>0$ in \eqref{partition}, decreasing it
+to be less than one. For an asymptotic basis the hole term is
+$o(T)$. Unless $E_9(T)\ge cT/8$, we have $|B_T|\le4\sqrt T$.
+Put $\theta=c/32$ and take $P_0=\{a\in B_T:d_2(a)\ge\theta\sqrt T\}$.
+Then $\mathcal D\le4\theta T$, hence each $\mathcal H_j\ge cT/2$
+for large $T$. In the first family mark any four eligible endpoints.
+In the second mark an eligible endpoint from each of three incident
+pairs. In each family separately, whenever a marked vertex occurs
+fewer than $\theta\sqrt T$ times, discard all sites at which it
+is marked. The total cost is at most $4\theta T$ since each vertex
+is removed at most once. The remaining sites give Theorem~\ref{main}
+with $\eta=\theta$.
+\section{A limitation of the two-class tests}
+We give a formal profile distribution surviving all the preceding
+moment tests while every level-eight profile consists of four mixed
+pairs. This is not an additive basis. The distribution is specified
+by the masses below, in units of $1/100000$:
+\[
+\begin{array}{c|rrrrrrr}
+ l &(0,0,4)&(0,4,0)&(0,8,0)&(2,0,0)&(4,0,2)&(4,2,0)&(6,0,0)\\\hline
+ \text{mass}&28491&3306&27865&28928&2571&1034&7805
+\end{array}
+\]
+Let $z$ be the mean vector and $S$ the covariance matrix in this
+law. Then $z=(\mu/4,\mu/2,\mu/4)^t$ for $\mu=59553/12500$.
+Use the constant relative mass $f=1/2$. Write
+\[
+ S=\begin{pmatrix}a&b&c\\ b&d&e\\ c&e&g\end{pmatrix},\qquad
+ R_0=\begin{pmatrix}
+ a-\mu/4&b&(d-\mu)/4\\
+ b&d/2+2c&e\\
+ (d-\mu)/4&e&g-\mu/4
+ \end{pmatrix}.
+\]
+The verifier checks $S,R_0\succ0$, $d>4c$, $c<0$, and
+\begin{equation}\label{allweights}
+ v_\xi^*S v_\xi\ge \frac{547}{500}\frac\mu4(1+|\xi|^2)^2,
+ \qquad v_\xi=(1,\xi,\xi^2)^t,\qquad \xi\in\mathbb C .
+\end{equation}
+Indeed at fixed modulus the left side is concave in
+$\operatorname{Re}\xi$ since $c<0$. Thus it suffices to check real
+arguments. The verifier homogenizes the difference at
+$(1-u,\pm u)$ and on each interval of length $1/100$ in $[0,1]$
+checks all coefficients in the degree-four Bernstein basis.
+
+To see the obstruction, split the second moment into $zz^t$ and
+$S$. On $zz^t$ the $G$ term including its affine part is nonnegative,
+and the $H(K)$ term is nonnegative since $z_2^2=4z_1z_3$.
+On $S$ use the right side of \eqref{split}. We have
+$\tr(H(B)S)-b_B(z)=\tr(BR_0)\ge0$. Inequality \eqref{allweights}
+pays more than the required scalar term, even without its correction
+for unequal weights. Hence the formal mean of $\Phi$ is nonnegative
+for every admissible decomposition. The $D_1$ test has mean $d-4c$,
+and all interval tests hold for any interval containing $1/2$.
+Thus these tests alone cannot force five shared summands or a
+complete pair of shared summands. A restriction linking the
+profiles at different sites would go beyond the information in
+this example.
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{shared} \emph{Shared summands of unique and fourfold sums
+in additive bases}, local manuscript,
+\texttt{Erdos28/papers/shared\_summands/shared\_summands.tex}.
+\bibitem{wv} \emph{Weighted variance, large representation counts
+and a criterion for sixteen representations}, local manuscript,
+Lemma 3.1, \texttt{Erdos28/papers/weighted\_variance/weighted\_variance.tex}.
+\end{thebibliography}
+\end{document}

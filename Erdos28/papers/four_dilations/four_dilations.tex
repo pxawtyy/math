@@ -1,0 +1,151 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\title[A four-dilation test]{A finite obstruction to removing the residue hypothesis\\ by four mixed moment tests}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+We give rational residue proportions modulo eighty-one and one
+polynomial over the field of three elements for which four
+simultaneous mixed dilation tests are feasible. The tests include
+the full residue patterns, the constraints on ordinary means
+from convolution of the proportions, and bounds for the mixed
+second moments. The construction is a collection of moment data.
+Realization by one infinite set is a separate requirement.
+\end{abstract}
+\maketitle
+\section{Tests}
+Let $U=5$, $D=81$ and write $p_i$ for hypothetical proportions
+of summands in the classes $i\bmod D$. Put $P_i=U p_i$.
+For all subscripts on $P$ use arithmetic modulo $D$. Define
+\[
+ R_s=\frac{D}{U}\sum_{i=0}^{D-1}P_iP_{s-i},\qquad
+ B_{d,j}=\sqrt d\sum_{\substack{0\le i<D\\i\equiv j\bmod d}}P_i,
+ \quad d\in\{3,9,27,81\}.
+\]
+These are the predicted class means for the ordinary count and for
+the mixed count $a+db$, respectively, under regular growth.
+Indeed if $\sqrt t\sum_{a\in A} e^{-ta}\to\sqrt U$ and the
+class proportions converge, the two Laplace factors in the
+ordinary sum contribute $\sqrt U p_i$ and $\sqrt U p_{s-i}$.
+In the mixed sum the second factor contributes $\sqrt{U/d}$.
+Normalizing by the mass $1/D$ or $1/d$ of a class gives the formulas.
+
+For a polynomial $L\in\mathbb F_3[z]$ and $m=(d+1)/2$ let
+$c_{d,j}$ be the eventual least residue of the coefficient at
+$n\equiv j\bmod d$ in
+\begin{equation}\label{series}
+ (2/(1-z)+L(z))^m .
+\end{equation}
+This is periodic on a tail since the denominator divides $1-z^d$.
+The formula models the Frobenius identity
+$F(z)F(z^d)=(F(z)^2)^m$ in characteristic three.
+
+\begin{theorem}
+There are strictly positive rational $p_i$ summing to one,
+one common $L$, and individual laws for random variables $r_s$
+and $q_{d,j}$ with all the following properties.
+\begin{enumerate}
+\item $r_s$ takes values in $\{2,8\}$ with mean $R_s$,
+where $4<R_s<8$ for every $s$.
+\item Put $X=D^{-1}\sum_s R_s^2-U^2$ and
+$V=D^{-1}\sum_s\operatorname{Var}(r_s)$.
+Then $1/2<X<3/5$ and $V>8>(2187/2000)U$.
+\item Each $q_{d,j}$ takes nonnegative integer values
+congruent to $c_{d,j}$ modulo three, with mean $B_{d,j}$.
+For each $d$,
+\[
+ \frac1{\sqrt d}\sum_{j<d}\operatorname{Var}(q_{d,j})<7<V,
+ \qquad
+ \frac1{\sqrt d}\sum_{j<d}\E q_{d,j}^2<34.
+\]
+\end{enumerate}
+\end{theorem}
+The number $34=10U-16$ is the ordinary second moment for this
+two-level distribution. For an actual basis with generating
+function $F$, the normalized mixed second moment is bounded by
+the geometric mean of the ordinary second moments at the two
+scales, by applying Cauchy--Schwarz on the circle to
+$F(z)F(z^d)$. The variance comparison in part 3 is an additional
+test imposed on the data. The statement concerns individual laws
+only. It does not require joint realizability of all the counts.
+
+\section{Construction}
+For $d=3,9,27$ prescribe
+\[
+ c_{d,j}=2^m\binom{j+m-1}{m-1}\pmod3
+\]
+in least residues. The support for $d=27$ is
+$(0,1,3,4,9,10,12,13)$. On these indices in order put
+$\sigma=(0,1,0,2,1,1,0,0)$, and zero elsewhere. Prescribe
+\[
+ c_{81,i}=2c_{27,j}(1+\lfloor i/27\rfloor+\sigma_j)\pmod3,
+ \qquad j=i\bmod27 .
+\]
+To verify compatibility, take $u=1-z$ and
+$C_d(z)=\sum_{j<d}c_{d,j}z^j$. The unshifted data come from
+$L=0$ by the binomial expansion. For $d=81$ the shifts change
+$C_{81}$ by a multiple of $1+z^{27}+z^{54}=u^{54}$.
+Thus $u^{-40}C_{81}(1-u)\equiv2^{41}\pmod{u^{14}}$.
+Choose $V_0(u)$ of degree at most $40$ with constant two and
+\[
+ V_0(u)^{41}\equiv u^{-40} C_{81}(1-u)\pmod{u^{41}} .
+\]
+This determines successive coefficients uniquely since the
+linear multiplier $41\cdot2^{40}$ is nonzero modulo three.
+In particular $V_0\equiv2\bmod u^{14}$. Put
+$L(z)=(V_0(1-z)-2)/(1-z)$. For every $d$ the polar part of
+\eqref{series} equals that of $C_d(z)/(1-z^d)$, as follows
+from the same congruence with exponent $m$ modulo $u^m$.
+The difference is a polynomial, which proves compatibility.
+
+Set
+\[
+ P_i=\begin{cases}
+ c_{81,i}/9&c_{81,i}>0,\\
+ 79/1500&c_{81,i}=0,\ c_{27,i\bmod27}=2,\\
+ 796/22875&\text{otherwise}.
+ \end{cases}
+\]
+The companion verifier checks $\sum P_i=5$,
+$4<\min R_s\le\max R_s<8$ and the stated bounds on $X$.
+Use probabilities $(R_s-2)/6$ at eight and the rest at two.
+Then $V=34-25-X$. For each mixed mean $B=B_{d,j}$ and
+least residue $c=c_{d,j}$ the verifier checks $B\ge c$.
+Use the two allowed values $l=c+3\lfloor(B-c)/3\rfloor$ and
+$l+3$, with probability $(B-l)/3$ at the latter.
+The variance is $(B-l)(l+3-B)$. The bounds in part 3 follow by
+rational interval arithmetic bounding $\sqrt d$ between adjacent
+multiples of $10^{-5}$ or using its integer value. Endpoints
+are checked before taking floors. This proves the theorem.
+
+\section{What the data leave open}
+Even the common polynomial can be matched through the required
+order at $z=1$ by a finite initial segment of a Boolean series.
+Indeed choose a sufficiently large multiple $N$ of $81$. Take
+zero and some elements in $[N/2,N)$, writing $G$ for their
+generating polynomial including zero. Below $N$ its square
+has constant one and twice the indicator of the other elements.
+The truncation of $2/(1-z)$ is divisible by $(1-z)^{80}$
+because $81\mid N$. Modulo $(1-z)^{40}$ each monomial depends
+only on the exponent modulo $81$. Choosing zero, one or two
+elements in each residue class therefore realizes any prescribed
+truncated discrepancy modulo $(1-z)^{40}$ over $\mathbb F_3$,
+since $1,z,\ldots,z^{39}$ span the quotient. This is just a
+finite prefix observation. It gives no control over the discrepancy
+after extending the prefix. In particular these data are not an
+example of a basis with ceiling eight.
+
+The program \texttt{verify\_four\_dilations.py} checks the polar
+identities, the ordinary and mixed bounds, and the common prefix
+construction in exact arithmetic.
+\end{document}

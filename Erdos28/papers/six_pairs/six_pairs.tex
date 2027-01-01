@@ -1,0 +1,189 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Collisions surviving pair deletions]{Equal sums surviving arbitrary pair deletions\\ in a thin asymptotic basis}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+Under an eventual ceiling of nine ordered representations, delete
+a sufficiently small fixed proportion of pairs in a prefix of the
+basis. Linearly many equal sums with four distinct endpoints
+survive even if all six pairs among the endpoints must be retained.
+The sum can be required to have six or eight ordered representations.
+We deduce a uniform obstruction to approximation by symmetric
+tables based on the equality pattern of three edge colors, under
+a pairwise equidistribution hypothesis.
+\end{abstract}
+\maketitle
+\section{Statement}
+Let $r$ be the ordered representation count of an asymptotic basis
+$A\subset\N$, and assume $r\le9$ eventually.
+Write $B=A\cap[0,N)$ and $M=|B|\asymp_A\sqrt N$.
+\begin{theorem}\label{main}
+There is $\eta>0$ such that for all sufficiently large $N$,
+given any symmetric $E\subset B^2$ of size at most $\eta M^2$,
+at least $\eta N$ distinct $n<N$ satisfy both
+\[
+ r(n)\in\{6,8\},\qquad
+ n=a+b=c+d
+\]
+for four distinct elements of $B$ with no pair among them in $E$.
+\end{theorem}
+
+One may in particular require all six positive distances to have
+bounded multiplicity in $B-B$. Indeed if $d_B(h)$ counts ordered
+differences, $\sum_h d_B(h)^2=\sum_n r_B(n)^2\le(\sup r)M^2$.
+Deleting pairs at multiplicities above a fixed $L$ costs at most
+$(\sup r)M^2/L$. This also leaves room for other deletions if
+$L$ is large enough.
+
+\section{Two ways of comparing the representations}
+Suppose to the contrary that along a sequence $|E|=o(M^2)$ and
+only $o(N)$ such sums exist. Choose $K\to\infty$ sufficiently
+slowly that $K=o(N)$ and both little-oh bounds remain so after
+multiplication by $K$. Set $t=K/N$ and
+\[
+ u=t\sum_{n\ge0}r(n)e^{-tn},\quad
+ m=t\sum_{n\ge0}r(n)^2e^{-tn},\quad
+ p_j=t\sum_{n:r(n)=j}e^{-tn}.
+\]
+Each ordered quadruple $a+b=c+d=n$ in $A$ has weight $te^{-tn}$.
+The total weight is $m$. Write $\mathcal R$ for the quadruples
+in which the two unordered pairs are different. Their weight is
+$m-2u+o(1)$: the two trivial permutations coincide on doubles,
+whose mass is $O_A(\sqrt t)$ by the counting bound. In particular
+$2-o(1)\le u\le8+o(1)$ and
+\begin{equation}\label{budget}
+ m=10u-16-8p_4-8p_6+o(1).
+\end{equation}
+
+Let $Z(x)=\sum_{a\in A}e^{-ta/2}e^{2\pi i ax}$ on the unit circle.
+Consider the pruned difference polynomial
+\[
+ G(x)=\sqrt t\!
+ \sum_{\substack{i,j\in B,\ i\ne j\\(i,j)\notin E}}
+             e^{-t(i+j)/2}e^{2\pi i(i-j)x}.
+\]
+We claim
+\begin{equation}\label{bulk}
+ \int |G|^2\ge u^2-o(1).
+\end{equation}
+Use the arc $\|x\|\le L t$, with $L\to\infty$ sufficiently
+slowly. The normalized test
+$\sqrt t/(1-e^{-t/2}e^{2\pi i x})$ has squared norm $1+o(1)$,
+squared mass $O(1/L)$ off the arc and inner product $u$ with
+$\sqrt t Z^2$. The latter has bounded squared norm $m$.
+Thus the norm of $\sqrt t |Z|^2$ on the arc is at least $u-o(1)$.
+The pointwise difference from $G$ is at most
+\[
+ O_A(1)+\sqrt t\,|E|+O_A(t^{-1/2}e^{-K/4}).
+\]
+The terms account respectively for diagonal pairs, deletions and
+the infinite tail, using
+$\sum_{a\in A} e^{-ta/4}=O_A(t^{-1/2})$ by partial summation.
+Multiplication by $\sqrt{2Lt}$ gives $o(1)$ by the choice of
+$K$ and then $L$. This proves \eqref{bulk}.
+
+Expanding the integral counts the comparisons $a-c=d-b$
+with $(a,c),(d,b)$ among retained off-diagonal pairs.
+Trivial representations still present are of the form $a=d,b=c$
+and cost at most $u$. Thus within $\mathcal R$ the comparison
+with both these pairs retained succeeds with weight at least
+$u^2-u-o(1)$. The same is true of $a-d=c-b$. Inclusion and
+exclusion in $\mathcal R$ give simultaneous weight at least
+\[
+ 2(u^2-u)-(m-2u)-o(1)=2u^2-m-o(1).
+\]
+Removing $n\ge N$ costs $O_A(e^{-K})$. Removing forbidden
+original pairs costs at most $2t|E|\sup r=o(1)$. Removing
+doubles and the finite initial exceptions costs $o(1)$.
+All six pairs are now retained and all four entries distinct.
+The surviving weight is also at least
+$(9/20)(m-2u)+2/25-o(1)$ by \eqref{budget}, since
+\[
+ 2u^2-(29/20)(10u-16)+(9/10)u=2(u-17/5)^2+2/25 .
+\]
+
+Sums with count four account for at most $8p_4$ in $\mathcal R$.
+Hence the weight at the two high levels is at least
+\begin{equation}\label{high}
+ 2u^2-m-8p_4-o(1)
+ =2(u-5/2)^2+7/2+8p_6-o(1).
+\end{equation}
+This contradicts the assumed $o(N)$ bound, since the number
+of ordered quadruples per sum is bounded and $t=K/N$ with $K$
+chosen sufficiently slowly. This proves Theorem~\ref{main}.
+
+\section{A family of excluded color tables}
+Color the unordered pairs of $B$ with $q\ge2$ colors, $q$ fixed,
+using a symmetric color map $C(x,y)$, defined arbitrarily on
+the diagonal. For a pair of distinct vertices call it regular
+if for each pair of colors $i,j$,
+\[
+ \left|\Pr_{z\in B}(C(x,z)=i,C(y,z)=j)-q^{-2}\right|
+                  \le\Delta,\qquad \Delta=\frac{1}{100q^3}.
+\]
+Define a table $T(x,y,z)$ according to the three edge colors:
+two if all are distinct, six if exactly two agree and eight if
+all agree.
+\begin{corollary}\label{color}
+For some $\xi=\xi(A,q)>0$ and all sufficiently large $N$,
+either at least $\xi M^2$ ordered pairs of distinct vertices
+are irregular or $T$ disagrees with $r(x+y+z)$ on at least
+$\xi M^3$ triples.
+\end{corollary}
+\begin{proof}
+First take any four distinct vertices $a,b,c,d$ with all pairs
+regular. We show the rows $T(a,b,z)$ and $T(c,d,z)$ disagree
+on a fraction $D\ge1/(10q^2)$ of the vertices $z$.
+For uniform $z$ put $X_i=C(i,z)$ for each of the four vertices.
+Mark $a,b$ when their respective variables equal $C(a,b)$,
+and mark $c,d$ using $C(c,d)$.
+
+The probability of all four marks is at least $q^{-2}-\Delta-D$,
+since both marks in the first pair give eight. For any one
+of the four crossing pairs, the probability of both marks but
+not all four is therefore at most $2\Delta+D$.
+The probability of exactly one first-pair mark is at least
+$2(q-1)(q^{-2}-\Delta)$. Outside the four crossing exceptions
+and the disagreement event this forces neither second-pair
+mark and $X_c=X_d$, since the first row gives six.
+The latter event with neither mark has probability at most
+$(q-1)(q^{-2}+\Delta)$. Thus
+\[
+ 5D\ge(q-1)q^{-2}-(3(q-1)+8)\Delta,
+\]
+which implies the claim for every $q\ge2$.
+
+If the corollary fails along a sequence with both relative errors
+tending to zero, forbid all irregular pairs and every pair whose
+row disagrees with the true row at a fraction at least $1/(30q^2)$
+of its entries. These deletions cost $o(M^2)$. Theorem~\ref{main}
+gives four distinct retained vertices in the sense that all
+six pairs are retained, with $a+b=c+d$. The true rows coincide
+identically, contradicting the lower bound for $D$.
+\end{proof}
+This includes the dot product table over $\mathbb F_7$ from
+\cite{rows}, since every linearly independent pair is regular.
+The obstruction uses the full table, including the intermediate
+level six. It does not by itself exclude a low rank predictor
+specified only on two and eight.
+
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{rows} \emph{Repeated rows at equal sums and a finite
+obstruction to separating two from eight}, companion manuscript,
+\texttt{repeated\_rows.tex}.
+\end{thebibliography}
+\end{document}

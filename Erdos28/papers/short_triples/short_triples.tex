@@ -1,0 +1,163 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\title[Short triples and exact counts]{Short triples and exact counts at common differences\\ in an asymptotic basis}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+For an asymptotic basis with eventually at most eight ordered
+representations, let $e$ be one plus the number of exceptions to
+the residue two modulo three below $N$. For $e\le\sqrt N$ we select order $\sqrt N$
+disjoint triples of consecutive elements of the basis of diameter
+$O(e)$. In the selected family every two equal positive differences
+from different triples produce a sum with exactly eight ordered
+representations. This gives quantitative lower bounds on the size
+of complete arrays of such sums and on the incidence of close
+summands. No growth asymptotic or local uniformity is needed.
+\end{abstract}
+\maketitle
+\section{Results}
+Let $A=\{a_1<a_2<\cdots\}\subset\N$ be a basis of order two
+in the asymptotic sense. Write
+\[
+ r(n)=\#\{(a,b)\in A^2:a+b=n\},\qquad
+ e=1+\#\{0\le n<N:r(n)\not\equiv2\bmod3\}.
+\]
+Assume $r(n)\le8$ eventually. Constants below may depend on $A$.
+\begin{theorem}\label{main}
+For all large $N$ with $e\le\sqrt N$ there is a family of $\gg\sqrt N$ disjoint triples
+\[
+ (a_{3i+1},a_{3i+2},a_{3i+3})\subset[0,N/2)
+\]
+of diameter at most $C e$ for a constant $C$. For any two different
+triples, whenever $\{x,x+h\}$ lies in one and $\{y,y+h\}$ in the
+other with $h>0$, one has
+\begin{equation}\label{cross}
+ r(x+y+h)=8.
+\end{equation}
+\end{theorem}
+\begin{corollary}\label{arrays}
+Under the same assumptions the following statements hold.
+\begin{enumerate}
+\item There exist $1\le h\le Ce$ and a set $X$ of size
+$\gg\sqrt N/e$ such that $X,X+h$ are disjoint subsets of
+$A\cap[0,N/2)$, with \eqref{cross} for all distinct $x,y\in X$.
+\item For some $0<u<v\le Ce$ one can choose
+$\gg\sqrt N/e^2$ disjoint translates $x+\{0,u,v\}$ in
+$A\cap[0,N/2)$ such that
+\[
+ r(x+y+u)=r(x+y+v)=r(x+y+u+v)=8
+\]
+for all different translating elements $x,y$.
+\item Along any sequence with $e=o(\sqrt N)$, there are
+$\gg N/e$ different $n<N$ with $r(n)=8$ admitting two
+disjoint representations $x+(y+h)=(x+h)+y$ with $0<h\le Ce$.
+In fact $\gg\sqrt N$ different members of $A$ occur in
+$\gg\sqrt N/e$ such sums each.
+\end{enumerate}
+\end{corollary}
+The two diagonal pairs $x+(x+h)$ and $y+(y+h)$ in the array
+are not constrained by \eqref{cross}. The results apply also to
+an eventual ceiling of nine, since every odd count is at a double.
+
+\section{From the cubic identity to short triples}
+Let $F(z)=\sum_{a\in A}z^a$, $J=(1-z)^{-1}$, and work in
+$\mathbb F_3[[z]]$. Then $L=F^2-2J$ has at most $e-1$ nonzero
+coefficients below $N$. Multiplying by $F$ gives
+\[
+ 2JF=F(z^3)-LF .
+\]
+Write $A(t)=\#(A\cap[0,t])$. By the support bound on the right,
+\begin{equation}\label{support}
+ \#\{0\le n<N:3\nmid A(n)\}\le e A(N-1).
+\end{equation}
+The left side counts precisely the gaps after ranks one and two
+modulo three, truncated at $N$. In particular the sum of the
+diameters of all the displayed rank triples lying below $N/2$
+is at most $e A(N-1)$. Counting pairs gives $A(N-1)\ll\sqrt N$
+and coverage gives $|A\cap[0,N/2)|\gg\sqrt N$.
+Thus at least half of the complete triples below $N/2$ have
+diameter at most $Ce$ for a suitable fixed $C$.
+This conclusion through \eqref{support} holds for arbitrary sets,
+with the two counting estimates used only in the last step.
+
+\section{Simultaneous removal of failures}
+Take the short triples as vertices of
+a graph, joining different triples whenever some two internal pairs
+of common difference $h>0$ violate \eqref{cross}. The four endpoints
+are distinct. Their cross sum has at least four ordered
+representations. Unless it is an initial exception, its count is
+between four and nine. The only value other than eight in this
+range that is two modulo three is five, which requires a doubled
+element. Thus at most $O_A(e+\sqrt N)$ different sums can
+witness an edge. This step retains the possible counts of five,
+which are invisible to the ternary error.
+For a fixed sum $n$ the two ordered representations
+$(x,y+h),(x+h,y)$ determine the two triples by disjointness.
+Consequently each witnessing sum accounts for at most $r(n)^2$
+edges. The global finite bound on $r$ gives $O_A(\sqrt N)$ edges
+in total. There is an independent set of size $\gg_A\sqrt N$.
+Indeed in a uniform random ordering retain each vertex preceding
+all its neighbors. The expected size is at least
+$V^2/(V+2M)$ by Cauchy--Schwarz for $V$ vertices and $M$ edges.
+
+
+This proves Theorem~\ref{main}.
+
+\begin{proof}[Proof of Corollary~\ref{arrays}]
+In the selected family group the triples by the first gap, or by
+the two offsets of the other entries from the first entry. The
+largest group gives the first or second assertion by pigeonholing.
+In the second case the three internal pairs supply the three
+required equations, including when $v=2u$.
+
+For the third assertion group by the first gap once more.
+With $M'$ selected triples and $L=\lfloor Ce\rfloor$, groups
+of size less than $M'/(2L)$ use at most $M'/2$ triples. Each
+remaining first entry $x$ therefore has $\gg\sqrt N/e$ partners
+in its group distinct from $x$, since the size threshold tends to
+infinity. For fixed $x$ these sums are distinct as $y$ varies.
+Each resulting sum has just eight possible first entries. Counting
+incidences proves both claims.
+\end{proof}
+
+\section{Higher prefix congruences}
+The following extension of the gap estimate gives another
+restriction on the locations of the triples. For an integer $k\ge1$
+let $S_k$ be the number of nonzero coefficients of $J^kF$ below
+$N$ in characteristic three. Then
+\begin{equation}\label{higher}
+ S_k\le C_k e^k A(N-1).
+\end{equation}
+Indeed $S_1$ satisfies \eqref{support}. For $k\ge2$ put
+$l=\lceil(k-1)/3\rceil<k$. Multiplying the cubic identity by
+$J^{k-1}$ and using
+\[
+ J^{k-1} F(z^3)=(1-z)^{3l-k+1}(J^l F)(z^3)
+\]
+gives $S_k\le3 S_l+(e-1)S_{k-1}$. This proves
+\eqref{higher} by induction, for example with $C_k=4^{k-1}$.
+For $k$ a power of three, $J^k=(1-z^k)^{-1}$, so $S_k$ counts
+the sites $n<N$ at which the number of elements of $A$ up to
+$n$ in its own residue class modulo $k$ is not divisible by three.
+Summing gaps separately in each progression shows that the total
+diameter of the rank triples within those residue classes below
+$N$ is at most $kS_k$. In particular if $e^k=o(\sqrt N)$ then
+all but a vanishing fraction of the prefix sites have the indicated
+divisibility. This estimate concerns the cumulative counts, not
+the individual representations of a fixed sum.
+
+The companion program \texttt{verify\_short\_triples.py} checks the
+identities on finite sets and verifies the multiplicity accounting.
+No incompatibility of the resulting arrays with the ceiling has
+been assumed or proved.
+\end{document}

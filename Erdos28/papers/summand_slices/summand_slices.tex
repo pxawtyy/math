@@ -1,0 +1,424 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\av}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Hh}{\mathcal H}
+\title[Matrix slices at summands]{Representation levels at sums of three elements\\ of an asymptotic basis}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+Suppose an asymptotic basis has eventually at most nine ordered
+representations. For a positive fraction of elements $a$ of each
+sufficiently large prefix of the basis, the matrix $r(a+b+c)$ on
+the same prefix requires polynomial rank to separate two from six
+and eight, even allowing a fixed small error. Consequently one can
+prescribe logarithmically many low or high counts with all three
+summands in the basis and one of them fixed throughout. For each such fixed summand
+one can keep the high value constant across every word.
+We use a symmetric tensor estimate: on the part with small Fourier
+coefficients, three families of low rank slice projections have
+negligible mutual inner products. This gives a factor $3/2$ in
+the approximation inequality.
+\end{abstract}
+\maketitle
+
+\section{The result}
+For an asymptotic basis $A\subset\N$ put
+$r(j)=\#\{(x,y)\in A^2:x+y=j\}$.
+Call two low, and six and eight high. All other counts are left
+unspecified, including four. Write
+\[
+ \ell(j,u)=\ind_{\{r(j)=2\}}u+
+                 \ind_{\{r(j)\in\{6,8\}\}}(1-u),\qquad 0\le u\le1.
+\]
+\begin{theorem}\label{main}
+Suppose $r\le9$ eventually. There is $\eta>0$ such that for
+all large $N$, writing $B=A\cap[0,N)$, at least $\eta |B|$
+elements $a\in B$ satisfy the following. Every matrix
+$P\in[0,1]^{B\times B}$ of real rank at most $N^\eta$ obeys
+\[
+ \E_{b,c\in B}\ell(a+b+c,P_{bc})\ge\eta .
+\]
+\end{theorem}
+
+\begin{corollary}\label{words}
+For some $\kappa>0$ and all large $N$, each such $a$ admits
+$k=\lfloor\kappa\log N\rfloor$ distinct $b_1,\ldots,b_k$ in
+$B\setminus\{a\}$ such that for every binary word $w$ there are
+at least $N^{1/4}$ choices of $c\in B\setminus\{a,b_1,\ldots,b_k\}$
+with
+\[
+ r(a+b_i+c)=2\quad(w_i=0),\qquad
+ r(a+b_i+c)=h\quad(w_i=1),
+\]
+where $h\in\{6,8\}$ is fixed before choosing any word. In addition,
+$r(a+b_i)$ can be held constant over the columns and $r(a+c)$
+constant over all the selected rows, at possibly different levels.
+\end{corollary}
+Here $h$ may depend on $a,N$. The same third summand works for
+all the sites of a word.
+The result for matchings in \cite{matching} allows the high
+value to be specified as eight but does not allow the $k$ edges
+to share $a$. The present argument does not exclude a ceiling
+of eight.
+
+\section{A tensor estimate}
+We work along sequences $N\to\infty$. A size $N^{o(1)}$ is
+allowed to depend on the sequence. Norms on finite spaces use
+uniform probability unless stated otherwise. Let $B\subset\N$
+have $|B|\asymp\sqrt N$ and bounded ordered sum counts,
+and embed it in $Z=\mathbb Z/p\mathbb Z$, $p=4N$, with
+$B\subset[0,N)$. Put $\mu=p\ind_B/|B|$ and
+$\rho=\mu*\mu*\mu$, using normalized convolution on $Z$.
+With $\widehat f(\xi)=\E_j f(j)e^{-2\pi i j\xi/p}$,
+\begin{equation}\label{basic}
+ \|\mu*\mu\|_\infty+\|\rho\|_\infty\ll1,\qquad
+ \sum_\xi|\widehat\mu(\xi)|^4\ll1 .
+\end{equation}
+Indeed the first bound follows by counting, the second by Parseval.
+For a function $f$ on $Z$ write $T_f(a,b,c)=f(a+b+c)$ on $B^3$.
+
+\begin{lemma}\label{op}
+Treating $T_f$ as an operator from $L^2(B)$ to $L^2(B^2)$ by
+averaging in the last coordinate, one has
+\[
+ \|T_f\|_{\rm op}\ll
+ \|\widehat f\|_{\ell^\infty}^{1/2}\|f\|_2^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+For $\|u\|_{L^2(B)}=1$ we have
+$\sum|\widehat{\mu u}|^4\ll1$ by Parseval: in each sum fiber
+apply Cauchy--Schwarz with the bounded number of pairs and then
+sum $|u(b)u(c)|^2$. If $\|V\|_{L^2(B^2)}=1$ the density
+$D(j)=p\E_{a,b\in B}V(a,b)\ind_{\{a+b=j\}}$ has bounded
+$L^2$ norm by the same fiber argument. Expand $f$ and use
+H\"older with exponents $4,4,2$ on the Fourier coefficients
+of $f,\mu u,D$. Finally $\sum|\widehat f|^4\le
+\|\widehat f\|_\infty^2\|f\|_2^2$.
+\end{proof}
+
+\begin{lemma}\label{tensor}
+Let $f$ be real and uniformly bounded. Suppose the slices
+$T_f(a,\cdot,\cdot)$ have approximants of rank at most
+$R=N^{o(1)}$ with mean squared error $e_N=O(1)$ over $B^3$.
+There is a Fourier polynomial $L$ on $Z$ with $N^{o(1)}$
+frequencies and $\|L\|_2=O(1)$ such that
+\begin{equation}\label{factor}
+ \E_j\rho(j)|f(j)-L(j)|^2\le\tfrac32 e_N+o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $s\to\infty$ with $s=o(\log N)$, $R\le e^s$.
+Take bands of Fourier magnitudes $(e^{-10u},e^{-u}]$ with
+$u=s,10s,\ldots,10^m s$, where $m\to\infty$ so slowly that
+$10^{m+1}s=o(\log N)$. One band has squared mass $o(1)$.
+For its $u$ write $f=L+g+h$ for the portions above the band,
+in the band and below the band (including its lower endpoint).
+All three are real. We have
+\[
+ |\operatorname{supp}\widehat L|\ll e^{2u},\quad
+ \|g\|_2=o(1),\quad
+ \|\widehat h\|_\infty\le e^{-10u}.
+\]
+Thus $Y=T_h$ has operator norm $O(e^{-5u})$ in every direction,
+and $\|T_g\|_2=o(1)$ by \eqref{basic}. Each slice of $T_L$
+has rank $O(e^{2u})$ by Fourier expansion, also over the reals
+by equality of ranks. Subtracting these slices from the given
+approximants shows that $Y$ has slice approximants of rank
+$O(e^{2u})$ and mean squared error at most $e_N+o(1)$.
+Symmetry gives this in each of the three directions.
+
+In each matrix $Y_a=Y(a,\cdot,\cdot)$ retain just the singular
+values larger than $\theta=e^{-2u}$. Call the resulting tensor
+$Z_1$, and similarly define $Z_2,Z_3$ with the other coordinates
+fixed. Singular values refer to operators with probability
+normalization, so squared Hilbert--Schmidt norm is the average
+entry square. The best rank approximation theorem gives
+\[
+ \|Y-Z_i\|_2^2\le e_N+o(1)+O(e^{2u}\theta^2)=e_N+o(1),\qquad
+ \langle Y,Z_i\rangle=\|Z_i\|_2^2 .
+\]
+We show $\langle Z_1,Z_2\rangle=o(1)$. On the common free
+coordinate $c$ write $P_a,Q_b$ for the respective orthogonal
+projections onto the retained right singular vectors. Thus
+$(Z_1)_{ab}=P_aY_{ab}$ and $(Z_2)_{ab}=Q_bY_{ab}$ as functions
+of $c$. We have
+\[
+ \|\E_a P_a\|_{\rm op}\le\theta^{-2}\|\E_a Y_a^*Y_a\|_{\rm op}
+   \ll\theta^{-2}e^{-10u},\qquad
+ \operatorname{tr}(\E_b Q_b)\le\theta^{-2}\|Y\|_2^2 .
+\]
+The first averaged Gram operator is the Gram operator of the
+flattening in Lemma~\ref{op}. Hence
+\[
+ \E_{a,b}\|P_a Q_b\|_{\rm op}^2
+ \le\operatorname{tr}((\E P_a)(\E Q_b))\ll e^{-2u}.
+\]
+
+To use this estimate we must control the fibers $Y_{ab}$,
+which need not be uniformly bounded. Let $W$ project in $c$
+onto the span on $B$ of the frequencies of $L$.
+The tensor $Y'=(1-W)T_f$ has $\|Y'_{ab}\|_2\le\|f\|_\infty$
+and
+\[
+ \|Y-Y'\|_2\le\|T_g\|_2+\|WY\|_2
+ \le o(1)+\sqrt{\operatorname{rank} W}\,O(e^{-5u})=o(1).
+\]
+In the inner product replace both projected inputs by $Y'$,
+at cost $o(1)$ since projections contract. The new inner product
+is at most $\|f\|_\infty^2\E\|P_a Q_b\|_{\rm op}$ in modulus.
+The same proof applies to either other pair, since a truncated
+singular decomposition can equivalently project on its left
+singular vectors. Expanding $\|Y-Z_1-Z_2-Z_3\|_2^2\ge0$ now gives
+$\sum_i\|Z_i\|_2^2\le\|Y\|_2^2+o(1)$. Therefore
+$2\|Y\|_2^2\le3e_N+o(1)$. Adding back $T_g$ proves \eqref{factor}.
+\end{proof}
+
+\section{From triples to radial sums}
+Call a sequence approximable if it has bounded normalized $L^2$
+norm and admits Fourier approximations to $o(1)$ in this norm
+with $N^{o(1)}$ terms. If $D$ is uniformly bounded with
+$\sum|\widehat D|^{4/3}=O(1)$, multiplication by $D$ preserves
+approximability. Indeed for an approximant $P$ on $d$ frequencies,
+$\|P\|_\infty\le\sqrt d\|P\|_2$. Keeping the $m$ largest coefficients
+of $D$ costs $O(m^{-1/4})$ in $L^2$ by the decreasing bound
+$O(j^{-3/4})$. Take $m=\lceil(d+1)^2\log N\rceil$. First replace
+the input by $P$ using boundedness of $D$, then replace $D$ in
+$DP$ by the truncation. The assertion extends to any fixed continuous
+function of real $D$ by uniform polynomial approximation on a compact
+interval and diagonal selection. It applies to $\rho$ by
+\eqref{basic} and also to bounded functions of uniformly bounded
+cyclic variation by the Fourier bound $O(1/|j|)$ on nonzero least
+absolute representatives. In diagonal selections, approximations
+of accuracy $1/m$ with $N^{o(1)}$ terms for each fixed $m$ suffice:
+beyond increasing thresholds use at most $N^{1/m}$ terms.
+
+Suppose Theorem~\ref{main} fails. By taking $\eta$ tending to
+zero we obtain a sequence with matrices $P_a$ of rank $N^{o(1)}$
+and mean loss $\epsilon_N=o(1)$ over $B^3$, filling exceptional
+matrices with zero. Write
+\[
+ d(u)=\frac{283}{100}(1+u),\qquad
+ D(r)=\frac{10}{3}\sqrt r-\frac{39}{10}.
+\]
+For $r(j)\in\{2,4,6,8\}$ one has
+\begin{equation}\label{scalar}
+ |r(j)-d(u)|^2\le D(r(j))+64\ell(j,u).
+\end{equation}
+It suffices to check the endpoints by convexity. At four either
+prediction is allowed. The verifier checks the eight inequalities
+by rational squaring.
+
+Choose $K\to\infty$ slowly with $K^{12}=o(N)$,
+$K^3\epsilon_N=o(1)$ and $\log K=o(\log N)$. For
+$K/N\le t\le2K^2/N$ set $u_t=t\sum_{j\ge0}r(j)e^{-tj}$.
+We claim the following uniformly on this range. For some
+$p=N^{1+o(1)}$, $p\le4N$, the sequence
+\[
+ v_t(j)=\sqrt t\,r(j)e^{-tj/2},\qquad j\ge0,
+\]
+admits an approximation by
+$p^{-1/2}\sum_{\xi\in S}d_\xi e^{2\pi i j\xi/p}$ on $0\le j<p$,
+extended by zero afterwards, where
+\begin{equation}\label{approx}
+ |S|=N^{o(1)},\quad \sum|d_\xi|^2=O_A(1),\qquad
+ \text{sum of squared errors}\ \le 5\sqrt{u_t}-117/20+o(1).
+\end{equation}
+
+Fix $0<\delta<1<L$ and take $M=\lfloor L/t\rfloor$,
+$p=4M$. Use the preceding lemmas with $M$ in place of $N$,
+$B'=A\cap[0,M)$ and the matrices restricted to $B'$.
+Then $M<N$ eventually, $\log M\sim\log N$,
+$|B'|\asymp_A\sqrt M$ by coverage and bounded counts, and the
+loss on these triples is $O_A((N/M)^{3/2}\epsilon_N)=o(1)$.
+For $\delta/t\le j<M$ the density $\rho$ for $B'$ satisfies
+\[
+ \rho(j)=\frac p{|B'|^3}\sum_{\substack{a\in B'\\a\le j}}r(j-a)
+ \gg_{A,\delta,L}1
+\]
+by counting $a\le j/2$ and using coverage. Put
+\[
+ Q(j)=\ind_{[\delta/t,M)}(j)\frac{\sqrt{pt}\,e^{-tj/2}}{\sqrt{\rho(j)}},
+ \qquad f(j)=Q(j)r(j),
+\]
+with zero values off the interval. These are uniformly bounded
+for fixed $\delta,L$. The numerator has bounded variation, and
+the reciprocal square root can be extended from the relevant
+range to a bounded continuous function on the full range of
+$\rho$. Thus $Q$ is approximable.
+
+In each slice use $d(P_{a,bc})$ times a real Fourier approximant
+to $Q(a+b+c)$. The ranks are $M^{o(1)}$ by expansion into outer
+products. The substitution costs $o(1)$ in tensor $L^2$ by
+\eqref{basic}. By \eqref{scalar} the mean squared error is at most
+\[
+ t\sum_{\delta/t\le j<M}e^{-tj}D(r(j))+o(1)
+ \le \frac{10}{3}\sqrt{u_t}-\frac{39}{10}+o(1).
+\]
+Indeed the finitely many exceptions and doubled elements cost
+$o(1)$ since $|A\cap[0,x]|\ll_A\sqrt{1+x}$. The loss term costs
+$o(1)$ by boundedness of $Q$. Extending the sum adds nonnegative
+terms apart from negligible exceptions, and Cauchy--Schwarz
+applies since $t\sum e^{-tj}=1+o(1)$.
+
+Apply Lemma~\ref{tensor}. Multiplying its approximant by
+$\sqrt\rho$ gives an approximable sequence with ordinary normalized
+squared error at most $5\sqrt{u_t}-117/20+o(1)$ relative to
+$\sqrt\rho f$. After division by $\sqrt p$ the target is precisely
+the truncated $v_t$ in counting measure. The omitted parts have
+squared norm $O_A(\delta+e^{-L})+o(1)$ by bounded counts. The
+triangle inequality and diagonal selection as $\delta\downarrow0$,
+$L\to\infty$ prove \eqref{approx}. The coefficient bound follows
+from Parseval and the uniform bound on $\|v_t\|_2$. All steps
+hold along every choice of $t$ in the range, so the assertion
+is uniform: otherwise take a sequence of offending choices for
+a fixed accuracy and a fixed positive support exponent.
+
+\section{Contradiction on the circle}
+Set $T_0=\lfloor N/K\rfloor$, $H_0=\lfloor T_0/K\rfloor$,
+$J=\log(T_0/H_0)$ and use normalized logarithmic averaging $\E$
+over $I=[e^{\sqrt J}/T_0,e^{-\sqrt J}/H_0]$. Put
+$F(z)=\sum_{a\in A}z^a$ and $z=e^{-t/2}e^{2\pi i x}$.
+Take a subsequence with $\E\sqrt{u_t}\to v$.
+Use a mesh in $\log t$ on this interval of spacing at most
+$1/K$ and size $O(1+KJ)$. Around each frequency $-\xi/p$ from
+\eqref{approx} at each mesh point put an arc of radius $N^{-1/3}$.
+Let $\Hh$ be their union. Its $K^3/T_0$ neighborhood has
+measure $o(1)$ by the support and mesh bounds.
+
+At a mesh point the Fourier series of $v_t$ is $\sqrt t F(z)^2$.
+The polynomial of the approximating coefficients is uniformly
+$o(1)$ off $\Hh$: the geometric sums are $O(N^{1/3})$ and the
+absolute multipliers sum to $O_A(\sqrt{|S|/p})$. Hence
+\[
+ \int_{\Hh^c} t|F(z)|^4\,dx\le5\sqrt{u_t}-117/20+o(1)
+\]
+by Parseval. This extends to all $t\in I$ since the $\log t$
+derivative of $v_t$ has bounded $\ell^2$ norm by boundedness of
+$r$ and $u_t$ has bounded logarithmic derivative.
+We recall the energy step from \cite{prediction}, which needs
+only the vanishing measure of the stated neighborhood.
+
+Convolve the indicator of the complement of this neighborhood
+with the Fej\'er kernel of order $D_0=\lfloor T_0/K^2\rfloor$. The result $w$ lies in
+$[0,1]$, tends to one in $L^2$, and is $O(1/K)$ on $\mathcal H$
+by the kernel tail integral. Let $P$ have boundary values
+$e^{2\pi iD_0x}w(x)$. It is a polynomial of degree at most $2D_0$
+bounded by one on the disk. Bernstein's inequality gives
+$\big||P(z)|-w(x)\big|\ll tD_0=o(1)$ on $I$.
+
+\subsection*{Energy away from the prediction}
+Put $G_t=\sqrt t |F(z)|^2$. We claim that with $c=1093697618/10^9$,
+\begin{equation}\label{cold}
+ \liminf\E\int_{\mathcal H^c}G_t^2\,dx\ge c v^2 .
+\end{equation}
+Use $Q(z)=P(z)z^{H_0}\sum_{a\in A,\ a\le T_0}z^a=\sum g_i z^i$.
+On $I$ the discarded tail of $F$ has normalized fourth power
+$O_A(e^{-tT_0})$ by squaring and using the bounded counts,
+and $tH_0=o(1)$. Hence
+\[
+ \E\sqrt t\int|Q(z)|^2dx=v+o(1),\qquad
+ \E t\int|Q(z)|^4dx\le\E\int_{\mathcal H^c}G_t^2dx+o(1).
+\]
+The first relation uses Cauchy--Schwarz with $1-w^2$.
+For all $t>0$, $t\int|Q|^4\ll_A
+e^{-2tH_0}\min(t(T_0+1),1+t)$ by the disk bound for $P$.
+The integral of this bound against $dt/t$ outside $I$ is
+$O_A(1+\sqrt J)$. Integration over all $t>0$ consequently gives
+\[
+ J^{-1}\sum_n |(g*g)_n|^2/n
+ \le \E\int_{\mathcal H^c}G_t^2dx+o(1).
+\]
+Also $\sum_i |g_i|^2/\sqrt i\ge (v-o(1))J/\sqrt\pi$ by
+integrating the first relation over $I$ and extending by positivity.
+
+For completeness the zero-difference step of the kernel
+identity in \cite{angular} bounds the energy sum before division
+by $J$ below by
+\[
+ \iint k(x-y)\,d\xi(x)d\xi(y),\qquad
+ \xi=\sum_i |g_i|^2 i^{-1/2}\delta_{\log i}.
+\]
+Here $k$ is the continuous positive semidefinite kernel of that
+paper, with exponential decay and integral $\pi c_0>\pi c$.
+The measure $\xi$ has bounded mass on unit intervals uniformly:
+use $\int|Q|^2\le\int|F|^2=O_A(\sqrt X)$ at $t=1/X$ for
+$X\ge1$, where for the truncated sum the same inequality follows
+by coefficient positivity and Parseval. Its support is in
+$[\log H_0,\log(2T_0)]$. The kernel inner product with Lebesgue
+measure on this interval is $\pi c_0\xi(\mathbb R)+O_A(1)$
+and the latter measure has energy $\pi c_0J+O(1)$, by exponential
+decay. Kernel Cauchy--Schwarz proves \eqref{cold}.
+
+
+Combining the bounds yields $c v^2\le5v-117/20$.
+This is impossible since $4c(117/20)>25$, proving
+Theorem~\ref{main}.
+
+\section{Prescribing words}
+Fix a good $a$ and partition the row indices $c$ according
+to $r(a+c)$ and the column indices $b$ according to $r(a+b)$.
+There are at most $J=1+\sup r$ classes on each side. For each
+$h=6,8$ consider the prediction problem with low symbol two
+and high symbol $h$, leaving all other entries blank.
+Put $\epsilon=\min(\eta/8,1/10)$ and $R=\lfloor N^{\eta/4}\rfloor$.
+There is a single $h$ and a rectangle of two classes on which
+every rank at most $R$ predictor has total loss at least
+$\epsilon |B|^2/J^2$ for this problem. Otherwise assemble
+one predictor $P_h$ for each $h$ by padding the rectangular
+predictors with zeros and summing, at rank cost at most $J^2R$.
+The entrywise combination
+\[
+ P=P_6+P_8-P_6\circ P_8
+\]
+lies in $[0,1]$ and has rank at most $2J^2R+J^4R^2\le N^\eta$
+for large $N$, by multiplying outer products. Its loss at two
+is at most the sum of the losses, and its loss at $h$ is at
+most the corresponding loss of $P_h$. This contradicts
+Theorem~\ref{main}.
+
+Both sides of the resulting rectangle have at least
+$\epsilon'|B|$ indices where $\epsilon'=\epsilon/J^2$.
+Set $m=\lceil8k/\epsilon'\rceil$ and
+$\theta=\epsilon'/(8\cdot3^{m+1})$. Section 4 of
+\cite{prediction} shows that if fewer than
+$\epsilon'/(4\binom{m+1}k)$ of all $k$-sets of columns admit
+every word at frequency at least $\theta$, a predictor exists
+with at most $3^m$ different rows and average loss less than
+$\epsilon'$. That finite argument uses only the bit and blank
+matrix. It orients edges between frequent words differing in
+a single bit and tests one uniformly deleted column.
+Choose $\kappa$ so small that $3^m\le\min(R,N^{1/8})$ and
+$\binom{m+1}k\le N^{1/8}$ for large $N$. Such a predictor is
+impossible. Only a fraction at most $k/(\epsilon'|B|)$ of the
+subsets contain $a$, so we can avoid it.
+Removing the $k+1$ forbidden rows leaves at least
+$\theta\epsilon'|B|-k-1\ge N^{1/4}$ occurrences.
+This proves Corollary~\ref{words}.
+
+\begin{thebibliography}{3}
+\raggedright
+\bibitem{angular} \emph{An angular variance bound from all fixed
+differences in the additive basis problem}, companion manuscript,
+\texttt{angular\_variance.tex}.
+\bibitem{prediction} \emph{Prediction of representation levels and
+logarithmically many prescribed offsets}, companion manuscript,
+\texttt{translate\_prediction.tex}.
+\bibitem{matching} \emph{Representation patterns with translations
+taken from the basis}, companion manuscript,
+\texttt{basis\_translations.tex}.
+\end{thebibliography}
+\end{document}

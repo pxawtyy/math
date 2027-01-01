@@ -1,0 +1,268 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\title[Bias or ternary exceptions]{A residue bias modulo eighty-one\\ or a fifth-power bound for ternary exceptions}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+Suppose an asymptotic basis has at most eight ordered representations
+eventually. Either a sum of five dilates of the exceptional set
+modulo three has positive lower density, or there is nonvanishing
+Fourier mass on arcs of width proportional to the inverse scale
+at nontrivial eighty-first roots of unity. In particular ordinary
+relative equidistribution of the summands modulo eighty-one implies
+at least order $N^{1/5}$ exceptions below $N$. Equidistribution
+modulo twenty-seven or nine gives exponents $1/6$ or $1/7$,
+respectively. No regular variation
+of the counting function and no estimate for averages in short
+progressions are required.
+\end{abstract}
+\maketitle
+\section{Result}
+Let $A\subset\N$ be an asymptotic basis of order two,
+$r(n)=\#\{(a,b)\in A^2:a+b=n\}$ and $A(X)=|A\cap[0,X]|$.
+Throughout suppose $r\le8$ eventually. Put
+\[
+ E=\{n:r(n)\not\equiv2\bmod3\},\quad Z=E\cup\{0\},
+ \qquad W=Z+Z+3\cdot Z+9\cdot Z+27\cdot Z ,
+\]
+where $m\cdot Z$ denotes dilation. Write $D=81$, $L=10^8$,
+$F(z)=\sum_{a\in A}z^a$, $\ee(x)=e^{2\pi i x}$ and
+\[
+ f_t(x)=t^{1/4}F(e^{-t/2}\ee(x)),\quad
+ Y(t)=\sum_{h=1}^{80}\int_{|x|\le Lt}|f_t(h/D+x)|^4\,dx.
+\]
+Integrals in the angle variable are on the circle with Haar
+probability measure.
+\begin{theorem}\label{main}
+Suppose $w_N=|W\cap[0,N)|=o(N)$ along a sequence.
+On this sequence set
+\[
+ a=(N^2(1+w_N))^{-1/3},\qquad b=(N(1+w_N)^2)^{-1/3}.
+\]
+Then
+\[
+ \liminf\frac{1}{\log(b/a)}\int_a^b Y(t)\frac{dt}{t}
+ \ge1/500.
+\]
+\end{theorem}
+\begin{corollary}
+If for $0\le h<81$ we have
+\begin{equation}\label{equ}
+ \#\{a'\in A:a'\le X,\ a'\equiv h\bmod81\}
+             =A(X)/81+o(\sqrt X),
+\end{equation}
+then $W$ has positive lower density. In particular
+$|E\cap[0,N)|\gg_A N^{1/5}$.
+\end{corollary}
+\begin{proof}
+By character orthogonality the nontrivial exponential sums up to
+$X$ are $o(\sqrt X)$. Partial summation against
+$e^{-tu/2}\ee(xu)$ gives
+$F(e^{-t/2}\ee(h/D+x))=o(t^{-1/2})$ uniformly on
+$|x|\le Lt$ for every nonzero $h\bmod D$.
+Indeed the derivative of the weight is $O_L(te^{-tu/2})$.
+Thus $Y(t)\to0$. Theorem~\ref{main} forces the density conclusion,
+and a sum below $N$ can use only entries below $N$.
+\end{proof}
+Condition \eqref{equ} is relative equidistribution because
+$A(X)\asymp_A\sqrt X$ by the basis and the ceiling. The unconditional
+five-dilate assertion is not proved. Compare the eight-dilate
+result of \cite{seven}.
+
+\section{One test on each block}
+Write $\E$ for normalized $dt/t$ integration on $[a,b]$.
+We have $aN\to\infty$, $b(1+w_N)\to0$, $b/a\to\infty$.
+Pass to subsequences for the finitely many bounded averages
+used below. Replacing $t$ by $Dt$ in the average of a bounded
+function costs $o(1)$. Put $u_t=tF(e^{-t})^2$, $U=\lim\E u_t$.
+Only doubled elements allow odd counts, so they have negligible
+Abel weight. Consequently
+\begin{equation}\label{budget}
+ 2\le U\le8,\qquad
+ \int |f_t|^4=t\sum_n r(n)^2e^{-tn}\le10u_t-16+o(1)
+\end{equation}
+by $(r-2)(r-8)\le0$ outside the exceptional sites.
+
+Let $q(n)$ count ordered solutions $a'+Db'=n$ in $A$.
+Split $[0,N)$ into blocks of length $D$ starting at zero.
+Call a complete block clean if it misses $W$. On every run of
+successive clean blocks we can choose one periodic function $c$
+of period $D$ with values $0,1,2$, with exactly eight ones and
+eight twos per period, such that $q(n)\ge c(n)$ on the run.
+
+Here are details of the digit argument. Over $\mathbb F_3$ write
+$J=(1-z)^{-1}$, $P=F^2-2J$. Then
+$F(z)F(z^D)=(2J+P)^{41}$. The digits of $41$ from low to high
+are $2,1,1,1$, so for each surviving power $P^j$ with $j>0$
+its support is contained in $W$, by Frobenius and the binomial
+digit rule. On a clean run the pure $P^{41}$ vanishes, and all
+shifted terms from $J^{41-j}P^j$ use only shifts preceding the run.
+Vandermonde's identity therefore writes $q(n)$ modulo three as
+a binomial polynomial in $n$ with top term $2^{41}\binom n{40}$.
+All lower terms have index below $40$. For $k<81$ the value of
+$\binom nk$ modulo three depends only on the four lowest ternary
+digits, by expanding $(1+x)^n$ in characteristic three.
+
+The digits of $40$ are all one. In the coefficient of the product
+of the upper three digits, the dependence on the lowest digit
+is affine with nonzero slope. Keep the two choices making this
+coefficient nonzero. After fixing each such choice repeat for
+the next digit, then for the third. At every step a larger exponent
+of the next digit with all higher digits one would exceed the
+previous top index after dropping the fixed digits. On each of
+the eight surviving prefixes the top digit gives all three values.
+Set $c$ equal to the least residues there and zero elsewhere.
+Extend over dirty blocks, the remainder and all later indices
+using any one such periodic template. The template changes
+$O(1+w_N)$ times.
+
+Put $v=c-24/81$ on each template and
+\[
+ C_t(x)=\sqrt t\sum_{n\ge0}v(n)e^{-tn/2}\ee(nx),\qquad
+ P_t(x)=f_t(x)f_{Dt}(Dx).
+\]
+On each complete block $\sum c=\!24$, $\sum c^2=40$. Thus
+$\|C_t\|_2^2\to296/729$. We claim
+\begin{equation}\label{lower}
+ \liminf\E\langle P_t,C_t\rangle\ge(40-8U/3)/27.
+\end{equation}
+Indeed $\langle P_t,C_t\rangle=3t\sum_n q(n)v(n)e^{-tn}$.
+The nonnegative $qc$ is at least $c^2$ on clean blocks, which
+carry geometric mass $1-o(1)$ uniformly. The mean of
+$t\sum_n q(n)e^{-tn}=\sqrt{u_tu_{Dt}}/9$ is at most $U/9+o(1)$
+by Cauchy--Schwarz. This proves \eqref{lower}.
+
+\section{Removing the arc at zero}
+Choose $\delta=\delta_N\downarrow0$ so slowly that
+$b(1+w_N)=o(\delta^2)$.
+The squared mass of $C_t$ outside the arcs of radius $\delta/D$
+about the $80$ nonzero centers $h/D$ is $o(1)$.
+In fact the mean-zero templates have discrete Fourier expansions
+using only those centers. Each coefficient sequence is bounded
+with $O(1+w_N)$ changes. For its packet translated to zero,
+multiplication by $1-\ee(x)$ gives squared norm
+$O_D(t(1+w_N)+t^2)$ by differencing. This proves the assertion.
+The fourth norms in \eqref{budget} also give $\|P_t\|_2=O_A(1)$,
+so the remaining part of the circle can be omitted in \eqref{lower}.
+
+Write $B$ for the limit of $\E\int_{|x|<\delta}|f_t(x)|^4$
+and $X$ for the limit on the union of the $80$ arcs of radius
+$\delta/D$ just described. Then
+\begin{equation}\label{upper}
+ B+X\le9U-16 .
+\end{equation}
+Indeed $\int|f_t|^2=\sqrt{u_t}$, and removing the stated arcs
+changes this by $o(1)$ by the fourth bound. Cauchy--Schwarz
+on the complement gives a fourth moment at least $u_t-o(1)$.
+
+Let $B_0$ be the limit of $\E\int_{|x|\le Lt}|f_t|^4$.
+Then
+\begin{equation}\label{packet}
+ U^2-1/50\le B_0\le B .
+\end{equation}
+To see this, the geometric packet $K_t(x)=\sqrt t/(1-e^{-t/2}\ee(x))$
+has squared norm $1+o(1)$, with squared norm outside $|x|\le Lt$
+at most $1/L$ for small $t$ by $|\sin\pi x|\ge2|x|$.
+The full inner product with $f_t^2$ equals $u_t$. The omitted
+part costs at most $(8+o(1))/\sqrt L$ by \eqref{budget}.
+Projection and averaging give \eqref{packet}.
+
+On the $80$ arcs split at distance $Lt$ from their centers.
+For the second factor $f_{Dt}(Dx)$ of $P_t$, the limiting averaged
+fourth masses on the inner and outer parts are respectively
+$80 B_0/81$ and $80(B-B_0)/81$, by substitution and translation
+of the scale interval. For the first factor the limits are
+$Y=\lim\E Y(t)$ and at most $X$, respectively. Applying
+Cauchy--Schwarz on each part, then \eqref{upper} and \eqref{packet},
+gives
+\[
+ \limsup\E\int_{\rm arcs}|P_t|^2
+ \le8\sqrt Y+\sqrt{X(B-B_0)}
+ \le8\sqrt Y+(9U-16-U^2+1/50)/2 .
+\]
+Now Cauchy--Schwarz in \eqref{lower} on these arcs yields
+\[
+ \frac{(40-8U/3)^2}{296}
+ \le 8\sqrt Y+\frac{9U-16-U^2+1/50}{2}.
+\]
+The left side minus $(9U-16-U^2)/2$ is greater than $2/5$
+for every real $U$, by completing the square as checked in
+\texttt{verify\_residue\_bias.py}. This implies the claimed
+lower bound and completes the proof.
+
+\section{Shorter residue moduli}
+For $k\ge1$ put $D_k=3^k$ and
+\[
+ W_k=\left\{z_*+\sum_{j=0}^{k-1}3^jz_j:
+                  z_*,z_0,\ldots,z_{k-1}\in Z\right\}.
+\]
+For a modulus $m$ let $Y_m(t)$ denote the sum defining $Y(t)$
+with centers $h/m$, $1\le h<m$, retaining the same $L$.
+\begin{theorem}\label{small}
+For $(k,m)=(5,27)$ or $(6,9)$ suppose $w_N=|W_k\cap[0,N)|=o(N)$
+on a sequence. With $a,b$ as in Theorem~\ref{main} for this $w_N$,
+\[
+ \liminf\E Y_m(t)\ge 1/40000.
+\]
+In particular relative equidistribution modulo $27$ gives
+$|E\cap[0,N)|\gg_A N^{1/6}$, and relative equidistribution
+modulo $9$ alone gives $|E\cap[0,N)|\gg_A N^{1/7}$.
+\end{theorem}
+\begin{proof}
+In this proof set $D=D_k$ and $m=3^i$. The same Frobenius
+argument gives top binomial index $(D-1)/2$, because $(D+1)/2$
+has a lowest two and all higher digits one. Thus the clean
+blocks of length $D$ have $2^{k-1}$ terminal triples as before.
+All of them are inside the retained set $S_i$ of $2^i$ classes
+modulo $m$. The least residues on the triples alone have sum
+$3\cdot2^{k-1}$ per block. Use the test
+\[
+ v=\ind_{S_i}-p,\qquad p=(2/3)^i,\qquad
+ M=3\cdot2^{k-1}/\sqrt D .
+\]
+Extend with a fixed template on unused blocks as before.
+Now $\|C_t\|_2^2\to p(1-p)$, and the same counting argument gives
+\[
+ \liminf\E\langle P_t,C_t\rangle\ge D^{-1/4}(M-pU).
+\]
+Indeed $P_t=f_t(x)f_{Dt}(Dx)$ has coefficients
+$D^{1/4}\sqrt t\,q(n)e^{-tn/2}$ for the mixed count with
+dilation $D$. Both cases have $M/p\ge8$, so the right side
+is nonnegative.
+
+The test is concentrated on only $m-1$ arcs of radius $\delta/D$
+about the nonzero centers $h/m$. Since $m\mid D$, each maps
+to the zero arc by multiplication by $D$. Define $X$ on these
+arcs, and $B,B_0$ at zero as before. The bounds
+\eqref{upper} and \eqref{packet} are unchanged. The fourth
+masses of the second factor on the inner and outer parts are now
+$(m-1)B_0/D$ and $(m-1)(B-B_0)/D$. Setting $Y_*=\lim\E Y_m(t)$
+on a subsequence, the resulting Cauchy--Schwarz inequality is
+\[
+ \frac{(M-pU)^2}{p(1-p)\sqrt{m-1}}
+ \le 8\sqrt{Y_*}+(9U-16-U^2+1/50)/2 .
+\]
+The left side is bounded below for $2\le U\le8$ by
+$(2/25)(103/10-U)^2$ when $k=5$, and by $(7/25)(8-U)^2$
+when $k=6$. Both quadratics exceed $(9U-16-U^2)/2$ by more
+than $1/20$ by completing squares. Hence
+$8\sqrt{Y_*}>1/20-1/100=1/25$. This proves the theorem,
+with the counting consequences by partial summation as before.
+\end{proof}
+
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{seven} \emph{Seven ternary layers and the distribution
+of exceptions modulo three}, companion manuscript, Section 2.
+\end{thebibliography}
+\end{document}

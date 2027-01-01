@@ -1,0 +1,190 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\title[Midpoints and separated distances]{Midpoints and separated distance intervals\\ in the representation function of a basis}
+\date{31 December 2026}
+\begin{document}
+\begin{abstract}
+We give a finite estimate for repetitions of an endpoint distance
+in an arithmetic progression of sums. For an eventual ceiling of
+eight ordered representations it yields a lower bound $225/416$
+in the quadratic and cubic dependence test, improving $16/37$.
+At order four the loss relative to independence is at least $5/32$
+in the limit, uniformly over individual progressions. A deficit
+persists between four separated intervals of distances with
+positive marginal masses. There is no bound on the common
+difference in the finite result.
+\end{abstract}
+\maketitle
+\section{An injection at the midpoint}
+For $A\subset\N$ let $r$ and $Y$ denote the ordered and unordered
+representation counts by $A+A$, both including the diagonal.
+Let $\mathcal P=(n_0+dj)_{0\le j<H}$ with $d,H$ positive integers.
+For a uniformly drawn index $j$ let $I_b$ indicate that the sum
+has an unordered representation of distance $b$, the larger
+endpoint minus the smaller. Write $w_b=\E I_b$, $S_a=\sum_b w_b^a$
+and $\lambda=\E Y$. Each sum and distance specify at most one pair.
+\begin{theorem}\label{mid}
+For every set and progression,
+\[
+ H S_2\le 4\E Y^2+2\lambda .
+\]
+If $1\le Y\le4$ throughout the progression then
+\[
+ H S_2\le22\lambda-16\le(121/16)\lambda^2 .
+\]
+\end{theorem}
+\begin{proof}
+Split the occurrences of each distance by the parity of the
+index $j$, giving counts $c_{b,0},c_{b,1}$. Two distinct
+occurrences of positive distance in the same part are pairs $(x,y),(x+h,y+h)$
+where $x\le y$ and $h>0$. The sum $x+y+h$ lies at their
+midpoint in $\mathcal P$. It has two different unordered
+representations $\{x,y+h\},\{x+h,y\}$, using braces for pairs
+with possible repetition. The outer endpoints identify $x,y+h$.
+There are at most two ways to choose $x+h$ from the inner pair,
+after which the original occurrences are determined. For distance zero the
+two midpoint representations coincide. Each unordered pair at
+the midpoint accounts for at most one such collision, obtained
+by doubling its two endpoints. Thus
+\[
+ \sum_{b,i}\binom{c_{b,i}}2\le
+ \sum_{n\in\mathcal P}\left(2\binom{Y(n)}2+Y(n)\right) .
+\]
+Use $(Hw_b)^2\le2(c_{b,0}^2+c_{b,1}^2)$ and sum.
+For the last statement use $Y^2\le5Y-4$ and
+$(11\lambda-16)^2\ge0$.
+\end{proof}
+
+\section{Factorial moments}
+Let $Y^*$ be the sum of independent indicators with probabilities
+$w_b$. Write $(x)_i=x(x-1)\cdots(x-i+1)$ and
+$D_i=\E(Y)_i-\E(Y^*)_i$. Assume $1\le Y\le4$ throughout.
+Put $h=\lambda-2$ and $p_j=\Pr(Y=j)$. Then
+\begin{align*}
+ D_2-S_2&=-h^2-2p_2-2p_3,\\
+ D_3-3\lambda S_2+2S_3&=-4h-6h^2-h^3-8p_2-10p_3 .
+\end{align*}
+For $h<0$ subtract five times the first identity from the second.
+The right hand side is $|h|(4+h+h^2)+2p_2\ge(15/4)|h|$.
+For $h\ge0$ use the negative of the second identity alone.
+Consequently
+\begin{equation}\label{local}
+ \frac{15}4 |h|\le\sqrt{26}\sqrt{D_2^2+D_3^2}+12 S_2.
+\end{equation}
+The coefficient $225/416$ obtained by squaring after ignoring
+the error is sharp for this scalar comparison to Poisson moments.
+Indeed the law on $1,2,3,4$ with probabilities
+$(339,0,23,54)/416$ has $\lambda=3/2$ and factorial discrepancies
+from Poisson of $-75/208,15/208$. This is a law on counts only.
+
+\begin{theorem}\label{prog}
+Suppose $A$ is an asymptotic basis with $r\le8$ eventually.
+Let $H\to\infty$, $d\ge1$, $dH\log T=o(\sqrt T)$ and at $n$
+use the sums $n-2dj$, $0\le j<H$. Set the discrepancies to
+zero on incomplete initial windows. Then
+\[
+ \liminf_{T\to\infty}\frac H T
+ \sum_{n\ge0}e^{-n/T}(D_2(n)^2+D_3(n)^2)\ge225/416 .
+\]
+\end{theorem}
+\begin{proof}
+Discard also windows meeting a finite initial exceptional set.
+Use zero values on discarded windows and the notation
+\[\langle f\rangle=T^{-1}\sum_{n\ge0}e^{-n/T} f(n).\]
+Theorem~\ref{mid} gives
+\[
+ H\langle S_2^2\rangle=o(1).
+\]
+When the scaled discrepancy stays bounded, \eqref{local} therefore
+implies $\langle h^2\rangle=O(1/H)$.
+
+We recall the moving mean argument of \cite{progression}.
+Put $q=e^{-1/(2T)}$, $F(z)=\sum_{a\in A}z^a$,
+$W(z)=H^{-1}\sum_{0\le j<H}z^{2dj}$ and
+$L(z)=(F(z)^2+F(z^2))/2-2/(1-z)$. The coefficients of $LW$
+on retained windows equal $h(n)$. The omitted coefficients are
+bounded, numbering $O_A(dH+1)$. Since $W(q^2)\to1$,
+Cauchy--Schwarz at $q^2$ gives $L(q^2)=o(T)$, so
+$F(q^2)^2=(4+o(1))T$ by $F(q^4)=O_A(\sqrt T)$.
+
+On $z=q e^{2\pi\mathrm i x}$ use probability measure. We have
+$\|W\|_2^2\sim1/H$ and $\|W\|_\infty\le1$.
+Nonnegative Fourier coefficients of $|F|^2$ and $|W|^2$ give
+$\int |F|^2|W|^2\ge F(q^2)\|W\|_2^2$. The integral of
+$|1-z|^{-1}$ is $O(\log T)$, and
+$\int |F(z^2)||W|^2\le F(q^4)^{1/2}\|W\|_2$.
+Both are $o(\sqrt T/H)$. Therefore
+\[
+ 2\|LW\|_2\|W\|_2\ge2\int |L||W|^2
+ \ge (1-o(1))F(q^2)\|W\|_2^2 .
+\]
+Parseval gives $H\langle h^2\rangle\ge1-o(1)$ since
+$dH=o(T/H)$. Now apply the weighted triangle inequality to
+\eqref{local} and square. The nonnegative discarded terms can
+only increase the original average.
+\end{proof}
+
+\section{Fourth order on every progression}
+Assume again $1\le Y\le4$ on $\mathcal P$. Then
+\[
+ \E(Y)_4=24p_4\le8(\lambda-1)\le(27/32)\lambda^4.
+\]
+The last inequality follows by factoring
+$27x^4-256(x-1)=(3x-4)^2(3x^2+8x+16)$.
+Equality holds in both comparisons for the abstract law
+$p_1=8/9,\ p_4=1/9$. By a union bound for repeats among four
+independent draws of distances from $w_b/\lambda$,
+\[
+ \E(Y^*)_4\ge\lambda^4(1-6S_2/\lambda^2).
+\]
+Hence $\E(Y)_4/\E(Y^*)_4\le27/32+O(1/H)$ uniformly as $H\to\infty$.
+
+\begin{theorem}\label{bins}
+If $H\ge10^{12}$, there are four finite intervals of integer
+distances $B_1<B_2<B_3<B_4$ with successive separations
+at least $H/130000$. For $Z_i=\sum_{b\in B_i}I_b$ one has
+\[
+ \E Z_i\ge (39/5000)\lambda,\qquad
+ \E(Z_1Z_2Z_3Z_4)\le (49/50)\prod_{i=1}^4\E Z_i .
+\]
+\end{theorem}
+\begin{proof}
+Let $\nu_b=w_b/\lambda$. Its largest atom is at most
+$11/(4\sqrt H)$ by Theorem~\ref{mid}. Divide its finite range
+into $128$ consecutive intervals by cutting just after each
+cumulative mass first reaching $i/128$, $1\le i<128$.
+Each interval has mass at least
+$\alpha=1/128-11/(4\cdot10^6)>39/5000$.
+By Cauchy--Schwarz it contains at least
+$16\alpha^2 H/121>H/130000$ different distances with positive mass.
+Choose four nonadjacent intervals. There are $\binom{125}4$
+such choices, by subtracting $0,1,2,3$ from the increasing
+indices. The sum of the corresponding actual products in
+expectation is at most $\E(Y)_4/24$ by counting distinct
+distances. If all exceeded $49/50$ times their independent
+products, this sum would exceed
+$(49/50)\binom{125}4\alpha^4\lambda^4>(27/32)\lambda^4/24$,
+a contradiction. An unused interval separates consecutive choices.
+\end{proof}
+This conclusion concerns intervals selected from the marginals.
+No independence is asserted for the actual indicator process.
+The verification script is
+\texttt{verify\_midpoint\_distances.py}.
+
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{progression} \emph{Dependence between representations
+along progressions at the ordered ceiling eight}, companion
+manuscript, \texttt{progression\_dependence.tex}.
+\end{thebibliography}
+\end{document}

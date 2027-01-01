@@ -1,0 +1,309 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{ink}{RGB}{17,71,90}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\E}{\mathcal E}
+\title[Short differences and rank]{Short differences and the rank of the unique-sum matrix\\ in additive bases}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+We give a finite lower bound on the squared distance of the unique-sum
+matrix from matrices of rank at most $k$. Each positive difference
+selects an identity submatrix. The number of times an off-diagonal
+entry can be used is controlled by its representation count.
+For an asymptotic basis with eventually at most nine ordered
+representations, this yields a dichotomy between arbitrarily large
+induced matchings at a common difference and a deficit of unique sums
+near the diagonal. In particular, no finite collection of classes
+with stable relative frequencies can predict uniqueness, even if the
+second summand is known exactly. This excludes the balanced four-class
+model at simultaneous scales.
+\end{abstract}
+\maketitle
+\section{A finite rank inequality}
+Let $A\subset\N$, let $r(n)$ count ordered representations of $n$
+by $A+A$, and let $B$ be any finite subset of $A$.
+Define
+\[
+ U_{ab}=\ind_{\{r(a+b)=2\}}\quad(a,b\in B),\qquad
+ m_h=\#\{a\in B:a+h\in B,\ U_{a,a+h}=1\}\quad(h>0).
+\]
+Write $\E_k(U)=\inf_{\operatorname{rank} L\le k}\|U-L\|_F^2$
+over real matrices. This is the sum of the squared singular values
+after the first $k$. Write $x_+=\max(x,0)$.
+\begin{theorem}\label{finite}
+For $k\ge0$ and any set $D$ of positive integer differences,
+\begin{equation}\label{eq:finite}
+ \boxed{\displaystyle
+ \sum_{h\in D}(m_h-k)_+\le
+ 6\E_k(U)+\sum_{\substack{n\in B+B\\r(n)>8}}r(n)^2 .}
+\end{equation}
+No basis assumption is needed.
+\end{theorem}
+\begin{proof}
+List the pairs at difference $h$ as $(x_i,y_i)$, $y_i=x_i+h$.
+The submatrix with these rows and columns is the identity, since
+\[
+ x_i+y_j=x_j+y_i\qquad (i\ne j)
+\]
+gives two different unordered pairs. In particular $r(x_i+y_j)\ge3$,
+including the case of a repeated term. Each diagonal entry used in
+these matrices occurs once. For an off-diagonal entry $(a,b)$,
+the alternative ordered pair $(b-h,a+h)$ represents $a+b$ and
+determines $h$. If $a\ne b$ it differs from both $(a,b)$ and $(b,a)$.
+If $a=b$, the alternative has first term strictly smaller than its
+second, so there are at most $(r(2a)-1)/2$ choices.
+Thus an entry with $r(a+b)\le8$ occurs at most six times.
+For each $n$ with $r(n)>8$ at most $r(n)^2$ incidences occur,
+by counting the two ordered representations.
+
+In each identity submatrix discard the row and corresponding column
+of every row containing an entry with count above eight. The total
+number discarded is bounded by the last sum in \eqref{eq:finite}.
+On an identity of size $s$, any rank-$k$ approximation has squared
+error at least $(s-k)_+$ by restriction to its kernel. Sum these
+bounds, apply the multiplicity estimate and take the infimum.
+\end{proof}
+
+\section{A criterion at the first open ceiling}
+Take $B=B_T=A\cap[0,T)$ and write
+\[
+ C_T(H)=\sum_{1\le h\le H}m_h,\qquad
+ P_T(H)=\#\{a,b\in B_T:0<b-a\le H\}.
+\]
+Here $P_T(H)$ counts pairs, not necessarily unique. Suppose $A$ is
+an asymptotic basis with $r\le9$ eventually. Then $|B_T|=O(\sqrt T)$
+by summing $r$ below $2T$. Counts of nine require a diagonal term,
+so the final sum in \eqref{eq:finite} is $O_A(\sqrt T)$.
+Consequently any sequence with $\E_k(U)=o(T)$ satisfies
+\begin{equation}\label{strip}
+ C_T(H)\le kH+o(T)\qquad(1\le H\le T)
+\end{equation}
+uniformly in $H$. A prediction of uniqueness by $k$ arbitrary
+binary rows, with $o(T)$ errors, implies this rank hypothesis.
+More generally at any fixed eventual ceiling $K$ the same conclusion
+holds with $6$ replaced in the proof by $\max(1,K)$ and a bounded
+exceptional sum.
+
+\begin{theorem}\label{criterion}
+Let $A$ be an asymptotic basis, $k\ge1$ fixed, and $\lambda>0$.
+Put $H_L=T/256^{L-1}$ for positive integers $L$. Suppose along
+one sequence $T\to\infty$ that $\E_k(U)=o(T)$ and
+\[
+ C_T(H_L)\ \ge\ \lambda P_T(H_L)-o_L(T)
+\]
+for one fixed $L>512k/(225\lambda)$. Then $\limsup r(n)=\infty$.
+\end{theorem}
+\begin{proof}
+Assume any finite eventual ceiling. Write $Y_j=T/256^j$,
+$0\le j<L$. Use disjoint bands $[Y_{j+1},Y_j)$ for $j<L-1$,
+and $[0,Y_{L-1})$ for the last. Write $s_j$ for their populations.
+Since all large integers below $Y$ are covered by $B_Y+B_Y$,
+$|B_Y|\ge\sqrt{Y-O_A(1)}$. Telescoping gives
+\[
+ \sum_{j<L}\frac{s_j}{\sqrt{Y_j}}=
+ \frac{|B_T|}{\sqrt T}+
+ \frac{15}{16}\sum_{j=1}^{L-1}\frac{|B_{Y_j}|}{\sqrt{Y_j}}
+ \ge \frac{15L}{16}-o_L(1).
+\]
+Partition each band into at most $Y_j/H_L$ intervals of length
+at most $H_L$, using that $Y_j/H_L$ is integral. Two applications
+of Cauchy--Schwarz yield
+\begin{equation}\label{packing}
+ P_T(H_L)\ge\frac{H_L}{2}\sum_{j<L}\frac{s_j^2}{Y_j}
+                   -\frac{|B_T|}{2}
+ \ge\left(\frac{225L}{512}-o_L(1)\right)H_L .
+\end{equation}
+This contradicts \eqref{strip} since $H_L/T$ is fixed and positive.
+\end{proof}
+
+The same calculation under the ceiling nine, assuming only the
+lower bound on $C_T(H_L)$ in Theorem~\ref{criterion}, gives
+\[
+ \liminf\frac{\E_k(U)}T
+ \ge\frac{225\lambda L/512-k}{6\cdot256^{L-1}}
+\]
+on the indicated sequence. Moreover, at least $c_{k,L,\lambda}T$
+different $h\le H_L$ satisfy $m_h>k$ for sufficiently large $T$.
+Indeed the excess sum is $\gg T$ while
+$\sum_h m_h^2\le\sum_n r_{B_T}(n)^2=O(T)$ by additive energy.
+These are identity submatrices on pairs differing by a common $h$.
+
+\section{Stable classes cannot predict even uniqueness}
+Here is an application without any density assumption on $A$.
+Classes may change with $T$.
+\begin{theorem}\label{regular}
+Fix a positive integer $d$. Suppose at a sequence $T\to\infty$
+there are partitions $B_T=\bigsqcup_{i=1}^d B_{i,T}$ and numbers
+$p_i\ge0$, $\sum p_i=1$, such that for all fixed $0<x\le1$
+\begin{equation}\label{stable}
+ |B_{i,T}\cap[0,xT)|=p_i|B_{xT}|+o_x(\sqrt T).
+\end{equation}
+If $U(a,b)$ can be predicted from the class of $a$ and the full
+value of $b$ with $o(T)$ errors along that sequence, then
+$\limsup r(n)\ge10$ for an asymptotic basis. If moreover
+$\sum_{a,b\in B_T} U_{ab}\gg T$ on this sequence, the conclusion
+strengthens to $\limsup r(n)=\infty$.
+\end{theorem}
+We give the elementary positive-mass input to keep the argument
+independent of any variance certificate.
+\begin{lemma}\label{mass}
+Under a finite eventual ceiling, a basis has $\gg_A T$ pairs
+in $B_T^2$ with $r(a+b)=2$ provided the ceiling is at most nine.
+\end{lemma}
+\begin{proof}
+Write $F(x)=\sum_{a\in A}e^{-ta}e^{2\pi i ax}$ with $t\downarrow0$.
+By Parseval, the triangle inequality and the $O(\log(2/t))$
+integral of $|1-e^{-t+2\pi ix}|^{-1}$,
+\[
+ \left(\sum_n (r(n)-11/2)^2 e^{-2tn}\right)^{1/2}
+ \ge\|F^2\|_1-O(\log(2/t))
+ =\left(\sum_n r(n)e^{-2tn}\right)^{1/2}-O(\log(2/t)).
+\]
+Squaring and multiplying by $2t$ gives
+$2t\sum_n((r(n)-11/2)^2-r(n))e^{-2tn}\ge-o(1)$.
+The parenthesis is $41/4$ at two and at most $-7/4$ at four,
+six and eight. Odd counts have negligible mass as there are
+$O_A(\sqrt T)$ below $T$. Thus the lower Abel mass of level two
+is at least $7/48$. Taking $t=2/T$ and removing $n\ge T$
+costs $e^{-4}+o(1)<1/16+o(1)$. Every remaining level-two sum
+contributes two pairs in $B_T^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{regular}]
+Suppose $r$ has a finite eventual ceiling and $\sum U_{ab}\gg T$.
+This includes the case of ceiling nine by Lemma~\ref{mass}.
+We have $|B_T|\asymp_A\sqrt T$. The classes with $p_i=0$ account
+for $o(T)$ pairs. By symmetry the given prediction is also accurate
+with the two arguments reversed. In each block $B_{i,T}\times B_{j,T}$
+with $p_i p_j>0$, the two predictions therefore agree with probability
+$1-o(1)$ under uniform independent sampling. They are functions of
+separate variables, so both are within error $o(1)$ of the same
+constant bit. Indeed, if one bit has success probability $u$, the
+disagreement is at least $\min(u,1-u)$. Pass to a subsequence
+to fix the finite symmetric table of bits $V_{ij}$. Put
+$\theta=\sum p_i p_j V_{ij}>0$ by the lower bound on $\sum U_{ab}$.
+
+In each of the finitely many intervals $I$ of the proof of
+\eqref{packing}, the count of ordered unique pairs inside $I$ is
+\[
+ \sum_{a,b\in B_T\cap I} U_{ab}
+ =\theta|B_T\cap I|^2+o_L(T).
+\]
+This follows from \eqref{stable} by subtraction at the endpoints
+and from the global error bound. Diagonal entries vanish and half
+the ordered pairs have positive difference. Summing over the cells,
+the proof of \eqref{packing} gives
+$C_T(H_L)\ge (225\theta L/512-o_L(1))H_L$.
+Choose a fixed $L>512d/(225\theta)$. Since the original predictor
+has rank at most $d$, this contradicts \eqref{strip}.
+\end{proof}
+
+\section{The four-class test and its scope}
+Suppose $p_i=1/4$ and the proposed unique pairs are exactly those
+between classes $1,2$ or between $3,4$, in either order. Then
+$\theta=1/4$. Already $L=37$ gives $225L/2048>4$.
+The previous proof excludes this model at simultaneous scales.
+The conclusion applies also if its balance is specified by weighted
+masses, as follows.
+
+\begin{corollary}\label{abel}
+Suppose $A$ is a basis with $r\le9$ eventually and the full set
+is partitioned into four classes $A_i$ such that
+\[
+ \frac{\sum_{a\in A_i}e^{-ta}}{\sum_{a\in A}e^{-ta}}\longrightarrow
+ \frac14 \qquad (t\downarrow0).
+\]
+The matching rule above has $\gg_A T$ errors on $B_T^2$
+for all sufficiently large $T$.
+\end{corollary}
+\begin{proof}
+We justify passage to sharp cutoffs. Along any sequence $T\to\infty$
+pass to a subsequence where the measures
+$T^{-1/2}\sum_{a\in A_i}\delta_{a/T}$ converge vaguely for every $i$,
+using $|B_X|\ll_A1+\sqrt X$. Every limit is nonatomic, since any
+interval of length $\ell$ contains $O_A(1+\sqrt{\ell})$ elements of
+$A$ by counting their pair sums in an interval of length $2\ell$.
+The growth bound gives uniformly negligible exponential tails.
+At every positive Laplace parameter $s$, take $t=s/T$ to conclude
+that all four limiting transforms agree. The measures coincide by
+uniqueness of the Laplace transform (equivalently, weight by $e^{-x}$
+and use polynomial approximation in $e^{-x}$).
+Nonatomicity gives \eqref{stable} on the subsequence. Hence any
+sequence with $o(T)$ errors contradicts Theorem~\ref{regular}.
+\end{proof}
+
+\subsection*{An explicit window at the model density}
+Assume $r\le9$ eventually, \eqref{stable} with all four proportions
+$1/4$, and $|B_X|\sim c\sqrt X$ with $c^2=128/(7\pi)$.
+This is the profile corresponding to the simultaneous model mean
+$32/7$. Indeed if
+$s(\sum_{a\in A}e^{-sa})^2\to32/7$, the rescaled counting measures
+in the preceding proof have limiting transform $\sqrt{32/(7s)}$.
+By the Gaussian integral and uniqueness their limit has density
+$c/(2\sqrt x)$, which gives the stated profile.
+
+Let $V$ be the matching prediction, and let $M_T$ count its ordered
+errors in $B_T^2$. We claim
+\[
+ \liminf M_T/T\ge\frac{1}{102400}.
+\]
+For $H=\delta T$, $\delta=1/8192$, write $C^V_T(H)$ for the
+positive-difference count with $V$ in place of $U$.
+The four normalized measures converge on $[0,1]$ to one quarter
+of the preceding density by \eqref{stable}. The strip boundary
+has product measure zero, so
+\begin{align*}
+ \lim_{T\to\infty}\frac{C^V_T(H)}{H}
+ &=\frac{c^2}{16\delta}\int_0^\delta\int_0^{1-h}
+                   \frac{dx\,dh}{\sqrt{x(x+h)}}\\
+ &=\frac{8}{7\pi\delta}\int_0^\delta
+     \left(\log(1/h)+2\log(1+\sqrt{1-h})\right)\,dh\\
+ &>\frac4{11}\left(13\cdot\frac{69}{100}+1+
+                                 2\cdot\frac{68}{100}\right)=\frac{103}{25}.
+\end{align*}
+Here $\pi<22/7$, $\log 2>69/100$ and $\log(199/100)>68/100$.
+The logarithm bounds follow by retaining two terms in the series
+for $2\operatorname{arctanh}((x-1)/(x+1))$. The displayed inequality
+uses $1+\sqrt{1-\delta}>199/100$.
+For each $h$ group the predicted pairs $(x,x+h)$ by the label of
+$x$. In a group of size $u$, all $u(u-1)$ off-diagonal entries
+$(x_i,x_j+h)$ are predicted unique, yet each has an alternative
+representation $(x_j,x_i+h)$. These are errors. Summing
+$u(u-1)\ge2(u-1)$ over the four groups and the differences gives
+at least $2(C^V_T(H)-4H)$ error incidences.
+
+Each unordered error $\{a,b\}$, $a<b$, contributes at most
+$r(a+b)-2$ such incidences. Indeed the alternative ordered pairs
+have the form $(b-h,a+h)$ or $(a-h,b+h)$. To count without
+duplication, for each alternative unordered pair $\{c,d\}$ with
+$c<d$, there are two possible first terms below $b$ and none
+below $a$ if $a<c<d<b$. If $c<a<b<d$ there is one below each.
+A repeated alternative term gives only one choice. Each choice
+fixes the orientation and $h$. The errors counted here never have
+$a=b$ since $V_{aa}=0$. Counts above eight cost $O_A(\sqrt T)$
+as before. Hence
+\[
+ 2(C^V_T(H)-4H)\le 3M_T+O_A(\sqrt T).
+\]
+The claim follows from $(103/25-4)(2/3)/8192=1/102400$.
+
+The four-class contraction example in \emph{Three row types cannot
+predict representation counts in an asymptotic basis at ceiling nine}
+remains a valid single-scale matrix example. The obstruction here
+uses simultaneous balance. For general irregular classes we have
+not shown that the lower bound on $C_T(H_L)$ holds. In particular,
+the argument does not exclude every basis at ceiling eight.
+
+\medskip
+\noindent The file \texttt{verify\_short\_rank.py} checks the finite
+incidence and counting identities on test sets, the constants, and
+the exact rank and approximation tests. The asymptotic arguments
+are analytic.
+\end{document}
