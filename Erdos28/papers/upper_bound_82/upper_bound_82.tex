@@ -41,7 +41,7 @@ For every integer $m \ge 1$, the Ruzsa number $R_m$ is the least integer $K$ for
 \[
   R_m \;\le\; 82 \quad (\forall\, m \ge 1)
   \qquad\text{and}\qquad
-  R_m \;\le\; 80 \quad (\forall\, m \ge 12 \times 10^{288}).
+  R_m \;\le\; 80 \quad (\forall\, m \ge 12 \times 10^{282}).
 \]
 The improvement combines three new ingredients inside the direct $\Z$-embedding of Chen's three complementary Legendre parabolas over $\F_p^2$ with the $L=4$ template $E_1 = \{-1,0,1,2,3\}$, $E_2 = \{1\}$, $E_3 = \{0,1,2\}$: (i)~a non-product ``hollow'' middle layer $V_{3,1} = [c, c+p) \cup [c+B-p, c+B)$ removing the interior hole $[c+p, c+B-p)$ from $e=1 \in E_3$ without losing coverage; (ii)~a $\lambda$-rescaling and Jacobsthal quadratic-nonresidue shift $c \in \F_p^\times$ excluding both extreme heights $v=c$ and $v=c+B-1$ from $A_3$ for free; and (iii)~an exact residue-disjointness bound on the mixed sums $A_3+A_3$. Together these yield a uniform bound $R_m \le 82$ over the entire prime band $D = \lceil m/(4p)\rceil - 1 \in [\lceil 8p/3\rceil, 4p]$ (ratio $\sqrt{3/2} > 6/5$), allowing Nagura's elementary 1952 prime-gap theorem to close all $m \ge 10{,}000$ directly without Schoenfeld prime-pair scans. All symbolic and finite-regime steps are independently verified without floating-point arithmetic.
 \end{abstract}
@@ -62,7 +62,7 @@ The boundedness of $R_m$ uniformly in $m$ was proved by Ruzsa~\cite{Ruzsa1990} i
 The purpose of this paper is to establish the uniform unconditional record $R_m \le 82$ for \emph{every} $m \ge 1$, while simultaneously simplifying the prime-gap input from Schoenfeld's threshold ($2{,}010{,}760$, requiring $150{,}159$ prime pairs) down to Nagura's elementary 1952 theorem ($x \ge 25$).
 
 \begin{theorem}[Main Theorem]\label{thm:main}
-For every integer $m \ge 1$, there exists an additive basis $A \subseteq \Z/m\Z$ such that $1 \le r_A(n) \le 82$ for all $n \in \Z/m\Z$. Consequently, $R_m \le 82$ for all $m \ge 1$. Moreover, $R_m \le 80$ for every integer $m \ge 12 \times 10^{288}$ (in particular for all $m \ge 10^{290}$).
+For every integer $m \ge 1$, there exists an additive basis $A \subseteq \Z/m\Z$ such that $1 \le r_A(n) \le 82$ for all $n \in \Z/m\Z$. Consequently, $R_m \le 82$ for all $m \ge 1$. Moreover, $R_m \le 80$ for every integer $m \ge 12 \times 10^{282}$ (in particular for all $m \ge 10^{284}$).
 \end{theorem}
 
 \section{Hollow Three-Parabola Construction and Double-Endpoint NQR Exclusion}
@@ -223,7 +223,7 @@ Combining regimes~(1)--(3) completes the proof of the uniform bound $R_m \le 82$
 
 \section{Explicit Asymptotic Improvement to \texorpdfstring{$R_m \le 80$}{Rm <= 80} via Phase-Locked Primes}
 
-We now show that locking the residue $\varepsilon_m(p) := \lfloor m/p \rfloor \bmod 4 \in \{1,2\}$ lowers the bound of Theorem~\ref{thm:main} to $R_m \le 80$ for all $m \ge 12 \times 10^{288}$.
+We now show that locking the residue $\varepsilon_m(p) := \lfloor m/p \rfloor \bmod 4 \in \{1,2\}$ lowers the bound of Theorem~\ref{thm:main} to $R_m \le 80$ for all $m \ge 12 \times 10^{282}$.
 
 \begin{theorem}[Universal combinatorial bound for phase-locked primes]\label{thm:univ80}
 Let $p \ge 7$ be a prime and let $m \ge 1$ be an integer such that $D := \lceil m/(4p)\rceil - 1$ satisfies $8p \le 3D \le 9p - 3$ and $\varepsilon_m(p) := \lfloor m/p \rfloor \bmod 4 \in \{1, 2\}$. Replacing $S_1$ in Section~2 by $S_1 := \lfloor 2p/3 \rfloor$, the hollow double-endpoint-NQR basis $A \subseteq \Z/m\Z$ of Proposition~\ref{prop:covering} satisfies $1 \le r_A(n) \le 80$ for every $n \in \Z/m\Z$.
@@ -268,11 +268,11 @@ For~(d), on prime powers $\tau(p^e)^2 = (e+1)^2 \le \binom{e+3}{3} = \tau_4(p^e)
 \end{proof}
 
 \begin{proposition}[Explicit phase-locked prime existence]\label{prop:vaughan_explicit}
-For every integer $m \ge 12 \times 10^{288}$, there exists a prime $p$ satisfying $8p \le 3D \le 9p - 3$ (with $D = \lceil m/(4p)\rceil - 1$) and $\varepsilon_m(p) \in \{1,2\}$. Consequently $R_m \le 80$ for all $m \ge 12 \times 10^{288}$.
+For every integer $m \ge 12 \times 10^{282}$, there exists a prime $p$ satisfying $8p \le 3D \le 9p - 3$ (with $D = \lceil m/(4p)\rceil - 1$) and $\varepsilon_m(p) \in \{1,2\}$. Consequently $R_m \le 80$ for all $m \ge 12 \times 10^{282}$.
 \end{proposition}
 
 \begin{proof}
-Set $X := \sqrt{m/12} \ge 10^{144}$ and $c := \frac{1059}{1000}$. For every $p \in (X, cX]$, $p > \sqrt{m/12}$ gives $D \le 3p - 1$, while $p \le c\sqrt{m/12}$ gives $m - (4p\lceil 8p/3\rceil + 1) \ge \frac{391}{125000}m - \frac{353\sqrt{3}}{750}\sqrt{m} - 1 > 0$ for all $m \ge 10^6$, forcing $D \ge \lceil 8p/3\rceil$.
+Set $X := \sqrt{m/12} \ge 10^{141}$ and $c := \frac{5303}{5000}$. For every $p \in (X, cX]$, $p > \sqrt{m/12}$ gives $D \le 3p - 1$, while $p \le c\sqrt{m/12}$ gives $m - (4p\lceil 8p/3\rceil + 1) \ge \frac{3191}{28125000}m - \frac{5303\sqrt{3}}{11250}\sqrt{m} - 1 > 0$ for all $m \ge 10^8$, forcing $D \ge \lceil 8p/3\rceil$.
 
 Put $f(p) := \{m/(4p)\} \in [0,1)$, so $\varepsilon_m(p) \in \{1,2\} \iff f(p) \in [1/4, 3/4)$. For every $f \in [0, 1/4) \cup [3/4, 1)$, $u := \cos(2\pi f) \in [0,1]$ obeys the exact identity
 \[
@@ -287,13 +287,13 @@ Hence if no prime $p \in (X, cX]$ had $\varepsilon_m(p) \in \{1,2\}$, then
 \]
 By Dusart~\cite[Theorem~5.2]{Dusart2010}, $|\theta(x)-x| \le 0.2\,x/(\log x)^2$ and $|\psi(x)-x| \le 0.2\,x/(\log x)^2$ for all $x \ge 3.6 \times 10^6$, while Rosser--Schoenfeld~\cite[Theorem~13]{RosserSchoenfeld1962} gives $\psi(cX) - \theta(cX) \le 1.4262\sqrt{cX}$.
 
-To bound $\sum_{X < n \le cX} \Lambda(n)\,e(\kappa X^2/n)$ for $\kappa \in \{3, 6\}$, apply Vaughan's identity with $U = V = X^{11/50}$ ($UV = X^{11/25}$). The Type~I sums $S_1, S_2$ are bounded via Lemma~\ref{lem:explicit_vdc}(b) and partial summation by $O(X^{47/50}\log X)$. The Type~II sum $S_3$ is split at $\sqrt{cX}$ into two halves (putting the smaller factor $m \in [U, \sqrt{cX}]$ outside and the larger factor $n \sim X/m$ inside Cauchy--Schwarz, so that each inner interval $I(m_1, m_2) = (X/m_1, cX/m_1] \cap (X/m_2, cX/m_2]$ is a single contiguous interval of length $\le (c-1)X/M + 1$) and subdivided geometrically with ratio $\rho = \frac{1001}{1000}$. Applying Lemma~\ref{lem:explicit_vdc}(c) with $H = \lceil 32\,\lambda_3^{-1/3}\rceil$ and Lemma~\ref{lem:explicit_vdc}(d) (together with Dusart's interval bound on $\psi$) yields closed-form geometric series in $M_j$ converging at $M = U$ (diagonal, $O(X^{89/100}\log^2 X)$) and $M = \sqrt{cX}$ (off-diagonal, $O(X^{23/24}\log^{3/2} X)$) with no logarithmic block-count loss. All resulting terms are strictly decreasing in $X$ on $[10^{144}, \infty)$ and $50$-digit interval evaluation in \texttt{[U8]} of \texttt{verify\_upper\_bound\_82\_80.py} certifies
+To bound $\sum_{X < n \le cX} \Lambda(n)\,e(\kappa X^2/n)$ for $\kappa \in \{3, 6\}$, apply Vaughan's identity with $U = V = X^{11/50}$ ($UV = X^{11/25}$). The Type~I sums $S_1, S_2$ are bounded via Lemma~\ref{lem:explicit_vdc}(b) and partial summation by $O(X^{47/50}\log X)$. The Type~II sum $S_3$ is split at $\sqrt{cX}$ into two halves (putting the smaller factor $m \in [U, \sqrt{cX}]$ outside and the larger factor $n \sim X/m$ inside Cauchy--Schwarz, so that each inner interval $I(m_1, m_2) = (X/m_1, cX/m_1] \cap (X/m_2, cX/m_2]$ is a single contiguous interval of length $\le (c-1)X/M + 1$) and subdivided geometrically with ratio $\rho = \frac{1001}{1000}$. Applying Lemma~\ref{lem:explicit_vdc}(c) with $H = \lceil 16384\,\lambda_3^{-1/3}\rceil$ and Lemma~\ref{lem:explicit_vdc}(d) (together with Dusart's interval bound on $\psi$) yields closed-form geometric series in $M_j$ converging at $M = U$ (diagonal, $O(X^{89/100}\log^2 X)$) and $M = \sqrt{cX}$ (off-diagonal, $O(X^{23/24}\log^{3/2} X)$) with no logarithmic block-count loss. All resulting terms are strictly decreasing in $X$ on $[10^{141}, \infty)$ and $50$-digit interval evaluation in \texttt{[U8]} of \texttt{verify\_upper\_bound\_82\_80.py} certifies
 \[
   \frac{2|E(m/4)| + |E(m/2)| + (\psi(cX)-\theta(cX))}{\theta(cX) - \theta(X)}
-  \;\le\; 0.9739873949 \;<\; 1
-  \qquad (\forall\, X \ge 10^{144}),
+  \;\le\; 0.9489256238 \;<\; 1
+  \qquad (\forall\, X \ge 10^{141}),
 \]
-a contradiction. Theorem~\ref{thm:univ80} then yields $R_m \le 80$ for all $m \ge 12 \times 10^{288}$.
+a contradiction. Theorem~\ref{thm:univ80} then yields $R_m \le 80$ for all $m \ge 12 \times 10^{282}$.
 \end{proof}
 
 \section*{Reproducibility and AI Declaration}

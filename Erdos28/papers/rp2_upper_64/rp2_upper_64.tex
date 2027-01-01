@@ -58,11 +58,14 @@ $(12 \to 10$ and $24 \to 20)$ uniformly in the upper digit and proves
 \[
   R_{p^2} \;\le\; 58 \qquad \text{for every prime } p \ge 2.
 \]
-Finally, we establish two structural sharpness results explaining why $64$ is
-the exact \emph{purely blockwise} ceiling of this three-parabola architecture
-in $\Z/p^2\Z$. All finite checks, small-prime witnesses, and exhaustive
-design-space certifications are verified in pure integer and rational
-arithmetic (zero \texttt{float64}).
+A further nine-arc redistribution of the half-arcs lowers the upper-half
+ceiling from $58$ to $52$ directly from the component-shift tables (with full
+coverage for every prime $p\ge 7$), complementing the lower-half bound $52$ of
+the five-piece basis. Finally, we establish two structural sharpness results
+explaining why $64$ is the exact \emph{purely blockwise} ceiling of this
+three-parabola architecture in $\Z/p^2\Z$. All finite checks, small-prime
+witnesses, and exhaustive design-space certifications are verified in pure
+integer and rational arithmetic (zero \texttt{float64}).
 \end{abstract}
 
 \maketitle
@@ -736,6 +739,132 @@ Summing on $u \in H_+$ yields
 completing the proof.
 \end{proof}
 
+\subsection{A nine-arc redistribution and the sharpened upper-half ceiling $52$}
+\label{sec:nine_arc_52}
+
+We record an asymmetric redistribution of the nine half-arcs of the five-piece
+basis which removes the Vieta-mode loss on the upper half $H_+$ entirely, at
+the cost of retaining the upper-half ceiling only on $H_+$ (the five-piece
+basis of Theorem~\ref{thm:asymmetric_52_64} remains the uniform $58$ bound).
+For $c \in \F_p^\times$, $\tau \in \F_p$, and $I \subseteq \{0,\dots,p-1\}$,
+write
+\[
+  P(c,\tau;I) \;:=\;
+  \bigl\{\,u + p\cdot((c u^2+\tau)\bmod p)\bmod p^2 \;:\; u\in I\,\bigr\}
+\]
+for the parabolic arc with vertical shift $\tau$ (so $P(c,\tau;I)$ agrees
+with the notation of Section~\ref{sec:carry}).
+Let
+\begin{align*}
+  G_1 &:= P(1,0;L)\cup P(1,0;H)\cup P(1,-1;H),\\
+  G_a &:= P(a,0;L)\cup P(a,-1;H),\\
+  G_b &:= P(b,0;L)\cup P(b,0;H)\cup P(b,+1;L)\cup P(b,-1;H),
+\end{align*}
+and set
+\begin{equation}\label{eq:A_new}
+  A_{\mathrm{new}} \;:=\; G_1 \cup G_a \cup G_b .
+\end{equation}
+Since $|L|=(p+1)/2$ and $|H|=(p-1)/2$, one immediately has
+$|G_1|\le (3p-1)/2$, $|G_a|\le p$, $|G_b|\le 2p$, hence
+$|A_{\mathrm{new}}|\le (9p-1)/2$.
+
+\begin{theorem}[Sharpened upper-half ceiling]
+\label{thm:upper_half_52}
+For every prime $p \ge 7$, the set $A_{\mathrm{new}}\subset\Z/p^2\Z$ of
+\eqref{eq:A_new} satisfies $A_{\mathrm{new}}+A_{\mathrm{new}}=\Z/p^2\Z$ and
+\[
+  1 \;\le\; r_{A_{\mathrm{new}}}(s+pt) \;\le\; 52
+  \qquad\text{for all } s\in H_+=\Bigl\{\frac{p+1}{2},\dots,p-1\Bigr\},
+  \quad t\in\F_p .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Coverage.} Let $n=s+pt$ and recall $\Delta_0=2t-s^2$.
+If $\Delta_0\in\QR_p\cup\{0\}$, Lemma~\ref{lem:complementarity} provides
+digits $x,y\in\{0,\dots,p-1\}$ with $x+y\equiv s\pmod p$ and
+$x^2+y^2\equiv t\pmod p$; let $\delta\in\{0,1\}$ be their carry.  On $G_1$
+the shifts available at a digit in $L$ are $\{0\}$, and those at a digit in
+$H$ are $\{0,-1\}$.  Therefore, for every pair of intervals
+$(I_x,I_y)\in\{L,H\}^2$ and every carry compatible with that pair, one can
+choose shifts $\tau_x,\tau_y$ with $\tau_x+\tau_y+\delta=0$:
+$(L,L,\delta=0)$ uses $0+0$; $(H,H,\delta=1)$ uses $0+(-1)$; and the mixed
+cases use $0+0$ when $\delta=0$ and $0+(-1)$ when $\delta=1$.  The resulting
+two elements of $G_1$ sum to $n$.
+
+If $\Delta_0\in\NQR_p$, Lemma~\ref{lem:complementarity} provides $x,y$ with
+$a x^2+b y^2\equiv t\pmod p$ and $x+y\equiv s\pmod p$, $x$ carrying the
+coefficient $a$ and $y$ the coefficient $b$.  Now $G_a$ has shifts $\{0\}$
+on $L$ and $\{-1\}$ on $H$, while $G_b$ has shifts $\{0,+1\}$ on $L$ and
+$\{0,-1\}$ on $H$.  The four interval cases are covered as follows:
+\[
+\begin{array}{c|c|c}
+(I_x,I_y) & \delta=0 & \delta=1\\ \hline
+(L,L) & 0+0=0 & \text{(infeasible)}\\
+(L,H) & 0+0=0 & 0+(-1)=-1\\
+(H,L) & (-1)+(+1)=0 & (-1)+0=-1\\
+(H,H) & \text{(infeasible)} & (-1)+0=-1 .
+\end{array}
+\]
+Here ``infeasible'' refers to the carry forced by $x+y\ge p$ (for $H,H$) or
+$x+y<p$ (for $L,L$).  Choosing the indicated components in $G_a,G_b$ gives a
+representation of $n$ with effective shift $0$.
+
+\emph{Upper bound on $H_+$.}  Fix $s\in H_+$ and $t\in\F_p$.  For a root
+$x\in\{0,\dots,p-1\}$ of the completed-square congruence at an effective
+shift $S$, write $y\equiv s-x\pmod p$ in $\{0,\dots,p-1\}$.  Since $s\in H_+$,
+a pair $(x,y)$ falls into exactly one of the four coarse types
+\[
+  (L,H),\quad (L,L),\quad (H,L),\quad (H,H)
+\]
+with carries $\delta=0,0,0,1$ respectively.  At each fixed effective shift
+$S$, the quadratic congruence has at most two roots, so each root
+contributes at most the number of allowed component-shift pairs of its type.
+Direct enumeration of the shift sets
+\[
+  G_1:\ L\mapsto\{0\},\ H\mapsto\{0,-1\};\quad
+  G_a:\ L\mapsto\{0\},\ H\mapsto\{-1\};\quad
+  G_b:\ L\mapsto\{0,+1\},\ H\mapsto\{0,-1\}
+\]
+gives the following sharp per-level bounds (listed as
+$S:\text{bound}$):
+\[
+\begin{array}{c|c|c}
+\text{block} & \text{per-level bounds} & \text{total}\\ \hline
+B_{1,1} & -1:2,\ 0:4,\ 1:2 & 8\\
+B_{a,a} & -1:2,\ 0:2 & 4\\
+B_{b,b} & -1:2,\ 0:4,\ 1:4,\ 2:2 & 12\\
+B_{1,a} & -1:2,\ 0:2 & 4\\
+B_{1,b} & -1:2,\ 0:4,\ 1:2 & 8\\
+B_{a,b} & -1:2,\ 0:2,\ 1:2 & 6
+\end{array}
+\]
+For example, in $B_{a,b}$ each root of type $(L,H)$ has admissible shifts
+$(0,0)$ at $S=0$ and $(0,-1)$ at $S=-1$, type $(H,L)$ has $(-1,+1)$ at $S=0$
+and $(-1,0)$ at $S=-1$, type $(H,H)$ has $(-1,0)$ at $S=0$ and $(-1,-1)$ at
+$S=-1$, while type $(L,L)$ contributes only at $S=0,1$; thus every level has
+root weight at most $1$ and at most two roots, giving the row bound $2$ per
+level.
+
+Finally, for the complementary triple
+$B_{1,1}+B_{a,b}+B_{b,a}=B_{1,1}+2B_{a,b}$, at each effective shift
+$S\in\{-1,0,1\}$ the common discriminant $\Delta(S)$ is either a nonzero
+square (so $B_{a,b}^{(S)}=0$ and the $B_{1,1}^{(S)}$ term is at most
+$2,4,2$ for $S=-1,0,1$ respectively), a nonzero non-square (so
+$B_{1,1}^{(S)}=0$ and $2B_{a,b}^{(S)}\le 4$), or zero (one double root in
+each congruence, giving at most $4$ at $S=0$ and at most $3$ at
+$S=\pm1$).  Hence
+\[
+  B_{1,1}+B_{a,b}+B_{b,a} \;\le\; 4+4+4 \;=\; 12.
+\]
+Summing all ordered blocks of the three coefficient families gives
+\[
+  r_{A_{\mathrm{new}}}(s+pt)
+  \;\le\; 12 + 4 + 12 + 2\cdot 4 + 2\cdot 8 \;=\; 52 .
+\]
+This proves Theorem~\ref{thm:upper_half_52}.
+\end{proof}
+
 \subsection{Proof of Theorem~\ref{thm:floor_64}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:floor_64}]
@@ -794,8 +923,9 @@ The standalone script \texttt{Erdos28/certificates/rp2\_upper\_64/verify\_rp2\_u
 pure Python integer and \texttt{fractions.Fraction} arithmetic (zero
 \texttt{float64}, zero external libraries, with an embedded \texttt{[AST]}
 audit) and passes all certification modules \texttt{[AST]},
-\texttt{[R1]}--\texttt{[R5]}, and \texttt{[V1]}--\texttt{[V4]} in
-$\approx 1.7\text{ s}$ with \texttt{EXIT CODE: 0}:
+\texttt{[R1]}--\texttt{[R5]}, \texttt{[V1]}--\texttt{[V4]}, and
+\texttt{[W1]}--\texttt{[W2]} in $\approx 6.6\text{ s}$ with
+\texttt{EXIT CODE: 0}:
 
 \begin{table}[h]
 \centering
@@ -816,6 +946,8 @@ Module & Property Certified (Pure \texttt{int} / \texttt{Fraction}) & Outcome \\
 \texttt{[V2]} & Exhaustive \texttt{lem:vieta\_quadrant\_exclusion} over all $(c_1,c_2,u,w)$ at $p\in\{5,7,11,13,17,19\}$ & \texttt{PASS} \\
 \texttt{[V3]} & Exact Mode~A/B combinatorial ceilings: $\widetilde{B}_{1,a}\le 5$, $\widetilde{B}_{1,b}\le 10$ ($52$ on $H_-$, $58$ on $H_+$) & \texttt{PASS} \\
 \texttt{[V4]} & Direct $100\%$ coverage and $r_A \le 58$ ($\le 52$ on $H_-$) for all primes $2 \le p \le 100$ & \texttt{PASS} \\
+\texttt{[W1]} & Nine-arc design coverage and exact symbolic $H_+$ block ceilings $B_{1,a}\le 4$, $B_{1,b}\le 8$, $B_{a,a}\le 4$, $B_{b,b}\le 12$, comp.~$\le 12$ ($\to 52$) & \texttt{PASS} \\
+\texttt{[W2]} & Exact full convolution of $A_{\mathrm{new}}$: $100\%$ coverage and $r_A \le 52$ for all primes $7 \le p \le 307$ & \texttt{PASS} \\
 \bottomrule
 \end{tabular}
 \end{table}

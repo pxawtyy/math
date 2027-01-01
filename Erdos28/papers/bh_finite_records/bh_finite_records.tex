@@ -62,7 +62,16 @@ yielding the first bounds below $14$ for $B_3[g]$ and below $70$ for $B_4[g]$:
   F_{3,g}(N) \le \left(\frac{125}{9}\,gN\right)^{1/3} < (13.888889\,gN)^{1/3}, \qquad
   F_{4,g}(N) \le \left(\frac{24000}{347}\,gN\right)^{1/4} < (69.164266\,gN)^{1/4}
 \]
-for every $N \ge 1$ and $g \ge 1$, improving upon the Fourier-kernel records of Cilleruelo--Ruzsa--Trujillo (2002), Timmons (2016), and Huang et al.\ (2026). We further exhibit explicit rational witnesses in $\Delta_7$ showing $\inf_{p \in \Delta_7} \Phi_{3,8}(p) \le 0.432660$ and $\inf_{p \in \Delta_7} \Phi_{4,8}(p) \le 0.347745$, establishing that both bounds are sharp at the $10^{-3}$ scale for $M=8$. Finally, extending the exact-integer engine with midpoint window filtering and coupled higher-order fractional-knapsack pruning (up to order $5$) certifies $M_3 \ge 87/200 = 0.435$ at $M = 9$ ($C_3 = 400/29 < 13.793104$), $M_5 \ge 119/400 = 0.2975$ at $M = 8$ ($C_5 = 48000/119 < 403.361345$, improving upon $408.104454$), and $M_6 \ge 13/50 = 0.260$ at $M = 8$ ($C_6 = 36000/13 < 2769.230770$), all valid for every $N, g \ge 1$.
+for every $N \ge 1$ and $g \ge 1$, improving upon the Fourier-kernel records of Cilleruelo--Ruzsa--Trujillo (2002), Timmons (2016), and Huang et al.\ (2026). We further exhibit explicit rational witnesses in $\Delta_7$ showing $\inf_{p \in \Delta_7} \Phi_{3,8}(p) \le 0.432660$ and $\inf_{p \in \Delta_7} \Phi_{4,8}(p) \le 0.347745$, establishing that both bounds are sharp at the $10^{-3}$ scale for $M=8$. Finally, extending the exact-integer engine with reflection-reduced simplex propagation, exact midpoint window filtering, full-order coupled fractional-knapsack pruning (all binomial orders $1,\dots,h$), and a rigorous tail-deletion lemma certifies the new world records
+\[
+  \begin{array}{llll}
+    h=3,\ M=11: & M_3 \ge \dfrac{453}{1000}, & C_3 = \dfrac{2000}{151} < 13.245034, \\[4pt]
+    h=4,\ M=11: & M_4 \ge \dfrac{356}{1000} = \dfrac{89}{250}, & C_4 = \dfrac{6000}{89} < 67.415731, \\[4pt]
+    h=5,\ M=11: & M_5 \ge \dfrac{308}{1000} = \dfrac{77}{250}, & C_5 = \dfrac{30000}{77} < 389.610390, \\[4pt]
+    h=6,\ M=10: & M_6 \ge \dfrac{270}{1000} = \dfrac{27}{100}, & C_6 = \dfrac{8000}{3} < 2666.666667,
+  \end{array}
+\]
+all valid for every $N, g \ge 1$, strictly improving the earlier $M=8,9$ records $400/29$, $24000/347$, $48000/119$, and $36000/13$. Exact rational witness vectors also certify sharp barriers for equal-block partitions: $M=13$ cannot certify $C_4 \le 66$ (nor can $M \le 12$), and $M=10$ cannot certify $C_3 \le 13.25$ or $C_6 \le 2620$.
 \end{abstract}
 
 \maketitle
@@ -95,7 +104,7 @@ In the present paper we extend this autoconvolution paradigm to $h \ge 3$ in a u
 \begin{enumerate}
   \item \emph{Error-free B-spline reduction} (Section~\ref{sec:bspline}): by using the exact cardinal B-spline partition of unity $\sum_{k \in \Z} \phi_h(t - k/N) = N$ together with the diagonal-free inequality $r_h^{\mathrm{ord}}(A,n) \le h!\,g$, we obtain $F_{h,g}(N) \le (h!\,gN/M_h)^{1/h}$ for \emph{all} $N \ge 1$ and $g \ge 1$, with zero asymptotic error term.
   \item \emph{Exact Hall / max-flow min-cut duality} (Section~\ref{sec:hall}): partitioning $[0,1]$ into $M$ equal intervals, we prove that the optimal lower bound on $\|f^{*h}\|_\infty$ derivable from the block masses $(p^{*h})_j$ equals the maximum over all $\binom{hM-h+2}{2}$ contiguous interval averages $\Phi_{h,M}(p)$ in~\eqref{eq:Phi-def}, with no loss relative to the full linear program of mass transport.
-  \item \emph{Coupled second-order fractional-knapsack pruning in exact integers} (Section~\ref{sec:bnb}): inside a dyadic branch-and-bound over $\Delta_{M-1}$ reduced by reflection symmetry, we combine the linear and quadratic terms of $(L+\delta)^{*h}$ into a single exact integer fractional knapsack. This reduces the search tree by a factor of $5\times$--$7\times$ over first-order pruning while staying strictly inside \texttt{int64\_t}/\texttt{\_\_int128} with zero floating-point operations.
+  \item \emph{Coupled full-order fractional-knapsack pruning, tail deletion, and exact integers} (Section~\ref{sec:bnb}): inside a dyadic branch-and-bound over $\Delta_{M-1}$ reduced by reflection symmetry, we peel the entire binomial expansion of $(L+\delta)^{*h}$ through nested exact fractional-knapsack minimizations (orders $1$ through $h$); the second-order bound is the two-level special case. A general tail-deletion lemma for all $h\ge 2$ provides an additional exact integer pruning test. Every decision stays strictly inside \texttt{int64\_t}/\texttt{\_\_int128} with compile-time overflow assertions and zero floating-point operations.
 \end{enumerate}
 
 \begin{theorem}[Main Theorem]\label{thm:main}
@@ -125,7 +134,8 @@ Cilleruelo--Ruzsa--Trujillo (2002)~\cite{CRT2002} & $16.000000$ & $2.519842$ & $
 Timmons (2016)~\cite{Timmons2016} & $14.300000$ & $2.427236$ & $71.490000$ & $2.907779$ \\
 Huang et al.\ / \'{E}pi (2026)~\cite{Epi2026} & $14.287390$ & $2.426522$ & $70.289553$ & $2.895494$ \\
 \textbf{Theorem~\ref{thm:main} ($M=8$)} & $125/9 \approx 13.888889$ & $2.403749$ & $\mathbf{24000/347 \approx 69.164265}$ & $\mathbf{2.883835}$ \\
-\textbf{Theorem~\ref{thm:bh_records_3456} ($M=9$ for $h=3$)} & $\mathbf{400/29 \approx 13.793103}$ & $\mathbf{2.398211}$ & $\mathbf{24000/347 \approx 69.164265}$ & $\mathbf{2.883835}$ \\
+\textbf{Theorem~\ref{thm:bh_records_3456} ($M=9$ for $h=3$)} & $400/29 \approx 13.793103$ & $2.398211$ & $24000/347 \approx 69.164265$ & $2.883835$ \\
+\textbf{Theorem~\ref{thm:bh_records_m11_m10} ($M=11$)} & $\mathbf{2000/151 \approx 13.245033}$ & $\mathbf{2.366016}$ & $\mathbf{6000/89 \approx 67.415730}$ & $\mathbf{2.865433}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -157,6 +167,41 @@ overflow checks, zero \texttt{float64}):
   \item $h=6, M=8, D=2^{10}$: \texttt{PROVEN} ($198{,}437$ nodes, $6.02\text{ s}$).
 \end{itemize}
 \end{theorem}
+
+\begin{theorem}[New Finite {$B_h[g]$} World Records at $M=11$ and $M=10$]
+\label{thm:bh_records_m11_m10}
+For all integers $N \ge 1$ and $g \ge 1$, every $B_h[g]$ subset $A \subseteq \{1,\dots,N\}$ satisfies $F_{h,g}(N) \le (C_h\,gN)^{1/h}$ with the exact constants
+\begin{align*}
+  h=3\; (M=11):&\quad M_3 \ge \frac{453}{1000}=0.453,
+    & C_3 &= \frac{2000}{151} < 13.245034,\\
+  h=4\; (M=11):&\quad M_4 \ge \frac{356}{1000}=\frac{89}{250}=0.356,
+    & C_4 &= \frac{6000}{89} < 67.415731,\\
+  h=5\; (M=11):&\quad M_5 \ge \frac{308}{1000}=\frac{77}{250}=0.308,
+    & C_5 &= \frac{30000}{77} < 389.610390,\\
+  h=6\; (M=10):&\quad M_6 \ge \frac{270}{1000}=\frac{27}{100}=0.270,
+    & C_6 &= \frac{8000}{3} < 2666.666667.
+\end{align*}
+These bounds strictly improve Theorem~\ref{thm:bh_records_3456} for every $h\in\{3,4,5,6\}$ and hold non-asymptotically for all $N,g\ge 1$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Before/after comparison of the certified finite $B_h[g]$ records (all valid for every $N,g\ge 1$).}
+\label{tab:records_before_after}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$h$ & $M$ & previous $M_h$ & previous $C_h$ & new certified $M_h$ & new certified $C_h$ \\
+\midrule
+$3$ & $11$ & $87/200$ & $400/29 \approx 13.793103$ & $453/1000$ & $2000/151 \approx 13.245033$ \\
+$4$ & $11$ & $347/1000$ & $24000/347 \approx 69.164265$ & $356/1000$ & $6000/89 \approx 67.415730$ \\
+$5$ & $11$ & $119/400$ & $48000/119 \approx 403.361345$ & $308/1000$ & $30000/77 \approx 389.610390$ \\
+$6$ & $10$ & $13/50$ & $36000/13 \approx 2769.230770$ & $27/100$ & $8000/3 \approx 2666.666667$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The new records are certified by the exact-integer engine \texttt{Erdos28/papers/bh\_finite\_records/bh\_bnb\_engine.c} and independently verified in
+\texttt{Erdos28/papers/bh\_finite\_records/verify\_bh\_m10\_records.py} with 60-dps \texttt{mpmath.iv} endpoints and zero-\texttt{float64} audits. For $M=11$ we impose the exact reflection reduction $\sum_{i<5}p_i\le \sum_{i>5}p_i$ (center coordinate fixed), while for even $M=10$ we use $\sum_{i<5}p_i\le 1/2$.
 
 It is natural to ask whether a tighter bound can be squeezed from the same $M=8$ block discretization. The following companion result shows that our certified rationals $432/1000$ and $347/1000$ are exact ceilings at resolution $10^{-3}$ for $M=8$.
 
@@ -392,7 +437,82 @@ The inequalities $\mathrm{LB}_{A,B}^{(2)} \ge \mathrm{LB}_{A,B}^{(1)} \ge s_0$ f
 \]
 \end{proof}
 
-By Lemma~\ref{lem:ord2}, a box $\mathcal{B}$ is certified to satisfy $\Phi_{h,M}(p) \ge P/Q$ for all $p \in \mathcal{B} \cap \Delta_{M-1}$ whenever there exists a valid pair $(A,B)$ such that
+\begin{lemma}[Full-Order Coupled Fractional-Knapsack Lower Bound]\label{lem:full_order}
+Fix $h \ge 2$ and a valid window $(A,B)$ with $0 \le A \le B-h$ and $B \le hM$. Let $\mathcal{B}=\prod_{i=0}^{M-1}[l_i/D,u_i/D]$ be a box with $l_i,u_i\in\Z_{\ge0}$, $w_i:=u_i-l_i$, $R:=D-\sum_{i=0}^{M-1}l_i\ge0$, and for $s\in\Z$ define
+\[
+  w_r(s) := \sum_{j=A}^{B-h} \bigl(l^{*(h-r)}\bigr)_{j-s}\qquad (1\le r\le h),
+\]
+with the convention $l^{*0}=\delta_0$ (so $w_h(s)=\mathbf 1_{\{A\le s\le B-h\}}$). Define integers $T_r(s)$ recursively by
+\[
+  T_h(s):=w_h(s),\qquad
+  T_r(s):=\binom{h}{r}w_r(s)+\mathrm{Knap}\bigl((T_{r+1}(s+k))_{k=0}^{M-1};\,w,\,R\bigr)
+  \quad (r=h-1,\ldots,1).
+\]
+Then for every $p\in\mathcal{B}\cap\Delta_{M-1}$,
+\begin{equation}\label{eq:full_order_bound}
+  D^h\sum_{j=A}^{B-h}(p^{*h})_j
+  \;\ge\;
+  \sum_{j=A}^{B-h}(l^{*h})_j
+  +\mathrm{Knap}\bigl((T_1(i))_{i=0}^{M-1};\,w,\,R\bigr).
+\end{equation}
+In particular, the right-hand side dominates every truncated-order bound (including $\mathrm{LB}_{A,B}^{(1)}$ and $\mathrm{LB}_{A,B}^{(2)}$ of Lemma~\ref{lem:ord2}), and all intermediate integers are bounded by $2^hD^{h-1}$ (verified at compile time in \texttt{bh\_bnb\_engine.c}).
+\end{lemma}
+
+\begin{proof}
+Write $x_i=Dp_i=l_i+\delta_i$, so $0\le\delta_i\le w_i$, $\sum_i\delta_i=R$. By the multinomial/binomial theorem and commutativity of discrete convolution,
+\[
+  \sum_{j=A}^{B-h}((l+\delta)^{*h})_j
+  =\sum_{j=A}^{B-h}(l^{*h})_j
+  +\sum_{r=1}^{h}\binom{h}{r}\sum_{i_1,\ldots,i_r=0}^{M-1}
+     w_r(i_1+\cdots+i_r)\,\delta_{i_1}\cdots\delta_{i_r}.
+\]
+For any fixed $\delta$, define
+\[
+  V_r(s):=\sum_{t=r}^{h}\binom{h}{t}\sum_{i_2,\ldots,i_t=0}^{M-1}
+     w_t(s+i_2+\cdots+i_t)\,\delta_{i_2}\cdots\delta_{i_t},
+\]
+with the empty tuple for $t=r$. Then $V_h(s)=w_h(s)=T_h(s)$ and
+\[
+  V_r(s)=\binom{h}{r}w_r(s)+\sum_{k=0}^{M-1}\delta_k V_{r+1}(s+k).
+\]
+Proceeding backward from $r=h$, suppose $T_{r+1}(s')\le V_{r+1}(s')$ for all $s'$. By definition of $\mathrm{Knap}$ as the minimum of $\sum_k c_k y_k$ over $\{0\le y_k\le w_k,\ \sum_k y_k=R\}$, we have
+\[
+  \mathrm{Knap}\bigl(T_{r+1}(s+\cdot);w,R\bigr)\le\sum_{k=0}^{M-1}\delta_k T_{r+1}(s+k)\le\sum_{k=0}^{M-1}\delta_k V_{r+1}(s+k),
+\]
+hence $T_r(s)\le V_r(s)$. Finally,
+\[
+  \sum_{j=A}^{B-h}((l+\delta)^{*h})_j
+  =\sum_{j=A}^{B-h}(l^{*h})_j+\sum_{i=0}^{M-1}\delta_i V_1(i)
+  \ge \sum_{j=A}^{B-h}(l^{*h})_j+\mathrm{Knap}(T_1;w,R),
+\]
+because $\delta$ is feasible for the final knapsack minimization. The order-$2$ bound of Lemma~\ref{lem:ord2} is obtained by setting $T_r=0$ for $r\ge3$ and stopping the recursion at $r=2$. The coefficient bound follows inductively from $T_h\le1$ and $\sum_{j=0}^{M-1}(T_{r+1}(s+j))y_j\le D\max_s T_{r+1}(s)$, giving $T_1(s)\le2^hD^{h-1}$.
+\end{proof}
+
+\begin{lemma}[Tail Deletion for All $h\ge2$]\label{lem:tail}
+Let $f\ge0$, $\supp(f)\subseteq[0,1]$, $\int_0^1 f=1$, and let $M\ge2$, $r_1,r_2\ge0$ with $r_1+r_2<M$. Restrict $f$ to $J:=[r_1/M,\,1-r_2/M]$ of length $L=1-(r_1+r_2)/M>0$, and let $\tau:=\int_{[0,1]\setminus J}f\le1$. Then
+\[
+  \|f^{*h}\|_\infty \;\ge\; \frac{(1-\tau)^h}{L}\,M_h.
+\]
+Consequently, if a box $\mathcal{B}=\prod_i[l_i/D,u_i/D]$ has $1-\tau\ge (D-\sum_{i<r_1}u_i-\sum_{i\ge M-r_2}u_i)/D$ and a previously certified lower bound $M_h\ge L_0$ satisfies
+\[
+  \frac{(1-\tau)^h}{L}\,L_0\;\ge\;\frac{P}{Q},
+\]
+then every probability profile in $\mathcal{B}\cap\Delta_{M-1}$ (and every density with these block masses) is already certified at level $P/Q$.
+\end{lemma}
+
+\begin{proof}
+Set $a=r_1/M$, $g:=f\,\mathbf 1_J$, and $m_g:=\int_J g=1-\tau>0$. Define $\tilde f(x):=\frac{L}{m_g}\,g(a+Lx)$ on $[0,1]$; then $\tilde f\ge0$, $\supp(\tilde f)\subseteq[0,1]$, and $\int_0^1\tilde f=1$. Changing variables in the $h$-fold convolution gives
+\[
+  g^{*h}(ha+Lt)=\frac{m_g^h}{L}\,\tilde f^{*h}(t)\qquad (t\in\R),
+\]
+so $\|g^{*h}\|_\infty=(m_g^h/L)\|\tilde f^{*h}\|_\infty\ge(m_g^h/L)M_h$ by definition of $M_h$. Since $0\le g\le f$ pointwise and convolution preserves the nonnegative pointwise order, $f^{*h}\ge g^{*h}$ and the first estimate follows. For a box, the tail mass is at most $\tau_{\max}:=(\sum_{i<r_1}u_i+\sum_{i\ge M-r_2}u_i)/D$, and $g$ is monotone in $\tau$; thus the displayed factor bound holds uniformly on $\mathcal{B}$. In integer arithmetic the condition is equivalent to
+\[
+  (D-\tau_{\mathrm{num}})^h\,M\,L_{0,\mathrm{num}}\,Q\;\ge\;D^h\,(M-r_1-r_2)\,P\,L_{0,\mathrm{den}},
+\]
+where $\tau_{\mathrm{num}}=\sum_{i<r_1}u_i+\sum_{i\ge M-r_2}u_i$ and $L_0=L_{0,\mathrm{num}}/L_{0,\mathrm{den}}$; this exact inequality is what the engine tests. In particular, any minimizing sequence with $\|f_n^{*h}\|_\infty\to M_h$ cannot remain in a compact family of boxes on which $\frac{(1-\tau)^h}{L}>1$ with $\tau$ a uniform upper bound.
+\end{proof}
+
+By Lemma~\ref{lem:full_order} (which contains Lemma~\ref{lem:ord2} as a truncation), a box $\mathcal{B}$ is certified to satisfy $\Phi_{h,M}(p) \ge P/Q$ for all $p \in \mathcal{B} \cap \Delta_{M-1}$ whenever there exists a valid pair $(A,B)$ such that
 \[
   \frac{M}{B-A} \cdot \frac{\mathrm{LB}_{A,B}^{(2)}}{D^h} \ge \frac{P}{Q}
   \iff \mathrm{LB}_{A,B}^{(2)} \ge \mathrm{NEED}(B-A) := \left\lceil \frac{(B-A)\,P\,D^h}{M\,Q} \right\rceil,
@@ -481,6 +601,58 @@ All three runs terminate with status \texttt{PROVEN} ($333{,}015$, $295{,}695$, 
 for every $N, g \ge 1$.
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{thm:bh_records_m11_m10}]
+We run the standalone zero-floating-point C11/OpenMP engine \texttt{Erdos28/papers/bh\_finite\_records/bh\_bnb\_engine.c} implementing:
+\begin{enumerate}
+  \item exact reflection reduction of Lemma~\ref{lem:sym-prop}: for even $M$ the half-simplex $\sum_{i<M/2}p_i\le1/2$, and for odd $M$ the exact reflection-invariant constraint $\sum_{i<(M-1)/2}p_i\le\sum_{i>(M-1)/2}p_i$ (equivalently $2\sum_{i<(M-1)/2}p_i+p_{(M-1)/2}\le1$), together with fixed-point simplex propagation in integers;
+  \item exact midpoint window filtering (discarding only windows that already fail at an exact integer feasible point of the box);
+  \item the full-order coupled knapsack lower bound of Lemma~\ref{lem:full_order} for $h\ge4$, and the two-level bound of Lemma~\ref{lem:ord2} for $h=3$, with midpoint margins ordering candidate windows;
+  \item the exact integer tail-deletion test of Lemma~\ref{lem:tail}, using the previously certified bounds $L_0=87/200$ ($h=3$), $347/1000$ ($h=4$), $119/400$ ($h=5$), $13/50$ ($h=6$); and parallel dyadic frontier exploration with deterministic closed-box splitting, which covers $\Delta_{M-1}$ continuously with no grid-sampling gaps.
+\end{enumerate}
+Compilation with \texttt{-O3 -fopenmp -Wall -Wextra -Werror} succeeds with all compile-time \texttt{\_Static\_assert} overflow bounds satisfied. Table~\ref{tab:cert_m11} records the exact runs; all four terminate with status \texttt{PROVEN}. Applying Proposition~\ref{prop:disc} and Theorem~\ref{thm:reduction} yields the stated exact constants $C_h=h!/M_h^{\mathrm{disc}}$ and hence the four bounds for all $N,g\ge1$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Certified zero-\texttt{float64} exact-integer branch-and-bound runs for Theorem~\ref{thm:bh_records_m11_m10} (full-order pruning for $h\ge4$; exact integer/OpenMP engine).}
+\label{tab:cert_m11}
+\begin{tabular}{@{}ccccccr@{}}
+\toprule
+$h$ & $M$ & Target $P/Q$ & $D=2^b$ & Total Nodes & Tail Prunes & Status \\
+\midrule
+$3$ & $11$ & $453/1000$ & $2^{11}$ & $57{,}847{,}357$ & $1{,}742$ & \texttt{PROVEN} \\
+$4$ & $11$ & $356/1000$ & $2^{11}$ & $22{,}772{,}213$ & $0$ & \texttt{PROVEN} \\
+$5$ & $11$ & $308/1000$ & $2^{10}$ & $7{,}489{,}435$ & $0$ & \texttt{PROVEN} \\
+$6$ & $10$ & $270/1000$ & $2^{10}$ & $4{,}523{,}363$ & $0$ & \texttt{PROVEN} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Certified Barrier Witnesses for Equal-Block Partitions]
+The exact-rational verifier certified the following explicit probability vectors (entries divided by $10^4$) in $\Delta_{M-1}$:
+\begin{align*}
+  p^{(3,10)}&=(4324,418,427,447,355,634,548,474,408,1965),\\
+  p^{(4,10)}&=(4111,0,0,278,961,0,184,938,936,2592),\\
+  p^{(4,11)}&=(3967,0,0,846,0,330,486,0,902,952,2517),\\
+  p^{(4,12)}&=(3878,0,0,718,75,313,272,498,0,847,948,2451),\\
+  p^{(4,13)}&=(2387,955,785,1,389,291,318,368,105,629,0,0,3772),\\
+  p^{(6,10)}&=(4743,0,0,0,426,468,490,509,448,2916).
+\end{align*}
+Exact rational evaluation gives, respectively,
+\[
+  \Phi_{3,10}(p^{(3,10)})=0.448855\ldots<\frac{452831}{10^6}=\frac{6}{13.25},
+\]
+\[
+  \begin{aligned}
+    \Phi_{4,10}(p^{(4,10)})&=0.354539\ldots<\frac{24}{66}=\frac{4}{11},\\
+    \Phi_{4,11}(p^{(4,11)})&=0.357987\ldots<\frac{4}{11},\\
+    \Phi_{4,12}(p^{(4,12)})&=0.360700\ldots<\frac{4}{11},\\
+    \Phi_{4,13}(p^{(4,13)})&=0.363304\ldots<\frac{4}{11},
+  \end{aligned}
+\]
+and $\Phi_{6,10}(p^{(6,10)})=0.271983\ldots<720/2620$. Hence no equal-block discretization with $M\le13$ can certify $C_4\le66$ (one needs at least $M=14$, where the certified numerical ceiling is still extremely close to $66$), no $M=10$ proof can reach $C_3\le13.25$ (which is why $M=11$ is used above), and no $M=10$ proof can reach $C_6\le2620$. These exact Fraction evaluations are certified in \texttt{verify\_bh\_m10\_records.py} (\texttt{[BAR]}).
+\end{remark}
+
 \subsection*{Independent Verification Suite}
 The self-contained Python verification script \texttt{Erdos28/certificates/bh\_finite\_records/verify\_bh\_finite\_records.py} (containing no \texttt{float64} operations anywhere in the certification path) performs five independent audits in roughly $20\text{ s}$ total and exits with code $0$:
 \begin{description}
@@ -491,6 +663,17 @@ The self-contained Python verification script \texttt{Erdos28/certificates/bh\_f
   \item[\texttt{[BH5]}] $50$-dps interval arithmetic (\texttt{mpmath.iv}) certification of $C_3$, $C_4$, their roots, and strict improvement over~\cite{CRT2002,Timmons2016,Epi2026}.
 \end{description}
 
+The new $M=11$/$M=10$ records and all barrier witnesses are certified independently in \texttt{Erdos28/papers/bh\_finite\_records/verify\_bh\_m10\_records.py} together with the exact-integer engine \texttt{bh\_bnb\_engine.c} and adversarial rule checker \texttt{bh\_rule\_checker.c}. Its modules are:
+\begin{description}
+  \item[\texttt{[AST]}] AST audit and C token audit rejecting every binary floating-point literal/name/import/format in the certification path.
+  \item[\texttt{[OVF]}] Exact integer overflow audit matching the C11 \texttt{\_Static\_assert} bounds for all four production parameter sets.
+  \item[\texttt{[RULE]}] Independent C11 exact-integer adversarial checker running $3{,}200$ tests of the first/full-order knapsack inequalities and simplex/reflection propagation ($0$ violations).
+  \item[\texttt{[TAIL]}] Exact rational equivalence check of the tail-deletion integer test in Lemma~\ref{lem:tail}.
+  \item[\texttt{[RUN]}] Full recompilation and execution of the four \texttt{PROVEN} runs in Table~\ref{tab:cert_m11}.
+  \item[\texttt{[BAR]}] Exact \texttt{Fraction} evaluation of the six rational barrier witnesses in the preceding remark.
+  \item[\texttt{[IV]}] $60$-dps \texttt{mpmath.iv} interval certification of $C_3,C_4,C_5,C_6$ and their $h$-th roots, all strictly improving the previous records.
+\end{description}
+
 \begin{remark}[Sharpness Witnesses and Finer Partitions]
 Exact rational witnesses certified in \texttt{verify\_bh\_higher\_records.py} give
 $\Phi_{3,9}(p^{(3,9)}) = 0.443447885822\ldots < 0.4435$,
@@ -499,9 +682,11 @@ $\Phi_{6,8}(p^{(6,8)}) = 0.261772473403\ldots < 0.2618$ (alongside
 $\Phi_{4,8}(p^{(4,8)}) = 0.347744838355\ldots < 0.348$ for $h=4$).
 Thus our $M=8$ bounds for $h=4,5,6$ lie within $7\times 10^{-4}$ to $1.8\times 10^{-3}$
 of the $M=8$ discretization ceiling, and our $M=9$ bound for $h=3$ already beats
-the $M=8$ ceiling $0.43266$. Pushing $M_4$ past $0.348$ (where $M=9$ has witness
-$\approx 0.35378$) or scaling to $h \ge 7$ via parallel branch-and-bound is a
-natural direction for future work.
+the $M=8$ ceiling $0.43266$. The subsequent $M=11$/$M=10$ improvements in
+Theorem~\ref{thm:bh_records_m11_m10} push substantially beyond these ceilings;
+pushing $M_4$ further to $C_4\le66$ requires at least $M=14$ by the certified
+$M\le13$ barrier above, and scaling to $h\ge7$ remains a natural direction for
+future work.
 \end{remark}
 
 \section*{AI Declaration}

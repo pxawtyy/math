@@ -35,7 +35,7 @@ We replace $|h_M|^2$ by manifestly positive mixtures of Fej\'er kernels $K_M^{(p
 \[
 \limsup_{N\to\infty} \frac{|R_2(A, N) - c N|}{(c N)^{1/4}} \ge \frac{2}{3(100\pi)^{1/4}} \approx 0.158351.
 \]
-For every odd $k = 2\ell + 1 \ge 3$, we solve the variational problem over \emph{all} manifestly positive Fej\'er mixtures $K_M(\alpha) = \sum_{m=1}^{M-1} w(m/M)|h_m(z_1)|^2$ ($w \ge 0$) in closed form: the Myerson-ironed profile $g_*(t) = \min\bigl(t_*^{1/k} - t_*,\, (t^{1/k} - t)_+\bigr)$ with $t_* = \bigl(\frac{2}{k+1}\bigr)^{k/(k-1)}$ is the unique global optimum, strictly beating both all prior constants and the power-Fej\'er family $K_M^{(p)}$ on every odd $k \ge 3$ (e.g.\ $+3.43\%$ vs.\ $+2.77\%$ at $k=3$, $+4.13\%$ vs.\ $+3.76\%$ at $k=5$, $+4.53\%$ vs.\ $+4.30\%$ at $k=7$, $+4.79\%$ vs.\ $+4.63\%$ at $k=9$, $+4.98\%$ vs.\ $+4.86\%$ at $k=11$, monotonically approaching $\frac{3}{2\sqrt{2}} \approx +6.07\%$ as $k \to \infty$). Finally, combining $K_M^{(2)}$ with an exact finite $K$-step integer convex-hull inequality on sliding window counts $u_{m,n} = |A \cap (n-m, n]|$ (replacing the 1-exponential ansatz $0.158830$) improves the $k = 2$ record further to $0.159338$ ($+6.73\%$ over Chen--Tang).
+For every odd $k = 2\ell + 1 \ge 3$, we solve the variational problem over \emph{all} manifestly positive Fej\'er mixtures $K_M(\alpha) = \sum_{m=1}^{M-1} w(m/M)|h_m(z_1)|^2$ ($w \ge 0$) in closed form: the Myerson-ironed profile $g_*(t) = \min\bigl(t_*^{1/k} - t_*,\, (t^{1/k} - t)_+\bigr)$ with $t_* = \bigl(\frac{2}{k+1}\bigr)^{k/(k-1)}$ is the unique global optimum, strictly beating both all prior constants and the power-Fej\'er family $K_M^{(p)}$ on every odd $k \ge 3$ (e.g.\ $+3.43\%$ vs.\ $+2.77\%$ at $k=3$, $+4.13\%$ vs.\ $+3.76\%$ at $k=5$, $+4.53\%$ vs.\ $+4.30\%$ at $k=7$, $+4.79\%$ vs.\ $+4.63\%$ at $k=9$, $+4.98\%$ vs.\ $+4.86\%$ at $k=11$, monotonically approaching $\frac{3}{2\sqrt{2}} \approx +6.07\%$ as $k \to \infty$). Finally, combining $K_M^{(2)}$ with an exact $K$-step integer convex-hull inequality on sliding window counts $u_{m,n} = |A \cap (n-m, n]|$ (replacing the 1-exponential ansatz $0.158830$) and evaluating the resulting double integral exactly by Taylor--Gamma reduction improves the $k = 2$ record further to $0.1593457$ ($+6.735\%$ over Chen--Tang). We also prove an exact variational barrier for the entire Fej\'er-mixture off-diagonal convex-hull class: its ceiling is certified to be at most $0.15948<0.16$ (with the sharp numerical limit $0.159352$), so exceeding $0.16$ requires a genuinely different kernel or inequality beyond this class.
 \end{abstract}
 
 \maketitle
@@ -164,12 +164,37 @@ finite $K$-step integer convex-hull inequality
 u^2 \;\ge\; u + \sum_{j=1}^K 2(u - j)\,\mathbf{1}_{\{y \le y_j(s)\}}
 \qquad \bigl(u \in \Z_{\ge 0},\; y_j(s) := (\delta s)^2 / (\pi j^2)\bigr)
 \]
-at $K = 25$ and $\delta = 73/200$ yields
+at $K = 120$ and $\delta = 91/250$, together with the exact double-integral
+reduction of the resulting $s$-integrals, yields
 \[
 \limsup_{N\to\infty} \frac{|R_2(A, N) - c N|}{(c N)^{1/4}}
-\;\ge\; 0.159338 \qquad (+6.73\%\text{ over~\cite{ChenTang2011}}),
+\;\ge\; 0.1593457 \qquad (+6.735\%\text{ over~\cite{ChenTang2011}}),
 \]
-strictly improving Theorem~\ref{thm:offdiag} \textup{($0.158830$)}.
+strictly improving both Theorem~\ref{thm:offdiag} \textup{($0.158830$)} and
+the earlier $K=25$, $\delta=73/200$ finite-Riemann bound
+\textup{($0.159338$)}.
+\end{theorem}
+
+\begin{theorem}[Variational barrier for the Fej\'er-mixture off-diagonal class]\label{thm:offdiag_barrier}
+In the Fej\'er-mixture off-diagonal convex-hull framework, for every
+$\delta>0$ and every nonnegative continuous weight $w$ on $[0,1]$, the
+normalized lower-bound functional is bounded by
+\[
+\frac{\int_0^1 w(s)\,A_\delta(s)\,ds}
+{\left(\int_0^1 \left(\int_t^1 w(s)\,ds\right)^2 dt\right)^{1/2}}
+\;\le\;\frac{1}{2\gamma_{\mathrm{CT}}}
+\left(\int_0^\infty F(t)_+^2\,dt\right)^{1/2}
+\;<\;0.15948\;<\;0.16,
+\]
+where $\gamma_{\mathrm{CT}} = \sqrt{15}\,(2\pi)^{1/4}/8$, $u_+:=\max(u,0)$,
+\[
+F(t):=\frac{1}{\sqrt2}-2t+\frac{8}{\sqrt\pi}
+\sum_{j=1}^{\infty}\int_0^{t^2/(\pi j^2)} y^{1/2}e^{-2y}\,dy,
+\]
+and $A_\delta$ is defined in the proof. Consequently the exact variational
+ceiling of this class (numerically $0.159352\ldots$) is strictly below
+$0.16$; no choice of Fej\'er-mixture profile $w$ and scale $\delta$ within
+this off-diagonal convex-hull framework can reach $0.16$.
 \end{theorem}
 
 \section{Exact Asymptotics of Power-Fej\'er Mixtures and Global $H^1$ Optimality}
@@ -481,18 +506,101 @@ F_j(s) \;:=\; \frac{\delta s}{\sqrt{\pi}}\int_0^{y_j(s)} y^{1/2} e^{-2y}\,dy
 By Leibniz's rule, the boundary term at $y = y_j(s) = (\delta s)^2/(\pi j^2)$
 cancels identically, leaving
 $F_j'(s) = \frac{\delta}{\sqrt{\pi}}\int_0^{y_j(s)} y^{1/2} e^{-2y}\,dy \ge 0$,
-strictly increasing on $[0, 1]$ (with $F_j(0) = 0$).  Therefore the left Riemann
-sum $\frac{1}{N_s}\sum_{i=1}^{N_s - 1} F_j(i/N_s)$ is a rigorous lower bound on
-$\int_0^1 F_j(s)\,ds$.  Evaluating with $K = 25$, $\delta = 73/200$, and
-$N_s = 400$ in 50-digit \texttt{mpmath.iv} (using the alternating Taylor series
-$\int_0^Y y^{1/2} e^{-2y}\,dy = \sum_{r=0}^\infty \frac{(-2)^r Y^{r+3/2}}{r!(r+3/2)}$
-for $0 \le Y < 1/4$ and the exact antiderivative
-$\int_0^Y y e^{-2y}\,dy = \frac{1 - (1+2Y)e^{-2Y}}{4}$) in suite \texttt{[EFV3]}
-of \texttt{verify\_erdos\_fuchs\_polya\_v2.py} certifies
-$\Lambda \ge 0.1593382865 > 0.159338$. \qed
+strictly increasing on $[0, 1]$ (with $F_j(0) = 0$).  Put
+$c_j := \delta^2/(\pi j^2)$.  Interchanging the $s$ and $y$ integrals gives the
+exact one-dimensional reductions
+\[
+\int_0^1 F_j(s)\,ds
+= \frac{\delta}{2\sqrt{\pi}}\, I_1(c_j) - j\, I_2(c_j),
+\]
+where
+\[
+I_1(c)=\int_0^c \left(1-\frac{y}{c}\right)y^{1/2}e^{-2y}\,dy,
+\qquad
+I_2(c)=\int_0^c \left(1-\sqrt{\frac{y}{c}}\right)y e^{-2y}\,dy.
+\]
+For $0<c<1/4$ the integrands have strictly decreasing alternating Taylor
+expansions
+\[
+I_1(c)=\sum_{r\ge0}\frac{(-2)^r}{r!}\frac{c^{r+3/2}}{(r+\frac32)(r+\frac52)},
+\qquad
+I_2(c)=\sum_{r\ge0}\frac{(-2)^r}{r!}\frac{c^{r+2}}{(r+2)(2r+5)},
+\]
+whose remainders are bounded by the first omitted term.  Evaluating these
+enclosures in 50-digit \texttt{mpmath.iv} with $K=120$, $\delta=91/250$ in
+suite \texttt{[RECORD]} of \texttt{verify\_erdos\_fuchs\_polya\_v3.py}
+certifies
+\[
+\Lambda \ge 0.1593457456\ldots > 0.159338.
+\]
+(The earlier $K=25$, $\delta=73/200$ left-Riemann evaluation of suite
+\texttt{[EFV3]} of \texttt{verify\_erdos\_fuchs\_polya\_v2.py} gave
+$0.1593382865$.) \qed
+
+\begin{proof}[Proof of Theorem~\ref{thm:offdiag_barrier}]
+In the continuum limit of the Fej\'er-mixture off-diagonal convex-hull
+bound, the normalized numerator above is
+\[
+N_\delta(w)=\int_0^1 w(s)A_\delta(s)\,ds,
+\]
+with
+\[
+A_\delta(s):=\frac{\delta s}{\sqrt{2}}-\frac{\delta^2 s^2}{3}
++\int_0^\infty 4y e^{-2y}
+\max_{k\ge0}\left[
+\frac{2\delta s}{\sqrt{\pi}}k\,y^{-1/2}-k(k+1)\right]dy,
+\]
+while the error-term denominator involves
+$g_w(t):=\int_t^1 w(s)\,ds$ and
+\[
+\left(\int_0^1 g_w(t)^2\,dt\right)^{1/2}.
+\]
+The multiplier is $N_\delta(w)/(2\gamma_{\mathrm{CT}}\sqrt{\delta}\,
+\|g_w\|_2)$, where $\gamma_{\mathrm{CT}}=\sqrt{15}(2\pi)^{1/4}/8$.
+Since $A_\delta(0)=0$ and $w=-g_w'\ge0$, integration by parts gives
+\[
+N_\delta(w)=\int_0^1 g_w(t)A_\delta'(t)\,dt
+\le \int_0^1 g_w(t)(A_\delta'(t))_+\,dt
+\le \|g_w\|_2\,\|(A_\delta')_+\|_2,
+\]
+by Cauchy--Schwarz.  Now
+\[
+A_\delta'(s)=\delta\left[
+\frac{1}{\sqrt2}-2\delta s+\frac{8}{\sqrt\pi}
+\sum_{j\ge1}\int_0^{(\delta s)^2/(\pi j^2)} y^{1/2}e^{-2y}\,dy
+\right]=\delta F(\delta s).
+\]
+Changing variables $t=\delta s$ gives
+\[
+\int_0^1 (A_\delta'(s))_+^2\,ds
+=\delta\int_0^\delta F(t)_+^2\,dt
+\le \delta\int_0^\infty F(t)_+^2\,dt.
+\]
+Consequently every $w$ and every $\delta>0$ satisfy
+\[
+\Lambda \le
+\frac{1}{2\gamma_{\mathrm{CT}}}
+\left(\int_0^\infty F(t)_+^2\,dt\right)^{1/2}.
+\]
+The integrand is positive only for $0\le t\le t_0$ with
+$t_0\approx0.3692$; using
+$\int_0^Y y^{1/2}e^{-2y}\,dy
+\le\min\bigl(\frac{\sqrt\pi}{4\sqrt2},\,\frac23 Y^{3/2}\bigr)$,
+interval cell bounds on $[0,0.4]$, interval negativity checks on
+$[0.4,10]$, and the analytic tail bound $F(t)\le 1/\sqrt2-0.38\,t<0$
+for $t\ge10$ in suite \texttt{[BARRIER]} of
+\texttt{verify\_erdos\_fuchs\_polya\_v3.py} certify
+\[
+\int_0^\infty F(t)_+^2\,dt \le 0.05976841,
+\qquad
+\frac{1}{2\gamma_{\mathrm{CT}}}\sqrt{0.05976841}
+\le 0.15948<0.16.
+\]
+This proves the claimed variational barrier. \qed
+\end{proof}
 
 \section*{AI Declaration}
-The author used the generative AI system Gemini as a research assistant during the development of this work---specifically for exploring power-Fej\'er mixtures, $H^1$ variational bounds, and the off-diagonal convex-hull refinement, drafting the interval-arithmetic verification script \texttt{verify\_erdos\_fuchs\_polya.py}, and polishing the LaTeX exposition. All mathematical arguments, computations, references, and final text were reviewed by the author, who takes full responsibility for the entire manuscript.
+The author used the generative AI system Gemini as a research assistant during the development of this work---specifically for exploring power-Fej\'er mixtures, $H^1$ variational bounds, and the off-diagonal convex-hull refinement, drafting the interval-arithmetic verification scripts \texttt{verify\_erdos\_fuchs\_polya.py}, \texttt{verify\_erdos\_fuchs\_polya\_v2.py}, and \texttt{verify\_erdos\_fuchs\_polya\_v3.py}, and polishing the LaTeX exposition. All mathematical arguments, computations, references, and final text were reviewed by the author, who takes full responsibility for the entire manuscript.
 
 \begin{table}[ht]
 \centering
@@ -502,7 +610,7 @@ The author used the generative AI system Gemini as a research assistant during t
 \toprule
 $k$ & Parity & $p$ & Gain $\mathcal{M}_k(p)$ & Prior $C_k^{\mathrm{ord}}$~\cite{ChenTang2011,Yan2026} & New $C_k^{\mathrm{ord}}$ & New $C_k^{\mathrm{unord}}$ \\
 \midrule
-$2$  & even & $2$     & $1.060660$ ($+6.07\%$) & $0.08877129$ & $0.09415617$ & $0.15835117$ ($0.158830^*$ Thm.~\ref{thm:offdiag}) \\
+$2$  & even & $2$     & $1.060660$ ($+6.07\%$) & $0.08877129$ & $0.09415617$ & $0.15835117$ ($0.1593457^*$ Thm.~\ref{thm:offdiag_kstep}) \\
 $3$  & odd  & $36/25$ & $1.027659$ ($+2.77\%$) & $0.06928230$ & $0.07119855$ & $0.27295095$ \\
 $4$  & even & $2$     & $1.060660$ ($+6.07\%$) & $0.03894319$ & $0.04130550$ & $0.44788474$ \\
 $5$  & odd  & $79/50$ & $1.037608$ ($+3.76\%$) & $0.07027158$ & $0.07291437$ & $2.64362014$ \\

@@ -23,6 +23,9 @@ Checks:
        in p in {5, 7, 11, 13, 17, 19}.
   [V3] Exact combinatorial verification of Mode A / Mode B ceilings giving 52 (H_-) and 58 (H_+).
   [V4] Direct 100% coverage and max r_A <= 58 (<= 52 on H_-) for all primes 2 <= p <= 100.
+  [W1] Symbolic coverage and exact H_+ block-level weight tables for the nine-arc
+       upper-half-sharpened design A_new (B1a<=4, B1b<=8, Baa<=4, Bbb<=12, comp<=12 -> 52).
+  [W2] Exact full convolution of A_new for all primes 7 <= p <= 307 (coverage and r_A <= 52).
 """
 import ast
 from fractions import Fraction
@@ -522,6 +525,143 @@ def check_V4():
     print(f"[V4] PASS: 100% coverage & r_A <= 58 (<= 52 on H_-) verified for all primes 2<=p<=100 (max_low={max_low}, max_hi={max_hi}).")
 
 
+def check_W1():
+    """Symbolic certification of the nine-arc upper-half design A_new.
+
+    Sections:
+      * deterministic S=0 coverage shift tables for QR (1,1) and NQR (a,b);
+      * exact block level weight tables on H_+ giving
+        B11 <= 8, Baa <= 4, Bbb <= 12, B1a <= 4, B1b <= 8,
+        and B11 + 2*Bab <= 12, hence total 12+4+12+2*4+2*8 = 52.
+    """
+    # shift availability on digit intervals L and H
+    G0 = {"L": {0}, "H": {0, -1}}
+    Ga = {"L": {0}, "H": {-1}}
+    Gb = {"L": {0, 1}, "H": {0, -1}}
+    # deterministic coverage of all feasible interval/carry cases
+    # diagonal (1,1): delta=0 for LL, delta=1 for HH; mixed can be either
+    for h1, h2, deltas in (
+        ("L", "L", (0,)),
+        ("H", "H", (1,)),
+        ("L", "H", (0, 1)),
+        ("H", "L", (0, 1)),
+    ):
+        for d in deltas:
+            assert any(c1 + c2 + d == 0 for c1 in G0[h1] for c2 in G0[h2])
+    # NQR pair (a,b): G1=Ga first coordinate, G2=Gb second coordinate
+    for h1, h2, deltas in (
+        ("L", "L", (0,)),
+        ("H", "H", (1,)),
+        ("L", "H", (0, 1)),
+        ("H", "L", (0, 1)),
+    ):
+        for d in deltas:
+            assert any(
+                c1 + c2 + d == 0 for c1 in Ga[h1] for c2 in Gb[h2]
+            )
+
+    groups = [G0, Ga, Gb]
+    # root categories on H_+: (half(x), half(y)) with delta = 1 iff HH
+    types = [("L", "H"), ("L", "L"), ("H", "L"), ("H", "H")]
+    deltas = [0, 0, 0, 1]
+
+    def weight_table(Gi, Gj):
+        tab = {}
+        for t, (hx, hy) in enumerate(types):
+            for c1 in Gi[hx]:
+                for c2 in Gj[hy]:
+                    S = c1 + c2 + deltas[t]
+                    key = (t, S)
+                    tab[key] = tab.get(key, 0) + 1
+        Ss = sorted({S for _, S in tab})
+        # sharp per-level maxima for <=2 roots of any allowed category
+        per_S = {}
+        for S in Ss:
+            per_S[S] = 2 * max(tab.get((t, S), 0) for t in range(4))
+        return per_S, tab
+
+    b11, tab11 = weight_table(G0, G0)
+    baa, _ = weight_table(Ga, Ga)
+    bbb, _ = weight_table(Gb, Gb)
+    b1a, _ = weight_table(G0, Ga)
+    b1b, _ = weight_table(G0, Gb)
+    bab, tabab = weight_table(Ga, Gb)
+
+    # exact ceilings
+    assert sum(b11.values()) == 8
+    assert sum(baa.values()) == 4
+    assert sum(bbb.values()) == 12
+    assert sum(b1a.values()) == 4
+    assert sum(b1b.values()) == 8
+
+    # complementary triple B11 + B_ab + B_ba = B11 + 2*Bab,
+    # levelwise using shared Delta(S) class (QR vs NQR):
+    Ss = sorted(set(b11) | set(bab))
+    comp = {}
+    for S in Ss:
+        qr_bound = 2 * max(tab11.get((t, S), 0) for t in range(4))
+        nqr_bound = 4 * max(tabab.get((t, S), 0) for t in range(4))
+        comp[S] = max(qr_bound, nqr_bound)
+    assert comp == {-1: 4, 0: 4, 1: 4}
+    assert sum(comp.values()) == 12
+    assert 12 + 4 + 12 + 2 * 4 + 2 * 8 == 52
+    print(
+        "[W1] PASS: nine-arc symbolic coverage and H_+ block ceilings certified "
+        "(B1a<=4, B1b<=8, Baa<=4, Bbb<=12, comp<=12 -> 52)."
+    )
+
+
+def build_new_design_union(p: int):
+    m = p * p
+    H = (p + 1) // 2
+    g, a, b = find_valid_gab(p)
+
+    def arc(coef, sh, lo, hi):
+        return [(u + p * ((coef * u * u + sh) % p)) % m for u in range(lo, hi)]
+
+    parts = [
+        arc(1, 0, 0, H),
+        arc(1, 0, H, p),
+        arc(1, -1, H, p),
+        arc(a, 0, 0, H),
+        arc(a, -1, H, p),
+        arc(b, 0, 0, H),
+        arc(b, 0, H, p),
+        arc(b, 1, 0, H),
+        arc(b, -1, H, p),
+    ]
+    A = sorted({x for arr in parts for x in arr})
+    return A, H
+
+
+def check_W2():
+    """Exact full convolution of A_new for all primes 7 <= p <= 307."""
+    primes = [p for p in range(7, 308) if is_prime(p)]
+    worst_Hp = 0
+    worst_all = 0
+    for p in primes:
+        m = p * p
+        A, H = build_new_design_union(p)
+        assert len(A) <= (9 * p - 1) // 2
+        cnt = [0] * m
+        for x in A:
+            for y in A:
+                z = x + y
+                if z >= m:
+                    z -= m
+                cnt[z] += 1
+        assert min(cnt) >= 1
+        mx = max(cnt)
+        mxHp = max(cnt[k] for k in range(m) if k % p >= H)
+        assert mx <= 52 and mxHp <= 52
+        worst_all = max(worst_all, mx)
+        worst_Hp = max(worst_Hp, mxHp)
+    print(
+        f"[W2] PASS: exact A_new coverage and r_A <= 52 verified for all {len(primes)} "
+        f"primes 7 <= p <= 307 (worst_all={worst_all}, worst_H+={worst_Hp})."
+    )
+
+
 def main():
     t0 = time.perf_counter()
     ast_audit()
@@ -534,8 +674,10 @@ def main():
     check_V2()
     check_V3()
     check_V4()
+    check_W1()
+    check_W2()
     dt = time.perf_counter() - t0
-    print(f"ALL [AST], [R1]--[R5], [V1]--[V4] CERTIFIED PASS in {dt:.2f} s (pure int + Fraction, zero float64)")
+    print(f"ALL [AST], [R1]--[R5], [V1]--[V4], [W1]--[W2] CERTIFIED PASS in {dt:.2f} s (pure int + Fraction, zero float64)")
     return 0
 
 

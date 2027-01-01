@@ -13,7 +13,7 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\F}{\mathbb{F}}
 
-\title[An Explicit Order-$2$ Basis with Quadratic Average Below $16{,}473$]{An Explicit Additive Basis of Order $2$ with Quadratic Representation Average Below $16{,}473$}
+\title[An Explicit Order-$2$ Basis with Quadratic Average Below $15{,}298$]{An Explicit Additive Basis of Order $2$ with Quadratic Representation Average Below $15{,}298$}
 \author{Michael Kuwahara}
 \email{michaelkuwahara5@gmail.com}
 \date{December 2026}
@@ -26,11 +26,11 @@
 \begin{abstract}
 A classical theorem of Ruzsa (1990), resolving the $r=2$ case of Erd\H{o}s Problem~\#1192, asserts the existence of an additive basis $A \subset \N$ of order $2$ whose ordered representation function $\sigma_A(n) := |\{(a,a')\in A^2 : a+a'=n\}|$ satisfies bounded quadratic average $\sum_{n=0}^N \sigma_A(n)^2 \le C N$. The only previously published explicit constant is $C = 1{,}069{,}693{,}154$ for $N \ge 7.6285 \times 10^{27}$, due to Min Tang (2010).
 
-We construct a completely explicit, deterministic full additive basis $A \subset \N$ ($A+A=\N$, zero exceptions) using asymmetric two-parabola zero-sum blocks $v \equiv \pm u^2 \pmod p$ coupled with coprime two-digit patches on $p\Z$, asymmetric scale-separation shifts, and a physical-space fixed-point energy recursion avoiding $L^4$-Minkowski blow-up. Certified in exact \texttt{\_\_int128} integer arithmetic and $50$-digit interval arithmetic (\texttt{mpmath.iv}, zero \texttt{float64}), this single basis satisfies
+We construct a completely explicit, deterministic full additive basis $A \subset \N$ ($A+A=\N$, zero exceptions) using asymmetric two-parabola zero-sum blocks $v \equiv \pm u^2 \pmod p$ coupled with coprime two-digit patches on $p\Z$, asymmetric scale-separation shifts, an optimized small-block initial seed, and a physical-space fixed-point energy recursion avoiding $L^4$-Minkowski blow-up. Certified in exact \texttt{\_\_int128} integer arithmetic and $50$-digit interval arithmetic (\texttt{mpmath.iv}, zero \texttt{float64} audited by an AST check), this single basis satisfies
 \[
-\sum_{n=0}^N \sigma_A(n)^2 \le 16{,}473\, N \quad \text{for all } N \ge 1,
+\sum_{n=0}^N \sigma_A(n)^2 \le 15{,}298\, N \quad \text{for all } N \ge 1,
 \]
-together with $\sum_{n=0}^N \sigma_A(n)^2 \le 10{,}037\, N$ for all $N \ge 12 \cdot 25{,}265{,}833^2 \approx 7.66 \times 10^{15}$ and $\limsup_{N\to\infty} N^{-1}\sum_{n=0}^N \sigma_A(n)^2 \le 7{,}542$. This improves Tang's constant by factors of $64{,}936\times$ to $141{,}831\times$ while eliminating the $7.6 \times 10^{27}$ threshold completely.
+together with $\sum_{n=0}^N \sigma_A(n)^2 \le 10{,}018\, N$ for all $N \ge 14 \cdot 2{,}313{,}667^2 = 74{,}942{,}769{,}816{,}446$ and $\limsup_{N\to\infty} N^{-1}\sum_{n=0}^N \sigma_A(n)^2 \le 7{,}095$. This improves the previous certified bounds $(16{,}473;\,10{,}037;\,7{,}542)$ of the present architecture, reduces Tang's constant by factors exceeding $6.9\times 10^4$ and $1.5\times 10^5$, and eliminates the $7.6 \times 10^{27}$ threshold completely.
 \end{abstract}
 
 \maketitle
@@ -49,19 +49,26 @@ For $r = 2$, Ruzsa~\cite{Ruzsa1990} answered this affirmatively in 1990 (the cas
 \]
 (A streamlined qualitative proof without explicit constants was later given by Chen and Yang~\cite{ChenYang2013}.)
 
-The purpose of this paper is to reduce Tang's constant by roughly five orders of magnitude while simultaneously removing the $10^{27}$ threshold so that the bound holds for \emph{every} integer $N \ge 1$.
+The purpose of this paper is to reduce Tang's constant by roughly five orders of magnitude while simultaneously removing the $10^{27}$ threshold so that the bound holds for \emph{every} integer $N \ge 1$. We improve the earlier certified constants $(16{,}473;\,10{,}037;\,7{,}542)$ of this same block architecture to $(15{,}298;\,10{,}018;\,7{,}095)$ by optimizing the block parameters, the geometric shift, the explicit prime chain, and the small-block initial seed.
 
 \begin{theorem}\label{thm:main}
 There exists an explicit, deterministic additive basis $A \subset \N$ of order $2$ ($A + A = \N$) such that:
 \begin{enumerate}
-\item[(i)] $\displaystyle \sum_{n=0}^N \sigma_A(n)^2 \le 16{,}473\, N$ for all $N \ge 1$;
-\item[(ii)] $\displaystyle \sum_{n=0}^N \sigma_A(n)^2 \le 10{,}037\, N$ for all $N \ge 12 \cdot 25{,}265{,}833^2 = 7{,}660{,}347{,}806{,}206{,}668$;
-\item[(iii)] $\displaystyle \limsup_{N\to\infty} \frac{1}{N} \sum_{n=0}^N \sigma_A(n)^2 \le 7{,}542$.
+\item[(i)] $\displaystyle \sum_{n=0}^N \sigma_A(n)^2 \le 15{,}298\, N$ for all $N \ge 1$;
+\item[(ii)] $\displaystyle \sum_{n=0}^N \sigma_A(n)^2 \le 10{,}018\, N$ for all $N \ge 14 \cdot 2{,}313{,}667^2 = 74{,}942{,}769{,}816{,}446$;
+\item[(iii)] $\displaystyle \limsup_{N\to\infty} \frac{1}{N} \sum_{n=0}^N \sigma_A(n)^2 \le 7{,}095$.
 \end{enumerate}
 \end{theorem}
 
 \begin{remark}
-With $(L,\beta,\alpha)=(10,36,3)$, the same method yields an explicit asymptotic constant $\limsup_{N\to\infty} N^{-1}\sum_{n=0}^N \sigma_A(n)^2 \le 6{,}842$ (a $156{,}342\times$ improvement over~\cite{Tang2010}); in Theorem~\ref{thm:main} we adopt $(L,\beta,\alpha)=(6,24,2)$ to optimize the universal bound valid for all $N \ge 1$ on a single basis $A$.
+The certified basis in Theorem~\ref{thm:main} uses
+$(L,\beta,\alpha)=(7,25,2)$, shifts $(s_-,s_+)=(41/500,209/500)$, and an
+optimized small-block seed $(L_0,\beta_0)=(6,9)$ in the initial layer.
+Compared with the earlier certified parameters $(L,\beta,\alpha)=(6,24,2)$,
+$(L_0,\beta_0)=(2,4)$ giving $(16{,}473;\,10{,}037;\,7{,}542)$, this lowers
+both headline constants simultaneously to $(15{,}298;\,10{,}018;\,7{,}095)$
+and moves the tail threshold down from $12\cdot25{,}265{,}833^2$ to
+$14\cdot2{,}313{,}667^2$.
 \end{remark}
 
 \subsection*{Key Innovations}
@@ -69,7 +76,7 @@ Three structural ideas account for the five-order-of-magnitude reduction over~\c
 \begin{enumerate}
 \item \emph{Zero-sum two-parabola blocks $P_+ \cup P_-$.} Pointwise-bounded constructions in $\Z/m\Z$ require at least three complementary Legendre parabolas (e.g.\ Chen's dichotomy), because two opposite parabolas $(u, \pm u^2)$ produce a spike of multiplicity $p$ at $(0,0) \in \F_p^2$. For the $L^2$ energy, however, $O(1)$ points of multiplicity $p$ contribute only $O(p^2)$, while eliminating the third parabola reduces block $L^2$-energy by nearly a factor of $10$ and works for \emph{every} odd prime $p$ without congruence restrictions or quadratic non-residues.
 \item \emph{Sidon factorization and coprime $c=0$ patches.} Writing $B_+ = S_+ + Q_+ + p\{0,\dots,L\}$ and $B_- = S_- + Q_- + (Lp^2)\{0,\dots,\beta\}$ reveals that $Q_\pm$ are exact Sidon sets in $\Z$ for all $L \ge 2$. This yields an \emph{exact} closed-form identity for $E_2(B_-)$, a sharp Jacobsthal bound for $E_2(B_+)$, and an exact difference profile $\Delta_1(B_+ \cup B_-, d) \le L + b + 12$ outside $O(1)$ multiples of $p$ and $Lp^2$. Choosing the two-digit patch radix $r_0$ coprime to $Lp$ collapses the patch cross-energy by over an order of magnitude.
-\item \emph{Asymmetric shifts and physical-space fixed-point recursion.} Placing the dense block $B_+$ higher than the sparse block $B_-$ ($S_+ > S_-$, $S_+ + S_- = (\alpha-1)Lp^2$) prevents $B_{k+1,+} + B_{k+1,+}$ from contributing on $[0,N_k]$ and keeps $B_{k+2} \cap [0,N_k] = \emptyset$. Combining direct expansion of $\sigma_{X_{k-1}\cup B_k}^2$ with continuum sub-interval truncation of $B_k \cap [0,N]$ and $B_{k+1} \cap [0,N]$ avoids the $(1-\lambda^{-1/4})^{-4}$ penalty of $L^4$-Minkowski gluing and requires only nine explicit primes to pass Schoenfeld's threshold $2{,}010{,}760$.
+\item \emph{Asymmetric shifts and physical-space fixed-point recursion.} Placing the dense block $B_+$ higher than the sparse block $B_-$ ($S_+ > S_-$, $S_+ + S_- = (\alpha-1)Lp^2$) prevents $B_{k+1,+} + B_{k+1,+}$ from contributing on $[0,N_k]$ and keeps $B_{k+2} \cap [0,N_k] = \emptyset$. Combining direct expansion of $\sigma_{X_{k-1}\cup B_k}^2$ with continuum sub-interval truncation of $B_k \cap [0,N]$ and $B_{k+1} \cap [0,N]$ avoids the $(1-\lambda^{-1/4})^{-4}$ penalty of $L^4$-Minkowski gluing and requires only seven explicit primes to pass Schoenfeld's threshold $2{,}010{,}760$; optimizing the small-block seed to $(L_0,\beta_0)=(6,9)$ lowers the initial-layer energy substantially.
 \end{enumerate}
 
 \section{The Zero-Sum Two-Parabola Block and Exact Covering}
@@ -254,29 +261,29 @@ Summing these four bounds gives~\eqref{eq:E2_B_B0}.
 
 \section{Asymmetric Multiscale Gluing and Proof of Theorem~\ref{thm:main}}
 
-Set $L = 6$, $\beta = 24$ ($b = 25$), $\alpha = 2$, so $\lambda_{\max} = 1 + \beta/\alpha = 13$, and fix the rational shift parameters
+Set $L = 7$, $\beta = 25$ ($b = 26$), $\alpha = 2$, so $\lambda_{\max} = 1 + \beta/\alpha = 27/2 = 13.5$, and fix the rational shift parameters
 \[
-s_- := \frac{79}{1000}, \qquad s_+ := \frac{421}{1000} = 1 - \frac{1}{\alpha} - s_-.
+s_- := \frac{41}{500}, \qquad s_+ := \frac{209}{500} = 1 - \frac{1}{\alpha} - s_-.
 \]
 
 \subsection{Construction of the Full Basis $A$}
-Let $p_1 = 251$, $N_0 = 12 p_1^2 = 756{,}012$, and let
+Let $p_1 = 257$, $N_0 = 14 p_1^2 = 924{,}686$, and let
 \[
-(p_2, p_3, \dots, p_{10}) = (887,\, 3{,}191,\, 11{,}503,\, 41{,}467,\, 149{,}503,\, 539{,}039,\, 1{,}943{,}531,\, 7{,}007{,}491,\, 25{,}265{,}833).
+(p_2, p_3, \dots, p_8) = (941,\, 3{,}457,\, 12{,}697,\, 46{,}649,\, 171{,}383,\, 629{,}701,\, 2{,}313{,}667).
 \]
-For $k \ge 10$, since $p_k \ge p_{10} = 25{,}265{,}833 > 2{,}010{,}760$, Schoenfeld's explicit prime-gap theorem~\cite[Corollary~1]{Schoenfeld1976} guarantees a prime $p_{k+1}$ in the interval
+For $k \ge 8$, since $p_k \ge p_8 = 2{,}313{,}667 > 2{,}010{,}760$, Schoenfeld's explicit prime-gap theorem~\cite[Corollary~1]{Schoenfeld1976} guarantees a prime $p_{k+1}$ in the interval
 \[
-\left[ \frac{\sqrt{13}}{1 + \frac{1}{16597}}\, p_k,\; \sqrt{13}\, p_k \right].
+\left[ \frac{\sqrt{27/2}}{1 + \frac{1}{16597}}\, p_k,\; \sqrt{27/2}\, p_k \right].
 \]
-Set $N_{k-1} := 12 p_k^2$ for all $k \ge 1$, and $\lambda_k := N_k / N_{k-1} = (p_{k+1}/p_k)^2$. By direct check for $2 \le k \le 9$ and Schoenfeld's theorem for $k \ge 10$, every $k \ge 2$ satisfies
+Set $N_{k-1} := 14 p_k^2$ for all $k \ge 1$, and $\lambda_k := N_k / N_{k-1} = (p_{k+1}/p_k)^2$. By direct check for $2 \le k \le 7$ and Schoenfeld's theorem for $k \ge 8$, every $k \ge 2$ satisfies
 \begin{equation}\label{eq:lam_range}
-\lambda_{\min} := \left(\frac{3191}{887}\right)^2 \approx 12.9421 \le \lambda_k \le 13, \qquad \lambda_k \ge \lambda_{\mathrm{tail}} := 13\left(1 + \frac{1}{16597}\right)^{-2} \quad (k \ge 10).
+\lambda_{\min} := \left(\frac{12697}{3457}\right)^2 \approx 13.4897 \le \lambda_k \le 13.5, \qquad \lambda_k \ge \lambda_{\mathrm{tail}} := 13.5\left(1 + \frac{1}{16597}\right)^{-2} \quad (k \ge 8).
 \end{equation}
-In particular, $s_- \lambda_k > 1.0224 > 1$ for all $k \ge 2$.
+In particular, $s_- \lambda_k > 1.106 > 1$ for all $k \ge 2$.
 
-For each $k \ge 2$, construct the block $B_k := B(p_k)$ of Section~2 with $S_{k,-} := \lfloor s_- N_{k-1} \rfloor$ and $S_{k,+} := (\alpha-1) L p_k^2 - S_{k,-}$. Since $N_k = \lambda_k N_{k-1} \le 13 N_{k-1} = N_{k-1} + L \beta p_k^2$, Lemma~\ref{lem:covering} implies $B_k + B_k \supset [N_{k-1}, N_k]$ for every $k \ge 2$.
+For each $k \ge 2$, construct the block $B_k := B(p_k)$ of Section~2 with $S_{k,-} := \lfloor s_- N_{k-1} \rfloor$ and $S_{k,+} := (\alpha-1) L p_k^2 - S_{k,-}$. Since $N_k = \lambda_k N_{k-1} \le 13.5 N_{k-1} = N_{k-1} + L \beta p_k^2$, Lemma~\ref{lem:covering} implies $B_k + B_k \supset [N_{k-1}, N_k]$ for every $k \ge 2$.
 
-For the initial interval $[0, N_1] = [0, 9{,}441{,}228]$, we let $X_1 := B_{\mathrm{init}} \cup B_1$, where $B_{\mathrm{init}} \subset [0, 756{,}012]$ is an explicit finite basis constructed from $\{0,\dots,10\}\cup\{11j : 1\le j\le 10\}$ followed by small $(L_0,\beta_0)=(2,4)$ blocks, and $B_1 := B(251)$ with $S_{1,-} = \lfloor 82 N_0 / 1000 \rfloor$ and $r_0 = 191$. Define the infinite set
+For the initial interval $[0, N_1] = [0, 12{,}396{,}734]$, we let $X_1 := B_{\mathrm{init}} \cup B_1$, where $B_{\mathrm{init}} \subset [0, 924{,}686]$ is an explicit finite basis constructed from $\{0,\dots,10\}\cup\{11j : 1\le j\le 10\}$ followed by small $(L_0,\beta_0)=(6,9)$ blocks, and $B_1 := B(257)$ with $S_{1,-} = \lfloor 100 N_0 / 1000 \rfloor$ and $r_0 = 213$. Define the infinite set
 \[
 A := X_1 \cup \bigcup_{k=2}^\infty B_k, \qquad X_k := X_1 \cup \bigcup_{j=2}^k B_j \quad (k \ge 2).
 \]
@@ -301,42 +308,43 @@ E_2(P, B_{\mathrm{sub}}) \le |B_{\mathrm{sub}}||P| + \big( L(L+1)\mathbf{1}_{B_+
 where $S_r(b_{\mathrm{sub}}, M_P) = \sum_{r=1}^{\min(b_{\mathrm{sub}}-1, \lfloor M_P/(Lp^2)\rfloor)} 2(b_{\mathrm{sub}} - r)$ and $D_0 = b_{\mathrm{sub}}$ if $B_+ \not\subset B_{\mathrm{sub}}$ and $D_0 = L + b_{\mathrm{sub}} + 12$ otherwise. Folding in $B_{k,0}$ via~\eqref{eq:cross_diff} adds $(E_2(P) E_2(B_{k,0}))^{1/4}$ to $\sqrt{E_2(P, B_{\mathrm{sub}})}$.
 \end{enumerate}
 
-For an arbitrary integer $N \in [N_{k-1}, N_k]$, write $N = \theta N_{k-1}$ with $\theta \in [1, \lambda_k]$. Because $S_{k+2,-} = \lfloor s_- N_{k+1} \rfloor = \lfloor s_- \lambda_{k+1} N_k \rfloor > N_k$ (since $s_- \lambda_{k+1} > 1.0224$), we have $B_j \cap [0, N] = \emptyset$ for all $j \ge k + 2$. Hence
+For an arbitrary integer $N \in [N_{k-1}, N_k]$, write $N = \theta N_{k-1}$ with $\theta \in [1, \lambda_k]$. Because $S_{k+2,-} = \lfloor s_- N_{k+1} \rfloor = \lfloor s_- \lambda_{k+1} N_k \rfloor > N_k$ (since $s_- \lambda_{k+1} > 1.106$), we have $B_j \cap [0, N] = \emptyset$ for all $j \ge k + 2$. Hence
 \[
 A \cap [0, N] = Y_k(N) \cup B_{k+1}^{\le N}, \qquad Y_k(N) := X_{k-1} \cup B_k^{\le N}.
 \]
 We partition $[1, \lambda_k]$ into explicit sub-intervals $[\theta_j, \theta_{j+1}]$ containing all support thresholds ($s_+$, $s_- \lambda_k$, $s_+ \lambda_k$, $\frac{1}{2}\lambda_k$, $2 s_- \lambda_k$). On each $[\theta_j, \theta_{j+1}]$, every monotone numerator bound on $\sum_{n=0}^N \sigma_{Y_k(N) \cup B_{k+1}^{\le N}}(n)^2$ is evaluated at $\theta_{j+1}$ and divided by $\theta_j$. When $N / N_k \in (s_-, \min(s_+, s_- + 1/\alpha))$ (so $B_{k+1}^{\le N}$ is a proper prefix of the Sidon set $S_{k+1,-} + Q_-$ of width $w L p_{k+1}^2$ with $0 < w < 1$), each residue $v = (-u^2) \bmod p_{k+1} \in \{1,\dots,\lfloor w p_{k+1}\rfloor\}$ admits at most $2$ roots $u \in \F_{p_{k+1}}$ (plus $u = 0$ at $v = 0$), so at most $1 + 2\lfloor w p_{k+1}\rfloor < (2w + 2/p_{k+1})p_{k+1}$ elements of $Q_-$ lie in $B_{k+1}^{\le N}$, giving $E_2(B_{k+1}^{\le N}) \le 2(2w + 2/p_{k+1})^2 p_{k+1}^2$, which we combine with~\eqref{eq:cross_diff} via $\min(\text{difference bound}, \sqrt{E_2(Y_k) E_2(B_{k+1}^{\le N})})$.
 
 \subsection{Zero-\texttt{float64} Certification}
-All numerical steps are certified in \texttt{verify\_just\_basis\_16473.py} (runtime $3.17\,\mathrm{s}$, zero \texttt{float64} in the certification path):
+All numerical steps are certified in \texttt{verify\_just\_basis\_16473.py} (in this
+directory; 50-digit \texttt{mpmath.iv} plus exact \texttt{\_\_int128}, with an
+integrated \texttt{[AST]} audit rejecting any \texttt{float}/\texttt{float64}
+literal, name, attribute or import in the certification path):
 \begin{itemize}
-\item[\texttt{[J1]}] \emph{Exact block lemma audit:} Direct C \texttt{\_\_int128} verification of Lemmas~\ref{lem:sidon_Bminus}--\ref{lem:diff_profile} on sample primes $p \in \{19, 31, 47\}$ confirms every bound and the exact identity~\eqref{eq:E2_Bminus}.
-\item[\texttt{[J2]}] \emph{Exact initial basis $X_1$:} Direct $O(|X_1|^2)$ integer convolution in C \texttt{\_\_int128} certifies $|X_1| = 12{,}745$, $\max(X_1) = 9{,}510{,}886$, zero uncovered integers in $[0, N_1] = [0, 9{,}441{,}228]$, $E_2(X_1) = 4{,}605{,}146{,}341$ ($E_2(X_1)/N_1 < 487.77$), and $\max_{1 \le N \le N_1} N^{-1}\sum_{n=0}^N \sigma_{X_1}(n)^2 = 30{,}819{,}783 / 8{,}850 < 3{,}482.47$.
-\item[\texttt{[J3]}] \emph{Prime chain:} Deterministic trial division confirms primality of $p_2,\dots,p_{10}$, exact inequalities $2 p_{k+1}^2 \le 26 p_k^2$, $p_{10} = 25{,}265{,}833 > 2{,}010{,}760$, and $s_- \lambda_{\min} > 1.0224 > 1$.
-\item[\texttt{[J4]}] \emph{Explicit steps $0$ through $9$:} Using $50$-digit \texttt{mpmath.iv} interval arithmetic across continuum sub-intervals covering $[1, N_1]$ (with $B_2$ entering at $s_- N_1$) and $[N_{k-1}, N_k]$ for $2 \le k \le 9$, every interval satisfies $\sup_N N^{-1}\sum_{n=0}^N \sigma_A(n)^2 \le 16{,}472.15 < 16{,}473$ (attained at $k = 3$).
-\item[\texttt{[J5]}] \emph{Schoenfeld tail ($k \ge 10$) and asymptotic $\limsup$:} For all $k \ge 10$ ($p_k \ge 25{,}265{,}833$, $\lambda_k \in [\lambda_{\mathrm{tail}}, 13]$), \texttt{mpmath.iv} certifies the inductive invariance $C_{\mathrm{next}}(1581) \le 1{,}532.73 < 1{,}581$ (with $C_9 < 1{,}580 < 1{,}581$) and continuum sub-interval maximum $\le 10{,}036.48 < 10{,}037$. Passing to $p \to \infty$ ($\lambda_k \to 13$, patch $\to 0$) certifies $\limsup_{N\to\infty} N^{-1}\sum_{n=0}^N \sigma_A(n)^2 \le 7{,}541.06 < 7{,}542$.
+\item[\texttt{[J1]}] \emph{Exact block lemma audit:} Direct C \texttt{\_\_int128} verification of Lemmas~\ref{lem:sidon_Bminus}--\ref{lem:diff_profile} for $L=7$ on sample primes $p \in \{19, 31, 47\}$ confirms every bound and the exact identity~\eqref{eq:E2_Bminus}.
+\item[\texttt{[J2]}] \emph{Exact initial basis $X_1$:} Direct $O(|X_1|^2)$ integer convolution in C \texttt{\_\_int128} certifies $|X_1| = 12{,}575$, zero uncovered integers in $[0, N_1] = [0, 12{,}396{,}734]$, $E_2(X_1) = 3{,}785{,}634{,}643$ ($E_2(X_1)/N_1 < 305.38$), and $\max_{1 \le N \le N_1} N^{-1}\sum_{n=0}^N \sigma_{X_1}(n)^2 = 28{,}319{,}802 / 11{,}450 < 2{,}473.35$.
+\item[\texttt{[J3]}] \emph{Prime chain:} Deterministic trial division confirms primality of $p_2,\dots,p_8$, exact inequalities $2 p_{k+1}^2 \le 27 p_k^2$, $p_8 = 2{,}313{,}667 > 2{,}010{,}760$, and $s_- \lambda_{\min} > 1.10 > 1$.
+\item[\texttt{[J4]}] \emph{Explicit steps $0$ and $2 \le k \le 7$:} Using $50$-digit \texttt{mpmath.iv} interval arithmetic across continuum sub-intervals covering $[1, N_1]$ (with $B_2$ entering at $s_- N_1$) and $[N_{k-1}, N_k]$ for $2 \le k \le 7$, every interval satisfies $\sup_N N^{-1}\sum_{n=0}^N \sigma_A(n)^2 \le 15{,}297.44 < 15{,}298$ (attained at $k = 3$).
+\item[\texttt{[J5]}] \emph{Schoenfeld tail ($k \ge 8$) and asymptotic $\limsup$:} For all $k \ge 8$ ($p_k \ge 2{,}313{,}667$, $\lambda_k \in [\lambda_{\mathrm{tail}}, 13.5]$), \texttt{mpmath.iv} certifies the inductive invariance $C_{\mathrm{next}}(1620) \le 1{,}543.45 < 1{,}620$ (with $C_7 < 1{,}616 < 1{,}620$) and continuum sub-interval maximum $\le 10{,}017.02 < 10{,}018$. Passing to $p \to \infty$ ($\lambda_k \to 13.5$, patch $\to 0$) certifies $\limsup_{N\to\infty} N^{-1}\sum_{n=0}^N \sigma_A(n)^2 \le 7{,}094.04 < 7{,}095$.
 \end{itemize}
 This completes the proof of Theorem~\ref{thm:main}. \qed
 
 \begin{table}[ht]
 \centering
-\caption{Certified $50$-digit interval upper bounds across explicit steps $0$--$9$ and the Schoenfeld tail ($L=6,\beta=24,\alpha=2, s_-=79/1000$).}
+\caption{Certified $50$-digit interval upper bounds across explicit steps $0$ and $2\le k\le7$ and the Schoenfeld tail ($L=7,\beta=25,\alpha=2$, $s_-=41/500$, seed $(L_0,\beta_0)=(6,9)$).}
 \label{tab:steps}
 \begin{tabular}{@{}clrrr@{}}
 \toprule
 Step & Scale range $N$ & Prime $p_k \to p_{k+1}$ & $E_2(X_k)/N_k \le$ & $\sup_N N^{-1}\sum_{n=0}^N \sigma_A(n)^2 \le$ \\
 \midrule
-$0$ & $[1,\; 9{,}441{,}228]$ & $X_1$ + $B_2(887)$ & $487.77$ & $10{,}709.73$ \\
-$2$ & $[9.44\times 10^6,\; 1.22\times 10^8]$ & $887 \to 3{,}191$ & $1{,}946.16$ & $14{,}360.88$ \\
-$3$ & $[1.22\times 10^8,\; 1.59\times 10^9]$ & $3{,}191 \to 11{,}503$ & $2{,}261.40$ & $\mathbf{16{,}472.15}$ \\
-$4$ & $[1.59\times 10^9,\; 2.06\times 10^{10}]$ & $11{,}503 \to 41{,}467$ & $2{,}121.20$ & $15{,}729.81$ \\
-$5$ & $[2.06\times 10^{10},\; 2.68\times 10^{11}]$ & $41{,}467 \to 149{,}503$ & $1{,}954.64$ & $14{,}147.69$ \\
-$6$ & $[2.68\times 10^{11},\; 3.49\times 10^{12}]$ & $149{,}503 \to 539{,}039$ & $1{,}819.91$ & $12{,}828.87$ \\
-$7$ & $[3.49\times 10^{12},\; 4.53\times 10^{13}]$ & $539{,}039 \to 1{,}943{,}531$ & $1{,}717.69$ & $11{,}826.96$ \\
-$8$ & $[4.53\times 10^{13},\; 5.89\times 10^{14}]$ & $1{,}943{,}531 \to 7{,}007{,}491$ & $1{,}639.90$ & $11{,}069.13$ \\
-$9$ & $[5.89\times 10^{14},\; 7.66\times 10^{15}]$ & $7{,}007{,}491 \to 25{,}265{,}833$ & $1{,}579.68$ & $10{,}486.75$ \\
-$\ge 10$ & $[7.66\times 10^{15},\; \infty)$ & $p_k \ge 25{,}265{,}833$ (Schoenfeld) & $1{,}581.00$ & $\mathbf{10{,}036.48}$ \\
-$\infty$ & $\limsup_{N\to\infty}$ & $p_k \to \infty$ & $1{,}312.40$ & $\mathbf{7{,}541.06}$ \\
+$0$ & $[1,\; 12{,}396{,}734]$ & $X_1$ + $B_2(941)$ & $305.37$ & $8{,}552.60$ \\
+$2$ & $[1.24\times 10^7,\; 1.67\times 10^8]$ & $941 \to 3{,}457$ & $1{,}573.97$ & $13{,}061.76$ \\
+$3$ & $[1.67\times 10^8,\; 2.26\times 10^9]$ & $3{,}457 \to 12{,}697$ & $1{,}981.10$ & $\mathbf{15{,}297.44}$ \\
+$4$ & $[2.26\times 10^9,\; 3.05\times 10^{10}]$ & $12{,}697 \to 46{,}649$ & $1{,}951.61$ & $13{,}849.17$ \\
+$5$ & $[3.05\times 10^{10},\; 4.11\times 10^{11}]$ & $46{,}649 \to 171{,}383$ & $1{,}828.52$ & $12{,}670.90$ \\
+$6$ & $[4.11\times 10^{11},\; 5.55\times 10^{12}]$ & $171{,}383 \to 629{,}701$ & $1{,}710.57$ & $11{,}549.74$ \\
+$7$ & $[5.55\times 10^{12},\; 7.49\times 10^{13}]$ & $629{,}701 \to 2{,}313{,}667$ & $1{,}615.85$ & $10{,}641.03$ \\
+$\ge 8$ & $[7.49\times 10^{13},\; \infty)$ & $p_k \ge 2{,}313{,}667$ (Schoenfeld) & $1{,}620.00$ & $\mathbf{10{,}017.02}$ \\
+$\infty$ & $\limsup_{N\to\infty}$ & $p_k \to \infty$ & $1{,}233.58$ & $\mathbf{7{,}094.04}$ \\
 \bottomrule
 \end{tabular}
 \end{table}

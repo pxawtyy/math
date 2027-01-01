@@ -2575,6 +2575,67 @@ directly from $60$-dps interval evaluation and shifted positivity at $k=55+u$
 (\texttt{[OS4]}). Part~\textup{(ii)} is verified directly in~\texttt{[OS5]}.
 \end{proof}
 
+\begin{proposition}[Infinite $N_2=0$ barrier family for unordered triples]\label{prop:p9_n2_zero_infinite_barrier}
+For every integer $r\ge4$, put $M:=2^r-1$ and
+\[
+  A_r:=\{0\}\cup\{2^i\bmod M:0\le i<r\}\subset\mathbb Z/M\mathbb Z .
+\]
+Then the unordered triple-representation function $R=R_{3,A_r}^{\mathrm{mult}}$
+satisfies, with $\operatorname{wt}_2(n)$ the binary Hamming weight in
+$\{0,1\}^r$:
+\[
+  R(0)=1,\qquad
+  R(n)=\begin{cases}
+    3,&\operatorname{wt}_2(n)\in\{1,2\},\\
+    1,&\operatorname{wt}_2(n)=3,\\
+    0,&\operatorname{wt}_2(n)\ge4.
+  \end{cases}
+\]
+In particular $R(n)\in\{0,1,3\}$ for all $n$, so
+$N_2:=|\{n:R(n)=2\}|=0$ for arbitrarily large cyclic groups of order
+$M=2^r-1$, while the number of holes is
+$M-1-r-\binom r2-\binom r3$ (which is $0$ at $r=4$ and strictly positive
+for every $r\ge5$). Thus any proof of a quantitative lower bound
+$N_2>0$ for large groups must use the basis/coverage condition or the
+moment inequalities, not only the parity $\{0,1,3\}$ restriction; this
+infinite family sharpens the small $N_2=0$ examples of
+Proposition~\ref{prop:h3_second_moment_barrier_and_sidon}.
+\end{proposition}
+
+\begin{proof}
+Write $e_i:=2^i$ with cyclic indices $e_{i+r}=e_i$ in
+$\mathbb Z/(2^r-1)\mathbb Z$. Every multiset of three elements of $A_r$
+is of one of the types: $(0,0,0)$, $(0,0,e_i)$, $(0,e_i,e_j)$
+($i\le j$), $(e_i,e_i,e_i)$, $(e_i,e_i,e_j)$ ($i\ne j$), or three
+distinct units. Using $2e_i=e_{i+1}$ and $3e_i=e_i+e_{i+1}$:
+\begin{itemize}
+\item the sum $0$ arises only from $(0,0,0)$ (for $r\ge4$ no sum of three
+  powers of $2$ with repetition is $\equiv0\pmod{2^r-1}$);
+\item a weight-$1$ element $e_k$ has exactly the three representations
+  $\{0,0,e_k\}$, $\{0,e_{k-1},e_{k-1}\}$, and
+  $\{e_{k-2},e_{k-2},e_{k-1}\}$;
+\item for a weight-$2$ element $e_a+e_b$ ($a\ne b$), among the four sums
+  $\{0,e_a,e_b\}$,
+  $\{e_{a-1},e_{a-1},e_b\}$ (valid unless $b=a-1$),
+  $\{e_{b-1},e_{b-1},e_a\}$ (valid unless $a=b-1$), and the repeated-unit
+  sum $\{e_a,e_a,e_a\}$ when $e_a+e_{a+1}$ is the target, exactly three
+  are valid (if $b-a\equiv\pm1$, one of the middle two drops out and the
+  repeated-unit one enters; otherwise both middle ones enter);
+\item a weight-$3$ element has the unique representation by its three
+  distinct unit bits;
+\item no weight $\ge4$ element is a sum of three elements of $A_r$ after
+  carries, since a sum of three powers of two has at most three $1$-bits
+  before subtracting at most one $M$, and carries only reduce the count.
+\end{itemize}
+Hence the pointwise values and counts follow. The hole count is
+$M-\bigl(1+r+\binom r2+\binom r3\bigr)$.
+\end{proof}
+\noindent The classification for $4\le r\le18$, the symbolic support/total
+identities, and the positivity of the hole count for $r\ge5$ are certified
+without \texttt{float64} in
+\texttt{Erdos28/certificates/paper9/verify\_paper9\_n2\_zero\_infinite\_barrier.py}
+(\texttt{[AST]}, \texttt{[SYM]}, \texttt{[N2-ZERO]}).
+
 \begin{proposition}[Birthday-Paradox Weight Barrier for Ordered Free-Group Parseval]
 \label{prop:p9_birthday_weight_barrier}
 Let $h\ge 2$, $M:=h!$, let $A$ be a finite set of size $k\ge h$, and for an

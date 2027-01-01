@@ -1116,29 +1116,22 @@ and
 \]
 Set
 \[
-  Q(t) := \frac{(1-t)N(t)}{\bigl(1-\frac{23}{25}t\bigr)^4},
+  Q(t) := \sum_{k=0}^{12} b_k \binom{12}{k} t^k(1-t)^{12-k},
 \]
 where
 \[
-  N(t) := \frac{1}{10^6}\Bigl(
-  1000000 - 2672471\,t - 1378094\,t^2 + 17175814\,t^3
-  - 34046468\,t^4
-  \]
+  (b_0,\dots,b_{12}) := \frac{1}{10^6}\bigl(
+  1000000, 999544, 945519, 878536, 723402, 956902, 307948,
+\]
 \[
   \hspace{32mm}
-  + 31827470\,t^5 - 13802102\,t^6 + 1422645\,t^7 + 473817\,t^8
-  \Bigr).
+  1362418, 106127, 1358340, 399807, 933388, 20067\bigr).
 \]
-In the Bernstein basis of degree $8$ on $[0,1]$, the coefficients of $N$ are
-\[
-  1,\quad \frac{5327529}{8000000},\quad \frac{7914609}{28000000},\quad
-  \frac{8785359}{56000000},\quad \frac{7624707}{70000000},
-\]
-\[
-  \frac{2301373}{56000000},\quad \frac{366339}{28000000},\quad
-  \frac{4547}{2000000},\quad \frac{611}{1000000},
-\]
-all strictly positive; hence $0 < Q(t)$ on $[0,1)$.
+All $b_k$ are strictly positive, so $Q(t)\ge \min_k b_k
+= \frac{20067}{10^6}>0$ on $[0,1]$ by convexity of the Bernstein basis.
+Exact de Casteljau subdivision at $t=\frac12$ gives control polygons on
+$[0,\frac12]$ and $[\frac12,1]$ whose ordinates all lie in $[0,1]$;
+hence $0<Q(t)\le 1$ on $[0,1]$, with $Q(0)=1$.
 
 Write $u=\cosh\alpha$, $v=\cosh\beta$ and
 $t=\tanh(\beta/2)$, $t_0=\tanh(\alpha/2)$. Then
@@ -1159,33 +1152,70 @@ $H(t_0) := C Q(t_0) - I(t_0) > 0$ on $[0,1)$. Define the antiderivative
   \qquad c=t_0^2,
 \]
 so that $I(t_0)=\frac{2(1-c)}{\pi}\bigl(2F(t_0;c)-F(0;c)-F(1;c)\bigr)$.
+Since the denominator factors as $(1-\sqrt c\,t)^2(1+\sqrt c\,t)^2$, the
+integrand has an explicit partial-fraction decomposition with a degree-$10$
+polynomial part and simple/double poles at $t=\pm c^{-1/2}$; the certifying
+script evaluates $F$ by this decomposition in $60$-digit
+\texttt{mpmath.iv} arithmetic.
+
+For the derivative bound, put
+\[
+  G_Q(c):=\int_0^1\frac{|c-t^2|Q(t)}{(1-ct^2)^2}\,dt,
+\]
+so that $I(t_0)=\frac{2(1-c)}{\pi}G_Q(c)$ and
+\[
+  I'(t_0)=\frac{4t_0}{\pi}\Bigl[-G_Q(c)+(1-c)G_Q'(c)\Bigr].
+\]
+Using $0<Q\le1$, this gives
+\[
+  |I'(t_0)|\le\frac{4t_0}{\pi}\Bigl\{G(c)+(1-c)\bigl(A_1(c)+2B(c)\bigr)\Bigr\},
+\]
+where
+\[
+  G(c):=\int_0^1\frac{|c-t^2|}{(1-ct^2)^2}\,dt,\qquad
+  A_1(c):=\int_0^1\frac{dt}{(1-ct^2)^2},\qquad
+  B(c):=\int_0^1\frac{|c-t^2|t^2}{(1-ct^2)^3}\,dt.
+\]
+The elementary antiderivatives
+\[
+  A_1(c)=\frac{1}{2(1-c)}+\frac{\operatorname{artanh}\sqrt c}{2\sqrt c},
+  \qquad
+  A_2(c):=\int_0^1\frac{t^2\,dt}{(1-ct^2)^2}
+  =\frac{1}{2c(1-c)}-\frac{\operatorname{artanh}\sqrt c}{2c^{3/2}},
+\]
+and
+\[
+  G(c)=-\frac1{\sqrt c}+\frac1{2c}+\frac12
+  +\frac{1+c^2}{c^{3/2}}
+  \Bigl(\operatorname{artanh} c-\frac12\operatorname{artanh}\sqrt c\Bigr)
+\]
+are evaluated in interval arithmetic. Since $|c-t^2|\le1-ct^2$, we have
+$B(c)\le A_2(c)$; on a cell $[a,b]$, monotonicity of $A_1,A_2$ and
+$G(c)\le G(b^2)+(b^2-a^2)A_1(b^2)$ yield a certified upper bound for
+$|I'(t_0)|$. The Bernstein controls of $Q'$ are
+$12(b_{k+1}-b_k)$ ($0\le k\le11$), giving a Bernstein bound on $|Q'|$ on
+each cell.
+
 The certifying script \texttt{verify\_paper6\_universal\_schur.py} performs
-exact symbolic checks in $\mathbb{Q}$: it verifies the Bernstein identity for
+exact symbolic checks in $\mathbb{Q}$: it verifies the conversion between
+the Bernstein coefficient vector $(b_k)$ and the power coefficients of $Q$,
+the derivative-control identity for $Q'$, positivity and $Q\le1$ via the
+exact subdivision above, and the exact value
+$J_0=\int_0^1 t^2Q(t)\,dt\in\mathbb{Q}$. Combining the interval enclosure of
+$F$ with these derivative bounds, a Lipschitz subdivision certifies
+$H(t_0)>0$ on $[0,9999/10000]$ in $3645$ interval steps.
+
+On $[9999/10000,1]$, writing $c=t_0^2$ and
+$\delta:=1-c\le\delta_0:=1-(9999/10000)^2<\frac1{5000}$, the estimate
+$0<Q\le1$ and the formula for $G(c)$ give
 \[
-  P(t) := \Bigl(1-\frac{23}{25}t\Bigr)^5 Q'(t)
-  = \sum_{k=0}^9 B_k \binom{9}{k} t^k(1-t)^{9-k}
+  I(t_0)\le\frac{2\delta}{\pi}G(c)
+  \le\frac{2}{\pi}\Bigl(1.01\,\delta_0
+  +1.005\,\delta_0\log\frac{2}{\delta_0}\Bigr)<0.001308
+  <C\,\frac{20067}{10^6}\le C\,Q(t_0),
 \]
-with
-\[
-  (B_0,\dots,B_9) =
-  \Bigl(\frac{7529}{1000000},-\frac{7791151}{9375000},
-  -\frac{343951}{6000000},\frac{32471251}{350000000},
-  -\frac{4185179}{1575000000},
-  \]
-\[
-  \hspace{18mm}
-  -\frac{1192391}{225000000},-\frac{1534751}{700000000},
-  -\frac{528653}{450000000},-\frac{22039}{225000000},
-  -\frac{611}{12500000}\Bigr),
-\]
-and verifies exact closed formulas for
-$J=\int_0^1 Q(t)\,dt$ and $J_0=\int_0^1 t^2Q(t)\,dt$ in
-$\mathbb{Q}+\mathbb{Q}\log 2+\mathbb{Q}\log 5$. Using these Bernstein
-control points to bound $Q'$ and the interval enclosure of $F$ in
-$60$-digit \texttt{mpmath.iv} arithmetic, a Lipschitz subdivision certifies
-$H(t_0)>0$ on $[0,99/100]$ in $2370$ interval steps; on $[99/100,1)$ the
-same framework certifies $H'(t_0)<0$ and $H(1)=0$, whence $H(t_0)>0$ on
-$[99/100,1)$ as well. Thus $I(t_0)\le C Q(t_0)$ for every $t_0\in[0,1)$.
+where we used monotonicity of $\delta\log(2/\delta)$ on $(0,\delta_0]$.
+Thus $I(t_0)\le C Q(t_0)$ for every $t_0\in[0,1)$.
 Since $Q>0$ and $W_0\ge 0$ is symmetric, the Schur test gives
 $\|T_{W_0}\|_{op}\le C$, so $C^{-1}T_{W_0}\preceq I$. Finally
 $\iint W_0 K_0\,d\sigma_0\,d\sigma_0=\pi^{-2}$ (as in the proof of

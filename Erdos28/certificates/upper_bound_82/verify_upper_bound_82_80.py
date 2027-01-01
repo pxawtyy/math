@@ -2,7 +2,7 @@
 """
 Unified zero-float64 verifier for:
   - R_m <= 82 for EVERY integer m >= 1 ([U1]--[U6] from verify_upper_bound_82.py)
-  - Explicit asymptotic threshold m_0 = 12 * 10^288 for R_m <= 80 ([U8] at 50 dps mpmath.iv)
+  - Explicit asymptotic threshold m_0 = 12 * 10^282 for R_m <= 80 ([U8] at 50 dps mpmath.iv)
 (Michael Kuwahara, December 2026).
 """
 import os
@@ -27,17 +27,18 @@ def check_U8_explicit_m0_iv():
     # [U8.1] Symbolic audit of trigonometric minorant and band c = 1059/1000
     u_s, s_s = sp.symbols("u s", positive=True)
     assert sp.expand(2 * u_s - (2 * u_s**2 - 1) - (1 + 2 * u_s * (1 - u_s))) == 0
-    p_hi_s = sp.Rational(1059, 1000) * s_s / sp.sqrt(12)
+    p_hi_s = sp.Rational(5303, 5000) * s_s / sp.sqrt(12)
     band_margin = sp.simplify(s_s**2 - (sp.Rational(32, 3) * p_hi_s**2 + sp.Rational(8, 3) * p_hi_s + 1))
-    assert sp.N(band_margin.subs(s_s, 1000)) > 0
-    print("  [U8.1] Symbolic minorant 2*cos(2pi f)-cos(4pi f) = 1+2u(1-u) >= 1 & band c=1059/1000 (m >= 10^6) PASS")
+    assert sp.N(band_margin.subs(s_s, 10000)) > 0
+    assert sp.Rational(1, 1) - sp.Rational(32, 3) * sp.Rational(5303, 5000)**2 / 12 > 0
+    print("  [U8.1] Symbolic minorant 2*cos(2pi f)-cos(4pi f) = 1+2u(1-u) >= 1 & band c=5303/5000 (m >= 10^8) PASS")
 
-    # [U8.2] 50-digit mpmath.iv certification of err/main < 1 for ALL X >= X_0 = 10^144 (m >= 12 * 10^288)
-    log10_X = 144
-    c = iv.mpf(1059) / iv.mpf(1000)
+    # [U8.2] 50-digit mpmath.iv certification of err/main < 1 for ALL X >= X_0 = 10^141 (m >= 12 * 10^282)
+    log10_X = 141
+    c = iv.mpf(5303) / iv.mpf(5000)
     theta = iv.mpf(11) / iv.mpf(50)
     rho = iv.mpf(1001) / iv.mpf(1000)
-    gH = iv.mpf(32)
+    gH = iv.mpf(16384)
     delta_c = c - 1
     C_vdc = 4 * iv.sqrt(2 / iv.pi)
     gamma_e = iv.euler
@@ -142,7 +143,7 @@ def main():
     check_U6_no_float64()
     check_U8_explicit_m0_iv()
     print(f"\nALL [U1]--[U6] & [U8] CERTIFIED PASS in {time.time() - t0:.2f}s!")
-    print("  >>> R_m <= 82 for EVERY m >= 1, and R_m <= 80 for EVERY m >= 12 * 10^288 <<<")
+    print("  >>> R_m <= 82 for EVERY m >= 1, and R_m <= 80 for EVERY m >= 12 * 10^282 <<<")
 
 
 if __name__ == "__main__":

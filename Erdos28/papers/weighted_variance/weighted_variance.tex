@@ -32,6 +32,9 @@ coefficient $2187/2000$ using positive forms on both differences
 and sums. The proof allows the set and the lower cutoff to vary with
 the prefix. It gives a hole threshold above $1/160$ at ceiling seven
 and a leading constant above $2.0914$ in the oscillation inequality.
+We also prove an exact finite boundary-discharge inequality (constant
+$19/20$ for the harmonic boundary prefix and $c_*>1/2$ for an optimized
+rational kernel) and certify zero-peak Cap-9 interval witnesses.
 \end{abstract}
 \maketitle
 
@@ -783,6 +786,234 @@ $N_{\mathrm{ent}}(7)\in(34481,34482)$ and
 $N_{\mathrm{ent}}(9)\in(287125,287126)$
 (\texttt{verify\_weighted\_variance\_cap9\_entropy\_barrier.py}).
 
+\section{Quantitative boundary discharge and Cap-9 interval witnesses}\label{sec:boundary-discharge}
+
+The harmonic denominator $n+2H$ of Theorem~\ref{weighted} also controls a
+localized boundary layer.  Let $A\subset\mathbb N_0$ be finite and put
+$r_A(n)=\#\{(a,b)\in A^2:a+b=n\}$ (ordered).  For a scale $N$ and a real
+level $\mu$ define the left harmonic prefix energy
+\[
+ \mathcal P_N(A;\mu):=
+ \sum_{n=0}^{12}\frac{N}{n+2}\,\bigl(r_A(n)-\mu\bigr)^2 .
+\]
+Only the first thirteen bits $a_0,\dots,a_{12}$ of $\mathbf 1_A$ enter
+$r_A(0),\dots,r_A(12)$.
+
+\begin{theorem}[Quantitative boundary discharge]\label{thm:boundary_discharge}
+Let $A\subset\mathbb N_0$ be finite, let $N\ge1$, and let $\mu\in[1,9]$.
+Then, in exact rational arithmetic,
+\begin{equation}\label{boundary-harmonic}
+ \mathcal P_N(A;\mu)\ \ge\ \frac{19}{20}\,N .
+\end{equation}
+Moreover, with the rational weights
+\[
+ (W_0,\dots,W_{12})=
+ (177611,66038,84047,75602,113931,68568,25502,50002,81770,75504,157494,23931,0),
+\]
+putting $\widetilde w_n:=W_n/10^6$ (so $\sum_n\widetilde w_n=1$),
+\begin{equation}\label{boundary-optimized}
+ \sum_{n=0}^{12} N\widetilde w_n\,\bigl(r_A(n)-\mu\bigr)^2
+ \ \ge\ c_*\,N,\qquad
+ c_*:=\frac{530582899999}{10^{12}}>\frac12 .
+\end{equation}
+Both constants are sharp for the corresponding thirteen-term prefix
+quadratic forms: the common extremal prefix is
+$A_0=\{0,1,2,5,8,11\}$, for which the minima over $\mu\in[1,9]$ equal
+\[
+ \frac{771333}{811373}>\frac{19}{20},
+ \qquad
+ \frac{530582899999}{10^{12}} .
+\]
+The augmented $14\times14$ rational quadratic form
+\[
+ H_{\mu_0}=
+ \sum_{n=0}^{12}W_n\,(r_n-\mu_0)^2
+ \quad\text{on }(r_0,\dots,r_{12},1)
+\]
+is positive semidefinite of rank $12$ at every rational $\mu_0$; at the
+extremal $\mu_0$ of $A_0$ it admits an exact rational
+$LDL^{\top}$ decomposition, certified without \texttt{float64}.
+\end{theorem}
+
+\begin{proof}
+For a fixed binary prefix $(a_0,\dots,a_{12})\in\{0,1\}^{13}$ the numbers
+$r_A(0),\dots,r_A(12)$ are determined by
+$r_A(n)=\sum_{i+j=n}a_i a_j$.  For any positive weights $w_n$, the quadratic
+in $\mu$,
+\[
+ F(\mu)=\sum_{n=0}^{12}w_n(r_A(n)-\mu)^2
+      =S_2-2\mu S_1+\mu^2S_0,
+\]
+has $S_0=\sum w_n>0$ and attains its minimum on $[1,9]$ at
+$\mu=\min(9,\max(1,S_1/S_0))$, with exact value
+$S_2-2\mu S_1+\mu^2S_0$.  Enumerating all $2^{13}=8192$ binary prefixes
+gives the two displayed exact minima
+$771333/811373$ (for $w_n=1/(n+2)$) and
+$530582899999/10^{12}$ (for $w_n=W_n/10^6$ after dividing by
+$\sum W_n=10^6$).  The weight vector $W$ was obtained by a cutting-plane
+linear program on a $\mu$-grid followed by rational projection to the common
+denominator $10^6$; the exact enumeration above, not the numerical
+optimization, is the proof.  Multiplication by $N$ gives
+\eqref{boundary-harmonic}--\eqref{boundary-optimized}.  Finally,
+$H_{\mu_0}$ is a sum of the twelve nonzero squares
+$W_n(r_n-\mu_0)^2$, so it is positive semidefinite; the verifier performs an
+exact fraction-free $LDL^{\top}$ check on its rational entries.
+\end{proof}
+
+\begin{corollary}[Boundary layer under an interior cap]\label{cor:boundary-layer}
+Let $0<\alpha<1$, $N\ge1$, and suppose
+$I=[\alpha N,(2-\alpha)N]\cap\mathbb Z$ is nonempty and
+\[
+ 1\le r_A(n)\le K\le9\qquad(n\in I).
+\]
+Put $\mu_I=|I|^{-1}\sum_{n\in I}r_A(n)\in[1,9]$.  If $\alpha N>12$, then
+\[
+ \sum_{n\in B_L}\frac{N}{n+2}\bigl(r_A(n)-\mu_I\bigr)^2
+ \ \ge\ \frac{19}{20}N,
+\qquad
+ B_L:=\{n\in\mathbb Z:0\le n<\alpha N\}.
+\]
+Applying the same theorem to the reflected set $A^*=N-A$ (for which
+$r_{A^*}(n)=r_A(2N-n)$ and the symmetric interval $I$ keeps the same mean)
+and adding yields the two-sided discharge bound
+\begin{equation}\label{two-sided-discharge}
+ \sum_{n\in B_L}\frac{N}{n+2}\bigl(r_A(n)-\mu_I\bigr)^2
+ +\sum_{\substack{n\in B_R}}\frac{N}{2N-n+2}\bigl(r_A(n)-\mu_I\bigr)^2
+ \ \ge\ \frac{19}{10}N,
+\end{equation}
+where $B_R=\{n\in\mathbb Z:(2-\alpha)N<n\le2N\}$.  The optimized weights
+give the analogous two-sided lower bound $2c_*N>N$.
+\end{corollary}
+
+\begin{proof}
+By hypothesis $\mu_I\in[1,K]\subset[1,9]$, and $[0,12]\subset B_L$ when
+$\alpha N>12$.  Apply Theorem~\ref{thm:boundary_discharge} to $A$ with
+$\mu=\mu_I$.  Since $I$ is symmetric about $N$, reflection sends $I$ to
+itself and $r_{A}(2N-n)=r_{A^*}(n)$, so the interior mean of $A^*$ is also
+$\mu_I$; applying the theorem to $A^*$ and changing variables gives the
+right-hand sum in \eqref{two-sided-discharge}.  Adding the two inequalities
+proves \eqref{two-sided-discharge}.
+\end{proof}
+
+\subsection*{Coupling with the degree-eighteen interior variance threshold}
+Recall from Section~\ref{sec:degree18} the exact degree-eighteen constants
+\[
+ c_{18}=\frac{1093697}{1000000},\qquad
+ \lambda_{18}=\frac{8-c_{18}}2=\frac{6906303}{2000000},
+\]
+\[
+ \gamma_{18}=12-\lambda_{18}^2=\frac{302978872191}{4000000000000},
+ \qquad
+ q_{18}(r)=(r-\lambda_{18})^2-c_{18}r=(r-2)(r-6)-\gamma_{18}.
+\]
+For an interior interval $I$ with mean $\mu_I$ and normalized quadratic
+fluctuation
+\[
+ V_I:=\frac1{|I|}\sum_{n\in I}\bigl(r_A(n)-\mu_I\bigr)^2,
+\]
+exact expansion gives
+\begin{equation}\label{interior-expansion}
+ \frac1{|I|}\sum_{n\in I}q_{18}(r_A(n))
+   =V_I+(\mu_I-\lambda_{18})^2-c_{18}\mu_I .
+\end{equation}
+Thus the interior weighted-variance defect is strictly negative whenever
+\begin{equation}\label{critical-variance}
+ V_I<c_{18}\mu_I-(\mu_I-\lambda_{18})^2 .
+\end{equation}
+The right side is maximized at $\mu_I=4$ and equals the critical threshold
+\[
+ V_{\mathrm{crit}}:=4+\gamma_{18}
+ =\frac{16302978872191}{4000000000000}
+ \approx 4.0757447 .
+\]
+In particular, at interior mean $\mu_I=4$, any fluctuation below
+$V_{\mathrm{crit}}$ makes the interior average of $q_{18}$ strictly
+negative, so the interior cannot supply the positive budget required by the
+weighted-variance theorem.  Independently of the size of $V_I$, the
+boundary layer already carries the quantitative discharge
+\eqref{two-sided-discharge}; hence in the critical regime
+\eqref{critical-variance} the entire positive weighted-variance flux is
+forced into the boundary layer, with exact certified lower bounds
+$19N/20$ (one-sided), $19N/10$ (two-sided), and $2c_*N>N$ for the
+optimized kernel.
+
+\subsection*{Comparison with the Singer three-copy construction}
+For the Singer three-copy set of Theorem~\texttt{thm:bar\_singer3\_boundary\_peak}
+in \texttt{barriers.tex}, take $q=5$, $M=31$, $N=2M-1=61$ and the interior
+interval $[M+1,2M-1]=[32,61]$, where $2\le r_A\le8$ and
+$\mu_I=79/15\in[1,9]$.  The boundary peaks are
+$r_A(M)=r_A(2M)=2(q+1)=12>9$.  Exact evaluation in the verifier gives
+\[
+ \mathcal P_{61}(A;79/15)
+ \approx 3416.95\ \gg\ \frac{19}{20}\cdot61=57.95,
+\]
+(the left boundary $[0,15)$ alone has normalized harmonic discharge
+$1329589147/23166000\approx57.39$ times $N$, i.e.\ already far above the
+universal lower bound); for $q=7$, $M=57$, $N=113$, peaks $16,16$,
+$\mu_I=109/28$, the prefix harmonic discharge is about $3424.48$ versus
+$107.35$.  Thus the Singer architecture discharges massively at its two
+boundary peaks, exactly as the quantitative theorem predicts.
+
+\subsection*{Certified Cap-9 interval witnesses with zero peaks}
+The universal bound of Theorem~\ref{thm:boundary_discharge} does not forbid
+$r_A(n)\le9$ everywhere; it forces the boundary itself to absorb the
+quadratic discharge.  To test existence of zero-peak Cap-9 interval sets we
+implemented a C11 integer searcher (\texttt{cap9\_boundary\_search.c} in
+this directory, built with \texttt{gcc -O3 -fopenmp -std=c11}).  It uses
+only \texttt{int32\_t}/\texttt{uint64\_t} arithmetic (no \texttt{float64}),
+maintains $r_A$ incrementally under bit toggles and swaps in
+$O(|A|)$ time per move, and minimizes the integer energy
+\[
+ \mathcal E(A)=
+ \sum_{\substack{0\le n\le2N\\r_A(n)>9}}\bigl(r_A(n)-9\bigr)^2
+ +\#\{n\in[\varepsilon N,(2-\varepsilon)N]:r_A(n)=0\},
+\]
+so $\mathcal E(A)=0$ is exactly the conjunction of
+(i) $1\le r_A(n)\le9$ on $[\varepsilon N,(2-\varepsilon)N]$ and
+(ii) $r_A(n)\le9$ for every $n\in[0,2N]$ (zero peaks above nine).
+Multi-start simulated annealing with toggle/swap moves and integer
+acceptance probabilities found exact $\mathcal E=0$ sets, certified below in
+exact integer arithmetic (max $r_A=9$; all interior values in $[1,9]$):
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c|c}
+$N$ & $\varepsilon$ & $|A|$ & $\max r_A$ & $\mu_I$ & $V_I$ & $\#\{r_A=0\text{ in }B\}$\\
+\hline
+40 & $0.25$ & 18 & 9 & $297/61$ & $2371/305$ & 8\\
+60 & $0.25$ & 21 & 9 & $417/91$ & $9467/1365$ & 16\\
+60 & $0.20$ & 20 & 9 & $370/97$ & $20111/2910$ & 11\\
+60 & $0.15$ & 22 & 9 & $458/103$ & $13582/1545$ & 7\\
+60 & $0.10$ & 22 & 9 & $465/109$ & $15622/1635$ & 2\\
+80 & $0.25$ & 24 & 9 & $532/121$ & $3781/484$ & 18\\
+100 & $0.25$ & 27 & 9 & $645/151$ & $51783/7550$ & 21\\
+100 & $0.20$ & 27 & 9 & $99/23$ & $4888/575$ & 25\\
+120 & $0.25$ & 30 & 9 & $833/181$ & $20348/2715$ & 33\\
+150 & $0.25$ & 32 & 9 & $61/15$ & $512/75$ & 43
+\end{tabular}
+\end{center}
+The explicit integer subsets $A$ are embedded in
+\texttt{verify\_weighted\_variance\_boundary\_discharge.py}.  In particular,
+at $N=60$ all four tested widths $\varepsilon=0.25,0.20,0.15,0.10$ admit
+zero-peak Cap-9 witnesses, so the smallest tested value $\varepsilon=0.10$
+is attained.  For
+instance, at $N=60$, $\varepsilon=0.10$,
+\[
+ A=\{0,1,2,6,8,11,15,18,19,24,26,31,32,34,44,45,51,53,55,56,59,60\}
+\]
+has boundary profile $(r_A(0),\dots,r_A(15))=
+(1,2,3,2,1,0,2,2,4,2,2,2,3,2,2,2)$ and
+$(r_A(115),\dots,r_A(120))=(4,2,0,1,2,1)$, with maximum $9$ on the whole
+interval $[0,120]$ and no zero in $[6,114]$.  These witnesses show that
+zero-peak Cap-9 sets exist in the tested range, with the discharge carried
+by boundary zeros and low/high boundary counts rather than by peaks above
+nine; the one-sided universal lower bound $19N/20$ is satisfied with a
+large margin in every case.  Longer multi-start runs at $N=200,250,300,350,
+400$ in the same integer search did not find $\mathcal E=0$ within the
+allotted step budget; their best nonzero energies were
+$4,9,12,21,28$ respectively (reported honestly as a heuristic
+non-finding, not an obstruction).  Thus no claim of nonexistence or of a
+forced peak $>9$ is made.  The certified conclusion is precisely the boundary-discharge
+inequality, which holds for every $A$ independently of peak height.
+
 \section{Scope and reproducibility}
 The coefficient improvement concerns harmonic prefixes and the
 consequences proved here. The estimate for arbitrary bases guarantees
@@ -796,9 +1027,14 @@ remains open in this argument.
 Run \texttt{python -B verify\_weighted\_variance.py} (degree $14$) and
 \texttt{python -B verify\_weighted\_variance\_d18.py} (degree $18$) with
 Python 3.10 or later. Both scripts include their exact certificates and
-use only exact integer/rational arithmetic. The Fourier analysis and the
-limiting arguments are mathematical proofs outside the scope of these
-algebraic verifiers.
+use only exact integer/rational arithmetic. The boundary-discharge theorem,
+the rational $LDL^\top$ kernel check, the Singer three-copy comparison and
+all zero-peak Cap-9 witnesses are certified without \texttt{float64} by
+\texttt{python -B verify\_weighted\_variance\_boundary\_discharge.py} in the
+same directory; the C11 searcher source is
+\texttt{cap9\_boundary\_search.c}. The Fourier analysis and the limiting
+arguments are mathematical proofs outside the scope of these algebraic
+verifiers.
 
 \begin{thebibliography}{9}
 \raggedright
