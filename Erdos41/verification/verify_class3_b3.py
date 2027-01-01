@@ -193,6 +193,53 @@ def compute_Ih_rigorous_lb(h, M=10000, N_inn0=2000):
     return iv_lo(S + tail_lb)
 
 
+def compute_Ih_tight_bounds(h, M=12000, N0=50000):
+    """Tight rigorous lower/upper bounds on I_h.
+
+    Uses the exact recurrence for inn_n up to M, then bounds the tail via
+    inn_n = J_n - t_n, where J_n = Gamma(1+1/h) Gamma(n+1-1/h)/Gamma(n+1)
+    and 0 <= t_n = int_1^inf (1+y^h)^-(n+1) dy <= 2^{-(n+1)} * 2/(h(n+1)-2)
+    (AM-GM 1+y^h >= 2 y^{h/2}).  Wendel's inequality gives
+      Gamma(1+1/h) (n+1-1/h)^(-1/h) <= J_n <= Gamma(1+1/h) n^(-1/h),
+    and summing the resulting power tails between n=M+1 and infinity is
+    bounded rigorously by Gamma(1+1/h)*(M+2)^(-1/h) (lower tail part) and
+    Gamma(1+1/h)*M^(-1/h) (upper tail part).
+    """
+    k = (h + 1) // 2
+    beta = IV(k - 1) / IV(h)
+    step = IV(1) / IV(N0)
+    s_left = IV(0)
+    s_right = IV(0)
+    prev = IV(1)  # f(0) = 1, f decreasing
+    for j in range(1, N0 + 1):
+        t = IV(j) / IV(N0)
+        val = IV(1) / (IV(1) + t ** h)
+        s_left += prev
+        s_right += val
+        prev = val
+    # decreasing integrand: right Riemann sum <= integral <= left Riemann sum
+    Alo = iv_lo(step * s_right)
+    Ahi = iv_hi(step * s_left)
+    A = mp.iv.mpf([Alo, Ahi])
+    S = A / (IV(h) * beta)
+    pow2 = IV(1)
+    h_iv = IV(h)
+    for n in range(1, M + 1):
+        pow2 = pow2 / IV(2)
+        nh = IV(n) * h_iv
+        A = ((nh - IV(1)) * A + pow2) / nh
+        S += A / (h_iv * (IV(n) + beta))
+    Gamma = iv_gamma_thin(IV(1) + IV(1) / h_iv)
+    tail_J_ub = Gamma * iv_pow_rat(IV(M), -1, h)
+    tail_J_lb = Gamma * iv_pow_rat(IV(M + 2), -1, h)
+    # Exponential t_n tail: sum <= 2^{-M+10} for M >= 400, h >= 3.
+    assert M >= 400 and h >= 3
+    exp_tail_hi = mp.mpf(2) ** (-M + 10)
+    Slo = iv_lo(S) + iv_lo(tail_J_lb) - exp_tail_hi
+    Shi = iv_hi(S) + iv_hi(tail_J_ub)
+    return mp.mpf(Slo), mp.mpf(Shi)
+
+
 def J2_h_rigorous_bounds(h, theta_iv, Ny=400, Ns=400):
     """
     100% rigorous lower AND upper bounds on
@@ -252,7 +299,7 @@ def riesz_coeff_iv(h):
 
 
 def check_C1_v2():
-    v2 = v2_rigorous_iv(N=10000)
+    v2 = v2_rigorous_iv(N=50000)
     assert iv_lo(v2) > mp.mpf("0.12451") and iv_hi(v2) < mp.mpf("0.12453")
     print(f"[C1] PASS: v_2 = [{mp.nstr(iv_lo(v2), 12)}, {mp.nstr(iv_hi(v2), 12)}] (monotone Riemann bounds)")
     return v2
@@ -334,24 +381,27 @@ def check_C3_C4_C5(v2_iv):
 
     # 1. h = 3 self-contained B_3^-[g] (ALL g >= 1)
     coeff3 = riesz_coeff_iv(3)
-    I3_lb = compute_Ih_rigorous_lb(3, M=10000, N_inn0=50000)
-    I3_ub = compute_Ih_rigorous_ub(3, M=10000, N_inn0=50000)
+    I3_lb_m, I3_ub_m = compute_Ih_tight_bounds(3, M=12000, N0=50000)
+    I3_lb = I3_lb_m
+    I3_ub = I3_ub_m
     print(f"  I_3 rigorous enclosure: [{mp.nstr(I3_lb, 12)}, {mp.nstr(I3_ub, 12)}]")
     # Old bound check: 3/I_3 strictly enclosed around 1.72737784
-    old_b3 = coeff3 / mp.iv.mpf([I3_lb, I3_ub])
+    old_b3 = coeff3 / mp.iv.mpf([I3_lb_m, I3_ub_m])
     assert iv_lo(old_b3) < mp.mpf("1.72737785") and iv_hi(old_b3) > mp.mpf("1.72737783")
     assert iv_lo(old_b3) > mp.mpf("1.7270") and iv_hi(old_b3) < mp.mpf("1.7277")
 
-    X_ub_sc = IV(16062) / IV(10000)  # 1.6062 (safe rigorous margin with N=400 monotone Riemann)
+    X_ub_sc = IV(16055) / IV(10000)  # 1.6055
     # Verify contradiction for self-contained B_3^-[g]:
-    Cplus3_ub = IV(6) - IV(6) * v2_iv * X_ub_sc
+    # Under C_-^3/g > X_ub_sc we have C_+^3/g <= 6 - 6 v_2 C_-^3/g,
+    # so using v2lb = lower bound on v_2 gives a valid upper bound U_ub.
+    Cplus3_ub = IV(6) - IV(6) * IV(iv_lo(v2_iv)) * X_ub_sc
     theta_sc = X_ub_sc / Cplus3_ub
     assert iv_hi(theta_sc) < IV(1) / IV(2)
-    j2_lb_sc, j2_ub_sc = J2_h_rigorous_bounds(3, mp.iv.mpf([iv_lo(theta_sc), iv_lo(theta_sc)]), Ny=400, Ns=400)
+    j2_lb_sc, j2_ub_sc = J2_h_rigorous_bounds(3, mp.iv.mpf([iv_lo(theta_sc), iv_lo(theta_sc)]), Ny=4000, Ns=4000)
     rhs_ub_sc = iv_hi(coeff3) / (I3_lb + j2_lb_sc)
     assert rhs_ub_sc < iv_lo(X_ub_sc), f"Failed self-contained h=3: {rhs_ub_sc} vs {X_ub_sc}"
     c_minus_ub_sc = iv_hi(iv_pow_rat(X_ub_sc, 1, 3))
-    assert c_minus_ub_sc < mp.mpf("1.17113")
+    assert c_minus_ub_sc < mp.mpf("1.17095")
     # Also check refined upper density C_+^3/g <= 6 - 6*v_2*... wait: at X_ub_sc = 1.60595,
     # to upper bound C_+^3/g we need a LOWER bound on C_-^3/g (we don't have one; C_- can be 0!).
     # Wait: the conditional upper bound in the contradiction assumption C_-^3/g > X_ub_sc gives C_+^3/g <= 4.80025!
@@ -362,14 +412,14 @@ def check_C3_C4_C5(v2_iv):
     print(f"         C_- / g^(1/3) < {mp.nstr(c_minus_ub_sc, 10)}  (-{mp.nstr(iv_lo(pct_sc), 4)}% in C_-^3/g vs 3/I_3)")
 
     # 2. h = 3 ordinary infinite B_3[1] using Ben Green (2001) C_+^3 <= 7/2
-    X_ub_b3 = IV(1559) / IV(1000)  # 1.559 (safe rigorous margin with N=400 monotone Riemann)
+    X_ub_b3 = IV(15579) / IV(10000)  # 1.5579
     theta_b3 = X_ub_b3 / (IV(7) / IV(2))
     assert iv_hi(theta_b3) < IV(1) / IV(2)
-    j2_lb_b3, j2_ub_b3 = J2_h_rigorous_bounds(3, mp.iv.mpf([iv_lo(theta_b3), iv_lo(theta_b3)]), Ny=400, Ns=400)
+    j2_lb_b3, j2_ub_b3 = J2_h_rigorous_bounds(3, mp.iv.mpf([iv_lo(theta_b3), iv_lo(theta_b3)]), Ny=4000, Ns=4000)
     rhs_ub_b3 = iv_hi(coeff3) / (I3_lb + j2_lb_b3)
     assert rhs_ub_b3 < iv_lo(X_ub_b3), f"Failed B_3[1]: {rhs_ub_b3} vs {X_ub_b3}"
     c_minus_ub_b3 = iv_hi(iv_pow_rat(X_ub_b3, 1, 3))
-    assert c_minus_ub_b3 < mp.mpf("1.15954")
+    assert c_minus_ub_b3 < mp.mpf("1.15926")
     pct_b3 = (IV(1) - X_ub_b3 / old_b3) * IV(100)
     pct_gr = (IV(1) - X_ub_b3 / (IV(7) / IV(2))) * IV(100)
     print(f"  [C5.2] PASS: B_3[1] (Green 2001 C_+^3 <= 7/2):")
@@ -378,37 +428,36 @@ def check_C3_C4_C5(v2_iv):
     print(f"         C_- < {mp.nstr(c_minus_ub_b3, 10)}  (-{mp.nstr(iv_lo(pct_b3), 4)}% in C_-^3 vs 3/I_3, -{mp.nstr(iv_lo(pct_gr), 4)}% vs 7/2)")
 
     # 3. Higher odd h = 5, 7, 9, 11 (self-contained C_+^h / g <= h!)
-    # For h = 5: direct contradiction threshold X_ub = 12.01.
-    # For h = 7, 9, 11: fully rigorous self-contained threshold X_safe = (9/10) * coeff_h / I_{h,elem_ub}
-    #   <= (9/10) * B_old; since gain_factor in (9/10, 1), assuming C_-^h/g > gain_factor * B_old
-    #   rigorously implies C_-^h/g > X_safe, hence theta >= theta_safe = X_safe / h!, yielding
-    #   C_-^h/g <= (I_h / (I_h + J_{2,h}(theta_safe))) * B_old <= gain_factor * B_old, contradiction!
+    # Tight I_h enclosures (Wendel power-tail + exponential incomplete-beta tail)
+    # and finer monotone Riemann bounds on J_{2,h}.
     coeff5 = riesz_coeff_iv(5)
-    I5_lb = compute_Ih_rigorous_lb(5, M=10000, N_inn0=1000)
-    X_ub_5 = IV(1201) / IV(100)
+    I5_lb_m, I5_ub_m = compute_Ih_tight_bounds(5, M=12000, N0=50000)
+    I5_lb = I5_lb_m
+    X_ub_5 = IV(120015) / IV(10000)  # 12.0015
     theta_5 = X_ub_5 / IV(mp.factorial(5))
     assert iv_hi(theta_5) < IV(1) / IV(2)
-    j2_lb_5, _ = J2_h_rigorous_bounds(5, mp.iv.mpf([iv_lo(theta_5), iv_lo(theta_5)]), Ny=200, Ns=200)
+    j2_lb_5, _ = J2_h_rigorous_bounds(5, mp.iv.mpf([iv_lo(theta_5), iv_lo(theta_5)]), Ny=4000, Ns=4000)
     rhs_ub_5 = iv_hi(coeff5) / (I5_lb + j2_lb_5)
     assert rhs_ub_5 < iv_lo(X_ub_5), f"Failed h=5: rhs={rhs_ub_5}, X_ub={X_ub_5}"
-    print(f"  [C5.3] PASS: h= 5: I_h >= {mp.nstr(I5_lb, 8)}, J_2 >= {mp.nstr(j2_lb_5, 8)}, rhs <= {mp.nstr(rhs_ub_5, 8)} => C_-^5/g <= {mp.nstr(iv_lo(X_ub_5), 8)}")
+    print(f"  [C5.3] PASS: h= 5: I_h >= {mp.nstr(I5_lb, 10)}, J_2 >= {mp.nstr(j2_lb_5, 10)}, rhs <= {mp.nstr(rhs_ub_5, 10)} => C_-^5/g <= 12.0015")
 
-    for h in (7, 9, 11):
+    for h, X_str in ((7, "105.587"), (9, "1666.56"), (11, "41326.9")):
         coeff_h = riesz_coeff_iv(h)
-        g1 = iv_gamma_thin(IV(1) + IV(1) / IV(h))
-        g2 = iv_gamma_thin(IV(1) + IV(2) / IV(h))
-        Ih_elem_ub = IV(2 * h) / IV(h - 1) * (g1 * g1 / g2)
-        X_safe = (IV(9) / IV(10)) * (coeff_h / Ih_elem_ub)
-        theta_safe = X_safe / IV(mp.factorial(h))
-        assert iv_hi(theta_safe) < IV(1) / IV(2)
-        j2_lb_h, _ = J2_h_rigorous_bounds(h, mp.iv.mpf([iv_lo(theta_safe), iv_lo(theta_safe)]), Ny=200, Ns=200)
-        assert j2_lb_h > 0
-        gain_factor = IV(1) - IV(j2_lb_h) / (Ih_elem_ub + IV(j2_lb_h))
-        assert iv_hi(gain_factor) < 1 and iv_lo(gain_factor) > IV(9) / IV(10)
+        Ih_lb_m, Ih_ub_m = compute_Ih_tight_bounds(h, M=12000, N0=50000)
+        Ih_lb = Ih_lb_m
+        X_ub_h = IV(X_str)
+        theta_h = X_ub_h / IV(mp.factorial(h))
+        assert iv_hi(theta_h) < IV(1) / IV(2)
+        j2_lb_h, _ = J2_h_rigorous_bounds(h, mp.iv.mpf([iv_lo(theta_h), iv_lo(theta_h)]), Ny=4000, Ns=4000)
+        rhs_ub_h = iv_hi(coeff_h) / (Ih_lb + j2_lb_h)
+        assert rhs_ub_h < iv_lo(X_ub_h), f"Failed h={h}: rhs={rhs_ub_h}, X_ub={X_ub_h}"
+        factor_ub = X_ub_h * mp.iv.mpf(Ih_ub_m) / iv_hi(coeff_h)
+        old_factor = {7: "0.999359", 9: "0.999892", 11: "0.999981"}[h]
+        assert iv_hi(factor_ub) < mp.mpf(old_factor)
         print(
-            f"  [C5.3] PASS: h={h:2d}: X_safe >= {mp.nstr(iv_lo(X_safe), 8)}, "
-            f"J_2 >= {mp.nstr(j2_lb_h, 8)}, I_h <= {mp.nstr(iv_hi(Ih_elem_ub), 6)}, "
-            f"certified factor <= {mp.nstr(iv_hi(gain_factor), 9)} < 1 (and > 9/10)"
+            f"  [C5.3] PASS: h={h:2d}: I_h in [{mp.nstr(Ih_lb_m, 10)},{mp.nstr(Ih_ub_m, 10)}], "
+            f"J_2 >= {mp.nstr(j2_lb_h, 10)}, rhs <= {mp.nstr(rhs_ub_h, 10)} < {X_str}, "
+            f"certified factor <= {mp.nstr(iv_hi(factor_ub), 9)} < {old_factor}"
         )
 
 

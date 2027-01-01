@@ -55,13 +55,13 @@ disjoint-counting upper bound $C_+^3 \le 6g - 6 v_2 C_-^3$
 sharpens this unconditionally to
 \[
 \liminf_{N\to\infty} \frac{|A \cap [0, N]|}{(g N)^{1/3}}
-< 1.17112 \qquad (C_-^3 / g \le 1.6062,\; -7.02\%\text{ vs.\ }3/I_3),
+< 1.17095 \qquad (C_-^3 / g \le 1.6055,\; -7.05\%\text{ vs.\ }3/I_3),
 \]
-with exact fixed point $C_-^3/g \approx 1.605333$ ($C_-/g^{1/3} \approx 1.170905$).
+(with fixed point near $C_-^3/g \approx 1.6054$ and $C_-/g^{1/3} \approx 1.1709$).
 For ordinary infinite $B_3$ sets ($g = 1$, Erd\H{o}s Problem~\#41), inserting
 Ben Green's (2001) finite upper bound $C_+^3 \le 7/2$ yields
-$C_- < 1.15954$ ($C_-^3 \le 1.559$, $-9.75\%$ vs.\ $3/I_3$ and $-55.46\%$ vs.\
-Green's $7/2 = 3.500$, exact fixed point $C_-^3 \approx 1.557623$, $C_- \approx 1.159189$).
+$C_- < 1.15926$ ($C_-^3 \le 1.5579$, $-9.81\%$ vs.\ $3/I_3$ and $-55.49\%$ vs.\
+Green's $7/2 = 3.500$; fixed point near $C_-^3 \approx 1.5577$, $C_- \approx 1.1592$).
 
 For every odd $h = 2k - 1 \ge 3$ and every infinite $B_{2k-1}^-[g]$ set, the
 completely monotone Riesz kernel yields
@@ -73,7 +73,7 @@ completely monotone Riesz kernel yields
 improving Ben Green's bound by a growing factor $\Theta(k^{3/2})$ ($3.02\times$
 at $h=5$, $4.82\times$ at $h=7$, $6.85\times$ at $h=9$, $9.08\times$ at
 $h=11$), and the Class-3 augmentation strictly lowers every odd-$h$ bound
-further (e.g.\ $C_-^5/g \le 12.01$ vs.\ $12.186$).  We also prove a
+further (e.g.\ $C_-^5/g \le 12.0015$ vs.\ $12.186$).  We also prove a
 complementary \emph{Monotone-Cap Master Theorem} showing that no infinite
 $B_{2k-1}^-[g]$ set can have a positive limit
 $\lim_{N\to\infty} |A \cap [0, N]|/N^{1/h} = C > 0$.
@@ -491,15 +491,15 @@ at $h = 3$) yields the self-contained bounds:
 \item[\textup{(i)}] For every infinite $B_3^-[g]$ set ($g \ge 1$),
 \[
 \liminf_{N\to\infty} \frac{|A \cap [0, N]|}{(g N)^{1/3}}
-\;<\; 1.17112 \qquad (C_-^3 / g \le 1.6062,\; -7.02\%\text{ vs.\ }3/I_3),
+\;<\; 1.17095 \qquad (C_-^3 / g \le 1.6055,\; -7.05\%\text{ vs.\ }3/I_3),
 \]
-strictly improving Theorem~\ref{thm:B3} (exact fixed point
-$C_-^3/g \approx 1.605333$, $C_-/g^{1/3} \approx 1.170905$).
+strictly improving Theorem~\ref{thm:B3} (fixed point near
+$C_-^3/g \approx 1.6054$, $C_-/g^{1/3} \approx 1.1709$).
 \item[\textup{(ii)}] For every odd $h = 2k - 1 \ge 5$ and every infinite
 $B_{2k-1}^-[g]$ set, $C_-^h/g$ is strictly improved below
-Theorem~\ref{thm:Bodd} (for $h = 5$: $C_-^5/g \le 12.01$ vs.\ $12.186$;
+Theorem~\ref{thm:Bodd} (for $h = 5$: $C_-^5/g \le 12.0015$ vs.\ $12.186$;
 for $h = 7, 9, 11$: certified strict improvement factors
-$\le 0.999359$, $\le 0.999892$, $\le 0.999981$).
+$\le 0.997620$, $\le 0.999603$, $\le 0.999953$).
 \end{enumerate}
 \end{theorem}
 
@@ -509,9 +509,9 @@ For every infinite $B_3$ set $A \subseteq \N$ ($g = 1$), inserting Ben Green's
 \eqref{eq:class3_master} gives
 \[
 \liminf_{N\to\infty} \frac{|A \cap [0, N]|}{N^{1/3}}
-\;<\; 1.15954 \qquad (C_-^3 \le 1.559,\; -9.75\%\text{ vs.\ }3/I_3,\; -55.46\%\text{ vs.\ }7/2),
+\;<\; 1.15926 \qquad (C_-^3 \le 1.5579,\; -9.81\%\text{ vs.\ }3/I_3,\; -55.49\%\text{ vs.\ }7/2),
 \]
-with exact fixed point $C_-^3 \approx 1.557623$ ($C_- \approx 1.159189$).
+with fixed point near $C_-^3 \approx 1.5577$ ($C_- \approx 1.1592$).
 \end{corollary}
 
 \begin{proof}[Proof of Theorem~\ref{thm:Bodd_class3} and Corollary~\ref{cor:B3_green}]
@@ -630,9 +630,9 @@ $dz = -s\,dy/y^2$), and exchanging the order of integration, gives
 = h\,J_{2,h}(\theta).
 \]
 This establishes~\eqref{eq:class3_master}.  For parts~(i)--(ii) and Corollary~\ref{cor:B3_green}, suppose for
-contradiction that $C_-^h/g > X_0$ at the certified threshold $X_0$ ($1.6062$
-for $B_3^-[g]$ using $U_3 = 6 - 6 v_2 X_0$; $1.559$ for $B_3[1]$ using
-$U_3 = 7/2$; $12.01$ for $h = 5$ using $U_5 = 5!$).  Setting
+contradiction that $C_-^h/g > X_0$ at the certified threshold $X_0$ ($1.6055$
+for $B_3^-[g]$ using $U_3 = 6 - 6 v_2 X_0$; $1.5579$ for $B_3[1]$ using
+$U_3 = 7/2$; $12.0015$ for $h = 5$ using $U_5 = 5!$).  Setting
 $\theta_0 := X_0 / U_h < 1/2$, \eqref{eq:class3_master} gives
 $C_-^h/g \le \kappa_k / \bigl((c_{k-1}\beta)^2 h (I_h + J_{2,h}(\theta_0))\bigr) < X_0$,
 a contradiction.  For $h \in \{7, 9, 11\}$, using the elementary upper bound
@@ -744,8 +744,8 @@ In particular, for $g = 2$, writing $C_-^h/g$ for the left side:
 \begin{itemize}
 \item $B_4[2]$: $C_-^4/2 \le 20.74167$ (vs.\ CRT \cite{CRT2002} $41.29727$, $-49.77\%$);
 \item $B_6[2]$: $C_-^6/2 \le 592.915$ (vs.\ CRT $2018.467$, $-70.63\%$);
-\item $B_8[2]$: $C_-^8/2 \le 33051.6$ (vs.\ CRT $155218.5$, $-78.71\%$);
-\item $B_{10}[2]$: $C_-^{10}/2 \le 2.99948 \times 10^6$ (vs.\ CRT $1.770358 \times 10^7$, $-83.06\%$).
+\item $B_8[2]$: $C_-^8/2 \le 33051.62$ (vs.\ CRT $155218.5$, $-78.71\%$);
+\item $B_{10}[2]$: $C_-^{10}/2 \le 2.99949 \times 10^6$ (vs.\ CRT $1.770358 \times 10^7$, $-83.06\%$).
 \end{itemize}
 For $h=2$ and every $g \ge 1$,
 $\liminf |A\cap[0,N]|^2/(gN) \le \frac{4}{\pi}\bigl(2 - \frac{17401}{16000g}\bigr)$,
@@ -794,7 +794,16 @@ The twenty finite dual certificates formerly used here
 \texttt{Erdos41/verification/verify\_b2k\_even.py}) are archived as a computational
 record and are not used above: the analytic bound of
 Theorem~\ref{thm:b2k_records} recovers the $h=4$ value and improves the
-certified values for every even $h \ge 6$.
+certified values for every even $h \ge 6$. Moreover, the Laguerre coefficient
+$c_h=1-\binom{h}{\lfloor h/2\rfloor}^{-1}$ is sharp across all nonnegative
+monic degree-$h$ polynomial tests in the Master method: writing any such
+$Q$ as a sum of squares $Q=\sum_i A_i^2+z\sum_j B_j^2$ with
+$\deg A_i\le h/2$ and summing leading coefficients gives
+$\int_0^\infty Q(z)e^{-z}\,dz\ge(\lfloor h/2\rfloor)!^2$, with equality
+attained exactly by the Laguerre square $Q_h$. This barrier, together with the
+rigorous $60$-digit upper endpoints for the four even records, is certified in
+\texttt{Erdos41/verification/verify\_b2k\_barrier.py} (\texttt{[AST]},
+\texttt{[E1]}, \texttt{[E2]}).
 \end{remark}
 
 \section*{AI Declaration}
