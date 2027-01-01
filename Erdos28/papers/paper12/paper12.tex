@@ -252,7 +252,7 @@ $2h(h-1) + 8h + 4 = 2(h+1)(h+2)$, and the formal $S_{h-1}$ moment barrier
 showing that the first divergence between $\{1,4\}$ and size-biased
 $\mathrm{Pois}(2)$ occurs at $\mathbb{E}_{S_{h-1}}[Y^3] = 5$ vs.\ $9$). Finally, a universal rank-$d$ atomic deletion profile theorem shows that all aggregate pointwise deletion moments $\sum_{|S|=d}D_S(n)^q$ on exact $\{1,4\}$ sumsets are determined solely by $R_{h,A}^{\mathrm{dist}}(n)$ (coefficient formula for $U_{d,q}$), so any atomic closure must couple distinct frequencies; a companion cross-shift identity isolates the containing-deletion correlation and bounds it below by the ordered difference multiplicity $r_{A-A}^{\mathrm{ord}}(d)$ and above by the universal deletion profile; its rank-$d$ generalization yields the explicit family of inequalities
 $A_d\sum_nS(n)S(n+g)+\binom{K-2}{h-1}\binom{h-1}{d}r_{A-A}^{\mathrm{ord}}(g)
-\le\sum_nU_{d,2}(K,h,S(n))$ for all $1\le d<h$ and $g\ne0$. A sporadic finite-group classification shows that, for exact multiset triples with $|A|\le8$, the only solutions are four small orbits in $\Z/4\Z$, $\Z/5\Z$, $(\Z/2\Z)^3$, and $\Z/2\Z\times\Z/10\Z$; in particular $K=6,7,8$ are impossible.
+\le\sum_nU_{d,2}(K,h,S(n))$ for all $1\le d<h$ and $g\ne0$. We then prove that exact third-order realizability for a single binary set $f=\mathbf 1_A$ strictly separates this entire rank-$d$ cross-shift barrier: the cubic Newton--bispectrum closure $6\widehat S_3(\chi)=\widehat f(\chi)^3-3\widehat f(\chi)\widehat f(\chi^2)+2\widehat f(\chi^3)$, the valid Boolean degree-$3$ triple-correlation inequalities, and the order-$3$ character cubic coset identity exclude every synthetic barrier witness (whose $r$-profile has $\widehat r(\chi)=-K(K-3)/2<0$), and at the first barrier-admissible Regime-II instance $(h,K,N)=(3,36,3570)$ the resulting exact integer cubic system has no solution, excluding every exact $\{1,4\}$ restricted triple sumset at that order. A sporadic finite-group classification shows that, for exact multiset triples with $|A|\le8$, the only solutions are four small orbits in $\Z/4\Z$, $\Z/5\Z$, $(\Z/2\Z)^3$, and $\Z/2\Z\times\Z/10\Z$; in particular $K=6,7,8$ are impossible.
 \end{abstract}
 
 \subjclass[2020]{11B13, 11B34, 42A05, 43A25}
@@ -11394,6 +11394,395 @@ where $G(n)=U_{d,2}(K,h,S(n))$; summing over $n$ gives
 \eqref{eq:p12_rankd_cross_upper}. Combining the four identities proves
 \eqref{eq:p12_rankd_cross_inequality}.
 \end{proof}
+
+\begin{theorem}[Rank-$d$ cross-shift relaxation barrier]\label{thm:p12_rankd_cross_shift_relaxation_barrier}
+Fix $h\ge3$, and let $K$ be any multiple of $6h$ with
+$K\ge\max(4h^2,\,2^h)$. Put $C:=\binom Kh$, $M:=C/6$, and
+$N:=3M=C/2$, so in particular $N$ is the admissible order
+$N=\binom Kh/2$. Let $G:=\Z/N\Z$ and let $T\le G$ be the subgroup
+$T=3\Z/N\Z$ of order $M$ (index $3$). Define $S:G\to\{1,4\}$ by
+\[
+  S(n):=\begin{cases}4,&n\in T,\\ 1,&n\notin T,\end{cases}
+  \qquad N_4:=|T|=M,\quad N_1:=N-M=2M,
+\]
+so that $N_1+4N_4=N+3M=C=\binom Kh$. Let
+$Q:=K(K-1)/2$. Since $Q\le M$, choose $Q$ distinct unordered pairs
+$\{g,-g\}\subset G\setminus T$ (no such pair is self-inverse: if $N$ is
+even then the unique involution $N/2=3M/2$ lies in $T$), and define the
+symmetric profile $r:G\to\Z_{\ge0}$ by
+\[
+  r(0):=K,\qquad r(g)=r(-g):=1\quad\text{for the chosen pairs},\qquad
+  r(g):=0\quad\text{otherwise}.
+\]
+Then:
+\begin{enumerate}
+\item[\textup{(i)}] $r$ is symmetric and nonnegative, with $r(0)=K$,
+  $\sum_{g\in G}r(g)=K^2$, and
+  \[
+    |\operatorname{supp}(r)|=K(K-1)+1=O(K^2)=O_h(N^{2/h}),
+  \]
+  the exact maximal support size of a difference profile $r_{A-A}^{\mathrm{ord}}$.
+\item[\textup{(ii)}] For every $g\in G$, with
+  $F_g:=\sum_{n\in G}S(n)S(n+g)$,
+  \[
+    F_g=\begin{cases}3N,&g\notin T,\\ 6N,&g\in T.\end{cases}
+  \]
+\item[\textup{(iii)}] For every $1\le d\le h-1$ and every $g\in G\setminus\{0\}$,
+  the rank-$d$ cross-shift inequality~\eqref{eq:p12_rankd_cross_inequality}
+  holds:
+  \[
+    A_d F_g+B_d\,r(g)\;\le\;M\bigl(2U_{d,2}(K,h,1)+U_{d,2}(K,h,4)\bigr)
+    \;=\;\sum_{n\in G}U_{d,2}(K,h,S(n)),
+  \]
+  where $A_d=2\binom{K-h}{d}-\binom Kd>0$ and
+  $B_d=\binom{K-2}{h-1}\binom{h-1}{d}$.
+\end{enumerate}
+Consequently the entire family of rank-$d$ cross-shift inequalities
+(Proposition~\ref{prop:p12_cross_shift_rank_d}), even when combined with the
+pointwise $\{1,4\}$-law, symmetry and maximal support sparsity of $r$, the
+group-balanced choice $N_4=N/3$, and all degree-$d$ aggregate deletion
+profile identities of Proposition~\ref{prop:p12_deletion_profile_universality},
+does not exclude a hypothetical exact $\{1,4\}$ Regime-II sumset. Any closure
+through the rank-$d$ cross-shift route must additionally use the
+realizability of $(S,r)$ by a single set $A$, not only the inequalities
+themselves.
+\end{theorem}
+
+\begin{proof}
+Part~\textup{(i)} is immediate from the definition of $r$; for $Q\le M$,
+since $K\ge4h^2\ge4h$ we have $3\le h\le K/2$, hence
+$\binom Kh\ge\binom K3$, and $K\ge36$ gives
+\[
+  M=\frac16\binom Kh\ge\frac16\binom K3
+   =\frac{K(K-1)(K-2)}{36}\ge\frac{K(K-1)}2=Q.
+\]
+The involution statement for $N$ even is $N/2=3(M/2)\in T$.
+
+For \textup{(ii)}, $T\cap(T-g)$ has size $M$ when $g\in T$ and is empty
+otherwise. Writing $S=1+3\mathbf{1}_T$ gives
+\[
+  F_g=\sum_n\bigl(1+3\mathbf{1}_T(n)\bigr)\bigl(1+3\mathbf{1}_T(n+g)\bigr)
+      =N+6M+9\,|T\cap(T-g)|,
+\]
+which equals $3N=9M$ for $g\notin T$ and $6N=18M$ for $g\in T$.
+
+For \textup{(iii)}, first $A_d>0$: since $d\le h-1$,
+\[
+  \frac{\binom{K-h}{d}}{\binom Kd}
+  =\prod_{i=0}^{d-1}\Bigl(1-\frac{h}{K-i}\Bigr)
+  \ge1-\frac{hd}{K-h}\ge\frac12
+  \qquad(K\ge4h^2,\ h\ge3),
+\]
+so $2\binom{K-h}{d}\ge\binom Kd$ with strict inequality (indeed the
+product is $>1/2$ for $h\ge3$).
+
+Next, $U_{d,2}(K,h,1)=\binom{K-h}{d}$ and, for $r=4$ disjoint blocks,
+$U_{d,2}(K,h,4)=\sum_{P\in\binom Ad}D_P(n)^2$ at any point with four
+blocks, where $D_P=4-t_P$ and $t_P\in\{0,1,2,3,4\}$ is the number of
+blocks met by the $d$-subset $P$. The pointwise inequality
+$(4-t)^2\ge16-7t$ for $t=0,\dots,4$, summed over all
+$\binom Kd$ subsets $P$ (using
+$\sum_P t_P=4\bigl(\binom Kd-\binom{K-h}{d}\bigr)$), yields
+\[
+  U_{d,2}(K,h,4)\ \ge\ 16\binom Kd-28\Bigl(\binom Kd-\binom{K-h}{d}\Bigr).
+\]
+Writing $C_d:=\binom Kd$, $C_h:=\binom{K-h}{d}$, this gives
+\[
+  2U_{d,2}(K,h,1)+U_{d,2}(K,h,4)\ \ge\ 30C_h-12C_d.
+\]
+If $g\in T$ then $F_g=6N$ and $r(g)=0$, so the required inequality follows
+from
+\[
+  (30C_h-12C_d)-18A_d
+  =(30C_h-12C_d)-18(2C_h-C_d)
+  =6(C_d-C_h)>0.
+\]
+If $g\notin T$ then $F_g=3N$ and $r(g)\in\{0,1\}$, so it suffices to check
+$r(g)=1$, i.e.
+\[
+  9A_d+\frac{3B_d}{N}\ \le\ 2U_{d,2}(K,h,1)+U_{d,2}(K,h,4).
+\]
+Using $C_h\ge C_d/2$ and the lower bound above, the left-minus-right
+margin is at least
+\[
+  3(4C_h-C_d)-\frac{3B_d}{N}
+  \ \ge\ 3C_d-\frac{6B_d}{\binom Kh}.
+\]
+Finally
+\[
+  \frac{B_d}{\binom Kh}
+  =\frac{h(h-1)}{K(K-1)}\binom{h-1}{d}
+  \le\frac{h(h-1)2^{h-1}}{K(K-1)},
+\]
+and $C_d\ge K$, while $K\ge2^h$ and $h\ge3$ give
+$K^2(K-1)>2h(h-1)2^{h-1}$. Hence the margin is strictly positive and
+\eqref{eq:p12_rankd_cross_inequality} holds for every $g\ne0$ and every
+$1\le d\le h-1$. The assertion about the aggregate profile identities
+follows because $S$ takes only the values $1,4$ with the stated $N_1,N_4$.
+\end{proof}
+\noindent The construction, the pointwise and rank-$d$ inequalities, the
+threshold algebra, and a fully instantiated model at $(h,K,N)=(3,36,3570)$
+are certified without \texttt{float64} in
+\texttt{Erdos28/certificates/paper12/verify\_paper12\_cross\_shift\_relaxation\_barrier.py}
+(\texttt{[AST]}, \texttt{[SYM-1]}--\texttt{[SYM-2]}, \texttt{[BAR-1]}).
+
+\subsection{Third-Order Fourier--Boolean Closure, Separation of the Rank-\texorpdfstring{$d$}{d} Cross-Shift Barrier, and Regime-II Coset Rigidity}\label{subsec:third_order_closure}
+
+The barrier of Theorem~\ref{thm:p12_rankd_cross_shift_relaxation_barrier}
+uses only second-order data of $(S,r)$. We now show that exact
+third-order realizability constraints for a single binary set
+$f=\mathbf 1_A\in\{0,1\}^G$ strictly separate its entire synthetic family,
+and yield a new arithmetic obstruction in Regime~II. Throughout this
+subsection $G$ is a finite abelian group of order $N:=|G|$, and for a
+character $\chi\in\widehat G$ we write
+\[
+  \widehat f(\chi):=\sum_{a\in G}f(a)\chi(a),\qquad
+  \widehat r(\chi):=\sum_{g\in G}r(g)\chi(g).
+\]
+
+\begin{theorem}[Exact third-order Boolean and Fourier closure for binary sets]\label{thm:p12_third_order_closure}
+Let $G$ be finite abelian, $A\subseteq G$ of size $K:=|A|$, and $f=\mathbf 1_A$.
+Let $h=3$, $S(n):=R_{3,A}^{\mathrm{dist}}(n)$,
+\[
+  r(g):=|A\cap(A-g)|=\sum_{x\in G}f(x)f(x+g),
+  \qquad
+  T(s_1,s_2):=|A\cap(A-s_1)\cap(A-s_2)|
+  =\sum_{x\in G}f(x)f(x+s_1)f(x+s_2).
+\]
+Then:
+\begin{enumerate}
+  \item[\textup{(i)}] \emph{(Cubic Newton / bispectrum closure.)} For every character
+  $\chi\in\widehat G$,
+  \begin{equation}\label{eq:p12_third_newton}
+    6\,\widehat S(\chi)
+    \;=\;\widehat f(\chi)^3
+        -3\,\widehat f(\chi)\,\widehat f(\chi^2)
+        +2\,\widehat f(\chi^3).
+  \end{equation}
+  Equivalently, in the group ring of $G$,
+  $f^{*3}=6S+3\widetilde f_2*f-2\widetilde f_3$, where
+  $\widetilde f_k(n):=f(n/k)$ when $\times k$ is invertible (and generally
+  $\widetilde f_k$ is the pushforward of $f$ under $x\mapsto kx$).
+  \item[\textup{(ii)}] \emph{(Triple-correlation tensor and bispectrum.)}
+  For all $\chi_1,\chi_2\in\widehat G$,
+  \[
+    \sum_{s_1,s_2\in G}T(s_1,s_2)\,\chi_1(s_1)\chi_2(s_2)
+    \;=\;\widehat f(\chi_1)\,\widehat f(\chi_2)\,
+         \widehat f\bigl(\chi_1\chi_2\bigr)^{-},
+  \]
+  where $\widehat f(\psi)^{-}:=\widehat f(\psi^{-1})=\overline{\widehat f(\psi)}$
+  for real $f$. Moreover,
+  \[
+    \sum_{s_1,s_2\in G}T(s_1,s_2)=K^3,\qquad
+    \sum_{s_2\in G}T(s_1,s_2)=K\,r(s_1),
+  \]
+  and also $\sum_{s_1}T(s_1,s_2)=K r(s_2)$ and
+  $\sum_{s_1}T(s_1,s_1-s_2)=K r(s_2)$; furthermore
+  $T(0,s)=T(s,0)=T(s,s)=r(s)$ and $T(s_1,s_2)=T(s_2,s_1)$, and
+  \[
+    \sum_{s_1,s_2\in G}T(s_1,s_2)^2
+    =\frac{1}{N^2}\sum_{\chi_1,\chi_2\in\widehat G}
+      \widehat r(\chi_1)\widehat r(\chi_2)\widehat r(\chi_1\chi_2),
+    \qquad
+    \widehat r(\chi)=|\widehat f(\chi)|^2\ge0.
+  \]
+  \item[\textup{(iii)}] \emph{(Valid Boolean degree-$3$ triple inequalities.)}
+  For all $s_1,s_2\in G$,
+  \begin{equation}\label{eq:p12_third_bool}
+  \begin{aligned}
+    &\max\bigl(0,\ r(s_1)+r(s_2)-K,\ r(s_1)+r(s_2-s_1)-K,\ r(s_2)+r(s_2-s_1)-K\bigr)\\
+    &\qquad\le T(s_1,s_2)
+    \le \min\bigl(r(s_1),\,r(s_2),\,r(s_2-s_1)\bigr),
+  \end{aligned}
+  \end{equation}
+  together with
+  \[
+    T(s_1,s_2)\le N-3K+r(s_1)+r(s_2)+r(s_2-s_1),
+    \qquad
+    T(s_1,s_2)\ge r(s_1)+r(s_2)+r(s_2-s_1)-3K.
+  \]
+  In particular, for every $g\in G$ the pure-$r$ third-order marginal bound
+  \begin{equation}\label{eq:p12_third_pure_r}
+    \sum_{s\in G}\min\bigl(r(g),\,r(s),\,r(s-g)\bigr)\;\ge\;K\,r(g)
+  \end{equation}
+  holds.
+  \item[\textup{(iv)}] \emph{(Order-$3$ character cubic closure.)} Suppose
+  $\chi\in\widehat G$ has order $3$ (so $\chi^3=1$, $\chi^2=\bar\chi$) and
+  $3\mid N$. Put $z:=\widehat f(\chi)$, $s:=\widehat r(\chi)=|z|^2\in\Z_{\ge0}$,
+  and let $C_0,C_1,C_2$ be the sums of $S(n)$ over the three cosets of
+  $\ker\chi$ (labeled so that $\chi\equiv\omega^j$ on coset $j$, with
+  $\omega=e^{2\pi i/3}$). Then
+  \begin{equation}\label{eq:p12_third_coset}
+    \bigl(6C_0-3(C_1+C_2)+3s-2K\bigr)^2+27(C_1-C_2)^2=s^3.
+  \end{equation}
+  If $S(n)\in\{1,4\}$ for all $n\in G$, writing the coset size as $N/3$ and
+  $C_j=N/3+3t_j$ with $t_j\in\Z_{\ge0}$, this becomes the integer equation
+  \begin{equation}\label{eq:p12_third_coset_int}
+    \bigl(9(2t_0-t_1-t_2)-2K+3s\bigr)^2+243(t_1-t_2)^2=s^3.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~\textup{(i)} follows from Newton's identity $6e_3=p_1^3-3p_1p_2+2p_3$
+applied to $p_j=\sum_{a\in A}\chi(a)^j=\widehat f(\chi^j)$ and
+$e_3=\sum_{M\in\binom Ah}\chi(\sum M)=\widehat S(\chi)$. Part~\textup{(ii)}
+follows by expanding the double sum over $x$ and $s_1,s_2$ (with
+$\chi(y-x)=\chi(y)\overline{\chi(x)}$), and Parseval; the marginals and
+diagonal identities are immediate from the definitions, and
+\eqref{eq:p12_third_pure_r} follows by combining
+$T(g,s)\le\min(r(g),r(s),r(s-g))$ with $\sum_sT(g,s)=Kr(g)$.
+
+For~\textup{(iii)}, all inequalities follow from pointwise nonnegativity of
+the degree-$3$ Boolean polynomials $a(1-b)(1-c)$, $(1-a)(1-b)(1-c)$,
+$ab(1-c)$, $(1-a)bc$, and $a+b+c-ab-ac-bc+abc$ evaluated at
+$(a,b,c)=(f(x),f(x+s_1),f(x+s_2))$ and summed over $x$. (The symmetric
+combination $K-r(s_1)-r(s_2)-r(s_2-s_1)+2T(s_1,s_2)\ge0$ is \emph{not}
+valid in general: for $A=\{0,1,2\}\subset\Z/4\Z$, $s_1=1,s_2=2$, it equals
+$-1$; the valid forms are those displayed above.)
+
+For~\textup{(iv)}, \eqref{eq:p12_third_newton} at order-$3$ $\chi$ gives
+$6\widehat S(\chi)=z^3-3z\bar z+2K=z^3-3s+2K$, so
+$z^3=6\widehat S(\chi)-2K+3s$ and taking squared modulus yields
+$|6\widehat S(\chi)-2K+3s|^2=s^3$. Since
+$\widehat S(\chi)=C_0+C_1\omega+C_2\omega^2$ has real part
+$C_0-\frac{C_1+C_2}{2}$ and imaginary part $\frac{\sqrt3}{2}(C_1-C_2)$,
+taking real and imaginary parts gives \eqref{eq:p12_third_coset}. When
+$S\in\{1,4\}$ on a coset of size $N/3$ with $t_j$ four-points,
+$C_j=(N/3-t_j)+4t_j=N/3+3t_j$; substituting $C_j=N/3+3t_j$ cancels the
+$N/3$ terms and gives \eqref{eq:p12_third_coset_int}. Finally
+$s=|z|^2\in\Z_{\ge0}$ because $s=a_0^2+a_1^2+a_2^2-a_0a_1-a_1a_2-a_2a_0$
+for the coset counts $a_j$ of $A$.
+\end{proof}
+
+\begin{theorem}[Third-order strict separation of the rank-$d$ cross-shift barrier]\label{thm:p12_third_order_barrier_separation}
+Let $h=3$ and let $K$ be a multiple of $18$ with $K\ge36$. Put
+$C:=\binom K3$, $M:=C/6$, $N:=3M=C/2$, and let $G:=\Z/N\Z$ with
+subgroup $T:=3\Z/N\Z$ of index $3$. Let $S_T:G\to\{1,4\}$ be the balanced
+profile $S_T(n)=4$ for $n\in T$ and $S_T(n)=1$ otherwise, and let
+$r_D$ be any synthetic profile of
+Theorem~\ref{thm:p12_rankd_cross_shift_relaxation_barrier} (so
+$r_D(0)=K$, $r_D(g)=r_D(-g)=1$ on $Q:=K(K-1)/2$ pairs outside $T$, and
+$r_D=0$ elsewhere). Then:
+\begin{enumerate}
+  \item[\textup{(a)}] The pair $(S_T,r_D)$ satisfies every rank-$d$
+  cross-shift inequality of Proposition~\ref{prop:p12_cross_shift_rank_d}
+  (by Theorem~\ref{thm:p12_rankd_cross_shift_relaxation_barrier}), yet it
+  is not realizable by any binary set $A\subseteq G$.
+  \item[\textup{(b)}] At either nontrivial order-$3$ character $\chi$ of
+  $G$ (trivial on $T$),
+  \[
+    \widehat S_T(\chi)=N,\qquad
+    \widehat r_D(\chi)=K-Q=-\frac{K(K-3)}2<0,
+  \]
+  independently of the choice of the $Q$ pairs defining $D$. Hence the
+  order-$3$ cubic closure identity \eqref{eq:p12_third_coset} would require
+  \[
+    (6N-2K+3s)^2=s^3\quad\text{with }s=-\frac{K(K-3)}2<0,
+  \]
+  which has no solution (the left side is $\ge0$ and the right side $<0$).
+  Equivalently, the exact rational third-order closure residual
+  \[
+    \mathcal R_3(S_T,r_D;\chi)
+    :=(6N-2K+3s)^2-s^3>0
+  \]
+  is strictly positive for every $K\ge36$ divisible by $18$ and every
+  admissible choice of $D$.
+  \item[\textup{(c)}] More generally, for every $h\ge3$ the same synthetic
+  $r_D$ has $\widehat r_D(\chi)=-K(K-3)/2<0$ at order-$3$ characters, while
+  $\widehat r(\chi)=|\widehat f(\chi)|^2\ge0$ for every real indicator
+  $f=\mathbf 1_A$; thus the entire barrier family is already separated by
+  Fourier positivity of $r$, and for $h=3$ by the genuinely cubic identity
+  \eqref{eq:p12_third_coset}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~\textup{(a)} is Theorem~\ref{thm:p12_rankd_cross_shift_relaxation_barrier}.
+For~\textup{(b)}, $S_T=1+3\mathbf 1_T$ with $|T|=M=N/3$ gives
+$\widehat S_T(\chi)=N$ at any nontrivial order-$3$ character trivial on $T$.
+For $r_D$, the pairs $\{g,-g\}\subset G\setminus T$ satisfy
+$\chi(g)+\chi(-g)=\omega+\omega^2=-1$ for $\chi$ of order $3$, so
+\[
+  \widehat r_D(\chi)
+  =r_D(0)+\sum_{\{g,-g\}\subset\operatorname{supp}D}r_D(g)\bigl(\chi(g)+\chi(-g)\bigr)
+  =K-Q\cdot1=K-\frac{K(K-1)}2=-\frac{K(K-3)}2.
+\]
+Since $K\ge36$, this is negative. Inserting it into
+\eqref{eq:p12_third_coset} with $C_1=C_2=N/3$, $C_0=4N/3$ gives
+$(6N-2K+3s)^2=s^3$, impossible for $s<0$. Part~\textup{(c)} follows from
+$\widehat r(\chi)=|\widehat f(\chi)|^2\ge0$.
+\end{proof}
+
+\begin{corollary}[Cubic coset rigidity and exclusion of exact $\{1,4\}$ triples at $N=3570$]\label{cor:p12_regime2_cubic_coset_obstruction}
+Let $G$ be a finite abelian group of order $N$ with $3\mid N$, let
+$A\subseteq G$ have size $K$, and suppose $S=R_{3,A}^{\mathrm{dist}}$ takes
+values in $\{1,4\}$. Let $\chi$ be an order-$3$ character, let $T=\ker\chi$,
+and let $t_0,t_1,t_2$ be the numbers of points $n$ with $S(n)=4$ in the
+three cosets of $T$. Put $s:=\widehat r(\chi)\in\Z_{\ge0}$. Then
+\eqref{eq:p12_third_coset_int} holds with $d:=t_1-t_2$. In particular:
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{(Group-balanced Regime-II order.)} If
+  $N=\binom K3/2$ with $K$ divisible by $18$ (so $N_4=N/3$ and each coset
+  has size $N/3$), then $t_0+t_1+t_2=N/3$, $0\le s\le K^2$, and
+  \begin{equation}\label{eq:p12_regime2_cubic_system}
+    \begin{cases}
+      9(2t_0-t_1-t_2)-2K+3s = \pm\sqrt{s^3-243d^2},\\
+      d=t_1-t_2,\qquad t_0+t_1+t_2=N/3,\qquad s\in\Z\cap[0,K^2].
+    \end{cases}
+  \end{equation}
+  Equivalently, the balanced coset profile $(C_0,C_1,C_2)=(4N/3,N/3,N/3)$
+  would force $(6N-2K+3s)^2=s^3$, hence $s=t^2$ and
+  \[
+    t^3-3t^2=\frac{K(K^2-3K-2)}2
+  \]
+  for some integer $t\ge0$.
+  \item[\textup{(b)}] At the first barrier-admissible instance
+  $K=36$, $N=\binom{36}{3}/2=3570$ (so $N/3=1190$), the integer system
+  \eqref{eq:p12_regime2_cubic_system} has \emph{zero} solutions. Consequently
+  \emph{no} finite abelian group of order $3570$ admits a subset
+  $A$ with $|A|=36$ and $R_{3,A}^{\mathrm{dist}}(n)\in\{1,4\}$ for every
+  $n\in G$. This strictly strengthens the second-order ceiling at
+  $(h,K,N)=(3,36,3570)$: the rank-$d$ cross-shift relaxation admits the
+  synthetic balanced pair, whereas third-order closure excludes every binary
+  realization at that order.
+  \item[\textup{(c)}] \emph{(Sharpness of the arithmetic obstruction.)} The
+  cubic integer system is not universally empty: for $K=54$,
+  $N=12402$, $N/3=4134$, the tuple $(t_0,t_1,t_2,s)=(1382,1376,1376,0)$
+  satisfies \eqref{eq:p12_third_coset_int}. Thus the $K=36$ exclusion is a
+  genuine arithmetic consequence of the cubic closure equation.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Equation~\eqref{eq:p12_third_coset_int} is Theorem~\ref{thm:p12_third_order_closure}(iv);
+$s=\widehat r(\chi)=|\widehat f(\chi)|^2\le K^2$ because
+$|\widehat f(\chi)|\le\sum_{a\in A}1=K$. For (a), exact $\{1,4\}$ values
+give $C_j=N/3+3t_j$, sum over $G$ gives
+$\sum_nS(n)=\binom K3=N+3N_4$ with $N_4=N/3$ when $N=\binom K3/2$, so
+$\sum_jt_j=N_4=N/3$. The balanced coset profile has $t_0=N/3,t_1=t_2=0$
+(or any permutation) and $C_0=4N/3,C_1=C_2=N/3$, hence
+$(6N-2K+3s)^2=s^3$; since $s\ge0$ is an integer with $s^3$ a square, writing
+$s=t^2$ gives $|6N-2K+3s|=t^3$, and the sign is positive for all $K\ge36$
+since $6N=\binom K3\cdot3=K(K-1)(K-2)/2$ dominates $2K-3s$, yielding
+$t^3=6N-2K+3t^2=K(K^2-3K-2)/2$ (the negative sign gives an immediate size
+contradiction for $K\ge36$). Part~\textup{(b)} is certified by exhaustive
+exact integer enumeration of all
+$s\in[0,1296]$, $d\in[-1190,1190]$ via \eqref{eq:p12_regime2_cubic_system}
+in \texttt{Erdos28/papers/paper12/verify\_paper12\_third\_order.py}
+(\texttt{[REGIME]}); the map
+$(t_0,t_1,t_2)\mapsto(u,d)$ with $u=9(2t_0-t_1-t_2)-2K$ is a bijection onto
+its image given $t_0+t_1+t_2=1190$, so the scan is exhaustive. For (c),
+direct substitution verifies
+$(9(2\cdot1382-1376-1376)-108+0)^2+243\cdot0^2=0=0^3$.
+\end{proof}
+
+\noindent All identities, valid Boolean inequalities, synthetic separation,
+and the exhaustive $K=36$ cubic coset scan are certified without
+\texttt{float64} in
+\texttt{Erdos28/papers/paper12/verify\_paper12\_third\_order.py}
+(\texttt{[AST]}, \texttt{[NEWTON]}, \texttt{[BOOL]}, \texttt{[TENSOR]},
+\texttt{[BARRIER]}, \texttt{[REGIME]}).
 
 \begin{proposition}[Complete sporadic classification of exact $\{1,4\}$ triples with $|A|\le12$]
 \label{prop:p12_exact14_K_le6}
