@@ -63,9 +63,15 @@ ceiling from $58$ to $52$ directly from the component-shift tables (with full
 coverage for every prime $p\ge 7$), complementing the lower-half bound $52$ of
 the five-piece basis. Finally, we establish two structural sharpness results
 explaining why $64$ is the exact \emph{purely blockwise} ceiling of this
-three-parabola architecture in $\Z/p^2\Z$. All finite checks, small-prime
-witnesses, and exhaustive design-space certifications are verified in pure
-integer and rational arithmetic (zero \texttt{float64}).
+three-parabola architecture in $\Z/p^2\Z$, and we prove extended deterministic
+barriers showing that no $K=2$ design over the half-integer shift pool
+$\{-1,-\tfrac12,0,\tfrac12,1\}$ (with arbitrary subsets of all $30$
+shift-interval slots, hence up to $30$ semi-arcs), no asymmetric $K=3$ design
+over $\{-1,-\tfrac12,0\}$ (up to $27$ semi-arcs), and no asymmetric $K=4$
+design over $\{-1,0\}$ (up to $24$ semi-arcs) improves the global ceiling $58$.
+All finite checks, small-prime witnesses, and exhaustive design-space
+certifications are verified in pure integer and rational arithmetic (zero
+\texttt{float64}).
 \end{abstract}
 
 \maketitle
@@ -916,6 +922,210 @@ $p$ therefore requires leaving the three-parabola Jacobsthal carry-shift
 architecture altogether.
 \end{remark}
 
+\subsection{Extended deterministic barriers beyond twelve semi-arcs}
+\label{sec:extended_barriers}
+
+The floor analysis of Theorem~\ref{thm:floor_64}(ii) was restricted to small
+arc budgets. We now certify a broader barrier covering \emph{arbitrary} subsets
+of half-integer shifts (up to $30$ semi-arcs in the $K=2$ architecture) as well
+as arbitrary asymmetric $K=3$ and $K=4$ deterministic designs in the multi-layer
+architecture.
+
+For $K \in \{2,3,4\}$ and a prime $p > K$, partition $\{0,\dots,p-1\}$ into the
+$K$ consecutive intervals
+\[
+  I_r^{(K)} \;:=\; \Bigl\{\lceil rp/K\rceil,\dots,\lceil (r+1)p/K\rceil-1\Bigr\},
+  \qquad r=0,\dots,K-1,
+\]
+so that $rp/K \le u < (r+1)p/K$ for $u \in I_r^{(K)}$. For
+$(u_1,u_2)\in I_{r_1}^{(K)}\times I_{r_2}^{(K)}$ and a target digit
+$s\in I_q^{(K)}$ with $u_1+u_2 \equiv s \pmod p$, writing
+$u_1+u_2=s+\delta p$ with $\delta\in\{0,1\}$ gives the elementary necessary
+condition
+\begin{equation}\label{eq:index_sum}
+  q + K\delta - 1 \le r_1 + r_2 \le q + K\delta .
+\end{equation}
+
+Fix three coefficient groups $c\in\{1,a,b\}$ with $a,b$ as in the proof of
+Theorem~\ref{thm:rp2_58}, and fix one of the three finite shift pools (scaled by
+a common denominator $D$ so that all shifts are integers):
+\begin{itemize}
+\item $K=2$: $\Sigma^{\mathrm{pool}}_{2}=\{-1,-\tfrac12,0,\tfrac12,1\}$
+  (scaled by $D=2$: $\{-4,-2,0,2,4\}$), with $2\cdot 5=10$ shift-interval slots
+  per coefficient group and at most $30$ semi-arcs in total;
+\item $K=3$: $\Sigma^{\mathrm{pool}}_{3}=\{-1,-\tfrac12,0\}$
+  (scaled by $D=6$: $\{-6,-3,0\}$), with $3\cdot 3=9$ slots per group and at
+  most $27$ semi-arcs;
+\item $K=4$: $\Sigma^{\mathrm{pool}}_{4}=\{-1,0\}$
+  (scaled by $D=2$: $\{-2,0\}$), with $4\cdot 2=8$ slots per group and at most
+  $24$ semi-arcs.
+\end{itemize}
+A deterministic-coverage design chooses subsets
+$\Sigma_{c,r}\subseteq\Sigma^{\mathrm{pool}}_{K}$ of shifts on each interval
+$r$ such that, for every $q\in\{0,\dots,K-1\}$, every $\delta\in\{0,1\}$, and
+every ordered pair $(r_1,r_2)$ satisfying~\eqref{eq:index_sum}, there exist
+\begin{itemize}
+\item $\tau_1\in\Sigma_{1,r_1}$, $\tau_2\in\Sigma_{1,r_2}$ with
+  $\tau_1+\tau_2+\delta\equiv0\pmod p$ (diagonal $(1,1)$ coverage), and
+\item $\tau_1\in\Sigma_{a,r_1}$, $\tau_2\in\Sigma_{b,r_2}$ with
+  $\tau_1+\tau_2+\delta\equiv0\pmod p$ (NQR pair $(a,b)$ coverage).
+\end{itemize}
+For $K=2$ this is exactly the deterministic coverage condition used in
+Theorem~\ref{thm:asymmetric_52_64} and Proposition~\ref{prop:single_block}.
+
+To state the barrier, fix target interval $q$ and let
+\[
+  \mathcal T_{K,q}:=\bigl\{(r_1,r_2,\delta): r_1,r_2\in\{0,\dots,K-1\},\
+  \delta\in\{0,1\},\ q+K\delta-1\le r_1+r_2\le q+K\delta\bigr\}.
+\]
+For coefficient groups $g,h\in\{1,a,b\}$, shifts $\tau_1\in\Sigma_{g,r_1}$,
+$\tau_2\in\Sigma_{h,r_2}$, and an effective shift $S$ (in scaled integer
+arithmetic, with $+\delta D$ in place of $+\delta$), set
+\[
+  W_{g,h}(S;t)
+  := \bigl|\{(\tau_1,\tau_2)\in\Sigma_{g,r_1}\times\Sigma_{h,r_2}:
+  \tau_1+\tau_2+\delta D=S\}\bigr|,
+  \qquad t=(r_1,r_2,\delta)\in\mathcal T_{K,q},
+\]
+and put $t^{\mathrm{sw}}:=(r_2,r_1,\delta)$ and
+\[
+  D_g(S):=\max_{\substack{t,t^{\mathrm{sw}}\in\mathcal T_{K,q}}}
+    \bigl(W_{g,g}(S;t)+W_{g,g}(S;t^{\mathrm{sw}})\bigr),\qquad
+  m_{g,h}(S):=\max_{t\in\mathcal T_{K,q}} W_{g,h}(S;t),\qquad
+  M_{g,h}(S):=2\,m_{g,h}(S),
+\]
+and define the diagonal double-root weight
+\[
+  \delta_1(S):=
+  \begin{cases}
+    \max_{t\in\mathcal D_{K,q}}W_{1,1}(S;t), & K=2, \\
+    \max_{t\in\mathcal T_{K,q}}W_{1,1}(S;t), & K\in\{3,4\},
+  \end{cases}
+\]
+where \(\mathcal D_{2,L}=\{t_0,t_3\}\), \(\mathcal D_{2,H}=\{t_1,t_3\}\) are the
+categories admitting the double root $x=y=s/2\bmod p$ (for $K\in\{3,4\}$ the
+larger maximum over all categories is a safe overbound). The symbolic ceiling
+of the design on target interval $q$ is
+\begin{equation}\label{eq:symbolic_ceiling}
+  \mathcal C_{K,q}:=\sum_S\Bigl(D_a(S)+D_b(S)+C_{\mathrm{comp}}(S)
+    +2\min\bigl(M_{1,a}(S),M_{a,1}(S)\bigr)
+    +2\min\bigl(M_{1,b}(S),M_{b,1}(S)\bigr)\Bigr),
+\end{equation}
+where
+\[
+  C_{\mathrm{comp}}(S):=\max\Bigl\{
+    D_1(S),\ M_{a,b}(S)+M_{b,a}(S),\
+    \delta_1(S)+m_{a,b}(S)+m_{b,a}(S)
+  \Bigr\}.
+\]
+Here, for $K=2$, on the lower half $I_0^{(2)}=L$ we use~\eqref{eq:symbolic_ceiling}
+verbatim; on the upper half $I_1^{(2)}=H$ we use the Vieta-refined cross terms
+obtained by replacing each $M_{1,c}(S)$ (for $c\in\{a,b\}$) by the Mode~A/B
+bound $V_H$ of Lemma~\ref{lem:vieta_quadrant_exclusion}: writing
+$(w_0,w_1,w_2,w_3)=(W_{g,h}(S;t))_{t=0}^3$ in the $H$-category ordering
+$t_0=LH,\ t_1=LL,\ t_2=HL,\ t_3=HH$,
+\begin{align*}
+  A_S&:=\max\bigl\{2\max(w_0,w_1,w_2),\,w_3+\max(w_0,w_1,w_2)\bigr\},\\
+  B_S&:=\max\bigl\{2\max(w_0,w_1,w_3),\,w_2+\max(w_0,w_1,w_3)\bigr\},
+\end{align*}
+and $V_H(g,h):=\max\bigl(\sum_S A_S,\sum_S B_S\bigr)$. Denote the resulting
+upper-half ceiling by $\mathcal C_{2,H}$ and the lower-half generic ceiling by
+$\mathcal C_{2,L}$.
+
+\begin{lemma}[Validity of the symbolic ceiling]
+\label{lem:ceiling_validity}
+For every prime $p\ge 7$, the above partitions are valid and every
+deterministic-coverage design satisfies
+\[
+  r_A(s+pt)\le \mathcal C_{K,q}
+  \qquad\text{for all } s\in I_q^{(K)},\ t\in\F_p,
+\]
+with $\mathcal C_{2,q}$ understood as $\mathcal C_{2,L}$ for $q=0$ and
+$\mathcal C_{2,H}$ for $q=1$.
+\end{lemma}
+
+\begin{proof}
+Expanding $\mathbf 1_A\le\sum_{g,r,\tau}\mathbf 1_{P(g,\tau;I_r^{(K)})}$ and
+squaring gives a sum over ordered pairs of coefficient groups $(g,h)$ and
+effective shifts $S$. By Lemma~\ref{lem:complementarity} and the proof of
+Proposition~\ref{prop:single_block}, at fixed $S$ each quadratic congruence
+$g x^2+h(s-x)^2\equiv t-S\pmod p$ has at most two roots $x$ (at most one double
+root in the discriminant-zero case), and each root contributes $W_{g,h}(S;t)$
+according to its interval/carry category $t=(r_x,r_y,\delta)$ satisfying
+\eqref{eq:index_sum}. For a diagonal block $(g,g)$ the two roots are exchanged
+by $x\mapsto s-x$, hence their categories are paired by $t\mapsto t^{\mathrm{sw}}$,
+giving the bound $D_g(S)$. For the complementary triple $(1,1),(a,b),(b,a)$,
+the completed-square discriminants all share
+$\Delta(S)=2(t-S)-s^2$ (up to the fixed character
+$\leg{2(a+b)}p=\leg{4g}p=-1$), so at every $S$ exactly one of the three rows
+of $C_{\mathrm{comp}}(S)$ (nonzero-square class, non-square class, or
+discriminant zero) gives a valid bound; this proves $C_{\mathrm{comp}}(S)$.
+For non-diagonal blocks, $M_{g,h}(S)$ bounds the contribution of the two roots,
+and $B_{g,h}(n)=B_{h,g}(n)$ pointwise justifies taking the smaller of the two
+orientation bounds. On $K=2$ upper half $H$, the Mode~A/Mode~B dichotomy of
+Lemma~\ref{lem:vieta_quadrant_exclusion} restricts the counts $(w_0,\dots,w_3)$
+to either $n_{pp}\le1$ (giving $A_S$) or $n_{pm}\le1$ (giving $B_S$), so
+$V_H$ is valid. Summing over $S$ gives~\eqref{eq:symbolic_ceiling}.
+\end{proof}
+
+\begin{theorem}[Extended deterministic barriers]
+\label{thm:extended_barriers}
+Let $p\ge 7$ and let $a,b\in\F_p^\times$ be the complementary pair of
+Theorem~\ref{thm:rp2_58}.
+\begin{enumerate}
+\item[\rm(i)] \emph{($K=2$, half-integer shifts, arbitrary semi-arc budget.)}
+  For every deterministic-coverage $K=2$ design whose shifts lie in
+  $\{-1,-\tfrac12,0,\tfrac12,1\}$ (all $30$ shift-interval slots available,
+  hence arbitrary subsets with up to $30$ semi-arcs), one has
+  \[
+    \max\{\mathcal C_{2,L},\mathcal C_{2,H}\}\ge 58.
+  \]
+  The minimum $58$ is attained by the five-piece design
+  $(\mathcal C_{2,L},\mathcal C_{2,H})=(52,58)$ and the nine-arc design
+  $A_{\mathrm{new}}$ of Theorem~\ref{thm:upper_half_52} satisfies
+  $\mathcal C_{2,H}=52$; no design in this class improves the global bound $58$.
+\item[\rm(ii)] \emph{($K=3$, asymmetric deterministic designs.)}
+  For every deterministic-coverage $K=3$ design with shifts in
+  $\{-1,-\tfrac12,0\}$ (arbitrary subsets of the $27$ slots, up to $27$
+  semi-arcs),
+  \[
+    \max_{q\in\{0,1,2\}}\mathcal C_{3,q}\ge 66>58.
+  \]
+\item[\rm(iii)] \emph{($K=4$, asymmetric deterministic designs.)}
+  For every deterministic-coverage $K=4$ design with shifts in $\{-1,0\}$
+  (arbitrary subsets of the $24$ slots, up to $24$ semi-arcs),
+  \[
+    \max_{q\in\{0,1,2,3\}}\mathcal C_{4,q}\ge 64>58.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The symbolic ceiling~\eqref{eq:symbolic_ceiling} is monotone under adding arcs:
+adding a shift can only increase the nonnegative weights $W_{g,h}(S;t)$ and
+can only add nonnegative summands over new effective shifts $S$. Hence any
+covering design contains an inclusion-minimal covering choice of shift slots
+for the diagonal group $1$ and for the pair $(a,b)$ separately, without
+increasing the ceiling. Exhaustive exact enumeration of all inclusion-minimal
+covering slot sets over the corresponding finite pools yields:
+\begin{itemize}
+\item for $K=2$: $19$ minimal diagonal slot sets and $914$ minimal $(a,b)$
+  pair slot sets, hence $19\cdot 914=17{,}366$ minimal triples; every triple
+  has $\max(\mathcal C_{2,L},\mathcal C_{2,H})\ge 58$, with equality for the
+  displayed five-piece and nine-arc designs;
+\item for $K=3$: $6$ minimal diagonal sets and $31$ minimal pair sets
+  ($186$ minimal triples); every triple has ceiling at least $66$;
+\item for $K=4$: $1$ minimal diagonal set and $5$ minimal pair sets
+  ($5$ minimal triples); every triple has ceiling at least $64$.
+\end{itemize}
+All enumerations use pure integer arithmetic and are certified in
+\texttt{verify\_rp2\_extended\_barriers.py} (modules \texttt{[B2]--[B4]}).
+For primes $p\ge7$ all scaled shift sums lie in an interval of length $<p$, so
+scaled integer equality is equivalent to congruence modulo $p$; the primes
+$p\in\{2,3,5\}$ are covered by the explicit bases of
+Theorem~\ref{thm:rp2_64}(ii). This proves the claimed barriers.
+\end{proof}
+
 \section{Exact Zero-\texttt{float64} Computational Verification}
 \label{sec:verification}
 
@@ -951,6 +1161,26 @@ Module & Property Certified (Pure \texttt{int} / \texttt{Fraction}) & Outcome \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+In addition, the standalone zero-\texttt{float64} verifier
+\texttt{Erdos28/papers/rp2\_upper\_64/verify\_rp2\_extended\_barriers.py}
+(certified with its own embedded \texttt{[AST]} audit) checks the extended
+barriers of Theorem~\ref{thm:extended_barriers}:
+\begin{itemize}
+\item \texttt{[B2]}: exhaustive enumeration of all $19$ minimal diagonal
+  slot sets and $914$ minimal $(a,b)$ pair slot sets over
+  $\{-4,-2,0,2,4\}$ ($17{,}366$ minimal triples), certifying
+  $\min\max(\mathcal C_{2,L},\mathcal C_{2,H})=58$, together with the
+  attaining pairs $(52,58)$ and $\mathcal C_{2,H}=52$ for $A_{\mathrm{new}}$;
+\item \texttt{[B3]}: exhaustive asymmetric $K=3$ enumeration over
+  $\{-6,-3,0\}$ ($6\times31=186$ minimal triples), certifying minimum ceiling
+  $66$;
+\item \texttt{[B4]}: exhaustive asymmetric $K=4$ enumeration over $\{-2,0\}$
+  ($1\times5=5$ minimal triples), certifying minimum ceiling $64$;
+\item \texttt{[VAL]}: exact convolution verification at primes $7\le p\le31$
+  for the attaining five-piece design.
+\end{itemize}
+All modules pass with exit code $0$ in pure integer arithmetic.
 
 \section*{AI Declaration}
 The author used the generative AI system Gemini as a research assistant during
