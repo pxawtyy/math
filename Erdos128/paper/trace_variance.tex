@@ -1,0 +1,327 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=0.88in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\tfrac12}
+\newcommand{\ind}{\mathbf{1}}
+\title[Two cut estimates for sparse halves]{Two cut estimates for sparse halves in triangle-free graphs}
+\date{28 December 2026}
+\begin{document}
+\begin{abstract}
+We prove the sparse-half bound $1/50$ when an independent set leaves
+a disjoint union of balanced complete bipartite graphs, allowing any
+number of components of different sizes. We give an error bound for
+imperfect partitions. For general triangle-free graphs we thin the
+neighbourhoods across a cut to have prescribed column sums. The resulting
+variance estimate forces the smaller side of a maximum cut in a putative
+counterexample to have mass greater than $1579/5000$, using the
+bipartisation bound of Balogh, Clemen and Lidick\'y. We give an exact
+Bernstein certificate for this last calculation. The general conjecture
+remains open in this work.
+\end{abstract}
+\maketitle
+
+\section{Notation and scope}
+Use a finite simple triangle-free graph with positive vertex masses of
+sum one. Integration denotes summation with these masses. Put
+\[
+ E(f)=\tfrac12\iint W(v,z)f(v)f(z),\qquad
+ \beta=\min_{0\le f\le1,\ \int f=1/2}E(f),\qquad T=1/50,
+\]
+where $W$ is adjacency. Write $|S|$ for mass and $E(S)=E(\ind_S)$.
+A vertex can be split into independent twins without changing $\beta$,
+by averaging occupations. For uniform masses, transferring mass between
+two partial vertices gives a concave quadratic along the transfer.
+Choosing an endpoint and iterating leaves at most one partial vertex.
+Dropping it gives $\lfloor n/2\rfloor$ vertices at no greater cost.
+Thus $\beta\le T$ implies the requested bound in Erd\H{o}s problem 128.
+
+Write $X\sqcup Y$ for a cut, $x=|X|\le 1/2$, $y=1-x$,
+$h=1/2-x$, $q=E(X)$ and $j=E(Y)$. The first result uses an arbitrary cut.
+The second uses the local condition $d_X\ge d_Y$ on $Y$, where
+$d_S(v)=\int_S W(v,z)\,dz$. The balanced-pair description and the two
+ways of removing part of a trace in \cite{rigidity,profile} motivate
+these arguments. We include the necessary trace calculation.
+
+\section{Paired classes and a quantitative error bound}
+Partition $Y$ into pairs $(U_i,V_i)$ with $|U_i|=|V_i|=p_i>0$.
+Put $L=\sum_i p_i=y/2$ and $p=\max_i p_i$. Define two errors, counting
+edges once. Let $e$ be the cost of edges inside $Y$ outside the links
+$U_i\times V_i$ (in either orientation), and put
+\[
+ b=\sum_i\int_X \min\{d_{U_i}(v),d_{V_i}(v)\}\,dv .
+\]
+This is the price of deleting the cheaper contact of each vertex of $X$
+with each pair. Missing edges between partners require no charge.
+
+\begin{theorem}\label{pair}
+For every such partition,
+\[
+ \beta\le e+\min\left\{\frac{x}{y}\sum_i p_i^2,\
+             q+b+\frac{x(L-p)}4,\quad q+b+\frac{xh}2\right\}.
+\]
+In particular,
+\[
+ \beta\le e+\min\left\{\frac{xy}{12}+\frac23(q+b),\
+                               \frac{xh}{2}+q+b\right\}.
+\]
+If $X$ is independent and $Y$ is a disjoint union of complete bipartite
+graphs balanced in mass within each component, then $\beta\le 1/50$.
+\end{theorem}
+\begin{proof}
+First delete the edges charged to $e$. Take all $U_i$ and fraction $x/y$
+of all $V_i$. The mass is $L+x/2=1/2$, giving the first cost.
+
+For the next two choices also delete the edges charged to $b$.
+Every vertex of $X$ now sees at most one side of each pair. In a
+largest pair at least one side is avoided by at least $x/2$ mass of $X$.
+Take that side and exactly $x/2$ of the avoiding vertices. From every
+other pair take the side with cheaper contact to these vertices.
+The two costs for pair $i$ sum to at most $xp_i/2$. This gives a half
+of cost at most $q+x(L-p)/4$. Alternatively, take all of $X$ and in
+each pair choose the cheaper side against $X$. Scale the selected
+sides by $h/L\le1$ to obtain the last bound. Restoring deleted edges
+increases each cost by at most the corresponding charges.
+
+Use $\sum p_i^2\le pL$ and average the first two bounds with weights
+$1/3,2/3$. For complete partner links, triangle-freeness forces $b=0$.
+When $e=q=b=0$, use $xy/12$ for $x\le 2/5$ and $xh/2$ for $x\ge2/5$.
+Both give at most $T$ in their respective ranges.
+\end{proof}
+
+\begin{corollary}\label{equality}
+In the complete-pair case with $X$ independent, equality at $T$
+occurs precisely for the balanced Petersen graph up to twins.
+\end{corollary}
+\begin{proof}
+Equality forces $x=2/5$. Both terms used in the average must be tight,
+so $p=1/10$ and $\sum p_i^2=pL$. There are exactly three pairs of
+common side mass $1/10$. Taking $X$ and any single side shows that
+its contact to $X$ is at least $1/50$. The contacts of partners sum
+to at most $x/10$, hence both attain $1/50$. Thus every vertex of $X$
+sees one whole side per pair. Record these three choices as signs.
+
+Each sign is balanced. Take the mass $1/5$ of $X$ with a specified
+first sign and the side it avoids. In the other two pairs choose
+the cheaper sides. Each costs at most $1/100$, so both signs must be
+balanced on this mass. Permuting coordinates gives pairwise independence.
+Expanding $\prod_i(1+s_i\sigma_i)/8$ for prescribed signs $s_i$
+shows that word masses are constant on each parity class. Call them
+$P\ge Q$, where $P+Q=1/10$.
+Take the three sides avoided by a word of mass $Q$, that word,
+and mass $1/5-Q$ of its Hamming neighbours. This is possible since
+$3P\ge1/5-Q$. Its cost is $(1/5-Q)/10$, forcing $Q=0$.
+Label the four remaining words $\{0,i\}$ for $1\le i\le4$ and each
+side by the two indices of words avoiding it. The edges are precisely
+disjointness of two-element sets.
+
+Conversely, the Petersen graph has no five vertices inducing fewer than
+two edges. An intersecting family of four distinct two-element sets
+must be a star, since without a common point it lies in a triangle.
+A fifth set outside the star misses two members. This excludes both
+zero and one edge, by removing an endpoint in the latter case.
+Rounding a half on the ten equal types is exact, and taking a star
+and one more type attains the bound.
+\end{proof}
+
+\section{Thinning traces across a general cut}
+\begin{theorem}\label{size}
+Assume $\beta\ge T$, $d_X\ge d_Y$ on $Y$ and $j\le 2/47$. Then
+\[
+ x>\frac{T}{j+T}-\frac1{200},\qquad x>\frac{1579}{5000}.
+\]
+If $j\le 1/25$, then $x>1643/5000$.
+\end{theorem}
+
+The first inequality equivalently forces
+$j>T(1/(x+1/200)-1)$, so it also bounds $q$ given an upper bound on
+$q+j$. For instance $x=31/100$ is impossible throughout $j\le2/47$.
+
+\begin{lemma}\label{trace}
+Suppose $\beta\ge T$ and $0<x<1/2$. Let $A$ be an independent
+suboccupation of $Y$ of mass $t$ and put $I=\int_Y A\,d_Y$.
+Then $t<1/2$, and with $\ell=(j-T)/h$,
+\[
+ I\le\begin{cases}
+ j-4T(y-t)^2 & (t\le h),\\
+ \ell t & (t\ge h).
+ \end{cases}
+\]
+For $t\ge h$ one further has
+$j\ge 2T(y+h+h^2/(1/2-t))$.
+\end{lemma}
+\begin{proof}
+An independent half is impossible. For $t\le h$, scale
+$\ind_Y-A$ to mass $1/2$ at cost $(j-I)/(4(y-t)^2)$.
+For $t\ge h$, remove $(h/t)A$ from $Y$ at remaining cost $j-hI/t$.
+For the last assertion use the second removal of \cite[Lemma 3.1]{profile}.
+Put $s=1/2-t$ and $n=y-t$. Keeping $A$ and fraction $s/n$ of its
+complement costs $(s/n)^2j+hsI/n^2$. Multiply the lower bounds $T$
+on the last two costs by $ts$ and $n^2$ respectively, then add.
+This yields $sj/2\ge T(ts+n^2)$ as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{size}]
+Scaling $Y$ gives $j\ge 4Ty^2$, hence $x>1/4$ since $j\le 2/47$.
+The balanced case is immediate. Write $d=d_Y$ and $g=d_X$ on $Y$.
+For $v\in X$ take
+\[
+ A_v(z)=W(v,z)d(z)/g(z)\quad(z\in Y),
+\]
+using zero where $g=0$. This is an independent suboccupation by
+triangle-freeness and $g\ge d$. Crucially $\int_X A_v(z)\,dv=d(z)$.
+With $t_v=\int_Y A_v$, $I_v=\int_Y A_vd$, put
+\[
+ m=2j/y,\qquad V=\int_Y(d-m)^2,\qquad \delta=m-\ell.
+\]
+Transposing the integrals gives the exact identities
+\[
+ \int_X t_v=2j,\qquad \int_X(I_v-\ell t_v)=2j\delta+V. \tag{1}
+\]
+There is a trace longer than $h$ since $2j\ge8Ty^2>xh$.
+Indeed $8Ty^2-xh=(4-34h+116h^2)/100>0$.
+By Lemma~\ref{trace}, $j/(2T)-y-h>0$ and all traces satisfy
+\[
+ t_v\le M=\frac12-\frac{h^2}{j/(2T)-y-h},\qquad
+ M>h,\qquad D=xM-2j\ge0.
+\]
+
+In each excluded range below $r=T/(j+T)>x$, so
+$\delta=T(r-x)/(rhy)>0$. In (1) the long traces contribute
+nonpositively. Thus $D>0$ and some short trace of mass $t<h$ satisfies
+\[
+ 2j\delta+V\le A(I-\ell t),\qquad A=\frac{D}{M-t}.
+\]
+Indeed the maximum of $(I_v-\ell t_v)/(M-t_v)$ over short traces
+is positive and its product with $\int_X(M-t_v)$ bounds (1) above.
+For this trace, put $U=j-4T(y-t)^2-\ell t$.
+Lemma~\ref{trace} gives $I-\ell t\le U$.
+Cauchy--Schwarz applied after centring the occupation at $t/y$
+gives $I-\ell t\le\delta t+\sqrt{Vt(1-t/y)}$, since $A_v^2\le A_v$.
+Mix these bounds with weights $1-w,w$ and complete the square in
+$\sqrt V$. For every $0\le w\le1$ a necessary condition is
+\[
+ 4(2j-wtA)\delta-4(1-w)AU-w^2 A^2t(1-t/y)\le0. \tag{2}
+\]
+The exact check below contradicts (2) in all three ranges.
+\end{proof}
+
+\section{Exact certificate for the three ranges}
+Use $t=uh$, $0\le u\le1$, and the polynomials
+\[
+\begin{aligned}
+ J&=T(1-r), & H&=(1-r)/2-r(1/2+2h),\\
+ P&=H/2-rh^2, & B&=xrP-2JH,\qquad R=P-tH,\\
+ U_*&=(1-u)\big[J-rT(1+4h+4(1-u)h^2)\big].
+\end{aligned}
+\]
+Here $J=rj$, $H=r(j/(2T)-y-h)>0$, $P=MH$,
+$B=rHD$, $R=H(M-t)>0$, and $U_*=rU$.
+Multiplication of the left side of (2) by $r^2hyR^2$ gives
+\[
+ F=4(2JR-wtB)T(r-x)R-4(1-w)BU_*Rhy-w^2 B^2t(y-t)h.
+\]
+For each row below take $r_0\le r\le1/2$ and $1/4\le x\le x_*$.
+In all three rows $x_*<r$. The final columns count terminal boxes
+certifying strict positivity of $4Try^2-J$, $-B$, or $F$ respectively.
+Each alternative contradicts a necessary condition.
+\[
+\begin{array}{ccccrrr}
+\toprule
+ & r_0 & x_* & w & \text{scaling} & \text{mass} & \text{variance}\\
+\midrule
+ 1&47/147&r-1/200&7/20&119&2286&2196\\
+ 2&47/147&1579/5000&1/2&3&68&49\\
+ 3&1/3&1643/5000&21/50&4&121&77\\
+\bottomrule
+\end{array}
+\]
+The companion script \texttt{verify\_trace\_variance.py} uses exact
+rational polynomials in SymPy and integer subdivision.
+Substitute $r=r_0+(1/2-r_0)a$ and $x=x_*-b(x_*-1/4)$ on the unit
+cube $(a,b,u)$. For each variable of degree $n$, the degree-$n$
+Bernstein coefficient of index $i$ for its $k$th power is
+$\binom{i}{k}/\binom{n}{k}$, interpreted as zero for $i<k$.
+This follows by the binomial theorem. Apply the conversion in each
+variable. Strictly positive coefficients imply strict positivity
+because the Bernstein basis is nonnegative and sums to one.
+If no test succeeds, bisect in cyclic order $a,b,u$. On each line
+of coefficients, repeated adjacent averaging gives the two lists
+of child coefficients by taking the left and reversed right
+boundaries of the averaging triangle. The verifier clears positive
+common denominators throughout and fails on any unresolved box.
+
+\section{Implication for the finite problem}
+At a maximum cut, moving one vertex gives $d_X\ge d_Y$ on $Y$.
+For a uniform graph the bound $q+j\le2/47$ follows from
+\cite[Theorem 2(a)]{bcl}. To transfer the large-order statement,
+blow up each vertex into equally many twins. A maximum cut can be
+consolidated one twin class at a time since its weight is affine in
+each split. Thus the normalized minimum internal cost is unchanged.
+Consequently a finite counterexample requires $x>1579/5000$ at
+every maximum cut. If $q+j\le1/25$, the stronger lower bound
+$1643/5000$ applies. Theorem~\ref{size} itself uses no external
+cut theorem.
+
+\subsection*{An obstruction to tests uniform on one side}
+Take $64$ equal vertices. Let $X$ consist of four independent groups
+of six with no edges between them, labelled by two bits. In $Y$ form
+two pairs of classes, each class of size ten. Within each pair join
+index $i$ in the first class to indices $i,i+1,\ldots,i+6$ modulo ten
+in the other. Each word sees all ten vertices of the class specified
+by its bit in each pair. There are no further edges. Every neighbourhood
+from $X$ is independent in $Y$, so the graph is triangle-free.
+
+Here $x=3/8$, $y=5/8$, $q=0$, $j=35/1024$, and the crossing
+mass is $C=15/128$. Internal degree on $Y$ is $m=7/64$, and cross
+degrees on $Y,X$ are respectively $12/64,20/64$. The cut is locally
+optimal under single vertex moves and passes the three size restrictions.
+The variance is zero and $\delta<0$.
+Any half taking mass $z$ from $X$ and uniform on at least one
+of the two sides costs at least
+\[
+ m(x/2-z)_+ + \frac{C}{xy}z(1/2-z).
+\]
+Indeed, deleting mass $h+z$ from $Y$ saves at most $m(h+z)$,
+and the cross cost is exact by the prescribed degrees.
+This lower bound is concave on each side of $x/2$.
+At $0,x/2,x$ the values are respectively
+$21/1024$, $15/512$ and $3/128$, all strictly above $T$.
+The first is attained by removing eight independent vertices from $Y$.
+Yet the words $00,01$ together with the second class of the first pair
+and the first class of the second pair give $32$ vertices spanning
+only $60$ edges, of cost $15/1024$. Their complement costs the same.
+Thus the original cut is not maximum, since $120<140$. The obstruction
+concerns the local cut hypothesis and does not rule out a method that
+exploits global optimality.
+
+The same construction realizes $x=39/100$, $j=4/125$, $C=59/500$
+with strictly smaller cross degree than $y/2$ on $X$.
+Give each word mass $x/4$ and each side mass $y/4$. Use regular
+links of relative density $8j/y^2$ between partners and $2C/(xy)$
+on each prescribed word--side link. Both densities lie in $(0,1)$.
+For rational density $a/b$ divide both endpoints into $b$ equal
+subclasses within each endpoint and use $a$ cyclic shifts. A common
+refinement and splitting into equal twins give a finite simple graph.
+The three costs in the preceding lower bound become $156/7625$,
+$59/2000$ and $649/30500$, while the mixed half costs $C/8$.
+
+\begin{thebibliography}{9}
+\bibitem{bcl}
+J. Balogh, F. C. Clemen and B. Lidick\'y,
+\emph{Max cuts in triangle-free graphs},
+\href{https://arxiv.org/abs/2103.14179}{arXiv:2103.14179}, 2021.
+\bibitem{rigidity}
+J. N\'u\~nez Gallego-Albertos,
+\emph{Extremal rigidity and stability for sparse halves in triangle-free graphons},
+manuscript, 2026.
+\bibitem{profile}
+J. N\'u\~nez Gallego-Albertos,
+\emph{The bipartisation profile of sparse halves and linear stability at the Petersen graph},
+manuscript, 2026.
+\end{thebibliography}
+\end{document}

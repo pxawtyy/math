@@ -1,0 +1,326 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=.86in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Dense blocks with mixed contacts]{Sparse halves from dense bipartite blocks with mixed contacts}
+\date{28 December 2026}
+\begin{document}
+\begin{abstract}
+We prove the sparse-half bound $1/50$ for a triangle-free graph with
+an independent smaller shore of a maximum cut when the opposite
+shore consists of balanced regular bipartite blocks of positive degree and a block of
+maximum internal degree has relative density at least $13/20$.
+Every block may have vertices across the cut meeting both colours.
+For arbitrary cuts the sufficient density is $11/16$, or $16/25$
+when the independent shore has mass at least $1/3$. More generally
+we bound the two contact masses directly, without regularity. The
+proof uses the empty rectangles forced by triangle freeness and two
+different quotas on the independent shore.
+\end{abstract}
+\maketitle
+
+\section{A consequence for regular blocks}
+Give the vertices of a finite simple triangle-free graph $G$ positive
+masses $\mu$ summing to one. Write $|S|$ for mass, $d_S(z)$ for the
+mass of neighbours in $S$, and $E(S)$ for the sum of edge products
+within $S$, counting each edge once. Our object is
+\[
+ \beta(G)=\min_{0\le g\le1,\ \int g=1/2}
+ \sum_{uv\in E(G)}\mu(u)\mu(v)g(u)g(v),\qquad T=1/50.
+\]
+All integrals use $\mu$. We may split vertices into independent twins
+by averaging occupations back afterwards. For uniform masses, a
+transfer between two partial vertices has nonpositive quadratic
+coefficient. Taking an endpoint repeatedly leaves at most one partial
+vertex. Discarding that fraction gives $\lfloor n/2\rfloor$ vertices
+with at most $n^2\beta(G)$ edges. All decimals below are exact.
+
+Let $X$ be independent of mass $0<x\le1/2$ and let $Y$ be its
+complement. A balanced bipartite block has an indicated bipartition
+with both sides of mass $\ell>0$. It is regular if every vertex has
+the same internal degree $p$. The relative density is $p/\ell$,
+so the block has edge weight $p\ell$. Different blocks in $Y$ have
+no edges between them.
+
+\begin{theorem}\label{regular}
+Suppose $Y$ is a union of balanced regular bipartite blocks of positive degree. Let
+$p$ be the largest internal degree among them. If $xp\le .04$ or
+$x\ge .4$, then $\beta(G)\le T$. Otherwise the same conclusion
+holds if some block of degree $p$ meets one of the following
+sufficient density thresholds.
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Hypothesis on the cut & Relative density at least\\
+\midrule
+Arbitrary & $11/16$\\
+$x\ge 1/3$ & $16/25$\\
+Maximum crossing weight & $13/20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+One may include zero-degree blocks if each vertex of $X$ sees at
+most half the mass of each such block. No block requires one-colour
+contacts from $X$.
+\end{theorem}
+
+\begin{corollary}\label{giant}
+In the setting of Theorem~\ref{regular}, if every block has at most
+$25/48$ of the mass of $Y$, then $\beta(G)\le T$ for an arbitrary
+cut. In a counterexample the block of maximum internal degree would
+be unique and would contain more than $25/48$ of $Y$.
+\end{corollary}
+\begin{proof}
+Suppose $\beta(G)>T$. Then $x<.4$ and $xp>.04$. Write $M=(1-x)/2$.
+For any maximum-degree block of side mass $\ell$, let $\rho=p/\ell$.
+Its share of $Y$ is $\ell/M=xp/(\rho xM)$. If $x\ge1/3$, then
+$\rho<16/25$ and $xM\le .12$, giving a share greater than
+$.04/((16/25)\cdot .12)=25/48$. If $x<1/3$, then $\rho<11/16$
+and $xM<1/9$, giving a share greater than $144/275>25/48$.
+Two disjoint blocks cannot both have this share.
+\end{proof}
+
+We prove a more general criterion below. The earlier result
+\cite{mixed} allows unequal and irregular components, but imposes
+one-colour contacts on up to two of them. The criteria have different
+hypotheses. The example in Section~\ref{example} has mixed contacts
+in both leading components.
+
+\section{A sufficient condition using the contact masses}
+Write $M=(1-x)/2$. Suppose $Y=C\sqcup R$ with no edges between $C$
+and $R$. Give $C$ two independent sides $A,B$ of mass $\ell$ each,
+and $R$ two independent sides of mass $M-\ell$ each, allowing empty
+sides. Assume the following tail estimate:
+\begin{equation}\label{tail}
+ \int_Z d_R\le |Z|(M-\ell)
+ \quad\text{for all }Z\subseteq X\text{ of mass at least }x/2.
+\end{equation}
+One can check it by sorting the degrees into $R$ and testing the
+largest half of $X$. We allow splitting at the threshold.
+
+A vertex of $X$ is mixed in $C$ if it sees both $A$ and $B$.
+Let $f$ be the fraction of $X$ that is mixed, and let
+\[
+ k=\frac{1}{\ell}\max_{z\ {\rm mixed}}\max(d_A(z),d_B(z)),
+\]
+with zero for an empty maximum. Thus $k$ controls the larger of
+the two contacts only at mixed vertices.
+
+\begin{theorem}\label{contact}
+Assume $0<x<.4$, \eqref{tail}, and $x\ell(1-k)\ge .04$.
+Then $\beta(G)\le T$ if $k\le K$ in any one of these three regimes:
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$K$ & Additional condition\\ \midrule
+$5/16$ & None\\
+$9/25$ & $x\ge 1/3$\\
+$7/20$ & $\displaystyle\int_X d_C\ge .08\ell/x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}[Derivation of Theorem~\ref{regular} from Theorem~\ref{contact}]
+In a regular block of positive degree $p_i$ and side mass $\ell_i$,
+any independent set meets every edge at most once, so its mass times
+$p_i$ is at most $p_i\ell_i$. In particular each vertex of $X$ sees
+at most $\ell_i$ in that block. For zero-degree blocks this is assumed.
+Consequently the remaining blocks satisfy \eqref{tail}, whichever
+block we single out. For $x\ge .4$, take all of $X$ and uniformly
+scale the cheaper of the two sides of $Y$ to mass $.5-x$. This
+costs at most $x(.5-x)/2\le T$. If $xp\le .04$, take one entire
+side of $Y$ and fill the remaining $x/2$ uniformly from the other
+side. The cost is at most $px/2$.
+
+Now choose the indicated block $C$ of degree $p$. For any mixed
+$z$, the rectangle $(N(z)\cap A)\times (N(z)\cap B)$ contains no
+edges. A vertex in its first factor has all its $p$ neighbours in
+$B$ outside the second factor. Interchanging the two factors gives
+\[
+ d_A(z),d_B(z)\le\ell-p,\qquad k\le 1-p/\ell.
+\]
+Thus $x\ell(1-k)\ge xp>.04$. For a maximum cut, moving one vertex
+of $C$ shows $d_X\ge p$ there, so $\int_Xd_C\ge 2\ell p>.08\ell/x$.
+Theorem~\ref{contact} applies in each row.
+\end{proof}
+
+The empty-rectangle argument also works with the minimum internal
+degree in place of $p$. In particular, for an irregular $C$ of
+minimum degree $\delta$, $x\delta\ge .04$ and
+$\delta/\ell\ge1-K$ suffice under \eqref{tail} and the corresponding
+additional condition. For the last row a maximum cut again supplies
+that condition. No regularity is needed in $R$.
+
+\section{Two choices on the independent shore}
+\begin{proof}[Proof of Theorem~\ref{contact}]
+Suppose that $\beta(G)>T$. At least $x(1-f)/2$ mass of nonmixed
+vertices avoids a common side of $C$, say $A$. Fix this much mass
+and call it $X_0$. First add $xf/2$ of mixed vertices to $X_0$.
+Take all of $A$ and the cheaper side of $R$ against these $x/2$
+vertices. This is a half, so \eqref{tail} gives
+\[
+ T<xfk\ell/2+x(M-\ell)/4.
+\]
+Put $u=x\ell$ and $P=xM-.08$. Then
+\begin{equation}\label{force}
+ u(1-2kf)<P<.04\le u(1-k).
+\end{equation}
+The strict middle inequality follows from $x<.4$.
+In particular $k>0$ and $f>1/2$. For $f>1/2$ the ratio
+$(1-2kf)/(1-k)$ decreases with $k$, so
+\begin{equation}\label{test1}
+ .04(1-2Kf)<(1-K)P .
+\end{equation}
+In the last row, the mixed vertices see at most $2k\ell$ in $C$,
+and the rest see at most $\ell$. Consequently
+\begin{equation}\label{test2}
+ .08\le x^2(1-(1-2K)f).
+\end{equation}
+
+Next use $X_0$ and \emph{all} the mixed vertices, of combined mass
+$z=x(1+f)/2$. If $.5-z\le\ell$, take a uniform fraction of $A$ to
+finish the half. Its cost is at most
+\begin{equation}\label{short}
+ S=Kxf(.5-z).
+\end{equation}
+Otherwise take all of $A$, then scale the cheaper side of $R$ to
+mass $.5-z-\ell$. The latter mass is at most $M-\ell$ since
+$z\ge x/2$. By \eqref{tail} the cost is at most
+\[
+ xfk\ell+\frac z2(.5-z-\ell)
+ =\frac z2(.5-z)+u\left(fk-\frac{1+f}{4}\right).
+\]
+The coefficient of $u$ is negative because $k\le .36$ and $f\le1$.
+Use $u\ge .04/(1-k)$ and then increase $k$ to $K$. The ratio
+$(fk-(1+f)/4)/(1-k)$ has positive derivative
+$(3f-1)/(4(1-k)^2)$. The resulting upper bound is
+\begin{equation}\label{full}
+ L=\frac z2(.5-z)+.04\frac{fK-(1+f)/4}{1-K}.
+\end{equation}
+
+For $x\ge1/3$ and $K=9/25$, completing a square gives
+$S\le K(1-x)^2/8\le T$. For all remaining comparisons the rational
+calculation in the next section gives $S,L\le T$ whenever the
+necessary tests hold. This contradicts $\beta(G)>T$.
+\end{proof}
+
+\section{Rational verification of the inequalities}
+The verifier \texttt{verify\_dense\_mixed\_blocks.py} covers the box
+$[x_0,.4]\times[.5,1]$ in $(x,f)$, with $x_0=1/3$ in the second
+row and zero otherwise. All computations use integers or fractions.
+For a closed rectangle write $x_-,x_+,f_-,f_+$ for the endpoints.
+Since $x(1-x)$ increases throughout the box, \eqref{test1} is easiest
+to satisfy at $(x_+,f_+)$, and \eqref{test2}, when required, at
+$(x_+,f_-)$. Discard the box if either necessary test fails there.
+
+Set $z_\pm=x_\pm(1+f_\pm)/2$ and let $z_*$ be $1/4$ clamped to
+$[z_-,z_+]$. Upper bounds on \eqref{short} and \eqref{full} are
+\[
+ Kx_+f_+(.5-z_-),\qquad
+ \frac{z_*}2(.5-z_*)+.04\frac{f_+K-(1+f_+)/4}{1-K}.
+\]
+The last substitution uses $K>1/4$. Stop if both bounds are at most
+$T$, using the analytic bound for $S$ in the second row. Otherwise
+bisect alternately in $x$ and $f$ with shared boundaries. An
+unresolved box raises an exception. The counts below exhaust the
+three domains.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$K$ & Failed \eqref{test1} & Failed \eqref{test2} & Cost bounds & Total\\
+\midrule
+$5/16$ & 13 & 0 & 37 & 50\\
+$9/25$ & 4 & 0 & 65 & 69\\
+$7/20$ & 18 & 70 & 153 & 241\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Two leading mixed components}\label{example}
+Consider the following graph on $1000$ vertices. Use independent
+classes, with every indicated link complete and all others empty.
+For this section use vertex counts and unnormalised edge counts.
+
+Each of the two components in $Y$ has three classes on each side,
+indexed by $0,1,2$. The first component has class sizes $(51,51,51)$
+on both sides, with links between unequal indices. The second has
+sizes $(30,60,60)$ on both sides, with links between unequal indices
+and also between the two classes indexed by zero. The independent
+set $X$ has two kinds of classes.
+\begin{itemize}
+\item Four classes of size $82$ choose one whole side in each
+component, with all four choices represented. Their neighbours are
+exactly the chosen sides.
+\item Six classes of size $11$ choose
+$(i,j)\in\{0,1,2\}\times\{1,2\}$, one class per choice. They
+see both classes indexed by $i$ in the first component and both
+indexed by $j$ in the second.
+\end{itemize}
+Every listed neighbourhood in $Y$ is independent. Thus the graph
+is triangle-free. Here $x=.394$, the first component has
+$\ell=.153$, $k=1/3$ and $x\ell(1-k)=.040188$.
+Every vertex of $X$ sees at most $150$ vertices of the second
+component. The second row of Theorem~\ref{contact} applies.
+In fact take both left sides of $Y$, both classes of size $82$
+avoiding the first left side, and the three mixed classes with
+$j=1$. This half spans $82\cdot150+33(51+60)=15963$ edges,
+below the target of $20000$.
+
+The verifier checks that the independence number is $394$ and that
+$X,Y$ is the unique maximum cut up to reversal. It enumerates all
+$2^{12}$ assignments of the classes of $Y$. For independence, extend
+each independent choice by all compatible classes of $X$. For the
+cut, place each class of $X$ on the cheaper side in internal cost.
+The minimum is $15606+15300=30906$, attained only when all $Y$
+classes lie on one side, forcing all of $X$ to the other.
+Splitting a class cannot give another optimum. Independent rounding
+according to the class fractions preserves expected cost, and any
+split puts positive probability on assignments differing in just one
+class.
+
+\subsection*{Why the previous deletion budget does not suffice}
+The price in \cite[Theorem 1]{mixed} divides internal edge weight
+by the component mass less the larger of two quantities, the larger
+colour mass and the mean degree into that component on the
+highest-degree half of $X$. Both prices here equal $.102$ and both
+components are mixed. The available deletion budget at this cut
+is $1000^2(.4-.394)/64=93.75$ edges. Even deletions of this total
+weight allowing splits leave both leading components mixed and
+above price $.1$.
+
+Indeed, consider the surviving components inside one original block.
+In any original class of size $s$, some surviving component contains
+more than $s-4$ units of that class. Otherwise every vertex in an
+adjacent class would have lost at least four contacts, costing at
+least $30\cdot4>93.75$. These large pieces lie in the same surviving
+component throughout the block, since separating adjacent pieces
+would cost more than $26^2$ edges. Every vertex outside that component
+has lost at least $90-3\cdot4=78$ edges to it, using the original
+minimum degree and at most three adjacent classes. Hence the total
+outside mass in each block is less than two. The remaining internal
+edge weight in its large component is at least the original weight
+minus $93.75+2$, allowing for edges among those outside vertices.
+Dividing by at most $153$ or $150$, respectively, still gives more
+than $100$ in vertex units. The other components have price below
+two, since price is bounded by maximum degree. The inherited colours
+of each large component are unique up to interchange. To destroy all
+mixed contacts into it, each of the $66$ mixed vertices would have
+to lose at least $26$ contacts. This exceeds the same budget.
+
+The criteria here leave open the general sparse-half problem,
+including balanced blocks in which both contacts can be too large
+for the bounds of Theorem~\ref{contact}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{mixed}
+\emph{Sparse halves with mixed contacts in bipartite components},
+companion project note, \texttt{mixed\_contacts.tex}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,392 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=.89in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{(#1)_+}
+\title[Sparse halves across a biregular cut]{Sparse halves across a biregular cut\\
+with a regular bipartite side}
+\date{29 December 2026}
+\begin{document}
+\begin{abstract}
+We prove the sparse-half conjecture when a triangle-free graph admits
+an independent set whose complement is regular bipartite and the
+edges across the cut form a biregular graph. Vertices in the independent
+set may distribute their neighbours arbitrarily between the two colours.
+Equality forces a balanced blow-up of the Petersen graph. The proof
+uses overlap estimates on a subset of centres and a bound on the
+mass of pairs at distance greater than three. A two-variable rational
+subdivision checks the numerical inequalities.
+\end{abstract}
+\maketitle
+
+\section{Statement and parameters}
+Let $G$ be a finite simple triangle-free graph with positive vertex
+masses $\mu$ summing to one. Write $|S|$ for mass, $d_S(v)$ for
+the mass of neighbours in $S$, and
+\[
+ \beta(G)=\min_{0\le f\le1,\ \int f\,d\mu=1/2}
+ \sum_{uv\in E(G)}\mu(u)\mu(v) f(u)f(v),\qquad T=1/50.
+\]
+Every edge is counted once. Splitting vertices into independent twins
+preserves $\beta$ by averaging their occupations. At uniform weights
+one may transfer occupation between two partial vertices to an
+endpoint, since the cost is concave along the transfer. Iteration
+and deletion of a last fraction give $\lfloor n/2\rfloor$ vertices
+with at most $n^2\beta$ edges.
+
+\begin{theorem}\label{main}
+Suppose $V(G)=X\sqcup Y$, where $X$ is independent, $G[Y]$ is
+regular bipartite, and $d_Y$ is constant on $X$ while $d_X$ is
+constant on $Y$. Then $\beta(G)\le1/50$. Equality occurs precisely
+for the Petersen graph with ten classes of mass $1/10$, up to twins.
+In the equality case $G[Y]$ has three components.
+\end{theorem}
+\begin{corollary}
+If $G$ is regular and deleting an independent set leaves a regular
+bipartite graph, then $\beta(G)\le1/50$, strictly if that remainder
+is connected.
+\end{corollary}
+\begin{proof}
+The degree conditions across the cut follow by subtraction.
+\end{proof}
+
+This removes the variance hypothesis of Corollary 3 of \cite{overlap}
+in the regular setting. We use the neighbourhood completion idea
+of \cite{ng}. No maximum-cut hypothesis is made. The general problem
+remains open here.
+
+Suppose throughout that $\beta\ge T$. We can exclude $|X|\ge.5$,
+empty classes and internal degree zero on $Y$, as these give an
+independent half. Regularity and edge counting give equal masses on
+the two sides of each component of $Y$. Choose a bipartition $A,B$
+of $Y$ and write
+\[
+ x=|X|,\qquad y=|A|=|B|=(1-x)/2,\qquad
+ d_Y|_X=2ys,\quad d_X|_Y=xs,\quad d_Y|_Y=yr .
+\]
+The middle identity follows by counting the cut. Each independent
+set in $Y$ has mass at most $y$ by summing its internal degrees.
+In particular $s\le.5$. Probabilities and expectations on a named
+set use its conditional mass. Distinct samples are independent,
+with replacement. All decimals are exact.
+
+Taking all of $A$ and half of $X$, then all of $A$ and a uniform
+fill from $B$, then all of $X$ and a uniform fill from $Y$ restricted
+to $A$, yields
+\begin{equation}\label{domain}
+ b=\frac{.08}{x(1-x)}\le\min(s,r),\qquad
+ sx(.5-x)\ge T,\qquad .2\le x\le .4,\qquad b\ge1/3 .
+\end{equation}
+Indeed $s\le.5$ gives the bounds on $x$ from the first two tests
+in \eqref{domain}. Set
+\[
+ a_u=d_A(u)/y-s=s-d_B(u)/y,\quad m=s-b,\quad q=\E_X a_u^2 .
+\]
+Then $\E_X a_u=0$. For a median $e$ of $a_u$, split ties into
+two halves of equal total mass in $X$. The mean of $a_u$ on the
+lower half is $-\E_X|a_u-e|$. Using that half with $A$ gives
+\begin{equation}\label{median}
+ \E_X |a_u-e|\le m,\qquad |e|\le m,\qquad
+ q=\E_X a_u(a_u-e)\le sm.
+\end{equation}
+These inequalities hold for every orientation of the components.
+
+\section{Overlap on a subset of centres}
+For $u,v\in X$ put
+\[
+ C(u,v)=|N(u)\cap N(v)|/(2y),\quad H=s^2,\quad K=C-H .
+\]
+Then $0\le C\le s$ and $\E_v C(u,v)=H$ for each $u$ by the cut
+degrees. Write $F_u=\ind_{N(u)}-s$ on $Y$. Thus
+$K(u,v)=\E_Y F_u F_v$. For $Z\subseteq X$ of positive relative
+mass $z=|Z|/x$, possibly after splitting twins, set
+$q_Z=\E_{u\in Z}a_u^2$. Define
+\[
+ R=\frac b{1-b},\qquad
+ L(Q)=bH^2+\frac{\pos{bH-Q}^2}{1-b}.
+\]
+
+\begin{lemma}\label{lower}
+If $q_Z\le Q$, then
+\[
+ \E_{u,v\in Z}K^2\ \ge\ q_Z^2+R(H-q_Z)^2\ \ge\ L(Q).
+\]
+\end{lemma}
+\begin{proof}
+Put $K_A=\E_A F_u F_v$ and define $K_B$ likewise. Since
+$K=(K_A+K_B)/2$, we have $K^2\ge K_AK_B$. Its right side averages
+over $Z^2$ to $\E_{A\times B} h_Z^2$, where
+$h_Z(i,j)=\E_{u\in Z} F_u(i)F_u(j)$. The product mean of $h_Z$ is
+$-q_Z$. Its mean on edges is $-H$ because no $u$ sees both endpoints
+and the two edge marginals are uniform in the conditional measures.
+The two endpoint contact probabilities sum to $2s$ for each $u$.
+For $r<1$, the variance between edges and nonedges is
+$r(H-q_Z)^2/(1-r)$. If $r=1$ then $q_Z=H$ and the same lower
+bound with $R$ holds. Completing the square gives $L(Q)$.
+\end{proof}
+
+Set
+\[
+ \rho=\frac{.5-(1-x)s}{x},\quad d=1-\rho,\quad
+ \ell=s-d=\frac{(.5-s)(1-2x)}x,\quad
+ g=\rho H-\frac T{x(1-x)},\quad U=\frac{Hg}{d}.
+\]
+We have $0<d\le s$, since $(1-x)s\ge.08/x>.5-x$ and
+$\ell\ge0$. For fixed $u$, take all of $N(u)$ and the lowest
+$\rho$ fraction of $X$ ordered by $C(u,v)$. This is a half and
+its cost is $x(1-x)$ times the integral of $C$ on that fraction
+under the conditional law on $X$. Thus $g\ge0$ and the integral
+on the highest $d$ fraction is at most $dH+g$. For a threshold
+$h$ separating these fractions, put $h_0=H+g/d$. We get
+\[
+ h\le h_0,\qquad \E_{v\in X}\pos{C-h}\le d(h_0-h).
+\]
+If $1-z\le\ell$, then $z\E_{v\in Z} C\ge H-(1-z)s\ge sd$.
+Consequently, for each $u$,
+\[
+ z\E_{v\in Z} C(C-h_0)
+ \le s\E_{v\in X}\pos{C-h}-(h_0-h)z\E_{v\in Z} C\le0 .
+\]
+Expanding $K^2$ and averaging over $u\in Z$ yields
+\begin{equation}\label{upper}
+ \E_{Z^2} K^2\le U+(h_0-2H)\E_{Z^2} K .
+\end{equation}
+For $Z=X$ the last mean vanishes. In general it equals
+$\E_Y(\E_{u\in Z}F_u)^2\ge0$, so the upper bound $U$ still holds
+when $U\le H^2$. In particular,
+\begin{equation}\label{all}
+ U\ge L(sm).
+\end{equation}
+
+Call $u$ pure if it sees only one side of $Y$. Otherwise each contact
+fraction is at most $1-r$ by taking a neighbour on the other side.
+Hence $|a_u|\le k=1-b-s$ off the pure set and $|a_u|=s$ on it.
+Note $k\ge m$. Put
+\[
+ p=\min(\ell,1/8),\qquad Q_*=\max\left(km,\frac{sm-pH}{1-p}\right).
+\]
+Remove a fraction $p$ of $X$ consisting of pure vertices, or all pure
+vertices if their fraction $t$ is smaller. In the first case
+$q_Z\le(sm-pH)/(1-p)$ for the remainder $Z$. In the second case,
+using \eqref{median} and writing $P=X\setminus Z$,
+\begin{align*}
+ (1-t)q_Z&=q-tH\\
+ &\le km+(s-k)\E_X[\ind_P|a_u-e|]-tH\\
+ &\le km+t\big((s-k)(s+m)-H\big)\le(1-t)km .
+\end{align*}
+The last step uses $m\le k$. Thus Lemma~\ref{lower} and
+\eqref{upper} give the second necessary test
+\begin{equation}\label{trim}
+ U\ge H^2\quad\text{or}\quad U\ge L(Q_*).
+\end{equation}
+
+\section{The geometry of the bipartite side}
+In this section suppose $r>1/3$. Put $\delta=1-2s$. Component
+sizes and degrees within $Y$ will be measured in units of $y$.
+
+\begin{lemma}\label{components}
+The graph on $Y$ is connected.
+\end{lemma}
+\begin{proof}
+Each component has side mass at least $r$. If disconnected there
+are two components of side masses $\lambda_1,\lambda_2$ summing to
+one. Let $h_i(u)$ be the difference of the two contact masses of
+$u$ in component $i$, in units of $y$. Then $\E_X h_i=0$.
+Both $(h_1+h_2)/2$ and $(h_1-h_2)/2$ satisfy \eqref{median}.
+For any half $S$ of $X$, the absolute conditional mean on $S$ of
+either expression is at most $m$, since it is bounded by the means
+on the sorted halves. Thus $|\E_S h_i|\le2m$.
+
+Each component receives at most its side mass from a neighbourhood,
+by regularity. The total deficit from these two maxima is $\delta$.
+If no vertex meets both sides of component $i$, then
+$|h_i|\ge\lambda_i-\delta>2m$ since $r>1-2b$. One sign occurs
+on at least half of $X$, a contradiction. So both components admit
+a vertex meeting both sides. At such a vertex each contact in that
+component is at most $\lambda_i-r$, giving deficit at least
+$2r-\lambda_i$. Hence $\delta\ge2r-.5$ and $s\le.75-r<5/12$.
+By \eqref{domain} this gives $x<3/8$ and $b>.34$, so $s<.41$.
+
+No vertex can meet both sides in both components, as this requires
+$\delta\ge4r-1>1/3$. At a vertex meeting both sides of one
+component the contact in the other is at least
+
+\[
+ 1-\delta-2(\lambda_i-r)\ge 6r-1-3\delta>6s-1.96 ,
+\]
+using $\lambda_i\le1-2r+\delta$. This is positive and its square
+exceeds $4sm$. Indeed with $v=s-.34$,
+$(6s-1.96)^2-4sv=32v^2-.4v+.0064>0$.
+If neither component receives contacts on both sides, then
+$h_1^2+h_2^2\ge2s^2>4sm$. Thus everywhere
+$h_1^2+h_2^2>4sm$, contradicting the two second moment bounds
+in \eqref{median} after addition.
+\end{proof}
+
+Call $(i,j)\in A\times B$ far if its distance within $Y$ exceeds
+three. Write $D(i,j)=\Prb_{u\in X}(i,j\in N(u))$. On edges $D=0$.
+On a path $i,j',i',j$ of length three, the $X$-neighbourhoods
+of $i,i'$ have relative size $s$ and both avoid that of $j'$.
+Their difference in either direction has relative size at most
+$1-2s=\delta$. As $j$ avoids the $X$-neighbours of $i'$, we
+have $D(i,j)\le\delta$ on all nonfar pairs.
+
+\begin{lemma}\label{far}
+If $H-(1-s)m>(1-b)\delta$, then $r<.5$ and the product
+probability of far pairs is at most $1-2r$.
+\end{lemma}
+\begin{proof}
+For fixed $i\in A$, writing $I=\ind_{\{i\in N(u)\}}$ gives
+\[
+ \E_{j\in B}D(i,j)=H-\E_X[(I-s)(a_u-e)]\ge H-(1-s)m.
+\]
+The analogous bound holds for fixed $j$ with reversed sign.
+Thus each vertex has a far partner since otherwise the average
+would be at most $(1-r)\delta$.
+
+Make a graph $F$ on $A$ by joining vertices with disjoint
+$B$-neighbourhoods. It is triangle-free since $3r>1$. Every
+vertex of $F$ has relative degree at least $r$, since the entire
+neighbourhood of a far partner consists of its $F$-neighbours.
+If $F$ were bipartite, the neighbourhood of each $j\in B$ would
+lie on one side of this bipartition, by choosing its far partner
+in $A$. This disconnects $Y$, contrary to Lemma~\ref{components}.
+
+Fix $j\in B$, let $T_j$ be its far partners and let $U_j=N(j)\cap A$.
+All $F$-edges between $T_j$ and $U_j$ are present.
+Every vertex in $N_F(T_j)$ has its $F$-neighbourhood disjoint
+from $U_j$ by triangle-freeness. Thus $N_F(T_j)$ is independent,
+since two adjacent vertices would need disjoint neighbourhoods
+of total relative mass at least $2r>1-r$. If $T_j$ had relative
+mass greater than $1-2r$, the complement of $N_F(T_j)$ would
+also be independent, as its vertices have neighbourhoods avoiding
+$T_j$. This contradicts nonbipartiteness. Now $T_j$ is nonempty,
+so $r<.5$, and averaging proves the claim.
+\end{proof}
+
+Under the hypothesis of Lemma~\ref{far} we obtain
+\begin{equation}\label{dist}
+ U\ge L(sm)+
+ \frac{b\,\pos{H-sm-(1-b)\delta}^2}{(1-2b)(1-b)} .
+\end{equation}
+Indeed $h_X=D-H$ in Lemma~\ref{lower} and $\E D=H-q$.
+Condition on a nonedge. The mean of $D$ is
+$\nu=(H-q)/(1-r)$ and the conditional far probability
+$f$ is at most $(1-2b)/(1-b)$. The variance between the far
+and nonfar parts is at least $(1-f)(\nu-\delta)_+^2/f$,
+as the nonfar mean is at most $\delta$. Multiply this variance
+by $1-r$ and add it to the edge versus nonedge bound of
+Lemma~\ref{lower}. Using $q\le sm$ and $r\ge b$ gives
+\eqref{dist} by \eqref{upper} on $X$.
+
+\section{Exact exclusion of the parameter domain}
+The following calculation is performed by
+\texttt{verify\_regular\_cut.py} using only rational arithmetic.
+Start with $[.2,.4]\times[1/3,.5]$ for $(x,s)$.
+Bisect alternately in $x$ and $s$ at the exact midpoint, sharing
+the boundary. For each box let $x_-,x_+,s_-,s_+$ be its endpoints.
+Put $b_-=.08/(x_+(1-x_+))$. Discard boxes if $s_+<b_-$ or
+$s_+ x(.5-x)<T$ throughout, using the maximum at $.25$ or
+the left endpoint when $x_-\ge.25$. Increase $s_-$ to at least
+$b_-$. For the upper bound on $U$ use
+\[
+ H_-=s_-^2,\quad m_+=s_+-b_-,\quad
+ J_-=x_--.5+(1-x_-)s_-,\qquad
+ G_+=(.5-(1-x_+)s_-)s_+^2-\frac{T}{1-x_-}.
+\]
+Here $J_-\le xd$ and $G_+\ge xg$. Subdivide if $J_-\le0$.
+A negative $G_+$ is impossible, otherwise $U\le s_+^2G_+/J_-$.
+
+For a lower bound on $L$ substitute $b_-,H_-$ and an upper bound
+on its argument. In \eqref{all} and \eqref{dist} use $s_+m_+$.
+Test the hypothesis of Lemma~\ref{far} with $H_-,s_-,m_+,b_-$
+and $\delta_+=1-2s_-$. For the extra term in \eqref{dist}
+use $b_-,H_-,s_+m_+,\delta_+$ when $b_-<.5$.
+For \eqref{trim} take
+\[
+ p_-=\min\left(\tfrac18,\frac{(.5-s_+)(1-2x_+)}{x_+}\right),\qquad
+ Q_+=\max\left((1-b_--s_-)m_+,
+            \frac{s_+m_+-p_-H_-}{1-p_-}\right).
+\]
+Indeed $(sm-pH)/(1-p)$ is decreasing in $p$.
+The test for \eqref{trim} requires the upper bound on $U$ to be
+strictly below both $H_-^2$ and the lower bound on $L(Q_*)$.
+Every unresolved box is subdivided. The maximum depth is 16.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Reason & Domain & \eqref{all} & \eqref{dist} & \eqref{trim} & Total\\
+\midrule
+Terminal boxes &56&195&471&445&1167\\
+\bottomrule
+\end{tabular}
+\end{center}
+This excludes $\beta\ge T$ for $r>1/3$.
+
+\section{The boundary and equality}
+By \eqref{domain} the only remaining case is $r=b=1/3$,
+$x=.4$ and $s=.5$. Then $H=1/4$, $d=\rho=1/2$ and $U=1/48$.
+Lemma~\ref{lower} for $Z=X$ and \eqref{upper} force equality in
+\[
+ 1/48\ge \E_{X^2}K^2\ge\E_{A\times B}h_X^2
+ \ge q^2+\tfrac12(H-q)^2\ge 1/48 .
+\]
+In particular $q=1/12=sm$ and $D$ is constant on nonedges,
+where it equals $(H-q)/(1-r)=1/4$. Every pair at distance three
+has $D\le\delta=0$. Hence each component of $Y$ is complete
+bipartite, since a shortest path to a missing opposite vertex
+would contain a pair at distance three. There are three components
+with all six sides of mass $.1$.
+
+Since $|N(u)|=y$, each $u\in X$ sees one full side per component.
+The possible deviations are $a_u\in\{\pm1/2,\pm1/6\}$.
+The value of $q$ forces the pure fraction to be $1/4$.
+Equality in \eqref{median} requires every nonpure $a_u$ to equal
+the median, by equality in $a_u(a_u-e)\le s|a_u-e|$.
+Swapping $A,B$ if needed, these values are $-1/6$. The zero
+mean then forces all pure vertices to see $A$. Each $A$-side
+is seen by half of $X$, so each of the three types meeting
+exactly one $A$-side has relative mass $1/4$ as well.
+
+Label these four $X$-types by $\{0,i\}$ for $1\le i\le4$.
+Each of the six $Y$-types sees a distinct pair of $X$-types,
+with complementary pairs on opposite sides of each component.
+Label it by the two indices in $\{1,2,3,4\}$ it does not see.
+Adjacency is disjointness of labels, giving the balanced Petersen
+graph. Conversely, for this graph the ten equal classes allow
+endpoint rounding to five whole classes. Enumerating all 252
+choices gives respectively $60,60,120,12$ sets with $2,3,4,5$
+edges. Its minimum is $2/100=T$. This proves Theorem~\ref{main}.
+
+\section{A connected example beyond the variance bound}
+Give each of $X,A,B$ mass $1/3$. Use eight equal types on each
+of $A,B$, indexed modulo eight. Join $A_i$ to $B_i,B_{i+1},B_{i+2}$.
+Within $X$, give relative mass $26/27$ to eight equal mixed
+types, the $i$th seeing $A_i,A_{i+1},A_{i+2}$ and
+$B_{i+5},B_{i+6},B_{i+7}$. Split the remaining relative mass
+equally between the two sides, with eight equal types per side
+seeing six cyclically consecutive vertices there.
+The verifier checks triangle-freeness, degree $1/4$ throughout,
+connectivity of $Y$ and internal degree $1/8$ on $Y$. Here
+$q=(3/8)^2/27=1/192>1/250$, outside the sufficient variance
+range of \cite[Corollary 3]{overlap}. Completing the neighbourhood
+of mixed type zero with the cheapest available mass in $X$
+gives a half of cost $109/7776$.
+
+\begin{thebibliography}{9}
+\bibitem{ng}
+J. N\'u\~nez Gallego-Albertos,
+\emph{Sparse halves in three-colourable triangle-free graphs},
+manuscript, 2026.
+\bibitem{overlap}
+\emph{Neighbourhood overlap and sparse halves with three colour classes},
+companion note, \texttt{trace\_overlap.tex}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,622 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\pos}[1]{(#1)_+}
+\title[One-sided removal and sparse halves]{One-sided removal and sparse halves\\
+at relative density $23/50$}
+\date{29 December 2026}
+\begin{document}
+\begin{abstract}
+Suppose a finite triangle-free graph has an independent set
+whose complement induces a regular bipartite graph of relative
+density at least $.46$. We prove that some half has cost strictly
+below $1/50$, with arbitrary vertex weights and cut degrees.
+We keep track of the two contact lengths of a centre. On each
+side separately we bias a removal by the probability of contact
+and the length of a missed set. This also rules out a scalar
+obstruction at $.475$ from the earlier covariance test.
+For balanced bipartite sides we also allow unequal degrees.
+At minimum relative degree $.5$ the mean can exceed the minimum
+by up to $.016$.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Give a finite simple triangle-free graph $G$ positive vertex
+masses $\mu$ of sum one. Write $|S|$ for mass and
+$d_S(v)=|N(v)\cap S|$. Set
+\[
+ \beta(G)=\min_{0\le f\le1,\ \int f\,d\mu=1/2}
+ \sum_{uv\in E(G)}\mu(u)\mu(v)f(u)f(v),\qquad \tau=1/50 .
+\]
+Edges are counted once. Vertices may be split into independent
+twins, since occupations can be averaged back. At uniform weights,
+a transfer between two partial vertices has concave cost. Choosing
+an endpoint repeatedly, then dropping a possible final fraction,
+gives $\lfloor n/2\rfloor$ vertices spanning at most $n^2\beta(G)$
+edges. All decimals below are exact.
+
+Suppose $X,A,B$ partition the vertices into independent sets.
+Write $x=|X|$, $y=|A|=|B|=(1-x)/2>0$, $Y=A\cup B$.
+Assume $G[Y]$ is regular of positive relative density $r$, so
+$d_Y(v)=ry$ on $Y$. The balance of the sides is automatic by
+edge counting.
+\begin{theorem}\label{main}
+If $r\ge23/50$, then $\beta(G)<1/50$. There is no condition on
+the mass of $X$ or the degrees across the cut.
+\end{theorem}
+The earlier exterior covariance argument \cite{old} gave $.477$.
+The additional parameter here records the larger contact length.
+We keep the two sides separate both when bounding one-sided
+intersections and when constructing a half. We give the full
+proof, including the preliminary tests of \cite{old}. The general
+sparse-half conjecture remains open here.
+
+\section{Two half tests}
+Assume $\beta(G)\ge\tau$. Work in a band $R\le r\le U$ with
+$K=1-R\le.54$. There is an independent half unless
+$0<x<.5$. Use conditional probability on $X$ and lengths in units
+of $y$ on either side of $Y$. For $v\in X$ write
+\[
+ a_v=d_A(v)/y,\quad b_v=d_B(v)/y,\quad t_v=(a_v+b_v)/2 .
+\]
+Call $v$ mixed if $a_v b_v>0$. Its two contacts form an empty
+rectangle by triangle-freeness. For mixed $v$ each length is at
+most $1-r\le K$. In all cases $t_v\le.5$. For nonmixed $v$ this
+is immediate. Regularity implies that any independent
+set in $Y$ has mass at most $y$, by summing internal degrees over
+that set and counting every edge at most once.
+
+Define
+\[
+ b=\frac{4\tau}{x(1-x)},\qquad c=\frac{\tau}{x(.5-x)},\qquad
+ e=\frac{x}{1-x},\qquad L=b/4=\frac{\tau}{2xy}.
+\]
+Use all of $X$ and fill uniformly from either side. This forces
+$\E t_v\ge c$. Taking a whole side and any half of $X$ forces
+the corresponding conditional mean on that half to be at least $b$.
+
+Let $P$ be the nonmixed fraction. Assign each nonmixed vertex to
+one side it avoids. The fractions $P_A,P_B$ so assigned are each
+below $.5$, since otherwise there is an independent half.
+Use those assigned to $A$ and fill to half of $X$ uniformly
+from mixed vertices. With $\bar a,\bar b$ the mixed means, this
+gives $(1-2P_A)\bar a\ge b$ and similarly $(1-2P_B)\bar b\ge b$.
+By the arithmetic--harmonic mean inequality,
+\[
+ (1-P)(\bar a+\bar b)/2\ge b.
+\]
+Choose a mixed centre $u$ maximizing $t_v$ over mixed vertices,
+and put $t=t_u$. We obtain
+\begin{equation}\label{domain}
+ b\le t\le\min(K,.5),\quad P\le1-b/t,\quad
+ c\le\E t_v\le t+(1-b/t)(.5-t).
+\end{equation}
+In particular $x(1-x)\ge8\tau$ and $x(.5-x)\ge2\tau$, so
+$.2\le x\le.4$ and $b\ge1/3$. The mixed fraction is at least
+$b/t\ge2/3$.
+
+Use projected contacts $(a'_v,b'_v)$ equal to the actual pair
+on mixed vertices, $(0,K)$ for those assigned to $A$, and
+$(K,0)$ for those assigned to $B$. On every half of $X$ both
+projected means are at least $b$. Indeed in the $A$ test replace
+vertices assigned to $B$ by unused mixed mass. There is enough,
+and the cost per replacement is at most $K$ in contact units.
+Repeat separately for $B$. Pointwise $(a'_v+b'_v)/2\le t$.
+
+\section{Bounding one-sided intersections}
+Let $S,V$ be the contacts of $u$ with lengths $\alpha\ge\eta$, interchanging sides if necessary.
+Write
+\[
+ C_v=\frac{|N(v)\cap N(u)|}{2y},\qquad O_v=t_v-C_v,\qquad
+ d=.5-\frac{.5-t}{e}.
+\]
+Here $0<d\le.5$ since $(1-x)t\ge4\tau/x>.5-x$.
+Normalize all subsequent costs by $2xy$, so every half costs at
+least $L$. The set $N(u)$ with any fraction $1-d$ of $X$ is a
+half. Its cost is the integral of $C_v$ over this fraction in the
+probability measure on $X$.
+
+Let $\D$ consist of vertices of $X$ meeting both $S,V$, with
+fraction $D$. A common column forces the union of row sets to
+have length at most $K$, and conversely. Thus
+\begin{equation}\label{cap}
+ O_v\le K-t\qquad(v\in\D).
+\end{equation}
+
+Write $P_A^*$ for vertices meeting only $S$ and $P_B^*$ for
+those meeting only $V$. Their fractions in $X$ are $p,m$.
+On the first group $b'_v\le K-\eta$, since a common row avoids
+the disjoint column contacts. For nonmixed vertices in the group
+$b'_v=0$. Similarly $a'_v\le K-\alpha$ on the second group.
+On the first group $2C_v\le\min(\alpha,a'_v)$ and on the second
+$2C_v\le\min(\eta,b'_v)$. In particular off $\D$ only these
+groups contribute to $C_v$.
+
+\section{Endpoints and bounds for one-sided meetings}
+Use closed boxes with three pairs of endpoints
+\[
+ x\in[x_-,x_+],\qquad t\in[t_-,T],\qquad K-\alpha\in[l,u_+].
+\]
+Here $u_+$ is an endpoint, distinct from the vertex $u$.
+Set
+\[
+ b_-=\frac{4\tau}{x_+(1-x_+)},\quad L_-=b_-/4,\qquad
+ c_-=\begin{cases}16\tau& x_-<.25,\\
+ \tau/(x_-(.5-x_-))&x_-\ge.25,\end{cases}
+ \quad e_\pm=\frac{x_\pm}{1-x_\pm}.
+\]
+Raise $t_-$ to at least $b_-$ and lower $T,u_+$ to at most
+$K-l,K-t_-$ respectively, using $\alpha\ge t$.
+Reject empty intervals or $c_->M$, where
+$v_*=T-b_-$ and $M=T+v_*(.5-T)/T$, by \eqref{domain}. Put
+\begin{align*}
+ d_-&=.5-(.5-t_-)/e_-,&d_+&=.5-(.5-T)/e_+,& q&=K-t_-,\\
+ \alpha_+&=K-l,&\eta_+&=2T-K+u_+,& \eta_0&=2T-K+l .
+\end{align*}
+Thus $d_-\le d\le d_+$, $\alpha\le\alpha_+$ and $\eta\le\eta_+$.
+Subdivide if $d_-\le0$. Define the lower bounds on the two gaps
+\[
+ g=b_-+2t_--2K+l\le b+\eta-K,\qquad
+ n=b_--u_+\le b+\alpha-K .
+\]
+We have $n>0$ since $u_+\le K-t_-$ and $2/3>K$.
+
+\subsection{A bound valid for every sign of $g$}
+We have $m<.5$ by the projected half test for $A$. The mean
+of $a'_v$ on the complement of $P_B^*$ is at most $2t-b$,
+since its mean of $b'_v$ is at least $b$ by uniform sampling.
+Use all of $P_B^*$ and fill to a half uniformly from that complement.
+Then $b\le2m(b-n)+(1-2m)(2t-b)$, and
+\begin{equation}\label{minor}
+ \int_{P_B^*}2C_v\le F_B=\eta_+v_* /(n+2v_*).
+\end{equation}
+All integrals on subsets of $X$ use the probability measure on $X$.
+
+\subsection{Sharing the available excess}
+We need an upper bound $C_*$ on $\int_{\D^c} C_v$. Start with
+$\alpha_+/2$. If $g>0$ then $p<.5$ as well. Use $P_A^*$ in
+the $B$ test and fill to a half uniformly from the remainder
+outside both groups. Do the symmetric test with $P_B^*$ on $A$.
+These use the same remainder, of fraction $1-p-m$. Put
+\[
+ z_1=\frac{\int_{P_A^*}(b-b'_v)}{1-2p},\qquad
+ z_2=\frac{\int_{P_B^*}(b-a'_v)}{1-2m}.
+\]
+The two projected means on the remainder are at least $b+2z_1$
+and $b+2z_2$ for $B,A$ respectively. Hence
+\begin{equation}\label{share}
+ z_1+z_2\le t-b\le v_*,\quad
+ z_1\ge\frac{gp}{1-2p},\quad z_2\ge\frac{nm}{1-2m}.
+\end{equation}
+Both actual gaps are at least $g$, so convexity of $s/(1-2s)$
+also gives $p+m\le v_* /(g+v_*)$.
+
+We have $p\le z_1/(g+2z_1)$. Moreover
+\[
+ \int_{P_A^*}2C_v\le (2T-b_-)p+z_1(1-2p)
+\]
+by the projected sum bound. This increases with $p$ since
+$z_1\le v_*$. Combining with $\alpha_+p$ bounds the integral
+by $a z_1/(g+2z_1)$, where $a=\min(\alpha_+,2T-b_-+g)$.
+Using $\eta_+m$ on the other group yields
+\[
+ 2\int_{\D^c} C_v\le
+ F(z_1),\qquad
+ F(s)=\frac{as}{g+2s}+\frac{\eta_+(v_*-s)}{n+2(v_*-s)}.
+\]
+This function is concave on $[0,v_*]$. For $s=i v_*/4$,
+$i=0,\ldots,4$, lower $C_*$ to at most
+\[
+ \tfrac12\big(F(s)+\max(-sF'(s),(v_*-s)F'(s))\big).
+\]
+Each bound uses the maximum of a tangent line on the interval.
+
+
+\section{Contact with the exterior}
+Put $Y_0=Y\setminus N(u)$. Regularity and independence of
+$N(u)$ give the normalized internal cost
+\[
+ A_0=\frac{r(1-2t)}{4e}\le A_*=
+ \frac{\min(U,1-t_-)(1-2t_-)}{4e_-},
+\]
+since $t\le1-r$. Let $U_v$ denote the length seen by $v$ in
+$A\setminus S$. Use all of $X$ and length $1-e$ from $A$.
+In units of $xy$ this costs at least $b/2=c(1-e)$.
+For $\alpha\le e$ fill uniformly from outside $S$, giving
+$\E U_v\ge c(1-\alpha)$. For $\alpha>e$ take the entire
+exterior on this side and fill uniformly from $S$. Then
+\[
+ b/2\le\E U_v+\frac{\alpha-e}{\alpha}(\E a_v-\E U_v).
+\]
+Uniform sampling on either side and on half of $X$ implies
+$\E b_v\ge\max(b,c)$, so $\E a_v\le2M-\max(b,c)$.
+Rearranging, we get $\E U_v\ge b/2-G(\alpha-e)$, where
+$G=(2M-3b_-/2)/e_-$. In both cases
+\[
+ \E U_v\ge c_-(1-\alpha)-J\pos{\alpha-e_-},
+ \qquad J=\pos{G-c_-}.
+\]
+Consequently the mean length of the intersection with $S$ is
+at most
+\[
+ F_A=2M-\max(c_-,b_-)-c_-(1-\alpha_+)+J\pos{\alpha_+-e_-}.
+\]
+Averaging the exterior bounds on both sides gives
+\begin{equation}\label{outside}
+ \E O_v\ge O_*=
+ c_-(1-T)-\frac J2\big(\pos{\alpha_+-e_-}+\pos{\eta_0-e_-}\big).
+\end{equation}
+Indeed, at fixed sum $2t$, convexity maximizes the sum of the
+positive parts at $\alpha_+,2t-\alpha_+$, and $2t-\alpha_+\le\eta_0$.
+
+Let $I=\int_{\D^c}C_v$ and $F_*=F_A+F_B$. Then $2I\le F_*$
+by \eqref{minor}. We can subtract the part of the intersection
+with $S$ that lies on $\D$. For $0<D_0\le D$ each conditional
+mean of $a_v,b_v$ on $\D$ is at least
+\[
+ B(D_0)=b_- -v_*\pos{1/D_0-2}.
+\]
+For $D\ge.5$ take a uniform half inside $\D$. Otherwise the
+projected means on its complement lie in $[b,2t-b]$, by uniform
+sampling and the projected sum bound. Use all of $\D$ and fill
+uniformly from its complement. The resulting lower bound on
+either mean is $b-(t-b)(1/D-2)$, as the projection is exact on
+$\D$. By the union bound on rows in \eqref{cap}, at most
+$K-\alpha\le u_+$ of each such row contact is outside $S$. Thus
+\begin{equation}\label{refined}
+ 2I\le F_*-D_0\pos{B(D_0)-u_+},\qquad 2I\le F_*+v_*-Dn .
+\end{equation}
+The second follows by taking $D_0=D$ and weakening the bound,
+and also holds for $D=0$.
+
+\section{Complementary halves}
+\subsection{The case $D\le d$}
+In completing $N(u)$ exclude $\D$ first, then the largest $C_v$
+on a further fraction $d-D$ of $X$. The retained integral is
+at most $I(1-d)/(1-D)$. By \eqref{refined} we must have
+\begin{equation}\label{small1}
+ 2L_-\le \min\big\{F_*,\max\{(F_*+v_*)(1-d_-),F_*+v_*-d_-n\}\big\}.
+\end{equation}
+Indeed $(F_*+v_*-Dn)(1-d)/(1-D)$ is fractional linear in $D$,
+so take the endpoints $0,d$, then decrease $d$ to $d_-$.
+
+If $g>0$, we also need $L_-\le C_*$. All additionally excluded
+vertices have $C_v\ge L_-/(1-d_-)$ by comparison with the
+retained mean. Hence $p+m>0$ and the retained integral is at
+most $C_*(1-(d-D)/(p+m))$, by taking the largest values on
+these two groups. By \eqref{share},
+\[
+ d-D\le s=\frac{(C_*-L_-)v_*}{(g+v_*)C_*}.
+\]
+The complementary half consists of $Y_0$ and the excluded
+fraction of $X$. Its exterior contact per vertex is at most $q$
+on $\D$ and $.5-L_-/(1-d_-)$ on the additional fraction. Thus
+\begin{equation}\label{small2}
+ L_-\le A_*+d_+q+s\pos{.5-q-L_-/(1-d_-)}.
+\end{equation}
+Subdivide whenever the applicable tests leave $D\le d$ possible.
+
+\subsection{The case $D>d$}
+Set $H=\E_{\D}O_v\le q$. Take $Y_0$ with a uniform part of
+$\D$ of fraction $d$ relative to $X$, and also test its complement.
+This yields
+\begin{align}
+ L_-&\le A_*+d_+H,\label{opp}\\
+ L_-&\le I+(D-d)\E_{\D}C_v\le I+(D-d)(T-H).\label{core}
+\end{align}
+Reject if \eqref{opp} fails at $H=q$. Adding \eqref{outside}
+to the first inequality of \eqref{core} gives
+\begin{align*}
+ O_*+L_-&\le\int_{\D^c}t_v+(D-d)\E_{\D}t_v+dH\\
+ &\le(1-d)T+P(.5-T)+dH\le M-d_-(T-H).
+\end{align*}
+Here all nonmixed vertices lie outside $\D$ and
+$P\le v_*/T$. Since $q<T$, we can start with
+\[
+ H\ge H_0=\max\left(0,\frac{L_--A_*}{d_+},
+                         T-\frac{M-O_*-L_-}{d_-}\right).
+\]
+Reject whenever a lower bound $H_i$ exceeds $q$.
+
+For each $H_i\le q$ first bound $D-d$ from below. Let
+$\lfloor\cdot\rfloor_s$ denote rounding down to the grid
+$10^{-10}\mathbb Z$. By \eqref{core} start with
+\[
+ w=\max\left(0,\left\lfloor\frac{L_--C_*}{T-H_i}\right\rfloor_s\right).
+\]
+Up to six times set $D_0=d_-+w$ and use
+$I'=(F_*-D_0\pos{B(D_0)-u_+})/2$. Reject if $I'<0$ by
+\eqref{refined}, else replace $w$ by the maximum of itself and
+$\lfloor(L_--I')/(T-H_i)\rfloor_s$. Each step preserves
+$w\le D-d$. Finally put $D_0=d_-+w$, reject $D_0>1$, and
+write $B_*=B(D_0)$.
+
+\section{Removing mass on a single side}
+Consider $B\setminus V$ first. Its length is $R+j$, where
+$j=K-\eta$. Suppose $j_-\le j\le j_+$, $\alpha\le a$ and the
+expected length $h$ seen here by a member of $\D$ satisfies
+$h\ge j-\delta$, where $0\le\delta<j_-$. We always have
+$h\le j$ by the column union bound. In this section integrals
+on this side use $dz=d\mu/y$, and bars denote averages there.
+Define
+\[
+ \xi(z)=\Pr_{v\in\D}(v\sim z),\quad
+ \rho(z)=d_S(z)/y,\quad N(z)=\alpha-\rho(z).
+\]
+Regularity and the empty rectangle $S\times V$ imply
+\[
+ \bar\xi=\frac{h}{R+j},\qquad
+ \bar\rho=\frac{r\alpha}{R+j},\qquad
+ \frac{\bar N}{\alpha}=\frac{1-r-\eta}{R+j}.
+\]
+If $v\in\D$ sees $z$, the rows of $S$ seen by $z$ are disjoint
+from the row contact of $v$, by triangle-freeness. Their union
+has length at most $K$ since $v,u$ have a common column. Hence
+$\rho(z)\le K-a_v$ on such a pair. Integrating first over the
+columns seen by each $v$, of length at most $j$, yields
+$\int\xi\rho\,dz\le j(K-B_*)$.
+
+Write $[F,G]=\int(F-\bar F)(G-\bar G)\,dz$. Then
+\begin{align}
+ [\xi,N]&=h\bar\rho-\int\xi\rho\,dz\ge j\Psi,\notag\\
+ \Psi&=\frac{R(2t_--K+j_-)}{R+j_-}
+                  (1-\delta/j_-)-(K-B_*).\label{psi}
+\end{align}
+Indeed $\alpha=2t-K+j$ and $(2t_--K+j)/(R+j)$ is nonnegative
+and nondecreasing in $j$ as $2t_-\le1$.
+
+\subsection{Construction and gain}
+Use $Y_0$ and a uniform part of $\D$ of fraction $d+\gamma$
+relative to $X$, with $0\le\gamma\le w$ and $2e_+\gamma\le R+j_-$.
+Remove length $k=2e\gamma$ from $B\setminus V$ to make a half.
+For $Z=(\xi+N/\alpha)/2$ take removal occupation
+\[
+ W=\frac{k}{R+j}+\lambda(Z-\bar Z),\qquad
+ \lambda=\begin{cases}
+ \min\big\{k/j,(R+j-k)/(U+\delta/2)\big\}&\Psi>0,\\
+ 0&\Psi\le0.
+ \end{cases}
+\]
+In fact $0\le Z\le1$, $(R+j)\bar Z\le j$, and
+\[
+ (R+j)(1-\bar Z)=r+(1-r-\eta-h)/2\le U+\delta/2 .
+\]
+These bounds ensure $0\le W\le1$ and $\int W\,dz=k$.
+
+The removed vertices form an independent set. The exact cost
+of the half is $A_0+(d+\gamma)H-\mathcal G/2$, where
+\[
+ \mathcal G=\int W\left((d+\gamma)\xi+\frac{r-\rho}{2e}\right)dz .
+\]
+The two terms account for edges to the chosen part of $X$ and
+to $A\setminus S$, respectively. Put $k_-=2e_-\gamma$. The
+constant part of $W$ contributes at least
+\[
+ G_1=k_-\left((d_-+\gamma)\frac{j_--\delta}{R+j_-}
+            +\frac{R(1-2T)}{2e_+(R+j_+)}\right),
+\]
+using $(R+j)(r-\bar\rho)=r(1-2t)$.
+
+For $\Psi>0$ set $P'=d+\gamma$, $f'=1/(2e)$. Twice the
+coefficient of $\lambda$ in $\mathcal G$ is
+\[
+ P'[\xi,\xi]+(P'/\alpha+f')[\xi,N]+(f'/\alpha)[N,N].
+\]
+Cauchy--Schwarz and the arithmetic--geometric mean inequality
+bound the sum of the first and last terms below by
+$2\sqrt{P'f'/\alpha}\,[\xi,N]$. Set $a'=(d_-+\gamma)/a$,
+$f=1/(2e_+)$. By \eqref{psi}, the variable part contributes
+at least
+\[
+ G_2=\min\left(k_-,\frac{j_-(R+j_--2e_+\gamma)}{U+\delta/2}\right)
+ \pos{\Psi}\,\frac{a'+f+2\lfloor\sqrt{a'f}\rfloor_s}{2}.
+\]
+This also holds when $\Psi\le0$. Thus every such choice gives
+\begin{equation}\label{update}
+ H\ge\left\lfloor
+ \frac{L_--A_*+(G_1+G_2)/2}{d_++\gamma}\right\rfloor_s .
+\end{equation}
+
+\subsection{Combining the choices}
+For each side take the maximum of zero and \eqref{update} for
+\[
+ \gamma=\min\{w,(R+j_-)/(2e_+),c_0\},\qquad
+ c_0\in\{j_-/(2e_+),1/5,1\}.
+\]
+Return zero if $\delta\ge j_-$. Denote these bounds by
+$T_B(\delta),T_A(\delta)$, conditional on the respective deficit
+being at most $\delta$. Interchange $A,B$ and $S,V$ for the
+second side. Use the following endpoints, obtained directly
+from $\eta=2t-\alpha$ and $\eta\le t$.
+\[
+\begin{array}{c|ccc}
+ & j_- & j_+ & a\\ \hline
+ B\setminus V &\max\{K-T,2(K-T)-u_+\}&2q-l&\alpha_+\\
+ A\setminus S &l&u_+&\eta_+
+\end{array}
+\]
+The two nonnegative deficits sum to $2(K-t-H)\le2(q-H_i)$.
+Thus both are at most $2\Delta$ and at least one is at most
+$\Delta$, where $\Delta=q-H_i$. In particular
+\[
+ H_{i+1}=\max\{H_i,T_B(2\Delta),
+                    \min(T_A(\Delta),T_B(\Delta))\}\le H .
+\]
+Recompute $w$ at each round. Stop on rejection, on no increase,
+or after twelve rounds. In the last two cases subdivide any box
+that has not been rejected.
+
+\section{Exact certificate}
+For each closed band start with
+\[
+ [.2,.4]\times[1/3,\min(K,.5)]\times[0,K-1/3].
+\]
+These cover all possibilities by \eqref{domain}. Bisect the
+original box at the midpoint of coordinates in the repeating
+order $x,t,x,t,K-\alpha$. The endpoint tightenings apply only
+inside the test. Both children contain the midpoint. The table
+counts terminal boxes by the first successful rejection, with
+maximum depth measured from zero. No mass rejection was needed.
+\begin{center}
+\small
+\begin{tabular}{@{}ccrrrrrrr@{}}
+\toprule
+$R$&$U$&Domain&Opposite&Centre&Contact&Side&Total&Depth\\
+\midrule
+.460&.461&306&116&86&5&10781&11294&27\\
+.461&.465&299&102&77&4&9459&9941&25\\
+.465&.470&202&70&44&1&2036&2353&20\\
+.470&.480&141&56&27&1&928&1153&19\\
+.480&.500&79&29&25&0&359&492&17\\
+.500&.540&37&15&24&0&143&219&14\\
+.540&1&31&8&24&0&118&181&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+The columns correspond to the initial domain, \eqref{opp},
+$H_0>q$, $I'<0$, and a side update exceeding $q$.
+The verifier uses rational arithmetic throughout. It certifies
+each rounded square root by squaring adjacent grid points and
+raises an error on an unresolved box at depth 48. All 25,633
+terminal boxes give contradictions. This proves
+Theorem~\ref{main}. To reproduce from the repository root, run
+\begin{center}
+\small\texttt{python -B -S Erdos128/verification/verify\_side\_removal.py}
+\end{center}
+
+\subsection{The former obstruction}
+For $R=U=19/40$, $x=83/250$ and $t=91/250$, the scalar test
+in \cite{old} admitted a choice of $H,D$ for every removal
+amount. Here the verifier separately bisects $[0,K-t]$ for
+$K-\alpha$ just once. Both intervals are rejected by the side
+update, without prescribing $H,D$. Thus the scalar obstruction
+cannot arise under the counterexample assumption. This does
+not establish optimality of the new threshold.
+
+\section{Balanced sides with unequal degrees}
+Keep the partition and the equal side masses. Now $r$ denotes the
+minimum relative degree $d_Y(z)/y$ over $Y$, and $\bar r$ is its
+mean on $Y$. The mean is the same on either side.
+
+\begin{theorem}\label{irregular}
+If $r\ge.47$ and $\bar r-r\le.003$, then $\beta(G)<1/50$.
+For $r\ge.5$ the allowed excess increases to $.016$.
+More precisely the conclusion holds in each closed band of the
+table below with $\bar r-r\le\varepsilon$ as indicated.
+\end{theorem}
+
+\subsection{Centres with $t>.5$}
+The steps up to $b\le t\le K$ and $P\le1-b/t$ used only the
+minimum degree. Every $t_v$ is at most $\max(.5,t)$.
+If $t>.5$, then $r<.5$, $K\le.53$, $\varepsilon\le.011$,
+$b\le.53$ and $c\le.53$. Hence $.18<x<.42$, $b\ge.328$,
+$L\ge.082$, $e\ge e_0=9/41$ and
+\[
+ .5<d\le d_1=.5+.03/e_0<1.
+\]
+The projected half tests still hold since $b/t\ge.328/.53>.5$
+and $K/2<t$. The two gaps $b+\alpha-K,b+\eta-K$ are at
+least $.328+1-2(.53)=.268$. Therefore \eqref{share}, with
+these pointwise bounds and $t-b\le.202$, implies
+$p+m\le.202/.470$.
+
+The exterior cost is at most
+$(\bar r-2rt)/(4e)\le.011/(4e_0)$ by counting edges incident
+to the independent neighbourhood. For $D\ge d$ fill from $\D$
+with $O_v\le.03$. Otherwise use the exclusions from the case
+$D\le d$ above. Each extra exclusion has
+$C_v\ge L/(1-d)\ge.164$. As $C_v\le.265$ off $\D$, we have
+\[
+ d-D\le p+m-L/.265\le .202/.470-.082/.265 .
+\]
+On each extra exclusion $O_v\le.53-.164$. In either case the
+half containing $Y_0$ costs at most
+\[
+ \frac{.011}{4e_0}+.03d_1+
+ (.202/.470-.082/.265)(.53-.164-.03)<.082 .
+\]
+This contradiction leaves $t\le.5$, so every $t_v\le.5$.
+
+\subsection{Accounting for excess degree}
+All preliminary tests now hold with the same domains. Use
+\[
+ A_*=\frac{\min(U,1-t_-)(1-2t_-)+\varepsilon}{4e_-}.
+\]
+Indeed the exact cost of $Y_0$ is
+\[
+ A_0=\frac{\bar r-2rt-E_S-E_V}{4e},
+ \quad E_S=\int_{S}(d_Y(s)/y-r)\,\frac{d\mu(s)}{y},
+\]
+where $E_V$ is defined likewise. Both excesses are nonnegative,
+so $A_0\le A_*-(E_S+E_V)/(4e)$. The tests through
+\eqref{core} and the subsequent bounds on $H,D$ follow unchanged.
+
+For removals from $B\setminus V$, replace $\rho$ in the
+construction by
+\[
+ \widetilde\rho(z)=\int_{S\cap N(z)}
+          \frac{r}{d_Y(s)/y}\,\frac{d\mu(s)}{y}.
+\]
+This function is at most $\rho$. Its integral on $B\setminus V$
+equals $r\alpha$ since every neighbour in $Y$ of a vertex of $S$
+lies there. The integral of $\rho-\widetilde\rho$ is $E_S$.
+With $N=\alpha-\widetilde\rho$ we recover the same means,
+\eqref{psi}, the feasible occupation $W$, and both gain bounds
+for the expression using $r-\widetilde\rho$.
+
+The actual internal degree term in the doubled gain is
+$(d_Y(z)/y-\rho(z))/(2e)$. Replacing it by
+$(r-\widetilde\rho(z))/(2e)$ can overstate the doubled gain
+by at most $E_S/(2e)$ since $0\le W\le1$. After division by two
+this is covered by $A_*-A_0$. Thus the actual half costs at most
+$A_*+(d+\gamma)H-(G_1+G_2)/2$, exactly the bound needed for
+\eqref{update}. On the other side use $E_V$ in the same way.
+
+\subsection{Certificate for Theorem~\ref{irregular}}
+The following counts use the same subdivisions and rejection
+tests with only the indicated change to $A_*$. The verifier
+also checks the numerical contradiction for large centres.
+All three parameter columns are in thousandths.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$1000R$&$1000U$&$1000\varepsilon$&Terminal boxes&Depth\\
+\midrule
+470&475&3&1644&20\\
+475&480&5&976&19\\
+480&490&8&978&19\\
+490&500&11&494&17\\
+500&510&16&407&16\\
+510&520&17&259&15\\
+520&540&20&550&25\\
+540&550&20&286&20\\
+550&560&20&312&25\\
+560&570&20&307&23\\
+570&580&16&159&16\\
+580&590&16&142&18\\
+590&600&16&130&17\\
+600&610&16&140&20\\
+610&620&16&81&17\\
+620&640&20&25&11\\
+640&1000&20&8&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+These 6,898 additional rejections prove Theorem~\ref{irregular}.
+The table gives sufficient conditions. No sharpness of the
+allowed excesses is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{old}
+\emph{Exterior covariance and sparse halves at relative density
+$477/1000$}, companion note, \texttt{exterior\_covariance.tex}, 2026.
+\end{thebibliography}
+\end{document}

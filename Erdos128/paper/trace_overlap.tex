@@ -1,0 +1,326 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=.87in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{(#1)_+}
+\title[Neighbourhood overlap and sparse halves]{Neighbourhood overlap and sparse halves\\
+with three colour classes}
+\date{29 December 2026}
+\begin{document}
+\begin{abstract}
+We prove a strict $1/50$ bound for triangle-free graphs with three
+independent classes whenever two of the three bipartite graphs
+are biregular. The third pair can be arbitrary. A quantitative
+version allows irregularity in all three pairs. The proof uses the
+variance of neighbourhood overlaps within one class, bounded from
+below by a covariance on the opposite pair. An integer calculation
+certifies the resulting four-variable inequality.
+\end{abstract}
+\maketitle
+
+\section{A criterion in terms of degrees}
+Give a finite simple triangle-free graph positive vertex masses
+$\mu$ of sum one. Integrals and set sizes use these masses. Write
+$d_S(v)$ for the mass of neighbours of $v$ in $S$. Our target is
+\[
+ \beta=\min_{0\le f\le1,\ \int f=1/2}
+ \sum_{uv\in E(G)}\mu(u)\mu(v)f(u)f(v)\le T,\qquad T=1/50 .
+\]
+Each edge occurs once. For uniform masses, transferring occupation
+between two partial vertices gives a concave quadratic. Choosing
+endpoints until at most one vertex is partial and discarding that
+fraction gives $\lfloor n/2\rfloor$ vertices spanning at most $n^2\beta$
+edges. All terminating decimals below are exact.
+
+Partition the graph into independent sets $X,A,B$ of positive masses
+$x,y,z$. Put $Y=A\cup B$. Let $s,t,r$ denote the edge densities on
+$X\times A,X\times B,A\times B$, respectively, with the probability
+measure conditional on each factor. We may take $r>0$, since otherwise
+the graph is bipartite. Write $\E$ for expectation over independent
+$u,v$ sampled from $X$ with law $\mu/x$. Set
+\[
+ w=ys+zt,\quad p_u=d_A(u)-ys,\quad q_u=d_B(u)-zt,\quad
+ e_u=p_u+q_u,\quad P_u=sp_u+tq_u .
+\]
+All four deviations have mean zero. For $a\in A,b\in B$, write
+\[
+ L(a)=d_X(a)/x-s,\qquad L(b)=d_X(b)/x-t .
+\]
+Let $\E_{ab\in E}$ use the product measure conditional on an edge
+of $A\times B$. Define
+\begin{align*}
+ V&=\int_Y L^2,\qquad
+ \xi=\E_{ab\in E}[tL(a)+sL(b)],\\
+ D&=\pos{-\E[p_uq_u]/(yz)-\xi},\qquad
+ W=5\E P_u^2+\E |e_u|.
+\end{align*}
+In particular, $V$ uses the original masses, without dividing by $|Y|$.
+
+\begin{theorem}\label{main}
+For any such partition,
+\[
+ \boxed{\qquad 2000V+250D+\frac{20000}{3}W\le1
+        \quad\Longrightarrow\quad \beta<1/50 .\qquad}
+\]
+\end{theorem}
+
+\begin{corollary}\label{regular}
+If the pairs $X,A$ and $X,B$ are biregular, the bound holds
+for arbitrary edges between $A$ and $B$ consistent with triangle-freeness.
+If only the degrees from $X$ into each of $A,B$ are constant, it
+suffices that $2000V+250(-\xi)_+\le1$. In this second case biregularity
+of $A,B$ reduces the condition to $V\le1/2000$.
+\end{corollary}
+\begin{proof}
+Constant degrees from $X$ into each class give $p_u=q_u=0$.
+Biregularity of these two pairs also gives $L=0$. Alternatively,
+if $A,B$ is biregular, the two marginal distributions of an edge
+are the conditional vertex measures, so $\xi=0$.
+\end{proof}
+
+\begin{corollary}\label{split}
+Suppose every vertex of $X$ has the same total degree and $d_X$
+is constant on each of $A,B$. Then it suffices that
+\[
+ \Var_{u\in X} d_A(u)\left(\frac{250}{yz}
+          +\frac{100000}{3}(s-t)^2\right)\le1 .
+\]
+In particular, for a regular graph in which $Y$ is a single balanced
+regular bipartite block, it suffices that
+$\Var_{u\in X}(d_A(u)/y)\le 1/250$.
+\end{corollary}
+\begin{proof}
+Here $L=0$, $q_u=-p_u$ and $P_u=(s-t)p_u$. In the last assertion
+$y=z$ and $d_X$ is constant throughout $Y$, so $s=t$.
+\end{proof}
+
+The choice of a neighbourhood completed from its centre's colour
+class occurs in N\'u\~nez Gallego-Albertos \cite{ng}, which also
+discusses an announced biregularity result. We make no priority
+claim for that special case. We use an affine occupation and keep
+the error terms for irregular degrees. The general conjecture
+remains open in this work.
+
+\section{Two estimates for the same overlap}
+Assume the hypothesis of Theorem~\ref{main} and $\beta\ge T$.
+By Razborov's independence bound
+\cite[Theorem 3.6 and Corollary 3.7]{raz}, the independence mass is
+at most $.4$. The weighted implication follows by rational
+approximation and even uniform blow-ups. Indeed, the independence
+mass is continuous, and for independence masses $\alpha$ near $.4$
+the bound $\alpha(.5-\alpha)/2$ applies on $[3/8,1/2]$. At or above
+$.5$ a half can be independent. A convergent subsequence of the
+averaged occupations on the twin classes gives the limiting half.
+Consequently $x,y,z\in[.2,.4]$, and all degrees are at most $.4$
+because neighbourhoods are independent. Relabel $A,B$ so that
+$y\ge z$. Taking the larger class of a pair and filling uniformly
+from the other gives
+\begin{equation}\label{domain}
+ s\ge f_0(\max(x,y)),\quad t\ge f_0(\max(x,z)),\quad r\ge f_0(y),
+ \qquad f_0(m)=\frac{T}{m(.5-m)} .
+\end{equation}
+In particular $s,t\ge.32$. Taking $A$ or $B$ first, even if smaller,
+also gives
+\[
+ w\ge\frac{T}{.5-y}+\frac{T}{.5-z}\ge\frac{4T}{x}>.5-x ,
+\]
+since $x(.5-x)\le1/16$. Write
+\[
+ \rho=\frac{.5-w}{x},\qquad d=1-\rho,\qquad
+ \theta=T/x,\qquad H=ys^2+zt^2 .
+\]
+Both $\rho$ and $d$ lie in $(0,1)$.
+
+\subsection{The lower estimate}
+Let $m$ take the values $s,t$ on $A,B$ and put
+$F_u=\ind_{N(u)}-m$ on $Y$. Inner products integrate over $Y$.
+Thus $\E F_u=L$, $\langle m,L\rangle=0$ and
+$\E\|F_u\|^2=w-H$. Put
+\[
+ K(u,v)=\langle F_u,F_v\rangle,\qquad Q_u=\langle F_u,L\rangle .
+\]
+Then $\E Q_u=V$ and $\E Q_u^2\le(w-H)V$. With $K_A,K_B$
+the two contributions to $K$, the nonnegativity of
+$\E(K_A-K_B)^2$ gives
+\[
+ \E K^2\ge4\E K_AK_B
+   =4\int_{A\times B} h(a,b)^2,\qquad h(a,b)=\E_u F_u(a)F_u(b).
+\]
+The product probability mean of $h$ is $\E[p_uq_u]/(yz)$.
+On an edge $ab$, triangle-freeness gives the pointwise identity
+\[
+ h(a,b)=-st-tL(a)-sL(b).
+\]
+Thus the overall mean exceeds the edge mean by at least $st-D>0$,
+using $D\le1/250$ from the hypothesis. This rules out $r=1$.
+The variance between edges and nonedges is $r/(1-r)$ times the
+square of this difference. With $C=y(.5-y)-T>0$, we obtain
+\begin{equation}\label{low}
+ \E K^2\ge 4yz\frac{r}{1-r}(st-D)^2
+ \ge\frac{4T}{C}\,yzst(st-2D).
+\end{equation}
+
+\subsection{The upper estimate}
+Put $w_u=w+e_u$, $c=c(u,v)=|N(u)\cap N(v)|$ and $H_u=\E_v c$.
+Then $0\le c\le w_u$ and
+\begin{equation}\label{expand}
+ c=H+P_u+P_v+K(u,v),\qquad H_u=H+P_u+Q_u .
+\end{equation}
+For fixed $u$, take all of $N(u)$, together with the occupation
+\[
+ \rho-\lambda_u(c-H_u)\quad\text{at }v\in X,\qquad
+ \lambda_u^{-1}=\max\{H_u/d,(w_u-H_u)/\rho\}.
+\]
+If $w_u=0$, set $\lambda_u=1$. The occupation is in $[0,1]$
+and the mass is $.5+e_u$. Both parts are independent, so the cost is
+$x(\rho H_u-\lambda_u\Var_v c)$. Trim any excess, or fill a deficit
+at marginal cost at most $.4$ per unit by the degree bound. Hence
+\[
+ \rho H_u-\lambda_u\Var_v c+.4(-e_u)_+/x\ge\theta .
+\]
+For $w_u>0$, multiply by
+\[
+ d/\lambda_u=H_u+(dw_u-H_u)_+/\rho .
+\]
+The product of $\rho H_u-\theta$ with the second term is at most
+$(dw_u-\theta/\rho)_+^2/4$ by completing a square. When $e_u<0$,
+\[
+ \frac{.4}{x}\frac{d}{\lambda_u}
+ \le\frac{.4w_u}{x\rho}\le1.6
+\]
+since $x\rho=.5-w\ge.1$. We conclude that
+\begin{equation}\label{cost}
+ d\Var_v c\le H_u(\rho H_u-\theta)
+    +\tfrac14(dw_u-\theta/\rho)_+^2+1.6(-e_u)_+ .
+\end{equation}
+For $w_u=0$ this holds directly. The function $b\mapsto
+(db-\theta/\rho)_+^2/4$ lies below its tangent at $w$ plus
+$d^2(b-w)^2/4$, since its derivative is $d^2/2$-Lipschitz.
+Now $\E e_u=0$ and $|e_u|\le.4$. Thus the average of the last
+two terms in \eqref{cost} is at most
+\[
+ \tfrac14(dw-\theta/\rho)_+^2+(.1+.8)\E |e_u|.
+\]
+
+Expanding \eqref{expand} and conditioning on $u$ gives
+\[
+ \E_u\Var_v c=\E K^2+\E P_u^2+2\E P_u Q_u-\E Q_u^2 .
+\]
+Indeed $\E_v K(u,v)=Q_u$, and symmetry gives the same identity
+for the other coordinate. After averaging \eqref{cost}, the
+quadratic terms on the right of the bound for $d\E K^2$ are
+\[
+ \E\big[Q_u^2+(1-2d)(P_u^2+2P_uQ_u)\big]
+ \le\tfrac54(w-H)V+5\E P_u^2 ,
+\]
+by $2|P_uQ_u|\le4P_u^2+Q_u^2/4$. Using $\E H_u=H+V$ gives
+\begin{equation}\label{high}
+ d\E K^2 \le
+ H(\rho H-\theta)+\left(2\rho H-\theta+\tfrac54(w-H)\right)V
+ +W+\tfrac14(dw-\theta/\rho)_+^2 .
+\end{equation}
+
+\section{An integer certificate}
+Set $a=.5-w$, $J=x-a$, $N=Jwa-Tx$ and
+\begin{align*}
+ g&=H(aH-T)+\left(2aH-T+\tfrac54 x(w-H)\right)V+xW,\\
+ G&=16TJyzst(st-2D)-4Cg .
+\end{align*}
+Combining \eqref{low} and \eqref{high} and multiplying by
+$4x^2Ca^2$ gives the necessary inequality
+\begin{equation}\label{impossible}
+ xa^2G\le C(N_+)^2 .
+\end{equation}
+
+\begin{lemma}\label{boxes}
+Suppose $x=1-y-z$, $x,y,z\in[.2,.4]$, $y\ge z$, $s,t\in[.31,1]$,
+$ys+zt\le.4$, and the first two bounds in \eqref{domain} hold.
+Then $xa^2G>C(N_+)^2$ at each of
+\[
+ (V,D,W)=(1/2000,0,0),\quad(0,1/250,0),\quad(0,0,3/20000).
+\]
+\end{lemma}
+\begin{proof}[Proof by exact subdivision]
+The script \texttt{verify\_trace\_overlap.py} bisects the initial
+box cyclically in $y,z,s,t$. We store endpoints as integers in
+units of $1/S$ with $S=10^{12}$.
+Closed children share the rounded-down midpoint. Intersect the
+implied range of $x$ with $[.2,.4]$ and use $y\ge z$ to tighten
+the bounds. For a lower bound $b$ on the larger mass in a pair,
+$f_0(\max(.25,b))$ is a lower bound for its density, rounded
+down in the implementation. Discard empty ranges and boxes whose
+lower bounds imply $w>.4$.
+
+For the remaining tests an affine form represents
+$(c+\sum_{i=1}^4 l_i\epsilon_i+\delta)/S$ with shared
+$|\epsilon_i|\le1$ and individual $|\delta|\le h$. The input centres
+round down and the radii round up. Put $R=\sum_i|l_i|+h$.
+Sums and differences add error bounds. For a product of two forms
+retain $cc'/S$ and $(cl_i'+c'l_i)/S$, rounded down, with new error
+\[
+ \left\lfloor (|c|h'+|c'|h+RR')/S\right\rfloor+6 .
+\]
+This covers the products of all deviations and rounding of the
+five coefficients and the error. A strictly positive lower bound
+means $c>R$. If $N\le0$ throughout the box it suffices to check
+$G>0$. If $N\ge0$, evaluate $xa^2G-CN^2$ directly. Otherwise
+use a rounded-up square of the upper bound on $N$ in place of
+$(N_+)^2$, valid since $C>0$. Inconclusive boxes are subdivided.
+The exhaustive terminal counts are as follows.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Nonzero entry & Mass & Density & Degree & Positive & Total\\
+\midrule
+$V$ &537&805&924&9437&11703\\
+$D$ &501&715&926&8687&10829\\
+$W$ &545&812&924&9478&11759\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+The difference $xa^2G-C(N_+)^2$ is affine in $(V,D,W)$.
+It is positive at the origin as well, by decreasing $W$ from
+$3/20000$ with $V=D=0$. The hypothesis places the triple in the
+convex hull of the four certified points. This contradicts
+\eqref{impossible}.
+\end{proof}
+
+\section{A weighted example}
+Index each class modulo eight. For $j=0,1,2$ insert the edges
+$A_iB_{i+j}$, $X_i A_{i+j}$ and $X_i B_{i+5+j}$ for each $i$.
+The $A$-neighbours of $X_i$ see only
+$B_i$ through $B_{i+4}$, so the graph is triangle-free.
+Start with masses $1/24$. Transfer $1/300$ from $X_1$ to $X_0$
+and $1/200000$ from $A_1$ to $A_0$. No pair remains biregular.
+The verifier checks that all three terms are positive and
+\[
+ .041<2000V+250D+\tfrac{20000}{3}W<.042 .
+\]
+The total edge weight is $7500001/60000000$. The maximum
+independent mass is $227/600<.4$, checked by enumerating all
+independent choices in $X\cup A$ and adjoining every available
+vertex in $B$. Thus this example lies above the edge threshold
+$4859/40000$ of \cite{ng} and below the $.4$ independence threshold.
+It illustrates the criterion without asserting that other methods
+cannot handle the example.
+
+\begin{thebibliography}{9}
+\bibitem{ng}
+J. N\'u\~nez Gallego-Albertos,
+\emph{Sparse halves in three-colourable triangle-free graphs},
+manuscript, 2026.
+\bibitem{raz}
+A. Razborov, \emph{More about sparse halves in triangle-free graphs},
+\href{https://arxiv.org/abs/2104.09406}{arXiv:2104.09406}, 2021.
+\end{thebibliography}
+\end{document}

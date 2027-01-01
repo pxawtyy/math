@@ -15,7 +15,7 @@ There is no numerical tolerance anywhere in the verification path:
   4. Rational covering without gaps from r_0 < 1/5 to r_N >= 2/5.
 
 Usage:
-  python verify_zero_residual_1_40.py erdos128_1_40_strict_cert.json
+  python verify_zero_residual_1_40.py erdos128_1_40_cert_zero.json --from-scratch
 """
 
 import argparse
@@ -259,8 +259,8 @@ def check_sos_1d_scalar(poly_t, gram, deg, scale, tag):
         half = eta / 2
         A[0][0] -= half
         B[0][0] -= half
-    assert is_pd_frac_exact(A), f"FAIL PD A in {tag} (eta={float(eta):.2e})"
-    assert is_pd_frac_exact(B), f"FAIL PD B in {tag} (eta={float(eta):.2e})"
+    assert is_pd_frac_exact(A), f"FAIL PD A in {tag} (eta={display(eta, '.2e')})"
+    assert is_pd_frac_exact(B), f"FAIL PD B in {tag} (eta={display(eta, '.2e')})"
     return eta
 
 
@@ -289,7 +289,7 @@ def check_sos_1d_mat2x2(W_t, M1_t, M2_t, gram, deg, scale, tag):
     e00, e01, e11 = etas
     G0[0][0] -= (e00 + e01)
     G0[d0][d0] -= (e11 + e01)
-    assert is_pd_frac_exact(G0), f"FAIL PD G0 in {tag} (etas={[float(x) for x in etas]})"
+    assert is_pd_frac_exact(G0), f"FAIL PD G0 in {tag} (etas={etas})"
     assert is_pd_frac_exact(G1), f"FAIL PD G1 in {tag}"
     return max(etas)
 
@@ -342,7 +342,7 @@ def check_putinar_2d_scalar(poly_uv, gram, deg, g_polys, h_polys, scale, tag):
                 rhs[t_idx[m]] += val * c01f
     eta = sum(abs(poly_uv[k] - rhs[k]) for k in range(len(target_mons)))
     S0[0][0] -= eta
-    assert is_pd_frac_exact(S0), f"FAIL PD S0 (after absorbing eta={float(eta):.2e}) in {tag}"
+    assert is_pd_frac_exact(S0), f"FAIL PD S0 (after absorbing eta={display(eta, '.2e')}) in {tag}"
     return eta
 
 
@@ -373,7 +373,7 @@ def check_putinar_2d_mat2x2(W_uv, M1_uv, M2_uv, gram, g_polys, h_polys, scale, t
     e00, e01, e11 = etas
     S0[0][0] -= (e00 + e01)
     S0[3][3] -= (e11 + e01)
-    assert is_pd_frac_exact(S0), f"FAIL PD S0_mat2x2 (etas={[float(x) for x in etas]}) in {tag}"
+    assert is_pd_frac_exact(S0), f"FAIL PD S0_mat2x2 (etas={etas}) in {tag}"
     return max(etas)
 
 
@@ -498,32 +498,12 @@ def verify_hex_patch(W_s, P_s, edges, pdata, sA_uv, sB_uv, gp, hp, scale, tag):
 # 3. FULL VERIFICATION OF ALL CERTIFICATES (ZERO TOLERANCE!)
 # ============================================================================
 
-def load_exact_algebra():
-    import numpy as np  # used ONLY to read int64 integers from the .npz caches
-    z2 = np.load("flag7_v2_cache.npz", allow_pickle=False)
-    z5 = np.load("flag7_v5_ip2w.npz", allow_pickle=False)
-    alg = {
-        "NE_vec": z2["NE_vec"],
-        "P3_vec": z2["P3_vec"],
-        "DEG6_mat": z2["DEG6_mat"],
-        "DEG6_den": int(z2["DEG6_den"]),
-        "DEG_Q1_mat": z2["DEG_Q1_mat"],
-        "DEG_Q1_den": int(z2["DEG_Q1_den"]),
-        "DEG_PR_mat": z2["DEG_PR_mat"],
-        "DEG_PR_den": int(z2["DEG_PR_den"]),
-        "P_H5": z2["P_H5"],
-        "E_H5": z2["E_H5"],
-        "DEN_H5": int(z2["DEN_H5"]),
-        "P_H3": z2["P_H3"],
-        "E_H3": z2["E_H3"],
-        "EE_H3": z2["EE_H3"],
-        "DEN_H3": int(z2["DEN_H3"]),
-        "std_blocks": [(z2[f"std_M_{i}"], int(z2[f"std_den_{i}"])) for i in range(int(z2["n_std"]))],
-        "loc_blocks": [(z2[f"loc_M_{i}"], int(z2[f"loc_den_{i}"])) for i in range(int(z2["n_loc"]))],
-    }
-    for wk in ("sD", "sA0", "sB", "sC"):
-        alg[f"IP2W_{wk}"] = z5[f"IP2W_{wk}"]
-    return alg
+def display(value, spec):
+    """Format a rational directly on Python 3.12+, with an exact fallback."""
+    try:
+        return format(F(value), spec)
+    except TypeError:
+        return str(F(value))
 
 
 def check_normalization(cert, scale):
@@ -788,7 +768,7 @@ def verify_certificate(idx, cert, alg, target):
             for m in range(3):
                 rg += (F(int(EE3h[m, g]), d3) - 2 * r_end * F(int(E3h[m, g]), d3)
                        + (r_end * r_end) * F(int(P3h[m, g]), d3)) * c2[m]
-            assert rg < 0, f"Cert #{idx}: R_{g}({float(r_end):.6f}) = {float(rg):.3e} >= 0!"
+            assert rg < 0, f"Cert #{idx}: R_{g}({display(r_end, '.6f')}) = {display(rg, '.3e')} >= 0!"
             if rg > worst_R:
                 worst_R = rg
     norm_tot = check_normalization(cert, scale)
@@ -800,15 +780,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cert_json", type=str)
     ap.add_argument("--from-scratch", action="store_true",
-                    help="rebuild the exact algebra in pure Python (no numpy, no .npz)")
+                    help="rebuild the exact algebra in pure Python (now the default)")
     args = ap.parse_args()
 
-    t0 = time.time()
-    if args.from_scratch:
-        from build_algebra_pure import build_exact_algebra_pure
-        alg = build_exact_algebra_pure()
-    else:
-        alg = load_exact_algebra()
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled")
+    t0 = time.perf_counter_ns()
+    from build_algebra_pure import build_exact_algebra_pure
+    alg = build_exact_algebra_pure()
     with open(args.cert_json) as f:
         data = json.load(f)
 
@@ -823,32 +802,32 @@ def main():
     global_worst_weight_err = F(0)
 
     for i, c in enumerate(certs):
-        ti = time.time()
+        ti = time.perf_counter_ns()
         r_L, r_R, wR, wEta, wNorm = verify_certificate(i, c, alg, target)
         if first_L is None:
             first_L = r_L
         else:
-            assert r_L <= prev_R, f"GAP between cert #{i-1} ({float(prev_R):.6f}) and #{i} ({float(r_L):.6f})!"
+            assert r_L <= prev_R, f"GAP between cert #{i-1} ({display(prev_R, '.6f')}) and #{i} ({display(r_L, '.6f')})!"
         prev_R = r_R
         global_worst_R = max(global_worst_R, wR)
         global_worst_eta = max(global_worst_eta, wEta)
         global_worst_weight_err = max(global_worst_weight_err, abs(wNorm - 1))
         print(f"  [OK ZERO-RESIDUAL] Cert #{i+1:2d}/{len(certs)} [{c['tier']:8s}] "
-              f"[{float(r_L):.6f}, {float(r_R):.6f}] max_R={float(wR):.2e} "
-              f"absorbed_eta={float(wEta):.2e} weight={float(wNorm):.12f} "
-              f"({time.time()-ti:.1f}s)", flush=True)
+              f"[{display(r_L, '.6f')}, {display(r_R, '.6f')}] max_R={display(wR, '.2e')} "
+              f"absorbed_eta={display(wEta, '.2e')} weight={display(wNorm, '.12f')} "
+              f"({(time.perf_counter_ns()-ti)//1000000}ms)", flush=True)
 
     assert first_L < F(1, 5), f"Left endpoint {first_L} not < 1/5!"
     assert prev_R >= F(2, 5), f"Right endpoint {prev_R} not >= 2/5!"
     print("\n=====================================================================")
     print("100% ZERO-TOLERANCE, ZERO-RESIDUAL EXACT PROOF VERIFIED!")
-    print(f"  Theorem : beta(G) < {target} = {float(target):.6f} for ALL finite triangle-free G")
-    print(f"  Covered : [{first_L}, {prev_R}] = [{float(first_L):.6f}, {float(prev_R):.6f}]")
-    print(f"  Left    : rho <= {float(first_L):.6f} => beta <= rho/8 <= {float(first_L/8):.6f} < 1/40")
+    print(f"  Theorem : beta(G) < {target} = {display(target, '.6f')} for ALL finite triangle-free G")
+    print(f"  Covered : [{first_L}, {prev_R}] = [{display(first_L, '.6f')}, {display(prev_R, '.6f')}]")
+    print(f"  Left    : rho <= {display(first_L, '.6f')} => beta <= rho/8 <= {display(first_L/8, '.6f')} < 1/40")
     print("  Right   : rho >= 2/5 impossible under alpha(G) < 2/5 (else beta <= 1/50)")
-    print(f"  Worst R : {float(global_worst_R):.3e} (< 0 strictly) | Max absorbed eta: {float(global_worst_eta):.3e}")
-    print(f"  Max |weight - 1| : {float(global_worst_weight_err):.3e} (only positivity is needed)")
-    print(f"  Elapsed : {time.time() - t0:.1f}s")
+    print(f"  Worst R : {display(global_worst_R, '.3e')} (< 0 strictly) | Max absorbed eta: {display(global_worst_eta, '.3e')}")
+    print(f"  Max |weight - 1| : {display(global_worst_weight_err, '.3e')} (only positivity is needed)")
+    print(f"  Elapsed : {(time.perf_counter_ns() - t0)//1000000}ms")
     print("=====================================================================")
 
 

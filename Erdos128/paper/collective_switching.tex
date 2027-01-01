@@ -1,0 +1,451 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\half}{\tfrac12}
+\newcommand{\pos}[1]{(#1)_+}
+\title[Collective switching and sparse halves]{Collective switching and sparse halves\\
+for unequal bipartite components}
+\date{28 December 2026}
+\begin{document}
+\begin{abstract}
+We prove the $1/50$ bound for a triangle-free graph with a maximum
+cut whose smaller shore is independent and whose other shore is
+bipartite, provided each vertex on the smaller shore sees at most one
+colour in each component across the cut. The components can have
+unequal colour classes and arbitrary missing edges. We give a
+quantitative version for nearly maximum cuts, and an example with a unique
+maximum cut where every half uniform on either shore fails. The
+proof combines simultaneous switches, a choice based on two
+components and a four-variable integer certificate.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Take a finite simple triangle-free graph $G$ with positive vertex masses
+$\mu$ of sum one. Integrals denote weighted sums and $|S|$ denotes mass.
+Write $d_S(z)$ for the mass of neighbours of $z$ in $S$. Put
+\[
+ E_G(f)=\sum_{uv\in E(G)}\mu(u)\mu(v)f(u)f(v),\qquad
+ \beta(G)=\min_{0\le f\le 1,\ \int f=1/2} E_G(f).
+\]
+Each edge is counted once. Write $E_G(S)=E_G(\mathbf 1_S)$.
+Splitting a vertex into independent twins preserves $\beta$ by averaging
+their occupations. Transferring mass between two partially occupied
+vertices gives a concave quadratic, so one can move to an endpoint
+without increasing cost. For equal masses, iteration followed by dropping
+any last partial vertex gives $\lfloor n/2\rfloor$ vertices. Thus
+$\beta\le 1/50$ suffices for Erd\H{o}s problem 128.
+
+Fix a cut $X,Y$ with $x=|X|\le 1/2$, $y=1-x$, $h=1/2-x$.
+Let $g$ be the maximum crossing weight minus the crossing weight of
+this cut. Partition $Y$ into pairs $(U_i,V_i)$ of classes
+with masses $u_i\le v_i$, allowing empty classes. Define
+$q=E_G(X)$ and let $e$ count the weight of edges of $G[Y]$ outside
+the links $U_i\times V_i$, including edges inside individual classes.
+Set
+\[
+ B=\sum_{i:u_i>0}\int_X
+    \min\{d_{V_i}(z),(v_i/u_i)d_{U_i}(z)\}\,d\mu(z),
+ \qquad \rho=\max\big(\{1\}\cup\{v_i/u_i:u_i>0\}\big).
+\]
+The factor $v_i/u_i$ accounts for the effect of deletions on the local
+cut inequality at the smaller class.
+
+\begin{theorem}\label{main}
+If $x\le .4$ and
+\[
+ B+\rho g\le\eta=\min\{.001, (.4-x)/64\},
+\]
+then $\beta(G)\le .02-\eta+q+e+B$. In particular a sufficient
+condition for $\beta(G)\le 1/50$ is $q+e+B+\rho g\le\eta$.
+If $.4\le x\le .5$, then $\beta(G)\le q+xh/2$ without any
+restriction on $Y$ or $g$.
+\end{theorem}
+
+\begin{corollary}\label{exact}
+Suppose the cut is maximum, $X$ is independent, $G[Y]$ is bipartite,
+and in each connected
+component of $G[Y]$ the neighbours of each $z\in X$ all belong to
+one colour class, which may depend on $z$ and the component. Then
+$\beta(G)\le 1/50$. In particular, this holds if the components are
+complete bipartite graphs or isolated vertices.
+\end{corollary}
+\begin{proof}
+Use the component colour classes as pairs, so $q=e=B=g=0$. For complete
+bipartite components the neighbourhood condition follows from triangle
+freeness. Isolates can be paired with the empty class.
+\end{proof}
+
+The neighbourhood condition excludes an odd path in $Y$ between
+neighbours of a common vertex in $X$. It is a genuine restriction on
+a three-colouring. The balanced result in \cite{trace} works even
+without maximality of the cut. Here the key extra information comes
+from reassigning all of $X$ after splitting the pairs in $Y$.
+
+We use Razborov's independence bound \cite[Theorem 3.6]{raz}.
+If an independent set has mass $s\in[.4,.5]$, then
+$\beta\le s(.5-s)/2$. Indeed, the bound decreases with the independence
+number in this range, and mass at least $.5$ gives cost zero.
+The weighted form follows by rational approximation and uniform
+blow-ups, taking even orders. For a fixed graph the maximum independent
+mass is continuous, and along a convergent sequence of weights a
+subsequence of minimising occupations converges to a feasible half of
+the limiting cost. The theorem of \cite{raz} applies down to $3/8$,
+so approximation at $.4$ is harmless. Deleting all edges within $X$
+now proves the second assertion of Theorem~\ref{main}, since restoring
+those edges costs at most $q$.
+
+For the hypotheses of Corollary~\ref{exact}, equality at $.02$
+requires $x=.4$ by the two strict bounds on either side. The
+independence bound then forces the maximum independent mass to be
+exactly $.4$. Thus the rigidity theorem of
+N\'u\~nez Gallego-Albertos \cite[Theorem 1.1]{rigidity} identifies
+the equality models as the balanced pentagon and Petersen graph
+up to twins, applied to the step graphon of $G$.
+
+\section{Two simultaneous choices}
+The next lemma uses only the structure remaining after deletions.
+
+\begin{lemma}\label{corners}
+Let $H$ have $X$ independent, all edges of $H[Y]$ between partners,
+and each vertex of $X$ adjacent to at most one side of each pair.
+In two distinct pairs truncate both classes of the first to mass $U$
+and both classes of the second to mass $V$, with $U\ge V\ge 0$.
+Set $P=U+V$ and $Z=.5-P$. If $x/4\le Z\le 3x/4$, then
+\[
+ \beta(H)\le \frac{P}{2}(Z-x/4).
+\]
+\end{lemma}
+\begin{proof}
+Label each vertex of $X$ by a class it avoids in each pair, breaking
+ties arbitrarily. Write the four masses in a matrix
+$\left(\begin{smallmatrix}A&F\\ C&D\end{smallmatrix}\right)$,
+with rows for the first pair.
+Choose the two classes avoided by corner $A$ and fill $Z$ from $X$
+in the order $A,F,C,D$. The unit costs are at most $0,V,U,P$.
+The integral of this increasing step function up to $Z$ is
+\[
+ \max\{0,\ V(Z-A),\ U(Z-A)-(U-V)F,\ PZ-U(A+F)-V(A+C)\}.
+\]
+Write $k=x/4$. We can orient the rows and columns so that
+\begin{equation}\label{corner}
+ A\ge k,\qquad UA+(U-V)F\ge(2U-V)k,\qquad
+ U(A+F)+V(A+C)\ge 2Pk.
+\end{equation}
+Indeed first arrange $A+F,A+C\ge 2k$. If $A\ge k$, the middle
+condition follows by writing its left side as $VA+(U-V)(A+F)$.
+Otherwise write $A=k-\alpha$, $F=k+f$, $C=k+c$ and
+$D=k+\alpha-f-c$, where $f,c\ge\alpha>0$.
+The weighted row and column sums at opposite corners $F,C$ add
+to $Px$. At least one meets the last condition. If it is $F$,
+its row already has mass at least $2k$. If it is $C$, then
+$Vc\ge Uf-(U-V)\alpha$, whence
+\[
+ UC+(U-V)D-(2U-V)k=Vc+(U-V)(\alpha-f)\ge Vf\ge 0.
+\]
+Reorient with the successful corner first. By \eqref{corner} the second
+term in the maximum is at most $V(Z-k)$. The third and fourth terms
+exceed $P(Z-k)/2$ by at most $(U-V)(Z-3k)/2$ and $P(Z-3k)/2$,
+respectively. This proves the claim.
+\end{proof}
+
+\section{The cost of a collective switch}
+Suppose henceforth $x<.4$, $B+\rho g\le\eta$ and
+$\beta(G)>.02-\eta+q+e+B$.
+Construct $H$ by deleting the edges counted by $q,e$. At each $z\in X$
+and each pair with $u_i>0$, delete its contacts with $V_i$ when the
+first term in the minimum defining $B$ is cheaper or tied, and its
+contacts with $U_i$ otherwise. Let $m$ be the actual crossing loss
+and $b_i$ the loss at $U_i$. Then
+\[
+ m+\sum_{i:u_i>0}(v_i/u_i-1)b_i=B,\qquad
+ \beta(H)>T=.02-\eta.
+\]
+The graph $H$ satisfies the hypotheses of Lemma~\ref{corners}.
+Write $j_i$ for the remaining weight of the $i$th partner link,
+$c_i$ for the crossing weight incident with that pair in $H$, and set
+\[
+ j=\sum_i j_i,\quad p_i=j_i/u_i\ \ (0\text{ if }u_i=0),\quad
+ M=\sum_i v_i,\quad r=\sum_i u_i=y-M.
+\]
+Order by decreasing $p_i$, padding with empty pairs as necessary.
+We have $p_i\le v_i$.
+
+Let $\delta_i=\pos{j_i-\int_{U_i}d_X}$, using degrees in $G$.
+Move all the $U_i$ with positive $\delta_i$ simultaneously to $X$.
+The new cut gains their partner links and loses just their old contacts
+with $X$, with any other newly crossing edges contributing a nonnegative
+amount. Thus $\sum_i\delta_i\le g$. At least $j_i-b_i-\delta_i$
+crossing weight remains at $U_i$ in $H$.
+Hence at least $(j_i-b_i-\delta_i)/u_i$ mass of $X$ sees $U_i$
+when $u_i>0$. These vertices can contribute at most $u_i$ each
+instead of $v_i$. Thus
+\begin{equation}\label{local}
+ c_i\le xv_i-p_i(v_i-u_i)+(v_i/u_i-1)(b_i+\delta_i),
+\end{equation}
+with the last term defined as zero for $u_i=0$.
+
+Split each pair across a new cut using independent fair orientations.
+The entire weight $j$ crosses. Place each vertex of $X$ individually
+to maximise its new crossing contribution. With $w_i(z)$ its mass of
+contacts in pair $i$ in $H$, the expected loss on the old crossing
+edges at $z$ is
+\[
+ \frac12\left(\sum_i w_i(z)-
+        \mathbb E\left|\sum_i\varepsilon_i w_i(z)\right|\right),
+\]
+where the signs at fixed $z$ are independent and fair. The absolute
+expectation is at least $w_1$ and at least $(w_1+w_2+w_3)/2$.
+For the first bound multiply the signed sum by $\varepsilon_1$ before
+averaging, and for the second multiply by the majority sign of the
+first three. Each of those signs has correlation $1/2$ with the majority.
+Any cut in $H$ has crossing weight at most $\sum_i c_i+m+g$ by
+the definition of $g$. Consequently
+\[
+ 2(j-m-g)\le\sum_{i>1}c_i,\qquad
+ 4(j-m-g)\le 2\sum_i c_i-c_1-c_2-c_3.
+\]
+Put $K=B+\rho g$. In \eqref{local} the errors sum to at most
+$B-m+(\rho-1)g=K-m-g$. In the second inequality the coefficients
+are at most two. Absorbing these errors and dropping some
+nonpositive terms gives
+\begin{align}
+ 2(j-K)&\le x(M-v_1)-p_2(v_2-u_2),\label{first}\\
+ 4(j-K)&\le x(2M-v_1-v_2-v_3)
+         -p_1(v_1-u_1)-p_2(v_2-u_2).\label{second}
+\end{align}
+
+\section{Filling the half}
+Put $d=.4-x>0$. The union of the $V_i$ is independent in $H$, so
+\[
+ .3+d/2=y/2\le M<.4+7\eta\le .407.
+\]
+Indeed the independence bound at $.4+7\eta$ gives at most
+$.02-1.05\eta\le T$. In particular $r>.2$, since $d\ge64\eta$.
+Choose all the $V_i$ and fill the remaining $w=.5-M=r-h$ from the
+$U_i$, in increasing order of $p_i$, taking a uniform fraction of
+the last class. Let $t$ be the price of this last positive amount.
+The cost of the half is
+\begin{equation}\label{bill}
+ \sum_i u_i\min(t,p_i)-ht>T.
+\end{equation}
+Indeed exactly $h$ mass is omitted, all at capped price $t$.
+It follows that $j>T+ht$ and $wt>T$.
+
+Since $w\le .2-d/2$ and $\eta\le d/64$, we have $t>.1$. Also
+$Mw\le .06-.05d<3T$, by expanding at $M=.3$, so $3t>M$.
+Thus at most two prices are at least $t$, since $\sum_i p_i\le M$.
+Write
+\[
+ a=p_2\le t,\qquad b=p_3\le a,\qquad
+ J=.02-2\eta+ht,\qquad \Delta=x(M-t)-2J .
+\]
+Here $p_1\ge t$, $j-K>J$, and \eqref{first} yields $\Delta>0$.
+In particular $xM-.04+4\eta>yt$.
+
+We record the ranges needed below. If $x\le .30$, we would have
+\[
+ .019\cdot .7\le .019y<(.5-M)(.30M-.036)
+ \le \frac{(.15-.036)^2}{1.2}<.019\cdot .7.
+\]
+If $2t\ge M$, then $(1.5x-.5)M>.04-4\eta$. The coefficient would
+be positive, yet
+\[
+ (.1-1.5d)(.4+7\eta)\le .04+.7\eta-.6d\le .04-4\eta .
+\]
+Finally $t\ge .2$ would imply
+\[
+ .08+2.8\eta-.2d\ \ge\ x(M-.2)>2J
+ \ \ge\ .08-4\eta+.4d ,
+\]
+again impossible. Hence $x>.30$, $2t<M$ and $t<.2$.
+
+\subsection*{A bound on the first two small classes}
+Set
+\[
+ D=.5-x/4,\qquad P_0=\frac{D+\sqrt{D^2-8T}}2,\qquad
+ P=\min(r,P_0).
+\]
+We have $.2\le P_0\le .3$. In fact $s(D-s)$ is at least $2T$
+at $.2$ and less than $2T$ at $.3$. Also
+\[
+ xP_0=2P_0-4P_0^2-8T\ge .24-8T\ge 4T.
+\]
+If $u_1+u_2\ge P_0$, truncate the two pairs to equal masses within
+each, with the two retained side masses summing to $P_0$.
+For $Z=.5-P_0$ we have $0<Z-x/4=2T/P_0\le x/2$.
+Lemma~\ref{corners} gives a half of cost at most $T$, a contradiction.
+Thus $u_1+u_2\le P$.
+
+\subsection*{The remaining inequalities}
+Define $W=P-u_1$ and $R=r-P$. Then $W\ge u_2$, $R\ge0$, and
+\begin{align}
+ W&\ge \max\{0,P-M+2J/x,P-M+a+b\},&
+ aW&\ge a^2-\Delta,\label{w}\\
+ 0\le b&\le \min\left\{a,M-t-a,\,
+ 2M-t-a-\frac{4J+a\pos{t+a-P}}{x}\right\}.\label{b}
+\end{align}
+Indeed $u_1\le v_1\le M-a-b$ and \eqref{first} gives
+$v_1<M-2J/x$ and $a(v_2-u_2)<\Delta$. For \eqref{b}, the loss
+in \eqref{second} is at least $a\pos{t+a-P}$ by $u_1+u_2\le P$.
+Finally the capped sum in \eqref{bill} is at most
+$t u_1+a(P-u_1)+b(r-P)$, since $P-u_1\ge u_2$ and later prices
+are at most $b$. Hence
+\begin{equation}\label{gap}
+ W(t-a)+R(t-b)<wt-T .
+\end{equation}
+
+Two deductions simplify the verification near the boundary.
+First, $t-a\ge .1$ is impossible. Since $ht\ge .1t+2\eta$,
+$J\ge .02+.1t$, so
+\[
+ W+R=r-u_1\ge .7-2M+.5t+d .
+\]
+Multiplying this lower bound by $.1$ and subtracting $wt-T$ gives
+$(.45-M)(.2-t)+.1d-\eta\ge0$, contradicting \eqref{gap}.
+Second, if $W,R\ge1/15$ then $a+b\le M-t$ gives
+\[
+ W(t-a)+R(t-b)-(wt-T)
+ \ge (3t-M)/15-(wt-T)
+ = (M-.3)(t-1/15)-\eta\ge d/60-\eta\ge0 .
+\]
+This too contradicts \eqref{gap}.
+
+\section{Exact exclusion of the scalar region}
+The companion \texttt{verify\_collective\_switching.py} covers the closed
+box for $(x,M,t,a)$ given by
+\[
+ [.30,.40]\times[.30,.407]\times[.10,.20]\times[0,.20].
+\]
+Every undecided box is bisected cyclically in these four coordinates,
+retaining the common boundary. The eight reasons for exclusion are
+listed below. All comparisons must hold throughout the respective box.
+\begin{center}
+\begin{tabular}{crl}
+\toprule
+Code&Leaves&Exclusion\\
+\midrule
+1&93&$2M<1-x$ or $2t>M$\\
+2&2970&$a>t$, $wt\le T$ or $3t\le M$\\
+3&497&$\Delta\le0$\\
+4&90&$t-a\ge .1$\\
+5&241&$W,R\ge 1/15$\\
+6&5423&The upper bound in \eqref{b} is negative\\
+7&23395&The lower bound on the left of \eqref{gap} reaches the right\\
+8&378&The split at $b=.08$ excludes both ranges\\
+\midrule
+Total&33087&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For reproducibility, subscripts $-,+$ below indicate lower and upper
+bounds. Use $\eta_+=\eta(x_-)$, $T_-=.02-\eta_+$,
+$J_-=T_--\eta_++(.5-x_+)t_-$, and
+$\Delta_+=x_+(M_+-t_-)-2J_-$. The larger root $P_0$ decreases
+with $x$ since $D$ decreases and $T$ increases. Bound $r,P$ by
+monotone substitution. Use
+\[
+ R_-=\max(0,r_--P_0(x_-)),\qquad
+ W_-=\max(0,P_--M_++2J_-/x_+,a_--\Delta_+/a_-)
+\]
+where the last entry is omitted if $a_-=0$. This entry follows from
+\eqref{w} since $a-\Delta/a$ increases in $a>0$ for $\Delta>0$.
+Use \eqref{b} with $a_+$ in the first entry, $M_+,t_-,a_-$
+in the next two, and $J_-,P_+,x_+$ in the fraction, to obtain $b_+$.
+For code 7 compare
+\[
+ W_-\pos{t_--a_+}+R_-\pos{t_--b_+}
+ \quad\text{with}\quad (.5-M_-)t_+-T_-.
+\]
+For code 8, if $b\le .08$ use $R_-(t_--.08)$ alone on the left.
+If $b>.08$, apply code 5 using $W\ge P_--M_++a_-+.08$.
+The implementation uses the stronger sufficient threshold $.07$
+in place of $1/15$ for this last test.
+
+Masses are stored in units $1/S$, costs in units $1/S^2$,
+with $S=100Q$ and $Q=100\cdot 2^{26}$. The scaled tolerance
+at integer coordinate $s=Sx$ is exactly
+$\min(10Q^2,25Q(40Q-s)/16)$. To enclose $SP_0$, put
+$V=2S-s$ and $n=\lfloor\sqrt{V^2-128S^2T}\rfloor$ by integer
+square root. The interval from $\lfloor(V+n)/8\rfloor$ to
+$\lfloor(V+n)/8\rfloor+1$ contains $SP_0$. All other divisions
+round outwards. A depth limit causes failure if any box remains
+undecided. The resulting cover rules out \eqref{gap}, completing
+the proof of Theorem~\ref{main}. \hfill$\square$
+
+\section{A barrier to uniform selection}
+\begin{proposition}
+There is an $800$-vertex triangle-free graph whose maximum cut is
+unique up to interchange and where every fractional half constant on
+at least one shore costs at least $12896/800^2$. Its true minimum is
+$11752/800^2$, below the target $12800/800^2$.
+\end{proposition}
+\begin{proof}
+Use nine independent classes, with all indicated links complete.
+In $X$ take the four words $00,01,10,11$, each of size $79$.
+In $Y$ take two pairs of classes $(Y_{i,0},Y_{i,1})$, $i=1,2$,
+each class of size $104$, and a further class $L$ of size $68$.
+Join the two partners of each pair. Join every word $s$ to $L$
+and to $Y_{i,s_i}$ for each $i$. There are no other links.
+No word sees both ends of a partner link, so there are no triangles.
+
+In units of $1/800^2$, the minimum internal cost over the $2^9$
+assignments of classes to shores is $2\cdot104^2=21632$, attained
+only by the displayed cut and its reverse, as checked by the verifier.
+A cut splitting classes has internal cost equal to the expectation
+under independent rounding of each class according to its split.
+If one class is split, the support contains two assignments differing
+only on that class, so the minimum cannot be attained.
+
+Take $z$ units of mass from $X$ and $s=400-z$ from $Y$, in units
+of $1/800$. If $Y$ is uniform, the cost is
+\[
+ 21632(s/484)^2+276zs/484.
+\]
+It is concave in $z$ on $[0,316]$ and has minimum
+$216320000/14641$ at $z=0$. If $X$ is uniform, the cost is at least
+\[
+ zs/2+104\pos{124-z}.
+\]
+Indeed each vertex in $Y$ sees at least half of $X$. For amounts
+$u,v$ selected in a pair, $uv\ge104(u+v-104)$, and at most $68$
+can come from $L$. The bound is concave on each side of $124$,
+so checking $0,124,316$ gives a minimum of $12896$. This is attained
+by taking all of $Y$ except $84$ vertices of one ordinary class.
+
+In contrast, take $Y_{1,1}$ and $Y_{2,1}$, then $79,79,34,0$
+vertices from the words in the order above. This costs $113\cdot104
+=11752$. The verifier checks minimality by enumerating all occupations
+with at most one partial class, sufficient by concave transfer.
+It also checks the restricted minima by collapsing a uniform shore
+to one variable. For a shore $S$ and $v$ outside it, the coefficient
+of the square in a transfer is
+$E_G(S)/|S|^2-d_S(v)/|S|\le0$ in this example, so the same endpoint
+argument applies.
+\end{proof}
+
+Thus global optimality alone does not justify restricting the search
+to halves uniform on one shore. The general problem remains open
+in this work, including the case where contacts with both colours
+of a component cannot be removed within the stated budget.
+
+\begin{thebibliography}{9}
+\bibitem{rigidity}
+J. N\'u\~nez Gallego-Albertos,
+\emph{Extremal rigidity and stability for sparse halves in triangle-free graphons},
+manuscript, 2026.
+\bibitem{raz}
+A. Razborov, \emph{More about sparse halves in triangle-free graphs},
+\href{https://arxiv.org/abs/2104.09406}{arXiv:2104.09406}, 2021.
+\bibitem{trace}
+\emph{Two cut estimates for sparse halves in triangle-free graphs},
+companion project note, \texttt{trace\_variance.tex}, 2026.
+\end{thebibliography}
+\end{document}

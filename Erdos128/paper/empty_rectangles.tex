@@ -1,0 +1,409 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\title[Empty rectangles and sparse halves]{Two empty rectangles and sparse halves\\
+across a cut of arbitrary degrees}
+\date{29 December 2026}
+\begin{document}
+\begin{abstract}
+We prove a strict $1/50$ bound for triangle-free graphs admitting
+an independent set whose complement is regular bipartite of relative
+density at least $4/7$. If the independent set has mass at least
+$1/3$, density $11/20$ suffices. The cut degrees can vary on both
+shores. With balanced bipartite sides a minimum relative degree of
+$8/13$ also suffices without regularity. The proof compares a half
+based on a neighbourhood with halves using the vertices outside
+that neighbourhood. The numerical step uses rational inequalities
+in three variables.
+\end{abstract}
+\maketitle
+
+\section{The result}
+Give a finite simple triangle-free graph $G$ positive vertex masses
+$\mu$ summing to one. Use $|S|$ for mass and $d_S(v)$ for the mass
+of neighbours of $v$ in $S$. Put
+\[
+ \beta=\min_{0\le f\le1,\ \int f\,d\mu=1/2}
+  \sum_{uv\in E(G)}\mu(u)\mu(v)f(u)f(v),\qquad T_0=1/50.
+\]
+Each edge occurs once. Vertices may be split into independent twins,
+averaging their occupations back afterwards. For uniform masses,
+a transfer between two partially occupied vertices is concave in
+the amount transferred. Iterating endpoint choices and discarding
+a last fraction gives $\lfloor n/2\rfloor$ vertices with at most
+$n^2\beta$ edges.
+
+Suppose $V(G)=X\sqcup A\sqcup B$ with all three classes independent,
+$|X|=x$ and $|A|=|B|=y=(1-x)/2>0$. Write $Y=A\cup B$. The minimum
+relative degree in $Y$ is $\min_{v\in Y} d_Y(v)/y$.
+\begin{theorem}\label{main}
+We have $\beta<T_0$ under any row of the table. Only the first
+two rows require $G[Y]$ to be regular. In the last row also assume
+$d_Y(u)\le y$ for all $u\in X$, automatic for regular $G[Y]$.
+\begin{center}
+\begin{tabular}{clcc}
+\toprule
+Case & $G[Y]$ & Lower bound on $x$ & Minimum relative degree at least\\
+\midrule
+1 & Regular & $0$ & $4/7$\\
+2 & Regular & $1/3$ & $11/20$\\
+3 & Arbitrary & $0$ & $8/13$\\
+4 & Arbitrary & $1/3$ & $4/7$\\
+5 & Arbitrary & $7/20$ & $11/20$\\
+6 & Arbitrary & $3/8$ & $1/2$\\
+7 & Arbitrary & $39/100$ & $9/20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+A positive regular bipartite graph has balanced sides by edge
+counting. No optimality of the cut or constancy of its degrees is
+assumed. The earlier biregular-cut theorem \cite{reg} works at all
+internal densities. For one regular bipartite block, the sufficient
+density in \cite{dense} was $11/16$ on arbitrary cuts. We use the
+neighbourhood completion idea of \cite{ng}. The general sparse-half
+problem remains open here. All decimals are exact.
+
+\section{Three lower bounds from halves}
+Fix a row of the theorem and write $1-K$ for its degree threshold.
+Assume $\beta\ge T_0$. We have $0<x<.5$, since otherwise there is
+an independent half. Use the probability measure conditional on $X$
+for $\E$ and for fractions of $X$. Measure subsets of $A,B$ in
+units of $y$. For $v\in X$ write
+\[
+ a_v=d_A(v)/y,\qquad b_v=d_B(v)/y,\qquad t_v=(a_v+b_v)/2 .
+\]
+A vertex is mixed when $a_v b_v>0$. At a mixed vertex both
+fractions are at most $K$, since its two sets of neighbours form
+an empty rectangle in $A\times B$. Thus $t_v\le.5$ in the first
+six rows, and this holds by assumption in row 7. For regular
+$G[Y]$ it follows by summing the internal degrees on the independent
+set $N(v)$.
+
+\subsection{The mixed contribution}
+Set
+\[
+ b=\frac{.08}{x(1-x)},\qquad c=\frac{T_0}{x(.5-x)},\qquad
+ e=\frac{x}{1-x},\qquad \gamma=\frac{.5-x}{y}=1-e .
+\]
+Taking all of $X$ and a uniform fraction $\gamma$ of either side
+gives $\E t_v\ge c$. Thus $x\le.4$. Partition the nonmixed vertices
+into fractions $p_A,p_B$ avoiding $A,B$ respectively, assigning
+isolates arbitrarily. Put $p=p_A+p_B$. Each fraction is below
+$1/2$ since a side with half of $X$ is a half of the graph.
+Use all of $A$, the vertices assigned to avoid $A$, and a
+uniform fraction of the mixed vertices to reach the quota.
+If $\bar a,\bar b$ are the two means on mixed vertices, then
+$(1-2p_A)\bar a\ge b$ and similarly $(1-2p_B)\bar b\ge b$.
+The arithmetic--harmonic mean inequality gives
+\begin{equation}\label{mixed}
+ M_v=t_v\mathbf 1_{\{v\ {\rm mixed}\}},\qquad
+ \E M_v=(1-p)(\bar a+\bar b)/2\ge b .
+\end{equation}
+Fix a mixed vertex $u$ with largest $t_u=t$ among mixed vertices.
+Since $(1-p)t\ge b$, necessarily
+\begin{equation}\label{domain}
+ .2\le x\le.4,\qquad 1/3\le b\le t\le\min(K,.5),\qquad
+ c\le t+(1-b/t)(.5-t).
+\end{equation}
+Here $b\le.5$ gives the lower bound on $x$.
+
+\subsection{The centre and its exterior}
+Let $S=N(u)\cap A$, $R=N(u)\cap B$, with relative sizes
+$\alpha,\eta$ summing to $2t$. Write
+\[
+ C_v=\frac{|N(v)\cap N(u)|}{2y},\qquad O_v=t_v-C_v,\qquad
+ d=1-t-\frac{.5-t}{x},\qquad L=b/4 .
+\]
+We have $0<d<1$, since $(1-x)t\ge .08/x>.5-x$ and
+$(1-x)t<.5$. Take $N(u)$ and the lowest $1-d$ fraction of
+$X$ ordered by $C_v$. Let $h\in[0,t]$ separate that fraction from
+the rest, splitting ties. Its cost divided by $2xy$ is
+$\E\min(C_v,h)-dh$. Hence
+\begin{equation}\label{centre}
+ \E\min(C_v,h)\ge L+dh,\qquad L\le(1-d)h .
+\end{equation}
+
+To obtain the third bound, take $X$ and fill from $A\setminus S$
+as far as possible. Put $U_v=|N(v)\cap(A\setminus S)|/y$.
+If $1-\alpha\ge\gamma$, a uniform choice gives
+$\E U_v\ge c(1-\alpha)$. Otherwise use all of $A\setminus S$
+and complete from $S$, at extra cost at most $xy(\alpha-e)$.
+Then $\E U_v\ge c\gamma-(\alpha-e)$.
+Averaging with the analogous test on $B$ gives
+\begin{equation}\label{outside}
+ \E O_v\ge O_0=c(1-t)-(1-c)\pos{K-e}.
+\end{equation}
+
+\subsection{A second quota}
+Say $v$ meets both sets if $N(v)$ intersects both $S$ and $R$.
+Write $D$ for the fraction of $X$ meeting both. For these $v$,
+$U_v\le K-\alpha$ since a common neighbour in $R$ has no
+edges to $S\cup(N(v)\cap A)$. Similarly the contribution outside
+$R$ in $B$ is at most $K-\eta$.
+
+Suppose $e\ge K$ and $D\ge p_0$, with $p_0=9/20$. Take all of
+$A\setminus S$ and a fraction $z=(e+\alpha)/(2e)$ of $X$.
+Here $p_0<z\le1$. First choose a fraction $p_0$ meeting both,
+then take a uniform fraction of the remainder. In units of $xy$
+the cost is at most
+\[
+ \frac{z-p_0}{1-p_0}\E U_v+
+ \frac{1-z}{1-p_0}p_0(K-\alpha).
+\]
+It is at least $b/2$. Rearranging, then averaging over the two
+sides, gives
+\begin{equation}\label{quota}
+ \E O_v\ge\frac b2+(e-t)
+ \min_{\xi\in\{2t-K,K\}}\frac{b/2-p_0(K-\xi)}{\xi+(1-2p_0)e}.
+\end{equation}
+Indeed the linear fractional function has its minimum at an
+endpoint of $[2t-K,K]$, which contains $\alpha$ and $\eta$.
+For $D$ below $p_0$ we may use the same reasoning with $p_0$
+replaced by zero.
+
+\section{Two rectangles and a separation argument}
+There are four classes of vertices $v\in X$ relative to $S,R$.
+For a mixed vertex meeting exactly one set, say $S$, the contacts
+in $B$ are disjoint from $R$, and their union with $R$ has relative
+size at most $K$ by the common neighbour in $S$. This gives
+\[
+ t_v\le j=\min(t,3K/2-t),\qquad C_v\le K/2 ,
+\]
+since $\eta\ge2t-K$. A mixed vertex meeting neither has $C_v=0$
+and $t_v\le o=t$. In the two regular cases we improve $o$.
+
+\begin{lemma}\label{rectangle}
+For cases 1 and 2, a mixed vertex meeting neither set satisfies
+\[
+ t_v\le o=\min\left(t,\frac{1-K+2K^2-2t}{2(1-2t)}\right).
+\]
+\end{lemma}
+\begin{proof}
+Measure areas in units of $y^2$. The nonedges of $A\times B$
+form a regular bipartite graph with relative degree $k\le K$.
+In particular $k\ge t\ge1/3$. Write $\alpha',\eta'$ for the
+two contacts of $v$, and $t'=t_v$. The two rectangles are
+disjoint in each coordinate. The unused rows and columns have
+relative masses $l=1-\alpha-\alpha'$ and $n=1-\eta-\eta'$.
+The nonedge mass on the used rows and used columns is at most
+$k(1-l-n)+ln$, by inclusion and exclusion. Thus
+\[
+ \alpha\eta+\alpha'\eta'\le k(1-l-n)+ln,\qquad
+ (1-k)(2t+2t')\le 1-k+\alpha\eta'+\alpha'\eta .
+\]
+The cross terms sum to at most $2tt'+2(k-t)(k-t')$, by centring
+each pair of contacts at its mean. This yields
+$2(1-2t)t'\le1-k+2k^2-2t$. The right side increases for
+$k\ge1/3$, and $t\le K<.5$ in these two cases.
+\end{proof}
+
+Choose a certified lower bound $O$ for $\E O_v$ from
+\eqref{outside} or \eqref{quota}. For $\lambda,\nu\ge0$ the mean
+of the expression
+\begin{equation}\label{gap}
+ L+dh-\min(C_v,h)+\lambda(O-O_v)+\nu(b-M_v)
+\end{equation}
+is nonpositive by \eqref{mixed} and \eqref{centre}. We give affine
+lower bounds on this expression for each class, allowing us to
+certify a contradiction simultaneously for all proportions.
+
+\section{Rational certificate}
+The script \texttt{verify\_empty\_rectangles.py} uses boxes in
+$(x,t,h)$. Start with the intervals from \eqref{domain}, increasing
+the lower endpoint of $x$ as prescribed in the theorem, and
+$0\le h\le\min(K,.5)$. Use minus and plus subscripts for endpoints.
+Set $b_-=.08/(x_+(1-x_+))$ and increase $t_-$ to at least $b_-$.
+Decrease $h_+$ to at most $t_+$. Discard empty boxes.
+Use $c_-=c(x_-)$ for $x_-\ge.25$ and $c_-=.32$ otherwise.
+The last right side of \eqref{domain} increases in $t$ and decreases
+in $b$, so use $t_+,b_-$ to bound it above.
+The function $d$ increases in both variables, giving $d_-=d(x_-,t_-)$.
+Discard boxes with $b_-/4>(1-d_-)h_+$.
+
+For \eqref{outside} take $c_-,t_+,e_-=x_-/(1-x_-)$.
+For \eqref{quota} require $e_-\ge K$ and a nonnegative lower
+bound on the numerator. Use $b_-,e_+$ in the fraction, enlarge
+its interval to $[2t_--K,K]$, and use $e_--t_+$ outside.
+Take the better available lower bound, denoted below by $O_-$.
+Set $j_+=\min(t_+,3K/2-t_-)$ and use $o_+=t_+$, improved
+in the regular cases by the second bound of Lemma~\ref{rectangle}
+evaluated at $t_-$. This bound decreases with $t$.
+
+Write $u=b_-/4+d_-h_-$, $v=b_-/4-(1-d_-)h_+$,
+$a_\pm=\min(h_\pm,K/2)$ and $w=b_-/4+d_-\max(h_-,a_+)-a_+$.
+The latter is the minimum of $b_-/4+d_-h-\min(h,K/2)$
+on the interval. Each triple in the following table denotes the
+constant, $\lambda$ and $\nu$ coefficients of a lower bound on
+\eqref{gap}. The first three rows concern mixed vertices.
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Sets met & $\lambda\ge1$ & $0\le\lambda\le1$\\
+\midrule
+Both & $(\max(v,u+K-2t_+),\,O_--K+t_-,\,b_--t_+)$
+ & $(v,\,O_--\min(K-t_-,t_+-h_-),\,b_--t_+)$\\
+Neither & $(u,O_--o_+,b_--o_+)$ & $(u,O_--o_+,b_--o_+)$\\
+One & $(u,O_--j_+,b_--j_+)$ & $(w,O_--j_++a_-,b_--j_+)$\\
+Nonmixed & $(u,O_--.5,b_-)$ & $(w,O_--.5+a_-,b_-)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row use $C_v+O_v\le t$, $O_v\le K-t$.
+When $\lambda\ge1$ the sum $\min(C_v,h)+\lambda O_v$ is
+at most $\lambda(K-t)+\min(h,2t-K)$. When $\lambda\le1$
+it is at most $h+\lambda\min(K-t,t-h)$, obtained by separating
+$C_v\ge h$ from $C_v<h$. For the last two rows use $C_v\le K/2$
+and $C_v+O_v\le j$ or $.5$. For example when $\lambda\le1$
+the one-set upper bound is $\lambda j+(1-\lambda)\min(h,K/2)$.
+
+For $D$ in a given interval, combine the first row with each
+other row in proportions $D,1-D$ at both endpoints. Strict
+positivity of all six combinations implies a positive mean
+by convexity. First try $[0,1]$ using \eqref{outside}. If necessary
+try $[0,9/20]$ and $[9/20,1]$ separately, using \eqref{quota}
+with the respective left endpoints. Both must pass.
+The verifier eliminates $\nu$ by comparing all lower bounds
+with all upper bounds and intersects the resulting intervals for
+$\lambda$ with $[0,1]$ or $[1,100]$. It reconstructs rational
+multipliers and checks every strict inequality directly. Unresolved
+boxes are bisected cyclically in $x,t,h$ with shared midpoints.
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+Case & Domain & Fill & Unsplit $D$ & Split $D$ & Total & Max.\ depth\\
+\midrule
+1&40&10&333&131&514&22\\
+2&15&12&425&0&452&20\\
+3&32&3&69&27&131&18\\
+4&8&16&313&5&342&16\\
+5&10&23&232&2&267&14\\
+6&8&39&277&1&325&12\\
+7&49&80&360&0&489&17\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fill column counts failures of the last bound of
+\eqref{domain}. The 2520 terminal boxes exclude $\beta\ge T_0$
+in all seven cases, proving Theorem~\ref{main}.
+
+\section{An irregular cut at the first threshold}
+Take $x=.33$, with 49 equal vertices per side of $Y$, indexed
+from 0. Describe the nonedges between the sides. Insert two full
+diagonal squares of order 18 on the first 36 indices. For
+$0\le i<36$, add the three positions
+$(i,36+((3i+j)\bmod 13))$ for $j=0,1,2$, and their transposes.
+Fill the last diagonal square of order 13 except for its first
+four diagonal entries. Each row and column has 21 nonedges,
+so the relative degree is $4/7$.
+
+On $X$ use three types of relative masses $.49,.49,.02$.
+Their neighbourhoods on each side are respectively the first
+18 indices, the next 18 indices and the first 17 indices.
+This is triangle-free and the cut degrees vary on both shores.
+The verifier checks that taking $A$ and the cheapest half of $X$,
+taking all of $X$ and a uniform fill from $A$, and completing
+any $X$-centred neighbourhood from $X$ all cost more than $1/50$.
+Taking all of $X$ and the cheapest mass $.17$ from $A$ costs
+$5247/400000$. This explains the use of information outside
+the selected neighbourhood.
+
+\newpage
+\section{A limit of the scalar tests and a third rectangle}
+The same inequalities alone cannot give the first row at density
+$14/25$. Take $x=3/10$, $K=11/25$, $\alpha=\eta=t=b=8/21$,
+$c=1/3$, $d=2/9$ and $h=2t-K=169/525$. Consider the following
+conditional data on $X$ with $D=21/40$ and $\epsilon=1/1000$.
+All entries represent mixed vertices with $M_v=t$.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Class & Fraction & $C_v$ & $O_v$\\
+\midrule
+Centre & $\epsilon$ & $t$ & $0$\\
+Both sets, other & $D-\epsilon$ & $h$ & $K-t$\\
+Neither & $1-D$ & $0$ & $t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The disjoint-rectangle bound is respected since the fraction
+in Lemma~\ref{rectangle} equals $1216/3125>t$.
+The mixed bound is tight and the left side of \eqref{centre}
+minus $dh$ is $18421/189000>2/21=L$. Even though $e<K$, the
+two actual contact sizes are below $e$. The outside mean
+$t-Dh-\epsilon(K-t)$ exceeds $c(1-t)$ and the bound from the
+second quota with $\xi=t$, even at $p_0=D$.
+The verifier checks these rational comparisons. Thus the scalar
+tests at one centre are consistent at this density.
+
+\begin{lemma}\label{third}
+Suppose the nonedges between $A,B$ have constant relative degree
+$k$. Three empty rectangles have relative side lengths
+$(a_i,b_i)$, $1\le i\le3$. Suppose the third is disjoint in each
+coordinate from the first two. Write $I,J$ for the respective
+relative intersection sizes of the first two row sets and column
+sets. With $l=1-\sum_i a_i+I$ and $n=1-\sum_i b_i+J$ we have
+\[
+ \sum_i a_ib_i-IJ\le k(1-l-n)+ln .
+\]
+If $k<1/2$ and $a_i,b_i\le k$, write $w_i=(a_i+b_i)/2$,
+$C=(I+J)/2$, and $z=1-\sum_i w_i+C$. Then
+\[
+ \boxed{\quad (k-C)^2+z^2\ge k(1-2k).\quad}
+\]
+\end{lemma}
+\begin{proof}
+The three rectangles require the indicated union area of nonedges
+on the used rows and columns. Apply the same inclusion and exclusion
+bound as in Lemma~\ref{rectangle}. Use
+$a_ib_i\ge 2kw_i-k^2$, $IJ\le C^2$ and $ln\le z^2$ with
+$l+n=2z$. Substituting $\sum_i w_i=1+C-z$ gives the claim.
+\end{proof}
+
+\begin{proof}[Exclusion of the displayed profile]
+Suppose a graph with regular $Y$ of relative density $14/25$
+realizes the data under $\beta\ge T_0$. All contacts have
+$a_v+b_v=2t$. Taking $A$ with the cheapest half of $X$ forces
+the lower-half mean of $a_v$ to be at least $b=t$, and likewise
+for $b_v$. Since the two full means sum to $2t$, both fractions
+are constant and equal to $t$.
+
+Any two such rectangles meeting in one coordinate meet in both,
+since the opposite union has size at most $K<2t$. Each intersection
+then has size at least $2t-K=h$. Choose the centre, one other
+vertex meeting both sets, and one meeting neither. The first two
+intersections have mean $h$, so $I=J=h$. The third rectangle can
+meet the second in at most $t-h=K-t<h$ in either coordinate
+because it avoids the first. Hence it avoids both.
+
+Lemma~\ref{third} now applies with $k=K$ and $l=n=1-3t+h$.
+Its first inequality fails because the required area exceeds the
+available area by $4756/275625$.
+\[
+ 3t^2-h^2=\frac{91439}{275625}
+ \quad>\quad K(1-2l)+l^2=\frac{86683}{275625}.
+\]
+Thus the obstruction belongs to the scalar tests. The argument
+excludes this profile and leaves the full density $14/25$ case open.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{dense}
+\emph{Sparse halves from dense bipartite blocks with mixed contacts},
+companion note, \texttt{dense\_mixed\_blocks.tex}, 2026.
+\bibitem{ng}
+J. N\'u\~nez Gallego-Albertos,
+\emph{Sparse halves in three-colourable triangle-free graphs},
+manuscript, 2026.
+\bibitem{reg}
+\emph{Sparse halves across a biregular cut with a regular bipartite side},
+companion note, \texttt{regular\_cut.tex}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,339 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=.86in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pos}[1]{(#1)_+}
+\title[Dominant blocks for sparse halves]{Dominant regular blocks in the sparse-half problem}
+\date{28 December 2026}
+\begin{document}
+\begin{abstract}
+Suppose an independent set of mass $x\le1/2$ in a triangle-free
+graph leaves disjoint balanced regular bipartite blocks of positive
+degree. If every half costs more than $1/50$, the unique block of
+largest degree occupies more than $2/3+d/2+2d^2$ of the complement,
+where $d=2/5-x$. For $x\le 1/3$ the necessary share exceeds $78\%$.
+The argument compares two empty rectangles in the same block and
+bounds the total cost in all remaining blocks by a convexity
+calculation. It uses no cut optimality assumption.
+\end{abstract}
+\maketitle
+
+\section{Result}
+Take a finite simple triangle-free graph with positive vertex masses
+$\mu$ summing to one. Integrals use these masses. Write $|A|$ for mass,
+$d_A(v)$ for the mass of neighbours in $A$, and $E(A)$ for the sum
+of products of endpoint masses over edges in $A$, counted once. Put
+\[
+ \beta=\min_{0\le g\le1,\ \int g=1/2}
+ \sum_{uv\in E(G)}\mu(u)\mu(v)g(u)g(v),\qquad T=1/50 .
+\]
+We can split vertices into independent twins, averaging their
+occupations back afterwards. For uniform masses, transferring
+occupation between two partial vertices gives a concave quadratic.
+Iterating endpoint choices and dropping the last fraction gives
+$\lfloor n/2\rfloor$ vertices with at most $n^2\beta$ edges.
+All terminating decimals are exact.
+
+Let $X$ be independent, $x=|X|\le .5$, and $Y$ its complement.
+Partition $Y$ into blocks with no edges between them. A block has
+two independent sides of equal mass $s>0$ and constant positive
+internal degree $q$, so its internal weight is $sq$. Put
+$M=(1-x)/2$ and $h=.5-x$. The share of a block in $Y$ is $s/M$.
+
+\begin{theorem}\label{main}
+If $\beta>T$, then $.1<x<.4$. Exactly one block has degree above
+$.04/x$. Writing $\ell,p$ for its side mass and degree, we have
+\[
+ \boxed{\quad c=\ell/M>\frac23+\frac d2+2d^2,\qquad d=.4-x.\quad}
+\]
+The following additional lower bounds are strict.
+\begin{center}
+\begin{tabular}{c|ccccc}
+\toprule
+Upper bound on $x$ & $.30$ & $1/3$ & $.35$ & $.37$ & $.38$\\
+Necessary share $c$ above & $5/6$ & $.78$ & $.75$ & $.70$ & $.68$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+In particular, the conjectured bound holds whenever every block has
+at most two thirds of $Y$. This improves the $25/48$ condition
+of \cite{dense} in the positive-degree setting. The argument below
+is self-contained. The full problem remains open here.
+
+\section{Choosing half of the independent set}
+Every independent set inside a block has mass at most $s$: summing
+degrees over that set counts each edge at most once. Thus each
+vertex of $X$ sees at most $s$ there. If $x\le .1$ or $x\ge .4$,
+take all of $X$ and scale the cheaper of the two sides of $Y$ to
+mass $h$. This costs at most $xh/2\le T$. Henceforth assume
+$\beta>T$, so $.1<x<.4$. Put
+\[
+ a=.04/x,\qquad P=M-2a,\qquad b=1-a/h .
+\]
+Here $b>0$ and $P<a$ since $xM<.12$. If all degrees are at most
+$a$, take one full side of $Y$ and fill $x/2$ from the opposite
+side at cost at most $ax/2=T$.
+
+For any block of side mass $s$ and degree $q$, call a vertex of $X$
+mixed if it meets both sides of this block. Let $g$ be the fraction
+of $X$ that is mixed, with the block understood. Each mixed vertex
+sees at most $s-q$ on each side. Indeed the product of the two
+neighbour sets is an empty rectangle by triangle freeness, and each
+neighbour must find degree $q$ outside the opposite factor.
+We claim
+\begin{equation}\label{single}
+ s-2g(s-q)<P,\qquad g\pos{2q-s}< b\max(s,h).
+\end{equation}
+At least $x(1-g)/2$ mass of nonmixed vertices avoids a common
+side. Take this amount, add $xg/2$ of mixed vertices, and include
+that side. From every other block take the cheaper side against
+the selected half of $X$. This costs at most
+$xg(s-q)/2+x(M-s)/4$, proving the first inequality.
+
+For the second, the average contact of a vertex of $X$ with the
+block is at most $s-g\pos{2q-s}$. Take all of $X$. Take mass
+$\min(h,s)$ uniformly from the cheaper side of this block, filling
+any remaining quota uniformly from the cheaper sides of the others.
+The cost is at most
+\[
+ \frac x2\left(h-\min(1,h/s)g\pos{2q-s}\right).
+\]
+It exceeds $T$, giving the second inequality.
+
+\begin{lemma}\label{unique}
+Every block with $q>a$ has $s>M/2$.
+\end{lemma}
+\begin{proof}
+Suppose $a<q\le s\le s_0=M/2$. Since $P<a$, \eqref{single}
+excludes $s=q$ and
+\[
+ g>\frac12+\frac{q-P}{2(s-q)}
+ \ge\frac{s_0-P}{2(s_0-a)}=\frac{2a-s_0}{2(s_0-a)}.
+\]
+As $2a>s_0$, this implies
+\[
+ (2a-s_0)^2<2(s_0-a)b\max(s_0,h).
+\]
+The verifier rules this out on $[.1,.4]$. On each interval use
+the lower endpoint for upper bounds on $s_0,h$, and the upper
+endpoint for a lower bound on $a$. Maximise $x(.5-x)$ at the
+point nearest $.25$ for an upper bound on $b$. One interval is
+excluded by $s_0\le a$ and nineteen by the displayed inequality,
+always checking positivity before squaring.
+\end{proof}
+
+Call the unique block with $p>a$ the dominant block $C$. In fact
+$\ell>h$. Otherwise the other blocks have total side mass at
+least $x/2=M-h$ and degrees at most $a$. Start with one full
+side of $Y$ and fill from their opposite sides. This would cost
+at most $T$. From now on let $f$ denote the mixed fraction in $C$.
+Set $k=\ell-p$ and $e=\pos{2p-\ell}$. By \eqref{single},
+\begin{equation}\label{head}
+ k>0,\quad 2p<\ell+P,\quad
+ f>\frac12+\frac{p-P}{2k}>\frac12,\qquad fe<b\ell .
+\end{equation}
+In particular $p<.3$ since $\ell\le M<.45$ and $P\le .1$.
+
+\section{The cost of the remaining blocks}
+Put $r=M-\ell$, $D=e(2f-1)$, $z=P-D$ and $B=b\max(r,h)$.
+Any selection of $x/2$ from $X$ contains at least $x(f-1/2)$ of
+mixed vertices in $C$. Its average contact there is therefore at
+most $\ell-D$. Repeating the first choice in \eqref{single} for
+any other block gives
+\begin{equation}\label{tailtest}
+ s-2g(s-q)<z,\qquad g\pos{2q-s}< B.
+\end{equation}
+Write $J=E(Y\setminus C)$. Removing $h$ uniformly from one side
+of $C$ leaves a half, so
+\begin{equation}\label{bill}
+ T<p(\ell-h)+J.
+\end{equation}
+
+\begin{lemma}\label{tail}
+For any $R\ge r$, $Z\ge z$, $B'\ge B$, one has $J\le R^2$.
+If $R>Z$, a sharper upper bound is the maximum of
+\[
+ \frac{R^2}{2}\left(1+\frac{B'}{R-Z+B'}\right)
+ \quad\text{and, only if }2Z\ge R,\quad Z^2+(R-Z)^2.
+\]
+\end{lemma}
+\begin{proof}
+The trivial bound sums $s q\le s^2$. If all remaining side masses
+are at most $R/2$, their squares sum to at most $R^2/2$. Otherwise
+fix the unique $s>R/2$. All the others together contribute at most
+$(R-s)^2$. For $s>Z$, \eqref{tailtest} gives
+\[
+ q\le \frac{s}{2}\left(1+\frac{B'}{s-Z+B'}\right).
+\]
+Indeed this is immediate for $2q\le s$. Otherwise
+$(s-Z)(2q-s)<2B'(s-q)$ by eliminating $g$.
+For $s\le Z$ use $q\le s$. On each of the resulting intervals
+the upper bound on $sq+(R-s)^2$ is convex: the second derivative
+of $s^2/(s-Z+B')$ is $2(B'-Z)^2/(s-Z+B')^3$.
+The bounds agree at $Z$ if present. Testing $R/2$, $R$ and the
+possible intermediate endpoint $Z$ proves the claim.
+\end{proof}
+
+\section{Two empty rectangles in the dominant block}
+When $e>0$, the bipartite complement inside $C$ is $k$-regular,
+and $\ell=2k+e$. For a mixed vertex $v$, let $A_v,B_v$ be its
+neighbours on the two sides. Their product is complete in this
+complement. Write
+\[
+ t_v=2k-|A_v|-|B_v|,\qquad
+ G=\pos{\sqrt{ke}-e}.
+\]
+Notice $0\le G\le k/4$ by completing a square in $\sqrt e$.
+
+\begin{lemma}\label{rect}
+If the rectangles of two mixed vertices $v,w$ fail to intersect
+in both coordinates, then $t_v+t_w\ge2G$.
+\end{lemma}
+\begin{proof}
+If the rectangles overlap on just one side, the union on the
+opposite side has mass at most $k$, by considering a common
+neighbour. The factors there are disjoint, so the total deficit
+is at least $k$. Now suppose both pairs of factors are disjoint.
+Write $u=\ell-|A_v|-|A_w|$, $v'=\ell-|B_v|-|B_w|$ for the
+two residual masses. In the bipartite complement, weight $ku$
+leaves the first residual set. The part going to $B_v,B_w$ is
+at most
+\[
+ \sum_{i\in\{v,w\}} |B_i|(k-|A_i|)
+ \le k(2k-|A_v|-|A_w|)=k(u-e).
+\]
+Thus $uv'\ge ke$. Since $u+v'=2e+t_v+t_w$, the arithmetic-geometric
+mean inequality gives the result.
+\end{proof}
+
+\begin{lemma}\label{outside}
+With $G=0$ also when $e=0$, the following strict inequality is
+necessary:
+\[
+ G\pos{f\big(h-2\pos{h-p}\big)-bh}
+ <(b\ell-fe)\max(k,h).
+ \tag{*}
+\]
+\end{lemma}
+\begin{proof}
+The right side is positive by \eqref{head}, so take $G>0$. Let
+$E$ be the mean of $t_v$ over the mixed vertices. Their average
+contact with $C$ is $\ell-e-E$. Taking all of $X$ and a uniform
+amount $h$ of the cheaper side of $C$ gives
+\begin{equation}\label{mean}
+ f(e+E)<b\ell .
+\end{equation}
+
+Fix a rectangle of smallest deficit $t_0$, with factors $A_0,B_0$.
+On each side of $C$ choose mass $h$ as far outside that factor
+as possible. Since the outside mass is at least $\ell-k=p$,
+the two choices use at most $2\pos{h-p}$ within the factors.
+If $m$ denotes the mean total contact of mixed vertices with
+these two choices, the two halves formed by adjoining each choice
+to $X$ give
+\[
+ x\big((1-f)h+fm\big)>2T,\qquad fm>fh-bh .
+\]
+We show that
+\[
+ E\max(k,h)\ \ge\ G\pos{h-2\pos{h-p}-bh/f}.
+\]
+This is clear if $E\ge G$. Otherwise $t_0\le E<G$. Let $w$ be
+the conditional fraction of mixed vertices failing to intersect
+the fixed rectangle in both coordinates. Lemma~\ref{rect} gives
+\[
+ E\ge t_0+2w(G-t_0),
+\]
+so $w<1/2$ and $E\ge2Gw$. For every other mixed vertex, the
+two unions with the fixed factors have mass at most $k$ each,
+by using a common neighbour on the opposite side. Hence its
+total contact outside the factors is at most $t_0$. For the
+exceptional fraction $w$, even the full contact is at most
+$2k-2G+t_0$. We obtain
+\[
+ m-2\pos{h-p}\le t_0+2w(k-G)
+ \le E+(E/G)(k-G)=Ek/G .
+\]
+Combining these bounds with \eqref{mean} proves $(*)$.
+\end{proof}
+
+\section{The endpoint and the exact cover}
+\subsection*{The endpoint}
+Suppose $0<d\le10^{-5}$ and $c\le2/3+d/2+2d^2$. Then
+\[
+ \ell\le .2+\tfrac{29}{60}d+.85d^2+d^3<.201,
+ \qquad 2p>.08/x\ge .2+.5d.
+\]
+Consequently $e\ge d/61$. Since $b=(.3d-d^2)/(.04+.3d-d^2)
+\le7.5d$ and $f>1/2$, \eqref{head} gives $e<3.1d$.
+Thus $.099<k=p-e\le\ell/2$, and
+$\sqrt{ke}\ge\sqrt{.099d/61}>12d$, so $G>8d$.
+Now $h=.1+d$, $p>.1$, and therefore
+$f(h-2\pos{h-p})-bh>.049$ and $\max(k,h)<.11$.
+Inequality $(*)$ would give
+$8d\cdot .049<7.5d\cdot .201\cdot .11$, a contradiction.
+
+\subsection*{Closed boxes}
+The companion \texttt{verify\_dominant\_block.py} uses
+$(x,c,p)\in[.1,x_0]\times[.5,c_0]\times[.1,.3]$.
+The first row below tests the claimed quadratic bound and the
+other rows give the additional constant bounds. Rational breakpoints
+are rounded outwards. Counts include all leaves.
+\begin{center}
+\begin{tabular}{ccrrrrrrr}
+\toprule
+$x_0$ & $c_0$ & 1 & 2 & 3 & 4 & 5 & 6 & Total\\
+\midrule
+.399990 & 1       & 84&34&125&3993&2179&1249&7664\\
+.300000 & .833334 & 18&39&1&142&0&0&200\\
+.333334 & .780000 & 38&28&50&390&5&0&511\\
+.350000 & .750000 & 52&23&65&565&6&0&711\\
+.370000 & .700000 & 69&16&80&558&1&0&724\\
+.380000 & .680000 & 85&17&97&504&3&0&706\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use subscripts $-,+$ for lower and upper bounds. Obtain enclosures
+of $\ell=Mc$, $r=M(1-c)$ and $h$ by interval arithmetic.
+The function $P=M-.08/x$ increases up to $.4$, so $P_+=P(x_+)$
+with outward rounding. Bound $b$ above as in Lemma~\ref{unique}.
+The tests, listed in evaluation order, are as follows.
+\begin{enumerate}
+\item[6.] In the first row discard boxes with
+$c_->2/3+d_+/2+2d_+^2$, where $d_+=.4-x_-$.
+\item[1.] Exclude $\ell_+\le h_-$, $x_+p_+\le .04$ or $p_-\ge\ell_+$.
+\item[2.] Exclude $2p_-\ge\ell_++P_+$ or $f_-\ge1$, where
+$f_-=\tfrac12+\pos{p_--P_+}/(2(\ell_+-p_-))$.
+\item[3.] Set $e_-=\pos{2p_--\ell_+}$. Exclude $f_-e_-\ge b_+\ell_+$.
+\item[5.] Apply $(*)$ with
+\[
+ G_-=\pos{\sqrt{\pos{\ell_--p_+}e_-}-\pos{2p_+-\ell_-}},
+ \qquad k_+=\ell_+-p_-.
+\]
+Bound the positive part on the left from below by
+$\pos{f_-(h_--2\pos{h_+-p_-})-b_+h_+}$. When the inner coefficient
+of $f_-$ is negative this bound is simply zero.
+\item[4.] Apply Lemma~\ref{tail} with $R=r_+$,
+$Z=P_+-e_-(2f_--1)$ and $B'=b_+\max(R,h_+)$.
+Exclude the box if the resulting bound plus
+$p_+(\ell_+-h_-)$ is at most $T$, by \eqref{bill}.
+\end{enumerate}
+The scale for masses is $10^{10}$, and products use the square
+of this scale. All quotients round outwards and the lower square
+root uses integer floor. Undecided boxes are split cyclically with
+shared boundaries. Hitting the depth limit is a failure. The
+$10516$ leaves and the endpoint argument prove Theorem~\ref{main}.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{dense}
+\emph{Sparse halves from dense bipartite blocks with mixed contacts},
+companion project note, \texttt{dense\_mixed\_blocks.tex}, 2026.
+\end{thebibliography}
+\end{document}

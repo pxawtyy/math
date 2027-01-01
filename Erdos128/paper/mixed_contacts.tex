@@ -1,0 +1,411 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=.84in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\pos}[1]{(#1)_+}
+\title[Mixed contacts in sparse halves]{Sparse halves with mixed contacts in bipartite components}
+\date{28 December 2026}
+\begin{document}
+\begin{abstract}
+Consider a maximum cut of a triangle-free graph with independent
+smaller shore and bipartite larger shore. Rank the components of the
+larger shore by internal edge weight divided by a covering mass.
+For the $1/50$ bound, only the first two components with price above
+$1/10$ need a restriction on contacts with the smaller shore.
+In particular, components of maximum internal degree at most $1/10$
+permit arbitrary contacts. The proof uses two complementary choices
+of a half and an integer covering calculation. A graph of order
+$4000$ separates this criterion from the earlier deletion budget.
+\end{abstract}
+\maketitle
+
+\section{Which components matter?}
+Let $H$ be a finite simple triangle-free graph with positive vertex
+masses of sum one. Use weighted sums for integrals and write $|A|$ for
+mass, $d_A(z)$ for the mass of neighbours in $A$, and $E(A)$ for
+internal edge weight, counting each edge once. With $\mu$ the mass
+function, define
+\[
+ \beta(H)=\min_{0\le f\le 1,\ \int f=1/2}
+ \sum_{st\in E(H)}\mu(s)\mu(t)f(s)f(t).
+\]
+Splitting into independent twins preserves the minimum by averaging
+occupations. Transferring occupied mass between two partial vertices
+gives a concave quadratic, so an endpoint is at least as good.
+Iteration leaves at most one partial vertex. For uniform masses,
+dropping any last fraction proves the usual floor-half implication.
+
+Fix a cut $X,Y$ with $X$ independent and $H[Y]$ bipartite. Write
+$x=|X|\le 1/2$, $y=1-x$, $h=1/2-x$. The components $C_i$ of $H[Y]$
+are called \emph{mixed} if some $z\in X$ sees vertices of both
+colours in $C_i$. Other components are called \emph{separated}.
+Equivalently, mixed contacts give an odd path inside $C_i$ between
+two neighbours of the same $z$. Put $j_i=E(C_i)$. Let $l_i$ be
+the larger colour mass and let $m_i$ be the average of $d_{C_i}$
+on the half of $X$ with highest degree into $C_i$, splitting ties by mass.
+\[
+ m_i=\max_{X_0\subseteq X,\ |X_0|=x/2}\frac2x\int_{X_0}d_{C_i},
+ \quad v_i=\max(l_i,m_i),\quad u_i=|C_i|-v_i,\quad
+ p_i=j_i/u_i .
+\]
+Use zero for undefined ratios. For $v_i=l_i$, take $V_i$ to be
+a larger colour class, always possible in a separated component.
+If $v_i>l_i$, take mass $v_i$ from a largest neighbourhood in $C_i$
+of a vertex of $X$. This is possible since a maximum dominates the
+average, and the chosen set is independent by triangle freeness.
+Set $U_i=C_i\setminus V_i$. Thus only sorting degrees is needed.
+Rank by decreasing $p_i$, with ties chosen favourably. Pad by empty
+components. Crucially, $U_i$ may contain edges in a mixed component.
+Always $u_i\le v_i$, $p_i\le v_i$ and
+\begin{equation}\label{capacity}
+ \int_{X_0} d_{C_i}\le xv_i/2\quad(|X_0|=x/2,\ X_0\subseteq X),
+ \qquad \int_X d_{C_i}\le xv_i .
+\end{equation}
+Indeed the second integral bound follows by adding complementary
+halves. Internal degrees are at most $l_i$. Summing them over the
+cover $U_i$ gives $j_i\le u_i l_i\le u_iv_i$.
+
+\begin{theorem}\label{main}
+Suppose the cut is maximum. For $i=1,2$ impose only the implication
+\[
+                 p_i>1/10\ \Longrightarrow\ C_i\text{ is separated}.
+\]
+Then
+\[
+ \beta(H)\le
+ \begin{cases}
+ .02-\eta,\qquad \eta=\min\{.001,(.4-x)/64\},& x\le .4,\\
+ xh/2,& .4\le x\le .5.
+ \end{cases}
+\]
+There is no condition on the contacts in components of rank three
+or higher. All terminating decimals are exact.
+\end{theorem}
+
+\begin{corollary}\label{degree}
+For a maximum cut as above it suffices that every mixed component
+have maximum internal degree at most $.1$, in units of total mass.
+For an unweighted graph the threshold is $n/10$.
+\end{corollary}
+\begin{proof}
+The sum of internal degrees on $U_i$ bounds $j_i$ from above, so
+$p_i$ is at most the maximum internal degree.
+\end{proof}
+
+Here is a version for cuts of smaller weight. Let $g$ be the difference
+between the maximum crossing weight and the crossing weight of $X,Y$.
+For $I=\{i\in\{1,2\}:p_i>.1\}$ put
+\[
+ \delta_i=\pos{j_i-\int_{U_i}d_X},\qquad
+ K=g+\sum_{i\in I}(v_i/u_i-1)\delta_i.
+\]
+For $x\le .4$ the proof requires only $K\le\eta$. In fact
+$\sum_{i\in I}\delta_i\le g$ by moving the $U_i$ with positive
+deficit together into $X$, since members of $I$ are separated.
+Thus $K=0$ for a maximum cut. If $H$ is obtained from $G$ by
+deleting edges of weight $D$, then $\beta(G)\le\beta(H)+D$.
+Deleting edges internal to the original shores cannot increase $g$.
+In particular, one can delete edges inside $X$ and inside $Y$
+of total weight at most $\eta$ from a maximum cut and apply the
+criterion to the resulting graph to obtain $\beta(G)\le .02$.
+
+\section{What survives mixed contacts}
+We use the independent set bound of Razborov \cite[Theorem 3.6]{raz}
+in the form $\beta\le s(.5-s)/2$ for an independent set of mass
+$s\in[.4,.5]$. Larger sets give zero. The weighted version follows by
+approximating masses by rationals, taking uniform blow-ups of even
+order and extracting a convergent subsequence of minimising occupations.
+The independence number is continuous in the masses and the cited
+bound applies down to $3/8$. This proves the claim for $x\ge .4$.
+
+Assume $x<.4$, $K\le\eta$ and $\beta(H)>T=.02-\eta$.
+Write $d=.4-x$, $j=\sum_i j_i$, $M=\sum_i v_i$, $r=y-M$ and
+$w=.5-M=r-h$. The union of the $V_i$ is independent. Hence
+\[
+ .3+d/2\le M<.4+7\eta\le .407,\qquad r>.2.
+\]
+Indeed the independence bound at $.4+7\eta$ gives at most
+$.02-1.05\eta$, and $d\ge64\eta$.
+
+Take all $V_i$ and fill $w$ from $U_i$ in increasing order of price,
+using a uniform fraction of the last class. A fraction $s$ of $U_i$
+costs at most $s j_i$, since edges within $U_i$ cost a fraction
+$s^2\le s$. Thus, for the last price $t$ used,
+\begin{equation}\label{bill}
+ \sum_i u_i\min(t,p_i)-ht>T,\qquad j>T+ht,\qquad wt>T.
+\end{equation}
+Exactly $h$ mass is omitted, all at capped price $t$.
+Since $w\le .2-d/2$ and $Mw\le .06-.05d<3T$ we obtain
+$t>.1$ and $3t>M$. As $\sum_i p_i\le M$, at most two prices are
+at least $t$. Put $a=p_2\le t$, $b=p_3\le a$ and
+$J=.02-2\eta+ht$. We have $j-K>J$ and $1\in I$.
+
+Let $c_i=\int_X d_{C_i}$. For each $i\in I$,
+\begin{equation}\label{switch}
+ 2(j-g)\le \sum_{k\ne i}c_k,\qquad
+ c_i\le xv_i-p_i(v_i-u_i)+(v_i/u_i-1)\delta_i .
+\end{equation}
+For the first assertion, orient the true bipartitions of all components
+independently and uniformly across a new cut. Place each $z\in X$
+opposite its contacts in $C_i$, using a fixed side if there are none.
+The gain in $Y$ is $j$, all contacts in $C_i$ are retained, and
+exactly half the remaining crossing weight is lost in expectation.
+The expected gain cannot exceed $g$. For the second assertion, at
+least $(j_i-\delta_i)/u_i$ mass of $X$ sees $U_i$, contributing at
+most $u_i$ each instead of $v_i$. This proves \eqref{switch}.
+All other components satisfy $c_k\le xv_k$ by \eqref{capacity}.
+Consequently
+\begin{equation}\label{first}
+ 2J<x(M-v_1),\qquad \Delta=x(M-t)-2J>0.
+\end{equation}
+
+Here are useful ranges. We have $xM-.04+4\eta>yt$. If $x\le .30$,
+then $.019\cdot .7\le .019y<(.5-M)(.30M-.036)
+\le (.15-.036)^2/1.2<.019\cdot .7$. If $2t\ge M$, the positive
+quantity $(1.5x-.5)M$ exceeds $.04-4\eta$, whereas
+$(.1-1.5d)(.4+7\eta)\le .04+.7\eta-.6d\le .04-4\eta$.
+If $t\ge .2$, then
+$.08+2.8\eta-.2d\ge x(M-.2)>2J\ge .08-4\eta+.4d$,
+again impossible. Therefore $x>.30$, $2t<M$ and $t<.2$.
+
+\section{The second price must exceed one tenth}
+\begin{lemma}\label{price}
+Under the contradiction hypotheses above, $a>.1$.
+\end{lemma}
+\begin{proof}
+Suppose $a\le .1$. Bounding every price after the first by $.1$
+in \eqref{bill} gives
+\begin{equation}\label{small}
+ (t-.1)(r-u_1)<wt-T,\qquad
+ (t-.1)(u_1-h)>.1(M-.3)-\eta>0.
+\end{equation}
+The two inequalities are equivalent. Since $dt\ge 2\eta$,
+$J\ge .02+.1t$. By \eqref{first},
+\[
+ M> .1+1.5t,\qquad r-u_1\ge .7-2M+.5t+d .
+\]
+If $t\ge .15$, then $M>.25+.5t$. The lower bound on the first
+left side of \eqref{small} minus its right side is
+\[
+ (t-.1)(.7-2M+.5t+d)-(wt-T)
+   =(.2-t)(M-.25-.5t)+d(t-.1)-\eta\ge0,
+\]
+which is impossible. Thus $t<.15$, so
+\begin{equation}\label{largeu}
+ u_1>h+2(M-.3)-20\eta .
+\end{equation}
+
+Pick $X_0\subset X$ of mass $x/2$ avoiding one whole side of the
+first component. Such a choice exists by separation. Take mass
+$u_1$ of this avoided side. For the rest of $Y$ choose a bipartition
+$A_1,A_2$ using the true colour classes, even in mixed components.
+Write
+\[
+ L=y/2-u_1,\quad f_i=L-|A_i|,\quad
+ \lambda=M-y/2,\quad \sigma=v_1-u_1,\quad k=x/4.
+\]
+Here $L>0$ since otherwise we already have an independent half.
+The two deficits sum to $\sigma\ge0$. On every remaining component
+each colour has mass at least $u_i$, so $f_i\le\lambda$.
+In particular $\lambda\le .107<x/2$. Also $kL\le T$, since
+$u_1>h$ gives $L<x/2$ and $x^2/8\le .02-\eta$.
+
+Let $c'_i$ denote the crossing weight between $X_0$ and $A_i$.
+If $f_i\ge0$, use all of $A_i$ and add $f_i$ from $X\setminus X_0$.
+The extra vertices see at most $u_1+|A_i|\le y/2$ each in this
+half. Thus $c'_i>T-(y/2)f_i$. If $f_i<0$, use fraction
+$L/|A_i|$ of $A_i$, giving $c'_i>T-(T/L)f_i\ge T-kf_i$.
+Since $\sum_i(v_i-u_i)=2\lambda$, we have $\sigma\le2\lambda$.
+If both deficits are nonnegative, the sum of the two lower bounds
+is $2T-(y/2)\sigma$. Otherwise the positive deficit is at most
+$\lambda$ and the sum is at least $2T-k\sigma-(y/2-k)\lambda$.
+Using \eqref{capacity} gives
+\[
+ \frac x2(M-u_1)\ge c'_1+c'_2+\frac x2\sigma>2T-2h\lambda .
+\]
+Indeed in the first case the net loss is $h\sigma\le2h\lambda$,
+and in the second case it is at most $(y/2-k)\lambda\le2h\lambda$.
+
+By \eqref{first}, $u_1<M-.1-.5t$. Combining with
+\eqref{largeu} yields $M<.4-.5t-d+20\eta<.35$, so $\lambda<.05$.
+Substitute \eqref{largeu} once more to obtain
+\[
+ \begin{aligned}
+ 2T&<\frac x2(.2-1.5d+20\eta)+(2h-x/2)\lambda\\
+   &=.04-.1d-.75xd+10x\eta+2.5d\lambda\\
+   &\le .04-.1d-.225d+4\eta+.125d\le .04-2\eta=2T .
+ \end{aligned}
+\]
+This contradiction proves the lemma.
+\end{proof}
+
+\section{Only two orientations need to be controlled}
+By Lemma~\ref{price}, $I=\{1,2\}$. Apply \eqref{switch} first with
+$i=1$, then with $i=2$. Bound $c_k$ for $k>2$ by \eqref{capacity}
+and use the second part of \eqref{switch} for $k=1,2$. Keeping
+the first inequality and also summing both gives
+\begin{align}
+ 2J&<x(M-v_1)-a(v_2-u_2),\label{s1}\\
+ 4J&<x(2M-v_1-v_2)-p_1(v_1-u_1)-a(v_2-u_2).\label{s2}
+\end{align}
+All error terms are absorbed since $j-K>J$.
+There is no subtraction involving the third component in \eqref{s2}.
+
+We recall the two-component lemma of \cite[Lemma 3]{switch}.
+If both sides of the first component are truncated to mass $U$,
+and both sides of the second to mass $V$, put $P'=U+V$ and
+$Z=.5-P'$. When $x/4\le Z\le 3x/4$, a half costs at most
+$P'(Z-x/4)/2$. Only the two chosen components and $X$ are used.
+Formally one may first remove all edges meeting the other components
+to apply that lemma, since the half constructed there uses none of
+their vertices.
+
+Put $D=.5-x/4$, $P_0=(D+\sqrt{D^2-8T})/2$ and $P=\min(r,P_0)$.
+At $.2$ the polynomial $s(D-s)$ is at least $2T$ and at $.3$
+it is smaller. Thus $.2\le P_0\le .3$ and
+$xP_0=2P_0-4P_0^2-8T\ge .24-8T\ge4T$.
+If $u_1+u_2\ge P_0$, take $P'=P_0$. Then
+$Z-x/4=2T/P_0\le x/2$, giving a half of cost at most $T$.
+Hence $u_1+u_2\le P$.
+
+Let $W=P-u_1\ge u_2$ and $R=r-P\ge0$. Necessary conditions are
+\begin{align}
+ W&\ge \max\{0,P-M+2J/x,P-M+a+b,a-\Delta/a\},\label{W}\\
+ 0&\le b\le\min(a,M-t-a),\qquad
+ 4J+a\pos{t+a-P}<x(2M-t-a),\label{b}\\
+ W(t-a)+R(t-b)&<wt-T.\label{gap}
+\end{align}
+Indeed $u_1\le v_1\le M-a-b$, $v_1<M-2J/x$ and
+$a(v_2-u_2)<\Delta$ by \eqref{s1}. The loss in \eqref{s2} is
+at least $a\pos{t+a-P}$. The left sum before subtracting $ht$ in
+\eqref{bill} is bounded by $tu_1+aW+bR$, proving \eqref{gap}.
+Moreover
+\[
+ \min(W,R)<1/15 .
+\]
+Otherwise the left side of \eqref{gap} is at least $(3t-M)/15$,
+which exceeds $wt-T$ by
+$(M-.3)(t-1/15)-\eta\ge d/60-\eta>0$.
+
+\section{Exact verification}
+The companion \texttt{verify\_mixed\_contacts.py} excludes the
+closed box
+\[
+ (x,M,t,a)\in[.30,.40]\times[.30,.407]\times[.10,.20]\times[.10,.20]
+\]
+by cyclic subdivision with common boundaries. Here are the tests,
+in their evaluation order.
+\begin{center}
+\begin{tabular}{crl}
+\toprule
+Code&Leaves&Reason\\ \midrule
+1&14608&$2M<1-x$ or $2t>M$\\
+2&37355&$a>t$, $wt\le T$ or $3t\le M$\\
+3&10171&$\Delta\le0$\\
+4&3759&$\min(W,R)\ge1/15$ or $b$ has negative upper bound\\
+5&48250&The strict cost inequality in \eqref{b} fails\\
+6&444344&The bound in \eqref{gap} fails\\ \midrule
+Total&558487&\\ \bottomrule
+\end{tabular}
+\end{center}
+Code 4 checks the minimum before code 5 and the bound on $b$ after it.
+
+Write subscripts $-,+$ for lower and upper bounds. Use
+$T_-=.02-\eta(x_-)$, $J_-=T_--\eta(x_-)+(.5-x_+)t_-$,
+and $\Delta_+=x_+(M_+-t_-)-2J_-$. The larger root $P_0$ decreases
+with $x$, so we obtain bounds for $P$ by monotone substitution and
+$R_-=\max(0,r_--P_0(x_-))$. In \eqref{W} omit the entry
+$P-M+a+b$ for the initial lower
+bound on $W$. Use the other entries with $P_-,M_+,J_-,x_+,a_-,\Delta_+$,
+since $a-\Delta/a$ increases with $a$ for positive $\Delta$.
+Use $b_+=\min(a_+,M_+-t_--a_-)$, further capped at
+$1/15+M_+-a_--P_-$ if $R_-\ge 1/15$, by \eqref{W}.
+For code 5 use $a_-\pos{t_-+a_--P_+}$ as a lower bound on the loss.
+Finally put $D_1=\pos{t_--a_+}$ and $D_2=\pos{t_--b_+}$.
+Since the two deficits sum to at least $3t-M$, a lower bound on
+the left of \eqref{gap} is
+\[
+ W_-D_1+R_-D_2+\min(W_-,R_-)\pos{3t_--M_+-D_1-D_2}.
+\]
+Compare it with $(.5-M_-)t_+-T_-$.
+
+Use $S=100Q$, $Q=100\cdot2^{26}$, to scale masses by $S$ and
+costs by $S^2$. At integer $s=Sx$, the scaled tolerance is exactly
+$\min(10Q^2,25Q(40Q-s)/16)$. For $V=2S-s$ and
+$n=\lfloor\sqrt{V^2-128S^2T}\rfloor$ the two consecutive integers
+starting at $\lfloor(V+n)/8\rfloor$ enclose $SP_0$.
+All divisions round outwards. An unresolved box raises an exception.
+The finite cover proves the desired contradiction and completes
+Theorem~\ref{main}. \hfill$\square$
+
+\section{A strict separation from the deletion criterion}
+Take $4000$ vertices grouped into thirteen independent classes.
+Each indicated link is complete, with no other links. The four
+classes of $X$ are the words $00,01,10,11$, each of size $399$.
+The classes of $Y$ are two pairs $(Y_{i,0},Y_{i,1})$ for $i=1,2$,
+each class of size $514$, a path $A,B,C,D$ of four classes of
+size $16$, and a hub $L$ of size $284$. Join the partners of
+each pair and consecutive classes on the path. Every word $s$ sees
+$L$, each $Y_{i,s_i}$, and the following path classes:
+\[
+ \begin{array}{c|cccc}
+ s&00&01&10&11\\\hline
+ \text{path contacts}&A,D&A,C&B,D&A,D
+ \end{array}
+\]
+These contacts are independent, proving triangle freeness.
+The cut $X,Y$ is maximum and unique up to interchange. The verifier
+checks all $2^{13}$ assignments of whole classes. Only the stated cut
+and its reverse attain the minimum internal edge count
+$2\cdot514^2+3\cdot16^2=529160$. A cut splitting a class gives the
+expected internal count under independent rounding of the class
+fractions. The support then contains assignments differing on just one
+class, precluding equality. The independence number is $1596$.
+
+Here $x=.399$ and the saving $\eta$ is $250$ edges in units of
+$1/4000^2$. The first two prices are $514/4000$ and the mixed path
+has price $24/4000$, since both colour classes and every word's
+neighbourhood on the path have mass $32/4000$. Thus the theorem
+applies without deleting any edges.
+
+For comparison, the criterion of \cite[Theorem 1]{switch} charges
+all edges of $Y$ outside partner links and at least the cheaper
+contact at each mixed pair. To use it at this cut one needs total
+charge at most $250$ edges. After the charged deletions the two
+ends of any remaining three-edge path in $Y$ cannot share a neighbour
+in $X$. Choose a random representative independently from each of
+$00,A,B,C,D$. At least one edge of their five-cycle must be deleted.
+Every link has at least $256$ edges, so the union bound forces at
+least $256$ deletions, even allowing twin splits. This rules out
+every such paired partition at the maximum cut.
+
+The threshold is $320000$ edges. Inside $Y$ alone the minimum is
+$529160-404\cdot514=321504$: removing $404$ vertices can erase at
+most that many times the maximum degree, attained within one ordinary
+class. The unrestricted minimum is $284714$, attained with amounts
+\[
+ (142,0,399,399\,;\ 514,0,0,514\,;\ 0,16,16,0\,;\ 0)
+\]
+in word, pair, path and hub order. The verifier enumerates all
+occupations with at most one partial class by concave transfer.
+
+The remaining case for these cuts requires mixed contacts in at
+least one of the two highest ranked components, at price strictly
+above $.1$. The argument does not cover general triangle-free graphs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{raz}
+A. Razborov, \emph{More about sparse halves in triangle-free graphs},
+\href{https://arxiv.org/abs/2104.09406}{arXiv:2104.09406}, 2021.
+\bibitem{switch}
+\emph{Collective switching and sparse halves for unequal bipartite
+components}, companion project note, \texttt{collective\_switching.tex},
+2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,458 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=.89in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\D}{\mathcal D}
+\title[Three rectangles and sparse halves]{Three empty rectangles and sparse halves\\
+at relative density $14/25$}
+\date{29 December 2026}
+\begin{document}
+\begin{abstract}
+Suppose a finite triangle-free graph admits an independent set
+whose complement is regular bipartite of relative density at least
+$14/25$. We prove that some half has cost strictly below $.01998$,
+with arbitrary cut degrees and probability weights. A second bound
+of $.01999$ allows an internal degree defect. The proof uses a
+second centre disjoint from the first, a quadratic inequality for
+three empty rectangles, and a rational subdivision in three variables.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Give a finite simple triangle-free graph $G$ positive vertex masses
+$\mu$ of sum one. Write $|S|$ for mass and $d_S(v)$ for the mass of
+neighbours in $S$. Define
+\[
+ \beta=\min_{0\le f\le1,\ \int f\,d\mu=1/2}
+ \sum_{uv\in E(G)}\mu(u)\mu(v) f(u)f(v).
+\]
+Edges are counted once. Splitting a vertex into independent twins
+preserves $\beta$ by averaging occupations. At uniform weights one
+can transfer occupation between two partial vertices to an endpoint,
+by concavity along the transfer. Iteration and dropping the last
+fraction give $\lfloor n/2\rfloor$ vertices with at most $n^2\beta$
+edges. All decimals are exact.
+
+Let $V(G)=X\sqcup A\sqcup B$ be a partition into independent sets,
+$x=|X|$ and $y=|A|=|B|=(1-x)/2>0$. Put $Y=A\cup B$. Normalize
+masses within either side of $Y$ by $y$ and areas by $y^2$.
+Let $k$ be the largest relative nondegree $1-d_Y(v)/y$ on $Y$,
+and let $\bar k$ be its conditional mean on $Y$, equivalently the
+nonedge area in $A\times B$. Put $\delta=k-\bar k$.
+
+\begin{theorem}\label{main}
+Suppose $k\le K=11/25$. For either row of the following table put
+$H=K(1-2K)-\varepsilon$. Then
+\[
+ \boxed{\quad k(1-2k)-\delta\ge H\quad\Longrightarrow\quad \beta<\tau .\quad}
+\]
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$\varepsilon$ & $H$ & $\tau$\\
+\midrule
+$0$ & $.0528$ & $.01998$\\
+$1/2000$ & $.0523$ & $.01999$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{corollary}\label{reg}
+If $G[Y]$ is regular bipartite of relative density at least $14/25$,
+then $\beta<.01998$. With minimum relative degree at least $14/25$
+and mean relative degree at most $1/2000$ above the minimum,
+$\beta<.01999$.
+\end{corollary}
+Indeed, positive regularity implies balanced sides by edge counting.
+Below we show that $\beta\ge\tau$ forces $k>.331$. On $[.331,K]$
+the function $k(1-2k)$ decreases, proving both implications for
+balanced sides. There are no hypotheses on the cut degrees.
+The previous arbitrary-cut result \cite{two} required density $4/7$
+for regular $Y$ with unrestricted $x$. We use the three-rectangle
+observation of that note throughout the parameter domain. The general
+problem remains open here.
+
+\section{Choosing a centre and a disjoint partner}
+Assume $\beta\ge\tau$. We may suppose $0<x<.5$, since otherwise
+there is an independent half. Probabilities and expectations on
+$X$ are conditional. For $v\in X$ let
+\[
+ a_v=d_A(v)/y,\quad b_v=d_B(v)/y,\quad t_v=(a_v+b_v)/2,\qquad
+ b=\frac{4\tau}{x(1-x)},\quad c=\frac{\tau}{x(.5-x)},\quad e=\frac{x}{1-x}.
+\]
+Call $v$ mixed when both contacts are positive. In that case its
+contacts give an empty rectangle with each side at most $k$, so
+$t_v\le k$. Otherwise $t_v\le.5$. Taking $X$ and filling uniformly
+from either side gives $\E t_v\ge c$.
+
+\subsection{Two bounds from half of $X$}
+Let $P$ be the fraction of nonmixed vertices. Split these into
+fractions $P_A,P_B$ avoiding $A,B$ respectively, assigning isolates
+arbitrarily. Both are below $.5$ since a whole side and half of
+$X$ have mass $.5$. Use all of $A$, the vertices assigned to
+avoid $A$, and a uniform fraction of the mixed vertices to reach
+this mass. Writing $\bar a,\bar b$ for the mixed means gives
+$(1-2P_A)\bar a\ge b$ and likewise $(1-2P_B)\bar b\ge b$.
+The arithmetic--harmonic mean inequality implies
+\begin{equation}\label{mix}
+ M_v=t_v\ind_{\{v\ {\rm mixed}\}},\qquad
+ \E M_v=(1-P)(\bar a+\bar b)/2\ge b .
+\end{equation}
+Choose $u$ maximizing $t_v$ over mixed vertices, and put $t=t_u$.
+Thus $k\ge t\ge b$ and $P\le1-b/t$. We have
+\begin{equation}\label{domain}
+ .19\le x\le.401,\quad .331<b\le t\le K,\qquad
+ c\le \E t_v\le M=t+(1-b/t)(.5-t).
+\end{equation}
+The range of $x$ follows from $x(1-x)\ge8\tau$ and
+$x(.5-x)\ge2\tau$. In particular $1-P\ge b/K>1/2$.
+
+Define $m_v=t_v$ on mixed vertices and $m_v=K/2$ otherwise.
+For \emph{every} half of $X$ its conditional mean of $m_v$ is
+at least $b$. Indeed, to use that half with $A$, replace all
+nonmixed vertices seeing $A$ by equal mass of unused mixed
+vertices, at relative contact cost at most $K$ each. There is
+enough mixed mass. Repeat separately for $B$. Each test requires
+conditional mean contact at least $b$, and each nonmixed vertex
+contributes at most $K$ across the two tests combined. Thus for
+any group of relative mass $s>0$ in $X$ the mean loss $t-m_v$ is
+at most
+\begin{equation}\label{loss}
+ \frac{t-b}{\min(1,2s)} .
+\end{equation}
+For $s\le.5$ extend to a half and use nonnegativity. For larger
+$s$ take a uniform half-mass sample within the group.
+
+\subsection{Overlap and the mass of the first group}
+Write $S,R$ for the contacts of $u$ on $A,B$ and set
+\[
+ C_v=|N(v)\cap N(u)|/(2y),\qquad O_v=t_v-C_v,\qquad
+ d=1-t-\frac{.5-t}{x},\qquad L=b/4 .
+\]
+Here $0<d<1$ since $(1-x)t\ge4\tau/x>.5-x$. Take $N(u)$
+and any fraction $1-d$ of $X$. The integral of $C_v$ over
+this fraction, with the measure conditional on $X$, must be
+at least $\tau/(2xy)=L$.
+
+Let $\D$ consist of vertices meeting both $S,R$ in their
+neighbourhoods and put $D=\Pr_X(\D)$. For $v\in\D$ the union
+of the two row sets has size at most $K$ because a common column
+avoids both, and conversely. Hence $O_v\le K-t$.
+A mixed vertex meeting just one set has $t_v\le j=J-t$,
+where $J=3K/2$. Indeed on the opposite side its contact is
+disjoint from that of $u$, their union has size at most $K$,
+and the contact of $u$ has size at least $2t-K$. In particular,
+off $\D$ every vertex with $C_v>0$ has $m_v\le j$ and
+$C_v\le K/2$. As $j<b$ by \eqref{domain}, their fraction
+is at most $(t-b)/(2(t-j))$ by \eqref{loss}. Excluding up to
+$d$ from $\D$ first gives
+\begin{equation}\label{mass}
+ L\le (D-d)_+t+\frac{K(t-b)}{4(2t-J)},\qquad D>d.
+\end{equation}
+The second term is below $L$ since $K(t-b)<b(2t-J)$.
+This last inequality holds at $t=b$ and the right slope is
+larger. Excluding exactly $d$ uniformly from $\D$ now yields
+\begin{equation}\label{centre}
+ \E O_v+L\le \E t_v-d\,\E_{\D}(t_v-O_v).
+\end{equation}
+
+\subsection{Nonedge area}
+For any used rows and columns with unused fractions $l,n$, the
+nonedge area on the used product is at most
+\begin{equation}\label{area}
+ k(1-l-n)+ln+\delta .
+\end{equation}
+Indeed on each unused side the nonedge mass is at least $kl-\delta$
+or $kn-\delta$. Subtract these from $\bar k$ and add back at most $ln$.
+For two empty rectangles disjoint in each coordinate, of respective
+half-sums of side lengths $t,w$, this implies
+\begin{equation}\label{pair}
+ 2(1-2t)w\le 1-H-2t.
+\end{equation}
+To see this, write the sides as $\alpha,\eta$ and $\alpha',\eta'$.
+Subtract the two areas in \eqref{area} with $l=1-\alpha-\alpha'$
+and $n=1-\eta-\eta'$. The cross terms satisfy
+$\alpha\eta'+\alpha'\eta\le 2tw+2(k-t)(k-w)$ since each side
+is at most $k$. Rearranging gives \eqref{pair}.
+
+For three empty rectangles suppose the third misses the first
+two in each coordinate. Let the first two intersections have row
+and column sizes $I_1,I_2$, and write $C=(I_1+I_2)/2$.
+If the three half-sums are $t_1,t_2,t_3$ then, with
+$z'=1-\sum_i t_i+C$,
+\begin{equation}\label{triple}
+ (K-C)^2+(z')^2\ge H .
+\end{equation}
+Each area is at least $2kt_i-k^2$, and the double count is
+$I_1I_2\le C^2$. Apply \eqref{area} using $l+n=2z'$ and
+$ln\le(z')^2$ to obtain $(k-C)^2+(z')^2\ge k(1-2k)-\delta$.
+Since $C\le k\le K$, this proves the claim.
+
+Off $\D$ mixed vertices therefore have $t_v$ bounded by
+\[
+ o=\max\left(j,\min\left(t,\frac{1-H-2t}{2(1-2t)}\right)\right).
+\]
+Here $o\ge j\ge K/2$, so $m_v\le o$ off $\D$. When $D<1$,
+\eqref{loss} implies
+\begin{equation}\label{partner}
+ W=t-\frac{t-b}{\min(1,2(1-D))}\le o .
+\end{equation}
+If $W>j$, some mixed vertex off $\D$ has size $w\in[W,o]$
+and meets neither set. Fix such a second centre when using
+\eqref{triple}. Also, by \eqref{mix},
+\begin{equation}\label{outsideupper}
+ P\le\frac{Dt+(1-D)o-b}{o},\qquad
+ \E[\ind_{X\setminus\D} t_v]\le (1-D)o+P(.5-o).
+\end{equation}
+
+\section{Lower bounds from the exterior}
+For a fixed mixed centre of size $s$, denote the mean half-sum
+of contacts outside its two sets by $\mathcal O(s)$. We use this
+notation for the chosen centres only, so $\mathcal O(t)=\E O_v$.
+On side $A$ write $\alpha$ for the relative size of the centre's
+set and $U_v$ for the relative size of the contact of $v$ outside
+that set. We have $2s-K\le\alpha\le K$. All costs in this section
+are divided by $xy$, so the required lower bound is $b/2=c(1-e)$.
+
+First use all of $X$ and relative mass $1-e$ of $A$. If $\alpha\le e$,
+take the latter uniformly from the exterior, giving
+$\E U_v\ge c(1-\alpha)$. Otherwise use the whole exterior and
+fill from the centre's set, at additional cost at most $\alpha-e$.
+Thus in both cases $\E U_v\ge c(1-\alpha)-(1-c)\pos{\alpha-e}$.
+Averaging the two sides gives
+\begin{equation}\label{crude}
+ \mathcal O(s)\ge c(1-s)-(1-c)\pos{K-e}.
+\end{equation}
+
+For a stronger bound when $\alpha\le e$, use the whole exterior
+in $A$ with a fraction $\xi=(e+\alpha)/(2e)$ of $X$. For the
+first centre select a fraction $p\le\min(D,.5)$ of $X$ from $\D$
+and complete uniformly from the rest. For the second use $p=0$.
+On the selected part $U_v\le K-\alpha$ by the common column
+argument. The resulting cost satisfies
+\[
+ \frac b2\le
+ \frac{(\xi-p)\E U_v+(1-\xi)p(K-\alpha)}{1-p},
+ \qquad
+ \E U_v\ge\frac b2+(e-\alpha)
+ \frac{b/2-p(K-\alpha)}{\alpha+(1-2p)e}.
+\]
+When $\alpha>e$, use all of $X$, the whole exterior and a uniform
+fraction $(\alpha-e)/\alpha$ of the centre's set. As $\E b_v\ge b$
+by the uniform half test, $\E a_v\le 2M-b$. Hence
+\[
+ \frac b2\le \E U_v+\frac{\alpha-e}{\alpha}(\E a_v-\E U_v),
+ \qquad
+ \E U_v\ge\frac b2-(\alpha-e)\frac{2M-3b/2}{e}.
+\]
+Take $G\ge(2M-3b/2)/e$ and $0\le f\le G$ bounding the fraction
+in the first estimate from below on $[2s-K,K]$. Combining gives
+$\E U_v\ge b/2+f(e-\alpha)-(G-f)\pos{\alpha-e}$. The two contact
+sizes sum to $2s$, so convexity puts the largest sum of positive
+parts at the endpoints. We obtain
+\begin{equation}\label{sharp}
+ \mathcal O(s)\ge b/2+f(e-s)-
+ \frac{G-f}{2}\big(\pos{K-e}+\pos{2s-K-e}\big).
+\end{equation}
+
+\section{Rational boxes and tests}
+Use subscripts $-,+$ for lower and upper bounds on $x,t,D$, starting
+from $[.19,.401]\times[.331,K]\times[0,1]$. In each box put
+\[
+ b_-=\frac{4\tau}{x_+(1-x_+)},\quad L_-=b_-/4,\quad
+ c_-=\begin{cases}16\tau&x_-<.25,\\
+ \tau/(x_-(.5-x_-))&x_-\ge.25,\end{cases}
+ \qquad e_\pm=x_\pm/(1-x_\pm).
+\]
+Raise $t_-$ to at least $b_-$. Reject an empty interval or
+$c_->M_+=t_++(1-b_-/t_+)(.5-t_+)$ by \eqref{domain}.
+Here $M=.5+b-.5b/t$ is increasing in $t$ and decreasing in $b$.
+Set $d_-=1-t_--(.5-t_-)/x_-$ by monotonicity in both variables.
+If $d_-\le0$ simply subdivide. Otherwise raise $D_-$ to at least
+\[
+ d_-+\frac{1}{t_+}\left(L_--\frac{K(t_+-b_-)}{4(2t_+-J)}\right)
+\]
+by \eqref{mass}, rejecting if $D_->D_+$. The ratio
+$(t-b_-)/(2t-J)$ increases since $2b_->J$, and the parenthesis
+is positive by the same slope comparison as in \eqref{mass}.
+
+Use the following bounds from \eqref{partner} and \eqref{outsideupper}.
+\begin{align*}
+ o_+&=\max\left(J-t_-,\min\left(t_+,\frac{1-H-2t_-}{2(1-2t_-)}\right)\right),\\
+ W_-&=t_+-\frac{t_+-b_-}{\min(1,2(1-D_+))}\quad
+       \text{if }D_+<1,\quad W_-=-1\text{ otherwise},\\
+ P_+&=\min\left(1-b_-/t_+,
+             \frac{D_+t_++(1-D_+)o_+-b_-}{o_+}\right).
+\end{align*}
+The pair bound decreases in $t$. For $P_+$ first use
+$b_-\le Dt_++(1-D-P)o_+$ and then $t_+\ge o_+$.
+Reject $W_->o_+$ or $P_+<0$.
+
+Let $O_-$ be the largest of the following lower bounds for
+$\mathcal O(t)$. Evaluate \eqref{crude} at $c_-,t_+,e_-$.
+Evaluate \eqref{sharp} at $b_-,e_-,s=t_+$ with
+$G=(2M_+-3b_-/2)/e_-$ and each of
+$p=\min(D_-,.5),\min(D_-,.45)$, using
+\[
+ f=\min\left(G,\min_{\alpha\in\{2t_--K,K\}}
+ \frac{b_-/2-p(K-\alpha)}{\alpha+(1-2p)e_+}\right).
+\]
+Skip negative $f$. Otherwise the numerator is nonnegative
+throughout the interval, and a linear fractional function with
+positive denominator takes its minimum at an endpoint.
+For $\mathcal O(w)$ use the lower bound $B_-$ from \eqref{sharp}
+with $s=o_+$, $b_-,e_-$ and $f=\min(G,b_-/(2(K+e_+)))$.
+All these substitutions weaken the lower bounds.
+
+Put $q=K-t_-$ and $B_0=o_++P_+(.5-o_+)$. Two necessary tests are
+\begin{align}
+ O_-&\le B_0-D_-(o_+-q),\label{outtest}\\
+ O_-+L_-&\le B_0+D_+(t_+-o_+)-d_-(t_+-q).\label{ctest}
+\end{align}
+Indeed the exterior contribution off $\D$ is at most
+$B_0-Do_+$ by \eqref{outsideupper}, and within $\D$ it is at most
+$Dq$. For \eqref{ctest} decrease $d$ in \eqref{centre} to $d_-$,
+then use $(D-d_-)\E_{\D}t_v+d_-\E_{\D}O_v\le(D-d_-)t_++d_-q$.
+Here $q\le o_+\le t_+$.
+
+\section{Using three rectangles on a box}
+If $W_-\le J-t_-$, subdivide any surviving box. Otherwise
+$D_+<1$ and we have the disjoint partner of size $w\ge W_-$.
+Set $z=1-t_--W_-$. Write $a=t_v$ for a mixed vertex.
+When $a>J-W_-$, it cannot meet exactly one coordinate of either
+centre, since $w\le t$ and $J-w\le J-W_-$. Nor can it meet
+both coordinates of both centres. Indeed meeting both coordinates
+of the second forces mean overlap at least $a+w-K>K/2$,
+whereas meeting both coordinates of the first leaves at most
+$K-t<K/2$ outside the first.
+
+\subsection{A common chord estimate}
+In each of the following two settings, for mixed vertices in the
+indicated group with $a>v_0$ we have
+\begin{equation}\label{disk}
+ 0\le u_v\le U,\qquad (K-a+u_v)^2+(z-u_v)^2\ge H .
+\end{equation}
+
+\smallskip
+\noindent\emph{First centre.}
+Take $v\in\D$, $u_v=O_v$, $U=q$ and $v_0=J-W_-$.
+The second rectangle misses the other two in both coordinates.
+In \eqref{triple}, $C=a-u_v$ and $0\le z'=1-t-w-u_v\le z-u_v$.
+
+\smallskip
+\noindent\emph{Both centres.}
+Take all mixed vertices, let $u_v$ be the half-sum of contact sizes
+outside the union of the two centres, and put
+$U=K-W_-$ and $v_0=\max(J-W_-,z)$. A vertex of size $a>v_0$
+must meet a centre since the exterior has half-sum at most $z$.
+It meets both coordinates of exactly one centre, leaving
+$u_v\le K-w$. The same substitution in \eqref{triple} applies.
+For every vertex, including nonmixed ones, $u_v\le z$.
+
+\smallskip
+Choose rational $0\le r<U\le z$, $v_0\le V<t_-$ with
+\begin{equation}\label{ends}
+ (K-t_-+r)^2+(z-r)^2\le H,\qquad
+ (K-V+U)^2+(z-U)^2\le H .
+\end{equation}
+If these choices are unavailable the corresponding test is omitted.
+For $a>v_0$ we claim
+\begin{equation}\label{chord}
+ u_v\le r+\lambda(t-a),\qquad \lambda=\frac{U-r}{t_--V}.
+\end{equation}
+As $a\le t$, a violation would have $r<u_v\le U$ and
+$a>t_--(u_v-r)/\lambda$. At height $u_v$ the point with this
+last abscissa belongs to the segment from $(t_-,r)$ to $(V,U)$,
+where the quadratic expression in \eqref{disk} is at most $H$
+by convexity. Increasing the abscissa strictly up to $a\le K$
+strictly decreases the expression, contradicting \eqref{disk}.
+
+\subsection{Tests for the first centre}
+For $v\in\D$ with $a\le v_0$ the cap $q$ already gives
+\eqref{chord}, since $t-a\ge t_--V$. By \eqref{loss},
+\[
+ 0\le\Delta'=t-\E_{\D}t_v\le
+ \Delta=\frac{t_+-b_-}{\min(1,2D_-)},\qquad
+ \E_{\D}O_v\le F=\min(q,r+\lambda\Delta).
+\]
+Thus \eqref{outtest} holds with $F$ replacing $q$. To exploit
+the same loss in \eqref{centre}, first replace $d$ by $d_-$.
+Then the right side is at most
+\[
+ B_0-Do_++(D-d_-)(t-\Delta')+d_-(r+\lambda\Delta').
+\]
+We conclude that
+\begin{equation}\label{last}
+ O_-+L_-\le B_0+D_+(t_+-o_+)-d_-(t_+-r)
+ +\pos{d_-(1+\lambda)-D_-}\Delta .
+\end{equation}
+
+\subsection{Test for both centres}
+Here use the second choice of $u_v,U,v_0$ and its own chord.
+Disjointness gives $\mathcal O(t)+\mathcal O(w)=\E(t_v+u_v)$.
+Set
+\[
+ g=\max\left(0,\lambda-1,\frac{z-r}{t_--v_0}-1,
+                  \frac{.5+z-r}{t_-}-1\right).
+\]
+Pointwise $t_v+u_v\le t+r+g(t-M_v)$. For large mixed vertices
+this is \eqref{chord}. For mixed vertices of size at most $v_0$
+use $u_v\le z$ and $(1+g)(t-t_v)\ge z-r$. For nonmixed vertices
+use $t_v\le.5$ and $(1+g)t\ge.5+z-r$. Averaging with \eqref{mix}
+yields the joint test
+\begin{equation}\label{joint}
+ O_-+B_-\le t_++r+g(t_+-b_-).
+\end{equation}
+
+\section{Finite verification and conclusion}
+Run \texttt{python -B -S Erdos128/verification/verify\_three\_rectangles.py}
+from the repository root. The verifier uses rational arithmetic.
+For \eqref{ends} it proposes
+\[
+ V=\max(v_0,K+U-R(H-(z-U)^2)),\quad
+ r=\max\left(0,\frac{z-K+t_--R(2H-(z+K-t_-)^2)}2\right),
+\]
+where $R(h)=10^{-9}\lfloor\sqrt{\lfloor 10^{18}h\rfloor}\rfloor$.
+It skips nonpositive radicands and degenerate chords, and checks
+all endpoint conditions exactly before use.
+
+Each box that survives is bisected at its original midpoint in
+cyclic order $D,x,t$. The children cover the parent, including
+the common boundary. The table records the first failed necessary
+test on each terminal box, in execution order.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Test & $\varepsilon=0$ & $\varepsilon=1/2000$\\
+\midrule
+Domain \eqref{domain} & 118 & 126\\
+Mass ($D_->D_+$ or $P_+<0$) & 767 & 1094\\
+Partner \eqref{partner} & 81 & 71\\
+Exterior \eqref{outtest} & 150 & 163\\
+Centre \eqref{ctest} & 972 & 1200\\
+Both centres \eqref{joint} & 521 & 972\\
+Exterior with $F$ & 232 & 304\\
+Centre with loss \eqref{last} & 3604 & 5451\\
+\midrule
+Terminal boxes & 6445 & 9381\\
+Maximum depth & 29 & 33\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are no unresolved boxes. The assumed $\beta\ge\tau$ is
+therefore impossible in either row of Theorem~\ref{main}, proving
+the theorem and Corollary~\ref{reg}.
+
+\begin{thebibliography}{9}
+\bibitem{two}
+\emph{Two empty rectangles and sparse halves across a cut of arbitrary degrees},
+companion note, \texttt{empty\_rectangles.tex}, 2026.
+\end{thebibliography}
+\end{document}
