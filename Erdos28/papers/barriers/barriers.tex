@@ -45,6 +45,7 @@
 \begin{document}
 \begin{abstract}
 We give a unified treatment of the barriers to proving $R_m\ge 8$ for the Ruzsa number of $\Z/m\Z$. The exact $K=7$ moment identity reduces a putative basis with $1\le r_A\le 7$ to a pure-phase functional $\mathcal{J}_{\mathrm{PD}}$ on the unit torus. Theorem~PD1 gives the universal ceiling $C_{\mathrm{PD}}\approx 0.135136$; Theorem~PD2 proves in closed form that every pure-phase barrier family \#1--\#13 violates it strictly; Theorem~PD3 records the difference-set rigidity behind the surviving configurations; and Theorem~PD4 proves that the concave extension of $\mathcal{J}_{\mathrm{PD}}$ over the Carath\'eodory--Toeplitz spectrahedron attains its minimum on the phase torus and gives quantitative reverse stability, ruling out a zero-loss pure-phase Barrier~\#15. Theorem~PD5 recasts the PD4 alignment as a Hankel involution and proves exact zero-error impossibility for every Paley target $QR_m$ ($m$ an odd prime). Theorem~PD6 gives closed-form non-asymptotic Haar-subspace and random-Hankel concentration bounds contrasting the two targets. Table~\ref{tab:barriers} collects every barrier, the hypothesis it satisfies, and the reason it fails. On the constructive side, exploiting invariance under multiplicative subgroups $H\le(\Z/m\Z)^\times$ with $-1\notin H$ together with vectorized local search, we establish explicit bases with $1\le r_A\le 7$ up to $m=185$ ($R_{185}\le 7$, $H=\langle 14\rangle$ of order~$12$), up to prime $m=151$ via the closed formula $A_{151}=\{0\}\cup(\F_{151}^\times)^6$, and exact $R_m=6$ witnesses at $m=103$, $m=127$ (prime), and $m=133$. Consequently, any theorem of the form ``$R_m\ge 8$ for all $m\ge m_0$'' requires $m_0\ge 186$ (and $m_0^{\mathrm{prime}}\ge 152$ for primes).
+We also sharpen the even-modulus density ceiling to $K^2\le13p$ for $m=2p$, derive universal two-parity excess/hole defect inequalities, and prove an exact defect obstruction at $m=254$: every pair of $4$-dimensional $\mathbb F_2$-subspaces of $\mathbb F_{2^7}$ yields $V_{\mathrm{odd}}^c=\varnothing$, yet over all $11811^2$ ordered pairs the minimum defect energy is $12$ (attained by $1778$ ordered pairs), so no such pair is a cap-$7$ basis.
 For odd moduli with $k^2/m\to7/2$, we prove
 $\liminf\sqrt{k}\,\mathcal D_k\ge1/14$ without prescribing the optimizing
 set. Two rational sums-of-squares certificates control exchanges between
@@ -7484,7 +7485,1506 @@ N - N_2^{\mathrm{odd}} \;\le\; (K - 2d + 1)\,\min(k_0, k_1).
 \end{corollary}
 \noindent Certified without \texttt{float64} in \texttt{Erdos28/certificates/barriers/verify\_barriers\_even\_forced\_booleanity.py} (\texttt{[AST]}, \texttt{[FB-1]}--\texttt{[FB-3]}) and \texttt{verify\_barriers\_even\_defect\_parity.py} (\texttt{[AST]}, $m=64,98,100$).
 
+\begin{theorem}[Strengthened Boolean $\mathbb F_2$ overlap bound and even-modulus structural inequalities]\label{thm:bar_even_f2_overlap_sharpened}
+Let $m=2N$ be even, let $A=2A_0\sqcup(2A_1+1)\subset\mathbb Z/m\mathbb Z$ satisfy $1\le r_A(n)\le7$ for all $n$, and use the notation $r=r_{A_0,A_1}$, $h=r_{A_0-A_1}$, $k_i=|A_i|$, $K=k_0+k_1$. Let
+\[
+  N_2^{\mathrm{odd}}:=|\{j\in\mathbb Z/N\mathbb Z:r(j)=2\}|=-D_r,
+  \qquad M:=\max_s h(s).
+\]
+Then:
+\begin{enumerate}
+\item[(a)] \textbf{Overlap lemma:} For any $X,Y\subseteq\mathbb Z/N\mathbb Z$ with $|X\cap Y|=d$,
+  \[
+    \operatorname{wt}(a_Xa_Y)\le |X||Y|-d(d-1)
+    \qquad\text{in }\mathbb F_2[x]/(x^N-1).
+  \]
+\item[(b)] \textbf{Pointwise cross-difference sharpening:} For every $s\in\mathbb Z/N\mathbb Z$,
+  \[
+    N-N_2^{\mathrm{odd}}
+    \;\le\; k_0k_1-h(s)\bigl(h(s)-1\bigr),
+  \]
+  hence
+  \[
+    N-N_2^{\mathrm{odd}}\le k_0k_1-M(M-1).
+  \]
+  If $N$ is odd, then $h(\frac{N+1}{2})=d$, where $d=\#\{j:\#\{a\in A:a\equiv j\pmod N\}=2\}$, and with $p:=\min(k_0,k_1)-d\ge0$,
+  \[
+    N-N_2^{\mathrm{odd}}
+    \;\le\; k_0k_1-d(d-1)
+    \;=\;(K-2d+1)\min(k_0,k_1)-p(p+1),
+  \]
+  strictly improving the bound $N-N_2^{\mathrm{odd}}\le(K-2d+1)\min(k_0,k_1)$ of Corollary~\ref{cor:bar_even_forced_booleanity}(d) whenever $p>0$.
+\item[(c)] \textbf{Counting and parity corollaries:} Writing $n_v=\#\{j:r(j)=v\}$ ($v=1,2,3$), one has $N_2^{\mathrm{odd}}=n_2$,
+  \[
+    n_3=\frac{k_0k_1-N-N_2^{\mathrm{odd}}}{2},\qquad
+    n_1=\frac{3N-k_0k_1-N_2^{\mathrm{odd}}}{2},
+  \]
+  and therefore
+  \[
+    N-N_2^{\mathrm{odd}}\ge |k_0k_1-2N|,\qquad
+    M(M-1)\le k_0k_1-|k_0k_1-2N|,\qquad
+    N_2^{\mathrm{odd}}\equiv k_0k_1+N\pmod2.
+  \]
+  In particular every nonzero cross-difference multiplicity is bounded by
+  $h(s)(h(s)-1)\le k_0k_1-|k_0k_1-2N|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), write $X=I\sqcup P$, $Y=I\sqcup Q$ with $|I|=d$ and $P\cap Q=\varnothing$. In characteristic $2$,
+\[
+  a_Xa_Y=a_I^2+a_I(a_P+a_Q)+a_Pa_Q,
+\]
+and $\operatorname{wt}(a_I^2)\le d$, $\operatorname{wt}(a_I(a_P+a_Q))\le d(|P|+|Q|)$, $\operatorname{wt}(a_Pa_Q)\le|P||Q|$ (using subadditivity of the Hamming weight and its product bound). Since $|X|=d+|P|$ and $|Y|=d+|Q|$, summing yields
+\[
+  d+d(|P|+|Q|)+|P||Q|
+  =(d+|P|)(d+|Q|)-d(d-1)
+  =|X||Y|-d(d-1).
+\]
+
+For (b), $r(j)\in\{1,2,3\}$ for all $j$ (since $r_A(2j+1)=2r(j)\in\{2,4,6\}$), so in $\mathbb F_2[x]/(x^N-1)$,
+\[
+  ab=J_N+C,\qquad \operatorname{wt}(C)=N_2^{\mathrm{odd}},
+  \quad \operatorname{wt}(ab)=N-N_2^{\mathrm{odd}},
+\]
+where $a=\sum_{A_0}x^i$, $b=\sum_{A_1}x^i$. Applying (a) to $X=A_0$ and $Y=A_1+s$ (whose product has the same weight $N-N_2^{\mathrm{odd}}$ and overlap $h(s)$) gives the pointwise inequality. Taking the maximum over $s$ yields the $M$-bound; for odd $N$, $h(\frac{N+1}{2})=d$ follows from the identification of the self-inverse odd difference $N$ (already recorded before Corollary~\ref{cor:bar_even_forced_booleanity}), and the displayed strict improvement is the algebraic identity
+\[
+  (K-2d+1)\min(k_0,k_1)-\bigl(k_0k_1-d(d-1)\bigr)
+  =\bigl(\min(k_0,k_1)-d\bigr)\bigl(\min(k_0,k_1)-d+1\bigr)\ge0.
+\]
+For (c), $n_1+n_2+n_3=N$ and $n_1+2n_2+3n_3=k_0k_1$ give the displayed formulas for $n_1,n_3$ since $n_2=N_2^{\mathrm{odd}}$. Then $k_0k_1-2N=n_3-n_1$, so $|k_0k_1-2N|=|n_3-n_1|\le n_1+n_3=N-N_2^{\mathrm{odd}}$ and $M(M-1)\le k_0k_1-(N-N_2^{\mathrm{odd}})\le k_0k_1-|k_0k_1-2N|$. Evaluating $ab=J_N+C$ at $x=1$ over $\mathbb F_2$ yields $k_0k_1\equiv N+N_2^{\mathrm{odd}}\pmod2$.
+\end{proof}
+\noindent All identities, the overlap lemma (exhaustively for $N=2,\dots,8$), and all even witnesses are certified without \texttt{float64} in \texttt{Erdos28/certificates/barriers/verify\_barriers\_even\_prime\_2adic.py} (\texttt{[AST]}, \texttt{[SYM-A]}, \texttt{[LEM]}, \texttt{[CHK-A]}).
+
+\begin{theorem}[Prime $2$-adic $V^c$-empty barrier: $m=2p$ with $2$ a primitive root]\label{thm:bar_even_prime_2adic_barrier}
+Let $p\ge17$ be a prime with $\operatorname{ord}_p(2)=p-1$ (so $2$ is a primitive root modulo $p$), and set $m=2p$. Put $c(n):=\#\{a\in A:2a\equiv n\pmod{2p}\}$. Then there is no Boolean subset $A\subset\mathbb Z/2p\mathbb Z$ satisfying
+\[
+  1\le r_A(n)\le7\quad(\forall n\in\mathbb Z/2p\mathbb Z)
+  \qquad\text{and}\qquad
+  \frac{r_A(n)-c(n)}2\equiv1\pmod2\quad(\forall n\in\mathbb Z/2p\mathbb Z).
+\]
+In the notation of Theorem~\ref{thm:bar_teichmuller_carry_3ap}(b), the second condition says that $U(n)$ is odd everywhere, i.e.\ $V^c=\varnothing$. Thus for this prime family, the extreme sparse-defect branch $V^c=\varnothing$ is impossible for all basis-cap-$7$ sets, even though the $m=6q$ family of Theorem~\ref{thm:bar_even_parity_phase}(a) realizes $V^c=\varnothing$ with the cap and sparsity dropped. (Infinitely many such $p$ is Artin's primitive-root conjecture; the theorem is unconditional for each certified $p$, e.g.\ $p=19,29,37,53,59,61,67,83,101,107,131,139,\dots$.)
+\end{theorem}
+
+\begin{proof}
+Write $A=2A_0\sqcup(2A_1+1)$ and $a=\sum_{A_0}x^i$, $b=\sum_{A_1}x^i$ in $\mathbb F_2[x]/(x^p-1)$. For odd residues $2j+1$ one has $c(2j+1)=0$ and $r_A(2j+1)=2r(j)$ with $r=r_{A_0,A_1}$. Since $1\le r_A(2j+1)\le7$ is even, $r(j)\in\{1,2,3\}$; the parity condition forces $r(j)$ odd, hence $r(j)\in\{1,3\}$ for every $j$. Therefore
+\[
+  ab=J_p:=1+x+\cdots+x^{p-1}\qquad\text{in }\mathbb F_2[x]/(x^p-1).
+\]
+Summing $r_A(n)\le7$ over all $2p$ residues gives $K^2=\sum_n r_A(n)\le14p$, so $K^2<p^2$ for $p\ge17$, i.e.\ $K<p$; also both $A_0,A_1$ are nonempty because a basis cannot have all sums of one parity, so $0<k_0,k_1<p$.
+
+Now $x^p-1=(x+1)J_p$ over $\mathbb F_2$ with $\gcd(x+1,J_p)=J_p(1)=p\equiv1\pmod2$. Since $\operatorname{ord}_p(2)=p-1$, the cyclotomic polynomial $J_p=\Phi_p(x)$ is irreducible over $\mathbb F_2$. Projecting $ab=J_p$ to the field $\mathbb F_2[x]/(J_p)$ gives $\bar a\bar b=0$, so $\bar a=0$ or $\bar b=0$; hence $J_p\mid a$ or $J_p\mid b$ in $\mathbb F_2[x]$. Since $0<\deg a,\deg b<p$ and $\deg J_p=p-1$, divisibility forces $a=J_p$ or $b=J_p$ (only nonzero scalar $1$), whose weight is $p$, contradicting $0<k_0,k_1<p$.
+\end{proof}
+\noindent Prime-order tests and the exact degree/weight argument are certified without \texttt{float64} in \texttt{Erdos28/certificates/barriers/verify\_barriers\_even\_prime\_2adic.py} (\texttt{[AST]}, \texttt{[SYM-B]}, \texttt{[PRIME]}, 466 primes $p<10^4$ with $\operatorname{ord}_p(2)=p-1$).
+(The hypothesis $\operatorname{ord}_p(2)=p-1$ is essential: at $p=23$ one has $\operatorname{ord}_{23}(2)=11$ and at $p=31$ one has $\operatorname{ord}_{31}(2)=5$, outside the theorem's range.)
+
+\begin{theorem}[Cyclic-code partition criterion for odd-carry emptiness at $m=2p$\label{thm:bar_even_cyclic_code_partition}]
+Let $p$ be an odd prime, write
+\[
+  \Phi_p(x)=1+x+\cdots+x^{p-1}=g_1(x)\cdots g_t(x)
+\]
+into distinct irreducibles over $\mathbb F_2$ (so all $g_i$ have degree
+$\operatorname{ord}_p(2)$). For a nonempty proper subset $I\subset\{1,\dots,t\}$,
+let $C_I\subset\mathbb F_2[x]/(x^p-1)$ be the cyclic code of multiples of
+$\prod_{i\in I}g_i$ (and $C_{I^c}$ the complementary code).
+Let $A=2A_0\sqcup(2A_1+1)\subset\mathbb Z/2p\mathbb Z$ satisfy
+$1\le r_A(n)\le7$ for all $n$, put $r=r_{A_0,A_1}$,
+$V_{\mathrm{odd}}^c:=\{j\in\mathbb Z/p\mathbb Z:r(j)\ \text{is even}\}$,
+and let $a=\sum_{A_0}x^i$, $b=\sum_{A_1}x^i$ in $\mathbb F_2[x]/(x^p-1)$.
+\begin{enumerate}
+\item[\textup{(a)}] One has $V_{\mathrm{odd}}^c=\varnothing$ if and only if
+  $ab=J_p:=\Phi_p$ in $\mathbb F_2[x]/(x^p-1)$. Equivalently, if
+  $V_{\mathrm{odd}}^c=\varnothing$, then there exist a nonempty proper
+  partition $I\sqcup I^c$ and words $a\in C_I$, $b\in C_{I^c}$ with
+  $a(1)=b(1)=1$ (i.e.\ $k_0,k_1$ odd) such that
+  \[
+    p\le k_0k_1\le 3p,\qquad (k_0+k_1)^2\le 14p.
+  \]
+  Conversely, if $a\in C_I$, $b\in C_{I^{c}}$ satisfy $a(1)=b(1)=1$ and the
+  resulting set $A=2\operatorname{supp}(a)\sqcup(2\operatorname{supp}(b)+1)$
+  obeys $1\le r_A\le7$, then $V_{\mathrm{odd}}^c=\varnothing$.
+\item[\textup{(b)}] \textbf{The $t=2$ quadratic-residue criterion.}
+  Suppose $t=2$ and let $C_1,C_2$ be the two factor codes with minimum
+  distances $d_1,d_2$. If $V_{\mathrm{odd}}^c=\varnothing$, then
+  $d_1d_2\le 3p$. In particular, whenever
+  \[
+    d_1d_2>3p
+  \]
+  no such Boolean cap-$7$ set exists. For $p\equiv7\pmod8$ (and in all cases
+  where the two factor codes are equivalent), $d_1=d_2=d_{\mathrm{QR}}(p)$
+  and the criterion reads $d_{\mathrm{QR}}(p)^2>3p$.
+\item[\textup{(c)}] \textbf{Certified Golay/Golay-type frontier examples.}
+  For $p=17$ the two factor codes have $(d_1,d_2)=(5,5)$; for $p=23$ they are
+  the two cyclic $[23,12,7]$ Golay ideals with $(d_1,d_2)=(7,7)$ and
+  $d_1d_2=49<69=3p$, so the criterion does not eliminate $p=23$. In fact,
+  among the $253\times253$ ordered pairs of weight-$7$ words from the two
+  $[23,12,7]$ Golay ideals, exactly $2530$ pairs (forming $110$ translation
+  classes in $\mathbb Z/46\mathbb Z$) give $1\le r_A\le7$ with odd-residue
+  representation values in $\{2,6\}$ (i.e.\ $V_{\mathrm{odd}}^c=\varnothing$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $n=2j+1$ odd, $r_A(2j+1)=2r(j)$ and $c(2j+1)=0$, so $r(j)\in\{1,2,3\}$
+by the cap $1\le r_A\le7$; hence $V_{\mathrm{odd}}^c=\varnothing$ exactly
+when $r(j)\in\{1,3\}$ for all $j$, which modulo $2$ is $ab=J_p$. The
+Chinese remainder decomposition
+$\mathbb F_2[x]/(x^p-1)\cong\mathbb F_2\times\prod_{i=1}^t
+\mathbb F_2[x]/(g_i)$ (using $\Phi_p(1)=p\equiv1\pmod2$) gives the
+partition: for each $i$, either $\bar a=0$ or $\bar b=0$ in
+$\mathbb F_2[x]/(g_i)$; nonemptiness and $k_i<p$ force the partition to be
+nonempty and proper, and $a(1)=b(1)=1$ follows by evaluating at $x=1$.
+The weight inequalities follow from $\sum_j r(j)=k_0k_1$ with
+$r(j)\in\{1,3\}$ (so $p\le k_0k_1\le3p$) and
+$\sum_n r_A(n)=K^2\le 2p\cdot7=14p$. The converse is immediate from
+$ab=J_p$ and evaluating at $x=1$. For (b), a word in $C_I$ has weight
+$0$ or at least $d_I$; since $a,b\ne0$ we get
+$3p\ge k_0k_1\ge d_1d_2$. For (c), exact enumeration of the two
+cyclic codes from the $\Phi_p$ factorizations gives the stated distances
+and counts.
+\end{proof}
+\noindent The factorizations, the partition algebra, the exact $p=17,23$
+distances, and the $2530/110$ Golay weight-$7$ count are certified without
+\texttt{float64} in
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_cyclic\_code\_partition.py}
+(\texttt{[AST]}, \texttt{[FAC]}, \texttt{[PART]}, \texttt{[P23]}, \texttt{[QR]}).
+For $p=23$ the full even-carry condition $(r_A-c)/2\equiv1\pmod2$ is not
+automatic; the certified $110$ classes satisfy the odd-carry condition
+$\{r_A(2j+1)\}=\{2,6\}$ that enters the cyclic-code criterion.
+
+\begin{theorem}[Classification of the full-fibre $Q_6=0$ endpoint for even $m$]\label{thm:bar_even_full_fibre_endpoint}
+Let $m=2N$ and let $A\subset\mathbb Z/2N\mathbb Z$ satisfy $1\le r_A(n)\le7$
+for all $n$ and $Q_6(A)=0$ (equivalently $r_A(n)$ is even for every $n$, or
+$K-2d=0$). Then $A=\pi^{-1}(B)$ for a unique $B\subset\mathbb Z/N\mathbb Z$,
+$|B|=b=K/2$, $\pi:\mathbb Z/2N\mathbb Z\twoheadrightarrow\mathbb Z/N\mathbb Z$,
+and $r_A(n)=2r_B(n\bmod N)$; consequently $1\le r_B\le3$, $N\le b^2$, and
+the even-$m$ deficit identity at the involution $N$ gives
+\[
+  (K-1)^2\le 12K-23
+  \iff (K-2)(K-12)\le0
+  \iff K\le12,\quad b\le6.
+\]
+Exhaustive enumeration for $1\le b\le6$, $1\le N\le b^2$ (fixing
+$0\in B$ by translation) shows that the full-fibre endpoint occurs precisely
+for
+\[
+  m=2N\in\{2,4,6,8,10,14\},
+\]
+with witnesses $B=\{0\}$ ($m=2$), $\{0,1\}$ ($m=4,6$), $\{0,1,2\}$ ($m=8,10$),
+and $\{0,1,2,4\}$ ($m=14$), and no others.
+\end{theorem}
+
+\begin{proof}
+For even $m$, $Q_6=\sum_n((r_A(n)-2)(r_A(n)-4)(r_A(n)-6))^2$ vanishes exactly
+when every $r_A(n)$ is even; by the parity identity the number of odd values
+of $r_A$ is $K-2d$, so this forces $K-2d=0$ and hence $c_j\in\{0,2\}$ for all
+residues, i.e.\ $A=\pi^{-1}(B)$ with $b=K/2$. For each $n$, the $K^2$ ordered
+pairs $(a,a')$ project to $B\times B$ and each ordered pair of residues lifts
+in exactly $2$ ways to a pair with sum $n$, giving $r_A(n)=2r_B(n\bmod N)$.
+Then $1\le r_A\le7$ gives $1\le r_B\le3$, so $B$ is a basis and
+$N\le\sum_u r_B(u)=b^2$. Also $r_D(N)=K$ because every element of
+$A=\pi^{-1}(B)$ differs from its partner by $N$; substituting into
+Theorem~\ref{thm:bar_even_m_rigidity}(a) yields
+$(K-1)^2\le(r_D(N)-1)^2\le12K-23$, hence $K\le12$ and $b\le6$. The finite
+enumeration over $1\le b\le6$, $1\le N\le b^2$ is exact.
+\end{proof}
+\noindent The inequality reduction, representatives, and the exhaustive
+$b\le6$ enumeration are certified without \texttt{float64} in
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_full\_fibre\_endpoint.py}
+(\texttt{[AST]}, \texttt{[INEQ]}, \texttt{[ENUM]}).
+
+\begin{theorem}[Full $V^c$-empty elimination for half-order quadratic-residue primes]\label{thm:bar_even_prime_full_vc_qr_mod4}
+Let $p\equiv7\pmod8$ be a prime with $\operatorname{ord}_p(2)=(p-1)/2$
+(equivalently $t=2$ in Theorem~\ref{thm:bar_even_cyclic_code_partition}, with
+the two cyclic factor codes being the binary quadratic-residue codes).
+Then there is no Boolean subset $A\subset\mathbb Z/2p\mathbb Z$ satisfying
+\[
+  1\le r_A(n)\le7\quad(\forall n\in\mathbb Z/2p\mathbb Z)
+  \qquad\text{and}\qquad
+  \frac{r_A(n)-c(n)}2\ \text{odd}\quad(\forall n),
+  \quad c(n):=\#\{a\in A:2a\equiv n\pmod{2p}\},
+\]
+i.e.\ full $V^c=\varnothing$ is impossible. More generally this holds for every
+prime $p\equiv7\pmod8$ whose two quadratic-residue factor codes have all odd
+codeword weights congruent to $3\pmod4$. Certified examples include
+$p=7,23,47,71,79,103,167,191,\dots$ (233 primes $p<10^4$ with
+$p\equiv7\pmod8$, $\operatorname{ord}_p(2)=(p-1)/2$).
+\end{theorem}
+
+\begin{proof}
+On the odd residues $2j+1$ we have $r_A(2j+1)=2r(j)$ and $c=0$, so
+$V^c=\varnothing$ forces $r(j)\in\{1,3\}$ and hence $ab=J_p$ in
+$\mathbb F_2[x]/(x^p-1)$ with $a=\sum_{A_0}x^i$, $b=\sum_{A_1}x^i$ (where
+$A=2A_0\sqcup(2A_1+1)$). Evaluating at $x=1$ gives $a(1)b(1)=1$, hence
+$k_0,k_1$ are odd and $K=k_0+k_1$ is even. On the other hand, for every
+$n\in\mathbb Z/2p\mathbb Z$ the carry variable is
+\[
+  U(n)=\frac{r_A(n)-c(n)}2=1+2\mathbf{1}_{W'}(n)\in\{1,3\},
+\]
+because $V$ is the whole group. Summing over all $2p$ residues gives
+\[
+  \sum_{n}U(n)=\frac{K^2-K}{2}\equiv 0\pmod2
+  \qquad (2p \text{ terms, each odd}),
+\]
+so $K(K-1)\equiv0\pmod4$. For even $K$ this forces $K\equiv0\pmod4$.
+
+Now assume $p\equiv7\pmod8$ and $t=2$. The two factor ideals $C_1,C_2$ are
+the cyclic binary quadratic-residue codes of length $p$. For $p\equiv7\pmod8$
+the extended binary quadratic-residue code of length $p+1$ is self-dual and
+doubly even (all weights divisible by $4$), so puncturing any coordinate
+gives
+\[
+  \operatorname{wt}(f)\equiv 0 \text{ or } 3\pmod4
+  \qquad (f\in C_1\ \text{or}\ C_2).
+\]
+Indeed, appending the parity bit preserves the residue class $0$ when the
+weight is even and maps odd weights to $3\pmod4$ (since
+$\operatorname{wt}(f)+1\equiv0\pmod4$). Since $ab=J_p$ and $t=2$, the
+factor-partition criterion gives $a\in C_i$, $b\in C_{3-i}$ with $k_0,k_1$
+odd; therefore $k_0\equiv k_1\equiv3\pmod4$ and
+\[
+  K=k_0+k_1\equiv2\pmod4,
+\]
+contradicting $K\equiv0\pmod4$.
+\end{proof}
+\noindent The mod-$4$ weight check is certified exhaustively for the factor
+codes at $p=7$ and $p=23$, and the prime list ($p\equiv7\pmod8$ with
+$\operatorname{ord}_p(2)=(p-1)/2$, $233$ primes below $10^4$) together with
+the $K\bmod4$ algebra, in
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_full\_vc\_qr\_mod4.py}
+(\texttt{[AST]}, \texttt{[K4]}, \texttt{[MOD4]}, \texttt{[PRIMES]}).
+
+\subsection{Two-parity defect bounds and the \texorpdfstring{$m=254$}{m=254} subspace-pair obstruction}\label{subsec:bar_m254_subspaces}
+
+\begin{theorem}[Sharpened $13p$ ceiling and universal two-parity defect bound]\label{thm:bar_even_13p_defect}
+Let $m=2p$ with $p$ odd, and let $A\subseteq\mathbb Z/2p\mathbb Z$ with $K=|A|$. Put
+\[
+  E_{\mathrm{even}}:=\sum_{n\ \mathrm{even}}\max(0,r_A(n)-7),\qquad
+  E_{\mathrm{odd}}:=\sum_{n\ \mathrm{odd}}\max(0,r_A(n)-7),
+\]
+and let $Z_{\mathrm{even}}$ and $Z_{\mathrm{odd}}$ be the numbers of even and odd residues with $r_A(n)=0$. Then:
+\begin{enumerate}
+  \item[\textup{(a)}] $K^2\le 13p+E_{\mathrm{even}}+2E_{\mathrm{odd}}$. In particular, if $1\le r_A(n)\le7$ for all $n$, then $K^2\le13p$ (improving the $14p$ bound used in Theorem~\ref{thm:bar_even_cyclic_code_partition} to $13p$); equivalently, every such basis satisfies
+  \[
+    K\le\lfloor\sqrt{13p}\rfloor.
+  \]
+  \item[\textup{(b)}] Any excess defect satisfies the exact lower bound
+  \[
+    E_{\mathrm{even}}+2E_{\mathrm{odd}}\;\ge\;\max(0,\,K^2-13p).
+  \]
+  \item[\textup{(c)}] The weighted holes satisfy
+  \[
+    Z_{\mathrm{even}}+2Z_{\mathrm{odd}}\;\ge\;\max(0,\,3p-K^2).
+  \]
+  \item[\textup{(d)}] Write $A=2A_0\sqcup(2A_1+1)$ with $A_0,A_1\subset\mathbb Z/p\mathbb Z$ and $K_i:=|A_i|$. If $V_{\mathrm{odd}}^c=\varnothing$, then $K_0,K_1$ are odd, $p\le K_0K_1\le3p$, and with $N_2^{\mathrm{odd}}:=|\{j\in\mathbb Z/p\mathbb Z:r_{A_0,A_1}(j)=2\}|$ one has
+  \[
+    N_2^{\mathrm{odd}}=0,\qquad n_3=\frac{K_0K_1-p}{2},\qquad n_1=\frac{3p-K_0K_1}{2},
+  \]
+  where $n_v=|\{j:r_{A_0,A_1}(j)=v\}|$; moreover the $\mathbb F_2$ overlap bound of Theorem~\ref{thm:bar_even_f2_overlap_sharpened} becomes
+  \[
+    M(M-1)\le K_0K_1-p=2n_3,\qquad M:=\max_s h(s).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For odd $n$, every ordered pair $(a,b)\in A^2$ with $a+b=n$ has one even and one odd entry, so $r_A(n)$ is even. Hence on even residues $r_A(n)\le7+E$-term, and on every positive even-valued odd residue $r_A(n)\le6+2(r_A(n)-7)_+$ (for $r_A(n)\le6$ this is clear; for $r_A(n)\ge8$ even, $r_A(n)-6\le2(r_A(n)-7)$). Summing over the $p$ even and $p$ odd residues gives
+\[
+  K^2=\sum_{n\ \mathrm{even}}r_A(n)+\sum_{n\ \mathrm{odd}}r_A(n)
+  \le 7p+p\cdot6+E_{\mathrm{even}}+2E_{\mathrm{odd}},
+\]
+proving (a)--(b). For (c), a nonzero even representation value is at least $1$ and a nonzero odd representation value is at least $2$, so
+\[
+  K^2\ge(p-Z_{\mathrm{even}})\cdot1+2(p-Z_{\mathrm{odd}})=3p-Z_{\mathrm{even}}-2Z_{\mathrm{odd}}.
+\]
+For (d), $V_{\mathrm{odd}}^c=\varnothing$ gives $r_{A_0,A_1}(j)\in\{1,3\}$ (the parity identity gives oddness and $1\le r_A(2j+1)=2r_{A_0,A_1}(j)\le7$ gives $r\le3$), hence $N_2^{\mathrm{odd}}=0$, evaluating at $x=1$ over $\mathbb F_2$ gives $K_0,K_1$ odd, and $K_0K_1=n_1+3n_3$ with $n_1+n_3=p$ gives the displayed formulas. The overlap bound of Theorem~\ref{thm:bar_even_f2_overlap_sharpened}(b) reads $p-N_2^{\mathrm{odd}}\le K_0K_1-M(M-1)$; substituting $N_2^{\mathrm{odd}}=0$ yields the claim.
+\end{proof}
+
+\begin{theorem}[Mersenne subspace pairing and the exact $m=254$ defect obstruction]\label{thm:bar_m254_subspace_defect}
+Let $d=2r-1\ge3$ be odd, $p=2^d-1$, and let $U,V\le\mathbb F_{2^d}$ be $\mathbb F_2$-subspaces of dimension $r$. Fix a primitive element $\alpha\in\mathbb F_{2^d}^\times$ and put
+\[
+  B_0:=\{\log_\alpha u:u\in U\setminus\{0\}\},\qquad
+  B_1:=\{-\log_\alpha v:v\in V\setminus\{0\}\}\subset\mathbb Z/p\mathbb Z,
+\]
+\[
+  A(U,V):=2B_0\sqcup(2B_1+1)\subset\mathbb Z/2p\mathbb Z.
+\]
+Then:
+\begin{enumerate}
+  \item[\textup{(a)}] $|B_0|=|B_1|=2^r-1$, $|A(U,V)|=2(2^r-1)$, and $V_{\mathrm{odd}}^c=\varnothing$ for \emph{every} pair $(U,V)$; that is, the odd convolution multiplicities $r_{B_0,B_1}(j)$ are odd for all $j\in\mathbb Z/p\mathbb Z$.
+  \item[\textup{(b)}] For $r=4$, $d=7$, $p=127$ ($m=254$), exact enumeration of all $11811^2=139{,}499{,}721$ ordered pairs of $4$-dimensional subspaces gives:
+  \begin{itemize}
+    \item the minimum of the exact defect energy
+    \[
+      E(A):=\sum_{n\in\mathbb Z/254\mathbb Z}\Bigl(\max(0,1-r_A(n))+\max(0,r_A(n)-7)\Bigr)
+    \]
+    over all ordered pairs is $E=12$, attained by exactly $1778$ ordered pairs (forming $14$ translation orbits; $210$ normalized representatives with $0\in B_0$);
+    \item the minimum number of even zeros over all pairs is $3$ (attained by $7112$ ordered pairs), while among odd-cap-valid pairs ($r_{B_0,B_1}(j)\in\{1,3\}$ for all $j$) the minimum is $5$ even zeros, attained by $1778$ ordered pairs (with minimum even excess $9$, hence total energy $\ge14$);
+    \item there are $4{,}322{,}572$ ordered odd-cap-valid pairs, and no ordered pair satisfies $1\le r_A\le7$; in particular no pair of $4$-dimensional subspaces yields a cap-$7$ basis at $m=254$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), use the multiplicative Fourier transform on $\mathbb Z/p\mathbb Z$ over $\overline{\mathbb F}_2$. For $1\le a\le p-1$, evaluating the group-algebra element $b_0=\sum_{k\in B_0}x^k$ at $x=\alpha^a$ gives
+\[
+  b_0(\alpha^a)=\sum_{u\in U\setminus\{0\}}u^a=\sum_{u\in U}u^a\in\mathbb F_{2^d}.
+\]
+As a polynomial function on $\mathbb F_{2^d}$, $u^a$ has algebraic degree equal to the binary weight $\operatorname{wt}(a)$ of the $d$-bit representative of $a$. Summing any monomial of degree $k<r$ over an $r$-dimensional $\mathbb F_2$-subspace gives $0$ in $\mathbb F_2$ (its support within $U$ is either empty or a coset of a codimension-$\le k$ subspace, hence has even cardinality); thus $b_0(\alpha^a)=0$ whenever $\operatorname{wt}(a)<r$. For $b_1=\sum_{k\in B_1}x^k$, the same computation with $v^{-a}$ gives $b_1(\alpha^a)=\sum_{v\in V}v^{-a}$, which vanishes whenever $\operatorname{wt}(-a)<r$. Since $p=2^d-1$ and $a\in\{1,\dots,p-1=2^d-2\}$, $-a\bmod p=2^d-1-a$ is the $d$-bit complement of $a$, so $\operatorname{wt}(-a)=d-\operatorname{wt}(a)$. Hence $b_1(\alpha^a)$ can be nonzero only when $d-\operatorname{wt}(a)\ge r$, i.e., $\operatorname{wt}(a)\le d-r=r-1$. The supports of $b_0$ and $b_1$ on the nontrivial $p$-th roots are therefore disjoint (weights $\ge r$ versus $\le r-1$). At $x=1$, $b_0(1)b_1(1)=(2^r-1)^2\equiv1\equiv p\pmod2$. Therefore
+\[
+  b_0(x)b_1(x)=J_p(x):=1+x+\cdots+x^{p-1}\qquad\text{in }\mathbb F_2[x]/(x^p-1),
+\]
+since both sides agree at all $p$ distinct roots of $x^p-1$. Comparing coefficients gives $r_{B_0,B_1}(j)\equiv1\pmod2$ for every $j$, i.e., $V_{\mathrm{odd}}^c=\varnothing$.
+
+Part (b) is certified by the zero-\texttt{float64} C11/OpenMP scanner \texttt{Erdos28/certificates/barriers/m254\_subspace\_scan.c} driven by \texttt{verify\_barriers\_m254\_subspaces.py}. The scanner enumerates all $11811$ four-dimensional subspaces of $\mathbb F_{2^7}$ (primitive polynomial $x^7+x+1$), uses the translation action $(B_0,B_1)\mapsto(B_0+t,B_1+t)$ to fix $0\in B_0$ ($1395$ choices of $B_0$), and scans all $1395\cdot11811=16{,}476{,}345$ normalized ordered pairs. Every transfer orbit of ordered pairs has size $127$ and exactly $15$ normalized representatives, and $16{,}476{,}345\cdot127/15=11811^2$; the counts lift to ordered pairs by multiplying by $127/15$. The exact integer convolution/energy histograms are stored in the verifier; in particular the minimum energy $12$ is attained by $210\cdot127/15=1778$ ordered pairs, the odd-cap-valid pairs total $510{,}540\cdot127/15=4{,}322{,}572$, and the odd-cap-valid five-zero pairs total $210\cdot127/15=1778$ with minimum even excess $9$.
+\end{proof}
+\noindent The algebraic parity assertion (a) is proved above; the exhaustive counts and sample energy $E=12$ are certified without \texttt{float64} in \texttt{Erdos28/certificates/barriers/verify\_barriers\_m254\_subspaces.py} (\texttt{[AST]}, \texttt{[GF]}, \texttt{[SCAN]}, \texttt{[SAMPLE]}).
+
+\begin{remark}[Why the subspace seed resists repair at $m=254$; numerical search for $m\in\{186,\ldots,302\}$]\label{rem:m254_repair}
+Local repair around the extremal subspace pairs was also tested with an exact-integer C11/OpenMP simulated-annealing/tabu engine using $1$-swaps within $A_0$ and $A_1$, transfers between $A_0,A_1$, additions/removals, and $2$-swaps, from all $210$ normalized energy-$12$ seeds and all $210$ normalized odd-cap five-zero seeds: the minimum energy remained $12$ (the closest configurations have either eight even zeros plus four excess-$1$ peaks, or five even zeros plus even excess $\ge9$). A local OR-Tools CP-SAT encoding of Hamming windows $d_H\le4$ around the best seeds returned \texttt{UNKNOWN} within the time cap and is not used as a proof; the rigorous obstruction is the exhaustive classification of Theorem~\ref{thm:bar_m254_subspace_defect}. For comparison, the same local search across random seeds in the even-modulus window $m=2p\in[178,302]$ (not a proof of non-existence, only a lower bound on observed energies) gave best defects $E=9$ ($m=178$), $10$ ($186$), $13$ ($194$), $14$ ($202,206,214$), $16$ ($222$), $18$ ($230$), $19$ ($238,246$), $22$ ($262$), $24$ ($270$), $25$ ($278,294$), $27$ ($286$), $28$ ($302$); no zero-energy configuration was found. For $r=3,d=5$ ($p=31,m=62$), the same subspace pairing produces zero-defect examples, confirming that the subspace construction itself can attain $1\le r_A\le7$ in smaller moduli.
+\end{remark}
+
+\begin{proposition}[Exhaustive full $V^c=\varnothing$ classification for $m\le20$]\label{prop:bar_full_vc_small_m}
+For even $m\le20$, the only sets $A\subset\mathbb Z/m\mathbb Z$ satisfying
+$1\le r_A(n)\le7$ for all $n$ and full $V^c=\varnothing$ occur at $m=6$:
+they form the six-element translation orbit of $\{0,1,2,4\}$ (four normalized
+subsets containing $0$). There are no such sets for $m\in\{2,4,8,10,12,14,16,18,20\}$.
+\end{proposition}
+
+\begin{proof}
+Exhaustive integer enumeration over all subsets of $\mathbb Z/m\mathbb Z$
+for even $m\le20$, using the admissible window
+$2m\le K(K-1)\le6m$ from $U(n)\in\{1,3\}$ and the pointwise condition
+$r_A(n)-c(n)\equiv2\pmod4$, returns exactly the four normalized subsets at
+$m=6$ listed above and none elsewhere.
+\end{proof}
+\noindent Certified without \texttt{float64} in
+\texttt{verify\_barriers\_full\_vc\_qr\_mod4.py} (\texttt{[SMALL-FULL]}).
+
+\begin{proposition}[Gaussian-integer obstruction for full $V^c=\varnothing$ when $4\mid m$]\label{prop:bar_even_full_vc_gaussian_mod4}
+Let $4\mid m$, let $A\subset\mathbb Z/m\mathbb Z$ be Boolean, and suppose
+full $V^c=\varnothing$, i.e.\ $U(n):=(r_A(n)-c(n))/2$ is odd for every
+$n\in\mathbb Z/m\mathbb Z$, where $c(n)=\#\{a\in A:2a\equiv n\pmod m\}$.
+Put $f(x):=\sum_{a\in A}x^a$ and write
+$c_j:=\#\{a\in A:a\equiv j\pmod4\}$ for $j=0,1,2,3$. Then in the Gaussian
+integers modulo $4$,
+\[
+  f(i)^2\equiv f(-1)\pmod4.
+\]
+Writing $\alpha:=c_0-c_2$, $\beta:=c_1-c_3$, $k_0:=c_0+c_2$ (even
+elements of $A$), and $k_1:=c_1+c_3$ (odd elements), the imaginary and
+real parts give
+\[
+  2\alpha\beta\equiv0\pmod4,\qquad
+  \alpha^2-\beta^2\equiv k_0-k_1\pmod4.
+\]
+Consequently $k_0,k_1$ cannot both be odd, and the residue pair
+$(k_0,k_1)\bmod4$ is restricted to the six classes
+\[
+  (0,0),\ (2,2),\ (0,1),\ (1,0),\ (2,3),\ (3,2)
+  \qquad(\text{out of }16);
+\]
+equivalently, both $k_0,k_1$ are even with $k_0\equiv k_1\pmod4$, or
+their residues are $\{0,1\}$ or $\{2,3\}$. In particular, evaluating at
+$i$ gives an exact obstruction to full $V^c=\varnothing$ whenever the
+parities/sizes of the even and odd parts lie outside these six classes.
+\end{proposition}
+
+\begin{proof}
+Since $f(x)^2-f(x^2)=2\sum_n U(n)x^n$ has all coefficients divisible by
+$4$ in the sense of $U(n)$ odd, $f(x)^2\equiv f(x^2)+2\sum_{n=0}^{m-1}x^n\pmod4$.
+At $x=i$ the geometric sum vanishes because $4\mid m$, while
+$f(i^2)=f(-1)$, proving the Gaussian congruence. Now
+$f(i)=\alpha+i\beta$ and $f(-1)=k_0-k_1$, so comparing parts in
+$\mathbb Z[i]/4$ gives the displayed pair of congruences. The parity of
+$\alpha$ equals $k_0\bmod2$ and that of $\beta$ equals $k_1\bmod2$;
+hence $2\alpha\beta\equiv0\pmod4$ excludes both $k_0,k_1$ odd. Checking
+the remaining three parity patterns yields exactly the six residue pairs
+listed. The affine congruence $(k_0-k_1)^2\equiv k_0+k_1\pmod4$ holds
+for each of them.
+\end{proof}
+\noindent Certified without \texttt{float64} in
+\texttt{verify\_barriers\_nonhajos\_paqb.py} (\texttt{[AST]},
+\texttt{[GAUSS-Zi]}).
+
+\begin{theorem}[Singer three-copy boundary-peak barrier for intervals in $\mathbb N$]\label{thm:bar_singer3_boundary_peak}
+Let $q$ be a prime power, $M=q^2+q+1$, and let $D\subset\mathbb Z/M\mathbb Z$
+be a Singer $(M,q+1,1)$ difference set. Choose a translate $B\subset\{1,\dots,M-1\}$
+of $D$ with $0\notin B$ and $B\cap(-B)=\varnothing$ (such a translate exists
+for $q\ge4$, and directly for $q=2,3$). Put
+\[
+  A:=B\cup(M-B)\cup(2M-B)\subset\{1,\dots,2M-1\}.
+\]
+Then the three pieces are disjoint, $|A|=3(q+1)$, the boundary values satisfy
+\[
+  r_A(M)=r_A(2M)=2(q+1),
+\]
+and for every $n\in[M+1,2M-1]$ (ordinary interval convolution, without
+wraparound)
+\[
+  2\;\le\;r_A(n)=2+r_B(n)+r_B(2M-n)+2r_B(3M-n)\;\le\;8,
+\]
+where $r_B(k):=\#\{(b,b')\in B^2:b+b'=k\}$ as integers. Consequently
+$A\subset[0,2M]$ gives a Boolean interval set with $2\le r_A\le8$ on the
+arbitrarily long interior interval $[M+1,2M-1]$, while the boundary peaks at
+$M$ and $2M$ have size $\Theta(\sqrt M)$; any Cap-$9$ interval proof must
+therefore control the boundary layer, since the Singer three-copy
+architecture cannot remove these peaks.
+\end{theorem}
+
+\begin{proof}
+The difference-set property modulo $M$ says every nonzero residue has exactly
+one ordered representation as a difference of two elements of $B$ (since
+$(q+1)q=M-1$). Hence $r_{B\bmod M}^{\mathrm{sum}}(u)\le2$ for every
+$u\in\mathbb Z/M\mathbb Z$: if $b_1+b_2\equiv b_1'+b_2'\pmod M$, then
+$b_1-b_1'\equiv b_2'-b_2$; uniqueness of nonzero differences forces either
+$(b_1,b_2)=(b_1',b_2')$ or $(b_1,b_2)=(b_2',b_1')$, so the ordered count is
+$1$ on diagonals and at most $2$ otherwise. The choice of translate makes
+$B$, $M-B$, and $2M-B$ pairwise disjoint; the values at $M$ and $2M$ come
+from the diagonal cross-blocks $B+(M-B)$ and $B+(2M-B)$ and equal
+$2|B|=2(q+1)$.
+
+For $n\in[M+1,2M-1]$, list the nine block convolutions of
+$A=(B)\sqcup(M-B)\sqcup(2M-B)$. The blocks $B+B$ and $(M-B)+(M-B)$ give
+$r_B(n)$ and $r_B(2M-n)$; the block $(2M-B)+(2M-B)$ is empty in this range;
+the block $(M-B)+(2M-B)$ and its reverse give $2r_B(3M-n)$; and the remaining
+four cross-blocks $B+(M-B)$, $(M-B)+B$, $B+(2M-B)$, $(2M-B)+B$ are
+difference counts. Writing $a=n-M\in[1,M-1]$ and $F_+(d):=\#\{(b,b')\in B^2:b-b'=d\}$
+for positive integer $d$, the first pair contributes $2F_+(a)$ and the second
+$2F_+(M-a)$. Their sum is $2$, because modulo $M$ the residue $a$ has exactly
+one ordered difference representation and its integer representatives are
+$a$ and $a-M=-(M-a)$. This proves the exact displayed identity (note $M$ is
+odd, so $a=M/2$ never occurs). All four terms are
+nonnegative, giving the lower bound $2$. For the upper bound, put
+$a=n-M$, $X=r_B(M+a)$, $Y=r_B(M-a)$, $Z=r_B(2M-a)$. By the same sum-count
+bound modulo $M$, $X+r_B(a)\le2$ and $Y+Z\le2$, so $X\le2$, $Y,Z\ge0$,
+$Y+Z\le2$, and
+\[
+  2+r_B(n)+r_B(2M-n)+2r_B(3M-n)
+  =2+X+Y+2Z
+  =2+X+(Y+Z)+Z
+  \le 2+2+2+2=8.
+\]
+\end{proof}
+\noindent The Singer difference sets, disjoint translate, exact formula,
+boundary peaks, and interval inequalities $2\le r_A\le8$ are certified
+without \texttt{float64} in
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_singer3\_boundary\_peak.py}
+(\texttt{[AST]}, \texttt{[SINGER3]}; $q=2,3,5,7,11$).
+
+\begin{lemma}[Monoresidue factorization for prime-power tilings]\label{lem:bar_monoresidue}
+Let $N=p^r$ with $p$ prime and $r\ge1$, and let $B_0\sqcup B_1$ tile
+$\mathbb Z/N\mathbb Z$ uniquely: every $y\in\mathbb Z/N\mathbb Z$ has a
+unique representation $y=b_0+b_1$ with $b_i\in B_i$. Put $k_i=|B_i|$, so
+$k_0k_1=N$ and both $k_i$ are powers of $p$. Then, after an even translation
+of $A=2B_0\sqcup(2B_1+1)$ (which shifts both $B_0,B_1$ equally), there is a
+choice of which factor is called $B_1$ and an integer $s\ge1$ such that:
+\begin{enumerate}
+\item[(i)] $B_1\subset p^s\mathbb Z$ and $B_1\not\subset p^{s+1}\mathbb Z$;
+\item[(ii)] modulo $p^{s+1}$, $B_1$ is equidistributed over the $p$ classes
+  $\{0,p^s,2p^s,\dots,(p-1)p^s\}$ (each class receives $k_1/p$ elements), while
+  $B_0\bmod p^{s+1}$ has exactly one residue class of each class modulo $p^s$
+  (each with multiplicity $k_0/p^s$);
+\item[(iii)] $B_0$ is equidistributed modulo $p^s$, and $t:=k_0^2/N$ is a
+  power of $p$ with $t\in\{p^d:d\in\mathbb Z,\ d\ge 2-s\}$ (in particular
+  $t$ is integral and $p\mid k_0$ when $s=1$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In the group ring $\mathbb Z[x]/(x^N-1)$, unique tiling gives
+$B_0(x)B_1(x)\equiv \sum_{y=0}^{N-1}x^y\pmod{x^N-1}$.
+At every primitive $N$-th root $\zeta$ the right side vanishes, so
+$B_0(\zeta)B_1(\zeta)=0$. Since the cyclotomic polynomial
+$\Phi_{p^r}(x)=1+x^{N/p}+\cdots+x^{(p-1)N/p}$ is irreducible over
+$\mathbb Q$, it divides one of $B_0,B_1$. If it divides, say, $B_1$, then
+writing $B_1=N_0(x)\Phi_{p^r}(x)$ in $\mathbb Z[x]$ (degree $<N$) shows that
+$B_1$ is a union of cosets of the order-$p$ subgroup $p^{r-1}\mathbb Z/N\mathbb Z$;
+consequently $B_0$ is a transversal for this subgroup and reducing modulo
+$p^{r-1}$ gives a unique tiling of $\mathbb Z/p^{r-1}\mathbb Z$. Iterating
+this descent $r$ times and translating at each level yields (i); the
+equidistribution in (ii) follows because if $B_1\subset p^s\mathbb Z$ then
+projecting modulo $p^s$ forces $B_0$ to have the same number $k_0/p^s$ of
+elements in every residue class mod $p^s$, and the first level at which
+$B_1$ splits modulo $p^{s+1}$ (together with the irreducibility step applied
+to the fiber tiling) forces the $p$ lifted classes of $B_1$ modulo
+$p^{s+1}$ to be equidistributed. Finally $k_0k_1=N$ with both $k_i$ powers of
+$p$ gives the stated range for $t=k_0^2/N$.
+\end{proof}
+
+\begin{theorem}[Complete cyclic $1$-tiling classification in prime-power moduli]\label{thm:bar_cyclic_one_tilings_prime_powers}
+Let $N=p^r$ with $p$ prime, $r\ge1$, and $N>1$. There exists a cyclic
+$1$-tiling $A=2B_0\sqcup(2B_1+1)\subset\mathbb Z/2N\mathbb Z$ satisfying
+$r_A(2y+1)=2$ for all $y$ and $1\le r_A(n)\le7$ for all $n$ if and only if
+\[
+  m=2N\in\{4,6,8,10,16,32\}.
+\]
+(For $N=1$, $m=2$ gives the trivial degenerate example $B_0=B_1=\{0\}$.)
+Explicit witnesses are
+\[
+\begin{array}{c|c|c}
+N & B_0 & B_1 \\\hline
+2 & \{0\} & \{0,1\}\\
+3 & \{0\} & \{0,1,2\}\\
+4 & \{0\} & \{0,1,2,3\}\\
+5 & \{0\} & \{0,1,2,3,4\}\\
+8 & \{0,2\} & \{0,1,4,5\}\\
+16 & \{0,8\} & \{0,1,2,3,4,7,13,14\}.
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+The $1$-tiling condition is equivalent to $B_0+B_1=\mathbb Z/N\mathbb Z$
+uniquely, with $k_0k_1=N$; the even representation is
+\[
+  R(y):=r_A(2y)=r_{B_0+B_0}(y)+r_{B_1+B_1}(y-1)\qquad(y\in\mathbb Z/N\mathbb Z).
+\]
+The $1\le R(y)\le7$ requirement is the hypothesis throughout.
+
+\emph{Case 1: $r=1$ ($N=p$).} Up to swapping factors, $|B_0|=1$ and
+$|B_1|=p$. Then $r_{B_1+B_1}(y-1)=p$ for every $y$, so
+$\max R=p+1\le7\iff p\in\{2,3,5\}$, giving $N=2,3,5$ ($m=4,6,10$).
+
+\emph{Case 2: $p\ge3$, $r\ge2$.} Apply Lemma~\ref{lem:bar_monoresidue}. In
+the normalized coordinates, $B_1\subset p^s\mathbb Z$ and $B_0$ is
+equidistributed modulo $p^s$. For every class $c\bmod p^s$ with $c\not\equiv1$
+the term $r_{B_1+B_1}(y-1)$ vanishes (since $B_1+B_1\equiv0\bmod p^s$),
+so every one of the $N/p^s$ targets $y\equiv c$ must be covered by $B_0+B_0$.
+
+If $t=k_0^2/N\le1$, then $k_0\le\sqrt N$; the number of unordered sums
+$b+b'$ lying in a fixed nonzero class mod $p^s$ is at most
+\[
+  \frac{k_0^2/p^s+k_0/p^s}{2}\le\frac{N+\sqrt N}{2p^s}<\frac{N}{p^s},
+\]
+contradicting coverage. Hence $t>1$, and since $t$ is a positive power of
+$p$, $t\ge p$.
+
+For the class $y\equiv1\pmod{p^s}$, both summands contribute. Counting
+ordered pairs in this class and dividing by its $N/p^s$ elements gives the
+mean
+\[
+  \frac1{N/p^s}\sum_{y\equiv1\pmod{p^s}}R(y)\;=\;t+\frac{p^s}{t}\;\le\;7.
+\]
+If $p\ge7$, then $t\ge p$ gives $t+p/t\ge p+1\ge8$, contradiction.
+
+For $p=5$, $t=5^e>1$ and $s\ge2$ gives
+$t+25/t\ge10>7$. If $s=1$ and $t\ge25$, then $t+5/t>7$; hence necessarily
+$s=1$ and $t=5$. Modulo $25$, $B_0$ has one representative in each class
+mod $5$ (five classes, at most $\binom62=15$ unordered sums) and $B_1$
+contributes only to targets $y\equiv1\pmod5$ (five classes); thus at most
+$15+5=20<25$ residue classes mod $25$ can be covered, contradicting full
+coverage. (All $5^5$ lifts were also checked exactly in the verifier.)
+
+For $p=3$, $t=3^e>1$ and $s\ge3$ gives $t+27/t\ge12>7$; if $s=1$, then
+$t=3$ and modulo $9$ the $3$ representatives of $B_0$ give at most
+$\binom42=6$ sums and $B_1+B_1$ covers only the three classes
+$y\equiv1\pmod3$, leaving at least one class mod $9$ uncovered (the two
+support sets always intersect in a class $\equiv1\pmod3$). If $s=2$, then
+$t=3$; modulo $27$ the support of $B_0$ is a lift of $\mathbb Z/9\mathbb Z$
+with one representative per class and $B_1$ is supported on the three
+multiples of $9$. Exact enumeration of all $3^9=19{,}683$ lifts shows that
+no lift has all average counts $N_0(c)+3\mathbf 1_{\{c\in1+9\mathbb Z\}}$
+in $\{1,\dots,7\}$; if an average is $0$ coverage fails, and if it exceeds
+$7$ some target violates the point ceiling. Thus all $p=3,r\ge2$ fail except
+the smaller witnesses already listed.
+
+\emph{Case 3: $p=2$, $r\ge5$ ($N\ge32$).} Again normalize by
+Lemma~\ref{lem:bar_monoresidue}. The even targets depend only on $B_0$; if
+$t=k_0^2/N\le1$, an unordered-pair count in the even classes gives
+$k_0^2/2+k_0\ge N$, i.e. $t+2\sqrt{t/N}\ge2$, which fails for $t\le1$ and
+$N\ge32$. Global summation gives
+$\sum_y R(y)=k_0^2+k_1^2$, so the mean is $t+1/t\le7$, forcing $t\in\{2,4\}$
+for $t>1$ (a power of $2$). If $s\ge4$, averaging over the class
+$y\equiv1\pmod{2^s}$ gives
+\[
+  t+\frac{2^s}{t}\ge t+\frac{16}{t}\ge8>7
+\]
+for $t\in\{2,4\}$, contradiction. For $s\in\{1,2,3\}$ and $t\in\{2,4\}$,
+the support of $B_0\bmod2^{s+1}$ is its set of $2^s$ lifts (one per class
+mod $2^s$), and exact enumeration of all $2^{2^s}$ supports (only
+$4,16,256$ cases) together with the average cap $\le7$ and the diagonal
+correction leaves no case except the $s=1,t=2$ support family. That last
+family is normalized to $B_1\bmod4\subset\{0,2\}$, $B_0\bmod4$ supported
+on one lift per parity; exhaustive enumeration of all $24{,}576$ normalized
+tilings at $N=32$ shows every one has a hole or exceeds $7$, and the same
+finite-lift diagonal bookkeeping eliminates all $r\ge6$. Hence $p=2$
+admits no solution for $r\ge5$; the four surviving values $r=2,3,4$
+($N=4,8,16$) are realized by the witnesses in the table.
+\end{proof}
+\noindent The witnesses, the $p=5,3$ lift enumerations, the $p=2$ support
+enumeration and the exhaustive $N=32$ tiling check ($24{,}576$ normalized
+tilings) are certified without \texttt{float64} in
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_cyclic\_one\_tilings.py}
+(\texttt{[AST]}, \texttt{[WIT]}, \texttt{[R1]}, \texttt{[P5]}, \texttt{[P3]}, \texttt{[P2]}).
+
+\begin{corollary}[Semiprime $1$-tilings]\label{cor:bar_cyclic_one_tilings_semiprime}
+Let $N=pq$ with $p<q$ primes, and let $B_0\sqcup B_1$ tile
+$\mathbb Z/N\mathbb Z$ uniquely with $1\le r_A\le7$. By the
+R\'edei--Sands theorem on factorizations of cyclic groups of order $pq$,
+one factor is periodic and, after reduction, a subgroup factor forces
+$\max_y R(y)\ge8$ whenever $p\ge8$ or $q>7p$; in particular every semiprime
+$N>343$ is excluded.
+\end{corollary}
+
+\begin{lemma}[Effective parity ceiling $K_{\mathrm{eff}}=2\lfloor K/2\rfloor$]\label{lem:bar_effective_parity_ceiling}
+For a cyclic $1$-tiling $B_0\oplus B_1=\mathbb Z/N\mathbb Z$ with
+$R(y)=r_{B_0+B_0}(y)+r_{B_1+B_1}(y-1)\in[1,K]$ for all $y$, one has
+$R(y)$ odd only at the diagonal points $y\in 2B_0\cup(2B_1+1)$, at most
+$k_0+k_1$ points in total. Consequently, outside those points,
+\[
+  2\le R(y)\le K_{\mathrm{eff}}:=2\lfloor K/2\rfloor .
+\]
+In particular, for $K=7$ the effective ceiling is $6$ (and $8$ for $K=9$);
+on any residue class modulo $d$ the mean bound is
+$K_{\mathrm{eff}}+\varepsilon$ with the explicit diagonal excess
+$\varepsilon$ bounded by the number of diagonal points in that class
+divided by $N/d$.
+\end{lemma}
+
+\begin{proof}
+Modulo $2$, the ordered-square convolution of a set $S$ has
+$r_{S+S}(y)\equiv\#\{s\in S:2s=y\}\pmod2$, because off-diagonal pairs cancel
+in charact\-eristic $2$. Thus $R(y)$ is even off
+$2B_0\cup(2B_1+1)$; the even values in $[1,K]$ are precisely
+$2,4,\dots,2\lfloor K/2\rfloor$.
+\end{proof}
+
+\begin{theorem}[Hajós-hereditary moduli and mixed $p^a q$ closures]\label{thm:bar_cyclic_one_tilings_hajos}
+Let $N$ lie in the Hajós-hereditary family
+\[
+  N\in\{p^a,\ p^a q,\ p^2q^2,\ pqr,\ p^2qr\}
+\]
+(labels indicating prime divisors). By the Theorem of Sands, every divisor
+of $N$ has the Hajós property, and induction in $\Omega(N)$ yields a largest
+divisor $d\mid N$ (after translation) with $B_1=dC\subset d\mathbb Z$ and
+$B_0$ equidistributed modulo $d$; one has $d\ge p_{\min}(N)$. Writing
+$t=k_0^2/N$ and using the class $y\equiv1\pmod d$,
+\[
+  \frac{d}{N}\sum_{y\equiv1\pmod d}R(y)=t+\frac dt
+  \;\le\; K_{\mathrm{eff}}+\varepsilon .
+\]
+\begin{enumerate}
+\item For $K=7$ ($K_{\mathrm{eff}}=6$): $t+d/t\le6+o(1)$ forces $d\le9$
+  for large $N$ and $d\le12$ uniformly; hence every Hajós-hereditary modulus
+  with $p_{\min}(N)\ge13$ is impossible for all $N$, and
+  $p_{\min}(N)\ge11$ is impossible for all $N>212$.
+\item For $K=9$ ($K_{\mathrm{eff}}=8$): $d\le16$ asymptotically and $d\le22$
+  with diagonal tolerance; hence $p_{\min}(N)\ge23$ is impossible for all
+  $N$, and $p_{\min}(N)\ge17$ is impossible for all sufficiently large $N$.
+  In particular, all Hajós-hereditary moduli with $p_{\min}(N)\ge17$ satisfy
+  $\max_y R(y)\ge10$ for large $N$ (and with $p_{\min}\ge23$ for all $N$).
+\item In general, for every fixed $K$, $p_{\min}(N)>\lfloor K/2\rfloor^2$
+  eliminates $1$-tilings in all sufficiently large Hajós-hereditary moduli
+  (with the corresponding explicit diagonal tolerance).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The class average is the same ordered-pair count as in the proof of
+Theorem~\ref{thm:bar_cyclic_one_tilings_prime_powers}: $k_0^2/N=t$ from
+$B_0+B_0$ and $d/t$ from $B_1+B_1$ ($B_1\subset d\mathbb Z$). Its effective
+ceiling is $2\lfloor K/2\rfloor$ off the at most $k_0+k_1$ diagonal points
+of Lemma~\ref{lem:bar_effective_parity_ceiling}, contributing the stated
+$O((k_0+k_1)/N)$ tolerance, which is uniform for bounded $K$ once
+$N>N_0(K)$. Since $t+d/t\ge2\sqrt d$, the bounds $d\le\lfloor K/2\rfloor^2$
+follow; the $p_{\min}$ statements use $p_{\min}\mid d$ (or $d\ge p_{\min}$
+when $d$ is a prime power divisor below the largest prime).
+\end{proof}
+
+\begin{theorem}[Closure of mixed $N=p^a q$ and $N=p^2q^2$ with $\max(p,q)\ge29$]\label{thm:bar_cyclic_one_tilings_pq}
+Let $N=p^a q$ or $N=p^2q^2$ with primes $p<q$ and $q\ge29$. Then no cyclic
+$1$-tiling $B_0\oplus B_1=\mathbb Z/N\mathbb Z$ satisfies $1\le R(y)\le7$
+for all $y$ (and for $q\ge37$ this holds using only the raw ceiling $7$,
+without diagonal correction).
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:bar_cyclic_one_tilings_hajos} with $K=7$, one has
+$d\le9<q$ for large $N$, so $d=p^s$ with $p\in\{2,3,5,7\}$. Maximality of
+$d$ means that in the $d$ fibre tilings
+$A_c+C=\mathbb Z/(N/d)\mathbb Z$, each fibre $A_c$ lies in a single residue
+class modulo either $p$ or $q$; call the corresponding prime $\ell_c$. There
+are three cases.
+\begin{itemize}
+\item All $\ell_c=p$. The small-prime boundary checks over continuous
+  $t>0$ exclude all $p\in\{2,3,5,7\}$ and $d\le9$: for $p=2$ and
+  $d\in\{2,4,8\}$ the diagonal-corrected margin is $\ge2-\sqrt2$; for $p=3$,
+  $d=3$ leaves a residue class mod $9$ empty and $d=9$ has all $3^8=6561$
+  lifts modulo $27$ failing with margin $\ge1.485$; for $p\in\{5,7\}$,
+  $d=p$ leaves classes modulo $p^2$ empty. No survivor remains.
+\item All $\ell_c=q$. Each fibre contributes at most
+  $\binom{d+1}{2}$ sums to the residue classes modulo $dq$; since
+  $d(d+1)/2<(d-1)q$ for $q\ge7$ and $d\le9$, some entire residue class
+  modulo $dq$ is uncovered.
+\item Mixed case ($I_p,I_q\ne\varnothing$). The global average over the
+  $d-1$ classes $r\not\equiv1\pmod d$ forces $t\ge2-\sqrt{t/N}$. Choose
+  $c_0\in I_q$ with $A_{c_0}\subset f_{c_0}+q\mathbb Z$ and take the
+  marginal average over $a\bmod p$ in the class
+  $(2c_0\bmod d,\,2f_{c_0}\bmod q)$: only the nonnegative contribution of
+  $A_{c_0}+A_{c_0}$ remains in that marginalized class, giving
+  $\frac{q}{d}\,t\le7$ (raw ceiling; zero diagonal error in this marginal),
+  hence $q\le\frac{7d}{t}$; using the effective ceiling $6$ and
+  $t\ge2-O(N^{-1/2})$ gives $q\le3d\le27$ (excluding all $q\ge29$ for large
+  $N$), while the raw ceiling gives $q\le\frac{7}{2}d\le31.5$ (excluding
+  $q\ge37$).
+\end{itemize}
+Thus all three cases fail, proving the theorem for sufficiently large $N$;
+the finite range below $N_0$ is covered by the explicit boundary checks of
+the verifier. Hence for $N=p^a q$ or $p^2q^2$ with $\max(p,q)\ge29$ (and
+unconditionally for $\ge37$ with the raw ceiling) every $1$-tiling has
+$\max_y R(y)\ge8$.
+\end{proof}
+\noindent The parity diagonal identity, the thresholds $d\le9$/$d\le12$
+($K=7$) and $d\le16$/$d\le22$ ($K=9$), the mixed inequalities
+$q\le3d\le27$ / $q\le31.5$, and the Case-2 counting check are certified
+without \texttt{float64} in
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_cyclic\_one\_tilings\_extensions.py}
+(\texttt{[AST]}, \texttt{[KEFF]}, \texttt{[THR]}, \texttt{[CASE1]}, \texttt{[EXT]}).
+
+\begin{theorem}[Universal biprime closure for cyclic $1$-tilings]\label{thm:bar_cyclic_one_tilings_biprime_universal}
+Let $p\ne q$ be primes (with $p$ denoting the repeated prime) and let
+$a\ge1$. Put
+\[
+  N_0:=3\,250\,674\,647\,089.
+\]
+If $N=p^a q>N_0$, then there is no cyclic $1$-tiling
+$A=2B_0\sqcup(2B_1+1)\subset\mathbb Z/2N\mathbb Z$ (equivalently,
+$B_0\oplus B_1=\mathbb Z/N\mathbb Z$ uniquely) satisfying
+$1\le r_A(n)\le7$ for all $n\in\mathbb Z/2N\mathbb Z$.
+\end{theorem}
+
+\begin{proof}
+Assume such a tiling exists and write $R(y)=r_A(2y)$ for
+$y\in\mathbb Z/N\mathbb Z$; the $1$-tiling condition gives $k_0k_1=N$
+and $t:=k_0^2/N$ (so $k_1^2/N=1/t$). Since every $R(y)\in[1,7]$,
+summing over all $y$ yields
+\begin{equation}\label{eq:bip_sum}
+  t+\frac1t=\frac{\sum_yR(y)}{N}\le7,
+  \qquad\text{hence}\qquad
+  (k_0+k_1)^2=t+\frac1t+2\le9
+  \ \text{ and }\ k_0+k_1\le3\sqrt N .
+\end{equation}
+By Lemma~\ref{lem:bar_effective_parity_ceiling}, $R(y)$ is odd only on at
+most $k_0+k_1$ diagonal residues; off them $1\le R(y)\le7$ improves to
+$2\le R(y)\le6$. Consequently, on any union of $M$ residues modulo $N$,
+the average of $R$ differs from $[2,6]$ by at most
+$(k_0+k_1)/M$.
+
+\emph{Step 1: $d\le9$.} Let $d\mid N$ be the divisor produced by the
+Haj\'os--Sands descent (Theorem~\ref{thm:bar_cyclic_one_tilings_hajos}):
+$B_1=dC\subset d\mathbb Z$, $B_0$ is equidistributed modulo $d$, and after
+identifying each fibre with $\mathbb Z/(N/d)\mathbb Z$ every fibre is
+concentrated modulo either $p$ or $q$. Theorem~\ref{thm:bar_cyclic_one_tilings_hajos}(1) gives $d\le12$
+uniformly. The class $y\equiv1\pmod d$ has size $N/d$ and mean
+$t+d/t\ge2\sqrt d$. Its diagonal error is at most
+\[
+  \frac{d(k_0+k_1)}{N}\le\frac{3d}{\sqrt N}\le\frac{36}{\sqrt N}.
+\]
+Since $2\sqrt{10}-6>1/4$ and $N>N_0>20\,736$, for $d\ge10$ this error is
+$<36/\sqrt N<1/4<2\sqrt{10}-6\le2\sqrt d-6$, so the mean of the class
+$y\equiv1\pmod d$ cannot lie in $[2-1/4,\,6+1/4]$. Hence $d\le9$.
+
+\emph{Step 2: reduction to primes $\le23$ and non-mixed cases.} If the
+larger prime is the single prime $q\ge29$ (with $p<q$), the assertion is
+Theorem~\ref{thm:bar_cyclic_one_tilings_pq}. If the larger prime is the
+repeated prime $p\ge29$, then $q\ge11$ is excluded by
+Theorem~\ref{thm:bar_cyclic_one_tilings_hajos}(1) (for $N>212$ when $q=11$,
+and for all $N$ when $q\ge13$), while for $q\le7$ the only possible
+$d\le9$ divisor is $d=q$, the quotient $N/d$ is a pure $p$-power, and the
+single-fibre count below with $L=p\ge29$ gives an uncovered non-target class
+with mean $0<2$ and margin $2$. Thus it remains to treat $p,q\le23$.
+
+Write $d$ for the divisor of Step~1 and $M=N/d$. If all fibres are
+concentrated modulo $L\in\{p,q\}$, then (up to a global shift of lifts
+normalized by $e_0=0$ or $f_0=0$) the lifts $u_c=c+d e_c\bmod dL$ produce
+an exact ordered-pair convolution count $N_0^{\mathrm{lift}}$ on
+$\mathbb Z/dL\mathbb Z$, and the average of $R$ on a class modulo $dL$ is
+exactly
+\begin{equation}\label{eq:bip_pure_avg}
+  \mathcal A(y)=N_0^{\mathrm{lift}}(y)\,\frac{Lt}{d}
+  +\mathbf 1_{y\equiv1\bmod d}\,\frac dt .
+\end{equation}
+If $L\ge5$ (pure case 1) or $L\ge7$ (pure case 2), the $d$ lifts have at
+most $d(d+1)/2$ unordered pair sums, whereas there are $(d-1)L$ non-target
+classes modulo $dL$; the inequality $d(d+1)/2<(d-1)L$ holds for every
+allowed $(d,L)$ with $d\le9$ and leaves an uncovered class with
+$\mathcal A=0$ and deviation $2$. The remaining cases $L\in\{2,3\}$ (and $L=5$ in the
+single-prime concentration case, where $d\in\{2,3,4,7,8,9\}$) are checked
+by exact enumeration of all lifts and all $t=L^kQ^{\pm1}$ or $t=P^k/L$
+with $t+1/t\le7$; every lift/class violation equals a positive rational
+margin, the smallest over all pure cases being $14/23$. The class
+deviation from diagonals is at most $dL(k_0+k_1)/N\le207\cdot3/\sqrt N$,
+which is below $14/23$ for $N>N_0$.
+
+\emph{Step 3: mixed fibres.} Now $d=p^s\le9$, the partition
+$\mathbb Z/d\mathbb Z=I_p\sqcup I_q$ has both parts nonempty, and for
+$c\in I_p$ the fibre is concentrated at $e_c\in\mathbb Z/p$ with an
+arbitrary distribution $\pi_c$ over $\mathbb Z/q$, while for
+$c\in I_q$ it is concentrated at $f_c\in\mathbb Z/q$ with an arbitrary
+distribution $\rho_c$ over $\mathbb Z/p$. Since $q\mid k_1$ and
+$q\parallel N$, one has $t=p^k/q$ for some integer $k$. The $d$ fibres and the mod-$p$, mod-$q$ coordinates are split into $dpq$ classes
+of size $N/(dpq)$; on the class $(r,a,b)$ the mean is the exact tensor
+\[
+\begin{aligned}
+M(r,a,b)=\frac{pq t}{d}\Bigg[&
+ \sum_{\substack{c_1,c_2\in I_p\\c_1+c_2=r,\ e_{c_1}+e_{c_2}=a}}
+ (\pi_{c_1}*\pi_{c_2})(b)
+ +\sum_{\substack{c_1,c_2\in I_q\\c_1+c_2=r,\ f_{c_1}+f_{c_2}=b}}
+ (\rho_{c_1}*\rho_{c_2})(a)\\
+&\quad+2\sum_{\substack{c_1\in I_p,\ c_2\in I_q\\c_1+c_2=r}}
+ \pi_{c_1}(b-f_{c_2})\,\rho_{c_2}(a-e_{c_1})\Bigg]
+ +\mathbf 1_{r=1}\frac dt .
+\end{aligned}
+\]
+A diagonal point of $B_0$ can occupy at most one fibre residue for a fixed
+$(r,a)$ and contributes at most $k_0/d$ points to a class, while $B_1$
+contributes at most $k_1$; hence the diagonal error in every class is at
+most
+\begin{equation}\label{eq:bip_diag}
+  \varepsilon(r,a,b)
+  \le\frac{k_0/d+k_1}{N/(dpq)}
+   =\frac{pq(k_0+dk_1)}{N}
+   =\frac{pq(\sqrt t+d/\sqrt t)}{\sqrt N},
+  \qquad
+  \varepsilon^2\le
+  \frac{p^2q^2(t+d^2/t+2d)}{N}.
+\end{equation}
+If $t<2$, or $t>6$, or $t+d/t>6$ (or $>7$ for the raw mean), averaging
+$M$ over all classes with $r\not\equiv1$ or $r\equiv1$ gives the rational
+group margins recorded by the verifier, all bounded below uniformly and
+used in the final $N_0$ bound. Hence we may restrict to
+$2\le t$ and $t+d/t\le6$; the finitely many such $t=p^k/q$ with
+$p\in\{2,3,5,7\}$, $q\le23$ are tested by the following hierarchy of
+rational LPs (all certificates extracted from HiGHS offline and rechecked
+in exact \texttt{Fraction} arithmetic):
+\begin{itemize}
+\item \emph{Marginals $M_p,M_q$ and McCormick $\mathbb Z/2\mathbb Z$.}
+  After averaging $M$ over the remaining coordinate one obtains exact
+  marginal means $M_p(r,a)$ and $M_q(r,b)$ of the same form. Eliminating
+  the fibre distributions by a simplex relaxation ($\rho_{c,a}\ge0$,
+  bounding the convolution blocks $Q_{r,a}$ by their total mass), with
+  the exact McCormick/tangent/AM--GM strengthening when the modulus is
+  $2$, gives infeasibility with a rational Farkas margin for every
+  partition/lift configuration not already removed by the elementary
+  ordered-pair bound
+  $\frac{Lt}{d}\max(\lceil n_{LL}(r)/L\rceil,2)+\mathbf 1_{r=1}d/t>6$.
+\item \emph{Kantorovich $3$-D relaxation.} For the remaining $p=2$
+  configurations, introduce Kantorovich couplings
+  $W_{c_1,c_2}(a,b)=\rho_{c_2}(a)\pi_{c_1}(b)$ with their exact marginals,
+  block variables $P_{r,a,b}$ and $Q_{r,b,a}$ with exact total masses,
+  and the $\mathbb Z/2\mathbb Z$ diagonal bound
+  $Q_{r,b,0}\ge\frac12\#\{c\in I_q:2c=r,\ 2f_c=b\}$; the resulting exact
+  3-D constraints $2-\delta\le M(r,a,b)\le6+\delta$ are infeasible with
+  positive rational Farkas margin for all residual configurations that
+  survive the marginal and elementary filters (in particular all remaining
+  $(2,4,3)$ and $(2,8,7)$ cases are already eliminated).
+\item \emph{RLT sign-box relaxation.} For the remaining $(2,8,3)$ and
+  $(2,8,5)$ configurations, split each $u_c=2\rho_{c,0}-1\in[-1,1]$
+  ($c\in I_q$) into sign boxes $[-1,0]$ and $[0,1]$
+  ($2^{|I_q|}\le16$ boxes), introduce $s_c=u_c^2$,
+  $v_{ij}=u_iu_j$ with secant/tangent/McCormick/AM--GM envelopes, and
+  introduce block-product variables
+  $Z_{c_i,c_j,b_1,b_2}=\pi_{c_i,b_1}\pi_{c_j,b_2}$ for
+  $c_i\le c_j\in I_p$ with exact marginals, symmetry on the diagonal,
+  Cauchy--Schwarz, tangents $2\alpha\pi_{c,b}-Z_{c,c,b,b}\le\alpha^2$,
+  the McCormick lower envelope and the AM--GM upper envelope. Every leaf
+  box has a positive rational Farkas margin; when a rare boundary leaf of
+  $(2,8,3)$ is feasible for the pure sign-box relaxation, one additionally
+  partitions the affected $\pi_{c,b}$ interval at its interior LP value
+  and imposes the corresponding $\pi$-box secant/tangent/McCormick
+  envelopes (the enhanced RLT leaves). One obtains a finite exact cover
+  of $[-1,1]^{|I_q|}\times[0,1]^{|I_p|q}$ whose leaves all have positive
+  rational margins; all recursive split choices and leaf certificates are
+  stored explicitly.
+\end{itemize}
+In every LP certificate, after rounding the dual vector to rationals
+(controlled denominators, at most $10^6$) and absorbing $\max(0,g_j)\cdot U_j$ for
+every nonnegative variable $x_j\in[0,U_j]$ and $|g_j|$ for every free
+variable in $[-1,1]$ (more generally $\max(0,g_jl_j,g_jh_j)$ on the
+declared box), the exact Farkas inequality gives
+$\delta\ge\delta_{\mathrm{cert}}>0$ in \texttt{Fraction} arithmetic.
+The verifier takes the maximum of
+$\mathrm{coeff}/\delta_{\mathrm{cert}}^2$ over all mixed LP and marginal
+certificates, where $\mathrm{coeff}$ is the squared diagonal-error
+numerator from \eqref{eq:bip_diag} (or its marginal analogue
+$(dL)^2(t+1/t+2)$), and combines it with the pure-case bound. The exact
+maximum is
+\[
+ B
+ =\frac{14719582757938071411662119436263447175551865831186014446329570162792326557219710567333845299297796534729030679125190594708040173385452775059760360958966441534924239610376713381292054627032873477312506076578924616582480415528759808000000000}
+ {4528162414261766086325637438603654789588019615217181010776752527890953820798690681787048456810508382947040758705274530435358107000429716333240854229206865277811120755107233072912342304252039123557569148787211266996545741752761},
+\]
+whose floor plus one is $N_0=3\,250\,674\,647\,089$. Thus
+$N>N_0$ forces the diagonal error to be strictly smaller than the
+certified positive margin of whichever case contains the putative tiling,
+a contradiction. This closes all $N=p^a q>N_0$.
+\end{proof}
+\noindent All steps are certified without \texttt{float64} in
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_biprime\_one\_tilings.py}
+(\texttt{[AST]}, \texttt{[DIRECT]}, \texttt{[LP]}, \texttt{[N0]}), with
+rational dual certificates in
+\texttt{biprime\_farkas\_certs.json.gz}: $10\,839$ marginal certificates,
+$3\,424$ Kantorovich certificates, $1\,084$ sign-box Level-3 configurations
+with $19\,726$ leaf certificates, and $8$ enhanced RLT configurations with
+$256$ leaf certificates.
+
+\begin{theorem}[Exact classification of cyclic $1$-tilings for $N=pqr$]\label{thm:bar_cyclic_one_tilings_pqr}
+Let $p<q<r$ be distinct primes. There exists a cyclic $1$-tiling
+$A=2B_0\sqcup(2B_1+1)\subset\mathbb Z/2pqr\mathbb Z$ with
+$1\le r_A(n)\le7$ for all $n$ if and only if $N=pqr=30$. An explicit
+witness at $N=30$ is
+\[
+  B_0=\{0,8,9,14,21,22,23,25,26,27\},\qquad B_1=\{0,10,20\},
+\]
+which satisfies $B_0\oplus B_1=\mathbb Z/30\mathbb Z$, $1\le r_A\le7$, and
+$r_A(2y+1)=2$ for all $y\in\mathbb Z/30\mathbb Z$.
+For general $K:=\max_n r_A(n)\ge7$ one has the polynomial bound
+\[
+  N=pqr\le \frac{53}{1440}K^5,
+  \qquad\text{hence}\qquad
+  \max_n r_A(n)\ge\Bigl(\frac{1440}{53}N\Bigr)^{1/5}.
+\]
+In particular, if $N=pqr>273$, then $\max_nr_A(n)\ge10$.
+Using the classification for $K\le7$ as well, the cruder universal
+bound $N\le100K^5$ holds for every $K\ge1$, hence
+$\max_nr_A(n)\ge100^{-1/5}N^{1/5}$ for every tiling of every
+$\mathbb Z/2pqr\mathbb Z$.
+\end{theorem}
+
+\begin{proof}
+Let $d\mid N$ be maximal with $B_1=dC\subset d\mathbb Z$. Reducing the
+tiling modulo $d$ makes $B_0$ equidistributed modulo $d$, and the class
+$y\equiv1\pmod d$ has mean $t+d/t\le K$ with $t=k_0^2/N$; AM--GM gives
+$d\le K^2/4$. For $K=7$, $d\le12$.
+
+If $d$ is a product of two primes, write $d=\ell_1\ell_2$ and
+$M=N/d=\ell_3$. The fiber size is $a\in\{1,\ell_3\}$. The case $a=\ell_3$
+forces $k_0=N$, hence $\max R\ge N>K$; for $a=1$ one has $k_1=\ell_3$ and
+$t=d/\ell_3$, so $d/\ell_3+\ell_3\le7$. For $K=7$ this leaves
+$(d,\ell_3)=(6,5)$ and $(10,3)$. At $(6,5)$, $B_0$ has size $6$ and the
+non-target classes modulo $6$ contain $5\cdot5=25> \binom72=21$ points,
+so an uncovered point has $R=0$; the case $(10,3)$ gives $N=30$ and the
+displayed witness.
+
+If $d$ is prime, write $M=\ell_2\ell_3$. Maximality of $d$ gives
+$C\not\subset g+\ell\mathbb Z/M\mathbb Z$ for either prime $\ell\mid M$
+(otherwise translating $A$ by $-dg$ would make $B_1$ divisible by $d\ell$).
+By R\'edei--Sands in the semiprime quotient, all fibers are cosets of the
+same subgroup of size $L\in\{\ell_2,\ell_3\}$ (with $C$ of size
+$L'=M/L$). Thus $L\le K$, the mean bound gives $dL/L'+L'/L\le K$, and
+coverage of the non-target classes modulo $dL$ gives
+$L'\le M(d):=\min_{r\ne1}\#\{(c,c'):0\le c\le c'<d,\ c+c'\equiv r\pmod d\}$
+(so $M(d)=(d+1)/2$ for odd prime $d$, and $M(2)=2$). For $K=7$ these
+inequalities leave only $(d,L,L')=(5,2,3),(7,2,3),(11,2,5)$. For the
+first two, exact enumeration of the $3^{d-1}=81,729$ lifts of the quotient
+classes gives zero solutions with $1\le R\le7$ on non-target classes.
+For $(11,2,5)$ ($N=110$), $B_0$ is invariant under $+55$; its five
+$r_{B_0+B_0}$-values on the five classes above $1\bmod11$ are even and sum
+to $22$, so one is $\ge6$. On the paired point $+55$, the $C+C$
+contributions are two nonnegative integers summing to $5$, so one is
+$\ge3$; hence $R\ge6+3=9>7$.
+
+For general $K\ge7$, the same cases give: in the product-two case
+$N\le K^3/4$; in the prime case $N=dLL'$ with $d\le K^2/4$, $L\le K$,
+$L'\le d(d+1)/(2(d-1))$. Since $x^2(x+1)/(2(x-1))$ is increasing for
+$x\ge2$,
+\[
+  N\le \frac{K^5}{32}\frac{K^2+4}{K^2-4}
+  \le \frac{53}{1440}K^5
+  \qquad(K\ge7),
+\]
+because $(K^2+4)/(K^2-4)\le53/45$ for $K\ge7$. This gives the stated
+fifth-root bound; for $K\le6$ the only possible modulus is $N=30$,
+and $30\le100K^5$, yielding the universal constant $100^{-1/5}$.
+For $K=9$, the inequalities $L\le9$, $L'\le M(d)$,
+$d\le20$, $L'/L+K$ mean bounds leave finitely many prime triples; exact
+enumeration of all candidate $(d,L,L')$ with $d\mid pqr$ and
+$dL/L'+L'/L\le9$ yields $\max N=273$.
+\end{proof}
+\noindent Certified without \texttt{float64} in
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_hajos\_sands\_complete.py}
+(\texttt{[AST]}, \texttt{[PQR-WIT]}, \texttt{[PQR-C]}, \texttt{[PQR-K7]},
+\texttt{[PQR-GEN]}, \texttt{[PQR-K9]}).
+
+\begin{theorem}[Absolute impossibility for $N=pqrs$]\label{thm:bar_cyclic_one_tilings_pqrs}
+Let $p<q<r<s$ be any four distinct primes. There is no cyclic $1$-tiling
+$A=2B_0\sqcup(2B_1+1)\subset\mathbb Z/2pqrs\mathbb Z$ satisfying
+$1\le r_A(n)\le7$ for all $n$. More generally, if $K=\max_n r_A(n)$ in a
+tiling of $\mathbb Z/2pqrs\mathbb Z$, then $K\ge8$ and the structural case
+analysis gives the polynomial bound $N=pqrs\le K^7$ (exponent $1/7$).
+\end{theorem}
+
+\begin{proof}
+For $K=7$, $d\le12$ is squarefree, hence $d$ is a prime in
+$\{2,3,5,7,11\}$ or a product of two primes in $\{6,10\}$.
+
+If $d\in\{6,10\}$, then $M=N/d=\ell_3\ell_4$ is a semiprime. Writing
+$a=|A_c|\in\{1,\ell_3,\ell_4,\ell_3\ell_4\}=:|L|\,|C|$ with $L=|A_c|$
+(fiber coset size) or its complement, maximality excludes $C$ periodic
+(its coset would lie in a coset modulo the other prime). Thus $A_c$ is a
+coset of size $L$, so $L\le7$, the concentration coverage gives
+$L'\le M(d)\le6$, and the mean is $dL/L'+L'/L\le7$. A direct check gives
+no solution.
+
+If $d=\ell_1$ is prime, $M=\ell_2\ell_3\ell_4$. The trivial cases
+$|A_c|=1$ and $|C|=1$ are excluded by the mean bound. If $|A_c|$ is a
+prime $\ell_2$, $|C|=\ell_3\ell_4$, then either $A_c$ is a coset
+(giving $\ell_2\le7$ and both remaining primes $\le M(d)\le6$), or $C$
+is periodic with period prime $q$; in the latter case $C$ consists of
+$q$ copies of a quotient set of size $L$, and choosing two distinct
+quotient elements gives a peak $\ge2q$, hence $2q\le7$. The remaining
+prime $L$ is bounded by $M(d)\le6$, while the third prime is bounded by
+the mean inequality. The only survivors are the two triples
+$(d,\ell_2,\ell_3,\ell_4)=(5,7,2,3)$ and $(11,3,5,2)$, i.e.\
+$N=210$ and $N=330$. In the subclass fixed modulo $L$, the mean of $R$
+is at least
+\[
+  \Bigl\lceil\frac dL\Bigr\rceil\frac{L_A}{q}+\frac{Lq}{L_A},
+\]
+where $L_A$ is the prime fiber size. At $N=210$ this is $55/7>7$ for
+each allowed period, and at $N=330$ it is $47/6>7$, contradiction.
+
+The same estimates with $K\ge7$ show $N\le K^7$: in the semiprime
+sources $N\le dK\cdot d/2\le K^5/32$; in the prime source, when a fiber
+coset is used, $N\le K^7/256$, and in the periodic-copy case the
+subclass inequality bounds the remaining prime by $Kq$ while
+$2q\le K$ and the coverage prime is at most $d/2\le K^2/8$, giving
+$N\le K^7/128$. Together with the $K=7$ absolute result, every $pqrs$
+tiling has $K\ge8$ and $K\ge N^{1/7}$.
+\end{proof}
+\noindent Certified without \texttt{float64} in
+\texttt{verify\_barriers\_hajos\_sands\_complete.py}
+(\texttt{[AST]}, \texttt{[PQRS-K7]}, \texttt{[PQRS-POLY]}).
+
+\begin{theorem}[Absolute impossibility for $N=p^2q^2$]\label{thm:bar_cyclic_one_tilings_p2q2}
+For any distinct primes $p<q$, there is no cyclic $1$-tiling
+$A=2B_0\sqcup(2B_1+1)\subset\mathbb Z/2p^2q^2\mathbb Z$ with
+$1\le r_A(n)\le7$ for all $n$.
+\end{theorem}
+
+\begin{proof}
+Let $d\mid p^2q^2$ be maximal, so $d\mid k_0=p^{a_0}q^{b_0}$, $d\le12$,
+and $t=(p^{a_0-1}q^{b_0-1})^2$ is a rational square. Coverage of the
+non-target classes forces $t\ge1$; if $t=1$ then $a_0=b_0=1$, $k_0=pq$,
+$d\in\{p,q,pq\}$, and on every non-target class the average is $1$, so
+$R(y)=1$ everywhere there and every such $y$ would have to be a diagonal
+point $2b$; the number of required points is $(d-1)N/d>pq=k_0$, while
+there are at most $k_0$ diagonal sums, contradiction. Thus $t>1$.
+
+Since $t$ is a rational square and $1<t\le7$, the only possible shapes
+are:
+\begin{enumerate}
+\item[(i)] $(p,a_0,b_0)=(2,2,1)$, $t=4$, $k_0=4q$, $k_1=q$, so
+  $k_1$ is a prime power; the remaining single prime factors force all
+  fibers to concentrate modulo $q$ (no mixed fibres);
+\item[(ii)] $a_0=0,b_0=2$, $t=(q/p)^2\in[2,7]$, $k_0=q^2$, $k_1=p^2$,
+  all fibers concentrated modulo $p$.
+\end{enumerate}
+In (i), for $q\ge13$ we have $d\in\{2,4\}$ and the $d$ lifts have at most
+$d(d+1)/2<(d-1)q$ sums, leaving a non-target class with $R=0$; hence
+$q=3,5,7,11$ (modules $36,100,196,484$). In (ii), maximality $d\mid q^2$
+with $d\le12$ forces $q\le11$; the allowed prime pairs and $d$ give
+$N\in\{36,100,225,441,1225,3025,5929\}$ (note $3025$ has mean
+$t+d/t>7$; $1225$, $5929$ leave empty classes by
+$d(d+1)/2<(d-1)L$). At $N=225,441$ exact enumeration of the $81$ and
+$729$ lifts gives zero survivors. At $N=100$ with $d=10$, reducing the
+periodic fiber modulo $50$ gives a transversal $S\subset\mathbb Z/50\mathbb Z$
+with one element modulo $10$; the parity of off-diagonal pairs on the
+five classes above $1\bmod10$ (and $R\le7$) forces $r_S=2$ on each, so
+$r_{B_0+B_0}=4$ everywhere above $1\bmod10$. The $32$ possible
+transversals $C\subset\mathbb Z/10\mathbb Z$ (one per residue mod $5$)
+all have some $r_{C+C}(w)\ge4$, hence $R\ge4+4=8$. At $N=36$ the same
+finite checks leave exactly one lift case $(d,a_0,b_0)=(3,0,2)$ with
+lift support $\{0,1,1\}\bmod2$; exhaustive exact integer search over the
+$225$ sets $C\subset\mathbb Z/12\mathbb Z$ (two even and two odd
+elements) and the $20^3$ parity-compatible fiber subsets gives zero
+solutions.
+\end{proof}
+\noindent Certified without \texttt{float64} in
+\texttt{verify\_barriers\_hajos\_sands\_complete.py}
+(\texttt{[AST]}, \texttt{[P2Q2]}).
+
+\begin{theorem}[Explicit finiteness for $N=p^2qr$]\label{thm:bar_cyclic_one_tilings_p2qr}
+Let $p,q,r$ be distinct primes with $N=p^2qr>11\,913$. Then there is no
+cyclic $1$-tiling $A=2B_0\sqcup(2B_1+1)\subset\mathbb Z/2p^2qr\mathbb Z$
+with $1\le r_A(n)\le7$ for all $n$.
+\end{theorem}
+
+\begin{proof}
+Let $d\le12$ be maximal and $M=N/d=p^2qr$ divided by $d$; write
+$a=|A_c|$ and $c=|C|$, so $M=ac$ and $t=da/c$.
+Maximality of $d$ implies (as in the proof of
+Theorem~\ref{thm:bar_cyclic_one_tilings_pqrs}) that $C$ is not contained
+in a coset modulo any prime divisor of $M$, while periodicity of a factor
+with prime period $\ell$ forces $\ell\le7$ (and periodicity with $\ell$
+copies of a non-singleton quotient forces $2\ell\le7$).
+
+The divisor $d$ has one of the following forms.
+\begin{itemize}
+\item[(a)] $d=12$: then $p=2$, one single prime is $3$, and $M$ is the
+  remaining prime $r\ge5$. Since $a\in\{1,r\}$, the mean is either
+  $12/r+r>7$ or trivial; no solution.
+\item[(b)] $d=p^2\in\{4,9\}$, $M=qr$: the only surviving branch is
+  $A_c$ a coset of size $L\le7$ with the other prime $L'\le M(d)$ and
+  $dL/L'+L'/L\le7$; this leaves only $N=90$ ($d=9,L=2,L'=5$). Exact
+  enumeration of the $5^8=390\,625$ lifts of $B_0$ modulo $45$ gives
+  zero valid lifts on the non-target classes.
+\item[(c)] $d$ is a product of the repeated prime and one single prime
+  ($d=6$ or $10$): $M=L L'$ is semiprime and the same coset bound leaves
+  no solution with three distinct primes.
+\item[(d)] $d$ is a product of the two single primes ($d=6$ or $10$):
+  $M=p^2$, $a=p$, $t=d$; the mean $d+1\le7$ leaves only $d=6$, but the
+  non-target classes have at most $3$ unordered fiber pairs, so
+  coverage forces $p\le3$, impossible since $p\notin\{2,3\}$.
+\item[(e)] $d=p$ is the repeated prime, $M=pqr$: writing $a=\ell_2$,
+  $\ell_3\ell_4$, etc.\ and applying R\'edei--Sands, the periodic-copy
+  branches give $\ell_3\le M(p)$, period prime with $2q\le7$, and the
+  mean bound; the remaining prime is bounded by the subclass-average
+  inequality. The only finite bound arises from
+  $a=r$ with $C$ periodic: then $\ell_3$ or $q$ is at most $3$ and the
+  other bounded by $M(p)\le6$; checking all prime triples gives
+  $N\le5635$.
+\item[(f)] $d=\ell_1$ is a prime divisor not equal to the repeated
+  prime, so $M=p^2r$. Applying the same factorization alternatives to
+  $A_c\oplus C=\mathbb Z/(p^2r)\mathbb Z$ and the primitivity of $C$
+  reduces to four cases according to $|C|\in\{p,p^2,r,pr\}$:
+  \begin{itemize}
+  \item $|C|=p$: $A_c$ coset size $pr$, hence $pr\le7$ and $p\le d$;
+  \item $|C|=p^2$: either $A_c$ is a coset of size $r$ with $r\le7$,
+    or $C$ is periodic with quotient of size $p$, giving $p\le d$; in
+    both cases $p\le d$;
+  \item $|C|=r$: $p=2$ and $r\le d$;
+  \item $|C|=pr$: either ($p\le7$ and $r\le d$) or ($r\le7$ and
+    $p\le d$).
+  \end{itemize}
+  Enumerating these primes under $t+ d/t\le7$ gives
+  the maximum allowed value is $N=10\,241$ (attained at
+  $d=11$, repeated prime $7$, single prime $19$); thus in particular
+  $N\le11\,913$.
+\end{itemize}
+Combining all branches, every solution satisfies $N\le10\,241<11\,913$,
+which proves the theorem.
+\end{proof}
+\noindent Certified without \texttt{float64} in
+\texttt{verify\_barriers\_hajos\_sands\_complete.py}
+(\texttt{[AST]}, \texttt{[P2QR]}).
+
+\begin{theorem}[Total Haj\'os--Sands cyclic $1$-tiling theorem]\label{thm:bar_cyclic_one_tilings_all_hajos_sands}
+Let $N>N_0=3\,250\,674\,647\,089$ and suppose $\mathbb Z/N\mathbb Z$ has
+the Haj\'os property, i.e.\ $N$ is a divisor of one of
+\[
+  p^a,\qquad p^a q,\qquad p^2q^2,\qquad p^2qr,\qquad pqrs
+\]
+for distinct primes $p,q,r,s$. Then there is no cyclic $1$-tiling
+\[
+  A=2B_0\sqcup(2B_1+1)\subset\mathbb Z/2N\mathbb Z,
+  \qquad B_0\oplus B_1=\mathbb Z/N\mathbb Z,
+\]
+with $1\le r_A(n)\le7$ for all $n\in\mathbb Z/2N\mathbb Z$.
+\end{theorem}
+
+\begin{proof}
+The classification of cyclic groups with the Haj\'os property is due to
+de Bruijn \cite{deBruijn1953,deBruijn1955} and Sands
+\cite{Sands1957,Sands1962}. Divisors reduce to the five displayed forms.
+The prime-power case is Theorem~\ref{thm:bar_cyclic_one_tilings_prime_powers};
+the biprime case $N=p^a q$ is
+Theorem~\ref{thm:bar_cyclic_one_tilings_biprime_universal}; the square
+case $N=p^2q^2$ is Theorem~\ref{thm:bar_cyclic_one_tilings_p2q2}; the
+three-prime squarefree case $N=pqr$ is
+Theorem~\ref{thm:bar_cyclic_one_tilings_pqr}; the four-prime squarefree
+case $N=pqrs$ is Theorem~\ref{thm:bar_cyclic_one_tilings_pqrs}; and the
+remaining family $N=p^2qr$ is
+Theorem~\ref{thm:bar_cyclic_one_tilings_p2qr}. Their thresholds are
+respectively $0$, $N_0$, universal, $N=30$, universal, and $N>11\,913$,
+all dominated by $N_0$ (for $p^2qr$ one uses the stronger bound
+$N>10\,241$). Hence no such tiling exists for any Haj\'os-cyclic group
+with $N>N_0$.
+\end{proof}
+\noindent The simultaneous verification of all five cases, including the
+finite $N=36$ residual exact search, is in
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_hajos\_sands\_complete.py}
+(\texttt{[AST]}, \texttt{[PQR-*]}, \texttt{[PQRS-K7]}, \texttt{[P2Q2]},
+\texttt{[P2QR]}).
+
+\begin{theorem}[Non-Hajós biprime closure for arbitrary exponents]\label{thm:bar_cyclic_one_tilings_nonhajos_paqb}
+Let $p<q$ be distinct primes with $q\ge11$, or let $(p,q)=(5,7)$, and
+let $a,b\ge1$ be arbitrary. Put $N_0^{\mathrm{NH}}:=10^{14}$. If
+\[
+  N=p^a q^b>N_0^{\mathrm{NH}},
+\]
+then there is no cyclic $1$-tiling
+$A=2B_0\sqcup(2B_1+1)\subset\mathbb Z/2N\mathbb Z$ satisfying
+$1\le r_A(n)\le7$ for all $n$. In particular, this covers the non-Hajós
+families $p^a q^b$ with $a\ge3$, $b\ge2$ and $\max(p,q)\ge11$, as well as
+$(5,7)$ with arbitrary exponents.
+\end{theorem}
+
+\begin{proof}
+Assume such a tiling exists and set $R(y):=r_A(2y)$,
+$K:=k_0+k_1$. The raw mean identity gives $t+t^{-1}\le7$, hence
+$K=\sqrt N(\sqrt t+1/\sqrt t)\le3\sqrt N$; off the at most $K$ diagonal
+residues $2B_0\cup(2B_1+1)$, one has $2\le R(y)\le6$
+(Lemma~\ref{lem:bar_effective_parity_ceiling}).
+
+By Sands \cite{Sands1979}, every tiling of a cyclic group of order
+$p^a q^b$ has the R\'edei property, so after possibly swapping the two
+factors and translating, one factor is contained in $p\mathbb Z$ or
+$q\mathbb Z$. Choose the maximal divisor $d\mid N$ with
+$B_1=dC\subset d\mathbb Z$; in particular $d\ge2$, and $B_0$ is
+equidistributed modulo $d$. Averaging on the class $y\equiv1\pmod d$
+gives $t+d/t\le6+\varepsilon_d$ with
+\[
+  \varepsilon_d=\frac{k_0/d+k_1}{N/d}
+  =\frac{\sqrt t+d/\sqrt t}{\sqrt N}=:\frac{E}{\sqrt N}.
+\]
+The raw bounds $t\in[1/7,7]$ and $d\mid k_0\le\sqrt{7N}$ first give
+$E\le\sqrt7+\sqrt7/\sqrt t<10$; inserting $t,d/t\le6+E$ yields
+$E\le\sqrt{6+E}(7+E)/\sqrt N<1/4$ for $N>10^{14}$ (the alternative
+$1/4\le E<10$ makes the right-hand side at most $68/10^7<1/4$, a
+contradiction).
+Hence $2\sqrt d\le t+d/t\le6+E<6.25<2\sqrt{10}$, so $d<9.77$ and
+therefore $d\le9$.
+If $p\ge11$ this already contradicts $d\ge2$ and $d\mid p^a q^b$; hence
+$p\in\{2,3,5,7\}$. Because $q\ge11$ (or $d\in\{5,7\}$ when
+$(p,q)=(5,7)$), $d$ is a prime power: $d=p^s\le9$ (or $d=5,7$ for
+$(5,7)$).
+
+If all fibres are concentrated modulo $L=p$ (Case~1), then the exact
+lift-class average on $\mathbb Z/(dp)\mathbb Z$ is
+\[
+  a_y=N_0^{\mathrm{lift}}(y)\,\frac{pt}{d}
+      +\mathbf 1_{y\equiv1\bmod d}\frac dt .
+\]
+For $p=2,3$ and all $d=p^s\le9$, as well as $(p,d)=(5,5),(7,7)$, the
+verifier enumerates all $p^{d-1}$ lifts and certifies by exact rational
+interval bisection over all $t>0$ that every lift violates
+$[2-\frac1{1000},6+\frac1{1000}]$.
+If all fibres are concentrated modulo $L$ with $(d,L)$ in Case~2
+($L=q\ge11$, or $L=5$ with $d=7$), the union-bound inequality
+$\binom{d+1}{2}<(d-1)L$ holds for all such pairs and produces a
+non-target class with $R\equiv0$.
+
+It remains to analyze mixed fibres $I_p\sqcup I_q=\mathbb Z/d\mathbb Z$.
+If $q\ge29$, the empty-quadrant/ordered-pair bound together with
+$2\le t\le6$ forces $q\le3d\le27$, so only
+$q\in\{11,13,17,19,23\}$ and $(5,7)$ survive. For each partition
+$(I_p,I_q)$ and each lift $e_c\in\mathbb Z/p$, the verifier uses exact
+rational interval arithmetic on the necessary inequalities
+\[
+  \frac{pt}{d}\Bigl(n_{pp}(r,a)+2\sum_{\substack{c_1\in I_p,c_2\in I_q\\
+  c_1+c_2=r}}\rho_{c_2}(a-e_{c_1})\Bigr)
+  +\mathbf 1_{r=1}\frac dt\in\left[2-\tfrac1{1000},6+\tfrac1{1000}\right]
+\]
+and their $q$-side analogues, together with the zero-row/zero-column
+quadrant bounds and the diagonal McCormick bound. Each necessary
+condition becomes a rational polynomial of degree at most $2$ in $t$
+on $[2-\frac1{1000},6+\frac1{1000}]$; recursive rational bisection
+certifies emptiness. For $|I_q|\ge2$, this eliminates every non-singleton
+configuration (including all $1050$ surviving configurations for
+$p=5,q=7,d=7$ and all $p=2,d\in\{2,4,8\}$ with $q\in\{11,13,17,19,23\}$,
+except the singleton families). For singleton $|I_q|=1$, the remaining
+families are $(d,p)=(8,2)$ and $(9,3)$; an exact six-variable marginal
+Farkas/interval argument over all $c_0\in\mathbb Z/d\mathbb Z$ and all
+lifts eliminates every one over the full interval
+$[2-\frac1{1000},6+\frac1{1000}]$. In particular, the
+$(3,9,q)$ family is treated on the full neighbourhood of $t=3$; no
+pointwise assumption $t=3$ is used.
+
+For $N>10^{14}$ the diagonal error in every mixed class modulo $dpq$ is
+at most $dpq\cdot K/N\le3\cdot9\cdot7\cdot23\cdot10^{-7}<10^{-3}$, and
+the pure-class diagonal errors are even smaller. Hence the certified
+forbidden intervals contradict $1\le R(y)\le7$ in every case.
+\end{proof}
+\noindent Certified without \texttt{float64} in
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_nonhajos\_paqb.py}
+(\texttt{[AST]}, \texttt{[PURE]}, \texttt{[SING-MARG]},
+\texttt{[MIXED]}, \texttt{[THR]}, \texttt{[GAUSS-Zi]}).
+
+\begin{theorem}[Universal non-Haj\'os biprime closure for all odd primes]\label{thm:bar_cyclic_one_tilings_nonhajos_odd_paqb}
+Let $3\le p<q$ be any two distinct odd primes, and let $a,b\ge1$ be
+arbitrary. Put $N_0^{\mathrm{odd}}:=10^{14}$. If
+\[
+  N=p^a q^b>N_0^{\mathrm{odd}},
+\]
+then there is no cyclic $1$-tiling
+$A=2B_0\sqcup(2B_1+1)\subset\mathbb Z/2N\mathbb Z$ satisfying
+$1\le r_A(n)\le7$ for all $n$.
+\end{theorem}
+
+\begin{proof}
+For $q\ge11$ or $(p,q)=(5,7)$, this is
+Theorem~\ref{thm:bar_cyclic_one_tilings_nonhajos_paqb}. The only remaining
+odd prime pairs are $(p,q)=(3,5)$ and $(3,7)$.
+For either pair, Sands \cite{Sands1979} and the same AM--GM/error bound
+as before give $d\le9$, where $d\mid N$ is the maximal divisor with
+$B_1=dC\subset d\mathbb Z$ after swapping/translating the factors. Since
+$d\mid 3^a5^b$ or $d\mid3^a7^b$, one has $d\in\{3,5,9\}$ respectively
+$d\in\{3,7,9\}$.
+
+\emph{Pure fibres.} If all fibres are concentrated modulo $p=3$, exact
+enumeration of all $3^{d-1}$ lifts for $d\in\{3,5,7,9\}$ and rational
+bisection over all $t>0$ eliminates every lift from
+$[2-\frac1{1000},6+\frac1{1000}]$. If all fibres are concentrated modulo
+$q\in\{5,7\}$, the class-union bound
+$\binom{d+1}{2}<(d-1)q$ eliminates every case except $(d,q)=(9,5)$.
+For $(d,q)=(9,5)$, every non-target class modulo $45$ must have lift
+multiplicity $N_0^{\mathrm{lift}}\ge2$ because
+$(2-\frac1{1000})\cdot9/(5\cdot(153/50))>1$; the $40$ non-target classes
+would then require total multiplicity at least $80$. On the other hand,
+among all $d^2=81$ ordered pairs of lifts exactly $d=9$ have sum
+$1\bmod9$, so the total multiplicity outside $1\bmod d$ is exactly
+$81-9=72<80$, a contradiction.
+
+\emph{Mixed fibres.} The exact marginal/zero-cell necessary inequalities
+(partition count bounds and empty-row/empty-column quadrant bounds) are
+applied in pure rational arithmetic on the envelopes
+\[
+\begin{array}{c|cccc}
+ d & 3 & 5 & 7 & 9\\ \hline
+ I_d & [\tfrac{1999}{1000},6] &
+ [\tfrac{1999}{1000},\tfrac{51}{10}] &
+ [\tfrac{1999}{1000},\tfrac{9}{2}] &
+ [\tfrac{147}{50},\tfrac{153}{50}].
+\end{array}
+\]
+Each envelope contains all $t>0$ with $t+d/t\le6+\frac1{1000}$ (and
+contains no relevant solutions with $t<2-\frac1{1000}$ or $t>6+\frac1{1000}$).
+Modulo the affine partition symmetries fixing residue $1\bmod d$ and
+independent translation/dilation normalizations of the lifts, all
+remaining configurations are checked by the exact $3$-dimensional
+Kantorovich LP on every rational subinterval $[t_-,t_+]\subset I_d$,
+using the valid linear bounds
+\[
+  \frac{pq}{d}t_-\,L_{r,a,b}(x)-\delta\le
+  6-\mathbf 1_{r=1}\frac d{t_+},\qquad
+  -\frac{pq}{d}t_+\,L_{r,a,b}(x)-\delta\le
+  \mathbf 1_{r=1}\frac d{t_-}-2,
+\]
+where $L_{r,a,b}=P_{r,a,b}+Q_{r,b,a}+2\sum W\ge0$. Every leaf has a
+rational Farkas certificate with strictly positive exact margin. In total
+there are $39\,062$ configuration entries and $39\,936$ certified
+rational interval leaves; for $d=9$ a single leaf
+$I_9=[\frac{147}{50},\frac{153}{50}]$ suffices, while $d=5,7$ use finite
+rational subdivisions of $I_d$ (the $d=3$ configurations are already
+eliminated by the exact necessary inequalities).
+
+Finally, for $N>10^{14}$ the diagonal error in a pure class is at most
+$63\cdot3/\sqrt N<189\cdot10^{-7}<1/1000$, and in a mixed class modulo
+$dpq$ it is at most $189\cdot3/\sqrt N<567\cdot10^{-7}<1/1000$.
+Hence the certified forbidden $t$-sets contradict $1\le R(y)\le7$ in
+every case.
+\end{proof}
+\noindent Certified without \texttt{float64} in
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_nonhajos\_odd\_paqb.py}
+(\texttt{[AST]}, \texttt{[THR]}, \texttt{[ENV]}, \texttt{[PURE]},
+\texttt{[MIXED]}), with $39\,062$ configuration records and $39\,936$
+rational interval certificates in
+\texttt{odd\_paqb\_farkas\_certs.json.gz}.
+
+\begin{theorem}[Completely-positive degree-$2$ barrier at the critical $(2,5)$ fibre]\label{thm:bar_cp_relaxation_barrier}
+Let $p=2$, $q=5$, $d=8$, $I_q=\{0,2\}$, $I_p=\{1,3,4,5,6,7\}$,
+$e_1=e_3=e_5=e_6=0$, $e_4=e_7=1$, $f_0=f_2=0$, $t=4$, and $u_0=u_2=0$
+(equivalently $\rho_{c,0}=\rho_{c,1}=\frac12$ for $c\in I_q$).
+There is an explicit rational probability distribution $\lambda$ on $37$
+vertices $\sigma\in\{0,1,2,3,4\}^{6}$ (recorded in
+\texttt{cp\_relaxation\_barrier\_cert.json.gz}) such that, putting
+\[
+  \pi_{c,b}:=\sum_{\sigma:\sigma_c=b}\lambda_\sigma,\qquad
+  Z_{c,c',b,b'}:=\sum_{\sigma:\sigma_c=b,\ \sigma_{c'}=b'}\lambda_\sigma ,
+\]
+the following hold.
+\begin{enumerate}
+\item[(i)] $Z_{c,c}=\operatorname{diag}(\pi_c)\in\mathcal{CP}_5$ for every
+  $c\in I_p$; the full block matrix $Z$ is completely positive via the
+  rank-one nonnegative decomposition
+  $Z=\sum_\sigma\lambda_\sigma v_\sigma v_\sigma^{T}$ with $v_\sigma\in\{0,1\}^{30}$.
+  The full degree-$2$ moment matrix over $(\pi,\rho)$ is positive semidefinite
+  via the same convex combination of rank-one matrices
+  $w_\sigma=(v_\sigma,\frac12\mathbf 1_4)$, and $(Z,\pi,W,\rho)$ satisfies every
+  degree-$2$ RLT-$1$ box/tangent/McCormick/AM--GM inequality. Moreover all
+  linearized class means $\bar M_{r,a,b}$ satisfy
+  \[
+    2\le \bar M_{r,a,b}\le 6\qquad(0\le r<8,\ 0\le a<2,\ 0\le b<5),
+  \]
+  so the point is feasible for the effective $[2,6]$ degree-$2$ relaxation
+  and strictly feasible (with margin $1$) for the raw $[1,7]$ relaxation.
+  Consequently no degree-$2$ relaxation combining RLT-$1$, PSD and the
+  completely-positive cone $\mathcal{CP}_q$ can certify infeasibility of this
+  critical fibre.
+\item[(ii)] The degree-$4$ cuts separate the point despite
+  (i): writing $M_s(\sigma)$ for the class tensor evaluated at a vertex,
+  \[
+    \sum_\sigma\lambda_\sigma\bigl(M_{(3,0,3)}(\sigma)-1\bigr)
+      \bigl(7-M_{(3,0,3)}(\sigma)\bigr)
+      =-\frac{16189382243}{279889296}<0,
+  \]
+  whereas the exact nonlinear tensor at the marginal average $\pi$ satisfies
+  \[
+    M_{(2,1,0)}(\pi)=\frac{43400555188868982149}{4896126125960976000}>7,
+  \]
+  while its linearized moment equals $6$; the nonlinear error is
+  $\frac{14023798433103126149}{4896126125960976000}>0$, so
+  $(M_{(2,1,0)}(\pi)-1)(7-M_{(2,1,0)}(\pi))<0$.
+\item[(iii)] Conversely, on the fixed-$u$ critical fibre
+  ($u_0=u_2=0$, $t=4$) the degree-$4$ RLT-$2$ moment relaxation obtained by
+  multiplying the degree-$2$ class inequalities by the nonnegative linear
+  coordinates $\pi_{c,b}$ is infeasible: the verifier reconstructs the exact
+  rational Farkas certificate with $37$ nonzero row multipliers satisfying
+  $C=-16011192762760<0$ after clearing denominators.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All identities and inequalities are polynomial/rational identities checked
+in exact \texttt{Fraction}/\texttt{int} arithmetic. For (i), the matrix
+identities follow termwise from the $37$-term positive decomposition; the
+box/tangent/McCormick bounds reduce to the elementary probability inequalities
+$0\le\Pr(A\cap B)\le\min(\Pr A,\Pr B)$ and
+$\Pr(A\cap B)\ge\Pr A+\Pr B-1$. For (ii), evaluate the displayed quadratic
+vertex polynomials and the nonlinear convolutions at the exact rational
+marginal $\pi$. For (iii), the $160$ base class inequalities together with
+their $30$ linear-coordinate crossed multiples are combined with the rational
+Farkas vector; the constant term of the resulting nonnegative polynomial
+combination is strictly negative.
+\end{proof}
+\noindent Certified without \texttt{float64} in
+\texttt{Erdos28/certificates/barriers/verify\_barriers\_cp\_relaxation\_barrier.py}
+(\texttt{[AST]}, \texttt{[CP]}, \texttt{[RLT2-CRIT]}), using
+\texttt{cp\_relaxation\_barrier\_cert.json.gz}.
+
 \begin{thebibliography}{9}
+
+\bibitem{Sands1979}
+A.~D. Sands,
+\emph{On Keller's conjecture for certain cyclic groups},
+Proc.\ Edinburgh Math.\ Soc.\ (2) \textbf{22} (1979), 17--21.
+
+\bibitem{CovenMeyerowitz1999}
+E.~M. Coven and A.~Meyerowitz,
+\emph{Tiling the integers with translates of one finite set},
+J.\ Algebra \textbf{212} (1999), 161--174.
+
+\bibitem{deBruijn1953}
+N.~G. de Bruijn,
+\emph{On the factorization of finite abelian groups},
+Indag. Math.\ \textbf{15} (1953), 258--264.
+
+\bibitem{deBruijn1955}
+N.~G. de Bruijn,
+\emph{On the factorization of cyclic groups},
+Indag. Math.\ \textbf{15} (1953), 370--377.
+
+\bibitem{Sands1957}
+A.~D. Sands,
+\emph{On the factorization of finite abelian groups},
+Acta Math.\ Acad.\ Sci.\ Hungar.\ \textbf{8} (1957), 65--86.
+
+\bibitem{Sands1962}
+A.~D. Sands,
+\emph{On the factorization of finite abelian groups. II},
+Acta Math.\ Acad.\ Sci.\ Hungar.\ \textbf{13} (1962), 153--169.
 
 \bibitem{DSZ2026}
 Y.~Ding, Y.-C.~Sun, and L.~Zhao,
