@@ -11784,6 +11784,54 @@ and the exhaustive $K=36$ cubic coset scan are certified without
 (\texttt{[AST]}, \texttt{[NEWTON]}, \texttt{[BOOL]}, \texttt{[TENSOR]},
 \texttt{[BARRIER]}, \texttt{[REGIME]}).
 
+\subsection{Cross-Atom Translation Rigidity and Simultaneous Break of the Atomic Barriers}\label{subsec:cross_atom_barrier_break}
+
+Both Proposition~\ref{prop:p12_deletion_profile_universality} and Theorem~\ref{thm:p12_rankd_cross_shift_relaxation_barrier} treat the atomic deletion profiles $X_a(n) = R_{h-1,A\setminus\{a\}}^{\mathrm{dist}}(n-a)$ as decoupled across distinct atoms $a\ne b\in A$. In any genuine $B_{h-1}[1]$ sumset, however, all $K$ profiles $X_a$ are exact translates of a single Boolean function $U(m):=R_{h-1,A}^{\mathrm{dist}}(m)\in\{0,1\}$ up to $Y_a(n):=R_{h-2,A\setminus\{a\}}^{\mathrm{dist}}(n-2a)\in\{0,1\}$: $X_a(n)=U(n-a)-Y_a(n)$ with $X_a(n)Y_a(n)=0$.
+
+\begin{theorem}[Exact rank-$d$ cross-atom translation rigidity]\label{thm:p12_cross_atom_rigidity}
+Let $G$ be a finite abelian group of order $N$, $A\subseteq G$ with $|A|=K\ge h\ge 3$, $S(n)=R_{h,A}^{\mathrm{dist}}(n)$, and assume $R_{h-1,A}^{\mathrm{dist}}\le 1$.
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Rank-$1$ cross-atom identity:} For every distinct pair $a\ne b\in A$ and every $n\in G$, $X_b(n+b-a)-X_a(n)=Y_a(n)-Y_b(n+b-a)$, and summing over $G$ yields
+  \[
+    \sum_{n\in G} X_a(n)X_b(n+b-a) = \binom{K-2}{h-1},
+    \qquad
+    \sum_{n\in G}\big(X_b(n+b-a)-X_a(n)\big)^2 = 2\binom{K-2}{h-2}.
+  \]
+  Equivalently, for $D_a(n)=S(n)-X_a(n)$, $\sum_{n\in G}[(S(n+b-a)-S(n))-(D_b(n+b-a)-D_a(n))]^2=2\binom{K-2}{h-2}$, tightening the $O(K^{h+1})$ error of the same-set cross-shift inequalities by $\Theta(K^3)$.
+  \item[\textup{(b)}] \textbf{Rank-$d$ generalization:} For $1\le d\le h-1$ and $K\ge 2h-3$, setting $\sigma(P):=\sum_{x\in P}x$ and $I_P(n):=R_{h-d,A\setminus P}^{\mathrm{dist}}(n-\sigma(P))\in\{0,1\}$ for $P\in\binom{A}{d}$, every pair $P,Q\in\binom{A}{d}$ with $|P\cap Q|=r$ satisfies
+  \[
+    \sum_{n\in G} I_P(n)I_Q\big(n+\sigma(Q)-\sigma(P)\big) = \binom{K-2d+r}{h-d}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Strict separation of Proposition~\ref{prop:p12_deletion_profile_universality} and Theorem~\ref{thm:p12_rankd_cross_shift_relaxation_barrier}]\label{thm:p12_cross_atom_separation}
+Over the Singer set $A_{133}=\{0,1,3,15,46,71,75,84,94,101,112,128\}\subset\mathbb{Z}/133\mathbb{Z}$ ($K=12$, $h=3$, $N_4=29$, $N_1=104$), there exists an explicit disjoint-block family $\mathcal{B}(n)\subset\binom{A_{133}}{3}$ (built from $29$ disjoint parallel classes of $K_{12}^3$ plus the $104$ remaining triples) that satisfies $100\%$ of Proposition~\ref{prop:p12_deletion_profile_universality} ($d\in\{1,2\}$, $q\in\{1,2,3\}$) and all $132/132$ shifts $g\ne 0$ of the rank-$1$ and rank-$2$ same-set cross-shift inequalities, yet violates Theorem~\ref{thm:p12_cross_atom_rigidity}\textup{(a)} on all $132/132$ ordered pairs $(a,b)$ (overlap in $[10,39]$ vs.\ $\binom{10}{2}=45$).
+\end{theorem}
+
+\begin{theorem}[Physical-space $A-A$ autocorrelation floor, near-flat spectral exclusion, and $4$-block correlation]\label{thm:p12_cross_atom_regime2_obstructions}
+Assume $S(n)=R_{h,A}^{\mathrm{dist}}(n)\in\{1,4\}$ for all $n\in G$ and $R_{h-1,A}^{\mathrm{dist}}\le 1$, with $\mu=\binom{K}{h}/N\in(1,4)$, $V=N(4-\mu)(\mu-1)$, and $|U|=\binom{K}{h-1}=\frac{h\mu N}{K-h+1}$.
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Exact $A-A$ autocorrelation floor:} For all $K>h-1+\frac{(h-1)\mu}{4-\mu}$,
+  \[
+    \Phi_{A-A}(S):=\sum_{\substack{a,b\in A\\ a\ne b}}\sum_{n\in G}(S(n)-\mu)(S(n+b-a)-\mu)
+    \;\ge\; \frac{\big(hV-(\mu-1)(h-1)|U|\big)^2}{|U|} - KV.
+  \]
+  \item[\textup{(b)}] \textbf{Unconditional exclusion of difference sets and near-flat spectra:} Consequently,
+  \[
+    \max_{\xi\ne 0} Z_A(\xi) \;\ge\; \frac{h(4-\mu)(\mu-1)}{\mu}\cdot\frac{K-h+1}{K}\left(1-\frac{(h-1)\mu}{(4-\mu)(K-h+1)}\right)^2 = h - O_h(K^{-1})\quad(\mu=2),
+  \]
+  and more generally $\max_{\xi\ne 0}|\widehat{U_p}(\xi)|^2/|U_p|\ge\binom{h}{p}\frac{(4-\mu)(\mu-1)}{\mu}(1-O_h(K^{-1}))$ ($1\le p\le h-1$). In particular, every difference set (including all Singer and Bose sets) and every $B_{h-1}[1]$ set with $\max_{\xi\ne 0}Z_A(\xi)\le h-\varepsilon$ is unconditionally excluded from Regime~II.
+  \item[\textup{(c)}] \textbf{Cross-atom $4$-block positive correlation:} Setting $W(C):=\sum_{a\in A\setminus C}S(a+\sum C)$ for $C\in\binom{A}{h-1}$,
+  \[
+    \sum_{\substack{a,b\in A\\ a\ne b}}\sum_{n\in G} X_a(n)X_b(n+b-a)S(n)S(n+b-a)
+    \;=\; \sum_{C\in\binom{A}{h-1}}\Big(W(C)^2-5W(C)+4(K-h+1)\Big),
+  \]
+  forcing the conditional $4$-block pair fraction at $\mu=2$ to satisfy $q_{4,4}\ge\frac{4}{9}-O_h(K^{-1})$.
+\end{enumerate}
+\end{theorem}
+\noindent All exact identities, finite $B_{h-1}[1]$ checks ($h=3,4$), the $A_{133}$ separation witness, and symbolic $\mathbb{Q}$ derivations of Theorems~\ref{thm:p12_cross_atom_rigidity}--\ref{thm:p12_cross_atom_regime2_obstructions} are certified without \texttt{float64} or true division in \texttt{Erdos28/certificates/paper12/verify\_paper12\_cross\_atom\_break.py} (\texttt{[AST]}, \texttt{[CA1]}--\texttt{[CA3]}).
+
 \subsection{Infinite Eisenstein-Ring Obstruction, Optimal Mod-27 Exclusion, and Closure of the Smallest Regime-II Case}\label{subsec:eisenstein_infinite}
 
 The norm identity~\eqref{eq:p12_third_coset} discarded the phase of the
