@@ -11832,6 +11832,41 @@ Assume $S(n)=R_{h,A}^{\mathrm{dist}}(n)\in\{1,4\}$ for all $n\in G$ and $R_{h-1,
 \end{theorem}
 \noindent All exact identities, finite $B_{h-1}[1]$ checks ($h=3,4$), the $A_{133}$ separation witness, and symbolic $\mathbb{Q}$ derivations of Theorems~\ref{thm:p12_cross_atom_rigidity}--\ref{thm:p12_cross_atom_regime2_obstructions} are certified without \texttt{float64} or true division in \texttt{Erdos28/certificates/paper12/verify\_paper12\_cross\_atom\_break.py} (\texttt{[AST]}, \texttt{[CA1]}--\texttt{[CA3]}).
 
+\begin{theorem}[Three-atom triangle rigidity, cubic phase-locking floor, and Taylor--Jensen conditional energy]\label{thm:p12_triangle_cubic_taylor_jensen}
+Under the hypotheses of Theorem~\ref{thm:p12_cross_atom_regime2_obstructions}, set $L:=K-h+1$, $v(n):=S(n)-\mu$, $\sigma^2:=(4-\mu)(\mu-1)$, $S_4:=\{n\in G:S(n)=4\}$, $F(x):=(v*\widetilde{\mathbf{1}_A})(x)$, and $g(x):=(\mathbf{1}_{S_4}*\widetilde{\mathbf{1}_A})(x)\ge 0$ (mean $\overline{g}=\frac{K(\mu-1)}{3}$).
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Exact $r$-atom rigidity:} For any distinct $a_1,\dots,a_r\in A$ (using only $R_{h-1,A}^{\mathrm{dist}}\le 1$), $\sum_{n\in G}\prod_{j=1}^r X_{a_j}(n+a_j-a_1)=\binom{K-r}{h-1}$; in particular, for $r=3$, $\sum_n X_a(n)X_b(n+b-a)X_c(n+c-a)=\binom{K-3}{h-1}$.
+  \item[\textup{(b)}] \textbf{Cubic $\{1,4\}$ phase-locking identity and non-negative floor:} Since $v^2=(5-2\mu)v+\sigma^2$ and $M_3(v)=N\sigma^2(5-2\mu)$,
+  \[
+    \sum_{x\in G} F(x)^3 = \Psi_{A,3}(S) + 3(5-2\mu)\Phi_{A-A}(S) + K M_3(v)
+    = \frac{1}{N^2}\sum_{\substack{\xi_1+\xi_2+\xi_3=0\\ \xi_j\ne 0}}\prod_{j=1}^3\widehat{S}(\xi_j)\overline{\widehat{\mathbf{1}_A}(\xi_j)},
+  \]
+  and whenever $K\ge\max(4h,\frac{4(h-1)}{4-\mu})$, block Jensen on $U$ and $G\setminus U$ gives
+  \[
+    \sum_{x\in G} g(x)^3 \;\ge\; \frac{(4h|S_4|)^3}{|U|^2} + \frac{((K-4h)|S_4|)^3}{(N-|U|)^2},
+  \]
+  which at $\mu=2$ forces $\sum_{x\in G} g(x)^3 \ge \frac{1}{27}K^3 N + \frac{8}{27}h K^2 N - O_h(KN)$ (a linear-in-$h$ excess over the $\frac{6}{27}K^2 N$ decoupled baseline).
+  \item[\textup{(c)}] \textbf{Taylor--Jensen factorization for conditional cubic energy $\mathcal{T}_3(v)$:} Writing $M(C):=\#\{a\in A\setminus C:S(\sum C+a)=4\}$ ($\overline{M}=\frac{4(\mu-1)}{3\mu}L$), one has $\mathcal{T}_3(v)=\sum_{C\in\binom{A}{h-1}} P_\mu(M(C))$ with exact Taylor--Jensen remainder
+  \[
+    P_\mu(M) - P_\mu(\overline{M}) - P_\mu'(\overline{M})(M-\overline{M})
+    = 27(M-\overline{M})^2\Big(M + 2\overline{M} - (\mu-1)L + 2\mu - 5\Big),
+  \]
+  whose leading $L$-coefficient $\frac{(\mu-1)(8-3\mu)}{3\mu}L$ is strictly positive throughout $1<\mu<8/3$. At $\mu=2$ ($L\ge 3$), $\mathcal{T}_3(v)\ge |U|L(L^2-9L+10)+9(L-3)\sum_C(M(C)-\overline{M})^2$, giving $\mathbb{E}_\triangle[v(n)v(n+b-a)v(n+c-a)]\ge 1-O_h(K^{-1})$ and $q_{4,4,4}\ge\frac{8}{27}-O_h(K^{-1})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Ruzsa subgroup localization barrier and Jacobsthal $4$-th-order collapse]\label{thm:p12_ruzsa_barrier_and_jacobsthal4}
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Ruzsa subgroup localization barrier:} No contradiction can be derived solely from $A\in B_{h-1}[1]$, $S:G\to\{1,4\}$ having all exact $\mu=2$ moments, and the incidence $\sum_{x\in U}g(x)\ge 4h|S_4|$ (hence all floors on $\sum_x g(x)^r$ and $\sum_x F(x)^{2m}$): in $G=\mathbb{Z}/3\mathbb{Z}\times\mathbb{Z}/M_{\mathrm{sub}}\mathbb{Z}$ ($N=\frac{1}{2}\binom{K}{h}=3M_{\mathrm{sub}}$), placing a genuine $B_{h-1}[1]$ set $A_{\mathrm{sub}}\subset\mathbb{Z}/M_{\mathrm{sub}}\mathbb{Z}$ into $\{0\}\times\mathbb{Z}/M_{\mathrm{sub}}\mathbb{Z}$ with $S_4=\{0\}\times\mathbb{Z}/M_{\mathrm{sub}}\mathbb{Z}$ beats every floor on $\sum_x g(x)^r$ ($r\ge 2$) and $\sum_x F(x)^{2m}$ ($m\ge 1$). Closing Regime~II therefore requires coupling to the nonlinear Newton identity $\widehat{S}(\xi)=e_h(\{e(\xi a)\}_{a\in A})$ (which forbids the subgroup peak $Z_{\max}=\Theta(K)$).
+  \item[\textup{(b)}] \textbf{Jacobsthal collapse and $4$-th-order identity:} Over $S\in\{1,4\}$ with $c=5-2\mu$, $v^k=a_k(\mu)v+b_k(\mu)$ ($a_k=ca_{k-1}+b_{k-1}$, $b_k=\sigma^2 a_{k-1}$; at $\mu=2$, $a_k=\frac{2^k-(-1)^k}{3}$ and $b_k=\frac{2^k+2(-1)^k}{3}$, separating $\mathbb{E}_{\{1,4\}}[v^4]=6$ from $\mathbb{E}_{\mathrm{Pois}(2)}[v^4]=14$). Consequently,
+  \[
+    \sum_{x\in G} F(x)^4 = \Psi_{A,4}(S) + 6c\Psi_{A,3}(S) + \big(6\sigma^2(K-2)+3c^2+4a_3\big)\Phi_{A-A}(S) + \big(3\sigma^4 K(K-1)+Kb_4\big)N,
+  \]
+  and at $\mu=2$ the non-negative moment hierarchy obeys $\sum_x g(x)^r - N\overline{g}^r\ge \frac{2(2^r-r-1)}{3^r}hK^{r-1}N(1-O_{h,r}(K^{-1}))$ ($r\ge 2$) and $\sum_x F(x)^{2m}\ge 2hK^{2m-1}N(1-O_{h,m}(K^{-1}))$ ($m\ge 1$).
+\end{enumerate}
+\end{theorem}
+\noindent All symbolic $\mathbb{Q}$ identities, finite $B_{h-1}[1]$ triangle and $4$-th-order checks, and the explicit Ruzsa Sidon witness in $\mathbb{Z}/3\mathbb{Z}\times\mathbb{Z}/14220\mathbb{Z}$ ($K=81,h=3,N=42660$) of Theorems~\ref{thm:p12_triangle_cubic_taylor_jensen}--\ref{thm:p12_ruzsa_barrier_and_jacobsthal4} are certified without \texttt{float64} or true division in \texttt{Erdos28/certificates/paper12/verify\_paper12\_triangle\_cubic\_jacobsthal.py} (\texttt{[AST]}, \texttt{[T1]}--\texttt{[T3]}).
+
 \subsection{Infinite Eisenstein-Ring Obstruction, Optimal Mod-27 Exclusion, and Closure of the Smallest Regime-II Case}\label{subsec:eisenstein_infinite}
 
 The norm identity~\eqref{eq:p12_third_coset} discarded the phase of the
