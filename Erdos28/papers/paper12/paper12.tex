@@ -11867,6 +11867,44 @@ Under the hypotheses of Theorem~\ref{thm:p12_cross_atom_regime2_obstructions}, s
 \end{theorem}
 \noindent All symbolic $\mathbb{Q}$ identities, finite $B_{h-1}[1]$ triangle and $4$-th-order checks, and the explicit Ruzsa Sidon witness in $\mathbb{Z}/3\mathbb{Z}\times\mathbb{Z}/14220\mathbb{Z}$ ($K=81,h=3,N=42660$) of Theorems~\ref{thm:p12_triangle_cubic_taylor_jensen}--\ref{thm:p12_ruzsa_barrier_and_jacobsthal4} are certified without \texttt{float64} or true division in \texttt{Erdos28/certificates/paper12/verify\_paper12\_triangle\_cubic\_jacobsthal.py} (\texttt{[AST]}, \texttt{[T1]}--\texttt{[T3]}).
 
+\begin{theorem}[Newton universal spectral gap, quadratic-in-$h$ $\ell^4$ floor, and $5\times$ self-convolution suppression]\label{thm:p12_newton_gap_and_autoconv_tension}
+Under the hypotheses of Theorem~\ref{thm:p12_cross_atom_regime2_obstructions} with $\mu=2$:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Newton universal spectral gap (elimination of subgroup localization):} Since $\mu^2-\sigma^2=2(\mu-\frac{5}{4})^2+\frac{7}{8}>0$, expanding $\widehat{S}(\xi)=e_h(\{e(\xi a)\}_{a\in A})$ around $|\widehat{\mathbf{1}_A}(\xi)|=(1-\delta)K$ yields $|\widehat{S}(\xi)/\binom{K}{h}-e^{ih\theta}|\le e^{h\sqrt{2\delta}}-1$, which combined with $|\widehat{S}(\xi)|\le\sqrt{2}N=\frac{1}{\sqrt{2}}\binom{K}{h}$ forces
+  \[
+    \max_{\xi\ne 0}|\widehat{\mathbf{1}_A}(\xi)| \;<\; \Big(1-\frac{1}{32h^2}\Big)K \qquad (\forall h\ge 3,\ \forall K\ge h)
+  \]
+  (and $|\widehat{\mathbf{1}_A}(\xi)|\le 2^{-1/6}K+O(1)$ for $h=3$), unconditionally eliminating the Ruzsa subgroup witness of Theorem~\ref{thm:p12_ruzsa_barrier_and_jacobsthal4}\textup{(a)} and any coset concentration.
+  \item[\textup{(b)}] \textbf{Quadratic-in-$h$ $\ell^4$ floor and mandatory spectral peak:} Whenever $A$ is Sidon ($B_2[1]$, e.g.\ $3$-AP-free under $R_{h-1,A}^{\mathrm{dist}}\le 1$), Cauchy--Schwarz over $(A-A)\setminus\{0\}$ gives
+  \[
+    \sum_{\xi\ne 0}|\widehat{S}(\xi)|^4 \;\ge\; 4\big((h-1)^2+1\big)N^3\big(1-O_h(K^{-1})\big),
+    \qquad
+    \max_{\xi\ne 0}|\widehat{S}(\xi)| \;\ge\; \sqrt{2\big((h-1)^2+1\big)N}\big(1-O_h(K^{-1})\big),
+  \]
+  and $\sum_{d_1,d_2\in G} T_3(d_1,d_2)^2 = \sum_{x\in G}(v*\widetilde{v})(x)^3 \ge M_3(v)^2 + \frac{\Psi_{A,3}(S)^2}{K(K-1)(K-2)}$.
+  \item[\textup{(c)}] \textbf{$5\times$ self-convolution suppression:} Since $v^2-(5-2\mu)v-\sigma^2=0$, one has $(\widehat{S}*\widehat{S})(\xi)=(5-2\mu)N\widehat{S}(\xi)$ for all $\xi\ne 0$, hence at $\mu=2$,
+  \[
+    \sum_{\xi\ne 0}\big|(\widehat{S}*\widehat{S})(\xi)\big|^2 \;=\; 2N^4
+  \]
+  (an exact $5\times$ suppression relative to the $\mathrm{Poisson}(2)$ value $10N^4$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Irreducible $O_h(N^{-1})$ $4$-wave phase-coherence barrier for Regime~II]\label{thm:p12_irreducible_4wave_phase_barrier}
+Let $G$ be any finite abelian group of order $N$ and $S:G\to\{1,4\}$ have mean $\mu=2$. Separating diagonal pairs in $M_4(v)=6N$ yields the exact inclusion--exclusion identity
+\[
+  W_4^{\mathrm{off}} \;=\; -6N + \frac{3}{N^3}\sum_{\xi\ne 0}|\widehat{S}(\xi)|^4 - \frac{1}{N^3}\sum_{\substack{\xi\ne 0\\ 2\xi=0}}|\widehat{S}(\xi)|^4.
+\]
+Define the $\ell^1$ $4$-wave envelope $A_4:=\frac{1}{N^3}\sum_{\xi_1+\xi_2+\xi_3+\xi_4=0,\,\xi_j\ne 0}\prod_{j=1}^4|\widehat{S}(\xi_j)|$. If $\sum_{\xi\ne 0}|\widehat{S}(\xi)|^4\le C_h N^3$ (covering every shell/bulk regime without a macroscopic $\Omega(N)$ peak, even for $C_h$ exponential in $h$), then unconditionally
+\[
+  A_4 \;\ge\; \frac{64}{C_h^2}\,N^2
+  \qquad\text{and}\qquad
+  \frac{|W_4^{\mathrm{off}}|}{A_4} \;\le\; \frac{3C_h^2}{32N} \;=\; O_h\big(K^{-h}\big).
+\]
+Consequently, closing Regime~II requires either (I) proving a macroscopic $\ell^4$ explosion $\sum_{\xi\ne 0}|\widehat{S}(\xi)|^4=\Omega(N^4)$ despite $|\widehat{\mathbf{1}_A}(\xi)|<(1-\frac{1}{32h^2})K$, or (II) resolving deterministic phase coherence of $\arg e_h(\{e(\xi a)\}_{a\in A})$ at precision $O_h(N^{-1})=O_h(K^{-h})$ over $\xi_1+\xi_2+\xi_3+\xi_4=0$.
+\end{theorem}
+\noindent All rational Newton-gap bounds, Sidonity checks, $5\times$ self-convolution identities, cyclotomic $4$-wave inclusion--exclusion checks ($N=6$ with $2$-torsion and $N=9$ without $2$-torsion), and symbolic $\mathbb{Q}$ H\"older--Parseval bounds of Theorems~\ref{thm:p12_newton_gap_and_autoconv_tension}--\ref{thm:p12_irreducible_4wave_phase_barrier} are certified without \texttt{float64} or true division in \texttt{Erdos28/certificates/paper12/verify\_paper12\_newton\_gap\_and\_4wave\_barrier.py} (\texttt{[AST]}, \texttt{[N1]}--\texttt{[N3]}, \texttt{[I1]}--\texttt{[I2]}).
+
 \subsection{Infinite Eisenstein-Ring Obstruction, Optimal Mod-27 Exclusion, and Closure of the Smallest Regime-II Case}\label{subsec:eisenstein_infinite}
 
 The norm identity~\eqref{eq:p12_third_coset} discarded the phase of the
