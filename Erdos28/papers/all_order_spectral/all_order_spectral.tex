@@ -772,6 +772,25 @@ Consequently, in any decomposition $r_{h,A} = f_{\mathrm{str},T} + f_{\mathrm{un
 Fix a growth function $\mathcal{F}(M)$ depending only on $(D, L_0, M)$ prior to choosing $\varepsilon_0$. By the Green--Tao quantitative factorization theorem, $g_T(n) = \varepsilon_T(n) g'_T(n) \gamma_T(n)$ with $M \le M_{\max}(s, D, M_0, L_0)$, $\gamma_T$ periodic of period $Q \le M^{O_{s,D}(1)}$, $\varepsilon_T$ $(M, T)$-smooth, and $g'_T$ totally $\mathcal{F}(M)^{-1}$-equidistributed on a connected $M$-rational subnilmanifold $X_r = G'\gamma_r\Gamma/\Gamma$. Partition $[0,T)$ into blocks $I_b$ of length $\eta T$ where $\Psi_{b,r}(x) := \Phi(\varepsilon_b x)$ approximates $\psi_T$ up to $\varepsilon_0$ on $I_b \cap (r + Q\mathbb{Z})$. If $\operatorname{diam}(\Psi_{b,r}(X_r)) \le 1/4$ (Case~A), then $|r_{h,A}(n)-\psi_T(n)| \le 1/4$ and $|r_{h,A}(n+Q)-\psi_T(n+Q)| \le 1/4$ force $|r_{h,A}(n+Q)-r_{h,A}(n)| \le \frac{3}{4} + 2\varepsilon_0 < 1$, hence $r_{h,A}(n+Q) = r_{h,A}(n)$ by integrality, so the fraction of shift changes in the block is $\le 32\,\mathbb{E}_{I_b,r}[|r_{h,A}-\psi_T|^2]$. If $\operatorname{diam}(\Psi_{b,r}(X_r)) > 1/4$ (Case~B), connectedness of $X_r$ forces $\operatorname{Re}\Psi_{b,r}(X_r)$ or $\operatorname{Im}\Psi_{b,r}(X_r)$ to contain an interval of length $> 1/6$, hence a subinterval of length $\ge 1/24$ at distance $\ge 1/24$ from $\mathbb{Z}$; a Lipschitz metric ball of radius $(48L)^{-1}$ in $X_r$ yields $\mathbb{E}_{I_b,r}[|r_{h,A}-\psi_T|^2] \ge \kappa(M) \ge \kappa(M_{\max}) > 0$. Setting $\varepsilon_0^2 := \frac{1}{100}\min(c_{\mathrm{shift}},\, c_{\mathrm{shift}}\kappa(M_{\max}))$ bounds the total shift-change fraction at shift $Q$ by $\frac{33}{100} c_{\mathrm{shift}} + o(1) < c_{\mathrm{shift}}$, contradicting Lemma~\ref{lem:ao_uniform_linear_shifts}. All quantitative constants are independently certified in \texttt{verify\_ao\_all\_degree\_nilsequences.py} (\texttt{[AST],[N1]--[N5]} PASS).
 \end{proof}
 
+\section{Exponential $(9/4)^h$ Autocorrelation-Memory Explosion in $\N$ via Discrete Differences}\label{sec:ao_exp94_autocorrelation}
+
+To upgrade the linear-in-$h$ autocorrelation-memory floor $2\sum_{d\ge 1}\rho_A(d)^2 \ge (h!)^{1/(h-1)}-1 \sim h/e$ of Theorem~\ref{thm:ao_kurtosis} to an exponential floor in $\N$ without boundary contamination, we replace the centered count by the discrete difference operator $v_q(n) := S_T(n+q) - S_T(n)$ ($n \in \Z$, $q \ge 1$) on $A_T := A \cap [0, T]$ ($|A_T| = K$, $S_T(n) := R_{h,A_T}^{\mathrm{dist}}(n) \le 4$), whose Fourier transform $\widehat{v_q}(\theta) = (e(q\theta)-1)e_h(\theta)$ annihilates $\theta = 0$ automatically.
+
+\begin{theorem}[Exact finite-size exponential autocorrelation-memory explosion in $\N$]\label{thm:ao_exp94_autocorrelation_memory}
+Let $A_T = A \cap [0, T] \subset \N$ with $|A_T| = K \ge 2h$, $h \ge 3$, $S_T(n) = R_{h,A_T}^{\mathrm{dist}}(n) \le 4$, and suppose $A_T$ satisfies $B_{2m}[1]$ and $R_{h-m,A_T}^{\mathrm{dist}} \le 1$ for an integer $1 \le m \le \lfloor(h-1)/2\rfloor$. Set $E_q := \|v_q\|_2^2 / \binom{K}{h}$, $\rho_{v_q}(d) := \Phi_{v_q}(d)/\Phi_{v_q}(0)$ ($d \ne 0$), and $\eta(K,h,m) := \frac{\binom{K}{m}\binom{K}{h-m}}{\binom{h}{m}\binom{K}{h}} - 1$. Then for every step $q \ge 1$,
+\[
+  1 + 2\sum_{d \ge 1} \rho_{v_q}(d)^2
+  \;=\; \frac{\int_0^1 |\widehat{v_q}(\theta)|^4\,d\theta}{\left(\int_0^1 |\widehat{v_q}(\theta)|^2\,d\theta\right)^2}
+  \;\ge\; 1 + \frac{\left[\dfrac{1}{2}\binom{K-h+m}{m}\binom{h}{m}E_q\left(1-\dfrac{8\eta(K,h,m)}{E_q}\right)_+^2 - \binom{K}{m}\right]_+^2}{\sum_{s=1}^m\binom{K-2s}{m-s}^2\binom{K}{s}\binom{K-s}{s}}.
+\]
+Combined with the unconditional linear shift-energy floor $E_q \ge c_A > 0$ ($1 \le q \le c_A T$) of Lemma~\ref{lem:ao_uniform_linear_shifts}, letting $K \to \infty$ yields:
+\begin{enumerate}
+  \item[\textup{(a)}] Under $B_{h-1}[1]$ ($m = \lfloor h/3\rfloor$), $2\sum_{d\ge 1}\rho_{v_q}(d)^2 = \Omega\!\big(\frac{E_q^2}{\sqrt{h}}(9/4)^h\big)$, exponentially surpassing the linear floor $h/e$ of Theorem~\ref{thm:ao_kurtosis}.
+  \item[\textup{(b)}] Unconditionally for every asymptotic basis $A \subset \N$ with $R_{h,A} \le 4$ (using only Theorem~\ref{thm:ao_bh3_excision} $B_{\lfloor h/3\rfloor}[1]$ and $B_{h-m}[4]$ with $m = \lfloor h/6\rfloor$, replacing $2\binom{K}{h-m}$ by $8\binom{K}{h-m}$), $2\sum_{d\ge 1}\rho_{v_q}(d)^2 = \Omega\!\big(\frac{E_q^2}{\sqrt{h}}(1.95438)^h\big)$.
+\end{enumerate}
+\end{theorem}
+\noindent Exact $\Z$-transfer identities (without wrap-around) are certified without \texttt{float64} or true division in \texttt{Erdos28/certificates/paper12/verify\_paper12\_exp94\_and\_periodic.py} (\texttt{[E4]}).
+
 \begin{thebibliography}{9}
 
 \bibitem{ErdosTuran1941}
