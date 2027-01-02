@@ -11905,6 +11905,33 @@ Consequently, closing Regime~II requires either (I) proving a macroscopic $\ell^
 \end{theorem}
 \noindent All rational Newton-gap bounds, Sidonity checks, $5\times$ self-convolution identities, cyclotomic $4$-wave inclusion--exclusion checks ($N=6$ with $2$-torsion and $N=9$ without $2$-torsion), and symbolic $\mathbb{Q}$ H\"older--Parseval bounds of Theorems~\ref{thm:p12_newton_gap_and_autoconv_tension}--\ref{thm:p12_irreducible_4wave_phase_barrier} are certified without \texttt{float64} or true division in \texttt{Erdos28/certificates/paper12/verify\_paper12\_newton\_gap\_and\_4wave\_barrier.py} (\texttt{[AST]}, \texttt{[N1]}--\texttt{[N3]}, \texttt{[I1]}--\texttt{[I2]}).
 
+\subsection{Exponential $(9/4)^h$ Spectral $L^4$ Floor via Orthogonal $m$-Difference Projection and $H^\perp$-Restricted Periodic Break}\label{subsec:p12_exp94_orth_proj_and_periodic}
+
+\begin{theorem}[Exact finite-size $(9/4)^h$ spectral $L^4$ floor and collapse of $U^2$-uniform barriers]\label{thm:p12_exp94_l4_floor}
+Let $G$ be a finite abelian group of order $N$, $A\subseteq G$ with $|A|=K\ge 2h$, $h\ge 3$, and $S(n):=R_{h,A}^{\mathrm{dist}}(n)\in\{1,4\}$ for all $n\in G$, with $\mu=\binom{K}{h}/N\in(1,4)$, $\sigma^2=(\mu-1)(4-\mu)$, and $M_{\max}=\max(4-\mu,\mu-1)\le 3$. Assume $A$ is $B_{2m}[1]$ with $R_{h-m,A}^{\mathrm{dist}}\le 1$ for an integer $1\le m\le\lfloor(h-1)/2\rfloor$, and set $\eta(K,h,m):=\frac{\binom{K}{m}\binom{K}{h-m}}{\binom{h}{m}\binom{K}{h}}-1$. Then:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Exact finite-size Bessel projection floor:} Projecting the autocorrelation $\Phi_v$ orthogonally onto the pairwise disjoint, multiplicity-$1$ $s$-difference shells $\Delta_0(A),\dots,\Delta_m(A)$ ($|\Delta_s(A)|=\binom{K}{s}\binom{K-s}{s}$) yields
+  \[
+    \frac{1}{N^3}\sum_{\xi\ne 0}|\widehat{S}(\xi)|^4
+    \;\ge\; \sigma^4 + \frac{\left[\binom{K-h+m}{m}\binom{h}{m}\dfrac{(\sigma^2-M_{\max}\mu\,\eta(K,h,m))_+^2}{\mu}-\binom{K}{m}\sigma^2\right]_+^2}{\sum_{s=1}^m\binom{K-2s}{m-s}^2\binom{K}{s}\binom{K-s}{s}}.
+  \]
+  As $K\to\infty$ ($h$ fixed), this gives $\frac{1}{N^3}\sum_{\xi\ne 0}|\widehat{S}(\xi)|^4\ge\sigma^4\Big(1+\frac{(\frac{\sigma^2}{\mu}\binom{h}{m}-1)_+^2}{\binom{2m}{m}-1}\Big)(1-O_h(K^{-1}))$.
+  \item[\textup{(b)}] \textbf{Optimal exponential base $9/4$ and consequences:} Choosing $m=\lfloor h/3\rfloor$ achieves the exact optimal multi-layer QP base $\lim_{h\to\infty}(\binom{h}{\lfloor h/3\rfloor}^2/\binom{2\lfloor h/3\rfloor}{\lfloor h/3\rfloor})^{1/h}=\frac{9}{4}=2.25$, giving $\frac{1}{N^3}\sum_{\xi\ne 0}|\widehat{S}(\xi)|^4=\Omega(h^{-1/2}(9/4)^h)$ at $\mu=2$ (and under the weaker unconditional inheritance $B_{\lfloor h/3\rfloor}[1]+B_{h-m}[4]$ with $m=\lfloor h/6\rfloor$, still exponential with base $>1.95438$). Consequently: (i)~the centered additive energy of $E=\{S=4\}$ explodes as $E_2(E)-|E|^4/N=\Omega(h^{-1/2}(9/4)^h)N^2$, unconditionally refuting $g_{\mathrm{DTP}}$, $g_{\mathrm{M\text{-}DTP}}$ (Theorem~\ref{thm:p12_desarguesian_dtp_barrier}), and all $U^2$-pseudorandom models; (ii)~$\max_{\xi\ne 0}|\widehat{S}(\xi)|=\Omega((3/2)^h h^{-1/4})\sqrt{N}$ and $N_{\mathrm{eff}}(S)=O(\sqrt{h}(4/9)^h N)$; and (iii)~inserting $C_h=\Omega(h^{-1/2}(9/4)^h)$ into Theorem~\ref{thm:p12_irreducible_4wave_phase_barrier} collapses the $4$-wave phase barrier throughout $N\lesssim h^{-1}(81/16)^h$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Periodic pullback barrier and $H^\perp$-restricted $(q/\rho_H)^2$ break]\label{thm:p12_periodic_pullback_and_hperp_break}
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Periodic pullback barrier:} Pulling back any $E_0\subset\mathbb{Z}/M\mathbb{Z}$ to $G=\mathbb{Z}/(qM)\mathbb{Z}$ ($H=M\mathbb{Z}/(qM)\mathbb{Z}$, $|H|=q\ge 2$) yields $S=1+3\mathbf{1}_{\pi^{-1}(E_0)}\in\{1,4\}$ satisfying $\widehat{v}*\widehat{v}=N(5-2\mu)\widehat{v}$ with $M_4(S)/N^3=q\cdot M_4(S_0)/M^3$, showing that Booleanity plus spectral localization alone cannot yield a contradiction for fixed $h$ as $N\to\infty$.
+  \item[\textup{(b)}] \textbf{$H^\perp$-restricted amplification and sublinear period elimination:} If a genuine Regime~II sumset $S=R_{h,A}^{\mathrm{dist}}\in\{1,4\}$ is $H$-periodic ($\operatorname{supp}(\widehat{v})\subseteq H^\perp$, $|H|=q\ge 2$), then restricting the $e_m e_{h-m}$ factorization to $H^\perp\setminus\{0\}$ via quotient Parseval $\sum_{\xi\in H^\perp\setminus\{0\}}|e_{h-m}(\xi)|^2\le\frac{N}{q}|V_{h-m}|\rho_H(V_{h-m})$ (where $\rho_H(V_{h-m}):=|V_{h-m}|^{-1}\sum_{y\in G/H}|V_{h-m}\cap(y+H)|^2\in[1,q]$) amplifies the $L^4$ floor by $(q/\rho_H(V_{h-m}))^2$, breaking the linear $O(q)$ pullback scaling. Confronting this with the universal Boolean ceiling $M_4(S)/N^3\le 81 p_4^3(1-p_4)N$ ($=2N$ at $\mu=2$) forces
+  \[
+    \frac{q}{\rho_H(V_{h-m})} \;\le\; \sqrt{\frac{81 p_4^3(1-p_4)}{\Lambda_h}}\,\sqrt{N} \;=\; O\!\left(h^{1/4}\left(\frac{2}{3}\right)^h\sqrt{N}\right),
+  \]
+  unconditionally eliminating all $H$-periodic solutions with $\rho_H(V_{h-m})=O(1)$ down to strongly sublinear subgroup orders $q\gg h^{1/4}(2/3)^h\sqrt{N}$.
+\end{enumerate}
+\end{theorem}
+\noindent All exact rational tables, finite-$K$ checks, disjoint-shell identities on $A_{\mathrm{Singer}}\subset\mathbb{Z}/73\mathbb{Z}$ and $\{0,1,5,25,125,625\}\subset\mathbb{Z}/3127\mathbb{Z}$, periodic pullback scalings, and quotient Parseval identities of Theorems~\ref{thm:p12_exp94_l4_floor}--\ref{thm:p12_periodic_pullback_and_hperp_break} are certified without \texttt{float64} or true division in \texttt{Erdos28/certificates/paper12/verify\_paper12\_exp94\_and\_periodic.py} (\texttt{[AST]}, \texttt{[E1]}--\texttt{[E4]}).
+
 \subsection{Infinite Eisenstein-Ring Obstruction, Optimal Mod-27 Exclusion, and Closure of the Smallest Regime-II Case}\label{subsec:eisenstein_infinite}
 
 The norm identity~\eqref{eq:p12_third_coset} discarded the phase of the
